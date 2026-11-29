@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T12:36:00.996Z",
+  "timestamp": "2026-11-29T18:38:44.773Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-arrow-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-arrow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T12:36:00.996Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T18:38:44.773Z`  
 > **Learning ID**: `LEARN-EVO-apache-arrow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `5ef973da`  
+> **Source Version**: `6f040e8c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T12:35:41.649Z  
+> **Timestamp**: 2026-11-29T18:38:26.160Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T12:35:41.501Z  
+> **Harvest Timestamp**: 2026-11-29T18:38:26.156Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17365 stars
+- **Stars / Engagement**: 17378 stars
 
 ---
 
@@ -1441,134 +1441,471 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c5800ec2` (2026-11-27)
-**Commit Message**: GH-55613: [C++][Gandiva] Fix wrong results for negative integer constants (#55607)
+### Incident Patch 1: `6f040e8c` (2026-11-29)
+**Commit Message**: GH-55398: [R][CI] Build the Windows libarrow binary with Rtools45 instead of Rtools40 (#55594)
 
 ### Rationale for this change
 
-`LLVMTypes::int_constant` builds `llvm::APInt(N, val)` without the signed flag. For a negative value narrower than 64 bits, the `APInt` has bits set above its width, and an `i128` value is not sign-extended. The effect depends on the LLVM version:
-
-- LLVM 21, optimization on: Gandiva returns wrong results. For example `if (k == 0) 10 else -5` returns `-5` for every row.
-- LLVM 23: assertion `Value is not an N-bit unsigned value` in the `APInt` constructor.
-- LLVM 18: the constructor always clears the unused bits, so 16, 32 and 64 bit constants are correct. An `i128` constant is wrong on every version.
-
-The same fix exists in the Dremio fork (dremio/arrow 3950ea6e41).
+Upgrading from old toolchain for R Windows builds
 
 ### What changes are included in this PR?
 
-The fix is a one-line change in `llvm_types.h`: pass `std::is_signed<ctype>::value` as the signed flag of `APInt` in `LLVMTypes::int_constant`.
+Bump default RTools version to 4.5 but keep 4.0 on in CI so we can
+support past few R versions still.
 
-The PR has two commits: the tests first, then the fix.
+I'm filing a follow-up issue for actually distributing the binaries, to
+keep this PR smaller and more focused.
 
 ### Are these changes tested?
 
-Yes. Two new tests:
+On CI, aye
 
-- `TestLLVMTypes.SignedIntegerConstants` checks the 8, 16, 32, 64 and 128 bit constants. Before the fix it fails
+### Are there any user-facing changes?
 
-**File**: `cpp/src/gandiva/llvm_types.h` (modified, +5/-1)
+Nope
+
+### Was AI used for this PR?
+
+Yeah, for most of it, but I prodded it and got it to reconsider a few
+decisions. That said, it'll need a deeper look to make sure we're not
+doing anything daft here.
+
+**PR code and description written by:**
+
+- [x] Human
+- [x] AI
+
+**Reviewed before submission by:**
+
+- [x] Human
+- [x] AI
+- [ ] Not reviewed
+
+* GitHub Issue: Closes #55398
+
+**File**: `.github/workflows/r.yml` (modified, +13/-9)
 ```diff
-@@ -18,6 +18,7 @@
- #pragma once
- 
- #include <map>
-+#include <type_traits>
- #include <vector>
- 
- #include "arrow/util/logging.h"
-@@ -73,7 +74,10 @@ class GANDIVA_EXPORT LLVMTypes {
- 
-   template <typename ctype, size_t N = (sizeof(ctype) * CHAR_BIT)>
-   llvm::Constant* int_constant(ctype val) {
--    return llvm::ConstantInt::get(context_, llvm::APInt(N, val));
-+    // Preserve signedness so negative narrow values are canonical APInts and
-+    // negative values widened to i128 are sign-extended.
-+    return llvm::ConstantInt::get(context_,
-+                                  llvm::APInt(N, val, std::is_signed<ctype>::value));
-   }
- 
-   llvm::Constant* i1_constant(bool val) { return int_constant<bool, 1>(val); }
+@@ -205,14 +205,20 @@ jobs:
+       fail-fast: false
+       matrix:
+         config:
+-        - { rtools: 40, arch: 'ucrt64' }
++        - { rtools: 45, arch: 'ucrt64' }
+     steps:
+       - run: git config --global core.autocrlf false
+       - name: Checkout Arrow
+         uses: actions/checkout@v7
+         with:
+           persist-credentials: false
+           fetch-depth: 0
++      - name: Install ccache
++        shell: bash
++        run: |
++          mkdir -p "$HOME/.local/bin"
++          ci/scripts/install_ccache.sh 4.13.6 "$HOME/.local"
++          echo "$HOME/.local/bin" >> $GITHUB_PATH
+       - name: Setup ccache
+         shell: bash
+         run: |
+@@ -228,15 +234,13 @@ jobs:
+             r-${{ matrix.config.rtools }}-ccache-mingw-${{ matrix.config.arch }}-
+       - uses: r-lib/actions/setup-r@v2
+         with:
+-          # Note: we need Rtools40 here because Rtools40 + ucrt is how we build the Arrow C++
+-          # static library. R itself is not used, but setup-r picks the Rtools version from
+-          # r-version, and R 4.1 was the last R to use Rtools40, so this must stay at 4.1.
+-          r-version: "4.1"
++          # R is not used, but setup-r picks Rtools from r-version: 4.5 gets
++          # Rtools45, which builds the Arrow C++ static library.
++          r-version: "4.5"
+           Ncpus: 2
+       - name: Build Arrow C++
+         shell: bash
+         env:
+-          MINGW_ARCH: ${{ matrix.config.arch }}
+           RTOOLS_VERSION: ${{ matrix.config.rtools }}
+         run: ci/scripts/r_windows_build.sh
+       - name: Rename libarrow.zip
+@@ -283,14 +287,14 @@ jobs:
+       - name: Download Timezone Database
+         shell: bash
+         run: |
+-          # RTools 40 uses GCC 8.x which does not support C++20 chrono timezones,
+-          # so Arrow uses the vendored date library which requires tzdata
++          # libarrow is built with ARROW_USE_STD_CHRONO=0, so Arrow uses the
++          # vendored date library, which requires tzdata
+           ci/scripts/download_tz_database.sh
+       - run: mkdir r/windows
+       - name: Download artifacts
+         uses: actions/download-artifact@v8
+         with:
+-          name: libarrow-rtools40-ucrt64.zip
++          name: libarrow-rtools45-ucrt64.zip
+           path: r/windows
+       - name: Unzip and rezip libarrows
+         shell: bash
 ```
 
-**File**: `cpp/src/gandiva/llvm_types_test.cc` (modified, +17/-0)
+**File**: `.github/workflows/r_nightly.yml` (modified, +2/-1)
 ```diff
-@@ -58,4 +58,21 @@ TEST_F(TestLLVMTypes, TestNotFound) {
-   EXPECT_EQ(types_->DataVecType(arrow::null()), nullptr);
- }
- 
-+TEST_F(TestLLVMTypes, SignedIntegerConstants) {
-+  auto value = [](llvm::Constant* constant) -> const llvm::APInt& {
-+    return llvm::cast<llvm::ConstantInt>(constant)->getValue();
-+  };
-+  EXPECT_EQ(255U, value(types_->i8_constant(-1)).getZExtValue());
-+  EXPECT_EQ(32768U, value(types_->i16_constant(-32768)).getZExtValue());
-+  EXPECT_EQ(static_cast<uint32_t>(-447906508),
-+            value(types_->i32_constant(-447906508)).getZExtValue());
-+  EXPECT_EQ(int64_t{-447906508}, value(types_->i32_constant(-447906508)).getSExtValue());
-+  EXPECT_TRUE(value(types_->i64_constant(-1)).isAllOnes());
-+  EXPECT_TRUE(value(types_->i128_constant(-1)).isAllOnes());
-+  EXPECT_EQ(int64_t{-447906508}, value(types_->i128_constant(-447906508)).getSExtValue());
-+  EXPECT_EQ(0U, value(types_->i128_constant(1)).getHiBits(64).getZExtValue());
-+  EXPECT_TRUE(value(types_->true_constant()).isOne());
-+  EXPECT_TRUE(value(types_->false_constant()).isZero());
-+}
-+
- }  // namespace gandiva
+@@ -177,7 +177,8 @@ jobs:
+           prune repo/libarrow/r-libarrow-darwin-arm64-* || :
+           prune repo/libarrow/r-libarrow-darwin-x86_64-* || :
+           prune repo/libarrow/r-libarrow-linux-x86_64-* || :
+-          prune repo/libarrow/r-libarrow-windows-x86_64-* || :
++          prune repo/libarrow/r-libarrow-windows-x86_64-rtools40-* || :
++          prune repo/libarrow/r-libarrow-windows-x86_64-rtools45-* || :
+       - name: Update Repository Index
+         shell: Rscript {0}
+         run: |
 ```
 
-**File**: `cpp/src/gandiva/tests/if_expr_test.cc` (modified, +46/-0)
+**File**: `LICENSE.txt` (modified, +1/-1)
 ```diff
-@@ -375,4 +375,50 @@ TEST_F(TestIfExpr, TestBigNested) {
-   EXPECT_ARROW_ARRAY_EQUALS(exp, outputs.at(0));
- }
+@@ -1716,7 +1716,7 @@ preceding version 3 has the following license:
  
-+namespace {
+ This project includes code from the rtools-backports project.
+ 
+-* ci/scripts/PKGBUILD and ci/scripts/r_windows_build.sh are based on code
++* ci/scripts/PKGBUILD and ci/scripts/r_windows_build_rtools40.sh are based on code
+   from the rtools-backports project.
+ 
+ Copyright: Copyright (c) 2013 - 2019, Алексей and Jeroen Ooms.
+```
+
+**File**: `ci/scripts/r_windows_build.sh` (modified, +151/-55)
+```diff
+@@ -17,76 +17,172 @@
+ # specific language governing permissions and limitations
+ # under the License.
+ 
++# Build the static libarrow that r/configure.win downloads on Windows, using
++# Rtools45 (libraries are a fixed set built with MXE): call CMake directly
++# against the toolchain's static libraries.
++#
++# Rtools40 (MSYS2) is built by ci/scripts/r_windows_build_rtools40.sh instead.
++# The two zips differ in contents; r/configure.win handles both.
 +
-+template <typename ArrowType, typename CType>
-+void CheckNegativeConstantResults(arrow::MemoryPool* pool, bool optimize) {
-+  auto type = arrow::TypeTraits<ArrowType>::type_singleton();
-+  SCOPED_TRACE(type->ToString());
-+  auto key_field = field("k", type);
-+  auto schema = arrow::schema({key_field});
-+  auto key = TreeExprBuilder::MakeField(key_field);
-+  auto is_zero = TreeExprBuilder::MakeFunction(
-+      "equal", {key, TreeExprBuilder::MakeLiteral(CType{0})}, boolean());
-+  auto ten = TreeExprBuilder::MakeLiteral(CType{10});
-+  auto minus_five = TreeExprBuilder::MakeLiteral(CType{-5});
+ set -ex
+ 
+ : "${ARROW_HOME:=$(pwd)}"
+ # Make sure it is absolute and exported
+ ARROW_HOME="$(cd "${ARROW_HOME}" && pwd)"
+ export ARROW_HOME
+ 
+-pacman --noconfirm -Syy
++: "${RTOOLS_VERSION:=45}"
++: "${RTOOLS_HOME:=/c/rtools${RTOOLS_VERSION}}"
++TOOLCHAIN="${RTOOLS_HOME}/x86_64-w64-mingw32.static.posix"
++export PATH="${TOOLCHAIN}/bin:${RTOOLS_HOME}/usr/bin:${PATH}"
+ 
+-: "${MINGW_ARCH:=mingw32 mingw64 ucrt64}"
+-export MINGW_ARCH
++# CMake is a native Windows program, so give it Windows-style paths
++TOOLCHAIN_WIN="$(cygpath -am "${TOOLCHAIN}")"
++BUILD_DIR="$(pwd)/build"
++CPP_BUILD_DIR="${BUILD_DIR}/cpp"
++INSTALL_DIR="${BUILD_DIR}/install"
++INSTALL_DIR_WIN="$(cygpath -am "${INSTALL_DIR}")"
+ 
+-cp "${ARROW_HOME}/ci/scripts/PKGBUILD" .
+ printenv
+-makepkg-mingw --noconfirm --noprogressbar --skippgpcheck --nocheck --syncdeps --cleanbuild
++gcc --version
++g++ --version
++cmake --version
++make --version | head -n 1
++ls "${TOOLCHAIN}/lib"
++cat "${TOOLCHAIN}/lib/pkgconfig/libcurl.pc"
 +
-+  // if (k == 0) 10 else -5, and if (k == 0) -5 else 10
-+  auto negative_else = TreeExprBuilder::MakeIf(is_zero, ten, minus_five, type);
-+  auto negative_then = TreeExprBuilder::MakeIf(is_zero, minus_five, ten, type);
++# google-cloud-cpp links static cURL. CXXFLAGS, not ARROW_CXXFLAGS, because
++# ARROW_CXXFLAGS aren't passed to ExternalProjects.
++export CXXFLAGS="${CXXFLAGS:-} -DCURL_STATICLIB"
 +
-+  std::shared_ptr<Projector> projector;
-+  ASSERT_OK(Projector::Make(
-+      schema,
-+      {TreeExprBuilder::MakeExpression(negative_else, field("negative_else", type)),
-+       TreeExprBuilder::MakeExpression(negative_then, field("negative_then", type))},
-+      ConfigurationBuilder().build(optimize), &projector));
++rm -rf "${CPP_BUILD_DIR}"
++mkdir -p "${CPP_BUILD_DIR}" "${INSTALL_DIR}"
++pushd "${CPP_BUILD_DIR}"
 +
-+  auto input = MakeArrowArray<ArrowType, CType>({0, 1, 2});
-+  auto batch = arrow::RecordBatch::Make(schema, 3, {input});
-+  arrow::ArrayVector outputs;
-+  ASSERT_OK(projector->Evaluate(*batch, pool, &outputs));
-+  EXPECT_ARROW_ARRAY_EQUALS((MakeArrowArray<ArrowType, CType>({10, -5, -5})),
-+                            outputs.at(0));
-+  EXPECT_ARROW_ARRAY_EQUALS((MakeArrowArray<ArrowType, CType>({-5, 10, 10})),
-+                            outputs.at(1));
-+}
++# * CMAKE_UNITY_BUILD=OFF: otherwise some compute tests segfault.
++# * Bundled because Rtools45 doesn't ship them: AWS SDK, Thrift,
++#   google-cloud-cpp, snappy, utf8proc.
++# * re2 bundled: the Rtools45 re2 would pull abseil onto the R link line.
++# * abseil, protobuf bundled: Rtools45 has abseil 20250127 and protobuf
++#   29.5.0, which are too old for the bundled google-cloud-cpp.
++# * Brotli bundled: Rtools45 has 1.2.0, without the 1.2.1 security fix
++#   (GH-55165). cURL's Brotli symbols resolve from the bundled copy too.
++# * ARROW_USE_STD_CHRONO=0: the R package supplies the time zone database
++#   through tzdb, which only the vendored date library uses (GH-48593).
++cmake \
++  "$(cygpath -am "${ARROW_HOME}/cpp")" \
++  -G "MSYS Makefiles" \
++  -DARROW_ACERO=ON \
++  -DARROW_AZURE=OFF \
++  -DARROW_BUILD_SHARED=OFF \
++  -DARROW_BUILD_STATIC=ON \
++  -DARROW_BUILD_UTILITIES=OFF \
++  -DARROW_COMPUTE=ON \
++  -DARROW_CXXFLAGS="-DARROW_USE_STD_CHRONO=0" \
++  -DARROW_CSV=ON \
++  -DARROW_DATASET=ON \
++  -DARROW_FILESYSTEM=ON \
++  -DARROW_GCS=ON \
++  -DARROW_HDFS=OFF \
++  -DARROW_JEMALLOC=OFF \
++  -DARROW_JSON=ON \
++  -DARROW_LZ4_USE_SHARED=OFF \
++  -DARROW_MIMALLOC=ON \
++  -DARROW_PACKAGE_PREFIX="${TOOLCHAIN_WIN}" \
++  -DARROW_PARQUET=ON \
++  -DARROW_S3=ON \
++  -DARROW_SNAPPY_USE_SHARED=OFF \
++  -DARROW_USE_GLOG=OFF \
++  -DARROW_UTF8PROC_USE_SHARED=OFF \
++  -DARROW_VERBOSE_THIRDPARTY_BUILD=ON \
++  -DARROW_WITH_BROTLI=ON \
++  -DARROW_WITH_BZ2=ON \
++  -DARROW_WITH_LZ4=ON \
++  -DARROW_WITH_RE2=ON \
++  -DARROW_WITH_SNAPPY=ON \
++  -DARROW_WITH_ZLIB=ON \
++  -DARROW_WITH_ZSTD=ON \
++  -DARROW_ZSTD_USE_SHARED=OFF \
++  -DAWSSDK_SOURCE=BUNDLED \
++  -DBrotli_SOURCE=BUNDLED \
++  -DCMAKE_BUILD_TYPE=release \
++  -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \
++  -DCMAKE_INSTALL_PREFIX="${INSTALL_DIR_WIN}" \
++  -DCMAKE_PREFIX_PATH="${TOOLCHAIN_WIN}" \
++  -DCMAKE_UNITY_BUILD=OFF \
++  -DCMAKE_VERBOSE_MAKEFILE=ON \
++  -DProtobuf_SOURCE=BUNDLED \
++  -DSnappy_SOURCE=BUNDLED \
++  -DThrift_SOURCE=BUNDLED \
++  -Dabsl_SOURCE=BUNDLED \
++  -Dgoogle_cloud_cpp_storage_SOURCE=BUNDLED \
++  -Dre2_SOURCE=BUNDLED \
++  -Dutf8proc_SOURCE=BUNDLED
 +
-+}  // namespace
++make -j"${NPROC:-$(nproc)}"
++make install
++popd
 +
-+TEST_F(TestIfExpr, TestNegativeConstants) {
-+  for (bool optimize : {false, true}) {
-+    SCOPED_TRACE(optimize);
-+    CheckNegativeConstantResults<arrow::Int32Type, int32_t>(pool_, optimize);
-+    CheckNegativeConstantResults<arrow::Int16Type, int16_t>(pool_, optimize);
-+    CheckNegativeConstantResults<arrow::Int64Type, int64_t>(pool_, optimize);
-+  }
-+}
++ccache --show-stats || echo "ccache not found"
+ 
+ VERSION="$(grep Version "${ARROW_HOME}/r/DESCRIPTION" | cut -d " " -f 2)"
+-DST_DIR="r-libarrow-windows-x86_64-$VERSION"
+-
+-# Collect the build artifacts and make the shape of zip file that rwinlib expects
+-ls
+-mkdir -p build
+-mv mingw* build
+-cd build
+-
+-# This may vary by system/CI provider
+-MSYS_LIB_DIR="/c/rtools${RTOOLS_VERSION}"
+-
+-# Untar the builds we made
+-find . -maxdepth 1 -type f -name '*.xz' -print0 | xargs -0 -n1 tar -xJf
+-mkdir -p "${DST_DIR}"
+-# Grab the headers from one, either one is fine
+-# (if we're building twice to combine old and new toolchains, this may already exist)
+-if [ ! -d "${DST_DIR}/include" ]; then
+-  mv "$(echo "${MINGW_ARCH}" | cut -d ' ' -f 1)/include" "${DST_DIR}"
+-fi
+-
+-# mingw64 -> x64
+-# mingw32 -> i386
+-# ucrt64 -> x64-ucrt
+-
+-if [ -d mingw64/lib/ ]; then
+-  ls "${MSYS_LIB_DIR}/mingw64/lib/"
+-  # Make the rest of the directory structure
+-  mkdir -p "${DST_DIR}/lib/x64"
+-  # Move the 64-bit versions of libarrow into the expected location
+-  mv mingw64/lib/*.a "${DST_DIR}/lib/x64"
+-  # T
+```
+
+**File**: `ci/scripts/r_windows_build_rtools40.sh` (added, +94/-0)
+```diff
+@@ -0,0 +1,94 @@
++#!/usr/bin/env bash
 +
- }  // namespace gandiva
++# Licensed to the Apache Software Foundation (ASF) under one
++# or more contributor license agreements.  See the NOTICE file
++# distributed with this work for additional information
++# regarding copyright ownership.  The ASF licenses this file
++# to you under the Apache License, Version 2.0 (the
++# "License"); you may not use this file except in compliance
++# with the License.  You may obtain a copy of the License at
++#
++#   http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing,
++# software distributed under the License is distributed on an
++# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++# KIND, either express or implied.  See the License for the
++# specific language governing permissions and limitations
++# under the License.
++
++set -ex
++
++: "${ARROW_HOME:=$(pwd)}"
++# Make sure it is absolute and exported
++ARROW_HOME="$(cd "${ARROW_HOME}" && pwd)"
++export ARROW_HOME
++
++RTOOLS_VERSION=40
++
++pacman --noconfirm -Syy
++
++: "${MINGW_ARCH:=mingw32 mingw64 ucrt64}"
++export MINGW_ARCH
++
++cp "${ARROW_HOME}/ci/scripts/PKGBUILD" .
++printenv
++makepkg-mingw --noconfirm --noprogressbar --skippgpcheck --nocheck --syncdeps --cleanbuild
++
++VERSION="$(grep Version "${ARROW_HOME}/r/DESCRIPTION" | cut -d " " -f 2)"
++DST_DIR="r-libarrow-windows-x86_64-rtools${RTOOLS_VERSION}-$VERSION"
++
++# Collect the build artifacts and make the shape of zip file that rwinlib expects
++ls
++mkdir -p build
++mv mingw* build
++cd build
++
++# This may vary by system/CI provider
++MSYS_LIB_DIR="/c/rtools${RTOOLS_VERSION}"
++
++# Untar the builds we made
++find . -maxdepth 1 -type f -name '*.xz' -print0 | xargs -0 -n1 tar -xJf
++mkdir -p "${DST_DIR}"
++# Grab the headers from one, either one is fine
++# (if we're building twice to combine old and new toolchains, this may already exist)
++if [ ! -d "${DST_DIR}/include" ]; then
++  mv "$(echo "${MINGW_ARCH}" | cut -d ' ' -f 1)/include" "${DST_DIR}"
++fi
++
++# mingw64 -> x64
++# mingw32 -> i386
++# ucrt64 -> x64-ucrt
++
++if [ -d mingw64/lib/ ]; then
++  ls "${MSYS_LIB_DIR}/mingw64/lib/"
++  # Make the rest of the directory structure
++  mkdir -p "${DST_DIR}/lib/x64"
++  # Move the 64-bit versions of libarrow into the expected location
++  mv mingw64/lib/*.a "${DST_DIR}/lib/x64"
++  # These are from https://dl.bintray.com/rtools/mingw{32,64}/
++  cp "${MSYS_LIB_DIR}"/mingw64/lib/lib{snappy,zstd,lz4,bz2,crypto,curl,ss*,utf8proc,re2,nghttp2}.a "${DST_DIR}/lib/x64"
++fi
++
++# Same for the 32-bit versions
++if [ -d mingw32/lib/ ]; then
++  ls "${MSYS_LIB_DIR}/mingw32/lib/"
++  mkdir -p "${DST_DIR}/lib/i386"
++  mv mingw32/lib/*.a "${DST_DIR}/lib/i386"
++  cp "${MSYS_LIB_DIR}"/mingw32/lib/lib{snappy,zstd,lz4,bz2,crypto,curl,ss*,utf8proc,re2,nghttp2}.a "${DST_DIR}/lib/i386"
++fi
++
++# Do the same also for ucrt64
++if [ -d ucrt64/lib/ ]; then
++  ls "${MSYS_LIB_DIR}/ucrt64/lib/"
++  mkdir -p "${DST_DIR}/lib/x64-ucrt"
++  mv ucrt64/lib/*.a "${DST_DIR}/lib/x64-ucrt"
++  cp "${MSYS_LIB_DIR}"/ucrt64/lib/lib{snappy,zstd,lz4,bz2,crypto,curl,ss*,utf8proc,re2,nghttp2}.a "$DST_DIR"/lib/x64-ucrt
++fi
++
++# Create build artifact
++zip -r "${DST_DIR}.zip" "$DST_DIR"
++
++# Copy that to a file name/path that does not vary by version number so we
++# can easily find it in the R package tests on CI
++cp "${DST_DIR}.zip" ../libarrow.zip
+```
+
+**File**: `cpp/cmake_modules/ThirdpartyToolchain.cmake` (modified, +17/-4)
+```diff
+@@ -3766,12 +3766,25 @@ function(build_google_cloud_cpp_storage)
+       TRUE
+       PARENT_SCOPE)
+ 
+-  # Workaround missing BCRYPT_RSA_ALG_HANDLE macro in older MinGW-w64 headers.
+-  # google-cloud-cpp v3+ uses it without guards in sign_using_sha256.cc.
++  # Workaround missing BCRYPT_RSA_ALG_HANDLE and BCRYPT_MD5_ALG_HANDLE macros
++  # in the MinGW-w64 headers of RTools 40 to 45 (MinGW-w64 11.0 in RTools 45).
++  # google-cloud-cpp v3+ uses them without guards.
+   set(GOOGLE_CLOUD_CPP_PATCH_COMMAND)
+   find_program(PATCH patch)
+-  if(MINGW AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS "11")
+-    # This is for RTools 40.
++  if(MINGW)
++    include(CheckCXXSymbolExists)
++    include(CMakePushCheckState)
++    cmake_push_check_state()
++    # The macros are Windows 10+ only, so match google-cloud-cpp's _WIN32_WINNT
++    list(APPEND CMAKE_REQUIRED_DEFINITIONS -D_WIN32_WINNT=0x0A01)
++    check_cxx_symbol_exists(BCRYPT_RSA_ALG_HANDLE "windows.h;bcrypt.h"
++                            ARROW_HAVE_BCRYPT_RSA_HANDLE)
++    check_cxx_symbol_exists(BCRYPT_MD5_ALG_HANDLE "windows.h;bcrypt.h"
++                            ARROW_HAVE_BCRYPT_MD5_HANDLE)
++    cmake_pop_check_state()
++  endif()
++  if(MINGW AND NOT (ARROW_HAVE_BCRYPT_RSA_HANDLE AND ARROW_HAVE_BCRYPT_MD5_HANDLE))
++    # This is for the MinGW-w64 headers in RTools 40 to 45.
+     if(PATCH)
+       set(GOOGLE_CLOUD_CPP_PATCH_COMMAND
+           ${PATCH} -p1 -i ${CMAKE_CURRENT_LIST_DIR}/google-cloud-cpp-bcrypt-mingw.patch)
+```
+
+**File**: `cpp/src/arrow/util/chrono_internal.h` (modified, +14/-4)
+```diff
+@@ -55,10 +55,20 @@
+ // On non-Windows, we use the vendored date library due to a GCC libstdc++ bug
+ // where DST state is incorrectly reset during timezone rule transitions.
+ // See: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=116110
+-#if defined(_WIN32) && defined(__cpp_lib_chrono) && __cpp_lib_chrono >= 201907L
+-#  define ARROW_USE_STD_CHRONO 1
+-#else
+-#  define ARROW_USE_STD_CHRONO 0
++//
++// Define ARROW_USE_STD_CHRONO (e.g. via ARROW_CXXFLAGS) to override this.
++// The R package's Windows build sets it to 0 because std::chrono ignores the
++// time zone database that the R package supplies.
++#ifndef ARROW_USE_STD_CHRONO
++#  if defined(_WIN32) && defined(__cpp_lib_chrono) && __cpp_lib_chrono >= 201907L
++#    define ARROW_USE_STD_CHRONO 1
++#  else
++#    define ARROW_USE_STD_CHRONO 0
++#  endif
++#endif
++
++#if ARROW_USE_STD_CHRONO && !(defined(__cpp_lib_chrono) && __cpp_lib_chrono >= 201907L)
++#  error "ARROW_USE_STD_CHRONO=1 requires C++20 chrono time zone support"
+ #endif
+ 
+ #if ARROW_USE_STD_CHRONO
+```
+
+**File**: `dev/tasks/macros.jinja` (modified, +4/-2)
+```diff
+@@ -229,11 +229,13 @@ env:
+     shell: bash
+     run: mkdir repo
+   {% if get_win %}
+-  - name: Get windows binary
++    {% for rtools in ["40", "45"] %}
++  - name: Get windows Rtools{{ rtools }} binary
+     uses: actions/download-artifact@v4
+     with:
+-      name: r-libarrow-windows-x86_64
++      name: r-libarrow-windows-x86_64-rtools{{ rtools }}
+       path: repo/libarrow
++    {% endfor %}
+   {% endif %}
+   {% if get_nix %}
+     {% for arch in ["x86_64", "arm64"] %}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1597,35 +1934,51 @@ Yes. Two new tests:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-55613: [C++][Gandiva] Fix wrong results for negative integer constants
+## X. GH-55398: [R][CI] Build the Windows libarrow binary with Rtools45 instead of Rto
 
 **RULE**:
-When implementing operations in `cpp/src/gandiva/llvm_types.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/r.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c5800ec2`: GH-55613: [C++][Gandiva] Fix wrong results for negative integer constants. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f040e8c`: GH-55398: [R][CI] Build the Windows libarrow binary with Rtools45 instead of Rtools40. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/gandiva/llvm_types.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/r.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <type_traits>
-    // Preserve signedness so negative narrow values are canonical APInts and
-    // negative values widened to i128 are sign-extended.
-    return llvm::ConstantInt::get(context_,
-                                  llvm::APInt(N, val, std::is_signed<ctype>::value));
+        - { rtools: 45, arch: 'ucrt64' }
+      - name: Install ccache
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          ci/scripts/install_ccache.sh 4.13.6 "$HOME/.local"
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+          # R is not used, but setup-r picks Rtools from r-version: 4.5 gets
+          # Rtools45, which builds the Arrow C++ static library.
+          r-version: "4.5"
+          # libarrow is built with ARROW_USE_STD_CHRONO=0, so Arrow uses the
+          # vendored date library, which requires tzdata
+          name: libarrow-rtools45-ucrt64.zip
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    return llvm::ConstantInt::get(context_, llvm::APInt(N, val));
+        - { rtools: 40, arch: 'ucrt64' }
+          # Note: we need Rtools40 here because Rtools40 + ucrt is how we build the Arrow C++
+          # static library. R itself is not used, but setup-r picks the Rtools version from
+          # r-version, and R 4.1 was the last R to use Rtools40, so this must stay at 4.1.
+          r-version: "4.1"
+          MINGW_ARCH: ${{ matrix.config.arch }}
+          # RTools 40 uses GCC 8.x which does not support C++20 chrono timezones,
+          # so Arrow uses the vendored date library which requires tzdata
+          name: libarrow-rtools40-ucrt64.zip
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c5800ec2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f040e8c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

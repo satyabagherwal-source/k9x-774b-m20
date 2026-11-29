@@ -14412,3 +14412,6 @@ Every entry in this ledger must capture:
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `556a6415` | Multi-dimensional audit evidence | 2026-11-29T18:30:11.494Z |
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `5c90b2af` | Multi-dimensional audit evidence | 2026-11-29T18:30:17.246Z |
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `7dfd8708` | Multi-dimensional audit evidence | 2026-11-29T18:30:19.257Z |
+| `learn-huggingface-abiray-minimax-h3-image-gguf` | `https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF` | `hf-abiray-` | Multi-dimensional audit evidence | 2026-11-29T18:38:24.800Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `6f040e8c` | Multi-dimensional audit evidence | 2026-11-29T18:38:27.295Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `cf91b003` | Multi-dimensional audit evidence | 2026-11-29T18:38:40.625Z |

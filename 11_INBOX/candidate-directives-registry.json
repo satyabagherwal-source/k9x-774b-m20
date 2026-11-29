@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T18:30:26.154Z",
+  "last_updated": "2026-11-29T18:38:47.781Z",
   "directives": [
     {
       "id": "CD-001",
@@ -80934,6 +80934,50 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-MXUA",
+      "directive_title": "[R][CI] Build the Windows libarrow binary with Rtools45 instead of Rto",
+      "source_repo": "apache/arrow",
+      "source_commit": "6f040e8c",
+      "staged_file": "11_INBOX/candidate-directives/CD-MXUA-r-ci-build-the-windows-libarrow-binary-with-rtools45-instead-of-rto.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-N84M",
+      "directive_title": "update dependency deb-s3 to v26",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "cf91b003",
+      "staged_file": "11_INBOX/candidate-directives/CD-N84M-update-dependency-deb-s3-to-v26.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NB8F",
+      "directive_title": "GH-55398: [R][CI] Build the Windows libarrow binary with Rtools45 instead of Rto",
+      "source_repo": "apache-arrow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NB8F-gh-55398-r-ci-build-the-windows-libarrow-binary-with-rtools45-instead-of-rto.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-NDGK",
+      "directive_title": "deps): update dependency deb-s3 to v26",
+      "source_repo": "materializeinc-materialize-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NDGK-deps-update-dependency-deb-s3-to-v26.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
     }
   ]
 }

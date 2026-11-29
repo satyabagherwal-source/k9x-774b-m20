@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T18:30:26.370Z",
+  "last_updated": "2026-11-29T18:38:47.971Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -15032,8 +15032,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "65825cf8799595cc1b574ea5303c0b307ca7b1463b6bff1ed2f07ea5918ed480",
-      "created_at": "2026-11-27T19:52:27.827Z"
+      "content_hash": "d6c82b9b37d3850f422896695992f213b981a579b9f5483509308005eb87303b",
+      "created_at": "2026-11-29T18:38:41.084Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -17945,8 +17945,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "335b05074f84243aac634fe030499b0f29188c2ff3af4026b54189114a475627",
-      "created_at": "2026-11-28T12:35:43.385Z"
+      "content_hash": "ed77c503f0934edcbe4c2a05afa51ecfff65968e7a741a3ba67cc674354d9566",
+      "created_at": "2026-11-29T18:38:27.765Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -17963,8 +17963,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "256785638a4ea9667ea97d7d5ec4654b1856c96ed00f7b5bc812fc32cec2d943",
-      "created_at": "2026-11-28T12:36:01.370Z"
+      "content_hash": "ca2f8ae74320a0e76d3049cdf9669bcc3400b4771555cf245caa4b8de03d4ebd",
+      "created_at": "2026-11-29T18:38:45.101Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -21756,8 +21756,8 @@
       "title": "Research & Knowledge Intelligence: Abiray/MiniMax-H3-Image-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-research-knowledge-intelligence-abiray-minimax-h.md",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
-      "content_hash": "b04b225ec53f17dbc045bf2bee8938e7628d1cbd41d332f85fbc4f5f67031a5b",
-      "created_at": "2026-11-26T05:57:00.869Z"
+      "content_hash": "7d749b603a4501792ba56ed0a42f7701acebcd93b672b85d1464a761544f7dcc",
+      "created_at": "2026-11-29T18:38:25.056Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants",
@@ -21834,8 +21834,8 @@
       "title": "Research & Knowledge Intelligence: hf-abiray-minimax-h3-image-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-learnings-research-knowledge-intelligence-hf-abi.md",
       "repository": "hf-abiray-minimax-h3-image-gguf-learnings",
-      "content_hash": "0d794838222f2bd10a9b51e70f78dcd9a0b59504c4eab1beaebe09c9c9813ae9",
-      "created_at": "2026-11-26T05:57:18.993Z"
+      "content_hash": "ab6b4075e20bc2b15b8d608f20f31d9b6a14d7c0e9d3e721b60c10ac87e0174a",
+      "created_at": "2026-11-29T18:38:45.713Z"
     },
     "DOM-D-29746EF6": {
       "record_id": "DOM-D-29746EF6",
@@ -23017,8 +23017,8 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-learnings-architecture-intelligence-materializeinc-ma.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "71a24d6084cc307817b16f7c09e5b395cfbe4bfadc9e3edab3a4d98532b33ed8",
-      "created_at": "2026-11-27T19:52:32.796Z"
+      "content_hash": "3b0338e6ba313f03a6b21603d46ed7480f7419514252bfc3caa88d238cab3e0f",
+      "created_at": "2026-11-29T18:38:47.971Z"
     },
     "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants",

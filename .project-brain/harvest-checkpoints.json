@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T18:30:19.266Z",
+  "last_updated": "2026-11-29T18:38:40.638Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "5b9f774db1d28eb802020456cf5cfc692d51f23d5cb7b1be6b6297ac82a23000",
-      "verified_at": "2026-11-28T18:45:26.050Z",
+      "content_hash": "9f12f8c3d04434390b0fb6d54a1e8f3afbab73dc379f6e5e9b61a40c9c257c94",
+      "verified_at": "2026-11-29T18:38:40.638Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T18:45:26.050Z"
+      "last_updated": "2026-11-29T18:38:40.638Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "17bd37fc782b0b95aa77f2b308d4c85c4a4b400e13ba28e3d910016e0cf6c838",
-      "verified_at": "2026-11-28T12:35:42.921Z",
+      "content_hash": "775252a43ed8c1d74d3d81ae87469277c675dd0a67044b4c33c226b2c7db460f",
+      "verified_at": "2026-11-29T18:38:27.305Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T12:35:42.921Z"
+      "last_updated": "2026-11-29T18:38:27.305Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",
@@ -19011,14 +19011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
-      "content_hash": "cb3d3604b2fd1858cee0cf1b83cc08d1aa6c3251d3ad7eade44b9b70c63ab6d8",
-      "verified_at": "2026-11-26T05:57:00.661Z",
+      "content_hash": "6ae6c1fe50920b2c73305411191d390a0f1a99702d24fc78774ee934fc0d418b",
+      "verified_at": "2026-11-29T18:38:24.808Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T05:57:00.661Z"
+      "last_updated": "2026-11-29T18:38:24.808Z"
     },
     "Tencent/LoopForge": {
       "repository": "Tencent/LoopForge",

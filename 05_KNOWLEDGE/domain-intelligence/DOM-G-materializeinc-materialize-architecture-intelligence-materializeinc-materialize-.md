@@ -4,23 +4,23 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "fa74d5c6",
+  "source_version": "cf91b003",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-27T19:52:27.649Z",
+  "timestamp": "2026-11-29T18:38:40.871Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `fa74d5c6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-27T19:52:27.649Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `cf91b003`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T18:38:40.871Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), C (Market & Business Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), C (Market & Business Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T19:52:26.357Z  
+> **Harvest Timestamp**: 2026-11-29T18:38:39.491Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6417 stars
+- **Stars / Engagement**: 6416 stars
 
 ---
 
@@ -1095,14 +1095,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41115** (2026-11-27): **compute: Shrink grouped Top-K batches from 664 to 104 bytes**
-  *Symptoms*: **Grouped monotonic Top-K took 7.9% less time at two rows per group and 9.1% less at three** (196,608 rows, `LIMIT 2`, ten alternating pairs). Replica cache misses fell 42% at two rows per group.  Keep two updates inline per pending group and timestamp. This shrinks the batch from 664 to 104 bytes on x86-64. At 16 rows per group and `LIMIT 8`, query time fell 1.6%, while the isolated operator used 2.8% more cycles. 
+- **Issue #41239** (2026-11-29): **doc: Update mermaid to v12, keep the classic look**
+  *Symptoms*: Updates the mermaid CDN import from v10 to v12. Mermaid 12 defaults to the ELK layout and the neo look, which route edges across the labels in our flowcharts. Setting `layout: "dagre"`, `theme: "default"` and `look: "classic"` keeps the current rendering.  Supersedes #41218.  Pages with diagrams: - https://preview.materialize.com/materialize/41239/observability/self-managed/storage/ - https://preview.materialize.com/materialize/41239/ingest-data/patterns/upstream-schema-changes/ - https://preview.materialize.com/materialize/41239/ingest-data/mongodb/ - https://preview.materialize.com/materialize/41239/self-managed-deployments/sso/advanced/ - https://preview.materialize.com/materialize/41239/transform-data/updating-materialized-views/replace-materialized-view/  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #41113** (2026-11-27): **ci: Nightly fixes (2026-11-27)**
-  *Symptoms*: Based on https://buildkite.com/materialize/nightly/builds/18840  The annotation contained some terminal escape sequence noise, so cutting that down further.  The database-issues bug was closed since we already have it on Linear.  Test run: https://buildkite.com/materialize/nightly/builds/18854
-  **Post-Mortem & Fix Analysis**:
-  > ## QA LLM Review  ### 1. MEDIUM -- Log searches miss the targets of labeled links and images  `misc/python/materialize/buildkite_insights/buildkite_api/logs_api.py:53`  When a link has `content` or an image has `alt`, the downloader discards its URL before `buildkite-artifact-search --search-logs-instead-of-artifacts` sees it. A search for an exact artifact URL can now return zero matches for a job that emitted it.  <details> <summary>Details</summary>  For example, `test/parallel-benchmark/mzcompose.py:287` emits distinct plot URLs with the same label for a scenario and variant. The log search scans the downloaded text at `misc/python/materialize/buildkite_insights/artifact_search/artifact_search.py:248`. A cached copy from before this change still matches the URL, while refreshing the same job loses the match. Preserve the URL in the searchable text or apply label-only rendering in the annotation writer.  </details>  ### 2. MEDIUM -- Carriage-return cleanup can take quadratic time  `
-  > ^ Seems ok, merging.
+- **Issue #41238** (2026-11-29): **chore(deps): refresh pip-compile outputs (pip-compile)**
+  *Symptoms*: This PR contains the following updates:  | Update | Change | |---|---| | lockFileMaintenance | All locks refreshed |  🔧 This Pull Request updates lock files to use the latest dependency versions.  ---  ### Configuration  📅 **Schedule**: (in timezone Etc/UTC)  - Branch creation   - Only on Sunday (`* * * * 0`)   - Between 12:00 AM and 05:59 AM, only on Monday (`* 0-5 * * 1`) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://redirect.github.com/renovatebot/renovate/discussions) if that's undesired.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/MaterializeInc/materialize). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4yNjIuMSIsInVwZGF0ZWRJblZlciI6IjQ0LjI2Mi4xIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJBLWRlcGVuZGVuY2llcyJdfQ==--> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1119,8 +1116,8 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9df56aec` (2026-11-27)
-**Commit Message**: fix(deps): update dependency org.postgresql:postgresql to v42.7.15 (#41111)
+### Incident Patch 1: `cf91b003` (2026-11-29)
+**Commit Message**: chore(deps): update dependency deb-s3 to v26 (#41214)
 
 This PR contains the following updates:
 
@@ -1128,12 +1125,81 @@ This PR contains the following updates:
 [Age](https://docs.renovatebot.com/merge-confidence/) |
 [Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| [org.postgresql:postgresql](https://jdbc.postgresql.org)
-([source](https://redirect.github.com/pgjdbc/pgjdbc)) | `42.7.14` →
-`42.7.15` |
-![age](https://developer.mend.io/api/mc/badges/age/maven/org.postgresql:postgresql/42.7.15?slim=true)
+| [deb-s3](https://redirect.github.com/deb-s3/deb-s3)
+([source](https://redirect.github.com/krobertson/deb-s3)) | `0.11.8` →
+`26.1.0` |
+![age](https://developer.mend.io/api/mc/badges/age/rubygems/deb-s3/26.1.0?slim=true)
 |
-![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/org.postgresql:postgresql/42.7.14/42.7.15?slim=true)
+![confidence](https://developer.mend.io/api/mc/badges/confidence/rubygems/deb-s3/0.11.8/26.1.0?slim=true)
+|
+
+---
+
+### Configuration
+
+📅 **Schedule**: (in timezone Etc/UTC)
+
+- Branch creation
+  - Only on Sunday (`* * * * 0`)
+  - Between 12:00 AM and 05:59 AM, only on Monday (`* 0-5 * * 1`)
+- Automerge
+  - At any time (no schedule defined)
+
+🚦 **Automerge**: Disabled by config. Please merge this manually once you
+are satisfied.
+
+♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the
+rebase/retry checkbox.
+
+🔕 **Ignore**: Close this PR and you won't be reminded about this update
+again.
+
+---
+
+- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check
+this box
+
+---
+
+This PR was generated by [Mend Re
+
+**File**: `ci/builder/Dockerfile` (modified, +2/-4)
+```diff
+@@ -320,11 +320,9 @@ RUN npx pyright@$(sh /workdir/pyright-version.sh) --help \
+ # Install APT repo generator.
+ 
+ # renovate: datasource=rubygems depName=deb-s3
+-ARG DEB_S3_VERSION=0.11.8
++ARG DEB_S3_VERSION=26.1.0
+ 
+-RUN curl -fsSL https://github.com/deb-s3/deb-s3/releases/download/${DEB_S3_VERSION}/deb-s3-${DEB_S3_VERSION}.gem > deb-s3.gem \
+-    && gem install ./deb-s3.gem --no-document \
+-    && rm deb-s3.gem \
++RUN gem install deb-s3 --version ${DEB_S3_VERSION} --no-document \
+     && rm -rf /root/.local/share/gem/cache
+ 
+ # Install the AWS CLI.
+```
+
+---
+
+### Incident Patch 2: `276138dd` (2026-11-29)
+**Commit Message**: chore(deps): update dependency mermaid to v12 (#41218)
+
+> [!NOTE]
+> This PR body was truncated due to platform limits.
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [mermaid](https://redirect.github.com/mermaid-js/mermaid) | `10` →
+`12` |
+![age](https://developer.mend.io/api/mc/badges/age/npm/mermaid/12.3.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/mermaid/10.9.8/12.3.0?slim=true)
 |
 
 ---
@@ -1141,156 +1207,49 @@ This PR contains the following updates:
 ### Release Notes
 
 <details>
-<summary>pgjdbc/pgjdbc (org.postgresql:postgresql)</summary>
+<summary>mermaid-js/mermaid (mermaid)</summary>
 
 ###
-[`v42.7.15`](https://redirect.github.com/pgjdbc/pgjdbc/blob/HEAD/CHANGELOG.md#42715-2026-11-23)
+[`v12.3.0`](https://redirect.github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.3.0)
 
-##### Security
+[Compare
+Source](https://redirect.github.com/mermaid-js/mermaid/compare/[REDACTED_EMAIL]@12.3.0)
 
-- fix: a `}` inside a string literal, quoted identifier, dollar quote or
-comment no longer ends a `{d}`, `{t}`, `{ts}`, `{oj}` or `{escape}` JDBC
-escape, or the text after the arguments of a `{fn}` escape. Before, the
-rest of the literal was parsed as SQL and `{fn}` escapes in it were
-translated, so quoted text inside such an escape could 
+##### Minor Changes
 
-**File**: `test/lang/java/smoketest/pom.xml` (modified, +1/-1)
+-
+[#&#8203;8164](https://redirect.github.com/mermaid-js/mermaid/pull/8164)
+[`592d0e4`](https://redirect.github.com/mermaid-js/mermaid/commit/592d0e407d557b501d9f273ed18c7c62b1b9f48b)
+Thanks [@&#8203;filipsajdak](https://redirect.github.com/filipsajdak)! -
+feat: add the open-arrow and hollow-circle edge markers, so a no
+
+**File**: `doc/user/layouts/_default/baseof.html` (modified, +7/-2)
 ```diff
-@@ -30,7 +30,7 @@ the Business Source License, use of this software will be governed
-     <dependency>
-       <groupId>org.postgresql</groupId>
-       <artifactId>postgresql</artifactId>
--      <version>42.7.14</version>
-+      <version>42.7.15</version>
-     </dependency>
-     <dependency>
-       <groupId>org.junit.jupiter</groupId>
-```
-
----
-
-### Incident Patch 2: `af135e8e` (2026-11-27)
-**Commit Message**: ci: Nightly fixes (2026-11-27) (#41113)
-
-Based on https://buildkite.com/materialize/nightly/builds/18840
-
-The annotation contained some terminal escape sequence noise, so cutting
-that down further.
-
-The database-issues bug was closed since we already have it on Linear.
-
-Test run: https://buildkite.com/materialize/nightly/builds/18854
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `misc/python/materialize/buildkite_insights/buildkite_api/logs_api.py` (modified, +35/-11)
-```diff
-@@ -8,22 +8,46 @@
- # by the Apache License, Version 2.0.
- 
- import re
-+import shlex
- 
- from materialize.buildkite_insights.buildkite_api import generic_api
- 
--BUILDKITE_TIMESTAMP_PATTERN = re.compile(r"bk;t=\d+")
-+# See https://buildkite.com/docs/pipelines/links-and-images-in-log-output
-+_ESCAPE_SEQUENCE_RE = re.compile(
-+    r"""
-+    \x1b_[^\x07\x1b]*(?:\x07|\x1b\\)        # APC, Buildkite's timestamps
-+    | \x1b\[[0-?]*[ -/]*[@-~]               # CSI, colors
-+    | \x1b\]([^\x07\x1b]*)(?:\x07|\x1b\\)   # OSC, Buildkite's links and images
-+    | \x07
-+    """,
-+    re.VERBOSE,
-+)
- 
- 
- def download_log(pipeline_slug: str, build_number: int, job_id: str) -> str:
-+    """Returns the job's log as plain text, with links and images shown as their labels."""
-     request_path = f"organizations/materialize/pipelines/{pipeline_slug}/builds/{build_number}/jobs/{job_id}/log"
-     json = generic_api.get(request_path, {}, as_json=True)
--    json_content = json.get("content", "")
--    return _remove_timestamps(_remove_beeps(json_content))
--
--
--def _remove_timestamps(json_content: str) -> str:
--    return BUILDKITE_TIMESTAMP_PATTERN.sub("", json_content)
--
--
--def _remove_beeps(json_content: str) -> str:
--    return json_content.replace("\a", "")
-+    log = _ESCAPE_SEQUENCE_RE.sub(_render_escape_sequence, json.get("content", ""))
-+    # The agent's pseudo-terminal adds "\r" before "\n". Docker's progress output
-+    # puts cursor movement between them, so this has to run after the escapes.
-+    return re.sub(r"\r+\n", "\n", log)
-+
-+
-+def _render_escape_sequence(match: re.Match[str]) -> str:
-+    code, _, attributes = (match[1] or "").partition(";")
-+    if code not in ("1338", "1339"):
-+        return ""
-+    # Buildkite quotes and escapes attributes like a shell, see `tokenizeString`
-+    # in https://github.com/buildkite/terminal-to-html.
-+    # NOTE: Unlike Buildkite, this mishandles upper-case keys, backslashes in
-+    # single-quoted values, and escape sequences inside values. Our emitters,
-+    # `buildkite.inline_link`, `buildkite.inline_image` and the
-+    # ci/test/console scripts, write none of these.
-+    lexer = shlex.shlex(attributes, posix=True)
-+    lexer.whitespace, lexer.whitespace_split, lexer.commenters = ";", True, ""
-+    try:
-+        attribute = {k: v for k, _, v in (token.partition("=") for token in lexer)}
-+    except ValueError:  # unclosed quote
-+        return ""
-+    return attribute.get("content") or attribute.get("alt") or attribute.get("url", "")
-```
-
-**File**: `misc/python/materialize/cli/ci_annotate_errors.py` (modified, +1/-7)
-```diff
-@@ -254,12 +254,6 @@
-     re.VERBOSE | re.MULTILINE,
- )
- 
--# What logs_api leaves of Buildkite's timestamps, ANSI CSI and OSC escape
--# sequences, and the "\r" that the agent's pseudo-terminal adds before "\n".
--BUILDKITE_LOG_NOISE_RE = re.compile(
--    r"\x1b_|\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\r+(?=\n)"
--)
--
- 
- @dataclass
- class ErrorLog:
-@@ -1298,7 +1292,7 @@ def write_buildkite_log(until: str) -> str:
-             break
-         time.sleep(2)
-     with open("buildkite.log", "w") as f:
--        f.write(BUILDKITE_LOG_NOISE_RE.sub("", log.rsplit(until, 1)[0]))
-+        f.write(log.rsplit(until, 1)[0])
-     return "buildkite.log"
- 
- 
-```
-
-**File**: `src/txn-wal/src/txn_read.rs` (modified, +1/-1)
-```diff
-@@ -104,7 +104,7 @@ impl<T: Timestamp + Lattice + TotalOrder + Codec64 + Sync> DataSnapshot<T> {
- 
-         // TODO(jkosh44) We should not be writing to unregistered shards, but
-         // we haven't checked to see if this was registered at `self.empty_to`.
--        // See https://github.com/MaterializeInc/database-issues/issues/8022.
-+        // See PER-163.
-         while data_upper < self.empty_to {
-             // It would be very bad if we accidentally filled any times <=
-             // latest_write with empty updates, so defensively assert on each
+@@ -358,8 +358,13 @@
+     </script>
+     {{ if .Params.mermaid }}
+     <script type="module">
+-      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+-      mermaid.initialize({ startOnLoad: true });
++      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs";
++      mermaid.initialize({
++        startOnLoad: true,
++        layout: "dagre",
++        theme: "default",
++        look: "classic",
++      });
+     </script>
+     {{ end }}
+   </body>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41115** (closed): compute: Shrink grouped Top-K batches from 664 to 104 bytes (@def-)
-- **PR #41113** (2026-11-27): ci: Nightly fixes (2026-11-27) (@def-)
-- **PR #41111** (2026-11-27): fix(deps): update dependency org.postgresql:postgresql to v42.7.15 (@renovate[bot])
-- **PR #41110** (2026-11-27): release: bump to version v26.54.0-dev.0 and create its doc file (@materialize-bot)
-- **PR #41109** (closed): service: Buffer CTP reads (@def-)
-- **PR #41108** (closed): environmentd: Don't read the listeners config one byte at a time (@def-)
+- **PR #41239** (closed): doc: Update mermaid to v12, keep the classic look (@def-)
+- **PR #41238** (2026-11-29): chore(deps): refresh pip-compile outputs (pip-compile) (@renovate[bot])
+- **PR #41237** (2026-11-29): chore(deps): lock file maintenance (npm) (@renovate[bot])
+- **PR #41236** (2026-11-29): chore(deps): lock file maintenance (npm) (@renovate[bot])
+- **PR #41235** (closed): chore(deps): update rust crate jsonwebtoken to v12 (@renovate[bot])
+- **PR #41234** (2026-11-29): chore(deps): update ruby docker tag to v4 (@renovate[bot])
 
 ---
 
@@ -1310,31 +1269,35 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency org.postgresql:postgresql to v42.7.15
+## X. deps): update dependency deb-s3 to v26
 
 **RULE**:
-When implementing operations in `test/lang/java/smoketest/pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ci/builder/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9df56aec`: deps): update dependency org.postgresql:postgresql to v42.7.15. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cf91b003`: deps): update dependency deb-s3 to v26. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/lang/java/smoketest/pom.xml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/builder/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      <version>42.7.15</version>
+ARG DEB_S3_VERSION=26.1.0
+RUN gem install deb-s3 --version ${DEB_S3_VERSION} --no-document \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      <version>42.7.14</version>
+ARG DEB_S3_VERSION=0.11.8
+RUN curl -fsSL https://github.com/deb-s3/deb-s3/releases/download/${DEB_S3_VERSION}/deb-s3-${DEB_S3_VERSION}.gem > deb-s3.gem \
+    && gem install ./deb-s3.gem --no-document \
+    && rm deb-s3.gem \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9df56aec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cf91b003` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

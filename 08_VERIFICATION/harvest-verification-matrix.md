@@ -14379,3 +14379,6 @@
 | `CYCLE-20261129-CB36` | `2026-11-29T18:30:11.490Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11261` | Yes (`e5af2f64...`) |
 | `CYCLE-20261129-CFIX` | `2026-11-29T18:30:17.241Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11262` | Yes (`8b0aa628...`) |
 | `CYCLE-20261129-CH2S` | `2026-11-29T18:30:19.252Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11263` | Yes (`bba49db2...`) |
+| `CYCLE-20261129-MVQ4` | `2026-11-29T18:38:24.796Z` | `Abiray/MiniMax-H3-Image-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md` | Yes (`6ae6c1fe...`) |
+| `CYCLE-20261129-MXNG` | `2026-11-29T18:38:27.292Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11264` | Yes (`775252a4...`) |
+| `CYCLE-20261129-N7XP` | `2026-11-29T18:38:40.621Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11265` | Yes (`9f12f8c3...`) |
