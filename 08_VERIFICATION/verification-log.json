@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-NMCA",
-    "timestamp": "2026-11-27T12:03:44.218Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "338e41e091096c916d469f74d70091752f523f45c0e370f61135e6d620d0e69e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-NNLF",
-    "timestamp": "2026-11-27T12:03:45.843Z",
-    "repository": "chroma-core/chroma",
-    "learningId": "learn-github-chroma-core-chroma",
-    "contentHash": "0a55dcd888f6bab98b469ed333766364cc5b5ebd137022bb817eb8fe2c3d96fe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-YOXK",
     "timestamp": "2026-11-27T12:12:20.792Z",
     "repository": "strata-engine/Inkling-2-Mini-Strata",
@@ -7492,6 +7462,36 @@
     "contentHash": "103abef4927fb68ca2e182cf882468d55b818c118111da1d1f89ef9eb720fdea",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-D2JX",
+    "timestamp": "2026-11-29T12:26:52.077Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "6fe8a8d2a67700ce0c0fc43753c52e42c311f3a2bd5186093574da8a2a1f2b1f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-J77U",
+    "timestamp": "2026-11-29T12:31:38.058Z",
+    "repository": "tencent/Qwen3.8-27B-DSpine-b16",
+    "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
+    "contentHash": "3a443c9ebe3cd3fcbcf3ab8bdbd4fd547f2e8182fee0600a211fd60db7f3d26d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

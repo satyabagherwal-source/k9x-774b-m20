@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "f2f9e678",
+    "sourceVersion": "1092a785",
     "license": "Apache-2.0",
-    "contentHash": "076491855b4494e41180dc62e5ddec7f06eac87abcbde7939adca906790dfb75",
-    "lastHarvestedAt": "2026-11-29T08:53:39.311Z",
+    "contentHash": "6fe8a8d2a67700ce0c0fc43753c52e42c311f3a2bd5186093574da8a2a1f2b1f",
+    "lastHarvestedAt": "2026-11-29T12:26:52.083Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12265,8 +12265,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
     "sourceVersion": "hf-tencent-qwen3.8-27b-dspine-b16",
     "license": "Open-Source",
-    "contentHash": "13c0bac3d3c42d1d38d3a440fb7212408b755827ee2a3f50071f78ab3cf93194",
-    "lastHarvestedAt": "2026-11-26T02:26:59.200Z",
+    "contentHash": "3a443c9ebe3cd3fcbcf3ab8bdbd4fd547f2e8182fee0600a211fd60db7f3d26d",
+    "lastHarvestedAt": "2026-11-29T12:31:38.064Z",
     "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16"
   },
   "hf-videorebirthai-hyperflow-h3-flash": {

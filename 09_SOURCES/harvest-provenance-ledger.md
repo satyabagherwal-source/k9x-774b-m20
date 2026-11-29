@@ -14354,3 +14354,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-scantist-glm-5-3-slim-gguf` | `https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF` | `hf-scantis` | Multi-dimensional audit evidence | 2026-11-29T11:25:56.585Z |
 | `learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2` | `https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-29T11:47:00.529Z |
 | `learn-github-arxanas-git-branchless` | `https://github.com/arxanas/git-branchless` | `de489187` | Multi-dimensional audit evidence | 2026-11-29T11:47:02.677Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1092a785` | Multi-dimensional audit evidence | 2026-11-29T12:26:52.083Z |
+| `learn-huggingface-tencent-qwen3-8-27b-dspine-b16` | `https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16` | `hf-tencent` | Multi-dimensional audit evidence | 2026-11-29T12:31:38.064Z |

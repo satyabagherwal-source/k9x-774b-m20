@@ -14321,3 +14321,5 @@
 | `CYCLE-20261129-6PYD` | `2026-11-29T11:25:56.581Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`086a2758...`) |
 | `CYCLE-20261129-XT7V` | `2026-11-29T11:47:00.523Z` | `autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md` | Yes (`ec149f5b...`) |
 | `CYCLE-20261129-XUVM` | `2026-11-29T11:47:02.674Z` | `arxanas/git-branchless` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11235` | Yes (`103abef4...`) |
+| `CYCLE-20261129-D2JX` | `2026-11-29T12:26:52.077Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`6fe8a8d2...`) |
+| `CYCLE-20261129-J77U` | `2026-11-29T12:31:38.058Z` | `tencent/Qwen3.8-27B-DSpine-b16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-qwen3.8-27b-dspine-b16-learnings.md` | Yes (`3a443c9e...`) |

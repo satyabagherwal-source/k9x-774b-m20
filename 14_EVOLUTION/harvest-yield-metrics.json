@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T11:47:02.682Z",
-  "total_cycles_completed": 13576,
-  "total_learnings_persisted": 13576,
+  "last_updated": "2026-11-29T12:31:38.071Z",
+  "total_cycles_completed": 13578,
+  "total_learnings_persisted": 13578,
   "total_rules_promoted": 12172,
   "history": [
-    {
-      "timestamp": "2026-11-28T19:35:58.510Z",
-      "repository": "mistralai/Timestral-209M",
-      "learningId": "learn-huggingface-mistralai-timestral-209m",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T19:36:02.975Z",
-      "repository": "kirillzyusko/react-native-keyboard-controller",
-      "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T19:44:59.706Z",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
@@ -1403,6 +1389,20 @@
       "repository": "arxanas/git-branchless",
       "learningId": "learn-github-arxanas-git-branchless",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T12:26:52.150Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T12:31:38.071Z",
+      "repository": "tencent/Qwen3.8-27B-DSpine-b16",
+      "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
