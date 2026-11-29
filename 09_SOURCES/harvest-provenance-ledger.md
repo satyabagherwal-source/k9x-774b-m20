@@ -14442,3 +14442,5 @@ Every entry in this ledger must capture:
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `c6eba8c5` | Multi-dimensional audit evidence | 2026-11-29T20:46:50.396Z |
 | `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-11-29T20:57:35.447Z |
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `ea30b309` | Multi-dimensional audit evidence | 2026-11-29T20:57:42.793Z |
+| `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-11-29T21:07:33.026Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `fbd06b35` | Multi-dimensional audit evidence | 2026-11-29T21:07:34.639Z |

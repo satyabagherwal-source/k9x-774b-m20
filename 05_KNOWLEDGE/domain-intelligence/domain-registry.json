@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T20:57:50.176Z",
+  "last_updated": "2026-11-29T21:07:47.918Z",
   "total_records": 2969,
   "domains": {
     "A": {
@@ -27956,8 +27956,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d1d5c9cde44825105498ac18d6899ac02ec39129ee5ca888c09c0f64e2809d75",
-      "created_at": "2026-11-29T20:57:50.176Z"
+      "content_hash": "edb5c5e53d803ed43b55374bd606ae45eab8da5486f8182438c283744713192f",
+      "created_at": "2026-11-29T21:07:47.918Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -30579,8 +30579,8 @@
       "title": "Research & Knowledge Intelligence: apple/FastFrames-L Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-research-knowledge-intelligence-apple-fastframes-l-core-in.md",
       "repository": "apple/FastFrames-L",
-      "content_hash": "c7bf4141b27632ef871441e90f87344364f078e0ac58bb2edb8b0d7ff6d98c8e",
-      "created_at": "2026-11-26T08:10:13.832Z"
+      "content_hash": "8abb99d36800b7ea95c37dfd4df0d29a70c9b7c9abc90991b9b810d9ec1a994a",
+      "created_at": "2026-11-29T21:07:33.396Z"
     },
     "DOM-D-AD9F2297": {
       "record_id": "DOM-D-AD9F2297",
@@ -30630,8 +30630,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-fastframes-l-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-learnings-research-knowledge-intelligence-hf-apple-fastfra.md",
       "repository": "hf-apple-fastframes-l-learnings",
-      "content_hash": "c9522506533b3edb67ca2f4261c90c8b495204c1d81fffaebb5795cc55dfe4ca",
-      "created_at": "2026-11-26T08:10:27.321Z"
+      "content_hash": "8f37bc48b8f6f0344d5a6718afe063b33ca95219433ac402a250869b093215cf",
+      "created_at": "2026-11-29T21:07:46.514Z"
     },
     "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants",
@@ -34943,8 +34943,8 @@
       "title": "Technical Construction Intelligence: lapce/lapce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lapce-lapce-technical-construction-intelligence-lapce-lapce-core-invariants.md",
       "repository": "lapce/lapce",
-      "content_hash": "d5d5c9776e689e49c4dab8501d5986bcba81e9e18bf2592ea1ea1c1b317386e6",
-      "created_at": "2026-11-28T16:35:15.440Z"
+      "content_hash": "4696b6b8d5137b7ba6629d064848b07eb3358281f14c433147a1a9d6f37c5c97",
+      "created_at": "2026-11-29T21:07:35.309Z"
     },
     "domain_intelligence-architecture-intelligence-lioensky-vcptoolbox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lioensky-vcptoolbox-core-invariants",
@@ -34961,8 +34961,8 @@
       "title": "Technical Construction Intelligence: lapce-lapce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lapce-lapce-learnings-technical-construction-intelligence-lapce-lapce-learnings-.md",
       "repository": "lapce-lapce-learnings",
-      "content_hash": "82ed1de4078ca8a93efeeacb307d5879d7016b39c873750f5e457b3257a18dd3",
-      "created_at": "2026-11-28T16:35:28.809Z"
+      "content_hash": "b58da2db9258d62170388df74087095f8c27d47bac0a1a1244dd2e1233e636c1",
+      "created_at": "2026-11-29T21:07:45.546Z"
     },
     "domain_intelligence-architecture-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lioensky-vcptoolbox-learnings-core-invariants",

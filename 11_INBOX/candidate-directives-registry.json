@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:57:49.867Z",
+  "last_updated": "2026-11-29T21:07:47.549Z",
   "directives": [
     {
       "id": "CD-001",
@@ -33608,11 +33608,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-M696",
+      "id": "CD-YZFH",
       "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-M696-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YZFH-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -81371,6 +81371,35 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5254EC-soft-deactivation-fix-interrupted-catch-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-YXMG",
+      "directive_title": "add jinja2 language ID",
+      "source_repo": "lapce-lapce-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YXMG-add-jinja2-language-id.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-588541",
+      "directive_title": "add jinja2 language ID",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lapce-lapce",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-588541-add-jinja2-language-id.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-83783E",
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-83783E-soft-deactivation-fix-interrupted-catch-.md",
       "staged_date": "2026-11-29"
     }
   ]

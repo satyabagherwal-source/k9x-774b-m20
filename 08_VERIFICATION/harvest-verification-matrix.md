@@ -14409,3 +14409,5 @@
 | `CYCLE-20261129-81EG` | `2026-11-29T20:46:50.392Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11275` | Yes (`523b95cd...`) |
 | `CYCLE-20261129-LV4H` | `2026-11-29T20:57:35.441Z` | `harness-hub/Qwen3.8-27B-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md` | Yes (`4ce3b14a...`) |
 | `CYCLE-20261129-M0SK` | `2026-11-29T20:57:42.788Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11276` | Yes (`d82c0463...`) |
+| `CYCLE-20261129-YO7W` | `2026-11-29T21:07:33.020Z` | `apple/FastFrames-L` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md` | Yes (`7a88c942...`) |
+| `CYCLE-20261129-YPGP` | `2026-11-29T21:07:34.633Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11277` | Yes (`1089d349...`) |

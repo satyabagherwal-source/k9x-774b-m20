@@ -7913,10 +7913,10 @@
     "repository": "lapce/lapce",
     "platform": "github",
     "sourceUrl": "https://github.com/lapce/lapce",
-    "sourceVersion": "882119fe",
+    "sourceVersion": "fbd06b35",
     "license": "Apache-2.0",
-    "contentHash": "8ae8389478fde431518433113ccfdf0373c14b584fa4c54226572d3887d06c30",
-    "lastHarvestedAt": "2026-11-28T16:35:14.788Z",
+    "contentHash": "1089d349e42af69123627a635e7cdef74e35a17497f7f92c9419c0e970576f28",
+    "lastHarvestedAt": "2026-11-29T21:07:34.639Z",
     "learningId": "learn-github-lapce-lapce"
   },
   "sindresorhus-gifski": {
@@ -12835,8 +12835,8 @@
     "sourceUrl": "https://huggingface.co/apple/FastFrames-L",
     "sourceVersion": "hf-apple-fastframes-l",
     "license": "Open-Source",
-    "contentHash": "01715e01e51d8be2bf242e1f0312bbfbf03b3e13840f2e1f81ac83915fbd6f9a",
-    "lastHarvestedAt": "2026-11-26T08:10:13.552Z",
+    "contentHash": "7a88c942c1fcc0f8e6f75a5b692005bd46f05ab5c8a4174262f3e9cf4c29ee6a",
+    "lastHarvestedAt": "2026-11-29T21:07:33.026Z",
     "learningId": "learn-huggingface-apple-fastframes-l"
   },
   "spartan-ng-spartan": {

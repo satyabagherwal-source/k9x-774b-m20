@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T20:57:42.804Z",
+  "last_updated": "2026-11-29T21:07:34.650Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "8ae8389478fde431518433113ccfdf0373c14b584fa4c54226572d3887d06c30",
-      "verified_at": "2026-11-28T16:35:14.798Z",
+      "content_hash": "1089d349e42af69123627a635e7cdef74e35a17497f7f92c9419c0e970576f28",
+      "verified_at": "2026-11-29T21:07:34.649Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T16:35:14.798Z"
+      "last_updated": "2026-11-29T21:07:34.649Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",
@@ -19341,14 +19341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-fastframes-l",
-      "content_hash": "01715e01e51d8be2bf242e1f0312bbfbf03b3e13840f2e1f81ac83915fbd6f9a",
-      "verified_at": "2026-11-26T08:10:13.575Z",
+      "content_hash": "7a88c942c1fcc0f8e6f75a5b692005bd46f05ab5c8a4174262f3e9cf4c29ee6a",
+      "verified_at": "2026-11-29T21:07:33.039Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T08:10:13.575Z"
+      "last_updated": "2026-11-29T21:07:33.039Z"
     },
     "spartan-ng/spartan": {
       "repository": "spartan-ng/spartan",

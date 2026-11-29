@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-1AOW",
-    "timestamp": "2026-11-27T20:38:15.392Z",
-    "repository": "jellyfin/Swiftfin",
-    "learningId": "learn-github-jellyfin-swiftfin",
-    "contentHash": "2e017c5e0d1ec85e37317c9fb331a0212a618f59893bd3673e64ef163475463d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-CKHF",
-    "timestamp": "2026-11-27T20:47:01.299Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "75c95a8af85b27cc1509216654deca7f90e5109dc8615a78af345e7cdaed868c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-CLNF",
     "timestamp": "2026-11-27T20:47:02.811Z",
     "repository": "zama-ai/tfhe-rs",
@@ -7490,6 +7460,36 @@
     "repository": "abue-ammar/tinycast",
     "learningId": "learn-github-abue-ammar-tinycast",
     "contentHash": "d82c046385d9beadc544e31ca4377b23644f5187227abfdb1ce026ce2ebe003d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-YO7W",
+    "timestamp": "2026-11-29T21:07:33.020Z",
+    "repository": "apple/FastFrames-L",
+    "learningId": "learn-huggingface-apple-fastframes-l",
+    "contentHash": "7a88c942c1fcc0f8e6f75a5b692005bd46f05ab5c8a4174262f3e9cf4c29ee6a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-YPGP",
+    "timestamp": "2026-11-29T21:07:34.633Z",
+    "repository": "lapce/lapce",
+    "learningId": "learn-github-lapce-lapce",
+    "contentHash": "1089d349e42af69123627a635e7cdef74e35a17497f7f92c9419c0e970576f28",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:57:42.800Z",
-  "total_cycles_completed": 13659,
-  "total_learnings_persisted": 13659,
-  "total_rules_promoted": 12215,
+  "last_updated": "2026-11-29T21:07:34.646Z",
+  "total_cycles_completed": 13661,
+  "total_learnings_persisted": 13661,
+  "total_rules_promoted": 12216,
   "history": [
-    {
-      "timestamp": "2026-11-29T00:10:39.020Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T00:19:21.858Z",
-      "repository": "baidu/Unlimited-OCR-2",
-      "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T00:19:32.410Z",
       "repository": "dosco/deeporg",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T20:57:42.800Z",
       "repository": "abue-ammar/tinycast",
       "learningId": "learn-github-abue-ammar-tinycast",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T21:07:33.034Z",
+      "repository": "apple/FastFrames-L",
+      "learningId": "learn-huggingface-apple-fastframes-l",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T21:07:34.646Z",
+      "repository": "lapce/lapce",
+      "learningId": "learn-github-lapce-lapce",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
