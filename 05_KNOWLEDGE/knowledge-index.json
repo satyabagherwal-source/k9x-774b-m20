@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T06:12:33.629Z",
+  "last_updated": "2026-11-29T06:22:50.034Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a1d87bc15840e45234374e7538a706ea4e36a3241bb51cf4898b419827d3315",
+      "content_hash": "cadf05d42e72f3649fb4677095d701a8d901f787718eb31990724b417b289ea8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:03:17.472Z"
+      "persisted_at": "2026-11-29T06:22:49.779Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "11232cdf5d21c41586379073cadaabd367c86a2b9f655067c6f53d86c751150c",
+      "content_hash": "79fe1cf6b9eb557ea8da48379678863da95e08db825c4f410c312b860af9a817",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:03:17.652Z"
+      "persisted_at": "2026-11-29T06:22:50.034Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113010,25 +113010,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "a8da01c8",
-      "content_hash": "d01bc60439710624b848d3927241d845585eb6df205cae05126747925414acfc",
+      "source_version": "3274d1e6",
+      "content_hash": "5159b366d04d5e1131cde1071eb40b4f336dd49d6555c0db23021779876df97d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T03:05:55.870Z"
+      "persisted_at": "2026-11-29T06:22:42.914Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "a8da01c8",
-      "content_hash": "fd94a3855edda354f9cd795685544b3ca560cfa788eb9137383e42faf4f3de2a",
+      "source_version": "3274d1e6",
+      "content_hash": "924e9b449d09bc833027b5c4a8d6de1850c7b83561746af9e1c4668d64761422",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T03:05:56.145Z"
+      "persisted_at": "2026-11-29T06:22:43.205Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -213806,13 +213806,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-limbo",
+      "slug": "tursodatabase-turso",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "a8da01c8",
-      "content_hash": "c974687cf7ae146a5c141bc41e51a88d36e1f9375feb6c3014518698588fa5ab",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "3274d1e6",
+      "content_hash": "20f41c303c38252008d005cb2ce135699cf4ef30c47ed24f58e631c6424e1b1b",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -213907,7 +213907,7 @@
         {
           "number": 11195,
           "title": "Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajja",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213915,7 +213915,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T03:05:54.865Z",
+      "verified_at": "2026-11-29T06:22:41.930Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264861,9 +264861,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "0129e9d3be62dea3dc2c661b534fd8ba5c3098b3a3c3336da50a86d728ca3be0",
+      "content_hash": "977871be533d7f93d30ec04b83b64c86c7708b24a233fc4ec56aaed4b3cf7c39",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T06:54:07.689Z"
+      "persisted_at": "2026-11-29T06:22:47.829Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings",
@@ -264873,9 +264873,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-turso-learnings",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ddbbbb71c56e4de6c2018a5b3c08d1e0169bdddea535ef14790632340c1254f",
+      "content_hash": "45b01138495579d72426798731aa037ec9b1382f7990f048aed2f029d9382c34",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T12:21:29.586Z"
+      "persisted_at": "2026-11-29T06:22:48.146Z"
     },
     "learn-huggingface-n4ze3m-tiny-voca": {
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
@@ -271818,7 +271818,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/Mage-VL-Cowork",
       "source_version": "hf-microsoft-mage-vl-cowork",
-      "content_hash": "0b6a39ad24f0b8ddf51ead0f02607a3eb21459c4249d77fc1847148969374b9e",
+      "content_hash": "41a109a8fa965996a22339f35cac02b65c9ce8451320d630e20526687933e78b",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md",
       "promoted_rules": [],
@@ -271827,7 +271827,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T23:11:40.703Z",
+      "verified_at": "2026-11-29T06:22:28.007Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271844,9 +271844,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/Mage-VL-Cowork Core Invariants",
       "repository": "microsoft/Mage-VL-Cowork",
       "source_version": "hf-microsoft-mage-vl-cowork",
-      "content_hash": "612e6fb7a32feb025276497a987730a1a8e22a8d739c29c87fd6fe4b9e3392cf",
+      "content_hash": "3f37957672276666f6c4089b9f0c9e81c8fc9e2db8d1ad574726dfe424936481",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:11:41.161Z"
+      "persisted_at": "2026-11-29T06:22:28.702Z"
     },
     "learn-github-sweetpad-dev-sweetpad": {
       "learning_id": "learn-github-sweetpad-dev-sweetpad",
@@ -271980,9 +271980,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-mage-vl-cowork-learnings Core Invariants",
       "repository": "hf-microsoft-mage-vl-cowork-learnings",
       "source_version": "HEAD",
-      "content_hash": "466ff37cff33708fc0f46b1cb113531549030c93b878a9a459f6dcb725ff029e",
+      "content_hash": "2bcf7785e1c7a13a4bf6f4071100b8a2152c989f9d4effcd347202ec5866cc27",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:12:02.171Z"
+      "persisted_at": "2026-11-29T06:22:46.619Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",
@@ -302412,9 +302412,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a5f2a8250e3a717dab9578673cc2caaa4e590a060bf0cd7f9064b8fce755f48c",
+      "content_hash": "b0ff4e7d90d029e94da46f03319187b65090e6af20c98d3b845c030b10354efe",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:03:17.266Z"
+      "persisted_at": "2026-11-29T06:22:49.500Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -364285,13 +364285,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NS1I-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CWHA-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c20835d720b82f05a3c3bf8ff4f88d0ba6ecd2efa0cb363dfb7666a2557987c",
+      "content_hash": "38326fcc10c8bef9a0d7b585d47f29db71e7d6b564328fee3bdf8a9be01c4f8d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:03:17.047Z"
+      "persisted_at": "2026-11-29T06:22:49.198Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -377149,26 +377149,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11195,
       "title": "Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajja",
-      "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "a8da01c8",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "3274d1e6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-29T03:05:54.865Z"
+      "verified_at": "2026-11-29T06:22:41.930Z"
     },
     "candidate_directive-merge-postgres-build-bytea-values-with-the-turso-allocator-from-avinash-sajja": {
       "item_id": "candidate_directive-merge-postgres-build-bytea-values-with-the-turso-allocator-from-avinash-sajja",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BSNP-merge-postgres-build-bytea-values-with-the-turso-allocator-from-avinash-sajja.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CV74-merge-postgres-build-bytea-values-with-the-turso-allocator-from-avinash-sajja.md",
       "title": "Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajja",
-      "repository": "tursodatabase-limbo-learnings",
+      "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "705db1d820ed0511ba689f2f76f02c90b8e41c1acc86c1ae4ea0918b44cf50d5",
+      "content_hash": "e6fe87275626a7adb501a9101eae87c70a9742c13e432748a41477565f04b04f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T03:06:00.283Z"
+      "persisted_at": "2026-11-29T06:22:47.542Z"
     },
     "rule-11196": {
       "learning_id": "rule-11196",

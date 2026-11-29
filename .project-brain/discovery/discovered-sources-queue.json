@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T06:12:31.423Z",
+  "updated_at": "2026-11-29T06:22:47.143Z",
   "stats": {
-    "total_discovered": 11206,
-    "approved_pending_harvest": 10633,
+    "total_discovered": 11207,
+    "approved_pending_harvest": 10634,
     "harvested_count": 0,
     "rejected_count": 573,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10658,
+      "COMMUNITY_AND_EXPERT": 10659,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -242550,6 +242550,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
         "fileName": "dicklesworthstone-destructive_command_guard-learnings.md"
+      }
+    },
+    "SRC-009597D5384C": {
+      "id": "SRC-009597D5384C",
+      "url": "https://github.com/tursodatabase/turso/pull/12677",
+      "title": "https://github.com/tursodatabase/turso/pull/12677",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T06:22:47.143Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+        "fileName": "tursodatabase-turso-learnings.md"
       }
     }
   }

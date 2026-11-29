@@ -14308,3 +14308,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-krafton-raon-1-mini` | `https://huggingface.co/KRAFTON/Raon-1-mini` | `hf-krafton` | Multi-dimensional audit evidence | 2026-11-29T06:11:51.998Z |
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `7fb133d1` | Multi-dimensional audit evidence | 2026-11-29T06:11:53.616Z |
 | `learn-dom-k-b4b5794a` | `project://dicklesworthstone-destructive_command_guard` | `7fb133d1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md` | 2026-11-29T06:12:31.241Z |
+| `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-11-29T06:22:28.367Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `3274d1e6` | Multi-dimensional audit evidence | 2026-11-29T06:22:42.264Z |

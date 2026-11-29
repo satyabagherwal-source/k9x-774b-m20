@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-10RS",
-    "timestamp": "2026-11-27T08:58:12.136Z",
-    "repository": "inclusionAI/Ming-Image-0.2-Design",
-    "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
-    "contentHash": "db84edd88f1328b483a566294f515120a4331eb50b5f9f98e1cdec52c2f2be12",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-12RB",
-    "timestamp": "2026-11-27T08:58:14.711Z",
-    "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-    "contentHash": "077ecf9115237fb1d75ce07863750d68f1ad5809eab2a0f3b5eea23b601d2e0d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-DPWY",
     "timestamp": "2026-11-27T09:08:04.594Z",
     "repository": "black-forest-labs/flux-3-image-klein-comfy",
@@ -7490,6 +7460,36 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
     "contentHash": "991b3d15e1c40c1cf17383f01e43e4c0b22d3986003f70fb3c8a9376f12505a1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-CGEI",
+    "timestamp": "2026-11-29T06:22:28.362Z",
+    "repository": "microsoft/Mage-VL-Cowork",
+    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+    "contentHash": "41a109a8fa965996a22339f35cac02b65c9ce8451320d630e20526687933e78b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-CR4J",
+    "timestamp": "2026-11-29T06:22:42.259Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "20f41c303c38252008d005cb2ce135699cf4ef30c47ed24f58e631c6424e1b1b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

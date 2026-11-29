@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T06:12:33.157Z",
+  "last_updated": "2026-11-29T06:22:49.198Z",
   "directives": [
     {
       "id": "CD-001",
@@ -69127,11 +69127,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-NS1I",
+      "id": "CD-CWHA",
       "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NS1I-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-CWHA-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -78875,11 +78875,11 @@
       "staged_date": "2026-11-29"
     },
     {
-      "id": "CD-BSNP",
+      "id": "CD-CV74",
       "directive_title": "Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajja",
-      "source_repo": "tursodatabase-limbo-learnings",
+      "source_repo": "tursodatabase-turso-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BSNP-merge-postgres-build-bytea-values-with-the-turso-allocator-from-avinash-sajja.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-CV74-merge-postgres-build-bytea-values-with-the-turso-allocator-from-avinash-sajja.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -79487,6 +79487,24 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F23A4A-bump-version-number.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-3693D5",
+      "directive_title": "Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajja",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tursodatabase-turso",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3693D5-merge-postgres-build-bytea-values-with-t.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-56AC1E",
+      "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-56AC1E-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
       "staged_date": "2026-11-29"
     }
   ]

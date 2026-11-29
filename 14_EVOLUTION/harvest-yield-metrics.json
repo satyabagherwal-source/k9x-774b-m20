@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T06:11:53.621Z",
-  "total_cycles_completed": 13537,
-  "total_learnings_persisted": 13537,
-  "total_rules_promoted": 12147,
+  "last_updated": "2026-11-29T06:22:42.271Z",
+  "total_cycles_completed": 13539,
+  "total_learnings_persisted": 13539,
+  "total_rules_promoted": 12148,
   "history": [
-    {
-      "timestamp": "2026-11-28T14:46:39.453Z",
-      "repository": "vercel-labs/agent-desktop",
-      "learningId": "learn-github-vercel-labs-agent-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T14:46:42.541Z",
-      "repository": "faker-js/faker",
-      "learningId": "learn-github-faker-js-faker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T14:46:51.842Z",
       "repository": "lioensky/VCPToolBox",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T06:11:53.621Z",
       "repository": "Dicklesworthstone/destructive_command_guard",
       "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:22:28.375Z",
+      "repository": "microsoft/Mage-VL-Cowork",
+      "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:22:42.271Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

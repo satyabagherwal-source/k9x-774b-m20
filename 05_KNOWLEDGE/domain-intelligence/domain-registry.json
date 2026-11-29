@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T06:12:33.397Z",
+  "last_updated": "2026-11-29T06:22:49.500Z",
   "total_records": 2947,
   "domains": {
     "A": {
@@ -9156,10 +9156,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "d01bc60439710624b848d3927241d845585eb6df205cae05126747925414acfc",
-      "created_at": "2026-11-29T03:05:55.870Z"
+      "content_hash": "5159b366d04d5e1131cde1071eb40b4f336dd49d6555c0db23021779876df97d",
+      "created_at": "2026-11-29T06:22:42.914Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -25109,8 +25109,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "0129e9d3be62dea3dc2c661b534fd8ba5c3098b3a3c3336da50a86d728ca3be0",
-      "created_at": "2026-11-28T06:54:07.689Z"
+      "content_hash": "977871be533d7f93d30ec04b83b64c86c7708b24a233fc4ec56aaed4b3cf7c39",
+      "created_at": "2026-11-29T06:22:47.829Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -26404,8 +26404,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Mage-VL-Cowork Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-research-knowledge-intelligence-microsoft-mage-vl-co.md",
       "repository": "microsoft/Mage-VL-Cowork",
-      "content_hash": "612e6fb7a32feb025276497a987730a1a8e22a8d739c29c87fd6fe4b9e3392cf",
-      "created_at": "2026-11-25T23:11:41.161Z"
+      "content_hash": "3f37957672276666f6c4089b9f0c9e81c8fc9e2db8d1ad574726dfe424936481",
+      "created_at": "2026-11-29T06:22:28.702Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants",
@@ -26422,8 +26422,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-mage-vl-cowork-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-learnings-research-knowledge-intelligence-hf-microso.md",
       "repository": "hf-microsoft-mage-vl-cowork-learnings",
-      "content_hash": "466ff37cff33708fc0f46b1cb113531549030c93b878a9a459f6dcb725ff029e",
-      "created_at": "2026-11-25T23:12:02.171Z"
+      "content_hash": "2bcf7785e1c7a13a4bf6f4071100b8a2152c989f9d4effcd347202ec5866cc27",
+      "created_at": "2026-11-29T06:22:46.619Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",
@@ -34077,8 +34077,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a5f2a8250e3a717dab9578673cc2caaa4e590a060bf0cd7f9064b8fce755f48c",
-      "created_at": "2026-11-29T06:03:17.266Z"
+      "content_hash": "b0ff4e7d90d029e94da46f03319187b65090e6af20c98d3b845c030b10354efe",
+      "created_at": "2026-11-29T06:22:49.500Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
