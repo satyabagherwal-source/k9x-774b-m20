@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source**: github ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
-> **Source Version**: `95c5787f`  
+> **Source Version**: `14f25c09`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T05:30:05.233Z  
+> **Timestamp**: 2026-11-29T09:41:43.279Z  
 > **Learning ID**: `learn-github-topgrade-rs-topgrade`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T05:30:05.228Z  
+> **Harvest Timestamp**: 2026-11-29T09:41:43.274Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Upgrade all the things
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4851 stars
+- **Stars / Engagement**: 4857 stars
 
 ---
 
@@ -1472,11 +1472,13 @@ impl<'a> ExecutionContext<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2547** (2026-11-26): **ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim**
-  *Symptoms*: 
+- **Issue #2551** (2026-11-29): **feat: use one command for install-release instead of two**
+  *Symptoms*: ## What does this PR do? install-release was updated with https://github.com/Rishang/install-release/pull/339 to now only need one command instead of two  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [ ] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [ ] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [ ] If this PR introduces new user-facing messages, they are translated  ### AI involvement I did not use AI at all  <!-- Magic marker that you used the PR template; DO NOT EDIT OR REMOVE THIS COMMENT! --> 
 
-- **Issue #2546** (2026-11-26): **ci(release_to_pypi): run release on ubuntu-slim**
-  *Symptoms*: Committed via https://github.com/asottile/all-repos
+- **Issue #2549** (2026-11-28): **fix(gearlever): don't run Gear Lever in dry-run mode**
+  *Symptoms*: ## What does this PR do?  Closes #2530.  The Gear Lever step runs `--list-updates` with `.always()` so it can skip the update prompt when there is nothing to update. That means `--dry-run` actually runs Gear Lever, and when there are no updates the step returns early and never prints the update command.  The check now only runs outside dry-run mode, so `topgrade --dry-run --only gearlever` prints  ``` Dry running: /usr/bin/flatpak run it.mijorus.gearlever --update --all ```  (or the native `gearlever --update --all`) without running Gear Lever. Normal runs are unchanged.  I checked it on Linux with a fake `gearlever` script on `PATH` that logs its arguments:  - before: `--dry-run` called `gearlever --list-updates` and printed `No updates available` - after: `--dry-run` doesn't call it and prints `Dry running: .../gearlever --update --all` - after, without `--dry-run`: still calls `--list-updates` first and skips the update when there are none  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [ ] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [ ] If this PR introduces new user-facing messages, they are translated  <!-- Magic marker that you used the PR template; DO NOT EDIT OR REMOVE THIS COMMENT! -->
+  **Post-Mortem & Fix Analysis**:
+  > Please re-open using the PR template.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1493,73 +1495,32 @@ impl<'a> ExecutionContext<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `95c5787f` (2026-11-26)
-**Commit Message**: ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim (#2547)
+### Incident Patch 1: `14f25c09` (2026-11-29)
+**Commit Message**: fix(install-release): remove newly redundant `upgrade --pkg` command (#2551)
 
-**File**: `.github/workflows/check_pr_template.yml` (modified, +1/-1)
+**File**: `src/steps/os/unix.rs` (modified, +0/-5)
 ```diff
-@@ -9,7 +9,7 @@ permissions: {}
- jobs:
-   main:
-     name: Validate PR description
--    runs-on: ubuntu-latest
-+    runs-on: ubuntu-slim
-     permissions:
-       contents: read
-       issues: write # gh pr comment
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ jobs:
+@@ -1188,11 +1188,6 @@ pub fn run_install_release(ctx: &ExecutionContext) -> Result<()> {
  
-   custom-checks:
-     name: Custom checks
--    runs-on: ubuntu-latest
-+    runs-on: ubuntu-slim
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-```
-
-**File**: `.github/workflows/dependency-review.yml` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ permissions:
+     print_separator("Install Release");
  
- jobs:
-   dependency-review:
--    runs-on: ubuntu-latest
-+    runs-on: ubuntu-slim
-     steps:
-       - name: 'Checkout Repository'
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-```
-
----
-
-### Incident Patch 2: `370c2de6` (2026-11-26)
-**Commit Message**: ci(release_to_pypi): run release on ubuntu-slim (#2546)
-
-**File**: `.github/workflows/release_to_pypi.yml` (modified, +1/-1)
-```diff
-@@ -93,7 +93,7 @@ jobs:
- 
-   release:
-     name: Release
--    runs-on: ubuntu-latest
-+    runs-on: ubuntu-slim
-     needs: [linux, windows, macos, sdist]
-     environment:
-       name: pypi
+-    ctx.execute(&ir)
+-        .args(["upgrade", "--pkg"])
+-        .arg_if(ctx.config().yes(Step::InstallRelease), "-y")
+-        .status_checked()?;
+-
+     ctx.execute(&ir)
+         .arg("upgrade")
+         .arg_if(ctx.config().yes(Step::InstallRelease), "-y")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2551** (2026-11-29): feat: use one command for install-release instead of two (@AJcubes)
+- **PR #2549** (closed): fix(gearlever): don't run Gear Lever in dry-run mode (@atorcam102)
 - **PR #2547** (2026-11-26): ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim (@GideonBear)
 - **PR #2546** (2026-11-26): ci(release_to_pypi): run release on ubuntu-slim (@GideonBear)
 - **PR #2545** (2026-11-26): ci(release): run publish/triggers on ubuntu-slim (@GideonBear)
 - **PR #2544** (2026-11-26): ci(lint_pr): switch to ubuntu-slim runner (@GideonBear)
-- **PR #2543** (2026-11-26): ci: switch to ubuntu-arm runners (@GideonBear)
-- **PR #2541** (2026-11-24): fix(platformio_core): check PATH for pio executable before using full path (@GideonBear)
 
 ---
 
@@ -1573,34 +1534,3 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim
-
-**RULE**:
-When implementing operations in `.github/workflows/check_pr_template.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `95c5787f`: ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/check_pr_template.yml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-    runs-on: ubuntu-slim
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-    runs-on: ubuntu-latest
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `95c5787f` are properly handled with clean fallback behavior.

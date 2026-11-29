@@ -14339,3 +14339,9 @@ Every entry in this ledger must capture:
 | `learn-dom-h-05d8a2b5` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-11-29T08:55:00.013Z |
 | `learn-huggingface-nousresearch-arete-27b` | `https://huggingface.co/NousResearch/Arete-27B` | `hf-nousres` | Multi-dimensional audit evidence | 2026-11-29T09:17:57.794Z |
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `160b6959` | Multi-dimensional audit evidence | 2026-11-29T09:17:58.180Z |
+| `learn-huggingface-prunaai-p-h3-image` | `https://huggingface.co/PrunaAI/P-H3-Image` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-11-29T09:41:42.963Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `14f25c09` | Multi-dimensional audit evidence | 2026-11-29T09:41:44.020Z |
+| `learn-github-react-metro` | `https://github.com/react/metro` | `3c087c31` | Multi-dimensional audit evidence | 2026-11-29T09:41:49.461Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `d5904b3a` | Multi-dimensional audit evidence | 2026-11-29T09:41:52.382Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `a340b121` | Multi-dimensional audit evidence | 2026-11-29T09:41:57.222Z |
+| `learn-dom-d-1d25d05e` | `project://topgrade-rs-topgrade` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md` | 2026-11-29T09:42:34.454Z |

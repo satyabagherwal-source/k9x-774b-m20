@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T09:18:12.773Z",
+  "last_updated": "2026-11-29T09:42:37.364Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27496,
+  "total_items": 27503,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216283,8 +216283,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "e4fa4448",
-      "content_hash": "014f791d4b578fb5e0b1494bcaced4dd4ee595e3f4eae47e31bbd7bc1665c49a",
+      "source_version": "d5904b3a",
+      "content_hash": "6ed92065b7adaabe4262c0a55958da773af55b8681a3b6b23b6e929825491088",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -216357,6 +216357,11 @@
           "number": 11105,
           "title": "document thread requirements for scheduler creation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11231,
+          "title": "Freeze restart features after the initial runtime snapshot",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216364,7 +216369,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T13:55:49.898Z",
+      "verified_at": "2026-11-29T09:41:52.096Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216406,10 +216411,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "e4fa4448",
-      "content_hash": "621cec3c551ddf12c9ff69bc275902f328cad47bd1131fa7d026a2cbe9a62b3b",
+      "source_version": "d5904b3a",
+      "content_hash": "9d1dd4cf27d9ef3723bcdc80826f4560b146a9282e55e9ddfd83514ee47e5e34",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T13:55:50.639Z"
+      "persisted_at": "2026-11-29T09:41:52.876Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -216418,10 +216423,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "e4fa4448",
-      "content_hash": "8d7532424213dc0c01dcd988b5f4c645c65e19d1514d28ab64bac1c26959fad5",
+      "source_version": "d5904b3a",
+      "content_hash": "51731e7894de5ddfa2ac607ced87cd4c050ec304c8ce80a2664d171df052a840",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T13:55:50.849Z"
+      "persisted_at": "2026-11-29T09:41:53.115Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -219380,8 +219385,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "bd944ba6",
-      "content_hash": "3902e251da149fb84d6021c602e79eb2c4a8e66d71e1ecce259321cdfe642123",
+      "source_version": "a340b121",
+      "content_hash": "2e6391e431b99510fc09c8b1b9d87205bd7f9914c0047bf3719dafc0ab43adf8",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -219444,6 +219449,11 @@
           "number": 10767,
           "title": "build the storage crate on Windows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11232,
+          "title": "map every immutable file once and read it in place; table-level rec",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219451,7 +219461,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T20:04:31.627Z",
+      "verified_at": "2026-11-29T09:41:56.938Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219505,10 +219515,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "bd944ba6",
-      "content_hash": "bb2d8ac8d973d14d06ac23b400e3c957d49d6c82ead863fd8f6572720a7420fe",
+      "source_version": "a340b121",
+      "content_hash": "9a1c933820866e2f3bee666a249f5c0e3a683e0a452e7fa3ab28d05ba350ab01",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T20:04:32.871Z"
+      "persisted_at": "2026-11-29T09:41:57.945Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -233681,8 +233691,8 @@
       "slug": "react-metro",
       "platform": "github",
       "source_url": "https://github.com/react/metro",
-      "source_version": "337d3aa2",
-      "content_hash": "36fe242bd778f2e3e518ceb7bea6fec4ee7baf9e3585e6701608d6dd6e0dc189",
+      "source_version": "3c087c31",
+      "content_hash": "ad9a91559ef32c2281e2b67e6bb978784a2fb741d4b1e67f8c6852d48761c928",
       "dossier_path": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "promoted_rules": [
@@ -233715,6 +233725,11 @@
           "number": 10811,
           "title": "Use the default health check prefix when given an empty one",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11230,
+          "title": "Observe the package.json files a resolution reads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233722,7 +233737,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T02:18:17.904Z",
+      "verified_at": "2026-11-29T09:41:49.171Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233764,10 +233779,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "repository": "react/metro",
-      "source_version": "337d3aa2",
-      "content_hash": "917108042d789687bfa4d0d2f31cf7c85a30eff84d7b9c1c394b0deea6771abe",
+      "source_version": "3c087c31",
+      "content_hash": "5a0f243591047c4b40dad06c595b4afbf590a9429f8c9266c07eec4bacbb8213",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T02:18:18.890Z"
+      "persisted_at": "2026-11-29T09:41:49.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro",
@@ -233776,10 +233791,10 @@
       "relative_path": "08_VERIFICATION/react-metro-verification-protocol-empirical-defect-shield-for-react-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/metro",
       "repository": "react/metro",
-      "source_version": "337d3aa2",
-      "content_hash": "92d45ddfba03a1f4740e92cd2737bab926debd1d439a412f8cabf69f448e5282",
+      "source_version": "3c087c31",
+      "content_hash": "4ddb22570833d925f6346f4833fc1bcb9ab231f3e9baba9a28e20de58a92035a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T02:18:19.159Z"
+      "persisted_at": "2026-11-29T09:41:50.190Z"
     },
     "learn-huggingface-google-vit-base-patch16-224": {
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
@@ -233878,9 +233893,9 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e8b2988e140246db00ef1545404ad536b73969193849de76f1348079c85e50e",
+      "content_hash": "e59f6885e2de78393b92957c3cdfea9e669d42d0c7d62db94204aaa751c9ebfd",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T02:18:24.185Z"
+      "persisted_at": "2026-11-29T09:42:37.100Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings",
@@ -233890,9 +233905,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-metro-learnings",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "536659fe56ca53a3aabbc8b1b4a4463838d9bb8acb91945d0fa21c2d407741d9",
+      "content_hash": "80e8d66bee6e15a6ab23a25653dbdbd9b4570c5e9f1a79204873d05c5eefe131",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T02:18:24.462Z"
+      "persisted_at": "2026-11-29T09:42:37.364Z"
     },
     "candidate_directive-clippy-unnecessary-to-owned": {
       "item_id": "candidate_directive-clippy-unnecessary-to-owned",
@@ -258391,8 +258406,8 @@
       "slug": "topgrade-rs-topgrade",
       "platform": "github",
       "source_url": "https://github.com/topgrade-rs/topgrade",
-      "source_version": "95c5787f",
-      "content_hash": "57659565e5d12d20053ad4f89a6b1f6493f30f2a1b0f65acb0f14a5b1281c9a4",
+      "source_version": "14f25c09",
+      "content_hash": "8d921c87574bb7838085f62deccb5a63b295d164c41bde55ef3e0cf3bdf85adf",
       "dossier_path": "07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
       "promoted_rules": [
@@ -258427,7 +258442,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T05:30:06.176Z",
+      "verified_at": "2026-11-29T09:41:43.734Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258469,10 +258484,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "repository": "topgrade-rs/topgrade",
-      "source_version": "95c5787f",
-      "content_hash": "049b12d78fe994458adc9b1ab9adecde289272e3bd300bda3d49a6ea41ae98b9",
+      "source_version": "14f25c09",
+      "content_hash": "fb98c8d7a38e4f949e3ffe48293db9bc92c9f605bd78c5fca4d0a2ab54993379",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T05:30:06.858Z"
+      "persisted_at": "2026-11-29T09:41:44.299Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-topgrade-rs-topgrade": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-topgrade-rs-topgrade",
@@ -258520,9 +258535,9 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "repository": "topgrade-rs-topgrade-learnings",
       "source_version": "HEAD",
-      "content_hash": "14d0b2e5e8c498e58debe893933a1e57812a4a0f3202f8222f211ae67fd9fabd",
+      "content_hash": "1d49fc3e3c76b72f3734c5dfb884c4005caa1886652d81578a1a5618a615e243",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T05:30:24.588Z"
+      "persisted_at": "2026-11-29T09:42:35.008Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-topgrade-rs-topgrade-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-topgrade-rs-topgrade-learnings",
@@ -269843,7 +269858,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PrunaAI/P-H3-Image",
       "source_version": "hf-prunaai-p-h3-image",
-      "content_hash": "2a47d2a3947e0eaf2dfa5674c7ec5c0c5a72a8aad31e11d7ccc9c4cad23aaeb7",
+      "content_hash": "f4ad8dfc7ecafa2bfd8341f3a7fa5797a3501bcc860907024c39ef07babe4ed0",
       "dossier_path": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md",
       "promoted_rules": [],
@@ -269852,7 +269867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T01:36:20.750Z",
+      "verified_at": "2026-11-29T09:41:42.635Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270082,9 +270097,9 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-learnings Core Invariants",
       "repository": "hf-prunaai-p-h3-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "343aa978eba76b14cde216213e82b1778351764c93f0afc7309701408efd11eb",
+      "content_hash": "adbf99c6a5271825c4485b121d35ba88f011b22b6d7e670df7ee644614076787",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:36:41.061Z"
+      "persisted_at": "2026-11-29T09:42:35.616Z"
     },
     "candidate_directive-ci-persist-ui-and-console-image-caches-across-runners": {
       "item_id": "candidate_directive-ci-persist-ui-and-console-image-caches-across-runners",
@@ -304693,10 +304708,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "2842d7e4",
-      "content_hash": "2ad51fd4230381294bf756141c479c5b49aaecad75335da24250e294b2d07473",
+      "source_version": "a340b121",
+      "content_hash": "01d2936f1c91e0191e3e5a4d2f6385c3da2ff4df4992e0ca01e42f45fe5e94b7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T01:36:37.532Z"
+      "persisted_at": "2026-11-29T09:41:57.722Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -325440,9 +325455,9 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS Core Invariants",
       "repository": "PrunaAI/P-Image-OSS",
       "source_version": "hf-prunaai-p-h3-image",
-      "content_hash": "c4e89af882713fc54a9d4a68b30d33ca9ca70e4f4a425687754a6c114fc18693",
+      "content_hash": "f3f8a98172b72ba2f8d3846978f50494bc2be2009c9a246ce41e026f73d3f664",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:36:21.417Z"
+      "persisted_at": "2026-11-29T09:41:43.229Z"
     },
     "rule-9895": {
       "learning_id": "rule-9895",
@@ -378360,6 +378375,96 @@
       "content_hash": "1853028d724bdf9e0cecf75170a143dadeda0ea34920d708b3620045f30cbc32",
       "domain_letter": "B",
       "persisted_at": "2026-11-29T09:18:09.635Z"
+    },
+    "rule-11230": {
+      "learning_id": "rule-11230",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11230,
+      "title": "Observe the package.json files a resolution reads",
+      "source_url": "https://github.com/react/metro",
+      "source_version": "3c087c31",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T09:41:49.171Z"
+    },
+    "candidate_directive-observe-the-package-json-files-a-resolution-reads": {
+      "item_id": "candidate_directive-observe-the-package-json-files-a-resolution-reads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GTUN-observe-the-package-json-files-a-resolution-reads.md",
+      "title": "Observe the package.json files a resolution reads",
+      "repository": "react/metro",
+      "source_version": "3c087c31",
+      "content_hash": "d18839ab1aa5f7f753d79c2afd9f6a9fadcb3b0030884cd315095b4835d42052",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T09:41:49.731Z"
+    },
+    "rule-11231": {
+      "learning_id": "rule-11231",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11231,
+      "title": "Freeze restart features after the initial runtime snapshot",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "d5904b3a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T09:41:52.096Z"
+    },
+    "candidate_directive-freeze-restart-features-after-the-initial-runtime-snapshot": {
+      "item_id": "candidate_directive-freeze-restart-features-after-the-initial-runtime-snapshot",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GW3P-freeze-restart-features-after-the-initial-runtime-snapshot.md",
+      "title": "Freeze restart features after the initial runtime snapshot",
+      "repository": "envoyproxy/envoy",
+      "source_version": "d5904b3a",
+      "content_hash": "1e38142dcf082adafef1c6b6dc1754b428944f414a7d6033de56d1d49f17275c",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T09:41:52.646Z"
+    },
+    "rule-11232": {
+      "learning_id": "rule-11232",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11232,
+      "title": "map every immutable file once and read it in place; table-level rec",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "a340b121",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T09:41:56.938Z"
+    },
+    "candidate_directive-map-every-immutable-file-once-and-read-it-in-place-table-level-rec": {
+      "item_id": "candidate_directive-map-every-immutable-file-once-and-read-it-in-place-table-level-rec",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GZUC-map-every-immutable-file-once-and-read-it-in-place-table-level-rec.md",
+      "title": "map every immutable file once and read it in place; table-level rec",
+      "repository": "infiniflow/infinity",
+      "source_version": "a340b121",
+      "content_hash": "dbfbf1429232ed34a1b5bf6dfa5f490778521a529c2c128d6f192f2d1b66c2a4",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T09:41:57.496Z"
+    },
+    "candidate_directive-resolver-observe-the-package-json-files-a-resolution-reads": {
+      "item_id": "candidate_directive-resolver-observe-the-package-json-files-a-resolution-reads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HU70-resolver-observe-the-package-json-files-a-resolution-reads.md",
+      "title": "Resolver: Observe the package.json files a resolution reads",
+      "repository": "react-metro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d2a999f21ed5b32034f44b9ff44023b00b76dc9b32fff92d8e990334d3fe016",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T09:42:36.840Z"
     }
   },
   "ai-builder-brain": {

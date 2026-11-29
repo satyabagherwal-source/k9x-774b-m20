@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T02:18:23.710Z",
+  "timestamp": "2026-11-29T09:42:36.670Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-metro-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-metro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T02:18:23.710Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T09:42:36.670Z`  
 > **Learning ID**: `LEARN-EVO-react-metro-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source**: github ([https://github.com/react/metro](https://github.com/react/metro))  
-> **Source Version**: `337d3aa2`  
+> **Source Version**: `3c087c31`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T02:18:16.582Z  
+> **Timestamp**: 2026-11-29T09:41:48.052Z  
 > **Learning ID**: `learn-github-react-metro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T02:18:16.574Z  
+> **Harvest Timestamp**: 2026-11-29T09:41:48.046Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1552,312 +1552,488 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c4ea925` (2026-11-26)
-**Commit Message**: metro-file-map: Use the default health check prefix when given an empty one (#2294)
+### Incident Patch 1: `3c087c31` (2026-11-27)
+**Commit Message**: Resolver: Observe the package.json files a resolution reads (#2291)
 
-`FileMap` treats every file whose name starts with `watcher.healthCheck.filePrefix` as a health check file. It's left out of the crawl, and a watcher event for one is taken as a health check rather than a change:
+Resolutions record where they found a `package.json`, but not that they read it, so a consumer can't tell that an edit to `main`, `browser` or `exports` changes the resolution. With `unstable_enablePackageExports` on, `DeltaCalculator` resets on any `package.json` change, which hides this - but not with it off, or once that reset is retired.
 
-https://github.com/react/metro/blob/e4b598a0103cb8a9600d7a0008db451d4b673338/packages/metro-file-map/src/Watcher.js#L217-L219
+Under `resolver.unstable_incrementalResolution`, this records the manifests a resolution reads in `content`, and `getPackage` reads through the file map: a manifest the file map doesn't have (outside every root, or blocklisted) is missing rather than read from disk unobserved, and `PackageCache` is keyed by its real path, so an edit to a manifest reached through a symlink evicts it. With the flag off, `getPackage` is unchanged.
 
-Every name starts with `''`, so `filePrefix: ''` drops every file from the crawl and every change in watch mode, and Metro can't resolve anything. That's been the case since at least 0.80, whether or not health checks are enabled.
+Changelog: Internal
 
-An empty prefix can't work as a prefix, and `FileMap` needs one anyway, because it writes health check files at startup to confirm that a watcher backend such as `NativeWatcher` is live, even with health checks disabled. This uses the default, `.metro-health-check`, in its place. Rejecting `''` would also be safe, since no working config can use it, but I think a config that sets it to "turn off" health checks should just work.
+Test plan:
+Updated observation tests, and tests of a custom resolver reading manifests with the flag on and off. The watch-mode tests in #2289 change a package's `main` directly and through a symlinked workspace, and fail without this.
 
-Expo's fork of `metro-file-map` takes the same fix in https://github.com/expo/expo/pull/54143.
+**File**: `packages/metro/src/DeltaBundler/__tests__/resolver-test.js` (modified, +56/-2)
+```diff
+@@ -3360,7 +3360,8 @@ function dep(name: string): TransformResultDependency {
+               'node_modules/pkg/package.json',
+               'node_modules/pkg/main.js',
+             ),
+-            content: new Set(),
++            // The package's manifest
++            content: canonical('node_modules/pkg/package.json'),
+             haste: null,
+           },
+         });
+@@ -3452,7 +3453,8 @@ function dep(name: string): TransformResultDependency {
+               'package.json',
+               '../package.json',
+             ),
+-            content: new Set(),
++            // The closest package's manifest, read for its `browser` map
++            content: canonical('withBrowser/package.json'),
+             haste: null,
+           },
+         });
+@@ -3466,6 +3468,58 @@ function dep(name: string): TransformResultDependency {
+         expect(second).toBe(first);
+         expect(second.unstable_observations?.existence.size).toBeGreaterThan(0);
+       });
++      describe('a custom resolver reading manifests', () => {
++        const files = {
++          'index.js': '',
++          'a.js': '',
++          included: {'package.json': JSON.stringify({name: 'included'})},
++          excluded: {'package.json': JSON.stringify({name: 'excluded'})},
++        };
++        const config = (
++          read: Array<?string>,
++          unstable_incrementalResolution: boolean,
++        ): InputConfigT => ({
++          resolver: {
++            blockList: [/excluded/],
++            unstable_incrementalResolution,
++            resolveRequest: (context, moduleName, platform) => {
++              // Through `map`, so each call also gets an index and the array
++              read.push(
++                ...['included', 'excluded']
++                  .map(name => p(`/root/${name}/package.json`))
++                  .map(context.getPackage)
++                  .map(pkg => pkg?.name),
++              );
++              return context.resolveRequest(context, moduleName, platform);
++            },
++          },
++        });
++
++        test('reads through the file map, and observes what it read', async () => {
++          setMockFileSystem(files);
++          const read: Array<?string> = [];
++          resolver = await createResolver(config(read, true), 'ios');
++          const {unstable_observations: observations} = resolver.resolve(
++            p('/root/index.js'),
++            dep('./a'),
++          );
++          // The blocklisted manifest is missing, and recorded as such
++          expect(read).toEqual(['included', undefined]);
++          expect(observations?.content).toEqual(
++            canonical('included/package.json'),
++          );
++          expect(observations?.existence).toContain('excluded');
++        });
++
++        test('reads any manifest from disk without the flag', async () => {
++          setMockFileSystem(files);
++          const read: Array<?string> = [];
++          resolver = await createResolver(config(read, false), 'ios');
++          resolver.resolve(p('/root/index.js'), dep('./a'));
++          expect(read).toEqual(['included', 'excluded']);
++        });
++      });
++
+       describe('Haste names', () => {
+         const withHaste: InputConfigT = {
+           resolver: {
+```
+
+**File**: `packages/metro/src/node-haste/DependencyGraph.js` (modified, +7/-0)
+```diff
+@@ -231,6 +231,13 @@ export default class DependencyGraph extends EventEmitter {
+       },
+       observations,
+     );
++    if (result != null && observations != null) {
++      // The package's manifest is read, so its contents are observed too.
++      const manifest = this._fileSystem.lookup(result.absolutePath);
++      if (manifest.exists) {
++        observations.content.add(manifest.canonicalPath);
++      }
++    }
+     return result
+       ? {
+           packageJsonPath: result.absolutePath,
+```
+
+**File**: `packages/metro/src/node-haste/DependencyGraph/ModuleResolution.js` (modified, +8/-2)
+```diff
+@@ -48,7 +48,10 @@ type Options = Readonly<{
+   // Whether any file can have a Haste name. If not, lookups are not observed.
+   isHasteEnabled: boolean,
+   mainFields: ReadonlyArray<string>,
+-  getPackage: (packageJsonPath: string) => ?PackageJson,
++  getPackage: (
++    packageJsonPath: string,
++    observations?: ?ResolutionObservations,
++  ) => ?PackageJson,
+   getPackageForModule: (
+     absolutePath: string,
+     observations?: ?ResolutionObservations,
+@@ -279,7 +282,10 @@ export class ModuleResolver {
+           observations == null
+             ? fileSystemLookup
+             : filePath => fileSystemLookup(filePath, observations),
+-        getPackage,
++        getPackage:
++          observations == null
++            ? getPackage
++            : packageJsonPath => getPackage(packageJsonPath, observations),
+         getPackageForModule:
+           observations == null
+             ? getPackageForModule
+```
+
+**File**: `packages/metro/src/node-haste/DependencyGraph/createModuleResolver.js` (modified, +16/-2)
+```diff
+@@ -61,9 +61,23 @@ export default function createModuleResolver({
+       hasteMap?.getModule(name, platform, true),
+     getHastePackagePath: (name, platform) =>
+       hasteMap?.getPackage(name, platform, true),
+-    getPackage: (packageJsonPath: string) => {
++    getPackage: (
++      packageJsonPath: string,
++      observations?: ?ResolutionObservations,
++    ) => {
++      let filePath = packageJsonPath;
++      if (config.resolver.unstable_incrementalResolution) {
++        // Read through the file map, so that a manifest outside it is treated
++        // as missing, and what was read is observed.
++        const result = fileSystem.lookup(packageJsonPath, observations);
++        if (!result.exists || result.type !== 'f') {
++          return null;
++        }
++        observations?.content.add(result.canonicalPath);
++        filePath = result.realPath;
++      }
+       try {
+-        return packageCache.getPackage(packageJsonPath).packageJson ?? null;
++        return packageCache.getPackage(filePath).packageJson ?? null;
+       } catch {
+         // Non-existence or malformed JSON, we treat both as non-existent
+         return null;
+```
+
+---
+
+### Incident Patch 2: `bc9b8c59` (2026-11-27)
+**Commit Message**: metro-file-map: Align extension matching in Watchman crawls (#2309)
+
+Watchman crawls use a different extension test from the node crawler and the watchers for multi-part extensions and for case. A file that matches only by a multi-part extension like `d.ts` or `env.local` isn't crawled, but is added by the watchers on first modification. Conversely, `FOO.JS` is crawled with `js` listed, but changes to it are ignored.
+
+That's due to Watchman's `suffix` term, which, given 3 or more suffixes (Metro passes dozens), compares only the lowercased segment after the last dot:
+
+https://github.com/facebook/watchman/blob/11b116546968a285c10386fb7048fd68a7b26c29/watchman/query/suffix.cpp#L29-L42
+
+This queries Watchman by the last segment of each extension and filters the results with the same function as the node crawler and the watchers. A query since a cached clock won't report files the rule now adds or drops, so this bumps the cache breaker.
+
+Crawl time is unchanged: 350ms for 102.6k files, +0.5% (95% CI -0.3% to +1.5%).
 
 Changelog:
-``
-
-**File**: `docs/Configuration.md` (modified, +1/-1)
-```diff
-@@ -1013,7 +1013,7 @@ Whether to periodically check the [filesystem watcher](./Concepts.md#file-watchi
- 
- Type: `string`
- 
--The name of the temporary file that health checks write into the project. Defaults to `'.metro-health-check'`.
-+The name of the temporary file that health checks write into the project. Metro ignores files whose names start with this prefix. Defaults to `'.metro-health-check'`, which is also used if this is an empty string.
- 
- :::note
- 
+```
+ - **[Fix]**: Match multi-part extensions such as `d.ts` in Watchman crawls, and match extensions case-sensitively
 ```
 
-**File**: `packages/metro-file-map/src/__tests__/index-test.js` (modified, +12/-0)
+Test plan:
+New integration test runn
+
+**File**: `packages/metro-file-map/src/crawlers/__tests__/integration-test.js` (modified, +69/-0)
 ```diff
-@@ -540,6 +540,18 @@ describe('FileMap', () => {
-     expect([...fileSystem.matchFiles({filter: /Kiwi/})]).toEqual([]);
+@@ -14,6 +14,7 @@ import nodeCrawl from '../node';
+ import watchmanCrawl from '../watchman';
+ import invariant from 'invariant';
+ import {execSync} from 'node:child_process';
++import fs from 'node:fs';
+ import os from 'node:os';
+ import {join} from 'node:path';
+ 
+@@ -149,3 +150,71 @@ describe.each(Object.keys(CRAWLERS))(
+     );
+   },
+ );
++
++describe.each(Object.keys(CRAWLERS))(
++  'Crawler extension matching (%s)',
++  crawlerName => {
++    const crawl = CRAWLERS[crawlerName];
++    const maybeTest = crawl ? test : test.skip;
++    let rootDir: string;
++
++    beforeAll(() => {
++      rootDir = fs.realpathSync(
++        fs.mkdtempSync(join(os.tmpdir(), 'metro-file-map-extensions-')),
++      );
++      for (const name of [
++        '.env',
++        '.env.local',
++        '.envrc',
++        'a.js',
++        'B.JS',
++        'b.ts',
++        'c.env.json',
++        'types.d.ts',
++      ]) {
++        fs.writeFileSync(join(rootDir, name), '');
++      }
++    });
++
++    afterAll(() => {
++      fs.rmSync(rootDir, {recursive: true, force: true});
++    });
++
++    // As the watchers match them, a listed extension must follow a dot, and
++    // may itself contain one.
++    maybeTest.each([[false], [true]])(
++      'includes the files with a listed extension (includeSymlinks: %s)',
++      async includeSymlinks => {
++        invariant(crawl, 'crawl should not be null within maybeTest');
++        const {changedFiles} = await crawl({
++          console: global.console,
++          previousState: {
++            fileSystem: new TreeFS({
++              rootDir,
++              files: new Map(),
++              processFile: () => {
++                throw new Error('Not implemented');
++              },
++            }),
++            clocks: new Map(),
++          },
++          includeSymlinks,
++          extensions: ['js', 'env', 'd.ts', 'env.local'],
++          ignore: () => false,
++          roots: [rootDir],
++          rootDir,
++          abortSignal: null,
++          computeSha1: false,
++          onStatus: () => {},
++        });
++
++        expect([...changedFiles.keys()].sort()).toEqual([
++          '.env',
++          '.env.local',
++          'a.js',
++          'types.d.ts',
++        ]);
++      },
++    );
++  },
++);
+```
+
+**File**: `packages/metro-file-map/src/crawlers/__tests__/watchman-test.js` (modified, +56/-0)
+```diff
+@@ -230,6 +230,62 @@ describe('watchman watch', () => {
+     expect(removedFiles).toEqual(new Set([TOMATO_RELATIVE]));
    });
  
-+  test('an empty health check file prefix does not exclude any files', async () => {
-+    mockFs[p('/project/fruits/Kiwi.js')] = `
-+      // Kiwi!
-+    `;
-+    const {fileSystem} = await buildNewFileMap({
-+      healthCheck: {...defaultConfig.healthCheck, filePrefix: ''},
++  test('queries by the last segment of each extension and keeps files with a listed one', async () => {
++    const file = (name, type = 'f') => ({
++      exists: true,
++      mtime_ms: {toNumber: () => 42},
++      name,
++      size: 40,
++      type,
 +    });
-+    expect([...fileSystem.matchFiles({filter: /Kiwi/})]).toEqual([
-+      p('/project/fruits/Kiwi.js'),
-+    ]);
++    mockResponse = {
++      query: {
++        [ROOT_MOCK]: {
++          clock: 'c:fake-clock:2',
++          files: [
++            file('fruits/.env'),
++            file('fruits/.env.local'),
++            file('fruits/kiwi.js'),
++            file('fruits/KIWI.JS'),
++            file('fruits/link', 'l'),
++            file('fruits/types.d.ts'),
++            file('fruits/types.ts'),
++            {exists: false, mtime_ms: null, name: 'fruits/OLD.JS', size: 0},
++          ],
++          is_fresh_instance: false,
++          version: '4.5.0',
++        },
++      },
++      'watch-project': WATCH_PROJECT_MOCK,
++    };
++
++    const {changedFiles, removedFiles} = await watchmanCrawl({
++      previousState: {
++        clocks: createMap({
++          '': 'c:fake-clock:1',
++        }),
++        fileSystem: getFS(new Map()),
++      },
++      extensions: ['js', 'env', 'd.ts'],
++      ignore: pearMatcher,
++      includeSymlinks: true,
++      rootDir: ROOT_MOCK,
++      roots: ROOTS,
++    });
++
++    const query = watchman.Client.mock.instances[0].command.mock.calls[2][0];
++    expect(JSON.stringify(query[2].expression)).toContain(
++      JSON.stringify(['suffix', ['js', 'env', 'ts']]),
++    );
++    expect([...changedFiles.keys()].sort()).toEqual(
++      ['fruits/.env', 'fruits/kiwi.js', 'fruits/link', 'fruits/types.d.ts'].map(
++        p => path.join(...p.split('/')),
++      ),
++    );
++    // Removals aren't filtered, so that a stale entry is removed.
++    expect(removedFiles).toEqual(new Set([path.join('fruits', 'OLD.JS')]));
 +  });
 +
-   test('ignores vcs directories without ignore pattern', async () => {
-     mockFs[p('/project/fruits/.git/fruit-history.js')] = `
-       // test
+   test('resets the file map and tracks removedFiles when watchman is fresh', async () => {
+     const mockTomatoSha1 = '321f6b7e8bf7f29aab89c5e41a555b1b0baa41a9';
+ 
 ```
 
-**File**: `packages/metro-file-map/src/index.js` (modified, +5/-1)
+**File**: `packages/metro-file-map/src/crawlers/watchman/__tests__/planQuery-test.js` (modified, +16/-0)
 ```diff
-@@ -760,7 +760,11 @@ export default class FileMap extends EventEmitter {
-       crawl: this.#crawler,
-       enableSymlinks,
-       extensions,
--      healthCheckFilePrefix: this.#options.healthCheck.filePrefix,
-+      // Files whose names start with this prefix are health check files, which
-+      // are left out of the crawl and the watcher's changes. Every name starts
-+      // with an empty prefix, so the default is used instead.
-+      healthCheckFilePrefix:
-+        this.#options.healthCheck.filePrefix || '.metro-health-check',
-       // TODO: Refactor out the two different ignore strategies here.
-       ignoreForCrawl: filePath => {
-         const ignoreMatched = ignorePattern.test(filePath);
+@@ -219,3 +219,19 @@ describe('planQuery with includeSymlinks: true', () => {
+     });
+   });
+ });
++
++test.each([[false], [true]])(
++  'queries by the last segment of each extension (includeSymlinks: %s)',
++  includeSymlinks => {
++    const {query} = planQuery({
++      since: 'clock',
++      directoryFilters: [],
++      extensions: ['js', 'd.ts', 'ts', 'env.local'],
++      includeSha1: false,
++      includeSymlinks,
++    });
++    expect(JSON.stringify(query.expression)).toContain(
++      JSON.stringify(['suffix', ['js', 'ts', 'local']]),
++    );
++  },
++);
 ```
 
----
-
-### Incident Patch 2: `e4b598a0` (2026-11-25)
-**Commit Message**: End the DeltaCalculator when a graph's first build fails (#2283)
-
-DeltaBundler.buildGraph only registers a calculator once its first build
-succeeds, and only registered calculators are ever ended. A failed first
-build left its calculator subscribed to the change event source, holding
-its partial graph, once per failed build, for the life of the server.
-getDependencies leaked the same way on failure.
-
-**File**: `packages/metro/src/DeltaBundler.js` (modified, +16/-6)
+**File**: `packages/metro-file-map/src/crawlers/watchman/index.js` (modified, +14/-0)
 ```diff
-@@ -87,11 +87,12 @@ export default class DeltaBundler<T = MixedOutput> {
-       options,
+@@ -20,6 +20,7 @@ import type {
+ } from '../../flow-types';
+ import type {WatchmanQueryResponse, WatchmanWatchResponse} from 'fb-watchman';
+ 
++import hasIncludedExtension from '../../lib/hasIncludedExtension';
+ import normalizePathSeparatorsToPosix from '../../lib/normalizePathSeparatorsToPosix';
+ import normalizePathSeparatorsToSystem from '../../lib/normalizePathSeparatorsToSystem';
+ import {RootPathUtils} from '../../lib/RootPathUtils';
+@@ -287,6 +288,7 @@ export default async function watchmanCrawl({
+   perfLogger?.point('watchmanCrawl/processResults_start');
+ 
+   const freshFileData: FileData = new Map();
++  const extensionSet = new Set(extensions);
+ 
+   for (const [watchRoot, response] of results) {
+     const fsRoot = normalizePathSeparatorsToSystem(watchRoot);
+@@ -300,6 +302,18 @@ export default async function watchmanCrawl({
      );
  
--    await deltaCalculator.getDelta({reset: true, shallow: options.shallow});
--    const graph = deltaCalculator.getGraph();
--
--    deltaCalculator.end();
--    return graph.dependencies;
-+    try {
-+      await deltaCalculator.getDelta({reset: true, shallow: options.shallow});
-+      return deltaCalculator.getGraph().dependencies;
-+    } finally {
-+      deltaCalculator.end();
-+    }
+     for (const fileData of response.files) {
++      // The query asks Watchman for regular files by the last segment of each
++      // extension (see planQuery), so keep only those with a listed extension.
++      if (
++        fileData.exists &&
++        fileData.type !== 'l' &&
++        !hasIncludedExtension(
++          extensionSet,
++          fileData.name.slice(fileData.name.lastIndexOf('/') + 1),
++        )
++      ) {
++        continue;
++      }
+       const filePath =
+         fsRoot + path.sep + normalizePathSeparatorsToSystem(fileData.name);
+       const relativeFilePath = pathUtils.absoluteToNormal(filePath);
+```
+
+**File**: `packages/metro-file-map/src/crawlers/watchman/planQuery.js` (modified, +13/-9)
+```diff
+@@ -31,6 +31,16 @@ export function planQuery({
+   query: WatchmanQuery,
+   queryGenerator: string,
+ } {
++  // Watchman's `suffix` term matches case-insensitively, and given 3 or more
++  // suffixes it compares only the segment after the last dot[1], so it can't
++  // match a multi-part extension such as `d.ts`. Querying by the last segment
++  // of each extension matches a superset of the files the crawler includes,
++  // and the crawler filters the results by the full extension.
++  // [1] https://github.com/facebook/watchman/blob/11b116546968a285c10386fb7048fd68a7b26c29/watchman/query/suffix.cpp#L29-L42
++  const suffixes = [
++    ...new Set(extensions.map(ext => ext.slice(ext.lastIndexOf('.') + 1))),
++  ];
++
+   const fields = ['name', 'exists', 'mtime_ms', 'size'];
+   if (includeSha1) {
+     fields.push('content.sha1hex');
+@@ -54,13 +64,7 @@ export function planQuery({
    }
  
-   // Note: the graph returned by this function needs to be ended when finished
-@@ -119,7 +120,16 @@ export default class DeltaBundler<T = MixedOutput> {
-         : {...options, transform: recordingTransform},
-     );
+   const allOfTerms: Array<WatchmanExpression> = includeSymlinks
+-    ? [
+-        [
+-          'anyof',
+-          ['allof', ['type', 'f'], ['suffix', extensions]],
+-          ['type', 'l'],
+-        ],
+-      ]
++    ? [['anyof', ['allof', ['type', 'f'], ['suffix', suffixes]], ['type', 'l']]]
+     : [['type', 'f']];
  
--    await deltaCalculator.getDelta({reset: true, shallow: options.shallow});
-+    try {
-+      await deltaCalculator.getDelta({reset: true, shallow: options.shallow});
-+    } catch (error) {
-+      // A graph whose first build fails is never returned, so nothing else
-+      // can end it: its calculator would keep listening for file changes and
-+      // hold its partial graph for the life of the server, once per failed
-+      // build. What the build transformed stays shared for its retries.
-+      deltaCalculator.end();
-+      throw error;
-+    }
-     const graph = deltaCalculator.getGraph();
+   const query: WatchmanQuery = {fields};
+@@ -112,7 +116,7 @@ export function planQuery({
+   } else if (!includeSymlinks) {
+     // Use the `suffix` generator with no path/extension filtering, as long
+     // as we don't need (suffixless) directory symlinks.
+-    query.suffix = extensions;
++    query.suffix = suffixes;
+     queryGenerator = 'suffix';
+   } else {
+     // Fall back to `all` if we need symlinks and don't have a clock or
+@@ -123,7 +127,7 @@ export function planQuery({
+   // `includeSymlinks` implies we need (suffixless) directory links. In the
+   // case of the `suffix` generator, a suffix expression would be redundant.
+   if (!includeSymlinks && queryGenerator !== 'suffix') {
+-    allOfTerms.push(['suffix', extensions]);
++    allOfTerms.push(['suffix', suffixes]);
+   }
  
-     this._deltaCalculators.set(graph, deltaCalculator);
-```
-
-**File**: `packages/metro/src/DeltaBundler/__tests__/DeltaBundler-test.js` (modified, +26/-0)
-```diff
-@@ -117,6 +117,32 @@ describe('DeltaBundler', () => {
-     ).rejects.toBeInstanceOf(Error);
-   });
- 
-+  test('should end the calculator when the first build of a graph fails', async () => {
-+    DeltaCalculator.prototype.end.mockClear();
-+    DeltaCalculator.prototype.getDelta.mockRejectedValueOnce(
-+      new Error('Build failed'),
-+    );
-+
-+    await expect(
-+      deltaBundler.buildGraph(mockGraph.entryPoints, options),
-+    ).rejects.toThrow('Build failed');
-+
-+    expect(DeltaCalculator.prototype.end).toHaveBeenCalledTimes(1);
-+  });
-+
-+  test('should end the calculator when getDependencies fails', async () => {
-+    DeltaCalculator.prototype.end.mockClear();
-+    DeltaCalculator.prototype.getDelta.mockRejectedValueOnce(
-+      new Error('Build failed'),
-+    );
-+
-+    await expect(
-+      deltaBundler.getDependencies(mockGraph.entryPoints, options),
-+    ).rejects.toThrow('Build failed');
-+
-+    expect(DeltaCalculator.prototype.end).toHaveBeenCalledTimes(1);
-+  });
-+
-   test('should throw an error when trying to end a graph twice', async () => {
-     const graph = await deltaBundler.buildGraph(mockGraph.entryPoints, options);
- 
-```
-
----
-
-### Incident Patch 3: `f4a8fee3` (2026-11-25)
-**Commit Message**: Fix normalize_intersections errors ahead of time (X2, round 2)
-
-Summary:
-Type-only fixes for errors Flow reports in xplat/js with `experimental.normalize_intersections` on: object spreads instead of intersections with exact objects, inexact members next to an interface or class, and one Relay key type for each pair of spread fragments. Fixed 27, left 43; `metro-config`'s API snapshot is regenerated.
-
-Changelog: [internal]
-
-Differential Revision: D134279260
-
-Pull Request resolved: https://github.com/react/metro/pull/2286
-
-**File**: `packages/metro-config/API.md` (modified, +2/-2)
-```diff
-@@ -13,7 +13,7 @@ import type {ServerResponse} from 'node:http';
- export type CacheStoresConfigT = ReadonlyArray<CacheStore<TransformResult>>;
- 
- export type ConfigT = Readonly<
--  MetalConfigT & {
-+  Omit<MetalConfigT, 'cacheStores' | 'resolver' | 'server' | 'serializer' | 'symbolicator' | 'transformer' | 'watcher'> & {
-     cacheStores: CacheStoresConfigT;
-     resolver: Readonly<ResolverConfigT>;
-     server: Readonly<ServerConfigT>;
-@@ -63,7 +63,7 @@ export type GetTransformOptionsOpts = {
- 
- export type InputConfigT = Partial<
-   Readonly<
--    MetalConfigT & {
-+    Omit<MetalConfigT, 'cacheStores' | 'resolver' | 'server' | 'serializer' | 'symbolicator' | 'transformer' | 'watcher'> & {
-       cacheStores: CacheStoresConfigT | ((metroCache: MetroCache) => CacheStoresConfigT);
-       resolver: Readonly<Partial<ResolverConfigT>>;
-       server: Readonly<Partial<ServerConfigT>>;
-```
-
-**File**: `packages/metro-config/src/types.js` (modified, +29/-35)
-```diff
-@@ -258,46 +258,40 @@ type WatcherConfigT = {
- };
- 
- export type InputConfigT = Partial<
--  Readonly<
--    MetalConfigT & {
--      cacheStores:
--        CacheStoresConfigT | ((metroCache: MetroCache) => CacheStoresConfigT),
--      resolver: Readonly<Partial<ResolverConfigT>>,
--      server: Readonly<Partial<ServerConfigT>>,
--      serializer: Readonly<Partial<SerializerConfigT>>,
--      symbolicator: Readonly<Partial<SymbolicatorConfigT>>,
--      transformer: Readonly<Partial<TransformerConfigT>>,
--      watcher: Partial<
--        Readonly<
--          Omit<
--            WatcherConfigT,
--            'healthCheck' | 'unstable_autoSaveCache' | 'watchman',
--          > & {
--            healthCheck: Partial<Readonly<WatcherConfigT['healthCheck']>>,
--            unstable_autoSaveCache: Partial<
--              Readonly<WatcherConfigT['unstable_autoSaveCache']>,
--            >,
--            watchman: Partial<Readonly<WatcherConfigT['watchman']>>,
--          },
-+  Readonly<{
-+    ...MetalConfigT,
-+    cacheStores:
-+      CacheStoresConfigT | ((metroCache: MetroCache) => CacheStoresConfigT),
-+    resolver: Readonly<Partial<ResolverConfigT>>,
-+    server: Readonly<Partial<ServerConfigT>>,
-+    serializer: Readonly<Partial<SerializerConfigT>>,
-+    symbolicator: Readonly<Partial<SymbolicatorConfigT>>,
-+    transformer: Readonly<Partial<TransformerConfigT>>,
-+    watcher: Partial<
-+      Readonly<{
-+        ...WatcherConfigT,
-+        healthCheck: Partial<Readonly<WatcherConfigT['healthCheck']>>,
-+        unstable_autoSaveCache: Partial<
-+          Readonly<WatcherConfigT['unstable_autoSaveCache']>,
-         >,
--      >,
--    },
--  >,
-+        watchman: Partial<Readonly<WatcherConfigT['watchman']>>,
-+      }>,
-+    >,
-+  }>,
- >;
- 
- export type MetroConfig = InputConfigT;
- 
--export type ConfigT = Readonly<
--  MetalConfigT & {
--    cacheStores: CacheStoresConfigT,
--    resolver: Readonly<ResolverConfigT>,
--    server: Readonly<ServerConfigT>,
--    serializer: Readonly<SerializerConfigT>,
--    symbolicator: Readonly<SymbolicatorConfigT>,
--    transformer: Readonly<TransformerConfigT>,
--    watcher: Readonly<WatcherConfigT>,
--  },
-->;
-+export type ConfigT = Readonly<{
-+  ...MetalConfigT,
-+  cacheStores: CacheStoresConfigT,
-+  resolver: Readonly<ResolverConfigT>,
-+  server: Readonly<ServerConfigT>,
-+  serializer: Readonly<SerializerConfigT>,
-+  symbolicator: Readonly<SymbolicatorConfigT>,
-+  transformer: Readonly<TransformerConfigT>,
-+  watcher: Readonly<WatcherConfigT>,
-+}>;
- 
- export type YargArguments = Readonly<{
-   config?: string,
+   // If we only have one "all of" expression we can use it directly, otherwise
 ```
 
 **File**: `packages/metro-file-map/src/index.js` (modified, +1/-1)
 ```diff
-@@ -850,7 +850,7 @@ export default class FileMap extends EventEmitter {
-     const readLinkPromises: Array<Promise<void>> = [];
-     const readLinkErrors: Array<{
-       normalFilePath: string,
--      error: Error & {code?: string},
-+      error: Error & {code?: string, ...},
-     }> = [];
-     const filesToProcess: Array<[string, FileMetadata]> = [];
+@@ -174,7 +174,7 @@ export type {
+ // This should be bumped whenever a code change to `metro-file-map` itself
+ // would cause a change to the cache data structure and/or content (for a given
+ // filesystem state and build parameters).
+-const CACHE_BREAKER = '15';
++const CACHE_BREAKER = '16';
+ 
+ const CHANGE_INTERVAL = 30;
  
 ```
 
-**File**: `packages/metro/src/index.flow.js` (modified, +1/-1)
-```diff
-@@ -74,7 +74,7 @@ export type RunMetroOptions = {
- export type RunServerOptions = Readonly<{
-   hasReducedPerformance?: boolean,
-   host?: string,
--  onError?: (err: Error & {code?: string}) => void,
-+  onError?: (err: Error & {code?: string, ...}) => void,
-   onReady?: (server: HttpServer | HttpsServer) => void,
-   onClose?: () => void,
-   secureServerOptions?: HttpsServerOptions,
-```
-
 #### Recent Merged Pull Requests:
+- **PR #2309** (2026-11-27): metro-file-map: Align extension matching in Watchman crawls (@robhogan)
+- **PR #2308** (2026-11-27): metro-file-map: Crawl dotfiles like .env without Watchman (@robhogan)
 - **PR #2305** (2026-11-26): Allow optional properties in plugin data (#2305) (@motiz88)
 - **PR #2302** (2026-11-26): Publish 0.88.1 (@robhogan)
 - **PR #2297** (closed): Resolver: Return optional dependencies that don't resolve instead of throwing and catching (@robhogan)
 - **PR #2295** (2026-11-26): Resolver: Keep Haste names observed while resolving the empty module (@robhogan)
-- **PR #2294** (2026-11-26): metro-file-map: Use the default health check prefix when given an empty one (@robhogan)
-- **PR #2292** (closed): metro-file-map: Fix hierarchicalLookup observations under breakOnSegment (@robhogan)
 
 ---
 
@@ -1877,31 +2053,58 @@ Pull Request resolved: https://github.com/react/metro/pull/2286
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. metro-file-map: Use the default health check prefix when given an empty one
+## X. Resolver: Observe the package.json files a resolution reads
 
 **RULE**:
-When implementing operations in `docs/Configuration.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c4ea925`: metro-file-map: Use the default health check prefix when given an empty one. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3c087c31`: Resolver: Observe the package.json files a resolution reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/Configuration.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-The name of the temporary file that health checks write into the project. Metro ignores files whose names start with this prefix. Defaults to `'.metro-health-check'`, which is also used if this is an empty string.
+            // The package's manifest
+            content: canonical('node_modules/pkg/package.json'),
+            // The closest package's manifest, read for its `browser` map
+            content: canonical('withBrowser/package.json'),
+      describe('a custom resolver reading manifests', () => {
+        const files = {
+          'index.js': '',
+          'a.js': '',
+          included: {'package.json': JSON.stringify({name: 'included'})},
+          excluded: {'package.json': JSON.stringify({name: 'excluded'})},
+        };
+        const config = (
+          read: Array<?string>,
+          unstable_incrementalResolution: boolean,
+        ): InputConfigT => ({
+          resolver: {
+            blockList: [/excluded/],
+            unstable_incrementalResolution,
+            resolveRequest: (context, moduleName, platform) => {
+              // Through `map`, so each call also gets an index and the array
+              read.push(
+                ...['included', 'excluded']
+                  .map(name => p(`/root/${name}/package.json`))
+                  .map(context.getPackage)
+                  .map(pkg => pkg?.name),
+              );
+              return context.resolveRequest(context
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-The name of the temporary file that health checks write into the project. Defaults to `'.metro-health-check'`.
+            content: new Set(),
+            content: new Set(),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c4ea925` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3c087c31` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

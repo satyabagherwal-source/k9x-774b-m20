@@ -4,24 +4,24 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "2842d7e4",
+  "source_version": "a340b121",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T01:36:37.274Z",
+  "timestamp": "2026-11-29T09:41:57.492Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `2842d7e4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T01:36:37.274Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `a340b121`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T09:41:57.492Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow/infinity:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T01:36:35.476Z  
+> **Harvest Timestamp**: 2026-11-29T09:41:55.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4775 stars
+- **Stars / Engagement**: 4778 stars
 
 ---
 
@@ -1342,11 +1342,11 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3586** (2026-11-26): **[Bug]:  Rust port: SIFT/GIST 1M HNSW query performance, recall differences, and peak RSS issues**
+  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  e7db7afb80d782150d413f366f85a953830d1332  ### Other environment information  ```Markdown CPU：AMD Ryzen 7 H 260 w/ Radeon 780M Graphics，8 核 16 线程 内存 / Swap：30 GiB RAM / 8 GiB Swap 系统：Ubuntu 26.04 LTS，Linux 7.0.0-38-generic  两端均为 Release 构建，单次只运行一端引擎，使用独立空数据库；同数据、同 SQL、同参数，索引编码均为 plain。 ```  ### Actual behavior and How to reproduce it  在 SIFT / GIST 1M HNSW 基准中观察到以下三个问题。下表为实测范围。  一、Rust 查询延迟更高、QPS 更低  数据集 | 指标 | C++                 | Rust                | Rust/C++ 比值 --          | --     | --                       | --                      | -- SIFT     | p50 | 0.57–0.59 ms | 1.45–1.52 ms | 2.46–2.64× SIFT     | p95 | 0.79–0.89 ms | 1.68–2.06 ms | 2.13–2.32× SIFT     | QPS | 1646–1660     | 647–701          | 2.35–2.57× GIST    | p50  | 1.82–1.84 ms | 3.85–4.14 ms | 2.09–2.27× GIST    | p95  | 2.36–2.48 ms | 4.46–4.92 ms |  1.80–2.08× GIST    | QPS | 542–547          | 244–261         | 2.08–2.24×  上述指标均超出 1.5× 性能观察线  二、recall@100 绝对差超过 0.01，但 Rust 更高  | 数据集 | C++ | Rust | Rust − C++ | |---|---:|---:|---:| | SIFT | 0.9832–0.9838 | 0.9953–0.9963 | +0.0115～+0.0131 | | GIST | 0.8684–0.8696 | 0.9355–0.9413 | +0.0659～+0.0729 |  按“绝对差 ≤0.01”的验收口径，两组均超线，但并非 Rust 召回退化。 由于 Rust 召回更高，上述查询性能倍数不代表同等召回率下的性能差距。  三、Rust 峰值 RSS 更高  | 数据集 | 指标 | C++ | Rust | Rust/C++ | |---|---|---:|---:|---:| | SIFT | 峰值 RSS | 1.89–1.91 GiB | 3.54 GiB | 1.85–1.87× | | SIFT | 稳态 RSS | 1.26–1.29
+
 - **Issue #3552** (2026-11-16): **[Bug] OpenCC sp_seg SIGSEGV during concurrent RAG fulltext indexing on v0.7.4**
   *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  v0.7.4 / e1bd341a2083f092f83face1d28443f8a341cd8e (official x64-v2 image; protocol 37)  ### Other environment information  ```Markdown  ```  ### Actual behavior and How to reproduce it  ## Summary  We observed an Infinity **v0.7.4** native SIGSEGV in OpenCC `sp_seg`, called from a RAG fulltext indexing worker. The inserting client subsequently timed out waiting for its Thrift reply.  We reviewed v0.7.5 source, but have **not run the workload on v0.7.5**. We are asking whether the remaining OpenCC shared-state path is safe or covered by another fix. This report does not claim a reproduced v0.7.5 regression, a confirmed data race, or a deterministic minimal reproducer.  ## Version and environment  - Image tag: `infiniflow/infinity:v0.7.4-x64-v2`. - Local Docker image ID: `sha256:223e5e12bfad4d35a1862cb21fbe58f9b00f5b30e760dfe94cb45d6311bb3d02` (an image ID, not a registry manifest digest). - Startup: `0.7.4`, `v0.7.4-0-e1bd341`, `RelWithDebInfo`, SIMD `sse2`. - Linux x86_64 container, Ubuntu 22.04 runtime, Docker Desktop/WSL2 on Windows. - Container limits: 2 CPU / 2 GiB; fresh independent data volume per run. - Java 21 custom Thrift client, **protocol index 37**, one connection/one sequential writer; fulltext flag 31. This was not a test of the official Python SDK. - Fulltext building workers: default 12 in the OpenCC-crash run; 1 in separate diagnostic contro
-
-- **Issue #3531** (2026-11-16): **[Bug]: `wal_flush = "flush_at_once"` never syncs the WAL; acknowledged databases, tables and rows are lost after a power failure**
-  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  main 5d27942c049d49039557cd357436ae51391d1575 (image `infiniflow/infinity:nightly-x64-v2` of 2026-10-18: "Release: 0.7.4 build on 2026-10-18 ... from branch: main, commit-id: -0-5d27942"), and v0.7.4 (`infiniflow/infinity:v0.7.4-x64-v2`).  ### Other environment information  ```Markdown - Hardware parameters: x86_64, 40 cores, 187 GB RAM - OS type: Linux 5.15 (Ubuntu), ext4, Docker - Others: standalone server, the shipped infinity_conf.toml with one change: [wal] wal_flush = "flush_at_once"   (GET /configs reports "wal_flush": "FlushAtOnce") ```  ### Actual behavior and How to reproduce it   The configuration documents `wal_flush` as:  ``` # flush_at_once: write and flush log each commit # only_write: write log, OS control when to flush the log, default # flush_per_second: logs are written after each commit and flushed to disk per second. ```  (docs/references/configurations.mdx: "Controls how the WAL manager flushes its logs to disk".) With `flush_at_once`, a commit that has been acknowledged should survive a power failure or OS crash. It does not: the WAL is an `std::ofstream`, and after writing a group of commit entries `WalManager::NewFlush()` only calls `ofs_.flush()`, which moves the stream buffer into the kernel page cache; nothing ever calls `fsync`/`fdatasync` on `wal.log`. A trace of the server (`strace -f -y -p <pid> -e trace=openat,write,pwrite64,w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1363,214 +1363,362 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2842d7e4` (2026-11-25)
-**Commit Message**: fix(invertedindex): update doc_id_ before BM25Score threshold check in PhraseDocIterator::Next (#3590)
+### Incident Patch 1: `a340b121` (2026-11-29)
+**Commit Message**: rust_engine: map every immutable file once and read it in place; table-level reclaim on resident pages (#3595)
 
-**File**: `src/main/config_impl.cpp` (modified, +13/-2)
+**File**: `.github/workflows/rust_engine.yml` (modified, +72/-0)
 ```diff
-@@ -2148,9 +2148,18 @@ Status Config::Init(const std::shared_ptr<std::string> &config_path, DefaultConf
-             if (config_toml.contains("buffer")) {
-                 auto buffer_config = config_toml["buffer"];
-                 auto buffer_config_table = buffer_config.as_table();
-+                if (buffer_config_table->contains("unsealed_memory_quota") && buffer_config_table->contains(MEMINDEX_MEMORY_QUOTA_OPTION_NAME)) {
-+                    return Status::InvalidConfig("Cannot specify both 'memindex_memory_quota' and 'unsealed_memory_quota' in 'buffer' field.");
-+                }
-                 for (auto &elem : *buffer_config_table) {
- 
-                     std::string var_name = std::string(elem.first);
-+                    if (var_name == "unsealed_reclaim_interval" || var_name == "unsealed_max_tables_per_round") {
-+                        continue;
-+                    }
-+                    if (var_name == "unsealed_memory_quota") {
-+                        var_name = MEMINDEX_MEMORY_QUOTA_OPTION_NAME;
-+                    }
-                     GlobalOptionIndex option_index = global_options_.GetOptionIndex(var_name);
-                     if (option_index == GlobalOptionIndex::kInvalid) {
-                         return Status::InvalidConfig(fmt::format("Unrecognized config parameter: {} in 'buffer' field", var_name));
-@@ -2207,14 +2216,16 @@ Status Config::Init(const std::shared_ptr<std::string> &config_path, DefaultConf
-                         }
-                         case GlobalOptionIndex::kMemIndexMemoryQuota: {
-                             i64 mem_index_memory_quota = DEFAULT_MEMINDEX_MEMORY_QUOTA;
--                            if (elem.second.is_string()) {
-+                            if (elem.second.is_integer() && elem.second.value_or(-1) == 0) {
-+                                mem_index_memory_quota = 0;
-+                            } else if (elem.second.is_string()) {
-                                 std::string mem_index_memory_quota_str = elem.second.value_or(DEFAULT_MEMINDEX_MEMORY_QUOTA_STR.data());
-                                 auto res = ParseByteSize(mem_index_memory_quota_str, mem_index_memory_quota);
-                                 if (!res.ok()) {
-                                     return res;
-                                 }
-                             } else {
--                                return Status::InvalidConfig("'mem_index_memory_quota' field isn't string.");
-+                                return Status::InvalidConfig("'mem_index_memory_quota' field isn't string or 0.");
-                             }
-                             std::unique_ptr<IntegerOption> mem_index_memory_quota_option =
-                                 std::make_unique<IntegerOption>(MEMINDEX_MEMORY_QUOTA_OPTION_NAME,
+@@ -110,6 +110,18 @@ jobs:
+           # rust_engine/rust-toolchain.toml is the single source of truth.
+           rustup toolchain install --profile minimal
+           rustup component add rustfmt clippy
++      # The workspace sets `[build] rustc-wrapper = "sccache"` in
++      # `rust_engine/.cargo/config.toml`, and cargo has no fallback: with the
++      # binary missing from PATH every crate fails to compile with "could not
++      # execute process `sccache`". This step installs it and points the cache
++      # at the GitHub Actions backend, so a rebuild after a cache miss is not
++      # paid twice.
++      - name: Install sccache
++        uses: mozilla-actions/sccache-action@v0.0.9
++      - name: Configure sccache
++        run: |
++          echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
++          echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
+       - name: Install clang, mold and libclang
+         # rust_engine/.cargo/config.toml builds RocksDB with clang and links
+         # with mold (`-fuse-ld=mold`), and librocksdb-sys runs bindgen, which
+@@ -281,6 +293,18 @@ jobs:
+           submodules: recursive
+       - name: Install the pinned toolchain
+         run: rustup toolchain install --profile minimal
++      # The workspace sets `[build] rustc-wrapper = "sccache"` in
++      # `rust_engine/.cargo/config.toml`, and cargo has no fallback: with the
++      # binary missing from PATH every crate fails to compile with "could not
++      # execute process `sccache`". This step installs it and points the cache
++      # at the GitHub Actions backend, so a rebuild after a cache miss is not
++      # paid twice.
++      - name: Install sccache
++        uses: mozilla-actions/sccache-action@v0.0.9
++      - name: Configure sccache
++        run: |
++          echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
++          echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
+       - name: Install clang, mold and libclang
+         # rust_engine/.cargo/config.toml builds RocksDB with clang and links
+         # with mold (`-fuse-ld=mold`), and librocksdb-sys runs bindgen, which
+@@ -367,6 +391,18 @@ jobs:
+         # `rust-toolchain.toml` lives in `rust_engine`; from the repository root
+         # rustup would pick the runner's default toolchain instead.
+         run: rustup toolchain install --profile minimal
++      # The workspace sets `[build] rustc-wrapper = "sccache"` in
++      # `rust_engine/.cargo/config.toml`, and cargo has no fallback: with the
++      # binary missing from PATH every crate fails to compile with "could not
++      # execute process `sccache`". This step installs it and points the cache
++      # at the GitHub Actions backend, so a rebuild after a cache miss is not
++      # paid twice.
++      - name: Install sccache
++        uses: mozilla-actions/sccache-action@v0.0.9
++      - name: Configure sccache
++        run: |
++          echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
++          echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
+       - name: Provide the SDK's libclang to dyld
+         # `clang-sys` links the build scripts (`librocksdb-sys` -> bindgen)
+         # against `@rpath/libclang.dylib`. On a developer machine the rpath to
+@@ -430,6 +466,18 @@ jobs:
+           submodules: recursive
+       - name: Install the pinned toolchain
+         run: rustup toolchain install --profile minimal
++      # The workspace sets `[build] rustc-wrapper = "sccache"` in
++      # `rust_engine/.cargo/config.toml`, and cargo has no fallback: with the
++      # binary missing from PATH every crate fails to compile with "could not
++      # execute process `sccache`". This step installs it and points the cache
++      # at the GitHub Actions backend, so a rebuild after a cache miss is not
++      # paid twice.
++      - name: Install sccache
++        uses: mozilla-actions/sccache-action@v0.0.9
++      - name: Configure sccache
++        run: |
++          echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
++          echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
+       - name: Install clang, mold and libclang
+         run: |
+           for attempt in 1 2 3; do
+@@ -491,6 +539,18 @@ jobs:
+           submodules: recursive
+       - name: Install the pinned toolchain
+         run: rustup toolchain install --profile minimal
++      # The workspace sets `[build] rustc-wrapper = "sccache"` in
++      # `rust_engine/.cargo/config.toml`, and cargo has no fallback: with the
++      # binary missing from PATH every crate fails to compile with "could not
++      # execute process `sccache`". This step installs it and points the cache
++      # at the GitHub Actions backend, so a rebuild after a cache miss is not
++      # paid twice.
++      - name: Install sccache
++        uses: mozilla-actions/sccache-action@v0.0.9
++      - name: Configure sccache
++        run: |
++          echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
++          echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
+       - name: Install clang, mold and libclang
+         # rust_engine/.cargo/config.t
 ```
 
-**File**: `src/storage/invertedindex/search/phrase_doc_iterator_impl.cpp` (modified, +6/-4)
+**File**: `AGENTS.md` (modified, +66/-0)
 ```diff
-@@ -87,10 +87,12 @@ bool PhraseDocIterator::Next(const RowID doc_id) {
-         }
-         if (target_doc_id == pos_iters_[0]->DocID()) {
-             bool found = GetPhraseMatchData();
--            if (found && (threshold_ <= 0.0f || BM25Score() > threshold_)) {
-+            if (found) {
-                 doc_id_ = target_doc_id;
--                UpdateBlockRangeDocID();
--                return true;
-+                if (threshold_ <= 0.0f || BM25Score() > threshold_) {
-+                    UpdateBlockRangeDocID();
-+                    return true;
-+                }
-             }
-             ++target_doc_id;
-         }
-@@ -367,4 +369,4 @@ bool PhraseDocIterator::GetSloppyPhraseMatchData() {
-     return false;
- }
+@@ -39,6 +39,40 @@ The project uses **CMake** with **Ninja** generator and requires **Clang 20+**.
+ - **Developer Shortcut** (if `ymake` is available):
+   - `ymake 1 d infinity`: Build infinity target in debug mode.
  
--} // namespace infinity
-\ No newline at end of file
-+} // namespace infinity
++### Rust Engine (rust_engine/)
++**`sccache` is required.** Every Rust workspace here (`rust_engine/`,
++`rust_poc/`, `tools/loadtest/m2v/`) sets `rustc-wrapper = "sccache"` in its
++`.cargo/config.toml`, and cargo has no fallback for a missing wrapper: a build
++without the binary fails with `could not execute process 'sccache'`.
++
++```bash
++cargo install sccache        # once per machine
++sccache --start-server       # or run it as a service (see below)
++```
++
++The cache is keyed by compiler version, crate source, features and target
++triple, so a rebuild after `cargo clean`, or a second checkout of this repo,
++reuses the results instead of recompiling (`rust_engine/target` reaches ~143 GB
++and a full rebuild takes ~5 minutes). To build without it for one command,
++cancel the wrapper with an empty variable:
++
++```bash
++RUSTC_WRAPPER= cargo build
++```
++
++A systemd user unit keeps the daemon running without a manual start:
++
++```ini
++# ~/.config/systemd/user/sccache.service
++[Service]
++Type=forking
++ExecStart=%h/.cargo/bin/sccache --start-server
++RemainAfterExit=yes
++ExecStop=%h/.cargo/bin/sccache --stop-server
++[Install]
++WantedBy=default.target
++```
++
+ ### Python SDK
+ Use `uv` for package management.
+ ```bash
+@@ -47,6 +81,38 @@ Use `uv` for package management.
+ 
+ ## 4. Testing Instructions
+ 
++### Where test data goes: `.scratch/`, never `/tmp`
++
++Every directory a test creates — data dirs, WAL, snapshots, heap dumps, logs
++from a load run — goes under the repository's `.scratch/` (gitignored), one
++subdirectory per run, e.g. `.scratch/loadtest/L-2026-11-27/`.
++
++```bash
++mkdir -p .scratch/loadtest/L-2026-11-27
++```
++
++Three reasons, and the first two are not stylistic:
++
++- **`/tmp` shares a filesystem with the system.** Filling it stops the machine,
++  not just the test: a run that writes 129 GB into `/tmp` leaves the root
++  partition at 0 bytes and every later process fails with `No space left on
++  device`, including unrelated builds.
++- **A RAM-backed directory corrupts a memory measurement.** If the data dir is
++  on tmpfs, the pages the engine writes are page cache that the kernel cannot
++  evict to disk, so the process's resident size and the page cache stop being
++  separable. An RSS or ceiling experiment run that way measures the wrong
++  thing.
++- **It is where the earlier runs are.** `.scratch/` keeps a run's output next
++  to the repo, so a later investigation can compare against it instead of
++  re-running.
++
++`rust_engine/docs/MANUAL_ACCEPTANCE.md` states the same rule for manual
++acceptance runs (`.scratch/manual/<case>/`); this section extends it to every
++test and benchmark.
++
++Do not place start/stop scripts in `.scratch/` — they are one-shot and nobody
++else can reproduce them. Only the run's *output* belongs there.
++
+ ### Unit Tests (C++)
+ - **Build**: `ymake 1 d test_main` or `cmake --build cmake-build-debug --target test_main`
+ - **Run**: `./cmake-build-debug/src/test_main`
 ```
 
-**File**: `src/unit_test/main/config_ut.cpp` (modified, +45/-0)
+**File**: `conf/benchmark_conf.toml` (modified, +4/-4)
 ```diff
-@@ -258,3 +258,48 @@ TEST_F(ConfigTest, TestValidValues) {
-     // persistence
-     EXPECT_EQ(config.PersistenceDir(), "/var/infinity/persistence");
- }
-+
-+TEST_F(ConfigTest, TestDefaultConfWithRustUnsealedOptions) {
-+    using namespace infinity;
-+    std::shared_ptr<std::string> path = std::make_shared<std::string>("conf/infinity_conf.toml");
-+    Config config;
-+    auto status = config.Init(path, nullptr);
-+    ASSERT_TRUE(status.ok()) << status.message();
-+    EXPECT_EQ(config.MemIndexMemoryQuota(), 1024l * 1024l * 1024l);
-+}
-+
-+TEST_F(ConfigTest, TestUnsealedMemoryQuotaZeroAndDuplicate) {
-+    using namespace infinity;
-+    std::ifstream base_in("conf/infinity_conf.toml");
-+    ASSERT_TRUE(base_in.is_open());
-+    std::string base_content((std::istreambuf_iterator<char>(base_in)), std::istreambuf_iterator<char>());
-+
-+    const std::string zero_path = "/tmp/test_unsealed_zero.toml";
-+    {
-+        std::string zero_content = base_content;
-+        auto pos = zero_content.find("unsealed_memory_quota    = \"1GB\"");
-+        ASSERT_NE(pos, std::string::npos);
-+        zero_content.replace(pos, std::string("unsealed_memory_quota    = \"1GB\"").size(), "unsealed_memory_quota = 0");
-+        std::ofstream out(zero_path);
-+        out << zero_content;
-+    }
-+    Config zero_cfg;
-+    auto zero_status = zero_cfg.Init(std::make_shared<std::string>(zero_path), nullptr);
-+    ASSERT_TRUE(zero_status.ok()) << zero_status.message();
-+    EXPECT_EQ(zero_cfg.MemIndexMemoryQuota(), 0);
-+    std::remove(zero_path.c_str());
-+
-+    const std::string dup_path = "/tmp/test_unsealed_dup.toml";
-+    {
-+        std::string dup_content = base_content;
-+        auto pos = dup_content.find("unsealed_memory_quota    = \"1GB\"");
-+        ASSERT_NE(pos, std::string::npos);
-+        dup_content.insert(pos, "memindex_memory_quota = \"4GB\"\n");
-+        std::ofstream out(dup_path);
-+        out << dup_content;
-+    }
-+    Config dup_cfg;
-+    auto dup_status = dup_cfg.Init(std::make_shared<std::string>(dup_path), nullptr);
-+    EXPECT_EQ(dup_status.code(), ErrorCode::kInvalidConfig);
-+    std::remove(dup_path.c_str());
-+}
+@@ -47,7 +47,7 @@ mem_index_capacity       = 65536
+ snapshot_dir            = "/var/infinity/snapshots"
+ 
+ [buffer]
+-buffer_manager_size      = "4GB"
++# buffer_manager_size      = "4GB"  # default: 90% of physical memory
+ lru_num                  = 7
+ temp_dir                 = "/var/infinity/tmp"
+ result_cache             = "off"
+@@ -59,9 +59,9 @@ checkpoint_interval           = "86400s"
+ wal_compact_threshold         = "1GB"
+ 
+ # flush_at_once: write and flush log each commit
+-# only_write: write log, OS control when to flush the log, default
+-# flush_per_second: logs are written after each commit and flushed to disk per second.
+-wal_flush                     = "only_write"
++# only_write: write log, OS control when to flush the log
++# flush_per_second: logs are written after each commit and flushed to disk per second. (Default)
++wal_flush                     = "flush_per_second"
+ 
+ [resource]
+ resource_dir                  = "/usr/share/infinity/resource"
 ```
 
-**File**: `src/unit_test/storage/invertedindex/search/query_match_ut.cpp` (modified, +65/-0)
+**File**: `conf/follower.toml` (modified, +4/-4)
 ```diff
-@@ -319,6 +319,71 @@ TEST_P(QueryMatchTest, bmw_heap_differential) {
-     EXPECT_TRUE(txn_mgr->CommitTxn(txn).ok());
- }
+@@ -53,7 +53,7 @@ secret_key               = "minioadmin"
+ enable_https             = false
  
-+TEST_P(QueryMatchTest, test_phrase_top_k_threshold_updates_doc_id) {
-+    datas_.clear();
-+    datas_.push_back({"0", "d0", "one of"});
-+    datas_.push_back({"1", "d1", "one of a b c d e f g h i j k l m n o p q r s t u v w x y z"});
-+    datas_.push_back({"2", "d2", "one of x y z"});
-+    datas_.push_back({"3", "d3", "one of one of"});
-+
-+    std::string db_name = "default_db";
-+    std::string table_name = "phrase_topk_tbl";
-+    std::string index_name = "phrase_topk_idx";
-+
-+    CreateDBAndTable(db_name, table_name);
-+    InsertData(db_name, table_name);
-+    CreateIndex(db_name, table_name, index_name, "standard");
-+
-+    Storage *storage = InfinityContext::instance().storage();
-+    NewTxnManager *txn_mgr = storage->new_txn_manager();
-+    auto *txn = txn_mgr->BeginTxn(std::make_unique<std::string>("phrase topk"), TransactionType::kRead);
-+    auto [table_info, status] = txn->GetTableInfo(db_name, table_name);
-+    ASSERT_TRUE(status.ok());
-+
-+    std::shared_ptr<IndexReader> index_reader;
-+    status = txn->GetFullTextIndexReader(db_name, table_name, index_reader);
-+    ASSERT_TRUE(status.ok());
-+
-+    auto run_top_k = [&](EarlyTermAlgo algo, bool use_threshold, u32 topn) {
-+        QueryBuilder query_builder(table_info);
-+        query_builder.Init(index_reader);
-+        SearchDriver driver(query_builder.GetColumn2Analyzer(), "text");
-+        FullTextQueryContext context(FulltextSimilarity::kBM25, BM25Params{}, MinimumShouldMatchOption{}, RankFeaturesOption{}, topn);
-+        context.early_term_algo_ = algo;
-+        context.query_tree_ = driver.ParseSingleWithFields("text", "\"one of\"");
-+        std::unique_ptr<DocIterator> doc_iterator = query_builder.CreateSearch(context);
-+        EXPECT_NE(doc_iterator, nullptr);
-+        std::vector<float> scores(topn, 0.0f);
-+        std::vector<RowID> row_ids(topn);
-+        FullTextScoreResultHeap result_heap(topn, scores.data(), row_ids.data());
-+        while (doc_iterator->Next()) {
-+            if (result_heap.AddResult(doc_iterator->Score(), doc_iterator->DocID()) && use_threshold) {
-+                doc_iterator->UpdateScoreThreshold(result_heap.GetScoreThreshold());
-+            }
-+        }
-+        std::vector<std::pair<RowID, float>> top;
-+        for (size_t i = 0; i < result_heap.GetResultSize(); ++i) {
-+            top.emplace_back(row_ids[i], scores[i]);
-+        }
-+        std::sort(top.begin(), top.end(), [](const auto &lhs, const auto &rhs) {
-+            if (lhs.second != rhs.second) {
-+                return lhs.second > rhs.second;
-+            }
-+            return lhs.first < rhs.first;
-+        });
-+        return top;
-+    };
-+
-+    auto naive_top1 = run_top_k(EarlyTermAlgo::kNaive, false, 1);
-+    auto wand_top1 = run_top_k(EarlyTermAlgo::kBMW, true, 1);
-+    ASSERT_EQ(naive_top1.size(), 1u);
-+    ASSERT_EQ(wand_top1.size(), 1u);
-+    EXPECT_EQ(wand_top1[0].first, naive_top1[0].first);
-+    EXPECT_FLOAT_EQ(wand_top1[0].second, naive_top1[0].second);
-+
-+    EXPECT_TRUE(txn_mgr->CommitTxn(txn).ok());
-+}
-+
- void QueryMatchTest::CreateDBAndTable(const std::string &db_name, const std::string &table_name) {
-     std::vector<std::shared_ptr<ColumnDef>> column_defs;
-     {
+ [buffer]
+-buffer_manager_size      = "4GB"
++# buffer_manager_size      = "4GB"  # default: 90% of physical memory
+ lru_num                  = 7
+ temp_dir                 = "/var/infinity/follower/tmp"
+ 
+@@ -65,9 +65,9 @@ checkpoint_interval      = "86400s"
+ wal_compact_threshold         = "1GB"
+ 
+ # flush_at_once: write and flush log each commit
+-# only_write: write log, OS control when to flush the log, default
+-# flush_per_second: logs are written after each commit and flushed to disk per second.
+-wal_flush                     = "only_write"
++# only_write: write log, OS control when to flush the log
++# flush_per_second: logs are written after each commit and flushed to disk per second. (Default)
++wal_flush                     = "flush_per_second"
+ 
+ [resource]
+ resource_dir                  = "/var/infinity/follower/resource"
+```
+
+**File**: `conf/infinity_conf.toml` (modified, +8/-5)
+```diff
+@@ -47,11 +47,14 @@ mem_index_capacity       = 65536
+ snapshot_dir            = "/var/infinity/snapshots"
+ 
+ [buffer]
+-buffer_manager_size      = "4GB"
++# Left unset on purpose: 90% of this machine's physical memory, or the cgroup
++# limit when the process runs under one. Pin a value only to cap below that.
++# buffer_manager_size    = "4GB"
+ lru_num                  = 7
+ temp_dir                 = "/var/infinity/tmp"
+ result_cache             = "off"
+-unsealed_memory_quota    = "1GB"
++# Half of buffer_manager_size (including the derived default) when omitted.
++# unsealed_memory_quota  = "1GB"
+ # Periodic reclaim of memory that is not on disk yet (buffer + index tails):
+ # tables nobody writes any more would otherwise hold it until the process ends.
+ # A round sorts every such table by fused size/age ranks and dumps until the
+@@ -70,9 +73,9 @@ checkpoint_interval      = "86400s"
+ wal_compact_threshold         = "1GB"
+ 
+ # flush_at_once: write and flush log each commit
+-# only_write: write log, OS control when to flush the log, default
+-# flush_per_second: logs are written after each commit and flushed to disk per second.
+-wal_flush                     = "only_write"
++# only_write: write log, OS control when to flush the log
++# flush_per_second: logs are written after each commit and flushed to disk per second. (Default)
++wal_flush                     = "flush_per_second"
+ 
+ [resource]
+ resource_dir                  = "/usr/share/infinity/resource"
+```
+
+**File**: `conf/infinity_minio_conf.toml` (modified, +4/-4)
+```diff
+@@ -50,7 +50,7 @@ enable_https             = false
+ # enable_https             = false
+ 
+ [buffer]
+-buffer_manager_size      = "4GB"
++# buffer_manager_size      = "4GB"  # default: 90% of physical memory
+ lru_num                  = 7
+ temp_dir                 = "/var/infinity/tmp"
+ result_cache             = "off"
+@@ -62,9 +62,9 @@ checkpoint_interval      = "86400s"
+ wal_compact_threshold         = "1GB"
+ 
+ # flush_at_once: write and flush log each commit
+-# only_write: write log, OS control when to flush the log, default
+-# flush_per_second: logs are written after each commit and flushed to disk per second.
+-wal_flush                     = "only_write"
++# only_write: write log, OS control when to flush the log
++# flush_per_second: logs are written after each commit and flushed to disk per second. (Default)
++wal_flush                     = "flush_per_second"
+ 
+ [resource]
+ resource_dir                  = "/usr/share/infinity/resource"
+```
+
+**File**: `conf/leader.toml` (modified, +4/-4)
+```diff
+@@ -53,7 +53,7 @@ secret_key               = "minioadmin"
+ enable_https             = false
+ 
+ [buffer]
+-buffer_manager_size      = "4GB"
++# buffer_manager_size      = "4GB"  # default: 90% of physical memory
+ lru_num                  = 7
+ temp_dir                 = "/var/infinity/leader/tmp"
+ 
+@@ -65,9 +65,9 @@ checkpoint_interval      = "86400s"
+ wal_compact_threshold         = "1GB"
+ 
+ # flush_at_once: write and flush log each commit
+-# only_write: write log, OS control when to flush the log, default
+-# flush_per_second: logs are written after each commit and flushed to disk per second.
+-wal_flush                     = "only_write"
++# only_write: write log, OS control when to flush the log
++# flush_per_second: logs are written after each commit and flushed to disk per second. (Default)
++wal_flush                     = "flush_per_second"
+ 
+ [resource]
+ resource_dir                  = "/var/infinity/leader/resource"
+```
+
+**File**: `conf/learner.toml` (modified, +4/-4)
+```diff
+@@ -53,7 +53,7 @@ secret_key               = "minioadmin"
+ enable_https             = false
+ 
+ [buffer]
+-buffer_manager_size      = "4GB"
++# buffer_manager_size      = "4GB"  # default: 90% of physical memory
+ lru_num                  = 7
+ temp_dir                 = "/var/infinity/learner/tmp"
+ 
+@@ -65,9 +65,9 @@ checkpoint_interval      = "86400s"
+ wal_compact_threshold         = "1GB"
+ 
+ # flush_at_once: write and flush log each commit
+-# only_write: write log, OS control when to flush the log, default
+-# flush_per_second: logs are written after each commit and flushed to disk per second.
+-wal_flush                     = "only_write"
++# only_write: write log, OS control when to flush the log
++# flush_per_second: logs are written after each commit and flushed to disk per second. (Default)
++wal_flush                     = "flush_per_second"
+ 
+ [resource]
+ resource_dir                  = "/var/infinity/learner/resource"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3595** (2026-11-29): rust_engine: map every immutable file once and read it in place; table-level reclaim on resident pages (@yuzhichang)
+- **PR #3593** (2026-11-26): rust_engine: build the storage crate on Windows (@yingfeng)
+- **PR #3592** (2026-11-26): perf(rust_engine): fix HNSW ef inflation, skip redundant plain rerank, and optimize graph traversal (@yuzhichang)
 - **PR #3591** (closed): fix(config): accept Rust unsealed_* buffer options in C++ config parser (@yuzhichang)
 - **PR #3590** (2026-11-25): fix(invertedindex): update doc_id_ before BM25Score threshold check in PhraseDocIterator::Next (@yuzhichang)
 - **PR #3589** (2026-11-25): rust_engine: read phrase child positions lazily on sealed segments (@yuzhichang)
-- **PR #3588** (2026-11-25): test: add RAGFlow production load test Go/model2vec-rs harness (@yuzhichang)
-- **PR #3587** (2026-11-24): rust_engine: align COPY/JSONL import, fulltext chunks & query parsing, and optimize WAND (@yuzhichang)
-- **PR #3585** (2026-11-24): rust_engine: fix five concurrency defects the index-combination soak (@yingfeng)
 
 ---
 
@@ -1590,44 +1738,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. invertedindex): update doc_id_ before BM25Score threshold check in PhraseDocIter
+## X. rust_engine: map every immutable file once and read it in place; table-level rec
 
 **RULE**:
-When implementing operations in `src/main/config_impl.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/rust_engine.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2842d7e4`: invertedindex): update doc_id_ before BM25Score threshold check in PhraseDocIterator::Next. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a340b121`: rust_engine: map every immutable file once and read it in place; table-level reclaim on resident pages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/main/config_impl.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust_engine.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-                if (buffer_config_table->contains("unsealed_memory_quota") && buffer_config_table->contains(MEMINDEX_MEMORY_QUOTA_OPTION_NAME)) {
-                    return Status::InvalidConfig("Cannot specify both 'memindex_memory_quota' and 'unsealed_memory_quota' in 'buffer' field.");
-                }
-                    if (var_name == "unsealed_reclaim_interval" || var_name == "unsealed_max_tables_per_round") {
-                        continue;
-                    }
-                    if (var_name == "unsealed_memory_quota") {
-                        var_name = MEMINDEX_MEMORY_QUOTA_OPTION_NAME;
-                    }
-                            if (elem.second.is_integer() && elem.second.value_or(-1) == 0) {
-                                mem_index_memory_quota = 0;
-                            } else if (elem.second.is_string()) {
-                                return Status::InvalidConfig("'mem_index_memory_quota' field isn't string or 0.");
+      # The workspace sets `[build] rustc-wrapper = "sccache"` in
+      # `rust_engine/.cargo/config.toml`, and cargo has no fallback: with the
+      # binary missing from PATH every crate fails to compile with "could not
+      # execute process `sccache`". This step installs it and points the cache
+      # at the GitHub Actions backend, so a rebuild after a cache miss is not
+      # paid twice.
+      - name: Install sccache
+        uses: mozilla-actions/sccache-action@v0.0.9
+      - name: Configure sccache
+        run: |
+          echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
+          echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
+      # The workspace sets `[build] rustc-wrapper = "sccache"` in
+      # `rust_engine/.cargo/config.toml`, and cargo has no fallback: with the
+      # binary missing from PATH every crate fails to compile with "could not
+      # execute process `sccache`". This step installs it and points the cache
+      # at the GitHub Actions backend, so a rebuild after a cache miss is not
+      # paid twice.
+      - name: Install sccache
+        uses: mozilla-actions/sccache-action@v0.0.9
+      - name: Configure sccache
+        run: |
+          echo "SCCACHE_GHA_E
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-                            if (elem.second.is_string()) {
-                                return Status::InvalidConfig("'mem_index_memory_quota' field isn't string.");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2842d7e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a340b121` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

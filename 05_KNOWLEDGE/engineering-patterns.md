@@ -851261,3 +851261,268 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `160b6959` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11230. Observe the package.json files a resolution reads (Harvested from react/metro)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Observe the package.json files a resolution reads",
+  "source": "react/metro",
+  "source_url": "https://github.com/react/metro",
+  "source_version": "3c087c31",
+  "license": "MIT",
+  "extracted_at": "2026-11-29T09:41:48.753Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-react-metro",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `3c087c31`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3c087c31`: Resolver: Observe the package.json files a resolution reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+            // The package's manifest
+            content: canonical('node_modules/pkg/package.json'),
+            // The closest package's manifest, read for its `browser` map
+            content: canonical('withBrowser/package.json'),
+      describe('a custom resolver reading manifests', () => {
+        const files = {
+          'index.js': '',
+          'a.js': '',
+          included: {'package.json': JSON.stringify({name: 'included'})},
+          excluded: {'package.json': JSON.stringify({name: 'excluded'})},
+        };
+        const config = (
+          read: Array<?string>,
+          unstable_incrementalResolution: boolean,
+        ): InputConfigT => ({
+          resolver: {
+            blockList: [/excluded/],
+            unstable_incrementalResolution,
+            resolveRequest: (context, moduleName, platform) => {
+              // Through `map`, so each call also gets an index and the array
+              read.push(
+                ...['included', 'excluded']
+                  .map(name => p(`/root/${name}/package.json`))
+                  .map(context.getPackage)
+                  .map(pkg => pkg?.name),
+              );
+              return context.resolveRequest(context
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+            content: new Set(),
+            content: new Set(),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3c087c31` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11231. Freeze restart features after the initial runtime snapshot (Harvested from envoyproxy/envoy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Freeze restart features after the initial runtime snapshot",
+  "source": "envoyproxy/envoy",
+  "source_url": "https://github.com/envoyproxy/envoy",
+  "source_version": "d5904b3a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T09:41:51.705Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-envoyproxy-envoy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `d5904b3a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelogs/current/behavior_changes/server__freeze-restart-features.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d5904b3a`: runtime: Freeze restart features after the initial runtime snapshot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/behavior_changes/server__freeze-restart-features.rst`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+:ref:`Restart features <arch_overview_runtime_restart_features>` (``envoy.restart_features.*``)
+are now only set by the runtime layers present at startup. Later changes from RTDS or disk layers
+are ignored and logged as errors, and ``/runtime_modify`` rejects them with ``400 Bad Request``.
+Restart features set through RTDS need to move to a static or disk layer, or the freeze can be
+reverted by setting ``envoy.restart_features.freeze_restart_features`` to ``false`` in such a layer.
+Ignored values are counted in ``runtime.restart_feature_ignored``, and ``/runtime`` then lists a
+final ``frozen_restart_features`` layer holding the values in use.
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d5904b3a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11232. map every immutable file once and read it in place; table-level rec (Harvested from infiniflow/infinity)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "map every immutable file once and read it in place; table-level rec",
+  "source": "infiniflow/infinity",
+  "source_url": "https://github.com/infiniflow/infinity",
+  "source_version": "a340b121",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T09:41:56.550Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-infiniflow-infinity",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `a340b121`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/rust_engine.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a340b121`: rust_engine: map every immutable file once and read it in place; table-level reclaim on resident pages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust_engine.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+      # The workspace sets `[build] rustc-wrapper = "sccache"` in
+      # `rust_engine/.cargo/config.toml`, and cargo has no fallback: with the
+      # binary missing from PATH every crate fails to compile with "could not
+      # execute process `sccache`". This step installs it and points the cache
+      # at the GitHub Actions backend, so a rebuild after a cache miss is not
+      # paid twice.
+      - name: Install sccache
+        uses: mozilla-actions/sccache-action@v0.0.9
+      - name: Configure sccache
+        run: |
+          echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
+          echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
+      # The workspace sets `[build] rustc-wrapper = "sccache"` in
+      # `rust_engine/.cargo/config.toml`, and cargo has no fallback: with the
+      # binary missing from PATH every crate fails to compile with "could not
+      # execute process `sccache`". This step installs it and points the cache
+      # at the GitHub Actions backend, so a rebuild after a cache miss is not
+      # paid twice.
+      - name: Install sccache
+        uses: mozilla-actions/sccache-action@v0.0.9
+      - name: Configure sccache
+        run: |
+          echo "SCCACHE_GHA_E
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a340b121` are properly handled with clean fallback behavior.

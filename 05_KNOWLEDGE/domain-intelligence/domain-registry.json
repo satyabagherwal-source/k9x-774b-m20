@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T09:18:12.247Z",
-  "total_records": 2957,
+  "last_updated": "2026-11-29T09:42:37.100Z",
+  "total_records": 2958,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1071,
+      "total": 1072,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1151,7 +1151,8 @@
         "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants",
         "DOM-D-0F21444C",
         "DOM-D-F1C6103C",
-        "DOM-D-F10F1A65"
+        "DOM-D-F10F1A65",
+        "DOM-D-1D25D05E"
       ]
     },
     "E": {
@@ -11409,8 +11410,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "621cec3c551ddf12c9ff69bc275902f328cad47bd1131fa7d026a2cbe9a62b3b",
-      "created_at": "2026-11-28T13:55:50.639Z"
+      "content_hash": "9d1dd4cf27d9ef3723bcdc80826f4560b146a9282e55e9ddfd83514ee47e5e34",
+      "created_at": "2026-11-29T09:41:52.876Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -16573,8 +16574,8 @@
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "repository": "react/metro",
-      "content_hash": "917108042d789687bfa4d0d2f31cf7c85a30eff84d7b9c1c394b0deea6771abe",
-      "created_at": "2026-11-27T02:18:18.890Z"
+      "content_hash": "5a0f243591047c4b40dad06c595b4afbf590a9429f8c9266c07eec4bacbb8213",
+      "created_at": "2026-11-29T09:41:49.959Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants",
@@ -16642,8 +16643,8 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-learnings-technical-construction-intelligence-react-metro-learnings-.md",
       "repository": "react-metro-learnings",
-      "content_hash": "7e8b2988e140246db00ef1545404ad536b73969193849de76f1348079c85e50e",
-      "created_at": "2026-11-27T02:18:24.185Z"
+      "content_hash": "e59f6885e2de78393b92957c3cdfea9e669d42d0c7d62db94204aaa751c9ebfd",
+      "created_at": "2026-11-29T09:42:37.100Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants",
@@ -23924,8 +23925,8 @@
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "repository": "topgrade-rs/topgrade",
-      "content_hash": "049b12d78fe994458adc9b1ab9adecde289272e3bd300bda3d49a6ea41ae98b9",
-      "created_at": "2026-11-27T05:30:06.858Z"
+      "content_hash": "fb98c8d7a38e4f949e3ffe48293db9bc92c9f605bd78c5fca4d0a2ab54993379",
+      "created_at": "2026-11-29T09:41:44.299Z"
     },
     "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
@@ -23933,8 +23934,8 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-learnings-architecture-intelligence-topgrade-rs-topgrade-le.md",
       "repository": "topgrade-rs-topgrade-learnings",
-      "content_hash": "14d0b2e5e8c498e58debe893933a1e57812a4a0f3202f8222f211ae67fd9fabd",
-      "created_at": "2026-11-27T05:30:24.588Z"
+      "content_hash": "1d49fc3e3c76b72f3734c5dfb884c4005caa1886652d81578a1a5618a615e243",
+      "created_at": "2026-11-29T09:42:35.008Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants",
@@ -25959,8 +25960,8 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-learnings-research-knowledge-intelligence-hf-prunaai-p-h3-.md",
       "repository": "hf-prunaai-p-h3-image-learnings",
-      "content_hash": "343aa978eba76b14cde216213e82b1778351764c93f0afc7309701408efd11eb",
-      "created_at": "2026-11-26T01:36:41.061Z"
+      "content_hash": "adbf99c6a5271825c4485b121d35ba88f011b22b6d7e670df7ee644614076787",
+      "created_at": "2026-11-29T09:42:35.616Z"
     },
     "domain_intelligence-technical-construction-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-1jehuang-jcode-core-invariants",
@@ -34678,8 +34679,8 @@
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "2ad51fd4230381294bf756141c479c5b49aaecad75335da24250e294b2d07473",
-      "created_at": "2026-11-26T01:36:37.532Z"
+      "content_hash": "01d2936f1c91e0191e3e5a4d2f6385c3da2ff4df4992e0ca01e42f45fe5e94b7",
+      "created_at": "2026-11-29T09:41:57.722Z"
     },
     "DOM-D-2BF9F19D": {
       "record_id": "DOM-D-2BF9F19D",
@@ -39836,8 +39837,8 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-research-knowledge-intelligence-prunaai-p-image-oss-core-i.md",
       "repository": "PrunaAI/P-Image-OSS",
-      "content_hash": "c4e89af882713fc54a9d4a68b30d33ca9ca70e4f4a425687754a6c114fc18693",
-      "created_at": "2026-11-26T01:36:21.417Z"
+      "content_hash": "f3f8a98172b72ba2f8d3846978f50494bc2be2009c9a246ce41e026f73d3f664",
+      "created_at": "2026-11-29T09:41:43.229Z"
     },
     "DOM-D-03750A38": {
       "record_id": "DOM-D-03750A38",
@@ -50375,6 +50376,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T08:54:59.870Z"
+    },
+    "DOM-D-1D25D05E": {
+      "record_id": "DOM-D-1D25D05E",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): topgrade-rs/topgrade",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  \n> **Source**: github ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  \n> **Source Version**: `14f25c09`  \n> **License**: GPL-3.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "13c723a560e1d19392c0910f66678ee70c694bf93266f90084f0246085e8d79b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  \n> **Source**: github ([https://github.com/topgr -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  \n> **Source**: github ([https://github.com/topgr",
+      "provenance": {
+        "source_uri": "project://topgrade-rs-topgrade/topgrade-rs-topgrade-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T09:42:00.848Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (topgrade-rs-topgrade)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of topgrade-rs-topgrade"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T09:42:34.407Z"
     }
   }
 }

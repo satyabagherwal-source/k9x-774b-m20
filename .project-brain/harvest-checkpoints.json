@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T09:17:58.191Z",
+  "last_updated": "2026-11-29T09:41:57.232Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8361,14 +8361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-metro",
-      "content_hash": "36fe242bd778f2e3e518ceb7bea6fec4ee7baf9e3585e6701608d6dd6e0dc189",
-      "verified_at": "2026-11-27T02:18:18.293Z",
+      "content_hash": "ad9a91559ef32c2281e2b67e6bb978784a2fb741d4b1e67f8c6852d48761c928",
+      "verified_at": "2026-11-29T09:41:49.469Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T02:18:18.293Z"
+      "last_updated": "2026-11-29T09:41:49.469Z"
     },
     "Checkmarx/kics": {
       "repository": "Checkmarx/kics",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "014f791d4b578fb5e0b1494bcaced4dd4ee595e3f4eae47e31bbd7bc1665c49a",
-      "verified_at": "2026-11-28T13:55:50.175Z",
+      "content_hash": "6ed92065b7adaabe4262c0a55958da773af55b8681a3b6b23b6e929825491088",
+      "verified_at": "2026-11-29T09:41:52.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T13:55:50.175Z"
+      "last_updated": "2026-11-29T09:41:52.391Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -10356,14 +10356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topgrade-rs-topgrade",
-      "content_hash": "57659565e5d12d20053ad4f89a6b1f6493f30f2a1b0f65acb0f14a5b1281c9a4",
-      "verified_at": "2026-11-27T05:30:06.445Z",
+      "content_hash": "8d921c87574bb7838085f62deccb5a63b295d164c41bde55ef3e0cf3bdf85adf",
+      "verified_at": "2026-11-29T09:41:44.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T05:30:06.445Z"
+      "last_updated": "2026-11-29T09:41:44.029Z"
     },
     "lucide-icons/lucide": {
       "repository": "lucide-icons/lucide",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "3902e251da149fb84d6021c602e79eb2c4a8e66d71e1ecce259321cdfe642123",
-      "verified_at": "2026-11-26T20:04:31.983Z",
+      "content_hash": "2e6391e431b99510fc09c8b1b9d87205bd7f9914c0047bf3719dafc0ab43adf8",
+      "verified_at": "2026-11-29T09:41:57.231Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T20:04:31.983Z"
+      "last_updated": "2026-11-29T09:41:57.231Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -19851,14 +19851,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prunaai-p-h3-image",
-      "content_hash": "2a47d2a3947e0eaf2dfa5674c7ec5c0c5a72a8aad31e11d7ccc9c4cad23aaeb7",
-      "verified_at": "2026-11-26T01:36:21.152Z",
+      "content_hash": "f4ad8dfc7ecafa2bfd8341f3a7fa5797a3501bcc860907024c39ef07babe4ed0",
+      "verified_at": "2026-11-29T09:41:42.973Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T01:36:21.152Z"
+      "last_updated": "2026-11-29T09:41:42.973Z"
     },
     "apache/maka": {
       "repository": "apache/maka",

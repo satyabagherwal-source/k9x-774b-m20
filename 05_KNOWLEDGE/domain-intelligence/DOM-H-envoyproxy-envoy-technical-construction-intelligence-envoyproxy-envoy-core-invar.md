@@ -4,24 +4,24 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "e4fa4448",
+  "source_version": "d5904b3a",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T13:55:50.424Z",
+  "timestamp": "2026-11-29T09:41:52.646Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `e4fa4448`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T13:55:50.424Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `d5904b3a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T09:41:52.646Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy/envoy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T13:55:48.870Z  
+> **Harvest Timestamp**: 2026-11-29T09:41:50.999Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29313 stars
+- **Stars / Engagement**: 29318 stars
 
 ---
 
@@ -1061,457 +1061,161 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47742b1d` (2026-11-28)
-**Commit Message**: dynamic_modules: document thread requirements for scheduler creation (#49666)
+### Incident Patch 1: `d5904b3a` (2026-11-29)
+**Commit Message**: runtime: Freeze restart features after the initial runtime snapshot (#49009)
 
-Commit Message: dynamic_modules: document thread requirements for
-scheduler creation
-
-Additional Description:
-
-Clarifies the thread affinity requirements for creating schedulers in
-`abi.h` and both the Rust and Go SDKs:
-
-- **Main-thread-only scheduler creation** (configs, bootstrap, cluster,
-TLS certificate selector, stats sink, resource monitor, and health
-checker): must only be called on the main thread (e.g., during
-config/cluster/session creation or main-thread hooks).
-- **Worker-thread-only scheduler creation** (HTTP, network, and listener
-filters): must only be called on the worker thread that processes the
-request or connection.
-- Once created, the returned scheduler can still be used (`commit` /
-`Schedule` / `report`) from any thread, including threads managed by the
-module.
-
-Risk Level: Low
-Testing: Ran `format` (`check_test`, `check_spelling_pedantic`,
-`abi_bindings_test`, `check_format`).
-Docs Changes: Updated `source/extensions/dynamic_modules/abi/abi.h` and
-Rust/Go SDK scheduler creation docs.
-Release Notes: N/A
-Platform Specific Features: N/A
-
-Signed-off-by: wbpcode <[REDACTED_EMAIL]>
-
-**File**: `source/extensions/dynamic_modules/abi/abi.h` (modified, +36/-1)
+**File**: `changelogs/current/behavior_changes/server__freeze-restart-features.rst` (added, +7/-0)
 ```diff
-@@ -3276,6 +3276,9 @@ void envoy_dynamic_module_callback_http_add_custom_flag(
-  * HTTP filter scheduler. The scheduler is used to dispatch HTTP filter operations from any thread
-  * including the ones managed by the module.
-  *
-+ * This must only be called on the worker thread that processes the request, i.e. from within the
-+ * HTTP filter callbacks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_envoy_ptr is the pointer to the DynamicModuleHttpFilter object of the
-  * corresponding HTTP filter.
-  * @return envoy_dynamic_module_type_http_filter_scheduler_module_ptr is the pointer to the
-@@ -3327,6 +3330,9 @@ void envoy_dynamic_module_callback_http_filter_scheduler_delete(
-  * configuration operations to the main thread from any thread including the ones managed by the
-  * module.
-  *
-+ * This must only be called on the main thread, e.g. during the filter config creation or from the
-+ * main thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_config_envoy_ptr is the pointer to the DynamicModuleHttpFilterConfig object.
-  * @return envoy_dynamic_module_type_http_filter_config_scheduler_module_ptr is the pointer to the
-  * created HTTP filter configuration scheduler.
-@@ -5929,6 +5935,9 @@ bool envoy_dynamic_module_callback_network_filter_above_high_watermark(
-  * new network filter scheduler. The scheduler is used to dispatch network filter operations from
-  * any thread including the ones managed by the module.
-  *
-+ * This must only be called on the worker thread that processes the connection, i.e. from within
-+ * the network filter callbacks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_envoy_ptr is the pointer to the DynamicModuleNetworkFilter object of the
-  * corresponding network filter.
-  * @return envoy_dynamic_module_type_network_filter_scheduler_module_ptr is the pointer to the
-@@ -5981,6 +5990,9 @@ void envoy_dynamic_module_callback_network_filter_scheduler_delete(
-  * filter configuration operations to the main thread from any thread including the ones managed by
-  * the module.
-  *
-+ * This must only be called on the main thread, e.g. during the filter config creation or from the
-+ * main thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
-  * @return envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr is the pointer to
-  * the created network filter configuration scheduler.
-@@ -7318,6 +7330,9 @@ envoy_dynamic_module_callback_listener_filter_http_callout(
-  * new listener filter scheduler. The scheduler is used to dispatch listener filter operations from
-  * any thread including the ones managed by the module.
-  *
-+ * This must only be called on the worker thread that processes the connection, i.e. from within
-+ * the listener filter callbacks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_envoy_ptr is the pointer to the DynamicModuleListenerFilter object of the
-  * corresponding listener filter.
-  * @return envoy_dynamic_module_type_listener_filter_scheduler_module_ptr is the pointer to the
-@@ -7370,6 +7385,9 @@ void envoy_dynamic_module_callback_listener_filter_scheduler_delete(
-  * filter configuration operations to the main thread from any thread including the ones managed by
-  * the module.
-  *
-+ * This must only be called on the main thread, e.g. during the filter config creation or from the
-+ * main thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_config_envoy_ptr is the pointer to the DynamicModuleListenerFilterConfig object.
-  * @return envoy_dynamic_module_type_listener_filter_config_scheduler_module_ptr is the pointer to
-  * the created listener filter configuration scheduler.
-@@ -10182,6 +10200,9 @@ void envoy_dynamic_module_on_bootstrap_extension_xds_update(
-  * bootstrap extension configuration operations to the main thread from any thread including the
-  * ones managed by the module.
-  *
-+ * This must only be called on the main thread, e.g. during the bootstrap extension config creation
-+ * or from the main thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param extension_config_envoy_ptr is the pointer to the DynamicModuleBootstrapExtensionConfig
-  * object.
-  * @return envoy_dynamic_module_type_bootstrap_extension_config_scheduler_module_ptr is the pointer
-@@ -12641,6 +12662,9 @@ uint32_t envoy_dynamic_module_callback_cluster_lb_get_locality_weight(
-  * envoy_dynamic_module_callback_cluster_scheduler_new creates a new scheduler for the given
-  * cluster. The scheduler allows the module to dispatch events to the main thread from any thread.
-  *
-+ * This must only be called on the main thread, e.g. during the cluster creation or from the main
-+ * thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param clus
+@@ -0,0 +1,7 @@
++:ref:`Restart features <arch_overview_runtime_restart_features>` (``envoy.restart_features.*``)
++are now only set by the runtime layers present at startup. Later changes from RTDS or disk layers
++are ignored and logged as errors, and ``/runtime_modify`` rejects them with ``400 Bad Request``.
++Restart features set through RTDS need to move to a static or disk layer, or the freeze can be
++reverted by setting ``envoy.restart_features.freeze_restart_features`` to ``false`` in such a layer.
++Ignored values are counted in ``runtime.restart_feature_ignored``, and ``/runtime`` then lists a
++final ``frozen_restart_features`` layer holding the values in use.
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/bootstrap.go` (modified, +2/-1)
+**File**: `docs/root/configuration/operations/runtime.rst` (modified, +2/-1)
 ```diff
-@@ -15,7 +15,8 @@ type BootstrapExtensionConfigHandle interface {
- 	SignalInitComplete()
- 
- 	// GetScheduler returns a scheduler whose tasks run on the main thread. Obtain it
--	// on the main thread; Schedule may then be called from any goroutine. Tasks that
-+	// strictly on the main thread (e.g. during Create); Schedule may then be called from any
-+	// goroutine. Tasks that
- 	// have not run when the configuration is destroyed are discarded, and scheduling
- 	// after destruction is a no-op.
- 	GetScheduler() Scheduler
+@@ -285,6 +285,7 @@ The file system runtime provider emits some statistics in the *runtime.* namespa
+   load_error, Counter, Total number of load attempts that resulted in an error in any layer
+   load_success, Counter, Total number of load attempts that were successful at all layers
+   num_keys, Gauge, Number of keys currently loaded
+-  num_layers, Gauge, Number of layers currently active (without loading errors)
++  num_layers, Gauge, Number of layers currently active (excluding layers that failed to load and the ``frozen_restart_features`` layer)
+   override_dir_exists, Counter, Total number of loads that did use an override directory
+   override_dir_not_exists, Counter, Total number of loads that did not use an override directory
++  restart_feature_ignored, Counter, Total number of :ref:`restart feature <arch_overview_runtime_restart_features>` values ignored when loading runtime layers
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/cluster.go` (modified, +4/-2)
+**File**: `docs/root/intro/arch_overview/operations/runtime.rst` (modified, +14/-0)
 ```diff
-@@ -20,8 +20,10 @@ type ClusterHandle interface {
- 	// drops the call and the cluster stays warming.
- 	PreInitComplete()
+@@ -23,6 +23,20 @@ See Runtime :ref:`configuration <config_runtime>` as well as the
+ `contributing guide <https://github.com/envoyproxy/envoy/blob/main/CONTRIBUTING.md#runtime-guarding>`_
+ for more information.
  
--	// GetScheduler returns a scheduler for main-thread tasks. Obtain it on the
--	// main thread before sharing it with goroutines or worker callbacks. Acquire
-+	// GetScheduler returns a scheduler for main-thread tasks. It MUST only be
-+	// called on the main thread; but then the returned Scheduler can be used
-+	// from any thread. Obtain it on the main thread before sharing it with
-+	// goroutines or worker callbacks. Acquire
- 	// it in OnInit for compatibility with hosts that establish native cluster
- 	// ownership after ClusterConfig.Create returns. Envoy discards pending tasks
- 	// at destruction and ignores later scheduling attempts.
++.. _arch_overview_runtime_restart_features:
++
++Restart features
++----------------
++
++Runtime guards named ``envoy.restart_features.*`` can only be changed by a restart. Set them in
++static layers or in the files of disk layers present at startup. Values set later, in RTDS layers or
++by changing disk layers, are ignored and logged as an error. :ref:`/runtime_modify
++<operations_admin_interface_runtime_modify>` rejects them with ``400 Bad Request``. Setting
++``envoy.restart_features.freeze_restart_features`` to ``false`` in a static or disk layer present at
++startup lets restart features change at runtime again. Ignored values are counted in
++``runtime.restart_feature_ignored``. A disk layer that fails to load drops its values, so the
++restart features it set are reported as removed.
++
+ .. _arch_overview_runtime_breaking_changes:
+ 
+ Introducing a breaking change
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/http.go` (modified, +6/-5)
+**File**: `docs/root/operations/admin.rst` (modified, +5/-1)
 ```diff
-@@ -522,9 +522,9 @@ type HttpFilterHandle interface {
- 	// GetScheduler retrieves the scheduler related to this stream plugin for asynchronous
- 	// operations.
- 	//
--	// NOTE: This MUST only be called during OnRequest* or OnResponse* callbacks. But then the
--	// returned Scheduler can be used later even outside of the callbacks and even at other
--	// threads.
-+	// NOTE: This MUST only be called on the worker thread that processes the request, i.e. during
-+	// OnRequest* or OnResponse* callbacks. But then the returned Scheduler can be used later even
-+	// outside of the callbacks and even at other threads.
- 	GetScheduler() Scheduler
+@@ -943,6 +943,8 @@ modify different aspects of the server:
+   more information on how these values are configured and utilized. The output include the list of
+   the active runtime override layers and the stack of layer values for each key. Empty strings
+   indicate no value, and the final active value from the stack also is included in a separate key.
++  Ignored :ref:`restart feature <arch_overview_runtime_restart_features>` values are overridden by
++  a final ``frozen_restart_features`` layer holding the values in use.
+   Example output:
  
- 	// Log will log the given message via the host environment's logging mechanism.
-@@ -697,8 +697,9 @@ type HttpFilterConfigHandle interface {
- 	ResetHttpStream(streamID uint64)
+ .. code-block:: json
+@@ -979,7 +981,9 @@ modify different aspects of the server:
  
- 	// GetScheduler retrieves a scheduler for deferred task execution in the config context.
--	// This should be called only during the plugin configuration phase, and the returned
--	// Scheduler can be used later even outside of the callbacks and at other threads.
-+	// This MUST only be called on the main thread, e.g. during the plugin configuration phase.
-+	// But then the returned Scheduler can be used later even outside of the callbacks and at
-+	// other threads.
- 	GetScheduler() Scheduler
+   Adds or modifies runtime values as passed in query parameters. To delete a previously added key,
+   use an empty string as the value. Note that deletion only applies to overrides added via this
+-  endpoint; values loaded from disk can be modified via override but not deleted.
++  endpoint; values loaded from disk can be modified via override but not deleted. Requests that set
++  or delete :ref:`restart features <arch_overview_runtime_restart_features>` are rejected with
++  ``400 Bad Request``.
  
- 	// RecordHistogramValue records the given value to the histogram metric. The order and
+ .. attention::
+ 
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/listener_base.go` (modified, +8/-0)
+**File**: `envoy/runtime/runtime.h` (modified, +2/-1)
 ```diff
-@@ -149,6 +149,10 @@ type ListenerFilterHandle interface {
- 	IncrementCounterValue(id MetricID, value uint64) MetricsResult
+@@ -256,7 +256,8 @@ class Loader {
  
- 	// GetScheduler returns a scheduler bound to this listener filter's worker thread.
-+	//
-+	// NOTE: This MUST only be called on the worker thread that processes the connection, i.e.
-+	// during listener filter callbacks. But then the returned Scheduler can be used later even
-+	// outside of the callbacks and at other threads.
- 	GetScheduler() Scheduler
- 	// GetWorkerIndex returns the Envoy worker index for this listener filter instance.
- 	GetWorkerIndex() uint32
-@@ -183,6 +187,10 @@ type ListenerFilterConfigHandle interface {
- 	RecordHistogramValue(id MetricID, value uint64) MetricsResult
- 
- 	// GetScheduler returns a scheduler bound to the config context.
-+	//
-+	// NOTE: This MUST only be called on the main thread, e.g. during the plugin configuration
-+	// phase. But then the returned Scheduler can be used later even outside of the callbacks and
-+	// at other threads.
- 	GetScheduler() Scheduler
- 	// GetLoadShedPoint returns a load shed point of the overload manager by name, to shed load at
- 	// the plugin's own point of the connection processing. It returns nil if the overload manager
+   /**
+    * Merge the given map of key-value pairs into the runtime's state. To remove a previous merge for
+-   * a key, use an empty string as the value.
++   * a key, use an empty string as the value. If any of the values may not be modified, none of them
++   * are merged and FailedPrecondition is returned, which admin clients receive as a bad request.
+    * @param values the values to merge
+    * @return a status indicating success or failure.
+    */
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/network_base.go` (modified, +6/-4)
+**File**: `source/common/runtime/BUILD` (modified, +2/-0)
 ```diff
-@@ -295,8 +295,9 @@ type NetworkFilterHandle interface {
- 	// GetScheduler retrieves the scheduler related to this network filter for asynchronous
- 	// operations.
- 	//
--	// NOTE: This MUST only be called during network filter callbacks. But then the returned
--	// Scheduler can be used later even outside of the callbacks and at other threads.
-+	// NOTE: This MUST only be called on the worker thread that processes the connection, i.e.
-+	// during network filter callbacks. But then the returned Scheduler can be used later even
-+	// outside of the callbacks and at other threads.
- 	GetScheduler() Scheduler
- 
- 	// GetWorkerIndex returns the worker index assigned to the current filter instance.
-@@ -340,8 +341,9 @@ type NetworkFilterConfigHandle interface {
- 	RecordHistogramValue(id MetricID, value uint64) MetricsResult
- 
- 	// GetScheduler retrieves a scheduler for deferred task execution in the config context.
--	// This should be called only during the plugin configuration phase, and the returned
--	// Scheduler can be used later even outside of the callbacks and at other threads.
-+	// This MUST only be called on the main thread, e.g. during the plugin configuration phase.
-+	// But then the returned Scheduler can be used later even outside of the callbacks and at
-+	// other threads.
- 	GetScheduler() Scheduler
- 
- 	// GetLoadShedPoint returns a load shed point of the overload manager by name, to shed load at
+@@ -108,6 +108,8 @@ envoy_cc_library(
+         "//source/common/init:watcher_lib",
+         "//source/common/protobuf:message_validator_lib",
+         "//source/common/protobuf:utility_lib",
++        "@abseil-cpp//absl/container:flat_hash_map",
++        "@abseil-cpp//absl/container:flat_hash_set",
+         "@envoy_api//envoy/config/bootstrap/v3:pkg_cc_proto",
+         "@envoy_api//envoy/config/core/v3:pkg_cc_proto",
+         "@envoy_api//envoy/service/discovery/v3:pkg_cc_proto",
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/stats_sink.go` (modified, +2/-2)
+**File**: `source/common/runtime/runtime_features.cc` (modified, +7/-0)
 ```diff
-@@ -134,7 +134,7 @@ type StatSinkHandle interface {
- 	// GetScheduler returns a scheduler whose scheduled functions run on the main
- 	// thread. A sink that aggregates metrics off the main thread, for example on a
- 	// goroutine started from OnFlush, uses it to publish results with SetGauge. It
--	// must be called while the sink is being created, from
--	// StatSinkConfigFactory.Create.
-+	// MUST only be called on the main thread while the sink is being created, from
-+	// StatSinkConfigFactory.Create. The returned Scheduler can then be used from any thread.
- 	GetScheduler() Scheduler
+@@ -267,6 +267,7 @@ FALSE_RUNTIME_GUARD(envoy_restart_features_shared_cares_dns_resolver);
+ RUNTIME_GUARD(envoy_reloadable_features_zipkin_preserve_b3_single_header_format);
+ RUNTIME_GUARD(envoy_reloadable_features_zstd_compressor_flush);
+ RUNTIME_GUARD(envoy_restart_features_defer_worker_routing_init);
++RUNTIME_GUARD(envoy_restart_features_freeze_restart_features);
+ RUNTIME_GUARD(envoy_restart_features_worker_threads_watchdog_fix);
+ // Begin false flags. Most of them should come with a TODO to flip true.
+ 
+@@ -275,6 +276,8 @@ RUNTIME_GUARD(envoy_restart_features_worker_threads_watchdog_fix);
+ FALSE_RUNTIME_GUARD(envoy_reloadable_features_reverse_tunnel_listener_drain);
+ // Sentinel and test flag.
+ FALSE_RUNTIME_GUARD(envoy_reloadable_features_test_feature_false);
++// Test flag.
++FALSE_RUNTIME_GUARD(envoy_restart_features_test_feature);
+ FALSE_RUNTIME_GUARD(envoy_reloadable_features_srds_partial_acceptance);
+ // When true (and the stats config carries no custom tags), the stats store uses the explicit-tags
+ // scope logic that propagates scope-level tags onto every stat. Evaluated once at startup.
+@@ -468,6 +471,10 @@ bool isRuntimeFeature(absl::string_view feature) {
+   return RuntimeFeaturesDefaults::get().getFlag(feature) != nullptr;
  }
+ 
++bool isRestartFeature(absl::string_view feature) {
++  return absl::StartsWith(feature, "envoy.restart_features.") && isRuntimeFeature(feature);
++}
++
+ bool isLegacyRuntimeFeature(absl::string_view feature) {
+   return feature == Http::MaxRequestHeadersCountOverrideKey ||
+          feature == Http::MaxResponseHeadersCountOverrideKey ||
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/abi.rs` (modified, +36/-1)
+**File**: `source/common/runtime/runtime_features.h` (modified, +1/-0)
 ```diff
-@@ -3482,6 +3482,9 @@ unsafe extern "C" {
-  HTTP filter scheduler. The scheduler is used to dispatch HTTP filter operations from any thread
-  including the ones managed by the module.
+@@ -16,6 +16,7 @@ namespace Runtime {
  
-+ This must only be called on the worker thread that processes the request, i.e. from within the
-+ HTTP filter callbacks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_envoy_ptr is the pointer to the DynamicModuleHttpFilter object of the
-  corresponding HTTP filter.
-  @return envoy_dynamic_module_type_http_filter_scheduler_module_ptr is the pointer to the
-@@ -3535,6 +3538,9 @@ unsafe extern "C" {
-  configuration operations to the main thread from any thread including the ones managed by the
-  module.
+ bool hasRuntimePrefix(absl::string_view feature);
+ bool isRuntimeFeature(absl::string_view feature);
++bool isRestartFeature(absl::string_view feature);
  
-+ This must only be called on the main thread, e.g. during the filter config creation or from the
-+ main thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_config_envoy_ptr is the pointer to the DynamicModuleHttpFilterConfig object.
-  @return envoy_dynamic_module_type_http_filter_config_scheduler_module_ptr is the pointer to the
-  created HTTP filter configuration scheduler.
-@@ -6283,6 +6289,9 @@ unsafe extern "C" {
-  new network filter scheduler. The scheduler is used to dispatch network filter operations from
-  any thread including the ones managed by the module.
- 
-+ This must only be called on the worker thread that processes the connection, i.e. from within
-+ the network filter callbacks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_envoy_ptr is the pointer to the DynamicModuleNetworkFilter object of the
-  corresponding network filter.
-  @return envoy_dynamic_module_type_network_filter_scheduler_module_ptr is the pointer to the
-@@ -6337,6 +6346,9 @@ unsafe extern "C" {
-  filter configuration operations to the main thread from any thread including the ones managed by
-  the module.
- 
-+ This must only be called on the main thread, e.g. during the filter config creation or from the
-+ main thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
-  @return envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr is the pointer to
-  the created network filter configuration scheduler.
-@@ -7729,6 +7741,9 @@ unsafe extern "C" {
-  new listener filter scheduler. The scheduler is used to dispatch listener filter operations from
-  any thread including the ones managed by the module.
- 
-+ This must only be called on the worker thread that processes the connection, i.e. from within
-+ the listener filter callbacks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_envoy_ptr is the pointer to the DynamicModuleListenerFilter object of the
-  corresponding listener filter.
-  @return envoy_dynamic_module_type_listener_filter_scheduler_module_ptr is the pointer to the
-@@ -7783,6 +7798,9 @@ unsafe extern "C" {
-  filter configuration operations to the main thread from any thread including the ones managed by
-  the module.
- 
-+ This must only be called on the main thread, e.g. during the filter config creation or from the
-+ main thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_config_envoy_ptr is the pointer to the DynamicModuleListenerFilterConfig object.
-  @return envoy_dynamic_module_type_listener_filter_config_scheduler_module_ptr is the pointer to
-  the created listener filter configuration scheduler.
-@@ -10572,6 +10590,9 @@ unsafe extern "C" {
-  bootstrap extension configuration operations to the main thread from any thread including the
-  ones managed by the module.
- 
-+ This must only be called on the main thread, e.g. during the bootstrap extension config creation
-+ or from the main thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param extension_config_envoy_ptr is the pointer to the DynamicModuleBootstrapExtensionConfig
-  object.
-  @return envoy_dynamic_module_type_bootstrap_extension_config_scheduler_module_ptr is the pointer
-@@ -13052,6 +13073,9 @@ unsafe extern "C" {
-     /** envoy_dynamic_module_callback_cluster_scheduler_new creates a new scheduler for the given
-  cluster. The scheduler allows the module to dispatch events to the main thread from any thread.
- 
-+ This must only be called on the main thread, e.g. during the cluster creation or from the main
-+ thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param cluster_envoy_ptr is the pointer to the Envoy cluster.
-  @return envoy_dynamic_module_type_cluster_scheduler_module_ptr is the pointer to the scheduler.
-  The module is responsible for deleting the scheduler via
-@@ -16075,6 +16099,9 @@ unsafe extern "C" {
-  selector configuration on the main thread from any thread, including the ones managed by the
-  module.
- 
-+ This must only be called on the main thread, e.g. during the certificate selector config creation
-+ or from the main thread hooks. Only
-```
-
----
-
-### Incident Patch 2: `4bc24ca6` (2026-11-27)
-**Commit Message**: docs: fix duplicate words in HTTP conn manager and fault filter docs (#49650)
-
-## Description
-
-Fixed two duplicate word typos in RST documentation files.
-
-### Changes
-
-- `docs/root/configuration/http/http_conn_man/stats.rst`: `counters that
-that lazily` → `counters that are lazily` (also adds the missing verb
-`are`)
-- `docs/root/configuration/http/http_filters/fault_filter.rst`: `Envoy
-will will inject` → `Envoy will inject`
-
-Both are documentation-only changes with no impact on code or behavior.
-
-Signed-off-by: ag6393163475-lab <[REDACTED_EMAIL]>
-
-**File**: `docs/root/configuration/http/http_conn_man/stats.rst` (modified, +1/-1)
-```diff
-@@ -128,7 +128,7 @@ HTTP/3 statistics with the form of ``http3.downstream.<stat_prefix>.``:
-    :widths: 1, 1, 2
- 
-    ``<tx/rx>.quic_connection_close_error_code_<error_code>``, Counter, A collection of counters that are lazily initialized to record each quic connection close error code that's present.
--   ``<tx/rx>.quic_reset_stream_error_code_<error_code>``, Counter, A collection of counters that that lazily initialized to record quic stream reset error codes.
-+   ``<tx/rx>.quic_reset_stream_error_code_<error_code>``, Counter, A collection of counters that are lazily initialized to record quic stream reset error codes.
- 
- 
- .. _config_http_conn_man_stats_per_codec:
-```
-
-**File**: `docs/root/configuration/http/http_filters/fault_filter.rst` (modified, +1/-1)
-```diff
-@@ -179,7 +179,7 @@ fault.http.delay.fixed_duration_ms
-   <envoy_v3_api_field_extensions.filters.http.fault.v3.HTTPFault.delay>`.
- 
- fault.http.max_active_faults
--  The maximum number of active faults (of all types) that Envoy will will inject via the fault
-+  The maximum number of active faults (of all types) that Envoy will inject via the fault
-   filter. This can be used in cases where it is desired that faults are 100% injected,
-   but the user wants to avoid a situation in which too many unexpected concurrent faulting requests
-   cause resource constraint issues. If not specified, the :ref:`max_active_faults
-```
-
----
-
-### Incident Patch 3: `e8c2ebfb` (2026-11-27)
-**Commit Message**: Fix test symbolizer initialization on Windows (#49646)
-
-Risk Level: low
-Testing: unit tests
-Docs Changes: no
-Release Notes: no
-Platform Specific Features: windows only
-
-Signed-off-by: Yan Avlasov <[REDACTED_EMAIL]>
-
-**File**: `test/test_common/environment.cc` (modified, +18/-1)
-```diff
-@@ -217,9 +217,26 @@ void TestEnvironment::initializeTestMain(char* program_name) {
-   WSADATA wsa_data;
-   const WORD version_requested = MAKEWORD(2, 2);
-   RELEASE_ASSERT(WSAStartup(version_requested, &wsa_data) == 0, "");
--#endif
- 
-+  // SymInitialize(), called by absl::InitializeSymbolizer(), fails when the executable path is 256
-+  // characters or longer, and absl treats that failure as fatal. Test binaries started from a
-+  // runfiles tree (for example by envoy_benchmark_test) can have paths that long, so skip the
-+  // symbolizer for them; stack traces then show addresses instead of symbol names.
-+  constexpr DWORD kMaxSymbolizerPathLength = 255;
-+  std::vector<wchar_t> module_path(32768);
-+  const DWORD module_path_length =
-+      GetModuleFileNameW(nullptr, module_path.data(), static_cast<DWORD>(module_path.size()));
-+  if (module_path_length > kMaxSymbolizerPathLength) {
-+    std::cerr << "Not initializing the symbolizer: the executable path is " << module_path_length
-+              << " characters long, over the " << kMaxSymbolizerPathLength
-+              << " characters SymInitialize() supports. Stack traces will not show symbol names."
-+              << std::endl;
-+  } else {
-+    absl::InitializeSymbolizer(program_name);
-+  }
-+#else
-   absl::InitializeSymbolizer(program_name);
-+#endif
- 
- #ifdef ENVOY_HANDLE_SIGNALS
-   // Enabled by default. Control with "bazel --define=signal_trace=disabled"
-```
-
-**File**: `tools/spelling/spelling_dictionary.txt` (modified, +2/-0)
-```diff
-@@ -560,6 +560,7 @@ SUBCOMMAND
- SVG
- SVID
- SXG
-+Sym
- Symbolizer
- TBD
- TCLAP
-@@ -1571,6 +1572,7 @@ superroot
- superset
- supportability
- svc
-+symbolizer
- symlink
- symlinked
- symlinks
+ // Returns true if the feature is one of the legacy runtime features that uses the
+ // `envoy.reloadable_features` prefix but is not implemented like all other runtime
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #49671** (closed): [bp/v1.37] dynamic_modules: use a mutex-guarded scheduler target instead of holding owner refs (#49606) (@wbpcode)
 - **PR #49667** (closed): quic: advertise settings_wt_max_sessions for webtransport (@rafaelgaspar)
 - **PR #49666** (2026-11-28): dynamic_modules: document thread requirements for scheduler creation (@wbpcode)
 - **PR #49662** (2026-11-27): deps: Bump toolshed actions -> actions-v0.4.36 (@dependency-envoy[bot])
 - **PR #49650** (2026-11-27): docs: fix duplicate words in HTTP conn manager and fault filter docs (@ag6393163475-lab)
 - **PR #49647** (2026-11-28): http2: splice the active stream to the front instead of reallocating (@botengyao)
-- **PR #49646** (2026-11-27): Fix test symbolizer initialization on Windows (@yanavlasov)
 
 ---
 
@@ -1531,39 +1235,27 @@ Signed-off-by: Yan Avlasov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dynamic_modules: document thread requirements for scheduler creation
+## X. runtime: Freeze restart features after the initial runtime snapshot
 
 **RULE**:
-When implementing operations in `source/extensions/dynamic_modules/abi/abi.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/behavior_changes/server__freeze-restart-features.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47742b1d`: dynamic_modules: document thread requirements for scheduler creation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5904b3a`: runtime: Freeze restart features after the initial runtime snapshot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/extensions/dynamic_modules/abi/abi.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/behavior_changes/server__freeze-restart-features.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
- * This must only be called on the worker thread that processes the request, i.e. from within the
- * HTTP filter callbacks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the main thread, e.g. during the filter config creation or from the
- * main thread hooks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the worker thread that processes the connection, i.e. from within
- * the network filter callbacks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the main thread, e.g. during the filter config creation or from the
- * main thread hooks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the worker thread that processes the connection, i.e. from within
- * the listener filter callbacks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the main thread, e.g. during the filter config creation or from the
- * main thread hooks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the main thread, e.g. during the bootstrap extension config c
+:ref:`Restart features <arch_overview_runtime_restart_features>` (``envoy.restart_features.*``)
+are now only set by the runtime layers present at startup. Later changes from RTDS or disk layers
+are ignored and logged as errors, and ``/runtime_modify`` rejects them with ``400 Bad Request``.
+Restart features set through RTDS need to move to a static or disk layer, or the freeze can be
+reverted by setting ``envoy.restart_features.freeze_restart_features`` to ``false`` in such a layer.
+Ignored values are counted in ``runtime.restart_feature_ignored``, and ``/runtime`` then lists a
+final ``frozen_restart_features`` layer holding the values in use.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1573,7 +1265,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47742b1d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5904b3a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

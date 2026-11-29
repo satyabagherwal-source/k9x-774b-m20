@@ -14306,3 +14306,9 @@
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:55:00.013Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-05D8A2B5` [Domain H] | Yes (`3c657220...`) |
 | `CYCLE-20261129-M4YJ` | `2026-11-29T09:17:57.787Z` | `NousResearch/Arete-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md` | Yes (`85c6e312...`) |
 | `CYCLE-20261129-M59B` | `2026-11-29T09:17:58.175Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11229` | Yes (`69bd9b42...`) |
+| `CYCLE-20261129-GOMM` | `2026-11-29T09:41:42.958Z` | `PrunaAI/P-Image-OSS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md` | Yes (`f4ad8dfc...`) |
+| `CYCLE-20261129-GPFZ` | `2026-11-29T09:41:44.015Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md` | Yes (`8d921c87...`) |
+| `CYCLE-20261129-GTN3` | `2026-11-29T09:41:49.455Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11230` | Yes (`ad9a9155...`) |
+| `CYCLE-20261129-GVW9` | `2026-11-29T09:41:52.377Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11231` | Yes (`6ed92065...`) |
+| `CYCLE-20261129-GZMP` | `2026-11-29T09:41:57.217Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11232` | Yes (`2e6391e4...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T09:42:34.454Z` | `topgrade-rs-topgrade` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1D25D05E` [Domain D] | Yes (`13c723a5...`) |
