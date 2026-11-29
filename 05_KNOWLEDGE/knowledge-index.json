@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T01:05:06.469Z",
+  "last_updated": "2026-11-29T01:15:47.694Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27381,
+  "total_items": 27384,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219887,9 +219887,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "55e58a98ea2af191df7d83e7af7803428f18fcd3a25b1a9cb25a1082f9d2a74e",
+      "content_hash": "05230d994ecf769ee69a9ae32ee68ba78e1a8d9cce87da5f05d5584b7413f173",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T00:56:14.947Z"
+      "persisted_at": "2026-11-29T01:15:47.507Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -219899,9 +219899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc4583f4b2d4034921cee7cfef63e1a5a64302128571c7023400b50f3cec7b23",
+      "content_hash": "ed23422c3eb5e5353c6b4e0975f10d1e5e74bc2a10c287d119ea4ef76dc0896b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T00:56:15.134Z"
+      "persisted_at": "2026-11-29T01:15:47.694Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -240464,7 +240464,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
-      "content_hash": "4975dbe933053bb5dd120542c19172b2daefc96e2d88e6819a3ee9ea0a35b8a8",
+      "content_hash": "ea1252e546dc4798f4385f86d6579dcc7cfe40b9f11e7c34de4c68c297d47681",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md",
       "promoted_rules": [],
@@ -240473,7 +240473,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T11:42:22.643Z",
+      "verified_at": "2026-11-29T01:15:27.501Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240490,9 +240490,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
-      "content_hash": "54c46c334e24f681ed846b255efc160b775f1dd1e81b577c947036049fb04c8f",
+      "content_hash": "83aaa933618cf3ec28cfd8d45df32944b320461f9d4543876e20d71c69d3a628",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T11:42:23.107Z"
+      "persisted_at": "2026-11-29T01:15:27.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -240502,9 +240502,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a01083506546292e31b250ac06389fc4e95de0a213643f49df75f98e7f153188",
+      "content_hash": "e400618c1cb4b833ef1fd398777c0d02be00d47857a88a9b535e0ef31409e8dc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T11:42:43.507Z"
+      "persisted_at": "2026-11-29T01:15:45.195Z"
     },
     "learn-github-sqldelight-sqldelight": {
       "learning_id": "learn-github-sqldelight-sqldelight",
@@ -279878,8 +279878,8 @@
       "slug": "startrail-org-leann",
       "platform": "github",
       "source_url": "https://github.com/StarTrail-org/LEANN",
-      "source_version": "12a00553",
-      "content_hash": "3ce6b9d9112fe3bb614c9653f2ac5e290e865721d80dacab1feaad19bb9447bc",
+      "source_version": "494ef3c4",
+      "content_hash": "8caab0b6e0af9af9e5a427135c51628eb44581c31847de315382255d9216fdae",
       "dossier_path": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "promoted_rules": [
@@ -279892,6 +279892,11 @@
           "number": 10511,
           "title": "join text blocks in AnthropicChat.ask instead of reading content[0]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11185,
+          "title": "keep the embeddings of a --no-recompute index on append",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279899,7 +279904,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T11:20:08.182Z",
+      "verified_at": "2026-11-29T01:15:41.183Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279927,10 +279932,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "dd64641c",
-      "content_hash": "8137821d2474aa381f8c1447f01d3156d42dc3d1c58f2faf0e1e78735d11e19b",
+      "source_version": "494ef3c4",
+      "content_hash": "bf417cbf4b33310d5c0c33d9e077e91c8b6a1bac47162838096aa73b78b71460",
       "domain_letter": "H",
-      "persisted_at": "2026-11-21T15:59:50.578Z"
+      "persisted_at": "2026-11-29T01:15:41.867Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann",
@@ -279939,10 +279944,10 @@
       "relative_path": "08_VERIFICATION/startrail-org-leann-verification-protocol-empirical-defect-shield-for-startrail-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarTrail-org/LEANN",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "12a00553",
-      "content_hash": "ffeac03d47202696526bc612c8f42438e5ab28fd5c2e3b663c84710500690371",
+      "source_version": "494ef3c4",
+      "content_hash": "d7fb3938af07b46c70b64e8f05dcb543daed010d2dbf58e8b8321af878f59897",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T11:20:09.039Z"
+      "persisted_at": "2026-11-29T01:15:42.057Z"
     },
     "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title": {
       "item_id": "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title",
@@ -279964,9 +279969,9 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf0a0c929142aa09878a8cf18aef18f0f15ba1ef8f56d3528653b5e9ae941f40",
+      "content_hash": "da6bd2ae2901b0f6cc54ba56c6a86933d4d9b60740df74d5ae1741ea7af2725c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-21T15:59:54.920Z"
+      "persisted_at": "2026-11-29T01:15:46.549Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings",
@@ -279976,9 +279981,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for startrail-org-leann-learnings",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "0beaef4bc5e2e7b5eeae111b4a2ebeb4722a10d7604691f7e85b6d799ada7a69",
+      "content_hash": "3e838a1c114f06acf506d4b3f79edab302b22ce100d975e4164d0b75a8ff4b9a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T11:20:13.062Z"
+      "persisted_at": "2026-11-29T01:15:46.736Z"
     },
     "learn-github-nitrojs-nitro": {
       "learning_id": "learn-github-nitrojs-nitro",
@@ -351638,13 +351643,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0BAG-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E221-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee8546568951940067a4dde1ce3aea9e8a13d86d1b1682d31d068df7623d126a",
+      "content_hash": "92f4ebee2ec663b9df8ac8de50b49d2890cbc3af35e19f1e0444803e648c65b9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T01:05:06.088Z"
+      "persisted_at": "2026-11-29T01:15:47.306Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -376659,6 +376664,44 @@
       "content_hash": "c2fcd00f2337536a3399470811b2ed4ab02bb65dc983ab2296a70e41f1f132e4",
       "domain_letter": "F",
       "persisted_at": "2026-11-29T01:05:05.095Z"
+    },
+    "rule-11185": {
+      "learning_id": "rule-11185",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11185,
+      "title": "keep the embeddings of a --no-recompute index on append",
+      "source_url": "https://github.com/StarTrail-org/LEANN",
+      "source_version": "494ef3c4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T01:15:41.183Z"
+    },
+    "candidate_directive-keep-the-embeddings-of-a-no-recompute-index-on-append": {
+      "item_id": "candidate_directive-keep-the-embeddings-of-a-no-recompute-index-on-append",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DXPH-keep-the-embeddings-of-a-no-recompute-index-on-append.md",
+      "title": "keep the embeddings of a --no-recompute index on append",
+      "repository": "StarTrail-org/LEANN",
+      "source_version": "494ef3c4",
+      "content_hash": "66a13537109ba1c998e807a30e7d16011067088926ef2ef2257d954f8fee9e2a",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T01:15:41.672Z"
+    },
+    "candidate_directive-core-keep-the-embeddings-of-a-no-recompute-index-on-append": {
+      "item_id": "candidate_directive-core-keep-the-embeddings-of-a-no-recompute-index-on-append",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E1BC-core-keep-the-embeddings-of-a-no-recompute-index-on-append.md",
+      "title": "core): keep the embeddings of a --no-recompute index on append",
+      "repository": "startrail-org-leann-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6aa6621ea7b351d84b9fe22e59e060440169751bd0e71dd0034248ba3f3a36d2",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T01:15:46.347Z"
     }
   },
   "ai-builder-brain": {

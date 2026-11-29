@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `12a00553`  
+> **Source Version**: `494ef3c4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T11:20:07.236Z  
+> **Timestamp**: 2026-11-29T01:15:40.221Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T11:20:07.230Z  
+> **Harvest Timestamp**: 2026-11-29T01:15:40.215Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13813 stars
+- **Stars / Engagement**: 13844 stars
 
 ---
 
@@ -451,7 +451,6 @@ import logging
 import os
 import pickle
 import re
-import subprocess
 import time
 import warnings
 from abc import ABC, abstractmethod
@@ -705,7 +704,7 @@ class PassageManager:
             # Build candidate lists and pick first existing; otherwise keep last candidate for error message
             idx_default = f"{index_name_base}.passages.idx" if index_name_base else None
             idx_candidates = _resolve_candidates(
-                index_file, "index_path_relat
+                index_file, "index_path_relative", idx_default,
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/chat.py`
@@ -1308,6 +1307,8 @@ from .settings import (
     resolve_litellm_base_url,
     resolve_minimax_api_key,
     resolve_minimax_base_url,
+    resolve_novita_api_key,
+    resolve_novita_base_url,
     resolve_ollama_host,
     resolve_openai_api_key,
     resolve_openai_base_url,
@@ -1331,6 +1332,13 @@ def _build_text_file_extractor() -> dict[str, FallbackTextReader]:
     return {
         ext: FallbackTextReader() for ext in DEFAULT_INDEX_EXTENSIONS if ext.lower() not in covered
     }
+
+
+class _CaseInsensitiveExtensions(frozenset):
+    """SimpleDirectoryReader tests `path.suffix in required_exts` with the suffix as spelled."""
+
+    def __contains__(self, suffix: object) -> bool:
+        return isinstance(suffix, str) and super().__contains__(suffix.lower())
 
 
 # Plain-text extensions read through FallbackTextReader so Latin-1 /
@@ -1559,10 +1567,7 @@ class LeannCLI:
             epilog="""
 Examples:
   leann build my-docs --docs ./documents                                  # Build index from directory
-  leann build my-code --docs ./src ./tests ./config                      # Build index from multiple directories
-  leann build my-files --docs ./file1.py ./file2.txt ./docs/             # Build index from files and directories
-  leann build my-mixed --docs ./readme.md ./src/ ./config.json           # Build index from mixed files/dirs
-  leann build my-ppts --docs ./ --file-types .pptx,.pdf       
+  leann build my-code --docs ./src ./tests ./config             
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_compute.py`
@@ -2226,538 +2231,344 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6096b83` (2026-11-24)
-**Commit Message**: fix(chat): join text blocks in AnthropicChat.ask instead of reading content[0] (#477)
+### Incident Patch 1: `f48741fc` (2026-11-28)
+**Commit Message**: fix(core): keep the embeddings of a --no-recompute index on append (#493)
 
-Claude models with adaptive thinking return a thinking block before the
-text block, so response.content[0].text raised AttributeError and ask()
-returned an error string.
+An HNSW index built with --no-recompute keeps its embeddings in
+documents.index and records is_pruned: false. A later `leann build`
+without the flag adds new files through a builder with is_recompute
+True, the CLI default, and update_index() ORed that builder flag into
+its decision to recompute. The append then started an embedding server,
+and afterwards pruned the embeddings from documents.index while the
+metadata still said they were there. HNSWSearcher opens the file by
+that record, so every search crashed with a segmentation fault, with
+or without --recompute, until the index was rebuilt.
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Take the decision from the index's metadata only, the record that
+HNSWSearcher reads. Indexes built with recompute are updated as before.
 
-**File**: `packages/leann-core/src/leann/chat.py` (modified, +6/-2)
+Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
+
+**File**: `packages/leann-core/src/leann/api.py` (modified, +5/-3)
 ```diff
-@@ -929,8 +929,12 @@ def ask(self, prompt: str, **kwargs) -> str:
+@@ -992,10 +992,12 @@ def update_index(self, index_path: str, remove_passage_ids: Optional[list[str]]
+         distance_metric = meta_backend_kwargs.get(
+             "distance_metric", self.backend_kwargs.get("distance_metric", "mips")
+         ).lower()
++        # The metadata records whether the index file keeps its embeddings, and HNSWSearcher
++        # opens the file by that record. This builder's is_recompute (``leann build`` passes
++        # --recompute, on by default) must not decide it: pruning an index recorded as unpruned
++        # leaves a file that every search crashes on.
+         needs_recompute = bool(
+-            meta.get("is_pruned")
+-            or meta_backend_kwargs.get("is_recompute")
+-            or self.backend_kwargs.get("is_recompute")
++            meta.get("is_pruned", meta_backend_kwargs.get("is_recompute", False))
+         )
  
-             response = self.client.messages.create(**params)
- 
--            # Extract text from response
--            response_text = response.content[0].text
-+            # Extract text from response. Models with thinking enabled return
-+            # non-text blocks (e.g. "thinking") before the text, so join only
-+            # the text blocks instead of reading content[0].
-+            response_text = "".join(
-+                block.text for block in response.content if getattr(block, "type", None) == "text"
-+            )
- 
-             # Log token usage
-             print(
+         valid_chunks: list[dict[str, Any]] = []
 ```
 
-**File**: `tests/test_anthropic_default_model.py` (modified, +22/-0)
+**File**: `tests/test_hnsw_update_keeps_stored_embeddings.py` (added, +88/-0)
 ```diff
-@@ -44,3 +44,25 @@ def test_factory_keeps_an_explicit_model(self, mock_anthropic_cls):
- 
-         assert isinstance(llm, AnthropicChat)
-         assert llm.model == "claude-sonnet-5-5"
+@@ -0,0 +1,88 @@
++"""Appending to an HNSW index must keep the storage mode its metadata records.
 +
-+
-+class TestAnthropicAskThinkingBlock:
-+    @patch("anthropic.Anthropic")
-+    def test_ask_skips_leading_thinking_block(self, mock_anthropic_cls):
-+        from types import SimpleNamespace
-+
-+        from leann.chat import AnthropicChat
-+
-+        response = SimpleNamespace(
-+            content=[
-+                SimpleNamespace(type="thinking", thinking="let me think"),
-+                SimpleNamespace(type="text", text=" the answer "),
-+            ],
-+            usage=SimpleNamespace(input_tokens=1, output_tokens=2),
-+            stop_reason="end_turn",
-+        )
-+        mock_anthropic_cls.return_value.messages.create.return_value = response
-+
-+        llm = AnthropicChat(model="claude-sonnet-5-5", api_key="test-key")
-+
-+        assert llm.ask("hi") == "the answer"
-```
-
----
-
-### Incident Patch 2: `6dd94289` (2026-11-24)
-**Commit Message**: fix(sync): skip files that .gitignore excludes from the build (#478)
-
-A full build skips files that the docs directory's .gitignore matches.
-Change detection walked the directory without it, so a new or edited
-ignored file was reported as added or modified, loaded by name and
-indexed, because files named explicitly skip .gitignore on purpose.
-This happened on IVF and on add-only HNSW updates; on a compact HNSW
-index the same change forced a full rebuild. Editing .gitignore itself
-was not seen, so a newly ignored file stayed in the index and a newly
-un-ignored one never arrived.
-
-Give each directory synchronizer the matcher that load_documents()
-builds for that directory, so the snapshot holds the files a full
-build loads. Ignored files no longer show up as changes, and a
-.gitignore edit shows up as files added or removed. Explicitly named
-files are tracked as before. The matcher does not print its notice
-when built for change detection, which leann watch does on every check.
-
-**File**: `packages/leann-core/src/leann/cli.py` (modified, +11/-3)
-```diff
-@@ -1009,7 +1009,7 @@ def register_project_dir(self):
-         """Register current project directory in global registry"""
-         register_project_directory()
- 
--    def _build_gitignore_parser(self, docs_dir: str):
-+    def _build_gitignore_parser(self, docs_dir: str, announce: bool = True):
-         """Build gitignore parser using gitignore-parser library."""
-         from gitignore_parser import parse_gitignore
- 
-@@ -1020,11 +1020,12 @@ def _build_gitignore_parser(self, docs_dir: str):
-             try:
-                 # gitignore-parser automatically handles all subdirectory .gitignore files!
-                 matches = parse_gitignore(str(gitignore_path))
--                print(f"📋 Loaded .gitignore from {docs_dir} (includes all subdirectories)")
-+                if announce:
-+                    print(f"📋 Loaded .gitignore from {docs_dir} (includes all subdirectories)")
-                 return matches
-             except Exception as e:
-                 print(f"Warning: Could not parse .gitignore: {e}")
--        else:
-+        elif announce:
-             print("📋 No .gitignore found")
- 
-         # Fallback: basic pattern matching for essential files
-@@ -2115,12 +2116,19 @@ def _create_synchronizers(
-         for root in directories:
-             tag = hashlib.sha256(root.encode()).hexdigest()[:12]
-             snapshot_path = str(index_dir / f"sync_{tag}.pickle")
-+            # Track only what a directory scan in load_documents() would load: a file that
-+            # .gitignore excludes must not reach the index through an incremental update,
-+            # and editing .gitignore must show up as files added or removed.
-+            gitignore_matches = self._build_gitignore_parser(root, announce=False)
-             try:
-                 fs = FileSynchronizer(
-                     root_dir=root,
-                     include_extensions=include_extensions,
-                     include_hidden=include_hidden,
-                     snapshot_path=snapshot_path,
-+                    exclude=lambda path, matches=gitignore_matches: self._should_exclude_file(
-+                        path, matches
-+                    ),
-                 )
-                 synchronizers.append(fs)
-             except Exception as exc:
-```
-
-**File**: `packages/leann-core/src/leann/sync.py` (modified, +8/-1)
-```diff
-@@ -4,7 +4,7 @@
- from dataclasses import dataclass, field
- from hashlib import sha256
- from pathlib import Path
--from typing import Optional
-+from typing import Callable, Optional
- 
- logger = logging.getLogger(__name__)
- 
-@@ -93,6 +93,7 @@ def _iter_directory_files(
-     root_dir: str,
-     include_extensions: list[str],
-     include_hidden: bool,
-+    exclude: Optional[Callable[[Path], bool]] = None,
- ) -> list[str]:
-     root = Path(root_dir).resolve()
-     if not root.is_dir():
-@@ -115,6 +116,8 @@ def _iter_directory_files(
-                 continue
-             if not _extension_allowed(file_path, include_extensions):
-                 continue
-+            if exclude is not None and exclude(file_path):
-+                continue
-             if file_path.is_file():
-                 paths.append(str(file_path))
-     return paths
-@@ -202,6 +205,7 @@ def __init__(
-         include_hidden: bool = False,
-         auto_load=True,
-         snapshot_path: Optional[str] = None,
-+        exclude: Optional[Callable[[Path], bool]] = None,
-     ):
-         self.root_dir = str(Path(root_dir).resolve()) if root_dir else None
-         self.explicit_files = (
-@@ -215,6 +219,8 @@ def __init__(
-         self.ignore_patterns = ignore_patterns
-         self.include_extensions = include_extensions or list(DEFAULT_INDEX_EXTENSIONS)
-         self.include_hidden = include_hidden
-+        # Files under root_dir for which this returns True are not tracked (explicit files are).
-+        self.exclude = exclude
-         self._custom_snapshot_path = snapshot_path
-         self._pending_tree: Optional[MerkleTree] = None
-         self.tree: Optional[MerkleTree] = None
-@@ -229,6 +235,7 @@ def _collect_paths(self) -> list[str]:
-                     self.root_dir,
-                     self.include_extensions,
-                     self.include_hidden,
-+                    self.exclude,
-                 )
-             )
-         for file_path in self.explicit_files:
-```
-
-**File**: `tests/test_watch_sync_scope.py` (modified, +44/-0)
-```diff
-@@ -1,5 +1,7 @@
- """Regression tests for leann watch sync scope (#345)."""
- 
-+from pathlib import Path
-+
- from leann.cli import LeannCLI
- from leann.sync import FileSynchronizer
- 
-@@ -81,3 +83,45 @@ def test_mixed_txt_and_bin_directory_skips_bin_without_crash(tmp_path):
-     )
-     added, removed, modified = fs2.detect_changes()
-     assert not added and not removed and not modified
-+
-+
-+def _docs_with_gitignore(tmp_path):
-+    docs = tmp_path / "docs"
-+    (docs / "build").mkdir(parents=True)
-+    (docs / ".gitignore").write_text("secret.txt\nbuild/\n", encoding="utf-8")
-+    (docs / "notes.md").write_text("Project notes about glaciers.", encoding="utf-8")
-+    (docs / "secret.txt").write_text("API token list, do not index.", encoding="utf-8")
-+    (docs / "build" / "out.md").write_text("Generated build output.", encoding="utf-8")
-+    return docs
-+
-+
-+def test_build_sync_tracks_what_the_directory_scan_loads(tmp_path):
-+    """Files that .gitignore excludes from a full build must not enter the snapshot either.
-+
-+    Otherwise a new or edited ignored file is reported as a change and loaded by name, and
-+    files named on --docs skip .gitignore, so the incremental update indexes it.
-+    """
-+    docs = _docs_with_gitignore(tmp_path)
-+    cli = LeannCLI()
-+
-+    scanned = {chunk["metadata"]["file_path"] for chunk in cli.load_documents([str(docs)])}
-+    [fs] = cli._build_synchronizers([str(docs)], tmp_path / "index")
-+
-+    assert set(fs.generate_file_hashes()) == {str(Path(p).resolve()) for p in scanned}
-+    assert set(fs.generate_file_hashes()) == {str((docs / "notes.md").resolve())}
-+
-+
-+def test_gitignore_edits_show_up_as_added_and_removed_files(tmp_path):
-+    docs = _docs_with_gitignore(tmp_path)
-+    (tmp_path / "index").mkdir()
-+    cli = LeannCLI()
-+    [fs] = cli._build_synchronizers([str(docs)], tmp_path / "index")
-+    fs.create_snapshot()
-+
-+    (docs / ".gitignore").write_text("build/\nnotes.md\n", encoding="utf-8")
-+    [fs] = cli._build_synchronizers([str(docs)], tmp_path / "index")
-+    added, removed, modified = fs.detect_changes()
-+
-+    assert added == [str((docs / "secret.txt").resolve())]
-+    assert removed == [str((docs / "notes.md").resolve())]
-+    assert modified == []
-```
-
----
-
-### Incident Patch 3: `e5ecf99c` (2026-11-24)
-**Commit Message**: fix(core): resolve grep search's passage file from the index metadata (#481)
-
-`LeannSearcher._grep_search` located its input through a hardcoded
-`documents.leann.passages.jsonl`, so `search(..., use_grep=True)` raised
-`FileNotFoundError: No .jsonl passages file found for grep search` for every
-index whose basename is not `documents`. That is the normal case: the README
-quickstart builds `demo.leann`, and each app names its index after its own
-`default_index_name`.
-
-It could also return the wrong index's passages. Neither candidate name is this
-index's name, and the first one matches any index called `documents` in the
-same directory, so a grep search on `notes.leann` beside `documents.leann` read
-`documents.leann`'s passages file and returned its text and ids.
-
-`PassageManager` already knows the answer: it resolves each `passage_sources`
-entry from the index's own `meta.json` (metadata-relative, then CWD-relative,
-then the `<index_base>.passages.jsonl` sibling), and `_init_bm25`, earlier in
-the same class, reads that map for exactly this job. Resolve grep the same way
-and drop the duplicated name.
-
-Searching every declared shard also fixes a second gap: `passage_files` is a
-shard m
-
-**File**: `docs/CHANGELOG.md` (modified, +11/-7)
-```diff
-@@ -277,10 +277,14 @@ dropped and the wheel floor moved with it.
-   another file was added or modified, or `--force` was used. The early return now applies
-   only when nothing was modified or removed; IVF still removes the chunks in place.
- 
--## 2026-11-24: `leann rebuild` and `leann watch` work for indexes built from files
--
--- `leann build --docs a.md b.md` records individual files under `files` in `sync_roots.json`
--  and leaves `roots` (directories) empty. `leann rebuild` only looked at `roots`, so it
--  refused with "sync config has no document roots", and `leann watch` reported the changes
--  but never rebuilt the index, without a message. Both now use the recorded directories
--  and files.
-+## 2026-11-24: Grep search finds the index's own passages
-+
-+- `search(..., use_grep=True)` looked for a hardcoded `documents.leann.passages.jsonl`, so
-+  it raised `FileNotFoundError: No .jsonl passages file found for grep search` for every
-+  index named differently — including the repo's own `examples/grep_search_example.py`,
-+  which opens `my-documents.leann`.
-+- Grep search now reads the passage shards that `PassageManager` resolves from the index's
-+  own `meta.json` `passage_sources`, and searches every declared shard instead of a single
-+  hardcoded file, so multi-shard indexes no longer drop matches.
-+- Nothing that worked before stops working: an index named `documents` resolves the same
-+  file as before, and a genuinely missing passages file still raises the same error.
-```
-
-**File**: `packages/leann-core/src/leann/api.py` (modified, +43/-42)
-```diff
-@@ -1681,57 +1681,58 @@ def _bm25_search(self, query: str, top_k: int = 5) -> list[SearchResult]:
-             raise RuntimeError("BM25 scorer failed to initialize")
-         return scorer.search(query, top_k)
- 
--    def _find_jsonl_file(self) -> Optional[str]:
--        """Find the .jsonl file containing raw passages for grep search"""
--        index_path = Path(self.meta_path_str).parent
--        potential_files = [
--            index_path / "documents.leann.passages.jsonl",
--            index_path.parent / "documents.leann.passages.jsonl",
--        ]
--
--        for file_path in potential_files:
--            if file_path.exists():
--                return str(file_path)
--        return None
-+    def _passage_jsonl_files(self) -> list[str]:
-+        """Return the passage JSONL shards that exist on disk."""
-+        # PassageManager resolves these from the index metadata; a recorded shard
-+        # may have no JSONL on disk.
-+        shards: list[str] = []
-+        for passage_file in self.passage_manager.passage_files.values():
-+            if Path(passage_file).exists():
-+                shards.append(passage_file)
-+            else:
-+                logger.warning(f"Passage file missing: {passage_file}")
-+        return shards
- 
-     def _grep_search(self, query: str, top_k: int = 5) -> list[SearchResult]:
-         """Perform grep-based search on raw passages"""
--        jsonl_file = self._find_jsonl_file()
--        if not jsonl_file:
-+        jsonl_files = self._passage_jsonl_files()
-+        if not jsonl_files:
-             raise FileNotFoundError("No .jsonl passages file found for grep search")
- 
-+        matches = []
-         try:
--            cmd = ["grep", "-i", "-n", query, jsonl_file]
--            result = subprocess.run(cmd, capture_output=True, text=True, check=False)
--
--            if result.returncode == 1:
--                return []
--            elif result.returncode != 0:
--                raise RuntimeError(f"Grep failed: {result.stderr}")
-+            for jsonl_file in jsonl_files:
-+                # grep prefixes "file:line:" across files, so grep each shard separately.
-+                cmd = ["grep", "-i", "-n", query, jsonl_file]
-+                result = subprocess.run(cmd, capture_output=True, text=True, check=False)
- 
--            matches = []
--            for line in result.stdout.strip().split("\n"):
--                if not line:
--                    continue
--                parts = line.split(":", 1)
--                if len(parts) != 2:
-+                if result.returncode == 1:
-                     continue
--
--                try:
--                    data = json.loads(parts[1])
--                    text = data.get("text", "")
--                    score = text.lower().count(query.lower())
--
--                    matches.append(
--                        SearchResult(
--                            id=data.get("id", parts[0]),
--                            text=text,
--                            metadata=data.get("metadata", {}),
--                            score=float(score),
-+                elif result.returncode != 0:
-+                    raise RuntimeError(f"Grep failed: {result.stderr}")
-+
-+                for line in result.stdout.strip().split("\n"):
-+                    if not line:
-+                        continue
-+                    parts = line.split(":", 1)
-+                    if len(parts) != 2:
-+                        continue
-+
-+                    try:
-+                        data = json.loads(parts[1])
-+                        text = data.get("text", "")
-+                        score = text.lower().count(query.lower())
-+
-+                        matches.append(
-+                            SearchResult(
-+                                id=data.get("id", parts[0]),
-+                                text=text,
-+                                metadata=data.get("metadata", {}),
-+                                score=float(score),
-+                            )
-                         )
--                    )
--                except json.JSONDecodeError:
--                    continue
-+                    except json.JSONDecodeError:
-+                        continue
- 
-             matches.sort(key=lambda x: x.score, reverse=True)
-             return matches[:top_k]
-```
-
-**File**: `tests/test_grep_search_passage_path.py` (added, +123/-0)
-```diff
-@@ -0,0 +1,123 @@
-+"""Grep search must use the passage shards the index metadata declares.
-+
-+``_grep_search`` used to look only for ``documents.leann.passages.jsonl``, so grep
-+search raised ``FileNotFoundError`` for every index not named ``documents``.
-+``PassageManager`` already resolves the real paths from the index's own
-+``passage_sources``; these tests pin that behaviour.
++``leann build --no-recompute`` writes an index that keeps its embeddings and records
++``is_pruned: false``. A later ``leann build`` without the flag appends new files through a
++builder whose ``is_recompute`` is the CLI default, True. ``update_index()`` let that builder
++flag switch the append to recompute mode: it started an embedding server, and after the append
++it pruned the embeddings from ``documents.index`` while the metadata still said they were
++there. Every search then crashed with a segmentation fault, with or without ``--recompute``.
 +"""
 +
 +import json
-+import pickle
++import sys
 +
++import leann.api as api
++import leann.embedding_compute as embedding_compute
 +import numpy as np
 +import pytest
-+
-+pytest.importorskip("leann_backend_hnsw")
-+
 +from leann.api import LeannBuilder, LeannSearcher
 +
++VECTORS = {
++    text: np.random.default_rng(ord(text)).standard_normal(8).astype(np.float32) for text in "abcd"
++}
 +
-+def _build_index(tmp_path, name, passages):
-+    """Build a real HNSW index from precomputed vectors (no model download)."""
-+    vectors = np.eye(len(passages), dtype=np.float32)
-+    builder = LeannBuilder(
++
++def _embed(texts, *args, **kwargs):
++    return np.stack([VECTORS[text] for text in texts])
++
++
++def _builder(is_recompute: bool) -> LeannBuilder:
++    return LeannBuilder(
 +        backend_name="hnsw",
-+        embedding_model="grep-test",
-+        embedding_mode="sentence-transformers",
-+        dimensions=vectors.shape[1],
++        dimensions=8,
++        distance_metric="cosine",
++        is_compact=False,
++        is_recompute=is_recompute,
 +    )
-+    for _, text in passages:
++
++
++class _UnavailableEmbeddingServer:
++    """An index that keeps its embeddings never needs the recompute server; this one
++    cannot start, so the test needs no embedding model."""
++
++    def __init__(self, *args, **kwargs):
++        pass
++
++    def start_server(self, port, *args, **kwargs):
++        return False, port
++
++    def stop_server(self):
++        pass
++
++
++@pytest.mark.skipif(
++    sys.platform == "darwin",
++    reason="On macOS runners the native ``index.add()`` call that ``update_index()`` makes "
++    "aborts inside the FAISS bindings, taking the whole pytest session with it.",
++)
++def test_append_with_default_builder_keeps_a_no_recompute_index_searchable(tmp_path, monkeypatch):
++    index = tmp_path / "docs.leann"
++    monkeypatch.setattr(api, "compute_embeddings", _embed)
++    monkeypatch.setattr(embedding_compute, "compute_embeddings", _embed)
++    monkeypatch.setattr(api, "EmbeddingServerManager", _UnavailableEmbeddingServer)
++
++    builder = _builder(is_recompute=False)
++    for text in "abc":
 +        builder.add_text(text)
-+    index_path = str(tmp_path / name)
-+    builder.build_index_from_arrays(index_path, [pid for pid, _ in passages], vectors)
-+    return index_path
++    builder.build_index(str(index))
++
++    # What `leann build` hands update_index() when --no-recompute is not repeated.
++    updater = _builder(is_recompute=True)
++    updater.add_text("d")
++    updater.update_index(str(index))
++
++    meta = json.loads((tmp_path / "docs.leann.meta.json").read_text(encoding="utf-8"))
++    assert meta["is_pruned"] is False
++
++    from leann_backend_hnsw import faiss
++
++    stored = faiss.read_index(str(tmp_path / "docs.index"))
++    assert stored.ntotal == 4
++    assert stored.storage is not None and stored.storage.ntotal == 4
++
++    searcher = LeannSearcher(str(index), recompute_embeddings=False, enable_warmup=False)
++    try:
++        hits = searcher.search("d", top_k=1)
++    finally:
++        searcher.cleanup()
++    assert [hit.text for hit in hits] == ["d"]
+```
+
+---
+
+### Incident Patch 2: `80b867b1` (2026-11-28)
+**Commit Message**: fix: accept host:port form of OLLAMA_HOST (#475)
+
+Ollama's own OLLAMA_HOST is usually a bare host:port. resolve_ollama_host
+returned it unchanged, so f"{host}/api/version" and the chat URLs had no
+scheme and requests raised InvalidSchema. Prepend http:// when no scheme is
+present.
+
+**File**: `packages/leann-core/src/leann/settings.py` (modified, +7/-1)
+```diff
+@@ -24,6 +24,12 @@ def _clean_url(value: str) -> str:
+     return value.rstrip("/") if value else value
+ 
+ 
++def _ensure_scheme(value: str) -> str:
++    """Prepend http:// when a host has no scheme (Ollama's OLLAMA_HOST is often host:port)."""
++
++    return value if "://" in value else f"http://{value}"
 +
 +
-+def _open_searcher(index_path):
-+    return LeannSearcher(
-+        index_path,
-+        enable_warmup=False,
-+        recompute_embeddings=False,
-+        use_daemon=False,
+ def resolve_ollama_host(explicit: str | None = None) -> str:
+     """Resolve the Ollama-compatible endpoint to use."""
+ 
+@@ -37,7 +43,7 @@ def resolve_ollama_host(explicit: str | None = None) -> str:
+ 
+     for candidate in candidates:
+         if candidate:
+-            return _clean_url(candidate)
++            return _clean_url(_ensure_scheme(candidate))
+ 
+     return _clean_url(_DEFAULT_OLLAMA_HOST)
+ 
+```
+
+**File**: `tests/test_ollama_host_resolution.py` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++"""Tests for resolve_ollama_host handling of Ollama's host:port OLLAMA_HOST form."""
++
++import os
++import sys
++import types
++
++import pytest
++
++# Import leann.settings without triggering leann.__init__ (needs C++ backends).
++_LEANN_SRC = os.path.join(os.path.dirname(__file__), "..", "packages", "leann-core", "src")
++if "leann" not in sys.modules:
++    _LEANN_SRC = os.path.abspath(_LEANN_SRC)
++    _stub = types.ModuleType("leann")
++    _stub.__path__ = [os.path.join(_LEANN_SRC, "leann")]
++    sys.modules["leann"] = _stub
++
++from leann.settings import resolve_ollama_host  # noqa: E402
++
++_ENV_VARS = ("LEANN_LOCAL_LLM_HOST", "LEANN_OLLAMA_HOST", "OLLAMA_HOST", "LOCAL_LLM_ENDPOINT")
++
++
++@pytest.fixture(autouse=True)
++def _clean_env(monkeypatch):
++    for name in _ENV_VARS:
++        monkeypatch.delenv(name, raising=False)
++
++
++def test_default_is_unchanged():
++    assert resolve_ollama_host() == "http://localhost:11434"
++
++
++@pytest.mark.parametrize(
++    ("value", "expected"),
++    [
++        ("127.0.0.1:11434", "http://127.0.0.1:11434"),
++        ("0.0.0.0:11434", "http://0.0.0.0:11434"),
++        ("localhost:11434/", "http://localhost:11434"),
++        ("myhost", "http://myhost"),
++        ("http://h:1/", "http://h:1"),
++        ("https://ollama.example.com", "https://ollama.example.com"),
++    ],
++)
++def test_ollama_host_env_gets_a_scheme(monkeypatch, value, expected):
++    monkeypatch.setenv("OLLAMA_HOST", value)
++    assert resolve_ollama_host() == expected
++
++
++def test_explicit_host_without_scheme_gets_a_scheme():
++    assert resolve_ollama_host("10.0.0.5:11434") == "http://10.0.0.5:11434"
+```
+
+---
+
+### Incident Patch 3: `0889bfdf` (2026-11-28)
+**Commit Message**: fix(cli): write UTF-8 when output is piped, so the MCP tools work on Windows (#486)
+
+* fix(cli): write UTF-8 when output is piped, so the MCP tools work on Windows
+
+Before Python 3.15, Windows encodes piped stdout with the ANSI code page
+(cp1252 on English systems). The CLI prints emoji and passage text, so
+`leann build` and `leann list` raised UnicodeEncodeError at their first
+emoji, and `leann search` did the same on text outside the code page.
+The MCP server runs the CLI through a pipe, so leann_build and leann_list
+failed on every call there. #391 fixed the decoding side only.
+
+* docs: say exactly which output failed, and that accented text came back garbled
+
+Only build and list failed on every call; search failed on text outside the code page and garbled accented text inside it, because the MCP server decodes UTF-8 with replacement.
+
+**File**: `docs/CHANGELOG.md` (modified, +13/-0)
+```diff
+@@ -288,3 +288,16 @@ dropped and the wheel floor moved with it.
+   hardcoded file, so multi-shard indexes no longer drop matches.
+ - Nothing that worked before stops working: an index named `documents` resolves the same
+   file as before, and a genuinely missing passages file still raises the same error.
++
++## 2026-11-25: The CLI writes UTF-8, so the MCP tools work on Windows
++
++- Before Python 3.15, Windows encodes piped or redirected output with the ANSI code page
++  (cp1252 on English systems). When the CLI's output was captured, `leann build` and
++  `leann list` raised `UnicodeEncodeError` at their first emoji, and `leann search` did
++  the same on passage text outside the code page. The MCP server runs the CLI through a
++  pipe, so `leann_build` and `leann_list` failed on every call there.
++- Text inside the code page was written in it, and the MCP server decodes the output as
++  UTF-8 (#391) with replacement, so `leann_search` returned "crème brûlée" as
++  "cr�me br�l�e" without an error.
++- `leann.cli.main` now writes stdout and stderr as UTF-8 on every platform, including when
++  `PYTHONIOENCODING` names another codec. Output to a console is unchanged.
+```
+
+**File**: `packages/leann-core/src/leann/cli.py` (modified, +7/-0)
+```diff
+@@ -4066,6 +4066,13 @@ def main():
+ 
+     import dotenv
+ 
++    # Before Python 3.15, Windows encodes piped or redirected output with the ANSI
++    # code page (cp1252, GBK, ...), which can't hold the emoji the CLI prints or
++    # arbitrary passage text. The MCP server captures this output and reads it as UTF-8.
++    for stream in (sys.stdout, sys.stderr):
++        if isinstance(stream, io.TextIOWrapper):
++            stream.reconfigure(encoding="utf-8", errors=stream.errors)
++
+     dotenv.load_dotenv()
+ 
+     # Set clean logging for CLI usage
+```
+
+**File**: `tests/test_cli_output_encoding.py` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++"""The CLI must write UTF-8 when its output is piped, whatever the locale.
++
++Before Python 3.15, Windows encodes piped stdout with the ANSI code page (cp1252 on
++English systems). When their output was captured, which is how the MCP server runs
++them, ``leann build`` and ``leann list`` raised UnicodeEncodeError at their first emoji,
++and ``leann search`` did the same on passage text outside the code page.
++PYTHONIOENCODING=cp1252 reproduces that code page on any platform.
++"""
++
++import json
++import os
++import subprocess
++import sys
++
++from leann import mcp
++
++
++def _legacy_code_page_env(home):
++    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "HOME": str(home), "USERPROFILE": str(home)}
++    env.pop("PYTHONUTF8", None)
++    return env
++
++
++def test_piped_cli_output_survives_a_legacy_code_page(tmp_path):
++    result = subprocess.run(
++        [sys.executable, "-m", "leann", "list"],
++        capture_output=True,
++        encoding="utf-8",
++        timeout=120,
++        cwd=tmp_path,
++        env=_legacy_code_page_env(tmp_path),
 +    )
 +
-+
-+def test_grep_search_reads_index_own_passages(tmp_path):
-+    """An index named ``notes.leann`` finds its own shard instead of ``documents.*``."""
-+    index_path = _build_index(
-+        tmp_path,
-+        "notes.leann",
-+        [("note-a", "Boats moor in the harbor at dawn"), ("note-b", "The harbor bell rings")],
-+    )
-+
-+    with _open_searcher(index_path) as searcher:
-+        results = searcher.search("harbor", use_grep=True)
-+
-+    assert [(result.id, result.text) for result in results] == [
-+        ("note-a", "Boats moor in the harbor at dawn"),
-+        ("note-b", "The harbor bell rings"),
-+    ]
++    assert result.returncode == 0, result.stderr
++    assert "📚 LEANN Indexes" in result.stdout
 +
 +
-+def test_grep_search_works_for_the_default_index_name(tmp_path):
-+    """``documents`` is the CLI default index name; its shard must still resolve.
++def test_mcp_list_works_under_a_legacy_code_page(tmp_path, monkeypatch):
++    for key, value in _legacy_code_page_env(tmp_path).items():
++        monkeypatch.setenv(key, value)
++    monkeypatch.delenv("PYTHONUTF8", raising=False)
++    monkeypatch.chdir(tmp_path)
 +
-+    Regression cover for the common case, not red-on-main evidence: the previous
-+    hardcoded lookup already found this name.
-+    """
-+    index_path = _build_index(
-+        tmp_path, "documents.leann", [("doc-a", "The harbor is calm tonight")]
-+    )
++    response = mcp.handle_list(1)
 +
-+    with _open_searcher(index_path) as searcher:
-+        results = searcher.search("harbor", use_grep=True)
-+
-+    assert [(result.id, result.text) for result in results] == [
-+        ("doc-a", "The harbor is calm tonight")
-+    ]
-+
-+
-+def test_grep_search_aggregates_matches_from_every_shard(tmp_path):
-+    """Every shard declared in the metadata is searched, not just the first one."""
-+    index_path = _build_index(tmp_path, "notes.leann", [("note-a", "harbor light on the pier")])
-+
-+    # A second shard, declared the same way the builder declares its own.
-+    shard = tmp_path / "archive.leann.passages.jsonl"
-+    offsets = {}
-+    with open(shard, "w", encoding="utf-8") as f:
-+        offsets["archive-a"] = f.tell()
-+        json.dump({"id": "archive-a", "text": "harbor fog at noon", "metadata": {}}, f)
-+        f.write("\n")
-+    with open(tmp_path / "archive.leann.passages.idx", "wb") as f:
-+        pickle.dump(offsets, f)
-+
-+    meta_path = tmp_path / "notes.leann.meta.json"
-+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
-+    meta["passage_sources"].append(
-+        {
-+            "type": "jsonl",
-+            "path": shard.name,
-+            "index_path": "archive.leann.passages.idx",
-+        }
-+    )
-+    meta_path.write_text(json.dumps(meta), encoding="utf-8")
-+
-+    with _open_searcher(index_path) as searcher:
-+        results = searcher.search("harbor", use_grep=True)
-+
-+    assert [(result.id, result.text) for result in results] == [
-+        ("note-a", "harbor light on the pier"),
-+        ("archive-a", "harbor fog at noon"),
-+    ]
-+
-+
-+def test_grep_search_raises_when_passage_jsonl_is_missing(tmp_path):
-+    """Error semantics are unchanged: no shard on disk still means FileNotFoundError."""
-+    index_path = _build_index(tmp_path, "notes.leann", [("note-a", "harbor at dawn")])
-+    (tmp_path / "notes.leann.passages.jsonl").unlink()
-+
-+    with _open_searcher(index_path) as searcher:
-+        with pytest.raises(
-+            FileNotFoundError, match="No .jsonl passages file found for grep search"
-+        ):
-+            searcher.search("harbor", use_grep=True)
++    text = json.dumps(response, ensure_ascii=False)
++    assert "UnicodeEncodeError" not in text
++    assert "📚 LEANN Indexes" in response["result"]["content"][0]["text"]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #484** (2026-11-24): fix(cli): preserve accented characters in non-UTF-8 text files (@rtmalikian)
-- **PR #482** (2026-11-24): fix(cli): rebuild indexes built from individual files (@Finjineersdev)
-- **PR #481** (2026-11-24): fix(core): resolve grep search's passage file from the index metadata (@SuperMarioYL)
-- **PR #480** (2026-11-24): fix(core): widen the candidate pool when metadata filters leave fewer than top_k results (@tushar-mahalya)
-- **PR #478** (2026-11-24): fix(sync): skip files that .gitignore excludes from the build (@XiaoyuanWang111)
-- **PR #477** (2026-11-24): fix(chat): join text blocks in AnthropicChat.ask instead of reading content[0] (@pcbeingused333)
+- **PR #499** (2026-11-28): fix(chat): send the Ollama thinking budget as the top-level think field (@pcbeingused333)
+- **PR #494** (2026-11-28): fix(core): keep the BM25 index in step with update_index() (@XiaoyuanWang111)
+- **PR #493** (2026-11-28): fix(core): keep the embeddings of a --no-recompute index on append (@XiaoyuanWang111)
+- **PR #492** (2026-11-28): fix(search): match literal queries in passage text (@pcbeingused333)
+- **PR #489** (2026-11-28): fix(cli): pass --api-key and --api-base to Novita in ask and react (@pcbeingused333)
+- **PR #486** (2026-11-28): fix(cli): write UTF-8 when output is piped, so the MCP tools work on Windows (@burntcookiedough)
 
 ---
 
@@ -2777,34 +2588,34 @@ shard m
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chat): join text blocks in AnthropicChat.ask instead of reading content[0]
+## X. core): keep the embeddings of a --no-recompute index on append
 
 **RULE**:
-When implementing operations in `packages/leann-core/src/leann/chat.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/leann-core/src/leann/api.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6096b83`: chat): join text blocks in AnthropicChat.ask instead of reading content[0]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f48741fc`: core): keep the embeddings of a --no-recompute index on append. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/leann-core/src/leann/chat.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/leann-core/src/leann/api.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            # Extract text from response. Models with thinking enabled return
-            # non-text blocks (e.g. "thinking") before the text, so join only
-            # the text blocks instead of reading content[0].
-            response_text = "".join(
-                block.text for block in response.content if getattr(block, "type", None) == "text"
-            )
+        # The metadata records whether the index file keeps its embeddings, and HNSWSearcher
+        # opens the file by that record. This builder's is_recompute (``leann build`` passes
+        # --recompute, on by default) must not decide it: pruning an index recorded as unpruned
+        # leaves a file that every search crashes on.
+            meta.get("is_pruned", meta_backend_kwargs.get("is_recompute", False))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            # Extract text from response
-            response_text = response.content[0].text
+            meta.get("is_pruned")
+            or meta_backend_kwargs.get("is_recompute")
+            or self.backend_kwargs.get("is_recompute")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6096b83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f48741fc` are properly handled with clean fallback behavior.

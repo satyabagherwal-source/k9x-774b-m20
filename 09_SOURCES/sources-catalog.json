@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "12a00553",
+    "sourceVersion": "494ef3c4",
     "license": "MIT",
-    "contentHash": "3ce6b9d9112fe3bb614c9653f2ac5e290e865721d80dacab1feaad19bb9447bc",
-    "lastHarvestedAt": "2026-11-25T11:20:08.411Z",
+    "contentHash": "8caab0b6e0af9af9e5a427135c51628eb44581c31847de315382255d9216fdae",
+    "lastHarvestedAt": "2026-11-29T01:15:41.425Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -11425,8 +11425,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
     "license": "Open-Source",
-    "contentHash": "4975dbe933053bb5dd120542c19172b2daefc96e2d88e6819a3ee9ea0a35b8a8",
-    "lastHarvestedAt": "2026-11-25T11:42:22.886Z",
+    "contentHash": "ea1252e546dc4798f4385f86d6579dcc7cfe40b9f11e7c34de4c68c297d47681",
+    "lastHarvestedAt": "2026-11-29T01:15:27.755Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b"
   },
   "hf-liquidai-lfm3-omni-2b": {

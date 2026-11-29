@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T01:05:06.289Z",
+  "last_updated": "2026-11-29T01:15:47.507Z",
   "total_records": 2944,
   "domains": {
     "A": {
@@ -12335,8 +12335,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "55e58a98ea2af191df7d83e7af7803428f18fcd3a25b1a9cb25a1082f9d2a74e",
-      "created_at": "2026-11-29T00:56:14.947Z"
+      "content_hash": "05230d994ecf769ee69a9ae32ee68ba78e1a8d9cce87da5f05d5584b7413f173",
+      "created_at": "2026-11-29T01:15:47.507Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -18603,8 +18603,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-research-knowledge-intelligence.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-      "content_hash": "54c46c334e24f681ed846b255efc160b775f1dd1e81b577c947036049fb04c8f",
-      "created_at": "2026-11-25T11:42:23.107Z"
+      "content_hash": "83aaa933618cf3ec28cfd8d45df32944b320461f9d4543876e20d71c69d3a628",
+      "created_at": "2026-11-29T01:15:27.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -18612,8 +18612,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-learnings-research-knowledge-in.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings",
-      "content_hash": "a01083506546292e31b250ac06389fc4e95de0a213643f49df75f98e7f153188",
-      "created_at": "2026-11-25T11:42:43.507Z"
+      "content_hash": "e400618c1cb4b833ef1fd398777c0d02be00d47857a88a9b535e0ef31409e8dc",
+      "created_at": "2026-11-29T01:15:45.195Z"
     },
     "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants",
@@ -28363,8 +28363,8 @@
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "8137821d2474aa381f8c1447f01d3156d42dc3d1c58f2faf0e1e78735d11e19b",
-      "created_at": "2026-11-21T15:59:50.578Z"
+      "content_hash": "bf417cbf4b33310d5c0c33d9e077e91c8b6a1bac47162838096aa73b78b71460",
+      "created_at": "2026-11-29T01:15:41.867Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant",
@@ -28372,8 +28372,8 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-learnings-technical-construction-intelligence-startrail-org-.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "cf0a0c929142aa09878a8cf18aef18f0f15ba1ef8f56d3528653b5e9ae941f40",
-      "created_at": "2026-11-21T15:59:54.920Z"
+      "content_hash": "da6bd2ae2901b0f6cc54ba56c6a86933d4d9b60740df74d5ae1741ea7af2725c",
+      "created_at": "2026-11-29T01:15:46.549Z"
     },
     "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants",

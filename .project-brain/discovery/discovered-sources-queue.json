@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T00:56:13.476Z",
+  "updated_at": "2026-11-29T01:15:46.072Z",
   "stats": {
-    "total_discovered": 11164,
-    "approved_pending_harvest": 10600,
+    "total_discovered": 11171,
+    "approved_pending_harvest": 10601,
     "harvested_count": 0,
-    "rejected_count": 564,
+    "rejected_count": 570,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10616,
+      "COMMUNITY_AND_EXPERT": 10623,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -241688,6 +241688,119 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
         "fileName": "ytsaurus-ytsaurus-learnings.md"
+      }
+    },
+    "SRC-F57DC8D1319A": {
+      "id": "SRC-F57DC8D1319A",
+      "url": "http://{value/",
+      "title": "http://{value/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T01:15:45.595Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
+      }
+    },
+    "SRC-BB52D6880CF6": {
+      "id": "SRC-BB52D6880CF6",
+      "url": "http://localhost:11434/",
+      "title": "http://localhost:11434/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T01:15:45.668Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
+      }
+    },
+    "SRC-299386ECD0F8": {
+      "id": "SRC-299386ECD0F8",
+      "url": "http://0.0.0.0:11434/",
+      "title": "http://0.0.0.0:11434/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T01:15:45.775Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
+      }
+    },
+    "SRC-3BB6E89AE6F9": {
+      "id": "SRC-3BB6E89AE6F9",
+      "url": "http://myhost/",
+      "title": "http://myhost/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T01:15:45.853Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
+      }
+    },
+    "SRC-052B4D508CAD": {
+      "id": "SRC-052B4D508CAD",
+      "url": "http://h:1/",
+      "title": "http://h:1/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS",
+        "ANONYMOUS_OR_MISSING_PUBLISHER"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T01:15:45.926Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
+      }
+    },
+    "SRC-B3E822A745BA": {
+      "id": "SRC-B3E822A745BA",
+      "url": "https://ollama.example.com/",
+      "title": "https://ollama.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T01:15:45.996Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
+      }
+    },
+    "SRC-DB625CBF5A34": {
+      "id": "SRC-DB625CBF5A34",
+      "url": "http://10.0.0.5:11434/",
+      "title": "http://10.0.0.5:11434/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T01:15:46.072Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
       }
     }
   }

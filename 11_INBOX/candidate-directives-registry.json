@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T01:05:06.088Z",
+  "last_updated": "2026-11-29T01:15:47.306Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-0BAG",
+      "id": "CD-E221",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-0BAG-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-E221-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -78536,6 +78536,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-974F65-bump-version-number.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-DXPH",
+      "directive_title": "keep the embeddings of a --no-recompute index on append",
+      "source_repo": "StarTrail-org/LEANN",
+      "source_commit": "494ef3c4",
+      "staged_file": "11_INBOX/candidate-directives/CD-DXPH-keep-the-embeddings-of-a-no-recompute-index-on-append.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1CDE40",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1CDE40-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-E1BC",
+      "directive_title": "core): keep the embeddings of a --no-recompute index on append",
+      "source_repo": "startrail-org-leann-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E1BC-core-keep-the-embeddings-of-a-no-recompute-index-on-append.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D1118E",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D1118E-bump-version-number.md",
       "staged_date": "2026-11-29"
     }
   ]

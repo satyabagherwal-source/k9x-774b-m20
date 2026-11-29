@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T01:04:59.066Z",
-  "total_cycles_completed": 13472,
-  "total_learnings_persisted": 13472,
-  "total_rules_promoted": 12116,
+  "last_updated": "2026-11-29T01:15:41.430Z",
+  "total_cycles_completed": 13474,
+  "total_learnings_persisted": 13474,
+  "total_rules_promoted": 12117,
   "history": [
-    {
-      "timestamp": "2026-11-28T05:55:39.248Z",
-      "repository": "topoteretes/cognee",
-      "learningId": "learn-github-topoteretes-cognee",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T06:04:13.864Z",
-      "repository": "unsloth/Inkling-2-Mini-GGUF",
-      "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T06:04:15.132Z",
       "repository": "arxanas/git-branchless",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T01:04:59.066Z",
       "repository": "callstack/react-native-paper",
       "learningId": "learn-github-callstack-react-native-paper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T01:15:27.760Z",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T01:15:41.430Z",
+      "repository": "StarTrail-org/LEANN",
+      "learningId": "learn-github-startrail-org-leann",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

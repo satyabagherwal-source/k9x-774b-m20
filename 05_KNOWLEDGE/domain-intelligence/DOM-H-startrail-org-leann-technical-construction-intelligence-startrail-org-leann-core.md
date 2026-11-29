@@ -4,23 +4,23 @@
 {
   "source_repository": "StarTrail-org/LEANN",
   "source_url": "https://github.com/StarTrail-org/LEANN",
-  "source_version": "dd64641c",
+  "source_version": "494ef3c4",
   "license": "MIT",
-  "timestamp": "2026-11-21T15:59:50.309Z",
+  "timestamp": "2026-11-29T01:15:41.669Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-startrail-org-leann",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `dd64641c`).  
-> **License**: MIT | **Timestamp**: `2026-11-21T15:59:50.309Z`  
+> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `494ef3c4`).  
+> **License**: MIT | **Timestamp**: `2026-11-29T01:15:41.669Z`  
 > **Learning ID**: `learn-github-startrail-org-leann`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
 - **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T15:59:49.325Z  
+> **Harvest Timestamp**: 2026-11-29T01:15:40.215Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13808 stars
+- **Stars / Engagement**: 13844 stars
 
 ---
 
@@ -465,7 +465,6 @@ import logging
 import os
 import pickle
 import re
-import subprocess
 import time
 import warnings
 from abc import ABC, abstractmethod
@@ -719,7 +718,7 @@ class PassageManager:
             # Build candidate lists and pick first existing; otherwise keep last candidate for error message
             idx_default = f"{index_name_base}.passages.idx" if index_name_base else None
             idx_candidates = _resolve_candidates(
-                index_file, "index_path_relat
+                index_file, "index_path_relative", idx_default,
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/chat.py`
@@ -1312,6 +1311,7 @@ from .api import Fts5BM25Index, LeannBuilder, LeannChat, LeannSearcher
 from .embedding_server_manager import EmbeddingServerManager
 from .index_offsets import load_offset_map
 from .interactive_utils import create_cli_session
+from .readers import FallbackTextReader
 from .registry import DEFAULT_INDEX_SCAN_DEPTH, iter_index_meta_files, register_project_directory
 from .settings import (
     resolve_anthropic_base_url,
@@ -1321,11 +1321,43 @@ from .settings import (
     resolve_litellm_base_url,
     resolve_minimax_api_key,
     resolve_minimax_base_url,
+    resolve_novita_api_key,
+    resolve_novita_base_url,
     resolve_ollama_host,
     resolve_openai_api_key,
     resolve_openai_base_url,
 )
 from .sync import DEFAULT_INDEX_EXTENSIONS, FileSynchronizer, parse_include_extensions
+
+
+def _build_text_file_extractor() -> dict[str, FallbackTextReader]:
+    """Map plain-text extensions to a reader that preserves non-UTF-8 text.
+
+    llama-index ships dedicated readers for a few extensions (e.g. .pdf,
+    .docx, .pptx, .ipynb); those keep their default reader. Every other
+    extension in DEFAULT_INDEX_EXTENSIONS is plain text and would otherwise
+    go through SimpleDirectoryReader's standard read, which decodes with
+    errors="ignore" and silently drops undecodable bytes ("crème brûlée"
+    becomes "crme brle", issue #483). Deriving the already-covered set
+    from supported_suffix_fn() keeps this correct across llama-index
+    versions. file_extractor values must be reader instances, not classes.
+    """
+    covered = set(SimpleDirectoryReader.supported_suffix_fn())
+    return {
+        ext: FallbackTextReader() for ext in DEFAULT_INDEX_EXTENSIONS if ext.lower() not in covered
+    }
+
+
+class _CaseInsensitiveExtensions(frozenset):
+    """SimpleDirectoryReader tests `path.suffix in required_exts` with the suffix as spelled."""
+
+    def __contains__(self, suffix: object) -> bool:
+        return isinstance(suffix, str) and super().__contains__(suffix.lower())
+
+
+# Plain-text extensions read through FallbackTextReader so Latin-1 /
+# Windows-1252 files keep their accented characters (issue #483).
+TEXT_FILE_EXTRACTOR = _build_text_file_extractor()
 
 
 def _non_negative_int(value: str) -> int:
@@ -1549,26 +1581,7 @@ class LeannCLI:
             epilog="""
 Examples:
   leann build my-docs --docs ./documents                                  # Build index from directory
-  leann build my-code --docs ./src ./tests ./config                      # Build index from multiple directories
-  leann build my-files --docs ./file1.py ./file2.txt ./docs/             # Build index from files and directories
-  leann build my-mixed --docs ./readme.md ./src/ ./config.json           # Build index from mixed files/dirs
-  leann build my-ppts --docs ./ --file-types .pptx,.pdf                  # Index only PowerPoint and PDF files
-  leann search my-docs "query"                                           # Search in my-docs index
-  leann ask my-docs "question"                                           # Ask my-docs index
-  leann react my-docs "complex question"                                 # Use ReAct agent for multiturn retrieval
-  leann index-browser chrome                                             # Index Chrome browser history
-  leann index-email                                                      # Index Apple Mail
-  leann index-imessage                                                   # Index iMessage conversations
-  leann index-chatgpt --export-path ~/chatgpt-export.zip                 # Index ChatGPT export
-  leann list                                                             # List all stored indexes
-  leann remove my-docs                                                   # Remove an index (local first, then global)
-            """,
-        )
-
-        # Global verbosity options
-        verbosity_group = parser.add_mutually_exclusive_group()
-        verbosity_group.add_argument(
-            
+  leann build my-code --docs ./src ./tests ./config             
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_compute.py`
@@ -2211,11 +2224,11 @@ class EmbeddingServerManager:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #479** (2026-11-24): **Metadata filters return fewer than top_k results (often none) when the top hits don't match**
+  *Symptoms*: ### What happened?  When I search with `--metadata-filters`, the filter is only applied to the top_k hits that come back from the backend. If the best-ranked passages don't match the filter, I get fewer than top_k results, and often an empty list, even though plenty of passages in the index do match.  `docs/metadata_filtering.md` describes this as post-search filtering, but it doesn't mention that the candidate pool isn't widened, so a selective filter can silently return nothing. I have a fix ready and will open a PR.  ### How to reproduce  1. Build an index from a few markdown files, e.g. some of the repo's own docs:    `leann build play --docs <folder with 5 files from docs/>` 2. Search with a filter on one of the files:    `leann search play "metadata" --metadata-filters '{"file_name":{"==":"faq.md"}}' --top-k 3 --json` 3. The output is `[]`, even though faq.md has 18 chunks in the index.  The Python API behaves the same way. On a 5-passage index where only one passage has chapter 8:  ```python searcher.search("...", top_k=1, metadata_filters={"chapter": {">": 7}}) # returns [] ```  ### Error message  ```shell No error, the result is just empty (CLI prints "Search results for 'metadata' (top 0):"). ```  ### LEANN Version  0.3.9 (main at dd64641)  ### Operating System  macOS
+
 - **Issue #424** (2026-09-26): **build_index_from_arrays loses passages when custom IDs follow add_text**
   *Symptoms*: ### What happened?  `build_index_from_arrays()` accepts document IDs with precomputed embeddings. When the same builder has already received real passages through `add_text()`, the build completes but searches cannot return those passages if the supplied IDs differ from the IDs generated by `add_text()`. This affects a common use of the array API: keeping stable IDs from another data source while reusing embeddings computed elsewhere.  The passage JSONL and offset map are written from each chunk's generated ID (`0`, `1`, ...). The vector backend and ID map are built from the explicit `ids` argument (`doc-a`, `doc-b`, ...). Search receives the vector IDs, cannot find matching passages, and skips those hits. Existing array-build examples use `range(n)`, so both sets of IDs happen to match.  Expected: each supplied ID identifies both its embedding and its passage. Actual: the index builds, but the corresponding text is absent from search results. #422 aligns the stored IDs and adds a regression test for this path.  ### How to reproduce  Using a consistent embedding model, add text first and then build from vectors with non-sequential IDs:  ```python from leann.api import LeannBuilder, LeannSearcher, compute_embeddings  texts = ["Alpha document", "Beta document"] model = "facebook/contriever" embeddings = compute_embeddings(     texts, model_name=model, mode="sentence-transformers",     use_server=False, is_build=True, ) builder = LeannBuilder(     backend_name="hnsw", embedding_
-
-- **Issue #423** (2026-09-26): **MCP --base-dir is ignored when launched outside the index project**
-  *Symptoms*: ### What happened?  `leann_mcp --base-dir <project>` accepts a project directory, but the MCP tools still resolve indexes against the directory where the server was launched. A project-local index therefore appears to be missing when an editor or MCP host starts the server elsewhere. `leann_status` looks under the launch directory, and search, list, and build spawn the CLI there as well. The existing-index metadata lookup used by `leann_build` follows the same incorrect path.  The option was added in #339 to address this working-directory problem. Later MCP changes introduced a shared `_run_leann()` helper without carrying over its `cwd` argument, while `handle_status()` and `handle_build()` kept using `Path.cwd()`. This is a regression of that behavior, rather than the Windows executable lookup reported in #320.  Expected: every MCP tool uses the directory supplied through `--base-dir` for both CLI calls and local index files. Actual: the option is parsed, but the tools use the launch directory. A focused fix and cross-directory regression test are in #421.  ### How to reproduce  1. From a project directory, build an index named `docs` so `<project>/.leann/indexes/docs/documents.leann.meta.json` exists. 2. Change to a different directory and start `leann_mcp --base-dir <project>`. 3. Send this MCP request on stdin:  ```json {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"leann_status","arguments":{"index_name":"docs"}}} ```  The response says `Index 'docs' no
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2232,136 +2245,344 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd64641c` (2026-11-20)
-**Commit Message**: fix(cli): rebuild the index when files are only deleted (#471)
+### Incident Patch 1: `f48741fc` (2026-11-28)
+**Commit Message**: fix(core): keep the embeddings of a --no-recompute index on append (#493)
 
-HNSW cannot remove vectors in place, so `leann build` falls back to a
-full rebuild when files are modified or removed. When the only changes
-were deletions, the incremental path loaded the changed paths, got no
-text back and returned with "No documents found" before reaching that
-fallback. The sync snapshot was not committed either, so every later
-run printed the same message and the deleted files stayed in the index
-until another file was added or modified, or --force was used.
+An HNSW index built with --no-recompute keeps its embeddings in
+documents.index and records is_pruned: false. A later `leann build`
+without the flag adds new files through a builder with is_recompute
+True, the CLI default, and update_index() ORed that builder flag into
+its decision to recompute. The append then started an embedding server,
+and afterwards pruned the embeddings from documents.index while the
+metadata still said they were there. HNSWSearcher opens the file by
+that record, so every search crashed with a segmentation fault, with
+or without --recompute, until the index was rebuilt.
 
-Only return early when nothing was modified or removed. IVF indexes
-still remove the old chunks in place.
+Take the decision from the index's metadata only, the record that
+HNSWSearcher reads. Indexes built with recompute are updated as before.
 
-Signed-off-by: Tianlang (Jackie) Chen <[REDACTED_EMAIL]>
-Co-authored-by: Tianlang (Jackie) Chen <[REDACTED_EMAIL]>
+Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
 
-**File**: `docs/CHANGELOG.md` (modified, +10/-0)
+**File**: `packages/leann-core/src/leann/api.py` (modified, +5/-3)
 ```diff
-@@ -266,3 +266,13 @@ dropped and the wheel floor moved with it.
-   dependencies from source on every macOS job.
- - Coverage is otherwise unchanged: `macos-15` and `macos-26` for Apple Silicon,
-   `macos-15-intel` for x86_64. The build matrix goes from 32 jobs to 27.
-+
-+## 2026-11-20: Deleting files no longer leaves them searchable in HNSW indexes
-+
-+- HNSW cannot delete vectors in place, so `leann build` falls back to a full rebuild when
-+  files are modified or removed. When the only changes were deletions, the incremental path
-+  loaded the changed files, got no text back, and returned with "No documents found" before
-+  reaching that fallback. The sync snapshot was not committed either, so every later run
-+  printed the same message, and the deleted files' chunks stayed in the index until
-+  another file was added or modified, or `--force` was used. The early return now applies
-+  only when nothing was modified or removed; IVF still removes the chunks in place.
+@@ -992,10 +992,12 @@ def update_index(self, index_path: str, remove_passage_ids: Optional[list[str]]
+         distance_metric = meta_backend_kwargs.get(
+             "distance_metric", self.backend_kwargs.get("distance_metric", "mips")
+         ).lower()
++        # The metadata records whether the index file keeps its embeddings, and HNSWSearcher
++        # opens the file by that record. This builder's is_recompute (``leann build`` passes
++        # --recompute, on by default) must not decide it: pruning an index recorded as unpruned
++        # leaves a file that every search crashes on.
+         needs_recompute = bool(
+-            meta.get("is_pruned")
+-            or meta_backend_kwargs.get("is_recompute")
+-            or self.backend_kwargs.get("is_recompute")
++            meta.get("is_pruned", meta_backend_kwargs.get("is_recompute", False))
+         )
+ 
+         valid_chunks: list[dict[str, Any]] = []
 ```
 
-**File**: `packages/leann-core/src/leann/cli.py` (modified, +3/-2)
+**File**: `tests/test_hnsw_update_keeps_stored_embeddings.py` (added, +88/-0)
 ```diff
-@@ -2754,8 +2754,9 @@ def _normalize_model_name(name: str) -> str:
-                     include_hidden=args.include_hidden,
-                     args=args,
-                 )
--                # Proceed even when all_texts is empty (e.g. file emptied): we still need to remove old chunks
--                if not all_texts and not (can_ivf_update and (modified_paths or removed_paths)):
-+                # Proceed even when all_texts is empty (e.g. files were only deleted): old chunks
-+                # still have to go, through the IVF update or the full rebuild below.
-+                if not all_texts and not (modified_paths or removed_paths):
-                     print("No documents found")
-                     return
+@@ -0,0 +1,88 @@
++"""Appending to an HNSW index must keep the storage mode its metadata records.
++
++``leann build --no-recompute`` writes an index that keeps its embeddings and records
++``is_pruned: false``. A later ``leann build`` without the flag appends new files through a
++builder whose ``is_recompute`` is the CLI default, True. ``update_index()`` let that builder
++flag switch the append to recompute mode: it started an embedding server, and after the append
++it pruned the embeddings from ``documents.index`` while the metadata still said they were
++there. Every search then crashed with a segmentation fault, with or without ``--recompute``.
++"""
++
++import json
++import sys
++
++import leann.api as api
++import leann.embedding_compute as embedding_compute
++import numpy as np
++import pytest
++from leann.api import LeannBuilder, LeannSearcher
++
++VECTORS = {
++    text: np.random.default_rng(ord(text)).standard_normal(8).astype(np.float32) for text in "abcd"
++}
++
++
++def _embed(texts, *args, **kwargs):
++    return np.stack([VECTORS[text] for text in texts])
++
++
++def _builder(is_recompute: bool) -> LeannBuilder:
++    return LeannBuilder(
++        backend_name="hnsw",
++        dimensions=8,
++        distance_metric="cosine",
++        is_compact=False,
++        is_recompute=is_recompute,
++    )
++
++
++class _UnavailableEmbeddingServer:
++    """An index that keeps its embeddings never needs the recompute server; this one
++    cannot start, so the test needs no embedding model."""
++
++    def __init__(self, *args, **kwargs):
++        pass
++
++    def start_server(self, port, *args, **kwargs):
++        return False, port
++
++    def stop_server(self):
++        pass
++
++
++@pytest.mark.skipif(
++    sys.platform == "darwin",
++    reason="On macOS runners the native ``index.add()`` call that ``update_index()`` makes "
++    "aborts inside the FAISS bindings, taking the whole pytest session with it.",
++)
++def test_append_with_default_builder_keeps_a_no_recompute_index_searchable(tmp_path, monkeypatch):
++    index = tmp_path / "docs.leann"
++    monkeypatch.setattr(api, "compute_embeddings", _embed)
++    monkeypatch.setattr(embedding_compute, "compute_embeddings", _embed)
++    monkeypatch.setattr(api, "EmbeddingServerManager", _UnavailableEmbeddingServer)
++
++    builder = _builder(is_recompute=False)
++    for text in "abc":
++        builder.add_text(text)
++    builder.build_index(str(index))
++
++    # What `leann build` hands update_index() when --no-recompute is not repeated.
++    updater = _builder(is_recompute=True)
++    updater.add_text("d")
++    updater.update_index(str(index))
++
++    meta = json.loads((tmp_path / "docs.leann.meta.json").read_text(encoding="utf-8"))
++    assert meta["is_pruned"] is False
++
++    from leann_backend_hnsw import faiss
++
++    stored = faiss.read_index(str(tmp_path / "docs.index"))
++    assert stored.ntotal == 4
++    assert stored.storage is not None and stored.storage.ntotal == 4
++
++    searcher = LeannSearcher(str(index), recompute_embeddings=False, enable_warmup=False)
++    try:
++        hits = searcher.search("d", top_k=1)
++    finally:
++        searcher.cleanup()
++    assert [hit.text for hit in hits] == ["d"]
+```
+
+---
+
+### Incident Patch 2: `80b867b1` (2026-11-28)
+**Commit Message**: fix: accept host:port form of OLLAMA_HOST (#475)
+
+Ollama's own OLLAMA_HOST is usually a bare host:port. resolve_ollama_host
+returned it unchanged, so f"{host}/api/version" and the chat URLs had no
+scheme and requests raised InvalidSchema. Prepend http:// when no scheme is
+present.
+
+**File**: `packages/leann-core/src/leann/settings.py` (modified, +7/-1)
+```diff
+@@ -24,6 +24,12 @@ def _clean_url(value: str) -> str:
+     return value.rstrip("/") if value else value
+ 
+ 
++def _ensure_scheme(value: str) -> str:
++    """Prepend http:// when a host has no scheme (Ollama's OLLAMA_HOST is often host:port)."""
++
++    return value if "://" in value else f"http://{value}"
++
++
+ def resolve_ollama_host(explicit: str | None = None) -> str:
+     """Resolve the Ollama-compatible endpoint to use."""
+ 
+@@ -37,7 +43,7 @@ def resolve_ollama_host(explicit: str | None = None) -> str:
+ 
+     for candidate in candidates:
+         if candidate:
+-            return _clean_url(candidate)
++            return _clean_url(_ensure_scheme(candidate))
+ 
+     return _clean_url(_DEFAULT_OLLAMA_HOST)
  
 ```
 
-**File**: `tests/test_hnsw_rebuild_fallback.py` (modified, +64/-0)
+**File**: `tests/test_ollama_host_resolution.py` (added, +49/-0)
 ```diff
-@@ -109,3 +109,67 @@ def build_index(self, index_path):
-         "full-rebuild fallback dropped an untouched file from the corpus (issue #386)"
-     )
-     assert "modified content" in added_texts
+@@ -0,0 +1,49 @@
++"""Tests for resolve_ollama_host handling of Ollama's host:port OLLAMA_HOST form."""
++
++import os
++import sys
++import types
++
++import pytest
++
++# Import leann.settings without triggering leann.__init__ (needs C++ backends).
++_LEANN_SRC = os.path.join(os.path.dirname(__file__), "..", "packages", "leann-core", "src")
++if "leann" not in sys.modules:
++    _LEANN_SRC = os.path.abspath(_LEANN_SRC)
++    _stub = types.ModuleType("leann")
++    _stub.__path__ = [os.path.join(_LEANN_SRC, "leann")]
++    sys.modules["leann"] = _stub
++
++from leann.settings import resolve_ollama_host  # noqa: E402
++
++_ENV_VARS = ("LEANN_LOCAL_LLM_HOST", "LEANN_OLLAMA_HOST", "OLLAMA_HOST", "LOCAL_LLM_ENDPOINT")
 +
 +
-+def test_hnsw_remove_only_triggers_full_rebuild(tmp_path, monkeypatch):
-+    """A deleted file leaves nothing to load from the changed paths.
++@pytest.fixture(autouse=True)
++def _clean_env(monkeypatch):
++    for name in _ENV_VARS:
++        monkeypatch.delenv(name, raising=False)
 +
-+    That must not stop the full rebuild, or the deleted file stays searchable.
-+    """
-+    monkeypatch.chdir(tmp_path)
-+    docs_root = tmp_path / "docs"
-+    docs_root.mkdir()
-+    keep_file = docs_root / "keep.md"
-+    keep_file.write_text("keep me around", encoding="utf-8")
-+    gone_path = str((docs_root / "gone.md").resolve())  # indexed earlier, now deleted
 +
-+    cli = LeannCLI()
-+    index_dir = tmp_path / ".leann" / "indexes" / "sample"
-+    index_dir.mkdir(parents=True)
-+    (index_dir / "documents.leann.meta.json").write_text(
-+        json.dumps(
-+            {
-+                "backend_name": "hnsw",
-+                "embedding_model": "facebook/contriever",
-+                "embedding_mode": "sentence-transformers",
-+                "backend_kwargs": {"is_compact": False, "is_recompute": True},
-+            }
-+        ),
++def test_default_is_unchanged():
++    assert resolve_ollama_host() == "http://localhost:11434"
++
++
++@pytest.mark.parametrize(
++    ("value", "expected"),
++    [
++        ("127.0.0.1:11434", "http://127.0.0.1:11434"),
++        ("0.0.0.0:11434", "http://0.0.0.0:11434"),
++        ("localhost:11434/", "http://localhost:11434"),
++        ("myhost", "http://myhost"),
++        ("http://h:1/", "http://h:1"),
++        ("https://ollama.example.com", "https://ollama.example.com"),
++    ],
++)
++def test_ollama_host_env_gets_a_scheme(monkeypatch, value, expected):
++    monkeypatch.setenv("OLLAMA_HOST", value)
++    assert resolve_ollama_host() == expected
++
++
++def test_explicit_host_without_scheme_gets_a_scheme():
++    assert resolve_ollama_host("10.0.0.5:11434") == "http://10.0.0.5:11434"
+```
+
+---
+
+### Incident Patch 3: `0889bfdf` (2026-11-28)
+**Commit Message**: fix(cli): write UTF-8 when output is piped, so the MCP tools work on Windows (#486)
+
+* fix(cli): write UTF-8 when output is piped, so the MCP tools work on Windows
+
+Before Python 3.15, Windows encodes piped stdout with the ANSI code page
+(cp1252 on English systems). The CLI prints emoji and passage text, so
+`leann build` and `leann list` raised UnicodeEncodeError at their first
+emoji, and `leann search` did the same on text outside the code page.
+The MCP server runs the CLI through a pipe, so leann_build and leann_list
+failed on every call there. #391 fixed the decoding side only.
+
+* docs: say exactly which output failed, and that accented text came back garbled
+
+Only build and list failed on every call; search failed on text outside the code page and garbled accented text inside it, because the MCP server decodes UTF-8 with replacement.
+
+**File**: `docs/CHANGELOG.md` (modified, +13/-0)
+```diff
+@@ -288,3 +288,16 @@ dropped and the wheel floor moved with it.
+   hardcoded file, so multi-shard indexes no longer drop matches.
+ - Nothing that worked before stops working: an index named `documents` resolves the same
+   file as before, and a genuinely missing passages file still raises the same error.
++
++## 2026-11-25: The CLI writes UTF-8, so the MCP tools work on Windows
++
++- Before Python 3.15, Windows encodes piped or redirected output with the ANSI code page
++  (cp1252 on English systems). When the CLI's output was captured, `leann build` and
++  `leann list` raised `UnicodeEncodeError` at their first emoji, and `leann search` did
++  the same on passage text outside the code page. The MCP server runs the CLI through a
++  pipe, so `leann_build` and `leann_list` failed on every call there.
++- Text inside the code page was written in it, and the MCP server decodes the output as
++  UTF-8 (#391) with replacement, so `leann_search` returned "crème brûlée" as
++  "cr�me br�l�e" without an error.
++- `leann.cli.main` now writes stdout and stderr as UTF-8 on every platform, including when
++  `PYTHONIOENCODING` names another codec. Output to a console is unchanged.
+```
+
+**File**: `packages/leann-core/src/leann/cli.py` (modified, +7/-0)
+```diff
+@@ -4066,6 +4066,13 @@ def main():
+ 
+     import dotenv
+ 
++    # Before Python 3.15, Windows encodes piped or redirected output with the ANSI
++    # code page (cp1252, GBK, ...), which can't hold the emoji the CLI prints or
++    # arbitrary passage text. The MCP server captures this output and reads it as UTF-8.
++    for stream in (sys.stdout, sys.stderr):
++        if isinstance(stream, io.TextIOWrapper):
++            stream.reconfigure(encoding="utf-8", errors=stream.errors)
++
+     dotenv.load_dotenv()
+ 
+     # Set clean logging for CLI usage
+```
+
+**File**: `tests/test_cli_output_encoding.py` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++"""The CLI must write UTF-8 when its output is piped, whatever the locale.
++
++Before Python 3.15, Windows encodes piped stdout with the ANSI code page (cp1252 on
++English systems). When their output was captured, which is how the MCP server runs
++them, ``leann build`` and ``leann list`` raised UnicodeEncodeError at their first emoji,
++and ``leann search`` did the same on passage text outside the code page.
++PYTHONIOENCODING=cp1252 reproduces that code page on any platform.
++"""
++
++import json
++import os
++import subprocess
++import sys
++
++from leann import mcp
++
++
++def _legacy_code_page_env(home):
++    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "HOME": str(home), "USERPROFILE": str(home)}
++    env.pop("PYTHONUTF8", None)
++    return env
++
++
++def test_piped_cli_output_survives_a_legacy_code_page(tmp_path):
++    result = subprocess.run(
++        [sys.executable, "-m", "leann", "list"],
++        capture_output=True,
 +        encoding="utf-8",
++        timeout=120,
++        cwd=tmp_path,
++        env=_legacy_code_page_env(tmp_path),
 +    )
 +
-+    class FakeSynchronizer:
-+        def detect_changes(self):
-+            return set(), {gone_path}, set()
++    assert result.returncode == 0, result.stderr
++    assert "📚 LEANN Indexes" in result.stdout
 +
-+        def create_snapshot(self):
-+            pass
 +
-+    def fake_load_documents(paths, _file_types, include_hidden=False, args=None):
-+        if list(paths) == [str(docs_root)]:
-+            return [{"text": "keep me around", "metadata": {"file_path": str(keep_file)}}]
-+        return []  # nothing left to load from the deleted path
++def test_mcp_list_works_under_a_legacy_code_page(tmp_path, monkeypatch):
++    for key, value in _legacy_code_page_env(tmp_path).items():
++        monkeypatch.setenv(key, value)
++    monkeypatch.delenv("PYTHONUTF8", raising=False)
++    monkeypatch.chdir(tmp_path)
 +
-+    added_texts: list[str] = []
++    response = mcp.handle_list(1)
 +
-+    class RecordingBuilder:
-+        def __init__(self, **_kwargs):
-+            pass
-+
-+        def add_text(self, text, metadata=None):
-+            added_texts.append(text)
-+
-+        def build_index(self, index_path):
-+            Path(index_path).parent.mkdir(parents=True, exist_ok=True)
-+
-+    monkeypatch.setattr(cli, "_build_synchronizers", lambda *_a, **_k: [FakeSynchronizer()])
-+    monkeypatch.setattr(cli, "load_documents", fake_load_documents)
-+    monkeypatch.setattr(cli, "register_project_dir", lambda: None)
-+    monkeypatch.setattr("leann.cli.LeannBuilder", RecordingBuilder)
-+
-+    args = cli.create_parser().parse_args(
-+        ["build", "sample", "--docs", str(docs_root), "--backend-name", "hnsw"]
-+    )
-+    asyncio.run(cli.build_index(args))
-+
-+    assert added_texts == ["keep me around"]
++    text = json.dumps(response, ensure_ascii=False)
++    assert "UnicodeEncodeError" not in text
++    assert "📚 LEANN Indexes" in response["result"]["content"][0]["text"]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #471** (2026-11-20): fix(cli): rebuild the index when files are only deleted (@jackiectl2)
-- **PR #470** (2026-11-20): ci: cancel superseded CI runs instead of queueing behind them (@ASuresh0524)
-- **PR #469** (2026-11-19): feat(benchmarks): score OCR on olmOCR-Bench with its own tests (rebase of #457) (@ASuresh0524)
-- **PR #468** (2026-11-19): ci: drop the retired macos-14 runner, and move the wheel floor with it (@ASuresh0524)
-- **PR #466** (2026-11-19): docs(changelog): record the 2026-11-17 PR triage pass (@ASuresh0524)
-- **PR #465** (2026-11-17): fix(readers): stop WeChatHistoryReader stripping message text at the first colon (@rtmalikian)
+- **PR #499** (2026-11-28): fix(chat): send the Ollama thinking budget as the top-level think field (@pcbeingused333)
+- **PR #494** (2026-11-28): fix(core): keep the BM25 index in step with update_index() (@XiaoyuanWang111)
+- **PR #493** (2026-11-28): fix(core): keep the embeddings of a --no-recompute index on append (@XiaoyuanWang111)
+- **PR #492** (2026-11-28): fix(search): match literal queries in passage text (@pcbeingused333)
+- **PR #489** (2026-11-28): fix(cli): pass --api-key and --api-base to Novita in ask and react (@pcbeingused333)
+- **PR #486** (2026-11-28): fix(cli): write UTF-8 when output is piped, so the MCP tools work on Windows (@burntcookiedough)
 
 ---
 
@@ -2381,40 +2602,37 @@ Co-authored-by: Tianlang (Jackie) Chen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): rebuild the index when files are only deleted
+## X. core): keep the embeddings of a --no-recompute index on append
 
 **RULE**:
-When implementing operations in `docs/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/leann-core/src/leann/api.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd64641c`: cli): rebuild the index when files are only deleted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f48741fc`: core): keep the embeddings of a --no-recompute index on append. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/CHANGELOG.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/leann-core/src/leann/api.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-
-## 2026-11-20: Deleting files no longer leaves them searchable in HNSW indexes
-
-- HNSW cannot delete vectors in place, so `leann build` falls back to a full rebuild when
-  files are modified or removed. When the only changes were deletions, the incremental path
-  loaded the changed files, got no text back, and returned with "No documents found" before
-  reaching that fallback. The sync snapshot was not committed either, so every later run
-  printed the same message, and the deleted files' chunks stayed in the index until
-  another file was added or modified, or `--force` was used. The early return now applies
-  only when nothing was modified or removed; IVF still removes the chunks in place.
+        # The metadata records whether the index file keeps its embeddings, and HNSWSearcher
+        # opens the file by that record. This builder's is_recompute (``leann build`` passes
+        # --recompute, on by default) must not decide it: pruning an index recorded as unpruned
+        # leaves a file that every search crashes on.
+            meta.get("is_pruned", meta_backend_kwargs.get("is_recompute", False))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            meta.get("is_pruned")
+            or meta_backend_kwargs.get("is_recompute")
+            or self.backend_kwargs.get("is_recompute")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd64641c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f48741fc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

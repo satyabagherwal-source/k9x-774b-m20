@@ -14209,3 +14209,5 @@
 | `CYCLE-20261129-OSO1` | `2026-11-29T00:56:08.737Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11183` | Yes (`7f086e8f...`) |
 | `CYCLE-20261129-00YH` | `2026-11-29T01:04:52.697Z` | `openbmb/MiniCPM-OCR-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-ocr-1.0-learnings.md` | Yes (`3312f921...`) |
 | `CYCLE-20261129-05V5` | `2026-11-29T01:04:59.057Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11184` | Yes (`f7977f8f...`) |
+| `CYCLE-20261129-DMYV` | `2026-11-29T01:15:27.751Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`ea1252e5...`) |
+| `CYCLE-20261129-DXIL` | `2026-11-29T01:15:41.421Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11185` | Yes (`8caab0b6...`) |

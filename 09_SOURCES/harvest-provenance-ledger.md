@@ -14242,3 +14242,5 @@ Every entry in this ledger must capture:
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `6f193cbc` | Multi-dimensional audit evidence | 2026-11-29T00:56:08.742Z |
 | `learn-huggingface-openbmb-minicpm-ocr-1-0` | `https://huggingface.co/openbmb/MiniCPM-OCR-1.0` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-11-29T01:04:52.701Z |
 | `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `7fc418c5` | Multi-dimensional audit evidence | 2026-11-29T01:04:59.061Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-11-29T01:15:27.755Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `494ef3c4` | Multi-dimensional audit evidence | 2026-11-29T01:15:41.425Z |
