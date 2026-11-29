@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T19:06:59.022Z",
+  "last_updated": "2026-11-29T19:21:05.740Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-1299",
+      "id": "CD-5RRB",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1299-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-5RRB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -81064,6 +81064,37 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5C9AE8-bump-version-number.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-5DWI",
+      "directive_title": "say the desktop app has more features and is easier to use",
+      "source_repo": "tw93/Pake",
+      "source_commit": "85565e9b",
+      "staged_file": "11_INBOX/candidate-directives/CD-5DWI-say-the-desktop-app-has-more-features-and-is-easier-to-use.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5QDL",
+      "directive_title": "docs: say the desktop app has more features and is easier to use",
+      "source_repo": "tw93-pake-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5QDL-docs-say-the-desktop-app-has-more-features-and-is-easier-to-use.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B24E59",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B24E59-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-11-29"
     }
   ]

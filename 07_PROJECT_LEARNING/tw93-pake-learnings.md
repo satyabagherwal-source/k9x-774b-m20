@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `fbba2371`  
+> **Source Version**: `85565e9b`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T11:28:53.401Z  
+> **Timestamp**: 2026-11-29T19:20:46.009Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T11:28:53.393Z  
+> **Harvest Timestamp**: 2026-11-29T19:20:46.003Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64051 stars
+- **Stars / Engagement**: 64124 stars
 
 ---
 
@@ -934,81 +934,198 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbba2371` (2026-11-25)
-**Commit Message**: fix(runtime): open a local entry page whose name has # or ?
+### Incident Patch 1: `85565e9b` (2026-11-28)
+**Commit Message**: docs: say the desktop app has more features and is easier to use
 
-A local app's entry went to WebviewUrl::App as written, and the join onto
-the app's origin read "#" as a fragment and "?" as a query, so a page
-named "a #1.html" opened "a " and the window stayed white. The entry is
-now escaped for %, # and ?, which the asset key receives decoded, as it
-already did for spaces.
+Maintainer asked the readme note to tell CLI readers why the desktop app is worth a look. Verified with prettier --check.
 
-Verified: cargo test local_site (new entry_path test), clippy -D warnings
-with runtime-template, and an arm64 Mac build swapped into a local app
-whose site holds "a #1.html" with assets/app.css: white before, the
-page's own background after.
-
-Rollback: git revert this commit; only local apps with such names change.
-
-**File**: `src-tauri/src/app/local_site.rs` (modified, +30/-0)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -16,6 +16,18 @@ use tauri::{Assets, Runtime};
- /// `raw` as a path of plain names, or None when it is empty, absolute, or
- /// steps out with `..`. Asset keys arrive percent-decoded, so a request for
- /// `/%2e%2e/secret` reaches this as `../secret`.
-+/// The entry page as the path a `WebviewUrl::App` joins onto the app's origin.
-+/// That join reads `#` as the start of a fragment and `?` as a query, so
-+/// `chart #1.html` would open `chart `; escaped here, they reach the asset
-+/// key decoded, as a space does.
-+pub fn entry_path(file: &str) -> PathBuf {
-+    PathBuf::from(
-+        file.replace('%', "%25")
-+            .replace('#', "%23")
-+            .replace('?', "%3F"),
-+    )
-+}
-+
- pub fn relative_path(raw: &str) -> Option<PathBuf> {
-     let mut path = PathBuf::new();
-     for component in Path::new(raw.trim_start_matches(['/', '\\'])).components() {
-@@ -122,6 +134,24 @@ mod tests {
-         fs::remove_dir_all(base).unwrap();
-     }
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
  
-+    #[test]
-+    fn entry_path_escapes_what_a_url_join_would_cut() {
-+        assert_eq!(entry_path("index.html"), PathBuf::from("index.html"));
-+        assert_eq!(entry_path("a b/c.html"), PathBuf::from("a b/c.html"));
-+        assert_eq!(
-+            entry_path("chart #1?.html"),
-+            PathBuf::from("chart %231%3F.html")
-+        );
-+        assert_eq!(entry_path("100%.html"), PathBuf::from("100%25.html"));
-+        // The whole name stays in the path, each escape decoding back to its character.
-+        let joined = tauri::Url::parse("tauri://localhost/")
-+            .unwrap()
-+            .join(entry_path("chart #1 100%.html").to_str().unwrap())
-+            .unwrap();
-+        assert_eq!(joined.fragment(), None);
-+        assert_eq!(joined.path(), "/chart%20%231%20100%25.html");
-+    }
-+
-     #[test]
-     fn relative_path_accepts_only_plain_names() {
-         assert_eq!(
+-> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) is a separate download (now 20% off for Black Friday).
++> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) has more features, is easier to use, and is a separate download (now 20% off for Black Friday).
+ 
+ ## Features
+ 
 ```
 
-**File**: `src-tauri/src/app/window.rs` (modified, +1/-1)
+**File**: `README_CN.md` (modified, +1/-1)
 ```diff
-@@ -662,7 +662,7 @@ fn build_window_with_label(
-             })?;
-             WebviewUrl::App(parsed)
-         }
--        "local" => WebviewUrl::App(PathBuf::from(&window_config.url)),
-+        "local" => WebviewUrl::App(crate::app::local_site::entry_path(&window_config.url)),
-         other => {
-             return Err(tauri::Error::Io(std::io::Error::new(
-                 std::io::ErrorKind::InvalidInput,
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> 这个仓库是免费开源的 Pake CLI，`pnpm install -g pake-cli` 只会安装它，想用图形界面可以单独下载 [Pake 桌面版](https://pake.run/zh)，现在黑五 8 折。
++> 这个仓库是免费开源的 Pake CLI，`pnpm install -g pake-cli` 只会安装它，想用图形界面可以单独下载 [Pake 桌面版](https://pake.run/zh)，功能更多也更易用，现在黑五 8 折。
+ 
+ ## 特性
+ 
+```
+
+**File**: `README_DE.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> Dieses Repository ist die kostenlose Open-Source-Pake-CLI, und `pnpm install -g pake-cli` installiert nur die CLI. Die [Pake-Desktop-App](https://pake.run/) gibt es separat (gerade zum Black Friday 20 % günstiger).
++> Dieses Repository ist die kostenlose Open-Source-Pake-CLI, und `pnpm install -g pake-cli` installiert nur die CLI. Die [Pake-Desktop-App](https://pake.run/) hat mehr Funktionen, ist einfacher zu bedienen und separat erhältlich (gerade zum Black Friday 20 % günstiger).
+ 
+ ## Funktionen
+ 
+```
+
+**File**: `README_FR.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> Ce dépôt est la CLI Pake, open source et gratuite, et `pnpm install -g pake-cli` n'installe que la CLI. L'[application de bureau Pake](https://pake.run/) se télécharge séparément (-20 % en ce moment pour le Black Friday).
++> Ce dépôt est la CLI Pake, open source et gratuite, et `pnpm install -g pake-cli` n'installe que la CLI. L'[application de bureau Pake](https://pake.run/) offre plus de fonctions et une prise en main plus simple, et se télécharge séparément (-20 % en ce moment pour le Black Friday).
+ 
+ ## Fonctionnalités
+ 
+```
+
+**File**: `README_JA.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> このリポジトリは無料のオープンソース Pake CLI で、`pnpm install -g pake-cli` でインストールされるのは CLI だけです。GUI で使いたい場合は [Pake デスクトップ版](https://pake.run/) を別途ダウンロードでき、現在ブラックフライデーで 20% オフです。
++> このリポジトリは無料のオープンソース Pake CLI で、`pnpm install -g pake-cli` でインストールされるのは CLI だけです。GUI で使いたい場合は [Pake デスクトップ版](https://pake.run/) を別途ダウンロードでき、機能が多くより使いやすく、現在ブラックフライデーで 20% オフです。
+ 
+ ## 特徴
+ 
+```
+
+**File**: `README_KR.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> 이 저장소는 무료 오픈소스 Pake CLI이며 `pnpm install -g pake-cli`는 CLI만 설치합니다. 그래픽 앱은 [Pake 데스크톱 앱](https://pake.run/)으로 따로 받을 수 있고, 지금 블랙 프라이데이로 20% 할인 중입니다.
++> 이 저장소는 무료 오픈소스 Pake CLI이며 `pnpm install -g pake-cli`는 CLI만 설치합니다. 그래픽 앱은 [Pake 데스크톱 앱](https://pake.run/)으로 따로 받을 수 있고, 기능이 더 많고 사용하기도 더 쉬우며, 지금 블랙 프라이데이로 20% 할인 중입니다.
+ 
+ ## 특징
+ 
+```
+
+**File**: `README_TW.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> 這個倉庫是免費開源的 Pake CLI，`pnpm install -g pake-cli` 只會安裝它，想用圖形介面可以另外下載 [Pake 桌面版](https://pake.run/zh)，現在黑五 8 折。
++> 這個倉庫是免費開源的 Pake CLI，`pnpm install -g pake-cli` 只會安裝它，想用圖形介面可以另外下載 [Pake 桌面版](https://pake.run/zh)，功能更多也更易用，現在黑五 8 折。
+ 
+ ## 特性
+ 
+```
+
+---
+
+### Incident Patch 2: `28b22476` (2026-11-28)
+**Commit Message**: docs: say black friday is on now instead of giving an end date
+
+Maintainer asked for the note to say the sale is running rather than naming November 30. Drop the clause when the sale ends. Verified with prettier --check.
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) is a separate download (20% off for Black Friday through Nov 30).
++> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) is a separate download (now 20% off for Black Friday).
+ 
+ ## Features
+ 
+```
+
+**File**: `README_CN.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> 这个仓库是免费开源的 Pake CLI，`pnpm install -g pake-cli` 只会安装它，想用图形界面可以单独下载 [Pake 桌面版](https://pake.run/zh)，黑五 8 折到 11 月 30 日。
++> 这个仓库是免费开源的 Pake CLI，`pnpm install -g pake-cli` 只会安装它，想用图形界面可以单独下载 [Pake 桌面版](https://pake.run/zh)，现在黑五 8 折。
+ 
+ ## 特性
+ 
+```
+
+**File**: `README_DE.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> Dieses Repository ist die kostenlose Open-Source-Pake-CLI, und `pnpm install -g pake-cli` installiert nur die CLI. Die [Pake-Desktop-App](https://pake.run/) gibt es separat (zum Black Friday bis 30. November 20 % günstiger).
++> Dieses Repository ist die kostenlose Open-Source-Pake-CLI, und `pnpm install -g pake-cli` installiert nur die CLI. Die [Pake-Desktop-App](https://pake.run/) gibt es separat (gerade zum Black Friday 20 % günstiger).
+ 
+ ## Funktionen
+ 
+```
+
+**File**: `README_FR.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> Ce dépôt est la CLI Pake, open source et gratuite, et `pnpm install -g pake-cli` n'installe que la CLI. L'[application de bureau Pake](https://pake.run/) se télécharge séparément (-20 % pour le Black Friday jusqu'au 30 novembre).
++> Ce dépôt est la CLI Pake, open source et gratuite, et `pnpm install -g pake-cli` n'installe que la CLI. L'[application de bureau Pake](https://pake.run/) se télécharge séparément (-20 % en ce moment pour le Black Friday).
+ 
+ ## Fonctionnalités
+ 
+```
+
+**File**: `README_JA.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> このリポジトリは無料のオープンソース Pake CLI で、`pnpm install -g pake-cli` でインストールされるのは CLI だけです。GUI で使いたい場合は [Pake デスクトップ版](https://pake.run/) を別途ダウンロードでき、ブラックフライデーは 11 月 30 日まで 20% オフです。
++> このリポジトリは無料のオープンソース Pake CLI で、`pnpm install -g pake-cli` でインストールされるのは CLI だけです。GUI で使いたい場合は [Pake デスクトップ版](https://pake.run/) を別途ダウンロードでき、現在ブラックフライデーで 20% オフです。
+ 
+ ## 特徴
+ 
+```
+
+**File**: `README_KR.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> 이 저장소는 무료 오픈소스 Pake CLI이며 `pnpm install -g pake-cli`는 CLI만 설치합니다. 그래픽 앱은 [Pake 데스크톱 앱](https://pake.run/)으로 따로 받을 수 있고, 블랙 프라이데이에는 11월 30일까지 20% 할인됩니다.
++> 이 저장소는 무료 오픈소스 Pake CLI이며 `pnpm install -g pake-cli`는 CLI만 설치합니다. 그래픽 앱은 [Pake 데스크톱 앱](https://pake.run/)으로 따로 받을 수 있고, 지금 블랙 프라이데이로 20% 할인 중입니다.
+ 
+ ## 특징
+ 
+```
+
+**File**: `README_TW.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
+ </div>
+ 
+-> 這個倉庫是免費開源的 Pake CLI，`pnpm install -g pake-cli` 只會安裝它，想用圖形介面可以另外下載 [Pake 桌面版](https://pake.run/zh)，黑五 8 折到 11 月 30 日。
++> 這個倉庫是免費開源的 Pake CLI，`pnpm install -g pake-cli` 只會安裝它，想用圖形介面可以另外下載 [Pake 桌面版](https://pake.run/zh)，現在黑五 8 折。
+ 
+ ## 特性
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1037,55 +1154,28 @@ Rollback: git revert this commit; only local apps with such names change.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtime): open a local entry page whose name has # or ?
+## X. docs: say the desktop app has more features and is easier to use
 
 **RULE**:
-When implementing operations in `src-tauri/src/app/local_site.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbba2371`: runtime): open a local entry page whose name has # or ?. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85565e9b`: docs: say the desktop app has more features and is easier to use. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/src/app/local_site.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// The entry page as the path a `WebviewUrl::App` joins onto the app's origin.
-/// That join reads `#` as the start of a fragment and `?` as a query, so
-/// `chart #1.html` would open `chart `; escaped here, they reach the asset
-/// key decoded, as a space does.
-pub fn entry_path(file: &str) -> PathBuf {
-    PathBuf::from(
-        file.replace('%', "%25")
-            .replace('#', "%23")
-            .replace('?', "%3F"),
-    )
-}
-
-    #[test]
-    fn entry_path_escapes_what_a_url_join_would_cut() {
-        assert_eq!(entry_path("index.html"), PathBuf::from("index.html"));
-        assert_eq!(entry_path("a b/c.html"), PathBuf::from("a b/c.html"));
-        assert_eq!(
-            entry_path("chart #1?.html"),
-            PathBuf::from("chart %231%3F.html")
-        );
-        assert_eq!(entry_path("100%.html"), PathBuf::from("100%25.html"));
-        // The whole name stays in the path, each escape decoding back to its character.
-        let joined = tauri::Url::parse("tauri://localhost/")
-            .unwrap()
-            .join(entry_path("chart #1 100%.html").to_str().unwrap())
-            .unwrap();
-        assert_eq!(joined.fragment(), None);
-        assert_eq!(joined.path(), "/chart
+> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) has more features, is easier to use, and is a separate download (now 20% off for Black Friday).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) is a separate download (now 20% off for Black Friday).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbba2371` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85565e9b` are properly handled with clean fallback behavior.

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-MS29",
-    "timestamp": "2026-11-27T18:34:59.601Z",
-    "repository": "nsh07/Tomato",
-    "learningId": "learn-github-nsh07-tomato",
-    "contentHash": "bd2bd1bf2571e69e4e1a3d4830709ef8bf1ea91a818f64f4f67040a5dd3a8bed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-MUFG",
-    "timestamp": "2026-11-27T18:35:02.668Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "9de288f35058bbc2fdd22bf9ec66f17402bb479cced8d81920f3007e664affaf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-MW5T",
     "timestamp": "2026-11-27T18:35:04.913Z",
     "repository": "nolabs-ai/nono",
@@ -7492,6 +7462,36 @@
     "contentHash": "53a028bcc3e968dfdc7ef812bf432bf5bbfd2dbf76155354955f16b7f26e1552",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-5D0G",
+    "timestamp": "2026-11-29T19:20:46.624Z",
+    "repository": "n4ze3m/tiny-voca",
+    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+    "contentHash": "0fc8fd469795228e3415f617152aeea83bbdba4f3155f80b0622b1648a606d57",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-5DNV",
+    "timestamp": "2026-11-29T19:20:47.467Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "6ae9632a8e10a4e2313fed62523f9df0200d82474dc00aaf952657e9d844cbef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

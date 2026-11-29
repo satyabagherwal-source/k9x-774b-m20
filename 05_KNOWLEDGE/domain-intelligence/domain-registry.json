@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T19:06:59.315Z",
+  "last_updated": "2026-11-29T19:21:06.075Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -9700,8 +9700,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "653517ef50ede2b97247a56b28409fcdc56665dedee086e799ab3ace347b5990",
-      "created_at": "2026-11-29T18:21:27.170Z"
+      "content_hash": "7565a78b770f2e5b0799e3618cc420fb276235c56defdc1dbc744e7166f5df28",
+      "created_at": "2026-11-29T19:21:06.075Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18320,8 +18320,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "8f40b92335428261fe9f2105f04238eaa36ff125d5e8f687976315fddcf2a911",
-      "created_at": "2026-11-26T11:28:55.585Z"
+      "content_hash": "a3f5777c703ed85be6819866a6baa372af6de1c647a5488ef01339735406307b",
+      "created_at": "2026-11-29T19:20:48.048Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -18338,8 +18338,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "3ccd7f21616690bb9bb8f21a71a3b51418d9bbd3c198ff55022665da9570b726",
-      "created_at": "2026-11-26T11:29:13.592Z"
+      "content_hash": "75ee7a9fbbf678ed1169570479438211ed642f125cdc5ca997812a958ea5c131",
+      "created_at": "2026-11-29T19:21:04.207Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -25138,8 +25138,8 @@
       "title": "Research & Knowledge Intelligence: n4ze3m/tiny-voca Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invari.md",
       "repository": "n4ze3m/tiny-voca",
-      "content_hash": "580cfac7bb751613872ee3bc6b1bee5fb05743018c3d5d52d2f757774bc4f792",
-      "created_at": "2026-11-26T06:35:21.088Z"
+      "content_hash": "1745abab48cc398223064bd570322aa493db50c1217fc979118b89dd372b0397",
+      "created_at": "2026-11-29T19:20:46.945Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants",
@@ -25198,8 +25198,8 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-learnings-research-knowledge-intelligence-hf-n4ze3m-tiny-voc.md",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
-      "content_hash": "9295f69a1e2c5472614afc7c00a785696e8a416ea058ceca999ec4454fbae0c7",
-      "created_at": "2026-11-26T06:35:34.393Z"
+      "content_hash": "d11dbc27a84f7190325465b240013d4b4a05a94b03638badb57de9d613282d97",
+      "created_at": "2026-11-29T19:21:05.050Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",

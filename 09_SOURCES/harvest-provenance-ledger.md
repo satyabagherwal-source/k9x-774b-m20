@@ -14420,3 +14420,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-11-29T18:55:28.612Z |
 | `learn-github-onejs-one` | `https://github.com/onejs/one` | `5fdd2055` | Multi-dimensional audit evidence | 2026-11-29T18:55:36.224Z |
 | `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-11-29T19:06:44.693Z |
+| `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-11-29T19:20:46.629Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `85565e9b` | Multi-dimensional audit evidence | 2026-11-29T19:20:47.471Z |

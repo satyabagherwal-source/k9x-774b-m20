@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "fbba2371",
+    "sourceVersion": "85565e9b",
     "license": "GPL-3.0",
-    "contentHash": "5a926c6501a0cf7fb1cf9f0032d8d7c32e04545ea2e0f0ddb167b75abbbb21ce",
-    "lastHarvestedAt": "2026-11-26T11:28:54.970Z",
+    "contentHash": "6ae9632a8e10a4e2313fed62523f9df0200d82474dc00aaf952657e9d844cbef",
+    "lastHarvestedAt": "2026-11-29T19:20:47.471Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -12715,8 +12715,8 @@
     "sourceUrl": "https://huggingface.co/n4ze3m/tiny-voca",
     "sourceVersion": "hf-n4ze3m-tiny-voca",
     "license": "Open-Source",
-    "contentHash": "905c4867e9140fa0fbb4b31565abb4f73672c9c76602227451d25d0486133e8e",
-    "lastHarvestedAt": "2026-11-26T06:35:20.851Z",
+    "contentHash": "0fc8fd469795228e3415f617152aeea83bbdba4f3155f80b0622b1648a606d57",
+    "lastHarvestedAt": "2026-11-29T19:20:46.629Z",
     "learningId": "learn-huggingface-n4ze3m-tiny-voca"
   },
   "yazinsai-openoats": {

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/n4ze3m/tiny-voca",
   "source_version": "hf-n4ze3m-tiny-voca",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T06:35:21.088Z",
+  "timestamp": "2026-11-29T19:20:46.944Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [n4ze3m/tiny-voca](https://huggingface.co/n4ze3m/tiny-voca) (Revision: `hf-n4ze3m-`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T06:35:21.088Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T19:20:46.944Z`  
 > **Learning ID**: `learn-huggingface-n4ze3m-tiny-voca`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/n4ze3m/tiny-voca](https://huggingface.co/n4ze3m/tiny-voca))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T06:35:20.160Z  
+> **Harvest Timestamp**: 2026-11-29T19:20:45.708Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 15278 downloads | 444 likes
+- **Stars / Engagement**: 20093 downloads | 454 likes
 
 ---
 

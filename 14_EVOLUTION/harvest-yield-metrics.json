@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T19:06:44.700Z",
-  "total_cycles_completed": 13638,
-  "total_learnings_persisted": 13638,
-  "total_rules_promoted": 12206,
+  "last_updated": "2026-11-29T19:20:47.477Z",
+  "total_cycles_completed": 13640,
+  "total_learnings_persisted": 13640,
+  "total_rules_promoted": 12207,
   "history": [
-    {
-      "timestamp": "2026-11-28T23:01:15.639Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T23:10:07.351Z",
-      "repository": "HuggingFaceBio/Carbon-X",
-      "learningId": "learn-huggingface-huggingfacebio-carbon-x",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T23:10:14.887Z",
       "repository": "mattermost/mattermost",
@@ -1403,6 +1389,20 @@
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T19:20:46.636Z",
+      "repository": "n4ze3m/tiny-voca",
+      "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T19:20:47.477Z",
+      "repository": "tw93/Pake",
+      "learningId": "learn-github-tw93-pake",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

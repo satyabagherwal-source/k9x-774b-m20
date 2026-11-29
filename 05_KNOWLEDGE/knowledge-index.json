@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T19:06:59.616Z",
+  "last_updated": "2026-11-29T19:21:06.315Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27604,
+  "total_items": 27607,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "653517ef50ede2b97247a56b28409fcdc56665dedee086e799ab3ace347b5990",
+      "content_hash": "7565a78b770f2e5b0799e3618cc420fb276235c56defdc1dbc744e7166f5df28",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T18:21:27.170Z"
+      "persisted_at": "2026-11-29T19:21:06.075Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6907eec50e738a93b3d9d17671c62fb266bc3e4c9d34ce99712992b1e43fa09",
+      "content_hash": "f5d66a5a7944a9b35d639736bd743cef5fcc228ce5eac3f261cbe1a901c8c61a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:21:27.521Z"
+      "persisted_at": "2026-11-29T19:21:06.315Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -239633,8 +239633,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "fbba2371",
-      "content_hash": "5a926c6501a0cf7fb1cf9f0032d8d7c32e04545ea2e0f0ddb167b75abbbb21ce",
+      "source_version": "85565e9b",
+      "content_hash": "6ae9632a8e10a4e2313fed62523f9df0200d82474dc00aaf952657e9d844cbef",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -239682,6 +239682,11 @@
           "number": 10662,
           "title": "open a local entry page whose name has # or ?",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11268,
+          "title": "say the desktop app has more features and is easier to use",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239689,7 +239694,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T11:28:54.646Z",
+      "verified_at": "2026-11-29T19:20:47.123Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239731,10 +239736,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "fbba2371",
-      "content_hash": "8f40b92335428261fe9f2105f04238eaa36ff125d5e8f687976315fddcf2a911",
+      "source_version": "85565e9b",
+      "content_hash": "a3f5777c703ed85be6819866a6baa372af6de1c647a5488ef01339735406307b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T11:28:55.585Z"
+      "persisted_at": "2026-11-29T19:20:48.048Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -239743,10 +239748,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "fbba2371",
-      "content_hash": "eb672788a942094de86e8eec8037b0946cfbb245ac39cab2456c801485936a8d",
+      "source_version": "85565e9b",
+      "content_hash": "01549dd6c606243c1163969fa79f6775a417b14c91c67845522298fe68423bce",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T11:28:55.869Z"
+      "persisted_at": "2026-11-29T19:20:48.338Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -239927,9 +239932,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ccd7f21616690bb9bb8f21a71a3b51418d9bbd3c198ff55022665da9570b726",
+      "content_hash": "75ee7a9fbbf678ed1169570479438211ed642f125cdc5ca997812a958ea5c131",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T11:29:13.592Z"
+      "persisted_at": "2026-11-29T19:21:04.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -239939,9 +239944,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "55ef35760825c80e3891e8cc4bae9ac0efd0dc8059b2a8eb0f0ee3aa0ec40da6",
+      "content_hash": "e7f583f039f292cdf6a4de4e367f8cd7aac447fa0264f3073544fa092bfca3df",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T11:29:13.862Z"
+      "persisted_at": "2026-11-29T19:21:04.449Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -265122,7 +265127,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/n4ze3m/tiny-voca",
       "source_version": "hf-n4ze3m-tiny-voca",
-      "content_hash": "905c4867e9140fa0fbb4b31565abb4f73672c9c76602227451d25d0486133e8e",
+      "content_hash": "0fc8fd469795228e3415f617152aeea83bbdba4f3155f80b0622b1648a606d57",
       "dossier_path": "07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md",
       "promoted_rules": [],
@@ -265131,7 +265136,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T06:35:20.579Z",
+      "verified_at": "2026-11-29T19:20:46.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265294,9 +265299,9 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
       "source_version": "HEAD",
-      "content_hash": "9295f69a1e2c5472614afc7c00a785696e8a416ea058ceca999ec4454fbae0c7",
+      "content_hash": "d11dbc27a84f7190325465b240013d4b4a05a94b03638badb57de9d613282d97",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T06:35:34.393Z"
+      "persisted_at": "2026-11-29T19:21:05.050Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",
@@ -362977,13 +362982,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1299-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5RRB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "17f50a74dcebe45200d46f540e58ef27e1b6d6fae42270d37f54a1ab6b064075",
+      "content_hash": "19a72b4b66fde03629b732aa90415eeb2351e3a50e1e22f67dfe755245e1ea8f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T18:21:26.833Z"
+      "persisted_at": "2026-11-29T19:21:05.740Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -379952,6 +379957,44 @@
       "content_hash": "75d5f3a256028f7a8ea76702a5a510ca7fabc37a8588c8aa15a28e08f66c768d",
       "domain_letter": "I",
       "persisted_at": "2026-11-29T18:55:41.316Z"
+    },
+    "rule-11268": {
+      "learning_id": "rule-11268",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11268,
+      "title": "say the desktop app has more features and is easier to use",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "85565e9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T19:20:47.123Z"
+    },
+    "candidate_directive-say-the-desktop-app-has-more-features-and-is-easier-to-use": {
+      "item_id": "candidate_directive-say-the-desktop-app-has-more-features-and-is-easier-to-use",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5DWI-say-the-desktop-app-has-more-features-and-is-easier-to-use.md",
+      "title": "say the desktop app has more features and is easier to use",
+      "repository": "tw93/Pake",
+      "source_version": "85565e9b",
+      "content_hash": "01f6435b0be8c8956067a0bcadba0a414e479c2d4a4bd1243d0e7384b46774db",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T19:20:47.780Z"
+    },
+    "candidate_directive-docs-say-the-desktop-app-has-more-features-and-is-easier-to-use": {
+      "item_id": "candidate_directive-docs-say-the-desktop-app-has-more-features-and-is-easier-to-use",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5QDL-docs-say-the-desktop-app-has-more-features-and-is-easier-to-use.md",
+      "title": "docs: say the desktop app has more features and is easier to use",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88c1f351dc88aa81fc11a957f7fea0e500ab0cd4b77ef8e340472fb8d0c13e36",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T19:21:03.946Z"
     }
   },
   "ai-builder-brain": {
