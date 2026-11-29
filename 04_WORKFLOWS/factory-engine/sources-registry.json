@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T01:44:25.233Z",
-    "lastVerified": "2026-11-29T01:44:25.233Z",
+    "lastChecked": "2026-11-29T01:54:25.583Z",
+    "lastVerified": "2026-11-29T01:54:25.583Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T01:15:39.439Z",
+    "lastChecked": "2026-11-29T01:54:25.569Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T01:15:39.439Z"
+    "lastVerified": "2026-11-29T01:54:25.569Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -753,8 +753,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T21:28:06.795Z",
-    "lastVerified": "2026-11-28T21:28:06.795Z",
+    "lastChecked": "2026-11-29T01:54:20.562Z",
+    "lastVerified": "2026-11-29T01:54:20.562Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -2567,12 +2567,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "openreplay-openreplay": {
-    "name": "openreplay/openreplay",
+    "name": "openreplay",
     "officialUrl": "https://github.com/openreplay/openreplay",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-26T19:25:25.490Z",
-    "lastVerified": "2026-11-26T19:25:25.490Z",
+    "lastChecked": "2026-11-29T01:54:15.759Z",
+    "lastVerified": "2026-11-29T01:54:15.759Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openreplay-openreplay",
@@ -2581,7 +2581,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "80414abf"
   },
   "authzed-spicedb": {
     "name": "spicedb",
@@ -4600,9 +4601,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-11-28T03:44:52.071Z",
+    "lastChecked": "2026-11-29T01:54:18.059Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-11-28T03:44:52.071Z"
+    "lastVerified": "2026-11-29T01:54:18.059Z"
   },
   "helixdb-helix-db": {
     "name": "helix-db",
@@ -4825,9 +4826,9 @@
   "sharkdp-pastel": {
     "name": "pastel",
     "officialUrl": "https://github.com/sharkdp/pastel",
-    "lastChecked": "2026-11-27T22:22:41.899Z",
+    "lastChecked": "2026-11-29T01:54:10.556Z",
     "revisionIdentifier": "01d4252a",
-    "lastVerified": "2026-11-27T22:22:41.899Z"
+    "lastVerified": "2026-11-29T01:54:10.556Z"
   },
   "hf-tongyi-mai-z-image-turbo": {
     "name": "Tongyi-MAI/Z-Image-Turbo",
@@ -7215,9 +7216,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-11-28T02:31:10.584Z",
+    "lastChecked": "2026-11-29T01:54:23.090Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-11-28T02:31:10.584Z"
+    "lastVerified": "2026-11-29T01:54:23.090Z"
   },
   "alexpasmantier-television": {
     "name": "television",
@@ -13792,12 +13793,12 @@
     "officialUrl": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T12:09:00.060Z",
-    "lastVerified": "2026-11-25T12:09:00.060Z",
+    "lastChecked": "2026-11-29T01:54:13.114Z",
+    "lastVerified": "2026-11-29T01:54:13.114Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-    "contentHash": "8b878caba3d541d33bfc9311a59d02d3ac7d3773a4539f194e6cb30ab23af676",
+    "contentHash": "bbfd425a66da7179c708791af87c35410f9762d7a83f2b44e035d28af2cab6ae",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

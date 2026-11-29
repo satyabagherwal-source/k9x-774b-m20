@@ -14216,3 +14216,4 @@
 | `CYCLE-20261129-1YDF` | `2026-11-29T01:34:22.275Z` | `thinkingmachines/TML-d24-varloop-research` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md` | Yes (`4f20b472...`) |
 | `CYCLE-20261129-EGYT` | `2026-11-29T01:44:06.245Z` | `LiquidAI/LFM3-VL-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md` | Yes (`eaeb3560...`) |
 | `CYCLE-20261129-ESJC` | `2026-11-29T01:44:21.240Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11187` | Yes (`b433e4a6...`) |
+| `CYCLE-20261129-RHX9` | `2026-11-29T01:54:14.013Z` | `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md` | Yes (`bbfd425a...`) |

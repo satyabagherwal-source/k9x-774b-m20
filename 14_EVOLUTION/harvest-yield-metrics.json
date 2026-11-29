@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T01:44:21.252Z",
-  "total_cycles_completed": 13479,
-  "total_learnings_persisted": 13479,
+  "last_updated": "2026-11-29T01:54:14.026Z",
+  "total_cycles_completed": 13480,
+  "total_learnings_persisted": 13480,
   "total_rules_promoted": 12119,
   "history": [
-    {
-      "timestamp": "2026-11-28T06:30:56.928Z",
-      "repository": "chroma-core/chroma",
-      "learningId": "learn-github-chroma-core-chroma",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T06:40:24.662Z",
       "repository": "str4d/rage",
@@ -1403,6 +1396,13 @@
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T01:54:14.026Z",
+      "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+      "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -14249,3 +14249,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thinkingmachines-tml-d24-varloop-research` | `https://huggingface.co/thinkingmachines/TML-d24-varloop-research` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-11-29T01:34:22.280Z |
 | `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T01:44:06.250Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `771ca5a4` | Multi-dimensional audit evidence | 2026-11-29T01:44:21.245Z |
+| `learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf` | `https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-29T01:54:14.019Z |
