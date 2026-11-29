@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T01:24:43.531Z",
+  "last_updated": "2026-11-29T01:34:36.465Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T01:24:42.350Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-11-29T01:15:46.926Z",
+      "processed_at": "2026-11-29T01:34:34.378Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-11-29T00:19:37.486Z",
+      "processed_at": "2026-11-29T01:34:35.465Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3923,8 +3923,8 @@
       "staged_for_review": 0
     },
     "hf-thinkingmachines-tml-d24-varloop-research-learnings.md": {
-      "processed_at": "2026-11-25T12:00:28.208Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-11-29T01:34:33.858Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "withcoral-coral-learnings.md": {
@@ -4093,7 +4093,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 5538,
+  "total_dossiers_evaluated": 5541,
   "total_canonical_promoted": 615,
-  "total_staged_for_review": 4209
+  "total_staged_for_review": 4211
 }

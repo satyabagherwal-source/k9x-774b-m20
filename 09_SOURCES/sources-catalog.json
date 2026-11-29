@@ -13455,8 +13455,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
     "sourceVersion": "hf-thinkingmachines-tml-d24-varloop-research",
     "license": "Open-Source",
-    "contentHash": "1fab3abe4b34b941259aaef95459d2b171630206a0cc55207138341131725106",
-    "lastHarvestedAt": "2026-11-25T11:59:41.477Z",
+    "contentHash": "4f20b472bda795336b20855202962091e8890b252f9eb9032bf91f95850d1ad0",
+    "lastHarvestedAt": "2026-11-29T01:34:22.280Z",
     "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research"
   },
   "withcoral-coral": {

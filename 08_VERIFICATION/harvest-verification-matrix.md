@@ -14213,3 +14213,4 @@
 | `CYCLE-20261129-DXIL` | `2026-11-29T01:15:41.421Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11185` | Yes (`8caab0b6...`) |
 | `CYCLE-20261129-P8M2` | `2026-11-29T01:24:29.018Z` | `LiquidAI/LFM3-Omni-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md` | Yes (`c1e0f278...`) |
 | `CYCLE-20261129-PA7L` | `2026-11-29T01:24:31.089Z` | `pimalaya/himalaya` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11186` | Yes (`08f98ab0...`) |
+| `CYCLE-20261129-1YDF` | `2026-11-29T01:34:22.275Z` | `thinkingmachines/TML-d24-varloop-research` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md` | Yes (`4f20b472...`) |

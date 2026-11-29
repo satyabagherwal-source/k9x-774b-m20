@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T01:24:43.115Z",
+  "last_updated": "2026-11-29T01:34:36.072Z",
   "total_records": 2944,
   "domains": {
     "A": {
@@ -9677,8 +9677,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "59f0568fcb6d6a38ad706ca62c3075ea4e5ac6860462e8b157f7227282ddb7d4",
-      "created_at": "2026-11-29T00:19:38.038Z"
+      "content_hash": "39795cd2d49cd19c8103a9d6289cf18982661a9a474fcf8ce0b6137aa792ef25",
+      "created_at": "2026-11-29T01:34:36.072Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12335,8 +12335,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "05230d994ecf769ee69a9ae32ee68ba78e1a8d9cce87da5f05d5584b7413f173",
-      "created_at": "2026-11-29T01:15:47.507Z"
+      "content_hash": "8e1fa21da5ba53a417868b88eb4912228ea5f606598b2f7aa50c63e603ac40a0",
+      "created_at": "2026-11-29T01:34:35.032Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -45118,8 +45118,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/TML-d24-varloop-research Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-research-knowledge-intelligence-thi.md",
       "repository": "thinkingmachines/TML-d24-varloop-research",
-      "content_hash": "17bc84ec3f538f1d123041bd9d7b074d26bb727f02e7499c5f5befaefc9d3131",
-      "created_at": "2026-11-25T11:59:41.715Z"
+      "content_hash": "517140f4580d045d9a2efabae535b0b72ef451356c146bfcde3916390ffb5e32",
+      "created_at": "2026-11-29T01:34:22.521Z"
     },
     "DOM-D-18CF46EE": {
       "record_id": "DOM-D-18CF46EE",
@@ -45169,8 +45169,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-tml-d24-varloop-research-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-learnings-research-knowledge-intell.md",
       "repository": "hf-thinkingmachines-tml-d24-varloop-research-learnings",
-      "content_hash": "09b3bc043bd2968f3aaaa19752d9f8dfb57c4dd54c672a0c77b315ceedc44b59",
-      "created_at": "2026-11-25T12:00:28.525Z"
+      "content_hash": "826026681d50695375d4c8f62c27d1d7cbe7a4a778117000b2b3446aeebad7eb",
+      "created_at": "2026-11-29T01:34:34.131Z"
     },
     "DOM-H-64682323": {
       "record_id": "DOM-H-64682323",

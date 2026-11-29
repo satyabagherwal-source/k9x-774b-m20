@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T01:24:31.103Z",
+  "last_updated": "2026-11-29T01:34:22.290Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20301,14 +20301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
-      "content_hash": "1fab3abe4b34b941259aaef95459d2b171630206a0cc55207138341131725106",
-      "verified_at": "2026-11-25T11:59:41.494Z",
+      "content_hash": "4f20b472bda795336b20855202962091e8890b252f9eb9032bf91f95850d1ad0",
+      "verified_at": "2026-11-29T01:34:22.289Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T11:59:41.494Z"
+      "last_updated": "2026-11-29T01:34:22.289Z"
     },
     "withcoral/coral": {
       "repository": "withcoral/coral",

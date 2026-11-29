@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T00:56:00.888Z",
-    "lastVerified": "2026-11-29T00:56:00.888Z",
+    "lastChecked": "2026-11-29T01:34:33.668Z",
+    "lastVerified": "2026-11-29T01:34:33.668Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T01:24:40.429Z",
-    "lastVerified": "2026-11-29T01:24:40.429Z",
+    "lastChecked": "2026-11-29T01:34:33.679Z",
+    "lastVerified": "2026-11-29T01:34:33.679Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -575,8 +575,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T21:08:32.690Z",
-    "lastVerified": "2026-11-28T21:08:32.690Z",
+    "lastChecked": "2026-11-29T01:34:28.687Z",
+    "lastVerified": "2026-11-29T01:34:28.687Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -2431,9 +2431,9 @@
   "expo-create-react-native-app": {
     "name": "create-react-native-app",
     "officialUrl": "https://github.com/expo/create-react-native-app",
-    "lastChecked": "2026-11-26T19:07:36.433Z",
+    "lastChecked": "2026-11-29T01:34:23.781Z",
     "revisionIdentifier": "3a7b11ee",
-    "lastVerified": "2026-11-26T19:07:36.433Z"
+    "lastVerified": "2026-11-29T01:34:23.781Z"
   },
   "kubeedge-kubeedge": {
     "name": "kubeedge/kubeedge",
@@ -4487,12 +4487,12 @@
     "revisionIdentifier": "fbe86240"
   },
   "agent-field-agentfield": {
-    "name": "Agent-Field/agentfield",
+    "name": "agentfield",
     "officialUrl": "https://github.com/Agent-Field/agentfield",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T03:26:31.792Z",
-    "lastVerified": "2026-11-28T03:26:31.792Z",
+    "lastChecked": "2026-11-29T01:34:26.207Z",
+    "lastVerified": "2026-11-29T01:34:26.207Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-field-agentfield",
@@ -4501,7 +4501,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1d83dbb9"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -4690,9 +4691,9 @@
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
     "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
-    "lastChecked": "2026-11-27T22:05:04.877Z",
+    "lastChecked": "2026-11-29T01:34:18.734Z",
     "revisionIdentifier": "c262c330",
-    "lastVerified": "2026-11-27T22:05:04.877Z"
+    "lastVerified": "2026-11-29T01:34:18.734Z"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -7069,12 +7070,12 @@
     "revisionIdentifier": "58d46831"
   },
   "mariadb-server": {
-    "name": "MariaDB/server",
+    "name": "server",
     "officialUrl": "https://github.com/MariaDB/server",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-11-28T02:13:26.606Z",
-    "lastVerified": "2026-11-28T02:13:26.606Z",
+    "lastChecked": "2026-11-29T01:34:31.351Z",
+    "lastVerified": "2026-11-29T01:34:31.351Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mariadb-server",
@@ -7083,7 +7084,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a452de5f"
   },
   "graphprotocol-graph-node": {
     "name": "graphprotocol/graph-node",
@@ -15730,12 +15732,12 @@
     "officialUrl": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T11:59:40.799Z",
-    "lastVerified": "2026-11-25T11:59:40.799Z",
+    "lastChecked": "2026-11-29T01:34:21.412Z",
+    "lastVerified": "2026-11-29T01:34:21.412Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
-    "contentHash": "1fab3abe4b34b941259aaef95459d2b171630206a0cc55207138341131725106",
+    "contentHash": "4f20b472bda795336b20855202962091e8890b252f9eb9032bf91f95850d1ad0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-OUNY",
-    "timestamp": "2026-11-27T04:36:47.806Z",
-    "repository": "GeoPortApp/GeoPort",
-    "learningId": "learn-github-geoportapp-geoport",
-    "contentHash": "63a53dd5580ee342a6ea8fca09bcad582f9b60b1bd54720ab996238dbb364099",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-ZSCI",
     "timestamp": "2026-11-27T04:45:18.018Z",
     "repository": "RadixArk/DaisyRose-27B",
@@ -7492,6 +7477,21 @@
     "contentHash": "08f98ab034f09724504e693b19e29360c20457d283295bee8ec63a365b226f60",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-1YDF",
+    "timestamp": "2026-11-29T01:34:22.275Z",
+    "repository": "thinkingmachines/TML-d24-varloop-research",
+    "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
+    "contentHash": "4f20b472bda795336b20855202962091e8890b252f9eb9032bf91f95850d1ad0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

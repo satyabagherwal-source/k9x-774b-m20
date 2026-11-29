@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T01:24:31.100Z",
-  "total_cycles_completed": 13476,
-  "total_learnings_persisted": 13476,
+  "last_updated": "2026-11-29T01:34:22.286Z",
+  "total_cycles_completed": 13477,
+  "total_learnings_persisted": 13477,
   "total_rules_promoted": 12118,
   "history": [
-    {
-      "timestamp": "2026-11-28T06:04:30.456Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T06:13:21.302Z",
       "repository": "weaviate/weaviate",
@@ -1403,6 +1396,13 @@
       "repository": "pimalaya/himalaya",
       "learningId": "learn-github-pimalaya-himalaya",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T01:34:22.286Z",
+      "repository": "thinkingmachines/TML-d24-varloop-research",
+      "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
