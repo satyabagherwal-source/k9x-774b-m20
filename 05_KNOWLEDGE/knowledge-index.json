@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T19:56:38.414Z",
+  "last_updated": "2026-11-29T20:05:44.774Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27611,
+  "total_items": 27613,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230821,9 +230821,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "42501412285db890e08319df61772df013ee0efea47e42bf0a1033b0a8be9934",
+      "content_hash": "ee456b37687904e8536a77bf9a209331201ad5b3fc667e9a0edbe328b88f8781",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T19:06:57.912Z"
+      "persisted_at": "2026-11-29T20:05:44.561Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230833,9 +230833,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "87b0cf82bf6526ef948983b2f4b4f6fb7c38b9bebea751d5e4339f149aa57fca",
+      "content_hash": "8d6dc8a536770d4eb24baf568fbd626b868d2d47e2e4bedc8584e68a0907a905",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T19:06:58.197Z"
+      "persisted_at": "2026-11-29T20:05:44.774Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -244593,8 +244593,8 @@
       "slug": "necolas-react-native-web",
       "platform": "github",
       "source_url": "https://github.com/necolas/react-native-web",
-      "source_version": "95edda41",
-      "content_hash": "2d45ac150f0fed74306bfc17b6ee639845bb06dc5b90c139437abaadd30bcbb7",
+      "source_version": "a5a05f92",
+      "content_hash": "458a7bd822fe820c834f2617740f6389e63822c327001549c84db57162888f49",
       "dossier_path": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "promoted_rules": [
@@ -244627,6 +244627,11 @@
           "number": 10857,
           "title": "Use named imports from react",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11270,
+          "title": "[fix] Modal: keep the portal attached under StrictMode",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244634,7 +244639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T07:58:23.604Z",
+      "verified_at": "2026-11-29T20:05:37.705Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244676,10 +244681,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-necolas-react-nativ.md",
       "title": "Technical Construction Intelligence: necolas/react-native-web Core Invariants",
       "repository": "necolas/react-native-web",
-      "source_version": "95edda41",
-      "content_hash": "8f4973d5c43f8a2c4d98def720f655176ef5efc1ef7dc7cb9549ba64ef976283",
+      "source_version": "a5a05f92",
+      "content_hash": "767ae34c44ed2a26ca29685444f3ae105e819cc1d656c8f4d1c7ba3bd853d2c7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T07:58:24.564Z"
+      "persisted_at": "2026-11-29T20:05:38.430Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web",
@@ -244688,10 +244693,10 @@
       "relative_path": "08_VERIFICATION/necolas-react-native-web-verification-protocol-empirical-defect-shield-for-necol.md",
       "title": "Verification Protocol: Empirical Defect Shield for necolas/react-native-web",
       "repository": "necolas/react-native-web",
-      "source_version": "95edda41",
-      "content_hash": "681893de8dd9cff4bec58709ca3fd5f4cc9261dbd6bbb7916e27e78540259f56",
+      "source_version": "a5a05f92",
+      "content_hash": "745fa476a1a45c5f490611062bbd72bd89a5160c96deabd0ddedcff61f71b6db",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T07:58:24.832Z"
+      "persisted_at": "2026-11-29T20:05:38.641Z"
     },
     "learn-github-volcengine-openviking": {
       "learning_id": "learn-github-volcengine-openviking",
@@ -244870,9 +244875,9 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab3294faf26eee05931a3e716d21d3a29323c9d9ea56f72a33f5ca334fe6c107",
+      "content_hash": "729390d91adbf5bcd990198c388b2ef8413d4ae3fc147e4e0991bbb2ebded575",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T07:59:18.328Z"
+      "persisted_at": "2026-11-29T20:05:43.446Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn",
@@ -244882,9 +244887,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for necolas-react-native-web-learnings",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "a012d60d5196280a6247f18143addc0b19646066ecfec4018f0e4f78592d991f",
+      "content_hash": "a23ded9d2393661bc7fd5db72cbdea35c4991b15dcf930f8eccd8ec9775971fc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T07:59:18.618Z"
+      "persisted_at": "2026-11-29T20:05:43.667Z"
     },
     "learn-huggingface-autotrust-jev-35b-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
@@ -279776,7 +279781,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "a294b783166795a57c47a9ceef87c04f0b5591d944b411a2822313e7a088ec29",
+      "content_hash": "6ea580974979f8bf540f637f1c2b7893d6a036504d2dbf2a951168282ed58636",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "promoted_rules": [],
@@ -279785,7 +279790,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T07:10:14.600Z",
+      "verified_at": "2026-11-29T20:05:30.647Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279802,9 +279807,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "f79b630c3deab0dff5c89ec19e5dad4354a3205e4dc5aa117ba9439b54f736cd",
+      "content_hash": "5545648bda78e88529d92e163fd51a194171bd65ddf883673006353e70dab13a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T07:10:15.343Z"
+      "persisted_at": "2026-11-29T20:05:31.173Z"
     },
     "learn-huggingface-internlm-sage-s2-1-flash": {
       "learning_id": "learn-huggingface-internlm-sage-s2-1-flash",
@@ -279974,9 +279979,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc609d574e95c75412ac99f6b4589171aab9e13b91e95713d60f7205f7c19f7c",
+      "content_hash": "149b0f0b4c6613be82b05775ddfd5fc1c1bec4046e88ab10f461653c77c3adce",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T07:10:34.069Z"
+      "persisted_at": "2026-11-29T20:05:42.602Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar",
@@ -352059,13 +352064,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NMFH-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-R6KV-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ce4ce81f568bb6b6f16ac7fdbe662efc955ce478841638811bfa18b21408f55",
+      "content_hash": "9cbf1c58c26859bb3423eb1509d00cd0e04a45482c23d6806e23238834e96440",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T19:06:59.022Z"
+      "persisted_at": "2026-11-29T20:05:44.336Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -380050,6 +380055,32 @@
       "content_hash": "0eaac73e2ddced547f5fbbb20499eba9227cbc6e8ab854aad1dc906ed4b4282f",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T19:56:37.952Z"
+    },
+    "rule-11270": {
+      "learning_id": "rule-11270",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11270,
+      "title": "[fix] Modal: keep the portal attached under StrictMode",
+      "source_url": "https://github.com/necolas/react-native-web",
+      "source_version": "a5a05f92",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T20:05:37.705Z"
+    },
+    "candidate_directive-fix-modal-keep-the-portal-attached-under-strictmode": {
+      "item_id": "candidate_directive-fix-modal-keep-the-portal-attached-under-strictmode",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R5Q8-fix-modal-keep-the-portal-attached-under-strictmode.md",
+      "title": "[fix] Modal: keep the portal attached under StrictMode",
+      "repository": "necolas-react-native-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a451fae845f58e61f73f69ba66ac377edfc9a5569a65b00a9a0eebce1f97fae4",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T20:05:43.232Z"
     }
   },
   "ai-builder-brain": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T19:56:37.952Z",
+  "last_updated": "2026-11-29T20:05:44.336Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-NMFH",
+      "id": "CD-R6KV",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NMFH-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-R6KV-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -81165,6 +81165,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-R5Q8",
+      "directive_title": "[fix] Modal: keep the portal attached under StrictMode",
+      "source_repo": "necolas-react-native-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R5Q8-fix-modal-keep-the-portal-attached-under-strictmode.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9AF219",
+      "directive_title": "[fix] Modal: keep the portal attached under StrictMode",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "necolas-react-native-web",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9AF219--fix-modal-keep-the-portal-attached-unde.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-BFEF80",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BFEF80-bump-version-number.md",
+      "staged_date": "2026-11-29"
     }
   ]
 }

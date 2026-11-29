@@ -14429,3 +14429,5 @@ Every entry in this ledger must capture:
 | `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `b9c96faa` | Multi-dimensional audit evidence | 2026-11-29T19:55:49.721Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f4114e43` | Multi-dimensional audit evidence | 2026-11-29T19:56:05.216Z |
 | `learn-dom-d-7c937564` | `project://matthart1983-netwatch` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md` | 2026-11-29T19:56:35.237Z |
+| `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-11-29T20:05:30.927Z |
+| `learn-github-necolas-react-native-web` | `https://github.com/necolas/react-native-web` | `a5a05f92` | Multi-dimensional audit evidence | 2026-11-29T20:05:37.968Z |

@@ -7123,10 +7123,10 @@
     "repository": "necolas/react-native-web",
     "platform": "github",
     "sourceUrl": "https://github.com/necolas/react-native-web",
-    "sourceVersion": "95edda41",
+    "sourceVersion": "a5a05f92",
     "license": "MIT",
-    "contentHash": "2d45ac150f0fed74306bfc17b6ee639845bb06dc5b90c139437abaadd30bcbb7",
-    "lastHarvestedAt": "2026-11-27T07:58:23.954Z",
+    "contentHash": "458a7bd822fe820c834f2617740f6389e63822c327001549c84db57162888f49",
+    "lastHarvestedAt": "2026-11-29T20:05:37.968Z",
     "learningId": "learn-github-necolas-react-native-web"
   },
   "zvec-ai-zvec-grep": {
@@ -12775,8 +12775,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
     "sourceVersion": "hf-minimaxai-minimax-h3-image-pe",
     "license": "Open-Source",
-    "contentHash": "a294b783166795a57c47a9ceef87c04f0b5591d944b411a2822313e7a088ec29",
-    "lastHarvestedAt": "2026-11-26T07:10:15.050Z",
+    "contentHash": "6ea580974979f8bf540f637f1c2b7893d6a036504d2dbf2a951168282ed58636",
+    "lastHarvestedAt": "2026-11-29T20:05:30.927Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe"
   },
   "hf-internlm-sage-s2.1-flash": {

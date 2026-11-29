@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T19:56:37.463Z",
+  "updated_at": "2026-11-29T20:05:42.925Z",
   "stats": {
-    "total_discovered": 11395,
-    "approved_pending_harvest": 10805,
+    "total_discovered": 11396,
+    "approved_pending_harvest": 10806,
     "harvested_count": 0,
     "rejected_count": 590,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10845,
+      "COMMUNITY_AND_EXPERT": 10846,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
@@ -246589,6 +246589,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-6AFEA2492E6B": {
+      "id": "SRC-6AFEA2492E6B",
+      "url": "https://github.com/miniware9/react-native-web-modal-autofocus-focus-return",
+      "title": "https://github.com/miniware9/react-native-web-modal-autofocus-focus-return",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T20:05:42.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
+        "fileName": "necolas-react-native-web-learnings.md"
       }
     }
   }

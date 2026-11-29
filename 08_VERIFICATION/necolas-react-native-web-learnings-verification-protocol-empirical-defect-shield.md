@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T07:59:17.879Z",
+  "timestamp": "2026-11-29T20:05:43.095Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-necolas-react-native-web-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [necolas-react-native-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T07:59:17.879Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T20:05:43.095Z`  
 > **Learning ID**: `LEARN-EVO-necolas-react-native-web-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/necolas-react-native-web-learnings.md`  
 > **Source**: github ([https://github.com/necolas/react-native-web](https://github.com/necolas/react-native-web))  
-> **Source Version**: `95edda41`  
+> **Source Version**: `a5a05f92`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T07:58:22.363Z  
+> **Timestamp**: 2026-11-29T20:05:36.689Z  
 > **Learning ID**: `learn-github-necolas-react-native-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/necolas-react-native-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/necolas/react-native-web](https://github.com/necolas/react-native-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T07:58:22.356Z  
+> **Harvest Timestamp**: 2026-11-29T20:05:36.682Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cross-platform React UI packages
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 22161 stars
+- **Stars / Engagement**: 22163 stars
 
 ---
 
@@ -762,11 +762,11 @@ export function isPrimaryPointerDown(event: TouchEvent | MouseEvent): boolean {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2947** (2026-11-06): **Pressable: outer onHoverIn fires when the pointer leaves a nested Pressable and the outer Pressable together**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Describe the issue  Pressable calls useHover with contain: true. When the pointer enters an inner Pressable, the outer one gets onHoverOut, which is expected. When the pointer leaves the inner one, the "unlock" listener calls hoverStart on the outer one. This also occurs when the pointer leaves the outer one in the same move, for example when an overlay opens under a still pointer.  ``` <Pressable onHoverIn={...} onHoverOut={...}>   {/* outer */}   <Pressable><Text>Inner</Text></Pressable> </Pressable> ```  ### Expected behavior  The outer Pressable gets no onHoverIn after the pointer leaves it. When the pointer enters the inner Pressable, the outer hover ends (contain: true). When the pointer then leaves both Pressables, the outer hover stays ended.  The expected log for Case A:  ``` outer onHoverIn   (event: pointerenter) outer onHoverOut  (event: pointerenter) ```  The expected log for Case B is the same, plus inner onPress: the overlay opens.  ### Steps to reproduce  Case A, a pointer move:  1. Open the Snack and select the Web preview. 2. Click Clear the log. 3. Move the mouse pointer onto the blue box ("Inner Pressable"). 4. Move the pointer off the blue box onto the white page, in one move. The inner box fills the outer Pressable, so this move leaves both. 5. Read the log.  Case B, an overlay that opens under a still pointer:  1. Click Clear the log. 2. Move the mouse pointer onto 
+- **Issue #2985** (2026-11-27): **Modal: focus goes to the body on close when the modal's content took focus on mount**
+  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Describe the issue  When a Modal closes, ModalFocusTrap refocuses the element that opened it. If the modal's content focuses itself as it mounts, as a TextInput with autoFocus does, focus goes to <body> instead, and the next Tab starts from the top of the page.  ModalFocusTrap records the element to refocus in a mount effect, reading document.activeElement. Effects run after the commit, and by then React DOM has focused the child with autoFocus, so the trap records that child. It is gone when the modal closes, so the document.contains check skips the refocus. master reads it the same way.   ### Expected behavior  Focus returns to the element that opened the modal, as it does when nothing in the modal takes focus on mount.  ### Steps to reproduce  react-native-web 0.21.4, react and react-dom 19.3.0, Expo SDK 58, Chrome 157.  1. Clone the test case, then npm install and npx expo start --web. 2. Press "Open: field with autoFocus". The modal opens with its field focused. 3. Press Escape, or "Close". 4. The "Focused:" line under the buttons shows <body>. After "Open: field without autoFocus", it shows that button.   ### Test case  https://github.com/miniware9/react-native-web-modal-autofocus-focus-return  ### Additional comments  Reading document.activeElement while the trap renders, before its children commit, records the trigger. I'll open a pull request with that change and a test.
 
-- **Issue #2929** (2026-10-28): **useWindowDimensions and useColorScheme cause a hydration mismatch on server-rendered pages**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  This issue is a follow-up to #2799. It is one specific SSR problem, with a repro.  The problem is old (#566 added `Dimensions.set` as a best guess for it in 2017, and #1688 describes it with Next.js), but it is more common now: since SDK 58, new Expo projects render their web pages on the server by default (the default template's `web.output` went from `'static'` to `'server'`, expo/expo#50129).  ### Describe the issue  A page renders on the server and then hydrates in the browser. Its render uses `useWindowDimensions()` or `useColorScheme()`.  - The server has no window. It renders with `0x0` and `"light"`, or with the values given to `Dimensions.set`. - In the browser, the first render reads the real window and color scheme, for example `1024x768` and `"dark"`.  Thus the first client render does not match the server HTML. React shows error #418 ("Hydration failed because the server rendered text didn't match the client"). React then renders the root again on the client and discards the server HTML.  ### Expected behavior  The first client render matches the server HTML, so hydration succeeds. After hydration, the hooks change to the real values.  ### Steps to reproduce  1. Clone the repro and run `bun install`. 2. Run `bun run build`. The app uses Expo Router with `web.output: 'server'`. 3. Run `bun run serve`. 4. Open http://localhost:8081 with the console open. Use a window that is not 0x
+- **Issue #2973** (2026-11-27): **TextInput: map React Native's `birthdate-*` autoComplete values to HTML's `bday-*` tokens**
+  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Describe the issue  React Native's `autoComplete` prop includes `birthdate-day`, `birthdate-month`, `birthdate-year` and `birthdate-full` (iOS 17+ and Android). react-native-web passes `autoComplete` to the DOM unchanged, so the input renders `autocomplete="birthdate-day"`. That isn't an HTML autofill token, and browsers ignore it. The HTML tokens are `bday-day`, `bday-month`, `bday-year` and `bday`.  React Native's types only accept its own names, so a cross-platform component can't pass the HTML tokens without a cast or a `Platform` branch.  ### Expected behavior  `<input autocomplete="bday-day">`, in the same way `returnKeyType` already becomes `enterKeyHint` and `keyboardType` becomes `inputMode`.  ### Steps to reproduce  ```jsx <TextInput autoComplete="birthdate-day" inputMode="numeric" /> ```  renders `<input autocomplete="birthdate-day">`.  ### Test case  N/A  ### Additional comments  **Proposed fix**  ```js const htmlAutoComplete = {   'birthdate-day': 'bday-day',   'birthdate-full': 'bday',   'birthdate-month': 'bday-month',   'birthdate-year': 'bday-year' };  // in TextInput const autoCompleteValue = autoComplete || autoCompleteType || 'on'; supportedProps.autoComplete = htmlAutoComplete[autoCompleteValue] || autoCompleteValue; ```  React Native's Android-only names (`name-given`, `name-family`, `password-new`, `sms-otp`, `tel-device`, `username-new`) also have HTML equivalents 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -783,288 +783,454 @@ export function isPrimaryPointerDown(event: TouchEvent | MouseEvent): boolean {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `95edda41` (2026-11-25)
-**Commit Message**: Use named imports from react (#2981)
+### Incident Patch 1: `349fa45e` (2026-11-27)
+**Commit Message**: [fix] Modal: keep the portal attached under StrictMode
 
-**File**: `oxlint.config.ts` (modified, +5/-1)
-```diff
-@@ -1,7 +1,7 @@
- import { defineConfig } from 'oxlint';
- 
- export default defineConfig({
--  plugins: ['node', 'promise', 'react', 'typescript'],
-+  plugins: ['import', 'node', 'promise', 'react', 'typescript'],
-   ignorePatterns: ['packages/**/vendor/*', 'packages/**/types/*'],
-   env: {
-     browser: true,
-@@ -58,6 +58,9 @@ export default defineConfig({
-     //   { argsIgnorePattern: '^_', ignoreRestSiblings: true }
-     // ]
- 
-+    // import
-+    'import/no-duplicates': ['error', { preferInline: true }],
-+
-     // node
-     'node/handle-callback-err': ['error', '^(err|error)$'],
-     'node/no-path-concat': 'error',
-@@ -85,6 +88,7 @@ export default defineConfig({
-     'react/exhaustive-deps': 'warn',
- 
-     // typescript
-+    'typescript/consistent-type-imports': 'error',
-     'typescript/no-empty-object-type': 'error',
-     'typescript/no-explicit-any': 'error',
-     'typescript/no-import-type-side-effects': 'error',
-```
+The ModalPortal effect cleanup removed the container and cleared the ref.
+When StrictMode ran the effect again, nothing attached the container back,
+so a modal mounted with `visible` was not shown.
 
-**File**: `packages/benchmarks/src/app/App.js` (modified, +5/-5)
-```diff
-@@ -1,8 +1,8 @@
--import React, { Component } from 'react';
-+import { Component, Fragment } from 'react';
- import {
--  StyleSheet,
--  ScrollView,
-   Pressable,
-+  ScrollView,
-+  StyleSheet,
-   View,
-   unstable_createElement as createElement
- } from 'react-native';
-@@ -141,7 +141,7 @@ export default class App extends Component {
- 
-             <Provider>
-               {status === 'running' ? (
--                <React.Fragment>
-+                <Fragment>
-                   <View ref={this._setBenchWrapperRef}>
-                     <Benchmark
-                       component={Component}
-@@ -158,7 +158,7 @@ export default class App extends Component {
-                       type={Component.benchmarkType}
-                     />
-                   </View>
--                </React.Fragment>
-+                </Fragment>
-               ) : (
-                 <Component {...getComponentProps({ cycle: 10 })} />
-               )}
-```
+Fixes #2966
 
-**File**: `packages/benchmarks/src/app/Benchmark/index.js` (modified, +3/-3)
+**File**: `packages/react-native-web/src/exports/Modal/ModalPortal.ts` (modified, +10/-5)
 ```diff
-@@ -4,7 +4,7 @@
-  * https://github.com/paularmstrong/react-component-benchmark
-  */
- 
--import React, { Component } from 'react';
-+import { Component } from 'react';
- 
- import { getMean, getMedian, getStdDev } from './math';
- import * as Timing from './timing';
-@@ -55,7 +55,7 @@ export const BenchmarkType = {
- 
- /**
-  * @typedef {Object} BenchmarkPropsType
-- * @property {React.ComponentType<ComponentPropsType>} component
-+ * @property {import('react').ComponentType<ComponentPropsType>} component
-  * @property {boolean} [forceLayout]
-  * @property {(x: { cycle: number }) => ComponentPropsType} getComponentProps
-  * @property {(x: BenchResultsType) => void} onComplete
-@@ -230,7 +230,7 @@ export default class Benchmark extends Component {
+@@ -29,13 +29,18 @@ function ModalPortal(props: ModalPortalProps): ReactNode {
      }
    }
  
--  /** @returns {React.ReactNode} */
-+  /** @returns {import('react').ReactNode} */
-   render() {
-     const { component: Component, type } = this.props;
-     const { componentProps, cycle, running } = this.state;
++  // StrictMode runs the cleanup and then the effect again on the same
++  // instance, so the effect attaches the element back
+   useEffect(() => {
+-    if (canUseDOM) {
++    const element = elementRef.current;
++
++    if (element != null && document.body) {
++      if (element.parentNode !== document.body) {
++        document.body.appendChild(element);
++      }
++
+       return () => {
+-        if (document.body && elementRef.current) {
+-          document.body.removeChild(elementRef.current);
+-          elementRef.current = null;
+-        }
++        element.remove();
+       };
+     }
+   }, []);
 ```
 
-**File**: `packages/benchmarks/src/app/Button.js` (modified, +2/-2)
+**File**: `packages/react-native-web/src/exports/Modal/__tests__/index-test.tsx` (modified, +20/-1)
 ```diff
-@@ -1,5 +1,5 @@
--import React, { Component } from 'react';
--import { StyleSheet, TouchableHighlight, Text } from 'react-native';
-+import { Component } from 'react';
-+import { StyleSheet, Text, TouchableHighlight } from 'react-native';
+@@ -6,9 +6,10 @@
+  */
  
- export default class Button extends Component {
-   static displayName = '@app/Button';
-```
-
-**File**: `packages/benchmarks/src/app/Icons.js` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import React, { Fragment } from 'react';
-+import { Fragment } from 'react';
- import {
-   unstable_createElement as createElement,
-   StyleSheet
-```
-
-**File**: `packages/benchmarks/src/app/Layout.js` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import React, { Component } from 'react';
-+import { Component } from 'react';
- import { StyleSheet, View } from 'react-native';
+ import { fireEvent, render } from '@testing-library/react';
+-import { useEffect, useState } from 'react';
++import { StrictMode, useEffect, useState } from 'react';
  
- import { colors } from './theme';
-```
-
-**File**: `packages/benchmarks/src/app/ReportCard.js` (modified, +2/-2)
-```diff
-@@ -1,4 +1,4 @@
--import React, { Fragment } from 'react';
-+import { Fragment, PureComponent } from 'react';
- import { StyleSheet, View } from 'react-native';
+ import Modal from '..';
++import ModalPortal from '../ModalPortal';
  
- import Text from './Text';
-@@ -9,7 +9,7 @@ const fmt = (time) => {
-   return 10 / i > 1 ? `0${i}` : i;
- };
+ describe('components/Modal', () => {
+   test('visible by default', () => {
+@@ -833,6 +834,24 @@ describe('components/Modal', () => {
+     expect(spyA).not.toHaveBeenCalled();
+     expect(spyB).not.toHaveBeenCalled();
+   });
++
++  test('portal stays attached to the document under StrictMode', () => {
++    const { getByTestId, unmount } = render(
++      <StrictMode>
++        <ModalPortal>
++          <a data-testid="inside" href="#hello">
++            Hello
++          </a>
++        </ModalPortal>
++      </StrictMode>
++    );
++
++    const portal = getByTestId('inside').parentElement;
++    expect(portal?.isConnected).toBe(true);
++
++    unmount();
++    expect(portal?.isConnected).toBe(false);
++  });
+ });
  
--class ReportCard extends React.PureComponent {
-+class ReportCard extends PureComponent {
-   render() {
-     const {
-       benchmarkName,
-```
-
-**File**: `packages/benchmarks/src/app/Text.js` (modified, +2/-2)
-```diff
-@@ -1,9 +1,9 @@
--import React from 'react';
-+import { Component } from 'react';
- import { StyleSheet, Text } from 'react-native';
- 
- import { colors } from './theme';
- 
--class AppText extends React.Component {
-+class AppText extends Component {
-   static displayName = '@app/Text';
- 
-   render() {
+ describe('components/Modal with reduced motion', () => {
 ```
 
 ---
 
-### Incident Patch 2: `fc5bced2` (2026-11-25)
-**Commit Message**: Remove "use strict"
+### Incident Patch 2: `a5a05f92` (2026-11-27)
+**Commit Message**: [fix] Keep onLayout and onTextLayout working when the host element changes
 
-**File**: `packages/dom-event-testing-library/src/__tests__/index-test.ts` (modified, +0/-2)
+**File**: `packages/react-native-web/src/exports/Text/__tests__/index-test.tsx` (modified, +23/-0)
 ```diff
-@@ -5,8 +5,6 @@
-  * LICENSE file in the root directory of this source tree.
-  */
+@@ -386,6 +386,29 @@ describe('components/Text', () => {
+       ]);
+     });
  
--'use strict';
--
- import { defaultBrowserChromeSize } from '../constants';
- import {
-   clearPointers,
++    test('is called for the new element when "href" is set', () => {
++      const onTextLayout = vi.fn();
++
++      const { container, rerender } = render(
++        <Text onTextLayout={onTextLayout}>Hello world</Text>
++      );
++
++      resize();
++
++      rerender(
++        <Text href="https://example.com" onTextLayout={onTextLayout}>
++          Hello world
++        </Text>
++      );
++
++      resize();
++
++      expect(onTextLayout).toHaveBeenCalledTimes(2);
++      expect(onTextLayout.mock.calls[1][0].nativeEvent.target).toBe(
++        container.firstChild
++      );
++    });
++
+     test('is not called on nested text', () => {
+       const onTextLayout = vi.fn();
+ 
 ```
 
-**File**: `packages/dom-event-testing-library/src/constants.ts` (modified, +0/-2)
+**File**: `packages/react-native-web/src/exports/Text/index.tsx` (modified, +13/-6)
 ```diff
-@@ -5,8 +5,6 @@
-  * LICENSE file in the root directory of this source tree.
-  */
+@@ -83,9 +83,17 @@ const Text = (
+   const hasTextAncestor = useContext(TextAncestorContext);
+   const hostRef = useRef<HTMLElement>(null);
+   const { direction: contextDirection } = useLocaleContext();
++  const component = props.href != null ? 'a' : hasTextAncestor ? 'span' : 'div';
++
++  useElementLayout(hostRef, component, onLayout);
++
++  useTextLayout(
++    hostRef,
++    component,
++    hasTextAncestor ? undefined : onTextLayout,
++    numberOfLines
++  );
  
--'use strict';
+-  useElementLayout(hostRef, onLayout);
+-  useTextLayout(hostRef, hasTextAncestor ? null : onTextLayout, numberOfLines);
+   useResponderEvents(hostRef, {
+     onMoveShouldSetResponder,
+     onMoveShouldSetResponderCapture,
+@@ -117,15 +125,15 @@ const Text = (
+     [onClick, onPress]
+   );
+ 
+-  let component: 'span' | 'div' | 'a' = hasTextAncestor ? 'span' : 'div';
 -
- export const defaultPointerId = 1;
- export const defaultPointerSize = 23;
- export const defaultBrowserChromeSize = 50;
+   const langDirection =
+     props.lang != null ? getLocaleDirection(props.lang) : null;
++
+   const componentDirection = props.dir || langDirection;
+   const writingDirection = componentDirection || contextDirection;
+-
+   const supportedProps = pick(props, forwardPropsList);
++
+   supportedProps.dir = componentDirection;
++
+   // 'auto' by default allows browsers to infer writing direction (root elements only)
+   if (!hasTextAncestor) {
+     supportedProps.dir = componentDirection ?? 'auto';
+@@ -157,7 +165,6 @@ const Text = (
+   ];
+ 
+   if (props.href != null) {
+-    component = 'a';
+     if (hrefAttrs != null) {
+       const { download, rel, target } = hrefAttrs;
+       if (download != null) {
 ```
 
-**File**: `packages/dom-event-testing-library/src/createEvent.ts` (modified, +0/-2)
+**File**: `packages/react-native-web/src/exports/TextInput/index.ts` (modified, +4/-2)
 ```diff
-@@ -5,8 +5,6 @@
-  * LICENSE file in the root directory of this source tree.
-  */
+@@ -434,7 +434,8 @@ const TextInput = (
  
--'use strict';
--
- export type EventPayload = {
-   bubbles?: boolean;
-   cancelable?: boolean;
+   const component = multiline ? 'textarea' : 'input';
+ 
+-  useElementLayout(hostRef, onLayout);
++  useElementLayout(hostRef, component, onLayout);
++
+   useResponderEvents(hostRef, {
+     onMoveShouldSetResponder,
+     onMoveShouldSetResponderCapture,
+@@ -453,9 +454,10 @@ const TextInput = (
+     onStartShouldSetResponder,
+     onStartShouldSetResponderCapture
+   });
+-  const { direction: contextDirection } = useLocaleContext();
+ 
++  const { direction: contextDirection } = useLocaleContext();
+   const supportedProps = pick(props, forwardPropsList);
++
+   supportedProps.autoCapitalize = autoCapitalize;
+   supportedProps.autoComplete =
+     autoComplete != null
 ```
 
-**File**: `packages/dom-event-testing-library/src/domEventSequences.ts` (modified, +0/-2)
+**File**: `packages/react-native-web/src/exports/View/index.ts` (modified, +6/-5)
 ```diff
-@@ -5,8 +5,6 @@
-  * LICENSE file in the root directory of this source tree.
-  */
+@@ -82,7 +82,10 @@ const View = (
+   const hostRef = useRef<HTMLElement>(null);
+   const { direction: contextDirection } = useLocaleContext();
  
--'use strict';
+-  useElementLayout(hostRef, onLayout);
++  const component = props.href != null ? 'a' : 'div';
++
++  useElementLayout(hostRef, component, onLayout);
++
+   useResponderEvents(hostRef, {
+     onMoveShouldSetResponder,
+     onMoveShouldSetResponderCapture,
+@@ -102,14 +105,13 @@ const View = (
+     onStartShouldSetResponderCapture
+   });
+ 
+-  let component: 'div' | 'a' = 'div';
 -
- import {
-   buttonType,
-   buttonsType,
+   const langDirection =
+     props.lang != null ? getLocaleDirection(props.lang) : null;
++
+   const componentDirection = props.dir || langDirection;
+   const writingDirection = componentDirection || contextDirection;
+-
+   const supportedProps = pick(props, forwardPropsList);
++
+   supportedProps.dir = componentDirection;
+ 
+   if (
+@@ -126,7 +128,6 @@ const View = (
+     props.style
+   ];
+   if (props.href != null) {
+-    component = 'a';
+     if (hrefAttrs != null) {
+       const { download, rel, target } = hrefAttrs;
+       if (download != null) {
 ```
 
-**File**: `packages/dom-event-testing-library/src/domEvents.ts` (modified, +0/-2)
+**File**: `packages/react-native-web/src/modules/useElementLayout/index.ts` (modified, +8/-3)
 ```diff
-@@ -5,8 +5,6 @@
-  * LICENSE file in the root directory of this source tree.
-  */
+@@ -52,7 +52,8 @@ function getResizeObserver(): Nullable<ResizeObserver> {
  
--'use strict';
--
- import {
-   buttonType,
-   buttonsType,
+ export default function useElementLayout(
+   ref: { readonly current: Nullable<LayoutHandlerNode> },
+-  onLayout?: Nullable<(e: LayoutEvent) => void>
++  elementType: string,
++  onLayout: ((e: LayoutEvent) => void) | undefined
+ ) {
+   const observer = getResizeObserver();
+ 
+@@ -65,21 +66,25 @@ export default function useElementLayout(
+     ) {
+       node[DOM_LAYOUT_HANDLER_NAME] = onLayout;
+     }
+-  }, [ref, onLayout]);
++    // oxlint-disable-next-line react/exhaustive-effect-dependencies
++  }, [ref, elementType, onLayout]);
+ 
+   // Observing is done in a separate effect to avoid this effect running
+   // when 'onLayout' changes.
+   useLayoutEffect(() => {
+     const node = ref.current;
++
+     if (
+       node != null &&
+       observer != null &&
+       typeof node[DOM_LAYOUT_HANDLER_NAME] === 'function'
+     ) {
+       observer.observe(node);
++
+       return () => {
+         observer.unobserve(node);
+       };
+     }
+-  }, [ref, observer]);
++    // oxlint-disable-next-line react/exhaustive-effect-dependencies
++  }, [ref, elementType, observer]);
+ }
 ```
 
-**File**: `packages/dom-event-testing-library/src/index.ts` (modified, +0/-2)
+**File**: `packages/react-native-web/src/modules/useTextLayout/index.ts` (modified, +5/-3)
 ```diff
-@@ -5,8 +5,6 @@
-  * LICENSE file in the root directory of this source tree.
-  */
+@@ -183,8 +183,9 @@ export function measureTextLines(
  
--'use strict';
--
- import { buttonType, buttonsType } from './constants';
- import type { EventPayload } from './createEvent';
- import { platform } from './domEnvironment';
+ export default function useTextLayout(
+   ref: { readonly current: Nullable<HTMLElement> },
+-  onTextLayout: Nullable<(e: TextLayoutEvent) => void>,
+-  numberOfLines: Nullable<number>
++  elementType: string,
++  onTextLayout: ((e: TextLayoutEvent) => void) | undefined,
++  numberOfLines: number | undefined
+ ) {
+   const onTextLayoutRef = useRef(onTextLayout);
+   const hasOnTextLayout = onTextLayout != null;
+@@ -249,5 +250,6 @@ export default function useTextLayout(
+       mutationObserver.disconnect();
+       fonts?.removeEventListener('loadingdone', handleFontsLoadingDone);
+     };
+-  }, [ref, hasOnTextLayout, numberOfLines]);
++    // oxlint-disable-next-line react/exhaustive-effect-dependencies
++  }, [ref, elementType, numberOfLines, hasOnTextLayout]);
+ }
 ```
 
-**File**: `packages/dom-event-testing-library/src/testHelpers.ts` (modified, +0/-2)
+---
+
+### Incident Patch 3: `89fd6ec4` (2026-11-27)
+**Commit Message**: Remove redundant null from useRef generics
+
+**File**: `packages/react-native-web/src/exports/Image/index.tsx` (modified, +1/-1)
 ```diff
-@@ -5,8 +5,6 @@
-  * LICENSE file in the root directory of this source tree.
-  */
- 
--'use strict';
--
- import { test } from 'vitest';
- 
- import type { PointerType } from './domEvents';
+@@ -222,7 +222,7 @@ const Image = (
+   const hasTextAncestor = useContext(TextAncestorContext);
+   const hiddenImageRef = useRef(null);
+   const filterRef = useRef(_filterId++);
+-  const requestRef = useRef<Nullable<number>>(null);
++  const requestRef = useRef<number>(null);
+   const shouldDisplaySource =
+     state === LOADED || (state === LOADING && defaultSource == null);
+   const [_resizeMode, filter, _tintColor] = extractNonStandardStyleProps(
 ```
 
-**File**: `packages/dom-event-testing-library/src/touchStore.ts` (modified, +0/-2)
+**File**: `packages/react-native-web/src/exports/Modal/ModalAnimation.ts` (modified, +2/-2)
 ```diff
-@@ -5,8 +5,6 @@
-  * LICENSE file in the root directory of this source tree.
-  */
+@@ -45,14 +45,14 @@ export type ModalAnimationProps = {
+   children?: ReactNode;
+   onDismiss?: Nullable<() => void>;
+   onShow?: Nullable<() => void>;
+-  visible?: Nullable<boolean>;
++  visible?: boolean;
+ };
  
--'use strict';
--
- /**
-  * Touch events state machine.
-  *
+ function ModalAnimation(props: ModalAnimationProps): ReactNode {
+   const { children, onDismiss, onShow, visible } = props;
+ 
+   const [isRendering, setIsRendering] = useState(false);
+-  const wasVisible = useRef<Nullable<boolean>>(false);
++  const wasVisible = useRef<boolean | undefined>(false);
+   const wasRendering = useRef(false);
+ 
+   // Reduced motion CSS resets often use "animation: none", and then browsers
+```
+
+**File**: `packages/react-native-web/src/exports/Modal/ModalPortal.ts` (modified, +1/-2)
+```diff
+@@ -10,15 +10,14 @@ import { type ReactNode, useEffect, useRef } from 'react';
+ import { createPortal } from 'react-dom';
+ 
+ import canUseDOM from '../../modules/canUseDom';
+-import type { Nullable } from '../../types';
+ 
+ export type ModalPortalProps = {
+   children: ReactNode;
+ };
+ 
+ function ModalPortal(props: ModalPortalProps): ReactNode {
+   const { children } = props;
+-  const elementRef = useRef<Nullable<HTMLDivElement>>(null);
++  const elementRef = useRef<HTMLDivElement>(null);
+ 
+   if (canUseDOM && !elementRef.current) {
+     const element = document.createElement('div');
+```
+
+**File**: `packages/react-native-web/src/exports/Pressable/index.tsx` (modified, +1/-1)
+```diff
+@@ -115,7 +115,7 @@ function Pressable(props: Props): ReactNode {
+   const hasStateCallback =
+     typeof children === 'function' || typeof style === 'function';
+ 
+-  const hostRef = useRef<(HTMLElement & PlatformMethods) | null>(null);
++  const hostRef = useRef<HTMLElement & PlatformMethods>(null);
+   const setRef = useMergeRefs(ref, hostRef);
+ 
+   const pressConfig = useMemo(
+```
+
+**File**: `packages/react-native-web/src/exports/ScrollView/ScrollViewBase.tsx` (modified, +2/-2)
+```diff
+@@ -101,8 +101,8 @@ const ScrollViewBase = (props: Props): ReactNode => {
+   } = props;
+ 
+   const scrollState = useRef({ isScrolling: false, scrollLastTick: 0 });
+-  const scrollTimeout = useRef<Nullable<number>>(null);
+-  const scrollRef = useRef<Nullable<HTMLElement>>(null);
++  const scrollTimeout = useRef<number>(null);
++  const scrollRef = useRef<HTMLElement>(null);
+ 
+   function createPreventableScrollHandler<T>(
+     handler: Nullable<(e: T) => void>
+```
+
+**File**: `packages/react-native-web/src/exports/Switch/index.tsx` (modified, +1/-1)
+```diff
+@@ -61,7 +61,7 @@ const Switch = (props: SwitchProps): ReactNode => {
+     ...rest
+   } = props;
+ 
+-  const thumbRef = useRef<ComponentRef<typeof View> | null>(null);
++  const thumbRef = useRef<ComponentRef<typeof View>>(null);
+ 
+   function handleChange(event: {
+     readonly nativeEvent: { readonly target: HTMLInputElement };
+```
+
+**File**: `packages/react-native-web/src/exports/Text/index.tsx` (modified, +2/-2)
+```diff
+@@ -25,7 +25,7 @@ import { getLocaleDirection, useLocaleContext } from '../../modules/useLocale';
+ import useMergeRefs from '../../modules/useMergeRefs';
+ import useResponderEvents from '../../modules/useResponderEvents';
+ import useTextLayout from '../../modules/useTextLayout';
+-import type { Nullable, PlatformMethods } from '../../types';
++import type { PlatformMethods } from '../../types';
+ import createElement from '../createElement';
+ import StyleSheet from '../StyleSheet';
+ import TextAncestorContext from './TextAncestorContext';
+@@ -81,7 +81,7 @@ const Text = (
+   } = props;
+ 
+   const hasTextAncestor = useContext(TextAncestorContext);
+-  const hostRef = useRef<Nullable<HTMLElement>>(null);
++  const hostRef = useRef<HTMLElement>(null);
+   const { direction: contextDirection } = useLocaleContext();
+ 
+   useElementLayout(hostRef, onLayout);
+```
+
+**File**: `packages/react-native-web/src/exports/TextInput/index.ts` (modified, +3/-3)
+```diff
+@@ -243,9 +243,9 @@ const TextInput = (
+     height: null,
+     width: null
+   });
+-  const hostRef = useRef<TextInputNode | null>(null);
+-  const prevSelection = useRef<Nullable<Selection>>(null);
+-  const prevSecureTextEntry = useRef<Nullable<boolean>>(false);
++  const hostRef = useRef<TextInputNode>(null);
++  const prevSelection = useRef<Selection>(null);
++  const prevSecureTextEntry = useRef<boolean>(false);
+ 
+   useEffect(() => {
+     if (hostRef.current && prevSelection.current) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2987** (2026-11-27): Text: support onTextLayout (@zoontek)
+- **PR #2986** (2026-11-27): [fix] Modal: return focus to the trigger when its content takes focus on mount (@miniware9)
+- **PR #2984** (closed): TextInput: map birthdate-* autoComplete values to HTML bday-* tokens (@aloneangel45)
+- **PR #2983** (2026-11-27): Support arrays in filter style (@zoontek)
+- **PR #2982** (2026-11-27): Support arrays in background styles (@zoontek)
 - **PR #2981** (2026-11-25): Use named imports from react (@zoontek)
-- **PR #2979** (2026-11-25): Support arrays in transitionProperty (@zoontek)
-- **PR #2978** (2026-11-24): Upgrade to TypeScript 7 (@zoontek)
-- **PR #2977** (2026-11-24): Migrate to Vitest (@zoontek)
-- **PR #2976** (2026-11-23): Replace ESLint and Prettier with oxlint and oxfmt (@zoontek)
-- **PR #2975** (2026-11-20): [change] View, Text: rename "type" prop to "unstable_type" (@zoontek)
 
 ---
 
@@ -1084,35 +1250,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use named imports from react
+## X. [fix] Modal: keep the portal attached under StrictMode
 
 **RULE**:
-When implementing operations in `oxlint.config.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in necolas/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-web/src/exports/Modal/ModalPortal.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in necolas/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `95edda41`: Use named imports from react. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `349fa45e`: [fix] Modal: keep the portal attached under StrictMode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `oxlint.config.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-web/src/exports/Modal/ModalPortal.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  plugins: ['import', 'node', 'promise', 'react', 'typescript'],
-    // import
-    'import/no-duplicates': ['error', { preferInline: true }],
+  // StrictMode runs the cleanup and then the effect again on the same
+  // instance, so the effect attaches the element back
+    const element = elementRef.current;
 
-    'typescript/consistent-type-imports': 'error',
+    if (element != null && document.body) {
+      if (element.parentNode !== document.body) {
+        document.body.appendChild(element);
+      }
+
+        element.remove();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  plugins: ['node', 'promise', 'react', 'typescript'],
+    if (canUseDOM) {
+        if (document.body && elementRef.current) {
+          document.body.removeChild(elementRef.current);
+          elementRef.current = null;
+        }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `95edda41` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `349fa45e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

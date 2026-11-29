@@ -14396,3 +14396,5 @@
 | `CYCLE-20261129-EFRO` | `2026-11-29T19:55:49.716Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md` | Yes (`b4488ef9...`) |
 | `CYCLE-20261129-ERQ3` | `2026-11-29T19:56:05.211Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11269` | Yes (`9a911e2d...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T19:56:35.237Z` | `matthart1983-netwatch` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7C937564` [Domain D] | Yes (`980e28b4...`) |
+| `CYCLE-20261129-QW8B` | `2026-11-29T20:05:30.923Z` | `MiniMaxAI/MiniMax-H3-Image-PE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md` | Yes (`6ea58097...`) |
+| `CYCLE-20261129-R1NV` | `2026-11-29T20:05:37.963Z` | `necolas/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11270` | Yes (`458a7bd8...`) |

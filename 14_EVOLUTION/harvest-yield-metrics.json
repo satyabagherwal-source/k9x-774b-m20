@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T19:56:05.221Z",
-  "total_cycles_completed": 13646,
-  "total_learnings_persisted": 13646,
-  "total_rules_promoted": 12208,
+  "last_updated": "2026-11-29T20:05:37.974Z",
+  "total_cycles_completed": 13648,
+  "total_learnings_persisted": 13648,
+  "total_rules_promoted": 12209,
   "history": [
-    {
-      "timestamp": "2026-11-28T23:28:40.957Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T23:38:05.688Z",
-      "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T23:38:12.959Z",
       "repository": "karakeep-app/karakeep",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T19:56:05.221Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:05:30.933Z",
+      "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:05:37.974Z",
+      "repository": "necolas/react-native-web",
+      "learningId": "learn-github-necolas-react-native-web",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
