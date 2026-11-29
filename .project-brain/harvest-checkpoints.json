@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T17:23:32.989Z",
+  "last_updated": "2026-11-29T17:33:38.196Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "6f877decad4fccb20c46732502daeb8a5e43313bdfaad8b81f40e6a7d5d5464e",
-      "verified_at": "2026-11-28T10:10:45.701Z",
+      "content_hash": "edf066636565f8d2dfae36a15e36fbd7e6cba6de28fbf649cb54f7ad723ae0f9",
+      "verified_at": "2026-11-29T17:33:38.195Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T10:10:45.701Z"
+      "last_updated": "2026-11-29T17:33:38.195Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",
@@ -18846,14 +18846,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "ec1c9e229c9a82a75b6cc5f0c5504dcb7d32a54457b482e563412f08d6ab2e77",
-      "verified_at": "2026-11-26T04:56:03.013Z",
+      "content_hash": "287f85dd2c9a0b3b35ca8260a3e014c9a8263324eb84b088958b9ddc0752c9ca",
+      "verified_at": "2026-11-29T17:33:36.956Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T04:56:03.013Z"
+      "last_updated": "2026-11-29T17:33:36.956Z"
     },
     "laion/clap-htsat-fused": {
       "repository": "laion/clap-htsat-fused",

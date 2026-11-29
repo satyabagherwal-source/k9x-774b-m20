@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T17:23:45.033Z",
+  "last_updated": "2026-11-29T17:33:51.847Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T17:23:44.033Z",
@@ -63,7 +63,7 @@
       "staged_for_review": 1
     },
     "zed-industries-zed-learnings.md": {
-      "processed_at": "2026-11-28T10:11:01.704Z",
+      "processed_at": "2026-11-29T17:33:48.354Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-11-29T17:09:42.691Z",
+      "processed_at": "2026-11-29T17:33:50.520Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2498,7 +2498,7 @@
       "staged_for_review": 0
     },
     "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md": {
-      "processed_at": "2026-11-26T04:56:45.801Z",
+      "processed_at": "2026-11-29T17:33:49.854Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4098,7 +4098,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5739,
+  "total_dossiers_evaluated": 5742,
   "total_canonical_promoted": 623,
-  "total_staged_for_review": 4345
+  "total_staged_for_review": 4348
 }

@@ -14367,3 +14367,5 @@
 | `CYCLE-20261129-GLFB` | `2026-11-29T17:09:32.663Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11256` | Yes (`a16413fb...`) |
 | `CYCLE-20261129-YJVU` | `2026-11-29T17:23:30.474Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | Yes (`da19b2f8...`) |
 | `CYCLE-20261129-YLTC` | `2026-11-29T17:23:32.976Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11257` | Yes (`fc4b08ce...`) |
+| `CYCLE-20261129-BJU2` | `2026-11-29T17:33:36.938Z` | `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md` | Yes (`287f85dd...`) |
+| `CYCLE-20261129-BKSK` | `2026-11-29T17:33:38.180Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11258` | Yes (`edf06663...`) |

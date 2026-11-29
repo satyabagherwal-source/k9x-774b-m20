@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-YH3W",
-    "timestamp": "2026-11-27T16:52:06.812Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "06c1637370e6113890794cc288788fbfaa5582b047bbbc82c61e904597413ccf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-ASDU",
-    "timestamp": "2026-11-27T17:01:41.298Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "9198dbf36c6f9ebfda7cd31b236ea9d3f421a7d4b787ab9dc43c545325dc0900",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-AXI7",
     "timestamp": "2026-11-27T17:01:47.935Z",
     "repository": "open-policy-agent/opa",
@@ -7490,6 +7460,36 @@
     "repository": "oxc-project/oxc",
     "learningId": "learn-github-oxc-project-oxc",
     "contentHash": "fc4b08ce90cef59a8501dd28a4ffb91315f2f2944c041984a25f51a56da819d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-BJU2",
+    "timestamp": "2026-11-29T17:33:36.938Z",
+    "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+    "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+    "contentHash": "287f85dd2c9a0b3b35ca8260a3e014c9a8263324eb84b088958b9ddc0752c9ca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-BKSK",
+    "timestamp": "2026-11-29T17:33:38.180Z",
+    "repository": "zed-industries/zed",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "edf066636565f8d2dfae36a15e36fbd7e6cba6de28fbf649cb54f7ad723ae0f9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

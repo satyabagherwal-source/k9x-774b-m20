@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T17:23:32.985Z",
-  "total_cycles_completed": 13618,
-  "total_learnings_persisted": 13618,
-  "total_rules_promoted": 12196,
+  "last_updated": "2026-11-29T17:33:38.191Z",
+  "total_cycles_completed": 13620,
+  "total_learnings_persisted": 13620,
+  "total_rules_promoted": 12197,
   "history": [
-    {
-      "timestamp": "2026-11-28T22:08:39.809Z",
-      "repository": "asciinema/asciinema",
-      "learningId": "learn-github-asciinema-asciinema",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T22:08:45.208Z",
-      "repository": "appwrite/appwrite",
-      "learningId": "learn-github-appwrite-appwrite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T22:08:53.712Z",
       "repository": "apache/shardingsphere",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T17:23:32.985Z",
       "repository": "oxc-project/oxc",
       "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T17:33:36.952Z",
+      "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+      "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T17:33:38.191Z",
+      "repository": "zed-industries/zed",
+      "learningId": "learn-github-zed-industries-zed",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
