@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T04:34:51.528Z",
+  "last_updated": "2026-11-29T04:43:50.541Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27419,
+  "total_items": 27425,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112882,9 +112882,9 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "15b9c7061221941184016ae717dc9b0f26f441b8450d87d4523232617055d7e1",
+      "content_hash": "52e4cae1ae0eabfabd01856e7a4ec16a3cc29a6a50433c5466cb76c968516267",
       "domain_letter": "H",
-      "persisted_at": "2026-11-23T09:49:08.278Z"
+      "persisted_at": "2026-11-29T04:43:50.325Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery-learnings",
@@ -112894,9 +112894,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a846bf892de07164d409846ada389e415bfa174cfeca5c6266a9741e98c1631",
+      "content_hash": "52889e8480bf90ca46024e7a74fa23c730f6c67b4f3960840dc4a7bb66d7d329",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T06:22:14.076Z"
+      "persisted_at": "2026-11-29T04:43:50.541Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -226058,8 +226058,8 @@
       "slug": "aws-amplify-amplify-js",
       "platform": "github",
       "source_url": "https://github.com/aws-amplify/amplify-js",
-      "source_version": "c08112f4",
-      "content_hash": "05c50587afb2b3faae3b8e640ba330c40550e4e7bb1fa863608ff81b0f05fc8e",
+      "source_version": "d0a56630",
+      "content_hash": "c59fe693700c9fa9abc06946e0d2b705a16bfbf379fd186d19ba0db00d7a3c16",
       "dossier_path": "07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
       "promoted_rules": [
@@ -226077,6 +226077,11 @@
           "number": 10782,
           "title": "record connecting state on each connection retry",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11200,
+          "title": "encode cookie values so non-Latin-1 usernames can sign in",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226084,7 +226089,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T22:10:46.515Z",
+      "verified_at": "2026-11-29T04:43:34.459Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226138,10 +226143,10 @@
       "relative_path": "08_VERIFICATION/aws-amplify-amplify-js-verification-protocol-empirical-defect-shield-for-aws-amp.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws-amplify/amplify-js",
       "repository": "aws-amplify/amplify-js",
-      "source_version": "c08112f4",
-      "content_hash": "aed0ec09166d33af691c30be7e264cb6b5289755e0a83388309f1663eceb67dd",
+      "source_version": "d0a56630",
+      "content_hash": "d024b0c816d6f6f7ab0780a62b5c2b5b032f3612e7b1d652de1220b28e93adcb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T22:10:47.461Z"
+      "persisted_at": "2026-11-29T04:43:35.436Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-learnings-core-invariants",
@@ -226211,9 +226216,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-amplify-amplify-js-learnings",
       "repository": "aws-amplify-amplify-js-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ee1a4ff5a52cc1ac0deef3589d206268b2920f9bc14bfea6391cf4638c3648e",
+      "content_hash": "f3197ae9aab37067ba714ec95819f39d0535e60938a939db43a5ef2d2f5c87b0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T22:10:52.484Z"
+      "persisted_at": "2026-11-29T04:43:49.433Z"
     },
     "learn-github-berty-berty": {
       "learning_id": "learn-github-berty-berty",
@@ -231761,8 +231766,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "dbb19c33",
-      "content_hash": "be8c8a72a54955ce8632d5b304e4f3d4a66088146570d73f2a4a6f02d07dda27",
+      "source_version": "394e837f",
+      "content_hash": "0233c38eba796a07a39ed5d038d118c6af3d9fcb91ecbf2ae753ca4d0345ff78",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232157,7 +232162,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:03:25.845Z",
+      "verified_at": "2026-11-29T04:43:44.040Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232211,10 +232216,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "dbb19c33",
-      "content_hash": "03ecdecd4eb83e8df1ef4aa349c9329f301a00cd3c59b03538c3d1065f915d3e",
+      "source_version": "394e837f",
+      "content_hash": "66cf45447acf1dd9123f7f3dbf9226970fd593ed0a56c092d0d9d04442566329",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T02:03:26.990Z"
+      "persisted_at": "2026-11-29T04:43:45.073Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233940,10 +233945,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "dbb19c33",
-      "content_hash": "8e1aeaa5880d3a349f0581f87490562198f0bc3a4528afadf9044260d771be09",
+      "source_version": "394e837f",
+      "content_hash": "4822f055ddb4c8dc5eb45201ef2d2cdfde1f4c8c0ac9ee6896a49276bcf782f2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:03:26.757Z"
+      "persisted_at": "2026-11-29T04:43:44.848Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -241180,8 +241185,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "c7b96196",
-      "content_hash": "6efeb35f699ea81ac6659f8d7228c499580b6c00f37250e4f65cb1e317ebbdc6",
+      "source_version": "c0ddbd4a",
+      "content_hash": "86f3f3bb3e135ffa6529d038109425129d5137177b25cf62e9209f674a2867bf",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -241259,6 +241264,11 @@
           "number": 11052,
           "title": "Empirical Invariant Guard in dashboard.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11201,
+          "title": "no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileRepl",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241266,7 +241276,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T06:22:08.594Z",
+      "verified_at": "2026-11-29T04:43:38.135Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241308,10 +241318,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "76c6b3e2",
-      "content_hash": "47f52a177104a0a951bc56904a43c70fb4a46b38016d83e8bbf3fdf55c2a43f8",
+      "source_version": "c0ddbd4a",
+      "content_hash": "6215ba02d642ab0c605be5fad5602ee60948cad8c9c94c27035c688879153808",
       "domain_letter": "H",
-      "persisted_at": "2026-11-23T09:48:37.484Z"
+      "persisted_at": "2026-11-29T04:43:38.861Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery",
@@ -241320,10 +241330,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "c7b96196",
-      "content_hash": "ae35d94d1b763947e47a79aa6adf0e22b430c3eff4ef76bbdcb9212c099cea61",
+      "source_version": "c0ddbd4a",
+      "content_hash": "165eeed5a773b13e8672dd0666a7a17c2c10a38fd313492fabef662abc8b5c3a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T06:22:09.762Z"
+      "persisted_at": "2026-11-29T04:43:39.095Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -250796,7 +250806,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "c845996689cb603ceacf9e340814bce291b21e2edab15ae1604a45e3cabe4560",
+      "content_hash": "27d569f9693427835331386af3f34ab881a4f86d7f497e13fd0249d4a1ee730b",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "promoted_rules": [],
@@ -250805,7 +250815,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T15:00:20.514Z",
+      "verified_at": "2026-11-29T04:43:27.557Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250822,9 +250832,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "repository": "LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "59cb8bcfa792201a1d177932ca434952ec956736b7e550873789d0e1a1353c9a",
+      "content_hash": "a1705c9c721056e7890853076a2f0fbd18aa070fecb6bcb35beaa3d0ce0f6b60",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T15:00:21.159Z"
+      "persisted_at": "2026-11-29T04:43:28.085Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants",
@@ -250834,9 +250844,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "repository": "hf-liquidai-d1-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "3111d0f6d229b0b31d861c12eda04e999afdac457c6be2b68b47bcfeeec9a1bb",
+      "content_hash": "ce959228b17bdea0a86f1d1cfd60efd31a67e7eb9bfc53e68ec9a47b41e0e4b5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T15:00:47.960Z"
+      "persisted_at": "2026-11-29T04:43:48.236Z"
     },
     "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on": {
       "item_id": "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on",
@@ -361626,10 +361636,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-architecture-intelligence-aws-amplify-amplify-js-core-inv.md",
       "title": "Architecture Intelligence: aws-amplify/amplify-js Core Invariants",
       "repository": "aws-amplify/amplify-js",
-      "source_version": "c08112f4",
-      "content_hash": "4293bd62a11bdac38db1bf78d7c966ff254f0baf7311267fc1499db306557665",
+      "source_version": "d0a56630",
+      "content_hash": "5f5a40c85b6f231dd03e20f51779f7b0f6ebaa5dc2ec50a5fba1773799ea2796",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T22:10:47.233Z"
+      "persisted_at": "2026-11-29T04:43:35.221Z"
     },
     "candidate_directive-api-graphql-record-connecting-state-on-each-connection-retry": {
       "item_id": "candidate_directive-api-graphql-record-connecting-state-on-each-connection-retry",
@@ -361651,9 +361661,9 @@
       "title": "Architecture Intelligence: aws-amplify-amplify-js-learnings Core Invariants",
       "repository": "aws-amplify-amplify-js-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ea8db4bee73ef61c330de326840ed64d266810aa00a9f67c355821f225c32aa",
+      "content_hash": "2cc9fee7baa5092f4f04115e4d387fe0288e598d85f7deb35a8f0a32edd56790",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T22:10:52.264Z"
+      "persisted_at": "2026-11-29T04:43:49.220Z"
     },
     "rule-10783": {
       "learning_id": "rule-10783",
@@ -377225,6 +377235,82 @@
       "content_hash": "587c392afff5da9eafaa135eea74c421d55cda89f424689c0935e1288f5d1845",
       "domain_letter": "K",
       "persisted_at": "2026-11-29T04:34:49.193Z"
+    },
+    "rule-11200": {
+      "learning_id": "rule-11200",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11200,
+      "title": "encode cookie values so non-Latin-1 usernames can sign in",
+      "source_url": "https://github.com/aws-amplify/amplify-js",
+      "source_version": "d0a56630",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T04:43:34.459Z"
+    },
+    "candidate_directive-encode-cookie-values-so-non-latin-1-usernames-can-sign-in": {
+      "item_id": "candidate_directive-encode-cookie-values-so-non-latin-1-usernames-can-sign-in",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TA6J-encode-cookie-values-so-non-latin-1-usernames-can-sign-in.md",
+      "title": "encode cookie values so non-Latin-1 usernames can sign in",
+      "repository": "aws-amplify/amplify-js",
+      "source_version": "d0a56630",
+      "content_hash": "e8be3b0f0b6b0e2a24b61c6598662e2a66e249e88c602744e84cf73fdcc86fe3",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T04:43:34.988Z"
+    },
+    "rule-11201": {
+      "learning_id": "rule-11201",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11201,
+      "title": "no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileRepl",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "c0ddbd4a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T04:43:38.135Z"
+    },
+    "candidate_directive-no-mistakes-ci-fixed-windows-token-file-test-failure-in-testwritetokenfilerepl": {
+      "item_id": "candidate_directive-no-mistakes-ci-fixed-windows-token-file-test-failure-in-testwritetokenfilerepl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TLUP-no-mistakes-ci-fixed-windows-token-file-test-failure-in-testwritetokenfilerepl.md",
+      "title": "no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileRepl",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "296b140c3ff4b558ec05fd9e6717025e4b59977aed5cd9c47f6ea5dc7ce0007a",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T04:43:50.113Z"
+    },
+    "candidate_directive-nuc-168-colon-free-number-led-object-values": {
+      "item_id": "candidate_directive-nuc-168-colon-free-number-led-object-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-THMI-nuc-168-colon-free-number-led-object-values.md",
+      "title": "NUC 168 Colon-Free Number-Led Object Values",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "394e837f",
+      "content_hash": "55e4fd7ed190cecf047dd40413f16bf07a59aa577ee77e7c6a63ae88f3ea98c4",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T04:43:44.639Z"
+    },
+    "candidate_directive-adapter-nextjs-encode-cookie-values-so-non-latin-1-usernames-can-sign-in": {
+      "item_id": "candidate_directive-adapter-nextjs-encode-cookie-values-so-non-latin-1-usernames-can-sign-in",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TKZF-adapter-nextjs-encode-cookie-values-so-non-latin-1-usernames-can-sign-in.md",
+      "title": "adapter-nextjs): encode cookie values so non-Latin-1 usernames can sign in",
+      "repository": "aws-amplify-amplify-js-learnings",
+      "source_version": "HEAD",
+      "content_hash": "51ced60c6356b1681ea47c819fcb951b2accbc836948d94c2786f3a6cd0886a5",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T04:43:48.988Z"
     }
   },
   "ai-builder-brain": {

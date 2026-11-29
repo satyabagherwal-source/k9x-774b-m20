@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T04:34:51.318Z",
+  "last_updated": "2026-11-29T04:43:50.325Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -9043,8 +9043,8 @@
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "repository": "meshery/meshery",
-      "content_hash": "47f52a177104a0a951bc56904a43c70fb4a46b38016d83e8bbf3fdf55c2a43f8",
-      "created_at": "2026-11-23T09:48:37.484Z"
+      "content_hash": "6215ba02d642ab0c605be5fad5602ee60948cad8c9c94c27035c688879153808",
+      "created_at": "2026-11-29T04:43:38.861Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -9121,8 +9121,8 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-learnings-technical-construction-intelligence-meshery-meshery-le.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "15b9c7061221941184016ae717dc9b0f26f441b8450d87d4523232617055d7e1",
-      "created_at": "2026-11-23T09:49:08.278Z"
+      "content_hash": "52e4cae1ae0eabfabd01856e7a4ec16a3cc29a6a50433c5466cb76c968516267",
+      "created_at": "2026-11-29T04:43:50.325Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -16709,8 +16709,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "8e1aeaa5880d3a349f0581f87490562198f0bc3a4528afadf9044260d771be09",
-      "created_at": "2026-11-29T02:03:26.757Z"
+      "content_hash": "4822f055ddb4c8dc5eb45201ef2d2cdfde1f4c8c0ac9ee6896a49276bcf782f2",
+      "created_at": "2026-11-29T04:43:44.848Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -21528,8 +21528,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-research-knowledge-intelligence-liquidai-d1-2b-core-invariants.md",
       "repository": "LiquidAI/d1-2B",
-      "content_hash": "59cb8bcfa792201a1d177932ca434952ec956736b7e550873789d0e1a1353c9a",
-      "created_at": "2026-11-25T15:00:21.159Z"
+      "content_hash": "a1705c9c721056e7890853076a2f0fbd18aa070fecb6bcb35beaa3d0ce0f6b60",
+      "created_at": "2026-11-29T04:43:28.085Z"
     },
     "DOM-D-4EE8ADE1": {
       "record_id": "DOM-D-4EE8ADE1",
@@ -21579,8 +21579,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-learnings-research-knowledge-intelligence-hf-liquidai-d1-2b-le.md",
       "repository": "hf-liquidai-d1-2b-learnings",
-      "content_hash": "3111d0f6d229b0b31d861c12eda04e999afdac457c6be2b68b47bcfeeec9a1bb",
-      "created_at": "2026-11-25T15:00:47.960Z"
+      "content_hash": "ce959228b17bdea0a86f1d1cfd60efd31a67e7eb9bfc53e68ec9a47b41e0e4b5",
+      "created_at": "2026-11-29T04:43:48.236Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants",
@@ -47154,8 +47154,8 @@
       "title": "Architecture Intelligence: aws-amplify/amplify-js Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-architecture-intelligence-aws-amplify-amplify-js-core-inv.md",
       "repository": "aws-amplify/amplify-js",
-      "content_hash": "4293bd62a11bdac38db1bf78d7c966ff254f0baf7311267fc1499db306557665",
-      "created_at": "2026-11-26T22:10:47.233Z"
+      "content_hash": "5f5a40c85b6f231dd03e20f51779f7b0f6ebaa5dc2ec50a5fba1773799ea2796",
+      "created_at": "2026-11-29T04:43:35.221Z"
     },
     "domain_intelligence-architecture-intelligence-aws-amplify-amplify-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aws-amplify-amplify-js-learnings-core-invariants",
@@ -47163,8 +47163,8 @@
       "title": "Architecture Intelligence: aws-amplify-amplify-js-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-learnings-architecture-intelligence-aws-amplify-amplify-j.md",
       "repository": "aws-amplify-amplify-js-learnings",
-      "content_hash": "0ea8db4bee73ef61c330de326840ed64d266810aa00a9f67c355821f225c32aa",
-      "created_at": "2026-11-26T22:10:52.264Z"
+      "content_hash": "2cc9fee7baa5092f4f04115e4d387fe0288e598d85f7deb35a8f0a32edd56790",
+      "created_at": "2026-11-29T04:43:49.220Z"
     },
     "DOM-D-A715B2E4": {
       "record_id": "DOM-D-A715B2E4",

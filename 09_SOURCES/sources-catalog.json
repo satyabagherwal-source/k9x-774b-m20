@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "dbb19c33",
+    "sourceVersion": "394e837f",
     "license": "Apache-2.0",
-    "contentHash": "be8c8a72a54955ce8632d5b304e4f3d4a66088146570d73f2a4a6f02d07dda27",
-    "lastHarvestedAt": "2026-11-29T02:03:26.182Z",
+    "contentHash": "0233c38eba796a07a39ed5d038d118c6af3d9fcb91ecbf2ae753ca4d0345ff78",
+    "lastHarvestedAt": "2026-11-29T04:43:44.316Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4253,10 +4253,10 @@
     "repository": "aws-amplify/amplify-js",
     "platform": "github",
     "sourceUrl": "https://github.com/aws-amplify/amplify-js",
-    "sourceVersion": "c08112f4",
+    "sourceVersion": "d0a56630",
     "license": "Apache-2.0",
-    "contentHash": "05c50587afb2b3faae3b8e640ba330c40550e4e7bb1fa863608ff81b0f05fc8e",
-    "lastHarvestedAt": "2026-11-26T22:10:46.783Z",
+    "contentHash": "c59fe693700c9fa9abc06946e0d2b705a16bfbf379fd186d19ba0db00d7a3c16",
+    "lastHarvestedAt": "2026-11-29T04:43:34.732Z",
     "learningId": "learn-github-aws-amplify-amplify-js"
   },
   "go-eagle-eagle": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "c7b96196",
+    "sourceVersion": "c0ddbd4a",
     "license": "Apache-2.0",
-    "contentHash": "6efeb35f699ea81ac6659f8d7228c499580b6c00f37250e4f65cb1e317ebbdc6",
-    "lastHarvestedAt": "2026-11-28T06:22:08.872Z",
+    "contentHash": "86f3f3bb3e135ffa6529d038109425129d5137177b25cf62e9209f674a2867bf",
+    "lastHarvestedAt": "2026-11-29T04:43:38.401Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -11735,8 +11735,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-2B",
     "sourceVersion": "hf-liquidai-d1-2b",
     "license": "Open-Source",
-    "contentHash": "c845996689cb603ceacf9e340814bce291b21e2edab15ae1604a45e3cabe4560",
-    "lastHarvestedAt": "2026-11-25T15:00:20.837Z",
+    "contentHash": "27d569f9693427835331386af3f34ab881a4f86d7f497e13fd0249d4a1ee730b",
+    "lastHarvestedAt": "2026-11-29T04:43:27.841Z",
     "learningId": "learn-huggingface-liquidai-d1-2b"
   },
   "hf-sensenova-sensenova-loop-9b-preview": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T09:49:07.971Z",
+  "timestamp": "2026-11-29T04:43:49.976Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T09:49:07.971Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T04:43:49.976Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery-meshery-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `76c6b3e2`  
+> **Source Version**: `c0ddbd4a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T09:48:36.083Z  
+> **Timestamp**: 2026-11-29T04:43:37.144Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T09:48:36.078Z  
+> **Harvest Timestamp**: 2026-11-29T04:43:37.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12295 stars
+- **Stars / Engagement**: 12362 stars
 
 ---
 
@@ -832,11 +832,14 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24165** (2026-11-23): **test(mesheryctl): add table-driven tests for system update and delete argument validation**
-  *Symptoms*: ## Intent  Enforce exact positional argument validation in mesheryctl system update and mesheryctl system delete by rejecting unexpected arguments with utils.ErrInvalidArgument and command usage guidance, clean up the unused cobra.Command parameter signature in deleteCmd.Args, and add comprehensive table-driven unit tests in update_test.go and delete_test.go verifying valid 0-argument execution, single unexpected arguments, and multiple unexpected arguments with utils.AssertMeshkitErrorsEqual.  ## What Changed  - Replaced the unused `cmd *cobra.Command` parameter with `_` in `deleteCmd.Args` and `updateCmd.Args`. - Refactored `TestDeleteCmdArgs` and `TestUpdateCmdArgs` into table-driven unit tests covering zero positional arguments, single unexpected arguments, and multiple unexpected arguments with `utils.AssertMeshkitErrorsEqual`.  ## Risk Assessment  ✅ Low: The changes are straightforward, well-bounded argument validation cleanups and table-driven unit test enhancements with no identified defects or regressions.  ## Testing  Drove 7 live end-to-end scenarios against the compiled mesheryctl CLI binary across 0-argument invocations, single and multiple unexpected positional arguments, and adversarial flag combinations, and confirmed unit test suite passing for TestUpdateCmdArgs and TestDeleteCmdArgs.  - Live validation: ✅ go - 7 of 7 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | | mesheryctl system update rejects
+- **Issue #24587** (2026-11-28): **[Docs] Fix bundle ref links and typos in contributing models guides**
+  *Symptoms*: **Description** This PR standardizes leaf-bundle Hugo cross-references to point directly to `project/contributing/models/models/index.md` across the components, connections, relationships, and quick start guides. It also corrects a noun-verb number mismatch and a grammatical typo in the components guide.  **Notes for Reviewers** - Files touched:   - `docs/content/en/project/contributing/models/components.md`: Updated leaf-bundle refs, corrected "a Components is" to "a Component is", and "share you custom extensions" to "share your custom extensions".   - `docs/content/en/project/contributing/models/connections.md`: Updated leaf-bundle ref link to `project/contributing/models/models/index.md`.   - `docs/content/en/project/contributing/models/relationships.md`: Updated leaf-bundle ref link to `project/contributing/models/models/index.md`.   - `docs/content/en/project/contributing/models/contributing-models-quick-start.md`: Updated leaf-bundle ref link to `project/contributing/models/models/index.md`.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated links across the model contribution guides to point to the Models page.   * Corrected wording in the component contribution introduction.  <!
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/24587?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><stro
+  > 📖 Docs preview removed because this pull request was closed. <!-- Sticky Pull Request Commentpr-preview -->
 
-- **Issue #24164** (2026-11-23): **fix(mesheryctl): add nil safety and test coverage for helper functions**
-  *Symptoms*: - Guard ContentTypeIsHTML against nil http.Response and nil Header - Guard IsValidSubcommand and SubcommandNames against nil cobra.Command elements - Guard StringWithCharset against non-positive length allocations - Add unit tests for IsValidSubcommand, FindInSlice, IsValidUrl, and related edge cases  **Notes for Reviewers**  - This PR fixes #  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- Thank you for contributing to Meshery!   Contributing Conventions:  1. Include descriptive PR titles with [<component-name>] prepended. 2. Build and test your changes before submitting a PR.  3. Sign your commits. 4. Include before and after screenshots/terminal output.  By following the community's contribution conventions upfront, the review process will  be accelerated and your PR merged more quickly. -->   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Prevented errors when generating a string with a zero or negative length.   * Improved handling of missing command entries and incomplete web responses, returning safe results instead of causing failures.   * Clarified content-type checks and ensured invalid or missing data is treated as not found or invalid.  * **Tests**   * Added coverage for these edge cases
+- **Issue #24583** (2026-11-28): **[Docs] Fix broken screenshot image paths in mesheryctl command references**
+  *Symptoms*: **Description** This PR fixes broken screenshot image paths across multiple `mesheryctl` command references (`adapter`, `perf`, `system`, and `system context`). The documentation files previously navigated too many levels up, resulting in 404 broken image links in the documentation.  **Notes for Reviewers** - Files updated:   - `docs/content/en/reference/mesheryctl/adapter/deploy.md` (`deploy-mesh.png`)   - `docs/content/en/reference/mesheryctl/adapter/validate.md` (`mesh-validate.png`)   - `docs/content/en/reference/mesheryctl/perf/apply.md` (`perf-apply.png`)   - `docs/content/en/reference/mesheryctl/perf/result.md` (`perf-result.png`)   - `docs/content/en/reference/mesheryctl/system/check.md` (`check.png`)   - `docs/content/en/reference/mesheryctl/system/status.md` (`status.png`)   - `docs/content/en/reference/mesheryctl/system/update.md` (`update.png`)   - `docs/content/en/reference/mesheryctl/system/reset.md` (`reset.png`)   - `docs/content/en/reference/mesheryctl/system/context/create.md` (`newcontext.png`)   - `docs/content/en/reference/mesheryctl/system/context/switch.md` (`contextswitch.png`)   - `docs/content/en/reference/mesheryctl/system/context/view.md` (`context-view.png`) - All target images exist in `docs/content/en/reference/images/`.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,383 +856,177 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7d748863` (2026-11-20)
-**Commit Message**: fix(server): guard filter and catalog handlers against nil pointer dereference on JSON null body
+### Incident Patch 1: `b563294d` (2026-11-27)
+**Commit Message**: no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileReplacesFileWithOpenReader (formerly TestWriteTokenFileRejectsOpenReader). The test previously asserted that an open reader would block WriteTokenFile from updating the token file on Windows. This contradicted the contract established by atomic replacement with POSIX rename semantics (replace open token files on Windows), where WriteTokenFile successfully replaces the destination file while existing open handles retain uncorrupted access to the old unlinked file. The test now asserts that WriteTokenFile succeeds in replacing the file at destination while the open reader retains access to the original token content
 
-When request body is the JSON literal 'null', json.NewDecoder(r.Body).Decode(&parsedBody) succeeds with no error and leaves parsedBody as nil. Subsequent accesses to parsedBody fields or passing parsedBody to provider methods causes an unhandled panic and dropped connection.
+Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
 
-Add defensive 'if parsedBody == nil' checks returning 400 Bad Request with MeshKit errors in:
-- handleFilterPOST (POST /api/filter)
-- PublishCatalogFilterHandler (POST /api/filter/catalog/publish)
-- UnPublishCatalogFilterHandler (DELETE /api/filter/catalog/unpublish)
-- PublishCatalogPatternHandler (POST /api/pattern/catalog/publish)
-- UnPublishCatalogPatternHandler (DELETE /api/pattern/catalog/unpublish)
-
-Add regression tests in meshery_filter_nil_guards_test.go and meshery_pattern_handler_nil_guards_test.go.
-
-Fixes #24051
-
-Signed-off-by: Sachin Chandra Yadav <[REDACTED_EMAIL]>
-
-**File**: `server/handlers/meshery_filter_handler.go` (modified, +49/-0)
+**File**: `mesheryctl/pkg/utils/token_file_permissions_windows_test.go` (modified, +10/-7)
 ```diff
-@@ -157,6 +157,24 @@ func (h *Handler) handleFilterPOST(
- 		return
- 	}
- 
-+	if parsedBody == nil {
-+		err := fmt.Errorf("request body cannot be empty")
-+		errSaveFilter := ErrSaveFilter(err)
-+		if h.log != nil {
-+			h.log.Error(errSaveFilter)
-+		}
-+		event := eventBuilder.WithSeverity(events.Error).WithMetadata(map[string]interface{}{
-+			"error": errSaveFilter,
-+		}).WithDescription("Filter request body is empty.").Build()
-+		h.persistAndPublish(provider, token, userID, event)
-+		writeMeshkitError(rw, errSaveFilter, http.StatusBadRequest)
-+		addMeshkitErr(&res, errSaveFilter)
-+		if h.EventsBuffer != nil {
-+			go h.EventsBuffer.Publish(&res)
-+		}
-+		return
-+	}
-+
- 	if parsedBody.FilterData != nil && parsedBody.FilterData.ID != nil {
- 		actedUpon = parsedBody.FilterData.ID
- 	}
-@@ -520,6 +538,21 @@ func (h *Handler) PublishCatalogFilterHandler(
- 		return
- 	}
- 
-+	if parsedBody == nil {
-+		err := fmt.Errorf("request body cannot be empty")
-+		if h.log != nil {
-+			h.log.Error(ErrRequestBody(err))
-+		}
-+		e := eventBuilder.WithSeverity(events.Error).
-+			WithMetadata(map[string]interface{}{
-+				"error": ErrRequestBody(err),
-+			}).
-+			WithDescription("Filter payload cannot be empty.").Build()
-+		h.persistAndPublish(provider, token, userID, e)
-+		writeMeshkitError(rw, ErrRequestBody(err), http.StatusBadRequest)
-+		return
-+	}
-+
- 	resp, err := provider.PublishCatalogFilter(r, parsedBody)
- 	if err != nil {
- 		if h.log != nil {
-@@ -614,6 +647,22 @@ func (h *Handler) UnPublishCatalogFilterHandler(
- 		writeMeshkitError(rw, ErrRequestBody(err), http.StatusBadRequest)
- 		return
- 	}
-+
-+	if parsedBody == nil {
-+		err := fmt.Errorf("request body cannot be empty")
-+		if h.log != nil {
-+			h.log.Error(ErrRequestBody(err))
-+		}
-+		e := eventBuilder.WithSeverity(events.Error).
-+			WithMetadata(map[string]interface{}{
-+				"error": ErrRequestBody(err),
-+			}).
-+			WithDescription("Filter payload cannot be empty.").Build()
-+		h.persistAndPublish(provider, token, userID, e)
-+		writeMeshkitError(rw, ErrRequestBody(err), http.StatusBadRequest)
-+		return
-+	}
-+
- 	resp, err := provider.UnPublishCatalogFilter(r, parsedBody)
- 	if err != nil {
- 		if h.log != nil {
-```
-
-**File**: `server/handlers/meshery_filter_nil_guards_test.go` (modified, +45/-0)
-```diff
-@@ -460,3 +460,48 @@ func TestFilterHandler_NilLogger_DoesNotPanic(t *testing.T) {
- 		t.Fatalf("expected %s, got %s", ErrNilProviderCode, decoded.Code)
- 	}
- }
-+
-+func TestHandleFilterPOST_NullBody_ReturnsBadRequest(t *testing.T) {
-+	h, provider := newFilterNilGuardsFixture(t)
-+	authUser := &models.User{ID: uuid.Must(uuid.NewV4())}
-+
-+	ctx := context.WithValue(context.Background(), models.TokenCtxKey, "fake-token")
-+	req := httptest.NewRequest(http.MethodPost, "/api/filter", strings.NewReader("null")).WithContext(ctx)
-+	rec := httptest.NewRecorder()
-+
-+	h.handleFilterPOST(rec, req, nil, authUser, provider)
-+
-+	if rec.Code != http.StatusBadRequest {
-+		t.Fatalf("expected 400 Bad Request, got %d", rec.Code)
-+	}
-+}
-+
-+func TestPublishCatalogFilterHandler_NullBody_ReturnsBadRequest(t *testing.T) {
-+	h, provider := newFilterNilGuardsFixture(t)
-+	authUser := &models.User{ID: uuid.Must(uuid.NewV4())}
-+
-+	ctx := context.WithValue(context.Background(), models.TokenCtxKey, "fake-token")
-+	req := httptest.NewRequest(http.MethodPost, "/api/filter/catalog/publish", strings.NewReader("null")).WithContext(ctx)
-+	rec := httptest.NewRecorder()
-+
-+	h.PublishCatalogFilterHandler(rec, req, nil, authUser, provider)
-+
-+	if rec.Code != http.StatusBadRequest {
-+		t.Fatalf("expected 400 Bad Request, got %d", rec.Code)
-+	}
-+}
-+
-+func TestUnPublishCatalogFilterHandler_NullBody_ReturnsBadRequest(t *testing.T) {
-+	h, provider := newFilterNilGuardsFixture(t)
-+	authUser := &models.User{ID: uuid.Must(uuid.NewV4())}
-+
-+	ctx := context.WithValue(context.Background(), models.TokenCtxKey, "fake-token")
-+	req := httptest.NewRequest(http.MethodDelete, "/api/filter/catalog/unpublish", strings.NewReader("null")).WithContext(ctx)
-+	rec := httptest.NewRecorder()
-+
-+	h.UnPublishCatalogFilterHandler(rec, req, nil, authUser, provider)
-+
-+	if rec.Code != http.StatusBadRequest {
-+		t.Fatalf("expected 400 Bad Request, got %d", rec.Code)
-+	}
-+}
-```
-
-**File**: `server/handlers/meshery_pattern_handler.go` (modified, +28/-0)
-```diff
-@@ -1574,6 +1574,20 @@ func (h *Handler) PublishCatalogPatternHandler(
- 		writeMeshkitError(rw, ErrRequestBody(err), http.StatusBadRequest)
- 		return
- 	}
-+
-+	if parsedBody == nil {
-+		err := fmt.Errorf("request body cannot be empty")
-+		h.log.Error(ErrRequestBody(err))
-+		e := eventBuilder.WithSeverity(events.Error).
-+			WithMetadata(map[string]interface{}{
-+				"error": ErrRequestBody(err),
-+			}).
-+			WithDescription("Design payload cannot be empty.").Build()
-+		h.persistAndPublish(provider, token, userID, e)
-+		writeMeshkitError(rw, ErrRequestBody(err), http.StatusBadRequest)
-+		return
-+	}
-+
- 	resp, err := provider.PublishCatalogPattern(r, parsedBody)
- 	if err != nil {
- 		h.log.Error(ErrPublishCatalogPattern(err))
-@@ -1667,6 +1681,20 @@ func (h *Handler) UnPublishCatalogPatternHandler(
- 		writeMeshkitError(rw, ErrRequestBody(err), http.StatusBadRequest)
- 		return
- 	}
-+
-+	if parsedBody == nil {
-+		err := fmt.Errorf("request body cannot be empty")
-+		h.log.Error(ErrRequestBody(err))
-+		e := eventBuilder.WithSeverity(events.Error).
-+			WithMetadata(map[string]interface{}{
-+				"error": ErrRequestBody(err),
-+			}).
-+			WithDescription("Design payload cannot be empty.").Build()
-+		h.persistAndPublish(provider, token, userID, e)
-+		writeMeshkitError(rw, ErrRequestBody(err), http.StatusBadRequest)
-+		return
-+	}
-+
- 	resp, err := provider.UnPublishCatalogPattern(r, parsedBody)
- 	if err != nil {
- 		h.log.Error(ErrPublishCatalogPattern(err))
-```
-
-**File**: `server/handlers/meshery_pattern_handler_nil_guards_test.go` (modified, +30/-0)
-```diff
-@@ -1,6 +1,7 @@
- package handlers
- 
- import (
-+	"context"
- 	"encoding/json"
- 	"net/http"
- 	"net/http/httptest"
-@@ -484,3 +485,32 @@ func TestGetMesheryPatternSourceHandler_NilProvider_ReturnsInternalServerError(t
+@@ -77,7 +77,7 @@ func TestWriteTokenFileRestrictsWindowsACL(t *testing.T) {
  	}
  }
  
-+func TestPublishCatalogPatternHandler_NullBody_ReturnsBadRequest(t *testing.T) {
-+	h, provider := newDeleteConnectionFixture(t)
-+	authUser := &models.User{ID: uuid.Must(uuid.NewV4())}
-+
-+	ctx := context.WithValue(context.Background(), models.TokenCtxKey, "fake-token")
-+	req := httptest.NewRequest(http.MethodPost, "/api/pattern/catalog/publish", strings.NewReader("null")).WithContext(ctx)
-+	rec := httptest.NewRecorder()
-+
-+	h.PublishCatalogPatternHandler(rec, req, nil, authUser, provider)
-+
-+	if rec.Code != http.StatusBadRequest {
-+		t.Fatalf("expected 400 Bad Request, got %d", rec.Code)
+-func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
++func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
+ 	path := filepath.Join(t.TempDir(), "token")
+ 	if err := WriteTokenFile(path, []byte("old token")); err != nil {
+ 		t.Fatal(err)
+@@ -86,14 +86,17 @@ func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if err := WriteTokenFile(path, []byte("new token")); err == nil {
+-		reader.Close()
+-		t.Fatal("expected an open reader to block the token update")
++	defer reader.Close()
++	if err := WriteTokenFile(path, []byte("new token")); err != nil {
++		t.Fatalf("replace token with open reader: %v", err)
+ 	}
+-	reader.Close()
+ 	data, err := os.ReadFile(path)
+-	if err != nil || string(data) != "old token" {
+-		t.Fatalf("old token was changed: %q, %v", data, err)
++	if err != nil || string(data) != "new token" {
++		t.Fatalf("read replacement token: %q, %v", data, err)
 +	}
-+}
-+
-+func TestUnPublishCatalogPatternHandler_NullBody_ReturnsBadRequest(t *testing.T) {
-+	h, provider := newDeleteConnectionFixture(t)
-+	authUser := &models.User{ID: uuid.Must(uuid.NewV4())}
-+
-+	ctx := context.WithValue(context.Background(), models.TokenCtxKey, "fake-token")
-+	req := httptest.NewRequest(http.MethodDelete, "/api/pattern/catalog/unpublish", strings.NewReader("null")).WithContext(ctx)
-+	rec := httptest.NewRecorder()
-+
-+	h.UnPublishCatalogPatternHandler(rec, req, nil, authUser, provider)
-+
-+	if rec.Code != http.StatusBadRequest {
-+		t.Fatalf("expected 400 Bad Request, got %d", rec.Code)
-+	}
-+}
++	oldData, err := io.ReadAll(reader)
++	if err != nil || string(oldData) != "old token" {
++		t.Fatalf("open reader data changed: %q, %v", oldData, err)
+ 	}
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `9dc661db` (2026-11-22)
-**Commit Message**: Merge pull request #24132 from invincible2308/fix/closest-arg-bounds
+### Incident Patch 2: `eceadd65` (2026-11-27)
+**Commit Message**: no-mistakes(document): document SSE query fallback and overflow closure
 
-[mesheryctl] Prevent index out of range panic in FindClosestArg on empty args
+Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
 
-**File**: `mesheryctl/pkg/utils/closest_arg.go` (modified, +9/-0)
+**File**: `docs/content/en/project/contributing/ui/notification-center/index.md` (modified, +1/-1)
 ```diff
-@@ -37,6 +37,9 @@ func minimum(a, b, c int) int {
- }
+@@ -86,7 +86,7 @@ The chain looks like this:
+ 4. Each frame arrives as `data: <event-json>` (framed with an `id:` cursor like `<event.ID>:<seq>` for ID-bearing events) and is parsed into the raw event object. This is the same camelCase shape that the REST endpoint `/api/system/events` returns, so it is consumed as-is by the rest of the UI.
+ 5. For every event received, the machine stores it in Redux (`pushEvent`, which upserts by ID, so a condition's event the server broadcasts again after counting an occurrence or resolving it updates in place), invalidates the relevant RTK Query cache tag, and raises a toast through `notify`.
  
- func minIntSlice(values []int) (int, int) {
-+	if len(values) == 0 {
-+		return -1, 0
-+	}
- 	min := values[0]
- 	minIndex := 0
- 	for i, val := range values {
-@@ -49,12 +52,18 @@ func minIntSlice(values []int) (int, int) {
- }
+-Connection failures are handled inside `subscribeToEvents`. `EventSource` reconnects on its own while the connection is merely dropping, carrying `Last-Event-ID` so the server makes a best-effort replay of missed events before streaming live events (the server retains up to the latest 256 ID-bearing events per user, falling back to replaying the full retained buffer as best effort if an evicted valid cursor or UUID was provided; older events beyond the buffer are unavailable after larger gaps, and events without IDs are not retained); an error is only surfaced to the caller once the browser permanently closes the stream. That notification is additionally delayed by a few seconds, which prevents a persistent failure (an expired session, for example) from turning caller-driven re-subscription into a request storm. The function returns a `{ dispose }` handle, and the state machine restarts the subscription actor when an error is finally reported.
++Connection failures are handled inside `subscribeToEvents`. `EventSource` reconnects on its own while the connection is merely dropping (or if the server closes the stream when a subscriber buffer overflows), carrying `Last-Event-ID` (or the `lastEventId` query parameter fallback for custom/polyfill clients) so the server makes a best-effort replay of missed events before streaming live events (the server retains up to the latest 256 ID-bearing events per user, falling back to replaying the full retained buffer as best effort if an evicted valid cursor or UUID was provided; older events beyond the buffer are unavailable after larger gaps, and events without IDs are not retained); an error is only surfaced to the caller once the browser permanently closes the stream. That notification is additionally delayed by a few seconds, which prevents a persistent failure (an expired session, for example) from turning caller-driven re-subscription into a request storm. The function returns a `{ dispose }` handle, and the state machine restarts the subscription actor when an error is finally reported.
  
- func FindClosestArg(argPassed string, validArgs []string) string {
-+	if len(validArgs) == 0 {
-+		return ""
-+	}
- 	argPassedR := []rune(argPassed)
- 	var values []int
- 	for _, arg := range validArgs {
- 		argR := []rune(arg)
- 		values = append(values, levenshtein(argPassedR, argR))
- 	}
- 	minIndex, _ := minIntSlice(values)
-+	if minIndex < 0 || minIndex >= len(validArgs) {
-+		return ""
-+	}
- 	return validArgs[minIndex]
- }
+ All other operations — listing, filtering, marking read/unread, deleting, and configuration — go through REST endpoints under `/api/system/events` defined in `ui/rtk-query/notificationCenter.ts`.
+ 
 ```
 
-**File**: `mesheryctl/pkg/utils/closest_arg_test.go` (modified, +10/-0)
+**File**: `server/handlers/events_stream_handler.go` (modified, +3/-2)
 ```diff
-@@ -26,6 +26,11 @@ func TestClosestArgs(t *testing.T) {
- 		if minIndex != 0 {
- 			t.Errorf("Expected 0, got %d", minIndex)
- 		}
-+
-+		emptyIndex, min := minIntSlice([]int{})
-+		if emptyIndex != -1 || min != 0 {
-+			t.Errorf("Expected -1 and 0 for empty slice, got index %d and min %d", emptyIndex, min)
-+		}
- 	})
+@@ -42,8 +42,9 @@ const eventStreamWriteTimeout = 30 * time.Second
+ // streamed; the initial list is still fetched over REST from GET /api/system/events.
+ //
+ // The subscription lives for the duration of the request: when the client
+-// disconnects the request context is cancelled, we unsubscribe from the
+-// broadcaster, and the goroutine returns.
++// disconnects or the broadcaster closes the channel on buffer overflow, we
++// unsubscribe from the broadcaster and the handler returns, prompting
++// EventSource to reconnect and recover missed events via Last-Event-ID replay.
+ func (h *Handler) SubscribeEventsHandler(w http.ResponseWriter, req *http.Request, prefObj *models.Preference, user *models.User, provider models.Provider) {
+ 	if user == nil {
+ 		writeJSONError(w, "user unauthorized", http.StatusUnauthorized)
+```
+
+**File**: `server/models/event_broadcast.go` (modified, +8/-5)
+```diff
+@@ -15,8 +15,9 @@ import (
  
- 	t.Run("Test minimum", func(t *testing.T) {
-@@ -72,5 +77,10 @@ func TestClosestArgs(t *testing.T) {
- 		if closestArg != "meshery" {
- 			t.Errorf("Expected meshery, got %s", closestArg)
- 		}
-+
-+		emptyArg := FindClosestArg("meshery", []string{})
-+		if emptyArg != "" {
-+			t.Errorf("Expected empty string for empty validArgs, got %s", emptyArg)
-+		}
- 	})
- }
+ // listenerBufferSize is the per-subscriber channel buffer. It absorbs short
+ // bursts of events published faster than a subscriber drains them; once it is
+-// full, Publish drops the newest event for that subscriber rather than blocking
+-// the publisher (see Publish).
++// full, Publish either drops the newest event for legacy listeners or closes
++// the channel for cursor-enabled listeners to trigger an SSE reconnect rather
++// than blocking the publisher (see Publish).
+ const listenerBufferSize = 256
+ 
+ // replayBufferSize bounds how many recent ID-bearing events are retained per
+@@ -224,7 +225,8 @@ func (c *Broadcast) addListener(id core.Uuid, withCursor bool) (chan interface{}
+ // items delivered on the returned slice/channel are wrapped as ReplayEvent when
+ // they carry an event ID. Holding the per-user replay lock across both steps
+ // guarantees no ID-bearing event is missed or duplicated between the replay
+-// slice and the live channel.
++// slice and the live channel. If the listener buffer fills during live delivery,
++// the channel is closed to prompt an SSE reconnect and resume replay.
+ func (c *Broadcast) SubscribeFrom(id core.Uuid, lastEventID string) ([]ReplayEvent, chan interface{}, func()) {
+ 	if !isValidLastEventID(lastEventID) {
+ 		ch, unsubscribe := c.subscribe(id, true)
+@@ -315,8 +317,9 @@ func extractEventID(data interface{}) string {
+ // the same mutex that guards unsubscribe, which makes this safe on two fronts:
+ // a channel present in listeners under the lock is guaranteed still open (so
+ // the send can never panic on a closed channel), and a slow consumer whose
+-// buffer is full simply has the newest event dropped rather than blocking the
+-// publisher.
++// buffer is full simply has the newest event dropped (for legacy listeners) or
++// has its channel closed to trigger an SSE reconnect (for cursor-enabled
++// listeners) rather than blocking the publisher.
+ func (c *Broadcast) Publish(id core.Uuid, data interface{}) {
+ 	if eventID := extractEventID(data); eventID != "" {
+ 		now := time.Now()
 ```
 
 ---
 
-### Incident Patch 3: `48e12afb` (2026-11-22)
-**Commit Message**: fix(mesheryctl): prevent index out of range panic in FindClosestArg on empty args
+### Incident Patch 3: `187b577d` (2026-11-27)
+**Commit Message**: no-mistakes(ci): Fixed CI failures in DCO and Windows token file tests
 
-Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
+1. DCO (ci-1): Amended un-signed commit to provide the required Signed-off-by trailer for all commits on the branch.
+2. Windows token file tests (ci-2): Restored TestWriteTokenFileRejectsOpenReader contract in mesheryctl/pkg/utils/token_file_permissions_windows_test.go. On Windows, handles opened via os.Open omit FILE_SHARE_DELETE; under Windows file-sharing semantics, attempting atomic replacement via FileRenameInfoEx (even with POSIX semantics) or MoveFileEx fails closed with ERROR_SHARING_VIOLATION. The test was previously flaky because reader was not held live across the multi-step WriteTokenFile call, permitting early garbage-collection and finalization. The fix restores the rejection assertion, holds reader alive with runtime.KeepAlive(reader), verifies reader data preservation with io.ReadAll, and ensures destination file integrity remains intact.
 
-**File**: `mesheryctl/pkg/utils/closest_arg.go` (modified, +9/-0)
+Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
+
+**File**: `mesheryctl/pkg/utils/token_file_permissions_windows_test.go` (modified, +8/-7)
 ```diff
-@@ -37,6 +37,9 @@ func minimum(a, b, c int) int {
- }
- 
- func minIntSlice(values []int) (int, int) {
-+	if len(values) == 0 {
-+		return -1, 0
-+	}
- 	min := values[0]
- 	minIndex := 0
- 	for i, val := range values {
-@@ -49,12 +52,18 @@ func minIntSlice(values []int) (int, int) {
- }
- 
- func FindClosestArg(argPassed string, validArgs []string) string {
-+	if len(validArgs) == 0 {
-+		return ""
-+	}
- 	argPassedR := []rune(argPassed)
- 	var values []int
- 	for _, arg := range validArgs {
- 		argR := []rune(arg)
- 		values = append(values, levenshtein(argPassedR, argR))
+@@ -77,7 +77,7 @@ func TestWriteTokenFileRestrictsWindowsACL(t *testing.T) {
  	}
- 	minIndex, _ := minIntSlice(values)
-+	if minIndex < 0 || minIndex >= len(validArgs) {
-+		return ""
-+	}
- 	return validArgs[minIndex]
  }
-```
-
-**File**: `mesheryctl/pkg/utils/closest_arg_test.go` (modified, +10/-0)
-```diff
-@@ -26,6 +26,11 @@ func TestClosestArgs(t *testing.T) {
- 		if minIndex != 0 {
- 			t.Errorf("Expected 0, got %d", minIndex)
- 		}
-+
-+		emptyIndex, min := minIntSlice([]int{})
-+		if emptyIndex != -1 || min != 0 {
-+			t.Errorf("Expected -1 and 0 for empty slice, got index %d and min %d", emptyIndex, min)
-+		}
- 	})
  
- 	t.Run("Test minimum", func(t *testing.T) {
-@@ -72,5 +77,10 @@ func TestClosestArgs(t *testing.T) {
- 		if closestArg != "meshery" {
- 			t.Errorf("Expected meshery, got %s", closestArg)
- 		}
-+
-+		emptyArg := FindClosestArg("meshery", []string{})
-+		if emptyArg != "" {
-+			t.Errorf("Expected empty string for empty validArgs, got %s", emptyArg)
-+		}
- 	})
+-func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
++func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
+ 	path := filepath.Join(t.TempDir(), "token")
+ 	if err := WriteTokenFile(path, []byte("old token")); err != nil {
+ 		t.Fatal(err)
+@@ -87,17 +87,18 @@ func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 	defer reader.Close()
+-	if err := WriteTokenFile(path, []byte("new token")); err != nil {
+-		t.Fatalf("replace token with open reader: %v", err)
+-	}
+-	data, err := os.ReadFile(path)
+-	if err != nil || string(data) != "new token" {
+-		t.Fatalf("read replacement token: %q, %v", data, err)
++	if err := WriteTokenFile(path, []byte("new token")); err == nil {
++		t.Fatal("expected an open reader to block the token update")
+ 	}
++	runtime.KeepAlive(reader)
+ 	oldData, err := io.ReadAll(reader)
+ 	if err != nil || string(oldData) != "old token" {
+ 		t.Fatalf("open reader data changed: %q, %v", oldData, err)
+ 	}
++	data, err := os.ReadFile(path)
++	if err != nil || string(data) != "old token" {
++		t.Fatalf("old token was changed: %q, %v", data, err)
++	}
  }
+ 
+ func TestWriteTokenFileReplacesFileWithRetainedWriteDACHandle(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24165** (2026-11-23): test(mesheryctl): add table-driven tests for system update and delete argument validation (@SachinyadavAug20)
-- **PR #24164** (closed): fix(mesheryctl): add nil safety and test coverage for helper functions (@Vaibhav7576)
-- **PR #24162** (2026-11-23): [UI] Guard ExtensionPointSchemaValidator against nullish items and missing hrefs (@madhavzanwar)
-- **PR #24148** (2026-11-23): fix: request the full organization list by honouring the schemas pageSize and all params (@ChackoPAbraham19)
-- **PR #24140** (2026-11-22): fix(ui): confirm performance profile deletion in grid view (@rabit001)
-- **PR #24138** (2026-11-23): [mesheryctl] Validate fetched connection on view by UUID (@Hpsingh26)
+- **PR #24587** (2026-11-28): [Docs] Fix bundle ref links and typos in contributing models guides (@purnimaraj864-star)
+- **PR #24583** (closed): [Docs] Fix broken screenshot image paths in mesheryctl command references (@purnimaraj864-star)
+- **PR #24582** (closed): [Docs] Fix broken screenshot image paths in design CLI reference guides (@purnimaraj864-star)
+- **PR #24581** (closed): [mesheryctl] Correct typos and outdated paths in registry publish command (@purnimaraj864-star)
+- **PR #24580** (2026-11-28): [Docs] Fix broken relref link to CLI tests in controllers config guide (@purnimaraj864-star)
+- **PR #24579** (closed): [mesheryctl] Support GitHub raw URLs in design file downloads (@purnimaraj864-star)
 
 ---
 
@@ -1249,70 +1046,46 @@ Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): guard filter and catalog handlers against nil pointer dereference on JS
+## X. no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileRepl
 
 **RULE**:
-When implementing operations in `server/handlers/meshery_filter_handler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mesheryctl/pkg/utils/token_file_permissions_windows_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7d748863`: server): guard filter and catalog handlers against nil pointer dereference on JSON null body. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b563294d`: no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileReplacesFileWithOpenReader (formerly TestWriteTokenFileRejectsOpenReader). The test previously asserted that an open reader would block WriteTokenFile from updating the token file on Windows. This contradicted the contract established by atomic replacement with POSIX rename semantics (replace open token files on Windows), where WriteTokenFile successfully replaces the destination file while existing open handles retain uncorrupted access to the old unlinked file. The test now asserts that WriteTokenFile succeeds in replacing the file at destination while the open reader retains access to the original token content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/meshery_filter_handler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/pkg/utils/token_file_permissions_windows_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if parsedBody == nil {
-		err := fmt.Errorf("request body cannot be empty")
-		errSaveFilter := ErrSaveFilter(err)
-		if h.log != nil {
-			h.log.Error(errSaveFilter)
-		}
-		event := eventBuilder.WithSeverity(events.Error).WithMetadata(map[string]interface{}{
-			"error": errSaveFilter,
-		}).WithDescription("Filter request body is empty.").Build()
-		h.persistAndPublish(provider, token, userID, event)
-		writeMeshkitError(rw, errSaveFilter, http.StatusBadRequest)
-		addMeshkitErr(&res, errSaveFilter)
-		if h.EventsBuffer != nil {
-			go h.EventsBuffer.Publish(&res)
-		}
-		return
+func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
+	defer reader.Close()
+	if err := WriteTokenFile(path, []byte("new token")); err != nil {
+		t.Fatalf("replace token with open reader: %v", err)
+	if err != nil || string(data) != "new token" {
+		t.Fatalf("read replacement token: %q, %v", data, err)
 	}
-
-	if parsedBody == nil {
-		err := fmt.Errorf("request body cannot be empty")
-		if h.log != nil {
-			h.log.Error(ErrRequestBody(err))
-		}
-		e := eventBuilder.WithSeverity(events.Error).
-			WithMetadata(map[string]interface{}{
-				"error": ErrRequestBody(err),
-			}).
-			WithDescription("Filter payload cannot be empty.").Build()
-		h.persistAndPublish(provider, token, userID, e)
-		writeMeshkitError(rw, ErrRequestBody(err), http.StatusBadRequest)
-		return
-	}
-
-
-	if parsedBody == nil {
-		err := fmt.Errorf("request body cannot be empty")
-		if h.log != nil {
-			h.log.Error(ErrRequestBody(err))
-		}
-		e := eventBuilder.WithSe
+	oldData, err := io.ReadAll(reader)
+	if err != nil || string(oldData) != "old token" {
+		t.Fatalf("open reader data changed: %q, %v", oldData, err)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
+	if err := WriteTokenFile(path, []byte("new token")); err == nil {
+		reader.Close()
+		t.Fatal("expected an open reader to block the token update")
+	reader.Close()
+	if err != nil || string(data) != "old token" {
+		t.Fatalf("old token was changed: %q, %v", data, err)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7d748863` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b563294d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

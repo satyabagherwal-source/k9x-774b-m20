@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T22:10:51.916Z",
+  "timestamp": "2026-11-29T04:43:48.847Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-amplify-amplify-js-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-amplify-amplify-js-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T22:10:51.916Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T04:43:48.847Z`  
 > **Learning ID**: `LEARN-EVO-aws-amplify-amplify-js-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aws-amplify-amplify-js-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source**: github ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
-> **Source Version**: `c08112f4`  
+> **Source Version**: `d0a56630`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T22:10:45.554Z  
+> **Timestamp**: 2026-11-29T04:43:33.439Z  
 > **Learning ID**: `learn-github-aws-amplify-amplify-js`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T22:10:45.549Z  
+> **Harvest Timestamp**: 2026-11-29T04:43:33.434Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A declarative JavaScript library for application development using cloud services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9554 stars
+- **Stars / Engagement**: 9553 stars
 
 ---
 
@@ -477,8 +477,8 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 - **Issue #15026** (2026-11-26): **GraphQL subscriptions: after a retry that follows a connection ack timeout, the state stays ConnectedPendingDisconnect**
   *Symptoms*: ### Before opening, please confirm:  - [x] I have searched for duplicate or closed issues.  ### Category  GraphQL API (subscriptions)  ### Describe the bug  When the `connection_ack` of the real-time WebSocket does not come within `CONNECTION_INIT_TIMEOUT` (15 s), `_initiateHandshake` records `CONNECTION_CHANGE.CONNECTION_FAILED`. In `ConnectionStateMonitor`, that change sets `intendedConnectionState: 'disconnected'`.  `jitteredExponentialRetry` then calls `_establishConnection` again. The retry does not record `OPENING_CONNECTION`, which happens only once, in `_startSubscriptionWithAWSAppSyncRealTime`. When the retry socket gets its ack and the subscription starts, `CONNECTION_ESTABLISHED` sets `connectionState: 'connected'`, but the intended state stays `disconnected`.  So the Hub reports `ConnectedPendingDisconnect` for a subscription that works, and it never reports `Connected`. An app that waits for `Connected` (to refetch data after a reconnect, for example) never sees it.  Observed states: `Disconnected -> Connecting -> Disconnected -> ConnectedPendingDisconnect`  ### Expected behavior  After the retry socket is connected and the subscription starts, the state is `Connected`.  ### Reproduction steps  Run the script below with Node.js 24 (`node repro.ts`, aws-amplify 6.22.2). It uses a fake `WebSocket` and the real timers, and runs about 21 s. The first socket never gets an ack. The retry socket gets `connection_ack` and `start_ack`.  Output:  ``` states: Disconnected -
 
-- **Issue #15016** (2026-11-16): **fetchAuthSession() waits up to 5 minutes when signInWithRedirect completion fails early on page load**
-  *Symptoms*: ### Before opening, please confirm:  - [x] I have searched for duplicate or closed issues and discussions. - [x] I have read the guide for submitting bug reports. - [x] I have done my best to include a minimal, self-contained set of instructions for consistently reproducing the issue.  ### JavaScript Framework  React (also reproducible without a framework)  ### Amplify APIs  Authentication  ### Amplify Version  v6 (`@aws-amplify/auth` 6.21.2 and `main` at 6a065b1)  ### Amplify Categories  auth  ### Environment information  Browser, Cognito user pool with Hosted UI (`signInWithRedirect`), authorization code flow.  ### Describe the bug  `fetchAuthSession()` and `getCurrentUser()` can wait for the whole inflight OAuth deadline (5 minutes) after the redirect flow has already failed.  `TokenOrchestrator.waitForInflightOAuth()` first awaits `oAuthStore.loadOAuthInFlightDeadline()`, then registers its resolver with `addInflightPromise`. `handleFailure()` releases the registered resolvers synchronously, then clears the inflight data.  If completion fails early, the release runs before a token consumer that started at the same time has registered. Two examples: `getRedirectUrl()` throws `InvalidOriginException` after a single storage read, or the redirect URL has no `code`/`state`. The consumer then finishes its deadline read (the value it read before the clear), parks, and nothing releases it until the backstop timer fires at the deadline.  A related case is in the shared backstop ti
+- **Issue #15023** (2026-11-27): **sign-in callback fails for Cognito usernames outside Latin-1 because the LastAuthUser value is not encoded.**
+  *Symptoms*: ### Before opening, please confirm:   - [x] I have [searched for duplicate or closed issues](https://github.com/aws-amplify/amplify-js/issues?q=is%3Aissue+) and [discussions](https://github.com/aws-amplify/amplify-js/discussions). - [x] I have read the guide for [submitting bug reports](https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md#bug-reports). - [x] I have done my best to include a minimal, self-contained set of instructions for consistently reproducing the issue.  ### JavaScript Framework  Next.js  ### Amplify APIs  Authentication  ### Amplify Version  v6  ### Amplify Categories  auth  ### Backend  CDK  ### Environment information  <details>  ``` # Put output below this line  System:   OS: Windows 11 10.0.26300 Binaries:   Node: 24.14.0   npm: 11.9.0 npmPackages:   @aws-amplify/adapter-nextjs: 1.8.1   aws-amplify: 6.22.2   next: 16.4.5   react: 19.3.1   react-dom: 19.3.1 ```  </details>   ### Describe the bug  Signing in through Managed Login fails on the Next.js callback when the Cognito username has characters outside Latin-1, such as `用户`, `Иван`, or a combining accent (`cafe` + U+0301). The callback route throws with a 500, sets no session cookies, and never redirects back to the app.  The callback encodes the username when it builds the token cookie names, so those headers are ASCII and Node accepts them. It writes that same username raw into the `LastAuthUser` cookie value. On App Router, appending `Set-Cookie` onto a Fetch `Headers` instance re
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -495,215 +495,422 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c08112f4` (2026-11-26)
-**Commit Message**: fix(api-graphql): record connecting state on each connection retry (#15029)
+### Incident Patch 1: `d0a56630` (2026-11-27)
+**Commit Message**: fix(adapter-nextjs): encode cookie values so non-Latin-1 usernames can sign in (#15028)
 
-* fix(api-graphql): record connecting state on each connection retry
+* fix(adapter-nextjs): encode cookie values so non-Latin-1 usernames can sign in
 
-A connection attempt that times out waiting for connection_ack records
-CONNECTION_FAILED, which also sets the intended state to disconnected.
-The retry never recorded OPENING_CONNECTION again, so when it succeeded
-the state stayed ConnectedPendingDisconnect, and a later socket close
-reported Disconnected and halted the automatic reconnect.
+The server-side auth route handlers wrote cookie values unencoded, so a
+Cognito username with characters above U+00FF (e.g. a Chinese or Japanese
+username) put non-Latin-1 characters into the LastAuthUser Set-Cookie
+header. Headers.append (App Router) and ServerResponse.appendHeader
+(Pages Router) throw on those characters, so the sign-in callback failed
+with a 500 and no cookies were set. Pages Router token refresh through
+the server-context cookie adapter hit the same error.
 
-Record OPENING_CONNECTION at the start of every connection attempt.
+- serializeCookie now percent-encodes values with encodeURIComponent,
+  matching js-cookie on the client and NextResponse.cookies.set.
+- getCookieValuesFromRequest decodes values on read and returns the raw
+  value when it isn't valid percent-encoding, so cookies written raw by
+  older versions keep working.
+- getCookieValuesFromNextApiRequest looks cookies up by their encoded
+  name, as the App Router reader already does, so Pages Router sign-out
+  finds the refresh token for usernames that need encoding.
 
-* test(api-graphql): bound retry wait loop and cover close-before-open retries
+Fixes #15023
 
-Add a deadline to waitForSocketCount so a regression fails with a clear
-message instead of hanging until the Jest timeout. Cover the path where
-every attempt closes before the socket opens, which ends in
-ConnectionDisrupted. Note why the OPENING_CONNECTION record in
-_connectWebSocket is kept.
+* fix(adapter-nextj
 
-**File**: `.changeset/api-graphql-reconnect-state-after-ack-timeout.md` (added, +5/-0)
+**File**: `.changeset/adapter-nextjs-encode-cookie-values.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@aws-amplify/api-graphql': patch
++'@aws-amplify/adapter-nextjs': patch
 +---
 +
-+fix(api-graphql): report `Connected` instead of `ConnectedPendingDisconnect` when a real-time connection succeeds on a retry after a connection ack timeout, so a later disconnect triggers an automatic reconnect
++fix(adapter-nextjs): encode cookie values so non-Latin-1 usernames can sign in
 ```
 
-**File**: `packages/api-graphql/__tests__/AWSAppSyncRealTimeProvider.test.ts` (modified, +161/-0)
+**File**: `packages/adapter-nextjs/__tests__/auth/handlers/nonLatin1Username.test.ts` (added, +191/-0)
 ```diff
-@@ -1025,6 +1025,167 @@ describe('AWSAppSyncRealTimeProvider', () => {
- 					);
- 				});
- 
-+				describe('connection retry after a connection init timeout', () => {
-+					// Allow exactly one retry: attempt 1 backs off 200-300 ms, attempt 2 would back off 400+ ms
-+					const retryMaxDelayMs = 300;
+@@ -0,0 +1,191 @@
++import { IncomingMessage, ServerResponse } from 'node:http';
++import { Socket } from 'node:net';
 +
-+					let newWebSocketSpy: jest.SpyInstance;
++import { NextRequest } from 'next/server.js';
++import { NextApiRequest, NextApiResponse } from 'next';
++import { parse as parseCookieHeader } from 'next/dist/compiled/cookie';
++import { OAuthConfig } from 'aws-amplify/adapter-core/internals';
++import { CookieStorage } from 'aws-amplify/adapter-core';
 +
-+					beforeEach(() => {
-+						newWebSocketSpy = jest.spyOn(
-+							fakeWebSocketInterface,
-+							'newWebSocket',
-+						);
-+					});
++import { handleSignInCallbackRequest } from '../../../src/auth/handlers/handleSignInCallbackRequest';
++import { handleSignInCallbackRequestForPagesRouter } from '../../../src/auth/handlers/handleSignInCallbackRequestForPagesRouter';
++import { handleSignOutCallbackRequest } from '../../../src/auth/handlers/handleSignOutCallbackRequest';
++import { handleSignOutCallbackRequestForPagesRouter } from '../../../src/auth/handlers/handleSignOutCallbackRequestForPagesRouter';
++import {
++	exchangeAuthNTokens,
++	revokeAuthNTokens,
++} from '../../../src/auth/utils';
++import {
++	IS_SIGNING_OUT_COOKIE_NAME,
++	PKCE_COOKIE_NAME,
++	STATE_COOKIE_NAME,
++} from '../../../src/auth/constant';
 +
-+					const waitForSocketCount = async (count: number) => {
-+						// Fail fast with a clear message instead of hanging until the Jest timeout
-+						const deadline = Date.now() + retryMaxDelayMs + 500;
-+						while (newWebSocketSpy.mock.calls.length < count) {
-+							if (Date.now() > deadline) {
-+								throw new Error(
-+									`Expected ${count} WebSocket(s) to be opened, but saw ${newWebSocketSpy.mock.calls.length}`,
-+								);
-+							}
-+							await delay(5);
-+						}
-+					};
++// Only the network calls to Cognito are mocked, all cookie handling is real.
++jest.mock('../../../src/auth/utils', () => ({
++	...jest.requireActual('../../../src/auth/utils'),
++	exchangeAuthNTokens: jest.fn(),
++	revokeAuthNTokens: jest.fn(),
++}));
 +
-+					const subscribeAndTimeOutFirstAttempt = async () => {
-+						const observer = provider.subscribe({
-+							appSyncGraphqlEndpoint: 'ws://localhost:8080',
-+						});
-+						observer.subscribe({ error: () => {} });
++const mockExchangeAuthNTokens = jest.mocked(exchangeAuthNTokens);
++const mockRevokeAuthNTokens = jest.mocked(revokeAuthNTokens);
 +
-+						// The first socket opens but never receives a connection_ack
-+						await fakeWebSocketInterface.readyForUse;
-+						await fakeWebSocketInterface.triggerOpen();
-+						await fakeWebSocketInterface.waitUntilConnectionStateIn([
-+							CS.Disconnected,
-+						]);
++const base64UrlEncode = (value: string) =>
++	Buffer.from(value, 'utf8').toString('base64url');
 +
-+						// The retry opens a new socket
-+						await waitForSocketCount(2);
-+					};
++const createAccessToken = (username: string) =>
++	[
++		base64UrlEncode(JSON.stringify({ alg: 'RS256' })),
++		base64UrlEncode(JSON.stringify({ username, exp: 9999999999 })),
++		'signature',
++	].join('.');
 +
-+					const completeHandshake = async () => {
-+						await fakeWebSocketInterface.triggerOpen();
-+						await fakeWebSocketInterface.handShakeMessage();
-+						await fakeWebSocketInterface.startAckMessage();
-+						await fakeWebSocketInterface.keepAlive();
-+						await fakeWebSocketInterface.waitUntilConnectionStateIn([
-+							CS.Connected,
-+							CS.ConnectedPendingDisconnect,
-+						]);
-+					};
++describe('server-side auth flows with a non-Latin-1 username', () => {
++	const username = '用户';
++	const userPoolClientId = 'clientId';
++	const origin = 'https://example.com';
++	const oAuthConfig = {
++		domain: 'example.auth.us-east-1.amazoncognito.com',
++		redirectSignIn: [`${origin}/api/auth/sign-in-callback`],
++		redirectSignOut: [`${origin}/api/auth/sign-out-callback`],
++	} as OAuthConfig;
++	const setCookieOptions = {} as CookieStorage.SetCookieOptions;
++	const handlerInput = {
++		redirectOnSignInComplete: '/home',
++		redirectOnSignOutComplete: '/sign-in',
++	};
++	const callbackUrl = `${origin}/api/auth/sign-in-callback?code=code&state=state`;
++	const flowProofCookieHeader = `${PKCE_COOKIE_NAME}=pkce; ${STATE_COOKIE_NAME}=state`;
++	const encodedLastAuthUserCookie = `CognitoIdentityServiceProvider.${userPoolClientId}.LastAuthUser=${encodeURIComponent(username)}`;
++	const signOutCookieHeader = [
++		`${IS_SIGNING_OUT_COOKIE_NAME}=true`,
++		encodedLastAuthUserCookie,
++		`CognitoIdentityServiceProvider.${userPoolClientId}.${encodeURIComponent(username)}.refreshToken=refresh-token`,
++	].join('; ');
 +
-+					test('reports Connected when the retry succeeds', async () => {
-+						await replaceConstant('MAX_DELAY_MS', retryMaxDelayMs, async () => {
-+							await replaceConstant('CONNECTION_INIT_TIMEOUT', 20, async () => {
-+								await subscribeAndTimeOutFirstAttempt();
-+								await completeHandshake();
++	const createPagesRouterResponse = () => {
++		const response = new ServerResponse(
++			new IncomingMessage(new Socket()),
++		) as unknown as NextApiResponse;
++		response.status = jest.fn(() => response);
++		response.send = jest.fn();
++		response.redirect = jest.fn() as unknown as NextApiResponse['redirect'];
 +
-+								expect(
-+									fakeWebSocketInterface.hubConnectionListener
-+										.currentConnectionState,
-+								).toBe(CS.Connected);
-+								expect(fakeWebSocketInterface.observedConnectionStates).toEqual(
-+									[
-+										CS.Disconnected,
-+										CS.Connecting,
-+										CS.Disconnected,
-+										CS.Connecting,
-+										CS.Connected,
-+									],
-+								);
-+							});
-+						});
-+					});
++		return response;
++	};
 +
-+					test('reconnects when the retried socket is later closed by the server', async () => {
-+						await replaceConstant('MAX_DELAY_MS', retryMaxDelayMs, async () => {
-+							await replaceConstant('CONNECTION_INIT_TIMEOUT', 20, async () => {
-+								await subscribeAndTimeOutFirstAttempt();
-+								await completeHandshake();
++	const createPagesRouterRequest = (url: string, cookieHeader: string) =>
++		({
++			url,
++			cookies: parseCookieHeader(cookieHeader),
++		}) as unknown as NextApiRequest;
 +
-+								await fakeWebSocketInterface.triggerClose();
-+								expect(
-+									fakeWebSocketInterface.hubConnectionListener
-+										.currentConnectionState,
-+								).toBe(CS.ConnectionDisrupted);
++	beforeEach(() => {
++		mockExchangeAuthNTokens.mockResolvedValue({
++			access_token: createAccessToken(username),
++			id_token: 'id-token',
++			refresh_token: 'refresh-token',
++			token_type: 'Bearer',
++			expires_in: 3600,
++		});
++		mockRevokeAuthNTokens.mockResolvedValue({});
++	});
 +
-+								// The reconnect opens a third socket and recovers
-+								await waitForSocketCount(3);
-+								await completeHandshake();
-+								expect(
-+									fakeWebSocketInterface.hubConnectionListener
-+										.currentConnectionState,
-+								).toBe(CS.Connected);
-+							});
-+						});
-+					});
++	afterEach(() => {
++		jest.clearAllMocks();
++	});
 +
-+					test('reports Disconnected when every attempt times out', async () => {
-+						await replaceConstant('MAX_DELAY_MS', retryMaxDelayMs, async () => {
-+							await replaceConstant('CONNECTION_INIT_TIMEOUT', 20, async () => {
-+								await subscribeAndTimeOutFirstAttempt();
++	it('sets the auth cookies on the App Router sign-in callback', async () => {
++		const request = new NextRequest(callbackUrl, {
++			headers: { Cookie: flowProofCookieHeader },
++		});
 +
-+								// The retry socket opens but never receives a connection_ack either
-+								await fakeWebSocketInterface.triggerOpen();
-+								// Outlast the connection init timeout and any further backoff
-+								await delay(retryMaxDelayMs + 50);
++		const response = await handleSignInCallbackRequest({
++			request,
++			handlerInput,
++			userPoolClientId,
++			oAuthConfig,
++			setCookieOptions,
++			origin,
++		});
 +
-+								expect(newWebSocketSpy).toHaveBeenCalledTimes(2);
-+								expect(
-+									fakeWebSocketInterface.hubConnectionListener
-+										.currentConnectionState,
-+								).toBe(CS.Disconnected);
-+								expect(fakeWebSocketInterface.observedConnectionStates).toEqual(
-+									[
-+										CS.Disconnected,
-+										CS.Connecting,
-+										CS.Disconnected,
-+										CS.Connecting,
-+										CS.Disconnected,
-+									],
-+								);
-+							});
-+						});
-+					});
++		expect(response.status).toBe(200);
++		expect(response.headers.getSetCookie()).toEqual(
++			expect.arrayContaining([
++				expect.stringContaining(`${encodedLastAuthUserCookie};`),
++			]),
++		);
++	});
 +
-+					test('reports ConnectionDisrupted when every attempt closes before opening', async () => {
-+						await replaceConstant('MAX_DELAY_MS', retryMaxDelayMs, async () => {
-+							const observer = provider.subscribe({
-+								appSyncGraphqlEndpoint: 'ws://localhost:8080',
-+							});
-+							observer.subscribe({ error: () => {} });
++	it('sets the auth cookies on the Pages Router sign-in callback', async () => {
++		const request = createPagesRouterRequest(
++			callbackUrl,
++			flowProofCookieHeader,
++		);
++		const response = createPagesRouterResponse();
 +
-+							// Each socket is closed by the server before it opens. This
-+							// path records CLOSED, not CONNEC
++		await handleSignInCallbackRequestForPagesRouter({
++			request,
++			response,
++			handlerInput,
++			userPoolClientId,
++			oAuthConfig,
++			setCookieOptions,
++			origin,
++		});
++
++		expect(response.status).toHaveBeenCalledWith(200);
++		expect(response.getHeader('Set-Cookie')).toEqual(
++			expect.arrayContaining([
++				expect.stringContaining(`${encodedLastAuthUserCookie};`),
++			]),
++		);
++	});
++
++	it('revokes the refresh token on the App Router 
 ```
 
-**File**: `packages/api-graphql/src/Providers/AWSWebSocketProvider/index.ts` (modified, +8/-0)
+**File**: `packages/adapter-nextjs/__tests__/auth/utils/appendSetCookieHeaders.test.ts` (modified, +17/-0)
 ```diff
-@@ -251,6 +251,10 @@ export abstract class AWSWebSocketProvider {
- 		const { additionalCustomHeaders } =
- 			await additionalHeadersFromOptions(options);
+@@ -58,4 +58,21 @@ describe('appendSetCookieHeaders', () => {
+ 		expect(setCookieHeaders[1]).toContain('amplify%20auth%20token=token2;');
+ 		expect(setCookieHeaders[2]).toContain('amplify%3Dauth&token=token3;');
+ 	});
++
++	it('does not throw for a non-Latin-1 LastAuthUser value', () => {
++		const headers = new Headers();
++		const cookies = [
++			{
++				name: 'CognitoIdentityServiceProvider.clientId.LastAuthUser',
++				value: '用户',
++			},
++		];
++
++		expect(() => {
++			appendSetCookieHeaders(headers, cookies);
++		}).not.toThrow();
++		expect(headers.get('Set-Cookie')).toBe(
++			`CognitoIdentityServiceProvider.clientId.LastAuthUser=${encodeURIComponent('用户')};`,
++		);
++	});
+ });
+```
+
+**File**: `packages/adapter-nextjs/__tests__/auth/utils/appendSetCookieHeadersToNextApiResponse.test.ts` (modified, +24/-0)
+```diff
+@@ -1,3 +1,6 @@
++import { IncomingMessage, ServerResponse } from 'node:http';
++import { Socket } from 'node:net';
++
+ import { CookieStorage } from 'aws-amplify/adapter-core';
+ import { NextApiResponse } from 'next';
  
-+		// Intentionally kept alongside the per-attempt record in
-+		// _establishConnection: this one covers building the auth headers before
-+		// the first attempt. The connection state observable drops the repeated
-+		// Connecting.
- 		this.connectionStateMonitor.record(CONNECTION_CHANGE.OPENING_CONNECTION);
- 		await this._initializeWebSocketConnection({
- 			apiKey,
-@@ -1142,6 +1146,10 @@ export abstract class AWSWebSocketProvider {
- 		subprotocol: string,
- 	) => {
- 		this.logger.debug(`Establishing WebSocket connection to ${awsRealTimeUrl}`);
-+		// Record the intent to connect on every attempt. A failed attempt records
-+		// CONNECTION_FAILED, which would otherwise leave a successful retry in
-+		// ConnectedPendingDisconnect.
-+		this.connectionStateMonitor.record(CONNECTION_CHANGE.OPENING_CONNECTION);
- 		try {
- 			await this._openConnection(awsRealTimeUrl, subprotocol);
- 			await this._initiateHandshake();
+@@ -99,4 +102,25 @@ describe('appendSetCookieHeadersToNextApiResponse', () => {
+ 			'amplify%3Dauth&token=token3;',
+ 		);
+ 	});
++
++	it('does not throw for a non-Latin-1 LastAuthUser value on a real ServerResponse', () => {
++		// a real Node.js ServerResponse runs `validateHeaderValue`, which rejects
++		// characters that are invalid in an HTTP header value
++		const response = new ServerResponse(
++			new IncomingMessage(new Socket()),
++		) as unknown as NextApiResponse;
++		const cookies = [
++			{
++				name: 'CognitoIdentityServiceProvider.clientId.LastAuthUser',
++				value: '用户',
++			},
++		];
++
++		expect(() => {
++			appendSetCookieHeadersToNextApiResponse(response, cookies);
++		}).not.toThrow();
++		expect(response.getHeader('Set-Cookie')).toBe(
++			`CognitoIdentityServiceProvider.clientId.LastAuthUser=${encodeURIComponent('用户')};`,
++		);
++	});
+ });
+```
+
+**File**: `packages/adapter-nextjs/__tests__/auth/utils/getCookieValuesFromNextApiRequest.test.ts` (modified, +25/-0)
+```diff
+@@ -22,4 +22,29 @@ describe('getCookieValuesFromNextApiRequest', () => {
+ 			}),
+ 		);
+ 	});
++
++	it('matches cookies whose names are percent-encoded on the wire', () => {
++		// Next.js decodes cookie values in `request.cookies` but keeps the
++		// names as they appear on the wire
++		const mockRequest = {
++			cookies: {
++				'CognitoIdentityServiceProvider.clientId.%E7%94%A8%E6%88%B7.refreshToken':
++					'token-value',
++				'CognitoIdentityServiceProvider.clientId.test%40example.com.refreshToken':
++					'token-value-2',
++			},
++		} as unknown as NextApiRequest;
++
++		const result = getCookieValuesFromNextApiRequest(mockRequest, [
++			'CognitoIdentityServiceProvider.clientId.用户.refreshToken',
++			'CognitoIdentityServiceProvider.clientId.test@example.com.refreshToken',
++		]);
++
++		expect(result).toEqual({
++			'CognitoIdentityServiceProvider.clientId.用户.refreshToken':
++				'token-value',
++			'CognitoIdentityServiceProvider.clientId.test@example.com.refreshToken':
++				'token-value-2',
++		});
++	});
+ });
+```
+
+**File**: `packages/adapter-nextjs/__tests__/auth/utils/getCookieValuesFromRequest.test.ts` (modified, +46/-0)
+```diff
+@@ -63,4 +63,50 @@ describe('getCookieValuesFromRequest', () => {
+ 				'token-value',
+ 		});
+ 	});
++
++	it('decodes percent-encoded cookie values', () => {
++		const mockRequest = {
++			headers: {
++				get: jest
++					.fn()
++					.mockReturnValue(
++						`LastAuthUser=${encodeURIComponent('用户')}; other=${encodeURIComponent('josé✓')}`,
++					),
++			},
++		} as unknown as Request;
++
++		expect(
++			getCookieValuesFromRequest(mockRequest, ['LastAuthUser', 'other']),
++		).toEqual({ LastAuthUser: '用户', other: 'josé✓' });
++	});
++
++	it('returns legacy unencoded and malformed values as-is', () => {
++		const mockRequest = {
++			headers: {
++				get: jest
++					.fn()
++					.mockReturnValue('legacy=José; malformed=100%; partial=%E4%B8'),
++			},
++		} as unknown as Request;
++
++		expect(
++			getCookieValuesFromRequest(mockRequest, [
++				'legacy',
++				'malformed',
++				'partial',
++			]),
++		).toEqual({ legacy: 'José', malformed: '100%', partial: '%E4%B8' });
++	});
++
++	it('keeps the rest of a value that contains a raw `=`', () => {
++		const mockRequest = {
++			headers: {
++				get: jest.fn().mockReturnValue('legacy=a=b=c; other=value'),
++			},
++		} as unknown as Request;
++
++		expect(
++			getCookieValuesFromRequest(mockRequest, ['legacy', 'other']),
++		).toEqual({ legacy: 'a=b=c', other: 'value' });
++	});
+ });
+```
+
+**File**: `packages/adapter-nextjs/__tests__/utils/cookie/serializeCookie.test.ts` (modified, +22/-0)
+```diff
+@@ -41,6 +41,28 @@ describe('serializeCookie', () => {
+ 		expect(serializeCookie('cookie|name', 'value')).toBe('cookie|name=value;');
+ 	});
+ 
++	it('should percent-encode non-ASCII cookie values so the header is ASCII-only', () => {
++		const values = ['用户', 'josé✓', 'ユーザー', 'cafe\u0301'];
++
++		for (const value of values) {
++			const serialized = serializeCookie('LastAuthUser', value);
++
++			expect(serialized).toBe(`LastAuthUser=${encodeURIComponent(value)};`);
++			// every char must fit in a ByteString / pass Node's header validation
++			expect(/^[\x20-\x7E]*$/.test(serialized)).toBe(true);
++			expect(decodeURIComponent(serialized.split('=')[1].slice(0, -1))).toBe(
++				value,
++			);
++		}
++	});
++
++	it('should leave JWT-like and empty values unchanged', () => {
++		const jwtLike = 'eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InUifQ.abc-DEF_123';
++
++		expect(serializeCookie('token', jwtLike)).toBe(`token=${jwtLike};`);
++		expect(serializeCookie('token', '')).toBe('token=;');
++	});
++
+ 	it('should serialize cookie with options', () => {
+ 		const options: CookieStorage.SetCookieOptions = {
+ 			domain: 'example.com',
+```
+
+**File**: `packages/adapter-nextjs/__tests__/utils/createCookieStorageAdapterFromNextServerContext.test.ts` (modified, +26/-0)
+```diff
+@@ -541,6 +541,32 @@ describe('createCookieStorageAdapterFromNextServerContext', () => {
+ 			]);
+ 		});
+ 
++		it('writes a non-Latin-1 LastAuthUser value without throwing (token refresh)', async () => {
++			const request = new IncomingMessage(new Socket());
++			const response = new ServerResponse(request);
++			const lastAuthUserKey =
++				'CognitoIdentityServiceProvider.clientId.LastAuthUser';
++
++			Object.defineProperty(request, 'cookies', {
++				get() {
++					return {};
++				},
++			});
++
++			const result = await createCookieStorageAdapterFromNextServerContext({
++				request: request as any,
++				response,
++			});
++
++			// `TokenStore.storeTokens` rewrites LastAuthUser when tokens refresh
++			expect(() => {
++				result.set(lastAuthUserKey, '用户', { httpOnly: true });
++			}).not.toThrow();
++			expect(response.getHeader('Set-Cookie')).toBe(
++				`${lastAuthUserKey}=${encodeURIComponent('用户')};HttpOnly`,
++			);
++		});
++
+ 		it('does not add duplicate cookies when the cookies are defined in the response Set-Cookie headers', async () => {
+ 			const mockExistingSetCookieValues = [
+ 				'CognitoIdentityServiceProvider.1234.accessToken=1234;Path=/',
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #15029** (2026-11-26): fix(api-graphql): record connecting state on each connection retry (@osama-rizk)
+- **PR #15028** (2026-11-27): fix(adapter-nextjs): encode cookie values so non-Latin-1 usernames can sign in (@osama-rizk)
 - **PR #15024** (2026-11-26): chore(deps): remediate open Dependabot alerts (next, fast-xml-parser) (@osama-rizk)
 - **PR #15020** (closed): chore(deps-dev): bump next from 16.4.1 to 16.4.5 (@dependabot[bot])
 - **PR #15017** (2026-11-16): fix(auth): register OAuth token waiters before reading the deadline (@maxence-lefebvre)
 - **PR #15014** (closed): chore(deps): bump fast-xml-parser from 5.7.2 to 5.12.0 (@dependabot[bot])
-- **PR #15013** (2026-11-10): chore(e2e): disable Pinpoint-backed E2E tests (@soberm)
 
 ---
 
@@ -723,25 +930,25 @@ _connectWebSocket is kept.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. api-graphql): record connecting state on each connection retry
+## X. adapter-nextjs): encode cookie values so non-Latin-1 usernames can sign in
 
 **RULE**:
-When implementing operations in `.changeset/api-graphql-reconnect-state-after-ack-timeout.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/adapter-nextjs-encode-cookie-values.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c08112f4`: api-graphql): record connecting state on each connection retry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d0a56630`: adapter-nextjs): encode cookie values so non-Latin-1 usernames can sign in. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/api-graphql-reconnect-state-after-ack-timeout.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/adapter-nextjs-encode-cookie-values.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@aws-amplify/api-graphql': patch
+'@aws-amplify/adapter-nextjs': patch
 ---
 
-fix(api-graphql): report `Connected` instead of `ConnectedPendingDisconnect` when a real-time connection succeeds on a retry after a connection ack timeout, so a later disconnect triggers an automatic reconnect
+fix(adapter-nextjs): encode cookie values so non-Latin-1 usernames can sign in
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -751,7 +958,7 @@ fix(api-graphql): report `Connected` instead of `ConnectedPendingDisconnect` whe
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c08112f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d0a56630` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

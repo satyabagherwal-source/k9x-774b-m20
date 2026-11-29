@@ -14249,3 +14249,7 @@
 | `CYCLE-20261129-HQ76` | `2026-11-29T04:34:35.874Z` | `OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md` | Yes (`5e359501...`) |
 | `CYCLE-20261129-HSA9` | `2026-11-29T04:34:38.577Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11199` | Yes (`5d6ebbb1...`) |
 | `CYCLE-20261129-HXH0` | `2026-11-29T04:34:45.300Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`6fca0fbf...`) |
+| `CYCLE-20261129-T4NW` | `2026-11-29T04:43:27.836Z` | `LiquidAI/d1-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md` | Yes (`27d569f9...`) |
+| `CYCLE-20261129-T9ZC` | `2026-11-29T04:43:34.728Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11200` | Yes (`c59fe693...`) |
+| `CYCLE-20261129-TCT8` | `2026-11-29T04:43:38.396Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11201` | Yes (`86f3f3bb...`) |
+| `CYCLE-20261129-THDJ` | `2026-11-29T04:43:44.311Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`0233c38e...`) |

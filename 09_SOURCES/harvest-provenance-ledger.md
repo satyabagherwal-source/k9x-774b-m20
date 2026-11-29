@@ -14282,3 +14282,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated` | `https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | `hf-obliter` | Multi-dimensional audit evidence | 2026-11-29T04:34:35.878Z |
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `74c13a89` | Multi-dimensional audit evidence | 2026-11-29T04:34:38.582Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `2c94600e` | Multi-dimensional audit evidence | 2026-11-29T04:34:45.305Z |
+| `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T04:43:27.841Z |
+| `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `d0a56630` | Multi-dimensional audit evidence | 2026-11-29T04:43:34.732Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `c0ddbd4a` | Multi-dimensional audit evidence | 2026-11-29T04:43:38.401Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `394e837f` | Multi-dimensional audit evidence | 2026-11-29T04:43:44.316Z |

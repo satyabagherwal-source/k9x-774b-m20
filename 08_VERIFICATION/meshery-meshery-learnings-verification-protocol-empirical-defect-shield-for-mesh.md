@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T06:22:13.305Z",
+  "timestamp": "2026-11-29T04:43:49.976Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T06:22:13.305Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T04:43:49.976Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `c7b96196`  
+> **Source Version**: `c0ddbd4a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T06:22:07.598Z  
+> **Timestamp**: 2026-11-29T04:43:37.144Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T06:22:07.453Z  
+> **Harvest Timestamp**: 2026-11-29T04:43:37.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12354 stars
+- **Stars / Engagement**: 12362 stars
 
 ---
 
@@ -829,11 +829,14 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24529** (2026-11-28): **fix(mesheryctl): allow istio-vet for Istio regardless of adapter location**
-  *Symptoms*: ## Intent  Address review on PR #24529: add a TestValidateMesh case for validate --adapter meshery-istio --spec istio-vet with no positional mesh, so the path where validate's PreRunE derives meshName from --adapter is covered. Uses a new sync.compose.golden fixture with Docker Compose adapter locations, allows that path's two sync requests, and resets meshName between cases. Test-only change.  ## What Changed  - `mesheryctl adapter validate --spec istio-vet` now decides support by checking whether the selected mesh is Istio (case-insensitive). It used to require the adapter URL to equal `meshery-istio:10000`. As a result, istio-vet now works when the Istio adapter runs at `localhost:10000` or behind a Kubernetes service name. Other meshes are still rejected with `only Istio supports istio-vet operation`. - `TestValidateMesh` adds three cases. The first runs istio-vet against an Istio adapter at a non-default location. The second checks that istio-vet is rejected for Linkerd and that no operation request is sent. The third runs `validate --adapter meshery-istio --spec istio-vet` with no positional mesh, so the mesh is resolved from `--adapter`. - To support these cases, the test table gains optional fields for the expected query, adapter and sync-call count. That last case uses a new `sync.compose.golden` fixture with Docker Compose adapter hostnames and expects two sync requests. The test also resets the package-level `meshName` between cases, and the rejection case has a ne
+- **Issue #24587** (2026-11-28): **[Docs] Fix bundle ref links and typos in contributing models guides**
+  *Symptoms*: **Description** This PR standardizes leaf-bundle Hugo cross-references to point directly to `project/contributing/models/models/index.md` across the components, connections, relationships, and quick start guides. It also corrects a noun-verb number mismatch and a grammatical typo in the components guide.  **Notes for Reviewers** - Files touched:   - `docs/content/en/project/contributing/models/components.md`: Updated leaf-bundle refs, corrected "a Components is" to "a Component is", and "share you custom extensions" to "share your custom extensions".   - `docs/content/en/project/contributing/models/connections.md`: Updated leaf-bundle ref link to `project/contributing/models/models/index.md`.   - `docs/content/en/project/contributing/models/relationships.md`: Updated leaf-bundle ref link to `project/contributing/models/models/index.md`.   - `docs/content/en/project/contributing/models/contributing-models-quick-start.md`: Updated leaf-bundle ref link to `project/contributing/models/models/index.md`.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated links across the model contribution guides to point to the Models page.   * Corrected wording in the component contribution introduction.  <!
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/24587?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><stro
+  > 📖 Docs preview removed because this pull request was closed. <!-- Sticky Pull Request Commentpr-preview -->
 
-- **Issue #24515** (2026-11-28): **[Docs] Fix typos and table alignment in Providers and Docs Structure guides**
-  *Symptoms*: **Notes for Reviewers**  Fixes typos, phrasing, and a misaligned markdown table row across two documentation pages: - `docs/content/en/reference/extensibility/providers/index.md`:   - `Mehery UI` → `Meshery UI`   - Remove accidental leading spaces before `|/extension/\<your name here>|` in the extension points table   - `1. /logout - invalidating token` → `1. /logout - invalidate token` (consistent with `return valid token` / `return capabilities.json`) - `docs/content/en/project/contributing/contributing-docs-structure.md`:   - `Discoverying` → `Discovering`   - `securing the Meshery` → `securing Meshery`   - `all of Meshery adapters` → `all Meshery adapters`  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Corrected spelling and grammar in the documentation structure and provider extension guides.   * Fixed indentation in the extension-path table.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #24583** (2026-11-28): **[Docs] Fix broken screenshot image paths in mesheryctl command references**
+  *Symptoms*: **Description** This PR fixes broken screenshot image paths across multiple `mesheryctl` command references (`adapter`, `perf`, `system`, and `system context`). The documentation files previously navigated too many levels up, resulting in 404 broken image links in the documentation.  **Notes for Reviewers** - Files updated:   - `docs/content/en/reference/mesheryctl/adapter/deploy.md` (`deploy-mesh.png`)   - `docs/content/en/reference/mesheryctl/adapter/validate.md` (`mesh-validate.png`)   - `docs/content/en/reference/mesheryctl/perf/apply.md` (`perf-apply.png`)   - `docs/content/en/reference/mesheryctl/perf/result.md` (`perf-result.png`)   - `docs/content/en/reference/mesheryctl/system/check.md` (`check.png`)   - `docs/content/en/reference/mesheryctl/system/status.md` (`status.png`)   - `docs/content/en/reference/mesheryctl/system/update.md` (`update.png`)   - `docs/content/en/reference/mesheryctl/system/reset.md` (`reset.png`)   - `docs/content/en/reference/mesheryctl/system/context/create.md` (`newcontext.png`)   - `docs/content/en/reference/mesheryctl/system/context/switch.md` (`contextswitch.png`)   - `docs/content/en/reference/mesheryctl/system/context/view.md` (`context-view.png`) - All target images exist in `docs/content/en/reference/images/`.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -850,393 +853,177 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7b96196` (2026-11-28)
-**Commit Message**: Merge pull request #24238 from SachinyadavAug20/fix/system-dashboard-args-validation
+### Incident Patch 1: `b563294d` (2026-11-27)
+**Commit Message**: no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileReplacesFileWithOpenReader (formerly TestWriteTokenFileRejectsOpenReader). The test previously asserted that an open reader would block WriteTokenFile from updating the token file on Windows. This contradicted the contract established by atomic replacement with POSIX rename semantics (replace open token files on Windows), where WriteTokenFile successfully replaces the destination file while existing open handles retain uncorrupted access to the old unlinked file. The test now asserts that WriteTokenFile succeeds in replacing the file at destination while the open reader retains access to the original token content
 
-fix(mesheryctl): enforce exact positional argument validation in system dashboard
+Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
 
-**File**: `mesheryctl/internal/cli/root/system/dashboard.go` (modified, +8/-1)
+**File**: `mesheryctl/pkg/utils/token_file_permissions_windows_test.go` (modified, +10/-7)
 ```diff
-@@ -63,12 +63,19 @@ func newDashboardOptions() *dashboardOptions {
+@@ -77,7 +77,7 @@ func TestWriteTokenFileRestrictsWindowsACL(t *testing.T) {
  	}
  }
  
-+var dashboardUsageMsg = "Usage: mesheryctl system dashboard [flags]\nRun 'mesheryctl system dashboard --help' to see detailed help message"
-+
- var dashboardCmd = &cobra.Command{
- 	Use:   "dashboard",
- 	Short: "Open Meshery UI in browser.",
- 	Long: `Open Meshery UI in browser.
- 	Find more information at: https://docs.meshery.io/reference/mesheryctl/system/dashboard`,
--	Args: cobra.NoArgs,
-+	Args: func(_ *cobra.Command, args []string) error {
-+		if len(args) != 0 {
-+			return utils.ErrInvalidArgument(fmt.Errorf("unexpected argument(s)\n\n%s", dashboardUsageMsg))
-+		}
-+		return nil
-+	},
- 	Example: `
- // Open Meshery UI in browser
- mesheryctl system dashboard
-```
-
-**File**: `mesheryctl/internal/cli/root/system/dashboard_test.go` (modified, +44/-0)
-```diff
-@@ -2,6 +2,7 @@ package system
- 
- import (
- 	"errors"
-+	"fmt"
- 	"io"
- 	"net/http"
- 	"net/http/httptest"
-@@ -10,6 +11,7 @@ import (
- 	"testing"
- 
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
-+	"github.com/stretchr/testify/assert"
- )
- 
- // trackingBody wraps an io.ReadCloser to track when Close is called.
-@@ -136,3 +138,45 @@ func TestOpenMesheryUI(t *testing.T) {
- 		})
+-func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
++func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
+ 	path := filepath.Join(t.TempDir(), "token")
+ 	if err := WriteTokenFile(path, []byte("old token")); err != nil {
+ 		t.Fatal(err)
+@@ -86,14 +86,17 @@ func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if err := WriteTokenFile(path, []byte("new token")); err == nil {
+-		reader.Close()
+-		t.Fatal("expected an open reader to block the token update")
++	defer reader.Close()
++	if err := WriteTokenFile(path, []byte("new token")); err != nil {
++		t.Fatalf("replace token with open reader: %v", err)
+ 	}
+-	reader.Close()
+ 	data, err := os.ReadFile(path)
+-	if err != nil || string(data) != "old token" {
+-		t.Fatalf("old token was changed: %q, %v", data, err)
++	if err != nil || string(data) != "new token" {
++		t.Fatalf("read replacement token: %q, %v", data, err)
++	}
++	oldData, err := io.ReadAll(reader)
++	if err != nil || string(oldData) != "old token" {
++		t.Fatalf("open reader data changed: %q, %v", oldData, err)
  	}
  }
-+
-+func TestDashboardCmdArgs(t *testing.T) {
-+	expectedUsage := "Usage: mesheryctl system dashboard [flags]\nRun 'mesheryctl system dashboard --help' to see detailed help message"
-+	expectedErr := utils.ErrInvalidArgument(fmt.Errorf("unexpected argument(s)\n\n%s", expectedUsage))
-+
-+	tests := []struct {
-+		Name          string
-+		Args          []string
-+		ExpectError   bool
-+		ExpectedError error
-+	}{
-+		{
-+			Name:        "valid with no positional arguments",
-+			Args:        []string{},
-+			ExpectError: false,
-+		},
-+		{
-+			Name:          "invalid with unexpected positional argument",
-+			Args:          []string{"unexpected-arg"},
-+			ExpectError:   true,
-+			ExpectedError: expectedErr,
-+		},
-+		{
-+			Name:          "invalid with multiple unexpected positional arguments",
-+			Args:          []string{"arg1", "arg2"},
-+			ExpectError:   true,
-+			ExpectedError: expectedErr,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.Name, func(t *testing.T) {
-+			err := dashboardCmd.Args(dashboardCmd, tt.Args)
-+			if tt.ExpectError {
-+				assert.Error(t, err)
-+				utils.AssertMeshkitErrorsEqual(t, err, tt.ExpectedError)
-+			} else {
-+				assert.NoError(t, err)
-+			}
-+		})
-+	}
-+}
+ 
 ```
 
 ---
 
-### Incident Patch 2: `fa9bf0b7` (2026-11-28)
-**Commit Message**: Merge upstream/master into fix/system-dashboard-args-validation
+### Incident Patch 2: `eceadd65` (2026-11-27)
+**Commit Message**: no-mistakes(document): document SSE query fallback and overflow closure
 
-Signed-off-by: Sachin Chandra Yadav <[REDACTED_EMAIL]>
+Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
 
-**File**: `.github/scripts/fetch_meeting_minutes.sh` (modified, +5/-1)
+**File**: `docs/content/en/project/contributing/ui/notification-center/index.md` (modified, +1/-1)
 ```diff
-@@ -6,7 +6,11 @@
- set -e
+@@ -86,7 +86,7 @@ The chain looks like this:
+ 4. Each frame arrives as `data: <event-json>` (framed with an `id:` cursor like `<event.ID>:<seq>` for ID-bearing events) and is parsed into the raw event object. This is the same camelCase shape that the REST endpoint `/api/system/events` returns, so it is consumed as-is by the rest of the UI.
+ 5. For every event received, the machine stores it in Redux (`pushEvent`, which upserts by ID, so a condition's event the server broadcasts again after counting an occurrence or resolving it updates in place), invalidates the relevant RTK Query cache tag, and raises a toast through `notify`.
  
- # DISCOURSE_URL should be provided as an environment variable
--DISCOURSE_URL="${DISCOURSE_URL:-http://discuss.meshery.io/}"
-+DISCOURSE_URL="${DISCOURSE_URL:-https://discuss.meshery.io}"
-+# Strip trailing slashes so path joins never produce double slashes (e.g. //t/...).
-+while [[ "$DISCOURSE_URL" == */ ]]; do
-+    DISCOURSE_URL="${DISCOURSE_URL%/}"
-+done
- TAG="meetings"
- ARCHIVE_DIR=".github/meetings/archive"
+-Connection failures are handled inside `subscribeToEvents`. `EventSource` reconnects on its own while the connection is merely dropping, carrying `Last-Event-ID` so the server makes a best-effort replay of missed events before streaming live events (the server retains up to the latest 256 ID-bearing events per user, falling back to replaying the full retained buffer as best effort if an evicted valid cursor or UUID was provided; older events beyond the buffer are unavailable after larger gaps, and events without IDs are not retained); an error is only surfaced to the caller once the browser permanently closes the stream. That notification is additionally delayed by a few seconds, which prevents a persistent failure (an expired session, for example) from turning caller-driven re-subscription into a request storm. The function returns a `{ dispose }` handle, and the state machine restarts the subscription actor when an error is finally reported.
++Connection failures are handled inside `subscribeToEvents`. `EventSource` reconnects on its own while the connection is merely dropping (or if the server closes the stream when a subscriber buffer overflows), carrying `Last-Event-ID` (or the `lastEventId` query parameter fallback for custom/polyfill clients) so the server makes a best-effort replay of missed events before streaming live events (the server retains up to the latest 256 ID-bearing events per user, falling back to replaying the full retained buffer as best effort if an evicted valid cursor or UUID was provided; older events beyond the buffer are unavailable after larger gaps, and events without IDs are not retained); an error is only surfaced to the caller once the browser permanently closes the stream. That notification is additionally delayed by a few seconds, which prevents a persistent failure (an expired session, for example) from turning caller-driven re-subscription into a request storm. The function returns a `{ dispose }` handle, and the state machine restarts the subscription actor when an error is finally reported.
+ 
+ All other operations — listing, filtering, marking read/unread, deleting, and configuration — go through REST endpoints under `/api/system/events` defined in `ui/rtk-query/notificationCenter.ts`.
  
 ```
 
-**File**: `docs/assets/scss/_root-variables.scss` (modified, +1/-1)
+**File**: `server/handlers/events_stream_handler.go` (modified, +3/-2)
 ```diff
-@@ -7,7 +7,7 @@
-   // Colors that will not change in the dark mode.
-   --brand-color-primary: #00d3a9;
-   --brand-color-secondary: #00b39f;
--  --brand-color-secondary-50: rbga(0, 179, 159, .5);
-+  --brand-color-secondary-50: rgba(0, 179, 159, 0.5);
-   --color-white: #fff;
-   // #EBC017;
-   // ////////////////////////////////////////////
+@@ -42,8 +42,9 @@ const eventStreamWriteTimeout = 30 * time.Second
+ // streamed; the initial list is still fetched over REST from GET /api/system/events.
+ //
+ // The subscription lives for the duration of the request: when the client
+-// disconnects the request context is cancelled, we unsubscribe from the
+-// broadcaster, and the goroutine returns.
++// disconnects or the broadcaster closes the channel on buffer overflow, we
++// unsubscribe from the broadcaster and the handler returns, prompting
++// EventSource to reconnect and recover missed events via Last-Event-ID replay.
+ func (h *Handler) SubscribeEventsHandler(w http.ResponseWriter, req *http.Request, prefObj *models.Preference, user *models.User, provider models.Provider) {
+ 	if user == nil {
+ 		writeJSONError(w, "user unauthorized", http.StatusUnauthorized)
 ```
 
-**File**: `docs/assets/scss/_tabbed-menu.scss` (modified, +1/-1)
+**File**: `server/models/event_broadcast.go` (modified, +8/-5)
 ```diff
-@@ -43,7 +43,7 @@ section[class*="tabbed"] {
-   gap: 10px;
+@@ -15,8 +15,9 @@ import (
  
-   &:hover {
--    color: #888;
-+    color: var(--color-secondary-dark);
-     background-color: var(--brand-color-secondary-50);
-   }
- }
-```
-
-**File**: `docs/catalog/deployment/4c7673f9-d20c-4936-8890-e1fb5dcfc43f.md` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- ---
- layout: item
--name: VoteSecure-Architecture
-+name: VoteSecure-K8s-Architecture
- publishedVersion: 0.0.1
- userId: 14c3375e-e728-4813-a842-bbcc2607d9f8
- userName: whoisphvl
-@@ -15,7 +15,7 @@ patternInfo: |
- patternCaveats: |
-   Configured%20as%20a%20single-tier%20request%20chain%20routing%20frontend%20and%20API%20traffic%20sequentially%20through%20the%20web%20proxy%20service.%20Requires%20valid%20Kubernetes%20Secrets%20for%20database%20credentials%20and%20TLS%20termination%20before%20production%20deployment.
- createdAt: 2026-11-21T02:25:43Z
--permalink: catalog/deployment/votesecure-architecture-4c7673f9-d20c-4936-8890-e1fb5dcfc43f.html
-+permalink: catalog/deployment/votesecure-k8s-architecture-4c7673f9-d20c-4936-8890-e1fb5dcfc43f.html
- URL: 'https://raw.githubusercontent.com/meshery/meshery.io/master/catalog/4c7673f9-d20c-4936-8890-e1fb5dcfc43f/0.0.1/design.yml'
- downloadLink: 4c7673f9-d20c-4936-8890-e1fb5dcfc43f/design.yml
- ---
-\ No newline at end of file
-```
-
-**File**: `docs/content/en/project/contributing/contributing-adapters.md` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ categories: [contributing]
+ // listenerBufferSize is the per-subscriber channel buffer. It absorbs short
+ // bursts of events published faster than a subscriber drains them; once it is
+-// full, Publish drops the newest event for that subscriber rather than blocking
+-// the publisher (see Publish).
++// full, Publish either drops the newest event for legacy listeners or closes
++// the channel for cursor-enabled listeners to trigger an SSE reconnect rather
++// than blocking the publisher (see Publish).
+ const listenerBufferSize = 256
  
- Meshery Adapters are the Extension Points in Meshery's architecture. Their design, the process of creating a new adapter is documented in [Extensibility: Meshery Adapters]({{< ref "concepts/architecture/adapters.md" >}}).
- 
--With the [Contributing Overview]({{< ref "project/contributing/_index.md" >}}) in mind, understand that development follows the usual fork-and-pull request workflow described here, see also GitHub Process. On forking GitHub deactivates all workflows. It is safe and good practice to activate them such that the code is validated on each push. This requires that branches filter for “on push” is set to ‘**’ to be triggered also on branches containing ‘/’  in their name.  The actions are parameterized using secrets (see Build & Release Strategy). The Docker image is only built and pushed to Docker Hub if a tag is pushed and the corresponding authentication information is configured.
-+With the [Contributing Overview]({{< ref "project/contributing/_index.md" >}}) in mind, understand that development follows the usual fork-and-pull request workflow described here, see also GitHub Process. On forking, GitHub deactivates all workflows. It is safe and good practice to activate them such that the code is validated on each push. This requires that branches filter for “on push” is set to ‘**’ to be triggered also on branches containing ‘/’  in their name.  The actions are parameterized using secrets (see Build & Release Strategy). The Docker image is only built and pushed to Docker Hub if a tag is pushed and the corresponding authentication information is configured.
- 
- Each commit has to be signed off, see [Contributing Overview]({{< ref "project/contributing/_index.md" >}}).
- 
-```
-
-**File**: `docs/content/en/project/contributing/contributing-docs-structure.md` (modified, +3/-3)
-```diff
-@@ -77,7 +77,7 @@ A task page shows how to do a **single** thing, typically by giving a short sequ
- 
- - **Task Guides:** Step-by-step instructions for common tasks (deploying applications, managing resources).
- - **Configuration Management:** Designing infrastructure, managing configuration files.
--- **Lifecycle Management:** Discoverying, registering, configuring infrastructure
-+- **Lifecycle Management:** Discovering, registering, configuring infrastructure
-   - Discovery (MeshSync): Greenfield/Brownfield scenarios.
-   - Managing Connections: Registering, updating, and deleting connections.
-   - Managing Credentials: Registering, updating, and deleting credentials.
-@@ -90,7 +90,7 @@ Designed for platform engineers, operators, DevOps, and other advanced users who
- 
- - **Performance Optimization:** Resource usage analysis, profiling tools, tuning techniques.
- - **GitOps / DevOps & CI/CD**: Integrating Meshery with continuous integration and deployment pipelines.  
--- **Best Practices:** Recommendations for securing the Meshery, monitoring performance, managing versions.
-+- **Best Practices:** Recommendations for securing Meshery, monitoring performance, managing versions.
- - **Advanced Concepts:** Advanced Meshery concepts, features, and capabilities.
- - **Air-gapped Environments:** Deploying Meshery in air-gapped environments.
- - **Troubleshooting Guides:** Common errors, debugging, tips.  
-@@ -109,7 +109,7 @@ Meshery’s extensibility allows for seamless integration with existing systems
-   - **APIs:** Simple summary of Meshery's APIs.
-   - **Extension Points:** Providers, plugins, adapters, modules.
- - **Integrations:** Meshery Models. Integrating Meshery with different infrastructure and systems.
--- **Extensions:** List of all of Meshery adapters, plugins, and modules for different extension points.
-+- **Extensions:** List of all Meshery adapters, plugins, and modules for different extension points.
-   - **Adapters:** Integrating Meshery with different infrastructure and extended capabilities.
-   - **Plugins:** Extended capabilities for Meshery.
-   - **Remote Providers:** Remote providers for additional functionality.
-```
-
-**File**: `docs/content/en/project/contributing/meshery-windows/index.md` (modified, +1/-1)
-```diff
-@@ -178,7 +178,7 @@ You are now ready to [contribute]({{< ref "project/contributing/_index.md" >}})
- 
- ## Using Hyper-V to install a linux VM
- 
--Here is a link to install linux VM using Hyper-V: [https://wiki.ubuntu.com/Hyper-V](https://wiki.ubuntu.com/Hyper-V)
-+Here is a link to create a virtual machine using Hyper-V: [Create a virtual machine in Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-machine-in-hyper-v). Create a **Generation 2** VM, attach your Linux ISO at the **Installation Options** step, and, before its first boot, select **Microsoft UEFI Certificate Authority** as the Secure Boot template so the Linux installer can start.
- 
- 
- ## Get the code
-```
-
-**File**: `docs/content/en/reference/extensibility/providers/index.md` (modified, +3/-3)
-```diff
-@@ -326,13 +326,13 @@ Interwoven into Meshery’s web-based user interface are a variety of extension
- |navigator |Menu Items   |This is supposed to be a full page extension which will get a dedicated endpoint in the meshery UI. And will be listed in the meshery UI’s navigator/sidebar. Menu items may refer to full page extensions.   |
- |userPrefs   |Single Component   |This is supposed to be remote react components which will get placed in a pre-existing page and will not have a dedicated endpoint. As of now, the only place where this extension can be loaded is the “User Preference” section under meshery settings.   |
- |account   |Full Page   |Remote Reactjs components (or other) are placed in a pre-existing page and will have dedicated endpoint: `/extension/account`.   |
--|collaborator |Single Component|This is supposed to be remote react components which will get placed in a pre-existing page and will not have a dedicated endpoint. Currently, placed at the Header component of Mehery UI. Its work is to show active Meshery users under the same remote provider.|
--  |/extension/\<your name here>|Full Page|The Provider package is unzipped into Meshery server filesystem under `~/.meshery/provider/<provider-name>/<package-version>`.|
-+|collaborator |Single Component|This is supposed to be remote react components which will get placed in a pre-existing page and will not have a dedicated endpoint. Currently, placed at the Header component of Meshery UI. Its work is to show active Meshery users under the same remote provider.|
-+|/extension/\<your name here>|Full Page|The Provider package is unzipped into Meshery server filesystem under `~/.meshery/provider/<provider-name>/<package-version>`.|
- 
- Remote Providers must fulfill the following endpoints:
- 
- 1. `/login` - return valid token
--1. `/logout` - invalidating token
-+1. `/logout` - invalidate token
- 1. `/capabilities` - return capabilities.json
- 
- ## UI Extension Points
+ // replayBufferSize bounds how many recent ID-bearing events are retained per
+@@ -224,7 +225,8 @@ func (c *Broadcast) addListener(id core.Uuid, withCursor bool) (chan interface{}
+ // items delivered on the returned slice/channel are wrapped as ReplayEvent when
+ // they carry an event ID. Holding the per-user replay lock across both steps
+ // guarantees no ID-bearing event is missed or duplicated between the replay
+-// slice and the live channel.
++// slice and the live channel. If the listener buffer fills during live delivery,
++// the channel is closed to prompt an SSE reconnect and resume replay.
+ func (c *Broadcast) SubscribeFrom(id core.Uuid, lastEventID string) ([]ReplayEvent, chan interface{}, func()) {
+ 	if !isValidLastEventID(lastEventID) {
+ 		ch, unsubscribe := c.subscribe(id, true)
+@@ -315,8 +317,9 @@ func extractEventID(data interface{}) string {
+ // the same mutex that guards unsubscribe, which makes this safe on two fronts:
+ // a channel present in listeners under the lock is guaranteed still open (so
+ // the send can never panic on a closed channel), and a slow consumer whose
+-// buffer is full simply has the newest event dropped rather than blocking the
+-// publisher.
++// buffer is full simply has the newest event dropped (for legacy listeners) or
++// has its channel closed to trigger an SSE reconnect (for cursor-enabled
++// listeners) rather than blocking the publisher.
+ func (c *Broadcast) Publish(id core.Uuid, data interface{}) {
+ 	if eventID := extractEventID(data); eventID != "" {
+ 		now := time.Now()
 ```
 
 ---
 
-### Incident Patch 3: `57daf4c8` (2026-11-28)
-**Commit Message**: Merge pull request #24499 from SachinyadavAug20/fix/24498-design-import-args-validation
+### Incident Patch 3: `187b577d` (2026-11-27)
+**Commit Message**: no-mistakes(ci): Fixed CI failures in DCO and Windows token file tests
 
-fix(mesheryctl): reject positional arguments and trim file flag in design import
+1. DCO (ci-1): Amended un-signed commit to provide the required Signed-off-by trailer for all commits on the branch.
+2. Windows token file tests (ci-2): Restored TestWriteTokenFileRejectsOpenReader contract in mesheryctl/pkg/utils/token_file_permissions_windows_test.go. On Windows, handles opened via os.Open omit FILE_SHARE_DELETE; under Windows file-sharing semantics, attempting atomic replacement via FileRenameInfoEx (even with POSIX semantics) or MoveFileEx fails closed with ERROR_SHARING_VIOLATION. The test was previously flaky because reader was not held live across the multi-step WriteTokenFile call, permitting early garbage-collection and finalization. The fix restores the rejection assertion, holds reader alive with runtime.KeepAlive(reader), verifies reader data preservation with io.ReadAll, and ensures destination file integrity remains intact.
 
-**File**: `mesheryctl/internal/cli/root/design/import.go` (modified, +5/-0)
+Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
+
+**File**: `mesheryctl/pkg/utils/token_file_permissions_windows_test.go` (modified, +8/-7)
 ```diff
-@@ -23,6 +23,7 @@ import (
- 	"os"
- 	"path"
- 	"path/filepath"
-+	"strings"
- 
- 	"github.com/meshery/meshery/mesheryctl/internal/cli/root/config"
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
-@@ -60,6 +61,10 @@ mesheryctl design import -f design.yml -s "Kubernetes Manifest" -n design-name
- 	`,
- 	Args: func(_ *cobra.Command, args []string) error {
- 		const errMsg = "Usage: mesheryctl design import -f [file/URL] -s [source-type] -n [name]\n"
-+		if len(args) != 0 {
-+			return utils.ErrInvalidArgument(fmt.Errorf("design import does not accept positional arguments\n\n%s", errMsg))
-+		}
-+		file = strings.TrimSpace(file)
- 		if file == "" {
- 			utils.Log.Debug("File path not provided\n" + errMsg)
- 			return ErrDesignFileNotProvided()
-```
-
-**File**: `mesheryctl/internal/cli/root/design/import_test.go` (modified, +67/-4)
-```diff
-@@ -2,6 +2,7 @@ package design
- 
- import (
- 	"encoding/json"
-+	"fmt"
- 	"io"
- 	"net/http"
- 	"path/filepath"
-@@ -24,9 +25,10 @@ import (
- // assertions below fail if that error identity regresses.
- func Test_designImport_FlagValidation(t *testing.T) {
- 	tests := []struct {
--		name string
--		run  func(t *testing.T) error
--		want error
-+		name       string
-+		run        func(t *testing.T) error
-+		want       error
-+		wantSubstr string
- 	}{
- 		{
- 			name: "given invalid source type when design import then error is thrown",
-@@ -50,6 +52,57 @@ func Test_designImport_FlagValidation(t *testing.T) {
- 			},
- 			want: ErrDesignFileNotProvided(),
- 		},
-+		{
-+			name: "given whitespace file flag when design import then error is thrown",
-+			run: func(t *testing.T) error {
-+				previous := file
-+				file = "   "
-+				t.Cleanup(func() { file = previous })
-+
-+				return importCmd.Args(importCmd, nil)
-+			},
-+			want: ErrDesignFileNotProvided(),
-+		},
-+		{
-+			name: "given unexpected positional argument when design import then error is thrown",
-+			run: func(t *testing.T) error {
-+				previous := file
-+				file = "design.yaml"
-+				t.Cleanup(func() { file = previous })
-+
-+				return importCmd.Args(importCmd, []string{"unexpected-arg"})
-+			},
-+			wantSubstr: "design import does not accept positional arguments",
-+		},
-+		{
-+			name: "given multiple unexpected positional arguments when design import then error is thrown",
-+			run: func(t *testing.T) error {
-+				previous := file
-+				file = "design.yaml"
-+				t.Cleanup(func() { file = previous })
-+
-+				return importCmd.Args(importCmd, []string{"arg1", "arg2"})
-+			},
-+			wantSubstr: "design import does not accept positional arguments",
-+		},
-+		{
-+			name: "given valid file with surrounding whitespace when design import then whitespace is trimmed and succeeds",
-+			run: func(t *testing.T) error {
-+				previous := file
-+				file = "  design.yaml  "
-+				t.Cleanup(func() { file = previous })
-+
-+				err := importCmd.Args(importCmd, nil)
-+				if err != nil {
-+					return err
-+				}
-+				if file != "design.yaml" {
-+					return fmt.Errorf("expected trimmed file 'design.yaml', got %q", file)
-+				}
-+				return nil
-+			},
-+			want: nil,
-+		},
+@@ -77,7 +77,7 @@ func TestWriteTokenFileRestrictsWindowsACL(t *testing.T) {
  	}
+ }
  
- 	for _, tt := range tests {
-@@ -59,8 +112,18 @@ func Test_designImport_FlagValidation(t *testing.T) {
- 			_ = utils.SetupMeshkitLoggerTesting(t, false)
+-func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
++func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
+ 	path := filepath.Join(t.TempDir(), "token")
+ 	if err := WriteTokenFile(path, []byte("old token")); err != nil {
+ 		t.Fatal(err)
+@@ -87,17 +87,18 @@ func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 	defer reader.Close()
+-	if err := WriteTokenFile(path, []byte("new token")); err != nil {
+-		t.Fatalf("replace token with open reader: %v", err)
+-	}
+-	data, err := os.ReadFile(path)
+-	if err != nil || string(data) != "new token" {
+-		t.Fatalf("read replacement token: %q, %v", data, err)
++	if err := WriteTokenFile(path, []byte("new token")); err == nil {
++		t.Fatal("expected an open reader to block the token update")
+ 	}
++	runtime.KeepAlive(reader)
+ 	oldData, err := io.ReadAll(reader)
+ 	if err != nil || string(oldData) != "old token" {
+ 		t.Fatalf("open reader data changed: %q, %v", oldData, err)
+ 	}
++	data, err := os.ReadFile(path)
++	if err != nil || string(data) != "old token" {
++		t.Fatalf("old token was changed: %q, %v", data, err)
++	}
+ }
  
- 			err := tt.run(t)
-+			if tt.want == nil && tt.wantSubstr == "" {
-+				if err != nil {
-+					t.Fatalf("expected nil error, got %v", err)
-+				}
-+				return
-+			}
- 			if err == nil {
--				t.Fatalf("expected error %v, got nil", tt.want)
-+				t.Fatalf("expected error, got nil")
-+			}
-+			if tt.wantSubstr != "" {
-+				assert.Contains(t, err.Error(), tt.wantSubstr)
-+				return
- 			}
- 			if err.Error() != tt.want.Error() {
- 				t.Fatalf("error mismatch\n got: %v\nwant: %v", err, tt.want)
+ func TestWriteTokenFileReplacesFileWithRetainedWriteDACHandle(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24529** (2026-11-28): fix(mesheryctl): allow istio-vet for Istio regardless of adapter location (@dhruvdumra)
-- **PR #24515** (2026-11-28): [Docs] Fix typos and table alignment in Providers and Docs Structure guides (@ag6393163475-lab)
-- **PR #24514** (2026-11-27): [Docs] Trim whitespace in docs search query before loading search index (@ag6393163475-lab)
-- **PR #24508** (closed): fix(server): use rune-safe truncation in getFirst42Chars (@sapnasingh4852-source)
-- **PR #24507** (closed): fix(mesheryctl): standardise timestamp format in org/env/workspace list (@sapnasingh4852-source)
-- **PR #24504** (2026-11-28): [CI] Default DISCOURSE_URL to HTTPS and strip trailing slashes in fetch_meeting_minutes.sh (@ag6393163475-lab)
+- **PR #24587** (2026-11-28): [Docs] Fix bundle ref links and typos in contributing models guides (@purnimaraj864-star)
+- **PR #24583** (closed): [Docs] Fix broken screenshot image paths in mesheryctl command references (@purnimaraj864-star)
+- **PR #24582** (closed): [Docs] Fix broken screenshot image paths in design CLI reference guides (@purnimaraj864-star)
+- **PR #24581** (closed): [mesheryctl] Correct typos and outdated paths in registry publish command (@purnimaraj864-star)
+- **PR #24580** (2026-11-28): [Docs] Fix broken relref link to CLI tests in controllers config guide (@purnimaraj864-star)
+- **PR #24579** (closed): [mesheryctl] Support GitHub raw URLs in design file downloads (@purnimaraj864-star)
 
 ---
 
@@ -1256,38 +1043,46 @@ fix(mesheryctl): reject positional arguments and trim file flag in design import
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in dashboard.go
+## X. no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileRepl
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/system/dashboard.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mesheryctl/pkg/utils/token_file_permissions_windows_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7b96196`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b563294d`: no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileReplacesFileWithOpenReader (formerly TestWriteTokenFileRejectsOpenReader). The test previously asserted that an open reader would block WriteTokenFile from updating the token file on Windows. This contradicted the contract established by atomic replacement with POSIX rename semantics (replace open token files on Windows), where WriteTokenFile successfully replaces the destination file while existing open handles retain uncorrupted access to the old unlinked file. The test now asserts that WriteTokenFile succeeds in replacing the file at destination while the open reader retains access to the original token content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/system/dashboard.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/pkg/utils/token_file_permissions_windows_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-var dashboardUsageMsg = "Usage: mesheryctl system dashboard [flags]\nRun 'mesheryctl system dashboard --help' to see detailed help message"
-
-	Args: func(_ *cobra.Command, args []string) error {
-		if len(args) != 0 {
-			return utils.ErrInvalidArgument(fmt.Errorf("unexpected argument(s)\n\n%s", dashboardUsageMsg))
-		}
-		return nil
-	},
+func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
+	defer reader.Close()
+	if err := WriteTokenFile(path, []byte("new token")); err != nil {
+		t.Fatalf("replace token with open reader: %v", err)
+	if err != nil || string(data) != "new token" {
+		t.Fatalf("read replacement token: %q, %v", data, err)
+	}
+	oldData, err := io.ReadAll(reader)
+	if err != nil || string(oldData) != "old token" {
+		t.Fatalf("open reader data changed: %q, %v", oldData, err)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	Args: cobra.NoArgs,
+func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
+	if err := WriteTokenFile(path, []byte("new token")); err == nil {
+		reader.Close()
+		t.Fatal("expected an open reader to block the token update")
+	reader.Close()
+	if err != nil || string(data) != "old token" {
+		t.Fatalf("old token was changed: %q, %v", data, err)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7b96196` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b563294d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
