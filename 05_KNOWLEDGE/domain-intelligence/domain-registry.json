@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T00:56:14.947Z",
+  "last_updated": "2026-11-29T01:05:06.289Z",
   "total_records": 2944,
   "domains": {
     "A": {
@@ -11924,8 +11924,8 @@
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "repository": "callstack/react-native-paper",
-      "content_hash": "a3eb315c77b4c56075c86bc2c15b7b641f343e92d25cfaa52abc5e593e0b725e",
-      "created_at": "2026-11-26T18:41:44.744Z"
+      "content_hash": "a43edc21fe83044594e7179f2b34e625866a010e7697f22491349ac57c6b6e7d",
+      "created_at": "2026-11-29T01:04:59.506Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants",
@@ -12011,8 +12011,8 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-learnings-design-intelligence-callstack-react-nativ.md",
       "repository": "callstack-react-native-paper-learnings",
-      "content_hash": "1fa3e1d9366aa19a3c230e78609ae9b6a00342d9bd8aaf52969d6f1719f9a2ed",
-      "created_at": "2026-11-26T18:41:58.601Z"
+      "content_hash": "a75b781cd63d05291c7d55bf836afe7b039d9a3173ab519c848467f9f0b374d3",
+      "created_at": "2026-11-29T01:05:05.288Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants",
@@ -15735,8 +15735,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "5bd5bb6979fc353092bb33c3e017a8d9a9eede88ab2169c2a34e5c74746ce7ef",
-      "created_at": "2026-11-29T00:47:13.357Z"
+      "content_hash": "3f8f7034b23be1f4dbdadd51f8bc48bba055e3d701e2c9492154bc01e4b4c951",
+      "created_at": "2026-11-29T01:05:06.289Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -45040,8 +45040,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-OCR-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-research-knowledge-intelligence-openbmb-minicpm-ocr-1.md",
       "repository": "openbmb/MiniCPM-OCR-1.0",
-      "content_hash": "13a876c89e34471ebe2604ce760df58e0d200763c0660c6c1602307552fa46f1",
-      "created_at": "2026-11-25T11:30:01.109Z"
+      "content_hash": "df4f34f3f7f2d8cdcf0b5c794c8cac856436f453b783be8970c22992bd1fa0b0",
+      "created_at": "2026-11-29T01:04:52.935Z"
     },
     "DOM-D-776ABDA3": {
       "record_id": "DOM-D-776ABDA3",
@@ -45091,8 +45091,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-ocr-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-learnings-research-knowledge-intelligence-hf-openbmb-.md",
       "repository": "hf-openbmb-minicpm-ocr-1.0-learnings",
-      "content_hash": "5c70218a7ed4742eb2d3f02c544101820472ee5e4676041dc153940ce214b483",
-      "created_at": "2026-11-25T11:30:53.954Z"
+      "content_hash": "9a24b94346cc99d6085ba4918aae4a76dc99ad27f8826673621150c78eca2c13",
+      "created_at": "2026-11-29T01:05:04.607Z"
     },
     "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants",

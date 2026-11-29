@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T18:41:58.242Z",
+  "timestamp": "2026-11-29T01:05:04.967Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-react-native-paper-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-react-native-paper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T18:41:58.242Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T01:05:04.967Z`  
 > **Learning ID**: `LEARN-EVO-callstack-react-native-paper-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source**: github ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
-> **Source Version**: `63a3d5ac`  
+> **Source Version**: `7fc418c5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T18:41:42.923Z  
+> **Timestamp**: 2026-11-29T01:04:57.895Z  
 > **Learning ID**: `learn-github-callstack-react-native-paper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T18:41:42.918Z  
+> **Harvest Timestamp**: 2026-11-29T01:04:57.890Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Material Design for React Native (Android & iOS)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 14501 stars
+- **Stars / Engagement**: 14503 stars
 
 ---
 
@@ -1309,562 +1309,428 @@ export const getDestinationA11yProps = (active: boolean | undefined) =>
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c420b90e` (2026-11-24)
-**Commit Message**: docs: fill 6.x guide gaps and fix the home and version selector links (#5307)
+### Incident Patch 1: `5a133383` (2026-11-27)
+**Commit Message**: feat(motion): adopt spring tokens and add shared CSS-transition helper (#5112)
 
-Fills ten gaps in the 6.x guides found while checking 6.0.0-alpha.4, and fixes two kinds of broken links on the docs site. Nothing changes in the code.
-
-- IconButton: a table of the five sizes with their container and default icon, and how to map a 5.x number (pass it as `iconSize` and pick the closest container, so `size={80}` becomes `size="large" iconSize={80}`). The 48dp hit slop follows the named size, so a button made smaller through `style` needs its own `hitSlop`.
-- TextInput: `supportingText` shows whenever it is set, so the After sample passes the message only while it applies, and the field grows by a line when it appears. With `error` and no `endAccessory`, the field draws an `alert-circle` icon at its end.
-- Accessibility props: `Drawer.Item` and `Drawer.CollapsedItem` also pass `accessibilityLabel` to their outer container.
-- Dialog: the `Dialog.Actions` replacement sets `columnGap`, which wins over a later `gap` on Android and iOS but not on the web.
-- Theming: how to type a partial theme kept in a variable with `ProviderProps['theme']`, linked from the ThemeProvider section of the migrati
-
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +32/-4)
-```diff
-@@ -350,13 +350,13 @@ As with `roundness`, Paper ignores these keys, and TypeScript reports them in th
-  </PaperProvider>
- ```
- 
--A full theme, such as `DarkTheme` or the theme `useTheme()` returns, gives the same result as before, except that custom keys of the theme above it are kept. The `theme` prop is now typed as a partial `Theme`, as on `PaperProvider`, so TypeScript reports a value that isn't a theme, such as a number, and keys the theme doesn't have, such as `roundness`. The `theme` prop of a component returned by `withTheme` gets the same type, and the component you wrap must take a `Theme` in its `theme` prop. A `ThemeProvider` without a `theme` now passes the theme above it on. In 5.x it gave its children the default light theme. To keep that, pass `theme={LightTheme}`.
-+A full theme, such as `DarkTheme` or the theme `useTheme()` returns, gives the same result as before, except that custom keys of the theme above it are kept. The `theme` prop is now typed as a partial `Theme`, as on `PaperProvider`, so TypeScript reports a value that isn't a theme, such as a number, and keys the theme doesn't have, such as `roundness`. To keep a partial theme in a variable, type it as [Simple built-in theme overrides](./theming#simple-built-in-theme-overrides) shows. The `theme` prop of a component returned by `withTheme` gets the same type, and the component you wrap must take a `Theme` in its `theme` prop. A `ThemeProvider` without a `theme` now passes the theme above it on. In 5.x it gave its children the default light theme. To keep that, pass `theme={LightTheme}`.
- 
- ### Accessibility props
- 
- Components now use React Native's `aria-*` props and `role` instead of the `accessibility*` props. `accessibilityLabel` is now `aria-label`, the `accessibilityRole` of `Button` is now `role`, and the `accessibilityState` of `FAB` and `Menu.Item` is now `aria-checked` and `aria-selected`.
- 
--`Checkbox.Item`, `RadioButton.Item`, `FAB`, `Menu.Item`, `List.Accordion` and `Switch` no longer accept `accessibilityLabel`, so TypeScript reports an error. Components whose props extend React Native's view props, such as `Button`, `Chip` and `DataTable.Pagination`, still compile with the old props, but pass them to their outer container instead of the element they used to label.
-+`Checkbox.Item`, `RadioButton.Item`, `FAB`, `Menu.Item`, `List.Accordion` and `Switch` no longer accept `accessibilityLabel`, so TypeScript reports an error. Components whose props extend React Native's view props, such as `Button`, `Chip`, `DataTable.Pagination`, `Drawer.Item` and `Drawer.CollapsedItem`, still compile with the old props, but pass them to their outer container instead of the element they used to label.
- 
- Props that label a part of a component keep their names, e.g. `closeIconAccessibilityLabel` on `Chip` and `dismissAccessibilityLabel` on `Modal`.
- 
-@@ -905,6 +905,8 @@ The icon is 24dp, in `theme.colors.secondary`. `Dialog.Icon`'s `color` and `size
- </View>
- ```
- 
-+If your 5.x style set its own `gap`, drop `columnGap` from the copied style or set it to your value. On Android and iOS, `columnGap` wins over `gap`, so a `{ gap: 12 }` added after it still leaves 8dp between the buttons there. On the web the later of the two wins, so the same style gives 12.
-+
- ### Menu
- 
- The `overlayAccessibilityLabel` prop was renamed to `dismissAccessibilityLabel`:
-@@ -1096,10 +1098,12 @@ const [value, setValue] = React.useState('');
-   label="Email"
-   error={hasError}
-   disabled={isDisabled}
--  supportingText="Enter a valid email"
-+  supportingText={hasError ? 'Enter a valid email' : undefined}
- />
- ```
- 
-+`supportingText` has no `visible` prop: it shows whenever you pass it, whatever `error` is, so pass the message only while it applies. The field then grows by a line when the message appears, where a hidden 5.x `HelperText` kept its height. An empty string doesn't keep that line either.
-+
- A `HelperText` that isn't tied to one input, such as an error under a group of inputs, has no `supportingText` to move to. Render a `Text` in the theme's error color instead:
- 
- ```tsx
-@@ -1155,6 +1159,10 @@ hover and uses `primary`, or `error` for an invalid field. A disabled field uses
- the disabled colors even when `error` is set. On web it keeps `aria-invalid`; on
- Android and iOS the error text stays in its hint.
- 
-+With `error` and no `endAccessory`, the field draws an `alert-circle` icon in
-+the error color at its end, which takes room from the input. 5.x drew no icon
-+there. Any `endAccessory` replaces it, even one that renders nothing.
-+
- If your app was written for a 6.0 alpha build: the input text, prefix and suffix
- of a disabled field were dimmed twice there. They are now dimmed once, to 38%
- opacity as in 5.x, so they are more visible than in the alpha builds.
-@@ -1553,7 +1561,15 @@ The colors at rest changed too. In 5.x, a `contained` or `contained-tonal` butto
- 
- #### Size
- 
--`size` is a named scale: `'extra-small' | 'small' | 'medium' | 'large' | 
-```
-
-**File**: `docs/6.x/docs/guides/rtl.md` (modified, +2/-0)
-```diff
-@@ -51,6 +51,8 @@ export default function Main() {
- }
- ```
- 
-+A `PaperProvider` inside another one doesn't take the direction of the one above it. Without its own `direction`, it falls back to `I18nManager`, which is always left-to-right on the Web, so Paper's components inside it use the left-to-right direction. Pass `direction` to the nested `PaperProvider` too, or use [`ThemeProvider`](./theming#applying-a-theme-to-part-of-the-app) when that part of the app only needs a different theme.
-+
- ## Overriding direction for a subtree
- 
- Use `LocaleProvider` to override the direction for a specific part of the tree without affecting the rest of the app:
-```
-
-**File**: `docs/6.x/docs/guides/theming.mdx` (modified, +24/-0)
-```diff
-@@ -415,6 +415,30 @@ export default function Main() {
- }
- ```
- 
-+`Theme` requires every key, so it doesn't fit a partial theme kept in a variable. Type the variable with `ProviderProps['theme']`, the type that the `theme` props of `PaperProvider`, `ThemeProvider` and Paper's components take:
-+
-+```tsx
-+import * as React from 'react';
-+import { PaperProvider, type ProviderProps } from 'react-native-paper';
-+import App from './src/App';
-+
-+const theme: ProviderProps['theme'] = {
-+  colors: {
-+    primary: 'tomato',
-+  },
-+};
-+
-+export default function Main() {
-+  return (
-+    <PaperProvider theme={theme}>
-+      <App />
-+    </PaperProvider>
-+  );
-+}
-+```
-+
-+The type includes `undefined`. If the variable must always hold a theme, type it with `NonNullable<ProviderProps['theme']>`.
-+
- ### Advanced theme overrides
- 
- If you need to modify the built-in theme schema by adding a new property or changing its type, you need to follow these steps:
-```
-
-**File**: `docs/6.x/index.mdx` (modified, +1/-4)
-```diff
-@@ -5,11 +5,8 @@ hero:
-   tagline: Paper is a collection of customizable and production-ready components for React Native, following Google’s Material Design guidelines.
-   actions:
-     - text: Get started
--      link: /docs/guides/getting-started
-+      link: /6.x/docs/guides/getting-started
-       theme: brand
--    - text: Try on Snack
--      link: https://snack.expo.dev/@react-native-paper/react-native-paper-example_v5
--      theme: alt
- features:
-   - title: Production-ready components
-     details: Buttons, inputs, lists, cards, menus, dialogs, navigation, and feedback patterns built for day-to-day product work.
-```
-
-**File**: `docs/src/data/versionRouteFallbacks.json` (modified, +8/-0)
-```diff
-@@ -2,10 +2,18 @@
-   "next": {
-     "/docs/components/Checkbox/CheckboxAndroid": "/6.x/docs/components/Checkbox/Checkbox",
-     "/docs/components/Checkbox/CheckboxIOS": "/6.x/docs/components/Checkbox/Checkbox",
-+    "/docs/components/Dialog/DialogActions": "/6.x/docs/components/Dialog/Dialog",
-+    "/docs/components/Dialog/DialogContent": "/6.x/docs/components/Dialog/Dialog",
-+    "/docs/components/Dialog/DialogIcon": "/6.x/docs/components/Dialog/Dialog",
-+    "/docs/components/Dialog/DialogScrollArea": "/6.x/docs/components/Dialog/Dialog",
-+    "/docs/components/Dialog/DialogTitle": "/6.x/docs/components/Dialog/Dialog",
-     "/docs/components/FAB/AnimatedFAB": "/6.x/docs/components/FAB/FAB",
-     "/docs/components/FAB/FABGroup": "/6.x/docs/components/FAB/FAB",
-     "/docs/components/HelperText/HelperText": "/6.x/",
-     "/docs/components/TextInput/TextInputAffix": "/6.x/docs/components/TextInput/TextInput",
-+    "/docs/components/ToggleButton/ToggleButton": "/6.x/docs/guides/migration#togglebutton",
-+    "/docs/components/ToggleButton/ToggleButtonGroup": "/6.x/docs/guides/migration#togglebutton",
-+    "/docs/components/ToggleButton/ToggleButtonRow": "/6.x/docs/guides/migration#togglebutton",
-     "/docs/guides/migration-guide-to-5.0": "/6.x/docs/guides/migration"
-   },
-   "stable": {
-```
-
----
-
-### Incident Patch 2: `e4256fd0` (2026-11-24)
-**Commit Message**: docs(migration): fix the Switch, IconButton, TextInput and Dialog notes (#5306)
-
-Corrects four places in the 6.x migration guide that were wrong or silent, and adds two IconButton color changes it didn't mention. Nothing changes in the code.
-
-- Focus indicator: since #5222 a `Switch` without `onValueChange` is read-only, so it isn't a keyboard stop and never rings. The paragraph now links to Switches without `onValueChange`. A `Drawer.CollapsedItem` without `onPress` is still a keyboard stop.
-- IconButton: `filled` and `tonal` draw at rest the colors 5.x used only when selected (5.x drew a `surfaceVariant` container until then). Mode names shows how to keep the 5.x look with `containerColor` and `iconColor`, and the `selected={false}` section says its After samples don't keep it.
-- IconButton: a selected `tonal` button draws `secondary` with `onSecondary`, so a 5.x tonal toggle that is off now looks like one that was on. The `outlined` outline uses `outlineVariant` instead of `outline`, also when disabled.
-- TextInput: the `iconSize` sample passes the props `endAccessory` gives it, so it type checks.
-- Dialog: a dialog without `content` keeps the content area's 24dp bottom padding,
-
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +45/-3)
-```diff
-@@ -415,7 +415,7 @@ Interactive components now draw the Material Design 3 keyboard focus indicator:
- 
- Components that fill a clipping container or touch their neighbours draw the ring 3dp inside their edge instead: `List.Item`, `List.Accordion`, `Checkbox.Item`, `RadioButton.Item`, `Menu.Item`, the `FAB.Menu` items, `Drawer.Item`, the `BottomNavigation` tabs, `DataTable.Row`, `DataTable.Cell`, `DataTable.Title` and `SegmentedButtons`. `Drawer.CollapsedItem` draws it around its icon and label, 2dp clear of the active indicator. `FAB` and `Switch` draw this ring instead of their own, and `Checkbox` keeps its circular ring around the state layer.
- 
--A `TouchableRipple`, and every component built on it, rings only while it can be pressed. A disabled one shows no ring. One with no touch handler and no `disabled` is the plain view described in [TouchableRipple without a press handler](#touchableripple-without-a-press-handler): it isn't a keyboard stop, so it never rings. This applies to `TouchableRipple` only: a `Switch` or `Drawer.CollapsedItem` without a handler is still a keyboard stop and rings.
-+A `TouchableRipple`, and every component built on it, rings only while it can be pressed. A disabled one shows no ring. One with no touch handler and no `disabled` is the plain view described in [TouchableRipple without a press handler](#touchableripple-without-a-press-handler): it isn't a keyboard stop, so it never rings. This applies to `TouchableRipple` only: a `Drawer.CollapsedItem` without `onPress` is still a keyboard stop and rings. A `Switch` without `onValueChange` is read-only, so it isn't a keyboard stop and never rings, as [Switches without `onValueChange`](#switches-without-onvaluechange) explains.
- 
- An outward ring sits outside the component, so a scroll view or a container with `overflow: 'hidden'` clips it, and a neighbour that touches the component can cover it. Chips in a horizontal `ScrollView`, or a `TouchableRipple` that fills the width of a scroll view, show only part of the ring. Give the container 5dp of padding, or pass `focusRing="inward"` where the component takes it:
- 
-@@ -778,6 +778,8 @@ The new **`actions`** prop is more customizable because it accepts **`React.Reac
- />
- ```
- 
-+A dialog without `content` still renders the content area with its 24dp bottom padding, so a dialog with only a `title` and `actions` has 40dp between them instead of 16dp in 5.x, and one with only `actions` places them 48dp below the top of the dialog instead of 24dp. To keep the 5.x spacing, pass `contentProps={{ style: { paddingBottom: 0 } }}`.
-+
- #### Dialog actions
- 
- The dialog no longer injects `compact` on its action buttons, and the default [`Button`](#button) mode is now `filled`. Add `mode="text"` to each button. At the default `small` size, the buttons are **40dp** tall, the Material Design 3 size for dialog actions. The `compact` text buttons in 5.x were **38dp** tall. For a more compact look, also add `size="extra-small"`, which is **32dp** tall:
-@@ -1043,10 +1045,14 @@ const [value, setValue] = React.useState('');
- 
- ```tsx
- // Before (v5)
--<TextInput.Icon icon="magnify" size={20} />
-+<TextInput right={<TextInput.Icon icon="magnify" size={20} />} />
- 
- // After (v6)
--<TextInput.Icon icon="magnify" iconSize={20} />
-+<TextInput
-+  endAccessory={(props) => (
-+    <TextInput.Icon {...props} icon="magnify" iconSize={20} />
-+  )}
-+/>
- ```
- 
- #### Label and supporting text
-@@ -1506,6 +1512,27 @@ An accordion with a `left` element now indents only its `List.Item` children. An
- <IconButton icon="camera" mode="tonal" onPress={onPress} />
- ```
- 
-+The colors at rest changed too. In 5.x, a `contained` or `contained-tonal` button that wasn't `selected` drew a `surfaceVariant` container, with a `primary` icon for `contained` and an `onSurfaceVariant` icon for `contained-tonal`. Only a selected one drew `primary` with an `onPrimary` icon, or `secondaryContainer` with an `onSecondaryContainer` icon. In 6.x, `filled` and `tonal` draw those colors at rest. To keep the 5.x look, pass the 5.x colors as `containerColor` and `iconColor`:
-+
-+```tsx
-+<IconButton
-+  icon="camera"
-+  mode="filled"
-+  containerColor={colors.surfaceVariant}
-+  iconColor={colors.primary}
-+  onPress={onPress}
-+/>
-+<IconButton
-+  icon="camera"
-+  mode="tonal"
-+  containerColor={colors.surfaceVariant}
-+  iconColor={colors.onSurfaceVariant}
-+  onPress={onPress}
-+/>
-+```
-+
-+`outlined` keeps its name, but its outline uses `outlineVariant` instead of `outline`, and keeps it when disabled instead of switching to `surfaceDisabled`. A theme that set `colors.outline` to restyle outlined icon buttons sets `outlineVariant` now.
-+
- #### Size
- 
- `size` is a named scale: `'extra-small' | 'small' | 'medium' | 'large' | 'extra-large'`, the same names as `Button`. It defaults to `'small'`, which still uses a 24dp icon.
-@@ -1600,6 +1627,21 @@ For `filled`, the default and toggle-on containers use `primary`. Toggle-off (`s
- />
- ```
- 
-+Neither keeps the 5.x look, a
-```
-
----
-
-### Incident Patch 3: `63a3d5ac` (2026-11-25)
-**Commit Message**: fix(touchable-ripple): paint the web hover on top of the style background (#5242)
-
-* fix(touchable-ripple): paint web hover on top of style background
-
-* fix(touchable-ripple): skip web hover for a non-string ripple color
-
-* fix(touchable-ripple): adress sentinel comments
-
-* fix(touchable-ripple): adress sentinel comments
-
-* docs(touchable-ripple): note that the web hover no longer fades
-
-* test(touchable-ripple): type the Pressable mock with PressableProps
-
----------
+Badge, Checkbox, TextInput and SegmentedButtons move onto the motion tokens, with a shared `getTransition` helper for CSS transitions in `theme/tokens/sys/motion.ts`. TextInput's label float and active border become CSS transitions that follow `PaperProvider`'s `reduceMotion` instead of the OS setting, its label follows the value when `clear()` runs, and label position changes from layout (accessories, RTL) animate too. SegmentedButtons' checkmark springs with the `fast.spatial` token, as Switch and FAB do, and Badge eases with `standard`. The code instructions gain the rule to gate every animation on `useReduceMotion()`.
 
 Co-authored-by: Luke Walczak <[REDACTED_EMAIL]>
+Co-authored-by: Nikolay Arefyeu <[REDACTED_EMAIL]>
 
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +2/-0)
+**File**: `.github/instructions/code.instructions.md` (modified, +1/-0)
 ```diff
-@@ -1024,6 +1024,8 @@ The close button (`onClose`) now fills the trailing 34dp column reserved for it,
- 
- `TouchableRipple` draws the keyboard focus ring and takes a new `focusRing` prop. See [Focus indicator](#focus-indicator).
- 
-+On web, the hover layer is now a CSS background image. It paints on top of a `backgroundColor` that you set through `style`. While the touchable is hovered, it replaces a `backgroundImage`, such as a gradient, that you set through `style`. The hover layer no longer fades in and out. It shows and hides at once, as in Material Web.
-+
- ### Drawer
- 
- The `Drawer` API is unchanged in Paper 6.x. No props were renamed, removed, or given new defaults. `Drawer.Item`, `Drawer.CollapsedItem` and `Drawer.Section` were realigned with the current Material Design 3 navigation drawer spec, so their appearance changes:
+@@ -62,6 +62,7 @@ applyTo: '**/*.{ts,tsx,js,jsx}'
+ - Prefer animating only `transform` and `opacity` unless another property is required.
+ - Verify that animations handle rapid state changes, gestures, interruption, and cancellation. Stale completion callbacks must not leave rendered state, focus, or component callbacks inconsistent.
+ - Check that duration and easing feel appropriate for the platform and interaction.
++- Gate every Paper animation on `useReduceMotion()`, opacity and color included: when it is `true`, jump to the end state. With `getTransition`, pass `reduceMotion`; with Reanimated, also set `reduceMotion: ReduceMotion.Never` so the OS setting doesn't override `reduceMotion="off"`.
+ - Keep continuous gesture work off the JavaScript thread when responsiveness requires it, using Gesture Handler and Reanimated where appropriate.
+ - Measure dimensions near animation start when this provides current values and avoids extra state.
+ - Verify text and UI elements do not overlap or overflow at supported screen sizes.
 ```
 
-**File**: `src/components/TouchableRipple/TouchableRipple.tsx` (modified, +13/-4)
+**File**: `docs/6.x/docs/guides/theming.mdx` (modified, +1/-1)
 ```diff
-@@ -11,7 +11,12 @@ import color from 'color';
+@@ -149,7 +149,7 @@ Paper merges a custom theme onto `DarkTheme` when it sets `dark: true`, and onto
  
- import type { PressableProps, PressableStateCallbackType } from './Pressable';
- import { Pressable } from './Pressable';
--import { IDLE_STATE, getTouchableRippleColors, resolveChildren } from './utils';
-+import {
-+  IDLE_STATE,
-+  getHoverStyle,
-+  getTouchableRippleColors,
-+  resolveChildren,
-+} from './utils';
- import { SettingsContext } from '../../core/settings';
- import type { Settings } from '../../core/settings';
- import { useInternalTheme } from '../../core/theming';
-@@ -352,12 +357,13 @@ const TouchableRipple = ({
-       {...mergeDataSetProps(rest, ring.dataSetProps)}
-       style={(state) => [
-         styles.touchable,
-+        !isInteractive && styles.disabled,
-+        typeof style === 'function' ? style(state) : style,
-+        // After `style`, so a background set there does not hide the hover.
-+        state.hovered && isInteractive && getHoverStyle(hoverColor),
-         // RNW's own `state.focused` fires for mouse clicks too, which is
-         // exactly the distinction `:focus-visible` exists to make.
-         // https://github.com/necolas/react-native-web/issues/1849
--        state.hovered && isInteractive && { backgroundColor: hoverColor },
--        !isInteractive && styles.disabled,
--        typeof style === 'function' ? style(state) : style,
-         ...ring.style,
-       ]}
-     >
-@@ -404,6 +410,9 @@ const styles = StyleSheet.create({
-     position: 'relative',
-     ...(Platform.OS === 'web' && {
-       cursor: 'pointer',
-+      // Eases a `backgroundColor` change from `style`, such as a row that
-+      // becomes selected. The hover layer is a gradient, which CSS can't
-+      // transition, so hover shows at once, as in Material Web (15ms).
-       transition: '150ms background-color',
-     }),
-   },
+ It works the same whether or not you pass a custom `theme`. With `'auto'`, Paper starts from the setting the device had when the app launched and follows every change after that.
+ 
+-When reduce motion is on, Paper's components skip their animations. A few still move: the `ActivityIndicator` rotation, the indeterminate `ProgressBar` and the `TouchableRipple` ripple on web. The `TextInput` label and active indicator follow only the device setting: they don't read the `reduceMotion` prop.
++When reduce motion is on, Paper's components skip their animations. A few still move: the `ActivityIndicator` rotation, the indeterminate `ProgressBar` and the `TouchableRipple` ripple on web.
+ 
+ To turn Paper's animations off in tests and screenshots, whatever the device setting, pass `reduceMotion="on"`:
+ 
 ```
 
-**File**: `src/components/TouchableRipple/utils.ts` (modified, +15/-1)
+**File**: `src/components/Badge.tsx` (modified, +13/-4)
 ```diff
-@@ -1,4 +1,4 @@
--import type { ColorValue } from 'react-native';
-+import type { ColorValue, ViewStyle } from 'react-native';
+@@ -1,10 +1,14 @@
+ import type { StyleProp, TextProps, TextStyle } from 'react-native';
+ import { StyleSheet } from 'react-native';
  
- import color from 'color';
+-import Animated, { type AnimatedStyle } from 'react-native-reanimated';
++import Animated, {
++  type AnimatedStyle,
++  type CSSStyle,
++} from 'react-native-reanimated';
  
-@@ -96,3 +96,17 @@ export const getRippleColorFromContent = ({
-     return undefined;
-   }
- };
-+
-+/**
-+ * The hover layer of a touchable on web. It is a background image, so it
-+ * paints on top of a background color that `style` sets, such as the color of
-+ * a selected row, and it keeps the border radius of the touchable.
-+ *
-+ * While the touchable is hovered, this layer replaces a `backgroundImage` that
-+ * `style` sets. A color that is not a string cannot go in a CSS gradient, so
-+ * it gets no hover layer.
-+ */
-+export const getHoverStyle = (hoverColor: ColorValue): ViewStyle | undefined =>
-+  typeof hoverColor === 'string'
-+    ? { backgroundImage: `linear-gradient(${hoverColor}, ${hoverColor})` }
-+    : undefined;
-```
-
-**File**: `src/components/__tests__/TouchableRippleHoverWeb.test.tsx` (added, +135/-0)
-```diff
-@@ -0,0 +1,135 @@
-+import * as React from 'react';
-+import { Platform, PlatformColor, Text } from 'react-native';
-+
-+import {
-+  afterEach,
-+  beforeEach,
-+  describe,
-+  expect,
-+  it,
-+  jest,
-+} from '@jest/globals';
-+import color from 'color';
-+
-+import { render, screen } from '../../test-utils';
-+import { LightTheme } from '../../theme/schemes';
-+import type { PressableProps } from '../TouchableRipple/Pressable';
-+// The bare specifier resolves to .native under the jest preset, so the web file
-+// needs the extension or it never runs.
-+import TouchableRipple from '../TouchableRipple/TouchableRipple.tsx';
-+
-+// Jest has no pointer, so the mock renders Pressable as hovered. That is the
-+// state React Native Web passes to the style function under a mouse.
-+jest.mock('../TouchableRipple/Pressable', () => {
-+  const React = require('react');
-+  const { View } = require('react-native');
-+  const hovered = { hovered: true, pressed: false, focused: false };
-+
-+  return {
-+    Pressable: React.forwardRef(
-+      (
-+        { style, children, ...rest }: PressableProps,
-+        ref: React.Ref<unknown>
-+      ) => (
-+        <View
-+          {...rest}
-+          ref={ref}
-+          style={typeof style === 'function' ? style(hovered) : style}
-+        >
-+          {typeof children === 'function' ? children(hovered) : children}
-+        </View>
-+      )
+ import { useInternalTheme } from '../core/theming';
+ import { useReduceMotion } from '../theme/accessibility/ReduceMotionContext';
++import { getTransition } from '../theme/tokens/sys/motion';
+ import { cornerFull } from '../theme/tokens/sys/shape';
+ import type { ThemeProp } from '../theme/types';
+ 
+@@ -65,10 +69,15 @@ const Badge = ({
+   const badgeSize = isLarge ? LARGE_SIZE : SMALL_SIZE;
+   const labelFont = theme.fonts.labelSmall;
+ 
+-  const transitionStyle = {
++  const transitionStyle: CSSStyle<TextStyle> = {
+     opacity: visible ? 1 : 0,
+-    transitionDuration: reduceMotion ? 0 : 150,
+-    transitionProperty: 'opacity',
++    ...getTransition<TextStyle>(
++      theme,
++      'opacity',
++      'short3',
++      'standard',
++      reduceMotion
 +    ),
-+  };
-+});
-+
-+const hoverColor = color(String(LightTheme.colors.stateLayerPressed))
-+  .fade(0.5)
-+  .rgb()
-+  .string();
-+const hoverLayer = `linear-gradient(${hoverColor}, ${hoverColor})`;
-+const rowColor = LightTheme.colors.secondaryContainer;
-+
-+describe('TouchableRipple hover (web)', () => {
-+  const original = Platform.OS;
-+  beforeEach(() => {
-+    Platform.OS = 'web';
-+  });
-+  afterEach(() => {
-+    Platform.OS = original;
-+  });
-+
-+  it('paints the hover layer when style sets no background', async () => {
-+    await render(
-+      <TouchableRipple onPress={() => {}} testID="ripple">
-+        <Text>Button</Text>
-+      </TouchableRipple>
-+    );
-+
-+    expect(screen.getByTestId('ripple')).toHaveStyle({
-+      backgroundImage: hoverLayer,
-+    });
-+  });
-+
-+  it('paints the hover layer on top of a background set through style', async () => {
-+    await render(
-+      <TouchableRipple
-+        onPress={() => {}}
-+        style={{ backgroundColor: rowColor }}
-+        testID="ripple"
-+      >
-+        <Text>Button</Text>
-+      </TouchableRipple>
-+    );
-+
-+    expect(screen.getByTestId('ripple')).toHaveStyle({
-+      backgroundColor: rowColor,
-+      backgroundImage: hoverLayer,
-+    });
-+  });
-+
-+  it('paints the hover layer on top of a background from a style function', async () => {
-+    await render(
-+      <TouchableRipple
-+        onPress={() => {}}
-+        style={() => ({ backgroundColor: rowColor })}
-+        testID="ripple"
-+      >
-+        <Text>Button</Text>
-+      </TouchableRipple>
-+    );
-+
-+    expect(screen.getByTestId('ripple')).toHaveStyle({
-+      backgroundColor: rowColor,
-+      backgroundImage: hoverLayer,
-+    });
-+  });
-+
-+  it('does not paint a hover layer for a ripple color that is not a string', async () => {
-+    await render(
-+      <TouchableRipple
-+        onPress={() => {}}
-+        rippleColor={PlatformColor('systemBlue')}
-+        testID="ripple"
-+      >
-+        <Text>Button</Text>
-+      </TouchableRipple>
-+    );
-+
-+    expect(screen.getByTestId('ripple')).toHaveStyle({
-+      backgroundImage: undefined,
-+    });
-+  });
-+
-+  it('does not paint the hover layer on a disabled touchable', async () => {
-+    await render(
-+      <TouchableRipple onPress={() => {}} disabled testID="ripple">
-+        <Text>Button</Text>
-+      </TouchableRipple>
-+    );
-+
-+    expect(screen.getByTestId('ripple')).not.toHaveStyle({
-+      backgroundImage: hoverLayer,
-+    });
-+  });
-+});
+   };
+ 
+   return (
 ```
 
-**File**: `src/components/__tests__/__snapshots__/TouchableRippleWeb.test.tsx.snap` (modified, +5/-5)
+**File**: `src/components/Checkbox/Checkbox.tsx` (modified, +17/-25)
 ```diff
-@@ -36,9 +36,9 @@ exports[`TouchableRipple (web) does not clip its content when borderless 1`] = `
-       {
-         "position": "relative",
-       },
--      undefined,
-       false,
-       undefined,
-+      undefined,
-     ]
-   }
- >
-@@ -84,9 +84,9 @@ exports[`TouchableRipple (web) renders a touch target behind the children sized
-       {
-         "position": "relative",
-       },
--      undefined,
-       false,
-       undefined,
-+      undefined,
-     ]
-   }
- >
-@@ -144,9 +144,9 @@ exports[`TouchableRipple (web) renders a touch target behind the children sized
-       {
-         "position": "relative",
-       },
--      undefined,
-       false,
-       undefined,
-+      undefined,
-     ]
-   }
- >
-@@ -204,9 +204,9 @@ exports[`TouchableRipple (web) renders no touch target when it is disabled 1`] =
-       {
-         "position": "relative",
-       },
--      undefined,
-       {},
-       undefined,
-+      undefined,
-     ]
-   }
- >
-@@ -270,9 +270,9 @@ exports[`TouchableRipple (web) renders no touch target when there is no hitSlop
-       {
-         "position": "relative",
-       },
--      undefined,
-       false,
-       undefined,
-+      undefined,
-     ]
-   }
- >
+@@ -11,7 +11,6 @@ import type {
+ } from 'react-native';
+ 
+ import Animated, {
+-  cubicBezier,
+   Easing,
+   ReduceMotion,
+   useAnimatedReaction,
+@@ -30,6 +29,7 @@ import { SettingsContext } from '../../core/settings';
+ import { useInternalTheme } from '../../core/theming';
+ import { useReduceMotion } from '../../theme/accessibility/ReduceMotionContext';
+ import { tokens } from '../../theme/tokens';
++import { getTransition } from '../../theme/tokens/sys/motion';
+ import type { ThemeProp } from '../../theme/types';
+ import hasTouchHandler from '../../utils/hasTouchHandler';
+ import { isKeyboardFocusEvent } from '../../utils/isKeyboardFocusEvent';
+@@ -228,52 +228,44 @@ const Checkbox = ({
+   // A disabled ripple effect asks for no press at all.
+   const ownsPress = isInteractive && Boolean(rippleEffectEnabled);
+ 
+-  const fillTransitionTimingFunction = cubicBezier(
+-    ...theme.motion.easing.standard
++  const fillTransition = getTransition<ViewStyle>(
++    theme,
++    ['opacity'],
++    'short2',
++    'standard',
++    reduceMotion
+   );
+ 
+-  const fillTransitionDuration = reduceMotion
+-    ? 0
+-    : theme.motion.duration.short2;
+-
+-  const checkTransitionDuration = reduceMotion
+-    ? 0
+-    : theme.motion.duration.short3;
+-
+-  const checkTransitionTimingFunction = cubicBezier(
+-    ...theme.motion.easing.standard
++  const checkTransition = getTransition<ViewStyle>(
++    theme,
++    ['width', 'opacity'],
++    'short3',
++    'standard',
++    reduceMotion
+   );
+ 
+   const outlineStyle: CSSStyle<ViewStyle> = {
+     borderColor: visual.outlineColor,
+     opacity: selected ? 0 : 1,
+-    transitionDuration: fillTransitionDuration,
+-    transitionProperty: ['opacity'],
+-    transitionTimingFunction: fillTransitionTimingFunction,
++    ...fillTransition,
+   };
+ 
+   const fillStyle: CSSStyle<ViewStyle> = {
+     backgroundColor: visual.containerColor,
+     opacity: selected ? 1 : 0,
+-    transitionDuration: fillTransitionDuration,
+-    transitionProperty: ['opacity'],
+-    transitionTimingFunction: fillTransitionTimingFunction,
++    ...fillTransition,
+   };
+ 
+   const stateLayerStyle: CSSStyle<ViewStyle> = {
+     backgroundColor: stateLayerColor,
+     opacity: stateLayer.opacity,
+-    transitionDuration: fillTransitionDuration,
+-    transitionProperty: ['opacity'],
+-    transitionTimingFunction: fillTransitionTimingFunction,
++    ...fillTransition,
+   };
+ 
+   const maskStyle: CSSStyle<ViewStyle> = {
+     width: selected ? CONTAINER_SIZE : 0,
+     opacity: selected ? 1 : 0,
+-    transitionDuration: checkTransitionDuration,
+-    transitionProperty: ['width', 'opacity'],
+-    transitionTimingFunction: checkTransitionTimingFunction,
++    ...checkTransition,
+   };
+ 
+   const rippleAlpha = useSharedValue(0);
+```
+
+**File**: `src/components/SegmentedButtons/SegmentedButtonItem.tsx` (modified, +5/-8)
+```diff
+@@ -22,6 +22,7 @@ import {
+ } from './utils';
+ import { useInternalTheme } from '../../core/theming';
+ import { useReduceMotion } from '../../theme/accessibility/ReduceMotionContext';
++import { toRawSpring } from '../../theme/tokens/sys/motion';
+ import type { ThemeProp } from '../../theme/types';
+ import getMinInteractiveSizeHitSlop from '../../utils/getMinInteractiveSizeHitSlop';
+ import type { IconSource } from '../Icon';
+@@ -30,12 +31,6 @@ import TouchableRipple from '../TouchableRipple/TouchableRipple';
+ import type { Props as TouchableRippleProps } from '../TouchableRipple/TouchableRipple';
+ import Text from '../Typography/Text';
+ 
+-const CHECK_SPRING_CONFIG = {
+-  stiffness: 230.2,
+-  damping: 22,
+-  mass: 1,
+-};
+-
+ export type Props = {
+   /**
+    * Whether the segmented button is checked
+@@ -140,16 +135,18 @@ const SegmentedButtonItem = ({
+ 
+   const checkScale = useSharedValue(0);
+ 
++  const checkSpring = theme.motion.spring.fast.spatial;
++
+   React.useEffect(() => {
+     if (!showSelectedCheck) {
+       return;
+     }
+ 
+     checkScale.value = withSpring(checked ? 1 : 0, {
+-      ...CHECK_SPRING_CONFIG,
++      ...toRawSpring(checkSpring),
+       reduceMotion: reduceMotion ? ReduceMotion.Always : ReduceMotion.Never,
+     });
+-  }, [checked, checkScale, reduceMotion, showSelectedCheck]);
++  }, [checked, checkScale, checkSpring, reduceMotion, showSelectedCheck]);
+ 
+   const checkAnimatedStyle = useAnimatedStyle(() => ({
+     transform: [{ scale: checkScale.value }],
+```
+
+**File**: `src/components/TextInput/TextInput.tsx` (modified, +0/-6)
+```diff
+@@ -34,12 +34,6 @@ export type TextInputAnimationState = {
+   isLabelFloated: boolean;
+ };
+ 
+-export type TextInputAnimationHandlers = {
+-  runFocusAnimation: (hasText: boolean) => void;
+-  runBlurAnimation: (hasText: boolean) => void;
+-  syncFloatToValue: (hasText: boolean) => void;
+-};
+-
+ export type TextInputFlags = {
+   isRTL: boolean;
+   isDisabled: boolean;
+```
+
+**File**: `src/components/TextInput/constants.ts` (modified, +0/-10)
+```diff
+@@ -1,9 +1,6 @@
+ import { PixelRatio } from 'react-native';
+ 
+-import { Easing } from 'react-native-reanimated';
+-
+ import { tokens } from '../../theme/tokens';
+-import { motionDuration, motionEasing } from '../../theme/tokens/sys/motion';
+ import { defaultShapes } from '../../theme/tokens/sys/shape';
+ 
+ export const fontScale = PixelRatio.getFontScale();
+@@ -46,19 +43,12 @@ export const SUPPORTING_TEXT_FONT_SIZE =
+ 
+ export const SUPPORTING_TEXT_MARGIN_TOP = 4;
+ 
+-export const ANIMATION_DURATION_MS = motionDuration.short3;
+-
+ // How long an error must stay unchanged before Android and iOS announce it.
+ export const ERROR_ANNOUNCEMENT_DELAY_MS = 1000;
+ 
+ export const ACTIVE_INDICATOR_SIZE = 2;
+ export const INACTIVE_INDICATOR_SIZE = 1;
+ 
+-export const TIMING_CONFIG = {
+-  duration: ANIMATION_DURATION_MS,
+-  easing: Easing.bezier(...motionEasing.standard),
+-} as const;
+-
+ /**
+  * Constants for the filled variant.
+  */
+```
+
+**File**: `src/components/TextInput/hooks.ts` (modified, +106/-142)
+```diff
+@@ -12,27 +12,21 @@ import {
+   Platform,
+   TextInput as NativeTextInput,
+ } from 'react-native';
+-import type { BlurEvent, FocusEvent } from 'react-native';
++import type { BlurEvent, FocusEvent, TextStyle } from 'react-native';
+ 
+ import {
+-  interpolate,
+-  useAnimatedReaction,
+-  useAnimatedStyle,
+-  useSharedValue,
+-  withTiming,
++  cubicBezier,
++  type CSSTransitionProperties,
+ } from 'react-native-reanimated';
+-import { scheduleOnRN } from 'react-native-worklets';
+ 
+ import {
+   ACTIVE_LABEL_FONT_SIZE,
+   ERROR_ANNOUNCEMENT_DELAY_MS,
+   INACTIVE_LABEL_FONT_SIZE,
+-  TIMING_CONFIG,
+ } from './constants';
+ import type {
+   TextInputAnimationState,
+   TextInputFlags,
+-  TextInputAnimationHandlers,
+   TextInputHookReturn,
+   TextInputLayoutState,
+   TextInputProps,
+@@ -47,40 +41,56 @@ import {
+ } from './utils';
+ import { useLocale } from '../../core/locale';
+ import { useInternalTheme } from '../../core/theming';
++import { useReduceMotion } from '../../theme/accessibility/ReduceMotionContext';
+ import { tokens } from '../../theme/tokens';
++import { getTransition } from '../../theme/tokens/sys/motion';
+ import type { InternalTheme } from '../../theme/types';
+ 
++// Each of these follows a single boolean state (focus/blur, or text
++// appearing/disappearing), so CSS transitions are enough here.
+ const useTextInputAnimation = ({
+   variant,
+   isRTL,
+   isDisabled,
+   hasAccessory,
+-  value,
+-  defaultValue,
++  isFloating,
++  isFocused,
++  theme,
++  reduceMotion,
+ }: {
+   variant: TextInputVariant;
+   isRTL: boolean;
+   isDisabled: boolean;
+   hasAccessory: boolean;
+-  value: string | undefined;
+-  defaultValue: string | undefined;
+-}): TextInputAnimationState & TextInputAnimationHandlers => {
+-  const initialText = value ?? defaultValue ?? '';
+-
+-  const focusSV = useSharedValue(0);
+-  const floatSV = useSharedValue(initialText.length > 0 ? 1 : 0);
+-  const [isLabelFloated, setIsLabelFloated] = useState(initialText.length > 0);
+-
+-  // Track when the label has fully left its resting place, whichever animation
+-  // moved it, so the placeholder does not show under the resting label.
+-  useAnimatedReaction(
+-    () => floatSV.value === 1,
+-    (floated, previous) => {
+-      if (previous !== null && floated !== previous) {
+-        scheduleOnRN(setIsLabelFloated, floated);
+-      }
++  isFloating: boolean;
++  isFocused: boolean;
++  theme: InternalTheme;
++  reduceMotion: boolean;
++}): TextInputAnimationState => {
++  const [isLabelFloated, setIsLabelFloated] = useState(isFloating);
++
++  // Track when the label has fully left its resting place, so the placeholder
++  // does not show under the resting label. CSS transitions report no end, so
++  // wait out the float transition's duration. The timer runs on the JS thread,
++  // so a busy thread can show the placeholder late, and with reduce motion it
++  // still flips one tick after the label jumps. Both only delay the placeholder.
++  const duration = reduceMotion ? 0 : theme.motion.duration.short3;
++  useEffect(() => {
++    if (!isFloating) {
++      setIsLabelFloated(false);
++      return;
+     }
+-  );
++
++    const timeout = setTimeout(() => setIsLabelFloated(true), duration);
++
++    return () => clearTimeout(timeout);
++  }, [isFloating, duration]);
++
++  const transition = (
++    property: NonNullable<
++      CSSTransitionProperties<TextStyle>['transitionProperty']
++    >
++  ) => getTransition(theme, property, 'short3', 'standard', reduceMotion);
+ 
+   const { activeTop, inactiveTop, translateXEnd } = getTextInputAnimationLayout(
+     {
+@@ -90,69 +100,67 @@ const useTextInputAnimation = ({
+     }
+   );
+ 
+-  const runFocusAnimation = (hasText: boolean) => {
+-    focusSV.value = withTiming(1, TIMING_CONFIG);
+-
+-    if (!hasText) {
+-      floatSV.value = withTiming(1, TIMING_CONFIG);
+-    }
+-  };
+-
+-  const runBlurAnimation = (hasText: boolean) => {
+-    focusSV.value = withTiming(0, TIMING_CONFIG);
+-
+-    floatSV.value = withTiming(hasText ? 1 : 0, TIMING_CONFIG);
+-  };
+-
+-  const syncFloatToValue = (hasText: boolean) => {
+-    floatSV.value = withTiming(hasText ? 1 : 0, TIMING_CONFIG);
+-  };
+-
+-  const animatedLabelWrapperStyle = useAnimatedStyle(() => {
+-    const top = interpolate(floatSV.value, [0, 1], [inactiveTop, activeTop]);
+-
+-    if (variant === 'filled') {
+-      return { top };
+-    }
+-
+-    return {
+-      top,
+-      transform: [
+-        { translateX: interpolate(floatSV.value, [0, 1], [0, translateXEnd]) },
+-      ],
++  const top = isFloating ? activeTop : inactiveTop;
++
++  // The outlined label's inset (set in `getOutlinedTextInputData`) and its
++  // translateX both change with `hasAccessory` and cancel out when floating, so
++  // they must transition together. On web the inset is a physical edge, since
++  // a CSS transition can't target `start` there.
++  const outlinedLabelInset =
++    Platform.OS === 'web' ? (isRTL ? 'right' : 'left') : 'start';
++
++  const animatedLabelWrapperStyle: TextInputAnimationState['animatedLabelWrapperStyle'] =
++    vari
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5326** (2026-11-27): docs: explain isDynamicColorSupported and the Reanimated step for Expo (@Doberjohn)
+- **PR #5323** (closed): fix: keep leading RadioButton.Item labels beside the control (@pcbeingused333)
 - **PR #5319** (2026-11-24): docs: fill migration and theming gaps, add the Reanimated version table (@Doberjohn)
 - **PR #5307** (2026-11-24): docs: fill 6.x guide gaps and fix the home and version selector links (@Doberjohn)
 - **PR #5306** (2026-11-24): docs(migration): fix the Switch, IconButton, TextInput and Dialog notes (@Doberjohn)
 - **PR #5292** (2026-11-23): refactor(button): share the shape morph between Button and IconButton (@Doberjohn)
-- **PR #5279** (2026-11-23): revert(button): undo the shape morph refactor merged early (@Doberjohn)
-- **PR #5278** (2026-11-23): docs(migration): explain IconButton's footprint when moving to iconSize (@Doberjohn)
 
 ---
 
@@ -1884,35 +1750,31 @@ Co-authored-by: Luke Walczak <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fill 6.x guide gaps and fix the home and version selector links
+## X. motion): adopt spring tokens and add shared CSS-transition helper
 
 **RULE**:
-When implementing operations in `docs/6.x/docs/guides/migration.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/instructions/code.instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c420b90e`: docs: fill 6.x guide gaps and fix the home and version selector links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a133383`: motion): adopt spring tokens and add shared CSS-transition helper. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/6.x/docs/guides/migration.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/instructions/code.instructions.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-A full theme, such as `DarkTheme` or the theme `useTheme()` returns, gives the same result as before, except that custom keys of the theme above it are kept. The `theme` prop is now typed as a partial `Theme`, as on `PaperProvider`, so TypeScript reports a value that isn't a theme, such as a number, and keys the theme doesn't have, such as `roundness`. To keep a partial theme in a variable, type it as [Simple built-in theme overrides](./theming#simple-built-in-theme-overrides) shows. The `theme` prop of a component returned by `withTheme` gets the same type, and the component you wrap must take a `Theme` in its `theme` prop. A `ThemeProvider` without a `theme` now passes the theme above it on. In 5.x it gave its children the default light theme. To keep that, pass `theme={LightTheme}`.
-`Checkbox.Item`, `RadioButton.Item`, `FAB`, `Menu.Item`, `List.Accordion` and `Switch` no longer accept `accessibilityLabel`, so TypeScript reports an error. Components whose props extend React Native's view props, such as `Button`, `Chip`, `DataTable.Pagination`, `Drawer.Item` and `Drawer.CollapsedItem`, still compile with the old props, but pass them to their outer container instead of the element 
+- Gate every Paper animation on `useReduceMotion()`, opacity and color included: when it is `true`, jump to the end state. With `getTransition`, pass `reduceMotion`; with Reanimated, also set `reduceMotion: ReduceMotion.Never` so the OS setting doesn't override `reduceMotion="off"`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-A full theme, such as `DarkTheme` or the theme `useTheme()` returns, gives the same result as before, except that custom keys of the theme above it are kept. The `theme` prop is now typed as a partial `Theme`, as on `PaperProvider`, so TypeScript reports a value that isn't a theme, such as a number, and keys the theme doesn't have, such as `roundness`. The `theme` prop of a component returned by `withTheme` gets the same type, and the component you wrap must take a `Theme` in its `theme` prop. A `ThemeProvider` without a `theme` now passes the theme above it on. In 5.x it gave its children the default light theme. To keep that, pass `theme={LightTheme}`.
-`Checkbox.Item`, `RadioButton.Item`, `FAB`, `Menu.Item`, `List.Accordion` and `Switch` no longer accept `accessibilityLabel`, so TypeScript reports an error. Components whose props extend React Native's view props, such as `Button`, `Chip` and `DataTable.Pagination`, still compile with the old props, but pass them to their outer container instead of the element they used to label.
-  supportingText="Enter a valid email"
-`size` is a named scale: `'extra-small' | 'small' | 'medium' | 'large' | 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c420b90e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a133383` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

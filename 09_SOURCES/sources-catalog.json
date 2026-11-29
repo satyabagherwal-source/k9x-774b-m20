@@ -3033,10 +3033,10 @@
     "repository": "callstack/react-native-paper",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/react-native-paper",
-    "sourceVersion": "63a3d5ac",
+    "sourceVersion": "7fc418c5",
     "license": "MIT",
-    "contentHash": "f72190d41e4f4db6e51f20bd9b9bb73e93bdab04219853cd2e637d274af6caa0",
-    "lastHarvestedAt": "2026-11-26T18:41:44.207Z",
+    "contentHash": "f7977f8f8b2deed453f1cf96513c8716862896595d11117204b0572ab2f7066b",
+    "lastHarvestedAt": "2026-11-29T01:04:59.061Z",
     "learningId": "learn-github-callstack-react-native-paper"
   },
   "tensorchord-pgvecto.rs": {
@@ -11415,8 +11415,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
     "sourceVersion": "hf-openbmb-minicpm-ocr-1.0",
     "license": "Open-Source",
-    "contentHash": "16726921b187b6ccaad5e5b6c35737a7d959e723c333316e9e4712eaf5c4f585",
-    "lastHarvestedAt": "2026-11-25T11:30:00.804Z",
+    "contentHash": "3312f9217bbb74a7f57d480630961a6bb5d596ae53f48eb1d684e8923ef16e26",
+    "lastHarvestedAt": "2026-11-29T01:04:52.701Z",
     "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0"
   },
   "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b": {

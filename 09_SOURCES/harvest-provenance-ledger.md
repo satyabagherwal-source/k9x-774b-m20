@@ -14240,3 +14240,5 @@ Every entry in this ledger must capture:
 | `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `0f7a8df8` | Multi-dimensional audit evidence | 2026-11-29T00:47:07.340Z |
 | `learn-huggingface-prithivmlmods-gender-classifier-mini` | `https://huggingface.co/prithivMLmods/Gender-Classifier-Mini` | `hf-prithiv` | Multi-dimensional audit evidence | 2026-11-29T00:55:49.396Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `6f193cbc` | Multi-dimensional audit evidence | 2026-11-29T00:56:08.742Z |
+| `learn-huggingface-openbmb-minicpm-ocr-1-0` | `https://huggingface.co/openbmb/MiniCPM-OCR-1.0` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-11-29T01:04:52.701Z |
+| `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `7fc418c5` | Multi-dimensional audit evidence | 2026-11-29T01:04:59.061Z |
