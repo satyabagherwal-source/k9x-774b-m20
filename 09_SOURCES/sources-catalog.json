@@ -10273,10 +10273,10 @@
     "repository": "react/react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/react/react-native",
-    "sourceVersion": "7a2d1d25",
+    "sourceVersion": "35f49a36",
     "license": "MIT",
-    "contentHash": "7ed7891d59941198d31c436309ab3f584c7ad28b80e27212c6cba35f2cbcfea3",
-    "lastHarvestedAt": "2026-11-27T05:11:20.905Z",
+    "contentHash": "8a8d7e2e94c6066a1d5002c72de99139a6d884ef835a8da9f6a2b7b5ab7bed99",
+    "lastHarvestedAt": "2026-11-29T16:37:09.205Z",
     "learningId": "learn-github-react-react-native"
   },
   "faker-js-faker": {
@@ -12445,8 +12445,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
     "sourceVersion": "hf-thinkingmachines-inkling-2-small",
     "license": "Open-Source",
-    "contentHash": "782f2ffdacca2a1f0bb72ff53f16b4ebaeff5fe1a03f04458612817b536e9897",
-    "lastHarvestedAt": "2026-11-26T04:22:30.749Z",
+    "contentHash": "c5ba0664d0c3149d5604c6bbfe9ed10db27c548d482ad47e9a86357b75cf200c",
+    "lastHarvestedAt": "2026-11-29T16:37:01.728Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-small"
   },
   "tuist-tuist": {

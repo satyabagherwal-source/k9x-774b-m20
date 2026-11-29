@@ -14389,3 +14389,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-11-29T16:26:50.800Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `adce1156` | Multi-dimensional audit evidence | 2026-11-29T16:27:06.279Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a5951323` | Multi-dimensional audit evidence | 2026-11-29T16:27:08.806Z |
+| `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-11-29T16:37:01.728Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `35f49a36` | Multi-dimensional audit evidence | 2026-11-29T16:37:09.205Z |
+| `learn-dom-h-88f7ed8e` | `project://react-react-native` | `35f49a36` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-11-29T16:37:51.152Z |

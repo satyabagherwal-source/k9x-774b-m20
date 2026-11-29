@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-29T15:51:27.005Z",
+  "updated_at": "2026-11-29T16:37:51.148Z",
   "statistics": {
-    "total_nodes": 626,
+    "total_nodes": 627,
     "total_edges": 243,
     "domain_distribution": {
       "D": 365,
       "M": 1,
-      "H": 129,
+      "H": 130,
       "J": 23,
       "K": 41,
       "L": 9,
@@ -13961,6 +13961,28 @@
       ],
       "created_at": "2026-11-29T15:51:27.005Z",
       "updated_at": "2026-11-29T15:51:27.005Z"
+    },
+    "DOM-H-88F7ED8E": {
+      "id": "DOM-H-88F7ED8E",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Add --mergeable option to the iOS prebuild scripts",
+      "summary": "Prevents defects observed in production commit `51ac7276`: Add --mergeable option to the iOS prebuild scripts. Unvalidated execution paths c -> When implementing operations in `packages/react-native/scripts/ios-prebuild.js`, engineers MUST enforce rigorous boundary validation, safe s",
+      "confidence": 0.81,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "35f49a36",
+        "observed_at": "2026-11-29T16:37:07.617Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-11-29T16:37:51.148Z",
+      "updated_at": "2026-11-29T16:37:51.148Z"
     }
   },
   "edges": [

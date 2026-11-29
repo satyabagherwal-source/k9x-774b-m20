@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-WBMM",
-    "timestamp": "2026-11-27T15:54:27.166Z",
-    "repository": "RustCrypto/hashes",
-    "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "a5ef16a27e580ed87933f44891b213429426407944eba35ebde502902bb54e30",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-WD40",
-    "timestamp": "2026-11-27T15:54:29.088Z",
-    "repository": "giancarloerra/SocratiCode",
-    "learningId": "learn-github-giancarloerra-socraticode",
-    "contentHash": "9121c377013b07a6e1eacf3790bf2f862b783e928edfbdeb3681354baefb290a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-7D67",
     "timestamp": "2026-11-27T16:03:02.383Z",
     "repository": "FalkorDB/FalkorDB",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "1d5fbb5983bb110e0f228dc294ee13d5bbc15fdee331a1bbf6093e73896735fa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-AS2I",
+    "timestamp": "2026-11-29T16:37:01.722Z",
+    "repository": "thinkingmachines/Inkling-2-Small",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+    "contentHash": "c5ba0664d0c3149d5604c6bbfe9ed10db27c548d482ad47e9a86357b75cf200c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-AXU8",
+    "timestamp": "2026-11-29T16:37:09.200Z",
+    "repository": "react/react-native",
+    "learningId": "learn-github-react-react-native",
+    "contentHash": "8a8d7e2e94c6066a1d5002c72de99139a6d884ef835a8da9f6a2b7b5ab7bed99",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

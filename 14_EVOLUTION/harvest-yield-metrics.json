@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T16:27:08.813Z",
-  "total_cycles_completed": 13608,
-  "total_learnings_persisted": 13608,
-  "total_rules_promoted": 12190,
+  "last_updated": "2026-11-29T16:37:09.213Z",
+  "total_cycles_completed": 13610,
+  "total_learnings_persisted": 13610,
+  "total_rules_promoted": 12191,
   "history": [
-    {
-      "timestamp": "2026-11-28T21:28:16.893Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T21:39:07.160Z",
-      "repository": "Comfy-Org/Z-Image-Turbo",
-      "learningId": "learn-huggingface-comfy-org-z-image-turbo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T21:39:09.100Z",
       "repository": "1jehuang/jcode",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T16:27:08.813Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T16:37:01.737Z",
+      "repository": "thinkingmachines/Inkling-2-Small",
+      "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T16:37:09.213Z",
+      "repository": "react/react-native",
+      "learningId": "learn-github-react-react-native",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

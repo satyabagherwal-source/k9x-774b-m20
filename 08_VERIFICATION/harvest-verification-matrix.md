@@ -14356,3 +14356,6 @@
 | `CYCLE-20261129-XOOB` | `2026-11-29T16:26:50.795Z` | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md` | Yes (`6537ee51...`) |
 | `CYCLE-20261129-Y0MA` | `2026-11-29T16:27:06.274Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11252` | Yes (`922c6ebf...`) |
 | `CYCLE-20261129-Y2KH` | `2026-11-29T16:27:08.801Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11253` | Yes (`1d5fbb59...`) |
+| `CYCLE-20261129-AS2I` | `2026-11-29T16:37:01.722Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`c5ba0664...`) |
+| `CYCLE-20261129-AXU8` | `2026-11-29T16:37:09.200Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11254` | Yes (`8a8d7e2e...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T16:37:51.152Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-88F7ED8E` [Domain H] | Yes (`7d7f884e...`) |

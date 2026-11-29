@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T16:27:16.209Z",
-  "total_records": 2966,
+  "last_updated": "2026-11-29T16:37:53.889Z",
+  "total_records": 2967,
   "domains": {
     "A": {
       "total": 29,
@@ -1808,7 +1808,7 @@
       ]
     },
     "H": {
-      "total": 732,
+      "total": 733,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2541,7 +2541,8 @@
         "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-core-invariants",
         "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-desktop-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants",
+        "DOM-H-88F7ED8E"
       ]
     },
     "I": {
@@ -9699,8 +9700,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fc3361ea46993cef1393dbb9812ecabd76ce9aa4bfc8463092ac3e553325fff8",
-      "created_at": "2026-11-29T15:11:15.978Z"
+      "content_hash": "d3f3664bfa920260e57963a6ddeae8d0f314427352d6ac13327154e098ef0f7c",
+      "created_at": "2026-11-29T16:37:53.889Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -9915,8 +9916,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "206096c47e89faa5945bcbbf1c9d5eb82256f0ca27050326839b0a255bda4e73",
-      "created_at": "2026-11-27T05:11:21.357Z"
+      "content_hash": "9b8bfe911fd5afdc8b2c383f49137af7b76e5d6d90f2b12c7b46f53637eda340",
+      "created_at": "2026-11-29T16:37:09.880Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -27042,8 +27043,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "f2f74f13ab3d4ff924e0f4464aeb77051ce343eb6e9168e10cc4fc2efb23a4cc",
-      "created_at": "2026-11-27T05:12:43.316Z"
+      "content_hash": "498f3afbc8717054e236b7ca7c898f756bdef2683f0a671494ecfe2b4162ccee",
+      "created_at": "2026-11-29T16:37:52.393Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -29589,8 +29590,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-research-knowledge-intelligence-thinkingmach.md",
       "repository": "thinkingmachines/Inkling-2-Small",
-      "content_hash": "fe15af4d3e7ef5a9ea38d53db93e63390cdf60624bb9fb3e9f57979737198057",
-      "created_at": "2026-11-26T04:22:30.973Z"
+      "content_hash": "98f2c383eec88f4f9a7e6d090fd58b4e88fb071b7bf2e8e5281b068623918d87",
+      "created_at": "2026-11-29T16:37:02.077Z"
     },
     "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -29616,8 +29617,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-thinkingmachines-inkling-2-small-learnings",
-      "content_hash": "8f53a8d264d6dc8787fa4eeb831616f426da02230568eb54c094f0c0a5779815",
-      "created_at": "2026-11-26T04:22:43.009Z"
+      "content_hash": "7f9e5e667bdd1882967a9f528d7fd716e3142dcb44f9fcfc19b841543dad7bf9",
+      "created_at": "2026-11-29T16:37:13.827Z"
     },
     "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants",
@@ -50589,6 +50590,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T15:51:26.963Z"
+    },
+    "DOM-H-88F7ED8E": {
+      "record_id": "DOM-H-88F7ED8E",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "Add --mergeable option to the iOS prebuild scripts",
+      "content": "When implementing operations in `packages/react-native/scripts/ios-prebuild.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "7d7f884e81e3c90438aa458597d2780e469a74fdda84fcdacf271a9866e9df05",
+      "summary": "Prevents defects observed in production commit `51ac7276`: Add --mergeable option to the iOS prebuild scripts. Unvalidated execution paths c -> When implementing operations in `packages/react-native/scripts/ios-prebuild.js`, engineers MUST enforce rigorous boundary validation, safe s",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "35f49a36",
+        "observed_at": "2026-11-29T16:37:07.617Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T16:37:51.096Z"
     }
   }
 }
