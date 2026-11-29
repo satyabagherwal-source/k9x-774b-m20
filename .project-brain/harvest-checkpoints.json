@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T22:08:53.478Z",
+  "last_updated": "2026-11-29T22:18:28.072Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -81,14 +81,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "36e77c7e99b3fac9ff0ebab7d8eb034b096b2f019ade32a321fe4aa320fbd4a4",
-      "verified_at": "2026-11-26T09:37:46.197Z",
+      "content_hash": "814a52a6ce1061a56cbaff2f707667e1e408e6a127ecda8fc9326fe16eb302ee",
+      "verified_at": "2026-11-29T22:18:27.449Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T09:37:46.197Z"
+      "last_updated": "2026-11-29T22:18:27.449Z"
     },
     "cross-encoder/ms-marco-MiniLM-L6-v2": {
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "90762120307d74e77ed2b97a12656d4abf0f73a4a649e92f002aa072d3dc3c0f",
-      "verified_at": "2026-11-28T18:00:50.624Z",
+      "content_hash": "ac13dd70af8b35c73faecf7a32b60e495eb08bd4224b830124910b7e0ad3a811",
+      "verified_at": "2026-11-29T22:18:28.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T18:00:50.624Z"
+      "last_updated": "2026-11-29T22:18:28.071Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",

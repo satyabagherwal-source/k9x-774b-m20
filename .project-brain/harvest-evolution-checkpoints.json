@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T22:08:59.826Z",
+  "last_updated": "2026-11-29T22:18:42.022Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-11-29T21:07:46.859Z",
+      "processed_at": "2026-11-29T22:18:40.855Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -323,7 +323,7 @@
       "staged_for_review": 1
     },
     "sharkdp-bat-learnings.md": {
-      "processed_at": "2026-11-28T18:01:01.425Z",
+      "processed_at": "2026-11-29T22:18:39.298Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1728,7 +1728,7 @@
       "staged_for_review": 0
     },
     "hf-sentence-transformers-all-minilm-l6-v2-learnings.md": {
-      "processed_at": "2026-11-26T09:37:50.048Z",
+      "processed_at": "2026-11-29T22:18:40.324Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4098,7 +4098,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5820,
+  "total_dossiers_evaluated": 5823,
   "total_canonical_promoted": 625,
-  "total_staged_for_review": 4401
+  "total_staged_for_review": 4403
 }

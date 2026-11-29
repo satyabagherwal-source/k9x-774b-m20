@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T22:08:59.412Z",
+  "last_updated": "2026-11-29T22:18:41.609Z",
   "total_records": 2974,
   "domains": {
     "A": {
@@ -25508,8 +25508,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "285107556e24005fb41a0d72577a9057de73801a90e013ff41b222cc9e58e902",
-      "created_at": "2026-11-28T18:00:51.187Z"
+      "content_hash": "6bdf15cf0c047075edb93fcee5f5e9d9f1f7beed9ee3d127e87c2b1ce450de6f",
+      "created_at": "2026-11-29T22:18:28.553Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -25526,8 +25526,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "a64ae06fd4e2ff519afa35889197bbcdff10caed0f4d83824fb43e21fe083a1f",
-      "created_at": "2026-11-28T18:01:02.235Z"
+      "content_hash": "9dc06a467af4d2fac65a65b61f5e92cd3f429f52ac5bfedc55de10ff3980463a",
+      "created_at": "2026-11-29T22:18:39.887Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -27961,8 +27961,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "edb5c5e53d803ed43b55374bd606ae45eab8da5486f8182438c283744713192f",
-      "created_at": "2026-11-29T21:07:47.918Z"
+      "content_hash": "ae09b98e88f957b3b9fc8975a18c19f096b919d6e36ccba1fa137d0cf4c8e492",
+      "created_at": "2026-11-29T22:18:41.609Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -29714,8 +29714,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-research-knowledge-intelligence-senten.md",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
-      "content_hash": "1c825535cf0d6d5c01a68d128bb459ddc742a7ff0f32a932f96c3fbea52430be",
-      "created_at": "2026-11-22T16:48:07.082Z"
+      "content_hash": "78831bd3fb6bd5b836c2ac04b5badb244c150e9be781f31f5b140c80fe58ad1c",
+      "created_at": "2026-11-29T22:18:27.701Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants",
@@ -29732,8 +29732,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-learnings-research-knowledge-intellige.md",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
-      "content_hash": "6452dc642a8f2ec6b5109c6d7f6e56f0ff26d4b0cc400f2d7460d993a0907ab0",
-      "created_at": "2026-11-22T16:48:25.258Z"
+      "content_hash": "044b8ef6b71b162a7b33bba243ab6dfbf5847b99d66a3938106137aba91b4373",
+      "created_at": "2026-11-29T22:18:40.588Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",

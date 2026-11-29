@@ -14461,3 +14461,5 @@ Every entry in this ledger must capture:
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ed912d80` | Multi-dimensional audit evidence | 2026-11-29T21:59:43.412Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-11-29T22:08:39.531Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `6cbc863c` | Multi-dimensional audit evidence | 2026-11-29T22:08:53.470Z |
+| `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-11-29T22:18:27.440Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `c47644f0` | Multi-dimensional audit evidence | 2026-11-29T22:18:28.063Z |

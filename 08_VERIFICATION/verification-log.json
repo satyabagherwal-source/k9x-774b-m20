@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-GP7V",
-    "timestamp": "2026-11-27T22:14:12.907Z",
-    "repository": "higress-group/higress",
-    "learningId": "learn-github-higress-group-higress",
-    "contentHash": "dd10e7a124b74bb6c0f14b2c5c12ca9f055f706b055c8be02c702d857f72abdd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-RZVM",
-    "timestamp": "2026-11-27T22:22:59.938Z",
-    "repository": "sqlpage/SQLPage",
-    "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "dfa11d5d0c737626eb022279e8866369c9195519b648b63d6cce6c98034a3941",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-90KF",
     "timestamp": "2026-11-27T22:36:13.983Z",
     "repository": "chaos-mesh/chaos-mesh",
@@ -7490,6 +7460,36 @@
     "repository": "rqlite/rqlite",
     "learningId": "learn-github-rqlite-rqlite",
     "contentHash": "59e70cd7a61fd688d1cf9b19093f8600928e813572dfad89e2f2633a8f2cc96c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-HUY3",
+    "timestamp": "2026-11-29T22:18:27.435Z",
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+    "contentHash": "814a52a6ce1061a56cbaff2f707667e1e408e6a127ecda8fc9326fe16eb302ee",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-HVFE",
+    "timestamp": "2026-11-29T22:18:28.058Z",
+    "repository": "sharkdp/bat",
+    "learningId": "learn-github-sharkdp-bat",
+    "contentHash": "ac13dd70af8b35c73faecf7a32b60e495eb08bd4224b830124910b7e0ad3a811",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

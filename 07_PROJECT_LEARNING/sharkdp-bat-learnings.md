@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `c758b4dd`  
+> **Source Version**: `c47644f0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T18:00:49.650Z  
+> **Timestamp**: 2026-11-29T22:18:27.081Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T18:00:49.478Z  
+> **Harvest Timestamp**: 2026-11-29T22:18:27.075Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61524 stars
+- **Stars / Engagement**: 61612 stars
 
 ---
 
@@ -608,90 +608,92 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `836e3e56` (2026-11-28)
-**Commit Message**: Merge pull request #4136 from divya0795/fix/osc8-hyperlink-close
+### Incident Patch 1: `c47644f0` (2026-11-29)
+**Commit Message**: Merge pull request #4164 from GuangminJu/fix/windows-config-backslashes
 
-Recognize the OSC 8 hyperlink close in the ANSI style tracker
+Keep backslashes in the config file and `BAT_OPTS` on Windows
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -108,6 +108,7 @@
- - `--sanitize=always` now also sanitizes piped output. `--sanitize=auto` now sanitizes every file type, but only when the output is a terminal, see #4141 (@curious-rabbit)
- - Show changes in `--diff` mode and the change-marker column in Git repositories that use the SHA-256 object format (`git init --object-format=sha256`), see #4143 (@BlueX888)
- - Skip untracked files and files outside a Git repository in `--diff` mode instead of printing an empty frame, see #4148 (@thejesh23)
-+- Recognize the end of an OSC 8 hyperlink in ANSI input, so later text is no longer wrapped in redundant hyperlink-close sequences, see #4136 (@divya0795)
+@@ -4,6 +4,8 @@
  
+ ## Bugfixes
+ 
++- Keep backslashes in the config file and `BAT_OPTS` on Windows, so `--pager=C:\tools\less.exe` is found instead of becoming `C:toolsless.exe`, see #4164 (@GuangminJu)
++
  ## Other
- - Use git version of cross. See #3533 (@OctopusET)
+ 
+ ## Syntaxes
 ```
 
-**File**: `src/vscreen.rs` (modified, +33/-4)
+**File**: `src/bin/bat/config.rs` (modified, +10/-1)
 ```diff
-@@ -125,7 +125,7 @@ impl Attributes {
-                 ..
-             } => {
-                 if command.starts_with("8;") {
--                    return self.update_with_hyperlink(raw_sequence);
-+                    return self.update_with_hyperlink(command, raw_sequence);
-                 }
-                 /* defer to update_with_unsupported */
-             }
-@@ -214,9 +214,9 @@ impl Attributes {
-         false
-     }
+@@ -148,7 +148,7 @@ fn get_args_from_str(content: &str) -> Result<Vec<OsString>, shell_words::ParseE
+         .map(|line| line.trim())
+         .filter(|line| !line.is_empty())
+         .filter(|line| !line.starts_with('#'))
+-        .map(shell_words::split)
++        .map(bat::config::split_arguments)
+         .collect::<Result<Vec<_>, _>>()?;
  
--    fn update_with_hyperlink(&mut self, sequence: &str) -> bool {
--        if sequence == "8;;" {
--            // Empty hyperlink ID and HREF -> end of hyperlink.
-+    fn update_with_hyperlink(&mut self, command: &str, sequence: &str) -> bool {
-+        // OSC 8 ; params ; URI -- an empty URI ends the hyperlink (params may be set).
-+        if command.splitn(3, ';').nth(2).is_none_or(str::is_empty) {
-             self.hyperlink.clear();
-         } else {
-             self.hyperlink.clear();
-@@ -1199,4 +1199,33 @@ mod tests {
-         });
-         assert_eq!(attrs.reverse, "");
-     }
-+
-+    #[test]
-+    fn test_osc8_hyperlink_is_tracked_and_closed() {
-+        for (open, close) in [
-+            ("\x1B]8;;https://example.com/\x1B\\", "\x1B]8;;\x1B\\"),
-+            ("\x1B]8;;https://example.com/\x07", "\x1B]8;;\x07"),
-+            (
-+                "\x1B]8;id=1;https://example.com/\x1B\\",
-+                "\x1B]8;id=1;\x1B\\",
-+            ),
-+        ] {
-+            let mut style = crate::vscreen::AnsiStyle::new();
-+
-+            // Opening a hyperlink must be tracked so it can be re-emitted and closed.
-+            for seq in EscapeSequenceIterator::new(open) {
-+                assert!(style.update(seq));
-+            }
-+            assert_eq!(style.to_string(), open);
-+            assert_eq!(style.to_reset_sequence(), "\x1B]8;;\x1B\\");
-+
-+            // An OSC 8 with an empty URI ends the hyperlink, so nothing is left
-+            // to re-emit before the next chunk or to close after it.
-+            for seq in EscapeSequenceIterator::new(close) {
-+                assert!(style.update(seq));
-+            }
-+            assert_eq!(style.to_string(), "", "after {close:?}");
-+            assert_eq!(style.to_reset_sequence(), "", "after {close:?}");
-+        }
-+    }
+     Ok(args_per_line
+@@ -206,6 +206,15 @@ fn quotes() {
+     );
  }
+ 
++#[cfg(windows)]
++#[test]
++fn windows_paths_keep_backslashes() {
++    assert_eq!(
++        vec![r"--pager=C:\tools\less.exe", "--paging=always"],
++        get_args_from_str(r"--pager=C:\tools\less.exe --paging=always").unwrap()
++    );
++}
++
+ #[test]
+ fn multi_line() {
+     let config = "
+```
+
+**File**: `src/config.rs` (modified, +6/-0)
+```diff
+@@ -139,6 +139,12 @@ pub fn get_pager_executable(config_pager: Option<&str>) -> Option<String> {
+         })
+ }
+ 
++/// Splits a line of arguments, e.g. from the config file, by the rules of the pager command.
++#[cfg(all(feature = "minimal-application", feature = "paging"))]
++pub fn split_arguments(line: &str) -> Result<Vec<String>, shell_words::ParseError> {
++    crate::pager::split_command(line)
++}
++
+ #[test]
+ fn default_config_should_include_all_lines() {
+     use crate::line_range::MaxBufferedLineNumber;
+```
+
+**File**: `src/pager.rs` (modified, +2/-2)
+```diff
+@@ -137,8 +137,8 @@ pub(crate) fn get_pager(config_pager: Option<&str>) -> Result<Option<Pager>, Par
+     }
+ }
+ 
+-/// Splits a pager command into the program and its arguments.
+-fn split_command(cmd: &str) -> Result<Vec<String>, ParseError> {
++/// Splits a pager command or a line of arguments into words.
++pub(crate) fn split_command(cmd: &str) -> Result<Vec<String>, ParseError> {
+     if cfg!(windows) {
+         split_command_windows(cmd)
+     } else {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4164** (2026-11-29): Keep backslashes in the config file and `BAT_OPTS` on Windows (@GuangminJu)
 - **PR #4161** (2026-11-28): Add unreleased section to changelog (@keith-hall)
 - **PR #4160** (2026-11-27): Retry PTY poll/read on EINTR in integration tests (@keith-hall)
 - **PR #4158** (2026-11-27): fix(lessopen): preserve buffered stdin on TempFile fallback (@xgbtxy)
 - **PR #4157** (2026-11-27): fix: skip cache metadata validation when --no-custom-assets is set (@xgbtxy)
 - **PR #4156** (2026-11-27): Map .yamllint, .prettierrc and .eslintrc to YAML syntax highlighting (@yusufemreboyraz)
-- **PR #4155** (2026-11-27): Add regression test for sparse checkout diffs (@draarivpatel-ui)
 
 ---
 
@@ -717,7 +719,7 @@ Recognize the OSC 8 hyperlink close in the ANSI style tracker
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `836e3e56`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c47644f0`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -725,7 +727,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Recognize the end of an OSC 8 hyperlink in ANSI input, so later text is no longer wrapped in redundant hyperlink-close sequences, see #4136 (@divya0795)
+- Keep backslashes in the config file and `BAT_OPTS` on Windows, so `--pager=C:\tools\less.exe` is found instead of becoming `C:toolsless.exe`, see #4164 (@GuangminJu)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -735,4 +738,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `836e3e56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c47644f0` are properly handled with clean fallback behavior.

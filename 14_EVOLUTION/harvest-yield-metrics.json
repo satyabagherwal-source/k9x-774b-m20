@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T22:08:53.475Z",
-  "total_cycles_completed": 13677,
-  "total_learnings_persisted": 13677,
-  "total_rules_promoted": 12226,
+  "last_updated": "2026-11-29T22:18:28.069Z",
+  "total_cycles_completed": 13679,
+  "total_learnings_persisted": 13679,
+  "total_rules_promoted": 12227,
   "history": [
-    {
-      "timestamp": "2026-11-29T01:44:06.258Z",
-      "repository": "LiquidAI/LFM3-VL-2B",
-      "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T01:44:21.252Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T01:54:14.026Z",
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T22:08:53.475Z",
       "repository": "rqlite/rqlite",
       "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:18:27.446Z",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:18:28.069Z",
+      "repository": "sharkdp/bat",
+      "learningId": "learn-github-sharkdp-bat",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
