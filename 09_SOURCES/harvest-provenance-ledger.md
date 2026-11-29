@@ -14433,3 +14433,5 @@ Every entry in this ledger must capture:
 | `learn-github-necolas-react-native-web` | `https://github.com/necolas/react-native-web` | `a5a05f92` | Multi-dimensional audit evidence | 2026-11-29T20:05:37.968Z |
 | `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-11-29T20:13:45.858Z |
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `34f194c6` | Multi-dimensional audit evidence | 2026-11-29T20:13:53.715Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-11-29T20:28:38.640Z |
+| `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `7f62a887` | Multi-dimensional audit evidence | 2026-11-29T20:28:40.044Z |

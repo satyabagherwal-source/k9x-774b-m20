@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:13:53.720Z",
-  "total_cycles_completed": 13650,
-  "total_learnings_persisted": 13650,
-  "total_rules_promoted": 12210,
+  "last_updated": "2026-11-29T20:28:40.052Z",
+  "total_cycles_completed": 13652,
+  "total_learnings_persisted": 13652,
+  "total_rules_promoted": 12211,
   "history": [
-    {
-      "timestamp": "2026-11-28T23:47:54.153Z",
-      "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T23:47:56.997Z",
-      "repository": "Nasiko-Labs/nasiko",
-      "learningId": "learn-github-nasiko-labs-nasiko",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T23:48:09.735Z",
       "repository": "yugabyte/yugabyte-db",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T20:13:53.720Z",
       "repository": "tuist/tuist",
       "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:28:38.647Z",
+      "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+      "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:28:40.052Z",
+      "repository": "Folkbench/folkbench",
+      "learningId": "learn-github-folkbench-folkbench",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

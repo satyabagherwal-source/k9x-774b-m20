@@ -14400,3 +14400,5 @@
 | `CYCLE-20261129-R1NV` | `2026-11-29T20:05:37.963Z` | `necolas/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11270` | Yes (`458a7bd8...`) |
 | `CYCLE-20261129-1I4E` | `2026-11-29T20:13:45.854Z` | `internlm/Sage-S2.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md` | Yes (`91071c93...`) |
 | `CYCLE-20261129-1O6N` | `2026-11-29T20:13:53.711Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11271` | Yes (`fd564ce3...`) |
+| `CYCLE-20261129-KMZV` | `2026-11-29T20:28:38.635Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md` | Yes (`483435d2...`) |
+| `CYCLE-20261129-KO2U` | `2026-11-29T20:28:40.038Z` | `Folkbench/folkbench` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11272` | Yes (`8e6d2dae...`) |

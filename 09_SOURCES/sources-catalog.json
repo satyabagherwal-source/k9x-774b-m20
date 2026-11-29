@@ -12683,10 +12683,10 @@
     "repository": "Folkbench/folkbench",
     "platform": "github",
     "sourceUrl": "https://github.com/Folkbench/folkbench",
-    "sourceVersion": "41524b3e",
+    "sourceVersion": "7f62a887",
     "license": "NOASSERTION",
-    "contentHash": "8ad12a0fb82ab39c647c32831b1a38792a7c67af882a63ed40cae36ae624e361",
-    "lastHarvestedAt": "2026-11-28T15:27:41.167Z",
+    "contentHash": "8e6d2dae29d258f916fcc9238d0f810968ded7c7d1ddb196be96edb0067772a3",
+    "lastHarvestedAt": "2026-11-29T20:28:40.044Z",
     "learningId": "learn-github-folkbench-folkbench"
   },
   "hf-ifm-pan2": {
@@ -12795,8 +12795,8 @@
     "sourceUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
     "sourceVersion": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
     "license": "Open-Source",
-    "contentHash": "5cd834f2d01450195b604ced2d924057f144989a1fe083c49e201158d13cd031",
-    "lastHarvestedAt": "2026-11-26T07:28:35.977Z",
+    "contentHash": "483435d2c54590af3ea921c6271a9a20f90946ba243b48020a4646d7047c26db",
+    "lastHarvestedAt": "2026-11-29T20:28:38.640Z",
     "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic"
   },
   "hf-sensenova-sensenova-loop-9b": {
