@@ -14437,3 +14437,6 @@ Every entry in this ledger must capture:
 | `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `7f62a887` | Multi-dimensional audit evidence | 2026-11-29T20:28:40.044Z |
 | `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-11-29T20:37:37.822Z |
 | `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `1c6fe07c` | Multi-dimensional audit evidence | 2026-11-29T20:37:40.008Z |
+| `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-11-29T20:46:38.272Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `a7293f97` | Multi-dimensional audit evidence | 2026-11-29T20:46:39.724Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `c6eba8c5` | Multi-dimensional audit evidence | 2026-11-29T20:46:50.396Z |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:37:40.013Z",
-  "total_cycles_completed": 13654,
-  "total_learnings_persisted": 13654,
-  "total_rules_promoted": 12212,
+  "last_updated": "2026-11-29T20:46:50.402Z",
+  "total_cycles_completed": 13657,
+  "total_learnings_persisted": 13657,
+  "total_rules_promoted": 12214,
   "history": [
-    {
-      "timestamp": "2026-11-29T00:00:47.623Z",
-      "repository": "zulip/zulip",
-      "learningId": "learn-github-zulip-zulip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T00:00:48.204Z",
-      "repository": "PeerDB-io/peerdb",
-      "learningId": "learn-github-peerdb-io-peerdb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T00:00:55.302Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T00:10:22.323Z",
       "repository": "FastVideo/FastH3-Omni-Comfy",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-29T20:37:40.013Z",
       "repository": "rtk-ai/rtk",
       "learningId": "learn-github-rtk-ai-rtk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:46:38.277Z",
+      "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+      "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:46:39.729Z",
+      "repository": "sxyazi/yazi",
+      "learningId": "learn-github-sxyazi-yazi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:46:50.402Z",
+      "repository": "rustls/rustls",
+      "learningId": "learn-github-rustls-rustls",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

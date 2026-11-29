@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-22T14:45:39.854Z",
+  "timestamp": "2026-11-29T20:46:56.442Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustls-rustls-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustls-rustls-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-22T14:45:39.854Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T20:46:56.442Z`  
 > **Learning ID**: `LEARN-EVO-rustls-rustls-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `4ce60f1a`  
+> **Source Version**: `c6eba8c5`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T14:40:44.550Z  
+> **Timestamp**: 2026-11-29T20:46:49.182Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T14:40:44.544Z  
+> **Harvest Timestamp**: 2026-11-29T20:46:49.177Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7780 stars
+- **Stars / Engagement**: 7823 stars
 
 ---
 
@@ -2273,17 +2273,14 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3450** (2026-11-22): **Take semver-compatible dependency updates**
-  *Symptoms*: Notably updates url past https://rustsec.org/advisories/RUSTSEC-2026-0592.
+- **Issue #3461** (2026-11-27): **Idle connections keep a 4 KiB receive buffer (VecInput)**
+  *Symptoms*: Bonjour, on a besoin de construire un serveur de communication avec beaucoup de connexions ouvertes (>100K) et peu actives. On optimise les ressources, dont la mémoire.  Problème détecté : Par des tests, on a constaté que les tampons restent alloués même quand les connexions restent inutilisées. Par exemple sur rustls 0.23.46, dans un vrai serveur TLS 1.3 et WebSocket, 10 000 connexions : la mémoire par connexion après usage est de 15,0 Ko.  La modification : Rendre le tampon (`Vec::new()`) quand tout a été consommé (`discard`) et quand une lecture ne trouve rien alors que le tampon est vide ; la lecture suivante le recrée avec `prepare_read()`, comme aujourd'hui. Le prix : une allocation de 4 096 octets de plus quand des données arrivent sur une connexion qui était au repos.  Amélioration du test après modification : La mémoire par connexion après usage passe de 15,0 Ko à 10,9 Ko ; dans un essai qui compte les blocs de mémoire, le bloc de 4 096 octets gardé par connexion au repos disparaît.  Reproduction du test : (`idle_connection_memory/`, en anglais pour les mainteneurs ; `cargo run --release` dans ce dossier) : une connexion serveur au repos garde 6 281 octets avec rustls 0.23 publié, 2 185 octets avec la modification ; la différence est exactement le tampon de 4 096 octets. Le programme utilise rustls 0.23 tel que publié (la branche principale, future 0.24, a changé l'organisation des fournisseurs de chiffrement).  [Cargo.toml.txt](https://github.com/user-attachments/fi
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_tickets_1.3_no_crypto_server | 1311136 | 1270936 | ✅ [-40200](https://bench.rustls.dev/comparisons/10bb7f9c711278bf11b0f4985313f97fd2e42df1:abfaa2cb263ef51a6972652d6551a8fc33897008/cachegrind-diff/handshake_tickets_1.3_no_crypto_server) (-3.07%) | 0.20% | | handshake_session_id_1.3_no_crypto_server | 1361416 | 1321156 | ✅ [-40260](https://bench.rustls.dev/comparisons/10bb7f9c711278bf11b0f4985313f97fd2e42df1:abfaa2cb263ef51a6972652d6551a8fc33897008/cachegrind-diff/handshake_session_id_1.3_no_crypto_server) (-2.96%) | 0.20% | | handshake_no_resume_1.3_no_crypto_server | 42561 | 41493 | ✅ [-1068](https://bench.rustls.dev/comparisons/10bb7f9c711278bf11b0f4985313f97fd2e42df1:abfaa2cb263ef51
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3450?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`10bb7f9`](https://app.codecov.io/gh/rustls/rustls/commit/10bb7f9c711278bf11b0f4985313f97fd2e42df1?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`abfaa2c`](https://app.codecov.io/gh/rustls/rustls/commit/abfaa2cb263ef51a6972652d6551a8fc33897008?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3450   +/-   ## ======================================= 
+  > Si faire une allocation à chaque utilisation est un problème, la modification pourrait être optionnelle (désactivée par défaut), comme nous l'avons proposé dans tungstenite. > If allocating again on each wake-up is a concern, the change could also be made optional (a setting, disabled by default), as we proposed for tungstenite.
+  > I don't think we're going to change this for 0.23. For 0.24, we could add some `Vec`-like API to `VecInput`? Or you can just implement your own `TlsInputBuffer`.
 
-- **Issue #3449** (2026-11-21): **Fix typos in test and example comments**
-  *Symptoms*: Fix typos and grammar in test/example comments: "A ECH" -> "An ECH", "don't sent" -> "don't send", "don't do complete" -> "don't complete", "Maybe be used" -> "May be used" (matching sibling flag docs), and a `set_ver` -> `set_var` typo in a comment (the test uses std::env::set_var). Comment text only, no behavior change.  AI assistance: I used an AI tool to help locate these typos. I reviewed all changes myself. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3449?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`796b8d3`](https://app.codecov.io/gh/rustls/rustls/commit/796b8d3b08481e7f5119c0b3d0b640586c45f0d8?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`c8dee27`](https://app.codecov.io/gh/rustls/rustls/commit/c8dee279b8f8fc3dd9f3a03d3d0585214793d4b1?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 2 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3449 
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server | 10922753 | 10980622 | [57869](https://bench.rustls.dev/comparisons/796b8d3b08481e7f5119c0b3d0b640586c45f0d8:c8dee279b8f8fc3dd9f3a03d3d0585214793d4b1/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server) (0.53%) | 1.04% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client | 8768128 | 8747945 | [-20183](https://bench.rustls.dev/comparisons/796b8d3b08481e7f5119c0b3d0b640586c45f0d8:c8dee279b8f8fc3dd9f3a03d3d0585214793d4b1/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client) (-0.23%) | 0.89% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 8764476 | 8783831 | [193
+- **Issue #3460** (2026-11-26): **chore(deps): update dependency rust to 1.100**
+  *Symptoms*: > [!NOTE] > This PR body was truncated due to platform limits.  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [rust](https://rust-lang.org/) ([source](https://redirect.github.com/rust-lang/rust), [changelog](https://redirect.github.com/rust-lang/rust/blob/main/RELEASES.md)) | uses-with | minor | `1.85` → `1.100` |  ---  ### Release Notes  <details> <summary>rust-lang/rust (rust)</summary>  ### [`v1.100.0`](https://redirect.github.com/rust-lang/rust/blob/HEAD/RELEASES.md#Version-11000-2026-11-12)  [Compare Source](https://redirect.github.com/rust-lang/rust/compare/1.99.1...1.100.0)  \==========================  <a id="1.100.0-Language"></a>  ## Language  - [Stabilize never type](https://redirect.github.com/rust-lang/rust/pull/155499) - [Lint against repeated `#[repr(..)]` attributes](https://redirect.github.com/rust-lang/rust/pull/157036) - [Stabilize `extern "custom"`](https://redirect.github.com/rust-lang/rust/pull/158504) - [Extend `dropping_references`, `dropping_copy_types` and `undropped_manually_drops` lints to `drop_in_place`](https://redirect.github.com/rust-lang/rust/pull/160229) - [`unfulfilled_lint_expectations` no longer fires on `#[expect(dead_code)]` inside code that is covered by a dead parent's diagnostic](https://redirect.github.com/rust-lang/rust/pull/161005) - [Turn the error for `repr(align)` fields in a `repr(packed)` type into a deny-by-default lint `aligned_fields_in_packed`](https://redirect.github.co
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2300,51 +2297,152 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4ce60f1a` (2026-11-20)
-**Commit Message**: doc: fix objective documentation defects
+### Incident Patch 1: `c6eba8c5` (2026-11-15)
+**Commit Message**: server: require client identity on resumption when auth is mandatory
 
-Signed-off-by: Chareonwit Kunna <[REDACTED_EMAIL]>
+`can_resume` only compared the cipher suite and SNI, so a session
+established without a client certificate could be resumed by a config
+whose verifier makes client auth mandatory, if the two configs share
+session storage or a ticketer.  Resumption does not request a
+certificate, so the connection completed with no peer identity.
 
-**File**: `SECURITY.md` (modified, +1/-1)
+Decline to resume such sessions and fall back to a full handshake, as
+Go's crypto/tls does.
+
+**File**: `rustls-test/tests/api/resume.rs` (modified, +37/-1)
 ```diff
-@@ -72,7 +72,7 @@ Make sure to disclose any use of AI assistance upfront.
- We'll then:
+@@ -25,7 +25,8 @@ use rustls_test::{
+     ClientConfigExt, ClientStorage, ClientStorageOp, ErrorFromPeer, HandshakeBuffers, KeyType,
+     MultiTest, ServerConfigExt, make_client_config, make_client_config_with_kx_groups, make_pair,
+     make_pair_for_arc_configs, make_pair_for_configs, make_server_config,
+-    make_server_config_with_kx_groups, transfer, webpki_server_verifier_builder,
++    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
++    webpki_server_verifier_builder,
+ };
  
- - Prepare a fix and regression tests.
--- Backport the fix and make a patch release for most recent release.
-+- Backport the fix and make a patch release for the most recent release.
- - Submit an advisory to [rustsec/advisory-db](https://github.com/RustSec/advisory-db).
- - Refer to the advisory on the main README.md and release notes.
+ use super::provider;
+@@ -1483,6 +1484,41 @@ fn tls12_client_resumption_does_not_extend_session_lifetime() {
+     assert_eq!(client.handshake_kind(), Some(HandshakeKind::Full));
+ }
+ 
++#[test]
++fn server_does_not_resume_unauthenticated_session_with_mandatory_client_auth() {
++    for provider in [
++        provider::DEFAULT_TLS12_PROVIDER,
++        provider::DEFAULT_TLS13_PROVIDER,
++    ] {
++        let kt = KeyType::default();
++        let client_config = Arc::new(make_client_config(kt, &provider));
++
++        // two server configs sharing session storage, only one requiring client auth
++        let storage = Arc::new(ServerStorage::new());
++        let mut open_config = make_server_config(kt, &provider);
++        open_config.session_storage = storage.clone();
++        let mut mtls_config = make_server_config_with_mandatory_client_auth(kt, &provider);
++        mtls_config.session_storage = storage.clone();
++
++        let (mut client, mut server, mut buf) =
++            make_pair_for_arc_configs(&client_config, &Arc::new(open_config));
++        buf.handshake(&mut client, &mut server);
++        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
++
++        // the session is found but not resumed, so the server asks for a certificate
++        let (mut client, mut server, mut buf) =
++            make_pair_for_arc_configs(&client_config, &Arc::new(mtls_config));
++        assert_eq!(
++            buf.handshake_until_error(&mut client, &mut server),
++            Err(ErrorFromPeer::Server(Error::PeerMisbehaved(
++                PeerMisbehaved::NoCertificatesPresented
++            )))
++        );
++        assert_eq!(storage.gets() + storage.takes(), 1);
++        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
++    }
++}
++
+ /// A `TimeProvider` that starts at the current time and only moves when told to.
+ #[derive(Debug)]
+ struct AdjustableClock(AtomicU64);
+```
+
+**File**: `rustls/src/server/mod.rs` (modified, +11/-2)
+```diff
+@@ -133,7 +133,12 @@ impl<'a> CommonServerSessionValue<'a> {
+             < now.as_secs()
+     }
+ 
+-    pub(crate) fn can_resume(&self, suite: CipherSuite, sni: Option<&DnsName<'_>>) -> bool {
++    pub(crate) fn can_resume(
++        &self,
++        suite: CipherSuite,
++        sni: Option<&DnsName<'_>>,
++        client_auth_mandatory: bool,
++    ) -> bool {
+         // The RFCs underspecify what happens if we try to resume to
+         // an unoffered/varying suite.  We merely don't resume in weird cases.
+         //
+@@ -144,7 +149,11 @@ impl<'a> CommonServerSessionValue<'a> {
+         //
+         // RFC 9846: "The server MUST ensure that it selects
+         // a compatible PSK (if any) and cipher suite."
+-        self.cipher_suite == suite && self.sni.as_ref() == sni
++        //
++        // A session without a client identity must not bypass mandatory client auth.
++        self.cipher_suite == suite
++            && self.sni.as_ref() == sni
++            && (self.peer_identity.is_some() || !client_auth_mandatory)
+     }
+ }
  
 ```
 
----
-
-### Incident Patch 2: `e5d0d099` (2026-11-20)
-**Commit Message**: doc: fix objective documentation defects
-
-Signed-off-by: Chareonwit Kunna <[REDACTED_EMAIL]>
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
+**File**: `rustls/src/server/tls12.rs` (modified, +5/-4)
 ```diff
-@@ -388,7 +388,7 @@ unnecessary. The one exception to this is when the symbol name is overly
- generic, or easily confused between different crates. In this case we prefer to
- import the symbol name under an alias, or if the parent module name is short,
- using a one-level qualified path. E.g. for a crate with a local `Error` type,
--prefer to `import std::error::Error as StdError`.
-+prefer to `use std::error::Error as StdError`.
+@@ -265,10 +265,11 @@ mod client_hello {
+         };
  
- ### Exports
+         // Check that the session is compatible with the current connection
+-        if !session
+-            .common
+-            .can_resume(suite.common.suite, sni)
+-        {
++        if !session.common.can_resume(
++            suite.common.suite,
++            sni,
++            config.verifier.client_auth_mandatory(),
++        ) {
+             return (ticket, None);
+         }
+ 
+```
+
+**File**: `rustls/src/server/tls13.rs` (modified, +5/-4)
+```diff
+@@ -637,10 +637,11 @@ mod client_hello {
+             };
+ 
+             session.set_freshness(psk_id.obfuscated_ticket_age, now);
+-            if !session
+-                .common
+-                .can_resume(suite.suite().common.suite, sni)
+-            {
++            if !session.common.can_resume(
++                suite.suite().common.suite,
++                sni,
++                config.verifier.client_auth_mandatory(),
++            ) {
+                 continue;
+             }
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3450** (2026-11-22): Take semver-compatible dependency updates (@djc)
-- **PR #3449** (2026-11-21): Fix typos in test and example comments (@CharoenwitKunna)
-- **PR #3448** (2026-11-21): Fix doubled word and article in doc comments (@CharoenwitKunna)
-- **PR #3447** (2026-11-22): Fix Rust keyword and article in docs (@CharoenwitKunna)
-- **PR #3446** (2026-11-20): Fix grammar in post-quantum README (@CharoenwitKunna)
-- **PR #3442** (2026-11-21): ci: allow warnings from nightly clippy (@djc)
+- **PR #3460** (closed): chore(deps): update dependency rust to 1.100 (@renovate-bot)
+- **PR #3458** (2026-11-25): Periodic maintenance of rel-0.23 branch (@ctz)
+- **PR #3456** (2026-11-25): client: reject invalid 0 early data max for QUIC (0.23) (@djc)
+- **PR #3455** (2026-11-26): quic: take space to ensure splitting key epochs (@djc)
+- **PR #3454** (2026-11-24): client: reject invalid 0 early data max for QUIC (@djc)
+- **PR #3453** (2026-11-23): Remove meaningless benchmark (@ctz)
 
 ---
 
@@ -2364,31 +2462,55 @@ Signed-off-by: Chareonwit Kunna <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. doc: fix objective documentation defects
+## X. server: require client identity on resumption when auth is mandatory
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls-test/tests/api/resume.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4ce60f1a`: doc: fix objective documentation defects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6eba8c5`: server: require client identity on resumption when auth is mandatory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/resume.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Backport the fix and make a patch release for the most recent release.
+    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
+    webpki_server_verifier_builder,
+#[test]
+fn server_does_not_resume_unauthenticated_session_with_mandatory_client_auth() {
+    for provider in [
+        provider::DEFAULT_TLS12_PROVIDER,
+        provider::DEFAULT_TLS13_PROVIDER,
+    ] {
+        let kt = KeyType::default();
+        let client_config = Arc::new(make_client_config(kt, &provider));
+
+        // two server configs sharing session storage, only one requiring client auth
+        let storage = Arc::new(ServerStorage::new());
+        let mut open_config = make_server_config(kt, &provider);
+        open_config.session_storage = storage.clone();
+        let mut mtls_config = make_server_config_with_mandatory_client_auth(kt, &provider);
+        mtls_config.session_storage = storage.clone();
+
+        let (mut client, mut server, mut buf) =
+            make_pair_for_arc_configs(&client_config, &Arc::new(open_config));
+        buf.handshake(&mut client, &mut server);
+        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
+
+        // the session is found but not resumed, so the server asks for a certificate
+        let
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Backport the fix and make a patch release for most recent release.
+    make_server_config_with_kx_groups, transfer, webpki_server_verifier_builder,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4ce60f1a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6eba8c5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

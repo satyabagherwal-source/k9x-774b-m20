@@ -14404,3 +14404,6 @@
 | `CYCLE-20261129-KO2U` | `2026-11-29T20:28:40.038Z` | `Folkbench/folkbench` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11272` | Yes (`8e6d2dae...`) |
 | `CYCLE-20261129-W715` | `2026-11-29T20:37:37.817Z` | `sensenova/SenseNova-Loop-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md` | Yes (`d098aba2...`) |
 | `CYCLE-20261129-W8PV` | `2026-11-29T20:37:40.003Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11273` | Yes (`ed691759...`) |
+| `CYCLE-20261129-7S1N` | `2026-11-29T20:46:38.267Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`95ab0852...`) |
+| `CYCLE-20261129-7T5Z` | `2026-11-29T20:46:39.719Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11274` | Yes (`72679db8...`) |
+| `CYCLE-20261129-81EG` | `2026-11-29T20:46:50.392Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11275` | Yes (`523b95cd...`) |

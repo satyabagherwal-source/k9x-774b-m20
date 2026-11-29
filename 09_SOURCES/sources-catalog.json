@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "bd95fd9b",
+    "sourceVersion": "c6eba8c5",
     "license": "NOASSERTION",
-    "contentHash": "e5381e48e8cd19f2aafe04496d843e971b2c4c286af26be3f9aff80de6f24fe5",
-    "lastHarvestedAt": "2026-11-26T16:40:44.140Z",
+    "contentHash": "523b95cd7351973c6af5cd36b4aba70ae30273d0d80ca73211b3e7da31ab1889",
+    "lastHarvestedAt": "2026-11-29T20:46:50.396Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "af685064",
+    "sourceVersion": "a7293f97",
     "license": "MIT",
-    "contentHash": "a0607ecbbe04356a940683ebd36818e0485257fe1d28df995344eb06fc6bca9e",
-    "lastHarvestedAt": "2026-11-22T19:09:44.563Z",
+    "contentHash": "72679db84515a27999ab09051f16a5a8318c44e46158a7b35b343edc1f2a783a",
+    "lastHarvestedAt": "2026-11-29T20:46:39.724Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {
@@ -12815,8 +12815,8 @@
     "sourceUrl": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
     "sourceVersion": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
     "license": "Open-Source",
-    "contentHash": "48cac32fda3f8d44dd32f9f4705c8d1038800dfbb682596e74d382028c91ebf6",
-    "lastHarvestedAt": "2026-11-26T07:48:30.139Z",
+    "contentHash": "95ab0852b1e8752c2bf1948258fa7aad49c6b4882ffcf81366f10ca77a7c2e7c",
+    "lastHarvestedAt": "2026-11-29T20:46:38.272Z",
     "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored"
   },
   "hf-harness-hub-qwen3.8-27b-pi-adapted": {

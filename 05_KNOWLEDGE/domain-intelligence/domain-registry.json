@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T20:37:51.350Z",
-  "total_records": 2968,
+  "last_updated": "2026-11-29T20:46:56.788Z",
+  "total_records": 2969,
   "domains": {
     "A": {
       "total": 29,
@@ -1301,7 +1301,7 @@
       ]
     },
     "G": {
-      "total": 503,
+      "total": 504,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1805,7 +1805,8 @@
         "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants",
         "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-czy0729-bangumi-core-invariants",
-        "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-sxyazi-yazi-learnings-core-invariants"
       ]
     },
     "H": {
@@ -25226,8 +25227,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "afe80c2a49cd9270fdb46ea5b275f3975cd6681509aee71ab04ec567d1674fea",
-      "created_at": "2026-11-26T16:40:44.772Z"
+      "content_hash": "d27f36bd7f3ff34b1884ca1f168cb272431aef09138e6d852d390f76e5531970",
+      "created_at": "2026-11-29T20:46:50.841Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25244,8 +25245,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "26dedf338b3a34cf2bb885d73a519946f244bc4ced7970c31301d0d448419323",
-      "created_at": "2026-11-22T14:45:40.124Z"
+      "content_hash": "8e2b203317e5e293063bb743a07d21e3de2c6075cf3655e3a7368540ad4ac742",
+      "created_at": "2026-11-29T20:46:56.788Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -29314,8 +29315,8 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-research-knowledge-intelligen.md",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-      "content_hash": "fa0cf0fedeb817234c03f1152403fa225c23b487f9625294e57e70e8047df5b1",
-      "created_at": "2026-11-26T07:48:30.370Z"
+      "content_hash": "1693e37f5e0103cde514f67520bd8438260fc029a74bca6b275811930f5e8e31",
+      "created_at": "2026-11-29T20:46:38.518Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants",
@@ -29341,8 +29342,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-learnings-research-knowledge-.md",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
-      "content_hash": "a6b66c9366a871b168d6c62cf7a0b86100751026b2a72ca2eff40319b4498e83",
-      "created_at": "2026-11-26T07:48:48.537Z"
+      "content_hash": "9faaae4c695072d5aaa9104a043df5efe992a7bc5da9912c9289a123926cb447",
+      "created_at": "2026-11-29T20:46:55.326Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",
@@ -40451,8 +40452,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "62653c887ecec6819c103826bf8ed6ff4d8f7977c351756b188f455ce71fdb93",
-      "created_at": "2026-11-22T19:09:44.968Z"
+      "content_hash": "604b0dbc9e84c01cad2dc8a7c053f7b507ab6844f635c1acbc4e46b93bff2aef",
+      "created_at": "2026-11-29T20:46:40.172Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -50675,6 +50676,15 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T19:56:35.200Z"
+    },
+    "domain_intelligence-architecture-intelligence-sxyazi-yazi-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-sxyazi-yazi-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
+      "repository": "sxyazi-yazi-learnings",
+      "content_hash": "8f0d0db9b161904b29c3a86d6ab7dcc882619f2e70e36e90fb90945e13972911",
+      "created_at": "2026-11-29T20:46:54.687Z"
     }
   }
 }

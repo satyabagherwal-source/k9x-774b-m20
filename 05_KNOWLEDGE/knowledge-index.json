@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T20:37:51.576Z",
+  "last_updated": "2026-11-29T20:46:56.980Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27620,
+  "total_items": 27626,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -265398,8 +265398,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "bd95fd9b",
-      "content_hash": "e5381e48e8cd19f2aafe04496d843e971b2c4c286af26be3f9aff80de6f24fe5",
+      "source_version": "c6eba8c5",
+      "content_hash": "523b95cd7351973c6af5cd36b4aba70ae30273d0d80ca73211b3e7da31ab1889",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -265452,6 +265452,11 @@
           "number": 10728,
           "title": "take space to ensure splitting key epochs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11275,
+          "title": "require client identity on resumption when auth is mandatory",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265459,7 +265464,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:40:43.776Z",
+      "verified_at": "2026-11-29T20:46:50.148Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265501,10 +265506,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "bd95fd9b",
-      "content_hash": "afe80c2a49cd9270fdb46ea5b275f3975cd6681509aee71ab04ec567d1674fea",
+      "source_version": "c6eba8c5",
+      "content_hash": "d27f36bd7f3ff34b1884ca1f168cb272431aef09138e6d852d390f76e5531970",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T16:40:44.772Z"
+      "persisted_at": "2026-11-29T20:46:50.841Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -265513,10 +265518,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "bd95fd9b",
-      "content_hash": "110b62d5f5ea90a9fc35aa87f124f1a34ce6042af2a5895ee0d04a89e53f0ee9",
+      "source_version": "c6eba8c5",
+      "content_hash": "e4c4bb0d16588c5972d1c3935257b1b74a70d461c45553634654801a2a6a7ff5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:40:45.069Z"
+      "persisted_at": "2026-11-29T20:46:51.031Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -265576,9 +265581,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "26dedf338b3a34cf2bb885d73a519946f244bc4ced7970c31301d0d448419323",
+      "content_hash": "8e2b203317e5e293063bb743a07d21e3de2c6075cf3655e3a7368540ad4ac742",
       "domain_letter": "H",
-      "persisted_at": "2026-11-22T14:45:40.124Z"
+      "persisted_at": "2026-11-29T20:46:56.788Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -265588,9 +265593,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "87f7123b32a13bb647a9bfbbd552b375b02c012f084100ee88aacad7d7e9d7d9",
+      "content_hash": "3aba38912fecd683263bc6aa742e7bcd0655b57b2c8858685ff6328b412424ec",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T14:45:40.283Z"
+      "persisted_at": "2026-11-29T20:46:56.980Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -284723,7 +284728,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
       "source_version": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
-      "content_hash": "48cac32fda3f8d44dd32f9f4705c8d1038800dfbb682596e74d382028c91ebf6",
+      "content_hash": "95ab0852b1e8752c2bf1948258fa7aad49c6b4882ffcf81366f10ca77a7c2e7c",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md",
       "promoted_rules": [],
@@ -284732,7 +284737,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T07:48:29.882Z",
+      "verified_at": "2026-11-29T20:46:38.000Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284749,9 +284754,9 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
       "source_version": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
-      "content_hash": "fa0cf0fedeb817234c03f1152403fa225c23b487f9625294e57e70e8047df5b1",
+      "content_hash": "1693e37f5e0103cde514f67520bd8438260fc029a74bca6b275811930f5e8e31",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T07:48:30.370Z"
+      "persisted_at": "2026-11-29T20:46:38.518Z"
     },
     "learn-huggingface-huggingfacebio-carbon-x": {
       "learning_id": "learn-huggingface-huggingfacebio-carbon-x",
@@ -284812,9 +284817,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6b66c9366a871b168d6c62cf7a0b86100751026b2a72ca2eff40319b4498e83",
+      "content_hash": "9faaae4c695072d5aaa9104a043df5efe992a7bc5da9912c9289a123926cb447",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T07:48:48.537Z"
+      "persisted_at": "2026-11-29T20:46:55.326Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",
@@ -329036,14 +329041,19 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "af685064",
-      "content_hash": "a0607ecbbe04356a940683ebd36818e0485257fe1d28df995344eb06fc6bca9e",
+      "source_version": "a7293f97",
+      "content_hash": "72679db84515a27999ab09051f16a5a8318c44e46158a7b35b343edc1f2a783a",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
         {
           "number": 9977,
           "title": "block `paste --force`, `link --force`, and `hardlink --force` onto the same file",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11274,
+          "title": "new `fs.move()` API",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -329052,7 +329062,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-22T19:09:44.336Z",
+      "verified_at": "2026-11-29T20:46:39.468Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -329094,10 +329104,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "repository": "sxyazi/yazi",
-      "source_version": "af685064",
-      "content_hash": "62653c887ecec6819c103826bf8ed6ff4d8f7977c351756b188f455ce71fdb93",
+      "source_version": "a7293f97",
+      "content_hash": "604b0dbc9e84c01cad2dc8a7c053f7b507ab6844f635c1acbc4e46b93bff2aef",
       "domain_letter": "G",
-      "persisted_at": "2026-11-22T19:09:44.968Z"
+      "persisted_at": "2026-11-29T20:46:40.172Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi",
@@ -329106,10 +329116,10 @@
       "relative_path": "08_VERIFICATION/sxyazi-yazi-verification-protocol-empirical-defect-shield-for-sxyazi-yazi.md",
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi/yazi",
       "repository": "sxyazi/yazi",
-      "source_version": "af685064",
-      "content_hash": "858060d1e3bc9410ee1240d7588f39efc7c16c609352e88b5d440868a9b511dc",
+      "source_version": "a7293f97",
+      "content_hash": "bf9392266a2590f1dfea101f66024335a5c41639945f57e6d70346fc100a0bd3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T19:09:45.148Z"
+      "persisted_at": "2026-11-29T20:46:40.371Z"
     },
     "candidate_directive-add-issue-discovery-source-section-to-bug-report-template": {
       "item_id": "candidate_directive-add-issue-discovery-source-section-to-bug-report-template",
@@ -329169,9 +329179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi-yazi-learnings",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "09692e613e9d4cd58f29ada642fb4c05844a0f7f51ce7cbc7ad30b1566b0ab25",
+      "content_hash": "9b9672363ff80be11e5ac303d1f64274396843e4813ae84345edd8b3afdda49f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T19:10:03.996Z"
+      "persisted_at": "2026-11-29T20:46:54.881Z"
     },
     "rule-9979": {
       "learning_id": "rule-9979",
@@ -380186,6 +380196,82 @@
       "content_hash": "bce0cc8c7cdb2a955839a313899122755bd94e7d0069e09dc3061d5bf5960e82",
       "domain_letter": "D",
       "persisted_at": "2026-11-29T20:37:49.571Z"
+    },
+    "rule-11274": {
+      "learning_id": "rule-11274",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11274,
+      "title": "new `fs.move()` API",
+      "source_url": "https://github.com/sxyazi/yazi",
+      "source_version": "a7293f97",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T20:46:39.468Z"
+    },
+    "candidate_directive-new-fs-move-api": {
+      "item_id": "candidate_directive-new-fs-move-api",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-84JX-new-fs-move-api.md",
+      "title": "new `fs.move()` API",
+      "repository": "sxyazi-yazi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "845648cd6bdbca4ccaec38b3fc0b8d6db931b0a7d8d673cc2a36555cd628147a",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T20:46:54.478Z"
+    },
+    "rule-11275": {
+      "learning_id": "rule-11275",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11275,
+      "title": "require client identity on resumption when auth is mandatory",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "c6eba8c5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T20:46:50.148Z"
+    },
+    "candidate_directive-require-client-identity-on-resumption-when-auth-is-mandatory": {
+      "item_id": "candidate_directive-require-client-identity-on-resumption-when-auth-is-mandatory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-81LD-require-client-identity-on-resumption-when-auth-is-mandatory.md",
+      "title": "require client identity on resumption when auth is mandatory",
+      "repository": "rustls/rustls",
+      "source_version": "c6eba8c5",
+      "content_hash": "d0f5d6c42a1b264ed281ea7b7b4e93caddef6082566b0aa5410f17580a1bbfc6",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T20:46:50.645Z"
+    },
+    "domain_intelligence-architecture-intelligence-sxyazi-yazi-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-sxyazi-yazi-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
+      "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
+      "repository": "sxyazi-yazi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8f0d0db9b161904b29c3a86d6ab7dcc882619f2e70e36e90fb90945e13972911",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T20:46:54.687Z"
+    },
+    "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory": {
+      "item_id": "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8666-server-require-client-identity-on-resumption-when-auth-is-mandatory.md",
+      "title": "server: require client identity on resumption when auth is mandatory",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "06184530efff568523faa2bdf36a8ecfb4e16459cc57d036f373d090bf42d638",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T20:46:56.578Z"
     }
   },
   "ai-builder-brain": {

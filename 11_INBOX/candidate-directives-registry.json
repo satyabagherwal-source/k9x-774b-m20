@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:37:51.132Z",
+  "last_updated": "2026-11-29T20:46:56.578Z",
   "directives": [
     {
       "id": "CD-001",
@@ -81292,6 +81292,57 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3D954C-bump-version-number.md",
       "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-84JX",
+      "directive_title": "new `fs.move()` API",
+      "source_repo": "sxyazi-yazi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-84JX-new-fs-move-api.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-81LD",
+      "directive_title": "require client identity on resumption when auth is mandatory",
+      "source_repo": "rustls/rustls",
+      "source_commit": "c6eba8c5",
+      "staged_file": "11_INBOX/candidate-directives/CD-81LD-require-client-identity-on-resumption-when-auth-is-mandatory.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E5348E",
+      "directive_title": "new `fs.move()` API",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sxyazi-yazi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E5348E-new-fs-move-api.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-BA07B0",
+      "directive_title": "Forensic Learning Record (Deep Inspection): MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BA07B0-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-8666",
+      "directive_title": "server: require client identity on resumption when auth is mandatory",
+      "source_repo": "rustls-rustls-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8666-server-require-client-identity-on-resumption-when-auth-is-mandatory.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
     }
   ]
 }

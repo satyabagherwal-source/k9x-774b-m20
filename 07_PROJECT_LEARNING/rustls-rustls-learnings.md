@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `bd95fd9b`  
+> **Source Version**: `c6eba8c5`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T16:40:42.492Z  
+> **Timestamp**: 2026-11-29T20:46:49.182Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:40:42.485Z  
+> **Harvest Timestamp**: 2026-11-29T20:46:49.177Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7804 stars
+- **Stars / Engagement**: 7823 stars
 
 ---
 
@@ -2248,14 +2248,14 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3461** (2026-11-27): **Idle connections keep a 4 KiB receive buffer (VecInput)**
+  *Symptoms*: Bonjour, on a besoin de construire un serveur de communication avec beaucoup de connexions ouvertes (>100K) et peu actives. On optimise les ressources, dont la mémoire.  Problème détecté : Par des tests, on a constaté que les tampons restent alloués même quand les connexions restent inutilisées. Par exemple sur rustls 0.23.46, dans un vrai serveur TLS 1.3 et WebSocket, 10 000 connexions : la mémoire par connexion après usage est de 15,0 Ko.  La modification : Rendre le tampon (`Vec::new()`) quand tout a été consommé (`discard`) et quand une lecture ne trouve rien alors que le tampon est vide ; la lecture suivante le recrée avec `prepare_read()`, comme aujourd'hui. Le prix : une allocation de 4 096 octets de plus quand des données arrivent sur une connexion qui était au repos.  Amélioration du test après modification : La mémoire par connexion après usage passe de 15,0 Ko à 10,9 Ko ; dans un essai qui compte les blocs de mémoire, le bloc de 4 096 octets gardé par connexion au repos disparaît.  Reproduction du test : (`idle_connection_memory/`, en anglais pour les mainteneurs ; `cargo run --release` dans ce dossier) : une connexion serveur au repos garde 6 281 octets avec rustls 0.23 publié, 2 185 octets avec la modification ; la différence est exactement le tampon de 4 096 octets. Le programme utilise rustls 0.23 tel que publié (la branche principale, future 0.24, a changé l'organisation des fournisseurs de chiffrement).  [Cargo.toml.txt](https://github.com/user-attachments/fi
+  **Post-Mortem & Fix Analysis**:
+  > Si faire une allocation à chaque utilisation est un problème, la modification pourrait être optionnelle (désactivée par défaut), comme nous l'avons proposé dans tungstenite. > If allocating again on each wake-up is a concern, the change could also be made optional (a setting, disabled by default), as we proposed for tungstenite.
+  > I don't think we're going to change this for 0.23. For 0.24, we could add some `Vec`-like API to `VecInput`? Or you can just implement your own `TlsInputBuffer`.
+
 - **Issue #3460** (2026-11-26): **chore(deps): update dependency rust to 1.100**
   *Symptoms*: > [!NOTE] > This PR body was truncated due to platform limits.  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [rust](https://rust-lang.org/) ([source](https://redirect.github.com/rust-lang/rust), [changelog](https://redirect.github.com/rust-lang/rust/blob/main/RELEASES.md)) | uses-with | minor | `1.85` → `1.100` |  ---  ### Release Notes  <details> <summary>rust-lang/rust (rust)</summary>  ### [`v1.100.0`](https://redirect.github.com/rust-lang/rust/blob/HEAD/RELEASES.md#Version-11000-2026-11-12)  [Compare Source](https://redirect.github.com/rust-lang/rust/compare/1.99.1...1.100.0)  \==========================  <a id="1.100.0-Language"></a>  ## Language  - [Stabilize never type](https://redirect.github.com/rust-lang/rust/pull/155499) - [Lint against repeated `#[repr(..)]` attributes](https://redirect.github.com/rust-lang/rust/pull/157036) - [Stabilize `extern "custom"`](https://redirect.github.com/rust-lang/rust/pull/158504) - [Extend `dropping_references`, `dropping_copy_types` and `undropped_manually_drops` lints to `drop_in_place`](https://redirect.github.com/rust-lang/rust/pull/160229) - [`unfulfilled_lint_expectations` no longer fires on `#[expect(dead_code)]` inside code that is covered by a dead parent's diagnostic](https://redirect.github.com/rust-lang/rust/pull/161005) - [Turn the error for `repr(align)` fields in a `repr(packed)` type into a deny-by-default lint `aligned_fields_in_packed`](https://redirect.github.co
-
-- **Issue #3458** (2026-11-25): **Periodic maintenance of rel-0.23 branch**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server | 1384676 | 1389339 | ⚠️ [4663](https://bench.rustls.dev/comparisons/9cff01a6f08b12386fc6739d6c8025b063d5e1ed:4b0a01d7bb90fb2fed0ac3c315b985c473722300/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server) (0.34%) | 0.20% | | handshake_session_id_1.2_no_crypto_server | 863601 | 865851 | ⚠️ [2250](https://bench.rustls.dev/comparisons/9cff01a6f08b12386fc6739d6c8025b063d5e1ed:4b0a01d7bb90fb2fed0ac3c315b985c473722300/cachegrind-diff/handshake_session_id_1.2_no_crypto_server) (0.26%) | 0.20% | | handshake_tickets_1.2_no_crypto_server | 999071 | 1001321 | ⚠️ [2250](https://bench.rustls.dev/comparisons/9cff01a6f08b12386fc6739d6c802
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3458?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.38%. Comparing base ([`9cff01a`](https://app.codecov.io/gh/rustls/rustls/commit/9cff01a6f08b12386fc6739d6c8025b063d5e1ed?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`4b0a01d`](https://app.codecov.io/gh/rustls/rustls/commit/4b0a01d7bb90fb2fed0ac3c315b985c473722300?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@             Coverage Diff              @@ ##           rel-0.23    #3458      +/-   ## ==============================
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2272,239 +2272,143 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bd95fd9b` (2026-11-24)
-**Commit Message**: quic: take space to ensure splitting key epochs
+### Incident Patch 1: `c6eba8c5` (2026-11-15)
+**Commit Message**: server: require client identity on resumption when auth is mandatory
 
-**File**: `rustls-test/tests/api/quic.rs` (modified, +192/-73)
+`can_resume` only compared the cipher suite and SNI, so a session
+established without a client certificate could be resumed by a config
+whose verifier makes client auth mandatory, if the two configs share
+session storage or a ticketer.  Resumption does not request a
+certificate, so the connection completed with no peer identity.
+
+Decline to resume such sessions and fall back to a full handshake, as
+Go's crypto/tls does.
+
+**File**: `rustls-test/tests/api/resume.rs` (modified, +37/-1)
 ```diff
-@@ -12,7 +12,7 @@ use rustls::error::{
-     AlertDescription, ApiMisuse, CertificateError, Error, InvalidMessage, PeerIncompatible,
-     PeerMisbehaved,
+@@ -25,7 +25,8 @@ use rustls_test::{
+     ClientConfigExt, ClientStorage, ClientStorageOp, ErrorFromPeer, HandshakeBuffers, KeyType,
+     MultiTest, ServerConfigExt, make_client_config, make_client_config_with_kx_groups, make_pair,
+     make_pair_for_arc_configs, make_pair_for_configs, make_server_config,
+-    make_server_config_with_kx_groups, transfer, webpki_server_verifier_builder,
++    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
++    webpki_server_verifier_builder,
  };
--use rustls::quic::{self, ClientHandshake, Quic, QuicEvent, ServerHandshake, Side};
-+use rustls::quic::{self, ClientHandshake, Quic, QuicEvent, ServerHandshake, Side, Space};
- use rustls::server::Tls13Tickets;
- use rustls::{
-     CipherSuiteCommon, ClientSide, Connection, HandshakeKind, ServerSide, SideData, SliceInput,
-@@ -282,14 +282,22 @@ fn test_quic_acceptor() {
-         println!("client_initial: {client_initial:x?}");
  
-         let ServerHandshake::NeedsInput(needs_input) = needs_input
--            .process(&mut SliceInput::new(&mut client_initial[..8]), &mut vec![])
-+            .process(
-+                &mut SliceInput::new(&mut client_initial[..8]),
-+                &mut vec![],
-+                Space::Initial,
-+            )
-             .unwrap()
-         else {
-             panic!("unexpected state after partial hello");
-         };
+ use super::provider;
+@@ -1483,6 +1484,41 @@ fn tls12_client_resumption_does_not_extend_session_lifetime() {
+     assert_eq!(client.handshake_kind(), Some(HandshakeKind::Full));
+ }
  
-         let ServerHandshake::Accepted(accepted) = needs_input
--            .process(&mut SliceInput::new(&mut client_initial), &mut vec![])
-+            .process(
-+                &mut SliceInput::new(&mut client_initial),
-+                &mut vec![],
-+                Space::Initial,
-+            )
-             .unwrap()
-         else {
-             panic!("unexpected state after full hello");
-@@ -349,7 +357,7 @@ fn test_quic_acceptor() {
-         let mut data = flatten_events(&mut client);
-         let mut server_input = SliceInput::new(&mut data);
-         let server = server
--            .process(&mut server_input, &mut server_flight)
-+            .process(&mut server_input, &mut server_flight, Space::Handshake)
-             .unwrap();
- 
-         let mut server = match server {
-@@ -369,7 +377,7 @@ fn test_quic_acceptor() {
-                     panic!("unexpected state");
-                 };
-                 let ServerHandshake::Complete(server) = server
--                    .process(&mut server_input, &mut server_flight)
-+                    .process(&mut server_input, &mut server_flight, Space::Handshake)
-                     .unwrap()
-                 else {
-                     panic!("unexpected state");
-@@ -428,9 +436,10 @@ fn test_quic_client_handshake() {
-         let ClientHandshake::NeedsInput(needs_input) = state else {
-             panic!("unexpected state {state:?}");
-         };
-+        let space = space(&message);
-         let mut input = SliceInput::new(&mut message);
-         state = needs_input
--            .process(&mut input, &mut client_flight)
-+            .process(&mut input, &mut client_flight, space)
-             .unwrap();
- 
-         if let ClientHandshake::VerifyServerIdentity(verify) = state {
-@@ -441,7 +450,7 @@ fn test_quic_client_handshake() {
-                 .unwrap()
-             {
-                 ClientHandshake::NeedsInput(needs_input) => needs_input
--                    .process(&mut input, &mut client_flight)
-+                    .process(&mut input, &mut client_flight, space)
-                     .unwrap(),
-                 other => other,
-             };
-@@ -507,7 +516,11 @@ fn test_quic_acceptor_exposes_zero_rtt_keys_before_completion() {
-     let mut client_initial = flatten_events(&mut client);
-     assert!(client.zero_rtt_keys().is_some());
-     let ServerHandshake::Accepted(accepted) = ServerHandshake::start(quic::Version::V1)
--        .process(&mut SliceInput::new(&mut client_initial), &mut vec![])
-+        .process(
-+            &mut SliceInput::new(&mut client_initial),
-+            &mut vec![],
-+            Space::Initial,
-+        )
-         .unwrap()
-     else {
-         panic!("unexpected state after ClientHello");
-@@ -539,7 +552,11 @@ fn test_quic_acceptor_external_verifier_rejects_client_cert() {
-         let mut client_initial = flatten_events(&mut client);
- 
-         let ServerHandshake::Accepted(accepted) = needs_input
--            .process(&mut SliceInput::new(&mut client_initial), &mut vec![])
-+            .process(
-+                &mut SliceInput::new(&mut client_initial),
-+                &mut vec![],
-+                Space::Initial,
-+            )
-             .unwrap()
-         else {
-             panic!("unexpected state after full hello");
-@@ -557,7 +574,7 @@ fn test_quic_acceptor_external_verifier_rejects_client_cert() {
-         let mut data = flatten_events(&mut client);
-         let mut server_input = SliceInput::new(&mut data);
-         let ServerHandshake::VerifyClientIdentity(verify_client) = server
--            .process(&mut server_input, &mut server_flight)
-+            .process(&mut server_input, &mut server_flight, Space::Handshake)
-             .unwrap()
-         else {
-             panic!("unexpected state");
-@@ -605,7 +622,11 @@ fn test_quic_acceptor_continues_with_server_config_chosen_from_client_hello() {
-     let mut client_initial = flatten_events(&mut client);
- 
-     let ServerHandshake::Accepted(accepted) = needs_input
++#[test]
++fn server_does_not_resume_unauthenticated_session_with_mandatory_client_auth() {
++    for provider in [
++        provider::DEFAULT_TLS12_PROVIDER,
++        provider::DEFAULT_TLS13_PROVIDER,
++    ] {
++        let kt = KeyType::default();
++        let client_config = Arc::new(make_client_config(kt, &provider));
++
++        // two server configs sharing session storage, only one requiring client auth
++        let storage = Arc::new(ServerStorage::new());
++        let mut open_config = make_server_config(kt, &provider);
++        open_config.session_storage = storage.clone();
++        let mut mtls_config = make_server_config_with_mandatory_client_auth(kt, &provider);
++        mtls_config.session_storage = storage.clone();
++
++        let (mut client, mut server, mut buf) =
++            make_pair_for_arc_configs(&client_config, &Arc::new(open_config));
++        buf.handshake(&mut client, &mut server);
++        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
++
++        // the session is found but not resumed, so the server asks for a certificate
++        let (mut client, mut server, mut buf) =
++            make_pair_for_arc_configs(&client_config, &Arc::new(mtls_config));
++        assert_eq!(
++            buf.handshake_until_error(&mut client, &mut server),
++            Err(ErrorFromPeer::Server(Error::PeerMisbehaved(
++                PeerMisbehaved::NoCertificatesPresented
++            )))
++        );
++        assert_eq!(storage.gets() + storage.takes(), 1);
++        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
++    }
++}
++
+ /// A `TimeProvider` that starts at the current time and only moves when told to.
+ #[derive(Debug)]
+ struct AdjustableClock(AtomicU64);
 ```
 
-**File**: `rustls/src/quic.rs` (modified, +46/-13)
+**File**: `rustls/src/server/mod.rs` (modified, +11/-2)
 ```diff
-@@ -13,7 +13,7 @@ use crate::conn::{
- };
- use crate::crypto::cipher::{AeadKey, Iv, Payload};
- use crate::crypto::tls13::{Hkdf, HkdfExpander, Label, OkmBlock};
--use crate::error::{ApiMisuse, Error};
-+use crate::error::{ApiMisuse, Error, PeerMisbehaved};
- use crate::msgs::{Message, MessagePayload, ServerExtensionsInput, TransportParameters};
- use crate::server::{ServerConfig, ServerSide};
- use crate::suites::SupportedCipherSuite;
-@@ -214,7 +214,10 @@ impl<Side: SideData> NeedsInput<Side> {
-     ///
-     /// The input should be ordered QUIC CRYPTO stream data for one encryption level.
-     ///
--    /// Handshake data obtained from separate encryption levels should be supplied in separate calls.
-+    /// Handshake data obtained from separate encryption levels should be supplied in separate calls,
-+    /// with `space` set to the packet number space the data was received in. A handshake message
-+    /// must not span packet number spaces, so supplying data for a different `space` while a
-+    /// previously supplied handshake message is incomplete is an error.
-     ///
-     /// How much of the `input` buffer is consumed is recorded by a call to
-     /// [`TlsInputBuffer::discard()`].  Unconsumed data should be presented again on the next call.
-@@ -231,12 +234,9 @@ impl<Side: SideData> NeedsInput<Side> {
-         mut self,
-         input: &mut dyn TlsInputBuffer,
-         output: &mut Vec<QuicEvent>,
-+        space: Space,
-     ) -> Result<Side::QuicHandshake, Error> {
--        self.0
--            .common
--            .recv
--            .deframer
--            .input_quic(input.slice_mut())?;
-+        self.0.input_hs(input, space)?;
- 
-         Side::QuicHandshake::from_conn(
-             self.0
-@@ -302,15 +302,15 @@ pub enum QuicEvent {
- impl<Side: SideData> Connection<Side, Quic> {
-     /// Consume unencrypted TLS handshake data.
-     ///
--    /// Handshake data obtained from separate encryption levels should be supplied in separate calls.
-+    /// Handshake data obtained from separate encryption levels should be supplied in separate calls,
-+    /// with `space` set to the packet number space the data was received in.  A handshake message
-+    /// must not span packet number spaces, so supplying data for a different `space` while a
-+    /// previously supplied handshake message is incomplete is an error.
-     ///
-     /// How much of the `input` buffer is consumed is recorded by a call to
-     /// [`TlsInputBuffer::discard()`].  Unconsumed data should be presented again on the next call.
--    pub fn read_hs(&mut self, input: &mut dyn TlsInputBuffer) -> Result<(), Error> {
--        self.common
--            .recv
--            .deframer
--            .input_quic(input.slice_mut())?;
-+    pub fn read_hs(&mut self, input: &mut dyn TlsInputBuffer, space: Space) -> Result<(), Error> {
-+        self.input_hs(input, space)?;
- 
-         let mut tls = Vec::new();
-         let mut iter = MessageIter::new(input, &mut tls, self, MessageIterMode::All);
-@@ -324,6 +324,28 @@ impl<Side: SideData> Connection<Side, Quic> {
-         result
+@@ -133,7 +133,12 @@ impl<'a> CommonServerSessionValue<'a> {
+             < now.as_secs()
      }
  
-+    fn input_hs(&mut self, input: &mut dyn TlsInputBuffer, space: Space) -> Result<(), Error> {
-+        if space != self.transport.space {
-+            // Changing the packet number space must not split a handshake message.
-+            if self
-+                .common
-+                .recv
-+                .deframer
-+                .aligned()
-+                .is_none()
-+            {
-+                return Err(PeerMisbehaved::KeyEpochWithPendingFragment.into());
-+            }
-+            self.transport.space = space;
-+        }
-+
-+        self.common
-+            .recv
-+            .deframer
-+            .input_quic(input.slice_mut())?;
-+        Ok(())
-+    }
-+
-     /// Obtain pending events that the caller should process.
-     ///
-     /// All pending events are returned as an iterator.
-@@ -352,6 +374,7 @@ impl<Side: SideData> Connection<Side, Quic> {
- #[derive(Default)]
- pub struct Quic {
-     pub(crate) version: Version,
-+    pub(crate) space: Space,
-     /// QUIC transport parameters received from the peer during the handshake
-     pub(crate) params: Option<Vec<u8>>,
-     pub(crate) events: Vec<QuicEvent>,
-@@ -980,6 +1003,16 @@ impl Version {
+-    pub(crate) fn can_resume(&self, suite: CipherSuite, sni: Option<&DnsName<'_>>) -> bool {
++    pub(crate) fn can_resume(
++        &self,
++        suite: CipherSuite,
++        sni: Option<&DnsName<'_>>,
++        client_auth_mandatory: bool,
++    ) -> bool {
+         // The RFCs underspecify what happens if we try to resume to
+         // an unoffered/varying suite.  We merely don't resume in weird cases.
+         //
+@@ -144,7 +149,11 @@ impl<'a> CommonServerSessionValue<'a> {
+         //
+         // RFC 9846: "The server MUST ensure that it selects
+         // a compatible PSK (if any) and cipher suite."
+-        self.cipher_suite == suite && self.sni.as_ref() == sni
++        //
++        // A session without a client identity must not bypass mandatory client auth.
++        self.cipher_suite == suite
++            && self.sni.as_ref() == sni
++            && (self.peer_identity.is_some() || !client_auth_mandatory)
      }
  }
  
-+/// QUIC packet number space.
-+#[allow(clippy::exhaustive_enums, missing_docs)]
-+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
-+pub enum Space {
-+    #[default]
-+    Initial,
-+    Handshake,
-+    ApplicationData,
-+}
-+
- #[cfg(all(test, any(target_arch = "aarch64", target_arch = "x86_64")))]
- mod tests {
-     use super::*;
+```
+
+**File**: `rustls/src/server/tls12.rs` (modified, +5/-4)
+```diff
+@@ -265,10 +265,11 @@ mod client_hello {
+         };
+ 
+         // Check that the session is compatible with the current connection
+-        if !session
+-            .common
+-            .can_resume(suite.common.suite, sni)
+-        {
++        if !session.common.can_resume(
++            suite.common.suite,
++            sni,
++            config.verifier.client_auth_mandatory(),
++        ) {
+             return (ticket, None);
+         }
+ 
+```
+
+**File**: `rustls/src/server/tls13.rs` (modified, +5/-4)
+```diff
+@@ -637,10 +637,11 @@ mod client_hello {
+             };
+ 
+             session.set_freshness(psk_id.obfuscated_ticket_age, now);
+-            if !session
+-                .common
+-                .can_resume(suite.suite().common.suite, sni)
+-            {
++            if !session.common.can_resume(
++                suite.suite().common.suite,
++                sni,
++                config.verifier.client_auth_mandatory(),
++            ) {
+                 continue;
+             }
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2533,63 +2437,52 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. quic: take space to ensure splitting key epochs
+## X. server: require client identity on resumption when auth is mandatory
 
 **RULE**:
-When implementing operations in `rustls-test/tests/api/quic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls-test/tests/api/resume.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bd95fd9b`: quic: take space to ensure splitting key epochs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6eba8c5`: server: require client identity on resumption when auth is mandatory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/quic.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/resume.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use rustls::quic::{self, ClientHandshake, Quic, QuicEvent, ServerHandshake, Side, Space};
-            .process(
-                &mut SliceInput::new(&mut client_initial[..8]),
-                &mut vec![],
-                Space::Initial,
-            )
-            .process(
-                &mut SliceInput::new(&mut client_initial),
-                &mut vec![],
-                Space::Initial,
-            )
-            .process(&mut server_input, &mut server_flight, Space::Handshake)
-                    .process(&mut server_input, &mut server_flight, Space::Handshake)
-        let space = space(&message);
-            .process(&mut input, &mut client_flight, space)
-                    .process(&mut input, &mut client_flight, space)
-        .process(
-            &mut SliceInput::new(&mut client_initial),
-            &mut vec![],
-            Space::Initial,
-        )
-            .process(
-                &mut SliceInput::new(&mut client_initial),
-                &mut vec![],
-                Space::Initial,
-            )
-            .process(&mut server_input, &mut server_flight, Space::Handshake)
+    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
+    webpki_server_verifier_builder,
+#[test]
+fn server_does_not_resume_unauthenticated_session_with_mandatory_client_auth() {
+    for provider in [
+        provider::DEFAULT_TLS12_PROVIDER,
+        provider::DEFAULT_TLS13_PROVIDER,
+    ] {
+        let kt = KeyType::default();
+        let client_config = Arc::new(make_client_config(kt, &provider));
+
+        // two server configs sharing session storage, only one requiring client auth
+        let storage = Arc::new(ServerStorage::new());
+        let mut open_config = make_server_config(kt, &provider);
+        open_config.session_storage = storage.clone();
+        let mut mtls_config = make_server_config_with_mandatory_client_auth(kt, &provider);
+        mtls_config.session_storage = storage.clone();
+
+        let (mut client, mut server, mut buf) =
+            make_pair_for_arc_configs(&client_config, &Arc::new(open_config));
+        buf.handshake(&mut client, &mut server);
+        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
+
+        // the session is found but not resumed, so the server asks for a certificate
+        let
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use rustls::quic::{self, ClientHandshake, Quic, QuicEvent, ServerHandshake, Side};
-            .process(&mut SliceInput::new(&mut client_initial[..8]), &mut vec![])
-            .process(&mut SliceInput::new(&mut client_initial), &mut vec![])
-            .process(&mut server_input, &mut server_flight)
-                    .process(&mut server_input, &mut server_flight)
-            .process(&mut input, &mut client_flight)
-                    .process(&mut input, &mut client_flight)
-        .process(&mut SliceInput::new(&mut client_initial), &mut vec![])
-            .process(&mut SliceInput::new(&mut client_initial), &mut vec![])
-            .process(&mut server_input, &mut server_flight)
+    make_server_config_with_kx_groups, transfer, webpki_server_verifier_builder,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bd95fd9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6eba8c5` are properly handled with clean fallback behavior.

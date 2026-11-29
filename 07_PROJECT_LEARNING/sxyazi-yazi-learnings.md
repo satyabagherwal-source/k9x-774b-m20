@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source**: github ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
-> **Source Version**: `af685064`  
+> **Source Version**: `a7293f97`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T19:09:43.456Z  
+> **Timestamp**: 2026-11-29T20:46:38.393Z  
 > **Learning ID**: `learn-github-sxyazi-yazi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T19:09:43.451Z  
+> **Harvest Timestamp**: 2026-11-29T20:46:38.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 💥 Blazing fast terminal file manager written in Rust, based on async I/O.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 43593 stars
+- **Stars / Engagement**: 43730 stars
 
 ---
 
@@ -423,295 +423,272 @@ pub struct Confirm {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3e32fa66` (2026-11-22)
-**Commit Message**: fix: block `paste --force`, `link --force`, and `hardlink --force` onto the same file under an aliased parent (#4515)
+### Incident Patch 1: `a7293f97` (2026-11-29)
+**Commit Message**: feat: new `fs.move()` API (#4521)
 
-**File**: `Cargo.lock` (modified, +197/-143)
+**File**: `AGENTS.md` (modified, +3/-0)
 ```diff
-@@ -369,19 +369,19 @@ dependencies = [
+@@ -44,6 +44,9 @@
+ ## Review and Simplification
+ 
+ - For a review or simplification pass, inspect the whole target module, its callers, and its surrounding lifecycle before drawing conclusions. Use two passes: first establish ownership, cancellation, error, and state invariants; then compare each custom mechanism with the standard library, existing dependencies, and nearby code.
++- Review responsibilities before shortening expressions. For each preparation, validation, fallback, or cleanup stage, trace what it actually does under the current implementation and what would change if its call were removed. After a responsibility moves between layers, revisit every old call site; do not assume a historical call is still necessary because its replacement has the same name.
++- Follow deletions through their dependents. After removing a call or moving a responsibility, recheck the branches, flags, state, parameters, and wrappers that existed to support it. Repeat until no dependent simplification remains. Do not justify a redundant call by a guard added for that call, or keep the guard solely because the call still exists.
++- When deciding whether behavior must be preserved, distinguish the agreed baseline from behavior introduced by the changes under review. Retaining extra behavior requires a concrete current caller, a documented contract, an explicit user requirement, or a demonstrated safety need. Hypothetical future callers and the mere existence of a public API are not sufficient. Verify safety and error effects before deletion; if the original requirement is unclear, report that uncertainty instead of inventing a requirement.
+ - Check every task and channel for a simpler native primitive (for example, a `JoinHandle` that can replace a result-only `oneshot`), and check wrappers, helpers, flags, `Option` values, defaults, conversions, clones, and manual cleanup for the same opportunity. For each wrapper or adapter under review, inspect the underlying macro, helper, or constructor implementation and its supported input types, conversion traits, and optional arguments before concluding that the adapter is necessary. Prefer passing original values and using the interface's existing conversion, error-context, and customization capabilities over duplicating them at the call site; remove redundant wrapping, conversions, closures, and nested error context. Preserve useful error information, ownership, and allocation behavior. Include `Drop`, async boundaries, and cancellation in the comparison.
+ - Before concluding a simplification review, enumerate every credible candidate. Report which candidates were applied and which were retained, with the behavioral reason and approximate diff impact; do not report only the changes that were ultimately made.
+ - Keep only changes with a clear semantic or readability advantage, or a measurable reduction in maintained code. Include blank lines in source line counts, but do not remove useful spacing merely to reduce that count. Preserve behavior, error propagation, ownership, cancellation, and platform semantics when a shorter form would weaken them.
+```
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
+ - Custom sorting ([#4363])
+ - Windows drives view ([#4412])
+ - Experimental `ya.iter()` iterator ([#4483])
++- New `fs.move()` API ([#4521])
+ - Dynamic virtual filesystem Lua API ([#4338])
+ - `update` methods to dynamic Lua APIs ([#4389])
+ - Respect user locale date format ([#4395])
+@@ -1937,3 +1938,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
+ [#4484]: https://github.com/sxyazi/yazi/pull/4484
+ [#4494]: https://github.com/sxyazi/yazi/pull/4494
+ [#4514]: https://github.com/sxyazi/yazi/pull/4514
++[#4521]: https://github.com/sxyazi/yazi/pull/4521
+```
+
+**File**: `Cargo.lock` (modified, +79/-68)
+```diff
+@@ -68,9 +68,9 @@ dependencies = [
  
  [[package]]
- name = "bstr"
--version = "1.13.1"
-+version = "1.14.0"
+ name = "allocator-api2"
+-version = "0.2.21"
++version = "0.2.22"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
-+checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
+-checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
++checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
+ 
+ [[package]]
+ name = "android_system_properties"
+@@ -83,10 +83,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "ansi-to-tui"
+-version = "8.0.1"
++version = "9.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e42366bb9d958f042bf58f0a85e1b2d091997c1257ca49bddd7e4827aadc65fd"
++checksum = "818397e178e5f9b7a55c5256f319be4a326c778d0af6184152a876a1a97aca84"
  dependencies = [
-  "memchr",
-  "serde_core",
- ]
++ "lru 0.18.5",
+  "nom",
+  "ratatui-core",
+  "simdutf8",
+@@ -146,9 +147,9 @@ dependencies = [
  
  [[package]]
- name = "bumpalo"
--version = "3.20.3"
-+version = "3.20.4"
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
-+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
  
  [[package]]
- name = "by_address"
-@@ -423,9 +423,9 @@ checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
- 
- [[package]]
- name = "bytes"
--version = "1.12.1"
-+version = "1.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- 
- [[package]]
- name = "castaway"
-@@ -447,9 +447,9 @@ dependencies = [
+ name = "approx"
+@@ -447,9 +448,9 @@ dependencies = [
  
  [[package]]
  name = "cc"
--version = "1.11.1"
-+version = "1.11.3"
+-version = "1.11.3"
++version = "1.12.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
-+checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
+-checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
++checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
  dependencies = [
   "find-msvc-tools",
   "shlex",
-@@ -508,9 +508,9 @@ dependencies = [
+@@ -508,19 +509,19 @@ dependencies = [
  
  [[package]]
  name = "clap"
--version = "4.6.7"
-+version = "4.6.9"
+-version = "4.6.9"
++version = "4.6.10"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
-+checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
+-checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
++checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
  dependencies = [
   "clap_builder",
   "clap_derive",
-@@ -530,9 +530,9 @@ dependencies = [
+ ]
  
  [[package]]
- name = "clap_complete"
--version = "4.6.11"
-+version = "4.6.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
-+checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
- dependencies = [
-  "clap",
-  "clap_lex",
-@@ -542,9 +542,9 @@ dependencies = [
- 
- [[package]]
- name = "clap_derive"
+ name = "clap_builder"
 -version = "4.6.7"
-+version = "4.6.9"
++version = "4.6.10"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
-+checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
+-checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
++checksum = "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590"
  dependencies = [
-  "heck",
-  "proc-macro2",
-@@ -554,9 +554,9 @@ dependencies = [
+  "anstream",
+  "anstyle",
+@@ -657,9 +658,9 @@ dependencies = [
  
  [[package]]
- name = "clap_lex"
--version = "1.1.1"
-+version = "1.1.2"
+ name = "crc32fast"
+-version = "1.5.5"
++version = "1.5.6"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
-+checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
- 
- [[package]]
- name = "clipboard-win"
-@@ -885,6 +885,7 @@ dependencies = [
-  "const-oid",
-  "crypto-common",
-  "ctutils",
-+ "zeroize",
+-checksum = "2b929dd2a135771f40afabd1073f85eed59c800b7c61901e5c254270497dad64"
++checksum = "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
+ dependencies = [
+  "cfg-if",
  ]
+@@ -750,9 +751,9 @@ dependencies = [
  
  [[package]]
-@@ -1166,9 +1167,9 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
- 
- [[package]]
- name = "form_urlencoded"
--version = "1.2.2"
-+version = "1.2.3"
+ name = "curve25519-dalek"
+-version = "5.0.0"
++version = "5.1.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
-+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+-checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"
++checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
  dependencies = [
-  "percent-encoding",
- ]
-@@ -1267,16 +1268,6 @@ dependencies = [
-  "slab",
- ]
- 
--[[package]]
--name = "generic-array"
--version = "1.4.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "337d46834ee672ab3e48caca2cb0c78cc174fb12b3a68d0d88f99a0519a5e36e"
--dependencies = [
-- "rustversion",
-- "typenum",
--]
--
- [[package]]
- name = "getrandom"
- version = "0.2.17"
-@@ -1365,9 +1356,9 @@ checksum = "8a9ee70c43aaf417c914396645a0fa852624801b24ebb7ae78fe8272889ac888"
+  "cfg-if",
+  "cpufeatures",
+@@ -1138,9 +1139,9 @@ checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
  
  [[package]]
- name = "hashbrown"
--version = "0.17.1"
-+version = "0.17.2"
+ name = "find-msvc-tools"
+-version = "0.1.15"
++version = "0.1.16"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
-+checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+-checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
++checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
+ 
+ [[package]]
+ name = "flate2"
+@@ -1315,9 +1316,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "globset"
+-version = "0.4.21"
++version = "0.4.22"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f98b0d85522dc0a824cfebbc9594ff4a9b289c568bea0370319dfbdf20ccdd2d"
++checksum = "71217a07f20b48b4938c14203b77b610f8a7fa6762c3f75394a10c5f31e5aee0"
  dependencies = [
-  "allocator-api2",
-  "equivalent",
-@@ -1704,7 +1695,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
+  "aho-corasick",
+  "bstr",
+@@ -1456,9 +1457,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "hyper"
+-version = "1.12.0"
++version = "1.13.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2c3e324da4c95177d6291d4c8730197c0d1822f8a9766814a4a44fa5ab797c9c"
++checksum = "229c6ff5584df4c6becbfe00567128bac768c8cd32ebc8a8366bd81ed072e8f3"
  dependencies = [
-  "equivalent",
-- "hashbrown 0.17.1",
-+ "hashbrown 0.17.2",
-  "serde",
-  "serde_core",
- ]
-@@ -1817,13 +1808,29 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+  "atomic-waker",
+  "bytes",
+@@ -1763,9 +1764,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ipnet"
+-version = "2.12.2"
++version = "2.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0"
++checksum = "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
+ 
+ [[package]]
+ name = "is_executable"
+@@ -1824,12 +1825,12 @@ dependencies = [
  
  [[package]]
  name = "jiff"
--version = "0.2.43"
-+version = "0.2.46"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "175dc66334db3b9ab9985bf8b61cfed50dc16d20964bb47f9e479adcae984
+-version = "1.0.2"
++version = "1.0.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c5e77cbfb9fff4798e283c2d69dff39fc2c45e7da017e5ce95b654e46ea41236"
++checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
+ dependencies = [
+- "jiff-core 1.0.1",
+- "jiff-static 1.0.
 ```
 
-**File**: `Cargo.toml` (modified, +12/-12)
+**File**: `Cargo.toml` (modified, +7/-7)
 ```diff
-@@ -43,25 +43,25 @@ arc-swap               = { version = "1.9.5", features = [ "serde" ] }
+@@ -37,13 +37,13 @@ strip         = false
+ debug = false
+ 
+ [workspace.dependencies]
+-ansi-to-tui            = "8.0.1"
+-anyhow                 = "1.0.104"
++ansi-to-tui            = "9.0.0"
++anyhow                 = "1.0.105"
+ arc-swap               = { version = "1.9.5", features = [ "serde" ] }
  base64                 = "0.23.1"
  bitflags               = { version = "2.13.2", features = [ "serde" ] }
  chrono                 = { version = "0.4.45", features = [ "serde" ] }
--clap                   = { version = "4.6.7", features = [ "derive" ] }
--clap_complete          = { version = "4.6.11", features = [ "unstable-dynamic" ] }
-+clap                   = { version = "4.6.9", features = [ "derive" ] }
-+clap_complete          = { version = "4.6.12", features = [ "unstable-dynamic" ] }
+-clap                   = { version = "4.6.9", features = [ "derive" ] }
++clap                   = { version = "4.6.10", features = [ "derive" ] }
+ clap_complete          = { version = "4.6.12", features = [ "unstable-dynamic" ] }
  compact_str            = { version = "0.10.0", features = [ "serde" ] }
  data-encoding          = "2.11.1"
- dirs                   = "7.0.0"
- dispatch2              = { version = "0.3.1", default-features = false, features = [ "std" ] }
- dyn-clone              = "1.0.20"
- either                 = { version = "1.19.0" }
+@@ -54,15 +54,15 @@ either                 = { version = "1.19.0" }
  foldhash               = "0.2.0"
--form_urlencoded        = "1.2.2"
-+form_urlencoded        = "1.2.3"
+ form_urlencoded        = "1.2.3"
  futures                = "0.3.34"
- globset                = "0.4.21"
--hashbrown              = { version = "0.17.1", features = [ "serde" ] }
-+hashbrown              = { version = "0.17.2", features = [ "serde" ] }
+-globset                = "0.4.21"
++globset                = "0.4.22"
+ hashbrown              = { version = "0.17.2", features = [ "serde" ] }
  image                  = { version = "0.25.10", default-features = false, features = [ "bmp", "dds", "exr", "ff", "gif", "hdr", "ico", "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp" ] }
  indexmap               = { version = "2.14.2", features = [ "serde" ] }
  inventory              = "0.3.25"
  libc                   = "0.2.191"
  log                    = { version = "0.4.35", features = [ "release_max_level_off" ] }
--lru                    = "0.19.0"
-+lru                    = "0.19.1"
- mlua                   = { version = "0.12.2", features = [ "anyhow", "async", "error-send", "lua55", "macros", "serde", "userdata-wrappers" ] }
+-lru                    = "0.19.1"
+-mlua                   = { version = "0.12.2", features = [ "anyhow", "async", "error-send", "lua55", "macros", "serde", "userdata-wrappers" ] }
++lru                    = "0.19.2"
++mlua                   = { version = "0.12.3", features = [ "anyhow", "async", "error-send", "lua55", "macros", "serde", "userdata-wrappers" ] }
  objc2                  = "0.6.5"
  objc2-core-foundation  = { version = "0.3.2", default-features = false, features = [ "std", "CFDictionary", "CFNumber", "CFString", "CFURL" ] }
-@@ -71,27 +71,27 @@ ordered-float          = { version = "5.5.1", features = [ "serde" ] }
- parking_lot            = "0.13.0"
- paste                  = "1.0.15"
- percent-encoding       = "2.3.2"
--pin-project            = "1.1.13"
--rand                   = { version = "0.10.3", default-features = false, features = [ "std", "sys_rng" ] }
-+pin-project            = "1.2.0"
-+rand                   = { version = "0.10.4", default-features = false, features = [ "std", "sys_rng" ] }
- ratatui-core           = { version = "0.1.2", default-features = false, features = [ "std", "layout-cache", "serde", "underline-color" ] }
- ratatui-widgets        = { version = "0.3.2", default-features = false, features = [ "std", "unstable-rendered-line-info" ] }
--regex                  = "1.13.1"
--regex-syntax           = "0.8.11"
-+regex                  = "1.13.2"
-+regex-syntax           = "0.8.12"
- reqwest                = { version = "0.13.5", default-features = false, features = [ "rustls-no-provider", "stream", "multipart" ] }
- rustls                 = { version = "0.23.46", default-features = false, features = [ "ring", "std" ] }
- rustix                 = { version = "1.1.6", default-features = false, features = [ "std", "fs", "mm", "shm", "stdio", "termios", "event", "process", "system", "net" ] }
--russh                  = { version = "0.65.1", default-features = false, features = [ "ring", "rsa" ] }
-+russh                  = { version = "0.65.4", default-features = false, features = [ "ring", "rsa" ] }
- scopeguard             = "1.2.0"
- serde                  = { version = "1.0.229", features = [ "derive" ] }
- serde_json             = "1.0.154"
--serde_with             = "3.24.0"
-+serde_with             = "3.25.0"
- strum                  = { version = "0.28.0", features = [ "derive" ] }
- syntect                = { version = "5.3.0", default-features = false, features = [ "parsing", "plist-load", "regex-onig" ] }
- thiserror              = "2.0.21"
+ objc2-disk-arbitration = { version = "0.3.2", default-features = false, features = [ "std", "DADisk", "DASession", "dispatch2" ] }
+@@ -91,7 +91,7 @@ thiserror              = "2.0.21"
  tokio                  = { version = "1.54.1", features = [ "full" ] }
  tokio-stream           = "0.1.19"
  tokio-util             = "0.7.20"
--toml                   = { version = "1.2.1" }
-+toml                   = { version = "1.2.2" }
+-toml                   = { version = "1.2.2" }
++toml                   = { version = "1.2.3" }
  tracing                = { version = "0.1.44", features = [ "max_level_debug", "release_max_level_off" ] }
  tracing-core           = "0.1.36"
  twox-hash              = { version = "2.1.5", default-features = false, features = [ "std", "random", "xxhash3_128" ] }
 ```
 
-**File**: `yazi-actor/src/mgr/bulk_rename.rs` (modified, +1/-1)
+**File**: `cspell.json` (modified, +1/-1)
 ```diff
-@@ -124,7 +124,7 @@ impl BulkRename {
+@@ -1 +1 @@
+-{"version":"0.2","language":"en","flagWords":[],"words":["Punct","KEYMAP","splitn","crossterm","YAZI","peekable","ratatui","syntect","pbpaste","pbcopy","oneshot","Posix","Lsar","XADDOS","zoxide","cands","Deque","precache","imageops","IFBLK","IFCHR","IFDIR","IFIFO","IFLNK","IFMT","IFSOCK","IRGRP","IROTH","IRUSR","ISGID","ISUID","ISVTX","IWGRP","IWOTH","IWUSR","IXGRP","IXOTH","IXUSR","libc","winsize","TIOCGWINSZ","xpixel","ypixel","ioerr","appender","Catppuccin","macchiato","gitmodules","Dotfiles","bashprofile","vimrc","flac","webp","exiftool","mediainfo","ripgrep","indexmap","indexmap","unwatch","canonicalize","serde","fsevent","Ueberzug","iterm","wezterm","sixel","chafa","ueberzugpp","Konsole","Überzug","pkgs","pdftoppm","poppler","singlefile","jpegopt","EXIF","rustfmt","mktemp","nanos","xclip","xsel","natord","Mintty","nixos","nixpkgs","SIGTSTP","SIGCONT","SIGCONT","mlua","nonstatic","userdata","metatable","natsort","backstack","luajit","Succ","Succ","cand","fileencoding","foldmethod","lightgreen","darkgray","lightred","lightyellow","lightcyan","nushell","msvc","aarch","linemode","sxyazi","rsplit","ZELLIJ","bitflags","bitflags","USERPROFILE","Neovim","vergen","gitcl","Renderable","preloaders","prec","Upserting","prio","Ghostty","Catmull","Lanczos","cmds","unyank","scrolloff","headsup","unsub","uzers","scopeguard","SPDLOG","globset","filetime","magick","magick","prefetcher","Prework","prefetchers","PREWORKERS","conds","translit","rxvt","Urxvt","realpath","realname","REPARSE","hardlink","hardlinking","nlink","nlink","linemodes","SIGSTOP","sevenzip","rsplitn","replacen","DECSET","DECRQM","repeek","cwds","tcsi","Hyprland","Wayfire","SWAYSOCK","btime","nsec","codegen","gethostname","fchmod","fdfind","Rustc","rustc","ffprobe","vframes","luma","obase","outln","errln","tmtheme","twox","cfgs","fstype","objc","rdev","runloop","exfat","rclone","DECRQSS","DECSCUSR","libvterm","Uninit","lockin","rposition","resvg","foldhash","tilded","futs","chdir","hashbrown","JEMALLOC","RUSTFLAGS","RDONLY","GETPATH","fcntl","casefold","inodes","Splatable","casefied","thiserror","memchr","memmem","russh","deadpool","keepalive","nodelay","publickey","deadpool","initing","treelize","TOCTOU","fellback","watchee","Textlike","sstr","pointee","writef","wakeup","nonblocking","sigwinch","timespec","termios","tcgetattr","tcsetattr","tcgetwinsize","rustix","codepoint","codepoints","Raterm","mimetypes","Mimelist","renderables","redrawer","Padable","ents","callsite","safename","finishable","deinit","varint","hardlinks","NOENT","statat","CLOEXEC","seekless","strftime","nonneg","fclonefileat","FDCWD","xattrs","Xattr","copyfile","Decmpfs","fcopyfile","NONBLOCK","ftruncate","syscall","sendfile","fstat","fsetstat","rfind","rejoinable","focusless","hexdigit","symlinker"]}
+\ No newline at end of file
++{"words":["Punct","KEYMAP","splitn","crossterm","YAZI","peekable","ratatui","syntect","pbpaste","pbcopy","oneshot","Posix","Lsar","XADDOS","zoxide","cands","Deque","precache","imageops","IFBLK","IFCHR","IFDIR","IFIFO","IFLNK","IFMT","IFSOCK","IRGRP","IROTH","IRUSR","ISGID","ISUID","ISVTX","IWGRP","IWOTH","IWUSR","IXGRP","IXOTH","IXUSR","libc","winsize","TIOCGWINSZ","xpixel","ypixel","ioerr","appender","Catppuccin","macchiato","gitmodules","Dotfiles","bashprofile","vimrc","flac","webp","exiftool","mediainfo","ripgrep","indexmap","indexmap","unwatch","canonicalize","serde","fsevent","Ueberzug","iterm","wezterm","sixel","chafa","ueberzugpp","Konsole","Überzug","pkgs","pdftoppm","poppler","singlefile","jpegopt","EXIF","rustfmt","mktemp","nanos","xclip","xsel","natord","Mintty","nixos","nixpkgs","SIGTSTP","SIGCONT","SIGCONT","mlua","nonstatic","userdata","metatable","natsort","backstack","luajit","Succ","Succ","cand","fileencoding","foldmethod","lightgreen","darkgray","lightred","lightyellow","lightcyan","nushell","msvc","aarch","linemode","sxyazi","rsplit","ZELLIJ","bitflags","bitflags","USERPROFILE","Neovim","vergen","gitcl","Renderable","preloaders","prec","Upserting","prio","Ghostty","Catmull","Lanczos","cmds","unyank","scrolloff","headsup","unsub","uzers","scopeguard","SPDLOG","globset","filetime","magick","magick","prefetcher","Prework","prefetchers","PREWORKERS","conds","translit","rxvt","Urxvt","realpath","realname","REPARSE","hardlink","hardlinking","nlink","nlink","linemodes","SIGSTOP","sevenzip","rsplitn","replacen","DECSET","DECRQM","repeek","cwds","tcsi","Hyprland","Wayfire","SWAYSOCK","btime","nsec","codegen","gethostname","fchmod","fdfind","Rustc","rustc","ffprobe","vframes","luma","obase","outln","errln","tmtheme","twox","cfgs","fstype","objc","rdev","runloop","exfat","rclone","DECRQSS","DECSCUSR","libvterm","Uninit","lockin","rposition","resvg","foldhash","tilded","futs","chdir","hashbrown","JEMALLOC","RUSTFLAGS","RDONLY","GETPATH","fcntl","casefold","inodes","Splatable","casefied","thiserror","memchr","memmem","russh","deadpool","keepalive","nodelay","publickey","deadpool","initing","treelize","TOCTOU","fellback","watchee","Textli
+```
+
+**File**: `yazi-actor/src/mgr/bulk_rename.rs` (modified, +3/-1)
+```diff
+@@ -124,7 +124,9 @@ impl BulkRename {
  				continue;
  			};
  
--			if maybe_exists(&new).await && !engine::must_identical(&old, &new).await {
-+			if maybe_exists(&new).await && !engine::same_entry(&old, &new).await.unwrap_or(false) {
+-			if maybe_exists(&new).await && !engine::same_entry(&old, &new).await.unwrap_or(false) {
++			if maybe_exists(&new).await
++				&& !engine::same_entry(&old, &new).await.unwrap_or_default().is_same()
++			{
  				failed.push((o, n, anyhow!("Destination already exists")));
  				continue;
  			}
-```
-
-**File**: `yazi-actor/src/mgr/hardlink.rs` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ impl Actor for Hardlink {
- 		let tab = &mgr.tabs[cx.tab];
- 
- 		if !mgr.yanked.cut {
--			cx.core.tasks.file_hardlink(&mgr.yanked, tab.cwd(), form.force, form.follow);
-+			cx.core.tasks.file_hardlink(&mgr.yanked, tab.cwd(), form.follow, form.force);
- 		}
- 
- 		succ!();
-```
-
-**File**: `yazi-actor/src/mgr/link.rs` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ impl Actor for Link {
- 		let tab = &mgr.tabs[cx.tab];
- 
- 		if !mgr.yanked.cut {
--			cx.core.tasks.file_link(&mgr.yanked, tab.cwd(), form.relative, form.force, form.follow);
-+			cx.core.tasks.file_link(&mgr.yanked, tab.cwd(), form.relative, form.follow, form.force);
- 		}
- 
- 		succ!();
-```
-
-**File**: `yazi-actor/src/mgr/paste.rs` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ impl Actor for Paste {
- 			mgr.tabs.iter_mut().for_each(|t| _ = t.selected.remove_many(mgr.yanked.urls()));
- 			act!(mgr:unyank, cx)
- 		} else {
--			succ!(cx.core.tasks.file_copy(&mgr.yanked, dest, form.force, form.follow));
-+			succ!(cx.core.tasks.file_copy(&mgr.yanked, dest, form.follow, form.force));
- 		}
- 	}
- }
 ```
 
 **File**: `yazi-actor/src/mgr/rename.rs` (modified, +1/-1)
@@ -720,143 +697,33 @@ Observed empirical fixes and code patches:
  		};
  
  		Ok(
--			engine::must_identical(old, new).await
-+			engine::same_entry(old, new).await.unwrap_or(false)
+-			engine::same_entry(old, new).await.unwrap_or(false)
++			engine::same_entry(old, new).await.unwrap_or_default().is_same()
  				|| ConfirmProxy::show(ConfirmCfg::overwrite(&file)).await,
  		)
  	}
 ```
 
-**File**: `yazi-core/src/tasks/file.rs` (modified, +7/-23)
+**File**: `yazi-binding/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -15,15 +15,11 @@ impl Tasks {
- 				debug!("file_move: cannot join {u} with {dest}");
- 				continue;
- 			};
--			if force && u == to {
--				debug!("file_move: same file, skip {to}");
--			} else {
--				self.scheduler.file_move(FileInMove::new(u.clone(), to, force));
--			}
-+			self.scheduler.file_move(FileInMove::new(u.clone(), to, force));
- 		}
- 	}
- 
--	pub fn file_copy(&self, src: &Yanked, dest: impl AsUrl, force: bool, follow: bool) {
-+	pub fn file_copy(&self, src: &Yanked, dest: impl AsUrl, follow: bool, force: bool) {
- 		let dest = dest.as_url();
- 		self.scheduler.behavior.reset();
- 
-@@ -32,11 +28,7 @@ impl Tasks {
- 				debug!("file_copy: cannot join {u} with {dest}");
- 				continue;
- 			};
--			if force && u == to {
--				debug!("file_copy: same file, skip {to}");
--			} else {
--				self.scheduler.file_copy(FileInCopy::new(u.clone(), to, force, follow));
--			}
-+			self.scheduler.file_copy(FileInCopy::new(u.clone(), to, follow, force));
- 		}
- 	}
- 
-@@ -45,8 +37,8 @@ impl Tasks {
- 		src: &Yanked,
- 		dest: impl AsUrl,
- 		relative: bool,
--		force: bool,
- 		follow: bool,
-+		force: bool,
- 	) {
- 		let dest = dest.as_url();
- 		self.scheduler.behavior.reset();
-@@ -56,15 +48,11 @@ impl Tasks {
- 				debug!("file_link: cannot join {u} with {dest}");
- 				continue;
- 			};
--			if force && u == to {
--				debug!("file_link: same file, skip {to}");
--			} else {
--				self.scheduler.file_link(FileInLink::new(u.clone(), to, relative, force, follow));
--			}
-+			self.scheduler.file_link(FileInLink::new(u.clone(), to, relative, follow, force));
- 		}
- 	}
- 
--	pub fn file_hardlink(&self, src: &Yanked, dest: impl AsUrl, force: bool, follow: bool) {
-+	pub fn file_hardlink(&self, src: &Yanked, dest: impl AsUrl, follow: bool, force: bool) {
- 		let dest = dest.as_url();
- 		self.scheduler.behavior.reset();
- 
-@@ -73,11 +61,7 @@ impl Tasks {
- 				debug!("file_hardlink: cannot join {u} with {dest}");
- 				continue;
- 			};
--			if force && u == to {
--				debug!("file_hardlink: same file, skip {to}");
--			} else {
--				self.scheduler.file_hardlink(u.clone(), to, force, follow);
--			}
-+			self.scheduler.file_hardlink(u.clone(), to, follow, force);
- 		}
- 	}
- 
-```
-
----
-
-### Incident Patch 2: `af685064` (2026-11-22)
-**Commit Message**: fix(nix): add `pkg-config` to `yazi-unwrapped` build deps (#4502)
-
-Co-authored-by: 三咲雅 misaki masa <[REDACTED_EMAIL]>
-
-**File**: `nix/yazi-unwrapped.nix` (modified, +5/-1)
-```diff
-@@ -10,6 +10,8 @@
-   fetchFromGitHub,
-   rust-jemalloc-sys,
- 
-+  pkg-config,
-+  oniguruma,
-   imagemagick,
- }:
- let
-@@ -37,15 +39,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     VERGEN_GIT_SHA = rev;
-     VERGEN_BUILD_DATE = builtins.concatStringsSep "-" (builtins.match "(.{4})(.{2})(.{2}).*" date);
-     CARGO_NET_OFFLINE = "true";
-+    RUSTONIG_SYSTEM_LIBONIG = "1";
-   };
- 
-   nativeBuildInputs = [
-     installShellFiles
-+    pkg-config
-     imagemagick
-   ];
- 
-   buildInputs = [
-     rust-jemalloc-sys
-+    oniguruma
-   ];
- 
-   buildPhase = ''
-@@ -87,7 +92,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     };
-   };
- 
--
-   meta = {
-     description = "Blazing fast terminal file manager written in Rust, based on async I/O";
-     homepage = "https://github.com/sxyazi/yazi";
+@@ -32,7 +32,7 @@ form_urlencoded  = { workspace = true }
+ futures          = { workspace = true }
+ hashbrown        = { workspace = true }
+ http-body-util   = "0.1.5"
+-hyper            = { version = "1.12.0", features = [ "client", "http1" ] }
++hyper            = { version = "1.13.0", features = [ "client", "http1" ] }
+ hyper-util       = { version = "0.1.21", features = [ "tokio" ] }
+ image            = { workspace = true }
+ inventory        = { workspace = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4521** (2026-11-29): feat: new `fs.move()` API (@sxyazi)
 - **PR #4515** (2026-11-22): fix: block `paste --force`, `link --force`, and `hardlink --force` onto the same file under an aliased parent (@sxyazi)
 - **PR #4514** (2026-11-22): feat!: support copy/move/rename/create/symlink/etc. capabilities for the trash VFS (@sxyazi)
 - **PR #4513** (2026-11-22): ci: pin sccache to v0.16.0 on Windows (@sxyazi)
 - **PR #4512** (closed): Edit commands (@DaylightHu)
 - **PR #4506** (closed): fix: paste alias guard for issue #4505 (@sail3r)
-- **PR #4502** (2026-11-22): fix(nix): add `pkg-config` to `yazi-unwrapped` build deps (@mnpqraven)
 
 ---
 
@@ -876,81 +743,30 @@ Co-authored-by: 三咲雅 misaki masa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. block `paste --force`, `link --force`, and `hardlink --force` onto the same file
+## X. new `fs.move()` API
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sxyazi/yazi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sxyazi/yazi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3e32fa66`: block `paste --force`, `link --force`, and `hardlink --force` onto the same file under an aliased parent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7293f97`: new `fs.move()` API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.14.0"
-checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
-version = "3.20.4"
-checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
-version = "1.12.2"
-checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
-version = "1.11.3"
-checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
-version = "4.6.9"
-checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
-version = "4.6.12"
-checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
-version = "4.6.9"
-checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
-version = "1.1.2"
-checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
- "zeroize",
-version = "1.2.3"
-checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
-version = "0.17.2"
-checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
- "hashbrown 0.17.2",
-version = "0.2.46"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "175dc66334db3b9ab9985bf8b61cfed50dc16d20964bb47f9e479adcae984
+- Review responsibilities before shortening expressions. For each preparation, validation, fallback, or cleanup stage, trace what it actually does under the current implementation and what would change if its call were removed. After a responsibility moves between layers, revisit every old call site; do not assume a historical call is still necessary because its replacement has the same name.
+- Follow deletions through their dependents. After removing a call or moving a responsibility, recheck the branches, flags, state, parameters, and wrappers that existed to support it. Repeat until no dependent simplification remains. Do not justify a redundant call by a guard added for that call, or keep the guard solely because the call still exists.
+- When deciding whether behavior must be preserved, distinguish the agreed baseline from behavior introduced by the changes under review. Retaining extra behavior requires a concrete current caller, a documented contract, an explicit user requirement, or a demonstrated safety need. Hypothetical future callers and the mere existence of a public API are not sufficient. Verify safety and error effects before deletion; if the original requirement is 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.13.1"
-checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
-version = "3.20.3"
-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
-version = "1.12.1"
-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-version = "1.11.1"
-checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
-version = "4.6.7"
-checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
-version = "4.6.11"
-checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
-version = "4.6.7"
-checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
-version = "1.1.1"
-checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
-version = "1.2.2"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
-[[package]]
-name = "generic-array"
-version = "1.4.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "337d46834ee672ab3e48caca2cb0c78cc174fb12b3a68d0d88f99a0519a5e36e"
-dependencies = [
- "rustversion",
- "typenum",
-]
-
-version = "0.17.1"
-checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504f
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3e32fa66` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7293f97` are properly handled with clean fallback behavior.

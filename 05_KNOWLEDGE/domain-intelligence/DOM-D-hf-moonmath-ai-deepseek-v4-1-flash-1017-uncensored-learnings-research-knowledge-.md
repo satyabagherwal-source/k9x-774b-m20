@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T07:48:48.424Z",
+  "timestamp": "2026-11-29T20:46:55.208Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T07:48:48.424Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T20:46:55.208Z`  
 > **Learning ID**: `LEARN-EVO-hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-moonmath-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T07:48:29.585Z  
+> **Timestamp**: 2026-11-29T20:46:37.688Z  
 > **Learning ID**: `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored](https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T07:48:29.581Z  
+> **Harvest Timestamp**: 2026-11-29T20:46:37.522Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3247 downloads | 183 likes
+- **Stars / Engagement**: 3812 downloads | 193 likes
 
 ---
 
