@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T17:57:01.464Z",
+  "last_updated": "2026-11-29T18:11:14.233Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -15872,8 +15872,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-2-research-knowledge-intelligence-deepseek-ai-deepsee.md",
       "repository": "deepseek-ai/DeepSeek-V3.2",
-      "content_hash": "fcae86e05504464837c95df773973399ea05128a0cd5fcdc93eaa71c2efa7c70",
-      "created_at": "2026-11-26T05:29:04.771Z"
+      "content_hash": "de9441ee084c28547f2e668390f6f77fe6cd3388f6f5c31d9c3c2731d02ebc31",
+      "created_at": "2026-11-29T18:11:00.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-community-gpt2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-community-gpt2-core-invariants",
@@ -15941,8 +15941,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-2-learnings-research-knowledge-intelligence-hf-deepse.md",
       "repository": "hf-deepseek-ai-deepseek-v3.2-learnings",
-      "content_hash": "497501fefa7de4ff0f7ef221a4015b1bc3610bdb6ff5e7d03ad6f942e36c77b4",
-      "created_at": "2026-11-26T05:29:24.177Z"
+      "content_hash": "a5e05f85e85c26c7cf1cc57c13845866283f9a5d1f73ee3355bba02d650dbbf0",
+      "created_at": "2026-11-29T18:11:13.068Z"
     },
     "DOM-D-E4E3EE21": {
       "record_id": "DOM-D-E4E3EE21",
@@ -17615,8 +17615,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "8c39cc43010fb68b039196087bbf20c421a007eb082d2e85e6953907f723271e",
-      "created_at": "2026-11-28T11:22:50.390Z"
+      "content_hash": "b03cdc7bfaac28fb60d3cc0d5d2ce7b68e7406c5d2b7dffc6db7de1942fee29a",
+      "created_at": "2026-11-29T18:11:03.020Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -17675,8 +17675,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "28af6c8922c8ce07d3c2f9434cfcb071e93ab0cc3c3fd0bdc5a5756e41abecc4",
-      "created_at": "2026-11-28T11:22:54.439Z"
+      "content_hash": "89c2d3f99a768c01d6876a2ff7eba302c8972c2b0e7b56f5deae7445f64cbc7b",
+      "created_at": "2026-11-29T18:11:12.043Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",
@@ -27954,8 +27954,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "39aaea0cc492d976f3b8537fdc067c7bb7fea85db680af03bc8156fe40e69c9e",
-      "created_at": "2026-11-29T17:57:01.464Z"
+      "content_hash": "e042409ba4565a7a17abb4abfd503b9bb1af4dfb89baf01c4ff9919975e84ce0",
+      "created_at": "2026-11-29T18:11:14.233Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",

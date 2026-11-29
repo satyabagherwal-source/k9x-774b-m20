@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-XQPK",
-    "timestamp": "2026-11-27T17:19:32.216Z",
-    "repository": "linkerd/linkerd2",
-    "learningId": "learn-github-linkerd-linkerd2",
-    "contentHash": "7637d1254d83eda11f1eaa9ffbedb01c4a5b427170d10b39addd1bcf75e5e277",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-DVJB",
-    "timestamp": "2026-11-27T17:32:04.967Z",
-    "repository": "ai-sage/GigaChat4-708B-A41B",
-    "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
-    "contentHash": "d6417b48a2c18e925b831796244419d54a4f9b35e78d9d61230136dce87409fa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-E32O",
     "timestamp": "2026-11-27T17:32:14.736Z",
     "repository": "vanniktech/gradle-maven-publish-plugin",
@@ -7492,6 +7462,36 @@
     "contentHash": "1dff9696242b0b50262c57323e9173294e2050e464e992defb3d34731bcd46f1",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-NME7",
+    "timestamp": "2026-11-29T18:10:59.743Z",
+    "repository": "deepseek-ai/DeepSeek-V3.2",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+    "contentHash": "d80182b2207ec4d00f1e1623c89573b33729d34bab558f4cc7e8abbad56bc834",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-NOIB",
+    "timestamp": "2026-11-29T18:11:02.483Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "a71f8b559cdd941aa39cd05cb32af68cd68f9df22558a18d0ab54c418ab716b0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T17:56:46.817Z",
-  "total_cycles_completed": 13623,
-  "total_learnings_persisted": 13623,
-  "total_rules_promoted": 12198,
+  "last_updated": "2026-11-29T18:11:02.496Z",
+  "total_cycles_completed": 13625,
+  "total_learnings_persisted": 13625,
+  "total_rules_promoted": 12199,
   "history": [
-    {
-      "timestamp": "2026-11-28T22:17:54.043Z",
-      "repository": "laurent22/joplin",
-      "learningId": "learn-github-laurent22-joplin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T22:18:00.714Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T22:26:40.758Z",
       "repository": "KRAFTON/Raon-1-mini-preview",
@@ -1403,6 +1389,20 @@
       "repository": "adventists-ai/Sophon-Realtime-v1",
       "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T18:10:59.756Z",
+      "repository": "deepseek-ai/DeepSeek-V3.2",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T18:11:02.496Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

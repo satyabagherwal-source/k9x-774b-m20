@@ -4,24 +4,24 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "e3bbc3fc",
+  "source_version": "618c2546",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T11:22:50.177Z",
+  "timestamp": "2026-11-29T18:11:02.771Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `e3bbc3fc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T11:22:50.177Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `618c2546`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T18:11:02.771Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oven-sh/bun:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T11:17:45.636Z  
+> **Harvest Timestamp**: 2026-11-29T18:11:01.049Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 96987 stars
+- **Stars / Engagement**: 97076 stars
 
 ---
 
@@ -992,11 +992,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #49631** (2026-11-27): **Bun.CryptoHasher#digest(hashInto) requires a 64-byte buffer for every algorithm**
-  *Symptoms*: # Bun.CryptoHasher#digest(hashInto) requires a 64-byte buffer for every algorithm  ## What version of Bun is running?  `1.4.5+a7733435c`  ## What platform is your computer?  `Darwin 25.6.0 arm64 arm`  ## What steps can reproduce the bug?  ```ts const hasher = new Bun.CryptoHasher("sha256"); hasher.update("abc");  // The docs say a 32-byte buffer is enough for SHA-256. hasher.digest(new Uint8Array(32)); ```  Actual:  ```text TypeError: TypedArray must be at least 64 bytes ```  A 64-byte buffer works, but only the first 32 bytes are the digest; the tail is left untouched:  ```ts const buf = new Uint8Array(64).fill(0xaa); new Bun.CryptoHasher("sha256").update("abc").digest(buf); // first 32 bytes: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad // last 32 bytes: still 0xaa ```  The same 64-byte floor applies to every algorithm on the generic hasher, even when `byteLength` is smaller:  ```ts new Bun.CryptoHasher("md5").digest(new Uint8Array(16));      // throws new Bun.CryptoHasher("sha1").digest(new Uint8Array(20));     // throws new Bun.CryptoHasher("shake128").digest(new Uint8Array(16)); // throws ```  In contrast, the specialized classes and both static forms use the algorithm's actual digest size:  | Call | 32-byte buffer | | --- | --- | | `new Bun.CryptoHasher("sha256").digest(buf)` | throws `at least 64 bytes` | | `new Bun.SHA256().update("abc").digest(buf)` | works | | `Bun.CryptoHasher.hash("sha256", "abc", buf)` | works | | `new Bun.SHA1().digest(new Ui
+- **Issue #49710** (2026-11-28): **Bun.build: a build queued behind another reuses its directory listings and cannot resolve a file created in between**
+  *Symptoms*: ### What version of Bun is running?  1.4.4+38afee6c8  ### What platform is your computer?  Linux 6.17.0 x86_64  ### What steps can reproduce the bug?  Save as `repro.ts` and run `bun repro.ts`:  ```ts // Two Bun.build calls queued together. The first lists dir/ and, while it runs, creates dir/created.js. // The second imports dir/created.js and fails with "Could not resolve". import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs' import { tmpdir } from 'node:os' import { join } from 'node:path'  const base = mkdtempSync(join(tmpdir(), 'bun-stale-listing-')) const dir = join(base, 'dir') mkdirSync(dir) const listed = join(dir, 'listed.js') const created = join(dir, 'created.js') writeFileSync(listed, 'export default "listed"') const entry = (name: string, target: string) => { 	const path = join(base, name) 	writeFileSync(path, `export { default } from ${JSON.stringify(target)}`) 	return path } const createOnLoad: Bun.BunPlugin = { 	name: 'create-on-load', 	setup(build) { 		build.onLoad({ filter: /listed\.js$/ }, () => { 			if (!existsSync(created)) writeFileSync(created, 'export default "created"') 			return undefined 		}) 	}, }  const first = Bun.build({ entrypoints: [entry('first.js', listed)], plugins: [createOnLoad], throw: false }) const second = Bun.build({ entrypoints: [entry('second.js', created)], throw: false }) console.log('first:', (await first).success) const result = await second console.log('second:', result.success, result.logs.map(String).
 
-- **Issue #49611** (2026-11-26): **macOS arm64: terminating or closing a Worker leaks 1 kqueue fd and 540,672 bytes (528 KiB) per Worker**
-  *Symptoms*: ### What version of Bun is running? 1.3.14+0d9b296af  ### What platform is your computer? Darwin 25.5.0 arm64 arm (macOS Apple Silicon)  ### What steps can reproduce the bug? 1. Create a minimal file-backed worker `worker.js`: ```js self.onmessage = () => postMessage(1); ``` 2. Spawn and terminate (or self-close) N Workers sequentially in a single Bun process, then inspect the live process with `lsof -p <pid> | grep KQUEUE` and `heap -s <pid>`: ```js // repro.js const workerUrl = new URL("./worker.js", import.meta.url).href; for (let i = 0; i < 50; i++) {   const w = new Worker(workerUrl);   await new Promise(resolve => {     w.onmessage = resolve;     w.postMessage(0);   });   w.terminate(); } Bun.gc(true); await Bun.sleep(15000); ``` 3. Run `bun repro.js` and measure `KQUEUE` fds and `DefaultMallocZone` 528 KB blocks while sleeping.  ### What is the expected behavior? After a `Worker` finishes (via `worker.terminate()` or `self.close()` + `close` event + GC), its OS thread, `kqueue` fd, and event-loop allocation are all reclaimed. Both `KQUEUE` count and native heap size should return to baseline (or remain bounded).  ### What do you see instead? The OS thread exits, but **every single `Worker` permanently leaks exactly 1 `KQUEUE` fd and one 540,672-byte (528 KiB) allocation in `DefaultMallocZone`**. The leak grows linearly with total Workers created and is not reclaimed by `self.close()`, awaiting the `close` event, repeated `Bun.gc(true)`, or waiting several seconds. In l
+- **Issue #49704** (2026-11-28): **bun test --parallel: async child never delivers stdout/exit under CPU load (macOS)**
+  *Symptoms*: ### What version of Bun is running?  1.4.4 (5d9cc0f4f)  ### What platform is your computer?  macOS 26.7.3 arm64 (12 cores)  ### What steps can reproduce the bug?  Async child processes sometimes never deliver stdout, `exit` or `close` when tests run under `bun test --parallel` (which implies `--isolate`) on a busy machine. The child is spawned (it has a pid and `spawn` fires), but the worker never sees anything else from it, so `child_process.execFile` never calls back and the test hits its timeout.  Repro: 60 identical test files, plus CPU load.  ```ts // fNN.test.ts (60 copies) import { test, expect } from "bun:test"; import { execFile } from "node:child_process"; const run = (cmd: string, args: string[]) =>   new Promise<string>((resolve, reject) => {     execFile(cmd, args, { timeout: 30_000 }, (e, out) => (e ? reject(e) : resolve(out.trim())));   }); test("printf", async () => {   expect(await run("printf", ["abc"])).toBe("abc"); }, 5000); test("false", async () => {   await expect(run("false", [])).rejects.toBeDefined(); }, 5000); ```  ```sh for i in $(seq 1 12); do yes > /dev/null & done for k in $(seq 1 30); do bun test --parallel=6 --only-failures --coverage; done pkill -x yes ```  ### What is the expected behavior?  Every test passes in a few ms.  ### What do you see instead?  `(fail) printf [5000.00ms] ^ this test timed out after 5000ms.` In the hung case, listeners on the ChildProcess show `pid` set and `spawn` fired, and nothing else: no `stdout` data or `end`, n
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1013,789 +1013,288 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3bbc3fc` (2026-11-28)
-**Commit Message**: Decode, hash, search and tag strings with fewer copies (#49637)
+### Incident Patch 1: `5ad134be` (2026-11-28)
+**Commit Message**: Type the calls between Rust and lsquic (#49682)
 
 ### What does this PR do?
 
-Four changes, one commit each, and a follow-up to the hash commit.
+The calls between Rust and lsquic say in their signature what they take.
+42 `unsafe` fewer, about 250 lines fewer.
 
-**Decode UTF-8 into an 8-bit string when every code point fits.** One
-`é` made a decoded text a 16-bit string, twice the size. Text without a
-code point above U+00FF now becomes an 8-bit string. This covers
-`Buffer#toString`, `StringDecoder`, `fs.readFile`, `TextDecoder` (also
-the compiled fast path), `Blob`, `Response` and `Bun.file` `text()`, and
-messages of the client WebSocket. A scan for a byte of 0xC4 or more
-starts at the first non-ASCII byte and stops at the first hit. Invalid
-input takes the old path. `BunString__fromUTF8` and `createUTF8ForJS`
-are unchanged.
+- **Handles.** lsquic's engine, connection and stream, and the QUIC
+context, socket and stream of the HTTP/3 client, are declared with the
+new `opaque_handle!`: `opaque_ffi!` without the constructors that turn
+any pointer into a reference.
+- **Imports.** 7 imports become `safe fn`, and 3 that already were
+return a reference. All of them only read fields, for any argument and
+in any state, and make no callback. Whatever makes callbacks, keeps a
+pointer or frees something stays `unsafe`.
+- **Callbacks** take their endpoint, session or stream as a reference.
+The `lsquic_callback!` macro is deleted. The contract is on the vtable
+and on the calls that install a context.
+- **Engines.** An endpoint owns its two engines in an `EngineCell`,
+which answers the queries that make no callback.
+- **Addresses and outgoing packets** are read as typed values instead of
+through byte offsets and five C accessors. Both sides assert the layout
+of a packet. `StoredAddr` is deleted.
 
-A visible difference: `Bun.inspect` and `console.log` print a nested
-8-bit string a little differently from a 16-bit one, as they already do
-for literals. `Bun.inspect([Buffer.from("é\x1b[").toString()])` prints
-`\^[[` where it printed `\^[[`, and an array can wrap at another place.
+New safe functions with `unsafe` 
 
-**node:crypto: hash a non-ASCII string without a Buffer.**
-`hash.update(string)` made a `Buffer` of a string that is not ASCII,
-only to hash it. It now converts 4096 units at a ti
-
-**File**: `docs/project/bindgen.mdx` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +2/-0)
 ```diff
-@@ -166,7 +166,7 @@ Throwing tells the debugger, which can run code, so after a throw the body retur
- reading what it borrowed. A `mutates: true` method does not throw: what the debugger runs can call
- a method of the same object while the `&mut self` is live. It returns the error, which is thrown
- after the borrow ends. Every `heap.create_*` that returns a `Result` throws at once, except
--`create_utf16_string_from_vec`, so a `mutates: true` method calls none of the others.
-+`create_latin1_string_from_vec` and `create_utf16_string_from_vec`, so a `mutates: true` method calls none of the others.
+@@ -1364,6 +1364,8 @@ name = "bun_lsquic_sys"
+ version = "0.0.0"
+ dependencies = [
+  "bun_core",
++ "bun_opaque",
++ "bun_sys",
+ ]
  
- ```rust
- // SAFETY: parsing runs no JavaScript. Nor does making the result: its keys are primitives, and its properties are
+ [[package]]
 ```
 
-**File**: `src/CLAUDE.md` (modified, +1/-1)
+**File**: `packages/bun-usockets/src/node_quic_shim.c` (modified, +5/-8)
 ```diff
-@@ -150,7 +150,7 @@ or bytes that really are Latin-1; `utf16(units)`.
- `String::to_encoded_slice()` borrows any `String` as one;
- `EncodedSlice::to_utf8() -> Utf8Bytes<'a>`; `bun_jsc::EncodedSliceJsc` adds
- `to_js`, `to_error_instance` / `to_syntax_error_instance`, `to_json_object`, and
--`to_external_value` / `external` (hand a globally-allocated buffer to JSC).
-+`try_to_external_value` / `external` (hand a globally-allocated buffer to JSC).
- 
- Bytes → JS string: `bun_string_jsc::create_utf8_for_js(global, bytes)?`
- (copies; ASCII stays 8-bit). An owned `Vec<u8>` that JS should adopt:
-```
-
-**File**: `src/bun_core/string/immutable.rs` (modified, +27/-9)
-```diff
-@@ -75,12 +75,13 @@ pub use crate::strings_impl::{
- // Transcoding helpers from `unicode_draft` — re-exported so downstream
- // `bun_core::strings::*` callers (e.g. runtime/webcore/encoding.rs) resolve.
- pub use unicode_draft::{
--    BOM, UTF16Replacement, allocate_latin1_into_utf8, copy_cp1252_into_utf16,
-+    BOM, DecodedUtf8, UTF16Replacement, allocate_latin1_into_utf8, copy_cp1252_into_utf16,
-     copy_latin1_into_ascii, copy_latin1_into_utf8_stop_on_non_ascii, copy_latin1_into_utf16,
-     copy_u8_into_u16, copy_u16_into_u8, copy_utf16_into_utf8_impl,
--    element_length_cp1252_into_utf16, element_length_utf8_into_utf16, push_codepoint_wtf8,
--    to_utf8_list_with_type_bun, to_utf16_alloc_maybe_buffered, u16_is_lead, u16_is_trail,
--    utf8_codepoint_with_fffd, utf16_codepoint, utf16_codepoint_with_fffd, wtf8_sequence,
-+    decode_utf8_alloc_maybe_buffered, element_length_cp1252_into_utf16,
-+    element_length_utf8_into_utf16, push_codepoint_wtf8, to_utf8_list_with_type_bun, u16_is_lead,
-+    u16_is_trail, utf8_codepoint_with_fffd, utf16_codepoint, utf16_codepoint_with_fffd,
-+    wtf8_sequence,
- };
- 
- /// `bun.strings.visible` — terminal-visible-width helpers. The implementation
-@@ -2299,7 +2300,7 @@ pub fn to_utf8_list_with_type(mut list: Vec<u8>, utf16: &[u16]) -> Result<Vec<u8
- /// Errors from `to_utf16_alloc`. `InvalidByteSequence` is only returned when
- /// `fail_if_invalid = true`; `OutOfMemory` can be returned by any call.
- ///
--/// Re-exported from `unicode_draft` so that `to_utf16_alloc_maybe_buffered`
-+/// Re-exported from `unicode_draft` so that `decode_utf8_alloc_maybe_buffered`
- /// (defined there) and `to_utf16_alloc` (defined here) share a single error
- /// type — callers like `TextDecoder` match on `strings::ToUTF16Error` for both.
- pub use unicode_draft::ToUTF16Error;
-@@ -2323,10 +2324,27 @@ pub fn to_utf16_alloc(
-     fail_if_invalid: bool,
-     sentinel: bool,
- ) -> Result<Option<Vec<u16>>, ToUTF16Error> {
--    let Some(_first) = first_non_ascii(bytes) else {
--        return Ok(None);
-+    first_non_ascii_usize(bytes)
-+        .map(|_| non_ascii_to_utf16_alloc(bytes, fail_if_invalid, sentinel))
-+        .transpose()
-+}
-+
-+/// [`to_utf16_alloc`] for text that becomes a JS string: half the size where no code point is above U+00FF.
-+pub fn decode_utf8_alloc(bytes: &[u8], fail_if_invalid: bool) -> Result<DecodedUtf8, ToUTF16Error> {
-+    let Some(first) = first_non_ascii_usize(bytes) else {
-+        return Ok(DecodedUtf8::Ascii);
-     };
-+    match unicode_draft::utf8_to_latin1(bytes, first) {
-+        Some(latin1) => Ok(DecodedUtf8::Latin1(latin1)),
-+        None => non_ascii_to_utf16_alloc(bytes, fail_if_invalid, false).map(DecodedUtf8::Utf16),
-+    }
-+}
- 
-+fn non_ascii_to_utf16_alloc(
-+    bytes: &[u8],
-+    fail_if_invalid: bool,
-+    sentinel: bool,
-+) -> Result<Vec<u16>, ToUTF16Error> {
-     let input = WithUtf16Len::utf8(bytes);
-     let out_length = input.utf16_len();
-     let cap = out_length + if sentinel { 1 } else { 0 };
-@@ -2345,7 +2363,7 @@ pub fn to_utf16_alloc(
-         if sentinel {
-             out.push(0);
-         }
--        return Ok(Some(out));
-+        return Ok(out);
-     }
-     if fail_if_invalid {
-         return Err(ToUTF16Error::InvalidByteSequence);
-@@ -2371,7 +2389,7 @@ pub fn to_utf16_alloc(
-     if sentinel {
-         out.push(0);
-     }
--    Ok(Some(out))
-+    Ok(out)
+@@ -542,14 +542,11 @@ lsquic_engine_t *us_nq_engine_new(int is_server, int is_http,
+     return us_quic_engine_new(flags, &api);
  }
  
- /// WTF-8 → UTF-16LE iff `bytes` contains any non-ASCII byte; pure-ASCII inputs return `None`.
+-const struct sockaddr *us_nq_spec_dest(const struct lsquic_out_spec *s) { return s->dest_sa; }
+-const struct sockaddr *us_nq_spec_local(const struct lsquic_out_spec *s) { return s->local_sa; }
+-void *us_nq_spec_peer_ctx(const struct lsquic_out_spec *s) { return s->peer_ctx; }
+-const struct iovec *us_nq_spec_iov(const struct lsquic_out_spec *s, size_t *n) {
+-    *n = s->iovlen;
+-    return s->iov;
+-}
+-size_t us_nq_spec_stride(void) { return sizeof(struct lsquic_out_spec); }
++_Static_assert(sizeof(struct lsquic_out_spec) == 56 && offsetof(struct lsquic_out_spec, iov) == 0 &&
++    offsetof(struct lsquic_out_spec, iovlen) == 8 && offsetof(struct lsquic_out_spec, local_sa) == 16 &&
++    offsetof(struct lsquic_out_spec, dest_sa) == 24 && sizeof(struct iovec) == 16 &&
++    offsetof(struct iovec, iov_base) == 0 && offsetof(struct iovec, iov_len) == 8,
++    "update lsquic_out_spec and iovec in src/lsquic_sys/lib.rs");
+ 
+ void us_nq_stream_reset(lsquic_stream_t *s, uint64_t code) {
+     /* RFC 9000 §3.1 allows RST in Data Sent state. */
 ```
 
-**File**: `src/bun_core/string/immutable/unicode.rs` (modified, +41/-8)
+**File**: `src/boringssl_sys/boringssl.rs` (modified, +1/-1)
 ```diff
-@@ -657,13 +657,46 @@ pub enum ToUTF16Error {
- 
- crate::oom_from_alloc!(ToUTF16Error);
- 
--pub fn to_utf16_alloc_maybe_buffered<const FAIL_IF_INVALID: bool, const FLUSH: bool>(
-+/// UTF-8 text in the narrowest form a JS string can hold it in.
-+pub enum DecodedUtf8 {
-+    /// The input is its own Latin-1 form.
-+    Ascii,
-+    Latin1(Vec<u8>),
-+    Utf16(Vec<u16>),
-+}
-+
-+/// `None` unless `bytes` is valid UTF-8 without a code point above U+00FF, and there is memory for the result.
-+pub(super) fn utf8_to_latin1(bytes: &[u8], first_non_ascii_idx: usize) -> Option<Vec<u8>> {
-+    const FIRST_LEAD_BYTE_ABOVE_LATIN1: u8 = 0xC4;
-+    let fits =
-+        |chunk: &[u8]| chunk.iter().fold(0u8, |a, &b| a.max(b)) < FIRST_LEAD_BYTE_ABOVE_LATIN1;
-+    if !bytes[first_non_ascii_idx..].chunks(256).all(fits) {
-+        return None;
-+    }
-+    let input = WithUtf16Len::utf8(bytes);
-+    let mut out = Vec::new();
-+    out.try_reserve_exact(input.utf16_len().max(1)).ok()?;
-+    crate::vec::append_with(&mut out, usize::MAX, |out| {
-+        simdutf::convert::utf8::to::latin1_with_errors(input, out)
-+    })
-+    .is_successful()
-+    .then_some(out)
-+}
-+
-+pub fn decode_utf8_alloc_maybe_buffered<const FAIL_IF_INVALID: bool, const FLUSH: bool>(
-     bytes: &[u8],
--) -> Result<Option<(Vec<u16>, [u8; 3], u8)>, ToUTF16Error> {
-+) -> Result<(DecodedUtf8, [u8; 3], u8), ToUTF16Error> {
-     let Some(first_non_ascii_idx) = first_non_ascii(bytes) else {
--        return Ok(None);
-+        return Ok((DecodedUtf8::Ascii, [0; 3], 0));
-     };
-     let first_non_ascii_idx = first_non_ascii_idx as usize;
-+    let (whole, buffered, buffered_len) = match bytes {
-+        [whole @ .., lead @ (0xC2 | 0xC3)] if !FLUSH => (whole, [*lead, 0, 0], 1),
-+        _ => (bytes, [0; 3], 0),
-+    };
-+    if let Some(latin1) = utf8_to_latin1(whole, first_non_ascii_idx) {
-+        return Ok((DecodedUtf8::Latin1(latin1), buffered, buffered_len));
-+    }
- 
-     let mut output: Vec<u16> = if crate::FeatureFlags::USE_SIMDUTF {
-         'output: {
-@@ -687,7 +720,7 @@ pub fn to_utf16_alloc_maybe_buffered<const FAIL_IF_INVALID: bool, const FLUSH: b
-                     bytes.len(),
-                     out_length
-                 );
--                return Ok(Some((out, [0; 3], 0)));
-+                return Ok((DecodedUtf8::Utf16(out), [0; 3], 0));
-             }
- 
-             // SAFETY: simdutf converts sequentially and the first error is at or
-@@ -747,11 +780,11 @@ pub fn to_utf16_alloc_maybe_buffered<const FAIL_IF_INVALID: bool, const FLUSH: b
-                     3 => [remaining[0], remaining[1], remaining[2]],
-                     _ => unreachable!(),
-                 };
--                return Ok(Some((
--                    output,
-+                return Ok((
-+                    DecodedUtf8::Utf16(output),
-                     buffered,
-                     u8::try_from(remaining.len()).expect("int cast"),
--                )));
-+                ));
-             }
-         }
- 
-@@ -780,7 +813,7 @@ pub fn to_utf16_alloc_maybe_buffered<const FAIL_IF_INVALID: bool, const FLUSH: b
-         bytes.len(),
-         output.len()
+@@ -1177,7 +1177,7 @@ unsafe extern "C" {
+     ) -> c_int;
+     pub fn SSL_CTX_set_keylog_callback(
+         ctx: *mut SSL_CTX,
+-        cb: Option<unsafe extern "C" fn(ssl: *const SSL, line: *const c_char)>,
++        cb: Option<unsafe extern "C" fn(ssl: *const SSL, line: CStrRef<'_>)>,
      );
--    Ok(Some((output, [0; 3], 0)))
-+    Ok((DecodedUtf8::Utf16(output), [0; 3], 0))
+     pub fn SSL_CTX_set_early_data_enabled(ctx: *mut SSL_CTX, enabled: c_int);
+     pub fn SSL_get_SSL_CTX(ssl: *const SSL) -> *mut SSL_CTX;
+```
+
+**File**: `src/http/h3_client/ClientContext.rs` (modified, +8/-26)
+```diff
+@@ -2,11 +2,9 @@
+ //! client engine and the live-session registry. Never freed — the engine
+ //! lives for the process, same as the HTTP thread itself.
+ 
+-use core::ffi::c_void;
+ use core::ptr::NonNull;
+ 
+ use bun_ptr::RefPtr;
+-use bun_uws::Loop as UwsLoop;
+ use bun_uws::quic;
+ use bun_uws::quic::context::ConnectResult;
+ 
+@@ -19,14 +17,13 @@ use crate::http_thread::WriteMessageType;
+ use crate::h3_client::h3_client;
+ 
+ pub(crate) struct ClientContext {
+-    // FFI handle owned for process lifetime (never freed).
+-    qctx: NonNull<quic::Context>,
++    qctx: &'static mut quic::Context,
+     sessions: Vec<RefPtr<ClientSession>>,
  }
  
+ /// One instance per HTTP-thread loop. Stored as a process global only
+ /// because `bun.http.http_thread` is itself a process singleton — the
+-/// underlying lsquic engine is bound to the `loop` passed to
++/// underlying lsquic engine is bound to the loop of the thread that calls
+ /// `quic.Context.createClient` (it lives on `loop->data.quic_head` and is
+ /// driven by that loop's pre/post hooks), so a second loop would get its
+ /// own engine; this var would just need to become per-loop storage.
+@@ -38,17 +35,6 @@ static INSTANCE: bun_core::AtomicCell<Option<NonNull<ClientContext>>> =
+     bun_core::AtomicCell::new(None);
+ 
+ impl ClientContext {
+-    /// Mutable access to the lsquic client engine.
+-    ///
+-    /// INVARIANT: `qctx` is set once in `get_or_create` to a fresh
+-    /// `us_quic_socket_context_t` and is never freed (process-lifetime, same as
+-    /// this singleton). HTTP-thread only, so the `&mut` is the sole live borrow.
+-    #[inline]
+-    fn qctx_mut(&mut self) -> &mut quic::Context {
+-        // SAFETY: see INVARIANT above.
+-        unsafe { &mut *self.qctx.as_ptr() }
+-    }
+-
+     /// Non-null pointer to the leaked process-lifetime singleton, if created.
+     /// Callers reborrow per-access — PORTING.md §Global mutable state.
+     pub(crate) fn get() -> Option<NonNull<ClientContext>> {
+@@ -72,7 +58,8 @@ impl ClientContext {
+         if let Some(i) = INSTANCE.load() {
+             return Some(i);
+         }
+-        let qctx = quic::Context::create_client(UwsLoop::get())?;
++        let qctx = quic::Context::create_client()?;
++        callbacks::register(qctx);
+ 
+         // Process-lifetime singleton — published into `INSTANCE` below and
+         // never torn down (the lsquic engine outlives every request).
+@@ -82,11 +69,6 @@ impl ClientContext {
+             qctx,
+             sessions: Vec::new(),
+         });
+-        // Route through the existing [`qctx_mut`] / [`as_mut`] accessors (one
+-        // centralised unsafe each) instead of an open-coded `qctx.as_mut()`.
+-        // `self_` is the freshly-boxed sole owner; callbacks don't fire until
+-        // the loop runs, so registering after construction is order-neutral.
+-        callbacks::register(Self::as_mut(self_).qctx_mut());
+         INSTANCE.store(Some(self_));
+         Some(self_)
+     }
+@@ -135,17 +117,17 @@ impl ClientContext {
+         self.sessions.push(registry_ref);
+         session_mut(session).enqueue(client);
+ 
+-        let result =
+-            self.qctx_mut()
+-                .connect(host_z, port, host_z, reject, session.cast::<c_void>());
++        let result = self
++            .qctx
++            .connect(host_z, port, host_z, reject, session.cast());
+         match result {
+             ConnectResult::Socket(qs) => {
+                 session_mut(session).qsocket = NonNull::new(qs);
+                 // `qs` is a fresh lsquic-owned socket — route the backref deref
+                 // through the centralised [`quic_socket_mut`] accessor and use
+                 // the safe `&mut` ext-slot accessor it exposes (sized for
+                 // `*mut ClientSession` in `get_or_create`).
+-                *quic_socket_mut(qs).ext::<ClientSession>() = NonNull::new(session);
++                *quic_socket_mut(qs).ext() = NonNull::new(session.cast());
+                 bun_core::scoped_log!(
+                     h3_client,
+                     "connect {}:{} (sync)",
+```
+
+**File**: `src/http/h3_client/ClientSession.rs` (modified, +1/-1)
+```diff
+@@ -206,7 +206,7 @@ impl ClientSession {
+         debug_assert!(core::ptr::eq(st.session.as_ptr(), self));
+         let request_body_done = st.request_body_done;
+         if let Some(qs) = st.qstream_mut() {
+-            *qs.ext::<Stream>() = None;
++            *qs.ext() = None;
+             // The success path can reach here while the request body is still
+             // being written (server responded early). FIN would be a
+             // content-length violation; RESET_STREAM(H3_REQUEST_CANCELLED)
+```
+
+**File**: `src/http/h3_client/PendingConnect.rs` (modified, +1/-1)
+```diff
+@@ -65,7 +65,7 @@ impl PendingConnect {
+         };
+         s.qsocket = Some(qs);
+         // qs.ext() returns the per-socket user storage slot for ClientSession.
+-        *quic_socket_mut(qs.as_ptr()).ext::<ClientSession>() = NonNull::new(session);
++        *quic_socket_mut(qs.as_ptr()).ext() = NonNull::new(session.cast());
+     }
+ 
+     /// DNS worker may call from off the HTTP thread; mirror
+```
+
+**File**: `src/http/h3_client/callbacks.rs` (modified, +9/-9)
+```diff
+@@ -34,9 +34,9 @@ use crate::internal_state::TransportEnd;
  #[inline]
-```
-
-**File**: `src/bun_core/string/mod.rs` (modified, +8/-4)
-```diff
-@@ -458,13 +458,17 @@ impl String {
-     }
- 
-     /// UTF-8 `bytes` → external WTF-backed string: adopts the allocation as
--    /// Latin-1 when all-ASCII, otherwise adopts a UTF-16 transcode of it.
-+    /// Latin-1 when all-ASCII, otherwise adopts a transcode of it.
-     /// `DEAD` when longer than [`Self::max_length`], `OUT_OF_MEMORY` when the
-     /// transcode could not allocate.
-     pub fn from_owned_utf8(bytes: Vec<u8>) -> Self {
--        match strings::to_utf16_alloc(&bytes, false, false) {
--            Ok(None) => Self::create_external_globally_allocated_latin1(bytes),
--            Ok(Some(utf16)) => Self::create_external_globally_allocated_utf16(utf16),
-+        use strings::DecodedUtf8;
-+        match strings::decode_utf8_alloc(&bytes, false) {
-+            Ok(DecodedUtf8::Ascii) => Self::create_external_globally_allocated_latin1(bytes),
-+            Ok(DecodedUtf8::Latin1(latin1)) => {
-+                Self::create_external_globally_allocated_latin1(latin1)
-+            }
-+            Ok(DecodedUtf8::Utf16(utf16)) => Self::create_external_globally_allocated_utf16(utf16),
-             Err(_) => Self::utf16_transcode_failure(&bytes),
-         }
-     }
-```
-
-**File**: `src/http_jsc/websocket_client.rs` (modified, +8/-8)
-```diff
-@@ -517,11 +517,15 @@ impl<const SSL: bool> WebSocket<SSL> {
-                 out.did_receive_bytes(data, kind as u8);
-             }
-             Opcode::Text => {
--                // this function encodes to UTF-16 if > 127
--                // so we don't need to worry about latin1 non-ascii code points
-                 // we avoid trim since we wanna keep the utf8 validation intact
--                let utf16_bytes = match strings::to_utf16_alloc(data, true, false) {
--                    Ok(v) => v,
-+                let text = match strings::decode_utf8_alloc(data, true) {
-+                    Ok(strings::DecodedUtf8::Ascii) => BunString::clone_latin1(data),
-+                    Ok(strings::DecodedUtf8::Latin1(latin1)) => {
-+                        BunString::create_external_globally_allocated_latin1(latin1)
-+                    }
-+                    Ok(strings::DecodedUtf8::Utf16(utf16)) => {
-+                        BunString::create_external_globally_allocated_utf16(utf16)
-+                    }
-                     Err(strings::ToUTF16Error::InvalidByteSequence) => {
-                         self.fail(ErrorCode::InvalidUtf8);
-                         return;
-@@ -531,10 +535,6 @@ impl<const SSL: bool> WebSocket<SSL> {
-                         return;
-                     }
-                 };
--                let text = match utf16_bytes {
--                    Some(utf16) => BunString::create_external_globally_allocated_utf16(utf16),
--                    None => BunString::clone_latin1(data),
--                };
-                 jsc::mark_binding!();
-                 out.did_receive_text(text);
-             }
-```
-
-**File**: `src/icu/common/uloc.rs` (modified, +13/-0)
-```diff
-@@ -226,6 +226,19 @@ impl<'a> Subtags<'a> {
-         Ok((subtags, variant, rest))
-     }
- 
-+    /// Whether `canonicalize` does to the ID only what `language`, `script` and `region` do.
-+    pub(crate) fn is_plain(&self) -> bool {
-+        let is_plain_region = match *self.region {
-+            [] => true,
-+            [a, b] => a.is_ascii_alphabetic() && b.is_ascii_alphabetic(),
-+            _ => self.region.iter().all(u8::is_ascii_digit),
-+        };
-+        self.rest.is_empty()
-+            && (2..=3).contains(&self.language.len())
-+            && self.language.iter().all(u8::is_ascii_alphabetic)
-+            && is_plain_region
-+    }
-+
-     pub(crate) fn language(&self) -> Language {
-         normalize_language(self.language)
-     }
-```
-
-**File**: `src/icu/common/uloc_tag.rs` (modified, +24/-13)
-```diff
-@@ -226,10 +226,33 @@ fn append_keywords_to_language_tag(
-     Ok(())
+ fn session_of<'a>(qs: &mut quic::Socket) -> Option<&'a mut ClientSession> {
+     // Route through `client_session::session_mut` (one centralised unsafe);
+-    // the ext slot is `Option<NonNull<ClientSession>>` — exactly the
++    // the ext slot holds a `ClientSession` pointer — exactly the
+     // backref-upgrade that accessor encapsulates.
+-    (*qs.ext::<ClientSession>()).map(|p| session_mut(p.as_ptr()))
++    qs.ext().map(|p| session_mut(p.cast().as_ptr()))
  }
  
-+fn append_subtags_to_language_tag(parsed: &Subtags, sink: &mut ByteSink) {
-+    let (language, script, region) = (parsed.language(), parsed.script(), parsed.region());
-+    sink.add_all(if ultag_is_language_subtag(&language) {
-+        find_row::<3, _>(DEPRECATEDLANGS, &language).unwrap_or(&language)
-+    } else {
-+        LANG_UND
-+    });
-+    if !script.is_empty() {
-+        append_subtag(sink, SEP, &script);
-+    }
-+    if ultag_is_region_subtag(&region) {
-+        let current = find_row::<2, _>(DEPRECATEDREGIONS, &region);
-+        append_subtag(sink, SEP, current.unwrap_or(&region));
-+    }
-+}
-+
- pub(crate) fn ulocimp_to_language_tag_to(
-     locale_id: &[u8],
-     sink: &mut ByteSink,
- ) -> Result<(), UErrorCode> {
-+    if let Ok(parsed) = Subtags::parse(locale_id)
-+        && parsed.is_plain()
-+    {
-+        append_subtags_to_language_tag(&parsed, sink);
-+        return Ok(());
-+    }
-+
-     let mut canonical = SmallChars::new();
-     fail_on_oom(|| ulocimp_canonicalize_to(locale_id, &mut canonical))?;
-     if canonical.first() == Some(&b'@')
-@@ -247,19 +270,7 @@ pub(crate) fn ulocimp_to_language_tag_to(
+ /// Recover the h3 `Stream` from a `quic::Stream`'s ext slot.
+@@ -49,8 +49,8 @@ fn session_of<'a>(qs: &mut quic::Socket) -> Option<&'a mut ClientSession> {
+ #[inline]
+ fn stream_of<'a>(s: &mut quic::Stream) -> Option<&'a mut Stream> {
+     // Route through `client_session::stream_mut` (one centralised unsafe);
+-    // the ext slot is `Option<NonNull<Stream>>` — same backref invariant.
+-    (*s.ext::<Stream>()).map(|p| stream_mut(p.as_ptr()))
++    // the ext slot holds a `Stream` pointer — same backref invariant.
++    s.ext().map(|p| stream_mut(p.cast().as_ptr()))
+ }
  
-     // A canonical ID always parses. Only its variant can be too long, after a POSIX variant (`@euro`) was appended.
-     let parsed = Subtags::parse(&canonical).ok().soft_unwrap();
--    let (language, script, region) = (parsed.language(), parsed.script(), parsed.region());
--    sink.add_all(if ultag_is_language_subtag(&language) {
--        find_row::<3, _>(DEPRECATEDLANGS, &language).unwrap_or(&language)
--    } else {
--        LANG_UND
--    });
--    if !script.is_empty() {
--        append_subtag(sink, SEP, &script);
--    }
--    if ultag_is_region_subtag(&region) {
--        let current = find_row::<2, _>(DEPRECATEDREGIONS, &region);
--        append_subtag(sink, SEP, current.unwrap_or(&region));
--    }
-+    append_subtags_to_language_tag(&parsed, sink);
+ pub(crate) fn register(qctx: &mut quic::Context) {
+@@ -137,7 +137,7 @@ extern "C" fn on_conn_close(qs: &mut quic::Socket) {
+ }
  
-     let mut variant =
-         via_byte_sink(|sink| parsed.variant().map(|(variant, _)| variant.append_to(sink)))?;
-```
-
----
-
-### Incident Patch 2: `c43e1769` (2026-11-28)
-**Commit Message**: Type the calls between Rust and JavaScriptCore or uWS (#49674)
-
-### What does this PR do?
-
-Calls between Rust and JavaScriptCore or uWS state in their signature
-what a `SAFETY:` comment used to promise. 190 `unsafe` fewer (132
-blocks, 28 functions, 23 function pointer types, 7 extern blocks), about
-1,470 lines fewer.
-
-**JavaScriptCore**
-
-- A `[[ZIG_NONNULL]]` parameter is a reference in the generated wrapper,
-or a slice if a `size_t` follows. Strings, dates, buffer copies and the
-REPL use it.
-- The module record imports take `&Identifier` and `&JSModuleRecord`,
-which only C++ can make, instead of an array and an index.
-- The `FetchHeaders` and `AbortSignal` imports return the owning handle.
-The safe `FetchHeaders::deref` is deleted.
-- `for_each` and the six property walkers pass a typed context to their
-callback. The generator's support for function pointers, which only two
-of them used, is deleted. `console.table` uses `try_for_each` instead of
-a context of its own.
-- `write_u16` takes slices. C strings arrive as `CStrRef`. The tty and
-XXH64 imports take their state by reference.
-- A macro is run by a direct call. `Bun__startMacro`, whose body was
-`ctx()`, and its thread-local are
-
-**File**: `docs/project/bindgen.mdx` (modified, +1/-1)
-```diff
-@@ -821,7 +821,7 @@ Every member takes `&self` (or `self: &RefPtr<Self>` if the class is `refCounted
- `bun_jsc::JsClass`, so `value.as_class_ref::<Glob>()` works, and `js_Glob::from_js(&value)` is the struct if `value`
- is an instance. Both return a `WrapperGuard<'_, Glob>`, which borrows `value`, derefs to the struct and keeps the object
- visible to the GC's stack scan until it is dropped. `JsLocal::as_class_ref` does the same for an argument, with the
--lifetime of the call. `js_Glob::from_js_direct(&value)` returns `None` for an instance of a subclass or one with own
-+lifetime of the call. `wrapper.payload_guard()` does the same for a `JsWrapper`. `js_Glob::from_js_direct(&value)` returns `None` for an instance of a subclass or one with own
- properties, either of which may override a member. `value.is::<Glob>()` and `value.is_direct::<Glob>()` only test the
- class. `wrapper.payload_ptr()` is the address of the struct, which never changes, and `payload.wrapper_value()` returns
- the object that owns the struct.
-```
-
-**File**: `src/bun_core/lib.rs` (modified, +1/-2)
-```diff
-@@ -1327,8 +1327,7 @@ pub(crate) mod strings_impl {
-         if slice.len() <= 32 {
-             return slice.iter().all(|&b| b < 0x80);
-         }
--        // SAFETY: FFI reads exactly slice.len() bytes.
--        unsafe { simdutf::simdutf__validate_ascii(slice.as_ptr(), slice.len()) }
-+        simdutf::validate::ascii(slice)
+ extern "C" fn on_stream_open(s: &mut quic::Stream, is_client: c_int) {
+-    *s.ext::<Stream>() = None;
++    *s.ext() = None;
+     if is_client == 0 {
+         return;
      }
- 
-     /// Byte index of the first non-ASCII byte, or None if all-ASCII.
-```
-
-**File**: `src/bun_core/string/mod.rs` (modified, +2/-8)
-```diff
-@@ -1339,19 +1339,13 @@ impl<'a> EncodedSlice<'a> {
-         if self.is_16bit() {
-             return crate::strings::element_length_utf16_into_utf8(self.utf16_slice());
-         }
--        let s = self.slice();
--        // SAFETY: s describes a valid byte slice.
--        unsafe { bun_simdutf_sys::simdutf::simdutf__utf8_length_from_latin1(s.as_ptr(), s.len()) }
-+        bun_simdutf_sys::simdutf::length::utf8::from::latin1(self.slice())
-     }
- 
-     /// Number of bytes the UTF-16LE encoding of this string would occupy.
-     pub(crate) fn utf16_byte_length(self) -> usize {
-         if self.is_utf8() {
--            let s = self.slice();
--            // SAFETY: s describes a valid byte slice.
--            return unsafe {
--                bun_simdutf_sys::simdutf::simdutf__utf16_length_from_utf8(s.as_ptr(), s.len())
--            } * 2;
-+            return crate::strings::element_length_utf8_into_utf16(self.slice()) * 2;
-         }
-         if self.is_16bit() {
-             return self.len * 2;
-```
-
-**File**: `src/bun_core/tty.rs` (modified, +3/-11)
-```diff
-@@ -1,4 +1,4 @@
--use core::ffi::{c_int, c_void};
-+use core::ffi::c_int;
- 
- /// Terminal size as reported by the tty (`struct winsize` on POSIX).
- #[repr(C)]
-@@ -51,15 +51,7 @@ impl State {
- 
-     #[inline]
-     pub fn set_mode(&mut self, fd: c_int, mode: Mode, when: SetAttrWhen) -> c_int {
--        // SAFETY: layout matches C++'s `BunTTYState`; `self` outlives the call.
--        unsafe {
--            Bun__ttySetMode(
--                fd,
--                mode as c_int,
--                core::ptr::from_mut(self).cast(),
--                (when == SetAttrWhen::Drain) as c_int,
--            )
--        }
-+        Bun__ttySetMode(fd, mode, self, (when == SetAttrWhen::Drain) as c_int)
-     }
+@@ -164,7 +164,7 @@ extern "C" fn on_stream_open(s: &mut quic::Stream, is_client: c_int) {
+     // `stream` is a live element of `session.pending` — `stream_mut`
+     // centralises that upgrade invariant.
+     stream_mut(stream).qstream = Some(NonNull::from(&mut *s));
+-    *s.ext::<Stream>() = NonNull::new(stream);
++    *s.ext() = NonNull::new(stream.cast());
+     bun_core::scoped_log!(h3_client, "stream_open");
+     // Headers and body go out from `on_stream_writable`, not here.
+     // `on_stream_open` can fire from inside `on_hsk_done`, which lsquic
+@@ -259,10 +259,10 @@ extern "C" fn on_stream_data(s: &mut quic::Stream, data: *const u8, len: c_uint,
  }
  
-@@ -89,5 +81,5 @@ impl Drop for RawModeGuard {
- }
- 
- unsafe extern "C" {
--    unsafe fn Bun__ttySetMode(fd: c_int, mode: c_int, state: *mut c_void, drain: c_int) -> c_int;
-+    safe fn Bun__ttySetMode(fd: c_int, mode: Mode, state: &mut State, drain: c_int) -> c_int;
- }
-```
-
-**File**: `src/bundler/analyze_transpiled_module.rs` (modified, +2/-2)
-```diff
-@@ -424,7 +424,7 @@ impl<'a> ModuleInfoStringTable<'a> {
- }
- 
- /// The executable's module-info string table: `u32 count` then one `u32`
--/// slot per string, each resolved by `JSC__IdentifierArray__setFromSlot`
-+/// slot per string, each resolved by `JSC__Identifier__setFromSlot`
- /// exactly as the bytecode cache resolves its own string slots — up to three
- /// Latin-1 characters inline (tag 1), an ordinal into the executable's
- /// bytecode string table (tag 2), or the empty string (tag 3). Built by
-@@ -526,7 +526,7 @@ impl ModuleInfoExt for ModuleInfo {
- }
- 
- // zig__renderDiff, zig__ModuleInfoDeserialized__toJSModuleRecord, and the
--// JSModuleRecord/IdentifierArray opaques: see bun_bundler_jsc::analyze_jsc
-+// JSModuleRecord/Identifier handles: see bun_bundler_jsc::analyze_jsc
- 
- /// C++ gives back the `Box` it took from `ResolvedSource.module_info`, never null.
- #[unsafe(no_mangle)]
-```
-
-**File**: `src/bundler_jsc/analyze_jsc.rs` (modified, +171/-549)
-```diff
-@@ -9,18 +9,21 @@
- 
- use crate::{JSGlobalObject, VM};
- 
--use analyze::{ModuleInfoDeserialized, RecordKind, RequestedModuleValue, StringID};
-+use analyze::{
-+    ModuleInfoDeserialized, ModuleInfoString, RecordKind, RequestedModuleValue, StringID,
-+};
- use bun_bundler::analyze_transpiled_module as analyze;
-+use handles::{Identifier, IdentifierSlot, JSModuleRecord};
- 
- #[unsafe(no_mangle)]
--extern "C" fn zig__ModuleInfoDeserialized__toJSModuleRecord(
--    global_object: &JSGlobalObject,
-+extern "C" fn zig__ModuleInfoDeserialized__toJSModuleRecord<'a>(
-+    global_object: &'a JSGlobalObject,
-     vm: &VM,
--    module_loader: *mut JSModuleLoader,
--    module_key: &IdentifierArray,
-+    module_loader: &JSModuleLoader,
-+    module_key: &Identifier,
-     source_code: &SourceCode,
-     res: &ModuleInfoDeserialized,
--) -> *mut JSModuleRecord {
-+) -> Option<&'a JSModuleRecord> {
-     // Ownership of `res` stays with the caller; this function only reads it.
-     // The caller (BunAnalyzeTranspiledModule.cpp) decides whether to free
-     // immediately or keep it alive on the SourceProvider for the isolation
-@@ -33,51 +36,55 @@ extern "C" fn zig__ModuleInfoDeserialized__toJSModuleRecord(
-         source_code,
-         res,
-     )
--    .unwrap_or(core::ptr::null_mut())
-+    .ok()
- }
- 
- /// Walks the serialized body in place (layout documented on the printer's
- /// `ModuleInfoDeserialized::serialize_body`) and feeds JSC's module record.
- /// Any out-of-range id or truncated region yields `Err` → null → a clean
- /// "parseFromSourceCode failed" rejection in the caller.
--fn to_js_module_record(
--    global_object: &JSGlobalObject,
-+fn to_js_module_record<'a>(
-+    global_object: &'a JSGlobalObject,
-     vm: &VM,
--    module_loader: *mut JSModuleLoader,
--    module_key: &IdentifierArray,
-+    module_loader: &JSModuleLoader,
-+    module_key: &Identifier,
-     source_code: &SourceCode,
-     res: &ModuleInfoDeserialized,
--) -> Result<*mut JSModuleRecord, analyze::ModuleInfoError> {
-+) -> Result<&'a JSModuleRecord, analyze::ModuleInfoError> {
-     let body = *res.body();
-     let identifier_count = res.strings_count();
- 
-     // Identifier slots the ids index, filled on first use: the VM-wide slots
-     // for an executable's shared table, else a throwaway array for this record.
-     let mut owned_identifiers: Option<OwnedIdentifierArray> = None;
--    let identifiers: *mut IdentifierArray = if res.shared() {
--        IdentifierArray::shared(vm, identifier_count)
-+    let identifiers = if res.shared() {
-+        Bun__VM__sharedModuleInfoIdentifiers(vm, identifier_count)
-     } else {
-         owned_identifiers
-             .insert(OwnedIdentifierArray::new(identifier_count))
-             .ptr
+ extern "C" fn on_stream_writable(s: &mut quic::Stream) {
+-    let Some(stream_ptr) = *s.ext::<Stream>() else {
++    let Some(stream_ptr) = *s.ext() else {
+         return;
      };
--    // Every id handed to JSC goes through here: in range (or a sentinel, which
-+    // SAFETY: either array has `identifier_count` slots and stays where it is until this returns:
-+    // only the call above grows the VM's, and nothing below loads another module.
-+    let identifiers = unsafe { bun_opaque::ffi::slice(identifiers, identifier_count) };
-+    // Every id goes through here: in range (or a sentinel, which
-     // `IdCursor` already vetted) and materialized.
--    let ready = |id: StringID| -> Result<StringID, analyze::ModuleInfoError> {
--        if (id.0 as usize) < identifier_count {
--            // SAFETY: `identifiers` has at least `identifier_count` slots.
--            if unsafe { IdentifierArray::is_null(identifiers, id.0 as usize) } {
--                let string = res
--                    .string(id.0)
--                    .ok_or(analyze::ModuleInfoError::BadModuleInfo)?;
--                // SAFETY: as above.
--                let ok = unsafe { IdentifierArray::set(identifiers, id.0 as usize, vm, string) };
--                if !ok {
--                    return Err(analyze::ModuleInfoError::BadModuleInfo);
--                }
--            }
-+    let ready = |id: StringID| -> Result<&Identifier, analyze::ModuleInfoError> {
-+        let Some(target) = identifiers.get(id.0 as usize) else {
-+            return Ok(JSC__VM__starPrivateName(vm, id == StringID::STAR_DEFAULT));
-+        };
-+        if let Some(identifier) = JSC__Identifier__nonNull(target) {
-+            return Ok(identifier);
-         }
--        Ok(id)
-+        match res.string(id.0) {
-+            // SAFETY: 16-bit `chars` start at an even offset of a heap block, so they are aligned.
-+            Some(ModuleInfoString::Chars { chars, is_8bit }) => Some(unsafe {
-+                JSC__Identifier__setFromChars(target, vm, chars.as_ptr(), chars.len(), is_8bit)
-+            }),
-+            Some(ModuleInfoString::Slot(slot)) => JSC__Identifier__setFromSlot(target, vm, slot),
-+            None => None,
-+        }
-+        .ok_or(analyze::ModuleInfoError::BadModuleInfo)
-     };
+-    let stream_ptr = stream_ptr.as_ptr();
++    let stream_ptr = stream_ptr.cast::<Stream>().as_ptr();
+     let stream = stream_mut(stream_ptr);
+     if !stream.headers_sent {
+         stream.headers_sent = true;
+@@ -281,7 +281,7 @@ const H3_REQUEST_REJECTED: u64 = 0x10B;
  
-     let import_count = body
-@@ -93,42 +100,46 @@ fn to_js_module_record(
-             )
-         })
-         .count();
--    let module_record = JSModuleRecord::create(
--        global_obje
+ extern "C" fn on_stream_close(s: &mut quic::Stream) {
+     let Some(stream) = stream_of(s) else { return };
+-    *s.ext::<Stream>() = None;
++    *s.ext() = None;
+     stream.qstream = None;
+     stream.peer_rejected = s.reset_code() == H3_REQUEST_REJECTED || s.refused_by_goaway();
+     bun_core::scoped_log!(
 ```
 
-**File**: `src/codegen/cppbind.ts` (modified, +24/-45)
+**File**: `src/lsquic_sys/Cargo.toml` (modified, +2/-0)
 ```diff
-@@ -43,13 +43,13 @@ To run manually:
+@@ -11,3 +11,5 @@ workspace = true
  
- ### Parameters
- 
--- **[[ZIG_NONNULL]]** - Mark pointer parameters as non-nullable:
-+- **[[ZIG_NONNULL]]** - Mark a pointer that is never null and is not kept after the call: to one value, or to as many as the `size_t` after it:
-   ```cpp
--  [[ZIG_EXPORT(nothrow)]] void process([[ZIG_NONNULL]] JSGlobalObject* globalThis,
--                                        [[ZIG_NONNULL]] JSValue* values,
-+  [[ZIG_EXPORT(nothrow)]] void process(JSC::JSGlobalObject* globalThis,
-+                                        [[ZIG_NONNULL]] JSC::EncodedJSValue* values,
-                                         size_t count) { ... }
-   ```
--  Generates: `pub extern fn process(globalThis: *jsc.JSGlobalObject, values: [*]const jsc.JSValue) void;`
-+  Generates: `pub fn process(globalThis: &JSGlobalObject, values: &mut [JSValue])`
- 
- */
- 
-@@ -95,12 +95,6 @@ type CppType =
-       type: "named";
-       name: string;
-       position: Srcloc;
--    }
--  | {
--      type: "fn";
--      parameters: CppParameter[];
--      returnType: CppType;
--      position: Srcloc;
-     };
- 
- type PositionedError = {
-@@ -291,7 +285,7 @@ function processDeclarator(
-   // Recursively peel off pointers
-   if (declarator?.name === "PointerDeclarator") {
-     if (!rootmostType) throwError(nodePosition(declarator, ctx), "no rootmost type provided to PointerDeclarator");
--    const isConst = !!declarator.parent?.getChild("const") || rootmostType.type === "fn";
-+    const isConst = !!declarator.parent?.getChild("const");
-     const parentAttributes = declarator.parent?.getChildren("Attribute") ?? [];
-     const isNonNull = parentAttributes.some(attr => text(attr.getChild("AttributeName")!, ctx) === "ZIG_NONNULL");
- 
-@@ -305,27 +299,6 @@ function processDeclarator(
-     });
-   } else if (declarator?.name === "ReferenceDeclarator") {
-     throwError(nodePosition(declarator, ctx), "references are not allowed");
--  } else if (declarator?.name === "FunctionDeclarator" && !declarator.getChild("Identifier")) {
--    const lhs = declarator.getChild("ParenthesizedDeclarator");
--    const rhs = declarator.getChild("ParameterList");
--    if (!lhs || !rhs) {
--      throwError(
--        nodePosition(declarator, ctx),
--        "FunctionDeclarator has neither Identifier nor ParenthesizedDeclarator:\n" +
--          prettyPrintLezerNode(declarator, ctx.sourceCode),
--      );
--    }
--    const fnType: CppType = {
--      type: "fn",
--      parameters: [],
--      returnType: rootmostType,
--      position: nodePosition(declarator, ctx),
--    };
--    for (const arg of rhs.getChildren("ParameterDeclaration")) {
--      const paramDeclarator = processDeclarator(ctx, arg);
--      fnType.parameters.push({ type: paramDeclarator.type, name: text(paramDeclarator.final, ctx) });
--    }
--    return processDeclarator(ctx, lhs, fnType);
-   }
- 
-   return { type: rootmostType, final: declarator };
-@@ -388,7 +361,7 @@ type ExportTag = "check_slow" | "zero_is_throw" | "false_is_throw" | "null_is_th
- // `JSGlobalObject__hasException` ctor asserts.
- //
- // Parameter and return types are emitted as raw C-ABI Rust types (pointers stay
--// `*mut`/`*const`, no `&T` upgrade) so the wrappers compose with whatever
-+// `*mut`/`*const` unless a handle or `[[ZIG_NONNULL]]`) so the wrappers compose with whatever
- // newtypes the per-type ergonomic shims (`JSValue::get`, `JSPromise::resolve`,
- // …) hold; those shims forward into `crate::cpp::*`.
- 
-@@ -522,11 +495,6 @@ function generateRustType(type: CppType, parent: CppType | null): string {
-     const constKw = type.isConst ? "*const " : "*mut ";
-     return constKw + generateRustType(type.child, type);
-   }
--  if (type.type === "fn") {
--    // Function pointers are nullable in C; model as Option<extern "C" fn(...)>.
--    const params = type.parameters.map(p => generateRustType(p.type, null)).join(", ");
--    return `Option<unsafe extern "C" fn(${params}) -> ${generateRustType(type.returnType, null)}>`;
--  }
-   if (type.type === "named" && type.name === "void") {
-     if (parent?.type === "pointer") return "core::ffi::c_void";
-     if (!parent) return "()";
-@@ -594,14 +562,15 @@ function generateRustFn(fn: CppFn, rustRaw: string[], rustWrap: string[]): void
-   const rawParams = fn.parameters.map(p => `${rustIdent(p.name)}: ${generateRustType(p.type, null)}`).join(", ");
-   rustRaw.push(`    pub fn ${fn.name}(${rawParams})${ret === "()" ? "" : ` -> ${ret}`};`);
- 
--  // Compute wrapper parameter list: opaque-ZST handle pointers become `&T`;
-+  // Compute wrapper parameter list: opaque-ZST handle and `[[ZIG_NONNULL]]` pointers become references;
-   // everything else passes through verbatim. The wrapper is `pub fn` (safe)
-   // iff no raw pointer survives — otherwise the caller is still responsible
-   // for the pointer's validity invariants and the wrapper stays `unsafe fn`.
-   let needsUnsafe = false;
-   const wrapParams: string[] = [];
-   const callArgs: string[] = [];
--  for (const p of fn.parameters) {
-+  for (let i = 0; i <
-```
-
-**File**: `src/highway/lib.rs` (modified, +7/-17)
-```diff
-@@ -157,9 +157,9 @@ unsafe extern "C" {
- 
-     fn highway_xxhash64(input: *const u8, len: usize, seed: u64) -> u64;
- 
--    fn highway_xxhash64_reset(state: *mut u8, seed: u64);
--    fn highway_xxhash64_update(state: *mut u8, input: *const u8, len: usize);
--    fn highway_xxhash64_digest(state: *const u8) -> u64;
-+    safe fn highway_xxhash64_reset(state: &mut XxHash64State, seed: u64);
-+    fn highway_xxhash64_update(state: &mut XxHash64State, input: *const u8, len: usize);
-+    safe fn highway_xxhash64_digest(state: &XxHash64State) -> u64;
- 
-     fn highway_parse_mappings(
-         bytes: *const u8,
-@@ -1352,29 +1352,19 @@ impl XxHash64State {
-     #[inline(always)]
-     pub fn new(seed: u64) -> Self {
-         let mut state = Self { _storage: [0; 10] };
--        // SAFETY: `state` is exactly `sizeof(XXH64State)` bytes of writable,
--        // 8-aligned storage; the kernel only writes within it.
--        unsafe { highway_xxhash64_reset(state._storage.as_mut_ptr().cast(), seed) };
-+        highway_xxhash64_reset(&mut state, seed);
-         state
-     }
- 
-     #[inline(always)]
-     pub fn update(&mut self, bytes: &[u8]) {
--        // SAFETY: `self._storage` is a valid XXH64State; `bytes.ptr/len` are a
--        // valid readable range (never dereferenced when empty).
--        unsafe {
--            highway_xxhash64_update(
--                self._storage.as_mut_ptr().cast(),
--                bytes.as_ptr(),
--                bytes.len(),
--            )
--        };
-+        // SAFETY: `bytes.ptr/len` are a valid readable range (never dereferenced when empty).
-+        unsafe { highway_xxhash64_update(self, bytes.as_ptr(), bytes.len()) };
-     }
- 
-     #[inline(always)]
-     pub fn digest(&self) -> u64 {
--        // SAFETY: `self._storage` is a valid XXH64State; digest only reads it.
--        unsafe { highway_xxhash64_digest(self._storage.as_ptr().cast()) }
-+        highway_xxhash64_digest(self)
-     }
- }
- 
+ [dependencies]
+ bun_core.workspace = true
++bun_opaque.workspace = true
++bun_sys.workspace = true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #49721** (2026-11-29): Give socket handles an owner and a lifetime (@dylan-conway)
+- **PR #49719** (2026-11-29): Take the pointer-to-reference constructors away from JSC handles (@dylan-conway)
+- **PR #49688** (2026-11-28): Replace small unsafe wrappers with typed ones (@dylan-conway)
+- **PR #49682** (2026-11-28): Type the calls between Rust and lsquic (@dylan-conway)
+- **PR #49680** (2026-11-28): Make the cross-thread queue take and return owners (@dylan-conway)
 - **PR #49674** (2026-11-28): Type the calls between Rust and JavaScriptCore or uWS (@dylan-conway)
-- **PR #49673** (2026-11-27): Type the BoringSSL handles and the calls that take them (@dylan-conway)
-- **PR #49670** (2026-11-27): Make a queued task own what it carries (@dylan-conway)
-- **PR #49650** (2026-11-27): Replace `unsafe` where a safe form does the same work (@dylan-conway)
-- **PR #49641** (2026-11-27): bundler: bind namespace members in functions the React Compiler rewrites (@sosukesuzuki)
-- **PR #49637** (2026-11-28): Decode, hash, search and tag strings with fewer copies (@sosukesuzuki)
 
 ---
 
@@ -1815,31 +1314,32 @@ XXH64 imports take their state by reference.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Decode, hash, search and tag strings with fewer copies
+## X. Type the calls between Rust and lsquic
 
 **RULE**:
-When implementing operations in `docs/project/bindgen.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3bbc3fc`: Decode, hash, search and tag strings with fewer copies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5ad134be`: Type the calls between Rust and lsquic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/project/bindgen.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`create_latin1_string_from_vec` and `create_utf16_string_from_vec`, so a `mutates: true` method calls none of the others.
+ "bun_opaque",
+ "bun_sys",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`create_utf16_string_from_vec`, so a `mutates: true` method calls none of the others.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3bbc3fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5ad134be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

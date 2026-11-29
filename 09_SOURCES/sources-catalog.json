@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "e3bbc3fc",
+    "sourceVersion": "618c2546",
     "license": "NOASSERTION",
-    "contentHash": "6f58170ae2c2c78c2db741a37f9b020838ed7f532d91d7d6957952a23ccedf3d",
-    "lastHarvestedAt": "2026-11-28T11:22:49.930Z",
+    "contentHash": "a71f8b559cdd941aa39cd05cb32af68cd68f9df22558a18d0ab54c418ab716b0",
+    "lastHarvestedAt": "2026-11-29T18:11:02.489Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -12565,8 +12565,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3.2",
     "license": "Open-Source",
-    "contentHash": "bf7103da8cebdd3a2a7c10d6ed3ed316b84ce3292c3d208a1711a78b30604f83",
-    "lastHarvestedAt": "2026-11-26T05:29:04.447Z",
+    "contentHash": "d80182b2207ec4d00f1e1623c89573b33729d34bab558f4cc7e8abbad56bc834",
+    "lastHarvestedAt": "2026-11-29T18:10:59.749Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2"
   },
   "hf-higurashi-ai-haru-4b": {

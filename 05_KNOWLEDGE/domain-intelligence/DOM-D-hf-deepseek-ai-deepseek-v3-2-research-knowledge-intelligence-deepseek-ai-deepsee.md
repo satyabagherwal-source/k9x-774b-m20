@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
   "source_version": "hf-deepseek-ai-deepseek-v3.2",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T05:29:04.770Z",
+  "timestamp": "2026-11-29T18:11:00.026Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3-2",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [deepseek-ai/DeepSeek-V3.2](https://huggingface.co/deepseek-ai/DeepSeek-V3.2) (Revision: `hf-deepsee`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T05:29:04.770Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T18:11:00.026Z`  
 > **Learning ID**: `learn-huggingface-deepseek-ai-deepseek-v3-2`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/deepseek-ai/DeepSeek-V3.2](https://huggingface.co/deepseek-ai/DeepSeek-V3.2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T05:29:03.611Z  
+> **Harvest Timestamp**: 2026-11-29T18:10:58.722Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 11349478 downloads | 1620 likes
+- **Stars / Engagement**: 12588083 downloads | 1622 likes
 
 ---
 
