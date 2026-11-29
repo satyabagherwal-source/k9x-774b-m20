@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `695a517d`  
+> **Source Version**: `160b6959`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T05:06:58.399Z  
+> **Timestamp**: 2026-11-29T09:17:56.494Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T05:06:58.196Z  
+> **Harvest Timestamp**: 2026-11-29T09:17:56.397Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Per-process network monitoring for your terminal with deep packet inspection. Cross-platform, sandboxed.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5271 stars
+- **Stars / Engagement**: 5278 stars
 
 ---
 
@@ -2097,7 +2097,10 @@ fn parse_dhcp_options(options: &[u8]) -> Option<(DhcpMessageType, Option<String>
                 message_type = Some(parse_message_type(opt_data[0]));
             }
             DHCP_OPT_HOSTNAME => {
-                if let Ok(name) = std::str::from_utf8(opt_data) {
+                // RFC 2132 section 2: receivers must drop trailing NULs, which
+                // Windows clients send on the host name.
+                let end = opt_data.iter().rposition(|&b| b != 0).map_or(0, |i| i + 1);
+                if let Ok(name) = std::str::from_utf8(&opt_data[..end]) {
                     hostname = Some(name.to_string());
                 }
             }
@@ -2190,6 +2193,20 @@ mod tests {
             let packet = build_dhcp_packet(1, None, &mac);
             let info = analyze_dhcp(&packet).expect("valid DHCP message");
             assert_eq!(info.client_mac.as_deref(), Some(expected), "{mac:?}");
+        }
+    }
+
+    #[test]
+    fn test_dhcp_hostname_trailing_nuls_dropped() {
+        let mac = [0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff];
+        for (raw, expected) in [
+            ("DESKTOP-ABC\0", "DESKTOP-ABC"),
+            ("printer\0\0", "printer"),
+            ("\0", ""),
+        ] {
+            let packet = build_dhcp_packet(3, Some(raw), &mac);
+            let info = analyze_dhcp(&packet).expect("valid DHCP message");
+            assert_eq!(info.hostname.as_deref(), Some(expected), "{raw:?}");
         }
     }
 
@@ -2513,874 +2530,451 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `695a517d` (2026-11-27)
-**Commit Message**: fix(dns): skip reverse lookups for unspecified and special-purpose IPs (#757)
+### Incident Patch 1: `160b6959` (2026-11-28)
+**Commit Message**: fix(dpi): drop trailing NULs from the DHCP host name (#760)
 
-* fix(dns): skip reverse lookups for unspecified and special-purpose IPs
-
-Skip /etc/hosts and reverse-DNS PTR lookups for unspecified (0.0.0.0, ::), broadcast, multicast, discard, loopback, link-local, and their IPv4-mapped IPv6 equivalents so /etc/hosts blocklist sinkholes do not resolve DHCP (0.0.0.0:68) or other special-purpose traffic to blocked domains. Also align Details, JSON logging, and headless schema callers with connection_table by skipping ARP and non-unicast endpoints (including subnet-directed broadcasts).
-
-* chore: add changelog entry and drop redundant UI test
+Co-authored-by: JROtto5 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - Retire eligible Linux TCP/UDP flows after verified process exit and socket disappearance, including protected processes and sockets present at startup; preserve shared sockets and show cleanup status in Details (#684)
  
  ### Fixed
-+- Skip reverse DNS and `/etc/hosts` lookups for unspecified (`0.0.0.0`, `::`) and other special-purpose addresses so DHCP traffic from `0.0.0.0` does not display sinkholed blocklist domains (#757)
++- Drop the trailing NUL that Windows DHCP clients add to the host name option, so DHCP hostnames no longer carry a `\0` into the connection label, Details, filters and JSON output
+ - Skip reverse DNS and `/etc/hosts` lookups for unspecified (`0.0.0.0`, `::`) and other special-purpose addresses so DHCP traffic from `0.0.0.0` does not display sinkholed blocklist domains (#757)
  - Keep a STUN `SOFTWARE` value longer than 128 bytes when the 128-byte cap splits a multi-byte UTF-8 character, instead of dropping it
  - Allow pressing `t` directly in `5 Health & Host > Findings` to toggle historic connections immediately (matching the `press t for history` prompt on closed TCP attempts) and show `t history` in the Findings status bar and help overlay
- - Link Windows synchronization APIs explicitly to prevent x86 startup failures and x64 test crashes caused by enclave DLL imports (#731)
 ```
 
-**File**: `crates/rustnet-core/src/network/dns.rs` (modified, +148/-4)
+**File**: `crates/rustnet-core/src/network/dpi/dhcp.rs` (modified, +18/-1)
 ```diff
-@@ -15,6 +15,31 @@ use std::sync::{Arc, Condvar, Mutex};
- use std::thread::{self, JoinHandle};
- use std::time::{Duration, Instant};
- 
-+/// Returns `true` for addresses that must never be looked up via `/etc/hosts`
-+/// or reverse DNS (PTR).
-+///
-+/// Unspecified addresses (`0.0.0.0`, `::`) are commonly used as sinkhole targets
-+/// in `/etc/hosts` ad/tracker blocklists, which would otherwise cause legitimate
-+/// traffic such as DHCP client packets (`0.0.0.0:68`) to resolve to an arbitrary
-+/// blocked domain. IPv4-mapped IPv6 addresses (`::ffff:0:0/96`) inherit the
-+/// rules of their embedded IPv4 address.
-+fn should_skip_reverse_lookup(ip: IpAddr) -> bool {
-+    let effective = match ip {
-+        IpAddr::V6(v6) => v6.to_ipv4_mapped().map_or(ip, IpAddr::V4),
-+        IpAddr::V4(_) => ip,
-+    };
-+
-+    matches!(
-+        classify(effective),
-+        Scope::Unspecified
-+            | Scope::Loopback
-+            | Scope::LinkLocal
-+            | Scope::Broadcast
-+            | Scope::Multicast
-+            | Scope::Discard
-+    )
-+}
-+
- /// Resolution state for a cached entry
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(crate) enum ResolutionState {
-@@ -212,8 +237,16 @@ impl DnsResolver {
-     }
- 
-     fn start_with_spawner(
-+        &self,
-+        spawn: impl FnMut(String, Worker) -> std::io::Result<JoinHandle<()>>,
-+    ) -> anyhow::Result<()> {
-+        self.start_with_spawner_and_lookup(spawn, |ip| Ok(lookup_addr(&ip)?))
-+    }
-+
-+    fn start_with_spawner_and_lookup(
-         &self,
-         mut spawn: impl FnMut(String, Worker) -> std::io::Result<JoinHandle<()>>,
-+        lookup: impl Fn(IpAddr) -> std::io::Result<String> + Send + Sync + 'static,
-     ) -> anyhow::Result<()> {
-         let mut lifecycle = self
-             .lifecycle
-@@ -228,12 +261,14 @@ impl DnsResolver {
-         // all be joined without starting a potentially blocking resolver call.
-         let startup_gate = Arc::new((Mutex::new(None), Condvar::new()));
-         let mut handles = Vec::with_capacity(self.config.resolver_threads + 1);
-+        let lookup = Arc::new(lookup);
- 
-         for index in 0..self.config.resolver_threads {
-             let rx = self.request_rx.clone();
-             let cache = Arc::clone(&self.cache);
-             let should_stop = Arc::clone(&self.should_stop);
-             let worker_gate = Arc::clone(&startup_gate);
-+            let lookup = Arc::clone(&lookup);
- 
-             let worker: Worker = Box::new(move || {
-                 if !wait_for_startup(&worker_gate) {
-@@ -254,7 +289,7 @@ impl DnsResolver {
-                                 continue;
-                             }
- 
--                            let result = match lookup_addr(&request.ip) {
-+                            let result = match lookup(request.ip) {
-                                 Ok(hostname) => {
-                                     debug!("Resolved {} -> {}", request.ip, hostname);
-                                     CachedHostname::resolved(hostname)
-@@ -369,9 +404,7 @@ impl DnsResolver {
- 
-     /// Request resolution for an IP address (non-blocking)
-     pub fn request_resolution(&self, ip: IpAddr) {
--        if self.should_stop.load(Ordering::Acquire)
--            || matches!(classify(ip), Scope::Loopback | Scope::LinkLocal)
--        {
-+        if self.should_stop.load(Ordering::Acquire) || should_skip_reverse_lookup(ip) {
-             return;
+@@ -81,7 +81,10 @@ fn parse_dhcp_options(options: &[u8]) -> Option<(DhcpMessageType, Option<String>
+                 message_type = Some(parse_message_type(opt_data[0]));
+             }
+             DHCP_OPT_HOSTNAME => {
+-                if let Ok(name) = std::str::from_utf8(opt_data) {
++                // RFC 2132 section 2: receivers must drop trailing NULs, which
++                // Windows clients send on the host name.
++                let end = opt_data.iter().rposition(|&b| b != 0).map_or(0, |i| i + 1);
++                if let Ok(name) = std::str::from_utf8(&opt_data[..end]) {
+                     hostname = Some(name.to_string());
+                 }
+             }
+@@ -177,6 +180,20 @@ mod tests {
          }
- 
-@@ -407,6 +440,10 @@ impl DnsResolver {
- 
-     /// Get hostname for IP if resolved, otherwise return None
-     pub fn get_hostname(&self, ip: &IpAddr) -> Option<String> {
-+        if should_skip_reverse_lookup(*ip) {
-+            return None;
-+        }
-+
-         self.request_resolution(*ip);
- 
-         self.cache.get(ip).and_then(|entry| {
-@@ -818,4 +855,111 @@ mod tests {
-         assert_eq!(config.resolver_threads, 4);
-         assert_eq!(config.shutdown_timeout, Duration::from_secs(1));
      }
-+
+ 
 +    #[test]
-+    fn special_purpose_ips_are_not_queued_for_reverse_lookup() {
-+        let resolver = DnsResolver::new_deferred(DnsResolverConfig {
-+            resolver_threads: 0,
-+            ..Default::default()
-+        });
-+
-+        for addr in [
-+            "0.0.0.0",
-+            "::",
-+            "::ffff:0.0.0.0",
-+            "127.0.0.1",
-+            "::1",
-+            "::ffff:127.0.0.1",
-+            "169.254.1.1",
-+            "fe80::1",
-+            "::ffff:169.254.1.1",
-+            "255.255.255.255",
-+            "::ffff:255.255.255.255",
-+            "224.0.0.251",
-+            "ff02::1",
-+            "::ffff:224.0.0.251",
-+            "100::1",
++    fn test_dhcp_hostname_trailing_nuls_dropped() {
++        let mac = [0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff];
++        for (raw, expected) in [
++            ("DESKTOP-ABC\0", "DESKTOP-ABC"),
++            ("printer\0\0", "printer"),
++            ("\0", ""),
 +        ] {
-+            let ip: IpAddr = addr.parse().unwrap();
-+            assert!(resolver.get_hostname(&ip).is_none(), "{addr} skipped");
++            let packet = build_dhcp_packet(3, Some(raw), &mac);
++            let info = analyze_dhcp(&packet).expect("valid DHCP message");
++            assert_eq!(info.hostname.as_deref(), Some(expected), "{raw:?}");
 +        }
-+
-+        assert!(resolver.request_rx.is_empty());
-+        assert!(resolver.cache.is_empty());
 +    }
 +
-+    #[test]
-+    fn unspecified_ips_are_never_resolved_while_normal_ips_resolve() {
-+        let resolver = DnsResolver::new_deferred(DnsResolv
-```
-
-**File**: `src/app/logging.rs` (modified, +8/-3)
-```diff
-@@ -286,12 +286,17 @@ pub(super) fn log_connection_event(
-     );
- 
-     // ARP connections are skipped: DNS lookups generate ARP traffic, so
--    // resolving them would feed back on itself.
-+    // resolving them would feed back on itself. Broadcast and multicast
-+    // endpoints (including subnet-directed broadcasts) never name a host.
-     if let Some(resolver) = dns_resolver.filter(|_| conn.protocol != Protocol::Arp) {
--        if let Some(hostname) = resolver.get_hostname(&conn.remote_addr.ip()) {
-+        if conn.remote_addr_kind == AddrKind::Unicast
-+            && let Some(hostname) = resolver.get_hostname(&conn.remote_addr.ip())
-+        {
-             event["destination_hostname"] = json!(hostname);
-         }
--        if let Some(hostname) = resolver.get_hostname(&conn.local_addr.ip()) {
-+        if conn.local_addr_kind == AddrKind::Unicast
-+            && let Some(hostname) = resolver.get_hostname(&conn.local_addr.ip())
-+        {
-             event["source_hostname"] = json!(hostname);
-         }
-     }
-```
-
-**File**: `src/headless/schema.rs` (modified, +9/-1)
-```diff
-@@ -11,7 +11,7 @@ use serde_json::value::RawValue;
- use crate::app::{App, AppStats, StopReport};
- use crate::network::findings::FindingsReport;
- use crate::network::time_window::TimeWindow;
--use crate::network::types::{AttributionSource, Connection, ConnectionKey};
-+use crate::network::types::{AddrKind, AttributionSource, Connection, ConnectionKey, Protocol};
- 
- use super::{SCHEMA_VERSION, TerminationReason};
- 
-@@ -85,9 +85,17 @@ impl SnapshotEnvelope {
-                     snapshot.details.network_context = NetworkContextSnapshot {
-                         local_hostname: resolver
-                             .as_ref()
-+                            .filter(|_| {
-+                                connection.protocol != Protocol::Arp
-+                                    && connection.local_addr_kind == AddrKind::Unicast
-+                            })
-                             .and_then(|r| r.get_hostname(&connection.local_addr.ip())),
-                         remote_hostname: resolver
-                             .as_ref()
-+                            .filter(|_| {
-+                                connection.protocol != Protocol::Arp
-+                                    && connection.remote_addr_kind == AddrKind::Unicast
-+                            })
-                             .and_then(|r| r.get_hostname(&connection.remote_addr.ip())),
-                         local_mac: app
-                             .lookup_neighbor(connection.local_addr.ip())
-```
-
-**File**: `src/ui/tabs/details.rs` (modified, +9/-2)
-```diff
-@@ -1050,11 +1050,18 @@ pub(in crate::ui) fn draw_connection_details(
-     // Network enrichment is a fixed card. Fields remain in the same rows even
-     // while asynchronous DNS and GeoIP data arrives, which prevents the lower
-     // dashboard and traffic section from jumping during connection navigation.
-+    // Skip ARP (DNS lookups generate ARP traffic) and broadcast/multicast
-+    // endpoints (including subnet-directed broadcasts).
-     let (local_hostname, remote_hostname) = dns_resolver
-+        .filter(|_| conn.protocol != Protocol::Arp)
-         .map(|resolver| {
-             (
--                resolver.get_hostname(&conn.local_addr.ip()),
--                resolver.get_hostname(&conn.remote_addr.ip()),
-+                (conn.local_addr_kind == AddrKind::Unicast)
-+                    .then(|| resolver.get_hostname(&conn.local_addr.ip()))
-+                    .flatten(),
-+                (conn.remote_addr_kind == AddrKind::Unicast)
-+                    .then(|| resolver.get_hostname(&conn.remote_addr.ip()))
-+                    .flatten(),
-             )
-         })
-         .unwrap_or((None, None));
+     #[test]
+     fn test_dhcp_too_short() {
+         let packet = vec![0u8; 100];
 ```
 
 ---
 
-### Incident Patch 2: `a5ffae88` (2026-11-27)
-**Commit Message**: docs: clarify release DEB and RPM capability setup in INSTALL guides (#758)
+### Incident Patch 2: `a0ccae9f` (2026-11-28)
+**Commit Message**: feat(ui): add per-row throughput trend sparkline column (#745)
 
-**File**: `INSTALL.md` (modified, +15/-16)
-```diff
-@@ -171,20 +171,18 @@ across the time64 library transition. These fixes do not apply to v1.6.0 assets.
- # - Rustnet_LinuxDEB_arm64.deb (ARM64)
- # - Rustnet_LinuxDEB_armhf.deb (ARMv7)
- 
--# Install the package (post-install script attempts to set capabilities)
--sudo dpkg -i Rustnet_LinuxDEB_amd64.deb
-+# Install the package
-+sudo apt install ./Rustnet_LinuxDEB_amd64.deb
- 
--# Install dependencies if needed
--sudo apt-get install -f
--
--# Verify capabilities
--getcap /usr/bin/rustnet
-+# Run with sudo (RustNet drops root privileges after initialization)
-+sudo rustnet
- 
--# Run without sudo if CAP_NET_RAW is present; otherwise use sudo
-+# Or grant capabilities to run as a regular user (modern kernel 5.8+)
-+sudo setcap 'cap_net_raw,cap_bpf,cap_perfmon+eip' /usr/bin/rustnet
- rustnet
- ```
- 
--**Note:** The .deb post-install script attempts to set Linux capabilities when `setcap` is available. Check with `getcap /usr/bin/rustnet`; if `CAP_NET_RAW` is absent, configure capabilities manually or run with `sudo`.
-+**Note:** The GitHub Release `.deb` packages do not include a post-install script and leave `/usr/bin/rustnet` unprivileged by default. Run with `sudo rustnet` or grant capabilities manually (see [Permissions Setup](#permissions-setup)).
- 
- #### RedHat/Fedora/CentOS (.rpm packages)
- 
-@@ -195,19 +193,20 @@ For manual installation or distributions not using COPR:
- # - Rustnet_LinuxRPM_x86_64.rpm
- # - Rustnet_LinuxRPM_aarch64.rpm
- 
--# Install the package (post-install script attempts to set capabilities)
-+# Install the package
-+sudo dnf install ./Rustnet_LinuxRPM_x86_64.rpm
-+# Or with rpm:
- sudo rpm -i Rustnet_LinuxRPM_x86_64.rpm
--# Or with dnf/yum:
--sudo dnf install Rustnet_LinuxRPM_x86_64.rpm
- 
--# Verify capabilities
--getcap /usr/bin/rustnet
-+# Run with sudo (RustNet drops root privileges after initialization)
-+sudo rustnet
- 
--# Run without sudo if CAP_NET_RAW is present; otherwise use sudo
-+# Or grant capabilities to run as a regular user (modern kernel 5.8+)
-+sudo setcap 'cap_net_raw,cap_bpf,cap_perfmon+eip' /usr/bin/rustnet
- rustnet
- ```
- 
--**Note:** The .rpm post-install script attempts to set Linux capabilities when `setcap` is available. Check with `getcap /usr/bin/rustnet`; if `CAP_NET_RAW` is absent, configure capabilities manually or run with `sudo`.
-+**Note:** The GitHub Release `.rpm` packages do not include a post-install script and leave `/usr/bin/rustnet` unprivileged by default. Run with `sudo rustnet` or grant capabilities manually (see [Permissions Setup](#permissions-setup)).
- 
- #### Alpine Linux
- 
-```
-
-**File**: `INSTALL.zh-CN.md` (modified, +15/-16)
-```diff
-@@ -171,20 +171,18 @@ ARM64 DEB 支持 Ubuntu 22.04+ 和 Debian 12/13；ARMv7 DEB 支持 Debian 12/13
- # - Rustnet_LinuxDEB_arm64.deb（ARM64）
- # - Rustnet_LinuxDEB_armhf.deb（ARMv7）
- 
--# 安装包（安装后脚本会尝试设置 Linux capabilities）
--sudo dpkg -i Rustnet_LinuxDEB_amd64.deb
-+# 安装包
-+sudo apt install ./Rustnet_LinuxDEB_amd64.deb
- 
--# 如有需要安装依赖
--sudo apt-get install -f
--
--# 验证 Linux capabilities
--getcap /usr/bin/rustnet
-+# 使用 sudo 运行（RustNet 会在初始化后自动降权）
-+sudo rustnet
- 
--# 若存在 CAP_NET_RAW，可无需 sudo 运行；否则使用 sudo
-+# 或手动授予 Linux capabilities 以普通用户身份运行（现代内核 5.8+）
-+sudo setcap 'cap_net_raw,cap_bpf,cap_perfmon+eip' /usr/bin/rustnet
- rustnet
- ```
- 
--**注意：** .deb 包的安装后脚本会在 `setcap` 可用时尝试设置 Linux capabilities。请用 `getcap /usr/bin/rustnet` 验证；若缺少 `CAP_NET_RAW`，请手动配置 capabilities 或使用 `sudo`。
-+**注意：** GitHub Release 中的 `.deb` 包不包含安装后脚本，默认不会为 `/usr/bin/rustnet` 授予 capabilities。请使用 `sudo rustnet` 运行，或手动配置 capabilities（详见[权限配置](#permissions-setup)）。
- 
- #### RedHat/Fedora/CentOS（.rpm 包）<a id="redhatfedoracentos-rpm-packages"></a>
- 
-@@ -195,19 +193,20 @@ rustnet
- # - Rustnet_LinuxRPM_x86_64.rpm
- # - Rustnet_LinuxRPM_aarch64.rpm
- 
--# 安装包（安装后脚本会尝试设置 Linux capabilities）
-+# 安装包
-+sudo dnf install ./Rustnet_LinuxRPM_x86_64.rpm
-+# 或使用 rpm：
- sudo rpm -i Rustnet_LinuxRPM_x86_64.rpm
--# 或使用 dnf/yum：
--sudo dnf install Rustnet_LinuxRPM_x86_64.rpm
- 
--# 验证 Linux capabilities
--getcap /usr/bin/rustnet
-+# 使用 sudo 运行（RustNet 会在初始化后自动降权）
-+sudo rustnet
- 
--# 若存在 CAP_NET_RAW，可无需 sudo 运行；否则使用 sudo
-+# 或手动授予 Linux capabilities 以普通用户身份运行（现代内核 5.8+）
-+sudo setcap 'cap_net_raw,cap_bpf,cap_perfmon+eip' /usr/bin/rustnet
- rustnet
- ```
- 
--**注意：** .rpm 包的安装后脚本会在 `setcap` 可用时尝试设置 Linux capabilities。请用 `getcap /usr/bin/rustnet` 验证；若缺少 `CAP_NET_RAW`，请手动配置 capabilities 或使用 `sudo`。
-+**注意：** GitHub Release 中的 `.rpm` 包不包含安装后脚本，默认不会为 `/usr/bin/rustnet` 授予 capabilities。请使用 `sudo rustnet` 运行，或手动配置 capabilities（详见[权限配置](#permissions-setup)）。
- 
- #### Alpine Linux
- 
-```
-
----
-
-### Incident Patch 3: `2699d07f` (2026-11-27)
-**Commit Message**: Add configurable TUI traffic rate units (#755)
-
-Support displaying live TUI traffic rates in decimal SI bits (bits) in addition to the default binary IEC bytes (bytes) via --rate-unit and [view] rate_unit in config.toml. Cumulative byte totals and headless JSON output remain in bytes.
-
-Assisted-By: Gemini 4
+* feat(ui): add per-row throughput trend sparkline column
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Avoid allocating static Overview titles and expanded process-group connectors on each render (#412)
- 
- ### Added
-+- Add `--rate-unit <bytes|bits>` and `[view] rate_unit` in `config.toml` to display live TUI traffic rates in decimal SI bits (`bps`, `kbps`, `Mbps`, `Gbps`) instead of the default binary IEC bytes (`B/s`, `KiB/s`, `MiB/s`, `GiB/s`)
+@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Add `--rate-unit <bytes|bits>` and `[view] rate_unit` in `config.toml` to display live TUI traffic rates in decimal SI bits (`bps`, `kbps`, `Mbps`, `Gbps`) instead of the default binary IEC bytes (`B/s`, `KiB/s`, `MiB/s`, `GiB/s`)
  - Go back and forward through visited tabs with `Alt+Left` / `Alt+Right`
  - Mirror the Graph tab's RX/TX traffic waves around a shared center time horizon (RX up, TX down), with `m` to toggle back to the split view and `[view] mirrored_traffic_graph` in `config.toml`
++- Add a per-row 8-second throughput `Trend` sparkline column to the connection tables (individual connections and process-group aggregates), using RX/TX/mixed wave colors with a glyph-only `NO_COLOR` fallback, responsive column hiding, and live byte-delta sampling for per-connection Details traffic graphs
  - Sort findings by severity while preserving the selected finding and evidence position (#734)
+ - Align health colors across Findings, Overview, Details and host inventory, and leave zero error counts neutral (#734)
+ - Combine Findings, Sockets, Interfaces and DNS resolvers in 5 Health & Host, with a single expandable list, item-by-item navigation and return links (#734)
 ```
 
-**File**: `USAGE.md` (modified, +27/-4)
+**File**: `USAGE.ja.md` (modified, +2/-0)
 ```diff
-@@ -115,6 +115,9 @@ Options:
-       --theme <PRESET>                   Color theme: muted (default), vivid, catppuccin-mocha,
-                                          tokyo-night, gruvbox, nord. Overrides the theme set in the
-                                          config file (~/.config/rustnet/config.toml)
-+      --rate-unit <UNIT>                 Traffic rate display units: bytes (default: B/s, KiB/s, MiB/s)
-+                                         or bits (SI: bps, kbps, Mbps, Gbps). Overrides [view]
-+                                         rate_unit in the config file (~/.config/rustnet/config.toml)
-       --geoip-country <PATH>             Path to GeoLite2-Country.mmdb (auto-discovered if not specified)
-       --geoip-asn <PATH>                 Path to GeoLite2-ASN.mmdb (auto-discovered if not specified)
-       --geoip-city <PATH>                Path to GeoLite2-City.mmdb (auto-discovered if not specified)
-@@ -416,15 +419,33 @@ group_by_process = true
+@@ -145,6 +145,8 @@ group_by_process = true
+ `[view]` に `mirrored_traffic_graph = false` を指定します。既定値は `true` です。
+ Overview で `r` を押すと、グラフのレイアウトを含む表示設定が設定値に戻ります。
  
- **Unreleased.** To start Graph with separate RX and TX plots, set
- `mirrored_traffic_graph = false` under `[view]` in `config.toml`. The default is
--`true`. Pressing `r` in Overview resets view settings, including the graph layout,
--to their configured values.
-+`true`. To set the startup rate display unit (`bytes` or `bits`), set
-+`rate_unit = "bits"` under `[view]` in `config.toml`. Pressing `r` in Overview
-+resets view settings, including the graph layout, to their configured values.
- 
- For an optional Help shadow, add `[ui]` with `popup_shadow = true` to the same
- config file (default: `false`). `NO_COLOR` or `--no-color` disables the shadow.
- 
- Related: `--no-color` disables all colors entirely (also honors the `NO_COLOR`
- environment variable).
- 
-+#### `--rate-unit <UNIT>`
++**Trend 列（開発版）。** Overview と Details の接続一覧には、直近約 8 秒の通信量が 8 本の棒で表示されます。右端が最新です。RustNet は `--refresh-interval` の設定にかかわらず、毎秒バイト数を読み取ります。プロセスの見出し行では、フィルターに一致するアクティブな接続の値を合算します。棒の高さは送受信速度の合計を表し、行ごとの最大値を基準にします。目盛りの上限は最低 1 KiB/s です。色は受信中心・送信中心・双方向（各方向が 25% 以上）を示し、点は通信がない区間または未計測の区間を示します。履歴行は空欄になり、表の幅が狭いときはこの列が隠れます。
 +
-+**Unreleased.** Choose the unit scale used for live traffic rates in the
-+interactive TUI:
-+
-+- **`bytes`** (default): Binary IEC bytes per second (`B/s`, `KiB/s`, `MiB/s`, `GiB/s`)
-+- **`bits`**: Decimal SI bits per second (`bps`, `kbps`, `Mbps`, `Gbps`)
-+
-+```bash
-+# Display live traffic rates in Mbps / kbps
-+rustnet --rate-unit bits
-+```
-+
-+Precedence: `--rate-unit` on the command line overrides `[view] rate_unit` in
-+`config.toml`, which overrides the `bytes` default. Cumulative byte totals and
-+headless JSON output always remain in bytes.
-+
- #### `-f, --bpf-filter <FILTER>`
+ ## 無画面出力の拡張（開発版）
  
- Apply a BPF (Berkeley Packet Filter) expression to filter packets at capture time. This is more efficient than application-level filtering as packets are filtered in the kernel before reaching RustNet.
-@@ -560,9 +581,11 @@ shared time axis and TX extends below it. While Traffic is visible, press `m`
- to switch between mirrored and split layouts for the current session.
- 
- Graph and Details preserve sampled bursts on independent automatic linear RX/TX
--scales in bytes per second (KiB/MiB/GiB are binary units). Compare numeric readings
-+scales in the active rate unit (defaulting to binary bytes per second: `B/s`,
-+`KiB/s`, `MiB/s`, `GiB/s`; pass `--rate-unit bits` or set `[view] rate_unit = "bits"`
-+for SI `bps`/`Mbps`). Compare numeric readings
- across directions. Headers show current rate, window peak, and `2s avg` when space
--permits. `0 B/s` means observed idle traffic; a placeholder means unavailable data.
-+permits. `0 B/s` (or `0 bps`) means observed idle traffic; a placeholder means unavailable data.
- Details and Top Processes use smoothed connection rates; Graph uses interface rates.
- 
- In Activity, `s` selects `2s Avg TX/RX` sorting and `d` switches TX/RX. Share bars
+ `--headless-details full` はプロトコル、健全性、ネットワーク、アカウント名、
 ```
 
-**File**: `src/bootstrap.rs` (modified, +14/-0)
+**File**: `USAGE.md` (modified, +2/-0)
 ```diff
-@@ -162,6 +162,20 @@ pub fn run() -> Result<()> {
-             spec.adapt_to_light_background();
-         }
-         ui::set_theme(ui::Theme::resolve(&spec, ui::detect_truecolor()));
+@@ -939,6 +939,8 @@ When grouping is enabled, the connection list shows process groups:
+ - Tree-style prefixes (`├─` / `└─`) with the PID (the group header carries the process name)
+ - The same columns as the flat view (addresses, state, application, bandwidth)
+ 
++**Trend column (development version).** In Overview and the Details connection strip, the eight bars show about eight seconds of live throughput, newest on the right. Each second, RustNet samples byte counters independently of `--refresh-interval`. A process header sums its matching live connections. Bar height shows the combined receive and send rate relative to that row’s peak, with a minimum scale of 1 KiB/s. Color shows whether traffic in that second is mostly RX, mostly TX, or mixed (both directions at least 25%). A dot marks an idle or unsampled interval. Historic rows are blank, and narrow tables hide the column.
 +
-+        // Rate display units: CLI --rate-unit > config file > bytes default.
-+        let rate_unit_name = matches
-+            .get_one::<String>("rate-unit")
-+            .map(String::as_str)
-+            .or(user_config.rate_unit.as_deref())
-+            .unwrap_or("bytes");
-+        let rate_unit = ui::RateUnit::from_name(rate_unit_name).unwrap_or_else(|| {
-+            // Only reachable via the config file; clap validates the CLI value.
-+            eprintln!("rustnet: unknown rate_unit {rate_unit_name:?} in config, using \"bytes\"");
-+            ui::RateUnit::Bytes
-+        });
-+        user_config.rate_unit = Some(rate_unit.as_str().to_string());
-+        info!("Using {rate_unit:?} rate units");
+ ### Expanding and Collapsing Groups
+ 
+ | Key | Action |
+```
+
+**File**: `USAGE.zh-CN.md` (modified, +2/-0)
+```diff
+@@ -840,6 +840,8 @@ RustNet 可以按进程名分组连接，提供聚合视图，让你更容易看
+ - 树形前缀（`├─` / `└─`）加 PID（进程名由上方的分组头部承载）
+ - 单个连接详情（协议、地址、状态、应用）
+ 
++**Trend 列（开发版）。** 在 Overview 和 Details 的连接列表中，八个柱形显示最近约八秒的实时吞吐量，最新的在右侧。RustNet 每秒采样一次字节计数，不受 `--refresh-interval` 影响。进程分组行汇总符合当前筛选条件的活动连接。柱高表示收发速率之和，按本行峰值缩放，满刻度最低为 1 KiB/s。颜色区分以接收为主、以发送为主或双向混合流量（收发各占至少 25%）。圆点表示空闲或未采样的时段。历史连接的这一列留空，表格较窄时不显示此列。
++
+ ### 展开和折叠分组<a id="expanding-and-collapsing-groups"></a>
+ 
+ | 按键 | 操作 |
+```
+
+**File**: `crates/rustnet-core/src/network/filter.rs` (modified, +14/-10)
+```diff
+@@ -209,12 +209,17 @@ impl ConnectionFilter {
      }
  
-     if matches.get_flag("no-geoip") {
-```
-
-**File**: `src/cli.rs` (modified, +41/-0)
-```diff
-@@ -13,6 +13,11 @@ pub const THEME_PRESETS: [&str; 6] = [
-     "nord",
- ];
- 
-+/// Supported rate display unit names. Spelled out as literals because build.rs
-+/// `include!`s this file and cannot reach `crate::ui`; a unit test in
-+/// `ui::format` asserts the list stays in sync with `RateUnit::ALL`.
-+pub const RATE_UNITS: [&str; 2] = ["bytes", "bits"];
-+
- #[cfg(target_os = "linux")]
- const INTERFACE_HELP: &str = "Network interface to monitor (use \"any\" to capture all interfaces)";
- 
-@@ -200,6 +205,14 @@ pub fn build_cli() -> Command {
-                 .value_parser(THEME_PRESETS)
-                 .required(false),
-         )
-+        .arg(
-+            Arg::new("rate-unit")
-+                .long("rate-unit")
-+                .value_name("UNIT")
-+                .help("Traffic rate display units: bytes (default: B/s, KiB/s, MiB/s) or bits (SI: bps, kbps, Mbps, Gbps). Overrides [view] rate_unit in the config file (~/.config/rustnet/config.toml)")
-+                .value_parser(RATE_UNITS)
-+                .required(false),
-+        )
-         .arg(
-             Arg::new("geoip-country")
-                 .long("geoip-country")
-@@ -345,6 +358,34 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn rate_unit_has_no_default_and_accepts_all_modes() {
-+        // No default: an absent --rate-unit must defer to the config file.
-+        let matches = build_cli()
-+            .try_get_matches_from(["rustnet"])
-+            .expect("no --rate-unit should parse");
-+        assert_eq!(matches.get_one::<String>("rate-unit"), None);
-+
-+        for name in RATE_UNITS {
-+            let matches = build_cli()
-+                .try_get_matches_from(["rustnet", "--rate-unit", name])
-+                .unwrap_or_else(|e| panic!("--rate-unit {name} should parse: {e}"));
-+            assert_eq!(
-+                matches.get_one::<String>("rate-unit").map(String::as_str),
-+                Some(name)
-+            );
-+        }
-+
-+        for invalid in ["iec-bits", "bogus"] {
-+            assert!(
-+                build_cli()
-+                    .try_get_matches_from(["rustnet", "--rate-unit", invalid])
-+                    .is_err(),
-+                "--rate-unit {invalid} should be rejected"
-+            );
-+        }
+     pub fn matches(&self, connection: &Connection) -> bool {
++        self.matches_with_service(connection, connection.service_name.as_deref())
 +    }
 +
-     #[test]
-     fn headless_controls_are_absent_by_default() {
-         let matches = build_cli()
++    /// Match a live record with the service label resolved for its table row.
++    pub fn matches_with_service(&self, connection: &Connection, service: Option<&str>) -> bool {
+         if self.criteria.is_empty() {
+             return true;
+         }
+ 
+         self.criteria.iter().all(|criterion| match criterion {
+-            FilterCriteria::General(fv) => self.matches_general(connection, fv),
++            FilterCriteria::General(fv) => self.matches_general(connection, service, fv),
+             FilterCriteria::Port(pm) => {
+                 match_port(connection.local_addr.port(), pm)
+                     || match_port(connection.remote_addr.port(), pm)
+@@ -234,13 +239,7 @@ impl ConnectionFilter {
+                 fv,
+             ),
+             FilterCriteria::Pid(pid) => pid.is_some() && connection.pid == *pid,
+-            FilterCriteria::Service(fv) => {
+-                if let Some(ref service_name) = connection.service_name {
+-                    match_text(service_name, fv)
+-                } else {
+-                    false
+-                }
+-            }
++            FilterCriteria::Service(fv) => service.is_some_and(|name| match_text(name, fv)),
+             FilterCriteria::Sni(fv) => self.matches_sni(connection, fv),
+             FilterCriteria::Application(fv) => self.matches_application(connection, fv),
+             FilterCriteria::State(fv) => match_text(&connection.state(), fv),
+@@ -280,7 +279,12 @@ impl ConnectionFilter {
+ 
+     /// General text search across basic connection info, process, service,
+     /// DPI details, the DNS-attributed hostname and ARP vendor names.
+-    fn matches_general(&self, connection: &Connection, fv: &FilterValue) -> bool {
++    fn matches_general(
++        &self,
++        connection: &Connection,
++        service: Option<&str>,
++        fv: &FilterValue,
++    ) -> bool {
+         let (arp_sender_vendor, arp_target_vendor) = match connection.protocol_state {
+             ProtocolState::Arp(ref arp_info) => (
+                 arp_info.sender_vendor.as_deref(),
+@@ -296,7 +300,7 @@ impl ConnectionFilter {
+                 fv,
+                 [
+                     connection.process_name.as_deref(),
+-                    connection.service_name.as_deref(),
++                    service,
+                     connection
+                         .attributed_hostname
+                         .as_ref()
 ```
 
-**File**: `src/config.rs` (modified, +18/-0)
+**File**: `src/app/sampling.rs` (modified, +60/-32)
 ```diff
-@@ -16,6 +16,7 @@
- //! [view]
- //! group_by_process = true
- //! mirrored_traffic_graph = true
-+//! rate_unit = "bits"
- //! ```
- //!
- //! Loading never fails: a missing file yields the defaults silently, and an
-@@ -44,13 +45,15 @@ struct RawConfig {
- struct RawView {
-     group_by_process: bool,
-     mirrored_traffic_graph: bool,
-+    rate_unit: Option<String>,
+@@ -4,6 +4,7 @@
+ use anyhow::Result;
+ use dashmap::DashMap;
+ use log::{debug, info, warn};
++use rustnet_core::network::filter::ConnectionFilter;
+ use std::collections::HashMap;
+ use std::sync::atomic::{AtomicU64, Ordering};
+ use std::sync::{Arc, RwLock};
+@@ -130,6 +131,12 @@ fn sample_process_activity(
+     });
  }
  
- impl Default for RawView {
-     fn default() -> Self {
-         Self {
-             group_by_process: false,
-             mirrored_traffic_graph: true,
-+            rate_unit: None,
-         }
-     }
- }
-@@ -78,6 +81,7 @@ pub struct UserConfig {
-     pub overrides: Vec<(String, String)>,
-     pub group_by_process: bool,
-     pub mirrored_traffic_graph: bool,
-+    pub rate_unit: Option<String>,
- }
- 
- impl Default for UserConfig {
-@@ -88,6 +92,7 @@ impl Default for UserConfig {
-             overrides: Vec::new(),
-             group_by_process: false,
-             mirrored_traffic_graph: true,
-+            rate_unit: None,
-         }
-     }
- }
-@@ -165,6 +170,7 @@ fn parse(contents: &str) -> Result<UserConfig, String> {
-         overrides: raw.theme.overrides.into_iter().collect(),
-         group_by_process: raw.view.group_by_process,
-         mirrored_traffic_graph: raw.view.mirrored_traffic_graph,
-+        rate_unit: raw.view.rate_unit,
-     })
- }
- 
-@@ -335,6 +341,18 @@ selection_bg = "#3b4261"
-         assert!(parse("[view]\nmirrored_traffic_graph = \"no\"").is_err());
-     }
- 
-+    #[test]
-+    fn rate_unit_defaults_to_none_and_accepts_strings() {
-+        for input in ["", "[view]"] {
-+            assert_eq!(parse(input).unwrap().rate_unit, None);
-+        }
-+        for unit in ["bytes", "bits"] {
-+            let config = parse(&format!("[view]\nrate_unit = \"{unit}\"")).unwrap();
-+            assert_eq!(config.rate_unit.as_deref(), Some(unit));
-+        }
-+        assert!(parse("[view]\nrate_unit = 123").is_err());
-+    }
-+
-     #[test]
-     fn theme_name_without_overrides() {
-         let config = parse("[theme]\nname = \"nord\"\n").unwrap();
-```
-
-**File**: `src/ui/connection_table.rs` (modified, +44/-7)
-```diff
-@@ -30,7 +30,7 @@ use std::net::SocketAddr;
- use crate::network::dns::DnsResolver;
- use crate::network::types::{AddrKind, ApplicationProtocol, Connection, Protocol};
- use crate::ui::{
--    ClickAction, ClickableRegions, NONE_PLACEHOLDER, SortColumn, UiState, dpi_color,
-+    ClickAction, ClickableRegions, NONE_PLACEHOLDER, RateUnit, SortColumn, UiState, dpi_color,
-     format::{format_countdown, format_rate_compact, format_rtt_compact, truncate_with_ellipsis},
-     state_color, theme,
-     widgets::scrollbar::draw_scrollbar,
-@@ -574,7 +574,9 @@ pub(in crate::ui) fn connection_row<'a>(
-             }
-             ColumnId::Rtt => rtt_cell(conn, paint.signal()),
-             ColumnId::Health => health_cell(conn, paint.signal()),
--            ColumnId::Bandwidth => connection_bandwidth_cell(conn, paint.signal()),
-+            ColumnId::Bandwidth => {
-+                connection_bandwidth_cell(conn, paint.signal(), ui_state.rate_unit)
-+            }
-         })
-         .collect();
- 
-@@ -590,7 +592,11 @@ pub(in crate::ui) fn connection_row<'a>(
- /// otherwise the live rates. The countdown carries the row's urgency
- /// color, yellow through orange to red as removal nears; the rest of the
- /// row only softens, so the hue stays on the one cell that explains it.
--fn connection_bandwidth_cell<'a>(conn: &Connection, paint: CellPaint) -> Cell<'a> {
-+fn connection_bandwidth_cell<'a>(
-+    conn: &Connection,
-+    paint: CellPaint,
-+    rate_unit: RateUnit,
-+) -> Cell<'a> {
-     if conn.is_historic {
-         return Cell::from(Line::from("n/a").right_aligned());
-     }
-@@ -602,6 +608,7 @@ fn connection_bandwidth_cell<'a>(conn: &Connection, paint: CellPaint) -> Cell<'a
-         conn.current_incoming_rate_bps,
-         conn.current_outgoing_rate_bps,
-         paint,
-+        rate_unit,
-     )
- }
- 
-@@ -833,9 +840,14 @@ fn health_count_text(count: u64) -> String {
- /// ↓/↑ arrows live in the column header, not on every row. Takes raw
- /// rates so the grouped view can feed per-group aggregates through the
- /// same formatting.
--pub(in crate::ui) fn bandwidth_cell<'a>(rx_bps: f64, tx_bps: f64, paint: CellPaint) -> Cell<'a> {
--    let rx = format_rate_compact(rx_bps, NONE_PLACEHOLDER);
--    let tx = format_rate_compact(tx_bps, NONE_PLACEHOLDER);
-+pub(in crate::ui) fn bandwidth_cell<'a>(
-+    rx_bps: f64,
-+    tx_bps: f64,
-+    paint: CellPaint,
-+    rate_unit: RateUnit,
-+) -> Cell<'a> {
-+    let rx = format_rate_compact(rx_bps, NONE_PLACEHOLDER, rate_unit);
-+    let tx = format_rate_compact(tx_bps, NONE_PLACEHOLDER, rate_unit);
-     let active = rx_bps > 0.0 || tx_bps > 0.0;
- 
-     let line = if !paint.colored() {
-@@ -970,7 +982,12 @@ mod tests {
-                 let area = Rect::new(0, 0, BANDWIDTH_WIDTH, 1);
-                 let mut buffer = Buffer::empty(area);
-                 Table::new(
--                    [Row::new([bandwidth_cell(rate, rate, paint)])],
-+                    [Row::new([bandwidth_cell(
-+                        rate,
-+                        rate,
-+                        paint,
-+                        RateUnit::Bytes,
-+                    )])],
-                     [Constraint::Length(BANDWIDTH_WIDTH)],
-                 )
-                 .render(area, &mut buffer);
-@@ -980,6 +997,26 @@ mod tests {
-                 assert_eq!(actual.trim(), format!("{expected}/{expected}"));
-             }
-         }
-+        for (unit, rate, expected) in [
-+            (RateUnit::Bits, 12_500_000.0, "100Mb/100Mb"),
-+            (RateUnit::Bits, 125_000.0, "1.0Mb/1.0Mb"),
-+        ] {
-+            let width = u16::try_from(expected.len()).unwrap().max(BANDWIDTH_WIDTH);
-+            let area = Rect::new(0, 0, width, 1);
-+            let mut buffer = Buffer::empty(area);
-+            Table::new(
-+                [Row::new([bandwidth_cell(
-+                    rate,
-+                    rate,
-+                    CellPaint::FRESH,
-+                    unit,
-+                )])],
-+                [Constraint::Length(width)],
-+            )
-+            .render(area, &mut buffer);
-+            let actual: String = (0..width).map(|x| buffer[(x, 0)].symbol()).collect();
-+            assert_eq!(actual.trim(), expected);
-+        }
-     }
- 
-     fn used(columns: &[Column]) -> u16 {
-```
-
-**File**: `src/ui/format.rs` (modified, +195/-37)
-```diff
-@@ -1,49 +1,145 @@
- //! Human-readable formatters for byte counts, per-second rates, and
- //! ellipsis truncation, shared across the connection list, stats
--//! panel, interface table, activity tab, and graph tab. Binary units use
--//! IEC labels. Observed idle rates render as zero; callers handle missing data.
-+//! panel, interface table, activity tab, and graph tab. Binary byte units
-+//! use IEC labels (`B/s`, `KiB/s`, ...); bit rates use SI decimal (`bps`,
-+//! `kbps`, `Mbps`, `Gbps`) labels. Observed idle rates render as zero; callers
-+//! handle missing data.
- 
- use std::borrow::Cow;
- 
--pub(super) fn format_rate(bytes_per_second: f64) -> Cow<'static, str> {
--    const KIB_PER_SEC: f64 = 1024.0;
--    const MIB_PER_SEC: f64 = KIB_PER_SEC * 1024.0;
--    const GIB_PER_SEC: f64 = MIB_PER_SEC * 1024.0;
--
--    if bytes_per_second >= GIB_PER_SEC {
--        Cow::Owned(format!("{:.2} GiB/s", bytes_per_second / GIB_PER_SEC))
--    } else if bytes_per_second >= MIB_PER_SEC {
--        Cow::Owned(format!("{:.2} MiB/s", bytes_per_second / MIB_PER_SEC))
--    } else if bytes_per_second >= KIB_PER_SEC {
--        Cow::Owned(format!("{:.2} KiB/s", bytes_per_second / KIB_PER_SEC))
--    } else if bytes_per_second > 0.0 {
--        Cow::Owned(format!("{:.0} B/s", bytes_per_second))
--    } else {
--        Cow::Borrowed("0 B/s")
-+/// Display unit scale for live traffic rates in the TUI.
-+/// Cumulative byte totals and headless JSON outputs always stay in bytes.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-+pub enum RateUnit {
-+    #[default]
-+    Bytes,
-+    Bits,
++fn lookup_service<'a>(lookup: &'a ServiceLookup, conn: &Connection) -> Option<&'a str> {
++    lookup
++        .lookup(conn.remote_addr.port(), conn.protocol)
++        .or_else(|| lookup.lookup(conn.local_addr.port(), conn.protocol))
 +}
 +
-+impl RateUnit {
-+    pub const ALL: [Self; 2] = [Self::Bytes, Self::Bits];
-+
-+    pub const fn as_str(self) -> &'static str {
-+        match self {
-+            Self::Bytes => "bytes",
-+            Self::Bits => "bits",
-+        }
-+    }
-+
-+    pub fn from_name(name: &str) -> Option<Self> {
-+        match name {
-+            "bytes" => Some(Self::Bytes),
-+            "bits" => Some(Self::Bits),
-+            _ => None,
-+        }
-+    }
-+
-+    pub const fn axis_unit_label(self) -> &'static str {
-+        match self {
-+            Self::Bytes => "B/s",
-+            Self::Bits => "bps",
-+        }
-+    }
-+
-+    pub const fn compact_zero(self) -> &'static str {
-+        match self {
-+            Self::Bytes => "0B",
-+            Self::Bits => "0b",
-+        }
-+    }
-+
-+    pub(super) fn giga_value(self, bytes_per_second: f64) -> f64 {
-+        match self {
-+            Self::Bytes => bytes_per_second / 1024.0_f64.powi(3),
-+            // Divide before multiplying by 8 so f64::MAX stays finite.
-+            Self::Bits => (bytes_per_second / 1_000_000_000.0) * 8.0,
-+        }
-+    }
-+}
-+
-+pub(super) fn format_rate(bytes_per_second: f64, unit: RateUnit) -> Cow<'static, str> {
-+    if bytes_per_second <= 0.0 || bytes_per_second.is_nan() {
-+        return Cow::Borrowed(match unit {
-+            RateUnit::Bytes => "0 B/s",
-+            RateUnit::Bits => "0 bps",
-+        });
-+    }
-+
-+    match unit {
-+        RateUnit::Bytes => {
-+            const KIB_PER_SEC: f64 = 1024.0;
-+            const MIB_PER_SEC: f64 = KIB_PER_SEC * 1024.0;
-+            const GIB_PER_SEC: f64 = MIB_PER_SEC * 1024.0;
-+
-+            if bytes_per_second >= GIB_PER_SEC {
-+                Cow::Owned(format!("{:.2} GiB/s", bytes_per_second / GIB_PER_SEC))
-+            } else if bytes_per_second >= MIB_PER_SEC {
-+                Cow::Owned(format!("{:.2} MiB/s", bytes_per_second / MIB_PER_SEC))
-+            } else if bytes_per_second >= KIB_PER_SEC {
-+                Cow::Owned(format!("{:.2} KiB/s", bytes_per_second / KIB_PER_SEC))
-+            } else {
-+                Cow::Owned(format!("{:.0} B/s", bytes_per_second))
+ /// Build the same deterministic, service-enriched connection view used by
+ /// interactive and headless frontends. Calling this after workers have joined
+ /// captures the fully drained tracker state for final machine output.
+@@ -141,15 +148,7 @@ pub(super) fn build_connection_snapshot(
+ ) -> Vec<Connection> {
+     let enrich_and_filter = |connection: &mut Connection| {
+         if connection.service_name.is_none() {
+-            if let Some(service) =
+-                service_lookup.lookup(connection.remote_addr.port(), connection.protocol)
+-            {
+-                connection.service_name = Some(service.to_string());
+-            } else if let Some(service) =
+-                service_lookup.lookup(connection.local_addr.port(), connection.protocol)
+-            {
+-                connection.service_name = Some(service.to_string());
+-            }
++            connection.service_name = lookup_service(service_lookup, connection).map(str::to_owned);
+         }
+         passes_localhost_filter(connection, filter_localhost)
+     };
+@@ -193,6 +192,36 @@ fn publish_sample_if_current(
+ }
+ 
+ impl App {
++    /// Visit the live counters with the same visibility and service labels as
++    /// the connection table, even between publications of its UI snapshot.
++    /// The boolean argument reports whether the connection matches `query`,
++    /// so callers can keep per-connection history continuous across filter
++    /// edits while scoping group aggregates to matching connections.
++    pub(crate) fn visit_live_connections(
++        &self,
++        query: &str,
++        mut visit: impl FnMut(&Connection, bool),
++    ) {
++        let filter = (!query.trim().is_empty()).then(|| ConnectionFilter::parse(query));
++        let hide_ptr = self.hide_ptr_lookups();
++        for entry in self.tracker.connections().iter() {
++            let conn = entry.value();
++            if !passes_localhost_filter(conn, self.config.filter_localhost)
++                || (hide_ptr && is_ptr_lookup(conn))
++            {
++                continue;
 +            }
++            let matches_filter = filter.as_ref().is_none_or(|filter| {
++                let service = conn
++                    .service_name
++                    .as_deref()
++                    .or_else(|| lookup_service(&self.service_lookup, conn));
++                filter.matches_with_service(conn, service)
++            });
++            visit(conn, matches_filter);
 +        }
-+        RateUnit::Bits => {
-+            const KBPS_BYTES: f64 = 125.0; // 1,000 bps / 8
-+            const MBPS_BYTES: f64 = 125_000.0; // 1,000,000 bps / 8
-+            const GBPS_BYTES: f64 = 125_000_000.0; // 1,000,000,000 bps / 8
++    }
 +
-+            if bytes_per_second >= GBPS_BYTES {
-+                // Divide before multiplying by 8 so f64::MAX stays finite.
-+                Cow::Owned(format!(
-+                    "{:.2} Gbps",
-+                    (bytes_per_second / 1_000_000_000.0) * 8.0
-+                ))
-+            } else if bytes_per_second >= MBPS_BYTES {
-+                Cow::Owned(format!("{:.2} Mbps", bytes_per_second * 8.0 / 1_000_000.0))
-+            } else if bytes_per_second >= KBPS_BYTES {
-+                Cow::Owned(format!("{:.2} kbps", bytes_per_second * 8.0 / 1_000.0))
-+            } else {
-+                Cow::Owned(format!("{:.0} bps", bytes_per_second * 8.0))
-+            }
+     pub(super) fn start_snapshot_provider(
+         &mut self,
+         tracker: Arc<ConnectionTracker>,
+@@ -416,6 +445,7 @@ impl App {
+         let mut prev_connections_archived =
+             stats.total_connections_archived.load(Ordering::Relaxed);
+         let mut previous_sample_at = Instant::now();
++        let mut previous_conn_sample: Option<(Instant, SystemTime)> = None;
+ 
+         // Update twice per second for a more responsive graph.
+         spawn_loop(
+@@ -430,30 +460,29 @@ impl App {
+                     .ok()
+                     .and_then(|rates| traffic_rates(&rates, traffic_interface.as_deref()));
+ 
+-                // Get active connection count from snapshot (excludes
+-                // historic) and record per-connection rate samples on
+-                // the same cadence as the aggregate history.
++                let sampled_at = Instant::now();
++                let wall_now = SystemTime::now();
++                // Sample per-connection byte deltas directly from live tracker
++                // counters so short sub-second bursts appear in Details' 60s
++                // wave graphs rather than flattening to zero.
++                if let Ok(mut rates) = conn_rate_history.write() {
++                    for entry in tracker.connections().iter() {
++                        let conn = entry.value();
++                        rates.entry(conn.key()).or_default().observe_counters(
++                            conn,
++                            sampled_at,
++                            previous_conn_sample,
++                            TRAFFIC_HISTORY_CAPACITY,
++                        );
++                    }
++                    rates.retain(|_, history| history.was_sampled_at(sampled_at));
++                }
++                previous_conn_sample = Some((sampled_at, wall_now));
++
++                // Get active connection count from snapshot (excludes historic).
+                 let connection_count = connections_snapshot
+       
+```
+
+**File**: `src/app/state.rs` (modified, +4/-0)
+```diff
+@@ -1109,6 +1109,10 @@ impl App {
+             history.clear();
+         }
+ 
++        if let Ok(mut rates) = self.conn_rate_history.write() {
++            rates.clear();
 +        }
++
+         if let Ok(mut activity) = self.process_activity.write() {
+             activity.clear();
+         }
+```
+
+**File**: `src/app/types.rs` (modified, +127/-3)
+```diff
+@@ -6,7 +6,7 @@ use std::collections::{HashSet, VecDeque};
+ use std::fs::File;
+ use std::sync::atomic::{AtomicU64, Ordering};
+ use std::sync::{Mutex, RwLock};
+-use std::time::{Instant, SystemTime};
++use std::time::{Duration, Instant, SystemTime};
+ 
+ use crate::network::types::{Connection, GraphScale, GraphScroll, Protocol};
+ 
+@@ -367,6 +367,18 @@ impl AppStats {
      }
  }
  
- /// Format rate to compact form for tight spaces. `zero` is what a
--/// zero/absent rate renders as: the "-" placeholder in tables, "0B"
--/// in the activity bars.
--pub(super) fn format_rate_compact(bytes_per_second: f64, zero: &str) -> Cow<'_, str> {
-+/// zero/absent rate renders as: the "-" placeholder in tables, "0B" or "0b
-```
-
-**File**: `src/ui/mod.rs` (modified, +1/-0)
-```diff
-@@ -508,6 +508,7 @@ pub fn draw(
++/// Slack before the previous sample's wall clock when classifying a newly
++/// observed flow as born during the current interval (capture batches can
++/// delay committing kernel-timestamped packets by ~100 ms).
++const CONN_RATE_BIRTH_SLACK: Duration = Duration::from_millis(250);
++
++fn per_second_bytes(delta: u64, elapsed_seconds: f64) -> u64 {
++    if elapsed_seconds < super::MIN_RATE_SAMPLE_SECONDS {
++        return 0;
++    }
++    (delta as f64 / elapsed_seconds).round() as u64
++}
++
+ /// Ring buffers of per-connection RX/TX rates (bytes/sec), capped at
+ /// the same 60-second window as [`TrafficHistory`](crate::network::types::TrafficHistory).
+ #[derive(Debug, Clone, Default)]
+@@ -378,14 +390,75 @@ pub struct ConnRateHistory {
+     pub(super) rx_scale: GraphScale,
+     pub(super) tx_scale: GraphScale,
+     generation: Option<SystemTime>,
++    last_bytes_received: u64,
++    last_bytes_sent: u64,
++    last_sampled_at: Option<Instant>,
  }
  
- mod format;
-+pub use format::RateUnit;
+ impl ConnRateHistory {
++    /// Record one sample from a live connection's cumulative byte counters.
++    ///
++    /// Diffing `bytes_received` / `bytes_sent` directly preserves short
++    /// sub-second exchanges (such as DNS queries or keepalive pings) that
++    /// `RateTracker`'s 10-second sliding average zeroes out whenever all
++    /// packets in the window span `< 1s`.
++    pub(super) fn observe_counters(
++        &mut self,
++        conn: &Connection,
++        now: Instant,
++        previous_sample: Option<(Instant, SystemTime)>,
++        cap: usize,
++    ) {
++        if self.generation != Some(conn.created_at) {
++            *self = Self {
++                generation: Some(conn.created_at),
++                ..Self::default()
++            };
++        }
++        let (rx, tx) = match self.last_sampled_at {
++            Some(prev_at) => {
++                let elapsed = now.saturating_duration_since(prev_at).as_secs_f64();
++                let rx_delta = conn.bytes_received.saturating_sub(self.last_bytes_received);
++                let tx_delta = conn.bytes_sent.saturating_sub(self.last_bytes_sent);
++                (
++                    per_second_bytes(rx_delta, elapsed),
++                    per_second_bytes(tx_delta, elapsed),
++                )
++            }
++            None => {
++                let born_this_interval = previous_sample.is_some_and(|(_, wall_last)| {
++                    let cutoff = wall_last
++                        .checked_sub(CONN_RATE_BIRTH_SLACK)
++                        .unwrap_or(SystemTime::UNIX_EPOCH);
++                    conn.created_at > cutoff
++                });
++                if born_this_interval && let Some((prev_instant, _)) = previous_sample {
++                    let elapsed = now.saturating_duration_since(prev_instant).as_secs_f64();
++                    (
++                        per_second_bytes(conn.bytes_received, elapsed),
++                        per_second_bytes(conn.bytes_sent, elapsed),
++                    )
++                } else {
++                    (0, 0)
++                }
++            }
++        };
++        self.last_bytes_received = conn.bytes_received;
++        self.last_bytes_sent = conn.bytes_sent;
++        self.last_sampled_at = Some(now);
++        self.push_at(now, rx, tx, cap);
++    }
++
++    pub(super) fn was_sampled_at(&self, now: Instant) -> bool {
++        self.last_sampled_at == Some(now)
++    }
++
+     /// Push one sample for the connection generation stamped `created_at`.
+     /// Live connection keys are tuple-only, so a replacement generation reuses
+     /// its predecessor's map entry; a new generation resets the rings (and
+     /// the sticky graph scales) instead of inheriting the old connection's
+     /// graph and ceiling.
++    #[cfg(test)]
+     pub(super) fn push_for_generation(
+         &mut self,
+         created_at: SystemTime,
+@@ -399,10 +472,15 @@ impl ConnRateHistory {
+                 ..Self::default()
+             };
+         }
+-        self.push(rx, tx, cap);
++        self.push_at(Instant::now(), rx, tx, cap);
+     }
  
- #[cfg(test)]
- pub(crate) mod test_support;
++    #[cfg(test)]
+     pub(super) fn push(&mut self, rx: u64, tx: u64, cap: usize) {
++        self.push_at(Instant::now(), rx, tx, cap);
++    }
++
++    fn push_at(&mut self, now: Instant, rx: u64, tx: u64, cap: usize) {
+         if self.rx.len() >= cap {
+             self.rx.pop_front();
+         }
+@@ -412,7 +490,6 @@ impl ConnRateHistory {
+         if self.timestamps.len() >= cap {
+             self.timestamps.pop_front();
+         }
+-        let now = Instant::now();
+         self.scroll.record_at(now);
+         self.timestamps.push_back(now);
+         self.rx.push_back(rx);
+@@ -471,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #760** (2026-11-28): fix(dpi): drop trailing NULs from the DHCP host name (@JROtto5)
 - **PR #758** (2026-11-27): docs: clarify release DEB and RPM capability setup in INSTALL guides (@domcyrus)
 - **PR #757** (2026-11-27): fix(dns): skip reverse lookups for unspecified and special-purpose IPs (@domcyrus)
 - **PR #756** (closed): Prompt for capture permissions during DEB installation (@domcyrus)
 - **PR #755** (2026-11-27): feat(ui): add configurable TUI traffic rate units (@l1a)
 - **PR #754** (2026-11-26): chore(deps): bump anyhow from 1.0.104 to 1.0.105 in the rust-dependencies group (@dependabot[bot])
-- **PR #753** (2026-11-26): fix(dpi): keep STUN SOFTWARE when the byte cap splits a character (@JROtto5)
 
 ---
 
@@ -3400,13 +2994,13 @@ Assisted-By: Gemini 4
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dns): skip reverse lookups for unspecified and special-purpose IPs
+## X. dpi): drop trailing NULs from the DHCP host name
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `695a517d`: dns): skip reverse lookups for unspecified and special-purpose IPs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `160b6959`: dpi): drop trailing NULs from the DHCP host name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3414,7 +3008,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Skip reverse DNS and `/etc/hosts` lookups for unspecified (`0.0.0.0`, `::`) and other special-purpose addresses so DHCP traffic from `0.0.0.0` does not display sinkholed blocklist domains (#757)
+- Drop the trailing NUL that Windows DHCP clients add to the host name option, so DHCP hostnames no longer carry a `\0` into the connection label, Details, filters and JSON output
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3424,4 +3018,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `695a517d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `160b6959` are properly handled with clean fallback behavior.

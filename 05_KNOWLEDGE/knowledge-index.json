@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T08:55:05.888Z",
+  "last_updated": "2026-11-29T09:18:12.773Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27493,
+  "total_items": 27496,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b701781a3ed5bd69bb1232c9a424b5b62c8b3fec555eae56e2eef2104a8f1e5",
+      "content_hash": "c4f65fab48805e3a1b8d3f4b6ec8573a55d296bb3f1757408de36f0bc1816695",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T07:40:06.365Z"
+      "persisted_at": "2026-11-29T09:18:12.525Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "87d18d2f38bf89dc88122c37170fa469f52e08e3c35bc34d8cd9b8d1abcdd302",
+      "content_hash": "91e3007bf04b87638679f8df028083a1b79b196de15be8fd8bfe563ee1325e81",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T07:40:06.614Z"
+      "persisted_at": "2026-11-29T09:18:12.773Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -225960,8 +225960,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "695a517d",
-      "content_hash": "cc900e836f075cf4a776647a1aff776d2f32d0362232cc0ac6274ff9ad4e0fb0",
+      "source_version": "160b6959",
+      "content_hash": "69bd9b42976f26d274588ce9ea40f03d3e1da53e5ae680e56e890c612bc96e37",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -226014,6 +226014,11 @@
           "number": 11040,
           "title": "skip reverse lookups for unspecified and special-purpose IPs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11229,
+          "title": "drop trailing NULs from the DHCP host name",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226021,7 +226026,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T05:06:59.507Z",
+      "verified_at": "2026-11-29T09:17:57.785Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226063,10 +226068,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "695a517d",
-      "content_hash": "7c982b7b3e22308c33298df922cb237b0788be7727f4921ee954464836db093f",
+      "source_version": "160b6959",
+      "content_hash": "0ada3c1e80ebbf91d9ccc273d7b6fe459e52c19ad965761cbe2f1871a57e77f9",
       "domain_letter": "B",
-      "persisted_at": "2026-11-28T05:07:00.370Z"
+      "persisted_at": "2026-11-29T09:17:58.969Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -226075,10 +226080,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "695a517d",
-      "content_hash": "9aaa4d30fc618548a3dc8d74edadb5f5a907e626981cb1b0079d05d9708c1956",
+      "source_version": "160b6959",
+      "content_hash": "ab2199be9cb47b52e9b4a0fcb9d6fc6ceb2b447f7fc2e4f8b2327b043d127d90",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T05:07:00.623Z"
+      "persisted_at": "2026-11-29T09:17:59.250Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -226186,9 +226191,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe2832ad42c1a5409e7bf35555ac3bf22fe69ba69a74bcc8b7c3a2393b33c418",
+      "content_hash": "95f39da0f25a492d61ebaf139928c388e85d6f992f9dd8d6fb4963a471b4d7ce",
       "domain_letter": "B",
-      "persisted_at": "2026-11-28T05:07:09.880Z"
+      "persisted_at": "2026-11-29T09:18:09.918Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -226198,9 +226203,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "17b4506ee6d77c7621ee7b9f4d214f50190790ec6ce839d08d60c81e15843979",
+      "content_hash": "3eb912c21f4d084ea8446f7ff82e21edcc55e79af2b05965a070e2511ee9d215",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T05:07:10.130Z"
+      "persisted_at": "2026-11-29T09:18:10.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -269787,7 +269792,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "70aa58187742d4f0cf72409fffd5231c2ce357031b98f824aa3ad6021ea17f99",
+      "content_hash": "85c6e312b82cd4f616e8f951de8eb58fd71141443703095b7668cee0264f1144",
       "dossier_path": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "promoted_rules": [],
@@ -269796,7 +269801,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T01:26:18.769Z",
+      "verified_at": "2026-11-29T09:17:57.407Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269813,9 +269818,9 @@
       "title": "Research & Knowledge Intelligence: NousResearch/Arete-27B Core Invariants",
       "repository": "NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "684ef963d1b072b75730295aff8c586a24be8b91ee248a387123aefd922afff0",
+      "content_hash": "8a96b84f0416ea1a66c3c60956bb6785d82841fea753de3be4fa45c21681bd69",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:26:19.218Z"
+      "persisted_at": "2026-11-29T09:17:58.298Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria",
@@ -269825,9 +269830,9 @@
       "title": "Research & Knowledge Intelligence: hf-nousresearch-arete-27b-learnings Core Invariants",
       "repository": "hf-nousresearch-arete-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf9dca2c129ed162b8494fd6bf109a281ae8cf2b7527779c206ddb9a6302e497",
+      "content_hash": "1946eda41aefa9684d0c0b0852d4bfaa46f46ce7ce3089a24eaf7f243df04fe1",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:26:34.166Z"
+      "persisted_at": "2026-11-29T09:18:10.831Z"
     },
     "learn-huggingface-prunaai-p-h3-image": {
       "learning_id": "learn-huggingface-prunaai-p-h3-image",
@@ -302483,9 +302488,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "959a4821e379fb00f4d9db675b5bc37f7ad8639c9d145bff90b459cad0aaed75",
+      "content_hash": "c7d183116f26cdd9cb69c9cd7d5fd221d8c30ffa1acda64b71a35575ee256f60",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T07:40:06.056Z"
+      "persisted_at": "2026-11-29T09:18:12.247Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -364371,13 +364376,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4A2N-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MFVE-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "28dadc1da9a681aa397fe0089e336272f4f03502fa7a8588de05c8a2922d0eaa",
+      "content_hash": "891af1d0fcef352b378cce8212ccda956fc64f5b223609411b39fb3bebec9f64",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T07:40:05.765Z"
+      "persisted_at": "2026-11-29T09:18:11.931Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -378317,6 +378322,44 @@
       "content_hash": "b6a138a171c5678794818957968cfd2c53bd199facb0174e6cb0343094fe44ee",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T08:55:01.144Z"
+    },
+    "rule-11229": {
+      "learning_id": "rule-11229",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11229,
+      "title": "drop trailing NULs from the DHCP host name",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "160b6959",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T09:17:57.785Z"
+    },
+    "candidate_directive-drop-trailing-nuls-from-the-dhcp-host-name": {
+      "item_id": "candidate_directive-drop-trailing-nuls-from-the-dhcp-host-name",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M5N5-drop-trailing-nuls-from-the-dhcp-host-name.md",
+      "title": "drop trailing NULs from the DHCP host name",
+      "repository": "domcyrus/rustnet",
+      "source_version": "160b6959",
+      "content_hash": "7fdbb921551ea931a63e3d8e0ec2d2d5c5486778b7ee3fce6757d63c918fb692",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-29T09:17:58.680Z"
+    },
+    "candidate_directive-dpi-drop-trailing-nuls-from-the-dhcp-host-name": {
+      "item_id": "candidate_directive-dpi-drop-trailing-nuls-from-the-dhcp-host-name",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ME3G-dpi-drop-trailing-nuls-from-the-dhcp-host-name.md",
+      "title": "dpi): drop trailing NULs from the DHCP host name",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1853028d724bdf9e0cecf75170a143dadeda0ea34920d708b3620045f30cbc32",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-29T09:18:09.635Z"
     }
   },
   "ai-builder-brain": {

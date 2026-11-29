@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T08:55:05.592Z",
+  "last_updated": "2026-11-29T09:18:12.247Z",
   "total_records": 2957,
   "domains": {
     "A": {
@@ -14078,8 +14078,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "7c982b7b3e22308c33298df922cb237b0788be7727f4921ee954464836db093f",
-      "created_at": "2026-11-28T05:07:00.370Z"
+      "content_hash": "0ada3c1e80ebbf91d9ccc273d7b6fe459e52c19ad965761cbe2f1871a57e77f9",
+      "created_at": "2026-11-29T09:17:58.969Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -14096,8 +14096,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "fe2832ad42c1a5409e7bf35555ac3bf22fe69ba69a74bcc8b7c3a2393b33c418",
-      "created_at": "2026-11-28T05:07:09.880Z"
+      "content_hash": "95f39da0f25a492d61ebaf139928c388e85d6f992f9dd8d6fb4963a471b4d7ce",
+      "created_at": "2026-11-29T09:18:09.918Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -25914,8 +25914,8 @@
       "title": "Research & Knowledge Intelligence: NousResearch/Arete-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nousresearch-arete-27b-research-knowledge-intelligence-nousresearch-arete-27b.md",
       "repository": "NousResearch/Arete-27B",
-      "content_hash": "684ef963d1b072b75730295aff8c586a24be8b91ee248a387123aefd922afff0",
-      "created_at": "2026-11-26T01:26:19.218Z"
+      "content_hash": "8a96b84f0416ea1a66c3c60956bb6785d82841fea753de3be4fa45c21681bd69",
+      "created_at": "2026-11-29T09:17:58.298Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria",
@@ -25923,8 +25923,8 @@
       "title": "Research & Knowledge Intelligence: hf-nousresearch-arete-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nousresearch-arete-27b-learnings-research-knowledge-intelligence-hf-nousresea.md",
       "repository": "hf-nousresearch-arete-27b-learnings",
-      "content_hash": "cf9dca2c129ed162b8494fd6bf109a281ae8cf2b7527779c206ddb9a6302e497",
-      "created_at": "2026-11-26T01:26:34.166Z"
+      "content_hash": "1946eda41aefa9684d0c0b0852d4bfaa46f46ce7ce3089a24eaf7f243df04fe1",
+      "created_at": "2026-11-29T09:18:10.831Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prunaai-p-h3-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prunaai-p-h3-image-core-invariants",
@@ -34087,8 +34087,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "959a4821e379fb00f4d9db675b5bc37f7ad8639c9d145bff90b459cad0aaed75",
-      "created_at": "2026-11-29T07:40:06.056Z"
+      "content_hash": "c7d183116f26cdd9cb69c9cd7d5fd221d8c30ffa1acda64b71a35575ee256f60",
+      "created_at": "2026-11-29T09:18:12.247Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

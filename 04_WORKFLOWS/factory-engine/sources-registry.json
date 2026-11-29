@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T07:58:06.489Z",
-    "lastVerified": "2026-11-29T07:58:06.489Z",
+    "lastChecked": "2026-11-29T09:18:08.134Z",
+    "lastVerified": "2026-11-29T09:18:08.134Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T08:53:43.457Z",
-    "lastVerified": "2026-11-29T08:53:43.457Z",
+    "lastChecked": "2026-11-29T09:18:08.147Z",
+    "lastVerified": "2026-11-29T09:18:08.147Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2106,8 +2106,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-29T04:25:52.371Z",
-    "lastVerified": "2026-11-29T04:25:52.371Z",
+    "lastChecked": "2026-11-29T09:18:03.161Z",
+    "lastVerified": "2026-11-29T09:18:03.161Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -2532,9 +2532,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-11-28T10:36:14.962Z",
+    "lastChecked": "2026-11-29T09:18:05.632Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-11-28T10:36:14.962Z"
+    "lastVerified": "2026-11-29T09:18:05.632Z"
   },
   "flox-flox": {
     "name": "flox/flox",
@@ -5334,9 +5334,9 @@
   "react-native-modal-react-native-modal": {
     "name": "react-native-modal",
     "officialUrl": "https://github.com/react-native-modal/react-native-modal",
-    "lastChecked": "2026-11-27T02:07:55.668Z",
+    "lastChecked": "2026-11-29T09:17:58.759Z",
     "revisionIdentifier": "3e413c4c",
-    "lastVerified": "2026-11-27T02:07:55.668Z"
+    "lastVerified": "2026-11-29T09:17:58.759Z"
   },
   "saltstack-salt": {
     "name": "salt",
@@ -7357,12 +7357,12 @@
     "revisionIdentifier": "23a33ef5"
   },
   "temporalio-temporal": {
-    "name": "temporalio/temporal",
+    "name": "temporal",
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T13:39:44.628Z",
-    "lastVerified": "2026-11-28T13:39:44.628Z",
+    "lastChecked": "2026-11-29T09:18:00.742Z",
+    "lastVerified": "2026-11-29T09:18:00.742Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
@@ -7371,7 +7371,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2babb62c"
   },
   "redisearch-redisearch": {
     "name": "RediSearch",
@@ -7681,14 +7682,14 @@
     "officialUrl": "https://github.com/domcyrus/rustnet",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T05:06:58.196Z",
-    "lastVerified": "2026-11-28T05:06:58.196Z",
+    "lastChecked": "2026-11-29T09:17:56.397Z",
+    "lastVerified": "2026-11-29T09:17:56.397Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-domcyrus-rustnet",
-    "contentHash": "cc900e836f075cf4a776647a1aff776d2f32d0362232cc0ac6274ff9ad4e0fb0",
+    "contentHash": "69bd9b42976f26d274588ce9ea40f03d3e1da53e5ae680e56e890c612bc96e37",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14492,12 +14493,12 @@
     "officialUrl": "https://huggingface.co/NousResearch/Arete-27B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T01:26:18.367Z",
-    "lastVerified": "2026-11-26T01:26:18.367Z",
+    "lastChecked": "2026-11-29T09:17:55.703Z",
+    "lastVerified": "2026-11-29T09:17:55.703Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nousresearch-arete-27b",
-    "contentHash": "70aa58187742d4f0cf72409fffd5231c2ce357031b98f824aa3ad6021ea17f99",
+    "contentHash": "85c6e312b82cd4f616e8f951de8eb58fd71141443703095b7668cee0264f1144",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -14337,3 +14337,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f2f9e678` | Multi-dimensional audit evidence | 2026-11-29T08:53:39.311Z |
 | `learn-dom-h-09734a60` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-11-29T08:54:17.447Z |
 | `learn-dom-h-05d8a2b5` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-11-29T08:55:00.013Z |
+| `learn-huggingface-nousresearch-arete-27b` | `https://huggingface.co/NousResearch/Arete-27B` | `hf-nousres` | Multi-dimensional audit evidence | 2026-11-29T09:17:57.794Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `160b6959` | Multi-dimensional audit evidence | 2026-11-29T09:17:58.180Z |

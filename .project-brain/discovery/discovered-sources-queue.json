@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T08:11:32.459Z",
+  "updated_at": "2026-11-29T09:18:09.134Z",
   "stats": {
-    "total_discovered": 11214,
-    "approved_pending_harvest": 10641,
+    "total_discovered": 11215,
+    "approved_pending_harvest": 10642,
     "harvested_count": 0,
     "rejected_count": 573,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 10666,
       "OFFICIAL_DOCUMENTATION": 303,
-      "STANDARDS_AND_SPECIFICATIONS": 166,
+      "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 61,
       "LEGAL_AND_REGULATORY": 2,
@@ -242726,6 +242726,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
         "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-3F8EBD649D7D": {
+      "id": "SRC-3F8EBD649D7D",
+      "url": "https://www.rfc-editor.org/rfc/rfc2132",
+      "title": "IETF RFC 2132",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T09:18:09.134Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
+        "fileName": "domcyrus-rustnet-learnings.md"
       }
     }
   }

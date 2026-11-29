@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "695a517d",
+    "sourceVersion": "160b6959",
     "license": "Apache-2.0",
-    "contentHash": "cc900e836f075cf4a776647a1aff776d2f32d0362232cc0ac6274ff9ad4e0fb0",
-    "lastHarvestedAt": "2026-11-28T05:06:59.858Z",
+    "contentHash": "69bd9b42976f26d274588ce9ea40f03d3e1da53e5ae680e56e890c612bc96e37",
+    "lastHarvestedAt": "2026-11-29T09:17:58.180Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {
@@ -12135,8 +12135,8 @@
     "sourceUrl": "https://huggingface.co/NousResearch/Arete-27B",
     "sourceVersion": "hf-nousresearch-arete-27b",
     "license": "Open-Source",
-    "contentHash": "70aa58187742d4f0cf72409fffd5231c2ce357031b98f824aa3ad6021ea17f99",
-    "lastHarvestedAt": "2026-11-26T01:26:19.000Z",
+    "contentHash": "85c6e312b82cd4f616e8f951de8eb58fd71141443703095b7668cee0264f1144",
+    "lastHarvestedAt": "2026-11-29T09:17:57.794Z",
     "learningId": "learn-huggingface-nousresearch-arete-27b"
   },
   "hf-viggle-viggle-remake": {

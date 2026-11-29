@@ -14304,3 +14304,5 @@
 | `CYCLE-20261129-QVL7` | `2026-11-29T08:53:39.307Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11226, Rule 11227, Rule 11228` | Yes (`07649185...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:54:17.447Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-09734A60` [Domain H] | Yes (`839a2307...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:55:00.013Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-05D8A2B5` [Domain H] | Yes (`3c657220...`) |
+| `CYCLE-20261129-M4YJ` | `2026-11-29T09:17:57.787Z` | `NousResearch/Arete-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md` | Yes (`85c6e312...`) |
+| `CYCLE-20261129-M59B` | `2026-11-29T09:17:58.175Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11229` | Yes (`69bd9b42...`) |
