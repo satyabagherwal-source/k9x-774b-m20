@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T10:04:31.642Z",
+  "last_updated": "2026-11-29T10:30:24.699Z",
   "total_records": 2958,
   "domains": {
     "A": {
@@ -12349,8 +12349,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "a4e6519fc04d52e5e81c28c183476b64c1ae08a5d71f389b8b341d920cb60ffa",
-      "created_at": "2026-11-29T08:11:34.336Z"
+      "content_hash": "421e150c423955ecf4a22e8b5ac993c6ce877a94748b024c786dfe9908259d31",
+      "created_at": "2026-11-29T10:30:24.699Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -14416,8 +14416,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "74b576f5cb0c5af5e2f35c9842bb67d733cd7946c53db67b7e04f1153df59bf7",
-      "created_at": "2026-11-28T05:33:42.931Z"
+      "content_hash": "0c7bc466268b9bbb6aa3908b423057a788f96349ace21a59f332b7a6f615c3f5",
+      "created_at": "2026-11-29T10:30:13.629Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -14493,8 +14493,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "39669693b9fc2d2de6c12cefaaad99caf83ef8bede12db8408c4cdd10505ab6a",
-      "created_at": "2026-11-28T05:33:52.028Z"
+      "content_hash": "8bcb9a474252f52bc26c546ebc7df85e642eca7d835c89bdf63b3f7c421c7654",
+      "created_at": "2026-11-29T10:30:23.207Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -29926,8 +29926,8 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-research-knowledge-intelligence-audio-cpp-audio-cpp-.md",
       "repository": "audio-cpp/audio.cpp-gguf",
-      "content_hash": "ac5d7f34f471aba0d658f07d3b8466d58443e883a0d1dc41e280d7897d25f958",
-      "created_at": "2026-11-26T01:53:24.345Z"
+      "content_hash": "8ee3dd40c6e0db8af9ee46ce5e0d3a711c1a566aa58279e7b5f685ba5a674e0d",
+      "created_at": "2026-11-29T10:30:11.066Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar",
@@ -29935,8 +29935,8 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-learnings-research-knowledge-intelligence-hf-audio-c.md",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
-      "content_hash": "7cce26bb0e85f9c5d814fe3991d7e2002b95c9c674979c8a41550de485f03bb4",
-      "created_at": "2026-11-26T01:53:41.546Z"
+      "content_hash": "4bab179fbfe2d4d8d810d5633d93c05a49ebf14817f0e5c84d589fcebbca7cf6",
+      "created_at": "2026-11-29T10:30:23.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants",

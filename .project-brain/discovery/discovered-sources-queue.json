@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T09:42:36.489Z",
+  "updated_at": "2026-11-29T10:30:22.663Z",
   "stats": {
-    "total_discovered": 11217,
-    "approved_pending_harvest": 10644,
+    "total_discovered": 11219,
+    "approved_pending_harvest": 10646,
     "harvested_count": 0,
     "rejected_count": 573,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10668,
+      "COMMUNITY_AND_EXPERT": 10670,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
@@ -242792,6 +242792,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-metro-learnings.md",
         "fileName": "react-metro-learnings.md"
+      }
+    },
+    "SRC-3489798E8C76": {
+      "id": "SRC-3489798E8C76",
+      "url": "https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/worker/src/partition/processor/fsm.rs",
+      "title": "https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/worker/src/partition/processor/fsm.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:30:22.580Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-1EA5702FA2BD": {
+      "id": "SRC-1EA5702FA2BD",
+      "url": "https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/partition-store/src/features.rs",
+      "title": "https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/partition-store/src/features.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:30:22.662Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
       }
     }
   }

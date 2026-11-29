@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T10:04:32.034Z",
+  "last_updated": "2026-11-29T10:30:24.910Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27503,
+  "total_items": 27505,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219927,9 +219927,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4e6519fc04d52e5e81c28c183476b64c1ae08a5d71f389b8b341d920cb60ffa",
+      "content_hash": "421e150c423955ecf4a22e8b5ac993c6ce877a94748b024c786dfe9908259d31",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T08:11:34.336Z"
+      "persisted_at": "2026-11-29T10:30:24.699Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -219939,9 +219939,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba96fd9cd12a23acae46f92aa93bc6e1aabf3f3849b4e4d76496136f19335749",
+      "content_hash": "17def321e2a38ec2909b2fe115c67efc7b2dc076c4b9df65b004b75158230b0d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T08:11:34.586Z"
+      "persisted_at": "2026-11-29T10:30:24.910Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -227072,8 +227072,8 @@
       "slug": "restatedev-restate",
       "platform": "github",
       "source_url": "https://github.com/restatedev/restate",
-      "source_version": "85c63335",
-      "content_hash": "1dedc67ed333f66876787e9aa49f699499130574dd68fa5705b84e556e2e1a3c",
+      "source_version": "734e8c32",
+      "content_hash": "16c476683a54b695f5d6253025029f4bd6d9e21a6e908c312e6d91544f945044",
       "dossier_path": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "promoted_rules": [
@@ -227141,6 +227141,11 @@
           "number": 11045,
           "title": "[PartitionStore] Restore partitions lacking required features from a snapshot",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11233,
+          "title": "[PartitionStore] Drop finished indexes' tokens from the entries a backfill fills",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227148,7 +227153,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T05:33:42.093Z",
+      "verified_at": "2026-11-29T10:30:12.896Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227242,10 +227247,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "repository": "restatedev/restate",
-      "source_version": "85c63335",
-      "content_hash": "74b576f5cb0c5af5e2f35c9842bb67d733cd7946c53db67b7e04f1153df59bf7",
+      "source_version": "734e8c32",
+      "content_hash": "0c7bc466268b9bbb6aa3908b423057a788f96349ace21a59f332b7a6f615c3f5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T05:33:42.931Z"
+      "persisted_at": "2026-11-29T10:30:13.629Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate",
@@ -227266,10 +227271,10 @@
       "relative_path": "08_VERIFICATION/restatedev-restate-verification-protocol-empirical-defect-shield-for-restatedev-.md",
       "title": "Verification Protocol: Empirical Defect Shield for restatedev/restate",
       "repository": "restatedev/restate",
-      "source_version": "85c63335",
-      "content_hash": "38aaf9bf1e8077ac1396ba8ecac2c246c9b1dac998c629276e1f1f39b7c7441d",
+      "source_version": "734e8c32",
+      "content_hash": "8cc63ec74c404a82c32da8ba305b04661baae1f7e6f799db20ddcde2d8d31a27",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T05:33:43.171Z"
+      "persisted_at": "2026-11-29T10:30:13.839Z"
     },
     "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants",
@@ -227279,9 +227284,9 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "39669693b9fc2d2de6c12cefaaad99caf83ef8bede12db8408c4cdd10505ab6a",
+      "content_hash": "8bcb9a474252f52bc26c546ebc7df85e642eca7d835c89bdf63b3f7c421c7654",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T05:33:52.028Z"
+      "persisted_at": "2026-11-29T10:30:23.207Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings",
@@ -227303,9 +227308,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for restatedev-restate-learnings",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd71bc582544aa2791d1994701c069ad12faa85e43ff99bab1c9cbe9c5225ce8",
+      "content_hash": "e17b4b0d0b36856b3f6cb13debc4a00e4db82c8a1095515a5eabbc6fa6547e6b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T05:33:52.256Z"
+      "persisted_at": "2026-11-29T10:30:23.411Z"
     },
     "candidate_directive-dual-ar-state-decoupling-invariant": {
       "item_id": "candidate_directive-dual-ar-state-decoupling-invariant",
@@ -287337,7 +287342,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "5488245aac775509a9818d73be8ee766e54ca453ed332497117ef7d5552e8262",
+      "content_hash": "1289078274eef4c5a5887b15dab3be6ca445a961d36143757f11b4412e46f79f",
       "dossier_path": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "promoted_rules": [],
@@ -287346,7 +287351,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T01:53:23.858Z",
+      "verified_at": "2026-11-29T10:30:10.530Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287363,9 +287368,9 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "repository": "audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "ac5d7f34f471aba0d658f07d3b8466d58443e883a0d1dc41e280d7897d25f958",
+      "content_hash": "8ee3dd40c6e0db8af9ee46ce5e0d3a711c1a566aa58279e7b5f685ba5a674e0d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:53:24.345Z"
+      "persisted_at": "2026-11-29T10:30:11.066Z"
     },
     "rule-9075": {
       "learning_id": "rule-9075",
@@ -287439,9 +287444,9 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cce26bb0e85f9c5d814fe3991d7e2002b95c9c674979c8a41550de485f03bb4",
+      "content_hash": "4bab179fbfe2d4d8d810d5633d93c05a49ebf14817f0e5c84d589fcebbca7cf6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:53:41.546Z"
+      "persisted_at": "2026-11-29T10:30:23.869Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-dev": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-dev",
@@ -351884,13 +351889,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8R3C-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7AWB-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8c85bd1700680f85c60e0ede480347ababc2e07243b593187947217104813df",
+      "content_hash": "46c71f45434f3d42174654e5fe8521bdbcbae49a69d73a5f16231807671c2054",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T08:11:34.057Z"
+      "persisted_at": "2026-11-29T10:30:24.491Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -378465,6 +378470,32 @@
       "content_hash": "7d2a999f21ed5b32034f44b9ff44023b00b76dc9b32fff92d8e990334d3fe016",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T09:42:36.840Z"
+    },
+    "rule-11233": {
+      "learning_id": "rule-11233",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11233,
+      "title": "[PartitionStore] Drop finished indexes' tokens from the entries a backfill fills",
+      "source_url": "https://github.com/restatedev/restate",
+      "source_version": "734e8c32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T10:30:12.896Z"
+    },
+    "candidate_directive-partitionstore-drop-finished-indexes-tokens-from-the-entries-a-backfill-fills": {
+      "item_id": "candidate_directive-partitionstore-drop-finished-indexes-tokens-from-the-entries-a-backfill-fills",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-79QF-partitionstore-drop-finished-indexes-tokens-from-the-entries-a-backfill-fills.md",
+      "title": "[PartitionStore] Drop finished indexes' tokens from the entries a backfill fills",
+      "repository": "restatedev-restate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "29c62bef5a4d1e1d89d9abdaf3d61692e42e8a0bc7b5d32309ecd0ee8ccfc19a",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T10:30:22.987Z"
     }
   },
   "ai-builder-brain": {

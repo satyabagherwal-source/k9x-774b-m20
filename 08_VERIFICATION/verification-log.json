@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-9LUF",
-    "timestamp": "2026-11-27T11:24:50.775Z",
-    "repository": "msasikanth/twine",
-    "learningId": "learn-github-msasikanth-twine",
-    "contentHash": "d3c810030d3c7dffffe4e85034b1d29e39f506c590188255e92375261142c7e0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-9XX8",
-    "timestamp": "2026-11-27T11:25:06.428Z",
-    "repository": "topoteretes/cognee",
-    "learningId": "learn-github-topoteretes-cognee",
-    "contentHash": "db0f3afa8720f62df9d2dae26775bb42a245d937aa6d543478e4646c3bced2ae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-L2PX",
     "timestamp": "2026-11-27T11:33:45.861Z",
     "repository": "nguyenphutrong/quotio",
@@ -7492,6 +7462,36 @@
     "contentHash": "54c99a8adee4c268e453fb7d29c1d0b185b8c266f22135ecdb6190e19d7eb88d",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-70CE",
+    "timestamp": "2026-11-29T10:30:10.814Z",
+    "repository": "audio-cpp/audio.cpp-gguf",
+    "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
+    "contentHash": "1289078274eef4c5a5887b15dab3be6ca445a961d36143757f11b4412e46f79f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-7257",
+    "timestamp": "2026-11-29T10:30:13.147Z",
+    "repository": "restatedev/restate",
+    "learningId": "learn-github-restatedev-restate",
+    "contentHash": "16c476683a54b695f5d6253025029f4bd6d9e21a6e908c312e6d91544f945044",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

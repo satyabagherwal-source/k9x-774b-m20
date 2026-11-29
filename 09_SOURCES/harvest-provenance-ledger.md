@@ -14346,3 +14346,5 @@ Every entry in this ledger must capture:
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `a340b121` | Multi-dimensional audit evidence | 2026-11-29T09:41:57.222Z |
 | `learn-dom-d-1d25d05e` | `project://topgrade-rs-topgrade` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md` | 2026-11-29T09:42:34.454Z |
 | `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-11-29T10:04:26.069Z |
+| `learn-huggingface-audio-cpp-audio-cpp-gguf` | `https://huggingface.co/audio-cpp/audio.cpp-gguf` | `hf-audio-c` | Multi-dimensional audit evidence | 2026-11-29T10:30:10.819Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `734e8c32` | Multi-dimensional audit evidence | 2026-11-29T10:30:13.151Z |

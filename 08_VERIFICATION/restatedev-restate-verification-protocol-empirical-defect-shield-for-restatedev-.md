@@ -4,22 +4,22 @@
 {
   "source_repository": "restatedev/restate",
   "source_url": "https://github.com/restatedev/restate",
-  "source_version": "85c63335",
+  "source_version": "734e8c32",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T05:33:42.689Z",
+  "timestamp": "2026-11-29T10:30:13.404Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-restatedev-restate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `85c63335`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T05:33:42.689Z`  
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `734e8c32`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T10:30:13.404Z`  
 > **Learning ID**: `learn-github-restatedev-restate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `restatedev/restate` (Commit: `85c63335`)
+- **Target Repository**: `restatedev/restate` (Commit: `734e8c32`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T05:33:40.890Z  
+> **Harvest Timestamp**: 2026-11-29T10:30:11.860Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4752 stars
+- **Stars / Engagement**: 4754 stars
 
 ---
 
@@ -1622,17 +1622,14 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6066** (2026-11-28): **Journal v2 feature flag is enabled at partition processor open instead of at a log position**
+  *Symptoms*: ## Problem  `PersistedFeatures::journal_v2` decides whether the state machine creates journal v2 or journal v1 entries (`state_machine/mod.rs:853`, `state_machine/mod.rs:1378`). All replicas must flip it at the same log position. Today it can be flipped when a partition processor opens its store, based on node-local state, so two replicas applying the same record can take different branches.  ## How the flag is flipped outside the log  When a processor is created, `Fsm::verify_and_run_migrations` turns the flag on and persists it if the stored `min_restate_version` is at least 1.6.0:  https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/worker/src/partition/processor/fsm.rs#L132-L146  `min_restate_version` is not only set by version barriers. Enabling a storage feature at store open raises it as well, and storage features are node-local:  https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/partition-store/src/features.rs#L350-L358  Whether a storage feature is enabled depends on the local store (for example `is_store_empty`, `partition_store.rs:733`) and on local configuration. So the input to the on-open flip differs between replicas, and the flip itself happens at whatever LSN the replica had applied when it was opened.  ## Consequences  - **Replica rebuilt from the log.** A replica that starts with an empty store on a partition whose log predates the switch to journal v2 flips the flag at open and
+
 - **Issue #5666** (2026-11-03): **[snapshots] Snapshot downloads don't respect partition processor manager cancellation signal**
   *Symptoms*: When a partition is stopped (e.g. during replicaset changes) while it's downloading a snapshot, the cancellation signal is ignored until the snapshot download and import is complete. On clusters with large snapshots and slow disks, this can take minutes wasting precious IO for a partition that won't even run on this node.  Example logs:  ``` # restate-1 (N2) is no longer part of the replicaset of P0 {"timestamp":"2026-10-28T09:39:17.246265Z","level":"INFO","fields":{"message":"Partition configuration transitions: [P0(v24 [N2, N3] -> v25 [N1, N3]), P1(v25 [N2, N3] -> v26 [N1, N2]), P3(v25 [N2, N3] -> v26 [N1, N2]), P4(v25 [N2, N3] -> v26 [N1, N3]), P8(v24 [N2, N3] -> v25 [N1, N3]), P9(v24 [N2, N3] -> v25 [N1, N2]), P11(v25 [N2, N3] -> v26 [N1, N3]), P12(v24 [N2, N3] -> v25 [N1, N3]), P13(v24 [N2, N3] -> v25 [N1, N3]), P14(v25 [N2, N3] -> v26 [N1, N3])]"},"target":"restate_admin::cluster_controller::service::scheduler"}  # We start stopping at 09:39:17 {"timestamp":"2026-10-28T09:39:17.246349Z","level":"INFO","fields":{"message":"Reconciling partition processors: starts=[] stops=[P0(v25 [N1, N3]), P4(v26 [N1, N3]), P8(v25 [N1, N3]), P11(v26 [N1, N3]), P12(v25 [N1, N3]), P13(v25 [N1, N3]), P14(v26 [N1, N3])]"},"target":"restate_worker::partition_processor_manager"}  # At 10:07, P0 reported that it's downloaded its snapshot, then noticed the cancellation and stopped {"timestamp":"2026-10-28T10:07:48.862396Z","level":"INFO","fields":{"message":"Downloaded partition snapshot","snap
   **Post-Mortem & Fix Analysis**:
   > ### Duplicate check I found no duplicate. #4305 covers leaked directories when **snapshot creation** is cancelled. That is the upload path, not this download path.  ### Root cause - In `spawn_processor_task.rs:118-131`, the processor task deliberately awaits `PartitionStoreManager::open` to completion. Only after that does it check `cancellation.is_cancelled()`. The comment there says this is to drain RocksDB work running on the storage pool. - `open` (`partition_store_manager.rs:284-313`) calls `download_latest_snapshot`, then goes straight into `cell.import_cf`. No cancellation token is passed down either path. - `SnapshotRepository::get_latest_inner` (`repository.rs:854-875`) waits on the download `JoinSet` and never checks for cancellation. - In the logs, this cost about 28 minutes of download and then about 1 minute of `import_cf` (10:07:48 → 10:08:47). Both can be skipped. Only the RocksDB `import_cf` call itself (`partition_db.rs:409-412`) must not be abandoned once it starts.  
   > Oh oh. I started working on this issue without claiming.  And then #5692 is here, my bad.
-
-- **Issue #5597** (2026-10-19): **[VQueues] Keep the scheduler alive when a running count has no rows**
-  *Symptoms*: Stacked on #5596 (diagnostics); review that one first.  With the diagnostics from #5596 in place, the panic in `Queue::try_advance` only destroys information: it takes the partition runtime down, which becomes a `task_center` runtime panic, a 60 s shutdown timeout and a process exit that fails over every partition the node leads. This change treats the running count as what it always was in practice, a hint:  - When the running stage is empty although the metadata counts running entries, the queue logs a warning (the error with the full description was already emitted by the probe) and continues with the inbox stage. - When the running stage ends before the count is exhausted, it logs a warning instead of tripping the `debug_assert`s. - Unit test with the stub running reader, and a RocksDB-backed scheduler test that deletes a running-stage row behind the metadata's back, starts a scheduler on it and checks that it still schedules the next inbox entry. - Release note.  Verified end to end on a local 3-node cluster: with the inconsistent state injected into a follower's partition store and leadership pinned to that node, unpatched `main` panics exactly as in production (followed by `assertion failed: self.received_feedback` in `self_proposer_scheduler.rs:221` during unwinding), while this stack logs the description and the warning, keeps leading, and serves the next invocation.  Checked with `cargo nextest run -p restate-partition-store -p restate-vqueues`, `cargo fmt --check` 
-  **Post-Mortem & Fix Analysis**:
-  > ## Test Results   8 files  ±0    8 suites  ±0   5m 18s ⏱️ ±0s  61 tests ±0   61 ✅ ±0  0 💤 ±0  0 ❌ ±0  268 runs  ±0  268 ✅ ±0  0 💤 ±0  0 ❌ ±0   Results for commit f92b93fd. ± Comparison against base commit 9b7bbe36.  [test-results]:data:application/gzip;base64,H4sIAK+Y1GoC/12MSwrDIBQArxJcd+Ef7WWKUR9Ik1iMrkLvXg1JarucGZgNQZj8iu6Dug1oLSFf4EoyOcSlIiNN1JRblOSEx1qs/TPP8KoGXwJMmH6ETymmw6SytCOV6oDz2JvvceduuHP/s3GeQ66AQNNRM3BsFJQTxSlwB9IZzwTWILGQwmFsAL0/gTjgEwMBAAA=  :recycle: This comment has been updated with latest results.
-  > The running count in the metadata is not a hint. It needs to be in sync with the underlying data. If the information goes astray, then this indicates a programming bug that needs to be fixed.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1649,1071 +1646,602 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e667b46a` (2026-11-16)
-**Commit Message**: [PartitionStore] Restore partitions lacking required features from a snapshot
+### Incident Patch 1: `734e8c32` (2026-11-29)
+**Commit Message**: [PartitionStore] Drop finished indexes' tokens from the entries a backfill fills
 
-When a partition processor opens its store, a local store that lacks
-one of the required partition features is replaced by the newest
-retained snapshot that has them, as recorded in the snapshot's
-compatibility metadata. Snapshots without that metadata never qualify.
-If no snapshot has the features, the local store is opened as it is:
-a store that has applied no version barrier yet may still get them
-from its log, and the processor refuses any other one.
+An entry status lists, in `touched_by`, the IDs of the Backfilling indexes that already reflect it, so that a write knows whether to replace the entry's contribution to each index or only add it. A write stores exactly the Backfilling indexes' IDs, so it drops the tokens of indexes that finished since. An index backfill instead added its own tokens to whatever the entry already listed. An entry that no command writes again, such as a retained finished invocation, so kept a token, 4 bytes, from every build that ever filled it: each later build, under a new index ID, added another.
 
-Without a usable local store, the newest snapshot that meets the
-target LSN is restored as before, whether it has the features or not,
-so that a partition blocks on its missing features rather than on a
-trim gap.
+Now a backfill keeps only the tokens of indexes still Backfilling, as a write does, and adds its own. The tokens it drops can't matter:
 
-Each PartitionFeatureChange now names the feature it enables, and
-PersistedFeatures::enabled_names is derived from these names.
+- A Complete index ignores tokens: every write replaces the entry's old contribution.
+- A dropped index is no longer maintained.
+- An index goes from Backfilling to Complete or dropped, never back, and its ID is never reused.
 
-The list of required features is still empty, so nothing changes yet.
+The tokens of other Backfilling indexes stay: an index another walk is still filling, or one waiting for its next pass, would otherwise fill the entry again and count
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `crates/partition-store/src/partition_store_manager.rs` (modified, +57/-14)
+**File**: `crates/partition-store/README.md` (modified, +7/-3)
 ```diff
-@@ -28,7 +28,7 @@ use restate_storage_api::fsm_table::ReadFsmTable;
- use restate_types::config::{Configuration, RocksDbCompaction};
- use restate_types::identifiers::{PartitionId, SnapshotId};
- use restate_types::logs::{Lsn, SequenceNumber};
--use restate_types::partitions::Partition;
-+use restate_types::partitions::{Partition, PartitionFeatureChange};
- use restate_types::protobuf::common::DatabaseKind;
+@@ -83,8 +83,9 @@ still being built that already contain this row. (The list names the index's
+ *build job*, which for now has the same ID as the index.) Writes and walks are
+ the only ways a row gets a token, and the token is the only proof that an index
+ being built contains the row. A row carries a token until that index is Complete or
+-dropped; the next write then drops it. Each source table stores its tokens in
+-its own rows; for the example, that is the `entry_status` header.
++dropped; the next write, or the next fill by another build, then drops it. Each
++source table stores its tokens in its own rows; for the example, that is the
++`entry_status` header.
  
- use crate::SnapshotError;
-@@ -342,56 +342,99 @@ impl PartitionStoreManager {
-         partition: &Partition,
-         target_lsn: Option<Lsn>,
-     ) -> Result<PartitionStore, OpenError> {
--        self.open_cancellable(partition, target_lsn, &CancellationToken::new())
-+        self.open_cancellable(partition, target_lsn, &[], &CancellationToken::new())
-             .await
+ **Registry.** The per-store record of which indexes exist, with their
+ definition name, ID and status, and of the one-time migrations the store runs
+@@ -150,7 +151,10 @@ are their foundation.
+    filled, its cursor and, at the end, `Complete` together.** A crash loses them
+    together, which is why the store needs no write-ahead log for this. The same
+    holds for a write: the row change, its index effects and its token change are
+-   one commit. A fill keeps the tokens the row already holds.
++   one commit. A fill keeps the row's tokens of indexes still Backfilling, as a
++   write does, and drops only the others: a Complete or dropped index never
++   reads a token again (rule 3), and its ID never returns (rule 2). Dropping the
++   token of an index still Backfilling would make its walk fill the row twice.
+ 6. **Only a full pass with no gap makes an index Complete.** A walk's indexes join
+    it when it starts, at the beginning of its source, and every definition today
+    can fill a row, so each row the walk passes holds the token or gets it before
+```
+
+**File**: `crates/partition-store/src/registry/active.rs` (modified, +2/-1)
+```diff
+@@ -325,7 +325,8 @@ impl PublishedRegistry {
+         Ok(entry.id)
      }
  
-     /// Like [`Self::open`], but aborts an in-progress snapshot download and returns
-     /// [`OpenError::Cancelled`] once `cancellation` fires.
-+    ///
-+    /// If the local store lacks one of `required_features`, it is replaced by the newest snapshot
-+    /// that has them. If no snapshot has them, the local store is opened as it is. Without a
-+    /// local store to fall back to, the newest snapshot is restored whether it has them or not.
-+    /// The caller decides what to do with a store that lacks them.
-     #[instrument(level = "error", skip_all, fields(partition_id = %partition.partition_id, cf_name = %partition.cf_name()))]
-     pub async fn open_cancellable(
-         &self,
-         partition: &Partition,
-         target_lsn: Option<Lsn>,
-+        required_features: &[PartitionFeatureChange],
-         cancellation: &CancellationToken,
-     ) -> Result<PartitionStore, OpenError> {
-         let database = self.open_rocksdb(partition).await?;
- 
--        // If we already have the partition locally and we don't have a fast-forward target, or the
--        // store already meets the target LSN requirement, then we simply return it.
-+        // If we already have the partition locally and it meets the fast-forward target and has the
-+        // required features, then we simply return it.
-         let cell = self.state.get_or_open(partition, &database).await;
- 
-         let mut state_guard = cell.inner.write().await;
- 
-+        // A local store that meets the target LSN but lacks required features. It is used if no
-+        // snapshot has the features either.
-+        let mut local_store = None;
-         if let Some(db) = state_guard.get_or_reopen().await? {
--            // we have a database, but perhaps it doesn't meet the min_applied_lsn requirement?
-             let mut partition_store = PartitionStore::from(db);
--            match target_lsn {
--                None => return Ok(partition_store),
-+            let meets_target_lsn = match target_lsn {
-+                None => true,
-                 Some(min_applied_lsn) => {
-                     let my_applied_lsn = partition_store.get_applied_lsn().await?;
--                    if my_applied_lsn.unwrap_or(Lsn::INVALID) >= min_applied_lsn {
--                        // We have an initialized partition store, and no fast-forward target - go on and open it.
--                        return Ok(partition_store);
--                    }
-+                    my_applied_lsn.unwrap_or(Lsn::INVALID) >= min_applied_lsn
-+                }
-+            };
-+            if meets_target_lsn {
-+                if required_features.is_empty() {
-+                    return Ok(partition_store);
-+                }
-+                let enabled = partition_store.get_state_machine_features().await?;
-+                if required_features.iter().all(|f| enabled.is_enabled(*f)) {
-+                    return Ok(partition_store);
-                 }
-+                info!(
-+                    ?required_features,
-+                    "Local partition store lacks required partition features, looking for a snapshot that has them"
-+                );
-+                local_store = Some(partition_store);
-             }
-         }
- 
-         // **
-         // We either don't have an existing local partition store initialized - or we have a
--        // target-lsn target higher than our local state (probably due to seeing a log trim-gap).
-+        // target-lsn target higher than our local state (probably due to seeing a log trim-gap),
-+        // or our local state lacks required features.
-         // **
- 
--        // Attempt to get a suitable snapshot from the repository:
-+        // Attempt to get a suitable snapshot from the repository. Only a snapshot that has the
-+        // required features is worth replacing a usable local store with. Without one, any
-+        // snapshot that meets the target LSN is better than no store.
-+        let snapshot_features = if local_store.is_some() {
-+            required_features
-+        } else {
-+            &[]
-+        };
-         let snapshot_result = self
-             .snapshots
--            .download_snapshot(partition.partition_id, target_lsn, cancellation)
-+   
+-    /// The token list every entry written now stores.
++    /// The token list every entry written now stores: the Backfilling indexes'
++    /// IDs. A backfill keeps only these of a filled entry's earlier tokens.
+     pub(crate) fn touched_by_on_write(&self) -> &[u8] {
+         &self.maintaining
+     }
 ```
 
-**File**: `crates/partition-store/src/snapshots.rs` (modified, +41/-17)
+**File**: `crates/partition-store/src/registry/backfill.rs` (modified, +24/-9)
 ```diff
-@@ -32,6 +32,7 @@ use tracing::{debug, error, info, instrument, warn};
- use restate_types::config::{Configuration, SnapshotsOptions};
- use restate_types::identifiers::{PartitionId, SnapshotId};
- use restate_types::logs::Lsn;
-+use restate_types::partitions::PartitionFeatureChange;
+@@ -24,12 +24,16 @@
+ //! (see [`super::active`]). Entries written since an index was registered already
+ //! list it, so a walk fills every other entry, in entry-status key order: it
+ //! applies the entry to each of its indexes, its members, that the entry does not
+-//! list yet, and rewrites the entry with their tokens added, keeping the tokens it
+-//! already lists. Members share the traversal: each entry's status is read and its
+-//! target resolved once. The contributions, the rewritten entries and the walk's
+-//! cursor commit together, a slice at a time, so a write after the commit finds
+-//! the tokens and replaces the filled contributions instead of adding them again.
+-//! The cursor only records how far the walk got.
++//! list yet, and rewrites the entry with their tokens added. Of the tokens it
++//! already lists, the rewrite keeps those of indexes still Backfilling, as a write
++//! does, and drops the others: a Complete or dropped index never reads them, and
++//! its ID is never reused. An index another walk is still filling keeps its token,
++//! or that walk would fill the entry again. Members share the traversal: each
++//! entry's status is read and its target resolved once. The contributions, the
++//! rewritten entries and the walk's cursor commit together, a slice at a time,
++//! so a write after the commit finds the tokens and replaces the filled
++//! contributions instead of adding them again. The cursor only records how far
++//! the walk got.
+ //!
+ //! **Completion.** Once no entry remains up to the walk's end, the same commit
+ //! settles each member, unlinks it and removes the walk. A member that joined at
+@@ -64,6 +68,7 @@
+ //! a slice at a time (see [`crate::walk::engine`]).
  
- /// Asks a partition processor to hold back its commits during a snapshot export. It replies with
- /// the fence, or `None` if another export already holds its commits back.
-@@ -173,6 +174,7 @@ impl Snapshots {
-         &self,
-         partition_id: PartitionId,
-         target_lsn: Option<Lsn>,
-+        required_features: &[PartitionFeatureChange],
-         cancellation: &CancellationToken,
-     ) -> anyhow::Result<Option<LocalPartitionSnapshot>> {
-         use crate::metric_definitions::{SNAPSHOT_DOWNLOAD_DURATION, SNAPSHOT_DOWNLOAD_FAILED};
-@@ -183,8 +185,14 @@ impl Snapshots {
-         };
- 
-         let start = std::time::Instant::now();
--        let result =
--            Self::download_snapshot_inner(repository, partition_id, target_lsn, cancellation).await;
-+        let result = Self::download_snapshot_inner(
-+            repository,
-+            partition_id,
-+            target_lsn,
-+            required_features,
-+            cancellation,
-+        )
-+        .await;
-         metrics::histogram!(SNAPSHOT_DOWNLOAD_DURATION).record(start.elapsed().as_secs_f64());
-         if result.is_err() && !cancellation.is_cancelled() {
-             metrics::counter!(SNAPSHOT_DOWNLOAD_FAILED).increment(1);
-@@ -196,6 +204,7 @@ impl Snapshots {
-         repository: &SnapshotRepository,
-         partition_id: PartitionId,
-         target_lsn: Option<Lsn>,
-+        required_features: &[PartitionFeatureChange],
-         cancellation: &CancellationToken,
-     ) -> anyhow::Result<Option<LocalPartitionSnapshot>> {
-         use crate::metric_definitions::SNAPSHOT_DOWNLOAD_FALLBACK;
-@@ -205,29 +214,44 @@ impl Snapshots {
-         let retained = repository.get_snapshot_candidates(partition_id).await?;
- 
-         // When a target LSN is required, only snapshots at or above it can satisfy a fast-forward.
--        let candidates: Vec<&SnapshotReference> = retained
-+        let reaching_lsn: Vec<&SnapshotReference> = retained
-             .iter()
-             .filter(|c| target_lsn.is_none_or(|min_lsn| c.min_applied_lsn >= min_lsn))
-             .collect();
-+        // When features are required, only snapshots known to have them qualify.
-+        let candidates: Vec<&SnapshotReference> = reaching_lsn
-+            .iter()
-+            .copied()
-+            .filter(|c| {
-+                required_features.is_empty()
-+                    || c.compatibility
-+                        .as_ref()
-+                        .is_some_and(|c| c.has_partition_features(required_features))
-+            })
-+            .collect();
-         let candidate_count = candidates.len();
- 
-         if candidate_count == 0 {
-             // No usable snapshot. With a target LSN this is a failure (the caller cannot
-             // fast-forward); without one it simply means a fresh partition store is provisioned.
--            match target_lsn {
--                Some(min_lsn) => match retained.first() {
--                    Some(newest) => warn!(
--                        target_lsn = %min_lsn,
--                        newest_retained_lsn = %newest.min_applied_lsn,
--                        retained_count = retained.len(),
--                        "No retained snapshot reaches the required LSN; the log was trimmed past all available snapshots"
--                    ),
--                    None => warn!(
--                        target_lsn = %min_lsn,
--                        "A snapshot is required but none is present in the repository for this partition"
--                    ),
--                },
--                None => debug!("No snapshot present in the repository for this partition"),
-+            match (target_lsn, retained.first()) {
-+                // Only the feature filter can have left these out.
-+                _ if !reaching_lsn.is_empty() => warn!(
-+                    ?required_features,
-+                    snapshot_count = reaching_lsn.len(),
-+                    "No retained snapshot has the required partition features"
-+                ),
-+                (Some(min_lsn), Some(newest)) => warn!(
-+                    target_lsn = %min_lsn,
-+                    newest_retained_lsn = %newest.min_applied_lsn,
-+                    retained_count = retained.len(),
-+                    "No retained snapshot reaches the required LSN; the log was trimmed past all available snapshots"
-+                ),
-+                (Some(min_lsn), None) => warn!(
-+                    target_lsn = %min_lsn,
-+                    "A snapshot is required but none is present in the repository for this partition"
-+                ),
-+                (None, _) => debug!("No snapshot present in the repository for this partition"),
-             }
-             return Ok(None);
-         }
-```
-
-**File**: `crates/partition-store/src/snapshots/metadata.rs` (modified, +12/-0)
-```diff
-@@ -20,6 +20,7 @@ use restate_memory::ByteCount;
- use restate_types::identifiers::{PartitionId, SnapshotId};
- use restate_types::logs::{LogId, Lsn};
- use restate_types::nodes_config::ClusterFingerprint;
-+use restate_types::partitions::PartitionFeatureChange;
- use restate_types::sharding::KeyRange;
- use restate_types::{GenerationalNodeId, SemanticRestateVersion};
- use restate_util_string::ReString;
-@@ -48,6 +49,17 @@ pub struct SnapshotCompatibility {
-     pub partition_features: Vec<ReString>,
+ use restate_storage_api::StorageError;
++use restate_storage_api::migration_job::MigrationJobIds;
+ use restate_storage_api::vqueue_table::{
+     EntryContext, EntryStateRef, EntryStatusHeader, OwnedEntryStatusHeader,
+ };
+@@ -87,6 +92,9 @@ type Member = (&'static IndexDefinition, u32);
+ /// The members of one walk.
+ pub(crate) struct IndexBackfill {
+     members: Vec<Member>,
++    /// The Backfilling indexes' tokens, which a filled entry keeps of those it
++    /// lists: the list a write in the same transaction stores.
++    unfinished: Vec<u8>,
  }
  
-+impl SnapshotCompatibility {
-+    /// Whether the snapshot's data has all of `features` enabled.
-+    pub fn has_partition_features(&self, features: &[PartitionFeatureChange]) -> bool {
-+        features.iter().all(|feature| {
-+            self.partition_features
-+                .iter()
-+                .any(|name| name.as_str() == feature.enabled_name())
+ impl IndexBackfill {
+@@ -97,7 +105,10 @@ impl IndexBackfill {
+                 "walk {walk} has more than 64 indexes"
+             )));
+         }
+-        Ok(Self { members })
++        Ok(Self {
++            members,
++            unfinished: active.touched_by_on_write().to_vec(),
 +        })
-+    }
-+}
-+
- /// A partition store snapshot. Metadata object which is published alongside with the partition
- /// store RocksDB SST files that make up a particular checkpoint for a given partition. Snapshots
- /// from older servers can record an applied LSN smaller than the actual LSN of their data, which
-```
-
-**File**: `crates/partition-store/src/snapshots/repository.rs` (modified, +39/-6)
-```diff
-@@ -1358,6 +1358,7 @@ mod tests {
-     use restate_types::config::{ObjectStoreOptions, SnapshotsOptions};
-     use restate_types::identifiers::{PartitionId, SnapshotId};
-     use restate_types::logs::{LogId, Lsn, SequenceNumber};
-+    use restate_types::partitions::PartitionFeatureChange;
-     use restate_types::retries::RetryPolicy;
-     use restate_types::sharding::KeyRange;
-     use restate_types::{GenerationalNodeId, SemanticRestateVersion};
-@@ -1923,15 +1924,22 @@ mod tests {
-         // An empty repository is "no snapshot present", not an error.
-         assert!(
-             snapshots
--                .download_snapshot(PartitionId::MIN, None, &CancellationToken::new())
-+                .download_snapshot(PartitionId::MIN, None, &[], &CancellationToken::new())
-                 .await?
-                 .is_none()
-         );
+     }
  
-         // Older snapshot A (LSN 2000) then latest B (LSN 3000).
-         let (snapshot_a, dir_a) = mock_snapshot(b"snapshot-A", Lsn::new(2000)).await?;
-         repository.put(&snapshot_a, SnapshotDir::new(dir_a)).await?;
--        let (snapshot_b, dir_b) = mock_snapshot(b"snapshot-B", Lsn::new(3000)).await?;
-+        // B doesn't have the partition feature journal_v2, unlike A.
-+        let (mut snapshot_b, dir_b) = mock_snapshot(b"snapshot-B", Lsn::new(3000)).await?;
-+        snapshot_b
-+            .compatibility
-+            .as_mut()
-+            .expect("mock snapshots record their compatibility")
-+            .partition_features
-+            .clear();
-         repository.put(&snapshot_b, SnapshotDir::new(dir_b)).await?;
-         let sst_path = |snapshot: &PartitionSnapshotMetadata| {
-             snapshots_destination
-@@ -1943,7 +1951,7 @@ mod tests {
- 
-         // Happy path: the latest snapshot is restored.
-         let restored = snapshots
--            .download_snapshot(PartitionId::MIN, None, &CancellationToken::new())
-+            .download_snapshot(PartitionId::MIN, None, &[], &CancellationToken::new())
-             .await?
-             .expect("a snapshot is available");
-         assert_eq!(restored.min_applied_lsn, Lsn::new(3000));
-@@ -1953,18 +1961,43 @@ mod tests {
-             .download_snapshot(
-                 PartitionId::MIN,
-                 Some(Lsn::new(2500)),
-+                &[],
-                 &CancellationToken::new(),
-             )
-             .await?
-             .expect("latest snapshot satisfies the target LSN");
-         assert_eq!(restored.min_applied_lsn, Lsn::new(3000));
- 
-+        // Required partition features select only snapshots known to have them.
-+        let restored = snapshots
-+            .download_snapshot(
-+                PartitionId::MIN,
-+                None,
-+                &[PartitionFeatureChange::EnableJournalV2],
-+                &CancellationToken::new(),
-+            )
-+            .await?
-+            .expect("snapshot A has journal_v2");
-+        assert_eq!(restored.min_applied_lsn, Lsn::new(2000));
-+        assert!(
-+            snapshots
-+                .download_snapshot(
-+                    PartitionId::MIN,
-+                    None,
-+                    &[PartitionFeatureChange::EnableByteOffsets],
-+                    &CancellationToken::new(),
-+                )
-+                .await?
-+                .is_none()
+     /// The members whose position is set in `filled_by`.
+@@ -160,8 +171,12 @@ impl WalkJob for IndexBackfill {
+             Ok(())
+         })
+         .map_err(|err| StorageError::Generic(err.context(format!("entry {entry}"))))?;
+-        // Members are sorted by ID, so the tokens they add are too.
+-        let touched_by = touched_by.with(self.filled(filled_by).map(|(_, id)| *id));
++        // Members are sorted by ID, so the tokens they add are too. The tokens of
++        // indexes no longer Backfilling are dropped.
++        let touched_by = touched_by.with(
++            self.filled(filled_by).map(|(_, id)| *id),
++            MigrationJobIds::from_bytes(&self.unfinished),
 +        );
-+
-         // A target above every retained snapshot yields no suitable candidate (Ok(None)).
-         assert!(
-             snapshots
-                 .download_snapshot(
-                     PartitionId::MIN,
-                     Some(Lsn::new(5000)),
-+                    &[],
-                     &CancellationToken::new()
-                 )
-                 .await?
-@@ -1981,7 +2014,7 @@ mod tests {
-             std::os::unix::fs::symlink(&sst, &sst)?;
-             assert!(
-                 snapshots
--                    .download_snapshot(PartitionId::MIN, None, &CancellationToken::new())
-+                    .download_snapshot(PartitionId::MIN, None, &[], &CancellationToken::new())
-                     .await
-                     .is_err()
-             );
-@@ -1992,7 +2025,7 @@ mod tests {
-         // Corrupt the latest by removing its data file; the download must fall back to A.
-         std::fs::remove_file(sst_path(&snapshot_b))?;
-         let restored = snapshots
--            .download_snapshot(PartitionId::MIN, None, &CancellationToken::new())
-+            .download_snapshot(PartitionId::MIN, None, &[], &CancellationToken::new())
-             .await?
-             .expect("falls back to the older snapshot");
-         assert_eq!(restored.min_applied_lsn, Lsn::new(2000));
-@@ -2001,7 +2034,7 @@ mod tests {
-         std::fs::remove_file(sst_path(&snapshot_a))?;
-         assert!(
-             snapshots
--                .download_snapshot(PartitionId::MIN, None, &CancellationToken::new())
-+                .download_snapshot(PartitionId::MIN, None, &[], &CancellationToken::new())
-                 .await
-                 .is_err()
-         );
+         tx.put_entry_status(key, header.vqueue_id(), &state, &touched_by);
+         Ok(staged)
+     }
 ```
 
-**File**: `crates/types/src/partitions/features.rs` (modified, +53/-23)
+**File**: `crates/partition-store/src/registry/reconcile.rs` (modified, +16/-3)
 ```diff
-@@ -9,6 +9,7 @@
+@@ -2502,9 +2502,10 @@ mod backfill_tests {
+             "started_walks_wait"
+         );
+ 
+-        // Filling keeps the tokens an entry already lists: the fifth entry lists
+-        // both walks' indexes, the fifteenth RESUMED's only. Deleting them removes
+-        // exactly the counts they contributed.
++        // Filling keeps the tokens of indexes still Backfilling that an entry
++        // already lists: the fifth entry lists both walks' indexes, the fifteenth
++        // RESUMED's only. Deleting them removes exactly the counts they
++        // contributed.
+         let entries = read_chunk(&store, None, usize::MAX).unwrap();
+         let tokens = |entry: usize| {
+             let listed = entries[entry].2.touched_by();
+@@ -2536,6 +2537,18 @@ mod backfill_tests {
+             assert_eq!(count(&store, index.id), SEEDED - 2, "{}", definition.name);
+         }
+         assert!(self::walks(&store).entries().is_empty());
++        // ADOPTED's walk, the last, filled every entry left once COUNT and
++        // RESUMED were Complete: it dropped their tokens, so each entry lists
++        // ADOPTED's alone, not the three.
++        let adopted = registry_after(&store, ADOPTED.name).id;
++        let entries = read_chunk(&store, None, usize::MAX).unwrap();
++        assert_eq!(entries.len() as u64, SEEDED - 2);
++        assert!(
++            entries
++                .iter()
++                .all(|(_, _, header)| header.touched_by().ids().unwrap().eq([adopted])),
++            "finished_tokens_drop_out_when_filled"
++        );
+     }
+ 
+     #[restate_core::test]
+```
+
+**File**: `crates/storage-api/src/migration_job.rs` (modified, +26/-13)
+```diff
+@@ -31,9 +31,9 @@
+ /// jobs and only adds the new one for unlisted jobs.
+ ///
+ /// Tokens are needed only while a job runs. A finished job reflects every row by
+-/// definition, so its token is dropped the next time the row is written; a row
+-/// that is never written again keeps the stale token, which is harmless because
+-/// job IDs are never reused.
++/// definition, so its token is dropped the next time the row is written, or
++/// filled by another job; a row that is neither keeps the stale token, which is
++/// harmless because job IDs are never reused.
+ ///
+ /// A job building an index has the same ID as the index. Only the partition
+ /// store writes tokens; readers treat the bytes as opaque except through this
+@@ -87,15 +87,22 @@ impl<'a> MigrationJobIds<'a> {
+         (rest.is_empty() && ids.clone().is_sorted_by(|a, b| a < b)).then_some(ids)
+     }
+ 
+-    /// The stored bytes of this list with the `added` IDs listed too, keeping
+-    /// every ID already listed; `added` may be in any order and repeat IDs. For
+-    /// example, `[64, 70]` with `[70, 65, 65]` added is `[64, 65, 70]`. Expects
++    /// The stored bytes of this list with the `added` IDs listed too, and of the
++    /// IDs already listed only those `unfinished` lists: a job it doesn't list
++    /// has finished, and a row needs no token of a finished job. `added` may be
++    /// in any order and repeat IDs. For example, `[64, 70]` with `[70, 65, 65]`
++    /// added, while jobs 65 and 70 are unfinished, is `[65, 70]`. Expects
+     /// validated bytes (see [`Self::ids`]).
+-    pub fn with(&self, added: impl IntoIterator<Item = u32>) -> Vec<u8> {
++    pub fn with(
++        &self,
++        added: impl IntoIterator<Item = u32>,
++        unfinished: MigrationJobIds<'_>,
++    ) -> Vec<u8> {
+         let (listed, _) = self.0.as_chunks::<4>();
+         let mut listed = listed
+             .iter()
+             .map(|chunk| u32::from_be_bytes(*chunk))
++            .filter(|id| unfinished.contains(*id))
+             .peekable();
+         let mut added: Vec<u32> = added.into_iter().collect();
+         added.sort_unstable();
+@@ -133,16 +140,22 @@ mod tests {
+         assert!(ids.contains(64) && ids.contains(65_606) && !ids.contains(65));
+         assert_eq!(MigrationJobIds::EMPTY.ids().unwrap().count(), 0);
+         // Adding keeps the list sorted and distinct, in whatever order and with
+-        // whatever repeats the added IDs come.
+-        let added = ids.with([65, 64, 65]);
+-        assert_eq!(
++        // whatever repeats the added IDs come, and drops the listed IDs of
++        // finished jobs: here 65_606, unless it is unfinished.
++        let with = |unfinished: &[u32]| {
++            let unfinished: Vec<u8> = unfinished.iter().flat_map(|id| id.to_be_bytes()).collect();
++            let added = ids.with([65, 64, 65], MigrationJobIds::from_bytes(&unfinished));
+             MigrationJobIds::from_bytes(&added)
+                 .ids()
+                 .unwrap()
+-                .collect::<Vec<_>>(),
+-            [64, 65, 65_606]
++                .collect::<Vec<_>>()
++        };
++        assert_eq!(with(&[65_606]), [64, 65, 65_606]);
++        assert_eq!(with(&[]), [64, 65]);
++        assert_eq!(
++            MigrationJobIds::EMPTY.with([], MigrationJobIds::EMPTY),
++            Vec::<u8>::new()
+         );
+-        assert_eq!(MigrationJobIds::EMPTY.with([]), Vec::<u8>::new());
+         for malformed in [
+             &[0, 0, 0, 64, 0][..],
+             &[0, 0, 0, 70, 0, 0, 0, 64],
+```
+
+**File**: `crates/storage-api/src/vqueue_table/entry_status.rs` (modified, +2/-1)
+```diff
+@@ -222,7 +222,8 @@ pub trait EntryStatusHeader: std::fmt::Debug {
+     fn display_entry_id(&self) -> impl std::fmt::Display + '_;
+     /// Which unfinished migration jobs already reflect this entry, as stored with
+     /// the header; see [`MigrationJobIds`] for what that means and why it exists.
+-    /// May include stale tokens of finished jobs until the entry is next written.
++    /// May include stale tokens of finished jobs until the entry is next written,
++    /// or filled by another job.
+     /// A header built in memory has none unless stored tokens are attached with
+     /// [`OwnedEntryStatusHeader::with_touched_by`].
+     fn touched_by(&self) -> MigrationJobIds<'_>;
+```
+
+---
+
+### Incident Patch 2: `df1212b2` (2026-11-28)
+**Commit Message**: [PartitionStore] Stop deleting the legacy status gauges at every open
+
+## Why
+
+A pre-release build kept status gauges under a key kind that is now retired (`KeyKind::LegacyStats`, bytes `zS`), and marked such stores with the `status-gauges` storage feature. Every partition open deleted that partition's `zS` range and the marker, without first looking for keys. On RocksDB, each such delete is a range tombstone, so every open of every partition added one more, even on stores that never had a legacy gauge, and they accumulate until compaction drops them.
+
+## Why removing the deletion is safe
+
+Stores with legacy gauges come from that one pre-release build, and their gauges are reset with its reset option before upgrading. Nothing reads or writes the retired keys, so anything left over is dead data.
+
+## What changes
+
+- An open no longer deletes the `zS` range or the marker: `PartitionStore::remove_legacy_status_gauges`, its call in the open path, `LoadedStorageFeatures::append_legacy_status_gauges_removal` and the range helpers are removed, with the tests of the deletion.
+
+## What stays
+
+- `KeyKind::LegacyStats` and its merge, which keeps whatever is stored, so leftover keys never fail 
+
+**File**: `crates/partition-store/src/compaction_filter.rs` (modified, +1/-2)
+```diff
+@@ -159,8 +159,7 @@ mod tests {
+         }
+ 
+         // A retired statistics key with pending operands must not fail compaction:
+-        // its merge keeps whatever is stored, nothing here, and the key stays until
+-        // a later commit's open-time delete removes it.
++        // its merge keeps whatever is stored, nothing here, and the key stays.
+         #[allow(deprecated)]
+         let mut retired = KeyKind::LegacyStats.as_bytes().to_vec();
+         retired.extend_from_slice(&[0, 0, 0, 8, 0, 12, 3, 0]);
+```
+
+**File**: `crates/partition-store/src/features.rs` (modified, +4/-27)
+```diff
+@@ -9,8 +9,6 @@
  // by the Apache License, Version 2.0.
  
- use bytes::BytesMut;
-+use strum::IntoEnumIterator;
+ mod aggregated_status_stats;
+-#[cfg(test)]
+-pub(crate) use aggregated_status_stats::legacy_status_gauge_key;
+ mod journal_entry_blobs;
+ mod registry_fence;
+ mod scoped_promise_migration;
+@@ -96,8 +94,9 @@ storage_features! {
+     pub VqueueMetadataCleanupV1,
  
- use restate_encoding::NetSerde;
- 
-@@ -41,6 +42,7 @@ use crate::{
-     Eq,
-     Hash,
-     strum::FromRepr,
-+    strum::EnumIter,
-     strum::EnumString,
-     strum::IntoStaticStr,
-     strum::Display,
-@@ -162,6 +164,28 @@ impl PartitionFeatureChange {
-         }
+     /// Retired: marked a store whose status gauges were kept under static
+-    /// statistic IDs. Registered instances replace them; opening a store deletes
+-    /// the legacy gauges and this marker, and nothing enables it again.
++    /// statistic IDs. Registered instances replace them; a store's leftover
++    /// legacy gauges and this marker stay in place, never read, and nothing
++    /// enables it again.
+     ///
+     /// Since v1.8.2
+     pub TrackStatusGauges,
+@@ -250,28 +249,6 @@ impl LoadedStorageFeatures {
+         Ok(true)
      }
  
-+    /// The name of the feature that this change enables, as [`PersistedFeatures::enabled_names`]
-+    /// lists it.
-+    ///
-+    /// Snapshots record these names to tell which features their data has, so a name must never
-+    /// change.
-+    pub fn enabled_name(self) -> &'static str {
-+        match self {
-+            Self::EnableJournalV2 => "journal_v2",
-+            Self::EnableVqueues => "vqueues",
-+            Self::EnableUniqueRandomSeeds => "unique_random_seeds",
-+            Self::EnableVqueuesSkipCompleted => "vqueues_skip_completed",
-+            Self::EnablePreflightInvocationTerminationRetention => {
-+                "preflight_invocation_termination_retention"
-+            }
-+            Self::EnableInconsistentStateMutationCleanup => "inconsistent_state_mutation_cleanup",
-+            Self::EnablePreflightSignalRecording => "preflight_signal_recording",
-+            Self::EnableByteOffsets => "byte_offsets",
-+            Self::EnableVqLifecycleRefined => "vq_lifecycle_refined",
-+            Self::EnableInvocationStatusOutputBlob => "invocation_status_output_blob",
-+        }
-+    }
-+
-     /// Apply this change to the persisted feature set. Returns true if the feature
-     /// change had an effect on the state machine features.
-     pub fn apply_to(self, features: &mut PersistedFeatures) -> bool {
-@@ -208,8 +232,7 @@ impl PartitionFeatureChange {
- /// `false`).
- ///
- /// # Important
--/// When adding new fields to this struct, update [`PersistedFeatures::enabled_names`]
--/// accordingly.
-+/// When adding new fields to this struct, add the [`PartitionFeatureChange`] that enables them.
- ///
- /// *Since v1.7.0*
- #[derive(
-@@ -291,29 +314,36 @@ pub struct PersistedFeatures {
- }
- 
- impl PersistedFeatures {
-+    /// Whether the feature that `change` enables is enabled.
-+    #[inline]
-+    pub fn is_enabled(&self, change: PartitionFeatureChange) -> bool {
-+        match change {
-+            PartitionFeatureChange::EnableJournalV2 => self.journal_v2,
-+            PartitionFeatureChange::EnableVqueues => self.vqueues,
-+            PartitionFeatureChange::EnableUniqueRandomSeeds => self.unique_random_seeds,
-+            PartitionFeatureChange::EnableVqueuesSkipCompleted => self.vqueues_skip_completed,
-+            PartitionFeatureChange::EnablePreflightInvocationTerminationRetention => {
-+                self.preflight_invocation_termination_retention
-+            }
-+            PartitionFeatureChange::EnableInconsistentStateMutationCleanup => {
-+                self.inconsistent_state_mutation_cleanup
-+            }
-+            PartitionFeatureChange::EnablePreflightSignalRecording => {
-+                self.preflight_signal_recording
-+            }
-+            PartitionFeatureChange::EnableByteOffsets => self.byte_offsets,
-+            PartitionFeatureChange::EnableVqLifecycleRefined => self.vq_lifecycle_refined,
-+            PartitionFeatureChange::EnableInvocationStatusOutputBlob => {
-+                self.invocation_status_output_blob
-+            }
-+        }
-+    }
-+
-     /// Names of features currently enabled, in declaration order.
--    ///
--    /// Adding a new feature requires adding one entry here.
-     pub fn enabled_names(&self) -> impl Iterator<Item = &'static str> + '_ {
--        [
--            self.journal_v2.then_some("journal_v2"),
--            self.vqueues.then_some("vqueues"),
--            self.unique_random_seeds.then_some("unique_random_seeds"),
--            self.vqueues_skip_completed
--                .then_some("vqueues_skip_completed"),
--            self.preflight_invocation_termination_retention
--                .then_some("preflight_invocation_termination_retention"),
--            self.inconsistent_state_mutation_cleanup
--                .then_some("inconsistent_state_mutation_cleanup"),
--            self.preflight_signal_recording
--                .then_some("preflight_signal_recording"),
--            self.byte_offsets.then_some("byte_offsets"),
--            self.vq_lifecycle_refined.then_some("vq_lifecycle_refined"),
--            self.invocation_status_output_blob
--                .then_some("invocation_status_output_blob"),
--        ]
--        .into_iter()
--        .flatten()
-+        PartitionFeatureChange::iter()
-+            .filter(move |change| self.is_enabled(*change))
-+            .map(PartitionFeatureChange::enabled_name)
-     }
- }
- 
-```
-
-**File**: `crates/worker-api/src/processor/features.rs` (modified, +1/-20)
-```diff
-@@ -138,26 +138,7 @@ pub trait PartitionFeatures {
- impl PartitionFeatures for PersistedFeatures {
-     #[inline]
-     fn has_feature(&self, feature: PartitionFeatureChange) -> bool {
--        match feature {
--            PartitionFeatureChange::EnableJournalV2 => self.journal_v2,
--            PartitionFeatureChange::EnableVqueues => self.vqueues,
--            PartitionFeatureChange::EnableUniqueRandomSeeds => self.unique_random_seeds,
--            PartitionFeatureChange::EnableVqueuesSkipCompleted => self.vqueues_skip_completed,
--            PartitionFeatureChange::EnablePreflightInvocationTerminationRetention => {
--                self.preflight_invocation_termination_retention
--            }
--            PartitionFeatureChange::EnableInconsistentStateMutationCleanup => {
--                self.inconsistent_state_mutation_cleanup
--            }
--            PartitionFeatureChange::EnablePreflightSignalRecording => {
--                self.preflight_signal_recording
--            }
--            PartitionFeatureChange::EnableByteOffsets => self.byte_offsets,
--            PartitionFeatureChange::EnableVqLifecycleRefined => self.vq_lifecycle_refined,
--            PartitionFeatureChange::EnableInvocationStatusOutputBlob => {
--                self.invocation_status_output_blob
--            }
+-    /// Drops the retired status-gauge marker, adding the ledger without it to
+-    /// `batch`. Call `mark_persisted` once the batch commits. Returns whether the
+-    /// marker was present.
+-    pub(crate) fn append_legacy_status_gauges_removal(
+-        &mut self,
+-        cf_handle: &std::sync::Arc<rocksdb::BoundColumnFamily<'_>>,
+-        batch: &mut WriteBatch,
+-        partition_id: restate_types::identifiers::PartitionId,
+-    ) -> Result<bool, StorageError> {
+-        if self
+-            .persisted
+-            .features
+-            .remove(TrackStatusGaugesFeature::persisted_name())
+-            .is_none()
+-        {
+-            return Ok(false);
 -        }
-+        self.is_enabled(feature)
+-        self.enabled.is_track_status_gauges = false;
+-        append_storage_features_to_wb(cf_handle, batch, partition_id, &self.persisted)?;
+-        Ok(true)
+-    }
+-
+     pub(crate) fn ledger(&self) -> &PersistedEnabledFeatures {
+         &self.persisted
      }
- 
-     #[inline]
+@@ -781,7 +758,7 @@ mod tests {
+             serde_json::from_value(serde_json::to_value(features.ledger()).unwrap()).unwrap();
+         let reloaded =
+             LoadedStorageFeatures::load(Some(persisted), StorageVersion::V1_5, &version).unwrap();
+-        // Opening detects the marker, and deletes it with the legacy gauges.
++        // The marker loads as a known feature, and stays.
+         assert!(reloaded.enabled().is_track_status_gauges);
+         let mut config = Configuration::default();
+         config.common.experimental.set_indexes(true);
 ```
 
-**File**: `crates/worker/src/partition_processor_manager/spawn_processor_task.rs` (modified, +2/-2)
+**File**: `crates/partition-store/src/features/aggregated_status_stats.rs` (modified, +89/-269)
 ```diff
-@@ -21,7 +21,7 @@ use restate_partition_store::{MigrationError, PartitionStoreManager};
- use restate_platform::prelude::ReString;
- use restate_types::cluster::cluster_state::PartitionProcessorStatus;
- use restate_types::logs::Lsn;
--use restate_types::partitions::Partition;
-+use restate_types::partitions::{Partition, REQUIRED_PARTITION_FEATURES};
- use restate_wal_protocol::v2::{Envelope, Raw};
+@@ -12,25 +12,24 @@
+ //!
+ //! Registered instances replace them (`crate::vqueue_table::STATUS_GAUGES`):
+ //! nothing maintains or reads the legacy keys any more, and this feature is never
+-//! enabled again. Opening a partition deletes the legacy keys and the feature's
+-//! marker once the store passed every compatibility check, before any other
+-//! change, so they never coexist with an active family.
++//! enabled again. Restate 1.8.2 doesn't delete them: a store's leftover keys,
++//! under the retired `KeyKind::LegacyStats`, and the feature's marker stay in
++//! place as dead data, never read. Their merges keep whatever is stored, so they
++//! never fail a read or a compaction, and the marker stays a known name that
++//! can't be enabled again. A store that kept legacy gauges has them reset with
++//! the legacy build's reset option before upgrading.
  
- use crate::PartitionProcessorBuilder;
-@@ -159,7 +159,7 @@ where
-                     // replacement processor cannot race the abandoned open. Snapshot downloads
-                     // observe the cancellation token and stop early.
-                     let partition_store = partition_store_manager
--                        .open_cancellable(&partition, fast_forward_lsn, &cancellation)
-+                        .open_cancellable(&partition, fast_forward_lsn, REQUIRED_PARTITION_FEATURES, &cancellation)
-                         .await;
+ use rocksdb::WriteBatch;
+ use tokio_util::sync::CancellationToken;
+-use tracing::warn;
  
-                     if cancellation.is_cancelled() {
-```
-
----
-
-### Incident Patch 2: `806fe4d5` (2026-11-16)
-**Commit Message**: [Worker] Apply only control commands while a required feature is missing
-
-While a partition lacks a required feature, the processor applies only
-AnnounceLeader and VersionBarrier records and stops with
-MissingRequiredFeatures at any other one. The barrier that enables the
-feature has to come before any command that may need the logic the
-feature retires. A log whose first barrier lacks the feature still
-replays, as long as a later barrier enables it before other commands.
-
-Required features stay enabled, so the check is done once the first
-other command has passed it. From then on, and whenever the partition
-starts with the features, applying a record costs one branch.
-
-A partition that passes the check is no longer blocked, so passing it
-clears the blocked flare. This covers a partition whose store was
-replaced by a snapshot that has the features, and one that got them
-from its log.
-
-The list of required features is still empty, so nothing changes yet.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `crates/types/src/partitions/features.rs` (modified, +2/-1)
-```diff
-@@ -111,7 +111,8 @@ pub enum PartitionFeatureChange {
- /// command other than `AnnounceLeader` or `VersionBarrier` before then.
- ///
- /// A release may only add a feature here once the previous release enables it on every
--/// partition, so that a rolling upgrade or a rollback never runs a partition without it.
-+/// partition, so that a rolling upgrade or a rollback never runs a partition without it. Only
-+/// features that nothing disables again can be required.
- ///
- /// *Since v1.8.2*
- pub const REQUIRED_PARTITION_FEATURES: &[PartitionFeatureChange] = &[];
-```
-
-**File**: `crates/worker/src/partition/mod.rs` (modified, +17/-1)
-```diff
-@@ -83,7 +83,7 @@ use restate_types::net::partition_processor::{
-     PurgeInvocationRpcRequest, PurgeJournalRpcRequest, RestartAsNewInvocationRpcRequest,
-     ResumeInvocationRpcRequest,
- };
--use restate_types::partitions::PartitionFeatureChange;
-+use restate_types::partitions::{PartitionFeatureChange, REQUIRED_PARTITION_FEATURES};
- use restate_types::protobuf::cluster::DetailedRunMode;
- use restate_types::retries::RetryPolicy;
- use restate_types::schema::Schema;
-@@ -107,6 +107,7 @@ use self::processor::commands::{
-     AnnounceLeaderContext, ApplyPartitionCommand, NextStep, TruncateOutboxContext,
-     UpdateDurabilityContext, UpsertRuleBookContext, UpsertSchemaContext, VersionBarrierContext,
- };
-+use self::processor::required_features::CommandCheck;
- use self::processor::*;
- use self::state_machine::StateMachine;
- use crate::metric_definitions::{
-@@ -264,6 +265,12 @@ impl PartitionProcessorBuilder {
-         let leadership_state =
-             LeadershipState::new(ctx.partition_id(), ingestion_client, leader_query_tx);
+-use restate_rocksdb::{IoMode, Priority};
+ use restate_storage_api::StorageError;
+ use restate_types::config::Configuration;
+-use restate_types::identifiers::PartitionId;
+ use restate_types::{RESTATE_VERSION_1_8_2, SemanticRestateVersion};
+ use restate_util_string::ReString;
  
-+        let required_features = CommandCheck::new(
-+            ctx.partition_id(),
-+            ctx.enabled_features(),
-+            REQUIRED_PARTITION_FEATURES,
-+        );
-+
-         Ok(PartitionProcessor {
-             query_reads,
-             partition_store,
-@@ -277,6 +284,7 @@ impl PartitionProcessorBuilder {
-             commit_fence_rx,
-             encoding_arena: BytesMut::new(),
-             read_stream_tags: None,
-+            required_features,
-         })
+-use crate::keys::KeyKind;
+ use crate::{MigrationError, PartitionStore};
+ 
+-use super::{LoadedStorageFeatures, StorageFeature, StorageFeatures};
++use super::{StorageFeature, StorageFeatures};
+ 
+ impl StorageFeature for super::TrackStatusGaugesFeature {
+     fn persisted_name() -> &'static ReString {
+@@ -71,125 +70,43 @@ impl StorageFeature for super::TrackStatusGaugesFeature {
      }
  }
-@@ -296,6 +304,8 @@ pub struct PartitionProcessor<T> {
-     encoding_arena: BytesMut,
-     /// Shows the processor's leadership on its read stream in `bifrost_read_streams`.
-     read_stream_tags: Option<ReadStreamTags>,
-+    /// Checks that the partition has the required features before a command is applied.
-+    required_features: CommandCheck,
- }
  
- #[derive(Debug, thiserror::Error)]
-@@ -1267,6 +1277,12 @@ where
-             return Ok(NextStep::SkipUntil(lsn));
-         }
- 
-+        self.required_features.check(
-+            envelope.as_ref().kind(),
-+            self.ctx.enabled_features(),
-+            REQUIRED_PARTITION_FEATURES,
-+        )?;
-+
-         let scope = envelope.as_ref().scope();
-         match scope {
-             CommandScope::PartitionScoped => {
-```
-
-**File**: `crates/worker/src/partition/processor/required_features.rs` (modified, +111/-9)
-```diff
-@@ -11,21 +11,27 @@
- //! Checks that a partition has the features this server requires
- //! ([`REQUIRED_PARTITION_FEATURES`](restate_types::partitions::REQUIRED_PARTITION_FEATURES)).
- 
-+use metrics::gauge;
-+
- use restate_types::partitions::{PartitionFeatureChange, PersistedFeatures};
-+use restate_types::sharding::PartitionId;
-+use restate_wal_protocol::v2::CommandKind;
- use restate_worker_api::processor::PartitionFeatures;
- 
-+use crate::metric_definitions::{
-+    FLARE_REASON_MISSING_REQUIRED_FEATURES, PARTITION_BLOCKED_FLARE, PARTITION_LABEL, REASON_LABEL,
-+};
- use crate::partition::ProcessorError;
- 
- /// The features in `required` that `features` lacks, in the order of `required`.
--pub fn missing_features(
-+fn missing_features(
-     features: &PersistedFeatures,
-     required: &[PartitionFeatureChange],
--) -> Vec<PartitionFeatureChange> {
-+) -> impl Iterator<Item = PartitionFeatureChange> {
-     required
-         .iter()
-         .copied()
-         .filter(|feature| !features.has_feature(*feature))
--        .collect()
- }
- 
- /// Checks a partition's features before the processor reads its log.
-@@ -45,23 +51,90 @@ pub fn check_on_startup(
-     check(features, required)
- }
- 
-+/// Checks a partition's features before the processor applies a command.
-+///
-+/// While a required feature is missing, only `AnnounceLeader` and `VersionBarrier` apply: the
-+/// barrier that enables the feature has to come before any other command, since those may need
-+/// the logic that the feature retires. A required feature stays enabled once it is, so the check
-+/// is done as soon as one command has found all of them.
-+///
-+/// A partition that passes the check is no longer blocked on a required feature, which clears the
-+/// flare that an earlier attempt to run it may have raised.
-+#[derive(Debug)]
-+pub struct CommandCheck {
-+    passed: bool,
-+    partition_id: PartitionId,
-+}
-+
-+impl CommandCheck {
-+    pub fn new(
-+        partition_id: PartitionId,
-+        features: &PersistedFeatures,
-+        required: &[PartitionFeatureChange],
-+    ) -> Self {
-+        let passed = missing_features(features, required).next().is_none();
-+        // Nothing raises the flare if nothing is required.
-+        if passed && !required.is_empty() {
-+            clear_blocked_flare(partition_id);
-+        }
-+        Self {
-+            passed,
-+            partition_id,
-+        }
-+    }
-+
-+    /// Checks the partition's features before the processor applies a command of `kind`.
-+    #[inline]
-+    pub fn check(
-+        &mut self,
-+        kind: CommandKind,
-+        features: &PersistedFeatures,
-+        required: &[PartitionFeatureChange],
-+    ) -> Result<(), ProcessorError> {
-+        if self.passed
-+            || matches!(
-+                kind,
-+                CommandKind::AnnounceLeader | CommandKind::VersionBarrier
-+            )
-+        {
-+            return Ok(());
-+        }
-+        check(features, required)?;
-+        self.passed = true;
-+        clear_blocked_flare(self.partition_id);
-+        Ok(())
-+    }
-+}
-+
-+fn clear_blocked_flare(partition_id: PartitionId) {
-+    gauge!(
-+        PARTITION_BLOCKED_FLARE,
-+        PARTITION_LABEL => partition_id.to_string(),
-+        REASON_LABEL => FLARE_REASON_MISSING_REQUIRED_FEATURES
-+    )
-+    .set(0);
-+}
-+
- fn check(
-     features: &PersistedFeatures,
-     required: &[PartitionFeatureChange],
- ) -> Result<(), ProcessorError> {
--    let missing = missing_features(features, required);
--    if missing.is_empty() {
+-impl PartitionStore {
+-    /// Deletes the legacy status gauges and their marker.
+-    ///
+-    /// One range delete covers every key of the retired [`KeyKind::LegacyStats`]
+-    /// kind that belongs to this partition, whatever its statistic ID,
+-    /// aggregation kind or payload; nothing else ever used that kind. The delete
+-    /// is written at every open without looking for keys first: it is cheap and
+-    /// idempotent, so an open that comes before an earlier deletion was flushed
+-    /// simply repeats it. Nothing is flushed here; the deletion becomes durable
+-    /// with the next regular memtable flush. The write is admitted through the
+-    /// partition's session like any other write, so a sealed partition rejects it.
+-    pub(crate) async fn remove_legacy_status_gauges(
+-        &mut self,
+-        features: &mut LoadedStorageFeatures,
+-    ) -> Result<(), MigrationError> {
+-        let db = self.partition_db().clone();
+-        let partition_id = db.partition().id();
+-        let (start, end) = legacy_status_gauge_range(partition_id);
+-        let mut batch = WriteBatch::default();
+-        let marker = features.append_legacy_status_gauges_removal(
+-            db.cf_handle(),
+-            &mut batch,
+-            partition_id,
+-        )?;
+-        batch.delete_range_cf(db.cf_handle(), &start, &end);
+-        let mut options = rocksdb::WriteOptions::default();
+-        options.disable_wal(true);
+-        let lease = db
+-            .gate()
+-            .try_acquire()
+-            .ok_or(StorageError::OperationalError)?;
+-        db.rocksdb()
+-            .write_batch_leased(
+-                "legacy-status-gauges-removal",
+-                Priority::High,
+-                IoMode::Default,
+-                options,
+-                batch,
+-                lease,
+-            )
+-            .await
+-            .map_err(|err| StorageError::Generic(err.into()))?;
+-        if marker {
+-            features.mark_persisted();
+-            self.set_storage_features(*features.enabled());
+-            warn!(
+-                partition_id = %partition_id,
+-                "Deleted the status gauges kept before the index and statistics registry"
+-            );
+-        }
 -        Ok(())
--    } else {
--        Err(ProcessorError::MissingRequiredFeatures { missing })
-+    let mut missing = missing_features(features, required).peekable();
-+    if missing.peek().is_none() {
-+        return Ok(());
-     }
-+    Err(ProcessorError::MissingRequiredFeatures {
-+        missing: missing.collect(),
-+    })
- }
- 
- #[cfg(test)]
- mod tests {
-     use restate_types::partitions::{PartitionFeatureChange, PersistedFeatures};
-+    use restate_types::sharding::PartitionId;
-+    use restate_wal_protocol::v2::CommandKind;
- 
--    use super::check_on_startup;
-+    use super::{CommandCheck, check_on_startup};
-     use crate::partition::ProcessorError;
- 
-     #[test]
-@@ -89,4 +162,33 @@ mod tests {
-         // Nothing is required.
-         assert!(check_on_startup(&features, &[]).is_ok());
-     }
-+
-+    #[test]
-+    fn only_control_commands_apply_while_a_required_feature_is_missing() {
-+        let required = [PartitionFeatureChange::EnableByteOffsets];
-+        let mut features = PersistedFeatures::default();
-+        let mut check = CommandCheck::new(PartitionId::MIN, &features, &required);
-+
-+        for kind in [CommandKind::AnnounceLeader, CommandKind::VersionBarrier] {
-+            assert!(check.check(kind, &features, &required).is_ok());
-+        }
-+        assert!(matches!(
-+            check.check(CommandKind::Invoke, &features, &required),
-+            Err(ProcessorError::MissingRequiredFeatures { missing })
-+                if missing == required
-+        ));
+-    }
+-}
+-
+-/// The key range holding every legacy status gauge of `partition_id`: from the
+-/// partition's prefix up to, excluding, the next prefix in byte order.
+-fn legacy_status_gauge_range(partition_id: PartitionId) -> (Vec<u8>, Vec<u8>) {
+-    let start = legacy_status_gauge_prefix(partition_id);
+-    // The prefix plus one as a big-endian integer. The padding bytes are zero,
+-    // so a carry never reaches the key kind.
+-    let mut end = start.clone();
+-    for byte in end.iter_mut().rev() {
+-        if *byte == u8::MAX {
+-            *byte = 0;
+-        } else {
+-            *byte += 1;
+-            break;
+-        }
+-    }
+-    (start, end)
+-}
+-
+-/// `key kind (2) | padding (2) | partition id (2)` of the retired layout.
+-#[allow(deprecated)]
+-fn legacy_status_gauge_prefix(partition_id: PartitionId) -> Vec<u8> {
+-    let mut prefix = Vec::with_capacity(6);
+-    prefix.extend_from_slice(KeyKind::LegacyStats.as_bytes());
+-    prefix.extend_from_slice(&[0, 0]);
+-    prefix.extend_from_slice(&(*partition_id).to_be_bytes());
+-    prefix
+-}
+-
+-/// A legacy status gauge key of the retired layout, `key kind (2) | paddin
 ```
 
----
-
-### Incident Patch 3: `ee44eb6a` (2026-11-16)
-**Commit Message**: [Worker] Refuse to start partitions that lack required features
-
-Add REQUIRED_PARTITION_FEATURES, the partition features a server
-requires because it no longer has the logic they retire. A partition
-processor whose store has applied a version barrier but lacks one of
-them now refuses to start with MissingRequiredFeatures. The manager
-raises a blocked flare and retries at maximum backoff. Dropping the
-local partition store clears the flare.
-
-The list is empty, so nothing changes yet. A later release adds a
-feature to it once the previous release enables it everywhere.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `crates/types/src/partitions/features.rs` (modified, +11/-0)
+**File**: `crates/partition-store/src/keys.rs` (modified, +5/-5)
 ```diff
-@@ -105,6 +105,17 @@ pub enum PartitionFeatureChange {
-     EnableInvocationStatusOutputBlob = 10,
- }
+@@ -293,9 +293,9 @@ pub enum KeyKind {
+     /// index ID (see `crate::stats`).
+     Stats,
+     /// Retired. A pre-release build kept statistics under this kind with a
+-    /// different layout. Nothing decodes or writes them, a later commit deletes
+-    /// them when a store opens, and the bytes are never reused.
+-    #[deprecated(note = "statistics of a pre-release build; deleted at open, never read")]
++    /// different layout. Nothing decodes, writes or deletes them: leftover keys
++    /// stay as dead data, and the bytes are never reused.
++    #[deprecated(note = "statistics of a pre-release build; never read or written")]
+     LegacyStats,
  
-+/// The partition features this server requires. Each one retires logic this server no longer
-+/// has, such as commands, command variants or state formats. A partition processor that lacks one
-+/// of them refuses to start once it has applied a version barrier, and refuses to apply any
-+/// command other than `AnnounceLeader` or `VersionBarrier` before then.
-+///
-+/// A release may only add a feature here once the previous release enables it on every
-+/// partition, so that a rolling upgrade or a rollback never runs a partition without it.
-+///
-+/// *Since v1.8.2*
-+pub const REQUIRED_PARTITION_FEATURES: &[PartitionFeatureChange] = &[];
-+
- impl PartitionFeatureChange {
-     /// The raw ID used on the wire.
-     pub fn id(self) -> u16 {
-```
-
-**File**: `crates/worker/src/metric_definitions.rs` (modified, +1/-0)
-```diff
-@@ -31,6 +31,7 @@ pub const FLARE_REASON_VERSION_BARRIER: &str = "version_barrier";
- pub const FLARE_REASON_AHEAD_OF_LOG: &str = "ahead_of_log";
- pub const FLARE_REASON_MIGRATION_BARRIER: &str = "migration_barrier";
- pub const FLARE_REASON_SNAPSHOT_UNAVAILABLE: &str = "snapshot-unavailable";
-+pub const FLARE_REASON_MISSING_REQUIRED_FEATURES: &str = "missing_required_features";
- 
- pub const PARTITION_APPLY_COMMAND: &str = "restate.partition.apply_command_duration.seconds";
- pub const PARTITION_WRITE_BATCH_SIZE_BYTES: &str = "restate.partition.write_batch_size.bytes";
-```
-
-**File**: `crates/worker/src/partition/mod.rs` (modified, +9/-0)
-```diff
-@@ -366,6 +366,15 @@ pub enum ProcessorError {
-         "partition is blocked; restate-server cannot perform data migration. reason='{reason}'"
-     )]
-     MigrationBarrier { reason: String },
-+    /// *Since v1.8.2*
-+    #[error(
-+        "partition is blocked; restate-server requires partition features {missing:?} that the \
-+         partition has not enabled; restore the partition from a snapshot that has them, or run \
-+         the previous restate-server version until it has enabled them"
-+    )]
-+    MissingRequiredFeatures {
-+        missing: Vec<PartitionFeatureChange>,
-+    },
-     #[error(transparent)]
-     Leadership(#[from] leadership::Error),
-     #[error(transparent)]
-```
-
-**File**: `crates/worker/src/partition/processor.rs` (modified, +1/-0)
-```diff
-@@ -28,6 +28,7 @@ mod dedup;
- mod fsm;
- pub mod leadership;
- mod outbox;
-+pub mod required_features;
- mod status;
- 
- // Re-exports
-```
-
-**File**: `crates/worker/src/partition/processor/context.rs` (modified, +7/-1)
-```diff
-@@ -20,7 +20,7 @@ use restate_storage_api::fsm_table::FsmPosition;
- use restate_types::cluster::cluster_state::PartitionProcessorStatus;
- use restate_types::identifiers::LeaderEpoch;
- use restate_types::logs::{LogId, Lsn};
--use restate_types::partitions::{Partition, PersistedFeatures};
-+use restate_types::partitions::{Partition, PersistedFeatures, REQUIRED_PARTITION_FEATURES};
- use restate_types::sharding::{KeyRange, PartitionId};
- use restate_types::{SemanticRestateVersion, Version};
- use restate_util_time::DurationExt;
-@@ -36,6 +36,7 @@ use crate::partition::leadership::trim_queue::{HasTrimQueue, TrimQueue};
- 
- use super::dedup::Dedup;
- use super::outbox::Outbox;
-+use super::required_features;
- use super::status::{HasStatus, HasStatusMut, Status};
- use super::{DedupAccess, DedupMut, Fsm, HasDedup, HasDedupMut};
- 
-@@ -84,6 +85,11 @@ impl ProcessorRawContext {
-             });
+     /// The partition's registry records: the registry, its walks and its
+@@ -463,8 +463,8 @@ impl KeyKind {
+             KeyKind::VQueueMeta => vqueue_meta_merge::full_merge(key, existing_val, operands),
+             KeyKind::Blob => blob_table::merge::full_merge(key, existing_val, operands),
+             KeyKind::Stats => crate::stats::full_merge(key, existing_val, operands),
+-            // A later commit deletes retired keys at open. Until then, keep whatever
+-            // is stored rather than failing the merge, which would fail the compaction.
++            // Leftover retired keys stay: keep whatever is stored rather than
++            // failing the merge, which would fail the compaction.
+             KeyKind::LegacyStats => Some(existing_val.unwrap_or_default().to_vec()),
+             _ => None,
          }
- 
-+        required_features::check_on_startup(
-+            fsm_cache.enabled_features(),
-+            REQUIRED_PARTITION_FEATURES,
-+        )?;
-+
-         let dedup_cache = Dedup::create(partition_store).await?;
- 
-         let outbox = Outbox::create(partition_store).await?;
 ```
 
-**File**: `crates/worker/src/partition/processor/required_features.rs` (added, +92/-0)
+**File**: `crates/partition-store/src/partition_store.rs` (modified, +0/-6)
 ```diff
-@@ -0,0 +1,92 @@
-+// Copyright (c) 2023 - 2026 Restate Software, Inc., Restate GmbH.
-+// All rights reserved.
-+//
-+// Use of this software is governed by the Business Source License
-+// included in the LICENSE file.
-+//
-+// As of the Change Date specified in that file, in accordance with
-+// the Business Source License, use of this software will be governed
-+// by the Apache License, Version 2.0.
-+
-+//! Checks that a partition has the features this server requires
-+//! ([`REQUIRED_PARTITION_FEATURES`](restate_types::partitions::REQUIRED_PARTITION_FEATURES)).
-+
-+use restate_types::partitions::{PartitionFeatureChange, PersistedFeatures};
-+use restate_worker_api::processor::PartitionFeatures;
-+
-+use crate::partition::ProcessorError;
-+
-+/// The features in `required` that `features` lacks, in the order of `required`.
-+pub fn missing_features(
-+    features: &PersistedFeatures,
-+    required: &[PartitionFeatureChange],
-+) -> Vec<PartitionFeatureChange> {
-+    required
-+        .iter()
-+        .copied()
-+        .filter(|feature| !features.has_feature(*feature))
-+        .collect()
-+}
-+
-+/// Checks a partition's features before the processor reads its log.
-+///
-+/// A partition stores features only once it applies a version barrier that enables one, so a
-+/// partition without any has applied no barrier yet. It may still enable the required features
-+/// with its first barrier; until then, the processor refuses every command other than
-+/// `AnnounceLeader` and `VersionBarrier`. A partition with features but without a required one
-+/// has applied a barrier without it, and may hold state this server can no longer process.
-+pub fn check_on_startup(
-+    features: &PersistedFeatures,
-+    required: &[PartitionFeatureChange],
-+) -> Result<(), ProcessorError> {
-+    if *features == PersistedFeatures::default() {
-+        return Ok(());
-+    }
-+    check(features, required)
-+}
-+
-+fn check(
-+    features: &PersistedFeatures,
-+    required: &[PartitionFeatureChange],
-+) -> Result<(), ProcessorError> {
-+    let missing = missing_features(features, required);
-+    if missing.is_empty() {
-+        Ok(())
-+    } else {
-+        Err(ProcessorError::MissingRequiredFeatures { missing })
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use restate_types::partitions::{PartitionFeatureChange, PersistedFeatures};
-+
-+    use super::check_on_startup;
-+    use crate::partition::ProcessorError;
-+
-+    #[test]
-+    fn startup_requires_features_once_a_barrier_was_applied() {
-+        let required = [
-+            PartitionFeatureChange::EnableJournalV2,
-+            PartitionFeatureChange::EnableByteOffsets,
-+        ];
-+
-+        // No barrier applied yet: the first barrier may still enable the required features.
-+        assert!(check_on_startup(&PersistedFeatures::default(), &required).is_ok());
-+
-+        // A barrier was applied without one of the required features.
-+        let mut features = PersistedFeatures::default();
-+        PartitionFeatureChange::EnableJournalV2.apply_to(&mut features);
-+        assert!(matches!(
-+            check_on_startup(&features, &required),
-+            Err(ProcessorError::MissingRequiredFeatures { missing })
-+                if missing == [PartitionFeatureChange::EnableByteOffsets]
-+        ));
-+
-+        PartitionFeatureChange::EnableByteOffsets.apply_to(&mut features);
-+        assert!(check_on_startup(&features, &required).is_ok());
-+
-+        // Nothing is required.
-+        assert!(check_on_startup(&features, &[]).is_ok());
-+    }
-+}
+@@ -736,12 +736,6 @@ impl PartitionStore {
+         // below mutates the store.
+         self.validate_registry(storage_features.enabled())?;
+ 
+-        // Registered indexes replace the legacy status gauges. Delete them once
+-        // every compatibility check above passed, before any family can be
+-        // activated below.
+-        self.remove_legacy_status_gauges(&mut storage_features)
+-            .await?;
+-
+         // Changes might be empty, but storage_features can still be dirty due to the automatic
+         // convergence that happens based on storage-version or if the store is empty.
+         let features_to_enable =
 ```
 
-**File**: `crates/worker/src/partition_processor_manager.rs` (modified, +13/-5)
+**File**: `crates/partition-store/src/registry.rs` (modified, +3/-3)
 ```diff
-@@ -89,11 +89,12 @@ use restate_worker_api::{PartitionReadError, ProcessorsManagerCommand, Processor
+@@ -95,9 +95,9 @@ pub fn fill_capability(name: &str) -> Option<bool> {
+ /// and statistic (1–3) identities that predate the registry.
+ ///
+ /// This floor constrains registry envelopes only: an ID below it is invalid.
+-/// Opening a partition deletes the legacy status gauges
+-/// (`PartitionStore::remove_legacy_status_gauges`); keys under the static index
+-/// identities are not handled here.
++/// Neither the legacy status gauges, which stay under their retired key kind
++/// (`KeyKind::LegacyStats`), never read, nor keys under the static index
++/// identities are handled here.
+ pub const FIRST_ID: u32 = 64;
  
- use crate::metric_definitions::{
-     ERROR_STOP, FLARE_REASON_AHEAD_OF_LOG, FLARE_REASON_MIGRATION_BARRIER,
--    FLARE_REASON_SNAPSHOT_UNAVAILABLE, FLARE_REASON_VERSION_BARRIER, GAP_STOP, NORMAL_STOP,
--    NUM_ACTIVE_PARTITION_LEADERS, NUM_ACTIVE_PARTITIONS, NUM_PARTITIONS, PARTITION_APPLIED_LSN_LAG,
--    PARTITION_BLOCKED_FLARE, PARTITION_LABEL, PARTITION_NUM_UNKNOWN_APPLIED_LSN_LAG,
--    PARTITION_START, PARTITION_STOP, PARTITION_TIME_SINCE_LAST_STATUS_UPDATE, REASON_LABEL,
--    SNAPSHOT_AGE, STARTUP_ERROR_STOP, TYPE_LABEL,
-+    FLARE_REASON_MISSING_REQUIRED_FEATURES, FLARE_REASON_SNAPSHOT_UNAVAILABLE,
-+    FLARE_REASON_VERSION_BARRIER, GAP_STOP, NORMAL_STOP, NUM_ACTIVE_PARTITION_LEADERS,
-+    NUM_ACTIVE_PARTITIONS, NUM_PARTITIONS, PARTITION_APPLIED_LSN_LAG, PARTITION_BLOCKED_FLARE,
-+    PARTITION_LABEL, PARTITION_NUM_UNKNOWN_APPLIED_LSN_LAG, PARTITION_START, PARTITION_STOP,
-+    PARTITION_TIME_SINCE_LAST_STATUS_UPDATE, REASON_LABEL, SNAPSHOT_AGE, STARTUP_ERROR_STOP,
-+    TYPE_LABEL,
- };
- use crate::partition::{LeadershipInfo, NodeContext, ProcessorError};
- use crate::partition_processor_manager::processor_state::{
-@@ -703,6 +704,12 @@ where
-                                     error!(%partition_id, "Partition processor start error: {e}");
-                                     PostStopAction::Restart(RestartDelay::MaxBackoff)
-                                 }
-+                                Err(e @ ProcessorError::MissingRequiredFeatures { .. }) => {
-+                                    counter!(PARTITION_STOP, PARTITION_LABEL => partition_id.to_string(), TYPE_LABEL => ERROR_STOP).increment(1);
-+                                    gauge!(PARTITION_BLOCKED_FLARE, PARTITION_LABEL => partition_id.to_string(), REASON_LABEL => FLARE_REASON_MISSING_REQUIRED_FEATURES).set(1);
-+                                    error!(%partition_id, "Partition processor start error: {e}");
-+                                    PostStopAction::Restart(RestartDelay::MaxBackoff)
-+                                }
-                                 Err(e @ ProcessorError::PartitionAheadOfLog { .. }) => {
-                                     counter!(PARTITION_STOP, PARTITION_LABEL => partition_id.to_string(), TYPE_LABEL => ERROR_STOP).increment(1);
-                                     gauge!(PARTITION_BLOCKED_FLARE, PARTITION_LABEL => partition_id.to_string(), REASON_LABEL => FLARE_REASON_AHEAD_OF_LOG).set(1);
-@@ -1694,6 +1701,7 @@ where
-         if result.is_ok() {
-             // the partition can only have been blocked on data we just deleted
-             gauge!(PARTITION_BLOCKED_FLARE, PARTITION_LABEL => partition_id.to_string(), REASON_LABEL => FLARE_REASON_AHEAD_OF_LOG).set(0);
-+            gauge!(PARTITION_BLOCKED_FLARE, PARTITION_LABEL => partition_id.to_string(), REASON_LABEL => FLARE_REASON_MISSING_REQUIRED_FEATURES).set(0);
-         }
+ /// The first walk ID the registry issues: a store without a registry has
+```
+
+**File**: `crates/partition-store/src/registry/reconcile.rs` (modified, +3/-11)
+```diff
+@@ -77,9 +77,9 @@
+ //! effect depends on them, and a failed flush publishes nothing.
+ //!
+ //! Reconciliation, from its reads to that publication, is work of the
+-//! partition's session, like the legacy cleanup: closing the partition waits for
+-//! it, and a closed partition rejects it with `OperationalError`, so the handle
+-//! of a closed partition can neither write nor publish into a later session.
++//! partition's session: closing the partition waits for it, and a closed
++//! partition rejects it with `OperationalError`, so the handle of a closed
++//! partition can neither write nor publish into a later session.
+ //!
+ //! Walks do not run here. They run in the background, a slice per commit,
+ //! through the walk engine (see [`crate::walk::engine`]) once the processor is
+@@ -4627,10 +4627,6 @@ mod open_tests {
+         invalid.register("stat/1", IndexKind::Aggregate).unwrap();
+         invalid.next_id = 10;
+         write_unflushed(&db, &invalid, &Walks::default());
+-        // A legacy gauge, which a successful open would delete first.
+-        let legacy = crate::features::legacy_status_gauge_key(db.partition().id(), 1);
+-        let raw = db.rocksdb().inner().as_raw_db();
+-        raw.put_cf(db.cf_handle(), &legacy, b"value").unwrap();
+         let ledger = |db: &PartitionDb| {
+             serde_json::to_value(get_storage_features_from_partition_db(db).unwrap()).unwrap()
+         };
+@@ -4647,10 +4643,6 @@ mod open_tests {
+             "the_registry_fails_the_open: {error}"
+         );
+         assert_eq!(ledger(&db), before, "no_feature_was_enabled");
+-        assert!(
+-            raw.get_cf(db.cf_handle(), &legacy).unwrap().is_some(),
+-            "no_legacy_gauge_was_deleted"
+-        );
+         assert!(
+             get_registry(&db).is_err(),
+             "the_invalid_registry_is_left_as_is"
+```
+
+**File**: `crates/partition-store/src/stats.rs` (modified, +3/-1)
+```diff
+@@ -32,7 +32,9 @@
+ //! stored value.
+ //!
+ //! `KeyKind::LegacyStats` is the retired layout a pre-release build used. It is
+-//! never decoded here; a later commit deletes such keys when a store opens.
++//! never decoded here. Restate 1.8.2 leaves such keys, and their storage feature
++//! marker, in place: dead data that nothing reads. A store that kept legacy
++//! gauges has them reset with the legacy build's reset option before upgrading.
  
-         if let Some(pending) = pending {
+ pub mod aggregated;
+ mod codec;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6060** (2026-11-26): [QueryEngineV2] Narrow invocation status indexes by stage and effective status (@AhmedSoliman)
-- **PR #6059** (2026-11-26): [QueryEngineV2] Read the newest entries through the creation index (@AhmedSoliman)
-- **PR #6058** (2026-11-26): [PartitionStore] Expire dropped indexes from the registry after the job retention (@AhmedSoliman)
-- **PR #6057** (2026-11-26): [QueryEngine] Add a switch to turn off index reads (@AhmedSoliman)
-- **PR #6055** (2026-11-26): [PartitionStore] Group the partition's shared registry state (@AhmedSoliman)
-- **PR #6054** (2026-11-26): [PartitionStore] Build entry indexes and statistics only after the vqueues migration (@AhmedSoliman)
+- **PR #6080** (2026-11-29): [PartitionStore] Drop finished indexes' tokens from the entries a backfill fills (@AhmedSoliman)
+- **PR #6079** (2026-11-29): [PartitionStore] Stop deleting the legacy status gauges at every open (@AhmedSoliman)
+- **PR #6078** (2026-11-29): [QueryEngineV2] Read invocations from the entry indexes' keys alone where they cover the query (@AhmedSoliman)
+- **PR #6077** (2026-11-29): [QueryEngineV2] Read the transition index for a LIMIT without ORDER BY like its sibling (@AhmedSoliman)
+- **PR #6076** (2026-11-29): [QueryEngineV2] Narrow the invocations' status index by completed (@AhmedSoliman)
+- **PR #6075** (2026-11-28): [QueryEngineV2] Choose index reads from the index declarations (@AhmedSoliman)
 
 ---
 
@@ -2733,64 +2261,39 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PartitionStore] Restore partitions lacking required features from a snapshot
+## X. [PartitionStore] Drop finished indexes' tokens from the entries a backfill fills
 
 **RULE**:
-When implementing operations in `crates/partition-store/src/partition_store_manager.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/partition-store/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e667b46a`: [PartitionStore] Restore partitions lacking required features from a snapshot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `734e8c32`: [PartitionStore] Drop finished indexes' tokens from the entries a backfill fills. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/partition-store/src/partition_store_manager.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/partition-store/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use restate_types::partitions::{Partition, PartitionFeatureChange};
-        self.open_cancellable(partition, target_lsn, &[], &CancellationToken::new())
-    ///
-    /// If the local store lacks one of `required_features`, it is replaced by the newest snapshot
-    /// that has them. If no snapshot has them, the local store is opened as it is. Without a
-    /// local store to fall back to, the newest snapshot is restored whether it has them or not.
-    /// The caller decides what to do with a store that lacks them.
-        required_features: &[PartitionFeatureChange],
-        // If we already have the partition locally and it meets the fast-forward target and has the
-        // required features, then we simply return it.
-        // A local store that meets the target LSN but lacks required features. It is used if no
-        // snapshot has the features either.
-        let mut local_store = None;
-            let meets_target_lsn = match target_lsn {
-                None => true,
-                    my_applied_lsn.unwrap_or(Lsn::INVALID) >= min_applied_lsn
-                }
-            };
-            if meets_target_lsn {
-                if required_features.is_empty() {
-             
+dropped; the next write, or the next fill by another build, then drops it. Each
+source table stores its tokens in its own rows; for the example, that is the
+`entry_status` header.
+   one commit. A fill keeps the row's tokens of indexes still Backfilling, as a
+   write does, and drops only the others: a Complete or dropped index never
+   reads a token again (rule 3), and its ID never returns (rule 2). Dropping the
+   token of an index still Backfilling would make its walk fill the row twice.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use restate_types::partitions::Partition;
-        self.open_cancellable(partition, target_lsn, &CancellationToken::new())
-        // If we already have the partition locally and we don't have a fast-forward target, or the
-        // store already meets the target LSN requirement, then we simply return it.
-            // we have a database, but perhaps it doesn't meet the min_applied_lsn requirement?
-            match target_lsn {
-                None => return Ok(partition_store),
-                    if my_applied_lsn.unwrap_or(Lsn::INVALID) >= min_applied_lsn {
-                        // We have an initialized partition store, and no fast-forward target - go on and open it.
-                        return Ok(partition_store);
-                    }
-        // target-lsn target higher than our local state (probably due to seeing a log trim-gap).
-        // Attempt to get a suitable snapshot from the repository:
-            .download_snapshot(partition.partition_id, target_lsn, cancellation)
+dropped; the next write then drops it. Each source table stores its tokens in
+its own rows; for the example, that is the `entry_status` header.
+   one commit. A fill keeps the tokens the row already holds.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e667b46a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `734e8c32` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

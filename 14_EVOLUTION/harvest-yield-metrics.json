@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T10:04:26.076Z",
-  "total_cycles_completed": 13568,
-  "total_learnings_persisted": 13568,
-  "total_rules_promoted": 12169,
+  "last_updated": "2026-11-29T10:30:13.157Z",
+  "total_cycles_completed": 13570,
+  "total_learnings_persisted": 13570,
+  "total_rules_promoted": 12170,
   "history": [
-    {
-      "timestamp": "2026-11-28T18:36:20.005Z",
-      "repository": "gauthierpiarrette/highball",
-      "learningId": "learn-github-gauthierpiarrette-highball",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T18:36:30.232Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T18:45:10.760Z",
       "repository": "openai/clip-vit-large-patch14",
@@ -1403,6 +1389,20 @@
       "repository": "Viggle/Viggle-Remake",
       "learningId": "learn-huggingface-viggle-viggle-remake",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T10:30:10.825Z",
+      "repository": "audio-cpp/audio.cpp-gguf",
+      "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T10:30:13.157Z",
+      "repository": "restatedev/restate",
+      "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

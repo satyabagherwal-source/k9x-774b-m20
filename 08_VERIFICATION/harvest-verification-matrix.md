@@ -14313,3 +14313,5 @@
 | `CYCLE-20261129-GZMP` | `2026-11-29T09:41:57.217Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11232` | Yes (`2e6391e4...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T09:42:34.454Z` | `topgrade-rs-topgrade` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1D25D05E` [Domain D] | Yes (`13c723a5...`) |
 | `CYCLE-20261129-9WEO` | `2026-11-29T10:04:26.064Z` | `Viggle/Viggle-Remake` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md` | Yes (`54c99a8a...`) |
+| `CYCLE-20261129-70CE` | `2026-11-29T10:30:10.814Z` | `audio-cpp/audio.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md` | Yes (`12890782...`) |
+| `CYCLE-20261129-7257` | `2026-11-29T10:30:13.147Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11233` | Yes (`16c47668...`) |

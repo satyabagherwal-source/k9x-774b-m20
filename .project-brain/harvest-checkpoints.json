@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T10:04:26.079Z",
+  "last_updated": "2026-11-29T10:30:13.160Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "1dedc67ed333f66876787e9aa49f699499130574dd68fa5705b84e556e2e1a3c",
-      "verified_at": "2026-11-28T05:33:42.414Z",
+      "content_hash": "16c476683a54b695f5d6253025029f4bd6d9e21a6e908c312e6d91544f945044",
+      "verified_at": "2026-11-29T10:30:13.159Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T05:33:42.414Z"
+      "last_updated": "2026-11-29T10:30:13.159Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -18351,14 +18351,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-audio-cpp-audio-cpp-gguf",
-      "content_hash": "5488245aac775509a9818d73be8ee766e54ca453ed332497117ef7d5552e8262",
-      "verified_at": "2026-11-26T01:53:24.127Z",
+      "content_hash": "1289078274eef4c5a5887b15dab3be6ca445a961d36143757f11b4412e46f79f",
+      "verified_at": "2026-11-29T10:30:10.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T01:53:24.127Z"
+      "last_updated": "2026-11-29T10:30:10.827Z"
     },
     "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF": {
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
