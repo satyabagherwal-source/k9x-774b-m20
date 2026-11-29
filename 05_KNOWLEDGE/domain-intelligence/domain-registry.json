@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T00:28:30.613Z",
-  "total_records": 2940,
+  "last_updated": "2026-11-29T00:38:20.227Z",
+  "total_records": 2942,
   "domains": {
     "A": {
       "total": 29,
@@ -1800,7 +1800,7 @@
       ]
     },
     "H": {
-      "total": 718,
+      "total": 720,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2519,7 +2519,9 @@
         "domain_intelligence-technical-construction-intelligence-callstack-react-native-builder-bob-learnings",
         "DOM-H-CE212697",
         "DOM-H-353E0308",
-        "DOM-H-63F13C7F"
+        "DOM-H-63F13C7F",
+        "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva"
       ]
     },
     "I": {
@@ -29545,8 +29547,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-in.md",
       "repository": "LiquidAI/LFM3-1.7B",
-      "content_hash": "20c92a4eff9be4c051490793c76c6a5c8734e9a4430fbd1e1f5f0a2f6f40ceb2",
-      "created_at": "2026-11-25T10:57:39.329Z"
+      "content_hash": "cc17562dc0dc8420083ce960b8fdc150da55caf504ac705d8f72290ba85ffe56",
+      "created_at": "2026-11-29T00:38:05.822Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants",
@@ -29554,8 +29556,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-learnings-research-knowledge-intelligence-hf-liquidai-lfm3.md",
       "repository": "hf-liquidai-lfm3-1.7b-learnings",
-      "content_hash": "e68d07a286efad167c2b90cd432081d5e9e866722489a3b73eb4157a1043992a",
-      "created_at": "2026-11-25T10:58:05.357Z"
+      "content_hash": "8f6fbb23f9136f053b94e4fa97be6f3188426e062776b0baae2990abbfc2ba4e",
+      "created_at": "2026-11-29T00:38:18.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants",
@@ -34070,8 +34072,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a4e5f4369a382f852244912cd5c356f2fb27b0c7feadd2cc5caf6c5b62dd553c",
-      "created_at": "2026-11-28T19:27:27.460Z"
+      "content_hash": "8671cb37c97297d7feea366a3fbfeb640c5cc5933b508946a923db3632a00ec0",
+      "created_at": "2026-11-29T00:38:20.227Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -50022,6 +50024,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T00:01:32.935Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: erkamyaman/rust-anything Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-rust-anything-technical-construction-intelligence-erkamyaman-rust-any.md",
+      "repository": "erkamyaman/rust-anything",
+      "content_hash": "cf395aa2758e65ba5653a53fc500f77d34aba2220f700f9834afc83334575a43",
+      "created_at": "2026-11-29T00:38:07.900Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-rust-anything-learnings-technical-construction-intelligence-erkamyama.md",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "content_hash": "464ce582ac58c78f2f802a2bad4bf50857f1dd2577006095c02370cc05785ceb",
+      "created_at": "2026-11-29T00:38:17.909Z"
     }
   }
 }

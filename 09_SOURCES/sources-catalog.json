@@ -11365,8 +11365,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B",
     "sourceVersion": "hf-liquidai-lfm3-1.7b",
     "license": "Open-Source",
-    "contentHash": "40b7aa58f617ba8f8797dad7b6d57284f9a8897ce5f4104f44be99b2233d4aa5",
-    "lastHarvestedAt": "2026-11-25T10:57:39.058Z",
+    "contentHash": "3b54f65d62289fca42d9cacabcbc5ad42b08767a1ff5b97fa5f16c5b47041ee0",
+    "lastHarvestedAt": "2026-11-29T00:38:05.464Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b"
   },
   "michael-denyer-pstack-claude": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "bedff729",
+    "sourceVersion": "7314757b",
     "license": "Apache-2.0",
-    "contentHash": "5a606e16cc9479738e7f40e75826bd79cd2cddc99f813b241c7af41464c459f0",
-    "lastHarvestedAt": "2026-11-27T21:11:19.781Z",
+    "contentHash": "7228861f287cab94141e59b6857e9327a201cc9d344d3f060364fb8154429dd8",
+    "lastHarvestedAt": "2026-11-29T00:38:07.270Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

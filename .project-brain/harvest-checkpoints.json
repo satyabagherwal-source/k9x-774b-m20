@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T00:28:20.508Z",
+  "last_updated": "2026-11-29T00:38:07.281Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17076,14 +17076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b",
-      "content_hash": "40b7aa58f617ba8f8797dad7b6d57284f9a8897ce5f4104f44be99b2233d4aa5",
-      "verified_at": "2026-11-25T10:57:39.074Z",
+      "content_hash": "3b54f65d62289fca42d9cacabcbc5ad42b08767a1ff5b97fa5f16c5b47041ee0",
+      "verified_at": "2026-11-29T00:38:05.475Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T10:57:39.074Z"
+      "last_updated": "2026-11-29T00:38:05.475Z"
     },
     "michael-denyer/pstack-claude": {
       "repository": "michael-denyer/pstack-claude",
@@ -19461,14 +19461,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-rust-anything",
-      "content_hash": "5a606e16cc9479738e7f40e75826bd79cd2cddc99f813b241c7af41464c459f0",
-      "verified_at": "2026-11-27T21:11:19.791Z",
+      "content_hash": "7228861f287cab94141e59b6857e9327a201cc9d344d3f060364fb8154429dd8",
+      "verified_at": "2026-11-29T00:38:07.280Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T21:11:19.791Z"
+      "last_updated": "2026-11-29T00:38:07.280Z"
     },
     "akhaliq/MiniMax-H3-Image-Character-Swap": {
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",

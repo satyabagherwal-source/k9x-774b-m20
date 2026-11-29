@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T00:28:30.823Z",
+  "last_updated": "2026-11-29T00:38:20.751Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27363,
+  "total_items": 27368,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fe59b3e1bb8f0f6df13e133f5fe6394b5afd7855c8d56f6785f5df306c8bffb",
+      "content_hash": "4a6f7ea8b6156c87d3920c6664106178aa2598ab7f89ef0148d0cfc5b6e6a175",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T19:27:27.676Z"
+      "persisted_at": "2026-11-29T00:38:20.503Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f8abba1a5bf6fb9423b4120c4f601e88c9d9adfb1e9b3b16dca873c72f89e1b",
+      "content_hash": "2ecbf965c22d5d19163722c0e1272ce4bf6a20458d69f491426e09fb29b20e35",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T19:27:27.869Z"
+      "persisted_at": "2026-11-29T00:38:20.751Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -285335,7 +285335,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
       "source_version": "hf-liquidai-lfm3-1.7b",
-      "content_hash": "40b7aa58f617ba8f8797dad7b6d57284f9a8897ce5f4104f44be99b2233d4aa5",
+      "content_hash": "3b54f65d62289fca42d9cacabcbc5ad42b08767a1ff5b97fa5f16c5b47041ee0",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md",
       "promoted_rules": [],
@@ -285344,7 +285344,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T10:57:38.764Z",
+      "verified_at": "2026-11-29T00:38:05.108Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285361,9 +285361,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B Core Invariants",
       "repository": "LiquidAI/LFM3-1.7B",
       "source_version": "hf-liquidai-lfm3-1.7b",
-      "content_hash": "20c92a4eff9be4c051490793c76c6a5c8734e9a4430fbd1e1f5f0a2f6f40ceb2",
+      "content_hash": "cc17562dc0dc8420083ce960b8fdc150da55caf504ac705d8f72290ba85ffe56",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T10:57:39.329Z"
+      "persisted_at": "2026-11-29T00:38:05.822Z"
     },
     "rule-9040": {
       "learning_id": "rule-9040",
@@ -285451,9 +285451,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-1.7b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e68d07a286efad167c2b90cd432081d5e9e866722489a3b73eb4157a1043992a",
+      "content_hash": "8f6fbb23f9136f053b94e4fa97be6f3188426e062776b0baae2990abbfc2ba4e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T10:58:05.357Z"
+      "persisted_at": "2026-11-29T00:38:18.820Z"
     },
     "candidate_directive-kubeletproxy-match-allowed-node-proxy-subpaths-exactly": {
       "item_id": "candidate_directive-kubeletproxy-match-allowed-node-proxy-subpaths-exactly",
@@ -297807,8 +297807,8 @@
       "slug": "erkamyaman-rust-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/rust-anything",
-      "source_version": "bedff729",
-      "content_hash": "5a606e16cc9479738e7f40e75826bd79cd2cddc99f813b241c7af41464c459f0",
+      "source_version": "7314757b",
+      "content_hash": "7228861f287cab94141e59b6857e9327a201cc9d344d3f060364fb8154429dd8",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "promoted_rules": [
@@ -297851,6 +297851,11 @@
           "number": 10964,
           "title": "Lessons from other porting skills: end state, reviewer report, language guides,",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11181,
+          "title": "exclude =begin/=end block comments from LOC count",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -297858,7 +297863,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T21:11:19.438Z",
+      "verified_at": "2026-11-29T00:38:06.936Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297912,10 +297917,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-rust-anything-verification-protocol-empirical-defect-shield-for-erkam.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/rust-anything",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "bedff729",
-      "content_hash": "413f0fa41cd71e0b87b2edd13530326b91c1a1e12847e7fc22b2cf2b97691af0",
+      "source_version": "7314757b",
+      "content_hash": "aa1000f61bf47d302bed76cb28218eb3c22732f85b3ca65d9b447afb04455a0a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:11:20.666Z"
+      "persisted_at": "2026-11-29T00:38:08.178Z"
     },
     "rule-9273": {
       "learning_id": "rule-9273",
@@ -297963,9 +297968,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-rust-anything-learnings",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d8b154762f83ca96f9c586915ca6ee322b0d98fe7fad2a6a01300d6b876c946",
+      "content_hash": "78cb27cbabccae186854e2d6415174a0dc972f2da18d33c65bd243a3466b0055",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:11:32.127Z"
+      "persisted_at": "2026-11-29T00:38:18.205Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-",
@@ -302282,9 +302287,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4e5f4369a382f852244912cd5c356f2fb27b0c7feadd2cc5caf6c5b62dd553c",
+      "content_hash": "8671cb37c97297d7feea366a3fbfeb640c5cc5933b508946a923db3632a00ec0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T19:27:27.460Z"
+      "persisted_at": "2026-11-29T00:38:20.227Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -364130,13 +364135,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Y3GB-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1VYJ-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6c8550ff722e5245f2afe83a24f285441557c0febd55c7818e09ce8d3a87f3e",
+      "content_hash": "cb541aa387e476cdd76d3b83f874743ddf90246978a3d426a3ab5a078e6156c1",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T19:27:27.228Z"
+      "persisted_at": "2026-11-29T00:38:19.915Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -376399,6 +376404,68 @@
       "content_hash": "b0b63952c72f3c6dce6cc6a06365ab491f11156eb1ad7311af8bdbb37f14f5df",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T00:28:29.113Z"
+    },
+    "rule-11181": {
+      "learning_id": "rule-11181",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11181,
+      "title": "exclude =begin/=end block comments from LOC count",
+      "source_url": "https://github.com/erkamyaman/rust-anything",
+      "source_version": "7314757b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T00:38:06.936Z"
+    },
+    "candidate_directive-exclude-begin-end-block-comments-from-loc-count": {
+      "item_id": "candidate_directive-exclude-begin-end-block-comments-from-loc-count",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1MGW-exclude-begin-end-block-comments-from-loc-count.md",
+      "title": "exclude =begin/=end block comments from LOC count",
+      "repository": "erkamyaman/rust-anything",
+      "source_version": "7314757b",
+      "content_hash": "decc5ab90229854cec2e982d7f12cbd2a125a1f77f83d7b8bca196203da8e012",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T00:38:07.623Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-rust-anything-technical-construction-intelligence-erkamyaman-rust-any.md",
+      "title": "Technical Construction Intelligence: erkamyaman/rust-anything Core Invariants",
+      "repository": "erkamyaman/rust-anything",
+      "source_version": "7314757b",
+      "content_hash": "cf395aa2758e65ba5653a53fc500f77d34aba2220f700f9834afc83334575a43",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T00:38:07.900Z"
+    },
+    "candidate_directive-ruby-exclude-begin-end-block-comments-from-loc-count": {
+      "item_id": "candidate_directive-ruby-exclude-begin-end-block-comments-from-loc-count",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1U6U-ruby-exclude-begin-end-block-comments-from-loc-count.md",
+      "title": "ruby): exclude =begin/=end block comments from LOC count",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e06e5ec8bfcc09d03bcb58562e07a52e7e8140e0cb6814ffe0a1f3e7943da643",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T00:38:17.629Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-rust-anything-learnings-technical-construction-intelligence-erkamyama.md",
+      "title": "Technical Construction Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "464ce582ac58c78f2f802a2bad4bf50857f1dd2577006095c02370cc05785ceb",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T00:38:17.909Z"
     }
   },
   "ai-builder-brain": {

@@ -14201,3 +14201,5 @@
 | `CYCLE-20261129-DPYO` | `2026-11-29T00:19:32.400Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11179` | Yes (`e20a03fd...`) |
 | `CYCLE-20261129-OWN2` | `2026-11-29T00:28:14.270Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`82ca1143...`) |
 | `CYCLE-20261129-P1FY` | `2026-11-29T00:28:20.494Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11180` | Yes (`1b7ea5f1...`) |
+| `CYCLE-20261129-1KSZ` | `2026-11-29T00:38:05.459Z` | `LiquidAI/LFM3-1.7B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md` | Yes (`3b54f65d...`) |
+| `CYCLE-20261129-1M75` | `2026-11-29T00:38:07.265Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11181` | Yes (`7228861f...`) |

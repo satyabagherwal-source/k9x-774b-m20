@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-701R",
-    "timestamp": "2026-11-27T03:54:55.359Z",
-    "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-    "contentHash": "5cf680370e6242ab85a1cd120935e6a032beabe9f5a3cf07b91af2fe57c1dc15",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-78JR",
-    "timestamp": "2026-11-27T03:55:06.375Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "9a6aaf1d49b8d1f59bc2b453ac22a0b7feb620ce2799ba848abef8d5d2e939ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-7BVU",
     "timestamp": "2026-11-27T03:55:10.698Z",
     "repository": "rqlite/rqlite",
@@ -7490,6 +7460,36 @@
     "repository": "pubkey/rxdb",
     "learningId": "learn-github-pubkey-rxdb",
     "contentHash": "1b7ea5f103deb52455208a11ade56792928d539eb6700873169213be3445e3f3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-1KSZ",
+    "timestamp": "2026-11-29T00:38:05.459Z",
+    "repository": "LiquidAI/LFM3-1.7B",
+    "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
+    "contentHash": "3b54f65d62289fca42d9cacabcbc5ad42b08767a1ff5b97fa5f16c5b47041ee0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-1M75",
+    "timestamp": "2026-11-29T00:38:07.265Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "7228861f287cab94141e59b6857e9327a201cc9d344d3f060364fb8154429dd8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

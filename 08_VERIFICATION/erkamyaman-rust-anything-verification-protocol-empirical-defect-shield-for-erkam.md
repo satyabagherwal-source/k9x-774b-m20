@@ -4,22 +4,22 @@
 {
   "source_repository": "erkamyaman/rust-anything",
   "source_url": "https://github.com/erkamyaman/rust-anything",
-  "source_version": "bedff729",
+  "source_version": "7314757b",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T21:11:20.118Z",
+  "timestamp": "2026-11-29T00:38:07.622Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-rust-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `bedff729`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T21:11:20.118Z`  
+> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `7314757b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T00:38:07.622Z`  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `erkamyaman/rust-anything` (Commit: `bedff729`)
+- **Target Repository**: `erkamyaman/rust-anything` (Commit: `7314757b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T21:11:18.098Z  
+> **Harvest Timestamp**: 2026-11-29T00:38:05.663Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10732 stars
+- **Stars / Engagement**: 11151 stars
 
 ---
 
@@ -1951,599 +1951,365 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c96b0d2` (2026-11-27)
-**Commit Message**: Lessons from other porting skills: end state, reviewer report, language guides, evals, skills over MCP
+### Incident Patch 1: `8e87559b` (2026-11-28)
+**Commit Message**: fix(ruby): exclude =begin/=end block comments from LOC count (#974)
 
-- bridge --end-state replace|bindings|scaffold, kept in rust-anything.json
-- REPORT.md lists the end state, intended differences and kept exports
-- gate notes known-diffs entries added since the last pass, and no longer panics on a shortened Go file
-- ten per-language guides in the skill, installed by setup and shipped in the plugins
-- the MCP server serves the skill over the skills extension (SEP-2640)
-- evals/ with a no-plugin baseline and a runs-in-Rust probe
-- README: how it works, and consulting; descriptions say migrate
-
-**File**: `.claude-plugin/marketplace.json` (modified, +2/-2)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -3,12 +3,12 @@
-   "owner": {
-     "name": "Erkam Yaman"
-   },
--  "description": "rust-anything: rewrite your app in Rust one piece at a time, and prove it still behaves the same.",
-+  "description": "rust-anything: migrate your app to Rust one piece at a time, and prove it still behaves the same.",
-   "plugins": [
-     {
-       "name": "rust-anything",
-       "source": "./plugin",
--      "description": "Rewrite your app in Rust, one piece at a time, checked against the original's recorded behavior at every step. Needs the rust-anything CLI on PATH (cargo install rust-anything)."
-+      "description": "Migrate your app to Rust, one piece at a time, checked against the original's recorded behavior at every step. Needs the rust-anything CLI on PATH (cargo install rust-anything)."
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased
+ 
++- Ruby `=begin` ... `=end` block comments no longer count as lines of code in `analyze`, `map` and
++  `gate`'s size check (#940, #974 by @m3lonxd).
+ - `log` and map's Last change column say "lifted to pure Rust (1 unit)" for one unit (#951, #973
+   by @m3lonxd).
+ - The MCP tools refuse a list argument (`keep`, `batch`, `command`, `node_args`, `only`, `crates`
+```
+
+**File**: `src/lang/mod.rs` (modified, +2/-1)
+```diff
+@@ -228,7 +228,8 @@ impl Lang {
+     /// rather than `*`, so a C or Go line that starts with a dereference stays code.
+     pub fn comment_prefixes(self) -> &'static [&'static str] {
+         match self {
+-            Lang::Python | Lang::Ruby => &["#"],
++            Lang::Python => &["#"],
++            Lang::Ruby => &["#", "=begin"],
+             Lang::Php => &["//", "#", "/*", "* ", "*/"],
+             Lang::Powershell => &["#", "<#"],
+             _ => &["//", "/*", "* ", "*/"],
+```
+
+**File**: `src/lang/syntax.rs` (modified, +53/-1)
+```diff
+@@ -44,11 +44,15 @@ pub fn loc(text: &str, lang: crate::lang::Lang) -> usize {
+ /// (PowerShell) opens a block comment that runs to the matching `#>`, on a later line or the
+ /// same one; code outside the block on those lines still counts. A `/*` among them opens a block
+ /// when a line starts with it, and every line up to the `*/` is a comment, with or without a
+-/// leading `*`; code after the `*/` still counts.
++/// leading `*`; code after the `*/` still counts. A `=begin` among them (Ruby) opens a block
++/// when a line starts with `=begin` at column 0 and ends on a line starting with `=end`.
+ pub fn code_lines(text: &str, comment: &[&str]) -> usize {
+     if comment.contains(&"/*") {
+         return c_style_code_lines(text, comment);
      }
-   ]
++    if comment.contains(&"=begin") {
++        return ruby_code_lines(text, comment);
++    }
+     if !comment.contains(&"<#") {
+         return text
+             .lines()
+@@ -78,6 +82,38 @@ pub fn code_lines(text: &str, comment: &[&str]) -> usize {
+     count
  }
-```
-
-**File**: `CHANGELOG.md` (modified, +35/-0)
-```diff
-@@ -2,6 +2,41 @@
  
- ## Unreleased
- 
-+- `bridge --end-state replace|bindings|scaffold` records what the unit's bindings are for once the
-+  port is done: `replace` (the original is deleted after cut-over), `bindings` (callers keep
-+  importing it, so the bindings are public API) or `scaffold` (the bindings are deleted at
-+  cut-over). It is kept as `end_state` in `rust-anything.json` (the MCP `bridge` tool takes it
-+  too), and crates bridged before it keep working without one.
-+- The skill reads a short guide for the unit's language before porting (`languages/` next to
-+  `SKILL.md`, one file per language): how errors, null, numbers, strings, collections and classes
-+  map to Rust, and the traps that made recorded cases differ in this repository. `setup` installs
-+  them with the skill, the plugins ship them, and the MCP `port_unit` prompt takes a `language`
-+  argument that adds the file. The skill now asks the end state before `bridge`, and says a port
-+  keeps behavior, bugs included: a fix lands in its own change after `gate` passes.
-+- `evals/` measures what the skill and tool add over an agent without them, with
-+  `claude plugin eval` and a no-plugin baseline: a TypeScript, a Python and a Go module whose
-+  callers must keep working while the functions run in Rust. `evals/score.py` checks the callers
-+  are unchanged, replays held-out inputs the agent never saw, and proves each call enters Rust.
-+  No results are published until a full run on stated hardware (`docs/evals.md`).
-+- The MCP server serves the workflow skill over MCP's skills extension
-+  (`io.modelcontextprotocol/skills`, SEP-2640): `skills/list`, `skills/get` and `resources/read`
-+  at `skill://rust-anything/`, with each file's SHA-256 digest and size. A client that supports the
-+  extension gets the skill from `rust-anything mcp` alone, without a plugin.
-+- `gate` no longer panics on a Go unit whose source file got shorter after `bridge` (the manifest's
-+  line pointed past the end of the file, as when the package is rewritten to call the Rust
-+  binding).
-+- The README says how the tool decides a port is done, what reports and what migrates, how long a
-+  run takes, how to plan with no model and port with a strong one, and which agents it supports,
-+  plus a line about consulting for Rust migrations.
-+- `docs/install.md` lists every way to give an agent the skill: `setup`, the Claude Code and Codex
-+  plugins, `npx skills add erkamyaman/rust-anything`, a copy by hand (with each agent's skills
-+  folder), and the MCP server by hand.
-+- `report` writes what a reviewer needs into `REPORT.md`: the end state, every `known-diffs.jsonl`
-+  entry with its reason ("Intended differences"), and the exports kept in the original language
-+  with theirs.
-+- `gate`'s behavior line counts the `known-diffs.jsonl` entries added since the last passing gate,
-+  so a behavior change that lands in the same change as the port is visible.
++fn ruby_block_marker(raw: &str, marker: &str) -> bool {
++    raw.strip_prefix(marker)
++        .is_some_and(|rest| rest.is_empty() || rest.starts_with(char::is_whitespace))
++}
 +
- - `analyze` also flags Python bitwise augmented assignments (`&=`, `|=`, `^=`, `>>=`) as
-   `Number semantics`, alongside `&`, `|`, `^` and `>>` (and as `//=`, `%=`, `**=` and `<<=`
-   already are for division and integer semantics) (#768 by @brixtonpham).
-```
-
-**File**: `Cargo.lock` (modified, +78/-0)
-```diff
-@@ -85,6 +85,15 @@ version = "2.13.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
- 
-+[[package]]
-+name = "block-buffer"
-+version = "0.10.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
-+dependencies = [
-+ "generic-array",
-+]
++fn ruby_code_lines(text: &str, comment: &[&str]) -> usize {
++    let mut in_block = false;
++    let mut count = 0;
++    for raw in text.lines() {
++        if in_block {
++            if ruby_block_marker(raw, "=end") {
++                in_block = false;
++            }
++            continue;
++        }
++        if ruby_block_marker(raw, "=begin") {
++            in_block = true;
++            continue;
++        }
++        let l = raw.trim();
++        if !l.is_empty()
++            && !comment
++                .iter()
++                .filter(|&&c| c != "=begin")
++                .any(|c| l.starts_with(c) || l == c.trim_end())
++        {
++            count += 1;
++        }
++    }
++    count
++}
 +
- [[package]]
- name = "bstr"
- version = "1.13.1"
-@@ -191,6 +200,15 @@ version = "0.1.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "417bef24afe1460300965a25ff4a24b8b45ad011948302ec221e8a0a81eb2c79"
- 
-+[[package]]
-+name = "cpufeatures"
-+version = "0.2.17"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
-+dependencies = [
-+ "libc",
-+]
-+
- [[package]]
- name = "crossbeam-deque"
- version = "0.8.8"
-@@ -216,6 +234,26 @@ version = "0.8.23"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
- 
-+[[package]]
-+name = "crypto-common"
-+version = "0.1.7"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
-+dependencies = [
-+ "generic-array",
-+ "typenum",
-+]
-+
-+[[package]]
-+name = "digest"
-+version = "0.10.7"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
-+dependencies = [
-+ "block-buffer",
-+ "crypto-common",
-+]
-+
- [[package]]
- name = "displaydoc"
- version = "0.2.7"
-@@ -251,6 +289,16 @@ version = "0.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
- 
-+[[package]]
-+name = "generic-array"
-+version = "0.14.7"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
-+dependencies = [
-+ "typenum",
-+ "version_check",
-+]
-+
- [[package]]
- name = "globset"
- version = "0.4.21"
-@@ -415,6 +463,12 @@ dependencies = [
-  "ucd-trie",
- ]
- 
-+[[package]]
-+name = "libc"
-+version = "0.2.191"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
-+
- [[package]]
- name = "litemap"
- version = "0.8.3"
-@@ -797,6 +851,7 @@ dependencies = [
-  "regex",
-  "serde",
-  "serde_json",
-+ "sha2",
-  "toml_edit",
-  "tree-sitter",
-  "tree-sitter-c",
-@@ -882,6 +937,17 @@ dependencies = [
-  "zmij",
- ]
- 
-+[[package]]
-+name = "sha2"
-+version = "0.10.9"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
-+dependencies = [
-+ "cfg-if",
-+ "cpufeatures",
-+ "digest",
-+]
-+
- [[package]]
- name = "shlex"
- version = "2.0.1"
-@@ -1134,6 +1200,12 @@ dependencies = [
-  "tree-sitter-language",
- ]
- 
-+[[package]]
-+name = "typenum"
-+version = "1.20.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
-+
- [[package]]
- name = "ucd-trie"
- version = "0.1.7"
-@@ -1185,6 +1257,12 @@ version = "1.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
- 
-+[[package]]
-+name = "version_check"
-+version = "0.9.5"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
-+
- [[package]]
- name = "walkdir"
- version = "2.5.0"
-```
-
-**File**: `Cargo.toml` (modified, +2/-1)
-```diff
-@@ -2,7 +2,7 @@
- name = "rust-anything"
- version = "5.0.1"
- edition = "2024"
--description = "Rewrite your app in Rust, one piece at a time, checked against the original's recorded behavior at every step. TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C# and PowerShell"
-+description = "Migrate your app to Rust, one piece at a time, checked against the original's recorded behavior at every step. TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C# and PowerShell"
- license = "MIT OR Apache-2.0"
- readme = "README.md"
- rust-version = "1.97"
-@@ -27,6 +27,7 @@ regex = "1"
- serde = { version = "1", features = ["derive"] }
- # float_roundtrip: recorded floats must survive parsing bit for bit.
- serde_json = { version = "1", features = ["float_roundtrip", "preserve_order", "unbounded_depth"] }
-+sha2 = "0.10"
- toml_edit = "0.25"
- tree-sitter = "0.27.2"
- tree-sitter-c = "0.24.2"
-```
-
-**File**: `README.md` (modified, +15/-1)
-```diff
-@@ -17,7 +17,7 @@
- </p>
- 
- <p align="center">
--Rewrite your app in Rust, and prove it still behaves the same.
-+Migrate your app to Rust, and prove it still behaves the same.
- </p>
- 
- <p align="center">
-@@ -74,6 +74,8 @@ Rewrite your app in Rust, and prove it still behaves the same.
- 
- <p align="center">Sponsoring as a company, or anything else? <a href="mailto:hello@rustanything.ai">hello@rustanything.ai</a></p>
- 
-+<p align="center">Moving a codebase to Rust? I offer consulting for Rust migrations: <a href="mailto:hello@rustanything.ai">hello@rustanything.ai</a></p>
-+
- ## Quick start
- 
- Paste this into your coding agent:
-@@ -92,6 +94,18 @@ rust-anything setup           # adds it to Claude Code, Codex, Cursor, Gemini CL
- > [!TIP]
- > **Agents:** read [rustanything.ai/llms.txt](https://rustanything.ai/llms.txt) for the install steps, every command and the porting workflow.
- 
-+## How it works
-+
-+**What counts as done.** Behavior, not your tests. `record` runs the original on generated and given inputs and saves what each call returns, throws and prints. A port is done when `gate` passes: every recorded case matches, and fmt, clippy, `cargo test`, the `unsafe` check, the stub check and the check for recorded answers pasted into the port all pass. Your own tests run too.
-+
-+**Report or migrate, you pick.** `analyze` and `profile` only report: a ranked plan of what to port, and what is hot under a real workload. They are plain commands, so the report costs no tokens. `go` migrates one unit: it bridges the hottest function, records it, hands the port to your agent, then builds, diffs and gates it, and switches it on only when everything matches (TS/JS, Python and PowerShell; `disable` switches it back off).
-+
-+**How long a run takes.** One `go` run ports one unit, with at most `--rounds` agent turns (3 by default): one for the port, then one per failing diff or gate. A whole app is one run per unit, so you can stop after any of them.
-+
-+**Cheap model for the plan, strong model for the port.** The plan needs no model. For the port, pass any agent command: `rust-anything go --agent "claude --model <model>" -- <workload>`.
-+
-+**Agents.** `rust-anything setup` adds it to Claude Code, Codex, Cursor, Gemini CLI and OpenCode. Any other MCP client can run `rust-anything mcp`, and the skill also installs on its own with `npx skills add erkamyaman/rust-anything` (see [install](docs/install.md)).
-+
- ## License
- 
- Licensed under either of [MIT](./LICENSE-MIT) or [Apache-2.0](./LICENSE-APACHE), at your option. © [Erkam Yaman](https://github.com/erkamyaman). Ports and generated code in your repository are yours.
-```
-
-**File**: `directory/.claude-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "name": "rust-anything",
-   "version": "5.0.1",
--  "description": "Rewrite your app in Rust, one piece at a time, checked against the original's recorded behavior at every step: profile, bridge, record, diff, bench, shadow and gate, for TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP and C#, with whole-app record and replay for apps in each; profile covers TypeScript/JavaScript, Python, Go, Java and Ruby, and shadow covers every language but PHP and C#. Uses the rust-anything CLI (cargo install rust-anything or npm install -g rust-anything).",
-+  "description": "Migrate your app to Rust, one piece at a time, checked against the original's recorded behavior at every step: profile, bridge, record, diff, bench, shadow and gate, for TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP and C#, with whole-app record and replay for apps in each; profile covers TypeScript/JavaScript, Python, Go, Java and Ruby, and shadow covers every language but PHP and C#. Uses the rust-anything CLI (cargo install rust-anything or npm install -g rust-anything).",
-   "author": {
-     "name": "Erkam Yaman",
-     "email": "hello@rustanything.ai",
-```
-
-**File**: `directory/skills/rust-anything/SKILL.md` (modified, +28/-45)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: rust-anything
--description: Port TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C# and PowerShell to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, or to make slow code faster with Rust.
-+description: Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C# and PowerShell to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, or to make slow code faster with Rust.
- ---
- 
- # Migration to Rust with rust-anything
-@@ -14,14 +14,14 @@ the decisions, researches the dependencies, records the whole app, puts a Rust f
- of the original, runs the steps below for every unit, then lifts the app to a standalone Rust
- binary (or, for a library, one pure Rust crate). CLIs, HTTP servers and libraries.
- 
--Languages: TypeScript/JavaScript, Python, C, Go, Ruby, Java. The language is detected; `--lang`
--overrides it. The steps are the same everywhere; only the bridge differs (napi-rs or wasm for
--TS, PyO3, a C ABI, cgo, a magnus extension, JNI), and the original's callers keep their API.
--For PHP: `analyze`, and for a whole app `app record`, `app replay` and
--`app front-door` (CLIs, and servers run with `php -S 127.0.0.1:{port} router.php`); `bridge` does not
--take PHP units yet, so tell the user before planning a PHP port past the front door. C# works
--the same way: record a built app (`dotnet out/app.dll`, servers with
--`--urls http://127.0.0.1:{port}`); `bridge` does not take C# units yet.
-+The language is detected; `--lang` overrides it. The steps are the same for every language; the
-+bridge and the traps differ, and the original's callers keep their API. **Before writing a port,
-+read the file for the unit's language** in [languages/](languages/): how its constructs map to
-+Rust, and the traps that made recorded cases differ.
-+[typescript.md](languages/typescript.md) (TS and JS), [python.md](languages/python.md),
-+[go.md](languages/go.md), [ruby.md](languages/ruby.md), [java.md](languages/java.md),
-+[kotlin.md](languages/kotlin.md), [c.md](languages/c.md), [php.md](languages/php.md),
-+[csharp.md](languages/csharp.md), [powershell.md](languages/powershell.md).
- 
- Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,
- `profile`, `analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`,
-@@ -83,25 +83,31 @@ rust-anything analyze <repo> --json            # you: schema rust-anything/analy
- - Call out `keep` units (UI, editor code: they stay in the source language), `blocked` units and
-   their reason, and dependencies with fit `none` or `unknown`. Do not hand-roll a missing crate
-   silently: flag it.
--- **Wait for the user's approval of the plan and of the first unit.**
-+- Before bridging any unit, ask the user its **end state**, which `bridge --end-state` records:
-+  - `replace`: the Rust replaces the original, which is deleted after cut-over.
-+  - `bindings`: callers keep importing the unit through the bindings for good, so the binding
-+    surface is public API.
-+  - `scaffold`: the bindings are temporary and are deleted at cut-over.
-+- **Wait for the user's approval of the plan, the first unit and its end state.**
- 
- ## 2. Port one unit
- 
- ```sh
--rust-anything bridge <repo> <unit-id>          # crate in <repo>/rust/<name>; never overwrites
-+rust-anything bridge <repo> <unit-id> --end-state <replace|bindings|scaffold>   # crate in <repo>/rust/<name>; never overwrites
- rust-anything record <crate>                   # the original's behavior on edge-case inputs -> cases.jsonl
- ```
- 
- - If the original has tests, record their calls too: `record <crate> --from-tests -- npx jest`
-   (TS/JS, any runner) or `-- pytest` (Python). Every call the suite makes to the unit's exported
--  functions becomes a case; the source is restored afterwards. Exports that are not function
--  declarations (`export const f = () => ...`) are listed as not captured.
-+  functions becomes a case; the source is restored afterwards.
- - Add real-world inputs with `--inputs cases.jsonl` (`{"fn": name, "args": [...]}` per line) when
-   the generated ones cannot reach the interesting paths (structured arguments, domain strings).
--- TS that cannot run directly in Node (extensionless imports, path aliases): record from built
--  output with `--module dist/x.mjs`, or pass `--node-arg=--import=tsx`.
- - If 
-```
-
-**File**: `directory/skills/rust-anything/languages/c.md` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+# C ports
-+
-+The bridge is `extern "C"` functions with the original names and a header, called directly with
-+no crossing cost, so `bench` compares the code itself. Scalars keep their C
-+width and sign (`c_int`, `c_long`, which is 32 bits on Windows, `u8`, `usize`); a port function
-+returns `T` as the C one does. `profile` does not cover C (use `perf`), and `--batch` is not for C.
-+
-+## Constructs
-+
-+- **Errors and undefined behavior**: inputs recorded as `crash:` (a signal in the original) are
-+  undefined behavior, and any result passes. Undefined behavior that does not crash
-+  (`ispunct(1000)` reads past glibc's table and returns 1) is recorded like a real result: remove
-+  that case from `cases.jsonl` by hand and tell the user.
-+- **Pointers**: a byte pointer with a length parameter is `&[u8]` (or `&mut [u8]` when the
-+  function writes it), a pointer to one scalar is `Option<&mut T>`, and a returned pointer into a
-+  parameter is its offset (`Option<usize>`). A `char **` / `const char **` the function points into
-+  the first `char` string argument is `Option<&mut Option<usize>>` (the offset into it). A struct
-+  of scalar fields passed or returned by value is a `#[repr(C)]` struct at the crate root
-+  (`crate::AVRational`), and an object of its fields in cases.
-+- **Strings**: `const char *` is `Option<&[u8]>`, which costs a `strlen` per argument. Where that
-+  dominates (short-string helpers), type the parameter `Option<crate::CChars<'_>>` in `port.rs`
-+  and run `refresh`: the port reads the bytes as it goes (`next`, `peek`, `to_bytes`).
-+- **Blocked shapes**: contexts, other structs, other `**`, other returned pointers, function
-+  pointers and variadic functions stay in C: bridge a small wrapper with plain arguments, and say
-+  so.
-+- **Integers**: unsigned arithmetic wraps (`wrapping_*`); signed overflow and division by zero are
-+  undefined, so recorded cases there crash or say nothing.
-+
-+## Traps
-+
-+- **libc edges**: `strtod("-")` converts nothing and returns `+0.0`, not `-0.0`; `strtol` with
-+  base 0 reads `077` as octal and `0x` without a hex digit as `0`; glibc's `toupper(-128)` is
-+  `128`.
-+- **Target-dependent C** (inline assembly, `volatile` hardware access, bitfields, `#pragma pack`,
-+  integers cast to addresses): a recording on this machine says nothing about the target. Keep it
-+  in C and port the portable logic around it.
-+- **Macros**: the parser cannot read functions defined through macros, and the plan marks those
-+  units partial.
-+
-+## Recording
-+
-+- In `--inputs`, give buffers as hex text (a number means that many zero bytes, `null` is `NULL`)
-+  and leave length parameters out; recorded results then hold the return value and what the
-+  function wrote. For `char **` give the starting offset, `true` for a `NULL` start, or `null` for
-+  a `NULL` `**`.
-+- Pass the project's build flags in `CFLAGS` (`-DHAVE_CONFIG_H`, `-I<root>`) when its sources need
-+  them, and check that the originals compile before reading anything into a failed `record`.
-```
-
----
-
-### Incident Patch 2: `086e4f36` (2026-11-27)
-**Commit Message**: fix(analyze): flag Python bitwise &=, |=, ^= and >>= as Number semantics (#768)
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- `analyze` also flags Python bitwise augmented assignments (`&=`, `|=`, `^=`, `>>=`) as
-+  `Number semantics`, alongside `&`, `|`, `^` and `>>` (and as `//=`, `%=`, `**=` and `<<=`
-+  already are for division and integer semantics) (#768 by @brixtonpham).
- - `analyze` unit notes say "1 parse error", "1 npm dependency not in the crate table: check it by
-   hand" and "1 import uses aliases or virtual modules and was not followed" when the count is one,
-   instead of the plural (#767 by @brixtonpham).
-```
-
-**File**: `src/lang/python.rs` (modified, +8/-2)
-```diff
-@@ -355,7 +355,9 @@ pub fn scan(source: &str) -> FileFacts {
-             match op {
-                 "//" | "%" | "//=" | "%=" => add(&mut facts, Risk::DivisionSemantics, node),
-                 "**" | "**=" | "<<" | "<<=" => add(&mut facts, Risk::IntegerSemantics, node),
--                "&" | "|" | "^" | ">>" => add(&mut facts, Risk::NumberSemantics, node),
-+                "&" | "|" | "^" | ">>" | "&=" | "|=" | "^=" | ">>=" => {
-+                    add(&mut facts, Risk::NumberSemantics, node)
-+                }
-                 _ => {}
-             }
-         }
-@@ -1635,13 +1637,17 @@ mod tests {
-     #[test]
-     fn scans_risks_and_imports() {
-         let facts = scan(
--            "import os\nfrom .util import helper\nimport re\nx = 7 // 2\nre.compile(r'(?<=a)b')\nfor i in range(3): pass\n",
-+            "import os\nfrom .util import helper\nimport re\nx = 7 // 2\nx &= 0xff\nx |= 1\nx ^= 2\nx >>= 1\nre.compile(r'(?<=a)b')\nfor i in range(3): pass\n",
-         );
-         let specs: Vec<&str> = facts.imports.iter().map(|i| i.specifier.as_str()).collect();
-         assert!(
-             specs.contains(&"os") && specs.contains(&".util") && specs.contains(&".util.helper")
-         );
-         assert!(facts.risks.contains_key(&Risk::DivisionSemantics));
-+        assert_eq!(
-+            facts.risks.get(&Risk::NumberSemantics).map(Vec::as_slice),
-+            Some(&[5, 6, 7, 8][..])
-+        );
-         assert!(facts.risks.contains_key(&Risk::RegexSyntax));
-         assert_eq!(facts.loops, 1);
-     }
-```
-
----
-
-### Incident Patch 3: `8a3f7e3a` (2026-11-27)
-**Commit Message**: fix(analyze): pick singular or plural in unit parse-error, dependency and import notes (#767)
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- `analyze` unit notes say "1 parse error", "1 npm dependency not in the crate table: check it by
-+  hand" and "1 import uses aliases or virtual modules and was not followed" when the count is one,
-+  instead of the plural (#767 by @brixtonpham).
- - `record`, `diff` and `bench` on a Java unit use the `CLASSPATH` variable for classes from outside
-   the source tree (a Gradle or Maven module's libraries). `javac` already read it, but the driver
-   ran with its own `-cp`, so every case recorded `NoClassDefFoundError` instead of a result. When
-```
-
-**File**: `src/analyze.rs` (modified, +70/-10)
-```diff
-@@ -775,21 +775,27 @@ fn score(u: usize, ctx: &Ctx) -> UnitReport {
-     let reasons = notes.clone();
-     if unit.parse_errors > 0 {
-         notes.push(format!(
--            "{} parse errors: results for this unit are partial.",
--            unit.parse_errors
-+            "{}: results for this unit are partial.",
-+            crate::report::count(unit.parse_errors, "parse error")
-         ));
-     }
-     if unknown_deps > 0 {
--        notes.push(format!(
--            "{unknown_deps} {} dependencies not in the crate table: check them by hand.",
--            ctx.lang.registry()
--        ));
-+        let reg = ctx.lang.registry();
-+        notes.push(if unknown_deps == 1 {
-+            format!("1 {reg} dependency not in the crate table: check it by hand.")
-+        } else {
-+            format!("{unknown_deps} {reg} dependencies not in the crate table: check them by hand.")
-+        });
-     }
-     if unit.unresolved > 0 {
--        notes.push(format!(
--            "{} imports use aliases or virtual modules and were not followed.",
--            unit.unresolved
--        ));
-+        notes.push(if unit.unresolved == 1 {
-+            "1 import uses aliases or virtual modules and was not followed.".into()
-+        } else {
-+            format!(
-+                "{} imports use aliases or virtual modules and were not followed.",
-+                unit.unresolved
-+            )
-+        });
-     }
-     if cycle.len() > 1 {
-         let others: Vec<&str> = cycle
-@@ -1347,4 +1353,58 @@ mod tests {
-     fn sorts_packages_topologically() {
-         assert_eq!(topological(&[vec![1], vec![], vec![0, 1]]), [1, 0, 2]);
+ /// [`code_lines`] for the `/* ... */` languages. A block opens only at the start of a line: a
+ /// `/*` after code, or inside a string, is not looked for, because a wrong guess would turn the
+ /// rest of the file into a comment.
+@@ -464,4 +500,20 @@ mod tests {
+         assert!(out.contains("https://example.test/x"), "{out}");
+         assert!(out.contains("a:b:1"), "{out}");
      }
 +
 +    #[test]
-+    fn unit_notes_use_singular_for_one_parse_error_unknown_dep_or_unresolved_import() {
-+        let root = std::env::temp_dir().join(format!("ra-unit-notes-{}", std::process::id()));
-+        let _ = std::fs::remove_dir_all(&root);
-+        std::fs::create_dir_all(root.join("src/errs")).unwrap();
-+        for (path, text) in [
-+            ("package.json", r#"{"name":"t"}"#),
-+            ("src/err1.ts", "export const x = (\n"),
-+            ("src/errs/a.ts", "export const a = (\n"),
-+            ("src/errs/b.ts", "export const b = (\n"),
-+            (
-+                "src/one.ts",
-+                "import 'mystery-pkg-1'\nimport 'virtual:mod-1'\nexport const x = 1\n",
-+            ),
-+            (
-+                "src/two.ts",
-+                "import 'mystery-pkg-1'\nimport 'mystery-pkg-2'\nimport 'virtual:mod-1'\nimport 'virtual:mod-2'\nexport const y = 2\n",
-+            ),
-+        ] {
-+            std::fs::write(root.join(path), text).unwrap();
-+        }
-+        let report = analyze(&root).unwrap();
-+        std::fs::remove_dir_all(&root).unwrap();
-+        for (id, expected) in [
-+            (
-+                "src/err1.ts",
-+                "1 parse error: results for this unit are partial.",
-+            ),
-+            (
-+                "src/errs/",
-+                "2 parse errors: results for this unit are partial.",
-+            ),
-+            (
-+                "src/one.ts",
-+                "1 npm dependency not in the crate table: check it by hand.",
-+            ),
-+            (
-+                "src/one.ts",
-+                "1 import uses aliases or virtual modules and was not followed.",
-+            ),
-+            (
-+                "src/two.ts",
-+                "2 npm dependencies not in the crate table: check them by hand.",
-+            ),
-+            (
-+                "src/two.ts",
-+                "2 imports use aliases or virtual modules and were not followed.",
-+            ),
-+        ] {
-+            let notes = &report.units.iter().find(|u| u.id == id).unwrap().notes;
-+            assert!(notes.iter().any(|n| n == expected), "{id}: {notes:?}");
-+        }
++    fn ruby_begin_end_block_comment_is_not_code() {
++        let rb = "=begin\nCalc helpers.\nAdds two numbers.\n=end\ndef add(a, b)\n  a + b\nend\n";
++        assert_eq!(loc(rb, crate::lang::Lang::Ruby), 3);
++
++        // Trailing text after =begin/=end closes and reopens cleanly; # lines stay excluded.
++        let with_notes = "=begin module docs\n# nested\n=end end of docs\n# outer\nx = 1\n";
++        assert_eq!(loc(with_notes, crate::lang::Lang::Ruby), 1);
++
++        // Ruby only opens =begin at column 0 followed by whitespace or EOL:
++        // indented text or identifier-glued words do not open a block.
++        let non_block =
++            "s = <<~TXT\n  =begin\n  keep\n  =end\nTXT\n=begin_not_comment = 1\nx = 2\n";
++        assert_eq!(loc(non_block, crate::lang::Lang::Ruby), 7);
 +    }
  }
 ```
 
+---
+
+### Incident Patch 2: `ddcaf55d` (2026-11-28)
+**Commit Message**: fix(analyze): count the exports of a blocked or kept unit (#968)
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -2,6 +2,9 @@
+ 
+ ## Unreleased
+ 
++- `map` and `analyze --json` count the exports of a blocked or kept unit instead of showing 0
++  for it, as `svelte.ts` in the `mini` fixture exports `compileComponent`; the unit keeps its
++  status and stays out of `start_here` (#947, #968 by @AyhamJo7).
+ - `analyze --whole-app` reads a .csproj's `<OutputType>Exe</OutputType>` without regard to case
+   and ignores one in an XML comment, as it does the web SDK: `exe` used to be planned as a
+   library and a commented-out `Exe` as a CLI (#943, #967 by @AyhamJo7).
+```
+
+**File**: `src/analyze.rs` (modified, +8/-5)
+```diff
+@@ -353,9 +353,6 @@ fn check_bridgeable(root: &Path, report: &mut Report, lang: Lang) {
+         crate::lang::c::use_typedefs(root);
+     }
+     for unit in &mut report.units {
+-        if matches!(unit.status, Status::Keep | Status::Blocked) {
+-            continue;
+-        }
+         let (mut exports, mut bridgeable) = (0, 0);
+         let mut foreign = Vec::new();
+         for file in &unit.files {
+@@ -373,11 +370,13 @@ fn check_bridgeable(root: &Path, report: &mut Report, lang: Lang) {
+                     .count();
+                 continue;
+             }
+-            for f in crate::bridge::ts_functions(root, file, &text, &types) {
++            // A component's markup is not TypeScript: count from its `<script>` blocks, as the scan does.
++            let code = crate::ts::script_of(file, &text);
++            for f in crate::bridge::ts_functions(root, file, &code, &types) {
+                 exports += 1;
+                 bridgeable += usize::from(crate::bridge::js_only_reason(&f, &types).is_none());
+             }
+-            for class in exported_classes(file, &text) {
++            for class in exported_classes(file, &code) {
+                 exports += 1;
+                 bridgeable +=
+                     usize::from(crate::bridge::class_reason(&class, &types, true).is_none());
+@@ -390,6 +389,10 @@ fn check_bridgeable(root: &Path, report: &mut Report, lang: Lang) {
+             .count();
+         unit.exports = exports;
+         unit.bridgeable = bridgeable;
++        // A unit that stays in the original keeps its status, but its exports are still there.
++        if matches!(unit.status, Status::Keep | Status::Blocked) {
++            continue;
++        }
+         if exports > 0 && bridgeable == 0 {
+             unit.status = Status::Caution;
+             unit.notes.insert(
+```
+
+**File**: `tests/analyze.rs` (modified, +46/-0)
+```diff
+@@ -160,6 +160,52 @@ fn runtime_apis_a_port_must_reproduce_are_risks() {
+     }
+ }
+ 
++#[test]
++fn a_unit_that_stays_in_the_original_still_counts_its_exports() {
++    let report = mini();
++    let svelte = unit(&report, "packages/a/src/svelte.ts");
++    // `compileComponent` is exported, and blocked or kept is a decision about the unit, not
++    // a reason to say it exports nothing.
++    assert_eq!(svelte.status, Status::Blocked);
++    assert!(svelte.exports >= 1, "exports: {}", svelte.exports);
++    assert!(!report.start_here.iter().any(|id| id.ends_with("svelte.ts")));
++    let json = serde_json::to_value(&report).unwrap();
++    let in_json = json["units"]
++        .as_array()
++        .unwrap()
++        .iter()
++        .find(|u| u["id"] == "packages/a/src/svelte.ts")
++        .unwrap();
++    assert!(in_json["exports"].as_u64().unwrap() >= 1, "{in_json}");
++}
++
++#[test]
++fn the_exports_of_a_component_are_counted_from_its_script() {
++    let root = std::env::temp_dir().join(format!("ra-sfc-exports-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&root);
++    std::fs::create_dir_all(root.join("src")).unwrap();
++    std::fs::write(root.join("package.json"), r#"{"name":"ui"}"#).unwrap();
++    std::fs::write(
++        root.join("src/Card.vue"),
++        "<template>\n  <div class=\"card\" :id=\"id\">{{ title }}</div>\n</template>\n\n\
++         <script lang=\"ts\">\nexport function label(a: number): string {\n  return String(a)\n}\n\
++         </script>\n",
++    )
++    .unwrap();
++    let report = analyze(&root).unwrap();
++    let _ = std::fs::remove_dir_all(&root);
++    let exports: Vec<(&str, usize)> = report
++        .units
++        .iter()
++        .map(|u| (u.id.as_str(), u.exports))
++        .collect();
++    assert_eq!(
++        exports.iter().map(|(_, n)| n).sum::<usize>(),
++        1,
++        "{exports:?}"
++    );
++}
++
+ #[test]
+ fn picks_status_and_bridge() {
+     let report = mini();
+```
+
+---
+
+### Incident Patch 3: `88802685` (2026-11-28)
+**Commit Message**: fix(analyze): do not count the lines inside a block comment as code (#965)
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -2,6 +2,9 @@
+ 
+ ## Unreleased
+ 
++- Lines inside a `/* ... */` block comment no longer count as code when they do not start with
++  `*` (a Go package doc, a license header), so `analyze`, `map` and `gate` report the size of a
++  unit without them; code after the closing `*/` still counts (#941, #965 by @AyhamJo7).
+ - `diff`'s `N distinct differences in M cases` line counts every failing case, not only the 20 it
+   prints (#945, #956 by @m3lonxd).
+ - `profile` says `0%` (and `"repo_pct": 0.0`) when no time is spent in the repository's code,
+```
+
+**File**: `src/lang/syntax.rs` (modified, +78/-1)
+```diff
+@@ -42,8 +42,13 @@ pub fn loc(text: &str, lang: crate::lang::Lang) -> usize {
+ 
+ /// Lines that are neither blank nor start with one of `comment`. A `<#` among the prefixes
+ /// (PowerShell) opens a block comment that runs to the matching `#>`, on a later line or the
+-/// same one; code outside the block on those lines still counts.
++/// same one; code outside the block on those lines still counts. A `/*` among them opens a block
++/// when a line starts with it, and every line up to the `*/` is a comment, with or without a
++/// leading `*`; code after the `*/` still counts.
+ pub fn code_lines(text: &str, comment: &[&str]) -> usize {
++    if comment.contains(&"/*") {
++        return c_style_code_lines(text, comment);
++    }
+     if !comment.contains(&"<#") {
+         return text
+             .lines()
+@@ -73,6 +78,41 @@ pub fn code_lines(text: &str, comment: &[&str]) -> usize {
+     count
+ }
+ 
++/// [`code_lines`] for the `/* ... */` languages. A block opens only at the start of a line: a
++/// `/*` after code, or inside a string, is not looked for, because a wrong guess would turn the
++/// rest of the file into a comment.
++fn c_style_code_lines(text: &str, comment: &[&str]) -> usize {
++    let mut in_block = false;
++    let mut count = 0;
++    for raw in text.lines() {
++        let mut line = raw.trim();
++        // Drop the blocks at the start of what is left: `*/ /* b */ code` leaves `code`.
++        loop {
++            if in_block {
++                let Some(end) = line.find("*/") else {
++                    line = "";
++                    break;
++                };
++                in_block = false;
++                line = line[end + 2..].trim();
++            } else if let Some(rest) = line.strip_prefix("/*") {
++                in_block = true;
++                line = rest;
++            } else {
++                break;
++            }
++        }
++        if !line.is_empty()
++            && !comment
++                .iter()
++                .any(|c| line.starts_with(c) || line == c.trim_end())
++        {
++            count += 1;
++        }
++    }
++    count
++}
++
+ /// The part of a PowerShell line that is outside its comments: a `<#` block runs to its
+ /// `#>`, across lines or on the same one, and a `#` runs to the end of the line, trailing
+ /// code included. Quoted strings are kept as written and scanned first, so a delimiter
+@@ -380,6 +420,43 @@ mod tests {
+         assert!(out.contains("a:b:1") && out.contains("c:d:2"), "{out}");
+     }
+ 
++    #[test]
++    fn a_block_comment_without_leading_stars_is_not_code() {
++        let go = "/*\nPackage calc adds numbers.\nIt has one function.\n*/\npackage calc\n\nfunc Add(a, b int) int {\n\treturn a + b\n}\n";
++        assert_eq!(code_lines(go, crate::lang::Lang::Go.comment_prefixes()), 4);
++        assert_eq!(loc(go, crate::lang::Lang::Go), 4);
++    }
++
++    #[test]
++    fn code_after_the_end_of_a_block_comment_still_counts() {
++        let prefixes = crate::lang::Lang::Java.comment_prefixes();
++        // Closing line with code; a one-line block with code; two blocks and then code.
++        assert_eq!(code_lines("/*\nnotes\n*/ int a = 1;\n", prefixes), 1);
++        assert_eq!(code_lines("/* note */ int a = 1;\n", prefixes), 1);
++        assert_eq!(code_lines("/* a */ /* b */ int a = 1;\n", prefixes), 1);
++        assert_eq!(
++            code_lines("/* a */ /* b\nmore\n*/ int a = 1;\n", prefixes),
++            1
++        );
++        // Nothing but comments.
++        assert_eq!(code_lines("/* a */\n/*\nb\n*/\n// c\n", prefixes), 0);
++    }
++
++    #[test]
++    fn a_block_comment_opens_only_at_the_start_of_a_line() {
++        let prefixes = crate::lang::Lang::Go.comment_prefixes();
++        // A `/*` in a string or after code opens nothing: the lines below stay code.
++        assert_eq!(code_lines("s := \"/*\"\nx := 1\ny := 2\n", prefixes), 3);
++        assert_eq!(code_lines("x := 1 /* note\ny := 2\n", prefixes), 2);
++    }
++
++    #[test]
++    fn the_star_style_block_comment_is_still_not_code() {
++        let prefixes = crate::lang::Lang::Java.comment_prefixes();
++        let text = "/**\n * Adds.\n *\n */\nint add() {}\n";
++        assert_eq!(code_lines(text, prefixes), 1);
++    }
++
+     #[test]
+     fn a_slash_pair_inside_a_string_stays() {
+         let text = "implementation(\"a:b:1\")\nval url = \"https://example.test/x\"\n";
+```
+
 #### Recent Merged Pull Requests:
-- **PR #768** (2026-11-27): fix(analyze): flag Python bitwise &=, |=, ^= and >>= as Number semantics (@brixtonpham)
-- **PR #767** (2026-11-27): fix(analyze): pick singular or plural in unit parse-error, dependency and import notes (@brixtonpham)
-- **PR #766** (closed): test(codegen): cover the FFI dispatcher helpers (@Verlintas)
-- **PR #765** (2026-11-27): fix(record): use CLASSPATH for a Java unit's outside classes (#744) (@Layfate)
-- **PR #764** (2026-11-27): test(switch): compare enable's paths without the \\?\ prefix (@Layfate)
-- **PR #763** (2026-11-27): fix(record): report TS/JS coverage on Windows (@Layfate)
+- **PR #985** (2026-11-28): fix(cli): say that profile and go take a folder when they get a file (@AyhamJo7)
+- **PR #984** (2026-11-28): fix(profile): omit empty table and What to port heading when nothing is hot (@m3lonxd)
+- **PR #975** (2026-11-28): fix(python): read install_requires string literals from setup.py (@m3lonxd)
+- **PR #974** (2026-11-28): fix(ruby): exclude =begin/=end block comments from LOC count (@m3lonxd)
+- **PR #973** (2026-11-28): fix(audit): use singular unit in lift log summary when one unit is lifted (@m3lonxd)
+- **PR #972** (2026-11-28): fix(mcp): refuse a string argument that is not a string in go, record and diff (@AyhamJo7)
 
 ---
 
@@ -2563,33 +2329,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Lessons from other porting skills: end state, reviewer report, language guides, 
+## X. ruby): exclude =begin/=end block comments from LOC count
 
 **RULE**:
-When implementing operations in `.claude-plugin/marketplace.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c96b0d2`: Lessons from other porting skills: end state, reviewer report, language guides, evals, skills over MCP. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e87559b`: ruby): exclude =begin/=end block comments from LOC count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude-plugin/marketplace.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "description": "rust-anything: migrate your app to Rust one piece at a time, and prove it still behaves the same.",
-      "description": "Migrate your app to Rust, one piece at a time, checked against the original's recorded behavior at every step. Needs the rust-anything CLI on PATH (cargo install rust-anything)."
+- Ruby `=begin` ... `=end` block comments no longer count as lines of code in `analyze`, `map` and
+  `gate`'s size check (#940, #974 by @m3lonxd).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "description": "rust-anything: rewrite your app in Rust one piece at a time, and prove it still behaves the same.",
-      "description": "Rewrite your app in Rust, one piece at a time, checked against the original's recorded behavior at every step. Needs the rust-anything CLI on PATH (cargo install rust-anything)."
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c96b0d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e87559b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

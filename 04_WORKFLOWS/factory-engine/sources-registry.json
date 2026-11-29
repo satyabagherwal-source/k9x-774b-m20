@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T00:28:26.011Z",
-    "lastVerified": "2026-11-29T00:28:26.011Z",
+    "lastChecked": "2026-11-29T00:38:16.879Z",
+    "lastVerified": "2026-11-29T00:38:16.879Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T00:00:49.932Z",
+    "lastChecked": "2026-11-29T00:38:16.866Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T00:00:49.932Z"
+    "lastVerified": "2026-11-29T00:38:16.866Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1863,9 +1863,9 @@
   "infinitered-reactotron": {
     "name": "reactotron",
     "officialUrl": "https://github.com/infinitered/reactotron",
-    "lastChecked": "2026-11-26T18:14:25.280Z",
+    "lastChecked": "2026-11-29T00:38:07.099Z",
     "revisionIdentifier": "acdd7c73",
-    "lastVerified": "2026-11-26T18:14:25.280Z"
+    "lastVerified": "2026-11-29T00:38:07.099Z"
   },
   "loft-sh-vcluster": {
     "name": "vcluster",
@@ -2455,8 +2455,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T20:05:34.842Z",
-    "lastVerified": "2026-11-28T20:05:34.842Z",
+    "lastChecked": "2026-11-29T00:38:11.941Z",
+    "lastVerified": "2026-11-29T00:38:11.941Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -4089,9 +4089,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-11-28T02:31:05.669Z",
+    "lastChecked": "2026-11-29T00:38:09.502Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-11-28T02:31:05.669Z"
+    "lastVerified": "2026-11-29T00:38:09.502Z"
   },
   "llphant-llphant": {
     "name": "LLPhant",
@@ -4328,14 +4328,14 @@
     "officialUrl": "https://github.com/erkamyaman/rust-anything",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T21:11:18.098Z",
-    "lastVerified": "2026-11-27T21:11:18.098Z",
+    "lastChecked": "2026-11-29T00:38:05.663Z",
+    "lastVerified": "2026-11-29T00:38:05.663Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "5a606e16cc9479738e7f40e75826bd79cd2cddc99f813b241c7af41464c459f0",
+    "contentHash": "7228861f287cab94141e59b6857e9327a201cc9d344d3f060364fb8154429dd8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 28,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6727,9 +6727,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2026-11-28T01:18:52.052Z",
+    "lastChecked": "2026-11-29T00:38:14.390Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2026-11-28T01:18:52.052Z"
+    "lastVerified": "2026-11-29T00:38:14.391Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -13660,12 +13660,12 @@
     "officialUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T10:57:38.322Z",
-    "lastVerified": "2026-11-25T10:57:38.322Z",
+    "lastChecked": "2026-11-29T00:38:04.546Z",
+    "lastVerified": "2026-11-29T00:38:04.546Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
-    "contentHash": "40b7aa58f617ba8f8797dad7b6d57284f9a8897ce5f4104f44be99b2233d4aa5",
+    "contentHash": "3b54f65d62289fca42d9cacabcbc5ad42b08767a1ff5b97fa5f16c5b47041ee0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

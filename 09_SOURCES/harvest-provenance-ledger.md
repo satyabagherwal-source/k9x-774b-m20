@@ -14234,3 +14234,5 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `5cf7a980` | Multi-dimensional audit evidence | 2026-11-29T00:19:32.404Z |
 | `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-11-29T00:28:14.275Z |
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `1ca6d32f` | Multi-dimensional audit evidence | 2026-11-29T00:28:20.499Z |
+| `learn-huggingface-liquidai-lfm3-1-7b` | `https://huggingface.co/LiquidAI/LFM3-1.7B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T00:38:05.464Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `7314757b` | Multi-dimensional audit evidence | 2026-11-29T00:38:07.270Z |
