@@ -14211,3 +14211,5 @@
 | `CYCLE-20261129-05V5` | `2026-11-29T01:04:59.057Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11184` | Yes (`f7977f8f...`) |
 | `CYCLE-20261129-DMYV` | `2026-11-29T01:15:27.751Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`ea1252e5...`) |
 | `CYCLE-20261129-DXIL` | `2026-11-29T01:15:41.421Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11185` | Yes (`8caab0b6...`) |
+| `CYCLE-20261129-P8M2` | `2026-11-29T01:24:29.018Z` | `LiquidAI/LFM3-Omni-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md` | Yes (`c1e0f278...`) |
+| `CYCLE-20261129-PA7L` | `2026-11-29T01:24:31.089Z` | `pimalaya/himalaya` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11186` | Yes (`08f98ab0...`) |

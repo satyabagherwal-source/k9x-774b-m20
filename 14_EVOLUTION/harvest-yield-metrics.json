@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T01:15:41.430Z",
-  "total_cycles_completed": 13474,
-  "total_learnings_persisted": 13474,
-  "total_rules_promoted": 12117,
+  "last_updated": "2026-11-29T01:24:31.100Z",
+  "total_cycles_completed": 13476,
+  "total_learnings_persisted": 13476,
+  "total_rules_promoted": 12118,
   "history": [
-    {
-      "timestamp": "2026-11-28T06:04:15.132Z",
-      "repository": "arxanas/git-branchless",
-      "learningId": "learn-github-arxanas-git-branchless",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T06:04:24.639Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T06:04:30.456Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T01:15:41.430Z",
       "repository": "StarTrail-org/LEANN",
       "learningId": "learn-github-startrail-org-leann",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T01:24:29.030Z",
+      "repository": "LiquidAI/LFM3-Omni-2B",
+      "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T01:24:31.100Z",
+      "repository": "pimalaya/himalaya",
+      "learningId": "learn-github-pimalaya-himalaya",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

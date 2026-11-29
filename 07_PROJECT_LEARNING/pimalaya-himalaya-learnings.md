@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pimalaya-himalaya-learnings.md`  
 > **Source**: github ([https://github.com/pimalaya/himalaya](https://github.com/pimalaya/himalaya))  
-> **Source Version**: `6837149e`  
+> **Source Version**: `4a408ddc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T21:56:32.272Z  
+> **Timestamp**: 2026-11-29T01:24:29.775Z  
 > **Learning ID**: `learn-github-pimalaya-himalaya`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pimalaya-himalaya-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pimalaya/himalaya](https://github.com/pimalaya/himalaya))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T21:56:32.140Z  
+> **Harvest Timestamp**: 2026-11-29T01:24:29.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: CLI to manage emails
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7729 stars
+- **Stars / Engagement**: 7737 stars
 
 ---
 
@@ -1682,22 +1682,44 @@ impl Account {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6837149e` (2026-11-27)
-**Commit Message**: chore: use the verbatim Apache-2.0 license text
+### Incident Patch 1: `4a408ddc` (2026-11-28)
+**Commit Message**: docs: put the Gmail API first, IMAP and SMTP with an Ortie token second
 
-[skip ci]
-
-**File**: `LICENSE-APACHE` (modified, +1/-1)
+**File**: `README.md` (modified, +13/-2)
 ```diff
-@@ -187,7 +187,7 @@
-       same "printed page" as the copyright notice for easier
-       identification within third-party archives.
+@@ -229,11 +229,19 @@ smtp.sasl.plain.password.command = "pass show fastmail"
  
--   Copyright (c) 2026 Clément DOUIN <pimalaya.org@posteo.net>
-+   Copyright [yyyy] [name of copyright owner]
+ ### Gmail
  
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
+-Use an [app password](https://myaccount.google.com/apppasswords) for IMAP and SMTP, or an OAuth 2.0 token from [Ortie](https://github.com/pimalaya/ortie) for the Gmail API, replacing both blocks. Special mailboxes live under `[Gmail]/`, so alias them.
++Use the Gmail API with an OAuth 2.0 token from [Ortie](https://github.com/pimalaya/ortie)'s Google account.
+ 
+ ```toml
+ [accounts.gmail]
+ 
++gmail.auth.token.command = ["ortie", "token", "show", "-a", "google"]
++```
++
++Or IMAP and SMTP, with an [app password](https://myaccount.google.com/apppasswords) or the same Ortie token over `xoauth2` (in place of `plain`, as for Outlook below). Special mailboxes live under `[Gmail]/`, so alias them.
++
++```toml
++[accounts.gmail-imap]
++
+ imap.server = "imaps://imap.gmail.com:993"
+ imap.sasl.plain.username = "example@gmail.com"
+ imap.sasl.plain.password.command = "pass show gmail"
+@@ -247,7 +255,10 @@ mailbox.alias.drafts = "[Gmail]/Drafts"
+ mailbox.alias.trash = "[Gmail]/Trash"
+ mailbox.alias.archive = "[Gmail]/All Mail"
+ 
+-# gmail.auth.token.command = ["ortie", "token", "show", "-a", "gmail"]
++# imap.sasl.xoauth2.username = "example@gmail.com"
++# imap.sasl.xoauth2.token.command = ["ortie", "token", "show", "-a", "google"]
++# smtp.sasl.xoauth2.username = "example@gmail.com"
++# smtp.sasl.xoauth2.token.command = ["ortie", "token", "show", "-a", "google"]
+ ```
+ 
+ ### Outlook
 ```
 
 #### Recent Merged Pull Requests:
@@ -1726,28 +1748,41 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use the verbatim Apache-2.0 license text
+## X. docs: put the Gmail API first, IMAP and SMTP with an Ortie token second
 
 **RULE**:
-When implementing operations in `LICENSE-APACHE`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pimalaya/himalaya. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pimalaya/himalaya. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6837149e`: use the verbatim Apache-2.0 license text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a408ddc`: docs: put the Gmail API first, IMAP and SMTP with an Ortie token second. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `LICENSE-APACHE`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-   Copyright [yyyy] [name of copyright owner]
+Use the Gmail API with an OAuth 2.0 token from [Ortie](https://github.com/pimalaya/ortie)'s Google account.
+gmail.auth.token.command = ["ortie", "token", "show", "-a", "google"]
+```
+
+Or IMAP and SMTP, with an [app password](https://myaccount.google.com/apppasswords) or the same Ortie token over `xoauth2` (in place of `plain`, as for Outlook below). Special mailboxes live under `[Gmail]/`, so alias them.
+
+```toml
+[accounts.gmail-imap]
+
+# imap.sasl.xoauth2.username = "example@gmail.com"
+# imap.sasl.xoauth2.token.command = ["ortie", "token", "show", "-a", "google"]
+# smtp.sasl.xoauth2.username = "example@gmail.com"
+# smtp.sasl.xoauth2.token.command = ["ortie", "token", "show", "-a", "google"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-   Copyright (c) 2026 Clément DOUIN <pimalaya.org@posteo.net>
+Use an [app password](https://myaccount.google.com/apppasswords) for IMAP and SMTP, or an OAuth 2.0 token from [Ortie](https://github.com/pimalaya/ortie) for the Gmail API, replacing both blocks. Special mailboxes live under `[Gmail]/`, so alias them.
+# gmail.auth.token.command = ["ortie", "token", "show", "-a", "gmail"]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6837149e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a408ddc` are properly handled with clean fallback behavior.

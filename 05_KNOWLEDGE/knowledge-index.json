@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T01:15:47.694Z",
+  "last_updated": "2026-11-29T01:24:43.340Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27384,
+  "total_items": 27387,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe6ef77c395e3314c19870b872d25d9065f4299aa70c9e7e2a0bcf22524f2634",
+      "content_hash": "3c824b8ba9fbaee7fe1fded52d7d96e42ecdbb7666fc17a7c55fd8a8597436bd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T00:01:00.878Z"
+      "persisted_at": "2026-11-29T01:24:43.340Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113937,10 +113937,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-pimalaya-himalaya-product-intelligence-pimalaya-himalaya-core-invariants.md",
       "title": "Product Intelligence: pimalaya/himalaya Core Invariants",
       "repository": "pimalaya/himalaya",
-      "source_version": "6837149e",
-      "content_hash": "0fc7f469101c57dee7ec15a840f9a4e7a7900a2303835704649beab78c2819e2",
+      "source_version": "4a408ddc",
+      "content_hash": "487636b853ac2775e7883cfe36cfb33f57aa670999c5ce8cdab261208699d2dd",
       "domain_letter": "B",
-      "persisted_at": "2026-11-27T21:56:33.992Z"
+      "persisted_at": "2026-11-29T01:24:31.580Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pimalaya-himalaya": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pimalaya-himalaya",
@@ -113949,10 +113949,10 @@
       "relative_path": "08_VERIFICATION/pimalaya-himalaya-verification-protocol-empirical-defect-shield-for-pimalaya-him.md",
       "title": "Verification Protocol: Empirical Defect Shield for pimalaya/himalaya",
       "repository": "pimalaya/himalaya",
-      "source_version": "6837149e",
-      "content_hash": "93dc26e5590c2e65089e780a2c2ed8c48804fd257c08a7ecdee87b8bcc7125ef",
+      "source_version": "4a408ddc",
+      "content_hash": "ca8ad16be895e2e195233c778081dc763852bb6500361cdbc50a932fcf023956",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:56:34.192Z"
+      "persisted_at": "2026-11-29T01:24:31.800Z"
     },
     "candidate_directive-report-zero-progress-for-zero-height-android-keyboards-1731": {
       "item_id": "candidate_directive-report-zero-progress-for-zero-height-android-keyboards-1731",
@@ -113998,9 +113998,9 @@
       "title": "Product Intelligence: pimalaya-himalaya-learnings Core Invariants",
       "repository": "pimalaya-himalaya-learnings",
       "source_version": "HEAD",
-      "content_hash": "8eb01e4e5559222c6f138bf3766fc9a36138bf8f7a204494ac258e348d1c86f3",
+      "content_hash": "9e0b8b5862ec23926bf584f14b0ec0ea4fcb8e0a8d351243a6dfa0ef07911efc",
       "domain_letter": "B",
-      "persisted_at": "2026-11-27T21:56:45.321Z"
+      "persisted_at": "2026-11-29T01:24:41.409Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pimalaya-himalaya-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pimalaya-himalaya-learnings",
@@ -114010,9 +114010,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pimalaya-himalaya-learnings",
       "repository": "pimalaya-himalaya-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d0b7bc4e0556c17433af384f6d59f12fed87ac6e01181e2c1f7786bb2b82690",
+      "content_hash": "a390051ca985fb8a709d16ef5673267a4463733b724186f79866727b454a07c2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:56:45.525Z"
+      "persisted_at": "2026-11-29T01:24:41.626Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ming-image-0-1-design-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ming-image-0-1-design-learnings-c",
@@ -248355,7 +248355,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "5e7f590838cb19d1098c198243c9902e1c74e7d2d41aa57c34d76b0b6606eca7",
+      "content_hash": "c1e0f2783fa4d21eeca7c4d96cc5223e98030b898fdf82b5b2afbe9ae4a82488",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "promoted_rules": [],
@@ -248364,7 +248364,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T11:51:09.141Z",
+      "verified_at": "2026-11-29T01:24:28.724Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248381,9 +248381,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "a4bf2751e1c13331256d534c9327a97ea19d84ef502dc8f717fac50fd20b516e",
+      "content_hash": "63e6debac49cbb90bd6cdb4596afc90fa46f7696790abf2b5231f14acb16ddcb",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T11:51:09.617Z"
+      "persisted_at": "2026-11-29T01:24:29.270Z"
     },
     "learn-github-orange-opensource-hurl": {
       "learning_id": "learn-github-orange-opensource-hurl",
@@ -248540,9 +248540,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "96787d01afb049e40387d40770163a3068406fe2e5b7bf2a7fd95dc95d23ec58",
+      "content_hash": "e3f1d156da4ffd0ced6073961a880a3f82ac45595105173b112f63fe527d14f6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T11:51:29.570Z"
+      "persisted_at": "2026-11-29T01:24:42.107Z"
     },
     "learn-huggingface-datalab-to-indra-ocr": {
       "learning_id": "learn-huggingface-datalab-to-indra-ocr",
@@ -252283,8 +252283,8 @@
       "slug": "pimalaya-himalaya",
       "platform": "github",
       "source_url": "https://github.com/pimalaya/himalaya",
-      "source_version": "6837149e",
-      "content_hash": "e68c8f57a9ef420dc6ccdfdb858fe09a3fa99199e84f1e41bab505bdca0f2eef",
+      "source_version": "4a408ddc",
+      "content_hash": "08f98ab034f09724504e693b19e29360c20457d283295bee8ec63a365b226f60",
       "dossier_path": "07_PROJECT_LEARNING/pimalaya-himalaya-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pimalaya-himalaya-learnings.md",
       "promoted_rules": [
@@ -252342,6 +252342,11 @@
           "number": 10973,
           "title": "use the verbatim Apache-2.0 license text",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11186,
+          "title": "put the Gmail API first, IMAP and SMTP with an Ortie token second",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252349,7 +252354,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T21:56:33.228Z",
+      "verified_at": "2026-11-29T01:24:30.816Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278885,9 +278890,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1294ffff27c1e827f129749bf3029af0822aec00f30f763c379c712f3e5e0730",
+      "content_hash": "58dbc2a467f9f07dce2edd038e78be13903b0814d90ae5fef5236d4009a9d870",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T00:01:00.648Z"
+      "persisted_at": "2026-11-29T01:24:43.115Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -376310,13 +376315,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PVW2-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PJBD-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "264711e57f249fe327ca3d62dc09f54323c51b6ebb10e584aadb8b1380ea8b64",
+      "content_hash": "a75b9f38f008ab9b1b77ad3ed28a94d5426247a0b4e2eaad1d8631f25066d34b",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T00:01:00.338Z"
+      "persisted_at": "2026-11-29T01:24:42.890Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",
@@ -376702,6 +376707,44 @@
       "content_hash": "6aa6621ea7b351d84b9fe22e59e060440169751bd0e71dd0034248ba3f3a36d2",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T01:15:46.347Z"
+    },
+    "rule-11186": {
+      "learning_id": "rule-11186",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11186,
+      "title": "put the Gmail API first, IMAP and SMTP with an Ortie token second",
+      "source_url": "https://github.com/pimalaya/himalaya",
+      "source_version": "4a408ddc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T01:24:30.816Z"
+    },
+    "candidate_directive-put-the-gmail-api-first-imap-and-smtp-with-an-ortie-token-second": {
+      "item_id": "candidate_directive-put-the-gmail-api-first-imap-and-smtp-with-an-ortie-token-second",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PAEV-put-the-gmail-api-first-imap-and-smtp-with-an-ortie-token-second.md",
+      "title": "put the Gmail API first, IMAP and SMTP with an Ortie token second",
+      "repository": "pimalaya/himalaya",
+      "source_version": "4a408ddc",
+      "content_hash": "53c9d37f2202983813a118a27f619474ae7b3fcb5d23b4ab9990091558f11cf2",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-29T01:24:31.355Z"
+    },
+    "candidate_directive-docs-put-the-gmail-api-first-imap-and-smtp-with-an-ortie-token-second": {
+      "item_id": "candidate_directive-docs-put-the-gmail-api-first-imap-and-smtp-with-an-ortie-token-second",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PHZT-docs-put-the-gmail-api-first-imap-and-smtp-with-an-ortie-token-second.md",
+      "title": "docs: put the Gmail API first, IMAP and SMTP with an Ortie token second",
+      "repository": "pimalaya-himalaya-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4662da8d6990de1fe5f96a9f29a7f53f82fc83f0c803f3e85bc8e1e69050d5b8",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-29T01:24:41.178Z"
     }
   },
   "ai-builder-brain": {
