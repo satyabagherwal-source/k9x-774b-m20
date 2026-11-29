@@ -14484,3 +14484,5 @@ Every entry in this ledger must capture:
 | `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `125e9129` | Multi-dimensional audit evidence | 2026-11-29T23:20:43.867Z |
 | `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-11-29T23:30:44.003Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `a1952a85` | Multi-dimensional audit evidence | 2026-11-29T23:30:59.222Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-11-29T23:39:46.641Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `c114e607` | Multi-dimensional audit evidence | 2026-11-29T23:40:02.515Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T23:31:04.955Z",
-  "total_records": 2982,
+  "last_updated": "2026-11-29T23:40:08.708Z",
+  "total_records": 2983,
   "domains": {
     "A": {
       "total": 29,
@@ -3009,7 +3009,7 @@
       ]
     },
     "L": {
-      "total": 32,
+      "total": 33,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3042,7 +3042,8 @@
         "domain_intelligence-deployment-operations-intelligence-siderolabs-talos-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-siderolabs-talos-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-core-invariants",
-        "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-learnings-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-learnings-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-learnings-core-invariant"
       ]
     },
     "M": {
@@ -9715,8 +9716,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "58904c4e8fdd7fe76433a4d32b8a94c3a067030ae25872356bd53a7058bd73be",
-      "created_at": "2026-11-29T22:08:59.412Z"
+      "content_hash": "ddae8caad46798858f55fe799142f9bad3869e463e7299d371461e761fe87f21",
+      "created_at": "2026-11-29T23:40:08.708Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -30135,8 +30136,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-research-knowledge-intelligence-meta-llama-l.md",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "content_hash": "a5d66e3fdbc2f78dee0f770f99b284c3538683e6f68c69ae720ddf40b7c7717a",
-      "created_at": "2026-11-26T11:15:35.754Z"
+      "content_hash": "058889e9be96db69d2a5442637e88c3b6069996b1bf406c9555c60b51c0102c3",
+      "created_at": "2026-11-29T23:39:46.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -30144,8 +30145,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
-      "content_hash": "aec16d442307fafba08a5a56af63e15633d874c65ce08bb78b0518a44895a825",
-      "created_at": "2026-11-26T11:15:55.742Z"
+      "content_hash": "84fcaa73c8104e0065d950f213b7f809d04cd7e06b19fe509494a33d6bc7d78e",
+      "created_at": "2026-11-29T23:40:06.389Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants",
@@ -36121,8 +36122,8 @@
       "title": "Deployment & Operations Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-yugabyte-yugabyte-db-deployment-operations-intelligence-yugabyte-yugabyte-db-cor.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "1c94d0e4096d7338920a69f5da23feb1d5a1baaadd30db68bfb3cad2958778ec",
-      "created_at": "2026-11-20T06:45:27.110Z"
+      "content_hash": "abc0c9d33f6502bbd19bd70d696db6ecf9899acfc5bcc0df4385f33f28764161",
+      "created_at": "2026-11-29T23:40:03.021Z"
     },
     "DOM-D-55B2E30A": {
       "record_id": "DOM-D-55B2E30A",
@@ -50914,6 +50915,15 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T23:02:14.405Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-learnings-core-invariant": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-learnings-core-invariant",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-yugabyte-yugabyte-db-learnings-deployment-operations-intelligence-yugabyte-yugab.md",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "content_hash": "5d90ba7955f02e0034ff3c236507a8f43a8564092f9c196ab720fb24767a1b61",
+      "created_at": "2026-11-29T23:40:07.716Z"
     }
   }
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T23:31:03.381Z",
+  "updated_at": "2026-11-29T23:40:07.125Z",
   "stats": {
-    "total_discovered": 11437,
-    "approved_pending_harvest": 10844,
+    "total_discovered": 11439,
+    "approved_pending_harvest": 10846,
     "harvested_count": 0,
     "rejected_count": 593,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10886,
+      "COMMUNITY_AND_EXPERT": 10888,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -247492,6 +247492,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
         "fileName": "kividbio-kividb-learnings.md"
+      }
+    },
+    "SRC-1F8E105D3AE3": {
+      "id": "SRC-1F8E105D3AE3",
+      "url": "https://reviewable.io/reviews/yugabyte/yugabyte-db/39651",
+      "title": "https://reviewable.io/reviews/yugabyte/yugabyte-db/39651",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T23:40:07.046Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
+        "fileName": "yugabyte-yugabyte-db-learnings.md"
+      }
+    },
+    "SRC-FEF9693C008F": {
+      "id": "SRC-FEF9693C008F",
+      "url": "https://reviewable.io/reviews/yugabyte/yugabyte-db/39650",
+      "title": "https://reviewable.io/reviews/yugabyte/yugabyte-db/39650",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T23:40:07.125Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
+        "fileName": "yugabyte-yugabyte-db-learnings.md"
       }
     }
   }

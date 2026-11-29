@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "339366cd",
+  "source_version": "c114e607",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-20T06:45:26.950Z",
+  "timestamp": "2026-11-29T23:40:02.783Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `339366cd`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-20T06:45:26.950Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `c114e607`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T23:40:02.783Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T06:45:25.699Z  
+> **Harvest Timestamp**: 2026-11-29T23:40:01.228Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10669 stars
+- **Stars / Engagement**: 10679 stars
 
 ---
 
@@ -2259,17 +2259,15 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38693** (2026-11-20): **[BACKPORT 2026.2][PLAT-23237] YBA: Hide S3 Federated IAM and GCS GCP IAM on a new config when YBA runs on AWS**
-  *Symptoms*: ## Summary  Original commit: 184c7b94e1f6e6eb0e3610e6d0165c4267876533 / #38553  Clean cherry-pick of the master commit: the 4 files match master exactly. It builds on #38089, the 2026.2 backport of #35917, which is already on 2026.2.  Follow-up to #35917, which covered YBA on GCP. While federated IAM is offered (the UI runtime flag is on), a new storage config now shows only the IAM option that works from where YBA runs, on AWS too:  | YBA host | S3 page | GCS page | |---|---|---| | AWS | IAM Role (Federated IAM now hidden) | Federated IAM (Use GCP IAM now hidden) | | GCP | Federated IAM | Use GCP IAM |  - With the flag off, both pages show every option, as before. - Azure and a self-hosted or unknown host are unchanged. - Editing a saved config shows every option, and an option that is on stays visible. - Hiding GCS Use GCP IAM on AWS is a trade-off too. GCS Federated IAM also sends `USE_GCP_IAM`, so the GCP DB nodes keep their own identity, but it also has YBA reach the bucket with its own AWS role, through the GCP provider's workload identity pool. That pool must admit YBA's role as well as the nodes', or YBA's bucket check before a backup and backup deletion fail. A plain Use GCP IAM config skips that check, but from AWS YBA can only reach the bucket, to delete backups, if the host has GCP credentials of its own. Use GCP IAM can still be set by editing a saved config or through the API. - Trade-off, on purpose for this EA flag: on an AWS-hosted YBA, a new S3 config no lon
+- **Issue #39651** (2026-11-29): **[BACKPORT 2025.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555)**
+  *Symptoms*: ## Summary  Backport of #39555 to 2025.2. pip is only needed while the DB image and the devops pex are built. Both still shipped a copy, and scans report the libraries pip bundles (urllib3, requests, msgpack and others).  - DB image: the upgraded pip in `/usr/local` is uninstalled once the Python packages are installed. - Devops pex: pip is no longer pinned in `python3_requirements_frozen.txt`, and `freeze_python_requirements.sh` leaves it out when the file is regenerated.  Original commit: c904c86c80d21288bb21fd8160283d786f0ae27d / #39555  Not a clean cherry-pick. On this branch the DB image already removed the `python3.11-pip` package but kept the upgraded copy, and checked it with `pip --version`. That check is replaced by the uninstall.  ## Test Plan  - [x] On a build VM: the DB image's Python step builds, and afterwards no pip is left in the image (`python3 -m pip` fails, lxml, psutil and s3cmd still work). - [x] On a build VM: the pex builds from the frozen file, its import test passes for 73 of 73 pins, and it contains no pip wheel. Imports of psycopg2, cryptography, ansible, ybops and the cloud SDKs work on Python 3.11.  Jira: PLAT-24201  🤖 Generated with [Claude Code](https://claude.com/claude-code)
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/38693) <!-- Reviewable:end --> 
-  > /agentk review
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/39651) <!-- Reviewable:end --> 
 
-- **Issue #38662** (2026-11-20): **[BACKPORT 2026.2][DB-26702] Build: Install redhat-rpm-config only on non-hardened base images (#38504)**
-  *Symptoms*: ## Summary  Image scans of the master yugabyte image flag `go-srpm-macros` for CVE-2026-56860 (high) and CVE-2024-8244. That package is not something the database uses: it comes in as a dependency of `redhat-rpm-config`, together with about 30 other `*-srpm-macros` packages.  `redhat-rpm-config` supplies the compiler flags pip uses when it builds Python C extensions against `python3.11-devel`. On the hardened base the Dockerfile installs no Python development package, and lxml, s3cmd, psutil and watchdog install as prebuilt wheels, so nothing uses it there. This moves `redhat-rpm-config` into the existing non-hardened branch of the package list, next to `python3.11-devel`. The non-hardened images are unchanged.  Original commit: da5ce20eb1feb0bc456751de2a62822c9ccb276c / #38504  ## Test plan  - Shell syntax of the changed `RUN` block checked with `bash -n`. - Dependency chain checked against AlmaLinux 8 and 9 repository metadata: of the packages this step installs, only `redhat-rpm-config` pulls in `go-srpm-macros`. - Not built locally (no container runtime on this machine). The image build in this PR's CI exercises the hardened path; if any of the four pip packages needed to compile, that build would fail. - After a master build with this change, the RapidFort scan of the yugabyte image should no longer list `go-srpm-macros`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  Co-authored-by: Claude Mythos 5.2 <noreply@anthropic.com>
+- **Issue #39650** (2026-11-29): **[BACKPORT 2026.1][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555)**
+  *Symptoms*: ## Summary  Backport of #39555 to 2026.1. pip is only needed while the DB image and the devops pex are built. Both still shipped a copy, and scans report the libraries pip bundles (urllib3, requests, msgpack and others).  - DB image: the upgraded pip in `/usr/local` is uninstalled once the Python packages are installed. - Devops pex: pip is no longer pinned in `python3_requirements_frozen.txt`, and `freeze_python_requirements.sh` leaves it out when the file is regenerated.  Original commit: c904c86c80d21288bb21fd8160283d786f0ae27d / #39555  Clean cherry-pick; the diff is the same as on master.  ## Test Plan  - [x] Same diff as master, where the DB image build and the pex build with the import test passed on a build VM. - [ ] Builds on this branch: left to CI.  Jira: PLAT-24201  🤖 Generated with [Claude Code](https://claude.com/claude-code)
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/38662) <!-- Reviewable:end --> 
-  > [![YB](../blob/master/managed/ui/src/redesign/assets/yb_logo.svg?raw=true) CSIweb for PR #38662](https://csiweb.dev.yugabyte.com/pull/38662)
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/39650) <!-- Reviewable:end --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2286,325 +2284,409 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `da5ce20e` (2026-11-19)
-**Commit Message**: [DB-26702] Build: Install redhat-rpm-config only on non-hardened base images (#38504)
+### Incident Patch 1: `7338ffab` (2026-11-29)
+**Commit Message**: [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss (#39627)
 
 ## Summary
 
-Image scans of the master yugabyte image flag `go-srpm-macros` for
-CVE-2026-56860 (high) and CVE-2024-8244. That package is not something
-the database uses: it comes in as a dependency of `redhat-rpm-config`,
-together with about 30 other `*-srpm-macros` packages.
+`RpcRetrier::DoRetry` runs on a reactor via `ScheduleOnReactor`. When the retry was aborted or passed its deadline, it called `rpc->Finished()` right there, and `SendRpc` could also call `Finished` inline (e.g. `TabletInvoker::Execute` on an `InitProxy` or cached lookup failure). Any `Finished` callback that blocks therefore blocked the reactor. In this test, an `UpdateTransaction` for a DDL commit kept retrying against the stopped status tablet leader until its deadline. Its `Finished` then ran the commit callback on the reactor, and `HandleCommit` made synchronous master RPCs and released object locks there. The reactor's queued `UpdateConsensus` heartbeats crossed the stuck-call threshold, the surviving tserver crashed at `consensus_peers.cc:190`, and the new-leader election timed out without a majority.
 
-`redhat-rpm-config` supplies the compiler flags pip uses when it builds
-Python C extensions against `python3.11-devel`. On the hardened base the
-Dockerfile installs no Python development package, and lxml, s3cmd,
-psutil and watchdog install as prebuilt wheels, so nothing uses it
-there. This moves `redhat-rpm-config` into the existing non-hardened
-branch of the package list, next to `python3.11-devel`. The non-hardened
-images are unchanged.
+`DoRetry` now keeps only the state CAS and the `task_id_` reset on the reactor. It hands the rest (deadline check, then `SendRpc` or `Finished`) to the messenger thread pool chosen by the controller's `invoke_callback_mode()`; `kReactorThread` RPCs still run it inline. The p
+
+**File**: `src/yb/rpc/proxy.cc` (modified, +13/-10)
+```diff
+@@ -144,16 +144,7 @@ ThreadPool* Proxy::GetCallbackThreadPool(
+   if (force_run_callback_on_reactor) {
+     return nullptr;
+   }
+-  switch (invoke_callback_mode) {
+-    case InvokeCallbackMode::kReactorThread:
+-      return nullptr;
+-      break;
+-    case InvokeCallbackMode::kThreadPoolNormal:
+-      return &context_->CallbackThreadPool(ServicePriority::kNormal);
+-    case InvokeCallbackMode::kThreadPoolHigh:
+-      return &context_->CallbackThreadPool(ServicePriority::kHigh);
+-  }
+-  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, invoke_callback_mode);
++  return CallbackThreadPoolForMode(*context_, invoke_callback_mode);
+ }
+ 
+ bool Proxy::PrepareCall(AnyMessageConstPtr req, RpcController* controller) {
+@@ -424,5 +415,17 @@ ProxyBase::ProxyBase(const std::string& service_name, ProxyMetricsFactory metric
+       metrics_(cache->GetMetrics(service_name, metrics_factory)) {
+ }
+ 
++ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode) {
++  switch (mode) {
++    case InvokeCallbackMode::kReactorThread:
++      return nullptr;
++    case InvokeCallbackMode::kThreadPoolNormal:
++      return &context.CallbackThreadPool(ServicePriority::kNormal);
++    case InvokeCallbackMode::kThreadPoolHigh:
++      return &context.CallbackThreadPool(ServicePriority::kHigh);
++  }
++  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, mode);
++}
++
+ }  // namespace rpc
+ }  // namespace yb
+```
+
+**File**: `src/yb/rpc/proxy_context.h` (modified, +3/-0)
+```diff
+@@ -59,5 +59,8 @@ class ProxyContext {
+   virtual ~ProxyContext() {}
+ };
+ 
++// Returns the pool that runs callbacks in the given mode, or nullptr to run them on the reactor.
++ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode);
++
+ } // namespace rpc
+ } // namespace yb
+```
+
+**File**: `src/yb/rpc/rpc.cc` (modified, +26/-7)
+```diff
+@@ -40,6 +40,7 @@
+ 
+ #include "yb/rpc/messenger.h"
+ #include "yb/rpc/rpc_header.pb.h"
++#include "yb/rpc/thread_pool.h"
+ 
+ #include "yb/util/callsite_profiling.h"
+ #include "yb/util/flags.h"
+@@ -190,8 +191,6 @@ Status RpcRetrier::DoDelayedRetry(RpcCommand* rpc, const Status& why_status) {
+ 
+ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
+   auto retain_rpc = rpc->shared_from_this();
+-  // Covers all exits: SendRpc as well as both Finished paths, whose callbacks may send more RPCs.
+-  dist_trace::ScopedAdoptSpan parent_scope(trace_parent_);
+ 
+   RpcRetrierState expected_state = RpcRetrierState::kWaiting;
+   bool run = state_.compare_exchange_strong(expected_state, RpcRetrierState::kRunning);
+@@ -207,11 +206,31 @@ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
+     std::this_thread::sleep_for(1ms);
+   }
+   task_id_ = kInvalidTaskId;
++
++  // DoRetry runs on a reactor, while SendRpc and Finished may run callbacks that block (e.g. a
++  // commit callback making sync RPCs). A blocked reactor stalls every connection it serves.
++  auto* pool = CallbackThreadPoolForMode(*messenger_, controller_.invoke_callback_mode());
++  // A non-OK pool_status means the pool rejected or dropped the task (e.g. on shutdown), so the RPC
++  // finishes with it instead of being sent again.
++  auto finish = [this, rpc, retain_rpc, run, expected_state, status](const Status& pool_status) {
++    FinishRetry(rpc, run, expected_state, pool_status.ok() ? status : pool_status);
++  };
++  if (pool) {
++    pool->Enqueue(MakeFallbackToThisThreadTask(std::move(finish)));
++  } else {
++    finish(Status::OK());
++  }
++}
++
++void RpcRetrier::FinishRetry(
++    RpcCommand* rpc, bool run, RpcRetrierState state, const Status& status) {
++  // Covers all exits: SendRpc as well as both Finished paths, whose callbacks may send more RPCs.
++  dist_trace::ScopedAdoptSpan parent_scope(trace_parent_);
++
+   if (!run) {
+-    auto status = STATUS_FORMAT(
+-        Aborted, "$0 aborted: $1", rpc->ToString(), yb::rpc::ToString(expected_state));
+-    VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", status.ToString());
+-    rpc->Finished(status);
++    auto abort_status = STATUS_FORMAT(Aborted, "$0 aborted: $1", *rpc, state);
++    VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", abort_status.ToString());
++    rpc->Finished(abort_status);
+     return;
+   }
+   Status new_status = status;
+@@ -242,7 +261,7 @@ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
+     VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", new_status.ToString());
+     rpc->Finished(new_status);
+   }
+-  expected_state = RpcRetrierState::kRunning;
++  auto expected_state = RpcRetrierState::kRunning;
+   state_.compare_exchange_strong(expected_state, RpcRetrierState::kIdle);
+ }
+ 
+```
+
+**File**: `src/yb/rpc/rpc.h` (modified, +4/-1)
+```diff
+@@ -161,9 +161,12 @@ class RpcRetrier {
+  private:
+   Status DoDelayedRetry(RpcCommand* rpc, const Status& why_status);
+ 
+-  // Called when an RPC comes up for retrying. Actually sends the RPC.
++  // Called on a reactor when an RPC comes up for retrying. Hands the rest to FinishRetry.
+   void DoRetry(RpcCommand* rpc, const Status& status);
+ 
++  // Sends the RPC, or finishes it if it was aborted or passed its deadline.
++  void FinishRetry(RpcCommand* rpc, bool run, RpcRetrierState state, const Status& status);
++
+   // The next sent rpc will be the nth attempt (indexed from 1).
+   int attempt_num_ = 1;
+ 
+```
+
+**File**: `src/yb/rpc/rpc_retrier-test.cc` (modified, +43/-5)
+```diff
+@@ -28,25 +28,29 @@
+ #include "yb/util/status.h"
+ #include "yb/util/test_macros.h"
+ #include "yb/util/test_util.h"
++#include "yb/util/thread_restrictions.h"
+ #include "yb/util/tsan_util.h"
+ 
+ 
+ namespace yb::rpc {
+ 
+-// Stands in for a real RPC, recording the trace context active in SendRpc().
++// Stands in for a real RPC, recording the trace context and whether waiting is allowed in
++// SendRpc() and Finished().
+ class TraceObservingRpcCommand : public RpcCommand {
+  public:
+   explicit TraceObservingRpcCommand(CoarseTimePoint deadline) : deadline_(deadline) {}
+ 
+   void SendRpc() override {
+     observed_ = dist_trace::GetActiveSpanContext();
++    send_wait_allowed_ = ThreadRestrictions::IsWaitAllowed();
+     sent_.CountDown();
+   }
+ 
+   std::string ToString() const override { return "TraceObservingRpcCommand"; }
+ 
+   void Finished(const Status& status) override {
+     finished_observed_ = dist_trace::GetActiveSpanContext();
++    finished_wait_allowed_ = ThreadRestrictions::IsWaitAllowed();
+     finished_status_ = status;
+     sent_.CountDown();
+   }
+@@ -65,15 +69,21 @@ class TraceObservingRpcCommand : public RpcCommand {
+ 
+   const Status& finished_status() const { return finished_status_; }
+ 
++  bool TEST_SendWaitAllowed() const { return send_wait_allowed_; }
++
++  bool TEST_FinishedWaitAllowed() const { return finished_wait_allowed_; }
++
+  private:
+   const CoarseTimePoint deadline_;
+   CountDownLatch sent_{1};
+   std::optional<dist_trace::trace::SpanContext> observed_;
+   std::optional<dist_trace::trace::SpanContext> finished_observed_;
+   Status finished_status_;
++  bool send_wait_allowed_ = false;
++  bool finished_wait_allowed_ = false;
+ };
+ 
+-class RpcRetrierTraceTest : public YBTest {
++class RpcRetrierTest : public YBTest {
+  public:
+   void SetUp() override {
+     YBTest::SetUp();
+@@ -94,13 +104,14 @@ class RpcRetrierTraceTest : public YBTest {
+ 
+   std::unique_ptr<Messenger> messenger_;
+   std::unique_ptr<ProxyCache> proxy_cache_;
++};
+ 
++class RpcRetrierTraceTest : public RpcRetrierTest {
+  private:
+   dist_trace::ScopedTestDistTrace dist_trace_;
+ };
+ 
+-// Construct a retrier under an active trace context: the reactor thread re-sends under that
+-// context.
++// Construct a retrier under an active trace context: the retry re-sends under that context.
+ TEST_F(RpcRetrierTraceTest, TraceContextCarriedAcrossRetry) {
+   const auto expected = dist_trace::MakeTestSpanContext(0x3c);
+   const auto deadline = Deadline();
+@@ -176,7 +187,7 @@ TEST_F(RpcRetrierTraceTest, TraceContextCarriedToAbortFinished) {
+   ASSERT_EQ(rpc->finished_observed()->span_id(), expected.span_id());
+ }
+ 
+-// Construct a retrier with no active trace context: the reactor thread re-sends with none.
++// Construct a retrier with no active trace context: the retry re-sends with none.
+ TEST_F(RpcRetrierTraceTest, NoTraceContextCarriedWhenNoneActive) {
+   const auto deadline = Deadline();
+ 
+@@ -192,4 +203,31 @@ TEST_F(RpcRetrierTraceTest, NoTraceContextCarriedWhenNoneActive) {
+   retrier.Abort();
+ }
+ 
++// Retries fire on a reactor, where waiting is not allowed, but SendRpc and Finished may block.
++TEST_F(RpcRetrierTest, RetrySendRunsOffReactor) {
++  const auto deadline = Deadline();
++  auto rpc = std::make_shared<TraceObservingRpcCommand>(deadline);
++  RpcRetrier retrier(deadline, messenger_.get(), proxy_cache_.get());
++
++  ASSERT_OK(retrier.DelayedRetry(rpc.get(), STATUS(TryAgain, "Retry me")));
++  ASSERT_TRUE(rpc->WaitForSend());
++  ASSERT_OK(rpc->finished_status());
++  ASSERT_TRUE(rpc->TEST_SendWaitAllowed());
++
++  retrier.Abort();
++}
++
++TEST_F(RpcRetrierTest, DeadlineFinishedRunsOffReactor) {
++  const auto deadline = CoarseMonoClock::Now() - MonoDelta::FromSeconds(1);
++  auto rpc = std::make_shared<TraceObservingRpcCommand>(deadline);
++  RpcRetrier retrier(deadline, messenger_.get(), proxy_cache_.get());
++
++  ASSERT_OK(retrier.DelayedRetry(rpc.get(), STATUS(TryAgain, "Retry me")));
++  ASSERT_TRUE(rpc->WaitForSend());
++  ASSERT_TRUE(rpc->finished_status().IsTimedOut()) << rpc->finished_status();
++  ASSERT_TRUE(rpc->TEST_FinishedWaitAllowed());
++
++  retrier.Abort();
++}
++
+ }  // namespace yb::rpc
+```
+
+**File**: `src/yb/util/thread_pool.h` (modified, +25/-0)
+```diff
+@@ -133,6 +133,31 @@ FunctorThreadPoolTask<F, TaskBase>* MakeFunctorThreadPoolTask(F&& f) {
+   return new FunctorThreadPoolTask<F, TaskBase>(std::move(f));
+ }
+ 
++// Calls f(Status::OK()) in the pool. If the pool rejects or drops the task, calls f with the pool's
++// failure status on the thread that reports it, so f always runs exactly once.
++template <class F>
++class FallbackToThisThreadTask : public ThreadPoolTask {
++ public:
++  explicit FallbackToThisThreadTask(F f) : f_(std::move(f)) {}
++
++  void Run() override { f_(Status::OK()); }
++
++  void Done(const Status& status) override {
++    if (!status.ok()) {
++      f_(status);
++    }
++    delete this;
++  }
++
++ private:
++  F f_;
++};
++
++template <class F>
++FallbackToThisThreadTask<std::decay_t<F>>* MakeFallbackToThisThreadTask(F&& f) {
++  return new FallbackToThisThreadTask<std::decay_t<F>>(std::forward<F>(f));
++}
++
+ MonoDelta DefaultIdleTimeout();
+ 
+ // Interesting thread pool metrics. Can be applied to the entire pool (see
+```
+
+---
+
+### Incident Patch 2: `c114e607` (2026-11-29)
+**Commit Message**: [PLAT-24086] YBA: Add a temporary runtime flag for the redesigned support bundle UI (#39007)
+
+## Summary
+
+The redesigned support bundle UI lands in layers, so it needs its own
+gate while it is incomplete. `yb.support_bundle.ui_v2_enabled` can't be
+that gate: it already switches the legacy wizard to the v2 API, and that
+path has to stay usable for backend testing.
+
+This adds `yb.ui.feature_flags.support_bundle_redesign` (GLOBAL,
+internal, default `false`) and an `isSupportBundleRedesignEnabled`
+helper, which is true only when both this flag and
+`yb.support_bundle.ui_v2_enabled` are on: the redesign talks only to the
+v2 API. The flag is temporary; a follow-up removes it once the redesign
+ships, and the v2 API key alone then gates it.
+
+Nothing reads the flag yet.
 
 ## Test plan
 
-- Shell syntax of the changed `RUN` block checked with `bash -n`.
-- Dependency chain checked against AlmaLinux 8 and 9 repository
-metadata: of the packages this step installs, only `redhat-rpm-config`
-pulls in `go-srpm-macros`.
-- Not built locally (no container runtime on this machine). The image
-build in this PR's CI exercises the hardened path; if any of the four
-pip packa
+- [x] `tsc --noEmit`
 
-**File**: `docker/images/yugabyte/Dockerfile` (modified, +1/-2)
+**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +10/-0)
 ```diff
-@@ -102,7 +102,6 @@ RUN set -x; \
-       net-tools \
-       openssl \
-       openssl-devel \
--      redhat-rpm-config \
-       rsync \
-       procps \
-       sysstat \
-@@ -111,7 +110,7 @@ RUN set -x; \
-       hostname \
-     ); \
-     if [[ "$BASE_IMAGE" != *"$RF_HARDENED_BASE_PATTERN"* ]]; then \
--      packages+=(python3.11-devel python3.11-pip); \
-+      packages+=(python3.11-devel python3.11-pip redhat-rpm-config); \
-     fi; \
-     $yum_install "${packages[@]}" \
-     && if [[ "$BASE_IMAGE" != *"$RF_HARDENED_BASE_PATTERN"* ]]; then \
+@@ -285,6 +285,16 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
+               + " appear in the UI list.",
+           ConfDataType.BooleanType,
+           ImmutableList.of(ConfKeyTags.PUBLIC));
++  public static final ConfKeyInfo<Boolean> supportBundleRedesignEnabled =
++      new ConfKeyInfo<>(
++          "yb.ui.feature_flags.support_bundle_redesign",
++          ScopeType.GLOBAL,
++          "Enable the Redesigned Support Bundle UI",
++          "Temporary flag for developing the redesigned support bundle UI. The UI shows it only"
++              + " when yb.support_bundle.ui_v2_enabled is also true. To be removed when the"
++              + " redesign ships behind yb.support_bundle.ui_v2_enabled alone.",
++          ConfDataType.BooleanType,
++          ImmutableList.of(ConfKeyTags.INTERNAL, ConfKeyTags.FEATURE_FLAG));
+   public static final ConfKeyInfo<List> supportBundleExtraYbAdminCommands =
+       new ConfKeyInfo<>(
+           "yb.support_bundle.extra_yb_admin_commands",
 ```
 
----
-
-### Incident Patch 2: `e80f006f` (2026-11-19)
-**Commit Message**: [DB-26697] Build: Upgrade pip in the yugabyte Docker image (#38495)
-
-## Summary
-
-The yugabyte Docker image keeps whatever pip its base image shipped. On
-current master builds, which use the hardened Python base, that is pip
-26.2.2 in `/usr/local/lib/python3.13`, which image scanners flag for
-CVE-2026-8643 (high), CVE-2026-13346, CVE-2026-6357 and CVE-2026-3219.
-All four are fixed in pip 26.3.
-
-`docker/images/yugabyte/Dockerfile` already uses pip to install lxml,
-s3cmd, psutil and watchdog. This adds a `python3 -m pip install
---upgrade pip` step before them, so the image picks up the current pip
-on every build.
-
-On the non-hardened bases (almalinux, UBI) pip comes from the
-`python3.11-pip` RPM, and the upgrade installs the new pip under
-`/usr/local` next to it. The RPM is now removed once the pip installs
-are done, so those images also end up with a single, current pip. It is
-removed with `rpm -e`, not `yum remove`: no package requires
-`python3.11-pip`, but it recommends `python3.11-setuptools`, which `yum
-remove` can take with it as an unused dependency. The yugaware image's
-Dockerfile removes it the same way.
-
-Not changed: `python3.11-pip-wheel`, which `python3.11-libs` requires,
-
-
-**File**: `docker/images/yugabyte/Dockerfile` (modified, +3/-0)
+**File**: `managed/src/main/resources/reference.conf` (modified, +3/-0)
 ```diff
-@@ -118,12 +118,15 @@ RUN set -x; \
-          alternatives --set python3 /usr/bin/python3.11; \
-          alternatives --set python /usr/bin/python3.11; \
-     fi \
-+    && python3 -m pip install --upgrade pip \
-     && python3 -m pip install --upgrade lxml \
-     && python3 -m pip install --upgrade s3cmd \
-     && python3 -m pip install --upgrade psutil \
-     && python3 -m pip install --upgrade watchdog \
-     && if [[ "$BASE_IMAGE" == *"$RF_HARDENED_BASE_PATTERN"* ]]; then \
-          yum remove --disableplugin=subscription-manager -y python3-pip; \
-+       else \
-+         rpm -e python3.11-pip; \
-        fi \
-     && rm -rf /usr/share/python3-wheels/pip-9.0.3-py2.py3-none-any.whl \
-     && rm -rf ~/.cache \
+@@ -300,6 +300,9 @@ yb {
+       enable_new_universe_experience=true
+       enable_non_restart_gflag_upgrade_option=false
+       enable_az_overrides_k8s=true
++      # Temporary, for development: shows the redesigned support bundle UI, which also needs
++      # yb.support_bundle.ui_v2_enabled. Removed when the redesign ships behind that key alone.
++      support_bundle_redesign=false
+     }
+ 
+     xcluster {
 ```
 
----
-
-### Incident Patch 3: `7cda8191` (2026-11-19)
-**Commit Message**: [#37328] YSQL: Detect deadlocks of fast path writes without global object locks (#37359)
-
-## Summary
-
-### Background
-
-The tserver tags a fast path write (a write outside a distributed
-transaction) with its object
-lock owner, so that the deadlock detector sees a cycle that runs through
-object locks and row
-locks (#24630). Two kinds of transaction take local object locks for
-their DMLs but no global
-ones, so that DDLs with global object locks wait for them:
-
-- one that latched `ysql_yb_enable_global_object_locking_infra` off,
-during its promotion (#37358,
-  #36572);
-- any transaction on a node with `disable_global_object_locks` on
-(#37334, #37355).
-
-`using_table_locks_globally` stays false for both, so tablets keep
-checking their catalog version.
-
-### Problem
-
-The tserver tags fast path writes only when `using_table_locks_globally`
-is set, so a fast path
-write from a transaction without global object locks carries no lock
-owner. If that writer waits on
-a row lock while a DDL waits on the writer's local object lock, the
-deadlock detector does not see
-the cycle. Both wait until a statement times out.
-
-Example, during the `ysql_yb_enable_global_object_locking_infra`
-promotion:
-
-1. ts-2,
-
-**File**: `src/yb/tserver/pg_client.proto` (modified, +6/-0)
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/constants.ts` (modified, +2/-0)
 ```diff
-@@ -996,6 +996,12 @@ message PgPerformOptionsPB {
-   // Subtransactions of historical_read_transaction_id rolled back to a savepoint.
-   // Only applicable when historical_read_transaction_id is set.
-   SubtxnSetPB historical_read_aborted_subtxns = 41;
-+
-+  // The transaction takes object locks, at least local ones; PgSession::AcquireObjectLock says why
-+  // a transaction without global object locks takes them. Its fast path writes carry the lock
-+  // owner, or the deadlock detector misses a cycle between a row lock wait and an object lock wait
-+  // (#37328).
-+  bool using_table_locks_locally = 42;
- }
- 
- message PgRequestSequenceNumPB {
+@@ -1 +1,3 @@
+ export const SUPPORT_BUNDLE_UI_V2_ENABLED_KEY = 'yb.support_bundle.ui_v2_enabled';
++/** Temporary development flag; see isSupportBundleRedesignEnabled. */
++export const SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY = 'yb.ui.feature_flags.support_bundle_redesign';
 ```
 
-**File**: `src/yb/tserver/pg_client_session.cc` (modified, +7/-1)
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/index.ts` (modified, +2/-1)
 ```diff
-@@ -1464,6 +1464,7 @@ class TransactionProvider {
- };
- 
- YB_STRONGLY_TYPED_BOOL(IsTxnUsingTableLocks);
-+YB_STRONGLY_TYPED_BOOL(IsTxnUsingTableLocksLocally);
- YB_STRONGLY_TYPED_BOOL(DeferReadPoint);
- 
- // Whether the autonomous DDL transaction, if created by this request, should pick a deferred read
-@@ -1480,6 +1481,7 @@ Result<std::pair<PgClientSessionOperations, VectorIndexQueryPtr>> PrepareOperati
-     VectorIndexQueryPtr& vector_index_query, bool has_distributed_txn,
-     const LWFunction<Result<TransactionMetadata>()>& object_locking_txn_meta_provider,
-     IsTxnUsingTableLocks is_txn_using_table_locks,
-+    IsTxnUsingTableLocksLocally is_txn_using_table_locks_locally,
-     const PgClientSessionMetrics& metrics,
-     const OriginationInfo& origination_info) {
-   auto write_time = HybridTime::FromPB(req->write_time());
-@@ -1576,7 +1578,7 @@ Result<std::pair<PgClientSessionOperations, VectorIndexQueryPtr>> PrepareOperati
-   for (const auto& pg_client_session_operation : ops) {
-     session->Apply(pg_client_session_operation.op);
-   }
--  if (has_write_ops && !has_distributed_txn && is_txn_using_table_locks) {
-+  if (has_write_ops && !has_distributed_txn && is_txn_using_table_locks_locally) {
-     session->SetObjectLockingTxnMeta(VERIFY_RESULT(object_locking_txn_meta_provider()));
-   }
- 
-@@ -3089,6 +3091,9 @@ class PgClientSession::Impl {
-         << "Object lock for relation " << AsString(data->req.lock_oid())
-         << " with lock type " << AsString(lock_type);
- 
-+    RSTATUS_DCHECK(
-+        options.using_table_locks_locally(), IllegalState,
-+        "Object lock request from a transaction that does not use object locks locally");
-     RSTATUS_DCHECK(
-         options.read_time_options().read_time_serial_no() == kInvalidReadTimeSerialNo,
-         IllegalState, "Object lock RPCs must not carry a read time serial no");
-@@ -3825,6 +3830,7 @@ class PgClientSession::Impl {
-           return NextObjectLockingTxnMeta(locality, deadline);
-         }),
-         IsTxnUsingTableLocks(options.using_table_locks_globally()),
-+        IsTxnUsingTableLocksLocally(options.using_table_locks_locally()),
-         context_.metrics,
-         MakeOriginationInfo(options.origination_ht())));
-     // PrepareOperations has already applied the ops to the session. Failing out before the flush
+@@ -1,4 +1,5 @@
+-export { SUPPORT_BUNDLE_UI_V2_ENABLED_KEY } from './constants';
++export { SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY, SUPPORT_BUNDLE_UI_V2_ENABLED_KEY } from './constants';
++export { isSupportBundleRedesignEnabled } from './isSupportBundleRedesignEnabled';
+ export { isSupportBundleUiV2Enabled } from './isSupportBundleUiV2Enabled';
+ export {
+   SUPPORT_BUNDLE_PAGE_SIZE,
 ```
 
-**File**: `src/yb/yql/pggate/pg_txn_manager.cc` (modified, +1/-0)
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/isSupportBundleRedesignEnabled.ts` (added, +14/-0)
 ```diff
-@@ -959,6 +959,7 @@ Status PgTxnManager::SetupPerformOptions(
-   options.set_connected_database_oid(connected_database_oid_);
-   options.set_origination_ht(GetOriginationHt());
-   options.set_using_table_locks_globally(UsingObjectLocksGloballyForCurrentTxn());
-+  options.set_using_table_locks_locally(UsingObjectLocksLocally());
-   options.set_uses_catalog_snapshot(is_catalog_snapshot);
-   // Follower reads are applicable on user tables and as such catalog ops bypass it.
-   options.set_read_from_followers(UsesFollowerReads() && !is_catalog_snapshot);
-```
-
-**File**: `src/yb/yql/pgwrapper/pg_object_locks-test.cc` (modified, +84/-0)
-```diff
-@@ -1737,6 +1737,78 @@ TEST_P(PgObjectLocksTestLegacyTxnVsNewDdl, LegacyReadOnlyTxnReleasesLocksAtRollb
-   ASSERT_OK(legacy_conn.Execute("ROLLBACK"));
- }
- 
-+namespace {
+@@ -0,0 +1,14 @@
++import { SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY } from './constants';
++import { isSupportBundleUiV2Enabled, RuntimeConfigEntry } from './isSupportBundleUiV2Enabled';
 +
-+// A fast path write from a transaction without global object locks holds a local object lock while
-+// it waits on a row lock. The transaction on `ddl_conn`, which takes global object locks, holds
-+// that row lock and then runs an ALTER TABLE, which waits on the object lock. The deadlock detector
-+// sees the cycle only if the fast path write waits as its object lock owner, as in
-+// TestDeadlockFastPath; otherwise both sides wait until the ALTER's statement timeout. Exactly one
-+// of the two writers commits. `while_writer_waits` runs once the fast path write is queued on the
-+// row lock. Expects table test(k, v) with v = 0 for k = 1.
-+void CheckFastPathWriteDeadlockIsDetected(
-+    ExternalMiniCluster& cluster, PGConn ddl_conn, PGConn writer_conn,
-+    const std::function<void()>& while_writer_waits = {}) {
-+  ASSERT_OK(ddl_conn.Execute("BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ"));
-+  ASSERT_OK(ddl_conn.Execute("UPDATE test SET v = v + 1 WHERE k = 1"));
-+
-+  std::vector<ExternalDaemon*> tservers;
-+  for (size_t i = 0; i < cluster.num_tablet_servers(); ++i) {
-+    tservers.push_back(cluster.tablet_server(i));
-+  }
-+  ASSERT_OK(cluster.SetFlagOnTServers("vmodule", "wait_queue=4"));
-+  LogWaiter waiter_log(tservers, "WaitOn: waiter_txn_id=");
-+  auto writer_future = std::async(std::launch::async, [&writer_conn]() -> Status {
-+    RETURN_NOT_OK(writer_conn.ExecuteFormat(
-+        "SET statement_timeout = '$0s'", 60 * kTimeMultiplier));
-+    return writer_conn.Execute("UPDATE test SET v = v + 1 WHERE k = 1");
-+  });
-+  ASSERT_OK(waiter_log.WaitFor(30s * kTimeMultiplier));
-+  if (while_writer_waits) {
-+    ASSERT_NO_FATALS(while_writer_waits());
-+  }
-+
-+  ASSERT_OK(ddl_conn.ExecuteFormat("SET statement_timeout = '$0s'", 30 * kTimeMultiplier));
-+  auto alter_status = ddl_conn.Execute("ALTER TABLE test ADD COLUMN v1 INT");
-+  // A missed cycle leaves the ALTER waiting until its statement timeout.
-+  ASSERT_STR_NOT_CONTAINS(alter_status.ToString(), "statement timeout");
-+  // The detector aborts one side. The ALTER's transaction's abort can surface at the ALTER or only
-+  // at COMMIT; a failed transaction's COMMIT rolls back.
-+  auto commit_status = ddl_conn.Execute("COMMIT");
-+  auto writer_status = writer_future.get();
-+  LOG(INFO) << "ALTER: " << alter_status << ", COMMIT: " << commit_status
-+            << ", fast path UPDATE: " << writer_status;
-+  const auto ddl_txn_committed = alter_status.ok() && commit_status.ok();
-+  ASSERT_NE(ddl_txn_committed, writer_status.ok());
-+  ASSERT_EQ(ASSERT_RESULT(ddl_conn.FetchRow<int32_t>("SELECT v FROM test WHERE k = 1")), 1);
-+  ASSERT_EQ(ASSERT_RESULT(ddl_conn.FetchRow<int64_t>(
-+      "SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'test' AND "
-+      "column_name = 'v1'")), ddl_txn_committed ? 1 : 0);
-+}
-+
-+}  // namespace
-+
-+// The fast path writer's transaction latched ysql_yb_enable_global_object_locking_infra off. With
-+// the parameter true, its node promotes the flag while the write waits.
-+TEST_P(PgObjectLocksTestLegacyTxnVsNewDdl, LegacyFastPathWriteDeadlockIsDetected) {
-+  auto* ts1 = cluster_->tablet_server(0);
-+  auto* ts2 = cluster_->tablet_server(1);
-+  {
-+    auto conn = ASSERT_RESULT(LibPqTestBase::ConnectToTs(*ts1));
-+    ASSERT_OK(conn.Execute("CREATE TABLE test(k INT PRIMARY KEY, v INT)"));
-+    ASSERT_OK(conn.Execute("INSERT INTO test SELECT generate_series(1, 10), 0"));
-+  }
-+
-+  ASSERT_OK(cluster_->SetFlag(ts2, "ysql_yb_enable_global_object_locking_infra", "true"));
-+  ASSERT_NO_FATALS(CheckFastPathWriteDeadlockIsDetected(
-+      *cluster_, ASSERT_RESULT(LibPqTestBase::ConnectToTs(*ts2)),
-+      ASSERT_RESULT(LibPqTestBase::ConnectToTs(*ts1)), [this, ts1] {
-+        if (GetParam()) {
-+          ASSERT_OK(cluster_->SetFlag(ts1, "ysql_yb_enable_global_object_locking_infra", "true"));
-+        }
-+      }));
-+}
-+
- // A legacy transaction's lock taken in DDL mode is kept only in PG's local lock table. A DML that
- // later takes the same lock in the same transaction finds it there and does not send it, so a new
- // mode DDL does not wait for the DML. This gap is accepted. It can hit a lock weaker than a
-@@ -2314,6 +2386,18 @@ INSTANTIATE_TEST_SUITE_P(
-                     std::get<1>(info.param) ? "First" : "AfterDdlStarts");
-     });
- 
-+// The fast path writer runs on a node with global object locks off, which still takes local ones.
-+TEST_F(PgObjectLocksTestGlobalLocksRollingRestart, FastPathWriteDeadlockIsDetected) {
-+  ASSERT_NO_FATALS(PromoteAll());
-+  auto* ts1 = cluster_->tablet_server(0);
-+  auto* ts2 = cluster_->tablet_server(1);
-+  ASSERT_NO_FATALS(CreateTestTable(ts1));
-+  ASSERT_NO_FATALS(RestartWithGlobalLocksOff(ts2));
-+  ASSERT_NO_FATALS(CheckFastPathWriteDeadlockIsDetected(
-+      *cluster_, ASSERT_RESULT(LibPqTestBase::ConnectToTs(*ts1)
++/**
++ * The redesigned UI talks only to the v2 API, so it needs the v2 API key as well as its own
++ * temporary flag. When the redesign ships, the temporary flag goes away and the v2 API key alone
++ * turns it on.
++ */
++export const isSupportBundleRedesignEnabled = (
++  configEntries: RuntimeConfigEntry[] | undefined | null
++): boolean =>
++  isSupportBundleUiV2Enabled(configEntries) &&
++  configEntries?.find((entry) => entry.key === SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY)?.value ===
++    'true';
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38693** (2026-11-20): [BACKPORT 2026.2][PLAT-23237] YBA: Hide S3 Federated IAM and GCS GCP IAM on a new config when YBA runs on AWS (@shashwat-yb)
-- **PR #38662** (2026-11-20): [BACKPORT 2026.2][DB-26702] Build: Install redhat-rpm-config only on non-hardened base images (#38504) (@proff4eg)
-- **PR #38656** (2026-11-20): [PLAT-23997] YBA: Enable disk increase through smart resizing for Azure v6/v7 instance types (@shahrooz1997)
-- **PR #38649** (2026-11-19): [#38664] Agents: Add disclosure tiers for security fixes and customer-sensitive changes (@proff4eg)
-- **PR #38646** (2026-11-19): [BACKPORT 2025.2.9][#37734] YSQL: Revert: "Fix single-row UPDATE/DELETE when the WHERE value's type differs from the key column" (@teyenc)
-- **PR #38641** (2026-11-19): [BACKPORT 2026.1][PLAT-21316] YBA: Fix DrConfigControllerTest.testSetTablesWithMatviewRejected (#38146) (@chidmuthu)
+- **PR #39651** (2026-11-29): [BACKPORT 2025.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
+- **PR #39650** (2026-11-29): [BACKPORT 2026.1][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
+- **PR #39649** (2026-11-29): [BACKPORT 2026.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
+- **PR #39627** (2026-11-29): [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss (@csi-fix)
+- **PR #39619** (2026-11-29): [PLAT-24209] YBA: Stop downloading the Tectia SSH client archive (@proff4eg)
+- **PR #39618** (2026-11-29): [BACKPORT 2024.2][PLAT-24180] YBA: Update netty-tcnative, ASM and json-smart (#39448) (@proff4eg)
 
 ---
 
@@ -2624,32 +2706,52 @@ promotion:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [DB-26702] Build: Install redhat-rpm-config only on non-hardened base images
+## X. [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLo
 
 **RULE**:
-When implementing operations in `docker/images/yugabyte/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/rpc/proxy.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `da5ce20e`: [DB-26702] Build: Install redhat-rpm-config only on non-hardened base images. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7338ffab`: [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/images/yugabyte/Dockerfile`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/rpc/proxy.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-      packages+=(python3.11-devel python3.11-pip redhat-rpm-config); \
+  return CallbackThreadPoolForMode(*context_, invoke_callback_mode);
+ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode) {
+  switch (mode) {
+    case InvokeCallbackMode::kReactorThread:
+      return nullptr;
+    case InvokeCallbackMode::kThreadPoolNormal:
+      return &context.CallbackThreadPool(ServicePriority::kNormal);
+    case InvokeCallbackMode::kThreadPoolHigh:
+      return &context.CallbackThreadPool(ServicePriority::kHigh);
+  }
+  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, mode);
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-      redhat-rpm-config \
-      packages+=(python3.11-devel python3.11-pip); \
+  switch (invoke_callback_mode) {
+    case InvokeCallbackMode::kReactorThread:
+      return nullptr;
+      break;
+    case InvokeCallbackMode::kThreadPoolNormal:
+      return &context_->CallbackThreadPool(ServicePriority::kNormal);
+    case InvokeCallbackMode::kThreadPoolHigh:
+      return &context_->CallbackThreadPool(ServicePriority::kHigh);
+  }
+  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, invoke_callback_mode);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `da5ce20e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7338ffab` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

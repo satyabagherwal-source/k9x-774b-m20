@@ -14451,3 +14451,5 @@
 | `CYCLE-20261129-PXZR` | `2026-11-29T23:20:43.863Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11294` | Yes (`61104cfb...`) |
 | `CYCLE-20261129-2T26` | `2026-11-29T23:30:43.998Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`7ea80092...`) |
 | `CYCLE-20261129-34SX` | `2026-11-29T23:30:59.217Z` | `kividbio/kividb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | Yes (`4c6ee72b...`) |
+| `CYCLE-20261129-EFRG` | `2026-11-29T23:39:46.636Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`3abe1746...`) |
+| `CYCLE-20261129-ES0F` | `2026-11-29T23:40:02.511Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11295` | Yes (`fcf1370a...`) |

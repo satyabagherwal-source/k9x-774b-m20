@@ -4,22 +4,22 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "a951c290",
+  "source_version": "c114e607",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T23:48:10.079Z",
+  "timestamp": "2026-11-29T23:40:02.786Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `a951c290`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T23:48:10.079Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `c114e607`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T23:40:02.786Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `a951c290`)
+- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `c114e607`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:48:08.216Z  
+> **Harvest Timestamp**: 2026-11-29T23:40:01.228Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10680 stars
+- **Stars / Engagement**: 10679 stars
 
 ---
 
@@ -2256,11 +2256,15 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39593** (2026-11-28): **[BACKPORT 2025.2][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1**
-  *Symptoms*: ## Summary  Right after `RestartCluster()`, `WaitAllReplicasAppliedLeaderCommitted` read the tablet leaders only once, so it failed with `Illegal state: No leader for tablet` when a system tablet such as `sequences_data` was still electing its leader. A short leaderless period after a restart is normal Raft behavior, so the product is not at fault. The helper now re-reads leaders in a `Wait` loop, within its existing deadline, until every tablet has one, and only then checks that every replica has applied its leader's committed index.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  Original commit: 4d807bc2d191eac5d546dd773422049d27f4b18c / #37573  ## Test plan  ./yb_build.sh release --clang19 --cxx-test pg_vector_index_bootstrap-test --gtest-filter PgVectorIndexBootstrapTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 -n 100 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-release: 4/54 iterations failed locally; CSI 5/23 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
+- **Issue #39651** (2026-11-29): **[BACKPORT 2025.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555)**
+  *Symptoms*: ## Summary  Backport of #39555 to 2025.2. pip is only needed while the DB image and the devops pex are built. Both still shipped a copy, and scans report the libraries pip bundles (urllib3, requests, msgpack and others).  - DB image: the upgraded pip in `/usr/local` is uninstalled once the Python packages are installed. - Devops pex: pip is no longer pinned in `python3_requirements_frozen.txt`, and `freeze_python_requirements.sh` leaves it out when the file is regenerated.  Original commit: c904c86c80d21288bb21fd8160283d786f0ae27d / #39555  Not a clean cherry-pick. On this branch the DB image already removed the `python3.11-pip` package but kept the upgraded copy, and checked it with `pip --version`. That check is replaced by the uninstall.  ## Test Plan  - [x] On a build VM: the DB image's Python step builds, and afterwards no pip is left in the image (`python3 -m pip` fails, lxml, psutil and s3cmd still work). - [x] On a build VM: the pex builds from the frozen file, its import test passes for 73 of 73 pins, and it contains no pip wheel. Imports of psycopg2, cryptography, ansible, ybops and the cloud SDKs work on Python 3.11.  Jira: PLAT-24201  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/39651) <!-- Reviewable:end --> 
 
-- **Issue #39589** (2026-11-28): **[BACKPORT 2026.1][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1**
-  *Symptoms*: ## Summary  Right after `RestartCluster()`, `WaitAllReplicasAppliedLeaderCommitted` read the tablet leaders only once, so it failed with `Illegal state: No leader for tablet` when a system tablet such as `sequences_data` was still electing its leader. A short leaderless period after a restart is normal Raft behavior, so the product is not at fault. The helper now re-reads leaders in a `Wait` loop, within its existing deadline, until every tablet has one, and only then checks that every replica has applied its leader's committed index.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  Original commit: 4d807bc2d191eac5d546dd773422049d27f4b18c / #37573  ## Test plan  ./yb_build.sh release --clang21 --cxx-test pg_vector_index_bootstrap-test --gtest-filter PgVectorIndexBootstrapTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 -n 100 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-release: 4/54 iterations failed locally; CSI 5/23 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
+- **Issue #39650** (2026-11-29): **[BACKPORT 2026.1][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555)**
+  *Symptoms*: ## Summary  Backport of #39555 to 2026.1. pip is only needed while the DB image and the devops pex are built. Both still shipped a copy, and scans report the libraries pip bundles (urllib3, requests, msgpack and others).  - DB image: the upgraded pip in `/usr/local` is uninstalled once the Python packages are installed. - Devops pex: pip is no longer pinned in `python3_requirements_frozen.txt`, and `freeze_python_requirements.sh` leaves it out when the file is regenerated.  Original commit: c904c86c80d21288bb21fd8160283d786f0ae27d / #39555  Clean cherry-pick; the diff is the same as on master.  ## Test Plan  - [x] Same diff as master, where the DB image build and the pex build with the import test passed on a build VM. - [ ] Builds on this branch: left to CI.  Jira: PLAT-24201  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/39650) <!-- Reviewable:end --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2277,274 +2281,409 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ac3a442` (2026-11-28)
-**Commit Message**: [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA (#39568)
+### Incident Patch 1: `7338ffab` (2026-11-29)
+**Commit Message**: [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss (#39627)
 
 ## Summary
 
-Rolling back a DDL to a savepoint can bump the DocDB schema version of
-the tables it altered. YBCRollbackToSubTransaction then invalidates the
-table cache entry of each table recorded with YbTrackAlteredTableId, so
-the next write loads the new version. Four paths alter the DocDB table
-without recording it:
+`RpcRetrier::DoRetry` runs on a reactor via `ScheduleOnReactor`. When the retry was aborted or passed its deadline, it called `rpc->Finished()` right there, and `SendRpc` could also call `Finished` inline (e.g. `TabletInvoker::Execute` on an `InitProxy` or cached lookup failure). Any `Finished` callback that blocks therefore blocked the reactor. In this test, an `UpdateTransaction` for a DDL commit kept retrying against the stopped status tablet leader until its deadline. Its `Finished` then ran the commit callback on the reactor, and `HandleCommit` made synchronous master RPCs and released object locks there. The reactor's queued `UpdateConsensus` heartbeats crossed the stuck-call threshold, the surviving tserver crashed at `consensus_peers.cc:190`, and the new-leader election timed out without a majority.
 
-- YBCRename (rename of a table, index or column)
-- YBCAlterTableNamespace (ALTER TABLE ... SET SCHEMA)
-- YBCDropColumn (a column dropped along with its type, e.g. DROP TYPE
-  ... CASCADE)
-- the schema version bump of the default partition when a new
-  partition is created
+`DoRetry` now keeps only the state CAS and the `task_id_` reset on the reactor. It hands the rest (deadline check, then `SendRpc` or `Finished`) to the messenger thread pool chosen by the controller's `invoke_callback_mode()`; `kReactorThread` RPCs still run it inline. The p
 
-A write after the rollback then used the cached schema version and
-failed with "schema version mismatch for table ...: expected 2, got 1",
-aborting the transaction. Record the table on each of these paths.
-
-The failure was usually hidden: a backend also drops a table's cache
-entry when it processes that table's relcache invalidation, which the
-rollback generates. That stops after the backend processes a
-relcache-wide invalidation itself (for example from CREATE PUBLICATION
-... FOR ALL TABLES
-
-**File**: `src/postgres/src/backend/commands/tablecmds.c` (modified, +1/-0)
+**File**: `src/yb/rpc/proxy.cc` (modified, +13/-10)
 ```diff
-@@ -1406,6 +1406,7 @@ DefineRelation(CreateStmt *stmt, char relkind, Oid ownerId,
- 												  YbGetRelfileNodeId(defaultRel),
- 												  &alter_cmd_handle));
- 				HandleYBStatus(YBCPgAlterTableIncrementSchemaVersion(alter_cmd_handle));
-+				YbTrackAlteredTableId(defaultPartOid);
- 				YBCExecAlterTable(alter_cmd_handle, defaultPartOid);
- 			}
+@@ -144,16 +144,7 @@ ThreadPool* Proxy::GetCallbackThreadPool(
+   if (force_run_callback_on_reactor) {
+     return nullptr;
+   }
+-  switch (invoke_callback_mode) {
+-    case InvokeCallbackMode::kReactorThread:
+-      return nullptr;
+-      break;
+-    case InvokeCallbackMode::kThreadPoolNormal:
+-      return &context_->CallbackThreadPool(ServicePriority::kNormal);
+-    case InvokeCallbackMode::kThreadPoolHigh:
+-      return &context_->CallbackThreadPool(ServicePriority::kHigh);
+-  }
+-  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, invoke_callback_mode);
++  return CallbackThreadPoolForMode(*context_, invoke_callback_mode);
+ }
+ 
+ bool Proxy::PrepareCall(AnyMessageConstPtr req, RpcController* controller) {
+@@ -424,5 +415,17 @@ ProxyBase::ProxyBase(const std::string& service_name, ProxyMetricsFactory metric
+       metrics_(cache->GetMetrics(service_name, metrics_factory)) {
+ }
+ 
++ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode) {
++  switch (mode) {
++    case InvokeCallbackMode::kReactorThread:
++      return nullptr;
++    case InvokeCallbackMode::kThreadPoolNormal:
++      return &context.CallbackThreadPool(ServicePriority::kNormal);
++    case InvokeCallbackMode::kThreadPoolHigh:
++      return &context.CallbackThreadPool(ServicePriority::kHigh);
++  }
++  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, mode);
++}
++
+ }  // namespace rpc
+ }  // namespace yb
+```
+
+**File**: `src/yb/rpc/proxy_context.h` (modified, +3/-0)
+```diff
+@@ -59,5 +59,8 @@ class ProxyContext {
+   virtual ~ProxyContext() {}
+ };
+ 
++// Returns the pool that runs callbacks in the given mode, or nullptr to run them on the reactor.
++ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode);
++
+ } // namespace rpc
+ } // namespace yb
+```
+
+**File**: `src/yb/rpc/rpc.cc` (modified, +26/-7)
+```diff
+@@ -40,6 +40,7 @@
+ 
+ #include "yb/rpc/messenger.h"
+ #include "yb/rpc/rpc_header.pb.h"
++#include "yb/rpc/thread_pool.h"
+ 
+ #include "yb/util/callsite_profiling.h"
+ #include "yb/util/flags.h"
+@@ -190,8 +191,6 @@ Status RpcRetrier::DoDelayedRetry(RpcCommand* rpc, const Status& why_status) {
+ 
+ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
+   auto retain_rpc = rpc->shared_from_this();
+-  // Covers all exits: SendRpc as well as both Finished paths, whose callbacks may send more RPCs.
+-  dist_trace::ScopedAdoptSpan parent_scope(trace_parent_);
+ 
+   RpcRetrierState expected_state = RpcRetrierState::kWaiting;
+   bool run = state_.compare_exchange_strong(expected_state, RpcRetrierState::kRunning);
+@@ -207,11 +206,31 @@ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
+     std::this_thread::sleep_for(1ms);
+   }
+   task_id_ = kInvalidTaskId;
++
++  // DoRetry runs on a reactor, while SendRpc and Finished may run callbacks that block (e.g. a
++  // commit callback making sync RPCs). A blocked reactor stalls every connection it serves.
++  auto* pool = CallbackThreadPoolForMode(*messenger_, controller_.invoke_callback_mode());
++  // A non-OK pool_status means the pool rejected or dropped the task (e.g. on shutdown), so the RPC
++  // finishes with it instead of being sent again.
++  auto finish = [this, rpc, retain_rpc, run, expected_state, status](const Status& pool_status) {
++    FinishRetry(rpc, run, expected_state, pool_status.ok() ? status : pool_status);
++  };
++  if (pool) {
++    pool->Enqueue(MakeFallbackToThisThreadTask(std::move(finish)));
++  } else {
++    finish(Status::OK());
++  }
++}
++
++void RpcRetrier::FinishRetry(
++    RpcCommand* rpc, bool run, RpcRetrierState state, const Status& status) {
++  // Covers all exits: SendRpc as well as both Finished paths, whose callbacks may send more RPCs.
++  dist_trace::ScopedAdoptSpan parent_scope(trace_parent_);
++
+   if (!run) {
+-    auto status = STATUS_FORMAT(
+-        Aborted, "$0 aborted: $1", rpc->ToString(), yb::rpc::ToString(expected_state));
+-    VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", status.ToString());
+-    rpc->Finished(status);
++    auto abort_status = STATUS_FORMAT(Aborted, "$0 aborted: $1", *rpc, state);
++    VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", abort_status.ToString());
++    rpc->Finished(abort_status);
+     return;
+   }
+   Status new_status = status;
+@@ -242,7 +261,7 @@ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
+     VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", new_status.ToString());
+     rpc->Finished(new_status);
+   }
+-  expected_state = RpcRetrierState::kRunning;
++  auto expected_state = RpcRetrierState::kRunning;
+   state_.compare_exchange_strong(expected_state, RpcRetrierState::kIdle);
+ }
  
 ```
 
-**File**: `src/postgres/src/backend/commands/yb_cmds.c` (modified, +3/-0)
+**File**: `src/yb/rpc/rpc.h` (modified, +4/-1)
 ```diff
-@@ -2031,6 +2031,7 @@ YBCRename(Oid relationId, ObjectType renameType, const char *relname,
+@@ -161,9 +161,12 @@ class RpcRetrier {
+  private:
+   Status DoDelayedRetry(RpcCommand* rpc, const Status& why_status);
  
- 	}
+-  // Called when an RPC comes up for retrying. Actually sends the RPC.
++  // Called on a reactor when an RPC comes up for retrying. Hands the rest to FinishRetry.
+   void DoRetry(RpcCommand* rpc, const Status& status);
  
-+	YbTrackAlteredTableId(relationId);
- 	YBCExecAlterTable(handle, relationId);
- }
++  // Sends the RPC, or finishes it if it was aborted or passed its deadline.
++  void FinishRetry(RpcCommand* rpc, bool run, RpcRetrierState state, const Status& status);
++
+   // The next sent rpc will be the nth attempt (indexed from 1).
+   int attempt_num_ = 1;
  
-@@ -2060,6 +2061,7 @@ YBCAlterTableNamespace(Form_pg_class classForm, Oid relationId)
- 					 errmsg("schema altering for this object is not yet supported")));
- 	}
- 
-+	YbTrackAlteredTableId(relationId);
- 	YBCExecAlterTable(handle, relationId);
- }
- 
-@@ -2637,6 +2639,7 @@ YBCDropColumn(Relation rel, AttrNumber attnum)
- 										  YbGetRelfileNodeId(rel),
- 										  &handle));
- 		HandleYBStatus(YBCPgAlterTableDropColumn(handle, attr->attname.data));
-+		YbTrackAlteredTableId(RelationGetRelid(rel));
- 		HandleYBStatus(YBCPgExecAlterTable(handle));
- 	}
- }
 ```
 
-**File**: `src/postgres/src/test/regress/expected/yb.orig.ddl_savepoint.out` (modified, +70/-0)
+**File**: `src/yb/rpc/rpc_retrier-test.cc` (modified, +43/-5)
 ```diff
-@@ -672,3 +672,73 @@ SELECT f_34485_b();
-        401
- (1 row)
+@@ -28,25 +28,29 @@
+ #include "yb/util/status.h"
+ #include "yb/util/test_macros.h"
+ #include "yb/util/test_util.h"
++#include "yb/util/thread_restrictions.h"
+ #include "yb/util/tsan_util.h"
  
-+-- #39406: ROLLBACK TO SAVEPOINT over a DDL that alters the DocDB table outside
-+-- ALTER TABLE's own path (a rename, SET SCHEMA, creating a partition next to
-+-- a default partition, or a column dropped with its type) must invalidate the
-+-- table cache entry. The FOR ALL TABLES publication, created in this session,
-+-- makes it process a relcache-wide invalidation, after which it no longer
-+-- drops a table cache entry when it processes that table's relcache
-+-- invalidation.
-+CREATE TABLE t_39406 (k int PRIMARY KEY, a int);
-+CREATE SCHEMA s_39406;
-+CREATE TYPE ty_39406 AS (x int);
-+CREATE TABLE td_39406 (k int PRIMARY KEY, c ty_39406, v int);
-+CREATE TABLE tp_39406 (k int, v int) PARTITION BY RANGE (k);
-+CREATE TABLE tp_39406_def PARTITION OF tp_39406 DEFAULT;
-+CREATE PUBLICATION pub_39406 FOR ALL TABLES;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 RENAME COLUMN a TO a2;
-+INSERT INTO t_39406 VALUES (1, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO t_39406 VALUES (2, 2);
-+COMMIT;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 RENAME TO t2_39406;
-+INSERT INTO t2_39406 VALUES (3, 3);
-+ROLLBACK TO SAVEPOINT s1;
-+UPDATE t_39406 SET a = 20 WHERE k = 2;
-+COMMIT;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 SET SCHEMA s_39406;
-+INSERT INTO s_39406.t_39406 VALUES (4, 4);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO t_39406 VALUES (5, 5);
-+COMMIT;
-+SELECT * FROM t_39406 ORDER BY k;
-+ k | a  
-+---+----
-+ 2 | 20
-+ 5 |  5
-+(2 rows)
+ 
+ namespace yb::rpc {
+ 
+-// Stands in for a real RPC, recording the trace context active in SendRpc().
++// Stands in for a real RPC, recording the trace context and whether waiting is allowed in
++// SendRpc() and Finished().
+ class TraceObservingRpcCommand : public RpcCommand {
+  public:
+   explicit TraceObservingRpcCommand(CoarseTimePoint deadline) : deadline_(deadline) {}
+ 
+   void SendRpc() override {
+     observed_ = dist_trace::GetActiveSpanContext();
++    send_wait_allowed_ = ThreadRestrictions::IsWaitAllowed();
+     sent_.CountDown();
+   }
+ 
+   std::string ToString() const override { return "TraceObservingRpcCommand"; }
+ 
+   void Finished(const Status& status) override {
+     finished_observed_ = dist_trace::GetActiveSpanContext();
++    finished_wait_allowed_ = ThreadRestrictions::IsWaitAllowed();
+     finished_status_ = status;
+     sent_.CountDown();
+   }
+@@ -65,15 +69,21 @@ class TraceObservingRpcCommand : public RpcCommand {
+ 
+   const Status& finished_status() const { return finished_status_; }
+ 
++  bool TEST_SendWaitAllowed() const { return send_wait_allowed_; }
 +
-+BEGIN;
-+SAVEPOINT s1;
-+CREATE TABLE tp_39406_1 PARTITION OF tp_39406 FOR VALUES FROM (0) TO (10);
-+INSERT INTO tp_39406 VALUES (100, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO tp_39406 VALUES (5, 1);
-+COMMIT;
-+SELECT tableoid::regclass, * FROM tp_39406 ORDER BY k;
-+   tableoid   | k | v 
-+--------------+---+---
-+ tp_39406_def | 5 | 1
-+(1 row)
++  bool TEST_FinishedWaitAllowed() const { return finished_wait_allowed_; }
 +
-+BEGIN;
-+SAVEPOINT s1;
-+DROP TYPE ty_39406 CASCADE;
-+NOTICE:  drop cascades to column c of table td_39406
-+INSERT INTO td_39406 VALUES (1, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO td_39406 VALUES (2, ROW(2), 2);
-+COMMIT;
-+SELECT * FROM td_39406 ORDER BY k;
-+ k |  c  | v 
-+---+-----+---
-+ 2 | (2) | 2
-+(1 row)
+  private:
+   const CoarseTimePoint deadline_;
+   CountDownLatch sent_{1};
+   std::optional<dist_trace::trace::SpanContext> observed_;
+   std::optional<dist_trace::trace::SpanContext> finished_observed_;
+   Status finished_status_;
++  bool send_wait_allowed_ = false;
++  bool finished_wait_allowed_ = false;
+ };
+ 
+-class RpcRetrierTraceTest : public YBTest {
++class RpcRetrierTest : public YBTest {
+  public:
+   void SetUp() override {
+     YBTest::SetUp();
+@@ -94,13 +104,14 @@ class RpcRetrierTraceTest : public YBTest {
+ 
+   std::unique_ptr<Messenger> messenger_;
+   std::unique_ptr<ProxyCache> proxy_cache_;
++};
+ 
++class RpcRetrierTraceTest : public RpcRetrierTest {
+  private:
+   dist_trace::ScopedTestDistTrace dist_trace_;
+ };
+ 
+-// Construct a retrier under an active trace context: the reactor thread re-sends under that
+-// context.
++// Construct a retrier under an active trace context: the retry re-sends under that context.
+ TEST_F(RpcRetrierTraceTest, TraceContextCarriedAcrossRetry) {
+   const auto expected = dist_trace::MakeTestSpanContext(0x3c);
+   const auto deadline = Deadline();
+@@ -176,7 +187,7 @@ TEST_F(RpcRetrierTraceTest, TraceContextCarriedToAbortFinished) {
+   ASSERT_EQ(rpc->finished_observed()->span_id(), expected.span_id());
+ }
+ 
+-// Construct a retrier with no active trace context: the reactor thread re-sends with none.
++// Construct a retrier with no active trace context: the retry re-sends with none.
+ TEST_F(RpcRetrierTraceTest, NoTraceContextCarriedWhenNoneActive) {
+   const auto deadline = Deadline();
+ 
+@@ -192,4 +203,31 @@ TEST_F(RpcRetrierTraceTest, NoTraceContextCarriedWhenNoneActive) {
+   retrier.Abort();
+ }
+ 
++// Retries fire on a reactor, where waiting is not allowed, but SendRpc and Finished may block.
++TEST_F(RpcRetrierTest, RetrySendRunsOffReactor) {
++  const auto deadline = Deadline();
++  auto rpc = std::make_shared<TraceObservingRpcCommand>(deadline);
++  RpcRetrier retrier(deadline, messenger_.get(), proxy_cache_.get());
 +
-+DROP PUBLICATION pub_39406;
++  ASSERT_OK(retrier.DelayedRetry(rpc.get(), STATUS(TryAgain, "Retry me")));
++  ASSERT_TRUE(rpc->WaitForSend());
++  ASSERT_OK(rpc->finished_status());
++  ASSERT_TRUE(rpc->TEST_SendWaitAllowed());
++
++  retrier.Abort();
++}
++
++TEST_F(RpcRetrierTest, DeadlineFinishedRunsOffReactor) {
++  const auto deadline = CoarseMonoClock::Now() - MonoDelta::FromSeconds(1);
++  auto rpc = std::make_shared<TraceObservingRpcCommand>(deadline);
++  RpcRetrier retrier(deadline, messenger_.get(), proxy_cache_.get());
++
++  ASSERT_OK(retrier.DelayedRetry(rpc.get(), STATUS(TryAgain, "Retry me")));
++  ASSERT_TRUE(rpc->WaitForSend());
++  ASSERT_TRUE(rpc->finished_status().IsTimedOut()) << rpc->finished_status();
++  ASSERT_TRUE(rpc->TEST_FinishedWaitAllowed());
++
++  retrier.Abort();
++}
++
+ }  // namespace yb::rpc
 ```
 
-**File**: `src/postgres/src/test/regress/sql/yb.orig.ddl_savepoint.sql` (modified, +54/-0)
+**File**: `src/yb/util/thread_pool.h` (modified, +25/-0)
 ```diff
-@@ -407,3 +407,57 @@ CREATE OR REPLACE FUNCTION f_34485_b() RETURNS int LANGUAGE plpgsql AS $$ BEGIN
- SELECT f_34485_b();
- ROLLBACK;
- SELECT f_34485_b();
+@@ -133,6 +133,31 @@ FunctorThreadPoolTask<F, TaskBase>* MakeFunctorThreadPoolTask(F&& f) {
+   return new FunctorThreadPoolTask<F, TaskBase>(std::move(f));
+ }
+ 
++// Calls f(Status::OK()) in the pool. If the pool rejects or drops the task, calls f with the pool's
++// failure status on the thread that reports it, so f always runs exactly once.
++template <class F>
++class FallbackToThisThreadTask : public ThreadPoolTask {
++ public:
++  explicit FallbackToThisThreadTask(F f) : f_(std::move(f)) {}
 +
-+-- #39406: ROLLBACK TO SAVEPOINT over a DDL that alters the DocDB table outside
-+-- ALTER TABLE's own path (a rename, SET SCHEMA, creating a partition next to
-+-- a default partition, or a column dropped with its type) must invalidate the
-+-- table cache entry. The FOR ALL TABLES publication, created in this session,
-+-- makes it process a relcache-wide invalidation, after which it no longer
-+-- drops a table cache entry when it processes that table's relcache
-+-- invalidation.
-+CREATE TABLE t_39406 (k int PRIMARY KEY, a int);
-+CREATE SCHEMA s_39406;
-+CREATE TYPE ty_39406 AS (x int);
-+CREATE TABLE td_39406 (k int PRIMARY KEY, c ty_39406, v int);
-+CREATE TABLE tp_39406 (k int, v int) PARTITION BY RANGE (k);
-+CREATE TABLE tp_39406_def PARTITION OF tp_39406 DEFAULT;
-+CREATE PUBLICATION pub_39406 FOR ALL TABLES;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 RENAME COLUMN a TO a2;
-+INSERT INTO t_39406 VALUES (1, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO t_39406 VALUES (2, 2);
-+COMMIT;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 RENAME TO t2_39406;
-+INSERT INTO t2_39406 VALUES (3, 3);
-+ROLLBACK TO SAVEPOINT s1;
-+UPDATE t_39406 SET a = 20 WHERE k = 2;
-+COMMIT;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 SET SCHEMA s_39406;
-+INSERT INTO s_39406.t_39406 VALUES (4, 4);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO t_39406 VALUES (5, 5);
-+COMMIT;
-+SELECT * FROM t_39406 ORDER BY k;
-+BEGIN;
-+SAVEPOINT s1;
-+CREATE TABLE tp_39406_1 PARTITION OF tp_39406 FOR VALUES FROM (0) TO (10);
-+INSERT INTO tp_39406 VALUES (100, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO tp_39406 VALUES (5, 1);
-+COMMIT;
-+SELECT tableoid::regclass, * FROM tp_39406 ORDER BY k;
-+BEGIN;
-+SAVEPOINT s1;
-+DROP TYPE ty_39406 CASCADE;
-+INSERT INTO td_39406 VALUES (1, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO td_39406 VALUES (2, ROW(2), 2);
-+COMMIT;
-+SELECT * FROM td_39406 ORDER BY k;
-+DROP PUBLICATION pub_39406;
++  void Run() override { f_(Status::OK()); }
++
++  void Done(const Status& status) override {
++    if (!status.ok()) {
++      f_(status);
++    }
++    delete this;
++  }
++
++ private:
++  F f_;
++};
++
++template <class F>
++FallbackToThisThreadTask<std::decay_t<F>>* MakeFallbackToThisThreadTask(F&& f) {
++  return new FallbackToThisThreadTask<std::decay_t<F>>(std::forward<F>(f));
++}
++
+ MonoDelta DefaultIdleTimeout();
+ 
+ // Interesting thread pool metrics. Can be applied to the entire pool (see
 ```
 
 ---
 
-### Incident Patch 2: `cfad6711` (2026-11-28)
-**Commit Message**: [doc] Mark session sequence mode rollback limitation fixed (#38086)
+### Incident Patch 2: `c114e607` (2026-11-29)
+**Commit Message**: [PLAT-24086] YBA: Add a temporary runtime flag for the redesigned support bundle UI (#39007)
 
-The Connection Manager limitation for #36295 is fixed. In `session`
-sequence mode, a `nextval` that was rolled back, or one served from a
-range cached for an earlier session, didn't make the connection sticky.
+## Summary
 
-The fix came from D59478 / e80bc65 (#33914), which doesn't mention
-#36295. It moved the stickiness sources that a rollback doesn't undo,
-`nextval` in `session` mode among them, onto a session-level latch that
-is never cleared. A rolled-back `nextval` now keeps the connection
-sticky. A cached range is always fetched first by a session whose
-`nextval` set the latch, so its backend is closed when that session ends
-and no later client is served from the range. The fix was backported to
-2026.1 (#37437, first in v2026.1.4.0) and 2025.2 (#37438, first in
-v2025.2.9.0).
+The redesigned support bundle UI lands in layers, so it needs its own
+gate while it is incomplete. `yb.support_bundle.ui_v2_enabled` can't be
+that gate: it already switches the legacy wizard to the v2 API, and that
+path has to stay usable for backend testing.
 
-This PR limits the Limitations bullet to releases before the fix in
-`stable` and `v2025.2`. `v2025.1` and `v2024.2` don't have the fix, so
-their bullet is unchanged.
+This adds `yb.ui.feature_flags.support_bundle_redesign` (GLOBAL,
+internal, default `false`) and an `isSupportBundleRedesignEnabled`
+helper, which is true only when both this flag and
+`yb.support_bundle.ui_v2_enabled` are on: the redesign talks only to the
+v2 API. The flag is temporary; a follow-up removes it once the redesign
+ships, and the v2 API key alone then gates it.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Nothing reads the flag yet.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+## Test plan
 
-**File**: `docs/content/stable/additional-features/connection-manager-ysql/ycm-setup.md` (modified, +1/-1)
+- [x] `tsc --noEmit`
+
+**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +10/-0)
 ```diff
-@@ -304,7 +304,7 @@ Independent of the adoption strategy, the `ysql_conn_mgr_alter_guc_stale_backend
- - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_with_curval_lastval`, after your queries move to a different backend, `currval` and `lastval` fail with a "not yet defined in this session" error, even if you called `nextval` earlier in the session. {{<issue 36294>}}
- - If `ysql_conn_mgr_sequence_support_mode` is set to `pooled_with_currval_lastval` (the spelling used in some release notes), YSQL Connection Manager behaves as with `pooled_with_curval_lastval`, except that on a backend that hasn't called `nextval`, `currval` returns the sequence's start value and `lastval` returns 0 instead of failing. {{<issue 36297>}}
- - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_without_curval_lastval` or `pooled_with_curval_lastval` and `ysql_sequence_cache_method` set to `connection`, `nextval` can return values from a range that a backend cached before the sequence was reset by `setval`, ALTER SEQUENCE ... RESTART, or TRUNCATE ... RESTART IDENTITY, even in the session that made the change. {{<issue 36296>}}
--- With `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
-+- Before v2026.1.4.0, with `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
- - YSQL Connection Manager does not yet support IPv6 connections. {{<issue 24765>}}
- - Currently, [auth-method](../../../secure/authentication/host-based-authentication/#auth-method) `cert` is not supported for host-based authentication. {{<issue 20658>}}
- - For clients connected through YSQL Connection Manager, `pg_stat_ssl` shows `ssl` as `false` and `version`, `cipher`, `bits`, `client_dn`, `client_serial`, and `issuer_dn` as `NULL`, even when the client connects using TLS. {{<issue 32704>}}
+@@ -285,6 +285,16 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
+               + " appear in the UI list.",
+           ConfDataType.BooleanType,
+           ImmutableList.of(ConfKeyTags.PUBLIC));
++  public static final ConfKeyInfo<Boolean> supportBundleRedesignEnabled =
++      new ConfKeyInfo<>(
++          "yb.ui.feature_flags.support_bundle_redesign",
++          ScopeType.GLOBAL,
++          "Enable the Redesigned Support Bundle UI",
++          "Temporary flag for developing the redesigned support bundle UI. The UI shows it only"
++              + " when yb.support_bundle.ui_v2_enabled is also true. To be removed when the"
++              + " redesign ships behind yb.support_bundle.ui_v2_enabled alone.",
++          ConfDataType.BooleanType,
++          ImmutableList.of(ConfKeyTags.INTERNAL, ConfKeyTags.FEATURE_FLAG));
+   public static final ConfKeyInfo<List> supportBundleExtraYbAdminCommands =
+       new ConfKeyInfo<>(
+           "yb.support_bundle.extra_yb_admin_commands",
 ```
 
-**File**: `docs/content/v2025.2/additional-features/connection-manager-ysql/ycm-setup.md` (modified, +1/-1)
+**File**: `managed/src/main/resources/reference.conf` (modified, +3/-0)
 ```diff
-@@ -306,7 +306,7 @@ Independent of the adoption strategy, the `ysql_conn_mgr_alter_guc_stale_backend
- - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_with_curval_lastval`, after your queries move to a different backend, `currval` and `lastval` fail with a "not yet defined in this session" error, even if you called `nextval` earlier in the session. {{<issue 36294>}}
- - If `ysql_conn_mgr_sequence_support_mode` is set to `pooled_with_currval_lastval` (the spelling used in some release notes), YSQL Connection Manager behaves as with `pooled_with_curval_lastval`, except that on a backend that hasn't called `nextval`, `currval` returns the sequence's start value and `lastval` returns 0 instead of failing. {{<issue 36297>}}
- - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_without_curval_lastval` or `pooled_with_curval_lastval` and `ysql_sequence_cache_method` set to `connection`, `nextval` can return values from a range that a backend cached before the sequence was reset by `setval`, ALTER SEQUENCE ... RESTART, or TRUNCATE ... RESTART IDENTITY, even in the session that made the change. {{<issue 36296>}}
--- With `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
-+- Before v2025.2.9.0, with `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
- - YSQL Connection Manager does not yet support IPv6 connections. {{<issue 24765>}}
- - Currently, [auth-method](../../../secure/authentication/host-based-authentication/#auth-method) `cert` is not supported for host-based authentication. {{<issue 20658>}}
- - For clients connected through YSQL Connection Manager, `pg_stat_ssl` shows `ssl` as `false` and `version`, `cipher`, `bits`, `client_dn`, `client_serial`, and `issuer_dn` as `NULL`, even when the client connects using TLS. {{<issue 32704>}}
+@@ -300,6 +300,9 @@ yb {
+       enable_new_universe_experience=true
+       enable_non_restart_gflag_upgrade_option=false
+       enable_az_overrides_k8s=true
++      # Temporary, for development: shows the redesigned support bundle UI, which also needs
++      # yb.support_bundle.ui_v2_enabled. Removed when the redesign ships behind that key alone.
++      support_bundle_redesign=false
+     }
+ 
+     xcluster {
+```
+
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/constants.ts` (modified, +2/-0)
+```diff
+@@ -1 +1,3 @@
+ export const SUPPORT_BUNDLE_UI_V2_ENABLED_KEY = 'yb.support_bundle.ui_v2_enabled';
++/** Temporary development flag; see isSupportBundleRedesignEnabled. */
++export const SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY = 'yb.ui.feature_flags.support_bundle_redesign';
+```
+
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/index.ts` (modified, +2/-1)
+```diff
+@@ -1,4 +1,5 @@
+-export { SUPPORT_BUNDLE_UI_V2_ENABLED_KEY } from './constants';
++export { SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY, SUPPORT_BUNDLE_UI_V2_ENABLED_KEY } from './constants';
++export { isSupportBundleRedesignEnabled } from './isSupportBundleRedesignEnabled';
+ export { isSupportBundleUiV2Enabled } from './isSupportBundleUiV2Enabled';
+ export {
+   SUPPORT_BUNDLE_PAGE_SIZE,
+```
+
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/isSupportBundleRedesignEnabled.ts` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++import { SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY } from './constants';
++import { isSupportBundleUiV2Enabled, RuntimeConfigEntry } from './isSupportBundleUiV2Enabled';
++
++/**
++ * The redesigned UI talks only to the v2 API, so it needs the v2 API key as well as its own
++ * temporary flag. When the redesign ships, the temporary flag goes away and the v2 API key alone
++ * turns it on.
++ */
++export const isSupportBundleRedesignEnabled = (
++  configEntries: RuntimeConfigEntry[] | undefined | null
++): boolean =>
++  isSupportBundleUiV2Enabled(configEntries) &&
++  configEntries?.find((entry) => entry.key === SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY)?.value ===
++    'true';
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39593** (2026-11-28): [BACKPORT 2025.2][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 (@csi-fix)
-- **PR #39589** (2026-11-28): [BACKPORT 2026.1][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 (@csi-fix)
-- **PR #39568** (2026-11-28): [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA (@dr0pdb)
-- **PR #39557** (2026-11-27): [BACKPORT 2025.2][#39267] DocDB: Give each pg_vector_index test binary its own fixtures (@spolitov)
-- **PR #39553** (2026-11-28): [2025.2][PLAT-24158] YBA: Remove python-ldap from the devops pex (@proff4eg)
-- **PR #39552** (2026-11-28): [2024.2][PLAT-24158] YBA: Remove python-ldap from the devops pex (@proff4eg)
+- **PR #39651** (2026-11-29): [BACKPORT 2025.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
+- **PR #39650** (2026-11-29): [BACKPORT 2026.1][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
+- **PR #39649** (2026-11-29): [BACKPORT 2026.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
+- **PR #39627** (2026-11-29): [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss (@csi-fix)
+- **PR #39619** (2026-11-29): [PLAT-24209] YBA: Stop downloading the Tectia SSH client archive (@proff4eg)
+- **PR #39618** (2026-11-29): [BACKPORT 2024.2][PLAT-24180] YBA: Update netty-tcnative, ASM and json-smart (#39448) (@proff4eg)
 
 ---
 
@@ -2564,31 +2703,52 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a re
+## X. [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLo
 
 **RULE**:
-When implementing operations in `src/postgres/src/backend/commands/tablecmds.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/rpc/proxy.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ac3a442`: [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7338ffab`: [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/commands/tablecmds.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/rpc/proxy.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-				YbTrackAlteredTableId(defaultPartOid);
+  return CallbackThreadPoolForMode(*context_, invoke_callback_mode);
+ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode) {
+  switch (mode) {
+    case InvokeCallbackMode::kReactorThread:
+      return nullptr;
+    case InvokeCallbackMode::kThreadPoolNormal:
+      return &context.CallbackThreadPool(ServicePriority::kNormal);
+    case InvokeCallbackMode::kThreadPoolHigh:
+      return &context.CallbackThreadPool(ServicePriority::kHigh);
+  }
+  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, mode);
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  switch (invoke_callback_mode) {
+    case InvokeCallbackMode::kReactorThread:
+      return nullptr;
+      break;
+    case InvokeCallbackMode::kThreadPoolNormal:
+      return &context_->CallbackThreadPool(ServicePriority::kNormal);
+    case InvokeCallbackMode::kThreadPoolHigh:
+      return &context_->CallbackThreadPool(ServicePriority::kHigh);
+  }
+  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, invoke_callback_mode);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ac3a442` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7338ffab` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

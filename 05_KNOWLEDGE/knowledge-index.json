@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T23:31:05.208Z",
+  "last_updated": "2026-11-29T23:40:08.914Z",
   "total_verified_learnings": 9158,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27681,
+  "total_items": 27684,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "58904c4e8fdd7fe76433a4d32b8a94c3a067030ae25872356bd53a7058bd73be",
+      "content_hash": "ddae8caad46798858f55fe799142f9bad3869e463e7299d371461e761fe87f21",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T22:08:59.412Z"
+      "persisted_at": "2026-11-29T23:40:08.708Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d40cf75b44e463d19e87e0d80b0d37e3c10d86daedf97bf15bc971e79a585bda",
+      "content_hash": "a94d1c7a2473951a02778f274759eadc8d71a4efe98966bd52ee8fbfa2900bfa",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T22:08:59.631Z"
+      "persisted_at": "2026-11-29T23:40:08.914Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -238015,8 +238015,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "a951c290",
-      "content_hash": "046768a37bae373b924452d9ce605692abe859ef5faa7a6a6e932c004c702051",
+      "source_version": "c114e607",
+      "content_hash": "fcf1370a92f6697624500c581ec4885c96b1c82b44ef2ff7ce46ce200bdce29c",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -238089,6 +238089,11 @@
           "number": 11175,
           "title": "[#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a re",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11295,
+          "title": "[#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238096,7 +238101,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:48:09.402Z",
+      "verified_at": "2026-11-29T23:40:02.249Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238162,10 +238167,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "a951c290",
-      "content_hash": "9dae46e58248dd7e95ed32c9c36c70dd4173dd0f8287d8caa670f8c8909cc0a9",
+      "source_version": "c114e607",
+      "content_hash": "013c111a484a6a96a0239ff9e6cc9fadb1c32a2a46221553d026af51a5bc3b1c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:48:10.633Z"
+      "persisted_at": "2026-11-29T23:40:03.233Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -238235,9 +238240,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "b03adddd07895b97ef6078aaff7c44a1a43b5bf12ab38d369226fce9261bcd39",
+      "content_hash": "5ce101309a2d6ca08ac7c7171e53e3564a198fcb81e89606b858af8e4f591ad6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:48:17.493Z"
+      "persisted_at": "2026-11-29T23:40:07.937Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -288292,7 +288297,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "fb055bb7303214537894751f484dcd4f2893faceb037c771c9c334c12b916a1b",
+      "content_hash": "3abe1746f0e0cfe5f77bde83260e417beeed0f903aa80f5570fc3502137f7afc",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -288301,7 +288306,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T11:15:35.239Z",
+      "verified_at": "2026-11-29T23:39:46.345Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288318,9 +288323,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "a5d66e3fdbc2f78dee0f770f99b284c3538683e6f68c69ae720ddf40b7c7717a",
+      "content_hash": "058889e9be96db69d2a5442637e88c3b6069996b1bf406c9555c60b51c0102c3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T11:15:35.754Z"
+      "persisted_at": "2026-11-29T23:39:46.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -288330,9 +288335,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "aec16d442307fafba08a5a56af63e15633d874c65ce08bb78b0518a44895a825",
+      "content_hash": "84fcaa73c8104e0065d950f213b7f809d04cd7e06b19fe509494a33d6bc7d78e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T11:15:55.742Z"
+      "persisted_at": "2026-11-29T23:40:06.389Z"
     },
     "learn-huggingface-xingchen-agi-teleocr": {
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
@@ -309763,10 +309768,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-yugabyte-yugabyte-db-deployment-operations-intelligence-yugabyte-yugabyte-db-cor.md",
       "title": "Deployment & Operations Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "339366cd",
-      "content_hash": "1c94d0e4096d7338920a69f5da23feb1d5a1baaadd30db68bfb3cad2958778ec",
+      "source_version": "c114e607",
+      "content_hash": "abc0c9d33f6502bbd19bd70d696db6ecf9899acfc5bcc0df4385f33f28764161",
       "domain_letter": "L",
-      "persisted_at": "2026-11-20T06:45:27.110Z"
+      "persisted_at": "2026-11-29T23:40:03.021Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-thejagstudio-tessera-small-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-thejagstudio-tessera-small-learnings-core-inv",
@@ -363107,13 +363112,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5OH1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EWME-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcdf1a754c68827efcf8a7b453f16fccd6f034a0465781d1b95ecd5963a323ce",
+      "content_hash": "a9e9d113687c9408750dacaec9da729421ab66ad29ee772004509d2f46229b7e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T22:08:59.176Z"
+      "persisted_at": "2026-11-29T23:40:08.489Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -381080,6 +381085,44 @@
       "content_hash": "6223466902d0c20ee73a34c8e585ce1d18e54a10034d55b143989429a19c66d6",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T23:20:48.741Z"
+    },
+    "rule-11295": {
+      "learning_id": "rule-11295",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11295,
+      "title": "[#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLo",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "c114e607",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T23:40:02.249Z"
+    },
+    "candidate_directive-39626-docdb-fix-asyncwritesexternaltest-intentsfrontierinflationcausesdatalo": {
+      "item_id": "candidate_directive-39626-docdb-fix-asyncwritesexternaltest-intentsfrontierinflationcausesdatalo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EVUX-39626-docdb-fix-asyncwritesexternaltest-intentsfrontierinflationcausesdatalo.md",
+      "title": "[#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLo",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "22ccde22dc7dc7a409fb487d93398067bf328522c0ad1d7857405aa9dc08afc2",
+      "domain_letter": "L",
+      "persisted_at": "2026-11-29T23:40:07.501Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-learnings-core-invariant": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-yugabyte-yugabyte-db-learnings-deployment-operations-intelligence-yugabyte-yugab.md",
+      "title": "Deployment & Operations Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d90ba7955f02e0034ff3c236507a8f43a8564092f9c196ab720fb24767a1b61",
+      "domain_letter": "L",
+      "persisted_at": "2026-11-29T23:40:07.716Z"
     }
   },
   "ai-builder-brain": {

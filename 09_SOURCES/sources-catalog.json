@@ -295,8 +295,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "sourceVersion": "hf-meta-llama-llama-3.1-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "fb055bb7303214537894751f484dcd4f2893faceb037c771c9c334c12b916a1b",
-    "lastHarvestedAt": "2026-11-26T11:15:35.512Z",
+    "contentHash": "3abe1746f0e0cfe5f77bde83260e417beeed0f903aa80f5570fc3502137f7afc",
+    "lastHarvestedAt": "2026-11-29T23:39:46.641Z",
     "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct"
   },
   "hf-xingchen-agi-teleocr": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "a951c290",
+    "sourceVersion": "c114e607",
     "license": "NOASSERTION",
-    "contentHash": "046768a37bae373b924452d9ce605692abe859ef5faa7a6a6e932c004c702051",
-    "lastHarvestedAt": "2026-11-28T23:48:09.729Z",
+    "contentHash": "fcf1370a92f6697624500c581ec4885c96b1c82b44ef2ff7ce46ce200bdce29c",
+    "lastHarvestedAt": "2026-11-29T23:40:02.515Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
