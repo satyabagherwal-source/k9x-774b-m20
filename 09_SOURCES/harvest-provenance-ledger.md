@@ -14392,3 +14392,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-11-29T16:37:01.728Z |
 | `learn-github-react-react-native` | `https://github.com/react/react-native` | `35f49a36` | Multi-dimensional audit evidence | 2026-11-29T16:37:09.205Z |
 | `learn-dom-h-88f7ed8e` | `project://react-react-native` | `35f49a36` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-11-29T16:37:51.152Z |
+| `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-11-29T16:55:11.537Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `54f552af` | Multi-dimensional audit evidence | 2026-11-29T16:55:13.681Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `d239f15d` | Multi-dimensional audit evidence | 2026-11-29T16:55:21.860Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `798b8928` | Multi-dimensional audit evidence | 2026-11-29T16:55:29.096Z |

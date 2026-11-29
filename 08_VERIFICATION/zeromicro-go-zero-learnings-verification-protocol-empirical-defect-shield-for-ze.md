@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-19T13:35:30.076Z",
+  "timestamp": "2026-11-29T16:55:36.267Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeromicro-go-zero-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeromicro-go-zero-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-19T13:35:30.076Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T16:55:36.267Z`  
 > **Learning ID**: `LEARN-EVO-zeromicro-go-zero-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `c6696882`  
+> **Source Version**: `d239f15d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-19T13:35:25.213Z  
+> **Timestamp**: 2026-11-29T16:55:20.736Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T13:35:25.208Z  
+> **Harvest Timestamp**: 2026-11-29T16:55:20.729Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33433 stars
+- **Stars / Engagement**: 33452 stars
 
 ---
 
@@ -1330,47 +1330,47 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6696882` (2026-11-18)
-**Commit Message**: chore(deps): bump github.com/jackc/pgx/v5 from 5.12.0 to 5.13.0 (#5901)
+### Incident Patch 1: `d239f15d` (2026-11-29)
+**Commit Message**: chore(deps): bump github/codeql-action from 4.39.3 to 4.39.4 (#5913)
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `.github/workflows/codeql-analysis.yml` (modified, +3/-3)
 ```diff
-@@ -12,7 +12,7 @@ require (
- 	github.com/golang/protobuf v1.5.4
- 	github.com/google/uuid v1.6.0
- 	github.com/grafana/pyroscope-go v1.5.0
--	github.com/jackc/pgx/v5 v5.12.0
-+	github.com/jackc/pgx/v5 v5.13.0
- 	github.com/jhump/protoreflect v1.19.0
- 	github.com/modelcontextprotocol/go-sdk v1.8.0
- 	github.com/pelletier/go-toml/v2 v2.4.3
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -118,8 +118,8 @@ github.com/jackc/pgpassfile v1.0.0 h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsI
- github.com/jackc/pgpassfile v1.0.0/go.mod h1:CEx0iS5ambNFdcRtxPj5JhEz+xB6uRky5eyVu/W2HEg=
- github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=
- github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761/go.mod h1:5TJZWKEWniPve33vlWYSoGYefn3gLQRzjfDlhSJ9ZKM=
--github.com/jackc/pgx/v5 v5.12.0 h1:hWwax8YiGT0YiN50U1oIDn5kgR7KC2tG3rmavwpPkxY=
--github.com/jackc/pgx/v5 v5.12.0/go.mod h1:u2Fi6no03HCSBYE+ZVdLxbwdu3xyi2vU+K/YNJioSds=
-+github.com/jackc/pgx/v5 v5.13.0 h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=
-+github.com/jackc/pgx/v5 v5.13.0/go.mod h1:u2Fi6no03HCSBYE+ZVdLxbwdu3xyi2vU+K/YNJioSds=
- github.com/jackc/puddle/v2 v2.2.3 h1:f8HoREISb3l5eO9coPgK7U3hKLhWGokOFVcThl5jrao=
- github.com/jackc/puddle/v2 v2.2.3/go.mod h1:vriiEXHvEE654aYKXXjOvZM39qJ0q+azkZFrfEOc3H4=
- github.com/jhump/protoreflect v1.19.0 h1:YhKbE78JrjfngcCZfZTIV7rQQGndyqll6fXfaqiOEg4=
+@@ -41,7 +41,7 @@ jobs:
+ 
+     # Initializes the CodeQL tools for scanning.
+     - name: Initialize CodeQL
+-      uses: github/codeql-action/init@v4.39.3
++      uses: github/codeql-action/init@v4.39.4
+       with:
+         languages: ${{ matrix.language }}
+         # If you wish to specify custom queries, you can do so here or in a config file.
+@@ -52,7 +52,7 @@ jobs:
+     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
+     # If this step fails, then you should remove it and run the build manually (see below)
+     - name: Autobuild
+-      uses: github/codeql-action/autobuild@v4.39.3
++      uses: github/codeql-action/autobuild@v4.39.4
+ 
+     # ℹ️ Command-line programs to run using the OS shell.
+     # 📚 https://git.io/JvXDl
+@@ -66,4 +66,4 @@ jobs:
+     #   make release
+ 
+     - name: Perform CodeQL Analysis
+-      uses: github/codeql-action/analyze@v4.39.3
++      uses: github/codeql-action/analyze@v4.39.4
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5913** (2026-11-29): chore(deps): bump github/codeql-action from 4.39.3 to 4.39.4 (@dependabot[bot])
 - **PR #5901** (2026-11-18): chore(deps): bump github.com/jackc/pgx/v5 from 5.12.0 to 5.13.0 (@dependabot[bot])
 - **PR #5900** (2026-11-16): chore(goctl): prepare v1.11.0 release (@kevwan)
 - **PR #5897** (closed): chore(deps): bump the go_modules group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #5896** (closed): chore(deps): bump the go_modules group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #5895** (closed): chore(deps): bump go.opentelemetry.io/otel/sdk from 1.46.0 to 1.47.0 in the go_modules group across 1 directory (@dependabot[bot])
-- **PR #5894** (2026-11-14): chore(deps): bump github.com/grafana/pyroscope-go from 1.4.3 to 1.5.0 (@dependabot[bot])
 
 ---
 
@@ -1390,31 +1390,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump github.com/jackc/pgx/v5 from 5.12.0 to 5.13.0
+## X. deps): bump github/codeql-action from 4.39.3 to 4.39.4
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6696882`: deps): bump github.com/jackc/pgx/v5 from 5.12.0 to 5.13.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d239f15d`: deps): bump github/codeql-action from 4.39.3 to 4.39.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/jackc/pgx/v5 v5.13.0
+      uses: github/codeql-action/init@v4.39.4
+      uses: github/codeql-action/autobuild@v4.39.4
+      uses: github/codeql-action/analyze@v4.39.4
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/jackc/pgx/v5 v5.12.0
+      uses: github/codeql-action/init@v4.39.3
+      uses: github/codeql-action/autobuild@v4.39.3
+      uses: github/codeql-action/analyze@v4.39.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6696882` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d239f15d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

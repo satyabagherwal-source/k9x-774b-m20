@@ -4,24 +4,24 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/codewhale-hq/Codewhale",
-  "source_version": "8838e415",
+  "source_version": "54f552af",
   "license": "MIT",
-  "timestamp": "2026-11-27T09:17:33.191Z",
+  "timestamp": "2026-11-29T16:55:14.047Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `8838e415`).  
-> **License**: MIT | **Timestamp**: `2026-11-27T09:17:33.191Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `54f552af`).  
+> **License**: MIT | **Timestamp**: `2026-11-29T16:55:14.047Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from codewhale-hq/Codewhale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T09:17:31.670Z  
+> **Harvest Timestamp**: 2026-11-29T16:55:12.576Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41219 stars
+- **Stars / Engagement**: 41221 stars
 
 ---
 
@@ -336,6 +336,600 @@ pub struct InitializeResponse {
     pub platform_os: String,
 }
 
+```
+
+### Core Architecture Module: `crates/command-contract/src/core_policy.rs`
+```
+pub struct ClearedConversation {
+    pub session_id: String,
+    pub model: String,
+    pub workspace: std::path::PathBuf,
+    pub mode: crate::types::CommandMode,
+    pub agent_preset: Option<String>,
+}
+
+pub enum ClearFailure {
+    Busy(Vec<String>),
+    Transition(String),
+}
+
+pub trait ClearContext {
+    fn start_empty_conversation(&mut self) -> Result<ClearedConversation, ClearFailure>;
+}
+
+pub enum EffortFailure {
+    Unknown,
+    Unavailable { model: String, labels: Vec<String> },
+}
+
+pub enum EffortChangeFailure {
+    Selection(EffortFailure),
+    Receipt(String),
+}
+
+pub trait EffortContext {
+    fn available_labels(&self) -> Vec<String>;
+    fn cycle(&mut self) -> (String, String);
+    fn set_supported_effort(&mut self, value: &str) -> Result<String, EffortFailure>;
+    fn cycle_checked(&mut self) -> Result<(String, String), String> {
+        Ok(self.cycle())
+    }
+    fn set_supported_effort_checked(&mut self, value: &str) -> Result<String, EffortChangeFailure> {
+        self.set_supported_effort(value)
+            .map_err(EffortChangeFailure::Selection)
+    }
+}
+
+pub trait FeedbackContext {
+    fn has_session(&self) -> bool;
+    fn safe_text(&self, text: &str) -> Result<String, String>;
+}
+
+pub enum FeedbackAction {
+    OpenPicker,
+    Feature,
+    Security,
+    Draft(String),
+    Review { id: String, change: Option<String> },
+}
+
+```
+
+### Core Architecture Module: `crates/command-contract/src/hooks.rs`
+```
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HookEntrySummary {
+    pub event_label: String,
+    pub label: String,
+    pub background: bool,
+    pub honors_background: bool,
+    pub timeout_display: String,
+    pub condition_summary: Option<String>,
+    pub command_preview: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct HooksListSnapshot {
+    pub enabled: bool,
+    pub hooks: Vec<HookEntrySummary>,
+    pub problem_summaries: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProjectHooksReview {
+    pub digest: String,
+    pub sanitized_contents: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HooksAction {
+    OpenExtensionsTab,
+    EditProjectHooks,
+}
+
+pub trait CommandHooksContext {
+    fn list_hooks(&self) -> HooksListSnapshot;
+    fn review_project_hooks(&self) -> Result<ProjectHooksReview, String>;
+    fn approve_project_hooks(&mut self, digest: &str) -> Result<(), String>;
+    fn revoke_project_hooks(&mut self) -> Result<(), String>;
+}
+
+```
+
+### Core Architecture Module: `crates/commands/src/core_policy.rs`
+```
+use codewhale_command_contract::core_policy::*;
+use codewhale_command_contract::handler::{
+    CommandCapabilities as Caps, CommandContexts, CommandHandler,
+};
+use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+use codewhale_command_contract::outcome::CommandResult;
+
+pub const SECURITY_POLICY_URL: &str = "https://github.com/codewhale-hq/CodeWhale/security/policy";
+pub const FEATURE_URL: &str =
+    "https://github.com/codewhale-hq/CodeWhale/issues/new?template=feature_request.yml";
+
+pub struct ClearCmd;
+impl<A: From<ClearedConversation>> RegisterCommand<CommandResult<A>> for ClearCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "clear",
+            aliases: &["qingping"],
+            usage: "/clear",
+            description_key: "cmd_clear_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::CLEAR.union(Caps::PRESENTATION),
+            handler: |ctx, _| clear(ctx).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn clear<A: From<ClearedConversation>>(
+    mut ctx: CommandContexts<'_>,
+) -> Result<CommandResult<A>, String> {
+    let lifecycle = ctx
+        .take_clear()
+        .ok_or("Command capability unavailable: conversation reset")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let success = text.translate("clear_conversation", &[])?;
+    match lifecycle.start_empty_conversation() {
+        Ok(receipt) => Ok(CommandResult::with_message_and_action(
+            success,
+            receipt.into(),
+        )),
+        Err(ClearFailure::Transition(reason)) => Err(reason),
+        Err(ClearFailure::Busy(blockers)) => {
+            let mut message = text.translate("clear_conversation_busy", &[])?;
+            for blocker in blockers {
+                message.push_str("\n  • ");
+                message.push_str(&blocker);
+            }
+            Err(message)
+        }
+    }
+}
+
+pub struct EffortCmd;
+impl<A> RegisterCommand<CommandResult<A>> for EffortCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "effort",
+            aliases: &["thinking", "reasoning", "reason"],
+            usage: "/effort [<none|minimal|low|medium|high|xhigh|ultra|max|auto|off>]",
+            description_key: "cmd_effort_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::EFFORT.union(Caps::PRESENTATION),
+            handler: |ctx, arg| effort(ctx, arg).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn effort<A>(mut ctx: CommandContexts<'_>, arg: Option<&str>) -> Result<CommandResult<A>, String> {
+    let effort = ctx
+        .take_effort()
+        .ok_or("Command capability unavailable: reasoning effort")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let arg = arg.unwrap_or("").trim().to_ascii_lowercase();
+    let label_list = |labels: Vec<String>| {
+        if labels.is_empty() {
+            "none|minimal|low|medium|high|xhigh|ultra|max|auto|off".to_string()
+        } else {
+            labels.join("|")
+        }
+    };
+    if arg.is_empty() {
+        let labels = label_list(effort.available_labels());
+        let (prev, next) = effort.cycle_checked()?;
+        return Ok(CommandResult::message(format!(
+            "Effort: {prev} → {next} (available: {labels})"
+        )));
+    }
+    match effort.set_supported_effort_checked(&arg) {
+        Err(EffortChangeFailure::Receipt(message)) => Err(message),
+        Ok(label) => Ok(CommandResult::message(format!("Effort set to {label}"))),
+        Err(EffortChangeFailure::Selection(EffortFailure::Unknown)) => Err(format!(
+            "{} — Usage: /effort <{}> (also /thinking)",
+            text.translate("cmd_effort_description", &[])?,
+            label_list(effort.available_labels())
+        )),
+        Err(EffortChangeFailure::Selection(EffortFailure::Unavailable { model, labels })) => {
+            Err(format!(
+                "'{arg}' not available for {model} — available: {}",
+                label_list(labels)
+            ))
+        }
+    }
+}
+
+pub struct FeedbackCmd;
+impl<A: From<FeedbackAction>> RegisterCommand<CommandResult<A>> for FeedbackCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "feedback",
+            aliases: &[],
+            usage: "/feedback [bug [focus]|review <id>|edit <id> <change>|feature|security]",
+            description_key: "cmd_feedback_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::FEEDBACK.union(Caps::PRESENTATION),
+            handler: |ctx, arg| feedback(ctx, arg).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn feedback<A: From<FeedbackAction>>(
+    mut ctx: CommandContexts<'_>,
+    arg: Option<&str>,
+) -> Result<CommandResult<A>, String> {
+    let report = ctx
+        .take_feedback()
+        .ok_or("Command capability unavailable: feedback")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let help = || {
+        text.translate("feedback_help", &[]).map(|intro| format!("{intro}\n\n/feedback bug [focus]\n/feedback review <id>\n/feedback edit <id> <change>\n/feedback feature\n/feedback security"))
+    };
+    let raw = arg.map(str::trim).unwrap_or("");
+    if raw.is_empty() {
+        return Ok(CommandResult::action(FeedbackAction::OpenPicker.into()));
+    }
+    let (kind, rest) = raw.split_once(char::is_whitespace).unwrap_or((raw, ""));
+    let rest = rest.trim();
+    Ok(match kind.to_ascii_lowercase().as_str() {
+        "help" | "--help" | "-h" => CommandResult::message(help()?),
+        "1" | "bug" | "bug-report" | "bug_report" => {
+            if !report.has_session() {
+                return Err(text.translate("feedback_no_session", &[])?);
+            }
+            let focus = if rest.is_empty() {
+                String::new()
+            } else {
+                report.safe_text(rest)?
+            };
+            CommandResult::with_message_and_action(
+                text.translate("feedback_draft_requested", &[])?,
+                FeedbackAction::Draft(focus).into(),
+            )
+        }
+        "review" | "edit" => {
+            if !report.has_session() {
+                return Err(text.translate("feedback_no_session", &[])?);
+            };
+            let (id, change) = rest.split_once(char::is_whitespace).unwrap_or((rest, ""));
+            let editing = kind.eq_ignore_ascii_case("edit");
+            if id.is_empty()
+                || (editing && change.trim().is_empty())
+                || (!editing && !change.trim().is_empty())
+            {
+                return Err(help()?);
+            }
+            let change = if editing {
+                Some(report.safe_text(change)?)
+            } else {
+                None
+            };
+            CommandResult::action(
+                FeedbackAction::Review {
+                    id: id.into(),
+                    change,
+                }
+                .into(),
+            )
+        }
+        "2" | "feature" | "feature-request" | "feature_request" | "enhancement"
+            if rest.is_empty() =>
+        {
+            CommandResult::with_message_and_action(
+                format!(
+                    "Trying to open GitHub feature request template in your browser. If that fails, open this URL manually:\n\n{FEATURE_URL}"
+                ),
+                FeedbackAction::Feature.into(),
+            )
+        }
+        "3" | "security" | "vulnerability" | "private" if rest.is_empty() => {
+            CommandResult::with_message_and_action(
+                format!(
+                    "Review the project's security policy before reporting a vulnerability.\n\nTrying to open it in your browser. If that fails, open this URL manually:\n\n{SECURITY_POLICY_URL}\n\nDo not include sensitive security details in a public issue."
+                ),
+                FeedbackAction::Security.into(),
+            )
+        }
+        _ => CommandResult::error(help()?),
+    })
+}
+
+```
+
+### Core Architecture Module: `crates/commands/src/hooks.rs`
+```
+use std::collections::BTreeMap;
+
+use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
+use codewhale_command_contract::hooks::{HooksAction, HooksListSnapshot};
+use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+use codewhale_command_contract::model_setup::resolve_action;
+use codewhale_command_contract::outcome::CommandResult;
+
+const COMMAND_INFO: CommandInfo = CommandInfo {
+    name: "hooks",
+    aliases: &["hook", "gouzi"],
+    usage: "/hooks [list|events|edit|review|approve <digest>|revoke]",
+    description_key: "cmd_hooks_description",
+};
+
+pub struct HooksCmd;
+
+impl<A: TryFrom<HooksAction>> RegisterCommand<CommandResult<A>> for HooksCmd
+where
+    A::Error: std::fmt::Display,
+{
+    fn info() -> &'static CommandInfo {
+        &COMMAND_INFO
+    }
+
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: CommandCapabilities::HOOKS,
+            handler: hooks,
+        }
+    }
+}
+
+fn hooks<A: TryFrom<HooksAction>>(
+    mut contexts: CommandContexts<'_>,
+    arg: Option<&str>,
+) -> CommandResult<A>
+where
+    A::Error: std::fmt::Display,
+{
+    if arg.is_none_or(|value| value.trim().is_empty()) {
+        return resolve_action(HooksAction::OpenExtensionsTab, None);
+    }
+    let sub = arg.map(str::trim).unwrap_or("list").to_ascii_lowercase();
+    if let Some(digest) = sub.strip_prefix("approve ") {
+        let Some(ctx) = contexts.take_hooks() else {
+            return CommandResult::error("Command capability unavailable: hooks");
+        };
+        return match ctx.approve_project_hooks(digest.trim()) {
+            Ok(()) => CommandResult::message(
+                "Approved these exact project hooks. They will load on your next session. Changes require another review.",
+            ),
+            Err(error) => CommandResult::error(error),
+        };
+    }
+    match sub.as_str() {
+        "" | "list" | "ls" | "show" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            render_list(&ctx.list_hooks())
+        }
+        "events" | "event" | "list-events" => events(),
+        "review" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            match ctx.review_project_hooks() {
+                Ok(review) => CommandResult::message(format!(
+                    "Project hooks can run shell commands, including scripts they reference. Review the file and those scripts before approval.\n\n{}\n\nTo approve these exact hooks: /hooks approve {}",
+                    review.sanitized_contents, review.digest
+                )),
+                Err(error) => CommandResult::error(error),
+            }
+        }
+        "revoke" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            match ctx.revoke_project_hooks() {
+                Ok(()) => CommandResult::message(
+                    "Project hook approval revoked. Pending hooks will be refused; already running commands are unaffected.",
+                ),
+                Err(_) => CommandResult::error("Could not revoke project hook approval"),
+            }
+        }
+        "edit" | "add" | "new" => resolve_action(HooksAction::EditProjectHooks, None),
+        other => CommandResult::error(format!(
+            "unknown subcommand `{other}`. Try `/hooks list`, `/hooks events`, `/hooks edit`, `/hooks review`, `/hooks approve <digest>`, or `/hooks revoke`."
+        )),
+    }
+}
+
+pub fn events<A>() -> CommandResult<A> {
+    let mut out = String::new();
+    out.push_str(
+        "Available hook events (use one of these as `event = \"...\"` in your `[[hooks.hooks]]` entry).\n\
+         Hooks are a TUI runtime feature: `codewhale exec`, the CLI dispatcher, the app-server,\n\
+         and the workflow tool do not fire them.\n\n",
+    );
+    let ordered = [
+        ("session_start", "fires once when the TUI launches"),
+        ("session_end", "fires once on graceful shutdown"),
+        ("turn_end", "fires after a turn completes (observer-only)"),
+        (
+            "message_submit",
+            "fires before model dispatch; can transform or block submitted text",
+        ),
+        (
+            "tool_call_before",
+            "fires before each tool call; can allow/deny/ask, rewrite input, add context",
+        ),
+        (
+            "tool_call_after",
+            "fires after each tool call (observer-only)",
+        ),
+        ("mode_change", "fires on Plan/Work transitions"),
+        ("on_error", "fires on transport / capacity / tool errors"),
+        (
+            "subagent_spawn",
+            "fires when a sub-agent starts (observer-only)",
+        ),
+        (
+            "subagent_complete",
+            "fires when a sub-agent completes, fails, or is cancelled (observer-only)",
+        ),
+        (
+            "shell_env",
+            "fires before each exec_shell; stdout KEY=VALUE lines are merged into its environment",
+        ),
+        (
+            "session_idle",
+            "fires when the session settles back to idle after a turn or a wait (observer-only)",
+        ),
+        (
+            "session_error",
+            "fires when a turn ends in a terminal failure; absorbed tool failures never fire it (observer-only)",
+        ),
+        (
+            "waiting_for_user",
+            "fires when an approval prompt opens, a question is presented, or a goal continuation parks (observer-only)",
+        ),
+        ("session_busy", "idle / waiting → in_progress"),
+    ];
+    for (event, desc) in ordered {
+        out.push_str(&format!("  - `{event}` — {desc}\n"));
+    }
+    out.push_str(
+        "\nOnly `message_submit`, `tool_call_before`, and `shell_env` can steer a turn.\n\
+         Observer-only means the *result* is ignored — the command still runs\n\
+         and can have any external side effect.\n\n\
+         Full contract: docs/HOOKS.md\n",
+    );
+    CommandResult::message(out.trim_end().to_string())
+}
+
+fn render_list<A>(snapshot: &HooksListSnapshot) -> CommandResult<A> {
+    if snapshot.hooks.is_empty() && snapshot.problem_summaries.is_empty() {
+        return CommandResult::message(
+            "No hooks configured. Add a `[[hooks.hooks]]` entry to `~/.codewhale/config.toml` to define one.",
+        );
+    }
+    if snapshot.hooks.is_empty() {
+        let mut out =
+            String::from("No runnable hooks. Every configured entry was rejected at load:\n\n");
+        for problem in &snapshot.problem_summaries {
+            out.push_str(&format!("  - {problem}\n"));
+        }
+        return CommandResult::message(out.trim_end().to_string());
+    }
+
+    let mut out = String::new();
+    out.push_str(&format!(
+        "{} configured hook(s) (global enabled: {}):\n\n",
+        snapshot.hooks.len(),
+        if snapshot.enabled {
+            "yes"
+        } else {
+            "no — all hooks suppressed"
+        }
+    ));
+
+    let mut by_event: BTreeMap<&str, Vec<_>> = BTreeMap::new();
+    for hook in &snapshot.hooks {
+        by_event
+            .entry(hook.event_label.as_str())
+            .or_default()
+            .push(hook);
+    }
+
+    for (event, hooks) in by_event {
+        out.push_str(&format!("### {event}\n"));
+        for hook in hooks {
+            let bg = if hook.background && hook.honors_background {
+                " [bg, submitted not awaited]"
+            } else {
+                ""
+            };
+            let condition = hook
+                .condition_summary
+                .as_deref()
+                .map(|c| format!(" if {c}"))
+                .unwrap_or_default();
+            out.push_str(&format!(
+                "  - {}{bg} (timeout {}){condition}\n      $ {}\n",
+                hook.label, hook.timeout_display, hook.command_preview
+            ));
+        }
+        out.push('\n');
+    }
+
+    if !snapshot.problem_summaries.is_empty() {
+        out.push_str("### configuration problems\n");
+        for problem in &snapshot.problem_summaries {
+            out.push_str(&format!("  - {problem}\n"));
+        }
+        out.push('\n');
+    }
+
+    if !snapshot.enabled {
+        out.push_str(
+            "Hooks are globally disabled — set `[hooks].enabled = true` in `config.toml` to fire them.\n",
+        );
+    }
+
+    CommandResult::message(out.trim_end().to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use codewhale_command_contract::hooks::CommandHooksContext;
+    use codewhale_command_contract::hooks::ProjectHooksReview;
+
+    #[derive(Default)]
+    struct MockHooksContext {
+        snapshot: HooksListSnapshot,
+        approved_digest: Option<String>,
+        revoked: bool,
+    }
+
+    impl CommandHooksContext for MockHooksContext {
+        fn list_hooks(&self) -> HooksListSnapshot {
+            self.snapshot.clone()
+        }
+        fn review_project_hooks(&self) -> Result<ProjectHooksReview, String> {
+            Ok(ProjectHooksReview {
+                digest: "abc123".to_string(),
+                sanitized_contents: "[[hooks]]".to_string(),
+            })
+        }
+        fn approve_project_hooks(&mut self, digest: &str) -> Result<(), String> {
+            self.approved_digest = Some(digest.to_string());
+            Ok(())
+        }
+        fn revoke_project_hooks(&mut self) -> Result<(), String> {
+            self.revoked = true;
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn bare_and_edit_hooks_dispatch_without_capability() {
+        let CommandHandler::Contextual {
+            capabilities,
+            handler,
+        } = HooksCmd::handler()
+        else {
+            panic!("expected contextual handler");
+        };
+        assert_eq!(capabilities, CommandCapabilities::HOOKS);
+        let res: CommandResult<HooksAction> = handler(CommandContexts::
 ```
 
 ### Core Architecture Module: `crates/config/src/hooks.rs`
@@ -649,50 +1243,7 @@ pub const SETUP_STATE_FILE_NAME: &str = "setup_state.json";
 /// release, which is nagging with extra steps.
 pub const TELEMETRY_NOTICE_VERSION: &str = "6";
 
-/// Canonical setup step ids. The ordering matches the first-run spine so a
-/// `BTreeMap<SetupStep, _>` renders in wizard order.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum SetupStep {
-    /// Language first, so later screens and constitution prose are localized.
-    Language,
-    /// Provider + key (or local runtime) and a default model.
-    ProviderModel,
-    /// Trust, approvals, sandbox, network — runtime posture (#3406).
-    TrustSandbox,
-    /// User-global constitution choice / checkpoint.
-    Constitution,
-    /// Operate/Fleet readiness: provider auth, worker runtime, roster, and
-    /// concurrency review. Plan-limit detection remains a separate product
-    /// decision; this step only records reviewed current facts.
-    OperateFleet,
-    /// Hotbar shortcuts are optional, but now have a first-class setup card.
-    Hotbar,
-    /// Tools / MCP / skills / plugins (later lanes; tracked for completeness).
-    ToolsMcp,
-    /// Remote / mobile runtime (later lane; tracked for completeness).
-    RemoteRuntime,
-    /// Persistence paths for setup state, config, constitution, memory, and notes.
-    Persistence,
-    /// Final verification / doctor / ready summary.
-    Verification,
-}
-
-impl SetupStep {
-    /// All steps in canonical first-run order.
-    pub const ALL: [SetupStep; 10] = [
-        SetupStep::Language,
-        SetupStep::ProviderModel,
-        SetupStep::TrustSandbox,
-        SetupStep::Constitution,
-        SetupStep::OperateFleet,
-        SetupStep::Hotbar,
-        SetupStep::ToolsMcp,
-        SetupStep::RemoteRuntime,
-        SetupStep::Persistence,
-        SetupStep::Verification,
-    ];
-}
+pub use codewhale_protocol::setup::SetupStep;
 
 /// Status of a single setup step. Shared vocabulary so `/setup`, `doctor`, and
 /// the context report never invent their own meanings.
@@ -867,6 +1418,51 @@ pub enum ConstitutionValidity {
 pub enum RuntimePostureSource {
     /// Not yet reviewed.
     #[default]
+    Unset,
+    /// Carried over from existing config without an explicit confirmation.
+    Inherited,
+    /// The user explicitly reviewed and confirmed the posture in setup.
+    Confirmed,
+}
+
+impl RuntimePostureSource {
+    /// True when posture has been inherited or confirmed (either satisfies
+    /// first-run readiness).
+    #[must_use]
+    pub fn is_reviewed(self) -> bool {
+        matches!(
+            self,
+            RuntimePostureSource::Inherited | RuntimePostureSource::Confirmed
+        )
+    }
+}
+
+/// The persisted, per-version setup-state record.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SetupState {
+    pub schema_version: u32,
+
+    /// Per-step status entries.
+    #[serde(default)]
+    pub steps: BTreeMap<SetupStep, StepEntry>,
+
+    // ── Constitution-first fields ───────────────────────────────────────
+    /// The user's constitution decision.
+    #[serde(default)]
+    pub constitution_choice: ConstitutionChoice,
+    /// Lane version (e.g. `"0.8.67"`) whose constitution checkpoint the user has
+    /// completed. Drives the once-per-version update checkpoint (#3794).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constitution_checkpoint_completed_for: Option<String>,
+    /// Language the constitution prose was authored/reviewed in.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constitution_language: Option<String>,
+    /// Which surface is the active user-global law.
+    #[serde(default)]
+    pub constitution_source: ConstitutionSource,
+    /// Validity of the active user-global constitution file.
+    #[serde(default)]
+    pub constitution_validity: Constituti
 ```
 
 ### Core Architecture Module: `crates/config/src/state_dirs.rs`
@@ -1284,710 +1880,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `crates/core/src/fragments.rs`
-```
-//! Bounded context-fragment system with hard caps (issue #5264).
-//!
-//! Every context injection goes through a typed fragment with a
-//! `matches_text` recognizer, collected in one `crates/core` module.
-//! Hard caps: per-fragment byte cap, 10K-token ceiling, injected-item count.
-//! Project-instruction import (#3978, #4079) is a typed fragment.
-
-use std::collections::hash_map::DefaultHasher;
-use std::hash::{Hash, Hasher};
-use std::path::{Path, PathBuf};
-
-// Caps
-pub const MAX_FRAGMENT_TOKENS: usize = 10_000;
-pub const MAX_FRAGMENT_BYTES: usize = MAX_FRAGMENT_TOKENS * 4; // 40_000
-pub const DEFAULT_FRAGMENT_MAX_BYTES: usize = 4 * 1024;
-pub const MAX_FRAGMENTS_PER_CONTEXT: usize = 16;
-pub const INSTRUCTIONS_FILE_MAX_BYTES: usize = 100 * 1024;
-pub const MAX_INSTRUCTION_FILES: usize = 32;
-
-/// Stable fragment identities. Markers are public contract.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum FragmentId {
-    Workspace,
-    Permissions,
-    Route,
-    AgentTopology,
-    SkillsTools,
-    SessionRelay,
-    ProjectInstructions,
-    Constitution,
-}
-
-impl FragmentId {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Workspace => "workspace",
-            Self::Permissions => "permissions",
-            Self::Route => "route",
-            Self::AgentTopology => "agent_topology",
-            Self::SkillsTools => "skills_tools",
-            Self::SessionRelay => "session_relay",
-            Self::ProjectInstructions => "project_instructions",
-            Self::Constitution => "constitution",
-        }
-    }
-    #[must_use]
-    pub fn marker(self) -> &'static str {
-        match self {
-            Self::Workspace => "<!-- cw:ctx:workspace -->",
-            Self::Permissions => "<!-- cw:ctx:permissions -->",
-            Self::Route => "<!-- cw:ctx:route -->",
-            Self::AgentTopology => "<!-- cw:ctx:agent_topology -->",
-            Self::SkillsTools => "<!-- cw:ctx:skills_tools -->",
-            Self::SessionRelay => "<!-- cw:ctx:session_relay -->",
-            Self::ProjectInstructions => "<!-- cw:ctx:project_instructions -->",
-            Self::Constitution => "<!-- cw:ctx:constitution -->",
-        }
-    }
-    #[must_use]
-    pub fn role(self) -> FragmentRole {
-        match self {
-            Self::Workspace => FragmentRole::Workspace,
-            Self::Permissions => FragmentRole::Permissions,
-            Self::Route => FragmentRole::Route,
-            Self::AgentTopology => FragmentRole::AgentTopology,
-            Self::SkillsTools => FragmentRole::SkillsTools,
-            Self::SessionRelay => FragmentRole::SessionRelay,
-            Self::ProjectInstructions => FragmentRole::ProjectInstructions,
-            Self::Constitution => FragmentRole::Constitution,
-        }
-    }
-    #[must_use]
-    pub fn all() -> &'static [FragmentId] {
-        &[
-            Self::Workspace,
-            Self::Permissions,
-            Self::Route,
-            Self::AgentTopology,
-            Self::SkillsTools,
-            Self::SessionRelay,
-            Self::ProjectInstructions,
-            Self::Constitution,
-        ]
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum FragmentRole {
-    Workspace,
-    Permissions,
-    Route,
-    AgentTopology,
-    SkillsTools,
-    SessionRelay,
-    ProjectInstructions,
-    Constitution,
-}
-
-impl FragmentRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Workspace => "workspace",
-            Self::Permissions => "permissions",
-            Self::Route => "route",
-            Self::AgentTopology => "agent_topology",
-            Self::SkillsTools => "skills_tools",
-            Self::SessionRelay => "session_relay",
-            Self::ProjectInstructions => "project_instructions",
-            Self::Constitution => "constitution",
-        }
-    }
-}
-
-#[must_use]
-pub fn estimate_tokens(text: &str) -> usize {
-    text.len().div_ceil(4)
-}
-
-/// Typed fragment trait with `matches_text` recognizer.
-pub trait ContextFragment {
-    fn fragment_id(&self) -> FragmentId;
-    fn marker(&self) -> &'static str;
-    fn content(&self) -> &str;
-    fn matches_text(&self, haystack: &str) -> bool {
-        haystack.contains(self.marker())
-    }
-    fn tokens_est(&self) -> usize {
-        estimate_tokens(self.content())
-    }
-    fn max_bytes(&self) -> usize;
-    fn is_within_token_ceiling(&self) -> bool {
-        self.tokens_est() <= MAX_FRAGMENT_TOKENS
-    }
-    fn is_within_byte_ceiling(&self) -> bool {
-        self.content().len() <= MAX_FRAGMENT_BYTES
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct BoundedFragment {
-    pub id: FragmentId,
-    pub role: FragmentRole,
-    pub marker: &'static str,
-    pub max_bytes: usize,
-    pub content: String,
-    pub content_hash: u64,
-}
-
-impl BoundedFragment {
-    #[must_use]
-    pub fn new(id: FragmentId, raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(id, raw, DEFAULT_FRAGMENT_MAX_BYTES)
-    }
-    #[must_use]
-    pub fn with_max_bytes(id: FragmentId, raw: impl Into<String>, max_bytes: usize) -> Self {
-        let clamped_max = max_bytes.min(MAX_FRAGMENT_BYTES);
-        let mut content = enforce_byte_cap(raw.into(), clamped_max);
-        if estimate_tokens(&content) > MAX_FRAGMENT_TOKENS {
-            content = enforce_byte_cap(content, MAX_FRAGMENT_BYTES);
-        }
-        let content_hash = hash_content(&content);
-        Self {
-            id,
-            role: id.role(),
-            marker: id.marker(),
-            max_bytes: clamped_max,
-            content,
-            content_hash,
-        }
-    }
-    #[must_use]
-    pub fn project_instructions(raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(FragmentId::ProjectInstructions, raw, MAX_FRAGMENT_BYTES)
-    }
-    #[must_use]
-    pub fn constitution(raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(FragmentId::Constitution, raw, MAX_FRAGMENT_BYTES)
-    }
-    #[must_use]
-    pub fn render_marked(&self) -> String {
-        format!("{}\n{}", self.marker, self.content.trim_end())
-    }
-}
-
-impl ContextFragment for BoundedFragment {
-    fn fragment_id(&self) -> FragmentId {
-        self.id
-    }
-    fn marker(&self) -> &'static str {
-        self.marker
-    }
-    fn content(&self) -> &str {
-        &self.content
-    }
-    fn max_bytes(&self) -> usize {
-        self.max_bytes
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum FragmentCapError {
-    #[error("fragment {id:?} exceeds 10K-token ceiling: {tokens} tokens ({bytes} bytes)")]
-    TokenCeiling {
-        id: FragmentId,
-        tokens: usize,
-        bytes: usize,
-    },
-    #[error("fragment {id:?} exceeds byte ceiling: {bytes} > {max} bytes")]
-    ByteCeiling {
-        id: FragmentId,
-        bytes: usize,
-        max: usize,
-    },
-    #[error("context has too many fragments: {count} > {max}")]
-    TooManyFragments { count: usize, max: usize },
-}
-
-pub fn validate_fragment(fragment: &BoundedFragment) -> Result<(), FragmentCapError> {
-    if fragment.content.len() > MAX_FRAGMENT_BYTES {
-        return Err(FragmentCapError::ByteCeiling {
-            id: fragment.id,
-            bytes: fragment.content.len(),
-            max: MAX_FRAGMENT_BYTES,
-        });
-    }
-    let tokens = estimate_tokens(&fragment.content);
-    if tokens > MAX_FRAGMENT_TOKENS {
-        return Err(FragmentCapError::TokenCeiling {
-            id: fragment.id,
-            bytes: fragment.content.len(),
-            tokens,
-        });
-    }
-    Ok(())
-}
-
-pub fn validate_fragment_set(fragments: &[BoundedFragment]) -> Result<(), FragmentCapError> {
-    if fragments.len() > MAX_FRAGMENTS_PER_CONTEXT {
-        return Err(FragmentCapError::TooManyFragments {
-            count: fragments.len(),
-            max: MAX_FRAGMENTS_PER_CONTEXT,
-        });
-    }
-    for f in fragments {
-        validate_fragment(f)?;
-    }
-    Ok(())
-}
-
-// Project-instruction import (#3978)
-pub const PROJECT_INSTRUCTION_CANDIDATES: &[&str] = &[
-    "AGENTS.md",
-    ".agents/AGENTS.md",
-    "CLAUDE.md",
-    ".claude/instructions.md",
-    ".codewhale/instructions.md",
-    ".deepseek/instructions.md",
-    ".cursorrules",
-    ".cursor/rules",
-    ".clinerules",
-    ".windsurf/rules",
-    ".gemini",
-    ".github/copilot-instructions.md",
-    ".github/muse-instructions.md",
-];
-
-/// Workspace instruction formats not already owned by Codewhale's canonical
-/// project-context loader. The TUI uses this subset to avoid injecting
-/// `AGENTS.md` / `CLAUDE.md` / `instructions.md` twice while still importing
-/// additional agent rule formats through the typed fragment boundary.
-pub const ADDITIONAL_PROJECT_INSTRUCTION_CANDIDATES: &[&str] = &[
-    ".agents/AGENTS.md",
-    ".cursorrules",
-    ".cursor/rules",
-    ".clinerules",
-    ".windsurf/rules",
-    ".gemini",
-    ".github/copilot-instructions.md",
-    ".github/muse-instructions.md",
-];
-
-fn is_symlink(p: &Path) -> bool {
-    std::fs::symlink_metadata(p)
-        .map(|m| m.file_type().is_symlink())
-        .unwrap_or(false)
-}
-pub fn read_project_instruction_file(file: std::fs::File) -> Option<String> {
-    let meta = file.metadata().ok()?;
-    if !meta.is_file() {
-        return None;
-    }
-    use std::io::Read as _;
-    let mut buf = Vec::new();
-    file.take(INSTRUCTIONS_FILE_MAX_BYTES as u64 + 1)
-        .read_to_end(&mut buf)
-        .ok()?;
-    let observed_len = buf.len() as u64;
-    if meta.len().max(observed_len) > INSTRUCTIONS_FILE_MAX_BYTES as u64 {
-        buf.truncate(INSTRUCTIONS_FILE_MAX_BYTES);
-        let mut text = String::from_utf8_lossy(&buf).into_owned();
-        let mut end = INSTRUCTIONS_FILE_MAX_BYTES.min(text.len());
-        while end > 0 && !text.is_char_boundary(end) {
-            end -= 1;
-        }
-        text.truncate(end);
-        let omitted = meta
-            .len()
-            .max(observed_len)
-            .saturating_sub(INSTRUCTIONS_FILE_MAX_BYTES as u64);
-        text.push_str(&format!("\n[…truncated: {omitted} bytes omitted]"));
-     
-```
-
-### Core Architecture Module: `crates/core/src/lib.rs`
-```
-pub mod context_reference;
-pub mod fragments;
-pub mod prefix_cache;
-pub mod request;
-pub mod role;
-pub mod secret_eq;
-pub mod tool_parser;
-
-pub use context_reference::{
-    ContextReference, ContextReferenceKind, ContextReferenceSource, MediaAttachmentReference,
-    media_attachment_references,
-};
-
-use codewhale_config::{ConfigToml, ProviderKind};
-use codewhale_state::StateStore;
-
-/// Compatibility configuration.
-///
-/// Conversation execution and durable history belong to the held canonical
-/// RuntimeThreadManager/Engine. Legacy State data is retained for read-only
-/// recovery and bound alias publication, never as a second transcript writer.
-pub struct Runtime {
-    pub config: ConfigToml,
-    state: StateStore,
-}
-
-impl Runtime {
-    pub fn new(config: ConfigToml, state: StateStore) -> Self {
-        Self { config, state }
-    }
-
-    /// Existing compatibility data and receipts; no transcript controller.
-    pub fn state_store(&self) -> &StateStore {
-        &self.state
-    }
-
-    pub fn update_config(&mut self, config: ConfigToml) {
-        self.config = config;
-    }
-
-    /// Returns the default model provider from the resolved configuration.
-    pub fn provider_default(&self) -> ProviderKind {
-        self.config.provider
-    }
-}
-
-/// How many leading entries of `offered` repeat the end of `persisted`: the
-/// longest suffix of `persisted` that is also a prefix of `offered`.
-/// Longest persisted suffix repeated by an offered history prefix. Linear
-/// work preserves genuine repeated messages without an unbounded nested scan.
-pub fn persisted_overlap<T: PartialEq>(persisted: &[T], offered: &[T]) -> usize {
-    if offered.is_empty() {
-        return 0;
-    }
-    let mut failure = vec![0; offered.len()];
-    for index in 1..offered.len() {
-        let mut matched = failure[index - 1];
-        while matched > 0 && offered[index] != offered[matched] {
-            matched = failure[matched - 1];
-        }
-        if offered[index] == offered[matched] {
-            matched += 1;
-        }
-        failure[index] = matched;
-    }
-    let mut matched = 0;
-    for item in persisted {
-        if matched == offered.len() {
-            matched = failure[matched - 1];
-        }
-        while matched > 0 && *item != offered[matched] {
-            matched = failure[matched - 1];
-        }
-        if *item == offered[matched] {
-            matched += 1;
-        }
-    }
-    matched
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use uuid::Uuid;
-
-    fn temp_core_state(name: &str) -> StateStore {
-        let dir =
-            std::env::temp_dir().join(format!("codewhale-core-{name}-{}", Uuid::new_v4().simple()));
-        std::fs::create_dir_all(&dir).expect("create temp state dir");
-        StateStore::open(Some(dir.join("state.db"))).expect("open state store")
-    }
-
-    #[test]
-    fn runtime_bookkeeping_keeps_the_legacy_store_read_only() {
-        let store = temp_core_state("read-only-runtime");
-        let before = store.list_threads(Default::default()).unwrap();
-        let mut runtime = Runtime::new(ConfigToml::default(), store);
-        runtime.update_config(ConfigToml::default());
-        assert_eq!(
-            runtime
-                .state_store()
-                .list_threads(Default::default())
-                .unwrap()
-                .len(),
-            before.len()
-        );
-        let reopened = Runtime::new(runtime.config.clone(), runtime.state_store().clone());
-        assert!(
-            reopened
-                .state_store()
-                .list_threads(Default::default())
-                .unwrap()
-                .is_empty()
-        );
-    }
-}
-
-```
-
-### Core Architecture Module: `crates/core/src/prefix_cache.rs`
-```
-//! Prefix-cache stability manager (inspired by Reasonix's Pillar 1).
-//!
-//! DeepSeek's automatic prefix caching activates only when the *exact*
-//! byte prefix of a request matches the prior request. Any system-prompt
-//! drift, tool-list reordering, or message-rewriting busts the cache
-//! for every token after the changed byte.
-//!
-//! This module provides a `PrefixStabilityManager` that:
-//!
-//! 1. **Fingerprints** the immutable prefix (system prompt + tool specs)
-//!    at session start, using SHA-256 for strong collision resistance.
-//! 2. **Verifies** the current prefix against the pinned fingerprint before
-//!    every request.
-//! 3. **Attributes** every change: a header change the engine declared
-//!    (`/model`, `/mode`, goal edits, MCP or deferred-tool activation,
-//!    session sync) re-pins under a logged reason; an undeclared change is
-//!    *drift* — it is recorded and reported, and the original pin stays so
-//!    later checks keep counting the miss instead of quietly adopting it.
-//! 4. **Emits events** so the TUI can surface stability to the user.
-//!
-//! The invariant this guards: after session start, system and tools are
-//! frozen bytes; history only grows; a miss is allowed only when we log why.
-//!
-//! ## Three-region model (from Reasonix)
-//!
-//! ```text
-//! ┌─────────────────────────────────────────┐
-//! │ IMMUTABLE PREFIX                        │ ← fixed for session
-//! │   system + tool_specs                    │   cache hit candidate
-//! ├─────────────────────────────────────────┤
-//! │ APPEND-ONLY HISTORY                     │ ← grows monotonically
-//! │   [assistant₁][tool₁][assistant₂]...    │   preserves prefix of prior turns
-//! ├─────────────────────────────────────────┤
-//! │ LATEST USER TURN                        │ ← the only new content per request
-//! └─────────────────────────────────────────┘
-//! ```
-
-use std::collections::hash_map::DefaultHasher;
-use std::collections::{HashMap, VecDeque};
-use std::hash::{Hash, Hasher};
-
-use serde::{Deserialize, Serialize};
-
-use crate::request::{SystemPrompt, Tool};
-
-/// A snapshot of the immutable prefix's fingerprint.
-///
-/// Matching hashes show stable system text and the normalized OpenAI-style
-/// tool catalog. They do not measure provider cache hits or fingerprint every
-/// provider-specific wire transformation; request replay tests cover those.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrefixFingerprint {
-    /// SHA-256 of the system prompt text.
-    pub system_sha256: String,
-    /// SHA-256 of the full tool catalog JSON (names, descriptions, schemas).
-    pub tools_sha256: String,
-    /// SHA-256 of system_sha256 ++ tools_sha256 (combined).
-    pub combined_sha256: String,
-}
-
-impl PrefixFingerprint {
-    /// Compute a fingerprint from system prompt text and tool list.
-    ///
-    /// Tools are serialized to the same JSON shape the chat API receives
-    /// (`type`, `name`, `description`, `parameters`, `strict`) **in provider
-    /// wire order**, then SHA-256 hashed. Order is load-bearing: the provider
-    /// KV cache is order-sensitive, so sorting before hashing could read a
-    /// false-green while the real prefix cache misses every turn (ops C1,
-    /// DSH invariant). This also catches schema/description drift that
-    /// actually affects the API prefix, while ignoring internal-only fields
-    /// like `allowed_callers` (#2264).
-    ///
-    /// This entry point shares a process-local [`ToolCatalogCache`] with
-    /// every other call, so a stable tool set (the common case after the
-    /// first turn of a session) avoids the per-tool JSON serialization
-    /// and join entirely. Callers that hold their own cache — e.g.
-    /// [`PrefixStabilityManager`] — should use
-    /// [`Self::compute_with_tool_cache`] to share *that* cache instead
-    /// and avoid the thread-local lookup.
-    #[cfg(test)]
-    pub fn compute(system_text: &str, tools: Option<&[Tool]>) -> Self {
-        let mut cache = ToolCatalogCache::new();
-        Self::compute_with_tool_cache(system_text, tools, &mut cache)
-    }
-
-    /// Compute a fingerprint while reusing a [`ToolCatalogCache`] for the
-    /// tool-side work. The cache holds the joined+SHA-256'd catalog
-    /// under a content-derived identity so the per-tool JSON serialization
-    /// and the join only run on the first call for a given tool set.
-    ///
-    /// On a cache hit this function avoids the entire tool serialization
-    /// path, which can be 100+ microseconds for a 60-tool catalog.
-    pub fn compute_with_tool_cache(
-        system_text: &str,
-        tools: Option<&[Tool]>,
-        cache: &mut ToolCatalogCache,
-    ) -> Self {
-        let system_sha256 = sha256_hex(system_text.as_bytes());
-
-        let tools_sha256 = match tools {
-            Some(tools) if !tools.is_empty() => {
-                // `fingerprint_for` consults the cache first; on a hit
-                // it returns the pre-computed hex digest directly.
-                cache.fingerprint_for(tools).sha256_hex
-            }
-            _ => sha256_hex(b""),
-        };
-
-        let combined = format!("{system_sha256}:{tools_sha256}");
-        let combined_sha256 = sha256_hex(combined.as_bytes());
-        Self {
-            system_sha256,
-            tools_sha256,
-            combined_sha256,
-        }
-    }
-}
-
-/// A change record describing what drifted in the prefix.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrefixChange {
-    /// The old fingerprint (before the change).
-    pub old: PrefixFingerprint,
-    /// The new fingerprint (after the change).
-    pub new: PrefixFingerprint,
-    /// Whether the system prompt component changed.
-    pub system_changed: bool,
-    /// Whether the tool set component changed.
-    pub tools_changed: bool,
-}
-
-impl PrefixChange {
-    /// Returns a human-readable description of what changed.
-    pub fn description(&self) -> String {
-        let mut parts = Vec::new();
-        if self.system_changed {
-            parts.push("system prompt");
-        }
-        if self.tools_changed {
-            parts.push("tool set");
-        }
-        if parts.is_empty() {
-            return "unknown (fingerprint mismatch but no component detected)".to_string();
-        }
-        format!("prefix cache invalidated: {} changed", parts.join(" and "))
-    }
-
-    /// Returns a short label for TUI chip display.
-    pub fn label(&self) -> &'static str {
-        if self.system_changed && self.tools_changed {
-            "sys+tools"
-        } else if self.system_changed {
-            "sys"
-        } else if self.tools_changed {
-            "tools"
-        } else {
-            "prefix"
-        }
-    }
-}
-
-/// Monitors and manages prefix-cache stability across turns.
-///
-/// This is the core abstraction, mirroring Reasonix's `ImmutablePrefix`
-/// concept but adapted to CodeWhale's existing architecture where the
-/// system prompt is rebuilt each turn and tools are registered at startup.
-///
-/// Usage:
-/// ```ignore
-/// let mgr = PrefixStabilityManager::new(system_text, tools);
-/// if mgr.check_and_update(system_text, tools) {
-///     println!("Prefix is stable (cache-friendly)");
-/// } else {
-///     let change = mgr.last_change().unwrap();
-///     println!("Prefix drifted: {}", change.description());
-/// }
-/// ```
-#[derive(Debug, Clone)]
-pub struct PrefixStabilityManager {
-    /// The pinned fingerprint from session start or last stabilization.
-    pinned: Option<PrefixFingerprint>,
-    /// The most recent fingerprint (computed during last check).
-    current: Option<PrefixFingerprint>,
-    /// The last detected change, if any.
-    last_change: Option<PrefixChange>,
-    /// Total number of prefix changes detected this session.
-    change_count: u64,
-    /// Total number of stability checks performed.
-    check_count: u64,
-    /// Why the current pin exists: `initial`, `resume`, or `change:<what>`.
-    pin_reason: Option<String>,
-    /// Bounded log of every attributed change and every undeclared drift.
-    history: VecDeque<PrefixHistoryEntry>,
-    /// Explanation of the most recent expected cache miss (a declared header
-    /// change, a history reset such as compaction, or undeclared drift).
-    last_miss_reason: Option<String>,
-    /// `<context_update>` snapshots appended this session (workspace drift
-    /// delivered as history, with the pinned header untouched).
-    context_update_count: u64,
-    /// Process-local cache for the tool-catalog JSON serialization. Avoids
-    /// re-running `logical_tool_fingerprint_json` + join on every `check_and_update`
-    /// when the tool set is unchanged (the common case once tools are
-    /// registered at session start).
-    tool_catalog_cache: ToolCatalogCache,
-}
-
-/// Maximum retained [`PrefixHistoryEntry`] records per session.
-const PREFIX_HISTORY_CAP: usize = 32;
-
-/// One attributed prefix event: a declared header change (re-pinned) or an
-/// undeclared drift (pin kept).
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct PrefixHistoryEntry {
-    /// `change:<what>` for declared header changes, `drift:<component>` for
-    /// undeclared changes, `reset:<what>` for history resets.
-    pub reason: String,
-    /// Whether the pin was replaced by this event.
-    pub repinned: bool,
-    /// Combined SHA-256 before the event.
-    pub from_sha256: String,
-    /// Combined SHA-256 the request actually carried.
-    pub to_sha256: String,
-}
-
-/// Outcome of [`PrefixStabilityManager::check`].
-#[derive(Debug, Clone)]
-pub enum PrefixCheck {
-    /// The request prefix matches the pin byte-for-byte.
-    Stable,
-    /// The prefix changed and the engine declared why; the pin moved.
-    Repinned {
-        reason: String,
-        change: PrefixChange,
-    },
-    /// The prefix changed with no declared reason. The pin did NOT move.
-    Drift { change: PrefixChange },
-}
-
-/// Default capacity for the tool-catalog serialization cache. Sized for
-/// "session + 1 or 2 forked subagent catalogs" without unbounded growth.
-const TOOL_CAT
-```
-
-### Core Architecture Module: `crates/core/src/request.rs`
-```
-//! Compatibility path for the shared protocol request types.
-pub use codewhale_protocol::request::*;
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7561** (2026-11-25): **fix(util,engine): resolve remaining R5 durability, grep timeout cancel, and bounded review read defects**
-  *Symptoms*: ## What and why  Resolves the remaining unaddressed R5 audit gaps from #7461 (on top of `1fa6548ce` and `7e003749f` already landed on `main`) and adds missing behavioral regression tests:  - **R5-L10-01** (`crates/util/src/{utils,fs_confined}.rs`, `crates/engine/src/tools/workflow/journal.rs`): Exported shared best-effort `codewhale_util::utils::sync_directory`, added `codewhale_util::fs_confined::append_durable` (data `sync_all` + best-effort parent directory sync on create), and routed `WorkflowRunJournal::append_record` through it. - **R5-L10-02** (`crates/engine/src/session_manager.rs`, `test_cases_04.rs`): Replaced hard-failing `File::open(...)?.sync_all()?` calls left by `1fa6548ce` (which break on network/FUSE mounts) with shared best-effort `sync_directory` across all session/sidecar/checkpoint/archive unlink paths, with regression test `delete_session_removes_sidecars_and_preserves_shared_runtime_store`. - **R5-L7-01** (`crates/engine/src/tools/search.rs`, `tests.rs`): Derived a child `worker_cancel_token` with `drop_guard` in `run_blocking_grep` (matching `run_blocking_file_search`) so timeouts cancel the worker without cancelling the caller's parent token, with regression test `test_grep_blocking_wrapper_cancels_worker_on_timeout`. - **R5-L9-02** (`crates/engine/src/tools/review.rs`): Passed caller `max_chars` into `resolve_review_source` / `resolve_file_target`, pre-checked size against `max_chars * 4`, read boundedly via `File::take(max_bytes + 1)` inside `spawn_
+- **Issue #7565** (2026-11-27): **fix(engine): preserve pasted summary headers during compaction**
+  *Symptoms*: ## What and why  Compaction could replace a real user message that began with the exact legacy summary header. This change uses checkpoint structure and provenance to choose what it can replace. A bare header follows the normal user-text retention budget. When a pasted header shares a message with a tool result, the result stays only if its matching call survives.  The next compaction replaces the previous verified checkpoint. A legacy checkpoint can be identified during restore when the saved system summary matches it. An older save with only a bare history row keeps that row as conversation text. Under pressure this can make compaction preserve the original history and report that it could not shrink it. The published era-based retention API keeps its existing behavior.  ## Where this came from  Closes #7562. Thanks for tracing the compaction-time deletion and separating it from the restore case.  ## How I tested it  - The baseline compaction path dropped the pasted text. The isolated harness used the production selection, replacement, and shrink checks and reported `test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s`. With a fixed summary response, two consecutive passes reduced the fixture from 2,429 to 809 and from 3,068 to 809 estimated tokens. The pasted text survived exactly once, each tool result kept its matching call, and the previous checkpoint was replaced. - The same harness covered an older bare TUI snapshot and a sna
 
-- **Issue #7557** (2026-11-24): **fix(tui): use the engine catalog effort parser and add the Ollama Cloud effort ladder**
-  *Symptoms*: The model picker had its own catalog-token parser (`catalog_effort_value`) duplicating one the engine already owns.  - Use `ReasoningEffort::from_catalog_token` and `ReasoningEffort::catalog_effort_values_for_offering` instead, and always keep `Auto` first in the resulting list. - Add an explicit Ollama Cloud effort ladder (`Auto`, `Off`, `Low`, `Medium`, `High`, `Max`).  Rebased onto current `main`. The branch's separate skills commit was dropped: that work is already on `main` via #7544, and re-applying it would have reverted the merged version.  Net effect: `crates/tui/src/tui/model_picker.rs`, one file. <!-- devin-review-badge-begin -->  ---  <a href="https://app.devin.ai/review/codewhale-hq/codewhale/pull/7557" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4"><img src="https://static.devin.ai/assets/gh-devin-review-light.svg?v=4" alt="Devin Review"></picture></a> <!-- devin-review-badge-end -->
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"942707f524abff1409e2682fc600857967ae4775","has_any_findings":true,"has_unresolved_findings":true,"status":"failed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ❌ Failed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ❌ **Failed** <relative-time datetime="2026-11-24T19:35:39.042376Z">2026-11-24T19:35:39.042376Z</relative-time><br/>We couldn’t complete this review. Comment `@codex review` to try again. | `942707f` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when yo
-  > You have reached your Codex usage limits for code reviews. You can see your limits in the [Codex usage dashboard](https://chatgpt.com/codex/cloud/settings/usage). To continue using code reviews, add credits to your account and enable them for code reviews in your [settings](https://chatgpt.com/settings/code-review).
+- **Issue #7563** (2026-11-27): **fix(tui): open inline skill completion after CJK text**
+  *Symptoms*: ## What and why  An inline skill mention (`/my-review` or `$my-review` inside a message) only opens the skill completion popup when the `/` or `$` follows whitespace or an ASCII bracket or quote. Chinese and Japanese text has no spaces between words, so `请用$my` or `请用/my` shows nothing, while `please use $my` lists `$my-review`.  This is the same check #7258 relaxed for `@` file mentions. `is_inline_skill_mention_start` now also accepts a CJK character before the trigger, using the same `codewhale_tui_kit::translation::is_cjk`, so `（$my` and `看看，/my` open the popup too. A `/` after ASCII text, as in `path/my`, still doesn't open it.  One side effect: in `是/否`, the popup briefly lists every skill right after the `/` is typed and closes once `否` is typed, because skill names are ASCII and the partial no longer matches. Pressing Enter right after a trailing `/` picks a skill, which is what `please use /` already does.  ## Where this came from  Bug fix, a sister of #7258.  ## How I tested it  - Added `inline_skill_popup_opens_directly_after_cjk_text`. It covers `请用/my`, `请用$my`, `（$my` and `看看，/my`, and checks that `path/my` stays closed. Without the `is_cjk` line it fails on the first input with `left: []` against `right: ["/my-review"]`. - `cargo test -p codewhale-tui --lib` filtered to `inline_skill` (6), `slash` (88), `skill` (121) and `mention` (90): all pass. - `RUST_MIN_STACK=16777216 cargo test -p codewhale-tui --lib tui::`: 3998 passed. The 1 failure is `config_panel_gol
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2004,1138 +1907,563 @@ pub use codewhale_protocol::request::*;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d6e57d5` (2026-11-26)
-**Commit Message**: fix(engine): expand prompt-bound user commands on the Runtime turn path (CW-8421)
+### Incident Patch 1: `a94b3c1d` (2026-11-28)
+**Commit Message**: Exercise the managed shell finalizer in both platform fixtures
 
-A plugin, project or global command such as /ship sent as a Runtime API
-turn reached the model as the literal "/ship": only the terminal's
-user_registry::try_dispatch applied the command template, so every such
-command was broken in Desktop and other Runtime clients.
+Update the Windows blocked-reader fixture and the failed-wait receipt fixture to call the integrated finalizer. Across the final source, 14 native Engine checks and three TUI store-switch checks passed on macOS. Full-range preflight, rustfmt and diff checks passed.
 
-try_dispatch is split into lookup (registry resolution plus dispatch_error)
-and expand_template (plugin authority plus apply_template). The
-CommandCatalog trait gains expands_user_commands/expand_user_command;
-CommandTable implements them with the same registry view /v1/commands
-lists, so the terminal and the Runtime share one implementation and the
-terminal's precedence (user commands before builtins; skills never own a
-slash spelling on the Runtime path).
-
-The Runtime turn endpoint expands /name args before admission: the model
-gets the template, input_summary keeps the typed text, the command's
-allowed_tools only narrows the request's or thread's tools, a denied
-plugin command is a 422 user_command_denied (never sent raw), and the
-response's user_command names what ran. Steer expands too and refuses a
-tool-restricting command mid-tur
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `crates/engine/src/tools/shell/tests.rs` (modified, +3/-4)
 ```diff
-@@ -69,6 +69,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **Ask asks before every command, read-only ones included:** in Ask, a shell command the Engine classes as read-only (such as `ls` or `git status -s`) ran without a card, while its description promises it asks before every edit and command. It now opens the card like any other command, and a code-mode program with no session permission gate refuses shell calls in Ask because it cannot ask. Sub-agents still run their bounded read-only commands without a card, so read-only scouts keep working when no one can answer. Accept Edits, Auto-Review, Full Access and Plan are unchanged.
- - **A slow Codewhale account service no longer holds up the start of a turn or Stop:** a signed-in turn waited up to 10 seconds for the account profile read before it started, and Stop did nothing until that read ended. A turn now waits at most one second for it, never past Stop, reuses a read of the same account for 30 seconds, and otherwise uses the last read for that account or the local constitution while a slower read finishes in the background (5 second limit).
- - **A slow Codewhale account service no longer holds up the start of a turn or Stop:** a signed-in turn waited up to 10 seconds for the account profile read before it started, and Stop did nothing until that read ended. Each turn still reads the account profile, but waits at most one second for it and never past Stop; a slower read (5 second limit) finishes in the background and the next turn uses it. Until then the turn uses the last profile loaded for that account, or the local constitution with a one-time notice that account preferences are still loading. A signed-out local constitution is read fresh every turn. Why the account service is slow for the Engine in production is still being investigated.
-+
-+- **Plugin, project and global commands such as `/ship` now run in the Desktop:** a turn sent over the Runtime API as `/name args` is expanded with the same command registry and template the terminal uses, so the model gets the command's instructions instead of the bare text. The command's tool list can only narrow the turn's tools, a plugin command whose plugin is no longer trusted is refused, the turn's response names the command that ran, and the command catalog marks these commands `runtime_expands` so clients stop showing them as terminal only.
-+
- ### Removed
+@@ -4447,8 +4447,7 @@ fn test_macos_provenance_not_triggered_on_unrelated_eperm() {
  
- - **The shared pet companion (`codewhale pet serve`)** and, in the terminal, sound, replay export, the browser appearance studio, source selection, the pixel, particle, cove, braille and whale-girl views, view cycling and avatar packs; `/pet inspect|status|appearance|style|source|export|sound|avatar|action|view` and the F6 and F8 keys. F5 still opens replies and agents. Files left in `~/.codewhale/pet-shared` are neither read nor deleted. Plugins can still register avatar packs; the terminal no longer draws them.
-```
-
-**File**: `crates/app-server/src/runtime_api.rs` (modified, +97/-2)
-```diff
-@@ -2086,6 +2086,45 @@ struct StartTurnResponse {
-     /// byte-identical — a client that never sends a key sees no change.
-     #[serde(skip_serializing_if = "replay_flag_is_absent")]
-     idempotent_replay: bool,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    user_command: Option<UserCommandRun>,
-+}
-+
-+#[derive(Debug, Serialize)]
-+struct UserCommandRun {
-+    name: String,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    plugin_id: Option<String>,
-+}
-+
-+async fn expand_user_command(
-+    state: &RuntimeApiState,
-+    workspace: &std::path::Path,
-+    prompt: &str,
-+) -> Result<Option<codewhale_engine::command_catalog::ExpandedUserCommand>, ApiError> {
-+    if !prompt.trim_start().starts_with('/') {
-+        return Ok(None);
-+    }
-+    let Some(catalog) = codewhale_engine::command_catalog::installed()
-+        .filter(|catalog| catalog.expands_user_commands())
-+    else {
-+        return Ok(None);
-+    };
-+    let discovery = Arc::clone(&state.plugin_discovery);
-+    let workspace = workspace.to_path_buf();
-+    let input = prompt.to_string();
-+    #[cfg(any(test, feature = "test-support"))]
-+    let env_ticket = codewhale_engine::test_support::env_scope_ticket();
-+    tokio::task::spawn_blocking(move || {
-+        #[cfg(any(test, feature = "test-support"))]
-+        let _membership = codewhale_engine::test_support::join_env_scope(env_ticket);
-+        let plugins = discovery.registry_for_workspace(&workspace);
-+        catalog.expand_user_command(&workspace, &plugins, &input)
-+    })
-+    .await
-+    .map_err(|error| ApiError::internal(error.to_string()))?
-+    .transpose()
-+    .map_err(|reason| ApiError::unprocessable(reason).with_code("user_command_denied"))
- }
- 
- fn replay_flag_is_absent(replayed: &bool) -> bool {
-@@ -6142,7 +6181,9 @@ struct CommandCatalogEntry {
-     /// `builtin` and `extension` are registered code; `user` expands a stored template.
-     kind: &'static str,
-     /// `host` runs locally, `extension` invokes the Runtime command endpoint,
--    /// and `prompt` expands into the request the model sees.
-+    /// and `prompt` is a template that expands into the request the model
-+    /// sees: in the terminal always, and through the Runtime turn endpoint
-+    /// when `runtime_expands` is set.
-     binding: &'static str,
-     /// `primary` | `advanced` | `compatibility` — builtins only; `hidden`
-     /// covers rows the product does not advertise anywhere.
-@@ -6161,6 +6202,8 @@ struct CommandCatalogEntry {
-     plugin_id: Option<String>,
-     #[serde(skip_serializing_if = "std::ops::Not::not")]
-     workspace_sourced: bool,
-+    #[serde(skip_serializing_if = "std::ops::Not::not")]
-+    runtime_expands: bool,
-     #[serde(skip_serializing_if = "Option::is_none")]
-     registration_id: Option<String>,
- }
-@@ -6173,6 +6216,7 @@ struct CommandsResponse {
- fn command_catalog(
-     builtins: &[codewhale_engine::command_catalog::BuiltinCommand],
-     users: &[codewhale_engine::command_catalog::UserCommand],
-+    runtime_expands: bool,
- ) -> Vec<CommandCatalogEntry> {
-     let mut commands = Vec::new();
-     for info in builtins {
-@@ -6222,6 +6266,7 @@ fn command_catalog(
-             origin: None,
-             plugin_id: None,
-             workspace_sourced: false,
-+            runtime_expands: false,
-             registration_id: None,
-         });
-     }
-@@ -6247,6 +6292,7 @@ fn command_catalog(
-             origin: None,
-             plugin_id: command.plugin_id.clone(),
-             workspace_sourced: command.workspace_sourced,
-+            runtime_expands,
-             registration_id: None,
-         });
-     }
-@@ -6291,6 +6337,7 @@ async fn list_commands(
-         let mut commands = command_catalog(
-             &catalog.builtins(),
-             &catalog.user_commands_with_plugins(&workspace, &plugins),
-+            catalog.expands_user_commands(),
-         );
-         let mut counts = std::collections::HashMap::new();
-         for entry in &extensions {
-@@ -6335,6 +6382,7 @@ async fn list_commands(
-                 origin: Some(reference.origin.clone()),
-                 plugin_id: Some(reference.plugin_id.clone()),
-                 workspace_sourced: false,
-+                runtime_expands: false,
-                 registration_id: query
-                     .thread_id
-                     .as_deref()
-@@ -10949,6 +10997,7 @@ async fn start_thread_watch_turn(
-             thread,
-             turn,
-             idempotent_replay: replayed,
-+            user_command: None,
-         }),
-     ))
- }
-@@ -11041,6 +11090,35 @@ async fn start_thread_turn_for_caller(
-     if scope.is_some() {
-         sanitize_remote_turn_request(&mut req)?;
-     }
-+    let target = state
-+        .runtime_threads
-+        .get_thread(&id)
-+        .await
-+        .map_err(map_thread_err)?;
-+    let expanded = expand_user_command(&state, &target.workspace, &req.prompt).await?;
-+    let user_command = expanded.map(|expanded| {
-+        if req.input_summary.is_none() {
-+            req.input_s
-```
-
-**File**: `crates/app-server/src/runtime_api/review.rs` (modified, +1/-0)
-```diff
-@@ -26,6 +26,7 @@ pub(super) async fn start_thread_review(
-             thread,
-             turn,
-             idempotent_replay: replayed,
-+            user_command: None,
-         }),
-     ))
- }
-```
-
-**File**: `crates/app-server/src/runtime_api/tests/command_catalog.rs` (modified, +120/-1)
-```diff
-@@ -67,7 +67,7 @@ fn command_catalog_marks_user_shadowing_of_builtin_names_and_aliases() {
-         builtin("subagents", vec!["agents".to_string()]),
-     ];
-     let users = [user("model"), user("agents")];
--    let commands = command_catalog(&builtins, &users);
-+    let commands = command_catalog(&builtins, &users, false);
- 
-     let model = entry(&commands, "model");
-     assert_eq!(model.shadowed_by.as_deref(), Some("model"));
-@@ -976,3 +976,122 @@ async fn post_thread_builtin_command_serves_only_the_host_allowlist() -> Result<
-     handle.abort();
-     Ok(())
- }
-+
-+struct ShipCatalog;
-+impl CommandCatalog for ShipCatalog {
-+    fn answers_to(&self, _name: &str) -> bool {
-+        false
-+    }
-+    fn builtins(&self) -> Vec<BuiltinCommand> {
-+        Vec::new()
-+    }
-+    fn user_commands(&self, _workspace: &Path) -> Vec<UserCommand> {
-+        let mut ship = user("ship");
-+        ship.builtin_bindings.clear();
-+        ship.plugin_id = Some("user/fixture/release-kit".into());
-+        vec![ship]
-+    }
-+    fn expands_user_commands(&self) -> bool {
-+        true
-+    }
-+    fn expand_user_command(
-+        &self,
-+        _workspace: &Path,
-+        _plugins: &codewhale_plugins::PluginRegistry,
-+        input: &str,
-+    ) -> Option<Result<codewhale_engine::command_catalog::ExpandedUserCommand, String>> {
-+        (input.split_whitespace().next() == Some("/ship")).then(|| {
-+            Ok(codewhale_engine::command_catalog::ExpandedUserCommand {
-+                name: "ship".into(),
-+                message: "Reply with the single word shipped. Do not use tools.".into(),
-+                allowed_tools: Some(vec!["read_file".into()]),
-+                plugin_id: Some("user/fixture/release-kit".into()),
-+            })
-+        })
-+    }
-+}
-+
-+#[tokio::test]
-+async fn a_runtime_turn_sends_a_prompt_bound_user_command_as_its_expanded_template() -> Result<()> {
-+    let _env = lock_test_env();
-+    let temp = tempfile::tempdir()?;
-+    let workspace = temp.path().join("workspace");
-+    fs::create_dir_all(&workspace)?;
-+    let _catalog = codewhale_engine::command_catalog::CatalogGuard::install(Arc::new(ShipCatalog));
-+    let config = Config::default().with_legacy_root(
-+        Some("ship-fixture-key".into()),
-+        Some("http://127.0.0.1:1/v1".into()),
-+    );
-+    let Some((addr, runtime_threads, handle)) =
-+        spawn_test_server_with_root_token_mobile_workspace_and_overrides(
-+            temp.path().join("runtime"),
-+            temp.path().join("sessions"),
-+            None,
-+            false,
-+            workspace,
-+            TestServerOverrides {
-+                config: Some(config),
-+                ..TestServerOverrides::default()
-+            },
-+        )
-+        .await?
-+    else {
-+        return Ok(());
-+    };
-+    let client = codewhale_release::tls::reqwest_client();
-+    let model = Arc::new(codewhale_engine::llm_client::mock::MockLlmClient::new(
-+        vec![codewhale_engine::llm_client::mock::canned::simple_text_turn("shipped")],
-+    ));
-+    runtime_threads.set_test_model_client(model.clone());
-+    let thread = runtime_threads
-+        .create_thread(CreateThreadRequest {
-+            model: Some("deepseek-v4-pro".into()),
-+            ..Default::default()
-+        })
-+        .await?;
-+
-+    let catalog: Value = client
-+        .get(format!("http://{addr}/v1/commands?thread_id={}", thread.id))
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    let ship = catalog["commands"]
-+        .as_array()
-+        .and_then(|rows| rows.iter().find(|row| row["name"] == "ship"))
-+        .context("ship row")?;
-+    assert_eq!(ship["binding"], "prompt");
-+    assert_eq!(ship["runtime_expands"], true);
-+
-+    let started: Value = client
-+        .post(format!("http://{addr}/v1/threads/{}/turns", thread.id))
-+        .json(&json!({ "prompt": "/ship" }))
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    assert_eq!(started["user_command"]["name"], "ship");
-+    assert_eq!(
-+        started["user_command"]["plugin_id"],
-+        "user/fixture/release-kit"
-+    );
-+    assert_eq!(started["turn"]["input_summary"], "/ship");
-+    let turn_id = started["turn"]["id"].as_str().context("turn id")?;
-+    assert_eq!(
-+        wait_for_terminal_turn_status(&client, addr, &thread.id, turn_id, Duration::from_secs(20))
-+            .await?,
-+        "completed"
-+    );
-+    let requests = model.captured_requests();
-+    assert_eq!(requests.len(), 1);
-+    let sent = format!("{:?}", requests[0]);
-+    assert!(
-+        sent.contains("Reply with the single word shipped. Do not use tools."),
-+        "the model must receive the command template: {sent}"
-+    );
-+    assert!(!sent.contains("\"/ship\""), "{sent}");
-+    handle.abort();
-+    Ok(())
-+}
-```
-
-**File**: `crates/engine/src/command_catalog.rs` (modified, +20/-0)
-```diff
-@@ -34,6 +34,14 @@ pub struct UserCommand {
-     pub builtin_bindings: Vec<String>,
- }
- 
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub struct ExpandedUserCommand {
-+    pub name: String,
-+    pub message: String,
-+    pub allowed_tools: Option<Vec<String>>,
-+    pub plugin_id: Option<String>,
-+}
-+
- /// The host’s read-only command metadata and collision checks, implemented
- /// by the commands side.
- pub trait CommandCatalog: Send + Sync {
-@@ -50,6 +58,18 @@ pub trait CommandCatalog: Send + Sync {
-     ) -> Vec<UserCommand> {
-         self.user_commands(workspace)
-     }
-+    fn expands_user_commands(&self) -> bool {
-+        false
-+    }
-+    fn expand_user_command(
-+        &self,
-+        workspace: &Path,
-+        plugins: &codewhale_plugins::PluginRegistry,
-+        input: &str,
-+    ) -> Option<Result<ExpandedUserCommand, String>> {
-+        let _ = (workspace, plugins, input);
-+        None
-+    }
-     /// Whether this host executes `name` remotely at all. Checked before any
-     /// thread state is assembled, so a name outside the remote surface is
-     /// refused exactly like a name no host knows. `false` is the default: a
-```
-
-**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ pub use permission_rules::{
- pub(super) const EVENT_CHANNEL_CAPACITY: usize = 1024;
- pub(super) const MAX_ACTIVE_THREADS_DEFAULT: usize = 8;
- pub(super) const MAX_PENDING_DYNAMIC_TOOL_CALLS: usize = 128;
--pub(super) const SUMMARY_LIMIT: usize = 280;
-+pub const SUMMARY_LIMIT: usize = 280;
- pub(super) const STREAM_DELTA_BATCH_MAX_LATENCY: Duration = Duration::from_millis(32);
- pub(super) const STREAM_DELTA_BATCH_MAX_BYTES: usize = 16 * 1024;
- /// How long `steer_turn` observes the engine's verdict before answering with
-```
-
-**File**: `crates/runtime/src/config.rs` (modified, +1/-1)
-```diff
-@@ -3093,7 +3093,7 @@ pub fn approval_policy_baseline_from_permission_posture(
- impl Config {
-     #[must_use]
-     pub fn catalog_auto_refresh_enabled(&self) -> bool {
--        self.catalog.as_ref().map_or(true, |c| c.auto_refresh)
-+        self.catalog.as_ref().is_none_or(|c| c.auto_refresh)
-     }
-     /// Whether Linux shell commands prefer bubblewrap confinement.
-     ///
-```
-
-**File**: `crates/tui/CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -69,6 +69,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **Ask asks before every command, read-only ones included:** in Ask, a shell command the Engine classes as read-only (such as `ls` or `git status -s`) ran without a card, while its description promises it asks before every edit and command. It now opens the card like any other command, and a code-mode program with no session permission gate refuses shell calls in Ask because it cannot ask. Sub-agents still run their bounded read-only commands without a card, so read-only scouts keep working when no one can answer. Accept Edits, Auto-Review, Full Access and Plan are unchanged.
- - **A slow Codewhale account service no longer holds up the start of a turn or Stop:** a signed-in turn waited up to 10 seconds for the account profile read before it started, and Stop did nothing until that read ended. A turn now waits at most one second for it, never past Stop, reuses a read of the same account for 30 seconds, and otherwise uses the last read for that account or the local constitution while a slower read finishes in the background (5 second limit).
- - **A slow Codewhale account service no longer holds up the start of a turn or Stop:** a signed-in turn waited up to 10 seconds for the account profile read before it started, and Stop did nothing until that read ended. Each turn still reads the account profile, but waits at most one second for it and never past Stop; a slower read (5 second limit) finishes in the background and the next turn uses it. Until then the turn uses the last profile loaded for that account, or the local constitution with a one-time notice that account preferences are still loading. A signed-out local constitution is read fresh every turn. Why the account service is slow for the Engine in production is still being investigated.
-+
-+- **Plugin, project and global commands such as `/ship` now run in the Desktop:** a turn sent over the Runtime API as `/name args` is expanded with the same command registry and template the terminal uses, so the model gets the command's instructions instead of the bare text. The command's tool list can only narrow the turn's tools, a plugin command whose plugin is no longer trusted is refused, the turn's response names the command that ran, and the command catalog marks these commands `runtime_expands` so clients stop showing them as terminal only.
-+
- ### Removed
- 
- - **The shared pet companion (`codewhale pet serve`)** and, in the terminal, sound, replay export, the browser appearance studio, source selection, the pixel, particle, cove, braille and whale-girl views, view cycling and avatar packs; `/pet inspect|status|appearance|style|source|export|sound|avatar|action|view` and the F6 and F8 keys. F5 still opens replies and agents. Files left in `~/.codewhale/pet-shared` are neither read nor deleted. Plugins can still register avatar packs; the terminal no longer draws them.
-```
-
----
-
-### Incident Patch 2: `e8873a91` (2026-11-26)
-**Commit Message**: fix(engine): read the account profile every turn without caching what it renders
-
-Review of b5d4f4d7c3d found these problems:
-
-- Blocking: a signed-out user's local constitution was cached for 30 s,
-  so a local edit or a ratification arrived up to 30 s late. Now nothing
-  rendered is cached. AccountConstitution keeps only the last account
-  snapshot for the turn's admitted AccountEpoch. No account renders the
-  local file at use time, every turn, as on main.
-- Every turn starts a fresh /api/me read, or joins the one still in
-  flight for that epoch. It waits at most 1 s and never past Stop. A
-  read that is not ready finishes in the background, and the next turn
-  uses it. Meanwhile a turn uses the last snapshot for that epoch. With
-  none, it uses the local constitution and shows a new one-time notice
-  (ProfileConstitutionLoadingLocal, in all 15 packs), so a signed-in
-  person learns that the turn ran without account preferences. After a
-  background read fails, turns stop waiting (zero wait) and use the
-  existing failure notice and local fallback until a read succeeds.
-- An unknown epoch (key None) keeps nothing: no snapshot, no failure,
-  and its read is aborted rather than l
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -68,6 +68,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **Cheaper workflow progress, visible disk-sync failures, review diffs that stop when cancelled:** workflow progress and event lines no longer force a full disk flush each; the next run snapshot flushes them, a newly created journal still syncs its directory, and a recovery snapshot written after a crash-torn last line is no longer lost. Directory syncs after a new journal, approval log or state file now log a warning on real failures (for example EIO, ENOSPC, or a directory that cannot be opened) and stay silent only when the filesystem cannot sync directories. A cancelled or dropped review now stops its local `git` diff instead of letting it run to completion. Thanks [@NieZhuZhu](https://github.com/NieZhuZhu) for the durability and directory-sync groundwork in #7561. (Refs #7461, #6561)
- - **Ask asks before every command, read-only ones included:** in Ask, a shell command the Engine classes as read-only (such as `ls` or `git status -s`) ran without a card, while its description promises it asks before every edit and command. It now opens the card like any other command, and a code-mode program with no session permission gate refuses shell calls in Ask because it cannot ask. Sub-agents still run their bounded read-only commands without a card, so read-only scouts keep working when no one can answer. Accept Edits, Auto-Review, Full Access and Plan are unchanged.
- - **A slow Codewhale account service no longer holds up the start of a turn or Stop:** a signed-in turn waited up to 10 seconds for the account profile read before it started, and Stop did nothing until that read ended. A turn now waits at most one second for it, never past Stop, reuses a read of the same account for 30 seconds, and otherwise uses the last read for that account or the local constitution while a slower read finishes in the background (5 second limit).
-+- **A slow Codewhale account service no longer holds up the start of a turn or Stop:** a signed-in turn waited up to 10 seconds for the account profile read before it started, and Stop did nothing until that read ended. Each turn still reads the account profile, but waits at most one second for it and never past Stop; a slower read (5 second limit) finishes in the background and the next turn uses it. Until then the turn uses the last profile loaded for that account, or the local constitution with a one-time notice that account preferences are still loading. A signed-out local constitution is read fresh every turn. Why the account service is slow for the Engine in production is still being investigated.
- ### Removed
- 
- - **The shared pet companion (`codewhale pet serve`)** and, in the terminal, sound, replay export, the browser appearance studio, source selection, the pixel, particle, cove, braille and whale-girl views, view cycling and avatar packs; `/pet inspect|status|appearance|style|source|export|sound|avatar|action|view` and the F6 and F8 keys. F5 still opens replies and agents. Files left in `~/.codewhale/pet-shared` are neither read nor deleted. Plugins can still register avatar packs; the terminal no longer draws them.
-```
-
-**File**: `crates/engine/src/core/engine.rs` (modified, +52/-24)
-```diff
-@@ -1144,6 +1144,7 @@ pub struct Engine {
-     /// The local-fallback notice for an unavailable account profile is shown
-     /// once per engine; later turns only log it.
-     profile_constitution_fallback_noticed: bool,
-+    profile_constitution_pending_noticed: bool,
-     account_constitution: crate::profile_constitution::AccountConstitution,
-     turn_account_fence: Option<Arc<crate::profile_constitution::AccountFence>>,
-     /// Model requests in a row that failed with the same upstream HTTP
-@@ -2846,6 +2847,7 @@ impl Engine {
-             creator_unavailable_noted: None,
-             constitution_block: None,
-             profile_constitution_fallback_noticed: false,
-+            profile_constitution_pending_noticed: false,
-             account_constitution: Default::default(),
-             turn_account_fence: None,
-             repeated_upstream_failure: None,
-@@ -7323,38 +7325,60 @@ impl Engine {
-             self.constitution_block.clone()
-         } else {
-             let host_supplied = profile_constitution.is_some();
--            if provenance.can_authorize_work() {
--                self.turn_account_fence = Some(Arc::new(
-+            let fence = if provenance.can_authorize_work() {
-+                Some(Arc::new(
-                     crate::profile_constitution::AccountFence::capture(
-                         self.api_config.account_profile.as_deref(),
-                     )
-                     .await,
--                ));
--            }
-+                ))
-+            } else {
-+                None
-+            };
-             let captured = match profile_constitution {
--                Some(snapshot) => Some(
--                    snapshot
--                        .render()
--                        .map(Some)
--                        .map_err(|error| error.to_string()),
--                ),
--                None => {
--                    self.account_constitution
--                        .capture(
--                            self.api_config.account_profile.as_deref(),
--                            self.turn_account_fence.as_deref(),
--                            &self.cancel_token,
--                        )
--                        .await
--                }
-+                Some(snapshot) => snapshot
-+                    .render()
-+                    .map(Some)
-+                    .map_err(|error| error.to_string()),
-+                None => match self
-+                    .account_constitution
-+                    .capture(
-+                        self.api_config.account_profile.as_deref(),
-+                        fence.as_deref(),
-+                        &self.cancel_token,
-+                    )
-+                    .await
-+                {
-+                    crate::profile_constitution::AccountRead::Ready(result) => result,
-+                    crate::profile_constitution::AccountRead::Pending {
-+                        last: Some(block), ..
-+                    } => Ok(Some(block)),
-+                    crate::profile_constitution::AccountRead::Pending {
-+                        last: None,
-+                        signed_in,
-+                    } => {
-+                        if signed_in && !self.profile_constitution_pending_noticed {
-+                            self.profile_constitution_pending_noticed = true;
-+                            let _ = self
-+                                .send_event(Event::status(
-+                                    codewhale_localization::tr(
-+                                        codewhale_localization::resolve_locale(&self.config.locale_tag),
-+                                        codewhale_localization::MessageId::ProfileConstitutionLoadingLocal,
-+                                    )
-+                                    .to_string(),
-+                                ))
-+                                .await;
-+                        }
-+                        Ok(crate::prompts::load_user_constitution_block())
-+                    }
-+                },
-             };
--            match captured {
--                Some(Ok(block)) => block,
--                None => crate::prompts::load_user_constitution_block(),
-+            let block = match captured {
-+                Ok(block) => block,
-                 // Local use never depends on the Codewhale account: an expired
-                 // sign-in or unreachable account service falls back to the
-                 // signed-out local constitution, never another account's.
--                Some(Err(error)) if !host_supplied => {
-+                Err(error) if !host_supplied => {
-                     tracing::warn!(%error, "account profile constitution unavailable; using local constitution");
-                     if !self.profile_constitution_fallback_noticed {
-                         self.profile_constitution_fallback_noticed = true;
-@@ -7370,7 +7394,7 @@ impl Engine {
-                     }
-                     crate::prompts::load_user_constitution_block()
-                 }
--         
-```
-
-**File**: `crates/engine/src/core/engine/tests/profile_constitution.rs` (modified, +200/-0)
-```diff
-@@ -263,3 +263,203 @@ async fn host_supplied_invalid_profile_refuses_the_turn_without_a_local_fallback
-             .any(|event| matches!(event, Event::Status { message } if *message == notice))
-     );
- }
-+
-+fn account_me(notes: &str) -> serde_json::Value {
-+    serde_json::json!({"user":{"id":"acct_fixture","settingsRevision":7,
-+        "preferences":{"constitution":ProfileConstitution { notes: notes.into(), ..Default::default() }}}})
-+}
-+
-+async fn slow_account_service(delay: Duration) -> wiremock::MockServer {
-+    use wiremock::{
-+        Mock, MockServer, ResponseTemplate,
-+        matchers::{method, path},
-+    };
-+    let server = MockServer::start().await;
-+    Mock::given(method("GET"))
-+        .and(path("/api/me"))
-+        .respond_with(
-+            ResponseTemplate::new(200)
-+                .set_body_json(account_me("Account profile preference."))
-+                .set_delay(delay),
-+        )
-+        .mount(&server)
-+        .await;
-+    server
-+}
-+
-+async fn account_requests(server: &wiremock::MockServer) -> usize {
-+    server
-+        .received_requests()
-+        .await
-+        .map_or(0, |requests| requests.len())
-+}
-+
-+async fn prompt_turn(
-+    engine: &mut Engine,
-+    config: &Config,
-+    mock: &crate::llm_client::mock::MockLlmClient,
-+) -> String {
-+    let Op::SendMessage(spec) = external_user_message_op("Say hello", AppMode::Agent, config)
-+    else {
-+        unreachable!()
-+    };
-+    let started = std::time::Instant::now();
-+    let outcome = engine.handle_send_message(spec).await;
-+    assert!(!matches!(outcome, SendMessageOutcome::NotStarted { .. }));
-+    assert!(
-+        started.elapsed() < Duration::from_secs(3),
-+        "the turn waited {:?} on a 4 s account read",
-+        started.elapsed()
-+    );
-+    serde_json::to_string(mock.captured_requests().last().unwrap()).unwrap()
-+}
-+
-+#[tokio::test]
-+async fn slow_account_service_does_not_delay_the_turn_and_its_read_is_used_next_turn() {
-+    use crate::llm_client::mock::{MockLlmClient, canned};
-+    let _home = crate::test_support::SealedHome::new();
-+    save_local_constitution();
-+    let server = slow_account_service(Duration::from_secs(4)).await;
-+    let _account = crate::profile_constitution::serve_account_for_test(
-+        crate::profile_constitution::fixture_account_store(&server.uri()),
-+        server.uri(),
-+        crate::profile_constitution::TURN_WAIT,
-+    );
-+    let workspace = tempfile::tempdir().unwrap();
-+    let config = Config::default();
-+    let mock = Arc::new(MockLlmClient::new(vec![
-+        canned::simple_text_turn("Done"),
-+        canned::simple_text_turn("Done again"),
-+    ]));
-+    let (mut engine, handle) = Engine::new_with_model_client(
-+        deterministic_engine_config(workspace.path()),
-+        &config,
-+        mock.clone(),
-+    );
-+    let events = collect_events(handle);
-+    let first = prompt_turn(&mut engine, &config, &mock).await;
-+    assert!(first.contains("Local fallback preference."));
-+    assert!(!first.contains("Account profile preference."));
-+    let deadline = std::time::Instant::now() + Duration::from_secs(30);
-+    while engine.account_constitution.read_in_flight() {
-+        assert!(
-+            std::time::Instant::now() < deadline,
-+            "the account read never finished"
-+        );
-+        tokio::time::sleep(Duration::from_millis(20)).await;
-+    }
-+    let second = prompt_turn(&mut engine, &config, &mock).await;
-+    assert!(
-+        second.contains("Account profile preference."),
-+        "the finished read reaches the next turn"
-+    );
-+    assert!(account_requests(&server).await >= 2);
-+    let loading = codewhale_localization::tr(
-+        codewhale_localization::resolve_locale(&engine.config.locale_tag),
-+        codewhale_localization::MessageId::ProfileConstitutionLoadingLocal,
-+    )
-+    .to_string();
-+    let unavailable = fallback_notice(&engine);
-+    engine
-+        .send_event(Event::status(END_OF_EVENTS))
-+        .await
-+        .unwrap();
-+    let events = events.await.unwrap();
-+    let count = |wanted: &str| {
-+        events
-+            .iter()
-+            .filter(|event| matches!(event, Event::Status { message } if message == wanted))
-+            .count()
-+    };
-+    assert_eq!(
-+        count(&loading),
-+        1,
-+        "the person is told once that the account read is late"
-+    );
-+    assert_eq!(count(&unavailable), 0);
-+    assert_eq!(
-+        events
-+            .iter()
-+            .filter(|event| matches!(event, Event::TurnStarted { .. }))
-+            .count(),
-+        2
-+    );
-+}
-+
-+#[tokio::test]
-+async fn stop_ends_a_slow_account_read_at_once_for_interactive_and_hosted_turns() {
-+    use crate::llm_client::mock::{MockLlmClient, canned};
-+    let _home = crate::test_support::SealedHome::new();
-+    let server = slow_account_service(Duration::from_secs(30)).await;
-+    let _account = crate::profile_constitution::serve_account_for_test(
-+        crate::profile_constitution::fixture_account_store(&se
-```
-
-**File**: `crates/engine/src/profile_constitution.rs` (modified, +266/-171)
-```diff
-@@ -9,13 +9,13 @@
- use anyhow::{Context, Result, ensure};
- use codewhale_config::user_constitution::ProfileConstitutionSnapshot;
- use codewhale_secrets::account::{
--    AccountSessionState, AccountSessionStore, secure_account_session_secrets,
-+    AccountSessionSnapshot, AccountSessionState, AccountSessionStore,
-+    secure_account_session_secrets,
- };
- 
- const DESKTOP_BROWSER_SERVER: &str = "codewhale-browser";
- const ACCOUNT_LOAD_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
--const TURN_WAIT: std::time::Duration = std::time::Duration::from_secs(1);
--const FRESH_FOR: std::time::Duration = std::time::Duration::from_secs(30);
-+pub(crate) const TURN_WAIT: std::time::Duration = std::time::Duration::from_secs(1);
- 
- #[derive(Clone, Debug, PartialEq, Eq)]
- pub struct AccountEpoch {
-@@ -29,8 +29,13 @@ pub struct AccountEpoch {
- #[cfg(not(any(test, feature = "test-support")))]
- pub fn account_epoch(profile: Option<&str>) -> Result<AccountEpoch> {
-     let api_base = runtime_account_api_base();
--    let snapshot = AccountSessionStore::new(secure_account_session_secrets()?, profile, &api_base)
--        .snapshot()?;
-+    epoch_of(
-+        &AccountSessionStore::new(secure_account_session_secrets()?, profile, &api_base)
-+            .snapshot()?,
-+    )
-+}
-+
-+fn epoch_of(snapshot: &AccountSessionSnapshot) -> Result<AccountEpoch> {
-     let info = snapshot.runtime_info_at(chrono::Utc::now())?;
-     let state = match info.state {
-         AccountSessionState::OfflineCached => AccountSessionState::Authenticated,
-@@ -77,6 +82,13 @@ async fn read_account_epoch(profile: Option<String>) -> Option<AccountEpoch> {
-     if let Some(seam) = TEST_ACCOUNT_EPOCH.with(|cell| cell.borrow().clone()) {
-         return seam;
-     }
-+    #[cfg(any(test, feature = "test-support"))]
-+    if let Some((store, ..)) = TEST_ACCOUNT_SOURCE.with(|cell| cell.borrow().clone()) {
-+        return store
-+            .snapshot()
-+            .ok()
-+            .and_then(|snapshot| epoch_of(&snapshot).ok());
-+    }
-     tokio::task::spawn_blocking(move || account_epoch(profile.as_deref()))
-         .await
-         .ok()?
-@@ -116,9 +128,16 @@ pub async fn admit_desktop_browser_call(
- /// with their own provider key never requires a Codewhale sign-in. A
- /// host-supplied snapshot (Runtime API) still fails its turn closed.
- pub async fn load(profile: Option<&str>) -> Result<Option<ProfileConstitutionSnapshot>> {
-+    load_for(profile, None).await
-+}
-+
-+async fn load_for(
-+    profile: Option<&str>,
-+    expected: Option<&AccountEpoch>,
-+) -> Result<Option<ProfileConstitutionSnapshot>> {
-     let api_base = runtime_account_api_base();
-     let store = AccountSessionStore::new(secure_account_session_secrets()?, profile, &api_base);
--    load_from(&store, &api_base).await
-+    load_from(&store, &api_base, expected).await
- }
- 
- /// Offline preview cannot promise a request hash before account admission.
-@@ -173,8 +192,15 @@ pub fn normalize_runtime_account_api_base(value: &str) -> Option<String> {
- async fn load_from(
-     store: &AccountSessionStore,
-     api_base: &str,
-+    expected: Option<&AccountEpoch>,
- ) -> Result<Option<ProfileConstitutionSnapshot>> {
-     let captured = store.snapshot()?;
-+    if let Some(expected) = expected {
-+        ensure!(
-+            epoch_of(&captured)? == *expected,
-+            "The signed-in account changed while loading its constitution; retry"
-+        );
-+    }
-     let Some(auth) = captured.load()? else {
-         return Ok(None);
+ // Regression test for #828: shell spawns an orphaned background subprocess
+ // (simulating `nohup curl`) that keeps the pipe write-end open after the shell
+-// exits. collect_output() must not block indefinitely — it kills the whole
+-// process group first, allowing reader threads to get EOF and exit.
++// exits. The readers must see EOF when the manager finishes the process group.
+ #[cfg(unix)]
+ #[test]
+ fn test_orphaned_subprocess_does_not_block_collect_output() {
+@@ -4693,7 +4692,7 @@ fn killed_shell_does_not_wait_for_blocked_reader_threads() {
      };
-@@ -240,12 +266,21 @@ pub fn snapshot_from_me(
-     Ok(Some(snapshot))
- }
  
--pub type Captured = Result<Option<String>, String>;
-+type Loaded = Result<Option<ProfileConstitutionSnapshot>, String>;
-+
-+pub enum AccountRead {
-+    Ready(Result<Option<String>, String>),
-+    Pending {
-+        last: Option<String>,
-+        signed_in: bool,
-+    },
-+}
+     let started = std::time::Instant::now();
+-    shell.collect_output();
++    shell.finish_child();
  
- #[derive(Default)]
- pub struct AccountConstitution {
--    ready: Option<(Option<AccountEpoch>, std::time::Instant, Captured)>,
--    pending: Option<(Option<AccountEpoch>, tokio::task::JoinHandle<Captured>)>,
-+    last: Option<(AccountEpoch, ProfileConstitutionSnapshot)>,
-+    failure: Option<(AccountEpoch, String)>,
-+    pending: Option<(AccountEpoch, tokio::task::JoinHandle<Loaded>)>,
- }
- 
- impl AccountConstitution {
-@@ -254,20 +289,34 @@ impl AccountConstitution {
-         profile: Option<&str>,
-         fence: Option<&AccountFence>,
-         cancel: &tokio_util::sync::CancellationToken,
--    ) -> Option<Captured> {
-+    ) -> AccountRead {
-+        let key = fence.and_then(|fence| fence.admitted.clone());
-+        let expected = key.clone();
-         #[cfg(any(test, feature = "test-support"))]
-         {
-             if let Some(message) = TEST_ACCOUNT_LOAD_FAILURE.get() {
--                return Some(Err(message.to_owned()));
-+                return AccountRead::Ready(Err(message.to_owned()));
-+            }
-+            if let Some((store, api_base, wait)) =
-+                TEST_ACCOUNT_SOURCE.with(|cell| cell.b
-```
-
-**File**: `crates/localization/locales/ca.json` (modified, +1/-0)
-```diff
-@@ -25,6 +25,7 @@
-   "TerminalDockLive": "actiu",
-   "ExtensionPromptUnavailable": "Les instruccions de les extensions no estan disponibles; consulta /plugin show.",
-   "ProfileConstitutionUnavailableLocal": "No s'han pogut carregar les preferències del compte de Codewhale; aquest torn fa servir la configuració local. La clau del proveïdor continua funcionant; executa codewhale login per recuperar les preferències del compte.",
-+  "ProfileConstitutionLoadingLocal": "Les preferències del compte de Codewhale encara s'estan carregant; aquest torn fa servir la configuració local. Els torns següents les faran servir quan s'hagin carregat.",
-   "AccountPreferencesNotLoaded": "Compte no carregat. Executa {command}. La clau del proveïdor continua funcionant.",
-   "ComposerOversizedSubmitHeld": "No s’ha enviat: el missatge supera els {limit} caràcters i no s’ha pogut desar en un fitxer de text enganxat ({error}). El text complet continua al camp d’entrada: escurça’l o habilita l’escriptura a .codewhale/pastes i torna a prémer Enter.",
-   "ComposerOversizedSubmitHeldShort": "No s’ha enviat: supera els {limit} caràcters; no s’ha desat el fitxer d’enganxat.",
-```
-
-**File**: `crates/localization/locales/de.json` (modified, +1/-0)
-```diff
-@@ -25,6 +25,7 @@
-   "TerminalDockLive": "aktiv",
-   "ExtensionPromptUnavailable": "Anweisungen von Erweiterungen sind nicht verfügbar; prüfe /plugin show.",
-   "ProfileConstitutionUnavailableLocal": "Die Codewhale-Kontoeinstellungen konnten nicht geladen werden; dieser Durchlauf nutzt deine lokalen Einstellungen. Dein Anbieter-Schlüssel funktioniert weiter; führe codewhale login aus, um die Kontoeinstellungen wiederherzustellen.",
-+  "ProfileConstitutionLoadingLocal": "Die Codewhale-Kontoeinstellungen werden noch geladen; dieser Durchlauf nutzt deine lokalen Einstellungen. Spätere Durchläufe verwenden sie, sobald sie geladen sind.",
-   "AccountPreferencesNotLoaded": "Konto nicht geladen. Führe {command} aus. Dein Anbieter-Schlüssel funktioniert weiter.",
-   "ComposerOversizedSubmitHeld": "Nicht gesendet: Diese Nachricht enthält mehr als {limit} Zeichen und konnte nicht als Einfügedatei gespeichert werden ({error}). Der vollständige Text steht noch im Eingabefeld: Kürze ihn oder mache .codewhale/pastes beschreibbar und drücke dann erneut Enter.",
-   "ComposerOversizedSubmitHeldShort": "Nicht gesendet: über {limit} Zeichen; Einfügedatei nicht gespeichert.",
-```
-
-**File**: `crates/localization/locales/en.json` (modified, +1/-0)
-```diff
-@@ -25,6 +25,7 @@
-   "TerminalDockLive": "live",
-   "ExtensionPromptUnavailable": "Extension instructions are unavailable; inspect /plugin show.",
-   "ProfileConstitutionUnavailableLocal": "Codewhale account preferences could not be loaded, so this turn uses your local settings. Your provider key still works; run codewhale login to restore account preferences.",
-+  "ProfileConstitutionLoadingLocal": "Codewhale account preferences are still loading, so this turn uses your local settings. Later turns use them once they load.",
-   "AccountPreferencesNotLoaded": "Account not loaded. Run {command}. Your provider key still works.",
-   "ComposerOversizedSubmitHeld": "Not sent: this message is over {limit} characters and could not be saved as a paste file ({error}). The full text is still in the composer: shorten it, or make .codewhale/pastes writable, then press Enter again.",
-   "ComposerOversizedSubmitHeldShort": "Not sent: over {limit} characters; paste file not saved.",
-```
-
-**File**: `crates/localization/locales/es-419.json` (modified, +1/-0)
-```diff
-@@ -25,6 +25,7 @@
-   "TerminalDockLive": "activo",
-   "ExtensionPromptUnavailable": "Las instrucciones de las extensiones no están disponibles; revisa /plugin show.",
-   "ProfileConstitutionUnavailableLocal": "No se pudieron cargar las preferencias de la cuenta de Codewhale; este turno usa tu configuración local. Tu clave del proveedor sigue funcionando; ejecuta codewhale login para restaurar las preferencias de la cuenta.",
-+  "ProfileConstitutionLoadingLocal": "Las preferencias de la cuenta de Codewhale todavía se están cargando; este turno usa tu configuración local. Los turnos siguientes las usarán cuando terminen de cargarse.",
-   "AccountPreferencesNotLoaded": "Cuenta no cargada. Ejecuta {command}. Tu clave del proveedor sigue funcionando.",
-   "ComposerOversizedSubmitHeld": "No se envió: este mensaje supera los {limit} caracteres y no se pudo guardar en un archivo de texto pegado ({error}). El texto completo sigue en el campo de entrada: acórtalo o habilita la escritura en .codewhale/pastes y vuelve a presionar Enter.",
-   "ComposerOversizedSubmitHeldShort": "No se envió: supera los {limit} caracteres; no se guardó el archivo pegado.",
+     assert!(
+         started.elapsed() < std::time::Duration::from_secs(1),
+@@ -5562,7 +5561,7 @@ fn failed_wait_retains_the_child_until_exit_is_observed() {
+     shell.child = Some(ShellChild::Pty(Box::new(child)));
+     shell.status = ShellStatus::Failed;
+     shell.wait_failed = true;
+-    shell.collect_output();
++    shell.finish_child();
+     manager.pin_job_receipt("pending-exit").unwrap();
+     manager.cleanup(Duration::ZERO);
+     assert_eq!(manager.unsettled_owned_job_count(), 1);
 ```
 
 ---
 
-### Incident Patch 3: `f48345d6` (2026-11-26)
-**Commit Message**: fix(engine): keep the account profile read off the turn's critical path
+### Incident Patch 2: `84cc165a` (2026-11-28)
+**Commit Message**: Search the active thread workspace from Quick Open and Files
 
-Production walkthrough (member-walkthrough-20261125, prod-fixes-r2/copy):
-in 23 of 25 turns turn.lifecycle in_progress arrived 10.01-10.04 s after
-turn.started and Stop did nothing during that window. Every signed-in
-interactive turn awaited profile_constitution::capture, a GET /api/me with
-a 10 s reqwest timeout and no cancel token, before TurnStarted.
+Route authenticated file discovery through the same recorded workspace as file reads. Preserve alias handling and contain suggestions to the resolved root. An unknown or unavailable conversation no longer falls back to unrelated files.
 
-The read exists so a person's account constitution (preferences, with its
-settings revision) enters the turn, never another account's, with the
-signed-out local constitution as the fallback when the account service is
-unavailable. That contract is kept:
-
-- AccountConstitution (one per Engine) runs the read in a spawned task.
-  A turn waits at most 1 s for it and stops waiting at once on Stop
-  (biased select on the turn's cancel token), so interactive admission
-  then returns NotStarted promptly and a host-managed turn proceeds to its
-  ordered TurnStarted/Interrupted as before.
-- Results, successes and failures alike, are keyed by the turn's admitted
-  AccountEpoch (account, session, api base, signed-out revision) and are
-  reused for 30 s. A read still in fl
+An installed Chrome walkthrough passed four steps on the local development build. Both conversation searches returned the nested match with HTTP 200. Three native file search tests passed, including authenticated selection of a second workspace, 404 and 409 responses. Release preflight passed.
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -67,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- - **Cheaper workflow progress, visible disk-sync failures, review diffs that stop when cancelled:** workflow progress and event lines no longer force a full disk flush each; the next run snapshot flushes them, a newly created journal still syncs its directory, and a recovery snapshot written after a crash-torn last line is no longer lost. Directory syncs after a new journal, approval log or state file now log a warning on real failures (for example EIO, ENOSPC, or a directory that cannot be opened) and stay silent only when the filesystem cannot sync directories. A cancelled or dropped review now stops its local `git` diff instead of letting it run to completion. Thanks [@NieZhuZhu](https://github.com/NieZhuZhu) for the durability and directory-sync groundwork in #7561. (Refs #7461, #6561)
- - **Ask asks before every command, read-only ones included:** in Ask, a shell command the Engine classes as read-only (such as `ls` or `git status -s`) ran without a card, while its description promises it asks before every edit and command. It now opens the card like any other command, and a code-mode program with no session permission gate refuses shell calls in Ask because it cannot ask. Sub-agents still run their bounded read-only commands without a card, so read-only scouts keep working when no one can answer. Accept Edits, Auto-Review, Full Access and Plan are unchanged.
-+- **A slow Codewhale account service no longer holds up the start of a turn or Stop:** a signed-in turn waited up to 10 seconds for the account profile read before it started, and Stop did nothing until that read ended. A turn now waits at most one second for it, never past Stop, reuses a read of the same account for 30 seconds, and otherwise uses the last read for that account or the local constitution while a slower read finishes in the background (5 second limit).
- ### Removed
+ ### Fixed
  
- - **The shared pet companion (`codewhale pet serve`)** and, in the terminal, sound, replay export, the browser appearance studio, source selection, the pixel, particle, cove, braille and whale-girl views, view cycling and avatar packs; `/pet inspect|status|appearance|style|source|export|sound|avatar|action|view` and the F6 and F8 keys. F5 still opens replies and agents. Files left in `~/.codewhale/pet-shared` are neither read nor deleted. Plugins can still register avatar packs; the terminal no longer draws them.
++- Quick Open and the Files filter find nested files in the active conversation’s workspace.
+ - Explicit Runtime shutdown stops the background shell jobs it owns, including jobs started before a thread's first turn. Their final status remains available to clients. Session store switches are refused while owned jobs are still active.
+ - Terminal notifications now report queued sends only after acceptance and clear an earlier hotbar or permission-save failure when its retry succeeds. (#7464)
+ 
 ```
 
-**File**: `crates/engine/src/core/engine.rs` (modified, +33/-10)
+**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +36/-0)
 ```diff
-@@ -1144,6 +1144,7 @@ pub struct Engine {
-     /// The local-fallback notice for an unavailable account profile is shown
-     /// once per engine; later turns only log it.
-     profile_constitution_fallback_noticed: bool,
-+    account_constitution: crate::profile_constitution::AccountConstitution,
-     turn_account_fence: Option<Arc<crate::profile_constitution::AccountFence>>,
-     /// Model requests in a row that failed with the same upstream HTTP
-     /// status on the same model (#6889). Cleared when a request opens its
-@@ -2845,6 +2846,7 @@ impl Engine {
-             creator_unavailable_noted: None,
-             constitution_block: None,
-             profile_constitution_fallback_noticed: false,
-+            account_constitution: Default::default(),
-             turn_account_fence: None,
-             repeated_upstream_failure: None,
-             api_provider,
-@@ -7321,17 +7323,38 @@ impl Engine {
-             self.constitution_block.clone()
-         } else {
-             let host_supplied = profile_constitution.is_some();
--            match crate::profile_constitution::capture(
--                self.api_config.account_profile.as_deref(),
--                profile_constitution,
--            )
--            .await
--            {
--                Ok(block) => block,
-+            if provenance.can_authorize_work() {
-+                self.turn_account_fence = Some(Arc::new(
-+                    crate::profile_constitution::AccountFence::capture(
-+                        self.api_config.account_profile.as_deref(),
-+                    )
-+                    .await,
-+                ));
-+            }
-+            let captured = match profile_constitution {
-+                Some(snapshot) => Some(
-+                    snapshot
-+                        .render()
-+                        .map(Some)
-+                        .map_err(|error| error.to_string()),
-+                ),
-+                None => {
-+                    self.account_constitution
-+                        .capture(
-+                            self.api_config.account_profile.as_deref(),
-+                            self.turn_account_fence.as_deref(),
-+                            &self.cancel_token,
-+                        )
-+                        .await
-+                }
-+            };
-+            match captured {
-+                Some(Ok(block)) => block,
-+                None => crate::prompts::load_user_constitution_block(),
-                 // Local use never depends on the Codewhale account: an expired
-                 // sign-in or unreachable account service falls back to the
-                 // signed-out local constitution, never another account's.
--                Err(error) if !host_supplied => {
-+                Some(Err(error)) if !host_supplied => {
-                     tracing::warn!(%error, "account profile constitution unavailable; using local constitution");
-                     if !self.profile_constitution_fallback_noticed {
-                         self.profile_constitution_fallback_noticed = true;
-@@ -7347,7 +7370,7 @@ impl Engine {
-                     }
-                     crate::prompts::load_user_constitution_block()
-                 }
--                Err(error) => {
-+                Some(Err(error)) => {
-                     crate::cost_status::record_runtime_usage_batch(
-                         initial_cost_scope,
-                         initial_origin.as_ref(),
-@@ -7368,7 +7391,7 @@ impl Engine {
-                 }
-             }
-         };
--        if provenance.can_authorize_work() {
-+        if provenance.can_authorize_work() && (is_review || self.rlm_host.is_some()) {
-             self.turn_account_fence = Some(Arc::new(
-                 crate::profile_constitution::AccountFence::capture(
-                     self.api_config.account_profile.as_deref(),
+@@ -2692,6 +2692,42 @@ async fn workspace_file_search_auth_matching_and_bounds() -> Result<()> {
+             .await?;
+         assert_eq!(body, json!({"paths": expected}), "query={query:?}");
+     }
++    let other_workspace = tmp.path().join("thread-workspace");
++    fs::create_dir_all(other_workspace.join("subfolder"))?;
++    fs::write(other_workspace.join("subfolder/thread-match.rs"), "")?;
++    let thread: Value = client
++        .post(format!("http://{addr}/v1/threads"))
++        .bearer_auth("file-search-token")
++        .json(&json!({ "workspace": other_workspace, "allow_shell": false }))
++        .send()
++        .await?
++        .error_for_status()?
++        .json()
++        .await?;
++    let thread_id = thread["id"].as_str().context("missing thread id")?;
++    let scoped = |id: &str| {
++        client
++            .get(search_url(&[("query", "match"), ("thread_id", id)]))
++            .bearer_auth("file-search-token")
++    };
++    let body: Value = scoped(thread_id)
++        .send()
++        .await?
++        .error_for_status()?
++        .json()
++        .await?;
++    assert_eq!(body, json!({ "paths": ["subfolder/thread-match.rs"] }));
++    assert_eq!(
++        scoped("missing-thread").send().await?.status(),
++        StatusCode::NOT_FOUND
++    );
++    fs::rename(&other_workspace, tmp.path().join("moved-workspace"))?;
++    let missing = scoped(thread_id).send().await?;
++    assert_eq!(missing.status(), StatusCode::CONFLICT);
++    assert_eq!(
++        missing.json::<Value>().await?["error"]["code"],
++        "thread_workspace_unavailable"
++    );
+     for (limit, expected_count) in [(None, 20), (Some("1"), 1), (Some("100"), 100)] {
+         let mut url = search_url(&[("query", "bounded")]);
+         if let Some(limit) = limit {
 ```
 
-**File**: `crates/engine/src/profile_constitution.rs` (modified, +206/-16)
+**File**: `crates/app-server/src/runtime_api/workspace.rs` (modified, +32/-30)
 ```diff
-@@ -13,6 +13,9 @@ use codewhale_secrets::account::{
- };
- 
- const DESKTOP_BROWSER_SERVER: &str = "codewhale-browser";
-+const ACCOUNT_LOAD_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
-+const TURN_WAIT: std::time::Duration = std::time::Duration::from_secs(1);
-+const FRESH_FOR: std::time::Duration = std::time::Duration::from_secs(30);
- 
- #[derive(Clone, Debug, PartialEq, Eq)]
- pub struct AccountEpoch {
-@@ -184,7 +187,7 @@ async fn load_from(
-         .context("Sign in again to load your profile constitution")?;
-     let client = crate::platform_client_builder()
-         .redirect(reqwest::redirect::Policy::none())
--        .timeout(std::time::Duration::from_secs(10))
-+        .timeout(ACCOUNT_LOAD_TIMEOUT)
-         .build()?;
-     let response = client
-         .get(format!("{api_base}/api/me"))
-@@ -237,26 +240,106 @@ pub fn snapshot_from_me(
-     Ok(Some(snapshot))
+@@ -69,6 +69,7 @@ pub(super) struct WorkspaceFileSearchQuery {
+     #[serde(default)]
+     query: String,
+     limit: Option<usize>,
++    thread_id: Option<String>,
  }
  
--pub async fn capture(
--    profile: Option<&str>,
--    supplied: Option<ProfileConstitutionSnapshot>,
--) -> Result<Option<String>> {
--    if let Some(snapshot) = supplied {
--        return snapshot.render().map(Some);
-+pub type Captured = Result<Option<String>, String>;
-+
-+#[derive(Default)]
-+pub struct AccountConstitution {
-+    ready: Option<(Option<AccountEpoch>, std::time::Instant, Captured)>,
-+    pending: Option<(Option<AccountEpoch>, tokio::task::JoinHandle<Captured>)>,
-+}
-+
-+impl AccountConstitution {
-+    pub async fn capture(
-+        &mut self,
-+        profile: Option<&str>,
-+        fence: Option<&AccountFence>,
-+        cancel: &tokio_util::sync::CancellationToken,
-+    ) -> Option<Captured> {
-+        #[cfg(any(test, feature = "test-support"))]
-+        {
-+            if let Some(message) = TEST_ACCOUNT_LOAD_FAILURE.get() {
-+                return Some(Err(message.to_owned()));
-+            }
-+            if !account_api_base_is_loopback() {
-+                return Some(Ok(crate::prompts::load_user_constitution_block()));
-+            }
-+        }
-+        let profile = profile.map(str::to_owned);
-+        let key = fence.and_then(|fence| fence.admitted.clone());
-+        self.capture_with(key, cancel, TURN_WAIT, async move {
-+            rendered(load(profile.as_deref()).await)
+ #[derive(Debug, Serialize)]
+@@ -90,48 +91,51 @@ pub(super) async fn workspace_file_search(
+     if !(1..=100).contains(&limit) {
+         return Err(ApiError::bad_request("limit must be between 1 and 100"));
+     }
++    let workspace = scoped_workspace(&state, query.thread_id.as_deref()).await?;
+     if query.query.trim().is_empty() {
+         return Ok(Json(WorkspaceFileSearchResponse { paths: Vec::new() }));
+     }
+-    let paths = tokio::task::spawn_blocking(move || {
+-        collect_workspace_file_suggestions(&state.workspace, &query.query, limit)
++    let paths = tokio::task::spawn_blocking(move || -> Result<_, ApiError> {
++        let root = if query.thread_id.is_some() {
++            workspace
++        } else {
++            workspace
++                .canonicalize()
++                .map_err(|_| ApiError::internal("workspace is unavailable"))?
++        };
++        Ok(collect_workspace_file_suggestions(
++            &root,
++            &query.query,
++            limit,
++        ))
+     })
+     .await
+     .map_err(|_| ApiError::internal("workspace file search failed"))??;
+     Ok(Json(WorkspaceFileSearchResponse { paths }))
+ }
+ 
+-fn collect_workspace_file_suggestions(
+-    root: &FsPath,
+-    query: &str,
+-    limit: usize,
+-) -> Result<Vec<String>, ApiError> {
++fn collect_workspace_file_suggestions(root: &FsPath, query: &str, limit: usize) -> Vec<String> {
+     use codewhale_runtime::working_set::{Workspace, rank_completion_candidates};
+ 
+-    let root = root
+-        .canonicalize()
+-        .map_err(|_| ApiError::internal("workspace is unavailable"))?;
+-    let workspace = Workspace::with_cwd(root.clone(), None);
++    let workspace = Workspace::with_cwd(root.to_owned(), None);
+     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(2);
+     // Reuse the composer's bounded discovery and ignore policy, without its
+     // divergent-cwd pass or symlink-directory traversal. No persistent index.
+     let candidates = workspace
+         .completion_discovery_candidates(20_000, &|| std::time::Instant::now() >= deadline);
+-    Ok(
+-        rank_completion_candidates(&candidates, query, candidates.len())
+-            .into_iter()
+-            .filter(|candidate| {
+-                let path = FsPath::new(candidate);
+-                path.components()
+-                    .all(|component| matches!(component, std::path::Component::Normal(_)))
+-                    && root
+-                        .join(path)
+-                        .canonicalize()
+-                        .is_ok_and(|resolved| resolved.starts_with(&root) && resolved.is_file())
+-            })
+-            .take(limit)
+-            .collect(),
+-    )
++    rank_completion_candidates(&candidates, query, candidates.len())
++        .into_iter()
++        .filter(|candidate| {
++            let path = FsPath::new(candidate);
++            path.components()
++                .all(|component| matches!(component, std::path::Component::Normal(_)))
++                && root
++                    .join(path)
++                    .canonicalize()
++                    .is_ok_and(|resolved| resolved.starts_with(root) && resolved.is_file())
 +        })
-+        .await
-     }
--    #[cfg(any(test, feature = "test-support"))]
-+
-+    async fn capture_with<F>(
-+        &mut self,
-+        key: Option<AccountEpoch>,
-+        cancel: &tokio_util::sync::CancellationToken,
-+        wait: std::time::Duration,
-+        read: F,
-+    ) -> Option<Captured>
-+    where
-+        F: std::future::Future<Output = Captured> + Send + 'static,
-     {
--        if let Some(message) = TEST_ACCOUNT_LOAD_FAILURE.get() {
--            anyhow::bail!(message);
-+        if let Some((pending_key, mut handle)) = self.pending.take() {
-+            if pending_key != key {
-+                handle.abort();
-+            } else if handle.is_finished() {
-+                let captured = (&mut handle)
-+                    .await
-+                    .unwrap_or_else(|error| Err(error.to_string()));
-+                self.ready = Some((pending_key, std::time::Instant::now(), captured));
-+            } else {
-+                self.pending = Some((pending_key, handle));
-+                return self.cached(&key);
-+            }
-+        }
-+        if let Some((ready_key, read_at, captured)) = &self.ready
-+            && *ready_key == key
-+            && read_at.elapsed() < FRESH_FOR
-+        {
-+            return Some(captured.clone());
-+        }
-+        let mut handle = tokio::spawn(read);
-+        tokio::select! {
-+            biased;
-+            () = cancel.cancelled() => {}
-+            joined = &mut handle => {
-+                let captured = joined.unwrap_or_else(|error| Err(error.to_string()));
-+                self.ready = Some((key, std::time::Instant::now(), captured.clone()));
-+                return Some(captured);
-+            }
-+            () = tokio::time::sleep(wait) => {}
++        .take(limit)
++        .collect()
+ }
+ 
+ #[derive(Debug, Serialize)]
+@@ -1187,8 +1191,7 @@ mod tests {
+         ] {
+             std::fs::write(root.join(name), "not returned")?;
          }
--        if !account_api_base_is_loopback() {
--            return Ok(crate::prompts::load_user_constitution_block());
-+        let cached = self.cached(&key);
-+        self.pending = Some((key, handle));
-+        cached
-+    }
-+
-+    fn cached(&self, key: &Option<AccountEpoch>) -> Option<Captured> {
-+        self.ready
-+            .as_ref()
-+            .filter(|(ready_key, ..)| ready_key == key)
-+            .map(|(_, _, captured)| captured.clone())
-+    }
-+}
-+
-+impl Drop for AccountConstitution {
-+    fn drop(&mut self) {
-+        if let Some((_, handle)) = self.pending.take() {
-+            handle.abort();
-         }
+-        let paths = collect_workspace_file_suggestions(root, ".rs", 100)
+-            .map_err(|error| anyhow::anyhow!(error.message))?;
++        let paths = collect_workspace_file_suggestions(&root.canonicalize()?, ".rs", 100);
+         assert_eq!(paths, [".agents/guide.rs", "local.rs"]);
+         Ok(())
      }
--    if let Some(snapshot) = load(profile).await? {
--        return snapshot.render().map(Some);
-+}
-+
-+fn rendered(loaded: Result<Option<ProfileConstitutionSnapshot>>) -> Captured {
-+    match loaded {
-+        Ok(Some(snapshot)) => snapshot.render().map(Some),
-+        Ok(None) => Ok(crate::prompts::load_user_constitution_block()),
-+        Err(error) => Err(error),
+@@ -1212,8 +1215,7 @@ mod tests {
+         symlink(&other, root.join(".agents"))?;
+         symlink(other.join("missing.rs"), root.join("broken.rs"))?;
+         symlink(&root, root.join("loop"))?;
+-        let paths = collect_workspace_file_suggestions(&root, ".rs", 100)
+-            .map_err(|error| anyhow::anyhow!(error.message))?;
++        let paths = collect_workspace_file_suggestions(&root.canonicalize()?, ".rs", 100);
+         assert_eq!(paths, ["alias.rs", "inside.rs"]);
+         Ok(())
      }
--    Ok(crate::prompt
 ```
 
 **File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -67,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- - **Cheaper workflow progress, visible disk-sync failures, review diffs that stop when cancelled:** workflow progress and event lines no longer force a full disk flush each; the next run snapshot flushes them, a newly created journal still syncs its directory, and a recovery snapshot written after a crash-torn last line is no longer lost. Directory syncs after a new journal, approval log or state file now log a warning on real failures (for example EIO, ENOSPC, or a directory that cannot be opened) and stay silent only when the filesystem cannot sync directories. A cancelled or dropped review now stops its local `git` diff instead of letting it run to completion. Thanks [@NieZhuZhu](https://github.com/NieZhuZhu) for the durability and directory-sync groundwork in #7561. (Refs #7461, #6561)
- - **Ask asks before every command, read-only ones included:** in Ask, a shell command the Engine classes as read-only (such as `ls` or `git status -s`) ran without a card, while its description promises it asks before every edit and command. It now opens the card like any other command, and a code-mode program with no session permission gate refuses shell calls in Ask because it cannot ask. Sub-agents still run their bounded read-only commands without a card, so read-only scouts keep working when no one can answer. Accept Edits, Auto-Review, Full Access and Plan are unchanged.
-+- **A slow Codewhale account service no longer holds up the start of a turn or Stop:** a signed-in turn waited up to 10 seconds for the account profile read before it started, and Stop did nothing until that read ended. A turn now waits at most one second for it, never past Stop, reuses a read of the same account for 30 seconds, and otherwise uses the last read for that account or the local constitution while a slower read finishes in the background (5 second limit).
- ### Removed
+ ### Fixed
  
- - **The shared pet companion (`codewhale pet serve`)** and, in the terminal, sound, replay export, the browser appearance studio, source selection, the pixel, particle, cove, braille and whale-girl views, view cycling and avatar packs; `/pet inspect|status|appearance|style|source|export|sound|avatar|action|view` and the F6 and F8 keys. F5 still opens replies and agents. Files left in `~/.codewhale/pet-shared` are neither read nor deleted. Plugins can still register avatar packs; the terminal no longer draws them.
++- Quick Open and the Files filter find nested files in the active conversation’s workspace.
+ - Explicit Runtime shutdown stops the background shell jobs it owns, including jobs started before a thread's first turn. Their final status remains available to clients. Session store switches are refused while owned jobs are still active.
+ - Terminal notifications now report queued sends only after acceptance and clear an earlier hotbar or permission-save failure when its retry succeeds. (#7464)
+ 
+```
+
+**File**: `docs/RUNTIME_API.md` (modified, +21/-19)
+```diff
+@@ -114,9 +114,9 @@ does not add account/Computer ownership scopes to Engine-local device tokens.
+ 
+ `GET /v1/workspace/files/search?query=runtime&limit=20` returns
+ `{"paths":["src/runtime.rs"]}` through the existing authenticated `/v1/*`
+-router. It searches only the server's configured workspace, not a thread's
+-workspace or the process's current directory. No workspace/path override is
+-accepted. The response contains workspace-relative file paths with `/`
++router. Pass `thread_id` to search the workspace recorded for that thread.
++Omit it to search the server's configured workspace. The response contains
++workspace-relative file paths with `/`
+ separators, never file contents, absolute paths, or directories.
+ 
+ - `query` is a literal partial filename/path, without an `@` prefix, at most
+@@ -2642,12 +2642,11 @@ know about. Input is attributable by route: `input` is the client's writer,
+   exited; observe the exit through `output` (`running` / `exit_code`) rather
+   than the acknowledgement
+ 
+-Every call resolves the thread's recorded workspace again. An unknown thread
+-is `404`; a workspace that is missing, replaced by a link or changed during
+-resolution is `409` `thread_workspace_unavailable`; and an identity that is not
+-one of this thread's live shells in that workspace (another thread's, another
+-workspace's, a reset shell's, or one from before an Engine restart) is `404`
+-`terminal_not_found`. The Engine never substitutes a shell with the same name.
++Every call resolves the thread's recorded workspace again, including directory
++aliases. An unknown thread returns `404`. A missing workspace or a path that
++fails validation during resolution returns `409` `thread_workspace_unavailable`.
++The Engine returns `404` `terminal_not_found` if the shell belongs to another
++thread or workspace, has been reset, or predates the current Engine process. The Engine never substitutes a shell with the same name.
+ 
+ Reconnect and restart semantics:
+ 
+@@ -3017,18 +3016,21 @@ thread deletion.
+   `memory`): show "not measured yet", never zero. An unknown thread is 404.
+ 
+ **Thread-scoped reads.** `GET /v1/git`, `/v1/changes`, `/v1/diff`,
+-`/v1/workspace/diff`, `/v1/git/graph`, `/v1/workspace/files` and
+-`/v1/workspace/files/read` accept an optional `thread_id`. With it, the route
++`/v1/workspace/diff`, `/v1/git/graph`, `/v1/workspace/files`,
++`/v1/workspace/files/search` and `/v1/workspace/files/read` accept an optional `thread_id`. With it, the route
+ reads the workspace recorded on that thread (the runtime store's thread record
+ is the only source) instead of the server's workspace, through the same
+-confined paths. Without it the route behaves exactly as before. An unknown
+-thread is 404; a recorded workspace that is not an absolute path, or that is
+-missing, replaced by a link or changed during resolution is 409 with
+-`error.code` `thread_workspace_unavailable`. Mutating git routes, file
+-writes, `/v1/workspace/status` and file search stay on the server workspace.
+-Clients must require the `thread_scoped_reads` capability on
+-`GET /v1/runtime/info` before sending `thread_id`: older Engines reject the
+-unknown query parameter.
++confined paths. Omitting the parameter uses the server workspace. An unknown
++thread returns 404. The Engine resolves the recorded absolute directory path,
++including an alias selected when the thread was created. If the directory
++is missing or the path fails validation during resolution, the Engine returns
++409 with `error.code` `thread_workspace_unavailable`. Mutating git routes, file
++writes and `/v1/workspace/status` stay on the server workspace.
++Check the `thread_scoped_reads` capability on `GET /v1/runtime/info` before
++sending `thread_id`. Engine 0.10.4 advertises the capability for other reads
++and returns HTTP 400 for scoped file search. A client receiving
++that response should show that search is unavailable for this conversation.
++Retrying without the thread ID would search the server workspace.
+ 
+ **Status unavailable.** `GET /v1/workspace/status` and `GET /v1/git` report
+ `status_unavailable: true` when `git status` could not be read (git failed to
+```
+
+**File**: `docs/zh_hans/RUNTIME_API.md` (modified, +13/-9)
+```diff
+@@ -103,8 +103,8 @@ Drive 保留现有 Runtime/控制权限，但不能铸造、列举或撤销设
+ ### 工作区文件建议
+ 
+ `GET /v1/workspace/files/search?query=runtime&limit=20` 通过既有的、需认证的
+-`/v1/*` 路由返回 `{"paths":["src/runtime.rs"]}`。它只搜索服务器配置的工作区，
+-不搜索线程的工作区或进程的当前目录。不接受任何工作区/路径覆盖参数。
++`/v1/*` 路由返回 `{"paths":["src/runtime.rs"]}`。传入 `thread_id` 时，搜索该线程记录的工作区。
++省略该参数时，搜索服务器配置的工作区。
+ 响应包含以 `/` 分隔的工作区相对文件路径，绝不包含文件内容、绝对路径或目录。
+ 
+ - `query` 是字面的文件名/路径片段，不带 `@` 前缀，最多 256 个 UTF-8 字节。缺失、
+@@ -1846,8 +1846,8 @@ token 但成本为 `0.0`。于 v0.8.10 加入（#564）。
+   `{ "terminal_id", "killed" }`，若它早已退出则 `killed: false`；通过
+   `output`（`running` / `exit_code`）观察退出，而不是看这次确认
+ 
+-每次调用都会重新解析线程记录的工作区。未知线程返回 `404`；缺失、被替换为链接
+-或在解析期间发生变化的工作区返回 `409` `thread_workspace_unavailable`；
++每次调用都会重新解析线程记录的工作区，包括目录别名。未知线程返回 `404`。
++工作区缺失或路径在解析期间未通过验证时返回 `409` `thread_workspace_unavailable`。
+ 不属于该线程在该工作区中的活动 shell 的标识（其他线程的、其他工作区的、
+ 已重置的，或 Engine 重启之前的）返回 `404` `terminal_not_found`。
+ Engine 从不以同名 shell 代替。
+@@ -2087,12 +2087,16 @@ POST 前保留预期指纹，并在响应及按键 GET 恢复时核对，之后
+   被解析出来的响应。
+ 
+ **线程范围的读取。** `GET /v1/git`、`/v1/changes`、`/v1/diff`、
+-`/v1/workspace/diff`、`/v1/git/graph`、`/v1/workspace/files` 与
+-`/v1/workspace/files/read` 接受可选的 `thread_id`。提供时，路由读取该线程记录的工作区
++`/v1/workspace/diff`、`/v1/git/graph`、`/v1/workspace/files`、
++`/v1/workspace/files/search` 与 `/v1/workspace/files/read` 接受可选的 `thread_id`。提供时，路由读取该线程记录的工作区
+ （唯一来源是运行时存储中的线程记录），而不是服务器的工作区，并走同样的受限路径。
+-不提供时行为与之前完全一致。未知线程返回 404；记录的工作区不是绝对路径、已不存在、被替换为链接或在解析期间发生变化时，
+-返回 409，`error.code` 为 `thread_workspace_unavailable`。会修改内容的 git 路由、文件写入、
+-`/v1/workspace/status` 与文件搜索仍使用服务器工作区。
++省略该参数时使用服务器工作区。未知线程返回 404。Engine 解析线程记录的目录绝对路径，
++包括创建线程时选定的目录别名。如果目录已不存在，或路径在解析期间未通过验证，
++则返回 409，`error.code` 为 `thread_workspace_unavailable`。会修改内容的 git 路由、文件写入、
++`/v1/workspace/status` 仍使用服务器工作区。
++发送 `thread_id` 前，应检查 `GET /v1/runtime/info` 的 `thread_scoped_reads` 能力。
++Engine 0.10.4 为其他读取操作声明了该能力，对线程内的文件搜索返回 HTTP 400。
++客户端应提示当前对话的文件搜索不可用。省略线程 ID 重试会搜索服务器的工作区。
+ 
+ **Git**（工作区仓库操作，APPS-106）
+ - `GET /v1/git` — 状态详情：`git_repo`、`branch`、`head`
+```
+
+---
+
+### Incident Patch 3: `db8084f4` (2026-11-28)
+**Commit Message**: Close the core command frontier and require scoped built-in registrations
+
+Scan relocated leaf implementations against the immutable topology and assert the exact capabilities used by each migrated command. A host refusing a worker view or missing auto-review text cannot leave UI or permissions half changed. The concrete legacy registrar is unused and private to the TUI.
+
+Local gates passed: 129 focused TUI tests, all 46 portable command and 86 contract tests, 71 manifest tests, 7 navigation proof fixtures, the live 14-registration dependency proof, crate boundaries and preflight. Independent review resolved the two portable-host failure cases.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -101,6 +101,7 @@ Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness
+ 
+ ### Added
+ 
++- All built-in slash commands now declare their host capabilities. Workflow confirmation, lane cancellation and workspace hook approval use the same controls as before. (#6145)
+ - **Serve the shared web app build from `codewhale web`:** `codewhale web` now serves a built `codewhale-app/apps/web/dist` directory when `CODEWHALE_WEB_DIST` points to a valid directory containing `index.html`, including `/plugin-host.html` (served with its own CSP: `sandbox allow-scripts`, `connect-src 'none'`, `frame-ancestors 'self'`), immutable `/static/*` hashed assets, bounded SPA route fallback, path-traversal/symlink refusal, and preserved auth-bootstrap cookie sessions; uses the embedded web client when unset and refuses to start when the directory is invalid. (#7237)
+ - **DSH P1/P2 host shims, client frame allowlist, and seat table lockstep:** added `@deepseek-ai/dsh-agent` and `@deepseek-ai/dsh-app-boot` module singletons plus read-only/owner-scoped `sessionPersistence`, `storageDomain`, `invariants`, and `permissionPresets` services in the extension host (keeping all mutating/escalation paths fail-closed); admitted `@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-tools`, and `@deepseek-ai/dsh-credentials` in `DSH_FRAME_MODULES`, synced `DSH_SEAT_TABLE` (41 entries) with desktop DSH slot aliases, and listed `npm:`/`git:`/`dsh:` sources in the plugin install error hint (§280).
+ - **Expanded DeepSeek Harness 0.2.2 host compatibility:** switched on the brokered `attachments` service, added pure-API exports (`ReasoningEffortId`, `KNOWN_SESSION_EVENT_TYPES`, `deriveEventMessage`, and streaming/message helpers) and plugin-scoped module shims (`@deepseek-ai/dsh-credentials`, `@deepseek-ai/dsh-settings` with read-only host `locale`, `@deepseek-ai/dsh-home-paths` and `@deepseek-ai/dsh-atomic-write` confined to the plugin `dataDir`, `@deepseek-ai/dsh-skill`, and `@deepseek-ai/dsh-typert-protocol`), and added `ctx.tools.guard` (deny-only), `subagents.getProvider('fork')`, command `invocation.agent.session`, `agentPresets`, `agentDefaultModel`, `sessionProjections`, `workspaceRegistry`, `typertGateway`, policy-guarded `web`, and read-only `tools/result` projection.
+```
+
+**File**: `crates/commands/src/constitution.rs` (modified, +2/-3)
+```diff
+@@ -1,6 +1,4 @@
+-use codewhale_command_contract::constitution::{
+-    CommandConstitutionContext, ConstitutionAction, ConstitutionLocale,
+-};
++use codewhale_command_contract::constitution::{ConstitutionAction, ConstitutionLocale};
+ use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
+ use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+ use codewhale_command_contract::model_setup::resolve_action;
+@@ -239,6 +237,7 @@ Common commands:
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use codewhale_command_contract::constitution::CommandConstitutionContext;
+ 
+     struct MockConstitutionContext {
+         locale: ConstitutionLocale,
+```
+
+**File**: `crates/commands/src/fleet_lane/fleet.rs` (modified, +7/-2)
+```diff
+@@ -152,8 +152,13 @@ where
+             let Some(fleet_ctx) = contexts.take_fleet() else {
+                 return CommandResult::error("Command capability unavailable: fleet");
+             };
+-            fleet_ctx.prepare_workers_view();
+-            resolve_action(FleetAction::OpenWorkers, None)
++            match A::try_from(FleetAction::OpenWorkers) {
++                Ok(action) => {
++                    fleet_ctx.prepare_workers_view();
++                    CommandResult::action(action)
++                }
++                Err(reason) => CommandResult::error(reason.to_string()),
++            }
+         }
+         "help" | "?" => {
+             let Some(fleet_ctx) = contexts.take_fleet() else {
+```
+
+**File**: `crates/commands/src/fleet_lane/mod.rs` (modified, +6/-1)
+```diff
+@@ -216,7 +216,12 @@ mod tests {
+         else {
+             panic!("expected contextual");
+         };
+-        let rejected = reject_handler(CommandContexts::empty(), None);
++        fleet.workers_prepared = false;
++        let rejected = reject_handler(
++            CommandContexts::empty().with_fleet(&mut fleet),
++            Some("workers"),
++        );
++        assert!(!fleet.workers_prepared);
+         assert!(rejected.is_error);
+         assert!(rejected.action.is_none());
+         assert_eq!(
+```
+
+**File**: `crates/commands/src/hooks.rs` (modified, +2/-1)
+```diff
+@@ -1,7 +1,7 @@
+ use std::collections::BTreeMap;
+ 
+ use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
+-use codewhale_command_contract::hooks::{CommandHooksContext, HooksAction, HooksListSnapshot};
++use codewhale_command_contract::hooks::{HooksAction, HooksListSnapshot};
+ use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+ use codewhale_command_contract::model_setup::resolve_action;
+ use codewhale_command_contract::outcome::CommandResult;
+@@ -229,6 +229,7 @@ fn render_list<A>(snapshot: &HooksListSnapshot) -> CommandResult<A> {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use codewhale_command_contract::hooks::CommandHooksContext;
+     use codewhale_command_contract::hooks::ProjectHooksReview;
+ 
+     #[derive(Default)]
+```
+
+**File**: `crates/commands/src/workflow.rs` (modified, +36/-17)
+```diff
+@@ -409,33 +409,52 @@ fn auto<A>(
+     if arg.map(str::trim).is_some_and(|value| !value.is_empty()) {
+         return CommandResult::error("Usage: /auto");
+     }
++    let translations = || -> Result<_, String> {
++        Ok((
++            presentation.translate("auto_receipt_on", &[])?,
++            presentation.translate("auto_receipt_plan_note", &[])?,
++            presentation.translate("auto_receipt_broad_allows_paused", &[])?,
++        ))
++    };
++    let (on, plan, paused) = match translations() {
++        Ok(messages) => messages,
++        Err(reason) => return CommandResult::error(reason),
++    };
+     let receipt = match host.enable_auto_review() {
+         Ok(receipt) => receipt,
+         Err(reason) => return CommandResult::error(reason),
+     };
+-    let mut messages = Vec::new();
+-    for (show, key) in [
+-        (true, "auto_receipt_on"),
+-        (receipt.plan_mode, "auto_receipt_plan_note"),
+-        (
+-            receipt.broad_allows_paused,
+-            "auto_receipt_broad_allows_paused",
+-        ),
+-    ] {
+-        if show {
+-            match presentation.translate(key, &[]) {
+-                Ok(line) => messages.push(line),
+-                Err(reason) => return CommandResult::error(reason),
+-            }
+-        }
+-    }
+-    CommandResult::message(messages.join(" "))
++    let messages = [
++        Some(on),
++        receipt.plan_mode.then_some(plan),
++        receipt.broad_allows_paused.then_some(paused),
++    ];
++    CommandResult::message(messages.into_iter().flatten().collect::<Vec<_>>().join(" "))
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn auto_keeps_posture_when_a_receipt_translation_is_unavailable() {
++        struct Host;
++        impl CommandAutoReviewContext for Host {
++            fn enable_auto_review(&mut self) -> Result<AutoReviewReceipt, String> {
++                panic!("mutated before checking receipts")
++            }
++        }
++        impl codewhale_command_contract::facets::CommandPresentationContext for Host {
++            fn translate(&self, key: &str, _: &[(&str, &str)]) -> Result<String, String> {
++                match key {
++                    "auto_receipt_broad_allows_paused" => Err(key.into()),
++                    _ => Ok(key.into()),
++                }
++            }
++        }
++        assert!(auto::<()>(&mut Host, &Host, None).is_error);
++    }
++
+     #[test]
+     fn workflows_cannot_dispatch_confirmation_or_saved_sources() {
+         struct EmptyWorkspace;
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -101,6 +101,7 @@ Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness
+ 
+ ### Added
+ 
++- All built-in slash commands now declare their host capabilities. Workflow confirmation, lane cancellation and workspace hook approval use the same controls as before. (#6145)
+ - **Serve the shared web app build from `codewhale web`:** `codewhale web` now serves a built `codewhale-app/apps/web/dist` directory when `CODEWHALE_WEB_DIST` points to a valid directory containing `index.html`, including `/plugin-host.html` (served with its own CSP: `sandbox allow-scripts`, `connect-src 'none'`, `frame-ancestors 'self'`), immutable `/static/*` hashed assets, bounded SPA route fallback, path-traversal/symlink refusal, and preserved auth-bootstrap cookie sessions; uses the embedded web client when unset and refuses to start when the directory is invalid. (#7237)
+ - **DSH P1/P2 host shims, client frame allowlist, and seat table lockstep:** added `@deepseek-ai/dsh-agent` and `@deepseek-ai/dsh-app-boot` module singletons plus read-only/owner-scoped `sessionPersistence`, `storageDomain`, `invariants`, and `permissionPresets` services in the extension host (keeping all mutating/escalation paths fail-closed); admitted `@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-tools`, and `@deepseek-ai/dsh-credentials` in `DSH_FRAME_MODULES`, synced `DSH_SEAT_TABLE` (41 entries) with desktop DSH slot aliases, and listed `npm:`/`git:`/`dsh:` sources in the plugin install error hint (§280).
+ - **Expanded DeepSeek Harness 0.2.2 host compatibility:** switched on the brokered `attachments` service, added pure-API exports (`ReasoningEffortId`, `KNOWN_SESSION_EVENT_TYPES`, `deriveEventMessage`, and streaming/message helpers) and plugin-scoped module shims (`@deepseek-ai/dsh-credentials`, `@deepseek-ai/dsh-settings` with read-only host `locale`, `@deepseek-ai/dsh-home-paths` and `@deepseek-ai/dsh-atomic-write` confined to the plugin `dataDir`, `@deepseek-ai/dsh-skill`, and `@deepseek-ai/dsh-typert-protocol`), and added `ctx.tools.guard` (deny-only), `subagents.getProvider('fork')`, command `invocation.agent.session`, `agentPresets`, `agentDefaultModel`, `sessionProjections`, `workspaceRegistry`, `typertGateway`, policy-guarded `web`, and read-only `tools/result` projection.
+```
+
+**File**: `crates/tui/src/commands/contract.rs` (modified, +2/-2)
+```diff
+@@ -120,7 +120,7 @@ use codewhale_net::network_policy::NetworkPolicy;
+ /// (`scripts/check-command-migration-manifest.py`) reads this exact
+ /// declaration by source regex and the Rust frontier tests assert it.
+ #[cfg_attr(not(test), expect(dead_code))]
+-pub(crate) const PENDING_GROUPS: &[&str] = &["core"];
++pub(crate) const PENDING_GROUPS: &[&str] = &[];
+ 
+ // ---------------------------------------------------------------------------
+ // Boundary-value mappings (D8)
+@@ -5817,7 +5817,7 @@ impl App {
+             navigation: NavigationAdapter { host: host.clone() },
+             voice_input: VoiceInputAdapter { host: host.clone() },
+             fleet: FleetAdapter { host: host.clone() },
+-            lane: LaneAdapter { host:host.clone() },
++            lane: LaneAdapter { host: host.clone() },
+             constitution: constitution::ConstitutionAdapter { host: host.clone() },
+             hooks: hooks::HooksAdapter { host },
+         }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7565** (2026-11-27): fix(engine): preserve pasted summary headers during compaction (@NieZhuZhu)
+- **PR #7563** (2026-11-27): fix(tui): open inline skill completion after CJK text (@chuenchen309)
 - **PR #7561** (2026-11-25): fix(util,engine): resolve remaining R5 durability, grep timeout cancel, and bounded review read defects (@NieZhuZhu)
 - **PR #7560** (2026-11-25): chore(release): cut 0.10.5 (@Hmbown)
 - **PR #7559** (closed): docs(changelog): consolidate and deduplicate the 0.10.5 Unreleased notes (@Hmbown)
 - **PR #7558** (2026-11-24): feat(0.10.5): DSH 0.2.2 host services, per-plugin settings, telemetry honesty, and Wave 2 runtime (@Hmbown)
-- **PR #7557** (2026-11-24): fix(tui): use the engine catalog effort parser and add the Ollama Cloud effort ladder (@Hmbown)
-- **PR #7556** (2026-11-24): test(engine): match the strict [skills] contract in the creator-skills test (@Hmbown)
 
 ---
 
@@ -3155,33 +2483,36 @@ unavailable. That contract is kept:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine): expand prompt-bound user commands on the Runtime turn path (CW-8421)
+## X. Exercise the managed shell finalizer in both platform fixtures
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/engine/src/tools/shell/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2d6e57d5`: engine): expand prompt-bound user commands on the Runtime turn path (CW-8421). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a94b3c1d`: Exercise the managed shell finalizer in both platform fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/tools/shell/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-- **Plugin, project and global commands such as `/ship` now run in the Desktop:** a turn sent over the Runtime API as `/name args` is expanded with the same command registry and template the terminal uses, so the model gets the command's instructions instead of the bare text. The command's tool list can only narrow the turn's tools, a plugin command whose plugin is no longer trusted is refused, the turn's response names the command that ran, and the command catalog marks these commands `runtime_expands` so clients stop showing them as terminal only.
-
+// exits. The readers must see EOF when the manager finishes the process group.
+    shell.finish_child();
+    shell.finish_child();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// exits. collect_output() must not block indefinitely — it kills the whole
+// process group first, allowing reader threads to get EOF and exit.
+    shell.collect_output();
+    shell.collect_output();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2d6e57d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a94b3c1d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

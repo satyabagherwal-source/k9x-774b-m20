@@ -14359,3 +14359,7 @@
 | `CYCLE-20261129-AS2I` | `2026-11-29T16:37:01.722Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`c5ba0664...`) |
 | `CYCLE-20261129-AXU8` | `2026-11-29T16:37:09.200Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11254` | Yes (`8a8d7e2e...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T16:37:51.152Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-88F7ED8E` [Domain H] | Yes (`7d7f884e...`) |
+| `CYCLE-20261129-Y4Z0` | `2026-11-29T16:55:11.532Z` | `meituan-longcat/LongCat-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | Yes (`d4079be8...`) |
+| `CYCLE-20261129-Y6MK` | `2026-11-29T16:55:13.676Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11130` | Yes (`341d6b08...`) |
+| `CYCLE-20261129-YCXR` | `2026-11-29T16:55:21.855Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`0878f4d8...`) |
+| `CYCLE-20261129-YIIR` | `2026-11-29T16:55:29.091Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11255` | Yes (`93152c6f...`) |

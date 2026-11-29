@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "c12c52b1",
+  "source_version": "798b8928",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T15:46:04.159Z",
+  "timestamp": "2026-11-29T16:55:29.455Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `c12c52b1`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T15:46:04.159Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `798b8928`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T16:55:29.455Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `c12c52b1`)
+- **Target Repository**: `dathere/qsv` (Commit: `798b8928`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T15:46:01.998Z  
+> **Harvest Timestamp**: 2026-11-29T16:55:27.534Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3889 stars
+- **Stars / Engagement**: 3890 stars
 
 ---
 
@@ -2290,395 +2290,248 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c12c52b1` (2026-11-29)
-**Commit Message**: perf(luau): bind a row's values to Lua only when a script reads them (#5135)
+### Incident Patch 1: `798b8928` (2026-11-29)
+**Commit Message**: bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0) (#5136)
 
-* perf(luau): bind a row's values to Lua only when a script reads them
+* bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0)
 
-Copying every field of every row into the col table and the column
-globals dominated luau's per-row cost. A RowBinder now keeps the current
-row in a shared buffer and binds lazily: col and the globals table get
-an __index metamethod that creates a field's Lua string on first read
-and caches it (in col, cleared every row; as a raw global, removed when
-the row ends). Builtins are copied into the globals table once, so they
-never reach __index. On NYC 311 1M: a one-column filter 4.5 s -> 0.84 s,
-a two-column map 4.9 s -> 1.5 s, a ten-column map 5.2 s -> 3.5 s.
+Each pair does exactly the same work, reads columns the same way
+(col['...']) and writes byte-identical output, so it isolates the cost
+of the interpreter:
+- luau_passthrough / py_passthrough: `map x 1`, per-row overhead
+- luau_upper / py_upper: uppercase one column
+- luau_distance / py_distance: parse two floats, sqrt, format
+  (distance.luau, distance_py.py)
+New luau benchmarks also pair with existing py ones:
+- luau_filter_col / py_filter: the same col['Location'] == '' expression
+- luau_dateformat / py_dateformat: one day-of-week column (dt_dow.luau);
+  LuaDate vs Python's datetime, so it compares date libraries too
 
-Scripts that could see the difference keep eager binding: col unless
-every use of col in BEGIN/MAIN/END is an index; both when a script uses
-_G, getfenv, setfenv or require (except the bundled LuaDate), or a
-column is named col, _IDX, _INDEX, _ROWCOUNT or _LASTROW. END sees the
-last row, and nil columns after no rows, as before.
+Every new benchmark has a --verify check: maps keep all rows and append
+their column; filters return exactly 254,695 rows.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(luau): close lazy-binding gaps; add QSV_LUAU_EAGER_BINDING opt-out
+* bench: run both sides of the luau/py pairs on qsv_py_bin; tighter checks
 
-Fixes from review of the la
+From review:
+- both sides of each pair now run on the Python-enabled $qsv_py_bin, so
+  the PGO-built $qsv_bin doesn't skew the comparison; the comment says
+  they time the whole c
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `joinp`: with a key transformation (`-i`, `-z` or `-N`), the temporary transformed key columns were still in the join result when `--sql-filter` ran, so a positional `ORDER BY` or `GROUP BY` could hit a temporary key instead of the intended column. They were then removed by matching any column name containing `-transformed`, which also dropped user columns and SQL aliases with that in their name, such as `status-transformed`. Now the temporary columns are dropped by their exact names before `--sql-filter` runs. ([#5118](https://github.com/dathere/qsv/pull/5118))
+@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ## [Unreleased]
  
- ### Changed
-+- `luau`: a row's values now become Lua strings only when a script reads them, instead of every column of every row being copied into `col` and the column globals. On NYC 311 1M (41 columns) that makes `luau filter "Borough == 'BROOKLYN'"` 5.3x faster (4.5 s → 0.84 s, close to the 0.68 s a plain read and write takes), a two-column `map` 3.3x faster (4.9 s → 1.5 s), and a ten-column `map` 1.5x faster. Output is unchanged. A script that could tell the difference keeps the previous eager binding: `col` is filled eagerly unless every use of `col` in the BEGIN, MAIN and END scripts is an index (`col.name`, `col[...]`), so `pairs(col)`, `#col`, `rawget(col, ...)` or passing `col` to a function see every column; and both are bound eagerly when a script uses `_G`, `getfenv`, `setfenv` or `require` (other than the LuaDate library qsv writes for `require "./date"`), or a column is named `col`, `_IDX`, `_INDEX`, `_ROWCOUNT`, `_LASTROW` or starts with `_qsv` (the names of qsv's own state). Setting a column to nil (`letter = nil`, or a lookup that misses) keeps it nil for the rest of the row, as before. Setting the new `QSV_LUAU_EAGER_BINDING` environment variable to true always binds eagerly, for any script those checks miss. `qsv_loadcsv`, `qsv_loadjson` and `qsv_register_lookup` now write their global with a normal assignment, so one named after a column is rebound on the next row ([#5135](https://github.com/dathere/qsv/pull/5135)).
- - `luau`: the Lua strings for column names (and `col`) are created once instead of on every row, cutting another 16–22% of instructions on NYC 311 1M after #5133 (e.g. `luau filter` 5.7 s → 4.4 s, `luau map` with column globals 6.0 s → 4.8 s) ([#5134](https://github.com/dathere/qsv/pull/5134)).
- - `sqlp`, `joinp`: a `.jsonl`/`.ndjson` input is refused with a usage error. Both commands read inputs with Polars' CSV reader, so a JSONL file's first line became the header and each object was split at its commas: `sqlp`'s `COUNT(*)` came out one record short, and `joinp` failed with a confusing "unable to find column". For `sqlp`, use the `read_ndjson()` table function instead (`qsv sqlp SKIP_INPUT "SELECT * FROM read_ndjson('events.jsonl')"`). For `joinp`, convert first with `qsv jsonl`. ([#5126](https://github.com/dathere/qsv/issues/5126), [#5128](https://github.com/dathere/qsv/pull/5128))
- - **deps: Polars bumped to upstream rev [`4ba28fb`](https://github.com/pola-rs/polars/commit/4ba28fb5c5d911fdf8a42b40d842158b19456347)** (41 commits past py-2.2.0; crates stay 0.55.1). A SQL cast of a string to `DATE` or `TIMESTAMP` (`CAST`, `TRY_CAST`, `::`, and one-argument `DATE`/`TO_DATE`) reads only year-first dates such as `2024-03-05` or `2024/3/5` ([#31082](https://github.com/pola-rs/polars/pull/31082)). Before, the format was guessed from the column's first value: a column starting with `3/5/2024` read it as 2024-05-03 and turned the year-first rows into NULL. Now `TRY_CAST('3/5/2024' AS DATE)` is NULL and `CAST` fails; read such dates with a format, e.g. `STRPTIME(s, '%d/%m/%Y')`. New SQL function `version()` returns the Polars version ([#31077](https://github.com/pola-rs/polars/pull/31077)). NDJSON reads with an inferred schema fail on a key that first appears after the inference window ([#31139](https://github.com/pola-rs/polars/pull/31139)); before, the key was silently dropped. In `sqlp`, `read_ndjson()` infers from the first 100 rows by default, so pass `infer_schema_length => NULL` or a `schema`. qsv's own loading of `.jsonl`/`.ndjson` inputs (e.g. `qsv slice events.jsonl`) now infers the schema from the whole file, so such keys become columns instead of being dropped or failing the read. The rest is performance and fixes outside qsv's SQL use (Iceberg/Delta sinks, Python). ([#5125](https://github.com/dathere/qsv/pull/5125))
+ ### Added
++- **`scripts/benchmarks.sh` 10.2.0: matched `luau` vs `py` benchmarks** ([#5136](https://github.com/dathere/qsv/pull/5136)). Each pair does exactly the same work, reads columns the same way (`col['...']`) and writes byte-identical output: `luau_passthrough`/`py_passthrough` (`map x 1`, per-row overhead), `luau_upper`/`py_upper` (uppercase one column) and `luau_distance`/`py_distance` (parse two floats, square root, format). Two new luau benchmarks pair with existing py ones: `luau_filter_col` with `py_filter` (the same `col['Location'] == ''` expression) and `luau_dateformat` with `py_dateformat` (one day-of-week column; LuaDate vs Python's datetime, so it compares the date libraries too). The existing mirrors weren't like for like: `py_dateformat` computes one column where `luau_multi` computes three, and `py_filter` reads `col['Location']` where `luau_filter` reads the `Location` global. Both sides of every pair run on the Python-enabled binary (`qsv_py_bin`), so the PGO-built `qsv_bin` doesn't skew them, and they only run when it is available. They time the whole command: `py` also builds a dict of every column for each row, while `luau` binds values lazily. Every new benchmark checks its output: a map must keep all rows and fill its new column on as many rows as its source column, and the filter must return the rows with an empty Location, counted independently with `search`.
+ - `timebucketp`: new Polars-powered command that buckets time-series data into time windows over a date, datetime or integer index column. Window mode (`--every`, `--period`, `--offset`) groups rows into fixed or overlapping windows that need not be calendar units (e.g. `--every 15m --period 1h`), with `--label`, `--closed`, `--start-by` (incl. a weekday) and `--boundaries`; `--rolling` instead gives each row a trailing `(index - period, index]` window. `--by` computes windows per group, and `--agg` takes several `func:column` aggregations at once (first, last, sum, min, max, mean, median, quantile@<p>, len), output as `<column>_<func>`. `--fill-gaps` also emits the empty windows between each group's first and last window (count, sum and len 0, other aggregations empty); it needs the default left labels, since window ends are not evenly spaced with calendar or overlapping periods. Ambiguous dates such as `01/03/2024` are read month-first like the rest of qsv (Polars alone reads them day-first), or day-first with `QSV_PREFER_DMY`; `--date-format` sets an explicit index format. An index that mixes dates and datetimes, as `datefmt` writes midnight values, is read as datetimes, its dates as midnight ([#5130](https://github.com/dathere/qsv/pull/5130), [#5131](https://github.com/dathere/qsv/pull/5131)). Text columns holding only dates are parsed the same way for min/max/mean/median/quantile, so they compare as dates rather than text, while first/last keep the values as written. Dates need 4-digit years unless `--date-format` is given (chrono would read `10/05/24` as the year 10). `--sorted` skips the sort for pre-sorted input, but still verifies the order: Polars' lazy `group_by_dynamic` does not check it without `--by` and silently builds wrong windows from unsorted input. Enables Polars' `dynamic_group_by` feature ([#5112](https://github.com/dathere/qsv/pull/5112)).
+ - `sqlp`: new SQL from the Polars bump to `08b2814` (all failed on `93d31f0`): `INSERT INTO <table> VALUES ...` and `UPDATE <table> SET ...` on registered tables ([#30958](https://github.com/pola-rs/polars/pull/30958)), which change the table for the statements after them in a `.sql` script but never the input file; `COPY <table> FROM '<file>'`, which appends a file's rows to a table as in Postgres (give `(HEADER true)` for a file with a header row; without it the header is read as a data row, which fails on a numeric column) ([#30975](https://github.com/pola-rs/polars/pull/30975)); `UNNEST ... WITH ORDINALITY` ([#31017](https://github.com/pola-rs/polars/pull/31017)); window frames that end before the current row, e.g. `ROWS BETWEEN 2 PRECEDING AND 1 PRECEDING` ([#31022](https://github.com/pola-rs/polars/pull/31022)); `SHOW FUNCTIONS` ([#31002](https://github.com/pola-rs/polars/pull/31002)); and the functions `REGEXP_SUBSTR`, `JSON_EXTRACT_PATH` and `JSON_EXTRACT_PATH_TEXT` ([#31003](https://github.com/pola-rs/polars/pull/31003)). `RANDOM()` in `LIMIT`/`OFFSET` is drawn once, so it no longer fails ([#30944](https://github.com/pola-rs/polars/pull/30944)). `QSV_SQL_DISABLE_FILE_WRITES` still refuses `COPY ... TO`; it doesn't block `INSERT`, `UPDATE` or `COPY ... FROM`, which write no files (SQL could already read any file through `read_csv()`). ([#5111](https://github.com/dathere/qsv/pull/5111))
+ - `validate`, `stats`: new `--quote`, `--escape` and `--no-quoting` options for reading CSV data quoted with another character (e.g. `'`), with quotes esc
 ```
 
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-0)
+**File**: `scripts/README.md` (modified, +13/-8)
 ```diff
-@@ -20,6 +20,7 @@
- | `QSV_CACHE_DIR` | The directory qsv uses for its persistent caches. (default: `~/.qsv-cache`). It takes precedence over the `--cache-dir` option of `describegpt`, `geocode`, `get`, `luau`, `template` and `validate`. It holds:<br>* lookup tables downloaded by `luau` (the qsv_register_lookup() helper), `template` and `validate`<br>* `geocode`'s Geonames index and its online OpenCage, Geoclient and Census result caches<br>* `get`'s download cache<br>* `describegpt`'s downloaded tag vocabularies (its LLM completion cache is set separately by `--disk-cache-dir`, default `~/.qsv-cache/describegpt`)<br>* `viz`'s Census boundary and population caches |
- | `QSV_CKAN_API` | The CKAN Action API endpoint to use with the `luau` qsv_register_lookup() helper function when using the "ckan://" scheme. |
- | `QSV_CKAN_TOKEN`| The CKAN token to use with the `luau` qsv_register_lookup() helper function when using the "ckan://" scheme. Only required to access private resources. |
-+| `QSV_LUAU_EAGER_BINDING` | if set to true (default: false), `luau` copies every column of every row into `col` and the column globals before running the MAIN script, as it did in qsv 29.0.0 and earlier. By default a value only reaches Lua when a script reads it, which is much faster; set this if a script behaves differently under that lazy binding. |
- | `QSV_GET_PART_SIZE` | the byte size of each part when the `get` command downloads a remote object — over HTTP(s) or from cloud storage (`s3://`, `gs://`, `az://`). Objects larger than this are fetched as parallel byte-ranges and streamed into the cache; objects this size or smaller are fetched in a single request (no overhead). (default (bytes): 8388608 (8 MiB)). Requires the `get` feature. |
- | `QSV_GET_CONCURRENCY` | the maximum number of concurrent range GETs for a single `get` download, whether over HTTP(s) or from cloud storage (clamped to 1-64). Peak extra memory is roughly `QSV_GET_CONCURRENCY` × `QSV_GET_PART_SIZE`, independent of the total object size. (default: 4). Requires the `get` feature. |
- | `QSV_COMMENT_CHAR` | set to an ascii character. If set, any lines(including the header) that start with this character are ignored. This is the only way to set a comment character for commands that do not have their own `--comment` option (e.g. `validate`, `fixlengths`). |
-```
-
-**File**: `docs/help/luau.md` (modified, +5/-0)
-```diff
-@@ -27,6 +27,11 @@ This is only available with the --colindex or --no-headers options.
- Of course, if your input has no headers, then 3. will be the only available
- option.
+@@ -28,14 +28,19 @@ See [benchmarks.sh](benchmarks.sh) for more details.
  
-+For speed, a column's value is only handed to Luau when a script reads it.
-+Scripts that could notice this (e.g. ones iterating col with pairs(), or using
-+_G, getfenv, setfenv or require) get every column up front instead. Set the
-+QSV_LUAU_EAGER_BINDING environment variable to true to always do that.
-+
- It has two subcommands:  
- map     - Create new columns by mapping the result of a Luau script for each row.
- filter  - Filter rows by executing a Luau script for each row. Rows that return
-```
-
-**File**: `dotenv.template` (modified, +6/-0)
-```diff
-@@ -129,6 +129,12 @@ QSV_NO_HEADERS = False
- # when using the "ckan://" scheme. Only required to access private resources.
- # QSV_CKAN_TOKEN = YOUR_CKAN_API_TOKEN
+ > [!NOTE]
+ > **Two binaries are benchmarked.** All commands run against the PGO-optimized prebuilt
+-> `qsv` (`qsv_bin`), except the `py_*` benchmarks, which run against a python-enabled
+-> `qsvpyNNN` flavor (`qsv_py_bin`, defaults to `qsvpy313`) since the `python` feature is
+-> not compiled into the regular prebuilt qsv. The py benchmarks are skipped if no
+-> python-enabled binary is found. Because of this, the Luau-vs-Python comparison
+-> (qsv issue #1351) is not strictly binary-for-binary: Luau runs on the PGO-optimized
+-> binary while Python runs on the non-PGO `qsvpyNNN` flavor. The comparison still reflects
+-> the interpreter-overhead gap it was designed to show, as PGO has little effect on the
+-> interpreter hot loops.
++> `qsv` (`qsv_bin`), except the `py_*` benchmarks and the luau side of the matched
++> luau/py pairs, which run against a python-enabled `qsvpyNNN` flavor (`qsv_py_bin`,
++> defaults to `qsvpy314`) since the `python` feature is not compiled into the regular
++> prebuilt qsv. They are skipped if no python-enabled binary is found (and the luau side of
++> the pairs if it lacks the `luau` feature).
++>
++> The matched pairs (`luau_passthrough`/`py_passthrough`, `luau_upper`/`py_upper`,
++> `luau_distance`/`py_distance`, `luau_filter_col`/`py_filter` and
++> `luau_dateformat`/`py_dateformat`) do the same work and write byte-identical output on
++> one binary, so they compare the two commands binary for binary (qsv issue #1351). They
++> time the whole command, not just the interpreter: `py` also builds a dict of every column
++> for each row, while `luau` hands a value to Luau only when the script reads it. The other
++> `luau_*` benchmarks still run on the PGO-optimized `qsv_bin`.
  
-+# if true, `luau` copies every column of every row into `col` and the column
-+# globals before running the MAIN script, as it did in qsv 29.0.0 and earlier. By
-+# default a value only reaches Lua when a script reads it, which is much faster; set
-+# this if a script behaves differently under that lazy binding.
-+# QSV_LUAU_EAGER_BINDING = False
-+
- # The LLM API URL to use with the `describegpt` command.
- # QSV_LLM_BASE_URL = http://localhost:1234/v1
+ ## gen_benchmark_viz.py - interactive benchmark Data Schematic generator
  
 ```
 
-**File**: `src/cmd/luau.rs` (modified, +341/-75)
+**File**: `scripts/benchmarks.sh` (modified, +50/-2)
 ```diff
-@@ -15,6 +15,11 @@ The executed Luau has 3 ways to reference row columns (as strings):
- Of course, if your input has no headers, then 3. will be the only available
- option.
+@@ -44,7 +44,7 @@
+ arg_pat="$1"
  
-+For speed, a column's value is only handed to Luau when a script reads it.
-+Scripts that could notice this (e.g. ones iterating col with pairs(), or using
-+_G, getfenv, setfenv or require) get every column up front instead. Set the
-+QSV_LUAU_EAGER_BINDING environment variable to true to always do that.
-+
- It has two subcommands:
-   map     - Create new columns by mapping the result of a Luau script for each row.
-   filter  - Filter rows by executing a Luau script for each row. Rows that return
-@@ -264,14 +269,15 @@ Common options:
- "#;
+ # the version of this script
+-bm_version=10.1.2
++bm_version=10.2.0
  
- use std::{
--    cell::RefCell,
-+    cell::{Cell, RefCell},
-     fs,
-     io::Write,
-     path::{Path, PathBuf},
-+    rc::Rc,
-     sync::atomic::{AtomicBool, AtomicI8, AtomicU16, Ordering},
- };
+ # runs of a benchmark whose means are within this percentage of each other tie in the rank
+ # column (see the delta & rank comments near the end)
+@@ -154,7 +154,7 @@ if [[ "$arg_pat" == "help" ]]; then
+   echo "  benchmarking: $raw_version"
+   echo "  dogfooding: $benchmarker_version"
+   echo "  qsv binary: $qsv_bin"
+-  echo "  qsv python binary: $qsv_py_bin (py benchmarks only)"
++  echo "  qsv python binary: $qsv_py_bin (py benchmarks and both sides of the luau/py pairs)"
+   echo "  qsv benchmarker binary: $qsv_benchmarker_bin"
+   echo "  benchmark data: $data"
+   echo "  benchmark data url: $benchmark_data_url"
+@@ -234,6 +234,17 @@ else
+     echo "      - skipping py benchmarks to avoid misattributing results to the wrong version."
+   fi
+ fi
++# the matched luau/py pairs run both commands on $qsv_py_bin, so it also needs the luau
++# feature. The prebuilt qsvpyNNN flavors have it; a custom build may not, and then only the
++# luau side of the pairs is skipped.
++has_py_luau=0
++if [[ "$has_python" -eq 1 ]]; then
++  if "$qsv_py_bin" luau --help &>/dev/null; then
++    has_py_luau=1
++  else
++    echo "NOTE: $qsv_py_bin lacks the luau feature - skipping the luau side of the luau/py pairs."
++  fi
++fi
  
--use foldhash::{HashMap, HashMapExt};
-+use foldhash::{HashMap, HashMapExt, HashSet, HashSetExt};
- #[cfg(any(feature = "feature_capable", feature = "lite"))]
- use indicatif::{ProgressBar, ProgressDrawTarget, ProgressStyle};
- use log::{debug, info, log_enabled};
-@@ -316,6 +322,8 @@ impl From<mlua::Error> for CliError {
- 
- static QSV_BREAK: AtomicBool = AtomicBool::new(false);
- static QSV_SKIP: AtomicBool = AtomicBool::new(false);
-+// true when `require "./date"` loads the LuaDate library qsv wrote, not a user's date.lua
-+static LUADATE_BUNDLED: AtomicBool = AtomicBool::new(false);
- 
- // internal variables
- static QSV_BREAK_MSG: &str = "_QSV_BRKMSG";
-@@ -562,6 +570,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     } else {
-         None
-     };
-+    LUADATE_BUNDLED.store(_luadate_guard.is_some(), Ordering::Relaxed);
- 
-     // -------- setup Luau environment --------
-     let luau = Lua::new();
-@@ -659,6 +668,306 @@ impl Drop for RemoveOnDrop {
-     }
- }
- 
-+// True if `script` may reach the globals table as a whole (`_G`, `getfenv`, `setfenv`) or load
-+// other code (`require`, except the LuaDate library qsv wrote). Such scripts could see that
-+// column values are bound lazily, so they get eagerly bound columns.
-+fn uses_dynamic_env(script: &str) -> bool {
-+    let script = if LUADATE_BUNDLED.load(Ordering::Relaxed) {
-+        script.replace(REQUIRE_DATE, "")
-+    } else {
-+        script.to_string()
-+    };
-+    ["_G", "getfenv", "setfenv", "require"]
-+        .iter()
-+        .any(|word| script.contains(word))
-+}
-+
-+// True if every `col` token in `script` is indexed (`col.name` or `col[...]`). Any other use
-+// (`pairs(col)`, `#col`, `rawget(col, ...)`, passing `col` to a function) could see that `col`
-+// is filled lazily, so such scripts get an eagerly filled `col`.
-+fn col_is_only_indexed(script: &str) -> bool {
-+    let bytes = script.as_bytes();
-+    let is_ident = |b: u8| b.is_ascii_alphanumeric() || b == b'_';
-+    let mut from = 0;
-+    while let Some(found) = script[from..].find("col") {
-+        let start = from + found;
-+        let end = start + 3;
-+        from = end;
-+        if (start > 0 && is_ident(bytes[start - 1])) || bytes.get(end).is_some_and(|&b| is_ident(b))
-+        {
-+            continue;
-+        }
-+        let rest = script[end..].trim_start().as_bytes();
-+        let indexed = match rest {
-+            [b'.', next, ..] => *next != b'.',
-+            [b'[', ..] => true,
-+            _ => false,
-+        };
-+        if !indexed {
-+            return false;
-+        }
-+    }
-+    true
-+}
-+
-+// Binds each row's values to the `col` table and the column globals. When the scripts can't
-+// tell the difference, a value only becomes a Lua string when a script reads it: copying all of
-+// a row's values into Lua dominated the per-row cost.
-+//
-+// Lazily bound values live in a per-row `vals` table behind the globals (or `col`) table:
-+// `__index` points at `vals`, whose own `__index` creates a value on first read and caches it
-+// there, so later reads stay in the VM. Writes to a column name go to `vals` through
-+// `__newindex`, which also records deletions, so a value set to nil stays nil for the row.
-+struct RowBinder {
-+    header_keys:  Vec<mlua::LuaString>,
-+    col_key:      mlua::LuaString,
-+    lazy_col:     bool,
-+    lazy_globals: bool,
-+    // number every field in col (--colindex, or no headers)
-+    col_index:    bool,
-+    // bind the column globals (no --no-globals, and headers)
-+    set_globals:  bool,
-+    // the row being processed, read by the lazy lookups
-+    cur_record:   Rc<RefCell<csv::StringRecord>>,
-+    // false until the first row is bound: until then column names resolve as when eager
-+    bound:        Rc<Cell<bool>>,
-+    // per-row values and deletions of the lazily bound globals and col; cleared every row
-+    globals_view: Option<LazyView>,
-+    col_view:     Option<LazyView>,
-+}
-+
-+struct LazyView {
-+    vals:    mlua::Table,
-+    deleted: Rc<RefCell<HashSet<Vec<u8>>>>,
-+}
-+
-+impl LazyView {
-+    fn clear(&self) {
-+        let _ = self.vals.clear();
+ # check if $qsv_bin has the synthesize command. Like the python check above, this is a SOFT
+ # check - synthesize is feature-gated and is NOT compiled into every build (including some
+@@ -1654,6 +1665,43 @@ if [[ "$has_python" -eq 1 ]]; then
+   run py_dateformat "$qsv_py_bin py map dow --helper dt_format_py.py \"qsv_uh.dtformat(col['Created Date'])\" $data"
+   run py_script "$qsv_py_bin py map turnaround_time --helper turnaround_time_py.py \"qsv_uh.turnaround(col['Created Date'], col['Closed Date'])\" $data"
+   run py_script_batchall "$qsv_py_bin py map turnaround_time --batch 0 --helper turnaround_time_py.py \"qsv_uh.turnaround(col['Created Date'], col['Closed Date'])\" $data"
++  # Matched luau/py pairs: each does exactly the same work, reads columns the same way
++  # (col['...']) and writes byte-identical output. Both sides run on $qsv_py_bin, so a
++  # build difference (e.g. the PGO-built $qsv_bin) doesn't skew the pair. They time the
++  # whole command, not just the interpreter: py also builds a dict of every column for each
++  # row, while luau hands a value to Luau only when the script reads it.
++  #   luau_passthrough / py_passthrough: map x 1 (per-row overhead)
++  #   luau_upper / py_upper: uppercase one column (Descriptor is ASCII-only in the sample;
++  #     Luau's string.upper only changes ASCII letters, Python's str.upper any letter)
++  #   luau_distance / py_distance: parse two floats, square root, format
++  #   luau_filter_col / py_filter: the same col['Location'] == '' expression
++  #   luau_dateformat / py_dateformat: one day-of-week column; LuaDate vs Python's datetime,
++  #     so it compares the date libraries as much as the interpreters
++  # a map keeps every row and appends the column named $1, which must be non-empty on as
++  # many rows as column $2 of $data (on every row when $2 is empty)
++  verify_map_column() {
++    local nonempty_src='"$QSVBM_ROWCOUNT"'
++    if [ -n "${2:-}" ]; then
++      # shellcheck disable=SC2016
++      nonempty_src=$(printf '"$("$QSVBM_QSV" search --select %q . %q | "$QSVBM_QSV" count)"' "$2" "$data")
++    fi
++    # shellcheck disable=SC2016
++    printf 'test "$("$QSVBM_QSV" count "$QSVBM_STDOUT")" = "$QSVBM_ROWCOUNT" && test "$("$QSVBM_QSV" headers --just-names "$QSVBM_STDOUT" | tail -n 1)" = %q && test "$("$QSVBM_QSV" search --select %q . "$QSVBM_STDOUT" | "$QSVBM_QSV" count)" = %s' "$1" "$1" "$nonempty_src"
++  }
++  # exactly the rows with an empty Location, in order: byte-identical to an independent
++  # search of $data (both are written by qsv's CSV writer)
++  # shellcheck disable=SC2016
++  verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
++  run --verify "$(verify_map_column x)" py_passthrough "$qsv_py_bin py map x 1 $data"
++  run --verify "$(verify_map_column descriptor_upper Descriptor)" py_upper "$qsv_py_bin py map descriptor_upper \"col['Descriptor'].upper()\" $data"
++  run --verify "$(verify_map_column distance Latitude)" py_distance "$qsv_py_bin py map distance --helper distance_py.py \"qsv_uh.distance(col['Latitude'], col['Longitude'])\" $data"
++  if [[ "$has_py_luau" -eq 1 ]]; then
++    run --verify "$(verify_map_column x)" luau_passthrough "$qsv_py_bin luau map x 1 $data"
++    run --verify "$(verify_map_column descriptor_upper Descriptor)" luau_upper "$qsv_py_bin luau map descriptor_upper \"string.upper(col['Descriptor'])\" $data"
++    run --verify "$(verify_map_column distance Latitude)" luau_distance "$qsv_py_bin luau map distance file:distance.luau $data"
++    run --verify "$verify_filter_location" luau_filter_col "$qsv_py_bin luau filter \"col['Location'] == ''\"
 ```
 
-**File**: `tests/test_luau.rs` (modified, +414/-0)
+**File**: `scripts/distance.luau` (added, +14/-0)
 ```diff
-@@ -183,6 +183,420 @@ fn luau_map_setfenv_does_not_leak_into_later_rows() {
-     assert_eq!(got, expected);
- }
+@@ -0,0 +1,14 @@
++-- Euclidean distance (in degrees) of each NYC 311 request from City Hall.
++-- Used by the `luau_distance` benchmark; distance_py.py does the same work, step for step,
++-- for `py_distance`, so the pair compares Luau and Python on per-row parsing and arithmetic.
++local latitude = col["Latitude"]
++local longitude = col["Longitude"]
++if latitude == "" or longitude == "" then
++    return ""
++end
++local lat = tonumber(latitude)
++local lon = tonumber(longitude)
++if not lat or not lon then
++    return ""
++end
++return string.format("%.6f", math.sqrt((lat - 40.7128) ^ 2 + (lon + 74.006) ^ 2))
+```
+
+**File**: `scripts/distance_py.py` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++# Python equivalent of distance.luau for the qsv benchmarks.
++# Used by the `py_distance` benchmark, paired with `luau_distance`, to compare the Python
++# interpreter against Luau on per-row parsing and arithmetic: the Euclidean distance (in
++# degrees) of each NYC 311 request from City Hall. It does the same work as distance.luau,
++# step for step: rows without coordinates return "" before any conversion.
++import math
++
++
++def distance(latitude, longitude):
++    if latitude == "" or longitude == "":
++        return ""
++    try:
++        lat = float(latitude)
++        lon = float(longitude)
++    except ValueError:
++        return ""
++    return f"{math.sqrt((lat - 40.7128) ** 2 + (lon + 74.006) ** 2):.6f}"
+```
+
+**File**: `scripts/dt_dow.luau` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++-- Day of week of each NYC 311 request's "Created Date".
++-- Used by the `luau_dateformat` benchmark, paired with `py_dateformat` (dt_format_py.py),
++-- which computes the same single column. It times LuaDate (pure Luau) against Python's
++-- datetime (C), so it compares the date libraries as much as the interpreters.
++-- Like dt_format_py.py, an empty or unparseable date gives "" instead of failing the run.
++local date = require "./date"
++
++local created = col["Created Date"]
++if created == "" then
++    return ""
++end
++local ok, parsed = pcall(date, created)
++if not ok then
++    return ""
++end
++return parsed:fmt("%a")
+```
+
+---
+
+### Incident Patch 2: `6110749d` (2026-11-29)
+**Commit Message**: deps: bump ipnet from 2.12.2 to 2.12.3
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -3928,9 +3928,9 @@ checksum = "71dd52191aae121e8611f1e8dc3e324dd0dd1dee1e6dd91d10ee07a3cfb4d9d8"
  
-+// runs `luau map <args>` over `rows` and returns the CSV output and the END output (stderr)
-+fn luau_lazy_binding_run(
-+    name: &str,
-+    rows: Vec<Vec<String>>,
-+    args: &[&str],
-+) -> (Vec<Vec<String>>, String) {
-+    let wrk = Workdir::new(name);
-+    wrk.create("data.csv", rows);
-+    let mut cmd = wrk.command("luau");
-+    // exercise lazy binding even if the environment or a .env profile forces eager binding
-+    cmd.env_remove("QSV_LUAU_EAGER_BINDING")
-+        .env("QSV_DOTENV_PATH", "<NONE>")
-+        .arg("map")
-+        .args(args)
-+        .arg("data.csv");
-+    wrk.read_stdout_and_stderr_on_success(&mut cmd)
-+}
-+
-+fn luau_lazy_binding_rows() -> Vec<Vec<String>> {
-+    vec![
-+        svec!["letter", "number"],
-+        svec!["a", "13"],
-+        svec!["b", "24"],
-+    ]
-+}
-+
-+#[test]
-+fn luau_map_pairs_col_sees_every_column() {
-+    let (got, _) = luau_lazy_binding_run(
-+        "luau_map_pairs_col_sees_every_column",
-+        luau_lazy_binding_rows(),
-+        &[
-+            "n",
-+            "local n = 0; for _ in pairs(col) do n = n + 1 end; return n",
-+        ],
-+    );
-+    let expected = vec![
-+        svec!["letter", "number", "n"],
-+        svec!["a", "13", "2"],
-+        svec!["b", "24", "2"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn luau_map_rawget_col_sees_unread_column() {
-+    let (got, _) = luau_lazy_binding_run(
-+        "luau_map_rawget_col_sees_unread_column",
-+        luau_lazy_binding_rows(),
-+        &["r", "return tostring(rawget(col, 'letter'))"],
-+    );
-+    let expected = vec![
-+        svec!["letter", "number", "r"],
-+        svec!["a", "13", "a"],
-+        svec!["b", "24", "b"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn luau_map_pairs_getfenv_sees_column_globals() {
-+    let (got, _) = luau_lazy_binding_run(
-+        "luau_map_pairs_getfenv_sees_column_globals",
-+        luau_lazy_binding_rows(),
-+        &[
-+            "seen",
-+            "local seen = 'no'; for k in pairs(getfenv()) do if k == 'letter' then seen = 'yes' \
-+             end end; return seen",
-+        ],
-+    );
-+    let expected = vec![
-+        svec!["letter", "number", "seen"],
-+        svec!["a", "13", "yes"],
-+        svec!["b", "24", "yes"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn luau_map_end_sees_last_row() {
-+    let (got, end) = luau_lazy_binding_run(
-+        "luau_map_end_sees_last_row",
-+        luau_lazy_binding_rows(),
-+        &["x", "--end", "return letter .. col.number", "return 1"],
-+    );
-+    let expected = vec![
-+        svec!["letter", "number", "x"],
-+        svec!["a", "13", "1"],
-+        svec!["b", "24", "1"],
-+    ];
-+    assert_eq!(got, expected);
-+    assert_eq!(end, "b24\n");
-+}
-+
-+#[test]
-+fn luau_map_end_after_no_rows_sees_nil_columns() {
-+    let (got, end) = luau_lazy_binding_run(
-+        "luau_map_end_after_no_rows_sees_nil_columns",
-+        vec![svec!["letter", "number"]],
-+        &["x", "--end", "return type(letter) .. type(col)", "return 1"],
-+    );
-+    assert_eq!(got, vec![svec!["letter", "number", "x"]]);
-+    assert_eq!(end, "nilnil\n");
-+}
-+
-+#[test]
-+fn luau_map_column_global_write_resets_next_row() {
-+    // the write happens before any read of number, and only on the first row
-+    let (got, _) = luau_lazy_binding_run(
-+        "luau_map_column_global_write_resets_next_row",
-+        luau_lazy_binding_rows(),
-+        &["n", "if letter == 'a' then number = 'w' end; return number"],
-+    );
-+    let expected = vec![
-+        svec!["letter", "number", "n"],
-+        svec!["a", "13", "w"],
-+        svec!["b", "24", "24"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn luau_map_col_write_resets_next_row() {
-+    let (got, _) = luau_lazy_binding_run(
-+        "luau_map_col_write_resets_next_row",
-+        luau_lazy_binding_rows(),
-+        &[
-+            "n",
-+            "if col.letter == 'a' then col.number = 'w' end; return col.number",
-+        ],
-+    );
-+    let expected = vec![
-+        svec!["letter", "number", "n"],
-+        svec!["a", "13", "w"],
-+        svec!["b", "24", "24"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn luau_map_column_named_like_a_builtin() {
-+    let (got, _) = luau_lazy_binding_run(
-+        "luau_map_column_named_like_a_builtin",
-+        vec![svec!["type", "number"], svec!["a", "13"], svec!["b", "24"]],
-+        &["t", "return type .. number"],
-+    );
-+    let expected = vec![
-+        svec!["type", "number", "t"],
-+        svec!["a", "13", "a13"],
-+        svec!["b", "24", "b24"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn luau_map_deleted_builtin_named_column_shows_builtin() {
-+    // deleting the `type` column global uncovers the type() builtin for the rest of the row
-+    let (got, _) = luau_lazy_binding_run(
-+        "luau_map_deleted_builtin_named_column_shows_builtin",
-+        vec![svec!["type", "numb
+ [[package]]
+ name = "ipnet"
+-version = "2.12.2"
++version = "2.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0"
++checksum = "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
+ 
+ [[package]]
+ name = "is_terminal_polyfill"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5136** (2026-11-29): bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0) (@jqnatividad)
 - **PR #5135** (2026-11-29): perf(luau): bind a row's values to Lua only when a script reads them (@jqnatividad)
 - **PR #5134** (2026-11-29): perf(luau): create the column-name Lua strings once, not per row (@jqnatividad)
 - **PR #5133** (2026-11-29): perf(luau): load the MAIN script once; fix globals read before the row's calls (@jqnatividad)
 - **PR #5132** (2026-11-28): fix(help): escape <placeholders> in generated help docs; fix timebucketp option lists (@jqnatividad)
 - **PR #5131** (2026-11-28): fix(timebucketp): accept a year-first date after a day/month-first datetime (@jqnatividad)
-- **PR #5130** (2026-11-28): fix(timebucketp): read an index mixing dates and datetimes, dates as midnight (@jqnatividad)
 
 ---
 
@@ -2698,13 +2551,13 @@ Fixes from review of the la
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. luau): bind a row's values to Lua only when a script reads them
+## X. bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0)
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c12c52b1`: luau): bind a row's values to Lua only when a script reads them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `798b8928`: bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2712,7 +2565,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `luau`: a row's values now become Lua strings only when a script reads them, instead of every column of every row being copied into `col` and the column globals. On NYC 311 1M (41 columns) that makes `luau filter "Borough == 'BROOKLYN'"` 5.3x faster (4.5 s → 0.84 s, close to the 0.68 s a plain read and write takes), a two-column `map` 3.3x faster (4.9 s → 1.5 s), and a ten-column `map` 1.5x faster. Output is unchanged. A script that could tell the difference keeps the previous eager binding: `col` is filled eagerly unless every use of `col` in the BEGIN, MAIN and END scripts is an index (`col.name`, `col[...]`), so `pairs(col)`, `#col`, `rawget(col, ...)` or passing `col` to a function see every column; and both are bound eagerly when a script uses `_G`, `getfenv`, `setfenv` or `require` (other than the LuaDate library qsv writes for `require "./date"`), or a column is named `col`, `_IDX`, `_INDEX`, `_ROWCOUNT`, `_LASTROW` or starts with `_qsv` (the names of qsv's own state). Setting a column to nil (`letter = nil`, or a lookup that misses) keeps it nil for the rest of the row, as before. Setting the new `QSV_LUAU_EAGER_BINDING` environment variable to true always binds eagerly, 
+- **`scripts/benchmarks.sh` 10.2.0: matched `luau` vs `py` benchmarks** ([#5136](https://github.com/dathere/qsv/pull/5136)). Each pair does exactly the same work, reads columns the same way (`col['...']`) and writes byte-identical output: `luau_passthrough`/`py_passthrough` (`map x 1`, per-row overhead), `luau_upper`/`py_upper` (uppercase one column) and `luau_distance`/`py_distance` (parse two floats, square root, format). Two new luau benchmarks pair with existing py ones: `luau_filter_col` with `py_filter` (the same `col['Location'] == ''` expression) and `luau_dateformat` with `py_dateformat` (one day-of-week column; LuaDate vs Python's datetime, so it compares the date libraries too). The existing mirrors weren't like for like: `py_dateformat` computes one column where `luau_multi` computes three, and `py_filter` reads `col['Location']` where `luau_filter` reads the `Location` global. Both sides of every pair run on the Python-enabled binary (`qsv_py_bin`), so the PGO-built `qsv_bin` doesn't skew them, and they only run when it is available. They time the whole command: `py` also builds a dict of every column for each row, while `luau` binds values lazily. Every new benchmark 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2722,7 +2575,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c12c52b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `798b8928` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T16:37:53.578Z",
+  "last_updated": "2026-11-29T16:55:36.420Z",
   "directives": [
     {
       "id": "CD-001",
@@ -77145,14 +77145,14 @@
       "staged_date": "2026-11-28"
     },
     {
-      "id": "CD-4NTN",
+      "id": "CD-YM28",
       "directive_title": "Exercise the managed shell finalizer in both platform fixtures",
-      "source_repo": "hmbown-codewhale-learnings",
+      "source_repo": "codewhale-hq-codewhale-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4NTN-exercise-the-managed-shell-finalizer-in-both-platform-fixtures.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YM28-exercise-the-managed-shell-finalizer-in-both-platform-fixtures.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-28",
+      "date_staged": "2026-11-29",
       "domain_letter": "G"
     },
     {
@@ -80632,6 +80632,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E6F10A-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-YD7W",
+      "directive_title": "bump github/codeql-action from 4.39.3 to 4.39.4",
+      "source_repo": "zeromicro/go-zero",
+      "source_commit": "d239f15d",
+      "staged_file": "11_INBOX/candidate-directives/CD-YD7W-bump-github-codeql-action-from-4-39-3-to-4-39-4.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YISP",
+      "directive_title": "add matched luau vs py benchmarks (benchmarks.sh 10.2.0)",
+      "source_repo": "dathere/qsv",
+      "source_commit": "798b8928",
+      "staged_file": "11_INBOX/candidate-directives/CD-YISP-add-matched-luau-vs-py-benchmarks-benchmarks-sh-10-2-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-02CFBB",
+      "directive_title": "Exercise the managed shell finalizer in both platform fixtures",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "codewhale-hq-codewhale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-02CFBB-exercise-the-managed-shell-finalizer-in-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-YO6C",
+      "directive_title": "deps): bump github/codeql-action from 4.39.3 to 4.39.4",
+      "source_repo": "zeromicro-go-zero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YO6C-deps-bump-github-codeql-action-from-4-39-3-to-4-39-4.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
     }
   ]
 }

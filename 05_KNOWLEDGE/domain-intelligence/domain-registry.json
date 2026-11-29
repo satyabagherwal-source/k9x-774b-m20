@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T16:37:53.889Z",
+  "last_updated": "2026-11-29T16:55:36.705Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -13024,8 +13024,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "6b3b177766367af1b0969af891e0cc6d9faf1ed4ebb07b5760f81288c1fd764a",
-      "created_at": "2026-11-29T15:46:04.439Z"
+      "content_hash": "7f783f1ab17543ac31d28981fbd6b0d2037950e9a7516c8b526ab2e2e5169eb1",
+      "created_at": "2026-11-29T16:55:29.744Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13120,8 +13120,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "927fb6b3421ed625052e6eb07b28bc25d64da6bbe3ee516bf7e317e08e4c896a",
-      "created_at": "2026-11-19T13:35:26.534Z"
+      "content_hash": "5ae30bad351ac0fba566de8bd2773d2ae78d86dc6ad77f9ed51f87f871651be6",
+      "created_at": "2026-11-29T16:55:22.522Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -13189,8 +13189,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "d2b3c571031a7ba1256002b3ac5ee22ebc5998b866c32f46867fbf0de69a2919",
-      "created_at": "2026-11-19T13:35:30.332Z"
+      "content_hash": "f414c1844836cdfb31fc4304ab0997fbb407ee46aadfc6cece22cfa4b9263b73",
+      "created_at": "2026-11-29T16:55:36.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -13363,8 +13363,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-2.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-research-knowledge-intelligence-meituan-longcat-l.md",
       "repository": "meituan-longcat/LongCat-2.5",
-      "content_hash": "09b0a13aa0899f8f867fd44b474bd2133a323a5b3156498f54ee4e71b583e436",
-      "created_at": "2026-11-26T04:30:48.999Z"
+      "content_hash": "e7f9eee6155477433cd355281793829f3bead3759ba0b33947f2719c5ca8e4b8",
+      "created_at": "2026-11-29T16:55:11.875Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants",
@@ -13432,8 +13432,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-2.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-learnings-research-knowledge-intelligence-hf-meit.md",
       "repository": "hf-meituan-longcat-longcat-2.5-learnings",
-      "content_hash": "9088170f6348a846a04004538a9ad42f57edb35e376b4be444a376aa07c5225c",
-      "created_at": "2026-11-26T04:31:03.150Z"
+      "content_hash": "75549ad8cd8d3b20ce51d415f801e50111acf81c147c8163b6e8be39f43a131a",
+      "created_at": "2026-11-29T16:55:35.174Z"
     },
     "DOM-D-0D55DB0B": {
       "record_id": "DOM-D-0D55DB0B",
@@ -16806,10 +16806,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "8665badaa9c0e895c281de97b3f032471f5a912b7b888b51765e5d6f7d0a5a1a",
-      "created_at": "2026-11-28T18:36:16.571Z"
+      "content_hash": "d0564c77cef17520baed8323aaf6e8da6ae309fdafabbe1008c5db4c4d9227b3",
+      "created_at": "2026-11-29T16:55:14.349Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -16817,8 +16817,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "8cb888ba30a2ce82bbd6caf6fb841f775e924328b6ff7defede122a0b500402f",
-      "created_at": "2026-11-27T09:17:47.846Z"
+      "content_hash": "b984a4d7da126c6949517f03f89eead6e9a6760ef1bd0efcb76b9949b58eec5c",
+      "created_at": "2026-11-29T16:55:33.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
