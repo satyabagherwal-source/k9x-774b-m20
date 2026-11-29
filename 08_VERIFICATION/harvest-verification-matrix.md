@@ -14278,3 +14278,5 @@
 | `CYCLE-20261129-CGEI` | `2026-11-29T06:22:28.362Z` | `microsoft/Mage-VL-Cowork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md` | Yes (`41a109a8...`) |
 | `CYCLE-20261129-CR4J` | `2026-11-29T06:22:42.259Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11195` | Yes (`20f41c30...`) |
 | `CYCLE-20261129-P6PL` | `2026-11-29T06:32:22.329Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`614c56f8...`) |
+| `CYCLE-20261129-0SEC` | `2026-11-29T06:41:23.652Z` | `moonshotai/Kimi-K3.1-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md` | Yes (`e6f397d4...`) |
+| `CYCLE-20261129-151O` | `2026-11-29T06:41:40.044Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11212` | Yes (`d3eba095...`) |

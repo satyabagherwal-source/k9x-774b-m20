@@ -14311,3 +14311,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-11-29T06:22:28.367Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `3274d1e6` | Multi-dimensional audit evidence | 2026-11-29T06:22:42.264Z |
 | `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-29T06:32:22.335Z |
+| `learn-huggingface-moonshotai-kimi-k3-1-pro` | `https://huggingface.co/moonshotai/Kimi-K3.1-Pro` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-11-29T06:41:23.656Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `d53ddd4a` | Multi-dimensional audit evidence | 2026-11-29T06:41:40.048Z |

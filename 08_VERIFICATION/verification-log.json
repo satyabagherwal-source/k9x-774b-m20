@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-DRNJ",
-    "timestamp": "2026-11-27T09:08:06.847Z",
-    "repository": "abue-ammar/tinycast",
-    "learningId": "learn-github-abue-ammar-tinycast",
-    "contentHash": "942bddd7c8c32cbbc548f56cf01ebc042288c6136424e27447cf7ea7cba931f1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-PTT5",
-    "timestamp": "2026-11-27T09:17:29.513Z",
-    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-    "contentHash": "48821d6d458bb60fbde668797e7eb5a12eadb6472b0c5dda0599e4ccb9b6eaec",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-PWFP",
     "timestamp": "2026-11-27T09:17:32.917Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7492,6 +7462,36 @@
     "contentHash": "614c56f8f5504fd38e11cbf4c8145551ca741954fa7e045f84caaae41911db21",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-0SEC",
+    "timestamp": "2026-11-29T06:41:23.652Z",
+    "repository": "moonshotai/Kimi-K3.1-Pro",
+    "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
+    "contentHash": "e6f397d4f84db70993a5e6c3f8e47aff98822ac4a9cb5e28c2f181cb7e8e5db7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-151O",
+    "timestamp": "2026-11-29T06:41:40.044Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "d3eba0950886933877600dda53534340505e3162860f7af3256d3e968eaf978e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

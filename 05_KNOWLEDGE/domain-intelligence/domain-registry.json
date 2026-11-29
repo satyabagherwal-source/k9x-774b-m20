@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T06:32:36.952Z",
+  "last_updated": "2026-11-29T06:41:46.981Z",
   "total_records": 2947,
   "domains": {
     "A": {
@@ -10988,8 +10988,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "4cfa921100197b6c7efcfcd160cb0d77439668c4951cac4c00e01957c583ddff",
-      "created_at": "2026-11-28T07:13:05.464Z"
+      "content_hash": "0acde11750941dc3c1a4426e3c81f6b86b4fbdc36fb247306ef1b30eb98663e3",
+      "created_at": "2026-11-29T06:41:40.637Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -12338,8 +12338,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "fe55ae3f0a45c56b6fad5f894e47bea4ebdc5ec6dc083756779b11dc0983d809",
-      "created_at": "2026-11-29T06:12:33.397Z"
+      "content_hash": "7c63dcd5c423107c9fcce73d9ca8fe2fdae45a351723014765a12fad08d9de11",
+      "created_at": "2026-11-29T06:41:46.981Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -21034,8 +21034,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "689146313db5a60ed6c6de3ffc5d8b8202251e3a1feaa45aad0beb794b07b272",
-      "created_at": "2026-11-28T07:13:11.142Z"
+      "content_hash": "21c997f1463c15056d9622773812e816ac248aebb812da9c4e07230007bc3da6",
+      "created_at": "2026-11-29T06:41:45.797Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -28666,8 +28666,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-research-knowledge-intelligence-moonshotai-kimi-k3-1.md",
       "repository": "moonshotai/Kimi-K3.1-Pro",
-      "content_hash": "5ed208cbd3d77a2557353851519dced1ae11f29d02d7ff21d7e7e25dfef9d5fa",
-      "created_at": "2026-11-25T23:32:24.922Z"
+      "content_hash": "698e12715ae3a57ffea28821400da32c8d9feb8298dcd346abb822499626626a",
+      "created_at": "2026-11-29T06:41:23.941Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -28675,8 +28675,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-learnings-research-knowledge-intelligence-hf-moonsho.md",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
-      "content_hash": "4c7278aa30483e3c083f66305841cd5f077eaab47476a4071119d4947b2e2456",
-      "created_at": "2026-11-25T23:32:44.335Z"
+      "content_hash": "b2369697d41119ecdeaf92a1d4f760c6f017d1d09ea4ac31f3e1ea62c5d0c440",
+      "created_at": "2026-11-29T06:41:44.172Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants",

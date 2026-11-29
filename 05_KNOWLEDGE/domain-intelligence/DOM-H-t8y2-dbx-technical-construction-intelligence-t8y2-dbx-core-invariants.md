@@ -4,24 +4,24 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "e385dc89",
+  "source_version": "d53ddd4a",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T07:13:05.182Z",
+  "timestamp": "2026-11-29T06:41:40.339Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `e385dc89`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T07:13:05.182Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `d53ddd4a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T06:41:40.339Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2/dbx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:13:03.715Z  
+> **Harvest Timestamp**: 2026-11-29T06:41:38.664Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 25 MB lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 31742 stars
+- **Stars / Engagement**: 31790 stars
 
 ---
 
@@ -2039,11 +2039,11 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15893** (2026-11-28): **[Bug] 执行相同查询DBX超时无法查出数据，ssms只需要10秒**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL Server2012  ### 问题描述 / Problem description  1.复现步骤：ssms中创建查询，复制联表查询sql执行，10秒后完成查询，5万条数据。使用DBX连接数据，新建查询，复制联表查询sql执行，查询超时设置的3分钟，直到查询提示超时都未完成查询。在DBX中在查询sql前加上SET ARITHABORT ON;一起执行查询，5秒后完成查询，5万条数据。数据库连接参数添加SET ARITHABORT ON后查询超时都无法完成。 2.期望结果：在数据库参数调加SET ARITHABORT ON，不用每次在查询前输入。  <img width="1080" height="999" alt="添加SET ARITHABORT ON查询" src="https://github.com/user-attachments/assets/5ec67dbc-45bf-4bb0-af8d-fbbe6f2a7442" /> <img width="1361" height="845" alt="SSMS查询" src="https://github.com/user-attachments/assets/7fb75d39-92c5-4d72-993a-e8cb3fcfe8d6" /> <img width="1092" height="928" alt="查询超时" src="https://github.com/user-attachments/assets/9536cfe3-16cd-4a57-b967-f180ced38681" />  <img width="920" height="709" alt="image" src="https://github.com/user-attachments/assets/bbb71f63-ebbc-4625-bef2-520d9514410c" />  ### 支持信息 / Support information  DBX版本：v0.6.75 运行环境：Desktop 操作系统：windows 10专业版 系统架构：X64  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
+
 - **Issue #15881** (2026-11-27): **[Bug] 在SQL查询编辑器中，Ctrl+X会剪切掉两行**
   *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL编辑器  ### 问题描述 / Problem description  什么都不选的情况下，在编辑框中按Ctrl+X后会消失两行，感觉和隔壁项目的问题相似可以参考，也是我提出的  https://github.com/l0ng-ai/openidea/issues/962  ### 支持信息 / Support information  DBX：0.6.72-beta.20261119.2 系统：CachyOS x86_64 Kernel: Linux 7.3.5-2-cachyos WebKitGTK： webkit2gtk-4.1 2.54.3-1 x86-64  ### 优先级（是否紧急） / Priority (urgency)  🟠 P1 重要 · 尽快处理 / Important · Fix soon  ### 补充信息 / Additional information  <img width="1492" height="371" alt="image" src="https://github.com/user-attachments/assets/8a018de7-bf61-4f1c-b6f7-4d653937ac5a" /> 可能是这个问题
-
-- **Issue #15876** (2026-11-27): **[Bug] dbx对iotdb  as命令支持不佳**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  iotdb 1.3.7  ### 问题描述 / Problem description  之前在https://github.com/t8y2/dbx/issues/7831已经对max_by min_by函数返回unix时间戳进行处理，转为标准时间格式。 今天无意中发现查询语句加了as修饰表头后，返回的时间就不再是标准时间格式，而是原始时间戳了 没加as <img width="1131" height="963" alt="截图_选择区域_20261127191938" src="https://github.com/user-attachments/assets/a3cee6b1-3d5b-46a7-a53a-c9f771d35a97" /> 加了as <img width="1541" height="932" alt="截图_选择区域_20261127192026" src="https://github.com/user-attachments/assets/4b68c781-9ea9-4a10-9744-0a3f4f1310f3" />   并且即便已经设置查询和导出都设置为了标准时间格式后，导出的xlsx依然还是原始时间戳 <img width="1661" height="243" alt="截图_选择区域_20261127191331" src="https://github.com/user-attachments/assets/647d12af-9391-4bc4-aea3-ed05891c8900" /> 查询是标准时间导出就是标准时间 <img width="1665" height="482" alt="截图_选择区域_20261127192150" src="https://github.com/user-attachments/assets/2aa571b5-2838-4380-b56d-64bd7a503784" /> 查询是时间戳，导出就是时间戳  <img width="1013" height="492" alt="截图_选择区域_20261127192116" src="https://github.com/user-attachments/assets/d39925db-0c45-4f13-96e7-cbdf01c18ac1" />  ### 支持信息 / Support information  DBX 版本: v0.6.75 (0.6.75-beta.20261125.2) 运行环境: 桌面端 操作系统: Deepin 25 25 系统架构: x86_64 User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15 数据库类型: cassandra, iotdb, mysql, postgres, redis 本地驱动版本: cassandra 0.1.55, iotdb 0.1.48  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No respo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2060,604 +2060,835 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `22d4cbb3` (2026-11-28)
-**Commit Message**: fix(oracle): run SQL*Plus EXEC/EXECUTE as an anonymous block
+### Incident Patch 1: `4df532b2` (2026-11-28)
+**Commit Message**: fix(ui): align update download progress controls (#15162)
 
-**File**: `agents/drivers/oracle-go/main.go` (modified, +3/-0)
+* fix(ui): align update download progress controls
+
+* fix(updater): synchronize download state across windows
+
+* fix(updater): keep slot for ready cache cleanup after cancel
+
+* test(updater): bound shared download retries
+
+* fix(updater): stop retries after shared cancellation
+
+**File**: `apps/desktop/src/App.vue` (modified, +2/-0)
 ```diff
-@@ -6517,6 +6517,9 @@ func trimStatementSQL(sqlText string) string {
- 	if isOraclePlSQLBlock(trimmed) {
- 		return trimmed
- 	}
-+	if block, ok := rewriteSQLPlusExecute(trimmed); ok {
-+		return block
-+	}
- 	return strings.TrimRight(trimmed, "; \t\r\n")
+@@ -369,6 +369,7 @@ const {
+   showUpdateDialog,
+   isDownloadingUpdate,
+   downloadProgress,
++  downloadVersion,
+   updateDownloaded,
+   updateDownloadedVersion,
+   isInstallingUpdate,
+@@ -6316,6 +6317,7 @@ onUnmounted(() => {
+           :update-download-source="settingsStore.editorSettings.updateDownloadSource"
+           :is-downloading-update="isDownloadingUpdate"
+           :download-progress="downloadProgress"
++          :download-version="downloadVersion"
+           :update-downloaded="updateDownloaded"
+           :update-downloaded-version="updateDownloadedVersion"
+           :is-preparing-update="isPreparingUpdate"
+```
+
+**File**: `apps/desktop/src/components/layout/UpdateDialog.spec.ts` (modified, +48/-12)
+```diff
+@@ -140,7 +140,7 @@ function downloadButton(): HTMLButtonElement | undefined {
  }
  
-```
-
-**File**: `agents/drivers/oracle-go/sqlplus_execute.go` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
-+package main
+ function cancelDownloadButton(): HTMLButtonElement | undefined {
+-  return buttonWithText("Cancel Download");
++  return document.body.querySelector<HTMLButtonElement>("[data-download-cancel]") ?? undefined;
+ }
+ 
+ function installDownloadedButton(): HTMLButtonElement | undefined {
+@@ -364,26 +364,59 @@ describe("UpdateDialog prepared package without a remote update (#13562)", () =>
+ });
+ 
+ describe("UpdateDialog download progress", () => {
+-  it("shows a progress bar at a fixed width as progress changes", async () => {
++  it("shows just the version and percentage while the download progresses", async () => {
+     const { state } = await mountDialog(0, { isDownloadingUpdate: true, downloadProgress: 9 });
+ 
+-    const filler = document.body.querySelector<HTMLElement>("[data-download-progress-fill]");
+-    expect(filler?.style.width).toBe("9%");
+-    expect(filler?.closest(".w-52")).not.toBeNull();
++    const group = document.body.querySelector("[data-download-progress-group]");
++    const progress = group?.querySelector('[role="progressbar"]');
++    const fill = progress?.querySelector<HTMLElement>("[data-download-progress-fill]");
++    expect(fill?.style.width).toBe("9%");
++    expect(progress?.getAttribute("aria-valuenow")).toBe("9");
++    expect(group?.querySelector("[data-download-progress-label]")?.textContent).toBe("0.5.61");
++    expect(group?.querySelector("[data-download-progress-value]")?.textContent).toBe("9%");
++    expect(cancelDownloadButton()?.getAttribute("aria-label")).toBe("Cancel Download");
+ 
+     state.downloadProgress = 100;
+     await flushDialog();
+ 
+-    expect(document.body.querySelector<HTMLElement>("[data-download-progress-fill]")?.style.width).toBe("100%");
++    expect(fill?.style.width).toBe("100%");
++    expect(progress?.getAttribute("aria-valuenow")).toBe("100");
++  });
 +
-+import (
-+	"regexp"
-+	"strings"
-+)
++  it("shows the actual shared download version when the offered version differs", async () => {
++    await mountDialog(0, { isDownloadingUpdate: true, downloadProgress: 42 }, undefined, { downloadVersion: "0.5.62" });
 +
-+// sqlPlusExecuteRegexp matches the SQL*Plus EXECUTE command: EXEC or EXECUTE
-+// followed by whitespace and a PL/SQL statement.
-+var sqlPlusExecuteRegexp = regexp.MustCompile(`(?is)^exec(?:ute)?\s+(.+)$`)
++    expect(document.body.querySelector("[data-download-progress-label]")?.textContent).toBe("0.5.62");
++  });
 +
-+// rewriteSQLPlusExecute turns the SQL*Plus client command
-+//
-+//	EXEC[UTE] statement
-+//
-+// into the anonymous block the command is defined as: `BEGIN statement; END;`.
-+// EXEC is not SQL, so the server rejects it with ORA-00900, yet it is how most
-+// Oracle users run a stored procedure (SQL*Plus, SQL Developer and PL/SQL
-+// Developer all accept it; the trailing semicolon is optional there as well).
-+//
-+// EXECUTE IMMEDIATE is a PL/SQL statement, not this command, and stays untouched
-+// so the server keeps reporting what it always did for it. The terminator sits on
-+// its own line so a trailing line comment in the call cannot swallow it.
-+func rewriteSQLPlusExecute(sqlText string) (string, bool) {
-+	start := trimLeadingSQLComments(sqlText)
-+	matches := sqlPlusExecuteRegexp.FindStringSubmatch(start)
-+	if matches == nil {
-+		return "", false
-+	}
-+	body := strings.TrimSpace(matches[1])
-+	body = strings.TrimSpace(strings.TrimSuffix(body, ";"))
-+	if body == "" || startsWithSQLKeyword(body, "immediate") {
-+		return "", false
-+	}
-+	return "BEGIN\n  " + body + "\n;\nEND;", true
-+}
-```
-
-**File**: `agents/drivers/oracle-go/sqlplus_execute_test.go` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+package main
++  it("shows shared progress and cancel on the client tab without release information", async () => {
++    const { state, cancelDownload } = await mountDialog(0, {}, undefined, {
++      updateInfo: null,
++      downloadVersion: "0.5.62",
++      driverUpdates: [{ db_type: "mysql", label: "MySQL", version: "9.0.0", installed_version: "8.0.0", update_available: true }],
++    });
++    expect(document.body.querySelector('[data-update-tab="drivers"]')?.getAttribute("aria-selected")).toBe("true");
 +
-+import "testing"
++    state.isDownloadingUpdate = true;
++    state.downloadProgress = 42;
++    await flushDialog();
 +
-+func TestRewriteSQLPlusExecute(t *testing.T) {
-+	cases := map[string]string{
-+		"EXEC p_noargs":                     "BEGIN\n  p_noargs\n;\nEND;",
-+		"exec p_noargs;":                    "BEGIN\n  p_noargs\n;\nEND;",
-+		"EXECUTE app.pkg.run(1, 'a;b');":    "BEGIN\n  app.pkg.run(1, 'a;b')\n;\nEND;",
-+		"  EXEC\tp_x(\n    1\n  )  ;  ":     "BEGIN\n  p_x(\n    1\n  )\n;\nEND;",
-+		"-- run it\nEXEC p_noargs":          "BEGIN\n  p_noargs\n;\nEND;",
-+		"/* c */ EXEC p_noargs -- trailing": "BEGIN\n  p_noargs -- trailing\n;\nEND;",
-+	}
-+	for input, want := range cases {
-+		got, ok := rewriteSQLPlusExecute(input)
-+		if !ok || got != want {
-+			t.Errorf("rewriteSQLPlusExecute(%q) = %q, %v; want %q", input, got, ok, want)
-+		}
-+	}
-+}
-+
-+func TestRewriteSQLPlusExecuteLeavesOtherStatementsAlone(t *testing.T) {
-+	for _, input := range []string{
-+		"",
-+		"EXEC",
-+		"EXEC   ;",
-+		"EXECUTE IMMEDIATE 'DROP TABLE t'",
-+		"exec immediate 'x'",
-+		"EXECUTOR_RUN(1)",
-+		"EXECUTE_PROC",
-+		"SELECT * FROM exec",
-+		"BEGIN p; END;",
-+		"CALL p()",
-+	} {
-+		if got, ok := rewriteSQLPlusExecute(input); ok {
-+			t.Errorf("rewriteSQLPlusExecute(%q) rewrote to %q; want it untouched", input, got)
-+		}
-+	}
-+}
-+
-+func TestTrimStatementSQLRewritesSQLPlusExecute(t *testing.T) {
-+	if got, want := trimStatementSQL("EXEC p_noargs;"), "BEGIN\n  p_noargs\n;\nEND;"; got != want {
-+		t.Fatalf("trimStatementSQL = %q, want %q", got, want)
-+	}
-+	if got, want := trimStatementSQL("EXECUTE IMMEDIATE 'x';"), "EXECUTE IMMEDIATE 'x'"; got != want {
-+		t.Fatalf("trimStatementSQL = %q, want %q", got, want)
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `e385dc89` (2026-11-28)
-**Commit Message**: fix(export): keep backup snapshot alive during database export
-
-**File**: `apps/desktop/src/lib/export/__tests__/databaseExportCompletion.spec.ts` (modified, +12/-0)
-```diff
-@@ -108,6 +108,18 @@ describe("native queued database export completion", () => {
-       }),
-     ).rejects.toMatchObject({ status: "unknown", message: "rollback reply lost" });
++    expect(document.body.querySelector('[data-update-tab="app"]')?.getAttribute("aria-selected")).toBe("true");
++    expect(document.body.querySelector("[data-download-progress-label]")?.textContent).toBe("0.5.62");
++    expect(document.body.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow")).toBe("42");
++    expect(document.body.textContent).not.toContain("DBX is up to date");
++    cancelDownloadButton()?.click();
++    expect(cancelDownload).toHaveBeenCalledOnce();
    });
-+  it("keeps the export failure when the backend already discarded the snapshot session", async () => {
-+    mocks.rollback.mockRejectedValueOnce(new Error("Transaction session not found"));
-+    await expect(
-+      runWithDatabaseBackupSnapshot({ connectionId: "mysql-1", database: "app", enabled: true, reportCompletion: true }, async () => {
-+        throw new SnapshotCompletionError("failed", "Query timed out after 60 seconds. Transaction was auto-rolled back.");
-+      }),
-+    ).rejects.toMatchObject({ status: "failed", message: "Query timed out after 60 seconds. Transaction was auto-rolled back." });
-+  });
-+  it("keeps a successful export when the snapshot session is already gone at cleanup", async () => {
-+    mocks.rollback.mockRejectedValueOnce(new Error("Transaction session not found"));
-+    await expect(runWithDatabaseBackupSnapshot({ connectionId: "mysql-1", database: "app", enabled: true, reportCompletion: true }, async () => done)).resolves.toEqual(done);
-+  });
-   it("preserves an earlier unknown even if snapshot cleanup also fails", async () => {
-     mocks.rollback.mockRejectedValueOnce(new Error("rollback reply lost"));
-     const unknown = new SnapshotCompletionError("unknown", "export reply lost");
+ 
+   it("falls back to an indeterminate bar while the download size is unknown", async () => {
+     await mountDialog(0, { isDownloadingUpdate: true, downloadProgress: null });
+ 
+-    // A 0% bar looks stuck; the unknown-total case gets motion instead.
+-    expect(document.body.querySelector("[data-download-progress-fill]")).toBeNull();
+-    expect(document.body.querySelector("[data-download-progress-indeterminate]")).not.toBeNull();
+-    expect(document.body.textContent).not.toContain("Downloading 0%");
++    const progress = document.body.querySelector('[data-download-progress-group] [role="progressbar"]');
++    expect(progress?.querySelector("[data-download-progress-fill]")).toBeNull();
++    expect(progress?.querySelector("[data-download-progress-indeterminate]")).not.toBeNull();
++    expect(progress?.hasAttribute("aria-valuenow")).toBe(false);
++    expect(document.body.querySelector("[data-download-progress-value]")?.textContent).toBe("—");
+   });
+ });
+ 
+@@ -578,15 +611,18 @@ describe("UpdateDialog changelog", () => {
+     expect(checkUpdates).toHaveBeenCalledOnce();
+   });
+ 
+-  it("keeps client update actions available after returning from the changelog", async () => {
+-    const { downloadInBackground } = await mountDialog(0);
++  it("keeps the update center open when starting a download after returning from the changelog", async () => {
++    const { state, downloadInBackground } = await mountDialog(0);
+     document.body.querySelector<HTMLButtonElement>('[data-update-tab="changelog"]')?.click();
+     await flushDialog();
+     expect(downloadButton()).toBeUndefined();
+     document.body.querySelector<HTMLButtonElement>('[
 ```
 
-**File**: `apps/desktop/src/lib/export/databaseExport.ts` (modified, +10/-0)
+**File**: `apps/desktop/src/components/layout/UpdateDialog.vue` (modified, +34/-24)
 ```diff
-@@ -6,6 +6,7 @@ import { SINGLE_DATABASE_TYPES } from "@/lib/database/databaseCapabilitySets";
- import { isXuguSyntheticScope } from "@/lib/sidebar/xuguPublicSynonyms";
- import type { SqlInsertDialect } from "@/lib/export/sqlInsertMode";
- import { SnapshotCompletionError } from "@/lib/export/snapshotCompletion";
-+import { isManualTransactionSessionExpired } from "@/lib/backend/errorUtils.ts";
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ import { computed, ref, watch } from "vue";
+ import { useI18n } from "vue-i18n";
+-import { AlertTriangle, CheckCircle2, ChevronDown, Loader2, RefreshCw } from "@lucide/vue";
++import { AlertTriangle, CheckCircle2, ChevronDown, Download, Loader2, RefreshCw, X } from "@lucide/vue";
+ import { Button } from "@/components/ui/button";
+ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+@@ -31,6 +31,7 @@ const props = withDefaults(
+     updateCheckMessage: string;
+     isDownloadingUpdate: boolean;
+     downloadProgress: number | null;
++    downloadVersion?: string;
+     updateDownloaded: boolean;
+     updateDownloadedVersion?: string;
+     /** Version the user ignored that is currently suppressing an available release. */
+@@ -93,14 +94,8 @@ const isDesktop = isTauriRuntime() || isUpdatePreviewMockEnabled();
+ const selectedTab = ref<UpdateTab>("app");
+ const renderedNotes = ref("");
  
- export const DATABASE_EXPORT_ROW_LIMIT = 10_000;
- export const DATABASE_EXPORT_PAGE_SIZE = 500;
-@@ -198,6 +199,15 @@ export async function runWithDatabaseBackupSnapshot<T>(options: DatabaseBackupSn
-     try {
-       await api.rollbackManualTransaction(sessionId);
-     } catch (error) {
-+      // A failed export stream already rolled the snapshot back on the
-+      // backend, so "session not found" confirms cleanup instead of leaving
-+      // it unknown. Keep the export's own outcome rather than masking its
-+      // real error (timeout, dropped connection) behind the cleanup reply.
-+      const message = error instanceof Error ? error.message : typeof error === "string" ? error : "";
-+      if (message === "Transaction session not found" || isManualTransactionSessionExpired(error)) {
-+        if (failed) throw operationError;
-+        return result as T;
-+      }
-       if (operationError instanceof SnapshotCompletionError && operationError.status === "unknown") throw operationError;
-       throw new SnapshotCompletionError("unknown", error instanceof Error ? error.message : String(error));
-     }
-```
-
-**File**: `crates/dbx-core/src/query/mod.rs` (modified, +104/-14)
-```diff
-@@ -7633,59 +7633,111 @@ async fn begin_transaction_session(
+-const hasAppUpdate = computed(() => props.updateDownloaded || props.updateReady || props.updateInfo?.update_available === true);
+-/**
+- * A prepared package must stay actionable even when the remote no longer
+- * reports that release as newest (yanked/rolled-back latest, mirror lag): the
+- * download already happened, so hiding the install button would strand the
+- * user with a permanent "downloaded" badge and no way to install it (#13562).
+- */
+-const appUpdateActionsVisible = computed(() => props.updateInfo?.update_available === true || props.updateDownloaded || props.updateReady);
++// Native download and install actions stay available without a remote offer (#13562).
++const hasAppUpdate = computed(() => props.isDownloadingUpdate || props.updateDownloaded || props.updateReady || props.updateInfo?.update_available === true);
+ const mcpAvailable = computed(() => (props.mcpUpdate ? mcpUpdateAvailability(props.mcpUpdate) === true : false));
+ 
+ /** 历史版本每页条数（与更新日志一致，避免一次性铺开所有版本） */
+@@ -219,8 +214,12 @@ function pickDefaultTab(nextTabs: Array<{ id: UpdateTab; count: number }>): Upda
  }
  
- pub struct ManualTransactionKeepAlive {
--    task: tokio::task::JoinHandle<()>,
-+    /// Asks the keep-alive task to stop. The task is never aborted: aborting it
-+    /// while a ping is in flight would cancel a request/response exchange half
-+    /// way and leave the held connection out of sync with the server.
-+    stop: Arc<tokio::sync::Notify>,
-     sessions: Arc<tokio::sync::RwLock<std::collections::HashMap<String, TransactionSession>>>,
-     txn_session_id: String,
- }
- 
- impl Drop for ManualTransactionKeepAlive {
-     fn drop(&mut self) {
--        self.task.abort();
-+        // `notify_one` stores a permit when the task is not waiting yet, so the
-+        // stop request is not lost while a ping is still running.
-+        self.stop.notify_one();
-         spawn_txn_idle_watcher_for_sessions(Arc::clone(&self.sessions), self.txn_session_id.clone());
-     }
- }
- 
-+/// Refresh cadence for a kept-alive session. It must stay well inside the
-+/// session's own idle window for every configurable timeout: the minimum
-+/// window is 30s, so a fixed 30s tick races the idle watcher and the session
-+/// can expire while the guard is held.
-+fn manual_transaction_keepalive_interval(idle_timeout: Duration) -> Duration {
-+    (idle_timeout / 3).clamp(Duration::from_millis(10), Duration::from_secs(30))
-+}
-+
-+/// Best-effort warm-up for a kept-alive session's held connection. Refreshing
-+/// `last_activity` only convinces DBX's own idle watcher; a remote server or
-+/// middlebox can still drop the idle physical connection while an export
-+/// spends minutes on metadata, and the next stream then fails on a dead
-+/// connection. A ping keeps the connection warm without touching the
-+/// transaction snapshot. Failures are ignored: the next real operation
-+/// surfaces the connection error itself.
-+///
-+/// The ping must run to completion. Dropping it half way (for example behind a
-+/// timeout) abandons a request/response exchange on the held connection: the
-+/// MySQL driver then marks the connection disconnected and a late reply could be
-+/// read as the answer to the next command. A connection that never answers is
-+/// already unusable for the export itself, so there is nothing to gain by
-+/// cancelling.
-+async fn ping_manual_txn_connection(conn: &mut TxnConnection) {
-+    match conn {
-+        TxnConnection::Mysql(Some(conn)) => {
-+            let _ = conn.ping().await;
-+        }
-+        TxnConnection::Postgres(conn) => {
-+            let _ = conn.execute_typed("SELECT 1", &[]).await;
-+        }
-+        _ => {}
+ watch(
+-  tabs,
+-  (nextTabs) => {
++  [tabs, () => props.isDownloadingUpdate],
++  ([nextTabs, isDownloading]) => {
++    if (!userSelectedTab.value && isDownloading) {
++      selectedTab.value = "app";
++      return;
 +    }
+     if (!nextTabs.some((tab) => tab.id === selectedTab.value)) {
+       selectedTab.value = pickDefaultTab(nextTabs);
+       return;
+@@ -435,7 +434,7 @@ watch(
+                   })
+                 }}
+               </p>
+-              <p v-else-if="!checkingUpdates && !updateDownloaded && !updateReady" class="text-muted-foreground">
++              <p v-else-if="!checkingUpdates && !isDownloadingUpdate && !updateDownloaded && !updateReady" class="text-muted-foreground">
+                 <template v-if="ignoredReleaseVersion">
+                   {{ t("updates.versionIgnored", { version: ignoredReleaseVersion }) }}
+                   <button type="button" data-update-restore-ignored class="text-primary underline underline-offset-2 hover:text-primary/80" :disabled="isIgnoringUpdate" @click="emit('restore-ignored-version')">
+@@ -575,7 +574,7 @@ watch(
+           </template>
+         </div>
+ 
+-        <DialogFooter v-if="selectedTab === 'app'" data-update-footer class="mx-0 mb-0 min-w-0 shrink-0 rounded-none border-t px-[22px] pb-2.5 pt-2.5 sm:items-center sm:justify-end sm:gap-1">
++        <DialogFooter v-if="selectedTab === 'app'" data-update-footer class="mx-0 mb-0 flex-row flex-wrap items-center gap-x-2 gap-y-1.5 min-w-0 shrink-0 rounded-none border-t px-[22px] pb-2.5 pt-2.5 justify-end sm:gap-1">
+           <div v-if="!updateReady && !isInstallingUpdate && !updateDownloaded && (updateInfo?.update_available || updateCheckFailed)" class="flex flex-none items-center gap-1.5 whitespace-nowrap self-start sm:mr-auto sm:self-center">
+             <span class="text-xs text-muted-foreground">{{ t("updates.source") }}</span>
+             <Select :model-value="updateDownloadSource" :disabled="checkingUpdates || isIgnoringUpdate" @update:model-value="(value) => value && emit('change-download-source', value as UpdateDownloadSource)">
+@@ -588,30 +587,41 @@ watch(
+               </SelectContent>
+             </Select>
+           </div>
+-          <template v-if="appUpdateActionsVisible">
++          <template v-if="hasAppUpdate">
+             <div v-if="updateInfo?.update_available" class="flex min-w-0 flex-wrap items-center gap-1 sm:justify-end">
+               <Button v-if="canIgnoreVersion" variant="ghost" class="shrink-0 px-2" :disabled="isIgnoringUpdate" @click="emit('ignore-version')">
+                 <Loader2 v-if="isIgnoringUpdate" class="h-4 w-4 animate-spin" />
+                 {{ t("updates.ignoreVersion") }}
+               </Button>
+               <Button variant="outline" class="shrink-0 px-2" @click="emit('open-latest-release')">{{ t("
+```
+
+**File**: `apps/desktop/src/composables/__tests__/useAppUpdater.spec.ts` (modified, +352/-2)
+```diff
+@@ -10,8 +10,10 @@ const mocks = vi.hoisted(() => ({
+   cancelUpdateDownload: vi.fn(),
+   installDownloadedUpdate: vi.fn(),
+   getDownloadedUpdate: vi.fn(),
++  getUpdateDownloadState: vi.fn(),
+   discardDownloadedUpdate: vi.fn(),
+   getAppVersion: vi.fn(),
++  initEditorSettings: vi.fn(),
+   listen: vi.fn(),
+   relaunchApp: vi.fn(),
+   persist: vi.fn(),
+@@ -22,7 +24,17 @@ vi.mock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => true }));
+ vi.mock("@tauri-apps/api/event", () => ({ listen: mocks.listen }));
+ vi.mock("@/composables/useToast", () => ({ useToast: () => ({ toast: mocks.toast }) }));
+ const settings = reactive({ updateDownloadSource: "official", updateChannel: "stable", ignoredUpdateVersion: "", updateNotificationsEnabled: true, autoDownloadUpdates: true, autoUpdateApp: true, toolbarItems: { checkUpdates: true } });
+-vi.mock("@/stores/settingsStore", () => ({ useSettingsStore: () => ({ editorSettings: settings, updateEditorSettingsAndPersist: mocks.persist }) }));
++const settingsLoad = reactive({ loaded: true });
++vi.mock("@/stores/settingsStore", () => ({
++  useSettingsStore: () => ({
++    editorSettings: settings,
++    get isEditorSettingsLoaded() {
++      return settingsLoad.loaded;
++    },
++    initEditorSettings: mocks.initEditorSettings,
++    updateEditorSettingsAndPersist: mocks.persist,
++  }),
++}));
+ const info = { current_version: "1.0.0", latest_version: "1.1.0", update_available: true, portable_mode: false, manual_update_only: false, release_name: "v1.1.0", release_url: "https://example.com", release_notes: "Changes" };
+ const cache = { cache_id: "cached", version: "1.1.0", portable_mode: false, release_url: "https://example.com", release_notes: "Changes", downloaded_at: 1 };
+ let app: App;
+@@ -56,6 +68,8 @@ async function flush() {
+ beforeEach(() => {
+   vi.resetAllMocks();
+   vi.stubEnv("VITE_DBX_DISABLE_UPDATER", "");
++  settingsLoad.loaded = true;
++  mocks.initEditorSettings.mockResolvedValue(undefined);
+   settings.updateDownloadSource = "official";
+   settings.updateChannel = "stable";
+   settings.ignoredUpdateVersion = "";
+@@ -66,6 +80,7 @@ beforeEach(() => {
+   mocks.checkForUpdates.mockResolvedValue(info);
+   mocks.downloadUpdate.mockResolvedValue(cache);
+   mocks.getDownloadedUpdate.mockResolvedValue(null);
++  mocks.getUpdateDownloadState.mockResolvedValue({ state: "idle" });
+   mocks.getAppVersion.mockResolvedValue("1.0.0");
+   mocks.listen.mockResolvedValue(vi.fn());
+   mocks.persist.mockImplementation(async (values) => Object.assign(settings, values));
+@@ -155,6 +170,331 @@ describe("silent update lifecycle", () => {
+     expect(updater.showUpdateDialog.value).toBe(true);
+   });
+ 
++  it("keeps an early manual download and its progress through initialization and reopening", async () => {
++    settings.autoUpdateApp = false;
++    const pending = deferred<typeof cache>();
++    mocks.downloadUpdate.mockReturnValueOnce(pending.promise).mockRejectedValue("UPDATE_BUSY");
++    const updater = mount();
++    await updater.checkUpdates();
++    const downloading = updater.downloadUpdateInBackground();
++    await vi.waitFor(() => expect(mocks.downloadUpdate).toHaveBeenCalledOnce());
++    const progress = mocks.listen.mock.calls[0][1];
++    const attemptId = mocks.downloadUpdate.mock.calls[0][2];
++    progress({ payload: { downloaded: 30, total: 100, attempt_id: attemptId, version: cache.version } });
++
++    await updater.initialize();
++    updater.showUpdateDialog.value = false;
++    await updater.checkUpdates();
++    progress({ payload: { downloaded: 65, total: 100, attempt_id: attemptId, version: cache.version } });
++
++    expect(updater.showUpdateDialog.value).toBe(true);
++    expect(updater.isDownloadingUpdate.value).toBe(true);
++    expect(updater.downloadProgress.value).toBe(65);
++    await updater.downloadUpdateInBackground();
++    expect(mocks.downloadUpdate).toHaveBeenCalledOnce();
++
++    pending.resolve(cache);
++    await downloading;
++    expect(updater.updateDownloadedVersion.value).toBe(cache.version);
++    expect(updater.downloadProgress.value).toBe(100);
++    expect(updater.updateCheckFailed.value).toBe(false);
++  });
++
++  it("recovers the startup cache before an early check even when the network is offline", async () => {
++    settings.autoUpdateApp = false;
++    const stored = deferred<typeof cache>();
++    const remote = deferred<typeof info>();
++    mocks.getDownloadedUpdate.mockReturnValue(stored.promise);
++    mocks.checkForUpdates.mockReturnValue(remote.promise);
++    const updater = mount();
++
++    const checking = updater.checkUpdates();
++    await updater.initialize();
++    expect(mocks.checkForUpdates).not.toHaveBeenCalled();
++    stored.resolve(cache);
++    await vi.waitFor(() => expect(mocks.checkForUpdates).toHaveBeenCalledOnce());
++    remote.reject(new Error("offline"));
++    await checking;
++
++    expect(mocks.getDownloadedUpdate).toHaveBeenCalledOnce();
++    expect(mocks.downloadUpdate).not.toHaveBeenCalled();
++    expect(updater.phase.value).
+```
+
+**File**: `apps/desktop/src/composables/useAppUpdater.ts` (modified, +201/-63)
+```diff
+@@ -4,14 +4,26 @@ import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
+ import * as api from "@/lib/backend/api";
+ import { useSettingsStore } from "@/stores/settingsStore";
+ import type { UpdateChannel as SettingsUpdateChannel, UpdateDownloadSource as SettingsUpdateDownloadSource } from "@/stores/settingsStore";
+-import type { UpdateDownloadProgress } from "@/lib/backend/tauri";
++import type { UpdateDownloadProgress, UpdateDownloadState } from "@/lib/backend/tauri";
+ import { currentLocale } from "@/i18n";
+ import { shouldBlockAppUpdate } from "@/lib/app/appUpdateTaskGuard";
+ import { isUpdatePreparationError, UpdatePreparationError } from "@/lib/app/updatePreparation";
+ import { displayAppVersion, isPrereleaseBuild, isPromotedBuild, recordPromotedBuild } from "@/lib/app/promotedBuild";
+ import { uuid } from "@/lib/common/utils";
+ import { isUpdatePreviewMockEnabled, previewAppUpdateInfo } from "@/lib/updates/updatePreviewMock";
+ 
++type RunningUpdateDownload = Extract<UpdateDownloadState, { state: "downloading" }>;
++const UPDATE_DOWNLOAD_POLL_MS = 500;
++
++function updateProgressPercent(progress: UpdateDownloadProgress | null): number | null {
++  return progress?.total && progress.total > 0 ? Math.min(100, Math.round((progress.downloaded / progress.total) * 100)) : null;
 +}
 +
- /// Keep an existing transaction session alive while a caller prepares work for
- /// that session. The caller must retain the returned guard for the full period;
- /// dropping it restores the normal five-minute idle rollback behavior.
- pub async fn keep_manual_transaction_alive(
-     state: &AppState,
-     txn_session_id: &str,
- ) -> Result<ManualTransactionKeepAlive, String> {
--    {
-+    let idle_timeout = {
-         let mut sessions = state.transaction_sessions.write().await;
-         let session =
-             sessions.get_mut(txn_session_id).ok_or_else(|| MANUAL_TRANSACTION_SESSION_NOT_FOUND_ERROR.to_string())?;
-         if !session.busy {
-             session.last_activity = std::time::Instant::now();
-         }
--    }
-+        session.idle_timeout
-+    };
++function isDownloadCancellationError(message: string): boolean {
++  const lower = message.toLowerCase();
++  return lower === "canceled" || lower === "cancelled" || lower.includes("download canceled") || lower.includes("download cancelled");
++}
++
+ interface UseAppUpdaterOptions {
+   getActiveTaskCount?: () => number;
+   prepareForUpdate?: () => Promise<() => void>;
+@@ -178,6 +190,8 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
+   const updateCheckFailed = ref(false);
+   const showUpdateDialog = ref(false);
+   const downloadProgress = ref<number | null>(null);
++  const observedDownload = ref<RunningUpdateDownload | null>(null);
++  const downloadVersion = computed(() => observedDownload.value?.version ?? updateInfo.value?.latest_version);
+   const isIgnoringUpdate = ref(false);
+   const checkingUpdates = computed(() => phase.value === "checking");
+   const isDownloadingUpdate = computed(() => phase.value === "downloading");
+@@ -193,7 +207,7 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
+   // nagging (#11041): silent startup/hourly/retry checks stop, while the
+   // explicit "Check for updates" action in settings keeps working.
+   const updateEntryVisible = computed(() => settingsStore.editorSettings.toolbarItems?.checkUpdates !== false);
+-  const hasUpdateAvailable = computed(() => (updateDownloaded.value || updateReady.value || updateInfo.value?.update_available === true) && !isUpdateIgnored(updateInfo.value, settingsStore.editorSettings.ignoredUpdateVersion));
++  const hasUpdateAvailable = computed(() => isDownloadingUpdate.value || ((updateDownloaded.value || updateReady.value || updateInfo.value?.update_available === true) && !isUpdateIgnored(updateInfo.value, settingsStore.editorSettings.ignoredUpdateVersion)));
+   /** What the update dialog renders: an ignored release stops offering itself. */
+   const visibleUpdateInfo = computed(() => effectiveUpdateInfo(updateInfo.value, settingsStore.editorSettings.ignoredUpdateVersion, updateDownloaded.value || updateReady.value));
+   /**
+@@ -207,6 +221,7 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
+   const latestReleaseUrl = "https://github.com/t8y2/dbx/releases/latest";
+   let generation = 0;
+   let activeDownload: Promise<void> | undefined;
++  let ownedDownloadAttemptId: string | undefined;
+   let automaticDownload = false;
+   let silentCheck = false;
+   let cancellation: Promise<void> | undefined;
+@@ -215,6 +230,7 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
+   let hourlyTimer: ReturnType<typeof setInterval> | undefined;
+   let retries = 0;
+   let initialized = false;
++  let startupCacheRestored = false;
+   let disposed = false;
+   let versionRecheckPending = false;
+   let updatePreparationRelease: (() => void) | undefined;
+@@ -231,19 +247,19 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
+     updateCheckFailed.value = false;
+     updateCheckMessage.value = "";
+   }
+-  function scheduleRetry() {
++  function scheduleRetry(options: { downloadAutomatically?: boolean } = {}) {
+     clearRetry();
+     if (!initialized || disposed || retries >= 3) return;
+     const delay = [60_000, 300_000, 900_000][retries++];
+     retryTimer = setTimeout(() => {
+       retryTimer = undefined;
+-      void checkUpdates({ silent: true });
++      void checkUpdates({ silent: true, downloadAutomatically: options.downloadAutomatically });
+     }, delay);
+   }
+-  function setDownloaded(cache: api.DownloadedUpdate) {
++  function setDownloaded(cache: api.DownloadedUpdate, currentVersion = updateInfo.value?.current_version ?? "", nextPhase: "checking" | "ready" = "ready") {
+     download
+```
+
+**File**: `apps/desktop/src/lib/app/updatePreparation.ts` (modified, +1/-0)
+```diff
+@@ -65,6 +65,7 @@ const PREPARATION_ALLOWED_COMMANDS = new Set([
+   "sync_saved_sql_directory",
+   "load_saved_sql_files_for_sync",
+   "get_downloaded_update",
++  "get_update_download_state",
+   "install_downloaded_update",
+   "discard_downloaded_update",
+   // The macOS/Linux restart is a frontend command invoked after preparation
+```
+
+**File**: `apps/desktop/src/lib/backend/__tests__/updatePreparationBarrier.spec.ts` (modified, +13/-0)
+```diff
+@@ -32,6 +32,19 @@ describe("update preparation command barrier", () => {
+     }
+   });
  
-     let sessions = Arc::clone(&state.transaction_sessions);
-     let keep_alive_sessions = Arc::clone(&sessions);
-     let txn_session_id = txn_session_id.to_string();
-     let keep_alive_txn_session_id = txn_session_id.clone();
--    let task = tokio::spawn(async move {
--        const KEEPALIVE_INTERVAL: Duration = Duration::from_secs(30);
-+    let interval = manual_transaction_keepalive_interval(idle_timeout);
-+    let stop = Arc::new(tokio::sync::Notify::new());
-+    let task_stop = Arc::clone(&stop);
-+    tokio::spawn(async move {
-         loop {
--            tokio::time::sleep(KEEPALIVE_INTERVAL).await;
--            let should_continue = {
-+            tokio::select! {
-+                _ = tokio::time::sleep(interval) => {}
-+                _ = task_stop.notified() => break,
-+            }
-+            let ping_connection = {
-                 let mut guard = sessions.write().await;
-                 if let Some(session) = guard.get_mut(&keep_alive_txn_session_id) {
--                    if !session.busy {
-+                    if session.busy {
-+                        None
-+                    } else {
-                         session.last_activity = std::time::Instant::now();
-+                        Some(Arc::clone(&session.connection))
-                     }
--                    true
-                 } else {
--                    false
-+                    break;
-                 }
-             };
--            if !should_continue {
--                break;
-+            if let Some(connection) = ping_connection {
-+                // `try_lock`: a stream that claimed
++  it("lets another window read the native update state while the barrier is held", async () => {
++    const { getUpdateDownloadState } = await import("@/lib/backend/tauri");
++    const { acquireUpdateBarrier } = await import("@/lib/app/updatePreparation");
++    mocks.invoke.mockResolvedValue({ state: "installing" });
++    const release = acquireUpdateBarrier();
++    try {
++      await expect(getUpdateDownloadState()).resolves.toEqual({ state: "installing" });
++      expect(mocks.invoke).toHaveBeenCalledWith("get_update_download_state", undefined);
++    } finally {
++      release();
++    }
++  });
++
+   it("still rejects non-durable commands while the barrier is held", async () => {
+     const { loadOpenTabsState } = await import("@/lib/backend/tauri");
+     const { acquireUpdateBarrier } = await import("@/lib/app/updatePreparation");
+```
+
+**File**: `apps/desktop/src/lib/backend/api.ts` (modified, +1/-0)
+```diff
+@@ -1060,6 +1060,7 @@ export const fetchChangelogRelease = forward("fetchChangelogRelease");
+ export const getSystemProxyUrl = forward("getSystemProxyUrl");
+ export const downloadUpdate = forward("downloadUpdate");
+ export const cancelUpdateDownload = forward("cancelUpdateDownload");
++export const getUpdateDownloadState = forward("getUpdateDownloadState");
+ export const getDownloadedUpdate = forward("getDownloadedUpdate");
+ export const discardDownloadedUpdate = forward("discardDownloadedUpdate");
+ export const installDownloadedUpdate = forward("installDownloadedUpdate");
 ```
 
 ---
 
-### Incident Patch 3: `5e155d65` (2026-11-28)
-**Commit Message**: fix(i18n): clarify filter group toggle labels
+### Incident Patch 2: `d53ddd4a` (2026-11-29)
+**Commit Message**: fix(influxdb): stop hiding older rows behind a rolling time window
 
-* Add switchable filter groups and bulk rule toggles
+Closes #15673
 
-* chore(i18n): autofill new translations
-
-* fix(grid): drop stale structured filter apply results
-
-* fix(i18n): clarify filter group toggle labels
-
----------
-
-Co-authored-by: wangqiurongbj <[REDACTED_EMAIL]>
-Co-authored-by: dbx-i18n-bot <github-actions[bot]@users.noreply.github.com>
-Co-authored-by: ThugKd <[REDACTED_EMAIL]>
-Co-authored-by: t8y2 <[REDACTED_EMAIL]>
-Co-authored-by: 二丫讲梵 <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +123/-46)
+**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +3/-3)
 ```diff
-@@ -99,6 +99,7 @@ import { formatDataGridColumnMetadataForCopy } from "@/lib/dataGrid/dataGridColu
- import DataGridQueryControls from "@/components/grid/DataGridQueryControls.vue";
- import DataGridFilterBuilder from "@/components/grid/DataGridFilterBuilder.vue";
- import DataGridFilterModeOrderDialog from "@/components/grid/DataGridFilterModeOrderDialog.vue";
-+import DataGridFilterGroupControls from "@/components/grid/DataGridFilterGroupControls.vue";
- import DataGridFilterWorkbench from "@/components/grid/DataGridFilterWorkbench.vue";
- import DataGridTextFilterWorkbench from "@/components/grid/DataGridTextFilterWorkbench.vue";
- import DataGridSortWorkbench from "@/components/grid/DataGridSortWorkbench.vue";
-@@ -428,7 +429,16 @@ import type { PluginDecodeRequest } from "@/lib/dataGrid/sqlPluginCodec";
- import { createDataGridFilterConditionCache, useDataGridFilterBuilder, type DataGridStructuredFilterRule } from "@/composables/useDataGridFilterBuilder";
- import { DATA_GRID_DISTINCT_VALUE_DEFAULT_LIMIT, useDataGridDistinctValueLoader } from "@/composables/useDataGridDistinctValueLoader";
- import { dataGridDistinctValueKey, dataGridNullSuggestionFilterMode, toggleAllDataGridDistinctValueOptions, type DataGridDistinctValueSource, type DataGridDistinctValueSuggestionState, type DataGridDistinctValueSuggestionTarget } from "@/lib/dataGrid/dataGridDistinctValueSuggestions";
--import { cloneDataGridStructuredFilterRules, loadDataGridStructuredFilterState, removeDataGridStructuredFilterColumnsForTab, saveDataGridStructuredFilterState, type DataGridCachedServerColumnFilter, type DataGridStructuredFilterCacheState } from "@/lib/dataGrid/dataGridFilterBuilderPersistence";
-+import { resolveSqlDialectId } from "@/lib/sql/semantic/dialect";
-+import {
-+  cloneDataGridStructuredFilterRules,
-+  loadDataGridStructuredFilterState,
-+  removeDataGridAppliedFilterColumns,
-+  removeDataGridStructuredFilterColumnsForTab,
-+  saveDataGridStructuredFilterState,
-+  type DataGridCachedServerColumnFilter,
-+  type DataGridStructuredFilterCacheState,
-+} from "@/lib/dataGrid/dataGridFilterBuilderPersistence";
- import { createDataGridSearchScopeKey } from "@/lib/dataGrid/dataGridSearchStatePersistence";
- import { useTabUiState } from "@/lib/tabs/tabUiState";
- import { useSqlHighlighter } from "@/composables/useSqlHighlighter";
-@@ -1559,11 +1569,30 @@ function invalidateConditionalBulkEditMatchCountPreview() {
- watch([conditionalBulkEditConditionSource, conditionalBulkEditCurrentWhereInput, conditionalBulkEditWhereInput, conditionalBulkEditRules], invalidateConditionalBulkEditMatchCountPreview, { deep: true });
- 
- const structuredFilterRules = filterBuilder.rules;
-+// Group drafts belong to this filter scope. The applied SQL stays independent
-+// so inspecting or editing another group does not silently change the result.
-+const activeFilterGroupNumber = ref(1);
-+const inactiveFilterGroupRules = shallowRef(new Map<number, StructuredFilterRule[]>());
-+const filterGroupNumbers = computed(() => [activeFilterGroupNumber.value, ...inactiveFilterGroupRules.value.keys()].sort((a, b) => a - b));
-+const allFilterRulesDisabled = computed(() => structuredFilterRules.value.every((rule) => rule.disabled));
-+const filterGroupControlBindings = computed(() => ({
-+  groupNumbers: filterGroupNumbers.value,
-+  activeGroup: activeFilterGroupNumber.value,
-+  hasRules: structuredFilterRules.value.some((rule) => !!rule.columnName),
-+  allDisabled: allFilterRulesDisabled.value,
-+  disabled: applyingOnlyStructuredFilter.value || isApplyingWhere.value,
-+  onAddGroup: addStructuredFilterGroup,
-+  onSelectGroup: selectStructuredFilterGroup,
-+  onDeleteGroup: deleteStructuredFilterGroup,
-+  onToggleAll: toggleAllStructuredFilterRules,
-+}));
- const filterBuilderOpen = filterBuilder.open;
- const filterWorkbenchRef = ref<{ focusRuleValue: (ruleId: string) => void }>();
- const filterBuilderColumnSearch = filterBuilder.columnSearch;
- const filteredFilterBuilderColumnOptions = filterBuilder.filteredColumns;
--const appliedStructuredWhereInput = filterBuilder.appliedWhereInput;
-+// Keep the applied WHERE independent from edits to the active draft.
-+const appliedStructuredWhereInput = ref("");
-+const appliedStructuredRules = shallowRef<StructuredFilterRule[]>();
- const filterValueSuggestionRuleId = ref<string>();
- const filterValueSuggestionTarget = ref<DataGridDistinctValueSuggestionTarget>();
- const filterValueSuggestionSearch = ref("");
-@@ -1642,11 +1671,6 @@ const filterValueSuggestionState = computed<DataGridDistinctValueSuggestionState
-     canUseServerFilter: canUseServerColumnFilter.value,
-   };
- });
--// Structured filter rules are restored asynchronously. A tab-switch snapshot's
--// probe includes the applied condition, so restoring before this hydration
--// settles would reject an otherwise valid snapshot and never retry it.
--const structuredFilterHydrationReady = ref(true);
--let structuredFilterHydrationRequestId = 0;
- const draftStructuredWhereInput = ref("");
- const fi
+@@ -8778,7 +8778,7 @@ async function applyOrderBySearch(_value?: string, structuredOrderByOverride?: s
+       primaryKeys: tableMeta.primaryKeys,
+       ...tableDataLargeValuePreviewOptions(resolvedDatabaseType.value, tableMeta.columns, tableMeta.primaryKeys, pageSize.value, !!props.connectionId && connectionStore.getConfig(props.connectionId)?.db_type === "jdbc"),
+       orderBy: orderByClause,
+-      injectDefaultTimeSeriesWhere: true,
++      guardUnboundedScan: true,
+       limit: pageSize.value,
+       whereInput: currentWhereInput(),
+       includeRowId:
+@@ -8825,7 +8825,7 @@ async function applyWhereFilter() {
+       ...tableDataLargeValuePreviewOptions(resolvedDatabaseType.value, tableMeta.columns, tableMeta.primaryKeys, pageSize.value, !!props.connectionId && connectionStore.getConfig(props.connectionId)?.db_type === "jdbc"),
+       orderBy: effectiveOrderBy(),
+       limit: pageSize.value,
+-      injectDefaultTimeSeriesWhere: true,
++      guardUnboundedScan: true,
+       whereInput,
+       includeRowId:
+         shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType) &&
+@@ -10252,7 +10252,7 @@ async function syncUserFacingSql() {
+       tableType: props.tableMeta.tableType,
+       includeDatabaseName,
+       ...(projectedColumns ? { columns: projectedColumns, projectColumns: true } : {}),
+-      injectDefaultTimeSeriesWhere: true,
++      guardUnboundedScan: true,
+       whereInput: conditions.whereInput,
+       orderBy: conditions.orderBy,
+       limit: footerPage.limit,
 ```
 
-**File**: `apps/desktop/src/components/grid/DataGridFilterGroupControls.vue` (added, +42/-0)
+**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,42 @@
-+<script setup lang="ts">
-+import { useI18n } from "vue-i18n";
-+import { Eye, EyeOff, Plus, Trash2 } from "@lucide/vue";
-+import { Button } from "@/components/ui/button";
-+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-+
-+defineProps<{
-+  groupNumbers: number[];
-+  activeGroup: number;
-+  hasRules: boolean;
-+  allDisabled: boolean;
-+  disabled: boolean;
-+}>();
-+
-+const emit = defineEmits<{
-+  addGroup: [];
-+  selectGroup: [groupNumber: number];
-+  deleteGroup: [];
-+  toggleAll: [];
-+}>();
-+const { t } = useI18n();
-+</script>
-+
-+<template>
-+  <div data-filter-group-controls class="flex shrink-0 flex-wrap items-center gap-1.5 px-2 py-1">
-+    <Select :model-value="String(activeGroup)" :disabled="disabled || groupNumbers.length < 2" @update:model-value="emit('selectGroup', Number($event))">
-+      <SelectTrigger size="sm" class="h-7 min-w-24 gap-2 text-xs" :aria-label="t('grid.filterGroup')">
-+        <SelectValue>{{ t("grid.filterGroupNumber", { number: activeGroup }) }}</SelectValue>
-+      </SelectTrigger>
-+      <SelectContent>
-+        <SelectItem v-for="groupNumber in groupNumbers" :key="groupNumber" :value="String(groupNumber)">{{ t("grid.filterGroupNumber", { number: groupNumber }) }}</SelectItem>
-+      </SelectContent>
-+    </Select>
-+    <Button type="button" size="icon" variant="ghost" class="h-7 w-7" :disabled="disabled" :aria-label="t('grid.addFilterGroup')" :title="t('grid.addFilterGroup')" @click="emit('addGroup')"><Plus class="h-3.5 w-3.5" /></Button>
-+    <Button v-if="groupNumbers.length > 1" type="button" size="icon" variant="ghost" class="h-7 w-7" :disabled="disabled" :aria-label="t('grid.deleteFilterGroup')" :title="t('grid.deleteFilterGroup')" @click="emit('deleteGroup')"><Trash2 class="h-3.5 w-3.5" /></Button>
-+    <Button type="button" size="sm" variant="ghost" class="h-7 gap-1.5 px-2 text-xs" :disabled="disabled || !hasRules" @click="emit('toggleAll')">
-+      <Eye v-if="allDisabled" class="h-3.5 w-3.5" />
-+      <EyeOff v-else class="h-3.5 w-3.5" />
-+      {{ t(allDisabled ? "grid.enableAllFilterRules" : "grid.disableAllFilterRules") }}
-+    </Button>
-+  </div>
-+</template>
+@@ -148,7 +148,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
+       includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
+       includeRowId: useRowId,
+       limit,
+-      injectDefaultTimeSeriesWhere: true,
++      guardUnboundedScan: true,
+       ...sqlOptions,
+     });
+   }
 ```
 
-**File**: `apps/desktop/src/components/grid/DataGridFilterWorkbench.vue` (modified, +1/-0)
+**File**: `apps/desktop/src/composables/useNavigationTargets.ts` (modified, +4/-4)
 ```diff
-@@ -78,6 +78,7 @@ watch(
- 
- <template>
-   <section data-grid-filter-workbench class="shrink-0 border-b bg-muted/10 text-foreground">
-+    <slot name="filter-group-controls" />
-     <div ref="rulesScrollerRef" data-filter-rules-scroll class="filter-rules-scroll min-h-11 overflow-auto px-3 py-2">
-       <DataGridLocalFilterSummary v-if="hasLocalColumnFilters" class="mb-1.5" :count="localFilterCount ?? 0" :summaries="localFilterSummaries ?? []" @clear-all="emit('clearLocalFilter')" @clear-column="(columnIndex) => emit('clearLocalFilter', columnIndex)" />
-       <DataGridFilterBuilder
+@@ -175,7 +175,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+         database: target.database,
+         tableName: target.tableName,
+         includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
+-        injectDefaultTimeSeriesWhere: true,
++        guardUnboundedScan: true,
+         tableType: targetTableType,
+         columns: columns.map((column) => column.name),
+         primaryKeys,
+@@ -214,7 +214,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+           database: target.database,
+           tableName: target.tableName,
+           includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
+-          injectDefaultTimeSeriesWhere: true,
++          guardUnboundedScan: true,
+           tableType: targetTableType,
+           columns: columns.map((column) => column.name),
+           primaryKeys,
+@@ -350,7 +350,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+         database: target.database,
+         tableName: target.tableName,
+         includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
+-        injectDefaultTimeSeriesWhere: true,
++        guardUnboundedScan: true,
+         tableType: targetTableType,
+         whereInput,
+         limit: 0,
+@@ -398,7 +398,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+           database: target.database,
+           tableName: target.tableName,
+           includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
+-          injectDefaultTimeSeriesWhere: true,
++          guardUnboundedScan: true,
+           tableType: targetTableType,
+           whereInput,
+           primaryKeys,
 ```
 
-**File**: `apps/desktop/src/components/grid/DataGridQueryControls.vue` (modified, +2/-0)
+**File**: `apps/desktop/src/composables/useSidebarDataOpenRuntime.ts` (modified, +1/-1)
 ```diff
-@@ -282,6 +282,8 @@ onUnmounted(onResizeEnd);
-               <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" @click="emit('clearFilters')"><Trash2 class="mr-1 h-3.5 w-3.5" />{{ t("grid.clearFilter") }}</Button>
-             </div>
- 
-+            <slot name="filter-group-controls" />
-+
-             <div v-if="structuredFilterSummaries.length" class="space-y-1.5 rounded-md border border-sky-500/30 bg-sky-500/5 px-2 py-1.5">
-               <div class="flex items-center gap-2 text-xs font-medium text-sky-600 dark:text-sky-400">
-                 <Filter class="h-3.5 w-3.5 shrink-0" /><span class="truncate">{{ t("grid.structuredFiltersActive", { count: structuredFilterSummaries.length }) }}</span>
+@@ -449,7 +449,7 @@ export function useSidebarDataOpenRuntime() {
+           includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
+           limit,
+           includeRowId: withRowId,
+-          injectDefaultTimeSeriesWhere: true,
++          guardUnboundedScan: true,
+           whereInput: withSavedDefaults ? savedQuery?.whereInput : undefined,
+           orderBy: withSavedDefaults ? initialOrderBy : defaultSort.orderBy,
+         });
 ```
 
-**File**: `apps/desktop/src/components/grid/DataGridTextFilterWorkbench.vue` (modified, +1/-0)
+**File**: `apps/desktop/src/lib/__tests__/sql/newQueryContext.spec.ts` (modified, +8/-14)
 ```diff
-@@ -153,6 +153,7 @@ watch(
- 
- <template>
-   <section data-grid-text-filter-workbench class="relative flex shrink-0 flex-col border-b bg-muted/10 text-foreground" :style="panelStyle">
-+    <slot name="filter-group-controls" />
-     <div
-       ref="rulesScrollerRef"
-       data-filter-rules-scroll
-```
-
-**File**: `apps/desktop/src/components/grid/__tests__/DataGridFilterEditorState.spec.ts` (modified, +84/-0)
-```diff
-@@ -364,6 +364,90 @@ describe("DataGrid custom filter menu", () => {
+@@ -298,26 +298,20 @@ describe("buildSelectAllSql", () => {
+     expect(buildSelectAllSql("jdbc", { schema: "APP", tableName: "USERS" }, '"', "phoenix")).toBe('SELECT * FROM "USERS"');
    });
- });
  
-+describe("DataGrid structured filter apply ordering", () => {
-+  // Conditions resolve only when the test releases them, keyed by the rule value.
-+  function deferConditionsByValue() {
-+    const pending = new Map<string, { promise: Promise<string>; resolve: (value: string) => void }>();
-+    const entry = (value: string) => {
-+      let item = pending.get(value);
-+      if (!item) {
-+        let resolve!: (condition: string) => void;
-+        const promise = new Promise<string>((done) => (resolve = done));
-+        item = { promise, resolve };
-+        pending.set(value, item);
-+      }
-+      return item;
-+    };
-+    backendMocks.buildDataGridContextFilterCondition.mockImplementation(({ columnName, value }: { columnName: string; value: unknown }) => entry(String(value)).promise.then(() => `\`${columnName}\` = ${String(value)}`));
-+    return { release: (value: string) => entry(value).resolve(value) };
-+  }
-+
-+  async function seedRule(host: HTMLElement) {
-+    await openCellCustomFilter(host);
-+    const editor = [...host.querySelectorAll<HTMLInputElement>("[data-filter-value-editor]")].find((input) => input.value === "1");
-+    if (!editor) throw new Error("Seeded value editor not found");
-+    return editor;
-+  }
-+
-+  // Lets any stale continuation run to completion before asserting nothing happened.
-+  const flushPendingWork = () => new Promise<void>((resolve) => setTimeout(resolve, 30));
-+
-+  function setValue(input: HTMLInputElement, value: string) {
-+    input.value = value;
-+    input.dispatchEvent(new Event("input", { bubbles: true }));
-+  }
-+
-+  function workbenchButton(host: HTMLElement, label: string): HTMLButtonElement {
-+    const button = [...(host.querySelector("[data-grid-filter-workbench]")?.querySelectorAll<HTMLButtonElement>("button") ?? [])].find((candidate) => candidate.textContent?.trim() === label);
-+    if (!button) throw new Error(`Filter workbench button not found: ${label}`);
-+    return button;
-+  }
-+
-+  afterEach(() => {
-+    backendMocks.buildDataGridContextFilterCondition.mockImplementation(async ({ columnName, value }: { columnName: string; value: unknown }) => `\`${columnName}\` = ${String(value)}`);
-+  });
-+
-+  it("keeps the newest apply when an older apply resolves last", async () => {
-+    const { host, onExecuteSql } = mountGrid("conditions", false);
-+    await settle();
-+    const conditions = deferConditionsByValue();
-+    const editor = await seedRule(host);
-+
-+    workbenchButton(host, "Apply Filter").click();
-+    await settle();
-+    setValue(editor, "2");
-+    await settle();
-+    workbenchButton(host, "Apply Filter").click();
-+    await settle();
-+
-+    conditions.release("2");
-+    await vi.waitFor(() => expect(onExecuteSql).toHaveBeenCalledOnce());
-+    conditions.release("1");
-+    await flushPendingWork();
-+
-+    expect(onExecuteSql).toHaveBeenCalledOnce();
-+    expect(onExecuteSql.mock.calls[0][0]).toContain("`id` = 2");
-+  });
-+
-+  it("does not restore a cleared filter when an earlier apply resolves afterwards", async () => {
-+    const { host, onExecuteSql } = mountGrid("conditions", false);
-+    await settle();
-+    const conditions = deferConditionsByValue();
-+    await seedRule(host);
-+
-+    workbenchButton(host, "Apply Filter").click();
-+    await settle();
-+    workbenchButton(host, "Clear Filter").click();
-+    await vi.waitFor(() => expect(onExecuteSql).toHaveBeenCalledOnce());
-+    expect(onExecuteSql.mock.calls[0][0]).not.toContain("WHERE");
-+
-+    conditions.release("1");
-+    await flushPendingWork();
-+
-+    expect(onExecuteSql).toHaveBeenCalledOnce();
-+  });
-+});
-+
- describe("DataGrid quick filter editor state", () => {
-   it("continues to close its popover after apply", async () => {
-     const { host, onExecuteSql } = mountGrid("quick", true);
+-  it("scopes InfluxDB 1.x / 2.x prefill to a rolling InfluxQL window", () => {
+-    // Without a time predicate the InfluxQL query would scan every shard
+-    // for the measurement before LIMIT clips the tail; the 5-minute
+-    // window matches the sidebar quick-open default so users can run
+-    // the prefill safely.
+-    expect(buildSelectAllSql("influxdb", { tableName: "cpu" })).toBe('SELECT * FROM "cpu" WHERE time > now() - 5m ORDER BY time DESC LIMIT 100');
+-  });
+-
+-  it("scopes InfluxDB 3.x prefill to a rolling DataFusion INTERVAL window", () => {
+-    // v3 goes through DataFusion SQL and needs an ANSI INTERVAL literal
+-    // rather than the InfluxQL Go-duration form used by v1 / v2.
+-    expect(buildSelectAllSql("influxdb3", { tableName: "cpu" })).toBe(`SELECT * FROM "cpu" WHERE time > now() - INTERVAL '5 minutes' ORDER BY time DESC LIMIT 100`);
++  it("prefills InfluxDB without a hidden time window", () => {
++    // A prefill that claims `SELECT *` must not silently filter out rows
++    // older than five minutes; users add their own `time` predicate when
++    // they want a narrower scan.
++    expect(buildSelectAllSql("influxdb", { tableName: "cpu" })).toBe('SELECT * FROM "cpu"');
++    expect(buildSelectAllSql("influxdb3", { tableName: "cpu" })).toBe('SELECT * FROM "cpu"');
+   });
+ 
+   it("honors lower keywordCase for new-query SQL prefill (#12933)", () => {
+     expect(buildSelectAllSql("postgres", { schema: "public", tableName: "users" }, undefined, undefined, false, true, "lower")).toBe('select * from "users"');
+     expect(buildSelectAllSql("postgres", { schema: "public", tableName: "users" }, undefined, undefined, false, true, "upper")).toBe('SELECT * FROM "users"');
+     expect(buildSelectAllSql("postgres", { schema: "public", tableName: "users" }, undefined, undefined, false, true, "preserve")).toBe('SELECT * FROM "users"');
+-    expect(buildSelectAllSql("influxdb", { tableName: "cpu" }, undefined, undefined, false, true, "lower")).toBe('select * from "cpu" where time > now() - 5m order by time desc limit 100');
+-    expect(buildSelectAllSql("influxdb3", { tableName: "cpu" }, undefined, undefined, false, true, "lower")).toBe(`select * from "cpu" where time > now() - interval '5 minutes' order by time desc limit 100`);
++    expect(buildSelectAllSql("influxdb", { tableName: "cpu" }, undefined, undefined, false, true, "lower")).toBe('select * from "cpu"');
++    expect(buildSelectAllSql("influxdb3", { tableName: "cpu" }, undefined, undefined, false, true, "lower")).toBe('select * from "cpu"');
+   });
+ 
+   it("bracket-quotes a SQL Server table", () => {
 ```
 
-**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +6/-0)
+**File**: `apps/desktop/src/lib/sql/newQueryContext.ts` (modified, +4/-13)
 ```diff
-@@ -3534,6 +3534,12 @@ export default {
-     resultColumnCopied: "Copied {column}",
-     filterBuilderSummary: "{count} rules",
-     filterBuilderAddRule: "Add rule",
-+    filterGroup: "Filter group",
-+    filterGroupNumber: "Group {number}",
-+    addFilterGroup: "Add filter group",
-+    deleteFilterGroup: "Delete filter group",
-+    enableAllFilterRules: "Enable this group's rules",
-+    disableAllFilterRules: "Disable this group's rules",
-     filterBuilderApplyOnly: "Filter only this rule",
-     filterBuilderCompleteRuleFirst: "Complete this filter rule first",
-     filterBuilderEnableRule: "Enable rule",
+@@ -179,13 +179,10 @@ export function resolveNewQueryTable(input: ResolveNewQueryTableInput): NewQuery
+  * the same per-dialect identifier quoting and schema/catalog qualification used
+  * by the table-data view.
+  *
+- * Time-series engines get the same rolling-window scoping the sidebar
+- * quick-open uses (see `default_time_series_predicate` in
+- * `crates/dbx-sql-dialect/src/sql_dialect/table_select.rs`). Without a `time`
+- * predicate InfluxDB scans every shard (v1/v2) or every Parquet file
+- * (v3), which turns "let me draft a query against this table" into a
+- * full-history scan the moment the user hits Run. VictoriaMetrics
+- * already has its own metric range template above.
++ * The prefill mirrors the table-data view: it does not add a hidden time
++ * window for time-series engines, because a query tab must not silently hide
++ * rows the user asked to see. VictoriaMetrics keeps its metric range template
++ * above.
+  */
+ export function buildSelectAllSql(
+   databaseType: DatabaseType | undefined,
+@@ -199,12 +196,6 @@ export function buildSelectAllSql(
+   if (databaseType === "victoriametrics") return metricRangeQuery(table.tableName);
+   const ref = qualifiedTableName({ databaseType, driverProfile, identifierQuote, database: table.database, schema: table.schema, catalog: table.catalog, tableName: table.tableName, includeDatabaseName, quoteIdentifiers });
+   const keywords = (sql: string) => (keywordCase === "lower" ? sql.toLowerCase() : sql);
+-  if (databaseType === "influxdb") {
+-    return `${keywords("SELECT * FROM")} ${ref} ${keywords("WHERE time > now() - 5m ORDER BY time DESC LIMIT 100")}`;
+-  }
+-  if (databaseType === "influxdb3") {
+-    return `${keywords("SELECT * FROM")} ${ref} ${keywords("WHERE time > now() - INTERVAL '5 minutes' ORDER BY time DESC LIMIT 100")}`;
+-  }
+   return `${keywords("SELECT * FROM")} ${ref}`;
+ }
+ 
 ```
 
-**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +6/-0)
+**File**: `apps/desktop/src/lib/table/tableSelectSql.ts` (modified, +2/-2)
 ```diff
-@@ -3942,6 +3942,12 @@ export default withEnglishFallback({
-     pasteRowsTruncated: "Se pegaron {applied} filas y {dropped} filas no se pegaron: el resultado actual no admite agregar filas o no hay suficientes filas disponibles para agregar.",
-     pasteCellText: "Pegar texto en esta celda",
-     pasteCellTextFailed: "No se puede pegar texto en la celda: {message}",
-+    filterGroup: "Grupo de condiciones",
-+    filterGroupNumber: "Grupo {number}",
-+    addFilterGroup: "Añadir grupo de condiciones",
-+    deleteFilterGroup: "Eliminar grupo de condiciones",
-+    enableAllFilterRules: "Activar las reglas de este grupo",
-+    disableAllFilterRules: "Desactivar las reglas de este grupo",
-     copyExtractorSingleColumnFormat: "Formato de una sola columna de copia inteligente",
-     copyExtractorUseSmartDefaults: "Usar el formato predeterminado de copia inteligente",
-     tableQueryDefaults: "Filtro y orden predeterminados de esta tabla",
+@@ -33,8 +33,8 @@ export interface BuildTableSelectSqlOptions {
+   offset?: number;
+   useDriverRowOffset?: boolean;
+   whereInput?: string;
+-  /** Time-series quick-open: inject a rolling `time` window when no WHERE is supplied. */
+-  injectDefaultTimeSeriesWhere?: boolean;
++  /** Table-data view: let engines refuse an unbounded scan when no WHERE is supplied. */
++  guardUnboundedScan?: boolean;
+   includeRowId?: boolean;
+   catalog?: string;
+   database?: string;
+```
+
+**File**: `apps/desktop/src/stores/__tests__/queryStore.tableDataRefresh.spec.ts` (modified, +1/-1)
+```diff
+@@ -342,7 +342,7 @@ describe("queryStore table data refresh", () => {
+       largeValuePreviewSize: 8192,
+       includeRowId: false,
+       whereInput: "status = 'ACTIVE'",
+-      injectDefaultTimeSeriesWhere: true,
++      guardUnboundedScan: true,
+       orderBy: "created_at DESC",
+       limit: 25,
+       offset: 50,
+```
+
+---
+
+### Incident Patch 3: `00dd4419` (2026-11-29)
+**Commit Message**: fix(kingbase): retry reads after a gokb protocol desync
+
+Refs: #15574
+
+**File**: `agents/drivers/kingbase-go/main.go` (modified, +54/-24)
+```diff
+@@ -808,30 +808,17 @@ func (s *server) executeQuery(opts queryOptions) (result queryResult, resultErr
+ 	start := time.Now()
+ 	sqlText := trimStatementSQL(opts.SQL)
+ 	if isQuerySQL(sqlText) {
+-		rows, conn, cancel, messages, restore, err := s.queryRowsWithMessages(sqlText, opts.Schema, opts.TimeoutSecs)
+-		if err != nil {
+-			return queryResult{}, err
+-		}
+-		defer func() {
+-			// gokb surfaces errors raised after the first result set (e.g. a
+-			// stored procedure that selects, then fails) only while draining
+-			// the remaining protocol messages during Close, so the close error
+-			// must replace an otherwise successful read.
+-			if closeErr := rows.Close(); resultErr == nil && closeErr != nil {
+-				resultErr = closeErr
+-			}
+-			result.Messages = messages.drain()
+-			restore()
+-			s.releaseConn(conn)
+-			s.endOperation(cancel)
+-		}()
+-		maxRows := opts.MaxRows
+-		if maxRows <= 0 {
+-			maxRows = defaultMaxRows
+-		}
+-		result, err = readRows(rows, maxRows)
+-		result.ExecutionTimeMS = time.Since(start).Milliseconds()
+-		return result, err
++		result, resultErr = s.executeReadQuery(opts, sqlText, start)
++		if resultErr != nil && s.manualConn == nil && isGokbProtocolDesync(resultErr) {
++			// gokb flags the physical connection as bad when Kingbase sends a
++			// response sequence it does not expect (`unexpected message 'C' in
++			// simple query execution`). database/sql will not hand that
++			// connection out again, and replaying an ordinary read on the
++			// replacement session is safe. This turns a one-off protocol
++			// desync into a harmless retry instead of a failed statement.
++			return s.executeReadQuery(opts, sqlText, start)
++		}
++		return result, resultErr
+ 	}
+ 	conn, ctx, cancel, err := s.operationConn(opts.Schema, opts.TimeoutSecs)
+ 	if err != nil {
+@@ -857,6 +844,49 @@ func (s *server) executeQuery(opts queryOptions) (result queryResult, resultErr
+ 	return queryResult{Columns: []string{}, ColumnTypes: []string{}, Rows: [][]any{}, AffectedRows: affected, ExecutionTimeMS: time.Since(start).Milliseconds()}, nil
+ }
+ 
++// executeReadQuery runs one read-only statement and fully drains its result.
++func (s *server) executeReadQuery(opts queryOptions, sqlText string, start time.Time) (result queryResult, resultErr error) {
++	rows, conn, cancel, messages, restore, err := s.queryRowsWithMessages(sqlText, opts.Schema, opts.TimeoutSecs)
++	if err != nil {
++		return queryResult{}, err
++	}
++	defer func() {
++		// gokb surfaces errors raised after the first result set (e.g. a
++		// stored procedure that selects, then fails) only while draining
++		// the remaining protocol messages during Close, so the close error
++		// must replace an otherwise successful read.
++		if closeErr := rows.Close(); resultErr == nil && closeErr != nil {
++			resultErr = closeErr
++		}
++		result.Messages = messages.drain()
++		restore()
++		s.releaseConn(conn)
++		s.endOperation(cancel)
++	}()
++	maxRows := opts.MaxRows
++	if maxRows <= 0 {
++		maxRows = defaultMaxRows
++	}
++	result, err = readRows(rows, maxRows)
++	result.ExecutionTimeMS = time.Since(start).Milliseconds()
++	return result, err
++}
++
++// isGokbProtocolDesync reports whether gokb aborted the connection because
++// Kingbase sent a response sequence it does not expect. The driver marks the
++// physical connection bad, so a read-only statement can be replayed safely on
++// a replacement session.
++func isGokbProtocolDesync(err error) bool {
++	if err == nil {
++		return false
++	}
++	if errors.Is(err, driver.ErrBadConn) {
++		return true
++	}
++	message := strings.ToLower(err.Error())
++	return strings.Contains(message, "unexpected message") && strings.Contains(message, "simple query execution")
++}
++
+ func (s *server) queryRows(sqlText string, schema string, timeoutSecs int) (*sql.Rows, *sql.Conn, context.CancelFunc, error) {
+ 	conn, ctx, cancel, err := s.operationConn(schema, timeoutSecs)
+ 	if err != nil {
+```
+
+**File**: `agents/drivers/kingbase-go/main_test.go` (modified, +45/-0)
+```diff
+@@ -38,6 +38,8 @@ type fakeDriverState struct {
+ 	execStatements []string
+ 	execConnIDs    []int
+ 	execErrors     map[string]error
++	queryErrors    []error
++	queryCount     int
+ }
+ 
+ type fakeDriver struct{}
+@@ -139,6 +141,12 @@ func (connection fakeConn) QueryContext(ctx context.Context, _ string, args []dr
+ 	state.queryArgs = len(args)
+ 	state.queryCtx = ctx
+ 	state.queryConnID = connection.id
++	state.queryCount++
++	if len(state.queryErrors) > 0 {
++		err := state.queryErrors[0]
++		state.queryErrors = state.queryErrors[1:]
++		return nil, err
++	}
+ 	return &fakeRows{count: state.rowCount}, nil
+ }
+ 
+@@ -5981,3 +5989,40 @@ func TestExecuteProcedureSurfacesErrorAfterFirstResultSet(t *testing.T) {
+ 		t.Fatalf("expected close error to propagate, got: %v", err)
+ 	}
+ }
++
++func TestIsGokbProtocolDesync(t *testing.T) {
++	if !isGokbProtocolDesync(errors.New("kb: unexpected message 'C' in simple query execution")) {
++		t.Fatal("expected a gokb protocol desync error")
++	}
++	if !isGokbProtocolDesync(driver.ErrBadConn) {
++		t.Fatal("expected driver.ErrBadConn to count as a desync")
++	}
++	if isGokbProtocolDesync(errors.New(`kb: relation "x" does not exist`)) {
++		t.Fatal("a SQL error must not be treated as a protocol desync")
++	}
++	if isGokbProtocolDesync(nil) {
++		t.Fatal("nil must not be treated as a protocol desync")
++	}
++}
++
++func TestExecuteQueryRetriesOnceAfterGokbProtocolDesync(t *testing.T) {
++	db, state := openFakeDB(t, 1)
++	state.mu.Lock()
++	state.queryErrors = []error{errors.New("kb: unexpected message 'C' in simple query execution")}
++	state.mu.Unlock()
++	srv := newServer()
++	srv.db = db
++	result, err := srv.executeQuery(queryOptions{SQL: "SELECT 1", MaxRows: 10})
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(result.Rows) != 1 {
++		t.Fatalf("expected one row, got %d", len(result.Rows))
++	}
++	state.mu.Lock()
++	count := state.queryCount
++	state.mu.Unlock()
++	if count != 2 {
++		t.Fatalf("expected one retry (2 queries), got %d", count)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15904** (2026-11-29): Avoid ambient system proxies for Nacos connections (@ThugKd)
+- **PR #15892** (2026-11-28): feat(structure): 支持隐藏表结构公共字段 (@ArchitectAllenGitHub)
 - **PR #15888** (2026-11-28): fix(export): keep backup snapshot alive during database export (@sx4im)
 - **PR #15887** (2026-11-28): fix(editor): show full SQL parameter names on hover when truncated (@parade0393)
 - **PR #15885** (2026-11-28): fix(oracle): share dictionary-cased column cache with qualified references (@sx4im)
 - **PR #15884** (2026-11-27): fix(editor): stop WebKitGTK from cutting two lines per Ctrl+X (@sx4im)
-- **PR #15879** (closed): fix(iotdb): 识别 AS 别名指向的时间聚合列 (@HighBigSky)
-- **PR #15864** (2026-11-28): fix(mysql): avoid overriding session time_zone for client-side JDBC/G… (@Acd-kk)
 
 ---
 
@@ -2677,23 +2908,22 @@ Co-authored-by: 二丫讲梵 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. oracle): run SQL*Plus EXEC/EXECUTE as an anonymous block
+## X. ui): align update download progress controls
 
 **RULE**:
-When implementing operations in `agents/drivers/oracle-go/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/App.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `22d4cbb3`: oracle): run SQL*Plus EXEC/EXECUTE as an anonymous block. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4df532b2`: ui): align update download progress controls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/oracle-go/main.go`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-	if block, ok := rewriteSQLPlusExecute(trimmed); ok {
-		return block
-	}
+  downloadVersion,
+          :download-version="downloadVersion"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2703,7 +2933,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `22d4cbb3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4df532b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

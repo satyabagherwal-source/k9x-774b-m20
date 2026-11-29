@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "e385dc89",
+    "sourceVersion": "d53ddd4a",
     "license": "Apache-2.0",
-    "contentHash": "c70cc9038b795863289d681062c20e50dcc10f2e63704c09a7c7338e64f076b7",
-    "lastHarvestedAt": "2026-11-28T07:13:04.881Z",
+    "contentHash": "d3eba0950886933877600dda53534340505e3162860f7af3256d3e968eaf978e",
+    "lastHarvestedAt": "2026-11-29T06:41:40.048Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -11895,8 +11895,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
     "sourceVersion": "hf-moonshotai-kimi-k3.1-pro",
     "license": "Open-Source",
-    "contentHash": "f527d87d1b76f4ed761e306aea108bd158bb4cc9a5ec710d9fc61d385f4d422a",
-    "lastHarvestedAt": "2026-11-25T23:32:24.680Z",
+    "contentHash": "e6f397d4f84db70993a5e6c3f8e47aff98822ac4a9cb5e28c2f181cb7e8e5db7",
+    "lastHarvestedAt": "2026-11-29T06:41:23.656Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf": {

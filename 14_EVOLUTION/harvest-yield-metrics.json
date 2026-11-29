@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T06:32:22.342Z",
-  "total_cycles_completed": 13540,
-  "total_learnings_persisted": 13540,
-  "total_rules_promoted": 12148,
+  "last_updated": "2026-11-29T06:41:40.054Z",
+  "total_cycles_completed": 13542,
+  "total_learnings_persisted": 13542,
+  "total_rules_promoted": 12149,
   "history": [
-    {
-      "timestamp": "2026-11-28T14:56:26.741Z",
-      "repository": "rmax/scrapy-redis",
-      "learningId": "learn-github-rmax-scrapy-redis",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T14:56:30.342Z",
-      "repository": "exyte/Chat",
-      "learningId": "learn-github-exyte-chat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T15:05:55.481Z",
       "repository": "MemTensor/MemT-1.0-Pro",
@@ -1403,6 +1389,20 @@
       "repository": "Qwen/Qwen3-Embedding-0.6B",
       "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:41:23.662Z",
+      "repository": "moonshotai/Kimi-K3.1-Pro",
+      "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:41:40.054Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

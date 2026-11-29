@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T06:32:22.347Z",
+  "last_updated": "2026-11-29T06:41:40.058Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "c70cc9038b795863289d681062c20e50dcc10f2e63704c09a7c7338e64f076b7",
-      "verified_at": "2026-11-28T07:13:04.889Z",
+      "content_hash": "d3eba0950886933877600dda53534340505e3162860f7af3256d3e968eaf978e",
+      "verified_at": "2026-11-29T06:41:40.057Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T07:13:04.889Z"
+      "last_updated": "2026-11-29T06:41:40.057Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -17901,14 +17901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-moonshotai-kimi-k3-1-pro",
-      "content_hash": "f527d87d1b76f4ed761e306aea108bd158bb4cc9a5ec710d9fc61d385f4d422a",
-      "verified_at": "2026-11-25T23:32:24.696Z",
+      "content_hash": "e6f397d4f84db70993a5e6c3f8e47aff98822ac4a9cb5e28c2f181cb7e8e5db7",
+      "verified_at": "2026-11-29T06:41:23.665Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T23:32:24.696Z"
+      "last_updated": "2026-11-29T06:41:23.665Z"
     },
     "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF": {
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
