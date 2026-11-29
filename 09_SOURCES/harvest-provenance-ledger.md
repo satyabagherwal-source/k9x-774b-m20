@@ -14272,3 +14272,5 @@ Every entry in this ledger must capture:
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `69b2c17c` | Multi-dimensional audit evidence | 2026-11-29T03:15:02.285Z |
 | `learn-huggingface-comfy-org-wan-2-2` | `https://huggingface.co/Comfy-Org/Wan-2.2` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-29T03:27:13.133Z |
 | `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-11-29T03:36:03.683Z |
+| `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-29T03:44:09.286Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `1e21e539` | Multi-dimensional audit evidence | 2026-11-29T03:44:23.431Z |

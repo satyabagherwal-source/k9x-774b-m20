@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `280caf35`  
+> **Source Version**: `1e21e539`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:12:25.439Z  
+> **Timestamp**: 2026-11-29T03:44:22.369Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:12:25.306Z  
+> **Harvest Timestamp**: 2026-11-29T03:44:22.364Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 42946 stars
+- **Stars / Engagement**: 42984 stars
 
 ---
 
@@ -1490,837 +1490,359 @@ class AsyncProgressTracker:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bab33336` (2026-11-27)
-**Commit Message**: fix(snapshot-log)!: scope postgres indexes and use full paths (#8562)
+### Incident Patch 1: `1e21e539` (2026-11-28)
+**Commit Message**: Refactor/compile state store (#8541)
 
-* fix(snapshot-log)!: isolate postgres indexes by service_name
+* feat(compile): support SQL configuration and run storage
 
-Keep shared PostgreSQL index progress, path rows and append locks
-independent for each deployment. Align schema limits with the
-64-byte service_name and account contract.
+* refactor(compile): derive run history from task storage
 
-BREAKING CHANGE: PostgreSQL store constructors require service_name.
-Existing tables must be rebuilt with the revised PostgreSQL DDL.
+* fix(compile): restore baseline after cancellation
 
-* test(snapshot-log): remove shared postgres isolation test
+* test(compile): simplify recovery fault injection
 
-* fix(snapshot-log)!: use full paths in postgres indexes
+* fix(compile): preserve in-flight runs during storage upgrades
 
-Prevent path digest collisions from rejecting PostgreSQL history rows.
-Limit indexed branch names to 128 bytes so full-path keys fit.
+Keep legacy Run files and private checkpoints until execution settlement. Upgrade SQLite lifecycle columns automatically and publish separate MySQL/PostgreSQL migration scripts. Document upgrade requirements and consolidate duplicate test coverage.
 
-BREAKING CHANGE: PostgreSQL SnapshotLog indexes branches up to 128 bytes.
-Shared runtime field-limit alignment is deferred to a separate change.
+* fix(compile): document protocol methods without ellipsis
 
-* fix(snapshot-log): align postgres runtime branch limit
+* fix(compile): clean up SQL configs on user deletion
 
-* fix(snapshot-log)!: set shared branch limit to 128 bytes
+* fix(compile): restore independent run persistence
 
-Use one branch limit for SnapshotLog providers and remove the
-PostgreSQL-specific override.
+Restore File and SQL Compile configuration and Run storage after reverting
+b186d96e4. Keep Task/Work storage independent, restore the Run schemas and
+history APIs, and remove the reverted Task lifecycle columns and migrations.
 
-BREAKING CHANGE: SnapshotLog providers index branches up to 128 bytes.
+Retain cancellation baseline compensation and SQL identity cleanup. Replay
+legacy finished Runs without changing their results or timestamps, distinguish
+new finalization awaiting a durable outcome, and settle terminal Tasks wh
 
-**File**: `crates/ragfs-python/src/git.rs` (modified, +9/-0)
+**File**: `docs/en/api/23-agent-runtime.md` (modified, +16/-23)
 ```diff
-@@ -170,6 +170,7 @@ fn build_snapshot_log_store(
-                 PyRuntimeError::new_err("build_snapshot_log_store must run inside a tokio runtime")
-             })?;
-             match handle.block_on(ragfs::git::PostgresSnapshotLogStore::connect_with_timeout(
-+                service_name,
-                 &dsn,
-                 postgres.max_connections,
-                 postgres.connect_timeout_ms,
-@@ -851,6 +852,9 @@ mod tests {
-         let store = build_snapshot_log_store(&cfg, "test-service")
-             .unwrap()
-             .expect("PG index enabled");
-+        let other = build_snapshot_log_store(&cfg, "other-service")
-+            .unwrap()
-+            .expect("PG index enabled for another service");
-         runtime.block_on(async {
-             let account = uuid::Uuid::new_v4().simple().to_string();
-             let oid = "1234567890123456789012345678901234567890";
-@@ -875,6 +879,11 @@ mod tests {
-                     .1,
-                 oid
-             );
-+            assert!(other
-+                .load_latest_indexed_commit(&account, "main")
-+                .await
-+                .unwrap()
-+                .is_none());
-         });
-     }
+@@ -12,7 +12,7 @@ Ordinary Compile validates normalized directory URIs when creating or updating c
+ - A directory tagged `compile_target=true` at any strict ancestor or descendant of `to` causes rejection. The tag on `to` itself permits reuse.
+ - `to` cannot be `viking://user/{user_id}/memories/experiences` or any of its descendants. The `~/` alias and trailing slashes do not bypass this restriction; similar names such as `experiences2` are not rejected by this rule.
  
+-Creation acquires an account-isolated, Compile-only virtual tree lease before checking visible index tags. Strict parent/child targets are rejected while tagging is pending; identical targets share independent holders and retain serialized execution. Lock contention waits up to one second, without waiting for Compile or indexing. The lease covers no actual output files and is handed to the existing tagging queue until tags are searchable or the target disappears. Leases can expire during service outages, leaving an admission gap before recovery; they are not permanent reservations. Index checks respect the current request's tenant and permissions. The independent `skill="memory"` consolidation mode without `from` does not apply these directory constraints or target-tagging steps.
++Compile can also reject nested targets while target tagging is pending. Requests for the same target are allowed, and their executions run in sequence. The independent `skill="memory"` consolidation mode without `from` does not use these directory constraints or target tags.
+ 
+ ### Create configuration
+ 
+@@ -55,7 +55,7 @@ Missing or invalid `compile_name` is rejected; the server never generates a fall
+ 
+ `args.owner_user_id` optionally selects the configuration owner within the current account; omission defaults to the authenticated user. Creation, updates, and named execution use this same parameter. It only selects configuration ownership or location: it does not change execution identity, grant data permissions, or enter saved Runtime arguments. `args.owner_id` does not select a configuration owner.
+ 
+-Creation synchronously validates inputs, permissions and visible directory tags, creates `to` if needed, and durably enqueues an independent internal tagging Task. It does not wait for directory indexes, embeddings or tag visibility. A file at `to` or failure to durably enqueue the internal task returns an error. A QueueFS consumer prepares the root directory index and applies `compile_target=true`, retrying failures without recursively tagging descendants or replacing existing content, summaries and other tags. If the target path no longer exists, tagging stops for that path without recreating it. Configuration creation does not execute Compile, create a run, or snapshot sources.
++Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
+ 
+ Scheduling controls are stored separately from Runtime arguments. A non-null schedule enables updates unless `auto_update=false` is explicit. A schedule requires `frequency` (`daily` or `weekly`) and uses Beijing time (`Asia/Shanghai`).
+ 
+@@ -93,9 +93,9 @@ Passing `compile_name` when executing Compile reuses the configuration's saved `
+ 
+ Submitting `from`, `to`, and a Skill URI directly is deprecated. Accepted requests include the deprecation date and migration guide in the `Deprecation` and `Link` response headers. Send the inputs and a `compile_name` to `POST /api/v1/compile/create` once, then send only `compile_name` to `POST /api/v1/compile` for each run.
+ 
+-A full-input request always performs a one-off full compile, including when the same output has saved configurations. It does not read or write saved configuration/run files and does not snapshot sources. Target start/finish snapshots, cancellation and recovery still apply. `skill="memory"` remains an independent in-place consolidation mode without `from`; it cannot be saved or scheduled through the creation endpoint.
++A full-input request always performs a one-off full compile, even if saved configurations use the same target. It does not change saved configurations or add to their run history. `skill="memory"` remains an independent in-place consolidation mode without `from`; it cannot be saved or scheduled through the creation endpoint.
+ 
+-Both ordinary execution forms validate the target, create its directory when needed, and durably enqueue independent tagging before submitting the Compile execution task. Background index or tag delays do not block submission, output writes or Compile finalization, and tagging failures do not fail Compile. Acceptance does not mean the tag is searchable; the virtual lease protects pending targets as described above. Explicit start/finish snapshots, output `snapshot_id`, Outputs and rollback retain their existing semantics. The tag is a directory retrieval marker; task completion, failure or cancell
 ```
 
-**File**: `crates/ragfs/src/git/snapshot_log/postgres.rs` (modified, +37/-19)
+**File**: `docs/en/getting-started/13-compile.md` (modified, +2/-0)
 ```diff
-@@ -7,8 +7,8 @@ use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
- use sqlx::{PgPool, Postgres, QueryBuilder};
+@@ -59,6 +59,8 @@ The first run is full. Subsequent runs use the last successful baseline. The nam
  
- use super::store::{
--    ensure_latest_matches, validate_append, SnapshotLogError, SnapshotLogHit, SnapshotLogLimits,
--    SnapshotLogRow, SnapshotLogStore,
-+    ensure_latest_matches, validate_append, validate_service_name, SnapshotLogError, SnapshotLogHit,
-+    SnapshotLogLimits, SnapshotLogRow, SnapshotLogStore,
- };
+ The direct `ov compile --from … --to … --skill …` form is deprecated and still performs a one-off full compile.
  
- const POSTGRES_INSERT_BATCH_ROWS: usize = 1_000;
-@@ -33,16 +33,20 @@ pub struct PostgresSnapshotLogStore {
-     pool: PgPool,
-     limits: SnapshotLogLimits,
-     operation_timeout: Duration,
-+    service_name: String,
- }
- 
- impl PostgresSnapshotLogStore {
--    /// Connect to a pre-provisioned database without creating or migrating tables.
-+    /// Connect using a service name, DSN, pool size and acquisition timeout.
-+    /// Return the service-scoped store or an error; never provision tables.
-     pub async fn connect(
-+        service_name: &str,
-         dsn: &str,
-         max_connections: u32,
-         connect_timeout_ms: u64,
-     ) -> Result<Self, SnapshotLogError> {
-         Self::connect_with_timeout(
-+            service_name,
-             dsn,
-             max_connections,
-             connect_timeout_ms,
-@@ -51,14 +55,17 @@ impl PostgresSnapshotLogStore {
-         .await
-     }
- 
--    /// Bound initialization and each complete index operation, including pool
--    /// acquisition, lock waits and all statements in an append transaction.
-+    /// Connect using a service name, DSN, pool size and timeouts in milliseconds.
-+    /// Return a store whose initialization and complete operations have deadlines,
-+    /// or a configuration/database error.
-     pub async fn connect_with_timeout(
-+        service_name: &str,
-         dsn: &str,
-         max_connections: u32,
-         connect_timeout_ms: u64,
-         operation_timeout_ms: u64,
-     ) -> Result<Self, SnapshotLogError> {
-+        validate_service_name(service_name)?;
-         if dsn.trim().is_empty()
-             || max_connections == 0
-             || connect_timeout_ms == 0
-@@ -89,13 +96,16 @@ impl PostgresSnapshotLogStore {
-                 .await?;
-             // Fail initialization if deployment DDL/permissions are missing, allowing
-             // the binding's existing best-effort fallback to the Git scan path.
--            sqlx::query("SELECT id, account, branch, path, commit_oid FROM snapshot_log LIMIT 0")
--                .execute(&pool)
--                .await?;
-+            sqlx::query(
-+                "SELECT id, service_name, account, branch, path, commit_oid FROM snapshot_log LIMIT 0",
-+            )
-+            .execute(&pool)
-+            .await?;
-             Ok(Self {
-                 pool,
-                 limits: SnapshotLogLimits::default(),
-                 operation_timeout,
-+                service_name: service_name.to_string(),
-             })
-         })
-         .await
-@@ -116,8 +126,9 @@ impl SnapshotLogStore for PostgresSnapshotLogStore {
-         with_timeout(self.operation_timeout, async {
-             Ok(sqlx::query_as::<_, (i64, String)>(
-                 "SELECT id, commit_oid FROM snapshot_log \
--             WHERE account = $1 AND branch = $2 ORDER BY id DESC LIMIT 1",
-+             WHERE service_name = $1 AND account = $2 AND branch = $3 ORDER BY id DESC LIMIT 1",
-             )
-+            .bind(&self.service_name)
-             .bind(account)
-             .bind(branch)
-             .fetch_optional(&self.pool)
-@@ -142,18 +153,22 @@ impl SnapshotLogStore for PostgresSnapshotLogStore {
-                 .execute(&mut *tx)
-                 .await?;
-             // Row locking cannot serialize two first appends to an empty branch.
--            // Length-prefixing avoids ambiguous (account, branch) concatenations.
-+            // Length-prefixing isolates service/account/branch lock namespaces.
-             // Hash collisions only serialize unrelated branches; equality is still
--            // checked against the original account/branch columns.
--            let lock_key = format!("{}:{}{}", account.len(), account, branch);
-+            // checked against the original service/account/branch columns.
-+            let lock_key = format!(
-+                "{}:{}|{}:{}{}",
-+                self.service_name.len(), self.service_name, account.len(), account, branch
-+            );
-             sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))")
-                 .bind(lock_key)
-                 .execute(&mut *tx)
-                 .await?;
-             let latest = sqlx::query_as::<_, (i64, String)>(
-                 "SELECT id, commit_oid FROM snapshot_log \
--             WHERE account = $1 AND branch = $2 ORDER BY id DESC LIMIT 1",
-+             WHERE service_name = $1 AND account = $2 AND branch = $3 ORDER BY id DESC LIMIT 1",
-             )
-+            .bind(&self.service_name)
-             .bind(account)
-             .bind(branch)
-             .fetch_optional
-```
-
-**File**: `crates/ragfs/src/git/snapshot_log/store.rs` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@ impl Default for SnapshotLogLimits {
-     fn default() -> Self {
-         Self {
-             account_bytes: 64,
--            branch_bytes: 512,
-+            branch_bytes: 128,
-             path_bytes: 2048,
-             max_rows_per_commit: SNAPSHOT_LOG_MAX_ROWS_PER_COMMIT,
-         }
-```
-
-**File**: `crates/ragfs/src/git/tests/test_snapshot_log.rs` (modified, +7/-5)
-```diff
-@@ -6,7 +6,7 @@ async fn make_snapshot_log_store() -> Arc<dyn SnapshotLogStore> {
-     #[cfg(feature = "postgres")]
-     if let Ok(dsn) = std::env::var("SNAPSHOT_LOG_TEST_PG_DSN") {
-         return Arc::new(
--            crate::git::PostgresSnapshotLogStore::connect(&dsn, 4, 5_000)
-+            crate::git::PostgresSnapshotLogStore::connect("test-service", &dsn, 4, 5_000)
-                 .await
-                 .expect("PostgreSQL SnapshotLog schema must be provisioned"),
-         );
-@@ -215,9 +215,11 @@ async fn test_snapshot_log_postgres_restore_completes_with_locked_index_and_back
-     let account = uuid::Uuid::new_v4().simple().to_string();
-     let (_dir, vfs, _object_store, _ref_store, svc) = make_service(&account);
-     let store = Arc::new(
--        crate::git::PostgresSnapshotLogStore::connect_with_timeout(&dsn, 2, 5_000, 200)
--            .await
--            .unwrap(),
-+        crate::git::PostgresSnapshotLogStore::connect_with_timeout(
-+            "test-service", &dsn, 2, 5_000, 200,
-+        )
-+        .await
-+        .unwrap(),
-     );
-     let svc = svc.with_snapshot_log(Some(store.clone()));
-     vfs.put("proj/a.md", b"v1");
-@@ -232,7 +234,7 @@ async fn test_snapshot_log_postgres_restore_completes_with_locked_index_and_back
-         .unwrap();
-     let mut lock = pool.begin().await.unwrap();
-     sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))")
--        .bind(format!("{}:{}main", account.len(), account))
-+        .bind(format!("12:test-service|{}:{}main", account.len(), account))
-         .execute(&mut *lock)
-         .await
-         .unwrap();
-```
-
-**File**: `crates/ragfs/tests/postgres_snapshot_log.rs` (modified, +21/-9)
-```diff
-@@ -9,6 +9,8 @@ use std::sync::Arc;
- use tokio::sync::Barrier;
- use tokio::time::{timeout, Duration, Instant};
- 
-+const TEST_SERVICE: &str = "test-service";
++To change the Compile storage backend, see the [server configuration guide](../guides/01-configuration.md#compile-store).
 +
- async fn expect_timeout<T: std::fmt::Debug>(
-     operation: impl std::future::Future<Output = Result<T, SnapshotLogError>>,
- ) {
-@@ -32,7 +34,7 @@ fn dsn() -> String {
- }
+ ## Open the body page
  
- async fn store() -> PostgresSnapshotLogStore {
--    PostgresSnapshotLogStore::connect(&dsn(), 4, 5_000)
-+    PostgresSnapshotLogStore::connect(TEST_SERVICE, &dsn(), 4, 5_000)
-         .await
-         .expect("provision openviking/service/sql/snapshot_log_postgres_init.sql first")
- }
-@@ -69,8 +71,8 @@ async fn cleanup(account: &str) {
- #[ignore = "requires a real PostgreSQL database"]
- async fn postgres_snapshot_log_history_scope_width_and_watermark() {
-     let store = store().await;
--    let account = uuid::Uuid::new_v4().simple().to_string() + &"a".repeat(223);
--    let branch = "b".repeat(512);
-+    let account = uuid::Uuid::new_v4().simple().to_string() + &"a".repeat(32);
-+    let branch = "b".repeat(128);
-     // Varied four-byte characters exercise the full 2048-byte path limit.
-     let wide: String = (0..512)
-         .map(|i| char::from_u32(0x10000 + i).unwrap())
-@@ -291,7 +293,7 @@ async fn postgres_snapshot_log_startup_does_not_provision_schema() {
-     url.query_pairs_mut()
-         .append_pair("options", &format!("-c search_path={schema}"));
-     assert!(matches!(
--        PostgresSnapshotLogStore::connect(url.as_str(), 1, 5_000).await,
-+        PostgresSnapshotLogStore::connect(TEST_SERVICE, url.as_str(), 1, 5_000).await,
-         Err(SnapshotLogError::Sql(_))
-     ));
-     let count: i64 = sqlx::query_scalar("SELECT count(*) FROM pg_tables WHERE schemaname = $1")
-@@ -330,7 +332,7 @@ async fn postgres_snapshot_log_bounds_startup_and_read_table_lock_waits() {
-     let mut url = url::Url::parse(&dsn()).unwrap();
-     url.query_pairs_mut()
-         .append_pair("options", &format!("-c search_path={schema}"));
--    let store = PostgresSnapshotLogStore::connect_with_timeout(url.as_str(), 1, 5_000, 200)
-+    let store = PostgresSnapshotLogStore::connect_with_timeout(TEST_SERVICE, url.as_str(), 1, 5_000, 200)
-         .await
-         .unwrap();
-     let mut lock = pool.begin().await.unwrap();
-@@ -343,7 +345,7 @@ async fn postgres_snapshot_log_bounds_startup_and_read_table_lock_waits() {
-     // Do not release the lock until every call has returned by its own deadline.
-     let result = timeout(
-         Duration::from_secs(2),
--        PostgresSnapshotLogStore::connect_with_timeout(url.as_str(), 1, 5_000, 200),
-+        PostgresSnapshotLogStore::connect_with_timeout(TEST_SERVICE, url.as_str(), 1, 5_000, 200),
-     )
-     .await
-     .expect("startup probe must have an execution deadline");
-@@ -372,7 +374,7 @@ async fn postgres_snapshot_log_bounds_startup_and_read_table_lock_waits() {
- #[tokio::test]
- #[ignore = "requires a real PostgreSQL database"]
- async fn postgres_snapshot_log_bounds_advisory_lock_and_reuses_pool() {
--    let store = PostgresSnapshotLogStore::connect_with_timeout(&dsn(), 1, 5_000, 200)
-+    let store = PostgresSnapshotLogStore::connect_with_timeout(TEST_SERVICE, &dsn(), 1, 5_000, 200)
-         .await
-         .unwrap();
-     let pool = PgPoolOptions::new()
-@@ -383,11 +385,21 @@ async fn postgres_snapshot_log_bounds_advisory_lock_and_reuses_pool() {
-     let account = uuid::Uuid::new_v4().simple().to_string();
-     let mut lock = pool.begin().await.unwrap();
-     sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))")
--        .bind(format!("{}:{}main", account.len(), account))
-+        .bind(format!("12:test-service|{}:{}main", account.len(), account))
-         .execute(&mut *lock)
-         .await
-         .unwrap();
-     expect_timeout(store.append_rows_if_latest(&account, "main", None, &rows(1, &["/"]))).await;
-+    // Another service must append without waiting for this service's lock.
-+    let other = PostgresSnapshotLogStore::connect_with_timeout(
-+        "other-service", &dsn(), 1, 5_000, 200,
-+    )
-+    .await
-+    .unwrap();
-+    other
-+        .append_rows_if_latest(&account, "main", None, &rows(1, &["/"]))
-+        .await
-+        .unwrap();
-     lock.rollback().await.unwrap();
-     assert!(store
-         .load_latest_indexed_commit(&account, "main")
-@@ -438,7 +450,7 @@ async fn postgres_snapshot_log_deadline_covers_all_batches_and_rolls_back() {
-     let mut url = url::Url::parse(&dsn()).unwrap();
-     url.query_pairs_mut()
-         .append_pair("options", &format!("-c search_path={schema}"));
--    let store = PostgresSnapshotLogStore::connect_with_timeout(url.as_str(), 1, 5_000, 500)
-+    let store = PostgresSnapshotLogStore::connect_with_timeout(TEST_SERVICE, url.as_str(), 1, 5_000, 500)
-         .await
-         .unwrap();
-     let account = uuid::Uuid::new_v4().simple().to_string();
+ ```bash
 ```
 
-**File**: `docs/en/guides/15-snapshot.md` (modified, +10/-6)
+**File**: `docs/en/guides/01-configuration.md` (modified, +37/-1)
 ```diff
-@@ -218,8 +218,13 @@ export OPENVIKING_SNAPSHOT_LOG_POSTGRES_DSN='postgresql://user:password@host:543
+@@ -1410,6 +1410,7 @@ Storage configuration for context data, including file storage (RAGFS) and vecto
+ | `vectordb` | object | Vector database storage configuration | {} |
+ | `task_store` | object | Durable Task/Work backend configuration | `{"provider":"file"}` |
+ | `watch_store` | object | Watch store: `file` (single process), `sqlite` (one host), or `mysql` / `postgres` (shared) | `{"provider":"file"}` |
++| `compile_store` | object | Compile configuration and run history storage | `{"provider":"file"}` |
  
- Runtime startup does not create or migrate PostgreSQL tables. The runtime role
- needs `SELECT` and `INSERT` on `snapshot_log`, and `USAGE` on its identity sequence.
--Use a dedicated database or schema per OV deployment; accounts and branches
--are isolated within that index. When using a custom schema, set the URL's
-+Provision the table with the supplied DDL before deploying.
-+Rows, indexes and append locks are scoped by the top-level `service_name`,
-+so deployments can share one database or schema. Use the same name for replicas
-+of one deployment and distinct names for separate deployments.
-+`service_name` accepts 1–64 ASCII letters, digits, `.`, `_` or `-`; `account` is
-+limited to 64 bytes. A dedicated database or schema per deployment also works.
-+When using a custom schema, set the URL's
- `options` parameter to a URL-encoded `-c search_path=your_schema`.
- No PostgreSQL extension or Python database extra is required: the driver is
- part of the Rust binding (`ragfs/postgres` for standalone Rust consumers).
-@@ -232,12 +237,11 @@ Git when the index is unavailable. A write transaction that times out before
- commit is rolled back.
- Increase `operation_timeout_ms` if normal index operations exceed the default.
  
--Each account/branch append is serialized with a transaction advisory lock,
-+Each service/account/branch append is serialized with a transaction advisory lock,
- including the first append to an empty index. All rows are committed atomically
- only when the latest indexed commit matches the expected parent.
--Path indexes use `md5(path)` to stay within PostgreSQL B-tree width limits;
--queries also check the original path. A digest collision for the same commit
--rejects the append rather than silently dropping a path.
-+Path indexes use the complete path for lookups and uniqueness.
-+PostgreSQL indexes branches up to 128 bytes and paths up to 2048 bytes.
- Switching providers does not copy an existing index. Path queries trigger
- background backfill from Git history when needed. An unavailable database or
- missing schema disables the index for that service instance at startup and
+ ```json
+@@ -1431,7 +1432,7 @@ Storage configuration for context data, including file storage (RAGFS) and vecto
+ 
+ Task records use the local FileStore by default. To share Task/Work state across
+ OpenViking processes, provision `openviking/service/sql/task_store_init.sql` in
+-MySQL, apply the SQL changes under `openviking/service/sql/changes/`, configure
++MySQL, apply the MySQL SQL changes under `openviking/service/sql/changes/`, configure
+ a stable top-level `service_name`, and select the relational backend:
+ 
+ ```json
+@@ -1513,6 +1514,41 @@ deduplication, and service/owner isolation as MySQL. Keep `service_name` stable
+ across processes sharing tasks. Changing providers does not migrate existing
+ tasks; plan the data migration before switching a deployed store.
+ 
++Task schema changes are maintained as separate files under
++`openviking/service/sql/changes/`; published init files remain unchanged.
++Operators select the scripts for their backend and current schema and execute
++them before upgrading. Replace `ov_tasks` when using a custom table prefix.
++SQLite creates its tables automatically at startup.
++
++#### Compile store
++
++Configure `storage.compile_store` in `ov.conf`. This setting controls saved
++Compile configurations and their run history; Task/Work storage is configured separately.
++
++The file provider retains the original configuration and Run paths. Named
++executions persist their snapshots and outcomes in the selected Compile store;
++one-off executions retain private recovery checkpoints in Task. Switching
++providers does not migrate existing configurations or runs.
++
++| `provider` | Setup |
++|------------|-------|
++| `file` (default) | No extra configuration. |
++| `mysql` | Install `openviking[mysql]` and run `openviking/service/sql/compile_store_init.sql` before startup. MySQL 5.7.44 requires InnoDB with 16 KiB pages, `DYNAMIC` row format, and large index prefixes enabled. |
++| `postgres` | Install `openviking[postgres]` and run `openviking/service/sql/compile_store_postgres_init.sql` before startup. |
++| `sqlite` | Install `openviking[sqlite]`. The server creates tables at startup. Set `params.path` for a custom location; the default is `<workspace>/compile_store/compile.db`. Use SQLite for local storage. |
++
++For MySQL and PostgreSQL, set `params.host`, `params.port`, `params.user`,
++`params.password`, and `params.database` as appropriate. The default ports are
++`3306` and `5432`, respectively. `params.table` sets the table prefix (default
++`ov_compile`); use that same prefix when provisioning the tables. The prefix
++must start with an ASCII letter, contain only ASCII letters, digits, or
++underscores, and fit within 51 characters on MySQL or 47 on PostgreSQL. Instances
++sharing Compile data must use the same database, table prefix, and `service_name`.
++
++Changing providers does not migrate existing configurations or history. Stop
++Compile writes and migrate existing data before switching a deployment. The
++initialization scripts and SQLite startup do not upgrade pre-existing SQL tables.
++
+ #### watch_store
+ 
+ For durable local Watch metadata, install `openviking[sqlite]` and select
 ```
 
-**File**: `docs/zh/guides/15-snapshot.md` (modified, +8/-4)
+**File**: `docs/zh/api/23-agent-runtime.md` (modified, +16/-23)
 ```diff
-@@ -213,7 +213,11 @@ export OPENVIKING_SNAPSHOT_LOG_POSTGRES_DSN='postgresql://user:password@host:543
+@@ -12,7 +12,7 @@ OpenViking 管理 Compile 配置、执行任务、快照和恢复。配置的 Ag
+ - `to` 的任何严格祖先或后代目录带有 `compile_target=true` 时拒绝请求；`to` 自身已有该 tag 时允许复用。
+ - `to` 不能是 `viking://user/{user_id}/memories/experiences` 或其任意层级子目录。`~/` 别名和末尾斜杠不能绕过限制；`experiences2` 等相似名称不被这条规则拒绝。
  
- 运行时不会创建或迁移 PostgreSQL 表。运行账号只需 `snapshot_log` 的
- `SELECT`、`INSERT` 权限，以及 identity sequence 的 `USAGE` 权限。
--不同 OV 部署应使用独立数据库或 schema；同一索引内按账号、分支隔离。
-+部署前使用提供的 DDL 建表。
-+记录、索引和追加锁都按顶层 `service_name` 隔离，多个部署可以共用数据库或 schema。
-+同一部署的副本使用相同名称，不同部署使用不同名称。
-+`service_name` 允许 1–64 个 ASCII 字母、数字、`.`、`_` 或 `-`；`account` 上限为 64 字节。
-+每个部署使用独立数据库或 schema 也仍然可行。
- 自定义 schema 可通过连接 URL 的 `options` 参数指定
- `-c search_path=your_schema`，参数值需要 URL 编码。
+-创建时先取得按账号隔离的 Compile 专用虚拟树锁，再检查可见索引标签。补标期间，严格父子目标拒绝创建；相同目标共享独立持有凭证，执行仍按现有流程串行处理。锁竞争最多等待 1 秒，不等待 Compile 或索引完成。锁不覆盖真实产物路径，由现有补标队列接管，直到 tag 可查询或目标路径消失。服务中断期间租约可能过期，恢复前仍可能出现受理空窗；租约不提供永久占位。索引检查遵循当前请求的租户和权限范围。不传 `from` 的独立 `skill="memory"` 就地整理模式不应用这些目录约束或目标打标流程。
++目标标签尚未可查询时，Compile 也可能拒绝互为祖先或后代的目标。相同目标可以复用，任务依次执行。不传 `from` 的独立 `skill="memory"` 就地整理模式不使用这些目录约束和目标标签。
  
-@@ -225,10 +229,10 @@ PostgreSQL 索引操作有执行期限，连接同时设置 `statement_timeout`
- 无需安装 PostgreSQL 扩展或 Python 数据库 extra，驱动由 Rust binding 提供；
- 独立 Rust 接入需启用 `ragfs/postgres` feature。
+ ### 创建配置
  
--同一账号、分支的索引追加使用事务 advisory lock 串行化，包括空索引的首次写入。
-+同一服务、账号、分支的索引追加使用事务 advisory lock 串行化，包括空索引的首次写入。
- 仅当最新索引提交等于预期父提交时，整批路径记录才会原子提交。
--路径索引使用 `md5(path)` 避免超过 PostgreSQL B-tree 键宽限制，
--查询同时校验原始路径；同一提交发生摘要冲突时会拒绝整批追加，不会静默丢失路径。
-+路径索引使用完整路径查询和保证唯一性。
-+PostgreSQL 索引的分支上限为 128 字节，路径上限为 2048 字节。
- 切换 provider 不会复制旧索引，按路径查询会在需要时触发从 Git 历史后台回填。
- 启动时数据库不可用或缺少表，会为该实例关闭索引并回退到历史扫描；
- 恢复后需重启实例。回退扫描仍受 1000 个候选提交上限约束。
+@@ -55,7 +55,7 @@ curl -X POST http://localhost:1933/api/v1/compile/create \
+ 
+ `args.owner_user_id` 可选，用于选择当前 account 内的配置归属用户，省略时使用当前认证用户。创建、更新和按名称执行统一使用该参数；它只决定配置归属或定位，不改变执行身份、不授予数据访问权限，也不进入保存的 Runtime 参数。`args.owner_id` 不再用于选择配置归属用户。
+ 
+-创建接口同步校验输入、权限及可见的目录标签，必要时创建 `to`，并持久入队独立的内部补标 Task；不等待目录索引、embedding 或 tag 可见性。`to` 是文件或内部任务未能持久入队时返回错误。QueueFS 消费者负责根目录索引和 `compile_target=true` 补齐，失败后重试，不递归标记子目录，并保留已有内容、摘要和其他 tag。目标路径不存在时停止该路径的补标，不重建目录。创建配置本身不执行 Compile、不创建 run、不拍来源快照。
++创建接口校验输入和权限，必要时创建 `to`，无需等待目标标签可查询。创建配置不会执行 Compile，也不会产生运行记录。
+ 
+ 调度控制与 Runtime 参数分开保存。非空计划默认开启自动更新，除非显式指定 `auto_update=false`。计划必填 `frequency`（`daily` 或 `weekly`），使用北京时间（`Asia/Shanghai`）。
+ 
+@@ -92,9 +92,9 @@ POST /api/v1/compile
+ 
+ 直接提交 `from`、`to` 和 Skill URI 的写法已弃用。受理时，`Deprecation` 和 `Link` 响应头提供弃用日期和迁移指南。请先将这些输入连同 `compile_name` 提交到 `POST /api/v1/compile/create`，再向 `POST /api/v1/compile` 仅提交 `compile_name`。
+ 
+-传完整输入时始终执行一次性全量编译，即使同一输出目录已有持久配置，也不查找、复用或更新配置。不读写 compile 配置和 run 文件、不拍来源快照；目标开始/结束快照、取消和失败恢复仍然执行。`skill="memory"` 保留不传 `from` 的独立就地整理行为，不支持通过创建接口保存配置或开启定时执行。
++传完整输入时始终执行一次性全量编译，即使同一输出目录已有配置，也不会修改配置或写入该配置的运行历史。`skill="memory"` 保留不传 `from` 的独立就地整理行为，不支持通过创建接口保存配置或开启定时执行。
+ 
+-两种普通执行形式都先完成目标校验、必要的目录创建及独立补标任务持久入队，再提交 Compile 执行任务。后台索引或 tag 延迟不阻塞 Compile 提交、产物写入或收尾，也不使 Compile 因补标失败而失败。受理成功不代表 tag 已可查询，补标期间由上述虚拟树锁保护目标。Compile 的显式开始/结束快照、产物 `snapshot_id`、Outputs 和回滚流程保持原有语义。该 tag 是目录检索标记，任务完成、失败或取消不会自动移除它。
++两种普通执行形式都会校验目标，必要时创建目录。受理成功不代表目标标签已经可查询。补标独立进行，失败不会使 Compile 失败。
+ 
+ 执行接口拒绝调度控制。`args.mode`、`last_compile_time`、`changes` 和 `operation_id` 不是公开执行参数；执行计划由 OpenViking 生成。
+ 
+@@ -175,13 +175,19 @@ Python 示例使用 `SyncHTTPClient`；使用 `AsyncHTTPClient` 时添加 `await
+ | `GET /api/v1/compile/runs/{task_id}?compile_name={compile_name}` | 本次执行冻结的 run |
+ | `GET /api/v1/compile/runs/{task_id}/outputs?compile_name={compile_name}` | 由本次快照推导的变更产出，包含 `outputs` 和 `next_cursor` |
+ 
+-运行历史查询按当前账号和用户限定范围。runs 目录不存在时返回空列表；指定 run 不存在时，详情和产出接口返回 404。
++配置列表默认使用 `scope=user`。账号管理员可以指定 `scope=account`，查看当前账号内各用户的配置。可传 `compile_name` 按名称筛选。
+ 
+-列表接受 `limit`（1–100，默认 20）及可选 `cursor`。原样传递 `next_cursor`；null 表示结束。产出项包含 `uri`、`snapshot_id`、`latest_snapshot_id`、`change_type`。`snapshot_id` 固定为本次 run 的产出快照；`latest_snapshot_id` 为查询时该文件最近变更的 commit，无历史时为 null。最近变更可能是后续删除，此时读取该版本正文返回 404。仅查询本页产出的文件历史，查询失败直接报错。
++运行历史按当前账号、用户和 `compile_name` 查询。没有匹配的运行记录时返回空列表；指定运行记录不存在时，详情和产出接口返回 `404`。
+ 
+-配置更新必填 `compile_name`、`from`、`skill` 和顶层 `auto_update`，可选 `instruction`、`args` 替换已保存值。`to` 可选，省略或为 null 时沿用该配置已保存的目标目录；显式传入的 `to` 规范化后必须与已保存的目标目录一致，修改目标目录返回 `400 INVALID_ARGUMENT`，配置保持不变；`from`、`skill` 等其他参数仍可修改。顶层 `update_schedule` 省略或为 null 时保留已保存的计划。启用自动更新需要本次提供或已保存的计划；关闭时保留计划，清除执行凭据和下次触发时间，并取消调度注册，是否启用计划由 `auto_update` 决定。更新请求的 `args` 不接受调度控制。更新配置保留上次成功执行的 `progress`。执行时比较指令、Skill 及其快照、`model_name`，不一致时全量编译；已有源目录计算增量，新增源目录完整处理。更新同样校验目录约束并持久入队独立补标任务，不等待 tag 就绪。配置更新不执行编译、不重置调用时间。
++列表接受 `limit`（1–100，默认 20）及可选 `cursor`。原样传递 `next_cursor`；null 表示结束。产出项包含 `uri`、`snapshot_id`、`latest_snapshot_id`、`change_type`。`snapshot_id` 是本次运行的产出快照；`latest_snapshot_id` 为查询时该文件的最新变更版本，无历史时为 null。最近变更可能是后续删除，此时读取该版本正文返回 `404`。
+ 
+-创建配置时，`state.json` 的顶层字段 `updated_by` 记录配置归属用户的 ID。更新时可在请求体顶层传入字符串 `updated_by` 指定记录的值，省略时记录当前认证用户的 ID。
++配置更新必填 `compile_name`、`from`、`skill` 和顶层 `auto_update`。可选的 `instruction` 和 `args` 替换已保存的值。省略 `to` 或传 null 时沿用已保存的目标目录。传入不同的目录会返回 `400 INVALID_ARGUMENT`，配置保持不变。
++
++省略顶层 `update_schedule` 或传 null 时保留已有计划。开启自动更新需要本次提供或已保存的计划；关闭自动更新会保留计划并清除下次触发时间。更新时不要在 `args` 中传调度参数。
++
++更新配置不会启动 Compile、重置调用时间或丢弃上次成功的增量基线。指令、Skill、Skill 版本或 `model_name` 变化时，下一次运行需要全量编译。增量运行中新加入的来源目录会完整处理。
++
++配置列表返回 `updated_by`，初始值为配置归属用户的 ID。更新时可在请求体顶层传入字符串 `updated_by`，最多 255 个 Unicode 字符；省略时记录当前认证用户的 ID。
+ 
+ 嵌套 `args` 的私有字段在公开响应中脱敏并加密保存供执行使用：公开参数不变时保留私有值，修改含私有字段的嵌套子树时须重新传入这些私有字段，删除子树则同时删除其保存的私有值。
+ 
+@@ -203,26 +209,13 @@ run 冻结保存 `task_id`、`actor`、`status`、`created_at`、`started_at`、
+ | `finish_snapshot` | 发布或回滚完成后保留的目标快照；尚未提交时为 null |
+ | `skill_snapshot_id` | Skill 快照；系统 Skill 为 null |
+ 
+-无变化时可复用开始快照。失败、取消不推进成功源基线。执行计划及必要恢复检查点保存在私有 Task 状态；公共配置、run 和 Task 不暴露执行凭据。
++无变化时可复用开始快照。失败、取消不推进成功源基线。公开的配置、运行记录和任务响应不返回执行凭据。
+ 
+ VikingBot 在已知来源、worker 或写入失败仍未解决时返回 `result.completion_status: "partial"`。
+ 已确认输出会保留，命名 Compile 保留原成功源基线，使遗漏且未再次变化的输入仍能进入下一轮。
+ 其他结果省略该标记；没有标记不代表语义覆盖完整或索引成功。
+ 
+-Compile 业务文件仅有：
+-
+-```text
+-/local/{account_id}/_system/compile/tasks/{user_id}/{configuration_directory}/state.json
+-/loc
 ```
 
-**File**: `openviking/service/sql/snapshot_log_postgres_init.sql` (modified, +8/-9)
+**File**: `docs/zh/getting-started/13-compile.md` (modified, +2/-0)
 ```diff
-@@ -1,21 +1,20 @@
- -- Provision once with a deployment/migration role before starting OV.
- -- Runtime needs SELECT and INSERT on snapshot_log and USAGE on its sequence.
---- No extensions are required. Use a dedicated database/schema per OV deployment.
-+-- No extensions are required. service_name isolates deployments sharing a database/schema.
- CREATE TABLE IF NOT EXISTS snapshot_log (
-     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
--    account TEXT COLLATE "C" NOT NULL CHECK (octet_length(account) <= 255),
--    branch TEXT COLLATE "C" NOT NULL CHECK (octet_length(branch) <= 512),
-+    service_name TEXT COLLATE "C" NOT NULL CHECK (octet_length(service_name) BETWEEN 1 AND 64),
-+    account TEXT COLLATE "C" NOT NULL CHECK (octet_length(account) <= 64),
-+    branch TEXT COLLATE "C" NOT NULL CHECK (octet_length(branch) <= 128),
-     path TEXT COLLATE "C" NOT NULL CHECK (octet_length(path) BETWEEN 1 AND 2048),
-     commit_oid TEXT COLLATE "C" NOT NULL CHECK (commit_oid ~ '^[0-9a-fA-F]{40}$'),
-     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
- );
+@@ -59,6 +59,8 @@ ov task status <cmp_task_id>
  
---- A path digest keeps maximum-width keys below PostgreSQL's B-tree tuple limit.
---- Queries also compare the original path; digest matches alone are never trusted.
---- A digest collision for the same commit rejects the append rather than losing rows.
-+-- Bounded service/account/branch lengths keep full-path keys within the B-tree limit.
- CREATE UNIQUE INDEX IF NOT EXISTS uniq_snapshot_log_path_commit
--    ON snapshot_log (account, branch, md5(path), commit_oid);
-+    ON snapshot_log (service_name, account, branch, path, commit_oid);
- CREATE INDEX IF NOT EXISTS idx_snapshot_log_lookup
--    ON snapshot_log (account, branch, md5(path), id DESC);
-+    ON snapshot_log (service_name, account, branch, path, id DESC);
- CREATE INDEX IF NOT EXISTS idx_snapshot_log_latest
--    ON snapshot_log (account, branch, id DESC);
-+    ON snapshot_log (service_name, account, branch, id DESC);
-```
-
----
-
-### Incident Patch 2: `56e568f4` (2026-11-27)
-**Commit Message**: docs(gateway): end the cache-hit range where memory A is missing (#8590)
-
-The 'not replayed' row of the one-turn figure painted Reply 1 and
-Message 2 green and bracketed them as 'same as last turn: hit'. A
-prefix cache breaks at the first byte that differs, so once memory A
-is absent everything after it, from Reply 1 on, is billed at the full
-rate. Colour Reply 1 and Message 2 as misses, end the green bracket
-after Message 1, and start the red bracket at the missing block.
-
-Co-authored-by: openviking-superagent <[REDACTED_EMAIL]>
-
-**File**: `docs/images/gateway/one-turn.en.svg` (modified, +9/-9)
-```diff
-@@ -125,9 +125,9 @@
- <text x="364" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">Message 1</text>
- <rect x="416" y="738" width="96" height="44" rx="4" fill="#FFFFFF" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="5 4"/>
- <text x="464" y="765" font-size="14" font-weight="400" fill="#8F959E" text-anchor="middle">none</text>
--<rect x="516" y="738" width="84" height="44" rx="4" fill="#E3F5E1" stroke="#2EA121" stroke-width="1.5"/>
-+<rect x="516" y="738" width="84" height="44" rx="4" fill="#FDECEC" stroke="#F54A45" stroke-width="1.5"/>
- <text x="558" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">Reply 1</text>
--<rect x="604" y="738" width="96" height="44" rx="4" fill="#E3F5E1" stroke="#2EA121" stroke-width="1.5"/>
-+<rect x="604" y="738" width="96" height="44" rx="4" fill="#FDECEC" stroke="#F54A45" stroke-width="1.5"/>
- <text x="652" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">Message 2</text>
- <rect x="704" y="738" width="96" height="44" rx="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="1.5" stroke-dasharray="5 4"/>
- <text x="752" y="765" font-size="14" font-weight="400" fill="#F54A45" text-anchor="middle">missing</text>
-@@ -137,14 +137,14 @@
- <text x="955" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">New message 3</text>
- <rect x="1022" y="738" width="100" height="44" rx="4" fill="#FDECEC" stroke="#F54A45" stroke-width="1.5"/>
- <text x="1072" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">New recall</text>
--<line x1="192" y1="728" x2="700" y2="728" stroke="#2EA121" stroke-width="1.5"/>
-+<line x1="192" y1="728" x2="412" y2="728" stroke="#2EA121" stroke-width="1.5"/>
- <line x1="192" y1="728" x2="192" y2="734" stroke="#2EA121" stroke-width="1.5"/>
--<line x1="700" y1="728" x2="700" y2="734" stroke="#2EA121" stroke-width="1.5"/>
--<text x="446" y="721" font-size="14" font-weight="700" fill="#2EA121" text-anchor="middle">Same as last turn: hit</text>
--<line x1="704" y1="728" x2="1122" y2="728" stroke="#F54A45" stroke-width="1.5"/>
--<line x1="704" y1="728" x2="704" y2="734" stroke="#F54A45" stroke-width="1.5"/>
-+<line x1="412" y1="728" x2="412" y2="734" stroke="#2EA121" stroke-width="1.5"/>
-+<text x="302" y="721" font-size="14" font-weight="700" fill="#2EA121" text-anchor="middle">Same as last turn: hit</text>
-+<line x1="416" y1="728" x2="1122" y2="728" stroke="#F54A45" stroke-width="1.5"/>
-+<line x1="416" y1="728" x2="416" y2="734" stroke="#F54A45" stroke-width="1.5"/>
- <line x1="1122" y1="728" x2="1122" y2="734" stroke="#F54A45" stroke-width="1.5"/>
--<text x="913" y="721" font-size="14" font-weight="700" fill="#F54A45" text-anchor="middle">Full price from last turn's memory onward</text>
-+<text x="769" y="721" font-size="14" font-weight="700" fill="#F54A45" text-anchor="middle">Full price from the missing memory onward</text>
- <rect x="1164" y="652" width="26" height="18" rx="3" fill="#EDE6FF" stroke="#2EA121" stroke-width="1.5"/>
- <text x="1200" y="667" font-size="14" font-weight="400" fill="#646A73" text-anchor="start">Memory the gateway added</text>
- <rect x="1164" y="682" width="26" height="18" rx="3" fill="#E3F5E1" stroke="#2EA121" stroke-width="1.5"/>
-@@ -154,7 +154,7 @@
- <rect x="1164" y="742" width="26" height="18" rx="3" fill="#FFFFFF" stroke="#8F959E" stroke-width="1.5"/>
- <text x="1200" y="757" font-size="14" font-weight="400" fill="#646A73" text-anchor="start">New in this turn</text>
- <text x="40" y="812" font-size="14.5" font-weight="400" fill="#646A73" text-anchor="start">The client's history never contains what the gateway added, so the gateway keeps its own record and puts it back on every request.</text>
--<text x="40" y="832" font-size="14.5" font-weight="400" fill="#646A73" text-anchor="start">Without replay, each turn is recomputed from where memory was added in the previous turn; the exact cost depends on the provider's cache breakpoints.</text>
-+<text x="40" y="832" font-size="14.5" font-weight="400" fill="#646A73" text-anchor="start">Without replay, the prefix breaks where memory A should be, and everything after it is billed at full price; the exact cost depends on the provider's cache breakpoints.</text>
- <rect x="40" y="856" width="760" height="180" rx="12" fill="#F7F3FF" stroke="#7F3BF5" stroke-width="1.5"/>
- <text x="62" y="888" font-size="17" font-weight="700" fill="#1F2329" text-anchor="start">Across turns: save the conversation, extract memories</text>
- <rect x="62" y="904" width="159.5" height="72" rx="8" fill="#FFFFFF" stroke="#7F3BF5" stroke-width="1.5"/>
-```
-
-**File**: `docs/images/gateway/one-turn.zh.svg` (modified, +9/-9)
-```diff
-@@ -117,9 +117,9 @@
- <text x="355" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">消息 1</text>
- <rect x="402" y="738" width="86" height="44" rx="4" fill="#FFFFFF" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="5 4"/>
- <text x="445" y="765" font-size="14" font-weight="400" fill="#8F959E" text-anchor="middle">无</text>
--<rect x="492" y="738" width="86" height="44" rx="4" fill="#E3F5E1" stroke="#2EA121" stroke-width="1.5"/>
-+<rect x="492" y="738" width="86" height="44" rx="4" fill="#FDECEC" stroke="#F54A45" stroke-width="1.5"/>
- <text x="535" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">回复 1</text>
--<rect x="582" y="738" width="86" height="44" rx="4" fill="#E3F5E1" stroke="#2EA121" stroke-width="1.5"/>
-+<rect x="582" y="738" width="86" height="44" rx="4" fill="#FDECEC" stroke="#F54A45" stroke-width="1.5"/>
- <text x="625" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">消息 2</text>
- <rect x="672" y="738" width="86" height="44" rx="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="1.5" stroke-dasharray="5 4"/>
- <text x="715" y="765" font-size="14" font-weight="400" fill="#F54A45" text-anchor="middle">缺失</text>
-@@ -129,14 +129,14 @@
- <text x="905" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">新消息 3</text>
- <rect x="962" y="738" width="96" height="44" rx="4" fill="#FDECEC" stroke="#F54A45" stroke-width="1.5"/>
- <text x="1010" y="765" font-size="14" font-weight="400" fill="#1F2329" text-anchor="middle">本轮召回</text>
--<line x1="192" y1="728" x2="668" y2="728" stroke="#2EA121" stroke-width="1.5"/>
-+<line x1="192" y1="728" x2="398" y2="728" stroke="#2EA121" stroke-width="1.5"/>
- <line x1="192" y1="728" x2="192" y2="734" stroke="#2EA121" stroke-width="1.5"/>
--<line x1="668" y1="728" x2="668" y2="734" stroke="#2EA121" stroke-width="1.5"/>
--<text x="430" y="721" font-size="14" font-weight="700" fill="#2EA121" text-anchor="middle">和上一轮相同，命中</text>
--<line x1="672" y1="728" x2="1058" y2="728" stroke="#F54A45" stroke-width="1.5"/>
--<line x1="672" y1="728" x2="672" y2="734" stroke="#F54A45" stroke-width="1.5"/>
-+<line x1="398" y1="728" x2="398" y2="734" stroke="#2EA121" stroke-width="1.5"/>
-+<text x="295" y="721" font-size="14" font-weight="700" fill="#2EA121" text-anchor="middle">和上一轮相同，命中</text>
-+<line x1="402" y1="728" x2="1058" y2="728" stroke="#F54A45" stroke-width="1.5"/>
-+<line x1="402" y1="728" x2="402" y2="734" stroke="#F54A45" stroke-width="1.5"/>
- <line x1="1058" y1="728" x2="1058" y2="734" stroke="#F54A45" stroke-width="1.5"/>
--<text x="865" y="721" font-size="14" font-weight="700" fill="#F54A45" text-anchor="middle">从上一轮补充记忆的位置起按原价重算</text>
-+<text x="730" y="721" font-size="14" font-weight="700" fill="#F54A45" text-anchor="middle">从缺失记忆的位置起，后面全部按原价重算</text>
- <rect x="1100" y="652" width="26" height="18" rx="3" fill="#EDE6FF" stroke="#2EA121" stroke-width="1.5"/>
- <text x="1136" y="667" font-size="14" font-weight="400" fill="#646A73" text-anchor="start">网关补充的记忆</text>
- <rect x="1100" y="682" width="26" height="18" rx="3" fill="#E3F5E1" stroke="#2EA121" stroke-width="1.5"/>
-@@ -146,7 +146,7 @@
- <rect x="1100" y="742" width="26" height="18" rx="3" fill="#FFFFFF" stroke="#8F959E" stroke-width="1.5"/>
- <text x="1136" y="757" font-size="14" font-weight="400" fill="#646A73" text-anchor="start">本轮新内容</text>
- <text x="40" y="812" font-size="14.5" font-weight="400" fill="#646A73" text-anchor="start">客户端的历史里没有网关补充的内容，网关自己记下，并在每个请求里放回原位。</text>
--<text x="40" y="832" font-size="14.5" font-weight="400" fill="#646A73" text-anchor="start">不放回时，每轮都从上一轮补充记忆的位置起重算，具体还取决于服务商的缓存断点。</text>
-+<text x="40" y="832" font-size="14.5" font-weight="400" fill="#646A73" text-anchor="start">不放回时，前缀在记忆 A 本该出现的位置断开，后面的内容全部按原价重算；具体还取决于服务商的缓存断点。</text>
- <rect x="40" y="856" width="760" height="180" rx="12" fill="#F7F3FF" stroke="#7F3BF5" stroke-width="1.5"/>
- <text x="62" y="888" font-size="17" font-weight="700" fill="#1F2329" text-anchor="start">跨轮：保存对话，提取记忆</text>
- <rect x="62" y="904" width="159.5" height="72" rx="8" fill="#FFFFFF" stroke="#7F3BF5" stroke-width="1.5"/>
-```
-
----
-
-### Incident Patch 3: `280caf35` (2026-11-27)
-**Commit Message**: fix(privacy): match values next to non-ASCII text, simplify the Betterleaks import (#8602)
-
-* refactor(privacy): import upstream rules without per-rule curation
-
-Drop the exclusion list, the two pattern overrides and the repeated-character exemption, so an upstream bump only needs the tag changed and the script rerun. The generator keeps its rule-agnostic criteria and the skip pattern for formats the hand-written file owns.
-
-* refactor(privacy): keep hand-written rules to OpenViking keys and three key shapes
-
-Remove the Telegram, Alibaba Cloud and Vault detectors. The sk- shapes and the Zhipu shape stay because upstream only matches them next to a provider name.
-
-* build: ship the Betterleaks license in the wheel
-
-The imported rules are compiled into the ragfs extension that the wheel carries, so the MIT notice has to travel with it.
-
-* fix(privacy): replace registered values typed right next to non-ASCII text
-
-The registered-value matcher treated a Han character and an adjacent ASCII value as one word, so a value written without a space after Chinese text was never replaced. Sealing enrolled such a token through the detector and then left it in the text. ASCII next to another scri
-
-**File**: `crates/ragfs/src/privacy_extractor_rules.json` (modified, +0/-40)
-```diff
-@@ -244,46 +244,6 @@
-         ["0a1b2c3d4e5f60718293a4b5c6d7e8f9", ".", "aB3dE5gH7jK9mN2pQ4sT6vW8"],
-         ["0A1B2C3D4E5F60718293A4B5C6D7E8F9", ".", "aB3dE5gH7jK9mN2p"]
-       ]
--    },
--    {
--      "id": "alibaba_access_key_id",
--      "pattern": "LTAI[A-Za-z0-9]{17,21}",
--      "reject_repeated": true,
--      "positive": [
--        ["LTAI", "aB3dE5gH7jK9mN2pQ"],
--        ["LTAI", "aB3dE5gH7jK9mN2pQ4sT"]
--      ],
--      "negative": [
--        ["LTAI", "aB3dE5gH7jK9mN2p"],
--        ["LTAI", "aB3dE5gH7jK9mN2pQ4sT6v"],
--        ["LTAI", "EXAMPLE", "aB3dE5gH7jK9m"]
--      ]
--    },
--    {
--      "id": "vault",
--      "pattern": "hvs\\.[A-Za-z0-9_-]{90,120}",
--      "reject_repeated": true,
--      "positive": [
--        ["hvs.", "aB3dE5gH7jK9mN2pQ4sT6vW8yZ0cF1rUaB3dE5gH7jK9mN2pQ4sT6vW8yZ0cF1rUaB3dE5gH7jK9mN2pQ4sT6vW8yZ"]
--      ],
--      "negative": [
--        ["hvs.", "aB3dE5gH7jK9mN2pQ4sT6vW8yZ0cF1rUaB3dE5gH7jK9mN2pQ4sT6vW8yZ0cF1rU"],
--        ["hvs.", "your-vault-token"]
--      ]
--    },
--    {
--      "id": "telegram_bot_token",
--      "pattern": "(?:bot)?[0-9]{5,16}:A[A-Za-z0-9_-]{34}",
--      "reject_repeated": true,
--      "positive": [
--        ["1234567890:A", "aB3dE5gH7jK9mN2pQ4sT6vW8yZ0cF1rUaB"],
--        ["bot1234567890:A", "aB3dE5gH7jK9mN2pQ4sT6vW8yZ0cF1rUaB"]
--      ],
--      "negative": [
--        ["1234:A", "aB3dE5gH7jK9mN2pQ4sT6vW8yZ0cF1rUaB"],
--        ["1234567890:B", "aB3dE5gH7jK9mN2pQ4sT6vW8yZ0cF1rUaB"],
--        ["1234567890:A", "aB3dE5gH7jK9mN2pQ4sT6vW8yZ0cF1rUa"]
--      ]
-     }
-   ],
-   "reference_pattern": "\\{\\{[ \\t]*ov_privacy:[^{}\\r\\n]+\\}\\}"
-```
-
-**File**: `crates/ragfs/src/privacy_extractor_rules_betterleaks.json` (modified, +10/-3)
-```diff
-@@ -12,10 +12,13 @@
-     {"id": "artifactory-api-key", "pattern": "AKCp[A-Za-z0-9]{68,70}", "reject_repeated": true},
-     {"id": "artifactory-reference-token", "pattern": "cmVmd[A-Za-z0-9]{59}", "reject_repeated": true},
-     {"id": "atlassian-api-token", "pattern": "ATAT[A-Za-z0-9_\\-=]{100,}", "reject_repeated": true},
-+    {"id": "authress-service-client-access-key", "pattern": "(?i)(?:sc|ext|scauth|authress)_[a-z0-9]{5,30}\\.[a-z0-9]{4,6}\\.acc[_-][a-z0-9-]{10,32}\\.[a-z0-9+/_=-]{30,120}", "reject_repeated": true},
-     {"id": "aws-amazon-bedrock-api-key-long-lived", "pattern": "ABSK[A-Za-z0-9+/]{109,269}={0,2}", "reject_repeated": true},
-+    {"id": "azure-servicebus-connection-string", "pattern": "(?i)Endpoint=sb://[a-z0-9-]+\\.servicebus\\.windows\\.net/;SharedAccessKeyName=[^;=\\t\\n\\f\\r '\"]{1,128};SharedAccessKey=[A-Za-z0-9+/]{32,100}={0,2}(?:;EntityPath=[^;\\t\\n\\f\\r '\"]{1,128})?", "reject_repeated": true},
-     {"id": "bitbucket-data-center-token", "pattern": "BBDC-[A-Za-z0-9+/=]{32,}", "reject_repeated": true},
-+    {"id": "brave-search-api-key", "pattern": "BSA[A-Za-z0-9_-]{24,40}", "reject_repeated": true},
-     {"id": "buildkite-service-token", "pattern": "bkaa_[A-Za-z0-9_-]{75}|bkaj_[A-Za-z0-9_-]{333}|bkar_[A-Za-z0-9_-]{73}|bkct_[A-Za-z0-9_-]{73}|bkpt_[A-Za-z0-9_-]{199}|bkpat_[A-Za-z0-9_-]{54}|bkps_[A-Za-z0-9_-]{64}", "reject_repeated": true},
--    {"id": "buildkite-user-access-token", "pattern": "bkua_(?:[a-z0-9]{53}|[a-z0-9]{40})", "reject_repeated": true},
-+    {"id": "buildkite-user-access-token", "pattern": "bkua_(?:[a-z0-9]{40}|[a-z0-9]{53})", "reject_repeated": true},
-     {"id": "cal-api-key", "pattern": "cal_live_[a-f0-9]{32}", "reject_repeated": true},
-     {"id": "canva-client-secret", "pattern": "cnvca[a-zA-Z0-9_-]{51}", "reject_repeated": true},
-     {"id": "cartesia-api-key.1", "pattern": "sk_car_[A-Za-z0-9_]{20}", "reject_repeated": true},
-@@ -29,7 +32,7 @@
-     {"id": "cockroachlabs-cloud-api-key", "pattern": "CCDB1_[A-Za-z0-9]{22}_[A-Za-z0-9]{40}", "reject_repeated": true},
-     {"id": "configcat-sdk-key-extended", "pattern": "configcat-sdk-1/[A-Za-z0-9_-]{22}/[A-Za-z0-9_-]{22}", "reject_repeated": true},
-     {"id": "databricks-api-token", "pattern": "dapi[a-f0-9]{32}(?:-[0-9])?", "reject_repeated": true},
--    {"id": "datastax-astra-application-token", "pattern": "AstraCS:[A-Za-z0-9]{20,}:[a-f0-9]{64}", "reject_repeated": true},
-+    {"id": "datastax-astra-application-token", "pattern": "AstraCS:[A-Za-z0-9]{20,}", "reject_repeated": true},
-     {"id": "daytona-api-key", "pattern": "dtn_[a-f0-9]{64}", "reject_repeated": true},
-     {"id": "deno-account-token", "pattern": "ddp_[A-Za-z0-9]{36}", "reject_repeated": true},
-     {"id": "devcycle-server-sdk-key", "pattern": "dvc_server_[A-Za-z0-9]{8,32}", "reject_repeated": true},
-@@ -54,7 +57,7 @@
-     {"id": "figma-personal-access-token", "pattern": "(?i)figd_[A-Z0-9_-]{38,42}", "reject_repeated": true},
-     {"id": "flutterwave-encryption-key", "pattern": "FLWSECK_TEST-(?i)[a-h0-9]{12}", "reject_repeated": true},
-     {"id": "flutterwave-secret-key", "pattern": "FLWSECK_TEST-(?i)[a-h0-9]{32}-X", "reject_repeated": true},
--    {"id": "flyio-access-token", "pattern": "FlyV1[\\t\\n\\f\\r ][A-Za-z0-9=_\\-,/+]{100,}"},
-+    {"id": "flyio-access-token", "pattern": "FlyV1[\\t\\n\\f\\r ][A-Za-z0-9=_\\-,/+]{100,}", "reject_repeated": true},
-     {"id": "frameio-api-token", "pattern": "fio-u-(?i)[a-z0-9\\-_=]{64}", "reject_repeated": true},
-     {"id": "gcp-api-key", "pattern": "AIza[0-9A-Za-z_-]{35}", "reject_repeated": true},
-     {"id": "gcp-gemini-api", "pattern": "AQ\\.Ab8RN6[A-Za-z0-9_-]{44}", "reject_repeated": true},
-@@ -91,6 +94,7 @@
-     {"id": "langchain-langsmith-personal-access-token", "pattern": "lsv2_pt_[0-9a-fA-F]{32}_[0-9a-fA-F]{10}", "reject_repeated": true},
-     {"id": "langchain-langsmith-service-key", "pattern": "lsv2_sk_[0-9a-fA-F]{32}_[0-9a-fA-F]{10}", "reject_repeated": true},
-     {"id": "langfuse-secret-key.1", "pattern": "sk-lf-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}", "reject_repeated": true},
-+    {"id": "lichess-personal-access-token", "pattern": "lip_[A-Za-z0-9_]{16,60}", "reject_repeated": true},
-     {"id": "linear-api-key", "pattern": "lin_api_(?i)[a-z0-9]{40}", "reject_repeated": true},
-     {"id": "llama-cloud-api-key.1", "pattern": "llx-[A-Za-z0-9]{44,52}", "reject_repeated": true},
-     {"id": "mailersend-api-token", "pattern": "mlsn\\.[A-Za-z0-9]{30,100}", "reject_repeated": true},
-@@ -122,11 +126,13 @@
-     {"id": "planetscale-api-token", "pattern": "pscale_tkn_(?i)[0-9A-Za-z_=\\.-]{32,64}", "reject_repeated": true},
-     {"id": "planetscale-oauth-token", "pattern": "pscale_oauth_[0-9A-Za-z_=\\.-]{32,64}", "reject_repeated": true},
-     {"id": "planetscale-password", "pattern": "(?i)pscale_pw_(?i)[0-9A-Za-z_=\\.-]{32,64}", "reject_repeated": true},
-+    {"id": "polar-oauth-access-token", "pattern": "polar_at_[A-Za-z0-9_-]{20,100}", "reject_repeated": true},
-     {"id":
-```
-
-**File**: `crates/ragfs/src/privacy_matcher.rs` (modified, +15/-7)
-```diff
-@@ -115,9 +115,10 @@ impl PrivacyMatcher {
-             parent_prefix[index] = prefixes.last().copied().unwrap_or(patterns.len());
-             for &prefix in prefixes.iter().rev() {
-                 let end = patterns[prefix].len();
--                if !(value[..end].chars().next_back().is_some_and(word_char)
--                    && value[end..].chars().next().is_some_and(word_char))
--                {
-+                if !joins_word(
-+                    value[..end].chars().next_back(),
-+                    value[end..].chars().next(),
-+                ) {
-                     shorter_prefixes[index] = Some(PatternID::must(prefix));
-                     break;
-                 }
-@@ -457,8 +458,15 @@ fn next_unmarked_prefix(links: &mut [usize], mut index: usize) -> usize {
- }
- // Matches may not split adjacent word characters.
- fn is_match_boundary(content: &str, at: usize) -> bool {
--    !(content[..at].chars().next_back().is_some_and(word_char)
--        && content[at..].chars().next().is_some_and(word_char))
-+    !joins_word(
-+        content[..at].chars().next_back(),
-+        content[at..].chars().next(),
-+    )
-+}
-+// ASCII next to another script, such as a token typed right after Chinese text, is not one word.
-+fn joins_word(left: Option<char>, right: Option<char>) -> bool {
-+    matches!((left, right), (Some(l), Some(r))
-+        if word_char(l) && word_char(r) && l.is_ascii() == r.is_ascii())
- }
- fn word_char(c: char) -> bool {
-     c.is_alphanumeric() || c == '_'
-@@ -497,9 +505,9 @@ mod tests {
-         ]);
-         assert_eq!(
-             matcher
--                .sanitize("pass123-v2x pass123-v2 中pass123 pass123_ pass123²")
-+                .sanitize("pass123-v2x pass123-v2 中pass123 pass123_ pass123² 秘密值们 x秘密")
-                 .content,
--            "short-v2x long 中pass123 pass123_ pass123²"
-+            "short-v2x long 中short pass123_ short² 秘密值们 xshort"
-         );
-         let input = format!("🙂秘密值 {reference} session default");
-         let (found, exceeded) = matcher.find_limited(&input, 3);
-```
-
-**File**: `docs/en/concepts/13-privacy.md` (modified, +1/-1)
-```diff
-@@ -225,7 +225,7 @@ Restoration is supported for these files under the current user's Session direct
+ 直接传入 `ov compile --from … --to … --skill …` 的写法已弃用，仍可执行一次性全量编译。
  
- PrivacySanitizer does not infer sensitivity from field names. String values in the active Privacy catalog participate in automatic content scanning and reference replacement only when they contain at least 6 Unicode characters. Shorter values can still be stored, referenced, and explicitly resolved, but are excluded from global substring replacement to reduce false positives in ordinary text. Python owns catalog loading, reference generation, and cache policy; matcher construction, leftmost-longest matching, and text rewriting run in RAGFS's Rust Aho-Corasick implementation through a reusable PyO3 matcher that releases the GIL while scanning. The matcher catalog is cached per user and process-local revision; local changes invalidate it immediately, and a 3600-second TTL bounds staleness after changes made by another worker or node.
++如需更换 Compile 的存储后端，参见[服务端配置](../guides/01-configuration.md#compile-store)。
++
+ ## 打开正文
  
--Values stored under `credential` for the current user take priority. Otherwise, only values in the current Skill's or Session's Privacy config that match a recognized credential format are used. Matching respects word boundaries and skips values listed in `never_mask`.
-+Values stored under `credential` for the current user take priority. Otherwise, only values in the current Skill's or Session's Privacy config that match a recognized credential format are used. Matching respects word boundaries, where an ASCII value next to text in another script such as Chinese still counts as a whole word, and skips values listed in `never_mask`.
+ ```bash
+```
+
+**File**: `docs/zh/guides/01-configuration.md` (modified, +31/-1)
+```diff
+@@ -1414,6 +1414,7 @@ Glob 引擎配置，用于路径模式匹配。这些设置为服务端配置，
+ | `vectordb` | object | 向量库存储配置 | {} |
+ | `task_store` | object | 持久化 Task/Work 后端配置 | `{"provider":"file"}` |
+ | `watch_store` | object | Watch 存储：`file`（单进程）、`sqlite`（同机）或 `mysql` / `postgres`（多节点共享） | `{"provider":"file"}` |
++| `compile_store` | object | Compile 配置和运行历史的存储后端 | `{"provider":"file"}` |
  
- Using a GitHub Personal Access Token (PAT) as an example:
+ 
+ ```json
+@@ -1436,7 +1437,7 @@ Glob 引擎配置，用于路径模式匹配。这些设置为服务端配置，
+ Task 记录默认使用本地 FileStore。需要多个 OpenViking 进程共享
+ Task/Work 状态时，先在 MySQL 中执行
+ `openviking/service/sql/task_store_init.sql`，再按顺序执行
+-`openviking/service/sql/changes/` 下的变更脚本，配置稳定的顶层
++`openviking/service/sql/changes/` 下适用于 MySQL 的变更脚本，配置稳定的顶层
+ `service_name` 后选择关系型后端：
+ 
+ ```json
+@@ -1512,6 +1513,35 @@ Task/Work/Event 更新使用 READ COMMITTED 事务，先锁 Task 行，再修改
+ 共享任务的进程应使用稳定且相同的 `service_name`。切换 provider 不会自动迁移
+ 已有任务；生产部署切换前需安排数据迁移。
+ 
++Task 表结构变更通过 `openviking/service/sql/changes/` 下的独立文件维护，
++已发布的 init 文件保持不变。运维根据后端和当前表结构选择增量脚本，在升级前执行。
++自定义表名前缀需替换脚本中的 `ov_tasks`。SQLite 在启动时自动建表。
++
++#### Compile store
++
++在 `ov.conf` 中设置 `storage.compile_store`。这项配置只影响已保存的 Compile
++配置和运行历史；Task/Work 存储独立配置。
++
++File 后端沿用原有配置和 Run 路径。命名执行的快照和结果保存在选定的
++Compile 存储中，一次性执行在 Task 中保留私有恢复检查点。
++切换 provider 不会自动迁移已有配置或运行记录。
++
++| `provider` | 部署方式 |
++|------------|----------|
++| `file`（默认） | 无需额外配置。 |
++| `mysql` | 安装 `openviking[mysql]`，启动前执行 `openviking/service/sql/compile_store_init.sql`。MySQL 5.7.44 使用 InnoDB，需配置 16 KiB 页、`DYNAMIC` 行格式并启用大索引前缀。 |
++| `postgres` | 安装 `openviking[postgres]`，启动前执行 `openviking/service/sql/compile_store_postgres_init.sql`。 |
++| `sqlite` | 安装 `openviking[sqlite]`，服务启动时自动建表。可通过 `params.path` 指定本地数据库路径，默认是 `<workspace>/compile_store/compile.db`。 |
++
++MySQL 和 PostgreSQL 按需配置 `params.host`、`params.port`、`params.user`、
++`params.password` 和 `params.database`，默认端口分别为 `3306` 和 `5432`。
++`params.table` 设置表前缀（默认 `ov_compile`），建表时使用相同前缀。前缀须以
++ASCII 字母开头，只含 ASCII 字母、数字或下划线；MySQL 最多 51 个字符，
++PostgreSQL 最多 47 个字符。共享 Compile 数据的实例须使用相同的数据库、表前缀和 `service_name`。
++
++切换后端不会自动迁移已有配置或历史。已有部署切换前应先停止 Compile 写入并迁移数据。
++初始化脚本和 SQLite 自动建表均不会升级已有 SQL 表。
++
+ #### watch_store
+ 
+ 需要本地持久化 Watch 元数据时，安装 `openviking[sqlite]` 并选择 `sqlite`。
+```
+
+**File**: `openviking/server/routers/tasks.py` (modified, +1/-1)
+```diff
+@@ -101,7 +101,7 @@ async def cancel_task(
+     ):
+         lifecycle = get_service().compile.lifecycle
+         if lifecycle is not None:
+-            await lifecycle.store.cancel_queued_run(task)
++            await lifecycle.cancel_queued_run(task)
+     return Response(status="ok", result=task.to_dict())
+ 
  
 ```
 
-**File**: `docs/zh/concepts/13-privacy.md` (modified, +1/-1)
+**File**: `openviking/service/compile_scheduler.py` (modified, +15/-14)
 ```diff
-@@ -223,7 +223,7 @@ fs.read(uri)
+@@ -158,18 +158,17 @@ async def _run(self) -> None:
  
- PrivacySanitizer 不根据字段名猜测敏感性。当前 active Privacy 中长度不少于 6 个 Unicode 字符的字符串值会参与正文自动扫描与引用替换；更短的值仍可保存、引用和显式读取，但不会参与全文替换，以降低普通正文误命中。Python 负责目录、引用和缓存策略，匹配器构建、最长匹配与正文重写由 `ragfs` 的 Rust Aho-Corasick 实现完成，并通过 PyO3 复用不可变 matcher、扫描时释放 GIL。匹配目录按用户和本进程 revision 缓存，本进程修改会立即失效，另外设有 3600 秒缓存 TTL 以覆盖多 worker/多节点修改。
+     async def scan_once(self, now: Optional[datetime] = None) -> None:
+         now = now or datetime.now(TZ)
+-        for account_id in await self._store.list_accounts():
+-            async for compile_name, record in self._store.iter_records(account_id):
+-                try:
+-                    owner_user_id = record["execution_context"]["owner_user_id"]
+-                    if is_due(record, now):
+-                        await self.trigger_if_due(account_id, owner_user_id, compile_name, now)
+-                    elif record["auto_update"]:
+-                        await self.reschedule(account_id, owner_user_id, compile_name, record)
+-                except Exception:
+-                    logger.debug(
+-                        "compile schedule check failed name_hash=%s", short_hash(str(compile_name))
+-                    )
++        async for account_id, compile_name, record in self._store.list_configs():
++            try:
++                owner_user_id = record["execution_context"]["owner_user_id"]
++                if is_due(record, now):
++                    await self.trigger_if_due(account_id, owner_user_id, compile_name, now)
++                elif record["auto_update"]:
++                    await self.reschedule(account_id, owner_user_id, compile_name, record)
++            except Exception:
++                logger.debug(
++                    "compile schedule check failed name_hash=%s", short_hash(str(compile_name))
++                )
  
--上述按值匹配优先使用当前用户的 `credential`；未命中时，仅使用当前 Skill 或 Session 中符合凭据格式的值，其他对象不参与匹配。匹配遵循词边界，并排除 `never_mask` 中的值。
-+上述按值匹配优先使用当前用户的 `credential`；未命中时，仅使用当前 Skill 或 Session 中符合凭据格式的值，其他对象不参与匹配。匹配遵循词边界（ASCII 值紧贴中文等其他文字时仍算完整的词），并排除 `never_mask` 中的值。
+     async def reschedule(
+         self,
+@@ -230,7 +229,9 @@ async def trigger_if_due(
+         from openviking.service.compile_service import CompileRequest
  
- 以保存 GitHub Personal Access Token（PAT）为例：
- 
-```
-
-**File**: `pyproject.toml` (modified, +1/-0)
-```diff
-@@ -17,6 +17,7 @@ authors = [
-     {name = "ByteDance", email = "noreply@bytedance.com"}
- ]
- license = "AGPL-3.0"
-+license-files = ["LICENSE", "crates/ragfs/src/BETTERLEAKS_LICENSE.txt"]
- classifiers = [
-     "Development Status :: 3 - Alpha",
-     "Intended Audience :: Developers",
-```
-
-**File**: `scripts/maintenance/privacy_rules/sync_betterleaks.py` (modified, +1/-25)
-```diff
-@@ -38,25 +38,6 @@
-     r"^(?:anthropic|aws-access-token|github|jwt|openai|private-key"
-     r"|slack-(?:app|bot|config-access|legacy|user)-)"
- )
--EXCLUDED = {
--    # The prefix and body also fit ordinary identifiers such as prf_hmac_sha256_expand_label.
--    "brave-search-api-key": "matches ordinary identifiers",
--    "lichess-personal-access-token": "matches ordinary identifiers",
--    "polar-oauth-access-token": "matches ordinary identifiers",
--    "proof-full-access-api-key": "matches ordinary identifiers",
--    "thunderstore-api-token.1": "matches ordinary identifiers",
--    # Their lazy DFAs do not fit the per-pattern cache of the built-in detectors.
--    "authress-service-client-access-key": "too large for the built-in cache budget",
--    "azure-servicebus-connection-string": "too large for the built-in cache budget",
--}
--# Upstream relies on a trailing \b to reach the longer branch or to stop early; the
--# extractor checks boundaries after matching, so these need the full token spelled out.
--OVERRIDES = {
--    "buildkite-user-access-token": "bkua_(?:[a-z0-9]{53}|[a-z0-9]{40})",
--    "datastax-astra-application-token": "AstraCS:[A-Za-z0-9]{20,}:[a-f0-9]{64}",
--}
--# Real tokens of these rules contain long runs of one character.
--KEEP_REPEATED = {"flyio-access-token"}
- MIN_PREFIX = 3
- 
- ASCII_CLASS = {"w": "0-9A-Za-z_", "d": "0-9", "s": r"\t\n\f\r "}
-@@ -239,8 +220,6 @@ def convert(rules: list[dict]) -> tuple[list[dict], dict[str, str]]:
+         now = now or datetime.now(TZ)
+-        async with self._store.edit(account_id, owner_user_id, compile_name) as record:
++        async with self._compile._require_lifecycle().edit_config(
++            account_id, owner_user_id, compile_name
++        ) as record:
+             if not is_due(record, now):
+                 await self.reschedule(
+                     account_id, owner_user_id, compile_name, record, raise_on_error=True
+@@ -323,7 +324,7 @@ async def handle(self, request: Any) -> Any:
+             return CallbackResult(CallbackStatus.COMPLETED, "not_found")
          try:
-             if HAND_WRITTEN.match(rule_id):
-                 raise Skip("covered by a hand-written detector")
--            if rule_id in EXCLUDED:
--                raise Skip(EXCLUDED[rule_id])
-             if not rule.get("regex") or rule.get("path"):
-                 raise Skip("matches file paths")
-             if rule.get("skipReport"):
-@@ -253,10 +232,7 @@ def convert(rules: list[dict]) -> tuple[list[dict], dict[str, str]]:
-                 raise Skip("no fixed prefix")
-             if fixed:
-                 raise Skip("fixed string without a secret part")
--            detector = {"id": rule_id, "pattern": to_rust(OVERRIDES.get(rule_id, pattern))}
--            if rule_id not in KEEP_REPEATED:
--                detector["reject_repeated"] = True
--            detectors.append(detector)
-+            detectors.append({"id": rule_id, "pattern": to_rust(pattern), "reject_repeated": True})
-         except Skip as reason:
-             skipped[rule_id] = str(reason)
-     return sorted(detectors, key=lambda detector: detector["id"]), skipped
-```
-
-**File**: `tests/server/test_api_privacy_configs.py` (modified, +15/-0)
-```diff
-@@ -677,6 +677,21 @@ async def test_privacy_seal_replaces_registered_values_when_mode_is_off(
-     assert again == {"revision": revision, "texts": [None]}
- 
- 
-+async def test_privacy_seal_replaces_a_new_token_typed_next_to_cjk_text(client: httpx.AsyncClient):
-+    token = _github_token("cjk-adjacent")
-+    response = await _seal(
-+        client,
-+        {"text": f"密钥是{token}请保存", "enroll": True},
-+        f"历史消息里的{token}也要替换",
-+    )
-+    assert response.status_code == 200, response.text
-+    sealed, history = response.json()["result"]["texts"]
-+    reference = sealed["replaced"][0]["reference"]
-+    assert sealed["replaced"][0]["created"] is True
-+    assert sealed["text"] == f"密钥是{reference}请保存"
-+    assert history["text"] == f"历史消息里的{reference}也要替换"
-+
-+
- async def test_privacy_seal_enrolls_new_tokens_once(client: httpx.AsyncClient, service):
-     token = _github_token("enroll-once")
-     first = await _seal(
+             if (
+-                await self._scheduler._store.get(
++                await self._scheduler._compile._require_lifecycle().get_config(
+                     identity.account_id, identity.user_id, compile_name
+                 )
+                 is None
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8619** (2026-11-28): docs(superagent): sync architecture diagram, add use-case visuals, and polish README (@ZaynJarvis)
+- **PR #8618** (2026-11-28): feat(superagent): adopt halftone dither fade setup banner (@ZaynJarvis)
+- **PR #8612** (closed): feat(superagent): give the Core OpenViking's skill management and recall (@openviking-superagent)
 - **PR #8603** (closed): fix(privacy): replace registered values typed right next to non-ASCII text (@t0saki)
 - **PR #8602** (2026-11-27): fix(privacy): match values next to non-ASCII text, simplify the Betterleaks import (@t0saki)
 - **PR #8597** (2026-11-27): fix(superagent): keep card images named by img_key or i18n_img_key (@ZaynJarvis)
-- **PR #8595** (2026-11-27): fix(superagent): read one language of a composite interactive card (@MaojiaSheng)
-- **PR #8590** (2026-11-27): docs(gateway): end the cache-hit range where memory A is missing (@openviking-superagent)
-- **PR #8588** (2026-11-27): fix(snapshot-log)!: backport mysql branch limit to v0.5.6 (@baojun-zhang)
 
 ---
 
@@ -2340,36 +1862,31 @@ The registered-value matcher treated a Han character and an adjacent ASCII value
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. snapshot-log)!: scope postgres indexes and use full paths
+## X. Refactor/compile state store
 
 **RULE**:
-When implementing operations in `crates/ragfs-python/src/git.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/en/api/23-agent-runtime.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bab33336`: snapshot-log)!: scope postgres indexes and use full paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1e21e539`: Refactor/compile state store. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs-python/src/git.rs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/api/23-agent-runtime.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                service_name,
-        let other = build_snapshot_log_store(&cfg, "other-service")
-            .unwrap()
-            .expect("PG index enabled for another service");
-            assert!(other
-                .load_latest_indexed_commit(&account, "main")
-                .await
-                .unwrap()
-                .is_none());
+Compile can also reject nested targets while target tagging is pending. Requests for the same target are allowed, and their executions run in sequence. The independent `skill="memory"` consolidation mode without `from` does not use these directory constraints or target tags.
+Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
+A full-input request always performs a one-off full compile, even if saved configurations use the same target. It does not change saved configurations or add to their run history. `skill="memory"` remains an independent in-place consolidation mode without `from`; it cannot be saved or scheduled through the creation endpoint.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Creation acquires an account-isolated, Compile-only virtual tree lease before checking visible index tags. Strict parent/child targets are rejected while tagging is pending; identical targets share independent holders and retain serialized execution. Lock contention waits up to one second, without waiting for Compile or indexing. The lease covers no actual output files and is handed to the existing tagging queue until tags are searchable or the target disappears. Leases can expire during service outages, leaving an admission gap before recovery; they are not permanent reservations. Index checks respect the current request's tenant and permissions. The independent `skill="memory"` consolidation mode without `from` does not apply these directory constraints or target-tagging steps.
+Creation synchronously validates inputs, permissions and visible directory tags, creates `to` if needed, and durably enqueues an independent internal tagging Task. It does not wait for directory indexes, embeddings or tag visibility. A file at `to` or failure to durably enqueue the internal task returns an error. A QueueFS consumer prepares the root directory index and applies `compile_target=true`, retryi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bab33336` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1e21e539` are properly handled with clean fallback behavior.

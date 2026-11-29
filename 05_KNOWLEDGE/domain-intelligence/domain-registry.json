@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T03:36:17.914Z",
+  "last_updated": "2026-11-29T03:44:28.862Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -9523,8 +9523,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "3980368382452de225654a2a7285fc8aed98c983bb6d1f667b10bbc544784d08",
-      "created_at": "2026-11-28T04:12:27.193Z"
+      "content_hash": "9064545eec415a3db448918d6b78ef6b347efae599021518a58ed0736947aab3",
+      "created_at": "2026-11-29T03:44:23.845Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -9592,8 +9592,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "02a054eca3f9d56d414762942deb7c0252fce699e606dcd96303a3410c39c598",
-      "created_at": "2026-11-28T04:12:30.803Z"
+      "content_hash": "e1459046a7cd40745024aaa7c91768471e93e1bf332d552e58dd78884db5675b",
+      "created_at": "2026-11-29T03:44:27.944Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -9679,8 +9679,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e5f629342c47b2e7e67f8f7853213c00a6a71b62f0836fdf8a6e6c3269a5ad87",
-      "created_at": "2026-11-29T03:27:26.245Z"
+      "content_hash": "4bc663022bfc4a5d4ebc72b3753e88d77e01a292d5071097ef5a28c7812795fe",
+      "created_at": "2026-11-29T03:44:28.862Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12639,8 +12639,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/LFM3-1.7B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-research-knowledge-intelligence-atomicch.md",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-      "content_hash": "42fc02a0a679bfb40f489906a925f69591826bd41e5cbdf6fe457bf7ac94c575",
-      "created_at": "2026-11-25T14:04:52.244Z"
+      "content_hash": "084299a3023a87785337a2ac145072c2961ed36c46231d42a475cf2bdde950b9",
+      "created_at": "2026-11-29T03:44:09.521Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-core-invariants",
@@ -12699,8 +12699,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings",
-      "content_hash": "158c63b9e63f7496b728ed240570b01bd6906472e4fc2b42b865a251a556eee4",
-      "created_at": "2026-11-25T14:05:13.765Z"
+      "content_hash": "535aa81082a21aafbf3c9d36193f39fa5e6b608cb0c35c5e780aac7a1dabd9fd",
+      "created_at": "2026-11-29T03:44:27.138Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants",

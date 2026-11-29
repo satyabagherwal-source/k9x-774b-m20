@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T03:36:03.692Z",
+  "last_updated": "2026-11-29T03:44:23.438Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "52ec2a8ee89abf90da2e2dcc00b93a650274018485700e510d0abaa91f5b6644",
-      "verified_at": "2026-11-28T04:12:26.729Z",
+      "content_hash": "fa0c08332eece45567cb2968911bc00d690f28fb2c33fbce9d62c9e09bdcd905",
+      "verified_at": "2026-11-29T03:44:23.437Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T04:12:26.729Z"
+      "last_updated": "2026-11-29T03:44:23.437Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -17541,14 +17541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-      "content_hash": "080ea234259d6d503cc4171445b8240d5275097dc96e0d7d7456f05570a12094",
-      "verified_at": "2026-11-25T14:04:51.943Z",
+      "content_hash": "cf25d9d5a68424f0ea1634170f154bba1956e935e5e7569bbcf2f087eddd9490",
+      "verified_at": "2026-11-29T03:44:09.295Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T14:04:51.943Z"
+      "last_updated": "2026-11-29T03:44:09.295Z"
     },
     "Edge0/Audio8-TTS-Realistic-0.6b": {
       "repository": "Edge0/Audio8-TTS-Realistic-0.6b",

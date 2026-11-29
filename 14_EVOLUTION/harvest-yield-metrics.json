@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T03:36:03.689Z",
-  "total_cycles_completed": 13502,
-  "total_learnings_persisted": 13502,
-  "total_rules_promoted": 12130,
+  "last_updated": "2026-11-29T03:44:23.435Z",
+  "total_cycles_completed": 13504,
+  "total_learnings_persisted": 13504,
+  "total_rules_promoted": 12131,
   "history": [
-    {
-      "timestamp": "2026-11-28T09:08:20.001Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T09:30:50.171Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T09:30:50.499Z",
       "repository": "freenet/freenet-core",
@@ -1403,6 +1389,20 @@
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
       "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T03:44:09.292Z",
+      "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T03:44:23.435Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

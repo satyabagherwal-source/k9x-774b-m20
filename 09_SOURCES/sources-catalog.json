@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "280caf35",
+    "sourceVersion": "1e21e539",
     "license": "AGPL-3.0",
-    "contentHash": "52ec2a8ee89abf90da2e2dcc00b93a650274018485700e510d0abaa91f5b6644",
-    "lastHarvestedAt": "2026-11-28T04:12:26.721Z",
+    "contentHash": "fa0c08332eece45567cb2968911bc00d690f28fb2c33fbce9d62c9e09bdcd905",
+    "lastHarvestedAt": "2026-11-29T03:44:23.431Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -11655,8 +11655,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "080ea234259d6d503cc4171445b8240d5275097dc96e0d7d7456f05570a12094",
-    "lastHarvestedAt": "2026-11-25T14:04:51.924Z",
+    "contentHash": "cf25d9d5a68424f0ea1634170f154bba1956e935e5e7569bbcf2f087eddd9490",
+    "lastHarvestedAt": "2026-11-29T03:44:09.286Z",
     "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf"
   },
   "hf-edge0-audio8-tts-realistic-0.6b": {

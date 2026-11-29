@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T03:15:07.980Z",
+  "updated_at": "2026-11-29T03:44:27.466Z",
   "stats": {
-    "total_discovered": 11182,
+    "total_discovered": 11183,
     "approved_pending_harvest": 10611,
     "harvested_count": 0,
-    "rejected_count": 571,
+    "rejected_count": 572,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10634,
+      "COMMUNITY_AND_EXPERT": 10635,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -242036,6 +242036,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
         "fileName": "software-mansion-react-native-reanimated-learnings.md"
+      }
+    },
+    "SRC-D158A74B7474": {
+      "id": "SRC-D158A74B7474",
+      "url": "http://localhost:1933/api/v1/compile/create",
+      "title": "http://localhost:1933/api/v1/compile/create",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T03:44:27.466Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
+        "fileName": "volcengine-openviking-learnings.md"
       }
     }
   }
