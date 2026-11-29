@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T19:21:06.531Z",
+  "last_updated": "2026-11-29T19:38:08.746Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-11-29T18:11:13.359Z",
+      "processed_at": "2026-11-29T19:38:07.170Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-11-29T16:27:15.098Z",
+      "processed_at": "2026-11-29T19:38:05.305Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3278,7 +3278,7 @@
       "staged_for_review": 0
     },
     "hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md": {
-      "processed_at": "2026-11-26T06:44:12.594Z",
+      "processed_at": "2026-11-29T19:38:04.523Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4098,7 +4098,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5772,
+  "total_dossiers_evaluated": 5775,
   "total_canonical_promoted": 623,
-  "total_staged_for_review": 4369
+  "total_staged_for_review": 4371
 }

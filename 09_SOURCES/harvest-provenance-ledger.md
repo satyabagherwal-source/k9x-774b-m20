@@ -14422,3 +14422,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-11-29T19:06:44.693Z |
 | `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-11-29T19:20:46.629Z |
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `85565e9b` | Multi-dimensional audit evidence | 2026-11-29T19:20:47.471Z |
+| `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-11-29T19:37:43.660Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bc3c4091` | Multi-dimensional audit evidence | 2026-11-29T19:38:00.419Z |

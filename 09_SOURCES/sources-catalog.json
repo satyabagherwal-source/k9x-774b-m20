@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a5951323",
+    "sourceVersion": "bc3c4091",
     "license": "Apache-2.0",
-    "contentHash": "1d5fbb5983bb110e0f228dc294ee13d5bbc15fdee331a1bbf6093e73896735fa",
-    "lastHarvestedAt": "2026-11-29T16:27:08.806Z",
+    "contentHash": "12c1dd4e30613dfd0b2d0f0e205c0d1572b0bccbbdf3d28f30cfb347f668f2e4",
+    "lastHarvestedAt": "2026-11-29T19:38:00.419Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12745,8 +12745,8 @@
     "sourceUrl": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
     "sourceVersion": "hf-meituan-longcat-longcat-video-avatar-1.6",
     "license": "Open-Source",
-    "contentHash": "b20f183f9eba46718b77d59942ba0c4af8f1d1fe91a8a36b174bd59e5ad3ab50",
-    "lastHarvestedAt": "2026-11-26T06:43:56.862Z",
+    "contentHash": "98518fb17bdd85e00e4787967fc6ec5b90487ef11ad8efdbb2e1bd2408ac870c",
+    "lastHarvestedAt": "2026-11-29T19:37:43.660Z",
     "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6"
   },
   "hf-nex-agi-nex-n2.6": {

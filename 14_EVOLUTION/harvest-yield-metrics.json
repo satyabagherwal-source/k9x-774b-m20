@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T19:20:47.477Z",
-  "total_cycles_completed": 13640,
-  "total_learnings_persisted": 13640,
+  "last_updated": "2026-11-29T19:38:00.486Z",
+  "total_cycles_completed": 13642,
+  "total_learnings_persisted": 13642,
   "total_rules_promoted": 12207,
   "history": [
-    {
-      "timestamp": "2026-11-28T23:10:14.887Z",
-      "repository": "mattermost/mattermost",
-      "learningId": "learn-github-mattermost-mattermost",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T23:18:51.493Z",
-      "repository": "Nanbeige/Nanbeige4.3-33B",
-      "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T23:18:58.741Z",
       "repository": "NervJS/taro",
@@ -1403,6 +1389,20 @@
       "repository": "tw93/Pake",
       "learningId": "learn-github-tw93-pake",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T19:37:43.667Z",
+      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
+      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T19:38:00.486Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

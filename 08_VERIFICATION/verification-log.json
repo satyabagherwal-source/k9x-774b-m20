@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-MW5T",
-    "timestamp": "2026-11-27T18:35:04.913Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "c2bb2477934e7f1d48d530b6aea225e989dc81c9a34403cbc003090b5cec45d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-Y3UA",
-    "timestamp": "2026-11-27T18:43:48.082Z",
-    "repository": "modelcontextprotocol/kotlin-sdk",
-    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-    "contentHash": "8b16d4a7182e820ba44444836bff61315ab8062b07711164a9620764d4928e89",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-YBQK",
     "timestamp": "2026-11-27T18:43:58.316Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7462,36 @@
     "contentHash": "6ae9632a8e10a4e2313fed62523f9df0200d82474dc00aaf952657e9d844cbef",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-R5RB",
+    "timestamp": "2026-11-29T19:37:43.655Z",
+    "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
+    "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
+    "contentHash": "98518fb17bdd85e00e4787967fc6ec5b90487ef11ad8efdbb2e1bd2408ac870c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-RIOT",
+    "timestamp": "2026-11-29T19:38:00.413Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "12c1dd4e30613dfd0b2d0f0e205c0d1572b0bccbbdf3d28f30cfb347f668f2e4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

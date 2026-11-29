@@ -14389,3 +14389,5 @@
 | `CYCLE-20261129-NBDB` | `2026-11-29T19:06:44.687Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`53a028bc...`) |
 | `CYCLE-20261129-5D0G` | `2026-11-29T19:20:46.624Z` | `n4ze3m/tiny-voca` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md` | Yes (`0fc8fd46...`) |
 | `CYCLE-20261129-5DNV` | `2026-11-29T19:20:47.467Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11268` | Yes (`6ae9632a...`) |
+| `CYCLE-20261129-R5RB` | `2026-11-29T19:37:43.655Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`98518fb1...`) |
+| `CYCLE-20261129-RIOT` | `2026-11-29T19:38:00.413Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`12c1dd4e...`) |

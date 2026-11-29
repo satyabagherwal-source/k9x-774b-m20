@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `a5951323`  
+> **Source Version**: `bc3c4091`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T16:27:07.407Z  
+> **Timestamp**: 2026-11-29T19:37:59.590Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T16:27:07.399Z  
+> **Harvest Timestamp**: 2026-11-29T19:37:59.582Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1709,666 +1709,382 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a5951323` (2026-11-29)
-**Commit Message**: Define flow-level ARC milestone policy
+### Incident Patch 1: `20b72782` (2026-11-29)
+**Commit Message**: NUC 174 Guarded For Loops
 
-Require flow.ts to call milestones, keeping stage modules display-free except for documented client and entry-point exceptions.
+Automatic-Accepted under the automatic acceptance rule, in a continuous
+cycle: every hard criterion passes, but one policy check failed. The
+independent evaluation rejected it on counterpart fairness: the
+reference case "Nucleoid runs a guarded loop over the instances that
+meet its guard" takes 110 lexer tokens, where fair loop-free accepted
+counterparts, such as takings := Order.filter(.paid).sum(.total), take
+101 to 109, so the token gate fails for that case. Against the frozen
+counterparts, which write each guard as the nested inline if, the gate
+ran and passed: 7 cases use fewer tokens, 1,391 the same and none more
+(809 against 817). As a Syntax enhancement in a continuous cycle, the
+comparison was required.
 
-**File**: `.claude/CLAUDE.md` (modified, +1/-1)
+An explicit for header takes a guard. for NAME in SOURCE if CONDITION:
+means for NAME in SOURCE: if CONDITION: with the same body, and so do
+the of form and the entry forms for KEY, VALUE in/of SOURCE if
+CONDITION:. The parser lowers the guard into the nested spelling's
+tree, so it is tested for each item after the binding and after the
+earlier bodies have run. Other rules:
+- a source that is a complete conditional keeps its reading;
+- there is o
+
+**File**: `README.md` (modified, +28/-0)
 ```diff
-@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
- | File | Policy |
- | --- | --- |
- | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
--| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, and no automated ARC tests |
-+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
- | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
- | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
- | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
+@@ -3292,6 +3292,34 @@ Booking("di", 4, false)
+   `for booking in Booking.filter(booking -> booking.cancelled): Booking.remove(booking)`.
+   See the [root contract](nucleoid.spec.md#predicate-population-removal).
+ 
++## Guarded for loops
++
++**Guarded loops cool only the rooms above a limit**
++
++```nuc
++class Room
++Room(temp=29)
++Room(temp=21)
++hot = Room.count(room -> room.temp > 25)
++cooled = 0
++def cool(limit): for room in Room if room.temp > limit: room.temp -= 2; cooled += 1
++cool(25)
++assert: [hot, cooled], [1, 1]
++cool(20)
++[hot, cooled]
++# return: [0,3]
++```
++
++- [NUC 174](docs/nuc-0174.md) lets an explicit `for` header take a guard,
++  as a comprehension's `for` clause does: the body runs only for the items
++  for which the condition after `if` holds. The loop means exactly
++  `for room in Room: if room.temp > limit: ...`.
++- The guard is tested once for each room each time `cool` runs:
++  `cool(25)` cools only the room at 29 degrees, which stays above 25 at 27,
++  and `cool(20)` cools both rooms, so `cooled` counts three coolings and
++  `hot` follows every change. See the
++  [root contract](nucleoid.spec.md#guarded-for-loops).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep a help desk's ticket board aligned**
 ```
 
-**File**: `.claude/rules/arc.instructions.md` (modified, +21/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +33/-29)
 ```diff
-@@ -181,3 +181,24 @@ is generated:
-   `Input` and `Output`, follows its last instance.
- - One-line progress steps, model reasoning and usage lines, alerts and the
-   failure box stay outside the groups.
-+
-+## Milestones at the flow level
-+
-+All milestones in `arc/src/lib/milestone.ts` are called at the flow level, by
-+`arc/src/flow.ts`, just before or after the step they mark. The only
-+exceptions are the OpenRouter client, `arc/src/lib/openrouter.ts`, which
-+prints each model call's reasoning, usage line and prompt-cache alert as the
-+call returns, and the entry point, `arc/arc.ts`, which prints the failure box,
-+also for errors raised before the flow starts. No other module calls a
-+milestone.
-+
-+- The stage modules, `arc/src/learning.ts`, `arc/src/augmentation.ts`,
-+  `arc/src/prediction.ts` and `arc/src/object.ts`, display nothing. They
-+  return the data a milestone shows and take no parameter that only a
-+  milestone needs, such as an attempt number, a pair number or the phase.
-+- When a milestone falls inside a stage function's work, split the function
-+  there and let `flow.ts` call the milestone between the parts, as it does
-+  between `learning.encode` and `learning.instantiate`. A loop that displays
-+  in every iteration runs in `flow.ts`, as the synthesis loops over pairs,
-+  routines and instances do. Each milestone then still prints as soon as its
-+  data exists.
+@@ -788,7 +788,7 @@
+ {"id":"spec-0788","description":"Nucleoid converts case with Kotlin, Rust and Swift spellings","code":"label = \"Front Door\"\nkey = label.lowercase()\ncode = label.to_uppercase()\nbanner = label.uppercased()\nassert([key, code, banner], [\"front door\", \"FRONT DOOR\", \"FRONT DOOR\"])\nlabel = \"Back Gate\"\nassert([key, code, banner], [\"back gate\", \"BACK GATE\", \"BACK GATE\"])\nassert([\"NORTH\".to_lowercase(), \"Mixed Case\".lowercased(), \"ok\".uppercase()], [\"north\", \"mixed case\", \"OK\"])\nstreet = \"Straße\"\nupper = street.uppercase()\nassert([upper, upper.length, street.length], [\"STRASSE\", 7, 6])\nassert([street.to_uppercase(), street.uppercased(), street.toUpperCase()], [upper, upper, upper])\nassert([\"ΟΔΟΣ\".lowercase(), \"ǅ\".uppercased(), \"ﬁx\".to_uppercase(), \"\".lowercased()], [\"οδος\", \"Ǆ\", \"FIX\", \"\"])\nstreet = \"Gasse\"\n[upper, key]","return":"[\"GASSE\",\"back gate\"]"}
+ {"id":"spec-0789","description":"Nucleoid keeps class-level and mapped case conversions live","code":"class Badge(name, team):\n    this.name = name\n    this.team = team\n$Badge.login = $Badge.name.to_lowercase()\n$Badge.crest = $Badge.team.uppercased()\nana = Badge(\"Ana Lima\", \"blue\")\nbo = Badge(\"BO CHEN\", \"Red\")\nassert([ana.login, ana.crest, bo.login, bo.crest], [\"ana lima\", \"BLUE\", \"bo chen\", \"RED\"])\nbo.name = \"Bo Chen-Wu\"\nana.team = \"green\"\nassert([bo.login, ana.crest], [\"bo chen-wu\", \"GREEN\"])\ntags = [\"Urgent\", \"low\"]\nshout = tags.map(tag -> tag.uppercase())\nquiet = tags.map(tag -> tag.lowercased())\nassert([shout, quiet], [[\"URGENT\", \"LOW\"], [\"urgent\", \"low\"]])\ntags.push(\"Straße\")\nassert(shout, [\"URGENT\", \"LOW\", \"STRASSE\"])\nquiet","return":"[\"urgent\",\"low\",\"straße\"]"}
+ {"id":"spec-0790","description":"Nucleoid rolls back failed updates through case conversion aliases","code":"label = \"door\"\ncode = label.uppercase()\nfailure = \"\"\ntry:\n    label = 7\ncatch error:\n    failure = error\nassert(failure, TypeError(\"number.uppercase is not a function\"))\nassert([label, code], [\"door\", \"DOOR\"])\ntry:\n    label = \"gate\"\n    assert(code, \"GATE\")\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert([label, code], [\"door\", \"DOOR\"])\nclass Tag(name):\n    this.name = name\n$Tag.key = $Tag.name.to_lowercase()\nred = Tag(\"RED\")\ntry:\n    red.name = true\ncatch error:\n    failure = error\nassert(failure, TypeError(\"boolean.to_lowercase is not a function\"))\nassert([red.name, red.key], [\"RED\", \"red\"])\nred.name = \"Crimson\"\nred.key","return":"\"crimson\""}
+-{"id":"spec-0791","description":"Nucleoid runs a finally clause however a try statement ends","code":"attempts = []\ndef charge(balance, amount):\n    try:\n        if amount > balance:\n            throw \"DECLINED\"\n        return balance - amount\n    catch reason:\n        return reason\n    finally:\n        attempts.push(amount)\nassert(charge(50, 30), 20)\nassert(charge(20, 40), \"DECLINED\")\nassert(attempts, [30, 40])\nlog = []\ntry:\n    log.push(\"body\")\ncatch:\n    log.push(\"catch\")\nfinally:\n    log.push(\"finally\")\ntry: log.push(1)\ncatch: log.push(2)\nfinally: log.push(3); log.push(4)\nassert(log, [\"body\", \"finally\", 1, 3, 4])\nattempts.length","return":"2"}
++{"id":"spec-0791","description":"Nucleoid runs a finally clause however a try statement ends","code":"train_attempts = []\ndef charge(balance, amount):\n    try:\n        if amount > balance:\n            throw \"DECLINED\"\n        return balance - amount\n    catch reason:\n        return reason\n    finally:\n        train_attempts.push(amount)\nassert(charge(50, 30), 20)\nassert(charge(20, 40), \"DECLINED\")\nassert(train_attempts, [30, 40])\nlog = []\ntry:\n    log.push(\"body\")\ncatch:\n    log.push(\"catch\")\nfinally:\n    log.push(\"finally\")\ntry: log.push(1)\ncatch: log.push(2)\nfinally: log.push(3); log.push(4)\nassert(log, [\"body\", \"finally\", 1, 3, 4])\ntrain_attempts.length","return":"2"}
+ {"id":"spec-0792","description":"Nucleoid rolls back a failed try body before its finally clause runs","code":"class Tank(level):\n    this.level = level\ntank = Tank(80)\nreading = tank.level * 2\naudit = []\nentries = audit.length\ntry:\n    tank.level = 120\n    assert(reading, 240)\n    throw \"OVERFLOW\"\ncatch alarm:\n    audit.push(alarm)\nfinally:\n    audit.push(tank.level)\nassert([tank.level, reading], [80, 160])\nassert([audit, entries], [[\"OVERFLOW\", 80], 2])\ntank.level = 90\nreading","return":"180"}
+ {"id":"spec-0793","description":"Nucleoid runs a finally clause before an error or a return leaves","code":"log = []\ntry:\n    try:\n        log.push(\"read\")\n        throw \"SENSOR\"\n    catch fault:\n        log.push(\"retry\")\n        throw fault + \" DOWN\"\n    finally:\n        assert(log, [])\n        log.push(\"cleanup\")\ncatch outage:\n    assert([outage, log], [\"SENSOR DOWN\", []])\n    log.push(outage)\nass
 ```
 
----
-
-### Incident Patch 2: `57816978` (2026-11-29)
-**Commit Message**: Centralize ARC stage milestones in flow
-
-Move learning, augmentation, and prediction milestone calls into the flow orchestrator. Split encoding, instantiation, object attachment, and augmentation into separate steps, and update the documentation.
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +10/-5)
+**File**: `dataset/nucleoid.synth.174.jsonl` (added, +12/-0)
 ```diff
-@@ -100,8 +100,9 @@ between that code and the log. At the time of writing, `start()` writes
-    prediction stage's prompts read the synthesized pairs from `train` as
-    training examples, like the others, which is intended and not an
-    abnormality.
--4. `learning.encode` (LLM, then Nucleoid on `declarations[0]` plus the
--   implementation): `implementation`, `input_value`. Every Nucleoid program
-+4. `learning.encode` (LLM): `implementation`; then `learning.instantiate`
-+   (Nucleoid on `declarations[0]` plus the implementation): `input_value`.
-+   Every Nucleoid program
-    starts with `canvas_width` and `canvas_height`, the column and row counts
-    of the pair's own `input_matrix`, or of `test_input_matrix` in steps 7
-    and 8. The training pairs' instances are constructed first. Each
-@@ -110,16 +111,20 @@ between that code and the log. At the time of writing, `start()` writes
-    instance's name, with `x`, `y`, `width` and `height` of its located input
-    object and `orientation` turned with it, every other argument unchanged.
- 5. `object.execute` (Nucleoid on all declarations, implementations and
--   `Object[:]`, once per pair): each training instance's `output_value`. Every
-+   `Object[:]`, once per pair), then `object.attach`, which matches each
-+   returned object to its instance by `id`: each training instance's
-+   `output_value`. Every
-    pair, synthesized or not, is one world on its own canvas. Steps 3 to 5
-    form one training attempt, run up to three times: each failed attempt
-    before the last adds `{ error }`, the failure's message, to the top-level
-    `attempts` (the `train_attempts` list in `flow.ts`), and every later
-    `learning.segment` prompt receives that list. Logs written before
-    29-Nov-2026 have no `attempts`.
- 6. `prediction.segment` (LLM): the test `input_instances[].input_instance_matrix`.
--7. `prediction.encode` (LLM, then Nucleoid): test `implementation`, `input_value`.
--8. `object.execute` (Nucleoid): test `output_value`. Steps 6 to 8 form one
-+7. `prediction.encode` (LLM), then `prediction.instantiate` (Nucleoid): test
-+   `implementation`, `input_value`.
-+8. `object.execute` (Nucleoid), then `object.attach`: test `output_value`.
-+   Steps 6 to 8 form one
-    test attempt, also run up to three times when step 8 fails. The log's
-    `test_instances` are the successful attempt's; failed test attempts show
-    only in the terminal.
+@@ -0,0 +1,12 @@
++{"id":"synth-174-0001","description":"Guarded loops restock only the shelves running low","code":"class Shelf(item, count):\n    this.item = item\n    this.count = count\nShelf(\"tea\", 2)\nShelf(\"jam\", 9)\nShelf(\"rye\", 1)\nlow = Shelf.filter(shelf -> shelf.count < 3).map(shelf -> shelf.item)\nassert(low, [\"tea\", \"rye\"])\nfor shelf in Shelf if shelf.count < 3: shelf.count += 10\n[low, Shelf.map(shelf -> shelf.count)]","return":"[[],[12,9,11]]"}
++{"id":"synth-174-0002","description":"Guarded loops count only the vowels of a word","code":"word = \"nucleoid\"\nvowels = 0\nfor letter of word if letter in \"aeiou\": vowels += 1\nvowels","return":"4"}
++{"id":"synth-174-0003","description":"Guarded entry loops total the credits and list the debts of a ledger","code":"balances = {ana: 40, bo: -15, cy: 25}\ntotal = 0\nowed = []\nfor name, amount of balances if amount > 0: total += amount\nfor name, amount in balances if amount < 0: owed.push(name)\n[total, owed]","return":"[65,[\"bo\"]]"}
++{"id":"synth-174-0004","description":"A guarded loop funds grants while the budget lasts, testing each after the earlier grants are paid","code":"class Grant(ask):\n    this.ask = ask\nGrant(4)\nGrant(5)\nGrant(3)\nGrant(2)\nbudget = 9\nfunded = []\nfor grant in Grant if grant.ask <= budget: budget -= grant.ask; funded.push(grant.ask)\n[budget, funded]","return":"[0,[4,5]]"}
++{"id":"synth-174-0005","description":"Nested guarded loops pair only the open shifts with the free workers","code":"class Shift(name, open):\n    this.name = name\n    this.open = open\nclass Worker(name, free):\n    this.name = name\n    this.free = free\nShift(\"dawn\", true)\nShift(\"noon\", false)\nShift(\"dusk\", true)\nWorker(\"ana\", true)\nWorker(\"bo\", false)\npairs = []\nfor shift in Shift if shift.open: for worker of Worker if worker.free: pairs.push(shift.name + \"-\" + worker.name)\npairs","return":"[\"dawn-ana\",\"dusk-ana\"]"}
++{"id":"synth-174-0006","description":"A guarded loop in a function returns the first order later than a limit","code":"class Order(id, days):\n    this.id = id\n    this.days = days\nOrder(1, 2)\nOrder(2, 9)\nOrder(3, 12)\ndef firstLate(limit):\n    for order in Order if order.days > limit:\n        return order.id\n    return 0\n[firstLate(5), firstLate(10), firstLate(20)]","return":"[2,3,0]"}
++{"id":"synth-174-0007","description":"A method's guarded loop counts the readings above its sensor's own limit","code":"class Reading(level):\n    this.level = level\nclass Sensor(limit):\n    this.limit = limit\n    this.alarms = 0\n    def scan():\n        for reading in Reading if reading.level > this.limit: this.alarms += 1\n        return this.alarms\nReading(3)\nReading(8)\nReading(12)\nhot = Sensor(5)\ncold = Sensor(10)\n[hot.scan(), cold.scan()]","return":"[2,1]"}
++{"id":"synth-174-0008","description":"A failed statement undoes the withdrawals of a guarded loop","code":"class Account(name, balance):\n    this.name = name\n    this.balance = balance\na = Account(\"ana\", 30)\nb = Account(\"bo\", 80)\ntotal = Account.sum(account -> account.balance)\nfailure = \"\"\ntry:\n    for account in Account if account.balance > 50: account.balance -= 100\n    assert([b.balance, total], [-20, 10])\n    missing\ncatch error:\n    failure = error\n[failure, a.balance, b.balance, total]","return":"[\"ReferenceError: missing is not defined\",30,80,110]"}
++{"id":"synth-174-0009","description":"Supposing a guarded discount leaves the prices as they were","code":"class Item(name, price):\n    this.name = name\n    this.price = price\nItem(\"pen\", 3)\nItem(\"bag\", 40)\nspend = Item.sum(item -> item.price)\nsuppose:\n    for item in Item if item.price > 10: item.price -= 10\n    assert(spend, 33)\n[spend, Item.map(item -> item.price)]","return":"[43,[3,40]]"}
++{"id":"synth-174-0010","description":"A guard after a conditional source tests the items of whichever source the condition picks","code":"class Ticket(id, open):\n    this.id = id\n    this.open = open\nfirst = Ticket(1, true)\nsecond = Ticket(2, false)\nthird = Ticket(3, true)\nurgent = true\nshown = []\nfor ticket in [first, second] if urgent else Ticket if ticket.open: shown.push(ticket.id)\nurgent = false\nfor ticket in [first, second] if urgent else Ticket if ticket.open: shown.push(ticket.id)\nshown","return":"[1,1,3]"}
++{"id":"synth-174-0011","description":"A guard reads an is comparison, a membership test and a range as an if condition does","code":"class Light(color, room):\n    this.color = color\n    this.room = room\nLight(\"red\", 1)\nLight(\"green\", 2)\nLight(\"red\", 3)\nrooms = []\nfor light in Light if light.color is \"red\" and light.room in 2..=3: rooms.push(light.room)\nrooms","return":"[3]"}
++{"id":"synth-174-0012","description":"A guarded loop in a lambda's braced body keeps only the bids at or above a floor","code":"class Bid(amount):\n    this.amount = amount\nBid(5)\nBid(12)\nBid(30)\nbest = []\ncollect = (floor) => { for bid in Bid 
 ```
 
-**File**: `arc/README.md` (modified, +7/-4)
+**File**: `docs/README.md` (modified, +43/-1)
 ```diff
-@@ -311,9 +311,12 @@ prompts, programs, matrices, provider settings, or scoring.
+@@ -2219,7 +2219,8 @@ assert(letters.join(""), text)
+ ```
  
- Milestone functions in `src\lib\milestone.ts` mark each point in a run that shows
- output, such as a stage, a step about to start, or a step's result, and are the
--only callers of the `src\lib\terminal.ts` renderer. The learning, augmentation,
--and prediction modules, the OpenRouter client, and the entry point report
--progress only through them.
-+only callers of the `src\lib\terminal.ts` renderer. `src\flow.ts` calls every
-+milestone of the learning, augmentation, and prediction stages itself, before
-+or after the step it marks, so `src\learning.ts`, `src\augmentation.ts`,
-+`src\prediction.ts`, and `src\object.ts` display nothing. Elsewhere, only the
-+OpenRouter client shows each model call's reasoning, usage, and cache alert,
-+and the entry point the failure box.
+ - Explicit `for item of SOURCE:`, `for item in SOURCE:` and two-name entry
+-  loops retain their required colons and all accepted suite forms.
++  loops, with or without a [guard](#guarded-for-loops), retain their required
++  colons and all accepted suite forms.
  
- `milestone.state` displays one `Learning · State · Attempt <k>` table for each
- training pair, once the pair's instances are encoded, and one
-@@ -3612,7 +3615,7 @@ five arguments once as `name=<integer>`, or the run fails. A list argument
- carries over unchanged too, so a list of cell positions, such as `points` in
- `dataset.44f52bb0.json`, still describes the source object. Nucleoid then
- evaluates the implementation on the synthesized pair's canvas, as
--`learning.encode` does.
-+`learning.instantiate` does.
+ - [NUC 72](nuc-0072.md) adds two-name loops over an object's entries:
+   `for key, value of source:` and `for key, value in source:`. A header is a
+@@ -2258,6 +2259,45 @@ Normative detail: [implicit iterator indented loops](../nucleoid.spec.md#implici
+ [object entry loops with ordered rollback](../nucleoid.spec.md#object-entry-loops-with-ordered-rollback),
+ alongside the unchanged explicit-loop entries in the root specification.
  
- ##### 4. Create instances in Nucleoid session
++### Guarded for loops
++
++```
++class Order
++Order(total=4, paid=true)
++jam = Order(total=6)
++unpaid = Order.count(order -> !order.paid)
++takings = 0
++def collect(): for order in Order if order.paid: takings += order.total; order.total = 0
++collect()
++assert: [takings, unpaid], [4, 1]
++jam.paid = true
++assert: [takings, unpaid], [4, 0]
++collect()
++takings
++```
++
++- This is the complete `Nucleoid runs a guarded loop over the instances that meet its guard`
++  program in `tests/reference.md`, without title or expected-return metadata;
++  its expected return is `10`.
++- An explicit `for` header may end with a guard, `if CONDITION`, before its
++  colon ([NUC 174](nuc-0174.md)), as the `for` clause of a
++  [list comprehension](#list-comprehensions) may: `for NAME in SOURCE if CONDITION:`,
++  `for NAME of SOURCE if CONDITION:` and the two-name entry loops
++  `for KEY, VALUE in SOURCE if CONDITION:` and `for KEY, VALUE of SOURCE if CONDITION:`.
++  The suite is any suite the unguarded header takes.
++- The loop is exactly its nested spelling, `for order in Order: if order.paid: ...`:
++  the guard is tested once for each item, after the loop variable is bound
++  and after the bodies of the earlier items have run, and the body runs only
++  when it holds. So the first `collect()` takes only the paid order's
++  total, and, as for every `for` loop, the loop runs once each time it is
++  reached: once the other order is paid, `unpaid` follows it to `0` while
++  `takings` stays `4` until `collect()` runs again and takes the new total.
++- The source is read as before, so `for item in xs if c else ys:` still loops
++  over the conditional `xs if c else ys`, and the guard is read as the
++  condition of an `if`. A guarded loop takes no `else`, the implicit
++  `for NAME:` form takes no guard, and a second `if` after the guard keeps
++  its accepted error. See the [guarded loop contract](../nucleoid.spec.md#guarded-for-loops).
++
+ ### while
+ 
+ - `while <condition>:` repeats its body while the condition holds, under
+@@ -6664,6 +6704,8 @@ for name of source:                    class/object-list/scalar-string iteration
+ for name in source:                    equivalent explicit iteration
+ for key, value of source:              object entries in insertion order (NUC 72)
+ for key, value in source:              equivalent two-name iteration (NUC 72)
++for name in source if condition:       body only for the items the condition holds for (NUC 174)
++for key, value of source if condition: the same guard on an entry loop; exactly the nested if (NUC 174)
+ for source:                            indented iteration with local it
+     statement
+ while condition:                       repeat while the condition holds (NUC 63)
+```
+
+**File**: `docs/examples.md` (modified, +29/-0)
+```diff
+@@ -4797,6 +4797,35 @@ discard()
+   arrived that day. See [NUC 172](nuc-0172.md) and the
+   [root contract](../nucleoid.spec.md#predicate-population-removal).
+ 
++## Guarded for loops
++
++**Guarded loops keep only the digits of each phone number**
++
++```nuc
++home = {raw: "(555) 010-9999"}
++work = {raw: "+1 555.0100"}
++def clean(phone): phone.digits = ""; for ch of phone.raw if ch in "0123456789": phone.digits += ch
++clean(home)
++clean(work)
++assert: [home.digits, work.digits], ["5550109999", "15550100"]
++home.raw = "(555) 123-4567"
++assert: home.digits, "5550109999"
++clean(home)
++home.digits
++# return: "5551234567"
++```
++
++- `clean(phone)` runs over the characters of a phone record's raw number
++  with `for ch of phone.raw if ch in "0123456789"` and appends only the
++  digits, skipping the parentheses, spaces, dots, dashes and the plus sign.
++  The guard is tested once for each character, as
++  `for ch of phone.raw: if ch in "0123456789":` tests it. The records are
++  plain objects, since nothing reads a population of them.
++- The loop runs once, each time `clean` is called: a later raw number
++  leaves `digits` as the loop built it until `clean` runs again. See
++  [NUC 174](nuc-0174.md) and the
++  [root contract](../nucleoid.spec.md#guarded-for-loops).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep every order's receipt line aligned**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -74,7 +74,7 @@ Created: 31-Jul-2026
+ | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
+ | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
+ | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Accepted |
+-| [174](nuc-0174.md) | Guarded For Loops | Draft |
++| [174](nuc-0174.md) | Guarded For Loops | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+ 
+ ### Runtime features
+ 
+@@ -402,7 +402,7 @@ Created: 31-Jul-2026
+ | [171](nuc-0171.md) | Reusable Compiled Programs | Standards Track | Runtime features | Accepted |
+ | [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Accepted |
+ | [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
+-| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Draft |
++| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+ 
+ ## Copyright
  
 ```
 
-**File**: `arc/src/augmentation.ts` (modified, +135/-168)
+**File**: `docs/nuc-0174.md` (modified, +1088/-19)
 ```diff
-@@ -1,179 +1,146 @@
- import * as Matrix from "./lib/Matrix";
--import * as prediction from "./prediction";
- import object from "./object.ts";
- import * as nucleoid from "./lib/nucleoid.ts";
--import * as milestone from "./lib/milestone.ts";
+@@ -4,7 +4,7 @@
+ NUC: 174
+ Title: Guarded For Loops
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Automatic-Accepted
+ Type: Standards Track
+ Category: Syntax enhancement
+ Created: 29-Nov-2026
+@@ -15,24 +15,38 @@ Created: 29-Nov-2026
+ - Let an explicit `for` header take a guard, as a comprehension's `for`
+   clause does: `for order in Order if order.total > 1:` runs its body only
+   for the items for which the condition holds. It means exactly
+-  `for order in Order: if order.total > 1:` with the same body, so the
+-  condition is tested once for each item, after the loop variable is bound
+-  and before the body runs.
++  `for order in Order: if order.total > 1:` with the same body: the parser
++  builds that nested loop's tree, so the condition is tested once for each
++  item, after the loop variable is bound and after the bodies of the earlier
++  items have run.
+ - The guard applies to both explicit forms, `for NAME in SOURCE` and
+   `for NAME of SOURCE`, and to the entry loops `for KEY, VALUE in SOURCE`
+   and `for KEY, VALUE of SOURCE`. The colon stays required, and the body is
+-  an inline suite or an indented block, as in every explicit `for`.
++  an inline suite, an indented block or a braced block, as in every explicit
++  `for`. The implicit `for NAME:` form takes no guard.
+ - At the accepted revision every such header raises
+   `SyntaxError("Expected ':' but found keyword 'if'")` at the `if`, and
+-  only those inputs change. A source that is a complete conditional
+-  expression keeps its reading: `for item in xs if c else ys:` loops over
+-  `xs if c else ys`, as the accepted parser reads it.
+-- No keyword, token kind or runtime behavior is added: the guard reads as
+-  the accepted nested `if`, and a `for` statement with a guard takes no
+-  `else`.
+-- This continuous Syntax enhancement proposal saves the nested `if`'s colon
+-  and its level of nesting, so the token comparison runs: each new case is
+-  paired with its most compact accepted spelling.
++  only inputs that the accepted parser rejected change. A source that is a
++  complete conditional expression keeps its reading: `for item in xs if c else ys:`
++  loops over `xs if c else ys`, as the accepted parser reads it.
++- No keyword, token kind, syntax tree node, error type or runtime behavior
++  is added: the guard reads as the accepted nested `if` reads, and a `for`
++  statement with a guard takes no `else`.
++- This continuous Syntax enhancement proposal saves the nested `if`'s colon,
++  so the token comparison runs: each new case is paired with its most
++  compact accepted spelling.
++- The authoritative contract is
++  [Guarded for loops](../nucleoid.spec.md#guarded-for-loops).
++
++- **Automatic-Accepted:** every hard criterion passes, but the independent
++  evaluation rejected it on counterpart fairness. The reference case
++  `Nucleoid runs a guarded loop over the instances that meet its guard`
++  takes 110 lexer tokens, while fair loop-free accepted counterparts that
++  recompute the paid orders' total, such as
++  `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the
++  required token non-regression gate fails for that case. The gate against
++  the frozen counterparts passed, and the frozen candidate is integrated
++  unchanged.
  
- const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
+ ## Motivation
  
--async function synthesize({ train }) {
--  const validated_dataset = [];
--
--  for (const dataset of train.dataset) {
--    for (const [index, { x, y, rotation }] of SYNTHESIZING_ROUTINE.entries()) {
--      const synthesized_dataset = {
--        input_matrix: undefined,
--        output_matrix: undefined,
--        instances: [],
--      };
--
--      const potential_instances = [];
--
--      for (const instance of dataset.instances) {
--        const input_instance_matrix = Matrix.rotate_instance(
--          Matrix.move_instance(instance.input_instance_matrix, x, y),
--          rotation
--        );
--
--        const synthesized_instance_name = instance.instance_name + "s" + index;
--
--        const {
--          x: input_x,
--          y: input_y,
--          width: input_width,
--          height: input_height,
--          volume: input_volume,
--        } = Matrix.measure(input_instance_matrix);
--
--        const synthesized_instance = {
--          instance_name: synthesized_instance_name,
--          input_value: undefined,
--          output_value: undefined,
--          implementation: undefined,
--          input_instance_matrix: input_instance_matrix,
--          output_instance_matrix: undefined,
--        };
--
--        const input_orientation = await object.orientation({
--          train,
--          instance: synthesized_instance,
--        });
--
--        synthesized_instance.implementation = await object.implementation({
--          train,
--          instance: synthesized_instance,
--          x: input_x,
--          y: input_y,
--          width: input_width,
--          height: input_height,
--          orientation: input_orientation,
--          volume: input_volume,
--        });
--
--        const canvas_width: number = input_instance_matrix[0].length;
--        const canvas_height: number = input_instance_matrix.length;
--        const class_declaration = train.class_declaration;
--
--        synthesized_instance.input_value = await nucleoid.run(
--          [
--            `canvas_width = ${canvas_width}`,
--            `canvas_height = ${canvas_height}`,
--            class_declaration,
--            synthesized_instance.implementation,
--            `${synthesized_instance_name}`,
--          ].join("\n\n")
--        );
--
--        potential_instances.push(synthesized_instance);
--      }
--
--      const implementations = potential_instances.map(
--        ({ implementation }) => implementation
--      );
--
--      const canvas_width: number =
--        potential_instances[0].input_instance_matrix[0].length;
--      const canvas_height: number =
--        potential_instances[0].input_instance_matrix.length;
--
--      const potential_objects = await nucleoid.run(
--        [
--          `canvas_width = ${canvas_width}`,
--          `canvas_height = ${canvas_height}`,
--          train.class_declaration,
--          ...train.declarations,
--          ...implementations,
--          "Object[:]",
--        ].join("\n\n")
--      );
--
--      potential_objects.forEach((object) => {
--        const found_instance = potential_instances.find(
--          ({ instance_name }) => object.id === instance_name
--        );
--        found_instance.output_value = object;
--      });
--
--      for (const potential_instance of potential_instances) {
--        const { output_instance_matrix } = await prediction.render({
--          phase: "learning",
--          test_input_matrix: potential_instance.input_instance_matrix,
--          train,
--          instance: potential_instance,
--        });
--
--        potential_instance.output_instance_matrix = output_instance_matrix;
--
--        const {
--          x: output_x,
--          y: output_y,
--          width: output_width,
--          height: output_height,
--          volume: output_volume,
--        } = Matrix.measure(output_instance_matrix);
--
--        if (
--          potential_instance.output_value.x === output_x &&
--          potential_instance.output_value.y === output_y &&
--          potential_instance.output_value.width === output_width &&
--          potential_instance.output_value.height === output_height &&
--          potential_instance.output_value.volume === output_volume
--        ) {
--          synthesized_dataset.instances.push(potential_instance);
--          milestone.synthesized_instance_validated({
--            pair_number: validated_dataset.length + 1,
--            ...potential_instance,
--          });
--        } else {
--          milestone.synthesized_instance_rejected({
--            ...potential_instance,
--            output_measurement: {
--              x: output_x,
--              y: output_y,
--              width: output_width,
--              height: output_height,
--              volume: output_volume,
--            },
+@@ -46,27 +60,1082 @@ Created: 29-Nov-2026
+   `for o in Order: if o.total > 1: s += o.total` makes `s` 5, while
+   `for o in Order if o.total > 1: s += o.total` raises
+   `SyntaxError("Expected ':' but found keyword 'if'")`.
++- The two accepted spellings are not the same loop. A filtered source is
++  selected once, before the first body runs, while a nested `if` tests each
++  item after the earlier bodies have run. With grants asking 4, 5, 3 and 2
++  and `budget = 9`, the nested
++  `for grant in Grant: if grant.ask <= budget: budget -= grant.ask` funds
++  the first two and leaves `budget` at 0, while the loop over
++  `Grant.filter(grant -> grant.ask <= budget)` funds all four and leaves it
++  at -5. The guard keeps the nested meaning in the header.
+ - Comprehensions already filter this way: `[o.total for o in Order if o.total > 1]`
+   is `[2, 3]` at the accepted revision. The same guard on a loop statement
+-  reads alike, and spares an indented body its extra level: Scala's
++  reads alike, and spares the body its extra level: Scala's
+   `for (x <- xs if p)` and CoffeeScript's `for x in xs when p` filter loops
+   in their headers.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft: NUC 173 was another session's Draft, allocated at 06:30 and claimed
++  at 07:28 on 29-Nov-2026, and the reference NUCs 2 to 11 have no allocation
++  commit. It drew Syntax enhancement with one tool-backed uniform draw over
++  the five categories that NUC 1's registry marks eligible for automatic
++  selection, index 0 with probability 1/5 at 07:22:14 on 29-Nov-2026 and no
++  redraw, chose loop guards
 ```
 
-**File**: `arc/src/flow.ts` (modified, +144/-15)
+**File**: `docs/nucleoid.ebnf` (modified, +22/-6)
 ```diff
-@@ -39,11 +39,18 @@ export async function start(puzzle_id: string = "9af7a82c") {
-   const next_instance_name = (): string =>
-     `o${String(instance_index++).padStart(12, "0")}`;
+@@ -341,11 +341,23 @@ directCondition
+    WHILE, ENUM, MODEL, REPEAT and UNTIL normalize through name/enumName.
+    Only NEWLINE or INDENT may immediately follow that name or its colon;
+    a header-line ';', inline/braced body or wider source never qualifies.
+-   Both explicit alternatives retain their colon-required suite. */
++   Both explicit alternatives retain their colon-required suite.
++   A guard, IF clauseExpression after the source of an explicit alternative
++   (NUC 174), is read only where the source ends at IF, so a source that is
++   a complete Python-style conditional keeps that IF and its ELSE. The guard
++   is read as an ifStmt's condition, by the same parser in every parse pass:
++   a range at its top level is a list, and EVERY in it or in the suite is
++   rejected as inside an ifStmt. There is one guard, so a second IF keeps
++   "Expected ':' but found keyword 'if'", and no ELSE follows a guarded loop.
++   The parser lowers the guard into the tree of the nested spelling: the
++   body is one Stmt::If whose condition is the guard, whose consequent is
++   the suite and which has no alternate. The suite is read at the depth of
++   that nested ifStmt's body, the guard at the forStmt's own depth. The
++   implicit alternative takes no guard. */
+ forStmt
+-    ::= FOR name COMMA name (OF | IN) clauseExpression suite  /* Stmt::ForEntries */
+-      | FOR name COLON? indentedBlock                         /* Stmt::For, item "it" */
+-      | FOR name (OF | IN) clauseExpression suite             /* Stmt::For */
++    ::= FOR name COMMA name (OF | IN) clauseExpression (IF clauseExpression)? suite  /* Stmt::ForEntries */
++      | FOR name COLON? indentedBlock                                                /* Stmt::For, item "it" */
++      | FOR name (OF | IN) clauseExpression (IF clauseExpression)? suite             /* Stmt::For */
  
-+  milestone.inducing_declarations();
-+
-   const { class_declaration, declarations, output_canvas } =
-     await learning.induce({
-       train,
-     });
- 
-+  milestone.declarations_induced({
-+    declarations: [class_declaration, ...declarations],
-+    output_canvas,
-+  });
-+
-   train.class_declaration = class_declaration;
-   train.declarations = declarations;
-   train.output_canvas = output_canvas;
-@@ -61,31 +68,60 @@ export async function start(puzzle_id: string = "9af7a82c") {
- 
-     try {
-       for (const [index, dataset] of train.dataset.entries()) {
--        const { instances } = await learning.segment({
-+        milestone.segmenting_training_objects({
-           attempt_number,
-           pair_number: index + 1,
-+          input_matrix: dataset.input_matrix,
-+          output_matrix: dataset.output_matrix,
-+        });
-+
-+        const { instances } = await learning.segment({
-           attempts: train_attempts,
-           train: { ...train, dataset: [dataset] },
-         });
- 
-+        milestone.training_objects_segmented({ instances });
-+
-         for (const instance of instances) {
--          await learning.encode({
--            instance_name: next_instance_name(),
-+          const instance_name: string = next_instance_name();
-+
-+          milestone.encoding_instance({ instance_name });
-+
-+          const { implementation } = await learning.encode({
-+            instance_name,
-+            train,
-+            instance,
-+          });
-+
-+          milestone.instantiating_instance({ instance_name });
-+
-+          const { input_value } = await learning.instantiate({
-             train,
-             input_matrix: dataset.input_matrix,
-             instance,
-+            implementation,
-+          });
-+
-+          milestone.instance_encoded({
-+            instance_name,
-+            input_instance_matrix: instance.input_instance_matrix,
-+            output_instance_matrix: instance.output_instance_matrix,
-+            implementation,
-+            input_value,
-           });
-         }
- 
--        await object.execute({
--          phase: "learning",
--          attempt_number,
-+        const { objects } = await object.execute({
-           class_declaration,
-           declarations,
-           input_matrix: dataset.input_matrix,
-           instances,
-         });
- 
-+        milestone.state({ phase: "learning", attempt_number, objects });
-+
-+        object.attach({ objects, instances });
-+
-         dataset.instances = instances;
-       }
- 
-@@ -107,7 +143,71 @@ export async function start(puzzle_id: string = "9af7a82c") {
- 
-   milestone.synthesizing_training_dataset();
- 
--  await augmentation.synthesize({ train });
-+  const validated_dataset = [];
-+
-+  for (const dataset of train.dataset) {
-+    for (const [index, routine] of augmentation.routines.entries()) {
-+      const { instances: potential_instances } = await augmentation.synthesize({
-+        train,
-+        dataset,
-+        index,
-+        routine,
-+      });
-+
-+      const validated_instances = [];
-+
-+      for (const potential_instance of potential_instances) {
-+        milestone.rendering_output({
-+          phase: "learning",
-+          instance_name: potential_instance.instance_name,
-+          input_instance_matrix: potential_instance.input_instance_matrix,
-+          output_value: potential_instance.output_value,
-+        });
-+
-+        const { output_instance_matrix } = await prediction.render({
-+          test_input_matrix: potential_instance.input_instance_matrix,
-+          train,
-+          instance: potential_instance,
-+        });
-+
-+        potential_instance.output_instance_matrix = output_instance_matrix;
-+
-+        const { validated, output_measurement } = augmentation.validate({
-+          instance: potential_instance,
-+        });
-+
-+        if (validated) {
-+          validated_instances.push(potential_instance);
-+          milestone.synthesized_instance_validated({
-+            pair_number: validated_dataset.length + 1,
-+            ...potential_instance,
-+          });
-+        } else {
-+          milestone.synthesized_instance_rejected({
-+            ...potential_instance,
-+            output_measurement,
-+          });
-+        }
-+      }
-+
-+      if (validated_instances.length > 0) {
-+        const synthesized_dataset = augmentation.compose({
-+          instances: validated_instances,
-+        });
-+
-+        validated_dataset.push(synthesized_dataset);
-+        milestone.synthesized_dataset_validated({
-+          pair_number: validated_dataset.length,
-+          input_matrix: synthesized_dataset.input_matrix,
-+          output_matrix: synthesized_dataset.output_matrix,
-+        });
-+      }
-+    }
-+  }
-+
-+  milestone.training_dataset_synthesized({ dataset: validated_dataset });
-+
-+  train.dataset.push(...validated_dataset);
- 
-   milestone.pre
-```
-
-**File**: `arc/src/learning.ts` (modified, +12/-37)
-```diff
-@@ -1,12 +1,9 @@
- import * as nucleoid from "./lib/nucleoid";
- import * as llm from "./lib/llm";
--import * as milestone from "./lib/milestone.ts";
- import * as Matrix from "./lib/Matrix.ts";
- import object from "./object.ts";
- 
- export async function induce({ train }) {
--  milestone.inducing_declarations();
--
-   const {
-     result: { class_declaration, declarations, output_canvas },
-   } = await llm.generate({
-@@ -35,29 +32,10 @@ export async function induce({ train }) {
-     ],
-   });
- 
--  milestone.declarations_induced({
--    declarations: [class_declaration, ...declarations],
--    output_canvas,
--  });
--
-   return { class_declaration, declarations, output_canvas };
- }
- 
--export async function segment({
--  attempt_number,
--  attempts,
--  train,
--  pair_number,
--}) {
--  const [{ input_matrix, output_matrix }] = train.dataset;
--
--  milestone.segmenting_training_objects({
--    attempt_number,
--    pair_number,
--    input_matrix,
--    output_matrix,
--  });
--
-+export async function segment({ attempts, train }) {
-   const { result: instances } = await llm.generate({
-     grammar: true,
-     messages: [
-@@ -91,14 +69,10 @@ export async function segment({
-     ],
-   });
- 
--  milestone.training_objects_segmented({ instances });
--
-   return { instances };
- }
- 
--export async function encode({ instance_name, train, input_matrix, instance }) {
--  milestone.encoding_instance({ instance_name });
--
-+export async function encode({ instance_name, train, instance }) {
-   instance.instance_name = instance_name;
- 
-   const { x, y, width, height, volume } = Matrix.measure(
-@@ -118,8 +92,15 @@ export async function encode({ instance_name, train, input_matrix, instance }) {
-     volume,
-   });
- 
--  milestone.instantiating_instance({ instance_name });
-+  return { implementation };
-+}
- 
-+export async function instantiate({
-+  train,
-+  input_matrix,
-+  instance,
-+  implementation,
-+}) {
-   const canvas_width: number = input_matrix[0].length;
-   const canvas_height: number = input_matrix.length;
-   const input_value = await nucleoid.run(
-@@ -131,14 +112,8 @@ export async function encode({ instance_name, train, input_matrix, instance }) {
-     ].join("\n\n")
-   );
- 
--  milestone.instance_encoded({
--    instance_name,
--    input_instance_matrix: instance.input_instance_matrix,
--    output_instance_matrix: instance.output_instance_matrix,
--    implementation,
--    input_value,
--  });
--
-   instance.implementation = implementation;
-   instance.input_value = input_value;
-+
-+  return { input_value };
- }
-```
-
-**File**: `arc/src/object.ts` (modified, +4/-5)
-```diff
-@@ -1,7 +1,6 @@
- import * as llm from "./lib/llm.ts";
- import * as Matrix from "./lib/Matrix.ts";
- import * as nucleoid from "./lib/nucleoid";
--import * as milestone from "./lib/milestone.ts";
- 
- async function orientation({ train, instance }) {
-   const { orientation } = await llm.generate({
-@@ -131,8 +130,6 @@ async function implementation({
- }
- 
- async function execute({
--  phase,
--  attempt_number,
-   class_declaration,
-   declarations,
-   input_matrix,
-@@ -153,8 +150,10 @@ async function execute({
-     ].join("\n\n")
-   );
- 
--  milestone.state({ phase, attempt_number, objects });
-+  return { objects };
-+}
- 
-+function attach({ objects, instances }) {
-   objects.forEach((object) => {
-     const found_instance = instances.find(
-       ({ instance_name }) => object.id === instance_name
-@@ -163,4 +162,4 @@ async function execute({
-   });
- }
- 
--export default { orientation, implementation, execute };
-+export default { orientation, implementation, execute, attach };
-```
-
-**File**: `arc/src/prediction.ts` (modified, +14/-30)
-```diff
-@@ -1,16 +1,15 @@
- import * as Matrix from "./lib/Matrix";
- import * as llm from "./lib/llm";
--import * as milestone from "./lib/milestone.ts";
- import object from "./object.ts";
- import * as nucleoid from "./lib/nucleoid";
- 
--export async function segment({ attempt_number, train, test_input_matrix }) {
--  milestone.segmenting_test_input({ attempt_number });
--
-+export function separate({ test_input_matrix }) {
-   const partial_matrices = Matrix.separate(test_input_matrix, 8, false, 0);
- 
--  milestone.test_input_separated({ test_input_matrix, partial_matrices });
-+  return { partial_matrices };
-+}
- 
-+export async function segment({ train, partial_matrices }) {
-   const partial_instances = [];
- 
-   for (const partial_matrix of partial_matrices) {
-@@ -95,17 +94,10 @@ export async function segment({ attempt_number, train, test_input_matrix }) {
-     partial_instances.push(...instances);
-   }
- 
--  milestone.test_input_segmented({ instances: partial_instances });
--
-   return { instances: partial_instances };
- }
- 
--export async function encode({
--  train,
--  test_input_matrix,
--  instance_name,
--  input_instance_matrix,
--}) {
-+export async function encode({ train, instance_name, input_instance_matrix }) {
-   const instance = {
-     instance_name,
-     input_instance_matrix,
-@@ -127,13 +119,14 @@ export async function encode({
-     volume,
-   });
- 
--  milestone.test_implementation_generated({
--    instance_name,
--    input_instance_matrix,
--    implementation,
--  });
--  milestone.instantiating_instance({ instance_name });
-+  return { implementation };
-+}
- 
-+export async function instantiate({
-+  train,
-+  test_input_matrix,
-+  implementation,
-+}) {
-   const canvas_width: number = test_input_matrix[0].length;
-   const canvas_height: number = test_input_matrix.length;
-   const input_value = await nucleoid.run(
-@@ -145,21 +138,12 @@ export async function encode({
-     ].join("\n\n")
-   );
- 
--  milestone.test_instance_encoded({ instance_name, input_value });
--
--  return { implementation, input_value };
-+  return { input_value };
- }
- 
--export async function render({ phase, test_input_matrix, train, instance }) {
-+export async function render({ test_input_matrix, train, instance }) {
-   const { x, y } = instance.output_value;
- 
--  milestone.rendering_output({
--    phase,
--    instance_name: instance.instance_name,
--    input_instance_matrix: instance.input_instance_matrix,
--    output_value: instance.output_value,
--  });
--
-   const { output_instance_matrix } = await llm.generate({
-     few_shot: null,
-     messages: [
+ /* The tentative condition must end exactly at ':', cannot begin a colon
+    statement, cannot be a supposeStmt head, as in 'while x = (suppose): x',
+@@ -696,7 +708,9 @@ relationalOperator
+  * - Not at the top level, outside any LPAREN, LBRACK, LBRACE, call or stage
+  *   argument and statement, of a subscript's index, slice start, slice end
+  *   or slice step, or of a forStmt's source: there the postfix chain reads
+- *   DOT as a member and the accepted error stays. A repeatStmt whose count
++ *   DOT as a member and the accepted error stays. A forStmt guard is not
++ *   part of its source, so it reads ranges as an ifStmt condition does. A
++ *   repeatStmt whose count
+  *   holds a rangeOperator at that top level fails with the same error at
+  *   the operator's third token.
+  * - Bare '..' and '...', a rangeOperator without its left operand, and the
+@@ -950,7 +964,8 @@ quantified
+  *   not when COLON follows the name outside a clause, so the name keeps
+  *   starting the next comma-free property or colon statement.
+  * - The three words build the same node; none of them quantifies here.
+- * - Inside an ifStmt, from its IF to the end of its last body, with every
++ * - Inside an ifStmt, from its IF to the end of its last body, and inside a
++ *   forStmt guard, from its IF to the end of its suite, with every
+  *   statement, block, function, lambda and class body nested there and the
+  *   interpolations of its templates, the EVERY alternative is rejected with
+  *   "Use all instead of every inside if" at the EVERY (NUC 98 revision 2).
+@@ -1613,6 +1628,7 @@ REGEX_ESCAPE
+  * Quantifier::starting in src\lang\ast\mod.rs, spelledClass in
+  * parser\primary.rs and predicateSentence in parser\predicate.rs, which
+  * parser\statement.rs consults after an expression statement's head.
++ * Guarded for loops: the guard and its deeper suite in parser\control.rs.
+  * EVERY inside an ifStmt: the ifStmt count in parser\control.rs, the error
+  * and its passes in src\lang\ast\parser.rs, and the tentative readings that
+  * keep or drop it in parser\expression.rs, parser\control.rs,
 ```
 
 #### Recent Merged Pull Requests:
@@ -2397,28 +2113,55 @@ Move learning, augmentation, and prediction milestone calls into the flow orches
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Define flow-level ARC milestone policy
+## X. NUC 174 Guarded For Loops
 
 **RULE**:
-When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a5951323`: Define flow-level ARC milestone policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20b72782`: NUC 174 Guarded For Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
+## Guarded for loops
+
+**Guarded loops cool only the rooms above a limit**
+
+```nuc
+class Room
+Room(temp=29)
+Room(temp=21)
+hot = Room.count(room -> room.temp > 25)
+cooled = 0
+def cool(limit): for room in Room if room.temp > limit: room.temp -= 2; cooled += 1
+cool(25)
+assert: [hot, cooled], [1, 1]
+cool(20)
+[hot, cooled]
+# return: [0,3]
+```
+
+- [NUC 174](docs/nuc-0174.md) lets an explicit `for` header take a guard,
+  as a comprehension's `for` clause does: the body runs only for the items
+  for which the condition after `if` holds. The loop means exactly
+  `for room in Room: if room.temp > limit: ...`.
+- The guard is tested once for each room each time `cool` runs:
+  `cool(25)` cools only the room at 29 degrees, which stays above 25 at 27,
+  and `cool(20)` cools both rooms, so `cooled` counts three coolings and
+  `hot` follows every change. See the
+  [root contract](nucleoid.spec.md#guarded-for-loops).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, and no automated ARC tests |
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a5951323` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20b72782` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T19:21:06.075Z",
+  "last_updated": "2026-11-29T19:38:08.203Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -16730,8 +16730,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "35438cc140d133da8bd95d85679cc377c8a9c085b4fd995f48c3449083668290",
-      "created_at": "2026-11-29T16:27:09.396Z"
+      "content_hash": "c436fb35ca9402aa9d4798abf6b6fc7bc2a7b8c073a75f7ad74b92bb5b9139fb",
+      "created_at": "2026-11-29T19:38:01.153Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -16790,8 +16790,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "7ee32fda330663779dec316a502a30fb3b10a24264fa8d2358f4751d4adf89f5",
-      "created_at": "2026-11-29T16:27:16.209Z"
+      "content_hash": "7313b0a0b014b8914c97ff61ab44805fc29dfd1684b2ff7484f52cc555c3fc71",
+      "created_at": "2026-11-29T19:38:06.580Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -27954,8 +27954,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "e042409ba4565a7a17abb4abfd503b9bb1af4dfb89baf01c4ff9919975e84ce0",
-      "created_at": "2026-11-29T18:11:14.233Z"
+      "content_hash": "63a7f7a10af7af7cbf1d0ef7e08524ea0d37cff5a23e667f3daaa07c488a79c1",
+      "created_at": "2026-11-29T19:38:08.203Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -27972,8 +27972,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-Video-Avatar-1.6 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-research-knowledge-intelligence-meit.md",
       "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "content_hash": "7c6bb783ee9ab964d70faba2a8269a8c3c7d75842445dd15da954683878b8fb3",
-      "created_at": "2026-11-26T06:43:57.130Z"
+      "content_hash": "cce51ccac4bb2e17162aa3768d9be9a1132d6831b382a23b7a3670d1800265f2",
+      "created_at": "2026-11-29T19:37:44.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants",
@@ -28041,8 +28041,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-video-avatar-1.6-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-learnings-research-knowledge-intelli.md",
       "repository": "hf-meituan-longcat-longcat-video-avatar-1.6-learnings",
-      "content_hash": "a6e7afb3bb3a264cd2680519b6dc36b0e7d72373902684ddf53704b009d8036c",
-      "created_at": "2026-11-26T06:44:12.861Z"
+      "content_hash": "9f1128e0b395d290727b8f66ede69999a86a08d52032d9b1e576c3408a9fce54",
+      "created_at": "2026-11-29T19:38:04.945Z"
     },
     "DOM-D-1453C5CA": {
       "record_id": "DOM-D-1453C5CA",
