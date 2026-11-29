@@ -14391,3 +14391,4 @@
 | `CYCLE-20261129-5DNV` | `2026-11-29T19:20:47.467Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11268` | Yes (`6ae9632a...`) |
 | `CYCLE-20261129-R5RB` | `2026-11-29T19:37:43.655Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`98518fb1...`) |
 | `CYCLE-20261129-RIOT` | `2026-11-29T19:38:00.413Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`12c1dd4e...`) |
+| `CYCLE-20261129-2V64` | `2026-11-29T19:46:49.804Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | Yes (`bf2583b0...`) |

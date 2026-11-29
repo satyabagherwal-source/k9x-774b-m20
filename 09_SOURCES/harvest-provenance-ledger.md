@@ -14424,3 +14424,4 @@ Every entry in this ledger must capture:
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `85565e9b` | Multi-dimensional audit evidence | 2026-11-29T19:20:47.471Z |
 | `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-11-29T19:37:43.660Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bc3c4091` | Multi-dimensional audit evidence | 2026-11-29T19:38:00.419Z |
+| `learn-huggingface-nex-agi-nex-n2-6` | `https://huggingface.co/nex-agi/Nex-N2.6` | `hf-nex-agi` | Multi-dimensional audit evidence | 2026-11-29T19:46:49.809Z |

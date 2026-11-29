@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T19:38:00.491Z",
+  "last_updated": "2026-11-29T19:46:49.819Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19221,14 +19221,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nex-agi-nex-n2-6",
-      "content_hash": "3ee16bd06020a07b3c061ac6fd382342249c68194d834d118135908e6967afc2",
-      "verified_at": "2026-11-26T06:52:21.767Z",
+      "content_hash": "bf2583b011be867d7f367b464c92d29278626382aa19eb2fe0aea4c54ca8825f",
+      "verified_at": "2026-11-29T19:46:49.818Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T06:52:21.767Z"
+      "last_updated": "2026-11-29T19:46:49.818Z"
     },
     "maxwell-model/Maxwell-V1-Flash": {
       "repository": "maxwell-model/Maxwell-V1-Flash",

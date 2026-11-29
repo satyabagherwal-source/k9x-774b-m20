@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T19:38:08.489Z",
+  "last_updated": "2026-11-29T19:47:04.028Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bbec8b6b7850c8c0fc6d294e97a6a73ff4a0c286df20de5b076d7a9747c7e6c",
+      "content_hash": "4cbc9b2fa1a2cb88f4c34e0a20aec176ae8dd2057e7d0fc9acb7db36f542709c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T19:38:08.489Z"
+      "persisted_at": "2026-11-29T19:47:04.028Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7565a78b770f2e5b0799e3618cc420fb276235c56defdc1dbc744e7166f5df28",
+      "content_hash": "abcced443037134cc6c28ea79686251d08351dac12399fb231423b6f0a599d52",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T19:21:06.075Z"
+      "persisted_at": "2026-11-29T19:47:02.568Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5d66a5a7944a9b35d639736bd743cef5fcc228ce5eac3f261cbe1a901c8c61a",
+      "content_hash": "a84c474d6839e6269389f44ba45f9cb7f7a618f887a0240099845a63f369d00e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T19:21:06.315Z"
+      "persisted_at": "2026-11-29T19:47:02.805Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -279236,9 +279236,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "63a7f7a10af7af7cbf1d0ef7e08524ea0d37cff5a23e667f3daaa07c488a79c1",
+      "content_hash": "a710a8f33f9c35eec23d2ec84b2938788417e8461983bef56565a5ffc37ce705",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T19:38:08.203Z"
+      "persisted_at": "2026-11-29T19:47:03.809Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -279388,7 +279388,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nex-agi/Nex-N2.6",
       "source_version": "hf-nex-agi-nex-n2.6",
-      "content_hash": "3ee16bd06020a07b3c061ac6fd382342249c68194d834d118135908e6967afc2",
+      "content_hash": "bf2583b011be867d7f367b464c92d29278626382aa19eb2fe0aea4c54ca8825f",
       "dossier_path": "07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md",
       "promoted_rules": [],
@@ -279397,7 +279397,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T06:52:21.471Z",
+      "verified_at": "2026-11-29T19:46:49.503Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279414,9 +279414,9 @@
       "title": "Research & Knowledge Intelligence: nex-agi/Nex-N2.6 Core Invariants",
       "repository": "nex-agi/Nex-N2.6",
       "source_version": "hf-nex-agi-nex-n2.6",
-      "content_hash": "69e9d69d4ebfd22b066a7a9e1b3e00282afc6162fb0cee18bec9aa34d65386d0",
+      "content_hash": "1fe6e99160d12c8eb8100112fba985dcfb4956ed466b3f1bce0ef26d3592d3f9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T06:52:21.998Z"
+      "persisted_at": "2026-11-29T19:46:50.058Z"
     },
     "learn-huggingface-maxwell-model-maxwell-v1-flash": {
       "learning_id": "learn-huggingface-maxwell-model-maxwell-v1-flash",
@@ -279501,9 +279501,9 @@
       "title": "Research & Knowledge Intelligence: hf-nex-agi-nex-n2.6-learnings Core Invariants",
       "repository": "hf-nex-agi-nex-n2.6-learnings",
       "source_version": "HEAD",
-      "content_hash": "92a295c5c707f830ae810df7b40c2dad6936f72599fad8a1006c1ff0e77fdd19",
+      "content_hash": "23dae6901a90c3c75ee19336870655b6c2c5e23a69a6dd9137c72ed063017b69",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T06:52:33.695Z"
+      "persisted_at": "2026-11-29T19:47:01.719Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-core",
@@ -362982,13 +362982,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5RRB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-34UC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "19a72b4b66fde03629b732aa90415eeb2351e3a50e1e22f67dfe755245e1ea8f",
+      "content_hash": "3690d8feb8f76d664d55021825a36c6bbc1621e8ae507c3a1337c97003c3967c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T19:21:05.740Z"
+      "persisted_at": "2026-11-29T19:47:02.343Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -376721,13 +376721,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ROGI-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-35SK-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e6f37f55e306a46fc168d892b95cf074725ac40609081cd1c20806a565d4e2b",
+      "content_hash": "9249919bd3dcecd9bb68fafb5a09da751436229c7a92c45b102d5d12c75cbdcf",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T19:38:07.890Z"
+      "persisted_at": "2026-11-29T19:47:03.572Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",

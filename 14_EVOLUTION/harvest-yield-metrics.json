@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T19:38:00.486Z",
-  "total_cycles_completed": 13642,
-  "total_learnings_persisted": 13642,
+  "last_updated": "2026-11-29T19:46:49.815Z",
+  "total_cycles_completed": 13643,
+  "total_learnings_persisted": 13643,
   "total_rules_promoted": 12207,
   "history": [
-    {
-      "timestamp": "2026-11-28T23:18:58.741Z",
-      "repository": "NervJS/taro",
-      "learningId": "learn-github-nervjs-taro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T23:19:06.606Z",
       "repository": "StarRocks/starrocks",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-11-29T19:38:00.486Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T19:46:49.815Z",
+      "repository": "nex-agi/Nex-N2.6",
+      "learningId": "learn-huggingface-nex-agi-nex-n2-6",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

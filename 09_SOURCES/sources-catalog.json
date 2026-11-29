@@ -12755,8 +12755,8 @@
     "sourceUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
     "sourceVersion": "hf-nex-agi-nex-n2.6",
     "license": "Open-Source",
-    "contentHash": "3ee16bd06020a07b3c061ac6fd382342249c68194d834d118135908e6967afc2",
-    "lastHarvestedAt": "2026-11-26T06:52:21.751Z",
+    "contentHash": "bf2583b011be867d7f367b464c92d29278626382aa19eb2fe0aea4c54ca8825f",
+    "lastHarvestedAt": "2026-11-29T19:46:49.809Z",
     "learningId": "learn-huggingface-nex-agi-nex-n2-6"
   },
   "hf-maxwell-model-maxwell-v1-flash": {
