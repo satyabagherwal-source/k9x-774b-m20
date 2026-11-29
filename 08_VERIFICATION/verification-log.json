@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-PP0Z",
-    "timestamp": "2026-11-27T20:01:14.483Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "0022859c4abd622512c8b5a3c849d400cbb61b32f0f52c2d243b5eb576931f52",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-0QGO",
-    "timestamp": "2026-11-27T20:09:49.560Z",
-    "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-    "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-    "contentHash": "8f3a7cf4813327f1048f2b4c7473d9e5d3b6188d79c70128695ca76f6ed24cbe",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-0SCL",
     "timestamp": "2026-11-27T20:09:52.005Z",
     "repository": "Nasiko-Labs/nasiko",
@@ -7490,6 +7460,36 @@
     "repository": "Folkbench/folkbench",
     "learningId": "learn-github-folkbench-folkbench",
     "contentHash": "8e6d2dae29d258f916fcc9238d0f810968ded7c7d1ddb196be96edb0067772a3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-W715",
+    "timestamp": "2026-11-29T20:37:37.817Z",
+    "repository": "sensenova/SenseNova-Loop-9B",
+    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
+    "contentHash": "d098aba28279d0a03f36761089c5bd24af6e5ebf7ef2cd6a4f47deb98ed9f3f3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-W8PV",
+    "timestamp": "2026-11-29T20:37:40.003Z",
+    "repository": "rtk-ai/rtk",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "ed6917591802b9e42ca4f7e7e9c016ed4ddd2bb24d71e8215ca1df10d6f617c7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

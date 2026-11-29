@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T20:28:50.116Z",
-    "lastVerified": "2026-11-29T20:28:50.116Z",
+    "lastChecked": "2026-11-29T20:37:49.093Z",
+    "lastVerified": "2026-11-29T20:37:49.093Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -105,14 +105,14 @@
     "officialUrl": "https://github.com/rtk-ai/rtk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T15:36:01.232Z",
-    "lastVerified": "2026-11-28T15:36:01.232Z",
+    "lastChecked": "2026-11-29T20:37:38.732Z",
+    "lastVerified": "2026-11-29T20:37:38.732Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rtk-ai-rtk",
-    "contentHash": "dde3e538a5476139733405e80ec6154f6532fa8a8fc6e22a3123f926334b5d8a",
+    "contentHash": "ed6917591802b9e42ca4f7e7e9c016ed4ddd2bb24d71e8215ca1df10d6f617c7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -195,12 +195,12 @@
     "revisionIdentifier": "9fb6a904"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T19:56:03.982Z",
-    "lastVerified": "2026-11-29T19:56:03.982Z",
+    "lastChecked": "2026-11-29T20:37:49.083Z",
+    "lastVerified": "2026-11-29T20:37:49.083Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -209,7 +209,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f4114e43"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -937,9 +938,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-11-29T15:11:08.864Z",
+    "lastChecked": "2026-11-29T20:37:44.033Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-11-29T15:11:08.864Z"
+    "lastVerified": "2026-11-29T20:37:44.033Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -3068,8 +3069,8 @@
     "officialUrl": "https://github.com/litmuschaos/litmus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T22:08:41.584Z",
-    "lastVerified": "2026-11-28T22:08:41.584Z",
+    "lastChecked": "2026-11-29T20:37:41.814Z",
+    "lastVerified": "2026-11-29T20:37:41.814Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-litmuschaos-litmus",
@@ -5302,9 +5303,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-11-28T20:46:50.590Z",
+    "lastChecked": "2026-11-29T20:37:46.510Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-11-28T20:46:50.590Z"
+    "lastVerified": "2026-11-29T20:37:46.510Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -7973,9 +7974,9 @@
   "joreilly-peopleinspace": {
     "name": "PeopleInSpace",
     "officialUrl": "https://github.com/joreilly/PeopleInSpace",
-    "lastChecked": "2026-11-27T08:46:38.468Z",
+    "lastChecked": "2026-11-29T20:37:39.196Z",
     "revisionIdentifier": "2db46a03",
-    "lastVerified": "2026-11-27T08:46:38.468Z"
+    "lastVerified": "2026-11-29T20:37:39.196Z"
   },
   "volcengine-openviking": {
     "name": "volcengine/OpenViking",
@@ -15230,12 +15231,12 @@
     "officialUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T07:40:11.833Z",
-    "lastVerified": "2026-11-26T07:40:11.833Z",
+    "lastChecked": "2026-11-29T20:37:37.060Z",
+    "lastVerified": "2026-11-29T20:37:37.060Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-    "contentHash": "69bf9b7d53fd65330bfba482650bb8ea6415b364d89258b42b5ba694b50231f8",
+    "contentHash": "d098aba28279d0a03f36761089c5bd24af6e5ebf7ef2cd6a4f47deb98ed9f3f3",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

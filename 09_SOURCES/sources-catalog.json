@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "10630563",
+    "sourceVersion": "1c6fe07c",
     "license": "Apache-2.0",
-    "contentHash": "dde3e538a5476139733405e80ec6154f6532fa8a8fc6e22a3123f926334b5d8a",
-    "lastHarvestedAt": "2026-11-28T15:36:02.543Z",
+    "contentHash": "ed6917591802b9e42ca4f7e7e9c016ed4ddd2bb24d71e8215ca1df10d6f617c7",
+    "lastHarvestedAt": "2026-11-29T20:37:40.008Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {
@@ -12805,8 +12805,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b",
     "license": "Open-Source",
-    "contentHash": "69bf9b7d53fd65330bfba482650bb8ea6415b364d89258b42b5ba694b50231f8",
-    "lastHarvestedAt": "2026-11-26T07:40:12.660Z",
+    "contentHash": "d098aba28279d0a03f36761089c5bd24af6e5ebf7ef2cd6a4f47deb98ed9f3f3",
+    "lastHarvestedAt": "2026-11-29T20:37:37.822Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b"
   },
   "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T20:28:54.414Z",
+  "last_updated": "2026-11-29T20:37:51.350Z",
   "total_records": 2968,
   "domains": {
     "A": {
@@ -12359,8 +12359,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "b656a67f378baf69dfb57a975de03d2937e38f50aba1276ffd49473cbfb88336",
-      "created_at": "2026-11-29T19:06:59.315Z"
+      "content_hash": "54d73b3650b570963b6fd64f7c2eb564755346b20cf7509eff538b711da5a146",
+      "created_at": "2026-11-29T20:37:51.350Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -25085,8 +25085,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "ea9db8bc760b459b7e46199a2051110d4fed3b4e35ca4c582cc00144e6b13031",
-      "created_at": "2026-11-27T12:59:15.109Z"
+      "content_hash": "0ecdb9602c8471cf37ddc32af825f9d476233e3cc14ffca5d72a34562f82a8e4",
+      "created_at": "2026-11-29T20:37:40.499Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -25094,8 +25094,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "35d0122770fd6f6463afcfbb34553d666d41d8cd5becb411b6ed89163041e257",
-      "created_at": "2026-11-27T12:59:25.392Z"
+      "content_hash": "ef016b34802ca6b253afd50b01ebde463b0d383c5e0a20b38d4bf63f2c02fa3b",
+      "created_at": "2026-11-29T20:37:49.800Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -28993,8 +28993,8 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-research-knowledge-intelligence-sensenova-senseno.md",
       "repository": "sensenova/SenseNova-Loop-9B",
-      "content_hash": "6e24c7dd2754a35e2d50a97b73ea9c5eb5548bb30dcecc9a940b4bdf509902ca",
-      "created_at": "2026-11-26T07:40:12.924Z"
+      "content_hash": "12fae3ab4fc4a910f38bc9d5f3e39d79f35f6f9948d50c72d2abe08aa1947712",
+      "created_at": "2026-11-29T20:37:38.071Z"
     },
     "domain_intelligence-research-knowledge-intelligence-internscience-sage-a1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-internscience-sage-a1-5-core-invariants",
@@ -29062,8 +29062,8 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-learnings-research-knowledge-intelligence-hf-sens.md",
       "repository": "hf-sensenova-sensenova-loop-9b-learnings",
-      "content_hash": "de4b14972279e8ba02b8bc28b9b6ae7a8834f3b28db4330d779a7349dc8edab9",
-      "created_at": "2026-11-26T07:40:24.655Z"
+      "content_hash": "5a176fcd14fbba56ecf22acf19b48fc72caf5162876654886cb9c42665dd3261",
+      "created_at": "2026-11-29T20:37:50.488Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari",

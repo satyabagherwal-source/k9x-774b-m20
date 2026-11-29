@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T20:28:40.057Z",
+  "last_updated": "2026-11-29T20:37:40.017Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11796,14 +11796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rtk-ai-rtk",
-      "content_hash": "dde3e538a5476139733405e80ec6154f6532fa8a8fc6e22a3123f926334b5d8a",
-      "verified_at": "2026-11-28T15:36:02.550Z",
+      "content_hash": "ed6917591802b9e42ca4f7e7e9c016ed4ddd2bb24d71e8215ca1df10d6f617c7",
+      "verified_at": "2026-11-29T20:37:40.016Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T15:36:02.550Z"
+      "last_updated": "2026-11-29T20:37:40.016Z"
     },
     "gao-sun/eul": {
       "repository": "gao-sun/eul",
@@ -19296,14 +19296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "content_hash": "69bf9b7d53fd65330bfba482650bb8ea6415b364d89258b42b5ba694b50231f8",
-      "verified_at": "2026-11-26T07:40:12.680Z",
+      "content_hash": "d098aba28279d0a03f36761089c5bd24af6e5ebf7ef2cd6a4f47deb98ed9f3f3",
+      "verified_at": "2026-11-29T20:37:37.831Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T07:40:12.680Z"
+      "last_updated": "2026-11-29T20:37:37.831Z"
     },
     "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored": {
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",

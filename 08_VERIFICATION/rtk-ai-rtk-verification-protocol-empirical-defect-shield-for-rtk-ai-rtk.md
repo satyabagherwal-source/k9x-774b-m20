@@ -4,22 +4,22 @@
 {
   "source_repository": "rtk-ai/rtk",
   "source_url": "https://github.com/rtk-ai/rtk",
-  "source_version": "10630563",
+  "source_version": "1c6fe07c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T15:36:02.785Z",
+  "timestamp": "2026-11-29T20:37:40.269Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rtk-ai-rtk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rtk-ai/rtk](https://github.com/rtk-ai/rtk) (Revision: `10630563`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T15:36:02.785Z`  
+> **Provenance**: Harvested from [rtk-ai/rtk](https://github.com/rtk-ai/rtk) (Revision: `1c6fe07c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T20:37:40.269Z`  
 > **Learning ID**: `learn-github-rtk-ai-rtk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rtk-ai/rtk` (Commit: `10630563`)
+- **Target Repository**: `rtk-ai/rtk` (Commit: `1c6fe07c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T15:36:01.232Z  
+> **Harvest Timestamp**: 2026-11-29T20:37:38.732Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 88096 stars
+- **Stars / Engagement**: 88201 stars
 
 ---
 
@@ -1733,11 +1733,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5133** (2026-11-28): **fix(hook): pass `--` to rtk rewrite in every delegate**
+  *Symptoms*: ## Summary  Every delegate that hands a command to `rtk rewrite` now ends the option list with `--` first, so a command that reads as an option of `rtk rewrite` itself (`--help`, `-h`) reaches it as the positional command instead of being parsed by clap.  Before, `rtk rewrite "--help"` printed usage text and exited 0, which is the "rewrite, allowed" answer, so the delegate handed the usage text to the shell as the command (and the Claude Code / Cursor shell hooks marked it auto-allowed). With `--`, the same command exits non-zero with no stdout, which every delegate already treats as pass-through.  The six call sites listed in the issue:  - `hooks/pi/rtk.ts` (`pi.exec`) - `hooks/hermes/rtk-rewrite/__init__.py` (`subprocess.run`) - `openclaw/index.ts` (`execFileSync`) - `hooks/claude/rtk-rewrite.sh`, `hooks/cursor/rtk-rewrite.sh`, `.claude/hooks/rtk-rewrite.sh`  `--` is clap's own end-of-options marker, so the change works on every rtk version that has `rewrite` (the hooks' 0.23.0 version guard is unaffected).  The Pi extension's content changed, so its new hash is appended to `KNOWN_PI_PLUGIN_HASHES`; earlier hashes stay, so installs of the previous stock extension are still recognised and upgraded.  Closes #5127  ## Test plan  New integration test `tests/rewrite_delegates_test.rs`:  - `every_rewrite_delegate_ends_options_before_the_command` reads the six delegates and requires the `--` form in each. Before the fix it failed listing all six files; after, it passes. - `rewrite
+
 - **Issue #5131** (2026-11-28): **fix(hooks): gate the rewrite hooks on 0.25.0, the release that added rtk rewrite**
   *Symptoms*: Fixes #5126  ## Problem  The Claude and Cursor shell hooks (`hooks/{claude,cursor}/rtk-rewrite.sh`) and the Pi extension (`hooks/pi/rtk.ts`) require rtk >= 0.23.0, "when `rtk rewrite` was introduced". `rtk rewrite` first shipped in 0.25.0: f447a3d is not an ancestor of v0.24.0, is in v0.25.0, and `CHANGELOG.md` lists it under 0.25.0. So rtk 0.23 and 0.24 pass the guard, are told nothing, and get no rewrites.  ## Change  - Floor 23 → 25 and the messages `need >= 0.23.0` → `need >= 0.25.0` in the three hooks (the shell `-lt` checks, `MIN_SUPPORTED_RTK_MINOR`, header and guard comments). - The same wording in `hooks/README.md`, `hooks/claude/README.md`, `hooks/cursor/README.md` and `hooks/pi/README.md`. - `hooks/pi/rtk.ts` is embedded by `rtk init --agent pi`, so its new hash is added to `KNOWN_PI_PLUGIN_HASHES` (`test_all_git_pi_plugin_revisions_are_allowlisted` requires it).  ## Test  `test_shipped_hooks_gate_on_the_release_that_added_rewrite` (`src/hooks/hook_check.rs`) takes the release from the `CHANGELOG.md` heading above f447a3d (0.25.0) and asserts that each hook's guard uses that minor, each states `too old (need >= 0.25.0)` the expected number of times (1, 1, 2), and none still names 0.23.0. Each of these mutations fails it: claude `-lt 25` → `23`, the claude and cursor messages, `MIN_SUPPORTED_RTK_MINOR = 24`, and one of the two Pi messages.  Also checked by hand (not pinned by a test): the shell hooks and the Pi extension run against a stub `rtk` reporting 0.23.0 / 0
-
-- **Issue #5126** (2026-11-28): **hooks: version floor says `rtk rewrite` came in 0.23.0; it came in 0.25.0**
-  *Symptoms*: The Pi extension and the legacy shell hooks gate on rtk >= 0.23.0 "when `rtk rewrite` was introduced":  - `hooks/pi/rtk.ts`: header comment, `MIN_SUPPORTED_RTK_MINOR = 23`, the two "need >= 0.23.0" messages - `hooks/claude/rtk-rewrite.sh` and `hooks/cursor/rtk-rewrite.sh`: `Requires:` line, version guard comment and warning - `hooks/README.md` ("rtk version too old (< 0.23.0)"), `hooks/claude/README.md`, `hooks/cursor/README.md`  `rtk rewrite` first shipped in 0.25.0: commit f447a3d (`feat: rtk rewrite — single source of truth for LLM hook rewrites (#241)`) is not an ancestor of v0.24.0 and is first contained in v0.25.0, and `CHANGELOG.md` lists it under 0.25.0. #3918 reports that the v0.23.0 and v0.24.0 release binaries answer `rtk rewrite "git status"` with exit 2 and empty stdout.  Nothing breaks today, because every one of these hooks passes the command through on a non-0/3 exit, so 0.23.0 and 0.24.0 fall open. The floor and its messages are still wrong: a user on 0.24.0 is told their rtk is recent enough and gets no rewrites. The fix is the floor (23 → 25) and the wording in the files above. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1754,786 +1754,720 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `895e1e1e` (2026-11-28)
-**Commit Message**: Merge pull request #4850 from TechWizard9999/fix/4839-pipeline-log-noop-decisions
+### Incident Patch 1: `2ffac491` (2026-11-29)
+**Commit Message**: Merge pull request #4906 from TechWizard9999/fix/hook-4878-gemini-folder-trust
 
-fix(pipeline): log no-op and unchanged rule decisions with reasons (fixes #4839)
+fix(hook): fail closed on unreadable Gemini settings
 
-**File**: `docs/guide/pipelines/commands.md` (modified, +3/-1)
+**File**: `src/hooks/permissions.rs` (modified, +111/-4)
 ```diff
-@@ -126,12 +126,14 @@ rtk pipeline log show --limit 200
- rtk pipeline log off
- ```
- 
--Each entry records timestamp, session, position, tool category, the command as the agent issued it, the rule that fired, action or methods, tokens before and after, shadow flag and recovery hint — never a tool's output, a file's contents or a directive's text. It lives at `~/.local/share/rtk/pipeline.log` (JSON lines).
-+Each entry records timestamp, session, position, tool category, the command as the agent issued it, the rule that fired, action or methods, tokens before and after, shadow flag, recovery hint, and the reason a matching rule left the output as it was (`kept as is (no change)`, `(no smaller result)`, `(partial read, N of M lines)`) — never a tool's output, a file's contents or a directive's text. It lives at `~/.local/share/rtk/pipeline.log` (JSON lines).
- 
- ```text
- 12:04:11  hook.after_tool.shell   cargo test        term-default    term        3,812 → 640   recall 1f3a9c
- 12:04:15  hook.before_tool.read   src/Service.java  shunt-large-read route → bulk-read
- 12:04:31  hook.after_tool.shell   rtk bulk-read …   —               skipped: is_rtk_command
-+12:04:35  hook.after_tool.search  src               grep-group      grep-group  kept as is (no smaller result)
-+12:04:40  hook.after_tool.read    package-lock.json lockfiles       lockfile    kept as is (partial read, 757 of 966 lines)
- ```
- 
- Enable it while debugging a pipeline, then turn it off — it is the input `rtk pipeline explain --last` reads.
-```
-
-**File**: `src/core/pipeline_cmd.rs` (modified, +66/-9)
-```diff
-@@ -1963,34 +1963,44 @@ pub fn run_explain_last() -> Result<i32> {
-         );
-         return Ok(1);
-     };
--    println!("{}", crate::core::pipeline_log::render(entry));
-+    for line in explain_last_lines(entry) {
-+        println!("{line}");
-+    }
-+    Ok(0)
+@@ -616,21 +616,41 @@ fn load_cursor_rules() -> (Vec<String>, Vec<String>, Vec<String>) {
+ // folderTrust is off by default (folder trusted); when on, a folder is trusted
+ // only via GEMINI_CLI_TRUST_WORKSPACE here (dialog-only trust is treated as
+ // untrusted → global, which is safe: never more permissive than the host).
++// An unreadable or unparseable global file hides whether folderTrust is on, so
++// without the trust env it yields no rules at all rather than letting the
++// project file's apply. The env trusts the workspace whatever the global file
++// says, so with it set a parseable project file still applies. The project
++// file replaces the global one, so a global file rtk cannot read or parse only
++// matters when no parseable project file is found: then no rules load instead
++// of the global file's.
+ fn gemini_settings() -> Option<Value> {
+-    let global = global_config(GEMINI_DIR, SETTINGS_JSON);
++    gemini_settings_from(
++        global_config(GEMINI_DIR, SETTINGS_JSON),
++        user_env::var("GEMINI_CLI_TRUST_WORKSPACE").as_deref() == Some("true"),
++        find_project_root,
++    )
 +}
 +
-+/// The lines `rtk pipeline explain --last` prints for one logged decision.
-+fn explain_last_lines(entry: &crate::core::pipeline_log::LogEntry) -> Vec<String> {
-+    let mut lines = vec![crate::core::pipeline_log::render(entry)];
-     let position = format!("{}.{}.{}", entry.site, entry.event, entry.subject);
-     match (&entry.action, entry.methods.is_empty()) {
--        (Some(action), _) => println!(
-+        (Some(action), _) => lines.push(format!(
-             "rule `{}` fired at {position} with action `{action}`",
-             entry.rule
--        ),
-+        )),
-         (None, false) => {
--            println!(
-+            lines.push(format!(
-                 "rule `{}` fired at {position}; methods applied: [{}]",
-                 entry.rule,
-                 entry.methods.join(", ")
--            );
--            if let (Some(before), Some(after)) = (entry.tokens_before, entry.tokens_after) {
-+            ));
-+            if let Some(outcome) = &entry.outcome {
-+                lines.push(format!("outcome: {outcome}"));
-+            } else if let (Some(before), Some(after)) = (entry.tokens_before, entry.tokens_after) {
-                 let savings = if before > 0 {
-                     100.0 - (after as f64 / before as f64 * 100.0)
-                 } else {
-                     0.0
-                 };
--                println!("tokens {before} -> {after} ({savings:.1}% saved)");
-+                lines.push(format!("tokens {before} -> {after} ({savings:.1}% saved)"));
-             }
-         }
-         _ => {}
-     }
-     if entry.shadow {
--        println!("shadow rule: recorded only, nothing was emitted");
-+        lines.push("shadow rule: recorded only, nothing was emitted".to_string());
-     }
--    Ok(0)
-+    lines
- }
- 
- pub fn run_bench(file: &std::path::Path) -> Result<i32> {
-@@ -2165,6 +2175,53 @@ mod tests {
-         validate,
++fn gemini_settings_from(
++    global: JsonRead,
++    trusted_by_env: bool,
++    project_root: impl FnOnce() -> Option<PathBuf>,
++) -> Option<Value> {
+     let global_value = match &global {
+         JsonRead::Parsed(value) => Some(value),
+-        JsonRead::Missing | JsonRead::Error => None,
++        JsonRead::Missing => None,
++        JsonRead::Error if !trusted_by_env => return None,
++        JsonRead::Error => None,
      };
+-    let trusted = user_env::var("GEMINI_CLI_TRUST_WORKSPACE").as_deref() == Some("true")
++    let trusted = trusted_by_env
+         || !global_value
+             .and_then(|j| {
+                 j.pointer("/security/folderTrust/enabled")
+                     .and_then(Value::as_bool)
+             })
+             .unwrap_or(false);
+     if trusted
+-        && let Some(root) = find_project_root()
++        && let Some(root) = project_root()
+         && let JsonRead::Parsed(v) = read_json(&root.join(GEMINI_DIR).join(SETTINGS_JSON))
+     {
+         return Some(v);
+@@ -2102,6 +2122,93 @@ mod tests {
+         assert_eq!(out, vec!["git", "npm test", "*"]);
+     }
  
-+    fn kept_as_is_entry() -> crate::core::pipeline_log::LogEntry {
-+        crate::core::pipeline_log::LogEntry {
-+            site: "hook".into(),
-+            event: "after_tool".into(),
-+            subject: "search".into(),
-+            rule: "grep-group".into(),
-+            methods: vec!["grep-group".into()],
-+            tokens_before: Some(120),
-+            tokens_after: Some(120),
-+            outcome: Some("kept as is (no smaller result)".into()),
-+            ..Default::default()
-+        }
++    enum GeminiGlobal<'a> {
++        Absent,
++        /// A directory in place of the file: it exists but cannot be read.
++        Unreadable,
++        Content(&'a str),
 +    }
 +
-+    #[test]
-+    fn explain_last_prints_the_outcome_instead_of_tokens_when_kept_as_is() {
-+        let lines = super::explain_last_lines(&kept_as_is_entry());
-+        assert!(
-+            lines
-+                .iter()
-+                .any(|l| l == "outcome: kept as is (no smaller result)"),
-+            "{lines:#?}"
-+        );
-+        assert!(
-+            !lines.iter().any(|l| l.starts_with("tokens ")),
-+            "a kept-as-is decision saved nothing: {lines:#?}"
-+        );
-+    }
-+
-+    #[test]
-+    fn explain_last_prints_tokens_when_no_outcome_is_set() {
-+        let entry = crate::core::pipeline_log::LogEntry {
-+            tokens_after: Some(30),
-+            outcome: None,
-+            ..kept_as_is_entry()
-+        };
-+        let lines = super::explain_last_lines(&entry);
-+        assert!(
-+            lines.iter().any(|l| l == "tokens 120 -> 30 (75.0% saved)"),
-+            "{lines:#?}"
-+        );
-+        assert!(
-+            !lines.iter().any(|l| l.starts_with("outcome:")),
-+            "{lines:#?}"
-+        );
-+    }
-+
-     #[test]
-     fn extract_toml_pulls_the_fenced_block_from_a_share_card() {
-         let card = "# rtk pipeline: demo\n\nprose\n\n```toml\n[pipeline]\nname = \"demo\"\n```\n\ntrailing";
-```
-
-**File**: `src/core/pipeline_log.rs` (modified, +44/-2)
-```diff
-@@ -36,6 +36,8 @@ pub struct LogEntry {
-     pub shadow: bool,
-     #[serde(default, skip_serializing_if = "Option::is_none")]
-     pub recovery: Option<String>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub outcome: Option<String>,
- }
- 
- pub fn log_path() -> Option<PathBuf> {
-@@ -145,8 +147,13 @@ pub fn render(entry: &LogEntry) -> String {
-         (None, false) => entry.methods.join(","),
-         (None, true) => "-".to_string(),
-     };
-+    let outcome = entry
-+        .outcome
-+        .as_deref()
-+        .map(|o| format!("  {o}"))
-+        .unwrap_or_default();
-     let tokens = match (entry.tokens_before, entry.tokens_after) {
--        (Some(before), Some(after)) => format!("  {before} -> {after}"),
-+        (Some(before), Some(after)) if entry.outcome.is_none() => format!("  {before} -> {after}"),
-         _ => String::new(),
-     };
-     let shadow = if entry.shadow { "  (shadow)" } else { "" };
-@@ -156,7 +163,7 @@ pub fn render(entry: &LogEntry) -> String {
-         .map(|r| format!("  recovery {r}"))
-         .unwrap_or_default();
-     format!(
--        "{}  {:<28} {:<24} {:<16} {}{}{}{}",
-+        "{}  {:<28} {:<24} {:<16} {}{}{}{}{}",
-         entry.ts,
-         position,
-         entry
-@@ -165,6 +172,7 @@ pub fn render(entry: &LogEntry) -> String {
-             .unwrap_or(entry.tool.as_deref().unwrap_or("")),
-         entry.rule,
-         what,
-+        outcome,
-         tokens,
-         shadow,
-         recovery
-@@ -192,6 +200,7 @@ mod tests {
-             tokens_after: Some(640),
-             shadow: false,
-             recovery: Some("recall 1f3a9c".to_string()),
-+            outcome: None,
-         };
-         let line = serde_json::to_string(&entry).expect("serializes");
-         let back: LogEntry = serde_json::from_str(&line).expect("parses");
-@@ -201,4 +210,37 @@ mod tests {
-         assert!(rendered.contains("cargo test"));
-         assert!(rendered.contains("3812 -> 640"));
-     }
-+
-+    #[test]
-+    fn test_render_with_outcome_reason() {
-+        let entry = LogEntry {
-+            ts: "2026-10-30T10:00:00Z".to_string(),
-+            session: None,
-+            site: "hook".to_string(),
-+            event: "after_tool".to_string(),
-+            subject: "search".to_string(),
-+            tool: Some("search".to_string()),
-+            command: Some("src".to_string()),
-+            rule: "grep-group".to_string(),
-+            action: None,
-+            methods: vec!["grep-group".to_string()],
-+            tokens_before: Some(660),
-+            tokens_after: Some(660),
-+            shadow: false,
-+            recovery: None,
-+            outcome: Some("kept as is (no smaller result)".to_string()),
-+        };
-+        let line = serde_json::to_string(&entry).expect("serializes");
-+        let back: LogEntry = serde_json::from_str(&line).expect("parses");
-+        assert_eq!(
-+            back.outcome.as_deref(),
-+            Some("kept as is (no smaller result)")
-+        );
-+        let rendered = render(&back);
-+        assert!(rendered.contains("hook.after_tool.search"));
-+        assert!(rendered.contains("src"));
-+        assert!(rendered.contains("grep-group"));
-+        assert!(rendered.contains("kept as is (no smaller result)"));
-+        assert!(!rendered.contains("660 -> 660"));
-+    }
- }
-```
-
-**File**: `src/hooks/posthook.rs` (modified, +517/-16)
-```diff
-@@ -139,6 +139,7 @@ fn process_with_config(event: &Value, config: &Config, pipeline: &Resolved) -> O
-     };
- 
-     let composed = filter_and_compose(
-+        event,
-         config,
-         pipeline,
-         subject,
-@@ -220,6 +221,7 @@ fn log_entry_for(
-     applied: &Applied,
-     before: usize,
-     after: usize,
-+    outcome: Option<String>,
- ) -> pipeline_log::LogEntry {
-     pipeline_log::LogEntry {
-         ts: pipeline_log::now_ts(),
-@@ -238,6 +240,7 @@ fn log_entry_for(
-         tokens_after: Some(after),
-         shadow: applied.shadow,
-         recovery: None,
-+        outcome,
-     }
- }
- 
-@@ -248,15 +251,27 @@ fn queue_log(
-     applied: &Applied,
-     before: usize,
-     after: usize,
-+    outcome: Option<String>,
- ) {
-     if !pipeline_log::enabled() {
-         return;
-     }
-     pipeline_log::queue(log_entry_for(
--        subject, command, source, applied, before, after,
-+        subject, command, source, applied, before, after, outcome,
-     ));
- }
- 
-+fn partial_read_info(event: &Value) -> Option<(u64, u64)> {
-+    let file = event.pointer("/tool_response/file")?;
-+    let num_lines = file.get("numLines").and_then(|v| v.as_u64())?;
-+    let total_lines = file.get("totalLines").and_then(|v| v.as_u64())?;
-+    if num_lines < total_lines {
-+        Some((num_lines, total_lines))
-+    } else {
-+        None
-+    }
-+}
-+
- #[allow(clippy::too_many_arguments)]
- fn run_selected(
-     pipeline: &Resolved,
-@@ -478,6 +493,7 @@ fn record_recovery(command: &str) {
- /// `None` = no matching rule, chain was a no-op, not smaller, or shadow.
- #[allow(clippy::too_many_arguments)]
- fn filter_and_compose(
-+    event: &Value,
-     config: &Config,
-     pipeline: &Resolved,
-     subject: Subject,
-@@ -501,6 +517,20 @@ fn filter_and_compose(
- 
-     if filtered == raw {
-         // No-op chain: skip the recall store entirely.
-+        let outcome = if let Some((num, total)) = partial_read_info(event) {
-+            format!("kept as is (partial read, {num} of {total} lines)")
-+        } else {
-+            "kept as is (no change)".to_string()
-+        };
-+        queue_log(
-+            subject,
-+            None,
-+            source,
-+            &applied,
-+            estimate_tokens(raw),
-+            estimate_tokens(raw),
-+            Some(outcome),
-+        );
-         track(tool_name, format.as_str(), source, raw, raw, duration_ms);
-         return None;
-     }
-@@ -515,6 +545,15 @@ fn filter_and_compose(
-     };
- 
-     if estimate_tokens(&composed) > estimate_tokens(raw) {
-+        queue_log(
-+            subject,
-+            None,
-+            source,
-+            &applied,
-+            estimate_tokens(raw),
-+            estimate_tokens(raw),
-+            Some("kept as is (no smaller result)".to_string()),
-+        );
-         track(tool_name, format.as_str(), source, raw, raw, duration_ms);
-         return None;
-     }
-@@ -526,6 +565,7 @@ fn filter_and_compose(
-         &applied,
-         estimate_tokens(raw),
-         estimate_tokens(&composed),
-+        None,
-     );
-     if applied.shadow {
-         track(tool_name, format.as_str(), source, raw, raw, duration_ms);
-@@ -596,10 +636,29 @@ fn process_websearch(
-     }
- 
-     if !changed || shadow {
--        if let Some(applied) = &last_applied
--            && shadow
--        {
--            attribute(applied, &raw_concat, &filtered_concat);
-+        if let Some(applied) = &last_applied {
-+            if shadow {
-+                attribute(applied, &raw_concat, &filtered_concat);
-+                queue_log(
-+                    Subject::Web,
-+                    None,
-+                    source,
-+                    applied,
-+                    estimate_tokens(&raw_concat),
-+                    estimate_tokens(&filtered_concat),
-+                    None,
-+                );
-+            } else {
-+                queue_log(
-+                    Subject::Web,
-+                    None,
-+                    source,
-+                    applied,
-+                    estimate_tokens(&raw_concat),
-+                    estimate_tokens(&raw_concat),
-+                    Some("kept as is (no change)".to_string()),
-+                );
++    /// The verdict for `git push origin main` under Gemini settings built from
++    /// `global` and a project file that allows `git push`.
++    fn gemini_git_push_verdict(global: GeminiGlobal, trusted_by_env: bool) -> PermissionVerdict {
++        let tmp = tempfile::tempdir().expect("tempdir");
++        let global_path = tmp.path().join("global-settings.json");
++        match global {
++            GeminiGlobal::Absent => {}
++            GeminiGlobal::Unreadable => {
++                std::fs::create_dir(&global_path).expect("mkdir global settings")
 +            }
-         }
-         track(
-             "WebSearch",
-@@ -623,11 +682,24 @@ fn process_websearch(
-     ) {
-         last.push('\n');
-         last.push_str(&h);
-+        // `filtered_concat` already ends with the filtered text; only the
-+        // hint is new.
-         filtered_concat.push('\n');
--        filtered_concat.push_str(last);
-+        filtered_concat.push_str(&h);
-     }
- 
-     if estimate_tokens(&filtered_concat) > estimate_tokens(&raw_concat) {
-+        if let Some(applied) = &last_applied {
-+            queue_log(
-+                Subject::Web,
-+                None,
-+                source,
-+                applied,
-+                estimate_tokens(&raw_concat),
-+                estimate_tokens(&raw_concat),
-+                Some("kept as is (no smaller result)".to_string()),
++            GeminiGlobal::Content(content) => {
++                std::fs::write(&global_path, content).expect("write global settings")
++            }
++        }
++        let project = tmp.path().join("project");
++        std::fs::create_dir_all(project.join(GEMINI_DIR)).expect("mkdir project .gemini");
++        std::fs::write(
++            project.join(GEMINI_DIR).join(SETTINGS_JSON),
++            r#"{"tools":{"allowed":["run_shell_command(git push)"]}}"#,
++        )
++        .expect("write project settings");
++
++        let settings =
++            gemini_settings_from(read_json(&global_path), trusted_by_env, || Some(project));
++        let mut allow = Vec::new();
++        if let Some(tools) = settings.as_ref().and_then(|j| j.get("tools")) {
++            append_wrapped_rules(
++                tools.get("allowed"),
++                &["run_shell_command(", "ShellTool("],
++                &mut allow,
 +            );
 +        }
- 
-```
-
----
-
-### Incident Patch 2: `bf1d1366` (2026-11-27)
-**Commit Message**: Merge pull request #5313 from rtk-ai/fix/release-candidate-regressions
-
-fix: regressions found while testing the release candidate
-
-**File**: `src/cmds/git/git_cmd.rs` (modified, +1/-1)
-```diff
-@@ -357,7 +357,7 @@ fn run_diff(
- 
-         if !result.success() {
-             if !result.stderr.trim().is_empty() {
--                eprintln!("{}", result.stderr.trim());
-+                eprint!("{}", result.stderr);
-             }
-             timer.track(
-                 &tracked,
-```
-
-**File**: `src/discover/registry.rs` (modified, +1/-0)
-```diff
-@@ -4225,6 +4225,7 @@ mod tests {
-             "nix eval --expr 1",
-             "nix flake show",
-             "nix searchx",
-+            "nix -- search nixpkgs jq",
-             "nix shell nixpkgs#cargo -c cargo build",
-         ] {
-             assert_eq!(
-```
-
-**File**: `src/discover/rules.rs` (modified, +1/-1)
-```diff
-@@ -1076,7 +1076,7 @@ pub const RULES: &[RtkRule] = &[
-         ..RtkRule::DEFAULT
-     },
-     RtkRule {
--        pattern: r"^nix(?:\s+--?\S+)*\s+search(?:\s|$|[;|&()<>])",
-+        pattern: r"^nix(?:\s+--?[^\s-]\S*)*\s+search(?:\s|$|[;|&()<>])",
-         rtk_cmd: "rtk nix",
-         rewrite_prefixes: &["nix"],
-         category: "Infra",
-```
-
-**File**: `src/hooks/session_start.rs` (modified, +2/-17)
-```diff
-@@ -15,6 +15,8 @@ use std::time::{Duration, Instant};
- 
- use anyhow::Context;
- 
-+use crate::llm_proxy::loopback_addrs;
-+
- pub(super) fn run() {
-     if let Some(message) = ensure_proxy() {
-         let payload = serde_json::json!({ "systemMessage": message });
-@@ -80,23 +82,6 @@ fn ensure_proxy_impl(
-     }
- }
- 
--/// Every address a client of `url` can land on, the one RTK binds first.
--/// `localhost` may resolve to either loopback family, so a listener on `[::1]`
--/// alone still takes the session's requests.
--fn loopback_addrs(url: &str) -> Option<Vec<String>> {
--    let rest = url
--        .strip_prefix("http://")
--        .or_else(|| url.strip_prefix("https://"))?;
--    let hostport = rest.split('/').next()?;
--    let (host, port) = hostport.rsplit_once(':')?;
--    port.parse::<u16>().ok()?;
--    match host {
--        "localhost" => Some(vec![format!("127.0.0.1:{port}"), format!("[::1]:{port}")]),
--        "127.0.0.1" | "[::1]" => Some(vec![format!("{host}:{port}")]),
--        _ => None,
--    }
--}
--
- /// Whether RTK was set up to serve one of `addrs`: the settings value the
- /// on-ramp writes, or a daemon moved with `RTK_PROXY_BIND`. `daemon_bind` does
- /// not fit here, because its default would claim any gateway on port 8080.
-```
-
-**File**: `src/llm_proxy.rs` (modified, +59/-1)
-```diff
-@@ -704,6 +704,30 @@ fn launch_plan(existing: Option<&str>, proxy_url: &str, daemon_up: bool) -> Laun
-     }
- }
- 
-+/// Every address a client of `url` can land on, the one RTK binds first.
-+/// `localhost` may resolve to either loopback family, so a listener on `[::1]`
-+/// alone still takes the session's requests.
-+pub(crate) fn loopback_addrs(url: &str) -> Option<Vec<String>> {
-+    let rest = url
-+        .strip_prefix("http://")
-+        .or_else(|| url.strip_prefix("https://"))?;
-+    let hostport = rest.split('/').next()?;
-+    let (host, port) = hostport.rsplit_once(':')?;
-+    port.parse::<u16>().ok()?;
-+    match host {
-+        "localhost" => Some(vec![format!("127.0.0.1:{port}"), format!("[::1]:{port}")]),
-+        "127.0.0.1" | "[::1]" => Some(vec![format!("{host}:{port}")]),
-+        _ => None,
++        check_command_with_rules("git push origin main", &[], &[], &allow)
 +    }
-+}
 +
-+fn routes_to_daemon(url: &str, base_url: &str) -> bool {
-+    url.trim_end_matches('/') == base_url
-+        || loopback_addrs(url)
-+            .zip(loopback_addrs(base_url))
-+            .is_some_and(|(addrs, ours)| addrs.iter().any(|addr| ours.contains(addr)))
-+}
-+
- /// Preserve an existing provider route, starting the daemon only when this
- /// agent will use it, and hand over the process. On Unix this `exec`s, so
- /// signals, stdio and the exit code behave exactly as if the agent had been
-@@ -720,7 +744,7 @@ pub fn run_agent(agent: &ProxyAgent, args: &[String]) -> Result<i32> {
-     let existing = std::env::var(agent.base_url_var).ok();
-     let needs_proxy = existing
-         .as_deref()
--        .is_none_or(|url| url.is_empty() || url.trim_end_matches('/') == base_url);
-+        .is_none_or(|url| url.is_empty() || routes_to_daemon(url, &base_url));
-     let daemon_up = needs_proxy
-         && match ensure_running(&bind) {
-             Ok(_) => true,
-@@ -1009,6 +1033,40 @@ mod tests {
-         assert_eq!(launch_plan(Some(""), ours, false), LaunchPlan::Unproxied);
-     }
- 
 +    #[test]
-+    fn a_route_to_the_daemon_port_needs_the_daemon() {
-+        let ours = "http://127.0.0.1:8080";
-+        for url in [
-+            "http://127.0.0.1:8080",
-+            "http://127.0.0.1:8080/",
-+            "http://localhost:8080",
-+            "http://localhost:8080/",
-+            "http://localhost:8080/v1",
-+            "https://127.0.0.1:8080",
-+        ] {
-+            assert!(routes_to_daemon(url, ours), "{url}");
-+        }
-+        for url in [
-+            "http://localhost:8081",
-+            "http://127.0.0.1:9090",
-+            "http://[::1]:8080",
-+            "http://localhost",
-+            "https://api.anthropic.com",
-+            "https://gateway.example/v1",
-+            "http://localhost.example:8080",
-+        ] {
-+            assert!(!routes_to_daemon(url, ours), "{url}");
-+        }
-+        assert!(routes_to_daemon(
-+            "http://localhost:8080",
-+            "http://[::1]:8080"
-+        ));
-+        assert!(routes_to_daemon(
-+            "http://0.0.0.0:8080/",
-+            "http://0.0.0.0:8080"
-+        ));
-+    }
++    fn test_gemini_unusable_global_settings_never_trust_the_project() {
++        let folder_trust_on = r#"{"security":{"folderTrust":{"enabled":true}}}"#;
++        let trailing_comma = r#"{"security":{"folderTrust":{"enabled":true},}}"#;
 +
-     #[test]
-     fn cli_name_is_a_bare_command_name() {
-         let n = cli_name();
-```
-
-**File**: `tests/agent_launcher_test.rs` (modified, +3/-0)
-```diff
-@@ -31,6 +31,9 @@ fn the_launcher_only_starts_the_proxy_for_its_own_route() {
-         (Some(""), true, ""),
-         (Some("http://127.0.0.1:0"), true, ""),
-         (Some("http://127.0.0.1:0/"), true, "http://127.0.0.1:0/"),
-+        (Some("http://localhost:0"), true, "http://localhost:0"),
-+        (Some("http://localhost:0/v1"), true, "http://localhost:0/v1"),
-+        (Some("http://localhost:1"), false, "http://localhost:1"),
-         (
-             Some("https://gateway.example/v1"),
-             false,
-```
-
-**File**: `tests/git_diff_error_test.rs` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+use std::path::Path;
-+use std::process::Output;
-+
-+mod common;
-+
-+fn native(repo: &Path, args: &[&str]) -> Output {
-+    let mut cmd = common::native_command("git");
-+    common::isolate_git(&mut cmd);
-+    cmd.env("LC_ALL", "C")
-+        .current_dir(repo)
-+        .arg("diff")
-+        .args(args)
-+        .output()
-+        .expect("git diff")
-+}
-+
-+fn rtk(repo: &Path, args: &[&str]) -> Output {
-+    common::rtk_command()
-+        .env("RTK_NO_TRACK", "1")
-+        .env("LC_ALL", "C")
-+        .current_dir(repo)
-+        .args(["git", "diff"])
-+        .args(args)
-+        .output()
-+        .expect("rtk git diff")
-+}
-+
-+#[test]
-+fn a_rejected_diff_prints_gits_error() {
-+    let repo = common::temp_git_repo();
-+    for args in [
-+        &["--bogus"][..],
-+        &["-z", "--bogus"],
-+        &["--stat", "--bogus"],
-+        &["--numstat", "--bogus"],
-+        &["--stat", "no-such-ref"],
-+    ] {
-+        let native = native(repo.path(), args);
-+        let rtk = rtk(repo.path(), args);
-+
-+        assert_ne!(native.status.code(), Some(0), "{args:?} fails in git");
-+        assert_eq!(rtk.status.code(), native.status.code(), "{args:?}");
++        // Folder trust on and no trust env: the project file is not used.
 +        assert_eq!(
-+            String::from_utf8_lossy(&rtk.stderr),
-+            String::from_utf8_lossy(&native.stderr),
-+            "{args:?}"
++            gemini_git_push_verdict(GeminiGlobal::Content(folder_trust_on), false),
++            PermissionVerdict::Default
 +        );
++        // Unparseable or unreadable global file: without the trust env, folder
++        // trust is unknown, so the project file's allow must not apply. With
++        // the env, the workspace is trusted whatever the global file says.
++        for (trusted_by_env, expected) in [
++            (false, PermissionVerdict::Default),
++            (true, PermissionVerdict::Allow),
++        ] {
++            assert_eq!(
++                gemini_git_push_verdict(GeminiGlobal::Content(trailing_comma), trusted_by_en
+```
+
+**File**: `tests/hook_config_io_test.rs` (modified, +131/-4)
+```diff
+@@ -35,7 +35,12 @@ impl HookSandbox {
+     }
+ 
+     fn run(&self, hook: &str, payload: Value) -> Value {
+-        let mut child = common::rtk_command()
++        self.run_with_trust(hook, payload, None)
 +    }
-+}
++
++    fn run_with_trust(&self, hook: &str, payload: Value, trust: Option<&str>) -> Value {
++        let mut command = common::rtk_command();
++        command
+             .args(["hook", hook])
+             .current_dir(&self.project)
+             .env("HOME", &self.home)
+@@ -45,9 +50,13 @@ impl HookSandbox {
+             .env("RTK_DB_PATH", self.project.join("rtk.db"))
+             .stdin(Stdio::piped())
+             .stdout(Stdio::piped())
+-            .stderr(Stdio::piped())
+-            .spawn()
+-            .expect("spawn hook");
++            .stderr(Stdio::piped());
++        // `rtk_command()` starts from an empty environment, so leaving the
++        // trust env unset needs no `env_remove`.
++        if let Some(trust) = trust {
++            command.env("GEMINI_CLI_TRUST_WORKSPACE", trust);
++        }
++        let mut child = command.spawn().expect("spawn hook");
+         child
+             .stdin
+             .take()
+@@ -95,11 +104,44 @@ impl HookSandbox {
+         )
+     }
+ 
++    #[cfg(unix)]
++    fn gemini(&self, command: &str) -> Value {
++        self.run(
++            "gemini",
++            serde_json::json!({
++                "tool_name": "run_shell_command",
++                "tool_input": {"command": command}
++            }),
++        )
++    }
++
++    #[cfg(unix)]
++    fn gemini_with_trust(&self, command: &str) -> Value {
++        self.run_with_trust(
++            "gemini",
++            serde_json::json!({
++                "tool_name": "run_shell_command",
++                "tool_input": {"command": command}
++            }),
++            Some("true"),
++        )
++    }
++
+     #[cfg(unix)]
+     fn cursor_settings(&self) -> PathBuf {
+         self.home.join(".cursor/cli-config.json")
+     }
+ 
++    #[cfg(unix)]
++    fn gemini_global_settings(&self) -> PathBuf {
++        self.home.join(".gemini/settings.json")
++    }
++
++    #[cfg(unix)]
++    fn gemini_project_settings(&self) -> PathBuf {
++        self.project.join(".gemini/settings.json")
++    }
++
+     fn droid_settings(&self, scope: &str, file: &str) -> PathBuf {
+         let root = match scope {
+             "user" => self.factory_home.join(".factory"),
+@@ -250,6 +292,91 @@ fn cursor_settings_keep_missing_and_empty_behavior_but_step_aside_on_failures()
+     assert_eq!(sandbox.cursor("git status"), serde_json::json!({}));
+ }
+ 
++#[test]
++#[cfg(unix)]
++fn gemini_global_settings_fail_closed_on_read_and_parse_errors() {
++    let sandbox = HookSandbox::new();
++    fs::create_dir_all(
++        sandbox
++            .gemini_global_settings()
++            .parent()
++            .expect("Gemini global settings parent"),
++    )
++    .expect("create Gemini global settings directory");
++    fs::create_dir_all(
++        sandbox
++            .gemini_project_settings()
++            .parent()
++            .expect("Gemini project settings parent"),
++    )
++    .expect("create Gemini project settings directory");
++
++    fs::write(
++        sandbox.gemini_project_settings(),
++        r#"{"tools":{"allowed":["run_shell_command(git push)"]}}"#,
++    )
++    .expect("write project Gemini settings");
++
++    let global = sandbox.gemini_global_settings();
++    fs::write(&global, r#"{"security":{"folderTrust":{"enabled":true}}}"#)
++        .expect("write valid global Gemini settings");
++    let valid = sandbox.gemini("git push origin main");
++    assert_eq!(valid["decision"], "ask_user");
++    assert_eq!(
++        valid["hookSpecificOutput"]["tool_input"]["command"],
++        "rtk git push origin main"
++    );
++    // The trust env trusts the workspace despite folderTrust, so the project
++    // file's allow applies.
++    let valid_with_trust = sandbox.gemini_with_trust("git push origin main");
++    assert_eq!(valid_with_trust["decision"], "allow");
++    assert_eq!(
++        valid_with_trust["hookSpecificOutput"]["tool_input"]["command"],
++        "rtk git push origin main"
++    );
++
++    fs::write(&global, r#"{"security":{"folderTrust":{"enabled":true},}}"#)
++        .expect("write malformed global Gemini settings");
++    let malformed = sandbox.gemini("git push origin main");
++    assert_eq!(malformed["decision"], "ask_user");
++    assert_eq!(
++        malformed["hookSpecificOutput"]["tool_input"]["command"],
++        "rtk git push origin main"
++    );
++    // With the trust env, the global file cannot change the trust outcome, so
++    // an unparseable one does not drop the project's rules either.
++    let malformed_with_trust = sandbox.gemini_with_trust("git push origin main");
++    assert_eq!(malformed_with_trust["decision"], "allow");
++    assert_eq!(
++        malformed_with_trust["hookSpecificOutput"]["tool_input"]["command"],
++        "rtk git push origin main"
++    );
++
++    fs::remove_file(&global).expect("remove global Gemini settings");
++    let missing = sand
 ```
 
 ---
 
-### Incident Patch 3: `10630563` (2026-11-28)
-**Commit Message**: Merge pull request #5185 from JayPokale/fix/git-branch-plain-lists-local-only
+### Incident Patch 2: `c50f11ea` (2026-11-29)
+**Commit Message**: fix(permissions): deny the whole line when a joined reading hits a deny rule
 
-fix(git): list local branches only for a plain git branch
+**File**: `docs/guide/getting-started/embedding.md` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ This page is for people who build an agent harness and want the rewrite step ins
+ | Exit | Stdout | Meaning | What your host should do |
+ |------|--------|---------|--------------------------|
+ | 0 | rewritten command | Rewrite, and Claude Code allow rules cover every command in it | Run the rewritten command |
+-| 1 | empty | No RTK equivalent, a Claude Code deny rule matched inside a shell wrapper's script (`bash -c '…'`), or a deny or ask seen only once a line continuation is joined | Run the original command |
++| 1 | empty | No RTK equivalent, a Claude Code deny rule matched inside a shell wrapper's script (`bash -c '…'`), or an ask seen only once a line continuation is joined | Run the original command |
+ | 2 | empty | A Claude Code deny rule matched | Your call. The rule comes from Claude Code's settings, so the usual choice is to run the original command and let your own policy decide |
+ | 3 | rewritten command | Rewrite, with an "ask" rule matched, allow rules covering only part of the command, a shell wrapper (`bash -c '…'`), a settings file that cannot be parsed, or no rule matched at all | Run the rewritten command |
+ 
+```
 
 **File**: `docs/usage/FEATURES.md` (modified, +1/-1)
 ```diff
-@@ -519,7 +519,7 @@ rtk git pull [args...]
- rtk git branch [args...]    # Supports -d, -D, -m, etc.
- ```
+@@ -1301,7 +1301,7 @@ rtk init -g --uninstall         # Uninstall
+ Internal command used by the hooks. The exit code carries the permission decision, taken from Claude Code's permission rules applied to every command in a chain:
  
--Shows the current branch, local branches and remote branches compactly.
-+Shows the current branch and the local branches. `-a` adds the remote branches, compacted, and `-r` lists only the remote branches.
- 
- ---
+ - `0`: prints the rewritten command; allow rules cover every command, so the hook may allow it without asking
+-- `1`: no output, no rewrite (no RTK equivalent, nothing to rewrite, a command excluded in config, a construct RTK does not rewrite such as `$(...)` or a file redirect, a deny rule matched inside a shell wrapper's script, or a deny or ask seen only once a line continuation is joined); the command runs unchanged
++- `1`: no output, no rewrite (no RTK equivalent, nothing to rewrite, a command excluded in config, a construct RTK does not rewrite such as `$(...)` or a file redirect, a deny rule matched inside a shell wrapper's script, or an ask seen only once a line continuation is joined); the command runs unchanged
+ - `2`: a deny matched (checked before anything else). With no output, a deny rule matched and the hook defers to the agent's own deny. With output, an rtk pipeline rule denied or routed the command, and the hook blocks it with that message
+ - `3`: prints the rewritten command; an ask rule matched, or allow rules do not cover every command, including when there are no rules at all; the agent asks for confirmation
  
 ```
 
-**File**: `src/cmds/git/git_cmd.rs` (modified, +24/-9)
+**File**: `src/hooks/README.md` (modified, +4/-3)
 ```diff
-@@ -4207,15 +4207,7 @@ fn run_branch(args: &[String], verbose: u8, global_args: &[String]) -> Result<i3
+@@ -94,8 +94,9 @@ evaluate. Line continuations are joined before the check, as the rewrite joins
+ them.
+ 
+ Deny and ask rules also read a line holding a continuation as bash joins it and
+-as the rewrite joins it. A deny on either yields `Defer`. So does an ask on
+-either, from a rule or from a construct that is never auto-allowed, when the line
++as the rewrite joins it. A deny on either gives the verdict it gives on the line
++as written: `Deny`, or `Defer` inside a shell wrapper. An ask on either, from a
++rule or from a construct that is never auto-allowed, yields `Defer` when the line
+ as written does not already ask.
+ 
+ Unambiguously-fish scripts (a fish-only keyword such as `end`, `begin`,
+@@ -196,7 +197,7 @@ commands. For those:
+ | Ask | `permissions.ask` rule matched | 3 | Rewrite + let host tool prompt user |
+ | Allow | `permissions.allow` rule matched | 0 | Rewrite + auto-allow |
+ | Default | No rule matched | 3 | Rewrite + let host tool prompt user |
+-| Defer | `permissions.deny` rule matched inside a shell wrapper, or a deny or ask seen only once a line continuation is joined | 1 | Passthrough — command runs as without RTK |
++| Defer | `permissions.deny` rule matched inside a shell wrapper, or an ask seen only once a line continuation is joined | 1 | Passthrough — command runs as without RTK |
+ 
+ A deny or ask rule is matched against each segment as written, without the grammar a split leaves (`{`, `!`, `(`), and past each leading assignment or wrapper in turn (`registry::matching_readings`): `env HUSKY=0 git push` is read as `HUSKY=0 git push` and as `git push`, as Claude Code reads it. A reading need not be what the shell runs (`nohup HUSKY=0 git push` makes nohup look for a program named `HUSKY=0`), so it can only make a verdict stricter. Past 32 prefixes the command behind them is unread, and where a deny or ask rule exists the verdict is at least Ask. An allow rule matches the segment as written only, so a wrapper never inherits the allow of the command it runs.
+ 
+```
+
+**File**: `src/hooks/permissions.rs` (modified, +31/-12)
+```diff
+@@ -28,8 +28,8 @@ pub enum PermissionVerdict {
+     Ask,
+     /// No rule matched — default to ask (matches Claude Code's least-privilege default).
+     Default,
+-    /// A deny rule matched inside a shell wrapper's script, or a deny or ask
+-    /// seen only once a line continuation is joined — RTK neither rewrites nor
++    /// A deny rule matched inside a shell wrapper's script, or an ask seen
++    /// only once a line continuation is joined — RTK neither rewrites nor
+     /// decides.
+     Defer,
+ }
+@@ -270,16 +270,21 @@ pub(crate) fn check_command_with_rules_and_prefixes(
+     // Bash deletes a continuation; the rewrite replaces it with a space.
+     let bash_joined = cmd.replace("\\\n", "");
+     let space_joined = registry::collapse_line_continuations(cmd);
+-    let ruled_once_joined = [bash_joined.as_str(), space_joined.as_ref()]
++    let joined_verdicts: Vec<PermissionVerdict> = [bash_joined.as_str(), space_joined.as_ref()]
+         .into_iter()
+         .filter(|joined| *joined != cmd)
+-        .any(|joined| {
+-            match verdict_with_rules(joined, deny_rules, ask_rules, &[], transparent_prefixes) {
+-                PermissionVerdict::Defer | PermissionVerdict::Deny => true,
+-                // A line that already asks keeps its verdict.
+-                PermissionVerdict::Ask => verdict != PermissionVerdict::Ask,
+-                _ => false,
+-            }
++        .map(|joined| verdict_with_rules(joined, deny_rules, ask_rules, &[], transparent_prefixes))
++        .collect();
++    if joined_verdicts.contains(&PermissionVerdict::Deny) {
++        return PermissionVerdict::Deny;
++    }
++    let ruled_once_joined = joined_verdicts
++        .iter()
++        .any(|joined_verdict| match joined_verdict {
++            PermissionVerdict::Defer => true,
++            // A line that already asks keeps its verdict.
++            PermissionVerdict::Ask => verdict != PermissionVerdict::Ask,
++            _ => false,
+         });
+     if ruled_once_joined {
+         PermissionVerdict::Defer
+@@ -2595,7 +2600,6 @@ mod tests {
+         for cmd in [
+             "D=1 \\\na1=x git push origin main",
+             "D=\"a b\" \\\nx=1 git push origin main",
+-            "git status && b\\\nash -c 'git push origin main'",
+             "git status; x\\\n=1 git push origin main",
+             "x=1 git\\\npush origin main",
+             "x=1 git push\\\r\norigin main",
+@@ -2606,10 +2610,25 @@ mod tests {
+             );
+             assert_eq!(
+                 check_command_with_rules(cmd, &deny, &[], &allow),
+-                PermissionVerdict::Defer,
++                PermissionVerdict::Deny,
+                 "{cmd:?}"
+             );
+         }
++        let cmd = "git status && b\\\nash -c 'git push origin main'";
++        assert!(registry::rewrite_command(cmd, &[], &[]).is_some());
++        assert_eq!(
++            check_command_with_rules(cmd, &deny, &[], &allow),
++            PermissionVerdict::Defer
++        );
++        assert_eq!(
++            check_command_with_rules(
++                "git commit -m x && D=1 \\\na1=x git push origin main",
++                &deny,
++                &["git commit:*".to_string()],
++                &allow
++            ),
++            PermissionVerdict::Deny
++        );
+         for cmd in [
+             "D=1 \\\na1=x git status",
+             "x=1 git log \\\n--oneline",
+```
+
+**File**: `src/lib.rs` (modified, +2/-2)
+```diff
+@@ -1078,8 +1078,8 @@ enum Commands {
+     /// 1 - nothing printed, no rewrite (no RTK equivalent, nothing left to
+     /// rewrite, a command excluded in config, a construct RTK does not
+     /// rewrite such as `$(...)` or a file redirect, a deny rule matched
+-    /// inside a shell wrapper's script, or a deny or ask seen only once a
+-    /// line continuation is joined): run the command unchanged.
++    /// inside a shell wrapper's script, or an ask seen only once a line
++    /// continuation is joined): run the command unchanged.
+     ///
+     /// 2 - a deny matched (checked before anything else). Nothing printed: a
+     /// deny rule, defer to the agent's own deny. A message printed: an rtk
+```
+
+---
+
+### Incident Patch 3: `443ff2ac` (2026-11-29)
+**Commit Message**: Merge pull request #5206 from helmipradita/fix/init-rtk-reference-line-match-4650
+
+fix(init): treat @RTK.md reference as a whole line
+
+**File**: `src/hooks/init/agents_md.rs` (modified, +134/-8)
+```diff
+@@ -168,14 +168,27 @@ pub(super) fn patch_agents_md(path: &Path, rtk_md_ref: &str, ctx: InitContext) -
      }
  
-     // List mode: show compact branch list
--    let mut cmd = git_cmd(global_args);
--    cmd.arg("branch");
--    if !has_list_flag {
--        cmd.arg("-a");
--    }
--    cmd.arg("--no-color");
--    for arg in args {
--        cmd.arg(arg);
--    }
-+    let mut cmd = branch_list_cmd(args, global_args);
- 
-     let result = exec_capture(&mut cmd).context("Failed to run git branch")?;
- 
-@@ -4251,6 +4243,14 @@ fn run_branch(args: &[String], verbose: u8, global_args: &[String]) -> Result<i3
-     Ok(0)
+     // ISSUE #892: Check for both relative and absolute @RTK.md references
+-    if content.contains(RTK_MD_REF) || content.contains(rtk_md_ref) {
++    if has_rtk_reference(&content, &[RTK_MD_REF, rtk_md_ref]) {
+         if verbose > 0 {
+             eprintln!("{} reference already present in AGENTS.md", rtk_md_ref);
+         }
+         // ISSUE #892: Migrate old relative @RTK.md to absolute path if needed
+-        if rtk_md_ref != RTK_MD_REF && content.contains(RTK_MD_REF) && !content.contains(rtk_md_ref)
++        if rtk_md_ref != RTK_MD_REF
++            && has_rtk_reference(&content, &[RTK_MD_REF])
++            && !has_rtk_reference(&content, &[rtk_md_ref])
+         {
+-            content = content.replace(RTK_MD_REF, rtk_md_ref);
++            // Replace only the reference line; whole-file replace rewrote
++            // unrelated user prose that merely mentioned @RTK.md (#4650).
++            content = content
++                .split_inclusive('\n')
++                .map(|line| {
++                    if normalize_reference_line(line) == RTK_MD_REF {
++                        line.replacen(RTK_MD_REF, rtk_md_ref, 1)
++                    } else {
++                        line.to_string()
++                    }
++                })
++                .collect::<String>();
+             if dry_run {
+                 println!(
+                     "[dry-run] would migrate {} to {} in {}",
+@@ -232,10 +245,17 @@ pub(super) fn patch_agents_md(path: &Path, rtk_md_ref: &str, ctx: InitContext) -
+     Ok(true)
  }
  
-+/// Plain `git branch` lists local branches only, so `-a` is never added for the user.
-+fn branch_list_cmd(args: &[String], global_args: &[String]) -> Command {
-+    let mut cmd = git_cmd(global_args);
-+    cmd.arg("branch").arg("--no-color");
-+    cmd.args(args);
-+    cmd
++/// A reference occupies a whole line once U+FEFF characters at the start of
++/// the line (a BOM some Windows editors prepend) and then the surrounding
++/// whitespace are removed.
++pub(super) fn normalize_reference_line(line: &str) -> &str {
++    line.trim_start_matches('\u{FEFF}').trim()
 +}
 +
- /// Compacts a `git branch` listing, one newline-terminated line per entry. An empty listing
- /// (`-r` with no remotes, `--list` matching nothing) stays empty, as git prints it. A listing
- /// whose every line is a remote's `HEAD -> ...` alias, which the compact form leaves out
-@@ -6438,6 +6438,21 @@ mod tests {
-         );
-     }
+ pub(super) fn has_rtk_reference(content: &str, refs: &[&str]) -> bool {
+     content
+         .lines()
+-        .map(str::trim)
++        .map(normalize_reference_line)
+         .any(|line| refs.contains(&line))
+ }
  
+@@ -259,10 +279,7 @@ pub(super) fn remove_rtk_reference_from_agents(
+ 
+     let new_content = content
+         .lines()
+-        .filter(|line| {
+-            let trimmed = line.trim();
+-            !refs.contains(&trimmed)
+-        })
++        .filter(|line| !refs.contains(&normalize_reference_line(line)))
+         .collect::<Vec<_>>()
+         .join("\n");
+     let cleaned = clean_double_blanks(&new_content);
+@@ -465,4 +482,113 @@ mod tests {
+         assert!(!content.contains("old"));
+         assert_eq!(content.matches("@RTK.md").count(), 1);
+     }
++
 +    #[test]
-+    fn branch_list_cmd_does_not_add_all_flag_for_plain_branch() {
-+        let cmd = branch_list_cmd(&[], &[]);
-+        let args: Vec<_> = cmd.get_args().collect();
-+        assert_eq!(args, ["branch", "--no-color"]);
++    fn test_reference_requires_a_whole_line_not_a_mention() {
++        let prose = "Please read @RTK.md before editing this file.\n";
++        assert!(!has_rtk_reference(prose, &[RTK_MD_REF]));
++        assert!(has_rtk_reference(
++            "Notes\n@RTK.md\nMore notes\n",
++            &[RTK_MD_REF]
++        ));
 +    }
 +
 +    #[test]
-+    fn branch_list_cmd_keeps_the_users_list_flags() {
-+        let user = vec!["-a".to_string()];
-+        let cmd = branch_list_cmd(&user, &[]);
-+        let args: Vec<_> = cmd.get_args().collect();
-+        assert_eq!(args, ["branch", "--no-color", "-a"]);
++    fn test_bom_prefixed_reference_is_still_a_reference() {
++        assert!(has_rtk_reference("\u{feff}@RTK.md\n", &[RTK_MD_REF]));
++        // BOM can precede indentation; normalize the BOM before trimming (#5206).
++        assert!(has_rtk_reference("\u{feff}  @RTK.md  \n", &[RTK_MD_REF]));
++    }
++
++    #[test]
++    fn test_prose_only_mention_still_gets_a_reference_line() {
++        // A prose mention is not a reference: init must still add a whole line.
++        let temp = TempDir::new().unwrap();
++        let agents_md = temp.path().join("AGENTS.md");
++        fs::write(&agents_md, "Read @RTK.md for details.\n").unwrap();
++
++        let added = patch_agents_md(&agents_md, RTK_MD_REF, InitContext::default()).unwrap();
++
++        assert!(added);
++        let content = fs::read_to_string(&agents_md).unwrap();
++        assert!(content.lines().any(|line| line == RTK_MD_REF), "{content}");
++        assert!(
++            content.starts_with("Read @RTK.md for details."),
++            "{content}"
++        );
++    }
++
++    #[test]
++    fn test_migration_does_not_rewrite_user_prose() {
++        // #4650: the old whole-file replace rewrote "Read @RTK.md" in prose.
++        let temp = TempDir::new().unwrap();
++        let agents_md = temp.path().join("AGENTS.md");
++        let absolute = "/home/user/.config/rtk/RTK.md";
++        fs::write(&agents_md, "Read @RTK.md for details.\n\n@RTK.md\n").unwrap();
++
++        let migrated = patch_agents_md(&agents_md, absolute, InitContext::default()).unwrap();
++
++        assert!(migrated);
++        let content = fs::read_to_string(&agents_md).unwrap();
++        assert!(
++            content.contains("Read @RTK.md for details."),
++            "user prose was rewritten: {content}"
++        );
++        assert!(content.contains(&format!("\n{absolute}\n")));
++    }
++
++    #[test]
++    fn test_migration_ignores_absolute_ref_mentioned_in_prose() {
++        let temp = TempDir::n
+```
+
+**File**: `src/hooks/init/claude.rs` (modified, +19/-1)
+```diff
+@@ -82,7 +82,10 @@ fn patch_claude_md(path: &Path, ctx: InitContext) -> Result<bool> {
+         }
+     }
+ 
+-    // Check if @RTK.md already present
++    // Check if @RTK.md already present. A substring, not the whole-line check
++    // AGENTS.md uses: Claude Code also imports an @RTK.md inside a sentence or
++    // a list item. The substring also accepts forms Claude skips, such as
++    // `Read @RTK.md.` or inline code.
+     if content.contains(RTK_MD_REF) {
+         if verbose > 0 {
+             eprintln!("@RTK.md reference already present in CLAUDE.md");
+@@ -1033,6 +1036,21 @@ mod tests {
+     use super::*;
+     use crate::core::test_isolation;
+ 
++    #[test]
++    fn test_patch_claude_md_keeps_an_import_in_a_list_item() {
++        // Claude Code imports `- @RTK.md`; a second reference line is not needed.
++        let temp = test_isolation::tempdir();
++        let claude_md = temp.path().join(CLAUDE_MD);
++        fs::write(&claude_md, "# Mine\n\n- @RTK.md\n").expect("write CLAUDE.md");
++
++        patch_claude_md(&claude_md, InitContext::default()).expect("patch CLAUDE.md");
++
++        assert_eq!(
++            fs::read_to_string(&claude_md).expect("read CLAUDE.md"),
++            "# Mine\n\n- @RTK.md\n"
++        );
 +    }
 +
      #[test]
-     fn test_filter_branch_output() {
-         let output = "* main\n  feature/auth\n  fix/bug-123\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/feature/auth\n  remotes/origin/release/v2\n";
+     fn test_hook_already_present_exact_match() {
+         let json_content = serde_json::json!({
 ```
 
-**File**: `tests/guard_integration_test.rs` (modified, +53/-0)
+**File**: `src/hooks/init/mod.rs` (modified, +30/-1)
 ```diff
-@@ -326,6 +326,59 @@ fn git_branch_dash_prefixed_name_after_double_dash_attempts_creation_not_a_silen
-     );
- }
+@@ -1597,7 +1597,7 @@ pub fn uninstall_with_patch_mode(
+         if has_rtk_reference(&working_content, &[RTK_MD_REF]) {
+             let new_content = working_content
+                 .lines()
+-                .filter(|line| line.trim() != RTK_MD_REF)
++                .filter(|line| normalize_reference_line(line) != RTK_MD_REF)
+                 .collect::<Vec<_>>()
+                 .join("\n");
  
-+#[test]
-+fn git_branch_in_repo_with_no_branches_prints_nothing() {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    git_in_dir(dir.path(), &["init", "-q", "-b", "main"]);
+@@ -2168,6 +2168,7 @@ fn show_claude_config() -> Result<()> {
+     // Check global CLAUDE.md
+     if global_claude_md.exists() {
+         let content = fs::read_to_string(&global_claude_md)?;
++        // Substring, as in patch_claude_md: Claude Code imports @RTK.md inside a sentence too.
+         if content.contains(RTK_MD_REF) {
+             println!("[ok] Global (~/.claude/CLAUDE.md): @RTK.md reference");
+         } else if content.contains(RTK_BLOCK_START) {
+@@ -3191,6 +3192,34 @@ level = "high"
+         });
+     }
+ 
++    #[test]
++    fn test_uninstall_removes_bom_prefixed_rtk_reference() {
++        // #5206: has_rtk_reference is BOM-aware, so the uninstall filter must be too.
++        let temp = TempDir::new().expect("create isolated home");
++        with_claude_dir_override(&temp, |claude_dir| {
++            let claude_md = claude_dir.join(CLAUDE_MD);
++            let content =
++                format!("# Config\n\n\u{feff}@RTK.md\n\n{RTK_INSTRUCTIONS}\n\nMore stuff\n");
++            fs::write(&claude_md, &content).expect("write instructions");
 +
-+    let (stdout, stderr, code) = rtk_output_in_dir(dir.path(), &["git", "branch"]);
++            uninstall(
++                true,
++                false,
++                false,
++                false,
++                false,
++                false,
++                InitContext::default(),
++            )
++            .expect("uninstall RTK");
 +
-+    assert_eq!(code, Some(0), "stderr={stderr:?}");
-+    assert_eq!(stdout, "", "git prints nothing for an unborn repo");
-+}
++            assert_eq!(
++                fs::read_to_string(&claude_md).expect("read retained instructions"),
++                "# Config\n\nMore stuff"
++            );
++        });
++    }
 +
-+#[test]
-+fn git_branch_plain_listing_leaves_out_remote_only_refs() {
-+    let dir = init_git_repo();
-+    git_in_dir(
-+        dir.path(),
-+        &["update-ref", "refs/remotes/origin/remote-only", "HEAD"],
-+    );
+     #[test]
+     fn test_uninstall_preserves_prose_without_exact_rtk_reference() {
+         let temp = TempDir::new().expect("create isolated home");
+```
+
+**File**: `tests/show_claude_config_test.rs` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++//! `rtk init --show` reports the global CLAUDE.md as configured whenever it
++//! contains @RTK.md, which includes one inside a sentence: Claude Code imports
++//! that too.
++use std::fs;
++use std::path::Path;
 +
-+    let (stdout, _, code) = rtk_output_in_dir(dir.path(), &["git", "branch"]);
-+    let raw = git(dir.path()).arg("branch").output().expect("spawn git");
++mod common;
 +
-+    assert_eq!(code, Some(0));
-+    assert!(
-+        !stdout.contains("remote-only"),
-+        "a plain listing is local only: {stdout:?}"
-+    );
-+    assert_eq!(stdout, String::from_utf8_lossy(&raw.stdout));
-+}
-+
-+#[test]
-+fn git_branch_verbose_listing_leaves_out_remote_only_refs() {
-+    // `-v` reaches the same list path as a plain `git branch`, so the listing stays local.
-+    let dir = init_git_repo();
-+    git_in_dir(
-+        dir.path(),
-+        &["update-ref", "refs/remotes/origin/only-upstream", "HEAD"],
-+    );
-+
-+    let (stdout, _, code) = rtk_output_in_dir(dir.path(), &["git", "branch", "-v"]);
-+    let raw = git(dir.path())
-+        .args(["branch", "-v"])
++fn show(temp: &Path, claude_md: &str) -> String {
++    let claude = temp.join("claude");
++    fs::create_dir_all(&claude).expect("create claude dir");
++    fs::write(claude.join("CLAUDE.md"), claude_md).expect("write CLAUDE.md");
++    let output = common::rtk_command()
++        .args(["init", "--show"])
++        .env("CLAUDE_CONFIG_DIR", &claude)
++        .env("HOME", temp)
++        .current_dir(temp)
 +        .output()
-+        .expect("spawn git");
-+
-+    assert_eq!(code, Some(0));
++        .expect("run rtk init --show");
 +    assert!(
-+        !stdout.contains("only-upstream"),
-+        "a verbose listing is local only: {stdout:?}"
++        output.status.success(),
++        "{}",
++        String::from_utf8_lossy(&output.stderr)
 +    );
-+    assert_eq!(stdout, String::from_utf8_lossy(&raw.stdout));
++    String::from_utf8(output.stdout).expect("utf-8 stdout")
 +}
 +
- #[test]
- fn git_log_malformed_digit_run_propagates_real_git_error() {
-     // "-5x" isn't a valid git log limit; real git rejects it outright ("fatal: '5x': not an
++#[test]
++fn show_reports_an_import_inside_a_sentence() {
++    let temp = common::tempdir();
++    let status = show(temp.path(), "Read @RTK.md for details.\n");
++    assert!(
++        status.contains("[ok] Global (~/.claude/CLAUDE.md): @RTK.md reference"),
++        "Claude Code imports this reference: {status}"
++    );
++}
++
++#[test]
++fn show_reports_a_reference_on_its_own_line() {
++    let temp = common::tempdir();
++    let status = show(temp.path(), "Notes\n\n@RTK.md\n");
++    assert!(
++        status.contains("[ok] Global (~/.claude/CLAUDE.md): @RTK.md reference"),
++        "a whole-line reference must still be reported: {status}"
++    );
++}
++
++#[test]
++fn show_reports_a_file_without_reference_as_not_configured() {
++    let temp = common::tempdir();
++    let status = show(temp.path(), "Notes\n");
++    assert!(
++        status.contains("[--] Global (~/.claude/CLAUDE.md): exists but rtk not configured"),
++        "{status}"
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5316** (closed): test(git): compare the malformed-limit error with what this git printed (@bharvey42)
 - **PR #5313** (2026-11-27): fix: regressions found while testing the release candidate (@aeppling)
 - **PR #5308** (2026-11-27): fix(search): keep the filename prefix when -d read or -d skip follows -r (@aeppling)
 - **PR #5293** (2026-11-28): chore(deps): bump toml_edit from 0.22.27 to 0.25.19+spec-1.1.0 (@dependabot[bot])
 - **PR #5292** (2026-11-28): chore(deps): bump rusqlite from 0.42.0 to 0.43.0 (@dependabot[bot])
 - **PR #5291** (2026-11-28): chore(deps): bump regex from 1.12.3 to 1.13.1 (@dependabot[bot])
-- **PR #5290** (2026-11-28): chore(deps): bump encoding_rs from 0.8.42 to 0.8.44 (@dependabot[bot])
 
 ---
 
@@ -2553,33 +2487,62 @@ fix(git): list local branches only for a plain git branch
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in commands.md
+## X. Empirical Invariant Guard in permissions.rs
 
 **RULE**:
-When implementing operations in `docs/guide/pipelines/commands.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/hooks/permissions.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `895e1e1e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ffac491`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/guide/pipelines/commands.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/hooks/permissions.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Each entry records timestamp, session, position, tool category, the command as the agent issued it, the rule that fired, action or methods, tokens before and after, shadow flag, recovery hint, and the reason a matching rule left the output as it was (`kept as is (no change)`, `(no smaller result)`, `(partial read, N of M lines)`) — never a tool's output, a file's contents or a directive's text. It lives at `~/.local/share/rtk/pipeline.log` (JSON lines).
-12:04:35  hook.after_tool.search  src               grep-group      grep-group  kept as is (no smaller result)
-12:04:40  hook.after_tool.read    package-lock.json lockfiles       lockfile    kept as is (partial read, 757 of 966 lines)
+// An unreadable or unparseable global file hides whether folderTrust is on, so
+// without the trust env it yields no rules at all rather than letting the
+// project file's apply. The env trusts the workspace whatever the global file
+// says, so with it set a parseable project file still applies. The project
+// file replaces the global one, so a global file rtk cannot read or parse only
+// matters when no parseable project file is found: then no rules load instead
+// of the global file's.
+    gemini_settings_from(
+        global_config(GEMINI_DIR, SETTINGS_JSON),
+        user_env::var("GEMINI_CLI_TRUST_WORKSPACE").as_deref() == Some("true"),
+        find_project_root,
+    )
+}
+
+fn gemini_settings_from(
+    global: JsonRead,
+    trusted_by_env: bool,
+    project_root: impl FnOnce() -> Option<PathBuf>,
+) -> Option<Value> {
+        JsonRead::Missing => None,
+        JsonRead::Error if !trusted_by_env => return None,
+        JsonRead::Error => None,
+    let trusted = trusted_by_env
+        && let Some(root) = project_root()
+    enum GeminiGlobal<'a> {
+        Absent,
+        /// A directory in place of the file: it exists but cannot be read.
+        Unreadable,
+        Content(&'a str),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Each entry records timestamp, session, position, tool category, the command as the agent issued it, the rule that fired, action or methods, tokens before and after, shadow flag and recovery hint — never a tool's output, a file's contents or a directive's text. It lives at `~/.local/share/rtk/pipeline.log` (JSON lines).
+    let global = global_config(GEMINI_DIR, SETTINGS_JSON);
+        JsonRead::Missing | JsonRead::Error => None,
+    let trusted = user_env::var("GEMINI_CLI_TRUST_WORKSPACE").as_deref() == Some("true")
+        && let Some(root) = find_project_root()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `895e1e1e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ffac491` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

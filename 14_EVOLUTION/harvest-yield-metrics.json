@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:28:40.052Z",
-  "total_cycles_completed": 13652,
-  "total_learnings_persisted": 13652,
-  "total_rules_promoted": 12211,
+  "last_updated": "2026-11-29T20:37:40.013Z",
+  "total_cycles_completed": 13654,
+  "total_learnings_persisted": 13654,
+  "total_rules_promoted": 12212,
   "history": [
-    {
-      "timestamp": "2026-11-28T23:48:09.735Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T00:00:38.348Z",
-      "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T00:00:47.623Z",
       "repository": "zulip/zulip",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T20:28:40.052Z",
       "repository": "Folkbench/folkbench",
       "learningId": "learn-github-folkbench-folkbench",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:37:37.828Z",
+      "repository": "sensenova/SenseNova-Loop-9B",
+      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:37:40.013Z",
+      "repository": "rtk-ai/rtk",
+      "learningId": "learn-github-rtk-ai-rtk",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

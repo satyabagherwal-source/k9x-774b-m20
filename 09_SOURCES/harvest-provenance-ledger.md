@@ -14435,3 +14435,5 @@ Every entry in this ledger must capture:
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `34f194c6` | Multi-dimensional audit evidence | 2026-11-29T20:13:53.715Z |
 | `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-11-29T20:28:38.640Z |
 | `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `7f62a887` | Multi-dimensional audit evidence | 2026-11-29T20:28:40.044Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-11-29T20:37:37.822Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `1c6fe07c` | Multi-dimensional audit evidence | 2026-11-29T20:37:40.008Z |
