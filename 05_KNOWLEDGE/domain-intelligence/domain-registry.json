@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T04:02:20.256Z",
+  "last_updated": "2026-11-29T04:11:05.775Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -8689,8 +8689,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "964e253dd2318a4767caeed7a85f16d7042ba7758ddfc9f5349ad589364276ed",
-      "created_at": "2026-11-27T16:52:07.152Z"
+      "content_hash": "23e347d8f42aeb66e3cd06c2426a200632b0d450c52be40e14f9d93bc2f7adc2",
+      "created_at": "2026-11-29T04:11:00.118Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -8707,8 +8707,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "e44a0c1e5dd5df7ccc7fdadd283f1733f4ad694a0d2c93822b28a35e92a551fd",
-      "created_at": "2026-11-27T16:52:45.251Z"
+      "content_hash": "c6622917f83e09c8ac2a2dad468f0702989892b68982d7266ab1714d68b84794",
+      "created_at": "2026-11-29T04:11:04.628Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -15737,8 +15737,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "d6530d2d412f3169f8a99061a1cc5a11a349efaccaf68ca71a0fa0e99ec4507c",
-      "created_at": "2026-11-29T03:36:17.914Z"
+      "content_hash": "fe1df77cad61ebd1652f126798fe40e2a361f8525708a2a914973c1c2e3d718b",
+      "created_at": "2026-11-29T04:11:05.775Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -21126,8 +21126,8 @@
       "title": "Research & Knowledge Intelligence: burner22/numbat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-burner22-numbat-research-knowledge-intelligence-burner22-numbat-core-invarian.md",
       "repository": "burner22/numbat",
-      "content_hash": "80659cd4aee3735d0e3a1b07bd6e4e0820c722808123c37c2bc9f68d92976349",
-      "created_at": "2026-11-25T14:32:17.193Z"
+      "content_hash": "3388a7e608f2c9762c3caa7dace4107050d293e5e08bd4fa91453ff43932e882",
+      "created_at": "2026-11-29T04:10:48.282Z"
     },
     "DOM-D-E891AC55": {
       "record_id": "DOM-D-E891AC55",
@@ -21177,8 +21177,8 @@
       "title": "Research & Knowledge Intelligence: hf-burner22-numbat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-burner22-numbat-learnings-research-knowledge-intelligence-hf-burner22-numbat-.md",
       "repository": "hf-burner22-numbat-learnings",
-      "content_hash": "a3deb4f94fd3e45ce44b4c95e011ca78a80f17dd64c0a33c6bb65f062fd1e3fa",
-      "created_at": "2026-11-25T14:32:30.720Z"
+      "content_hash": "2fd7fd8c6fc88747f839c78ebc0e2fe5b66f5da53fdebe9b933cd04d11c5e222",
+      "created_at": "2026-11-29T04:11:03.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",

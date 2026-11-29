@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T04:02:06.398Z",
-  "total_cycles_completed": 13506,
-  "total_learnings_persisted": 13506,
-  "total_rules_promoted": 12131,
+  "last_updated": "2026-11-29T04:10:59.620Z",
+  "total_cycles_completed": 13508,
+  "total_learnings_persisted": 13508,
+  "total_rules_promoted": 12132,
   "history": [
-    {
-      "timestamp": "2026-11-28T09:33:45.035Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T09:54:22.301Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T09:54:23.753Z",
       "repository": "TanStack/query",
@@ -1403,6 +1389,20 @@
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
       "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T04:10:48.048Z",
+      "repository": "burner22/numbat",
+      "learningId": "learn-huggingface-burner22-numbat",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T04:10:59.620Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

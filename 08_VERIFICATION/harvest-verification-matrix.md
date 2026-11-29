@@ -14243,3 +14243,5 @@
 | `CYCLE-20261129-P5S4` | `2026-11-29T03:44:23.428Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11198` | Yes (`fa0c0833...`) |
 | `CYCLE-20261129-ZGXL` | `2026-11-29T03:52:24.441Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md` | Yes (`2fb5dc4c...`) |
 | `CYCLE-20261129-BXYQ` | `2026-11-29T04:02:06.386Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md` | Yes (`4e85dbb2...`) |
+| `CYCLE-20261129-N4H1` | `2026-11-29T04:10:48.037Z` | `burner22/numbat` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md` | Yes (`20759cc7...`) |
+| `CYCLE-20261129-NDEI` | `2026-11-29T04:10:59.610Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`3a45749f...`) |

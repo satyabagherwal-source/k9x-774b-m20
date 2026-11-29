@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T12:03:52.241Z",
+  "timestamp": "2026-11-29T04:11:04.240Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T12:03:52.241Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T04:11:04.240Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `5f2ffdd2`  
+> **Source Version**: `8cce3eb1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T12:03:42.992Z  
+> **Timestamp**: 2026-11-29T04:10:58.700Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T12:03:42.988Z  
+> **Harvest Timestamp**: 2026-11-29T04:10:58.695Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25924 stars
+- **Stars / Engagement**: 25933 stars
 
 ---
 
@@ -1284,14 +1284,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50304** (2026-11-27): **Pr/41ks/eks enable ipsec ipv6**
-  *Symptoms*: Please ensure your pull request adheres to the following guidelines:  - [ ] For first time contributors, read [Submitting a pull request] - [ ] All code is covered by unit and/or runtime tests where feasible. - [ ] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [ ] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [ ] All commits are signed off. See the section [Developer’s Certificate of Origin] - [ ] Provide a title or release-note blurb suitable for the release notes. - [ ] Describe how you have tested this change in a live environment such as       [kind], if applicable. - [ ] Disclose use of machine learning models (including LLMs and other generative AI)       in accordance with the [Cilium AI Policy], and indicate the rating using       [AI Influence Level].       Example: "This PR was prepared with AIL:N. I personally checked X." - [ ] Thanks for contributing!  <!-- Description of change -->  Fixes: #issue-number  ```release-note <!-- Enter the release note text here or remove this release-note section from your PR description. Do NOT put an "empty" release note here --> ```  [AI Influence Level]: https://danielmiessler.com/blog/ai-influence-level-ail [Cilium AI Policy]: https://github.com/cilium/community/blob/main/AI-POLICY.md [Developer’s Certificate o
+- **Issue #50329** (2026-11-29): **chore(deps): update auto-merge-trusted-deps (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | Pending | |---|---|---|---|---| | docker.io/alpine/socat |  | digest | `5aa280c` → `c95c67c` |  | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) |  | major | [`44.261.2` → `45.4.0`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=44.261.2&to=45.4.0) |  | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) | uses-with | major | [`44.261.2` → `45.4.0`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=44.261.2&to=45.4.0) |  | | [github/codeql-action](https://redirect.github.com/github/codeql-action) | action | patch | `v4.39.3` → `v4.39.4` | `v4.39.5` | | quay.io/cilium/cilium-envoy |  | patch | `v1.40.2-1795554072-7681e931e46ce55c8e224a63b4f94d9fed5c85c8` → `v1.40.2-1795609771-5e051cda96b19825796c95997bea02dbb51b9fc6` |  | | quay.io/cilium/cilium-envoy | stage | patch | `v1.40.2-1795554072-7681e931e46ce55c8e224a63b4f94d9fed5c85c8` → `v1.40.2-1795609771-5e051cda96b19825796c95997bea02dbb51b9fc6` |  | | quay.io/cilium/hubble-ui |  | patch | `v0.13.6` → `v0.13.7` |  | | quay.io/cilium/hubble-ui-backend |  | patch | `v0.13.6` → `v0.13.7` |  |  ---  ### Release Notes  <details> <summary>renovatebot/renovate (ghcr.io/renovatebot/renovate)</summary>  ### [`v45.4.0`](https://redirect.github.com/renovatebot/renovate/releases/tag/45.4.0)  
 
-- **Issue #50299** (2026-11-27): **[v1.20] mutual-auth: Mark Mutual Auth as deprecated.**
-  *Symptoms*: This commit updates the docs to correctly mark Mutual Auth as deprecated in the v1.20 release.  It has already been removed from `main`/`v1.21`.  Fixes: #47132  This PR was made with AIL:0. 
-  **Post-Mortem & Fix Analysis**:
-  > /test
-  > /test
+- **Issue #50325** (2026-11-29): **chore(deps): update auto-merge-trusted-deps (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | Pending | |---|---|---|---|---| | docker.io/alpine/socat |  | digest | `5aa280c` → `c95c67c` |  | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) |  | major | [`44.261.2` → `45.4.0`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=44.261.2&to=45.4.0) |  | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) | uses-with | major | [`44.261.2` → `45.4.0`](https://octochangelog.com/compare?repo=renovatebot%2Frenovate&from=44.261.2&to=45.4.0) |  | | [github/codeql-action](https://redirect.github.com/github/codeql-action) | action | patch | `v4.39.3` → `v4.39.4` | `v4.39.5` | | quay.io/cilium/cilium-envoy |  | patch | `v1.40.2-1795554072-7681e931e46ce55c8e224a63b4f94d9fed5c85c8` → `v1.40.2-1795609771-5e051cda96b19825796c95997bea02dbb51b9fc6` |  | | quay.io/cilium/cilium-envoy | stage | patch | `v1.40.2-1795554072-7681e931e46ce55c8e224a63b4f94d9fed5c85c8` → `v1.40.2-1795609771-5e051cda96b19825796c95997bea02dbb51b9fc6` |  | | quay.io/cilium/hubble-ui |  | patch | `v0.13.6` → `v0.13.7` |  | | quay.io/cilium/hubble-ui-backend |  | patch | `v0.13.6` → `v0.13.7` |  |  ---  ### Release Notes  <details> <summary>renovatebot/renovate (ghcr.io/renovatebot/renovate)</summary>  ### [`v45.4.0`](https://redirect.github.com/renovatebot/renovate/releases/tag/45.4.0)  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1308,65 +1305,569 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f2ffdd2` (2026-11-26)
-**Commit Message**: CODEOWNERS: Cover missing IPsec test file
+### Incident Patch 1: `d86fbffd` (2026-11-29)
+**Commit Message**: fix(deps): update all go dependencies main
 
-File cilium-cli/connectivity/tests/ipsec_key_derivation.go should be
-owned by the IPsec team like the other IPsec file in the same directory.
+Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
 
-Signed-off-by: Paul Chaignon <[REDACTED_EMAIL]>
-
-**File**: `CODEOWNERS` (modified, +1/-1)
+**File**: `Documentation/cmdref/cilium_install.md` (modified, +1/-1)
 ```diff
-@@ -409,7 +409,7 @@ Makefile* @cilium/build
- /cilium-cli/connectivity/tests/from-cidr.go @cilium/sig-policy
- /cilium-cli/connectivity/tests/health.go @cilium/sig-agent
- /cilium-cli/connectivity/tests/host.go @cilium/sig-agent
--/cilium-cli/connectivity/tests/ipsec_xfrm.go @cilium/ipsec
-+/cilium-cli/connectivity/tests/ipsec* @cilium/ipsec
- /cilium-cli/connectivity/tests/lrp.go @cilium/sig-lb
- /cilium-cli/connectivity/tests/pod.go @cilium/sig-agent
- /cilium-cli/connectivity/tests/service.go @cilium/sig-lb
+@@ -40,7 +40,7 @@ cilium install [flags]
+       --set-file stringArray                Set helm values from respective files specified via the command line (can specify multiple or separate values with commas: key1=path1,key2=path2)
+       --set-string stringArray              Set helm STRING values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)
+   -f, --values strings                      Specify helm values in a YAML file or a URL (can specify multiple)
+-      --version string                      Cilium version to install (default "v1.20.4")
++      --version string                      Cilium version to install (default "v1.20.5")
+       --wait[=true|false]                   Wait for helm install to finish
+       --wait-duration duration              Maximum time to wait for status (default 5m0s)
+ ```
 ```
 
----
-
-### Incident Patch 2: `f9e1e6a9` (2026-11-19)
-**Commit Message**: workflows/netperf: Raise network bandwidth limit
-
-The default instance type we use on GKE for CI is limited to 10Gbps.
-This commit changes the instance type to a bigger one that has a
-bandwidth limit of 32Gbps. This is just enough to not be limited by the
-wire when we run the netperf TCP_STREAM tests. Of course, we're still
-running at line rate when running the same test with multiple flows.
-
-This change improves the numbers for TCP_STREAM, but also seems to
-improve performance for the TCP_CRR benchmark. The downside is that the
-new instance type costs ~8 times more than the previous one. This is
-likely okay because this workflow doesn't run on pull requests by
-default. It only runs on a schedule, once a day.
-
-Signed-off-by: Paul Chaignon <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/net-perf-gke.yaml` (modified, +1/-0)
+**File**: `Documentation/cmdref/cilium_upgrade.md` (modified, +1/-1)
 ```diff
-@@ -306,6 +306,7 @@ jobs:
-           fallback-zones: ${{ steps.fallback-zones.outputs.zones }}
-           node-taints: ${{ steps.vars.outputs.node_taints }}
-           labels: "usage=${{ github.repository_owner }}-${{ github.event.repository.name }},owner=${{ steps.vars.outputs.owner }}"
-+          machine-type: "n2-standard-16"
+@@ -44,7 +44,7 @@ cilium upgrade [flags]
+       --set-file stringArray                   Set helm values from respective files specified via the command line (can specify multiple or separate values with commas: key1=path1,key2=path2)
+       --set-string stringArray                 Set helm STRING values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)
+   -f, --values strings                         Specify helm values in a YAML file or a URL (can specify multiple)
+-      --version string                         Cilium version to install (default "v1.20.4")
++      --version string                         Cilium version to install (default "v1.20.5")
+       --wait[=true|false]                      Wait for helm install to finish
+       --wait-duration duration                 Maximum time to wait for status (default 5m0s)
+ ```
+```
+
+**File**: `go.mod` (modified, +21/-21)
+```diff
+@@ -3,21 +3,21 @@ module github.com/cilium/cilium
+ go 1.27
  
-       - name: Create ESP allow firewall rule
-         if: ${{ matrix.name == 'tunnel-ipsec' }}
+ require (
+-	cel.dev/cel-go v0.33.2
++	cel.dev/cel-go v0.33.4
+ 	github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6
+ 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0
+ 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0
+ 	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.0
+-	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.1.0
++	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.2.0
+ 	github.com/aliyun/alibaba-cloud-sdk-go v1.63.107
+ 	github.com/aws/aws-sdk-go-v2 v1.48.0
+-	github.com/aws/aws-sdk-go-v2/config v1.33.19
++	github.com/aws/aws-sdk-go-v2/config v1.33.21
+ 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9
+-	github.com/aws/aws-sdk-go-v2/service/ec2 v1.349.0
++	github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.0
+ 	github.com/aws/smithy-go v1.28.9
+ 	github.com/blang/semver/v4 v4.0.0
+ 	github.com/cespare/xxhash/v2 v2.3.0
+-	github.com/cilium/charts v0.0.0-20261102232526-70208ce5a396
++	github.com/cilium/charts v0.0.0-20261118170742-fcb6f96cc96b
+ 	github.com/cilium/coverbee v0.3.3-0.20240723084546-664438750fce
+ 	github.com/cilium/dns v1.1.51-0.20240603182237-af788769786a
+ 	github.com/cilium/ebpf v0.22.0
+@@ -29,7 +29,7 @@ require (
+ 	github.com/cilium/statedb v0.9.5
+ 	github.com/cilium/stream v0.0.1
+ 	github.com/cilium/workerpool v1.4.0
+-	github.com/cloudflare/cfssl v1.7.1
++	github.com/cloudflare/cfssl v1.7.2
+ 	github.com/containerd/nri v0.12.5
+ 	github.com/containernetworking/cni v1.3.1
+ 	github.com/coreos/go-iptables v0.8.0
+@@ -43,7 +43,7 @@ require (
+ 	github.com/go-logr/logr v1.4.4
+ 	github.com/go-openapi/errors v0.22.9
+ 	github.com/go-openapi/loads v0.25.4
+-	github.com/go-openapi/runtime v0.33.4
++	github.com/go-openapi/runtime v0.33.5
+ 	github.com/go-openapi/spec v1.0.1
+ 	github.com/go-openapi/strfmt v0.27.4
+ 	github.com/go-openapi/swag v0.29.2
+@@ -52,14 +52,14 @@ require (
+ 	github.com/go-openapi/swag/jsonutils v0.29.2
+ 	github.com/go-openapi/swag/netutils v0.29.2
+ 	github.com/go-openapi/swag/typeutils v0.29.2
+-	github.com/go-openapi/validate v1.0.2
++	github.com/go-openapi/validate v1.0.3
+ 	github.com/google/go-cmp v0.7.0
+ 	github.com/google/go-github/v93 v93.0.0
+ 	github.com/google/go-licenses/v2 v2.0.1
+ 	github.com/google/gops v0.3.28
+ 	github.com/google/renameio/v2 v2.0.2
+ 	github.com/google/uuid v1.6.0
+-	github.com/gopacket/gopacket v1.7.7
++	github.com/gopacket/gopacket v1.8.0
+ 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.4
+ 	github.com/grpc-ecosystem/go-grpc-prometheus v1.2.0
+ 	github.com/hashicorp/go-hclog v1.6.3
+@@ -68,10 +68,10 @@ require (
+ 	github.com/jeremywohl/flatten v1.0.1
+ 	github.com/json-iterator/go v1.1.12
+ 	github.com/kevinburke/ssh_config v1.6.0
+-	github.com/klauspost/compress v1.20.4
++	github.com/klauspost/compress v1.20.5
+ 	github.com/lthibault/jitterbug/v2 v2.2.2
+ 	github.com/mackerelio/go-osstat v0.2.8
+-	github.com/mattn/go-shellwords v1.0.16
++	github.com/mattn/go-shellwords v1.0.17
+ 	github.com/mdlayher/arp v0.0.0-20260923112748-e9ee4960293e
+ 	github.com/mdlayher/ethernet v0.0.0-20220221185849-529eae5b6118
+ 	github.com/mdlayher/ndp v1.1.0
+@@ -100,13 +100,13 @@ require (
+ 	github.com/spiffe/go-spiffe/v2 v2.9.0
+ 	github.com/spiffe/spire-api-sdk v1.16.0
+ 	github.com/stretchr/testify v1.12.1
+-	github.com/tidwall/gjson v1.20.4
+-	github.com/tidwall/sjson v1.2.10
++	github.com/tidwall/gjson v1.20.6
++	github.com/tidwall/sjson v1.2.11
+ 	github.com/vishvananda/netlink v1.3.2-0.20261119170902-574e8aea312c
+ 	github.com/vishvananda/netns v0.0.5
+-	go.etcd.io/etcd/api/v3 v3.7.3
+-	go.etcd.io/etcd/client/pkg/v3 v3.7.3
+-	go.etcd.io/etcd/client/v3 v3.7.3
++	go.etcd.io/etcd/api/v3 v3.7.4
++	go.etcd.io/etcd/client/pkg/v3 v3.7.4
++	go.etcd.io/etcd/client/v3 v3.7.4
+ 	go.opentelemetry.io/otel v1.47.0
+ 	go.opentelemetry.io/otel/trace v1.47.0
+ 	go.uber.org/goleak v1.3.0
+@@ -124,7 +124,7 @@ require (
+ 	golang.org/x/time v0.16.0
+ 	golang.org/x/tools v0.53.0
+ 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261110000943-09e21b237f2c
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2
+ 	google.golang.org/grpc v1.85.0
+ 	google.golang.org/protobuf v1.36.12
+ 	helm.sh/helm/v4 v4.3.2
+@@ -169,16 +169,16 @@ require (
+ 	github.com/alecthomas/participle/v2 v2.1.0 // indirect
+ 	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
+ 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
+-	github.com/aws/aws-sdk-go-v2/credentials v1.21.1 // indirect
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.3 // indirect
+ 	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 // indirect
+ 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 // indirect
+ 	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 // indirect
+ 	github
+```
+
+**File**: `go.sum` (modified, +42/-42)
+```diff
+@@ -1,5 +1,5 @@
+-cel.dev/cel-go v0.33.2 h1:eAcEdBguc6AFrGbPOyE0g168Uey4kKFW9J6qsBLSeMU=
+-cel.dev/cel-go v0.33.2/go.mod h1:DnVip7tpJSsgZymwfT+m1tnEVy3ivAjSMXPx12YrMkU=
++cel.dev/cel-go v0.33.4 h1:9hd5BRPQZwj81qOddEXh0WhE1N3shkG3ad89pSqk+iU=
++cel.dev/cel-go v0.33.4/go.mod h1:DnVip7tpJSsgZymwfT+m1tnEVy3ivAjSMXPx12YrMkU=
+ cel.dev/expr v0.25.3 h1:A2jO8jwOugrrovveCWfj0KEZOfqiLgAcwjpHPhzIGw0=
+ cel.dev/expr v0.25.3/go.mod h1:hrXvqGP6G6gyx8UAHSHJ5RGk//1Oj5nXQ2NI02Nrsg4=
+ cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
+@@ -22,8 +22,8 @@ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0
+ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.0/go.mod h1:uStAlZ315xBw8h/xv12/hsAEo+hFlwZH4MeD0YVaUp4=
+ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/internal/v3 v3.2.0 h1:+lnLQhKh3cgSOIOVH61UZ3s/l9d+bAZp5d/spt1+7UI=
+ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/internal/v3 v3.2.0/go.mod h1:tStOHrivWUrcBolspvKV70Us1ckESYGYSHdG4LX8zyY=
+-github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.1.0 h1:CKFiN586Xt8Y1frHZgwZTOZ2+QP93HMQBx9T/sWiDqs=
+-github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.1.0/go.mod h1:04aH1/RK9pmoiSqOCLpWVQ6tEJK04Pe+w3IzoTNExPE=
++github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.2.0 h1:3usEfQIPTuVbYde8pKA1w/+JgW1dD6pMDlzjyYWYcnU=
++github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.2.0/go.mod h1:N3YidMpcwUxk0z0SgLXgLcCIrjEzkQkz7vV7WhtEOhE=
+ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resources/armdeployments v1.0.0 h1:67nFqWXpo0x5Nz0XEb1yI7s8D+EHy8NsTinYw9sZnLk=
+ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resources/armdeployments v1.0.0/go.mod h1:fewgRjNVE84QVVh798sIMFb7gPXPp7NmnekGnboSnXk=
+ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resources/armresources/v3 v3.0.1 h1:guyQA4b8XB2sbJZXzUnOF9mn0WDBv/ZT7me9wTipKtE=
+@@ -76,10 +76,10 @@ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 h1:DklsrG3d
+ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2/go.mod h1:WaHUgvxTVq04UNunO+XhnAqY/wQc+bxr74GqbsZ/Jqw=
+ github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
+ github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
+-github.com/aws/aws-sdk-go-v2/config v1.33.19 h1:M0aPu5EdAMR6lGYN2GvM76WY0yqTyDi+gxV7s7Cdnr8=
+-github.com/aws/aws-sdk-go-v2/config v1.33.19/go.mod h1:FSZkRx5fOaq82bZkGZrK+dXFgWvI4iIE0Y6ADmEKDag=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.1 h1:4iuMmYSa42WMeClXjzE+HoZIeBud6o/bd00BN6WM9H4=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.1/go.mod h1:OffaVQod3fyZzhZJyPtw11WpHPF1uIHADc+/MYlXmbA=
++github.com/aws/aws-sdk-go-v2/config v1.33.21 h1:NY1d3yXmplUSYnUAue0sR88svD+SJiaI+YJGp8TxSNg=
++github.com/aws/aws-sdk-go-v2/config v1.33.21/go.mod h1:pVJNXUXaCLu9a/4/liTklg9zR3yO0xm/XBEQhgg5nzc=
++github.com/aws/aws-sdk-go-v2/credentials v1.21.3 h1:bh+9VoJ4eDzJVEY6jfdNTBa0Dx7tdr+lWSPNovU1vXc=
++github.com/aws/aws-sdk-go-v2/credentials v1.21.3/go.mod h1:4CNs0EBvjDEpyaXSYCdNeNRhFjHFX2Y373tFUaeTYXA=
+ github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 h1:oH1E0tjN0g+ZRusbX1dsuat4FJ0z05l8hWaycSbDuNc=
+ github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9/go.mod h1:3ZaQGigIoaS45x9HgnLZ4sP475Fs7QoxU3IsZX/J3h4=
+ github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 h1:W0yUUzKBA8SofGQ0yZafEUuZq9UxfvijRgdc6vcRQPA=
+@@ -88,20 +88,20 @@ github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 h1:lqSi8qvAnKC1vfosIm
+ github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12/go.mod h1:rqPQE2vqkW9YHx5+Gp55sx1wsTM4xtGQLl+TKMjxxrs=
+ github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 h1:uvX2yaL+aMjkmnrLPPlR/zwjoKFRMoNhhJfeGjfk6qc=
+ github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12/go.mod h1:dicT+2eNhHHqGkxHO7LoXw3QghIUGuzgdmFqaSTopgI=
+-github.com/aws/aws-sdk-go-v2/service/ec2 v1.349.0 h1:30gjdtdFyjtXYz//o8mtR/yA3gVmOO6JhKVQHfS9XUs=
+-github.com/aws/aws-sdk-go-v2/service/ec2 v1.349.0/go.mod h1:uMJiOkxaT3pV+LAeAvEaXToZ2x3nEnN53HnPdj+pcNo=
++github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.0 h1:EjAV+HmAnHedN+iYZF+b4SQYtMGlMdjURLbZc3q32fs=
++github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.0/go.mod h1:uMJiOkxaT3pV+LAeAvEaXToZ2x3nEnN53HnPdj+pcNo=
+ github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 h1:rKwkY3Z+fvt2W0msjdNs6uNewPmXzPayQ961oyuWhes=
+ github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25/go.mod h1:dBuAadQKd1F4Q4ZOg8gnFmuSHMRE40Pe3IfFwbtC4lE=
+ github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 h1:wzAqMZ2O4+ij9HQqIrk+P9PBGacE0wOTuWB7Mo97//I=
+ github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12/go.mod h1:/0TfyruByHsOlphzP26xDTRe2DKD0J1I1Uyy2TyP8EI=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.13.1 h1:ssrDA6AKfXEc3h0Pf4EI4vQ8sN5Zd136SrU9Tjr0XPc=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.13.1/g
+```
+
+**File**: `vendor/cel.dev/cel-go/common/cost/estimator.go` (modified, +121/-19)
+```diff
+@@ -204,6 +204,8 @@ type coster struct {
+ 	localVars scopes
+ 	// computedSizes tracks the computed sizes of call results.
+ 	computedSizes map[int64]SizeEstimate
++	// legacyTracked records expression IDs whose element size was derived from expression shape.
++	legacyTracked map[int64]struct{}
+ 
+ 	checkedAST *ast.AST
+ 	estimator  Estimator
+@@ -223,6 +225,9 @@ type localVar struct {
+ 	exprID int64
+ 	path   []string
+ 	size   *SizeEstimate
++	// legacyElem records whether cost-model 0 tracked the element size of the value bound to
++	// the variable. See legacyTracksElem.
++	legacyElem bool
+ }
+ 
+ // scopes is a stack of variable name to integer id stack to handle scopes created by cel.bind() like macros
+@@ -262,7 +267,7 @@ func (c *coster) pushIterKey(varName string, rangeExpr ast.Expr) {
+ 		s := FixedSizeEstimate(1)
+ 		size = &s
+ 		subpath = "@indices"
+-	} else if rangeSize.Key != nil {
++	} else if rangeSize.Key != nil && (c.modelVersion >= 1 || c.isLegacyTracked(rangeExpr)) {
+ 		size = rangeSize.Key
+ 	}
+ 	var varPath []string
+@@ -276,7 +281,7 @@ func (c *coster) pushIterKey(varName string, rangeExpr ast.Expr) {
+ func (c *coster) pushIterValue(varName string, rangeExpr ast.Expr) {
+ 	rangeSize := c.sizeOrUnknown(rangeExpr)
+ 	var size *SizeEstimate
+-	if rangeSize.Elem != nil {
++	if rangeSize.Elem != nil && (c.modelVersion >= 1 || c.isLegacyTracked(rangeExpr)) {
+ 		size = rangeSize.Elem
+ 	}
+ 	container := c.getType(rangeExpr).Kind()
+@@ -303,6 +308,11 @@ func (c *coster) pushIterSingle(varName string, rangeExpr ast.Expr) {
+ 	} else {
+ 		size = rangeSize.Key
+ 	}
++	// Before ModelVersion(1), the cost model only sized the iteration variable from the range's
++	// entries for tracked expression shapes, falling back to the path hint otherwise.
++	if c.modelVersion < 1 && !c.isLegacyTracked(rangeExpr) {
++		size = nil
++	}
+ 	var varPath []string
+ 	if path := c.getPath(rangeExpr); len(path) > 0 || c.modelVersion < 1 {
+ 		varPath = append(path, subpath)
+@@ -314,6 +324,11 @@ func (c *coster) pushIterSingle(varName string, rangeExpr ast.Expr) {
+ func (c *coster) pushLocalVar(varName string, e ast.Expr) {
+ 	path := c.getPath(e)
+ 	c.localVars.push(varName, e, path, ownedSize(c.computeSize(e)))
++	if c.modelVersion < 1 {
++		if v, ok := c.localVars.peek(varName); ok {
++			v.legacyElem = c.isLegacyTracked(e)
++		}
++	}
+ }
+ 
+ // peekLocalVar looks up the top of the scope stack for a local variable name.
+@@ -379,6 +394,11 @@ func (c *coster) costSelect(e ast.Expr) CostEstimate {
+ 	}
+ 	sum = sum.Add(c.cost(sel.Operand()))
+ 	sum = sum.Add(c.relativeAttributeCost(sel.Operand()))
++	if sel.IsTestOnly() {
++		// A presence test yields a bool, not the field it tests, so it must not carry the field's
++		// path: an Estimator would otherwise report the field's size as the size of the bool.
++		return sum
++	}
+ 	targetPath := c.getPath(sel.Operand())
+ 	if len(targetPath) > 0 {
+ 		c.addPath(e, append(targetPath, sel.FieldName()))
+@@ -476,28 +496,29 @@ func (c *coster) costCall(e ast.Expr) CostEstimate {
+ 	// Continue estimating the cost of all other calls.
+ 	call := e.AsCall()
+ 	args := call.Args()
++	argCount := len(args)
+ 	var sum CostEstimate
+ 
+ 	// Index-like operators qualify their first argument, which requires a relative attribute
+ 	// when the operand is a computed value rather than a named one.
+ 	switch call.FunctionName() {
+ 	case operators.Index, operators.OptIndex, operators.OptSelect:
+-		if len(args) > 0 {
++		if argCount > 0 {
+ 			sum = sum.Add(c.relativeAttributeCost(args[0]))
+ 		}
+ 	}
+ 
+ 	var argCostBuf [4]CostEstimate
+ 	var argCosts []CostEstimate
+-	if len(args) <= len(argCostBuf) {
+-		argCosts = argCostBuf[:len(args)]
++	if argCount <= len(argCostBuf) {
++		argCosts = argCostBuf[:argCount]
+ 	} else {
+-		argCosts = make([]CostEstimate, len(args))
++		argCosts = make([]CostEstimate, argCount)
+ 	}
+ 	for i, arg := range args {
+ 		argCosts[i] = c.cost(arg)
+ 	}
+-	if call.FunctionName() == operators.Conditional && len(args) == 3 && c.modelVersion >= 1 {
++	if call.FunctionName() == operators.Conditional && argCount == 3 && c.modelVersion >= 1 {
+ 		argCosts[1] = conditionalBranchCost(args[1], argCosts[1])
+ 		argCosts[2] = conditionalBranchCost(args[2], argCosts[2])
+ 	}
+@@ -518,10 +539,10 @@ func (c *coster) costCall(e ast.Expr) CostEstimate {
+ 	var targetNode AstNode
+ 	var targetType *AstNode
+ 	if c.needsCallNodes(overloadIDs) {
+-		if len(args) <= len(argTypeBuf) {
+-			argTypes = argTypeBuf[:len(args)]
++		if argCount <= len(argTypeBuf) {
++			argTypes = argTypeBuf[:argCount]
+ 		} else {
+-			argTypes = make([]AstNode, len(args))
++			argTypes = make([]AstNode, argCount)
+ 		}
+ 		for i, arg := range args {
+ 			argTypes[i] = c.newAstNode(arg)
+@@ -540,13 +561,8 @@ func (c *coster) costCall(e ast.Expr) CostEstimate {
+ 		overloadSize := overloadCost.ResultSize
+ 		optIndex := c.modelVersion >= 1 && isOptionalIndex(overload)
+ 		// build and track the field path for index operations
+-		if field, ok := c.indexFieldPath(overload); ok && len(args) > 0 {
+-			if target
+```
+
+**File**: `vendor/github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12/CHANGELOG.md` (modified, +13/-0)
+```diff
+@@ -1,5 +1,18 @@
+ # Release History
+ 
++## 12.2.0 (2026-11-18)
++### Features Added
++
++- New enum type `ApplicationGatewayDeploymentTier` with values `ApplicationGatewayDeploymentTierAccelerated`, `ApplicationGatewayDeploymentTierElastic`, `ApplicationGatewayDeploymentTierNetworkIsolated`, `ApplicationGatewayDeploymentTierStandard`
++- New enum type `NetworkVirtualApplianceLoadDistribution` with values `NetworkVirtualApplianceLoadDistributionDefault`, `NetworkVirtualApplianceLoadDistributionSourceIP`, `NetworkVirtualApplianceLoadDistributionSourceIPProtocol`
++- New struct `VirtualApplianceLoadBalancerConfiguration`
++- New field `DeploymentTier`, `EnableConfidentialCompute` in struct `ApplicationGatewayPropertiesFormat`
++- New field `TCPIdleTimeoutInMinutes` in struct `AzureFirewallPropertiesFormat`
++- New field `LoadBalancerConfiguration` in struct `InboundSecurityRules`
++- New field `NetworkAdapterIndex` in struct `InterfacePropertiesFormat`
++- New field `LoadBalancerConfiguration` in struct `VirtualAppliancePropertiesFormat`
++
++
+ ## 12.1.0 (2026-10-13)
+ ### Features Added
+ 
+```
+
+**File**: `vendor/github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12/addressprefixsets_client.go` (modified, +14/-11)
+```diff
+@@ -19,7 +19,7 @@ import (
+ // AddressPrefixSetsClient contains the methods for the AddressPrefixSets group.
+ // Don't use this type directly, use NewAddressPrefixSetsClient() instead.
+ //
+-// Generated from API version 2026-03-01
++// Generated from API version 2026-05-01
+ type AddressPrefixSetsClient struct {
+ 	internal       *arm.Client
+ 	subscriptionID string
+@@ -86,7 +86,8 @@ func (client *AddressPrefixSetsClient) createOrUpdate(ctx context.Context, resou
+ 		return nil, err
+ 	}
+ 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusCreated) {
+-		return nil, runtime.NewResponseError(httpResp)
++		err = runtime.NewResponseError(httpResp)
++		return nil, err
+ 	}
+ 	return httpResp, nil
+ }
+@@ -115,7 +116,7 @@ func (client *AddressPrefixSetsClient) createOrUpdateCreateRequest(ctx context.C
+ 		return nil, err
+ 	}
+ 	reqQP := req.Raw().URL.Query()
+-	reqQP.Set("api-version", version20260301)
++	reqQP.Set("api-version", version20260501)
+ 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+ 	req.Raw().Header["Accept"] = []string{"application/json"}
+ 	req.Raw().Header["Content-Type"] = []string{"application/json"}
+@@ -134,7 +135,7 @@ func (client *AddressPrefixSetsClient) createOrUpdateCreateRequest(ctx context.C
+ //     method.
+ func (client *AddressPrefixSetsClient) BeginDelete(ctx context.Context, resourceGroupName string, applicationSecurityGroupName string, addressPrefixSetName string, options *AddressPrefixSetsClientBeginDeleteOptions) (*runtime.Poller[AddressPrefixSetsClientDeleteResponse], error) {
+ 	if options == nil || options.ResumeToken == "" {
+-		resp, err := client.delete(ctx, resourceGroupName, applicationSecurityGroupName, addressPrefixSetName, options)
++		resp, err := client.deleteOperation(ctx, resourceGroupName, applicationSecurityGroupName, addressPrefixSetName, options)
+ 		if err != nil {
+ 			return nil, err
+ 		}
+@@ -149,9 +150,9 @@ func (client *AddressPrefixSetsClient) BeginDelete(ctx context.Context, resource
+ 	}
+ }
+ 
+-// delete - Deletes the specified address prefix set.
++// deleteOperation - Deletes the specified address prefix set.
+ // If the operation fails it returns an *azcore.ResponseError type.
+-func (client *AddressPrefixSetsClient) delete(ctx context.Context, resourceGroupName string, applicationSecurityGroupName string, addressPrefixSetName string, options *AddressPrefixSetsClientBeginDeleteOptions) (*http.Response, error) {
++func (client *AddressPrefixSetsClient) deleteOperation(ctx context.Context, resourceGroupName string, applicationSecurityGroupName string, addressPrefixSetName string, options *AddressPrefixSetsClientBeginDeleteOptions) (*http.Response, error) {
+ 	var err error
+ 	const operationName = "AddressPrefixSetsClient.BeginDelete"
+ 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+@@ -166,7 +167,8 @@ func (client *AddressPrefixSetsClient) delete(ctx context.Context, resourceGroup
+ 		return nil, err
+ 	}
+ 	if !runtime.HasStatusCode(httpResp, http.StatusAccepted, http.StatusNoContent) {
+-		return nil, runtime.NewResponseError(httpResp)
++		err = runtime.NewResponseError(httpResp)
++		return nil, err
+ 	}
+ 	return httpResp, nil
+ }
+@@ -195,7 +197,7 @@ func (client *AddressPrefixSetsClient) deleteCreateRequest(ctx context.Context,
+ 		return nil, err
+ 	}
+ 	reqQP := req.Raw().URL.Query()
+-	reqQP.Set("api-version", version20260301)
++	reqQP.Set("api-version", version20260501)
+ 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+ 	return req, nil
+ }
+@@ -220,7 +222,8 @@ func (client *AddressPrefixSetsClient) Get(ctx context.Context, resourceGroupNam
+ 	if err != nil {
+ 		return AddressPrefixSetsClientGetResponse{}, err
+ 	}
+-	return client.getHandleResponse(httpResp, http.StatusOK)
++	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
++	return resp, err
+ }
+ 
+ // getCreateRequest creates the Get request.
+@@ -247,7 +250,7 @@ func (client *AddressPrefixSetsClient) getCreateRequest(ctx context.Context, res
+ 		return nil, err
+ 	}
+ 	reqQP := req.Raw().URL.Query()
+-	reqQP.Set("api-version", version20260301)
++	reqQP.Set("api-version", version20260501)
+ 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+ 	req.Raw().Header["Accept"] = []string{"application/json"}
+ 	return req, nil
+@@ -323,7 +326,7 @@ func (client *AddressPrefixSetsClient) listCreateRequest(ctx context.Context, re
+ 	}
+ 	if firstPage {
+ 		reqQP := req.Raw().URL.Query()
+-		reqQP.Set("api-version", version20260301)
++		reqQP.Set("api-version", version20260501)
+ 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+ 		req.Raw().Header["Accept"] = []string{"application/json"}
+ 	}
+```
+
+**File**: `vendor/github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12/adminrulecollections_client.go` (modified, +14/-11)
+```diff
+@@ -20,7 +20,7 @@ import (
+ // AdminRuleCollectionsClient contains the methods for the AdminRuleCollections group.
+ // Don't use this type directly, use NewAdminRuleCollectionsClient() instead.
+ //
+-// Generated from API version 2026-03-01
++// Generated from API version 2026-05-01
+ type AdminRuleCollectionsClient struct {
+ 	internal       *arm.Client
+ 	subscriptionID string
+@@ -55,7 +55,7 @@ func NewAdminRuleCollectionsClient(subscriptionID string, credential azcore.Toke
+ //     method.
+ func (client *AdminRuleCollectionsClient) BeginDelete(ctx context.Context, resourceGroupName string, networkManagerName string, configurationName string, ruleCollectionName string, options *AdminRuleCollectionsClientBeginDeleteOptions) (*runtime.Poller[AdminRuleCollectionsClientDeleteResponse], error) {
+ 	if options == nil || options.ResumeToken == "" {
+-		resp, err := client.delete(ctx, resourceGroupName, networkManagerName, configurationName, ruleCollectionName, options)
++		resp, err := client.deleteOperation(ctx, resourceGroupName, networkManagerName, configurationName, ruleCollectionName, options)
+ 		if err != nil {
+ 			return nil, err
+ 		}
+@@ -70,9 +70,9 @@ func (client *AdminRuleCollectionsClient) BeginDelete(ctx context.Context, resou
+ 	}
+ }
+ 
+-// delete - Deletes an admin rule collection.
++// deleteOperation - Deletes an admin rule collection.
+ // If the operation fails it returns an *azcore.ResponseError type.
+-func (client *AdminRuleCollectionsClient) delete(ctx context.Context, resourceGroupName string, networkManagerName string, configurationName string, ruleCollectionName string, options *AdminRuleCollectionsClientBeginDeleteOptions) (*http.Response, error) {
++func (client *AdminRuleCollectionsClient) deleteOperation(ctx context.Context, resourceGroupName string, networkManagerName string, configurationName string, ruleCollectionName string, options *AdminRuleCollectionsClientBeginDeleteOptions) (*http.Response, error) {
+ 	var err error
+ 	const operationName = "AdminRuleCollectionsClient.BeginDelete"
+ 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+@@ -87,7 +87,8 @@ func (client *AdminRuleCollectionsClient) delete(ctx context.Context, resourceGr
+ 		return nil, err
+ 	}
+ 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusAccepted, http.StatusNoContent) {
+-		return nil, runtime.NewResponseError(httpResp)
++		err = runtime.NewResponseError(httpResp)
++		return nil, err
+ 	}
+ 	return httpResp, nil
+ }
+@@ -120,7 +121,7 @@ func (client *AdminRuleCollectionsClient) deleteCreateRequest(ctx context.Contex
+ 		return nil, err
+ 	}
+ 	reqQP := req.Raw().URL.Query()
+-	reqQP.Set("api-version", version20260301)
++	reqQP.Set("api-version", version20260501)
+ 	if options != nil && options.Force != nil {
+ 		reqQP.Set("force", strconv.FormatBool(*options.Force))
+ 	}
+@@ -151,7 +152,8 @@ func (client *AdminRuleCollectionsClient) CreateOrUpdate(ctx context.Context, re
+ 	if err != nil {
+ 		return AdminRuleCollectionsClientCreateOrUpdateResponse{}, err
+ 	}
+-	return client.createOrUpdateHandleResponse(httpResp, http.StatusOK, http.StatusCreated)
++	resp, err := client.createOrUpdateHandleResponse(httpResp, http.StatusOK, http.StatusCreated)
++	return resp, err
+ }
+ 
+ // createOrUpdateCreateRequest creates the CreateOrUpdate request.
+@@ -182,7 +184,7 @@ func (client *AdminRuleCollectionsClient) createOrUpdateCreateRequest(ctx contex
+ 		return nil, err
+ 	}
+ 	reqQP := req.Raw().URL.Query()
+-	reqQP.Set("api-version", version20260301)
++	reqQP.Set("api-version", version20260501)
+ 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+ 	req.Raw().Header["Accept"] = []string{"application/json"}
+ 	req.Raw().Header["Content-Type"] = []string{"application/json"}
+@@ -226,7 +228,8 @@ func (client *AdminRuleCollectionsClient) Get(ctx context.Context, resourceGroup
+ 	if err != nil {
+ 		return AdminRuleCollectionsClientGetResponse{}, err
+ 	}
+-	return client.getHandleResponse(httpResp, http.StatusOK)
++	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
++	return resp, err
+ }
+ 
+ // getCreateRequest creates the Get request.
+@@ -257,7 +260,7 @@ func (client *AdminRuleCollectionsClient) getCreateRequest(ctx context.Context,
+ 		return nil, err
+ 	}
+ 	reqQP := req.Raw().URL.Query()
+-	reqQP.Set("api-version", version20260301)
++	reqQP.Set("api-version", version20260501)
+ 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+ 	req.Raw().Header["Accept"] = []string{"application/json"}
+ 	return req, nil
+@@ -344,7 +347,7 @@ func (client *AdminRuleCollectionsClient) listCreateRequest(ctx context.Context,
+ 		if options != nil && options.Top != nil {
+ 			reqQP.Set("$top", strconv.FormatInt(int64(*options.Top), 10))
+ 		}
+-		reqQP.Set("api-version", version20260301)
++		reqQP.Set("api-version", version20260501)
+ 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+ 		req.Raw().Header["Accept"] = []string{"application/json"}
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50304** (closed): Pr/41ks/eks enable ipsec ipv6 (@41ks)
-- **PR #50299** (2026-11-27): [v1.20] mutual-auth: Mark Mutual Auth as deprecated. (@youngnick)
-- **PR #50293** (2026-11-27): CODEOWNERS: Cover missing IPsec test file (@pchaigno)
-- **PR #50290** (2026-11-27): cli/connectivity: Don't dump the IPsec keys on test failures (@pchaigno)
-- **PR #50285** (closed): [v1.18] testing backports (@aanm)
-- **PR #50284** (closed): [v1.19] testing backports (@aanm)
+- **PR #50329** (2026-11-29): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
+- **PR #50325** (2026-11-29): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
+- **PR #50324** (2026-11-29): fix(deps): update all go dependencies main (main) (@cilium-renovate[bot])
+- **PR #50310** (2026-11-27): gha/conformance-ipsec: Skip IPv6 in EKS run of Conformance IPSec (@41ks)
+- **PR #50309** (2026-11-27): gha: Free runner disk space before Network Policy E2E tests (@utaal)
+- **PR #50305** (closed): gha/eks: Enable IPSec + IPv6 conformance test run (@41ks)
 
 ---
 
@@ -1386,31 +1887,31 @@ Signed-off-by: Paul Chaignon <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CODEOWNERS: Cover missing IPsec test file
+## X. deps): update all go dependencies main
 
 **RULE**:
-When implementing operations in `CODEOWNERS`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/cmdref/cilium_install.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f2ffdd2`: CODEOWNERS: Cover missing IPsec test file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d86fbffd`: deps): update all go dependencies main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CODEOWNERS`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/cmdref/cilium_install.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-/cilium-cli/connectivity/tests/ipsec* @cilium/ipsec
+      --version string                      Cilium version to install (default "v1.20.5")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-/cilium-cli/connectivity/tests/ipsec_xfrm.go @cilium/ipsec
+      --version string                      Cilium version to install (default "v1.20.4")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f2ffdd2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d86fbffd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

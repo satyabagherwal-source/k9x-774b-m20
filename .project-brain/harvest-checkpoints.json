@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T04:02:06.403Z",
+  "last_updated": "2026-11-29T04:10:59.624Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "06c1637370e6113890794cc288788fbfaa5582b047bbbc82c61e904597413ccf",
-      "verified_at": "2026-11-27T16:52:06.828Z",
+      "content_hash": "3a45749fe18dc2bfdf86e7a3ebe2b994ccdf85b1fb655f31fbf43d929921c1ee",
+      "verified_at": "2026-11-29T04:10:59.623Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T16:52:06.828Z"
+      "last_updated": "2026-11-29T04:10:59.623Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -17616,14 +17616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-burner22-numbat",
-      "content_hash": "ca939786dd3bda386c709350bcfd44f80d25ac6b3a4588be8e56091307968332",
-      "verified_at": "2026-11-25T14:32:16.977Z",
+      "content_hash": "20759cc776f38595060a492611dae71967630d23a4eb42d40ee3ffc3eb590fbe",
+      "verified_at": "2026-11-29T04:10:48.051Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T14:32:16.977Z"
+      "last_updated": "2026-11-29T04:10:48.051Z"
     },
     "FusionCow/Sulphur-3": {
       "repository": "FusionCow/Sulphur-3",

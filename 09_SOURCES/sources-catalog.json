@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "d74ff6dc",
+    "sourceVersion": "8cce3eb1",
     "license": "Apache-2.0",
-    "contentHash": "06c1637370e6113890794cc288788fbfaa5582b047bbbc82c61e904597413ccf",
-    "lastHarvestedAt": "2026-11-27T16:52:06.817Z",
+    "contentHash": "3a45749fe18dc2bfdf86e7a3ebe2b994ccdf85b1fb655f31fbf43d929921c1ee",
+    "lastHarvestedAt": "2026-11-29T04:10:59.615Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -11705,8 +11705,8 @@
     "sourceUrl": "https://huggingface.co/burner22/numbat",
     "sourceVersion": "hf-burner22-numbat",
     "license": "Open-Source",
-    "contentHash": "ca939786dd3bda386c709350bcfd44f80d25ac6b3a4588be8e56091307968332",
-    "lastHarvestedAt": "2026-11-25T14:32:16.961Z",
+    "contentHash": "20759cc776f38595060a492611dae71967630d23a4eb42d40ee3ffc3eb590fbe",
+    "lastHarvestedAt": "2026-11-29T04:10:48.042Z",
     "learningId": "learn-huggingface-burner22-numbat"
   },
   "hf-fusioncow-sulphur-3": {

@@ -14276,3 +14276,5 @@ Every entry in this ledger must capture:
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `1e21e539` | Multi-dimensional audit evidence | 2026-11-29T03:44:23.431Z |
 | `learn-huggingface-sulphurai-sulphur-3` | `https://huggingface.co/SulphurAI/Sulphur-3` | `hf-sulphur` | Multi-dimensional audit evidence | 2026-11-29T03:52:24.444Z |
 | `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-11-29T04:02:06.391Z |
+| `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-11-29T04:10:48.042Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `8cce3eb1` | Multi-dimensional audit evidence | 2026-11-29T04:10:59.615Z |
