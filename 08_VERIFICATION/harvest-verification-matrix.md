@@ -14312,3 +14312,4 @@
 | `CYCLE-20261129-GVW9` | `2026-11-29T09:41:52.377Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11231` | Yes (`6ed92065...`) |
 | `CYCLE-20261129-GZMP` | `2026-11-29T09:41:57.217Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11232` | Yes (`2e6391e4...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T09:42:34.454Z` | `topgrade-rs-topgrade` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1D25D05E` [Domain D] | Yes (`13c723a5...`) |
+| `CYCLE-20261129-9WEO` | `2026-11-29T10:04:26.064Z` | `Viggle/Viggle-Remake` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md` | Yes (`54c99a8a...`) |

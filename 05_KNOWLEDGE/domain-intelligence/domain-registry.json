@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T09:42:37.100Z",
+  "last_updated": "2026-11-29T10:04:31.642Z",
   "total_records": 2958,
   "domains": {
     "A": {
@@ -26197,8 +26197,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Viggle-Remake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-viggle-remake-research-knowledge-intelligence-viggle-viggle-remake-cor.md",
       "repository": "Viggle/Viggle-Remake",
-      "content_hash": "c5f8336b96f9e7e109a7e34708d5d18b25d9769a96fe4b65e91d5a1ec45ae591",
-      "created_at": "2026-11-26T01:45:06.310Z"
+      "content_hash": "14944995699d01570a138fb62a9c706d29e2c1247c0d080c91092ec007bdc036",
+      "created_at": "2026-11-29T10:04:26.318Z"
     },
     "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-core-invariants",
@@ -26215,8 +26215,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-viggle-remake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-viggle-remake-learnings-research-knowledge-intelligence-hf-viggle-vigg.md",
       "repository": "hf-viggle-viggle-remake-learnings",
-      "content_hash": "c378b12a51f3bb73a48e6b9681c861b1d96b50c9cb06e02ae0b4e2a2bb133250",
-      "created_at": "2026-11-26T01:45:18.257Z"
+      "content_hash": "4f45178452cee3eabd94e3b35f0aa88c9dc643ef07a9b9bb5eb35d38deb08abe",
+      "created_at": "2026-11-29T10:04:29.513Z"
     },
     "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants",
@@ -27945,8 +27945,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c9c15a7f33d722eb27a91b032d5a6afcf42d120a54703493f4e8fb8719b80291",
-      "created_at": "2026-11-29T07:40:04.404Z"
+      "content_hash": "2d61ad2820c51dc277017e04f81d11fdfe159da39062c063ea1b65b6fafc73e2",
+      "created_at": "2026-11-29T10:04:30.452Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -34088,8 +34088,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c7d183116f26cdd9cb69c9cd7d5fd221d8c30ffa1acda64b71a35575ee256f60",
-      "created_at": "2026-11-29T09:18:12.247Z"
+      "content_hash": "1ff2df7dbd311a75a8d2008aa50169d0fae46e1ee823f64217bcb6b9be9457e8",
+      "created_at": "2026-11-29T10:04:31.642Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

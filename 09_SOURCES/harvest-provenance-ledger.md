@@ -14345,3 +14345,4 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `d5904b3a` | Multi-dimensional audit evidence | 2026-11-29T09:41:52.382Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `a340b121` | Multi-dimensional audit evidence | 2026-11-29T09:41:57.222Z |
 | `learn-dom-d-1d25d05e` | `project://topgrade-rs-topgrade` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md` | 2026-11-29T09:42:34.454Z |
+| `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-11-29T10:04:26.069Z |
