@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "798b8928",
+    "sourceVersion": "f4114e43",
     "license": "NOASSERTION",
-    "contentHash": "93152c6fe23ef0305f2a27249dfa8f2d5194ae6602193de3660a961534734b3b",
-    "lastHarvestedAt": "2026-11-29T16:55:29.096Z",
+    "contentHash": "9a911e2dc95ac7be2d66a81f1c2533b3a2021ab47178dcde2417cce25158371b",
+    "lastHarvestedAt": "2026-11-29T19:56:05.216Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -11913,10 +11913,10 @@
     "repository": "matthart1983/netwatch",
     "platform": "github",
     "sourceUrl": "https://github.com/matthart1983/netwatch",
-    "sourceVersion": "b2780b05",
+    "sourceVersion": "b9c96faa",
     "license": "MIT",
-    "contentHash": "b5282a21b43ea1af48c7817417bc271e0b4409d1c8c9b4d2254b3d6f243911ea",
-    "lastHarvestedAt": "2026-11-22T18:21:28.002Z",
+    "contentHash": "b4488ef9b3fbb91f4a774325e208036fc25fae03b82b09bd965bec58af82a718",
+    "lastHarvestedAt": "2026-11-29T19:55:49.721Z",
     "learningId": "learn-github-matthart1983-netwatch"
   },
   "hf-prunaai-p-h3-image-comfy": {
@@ -12765,8 +12765,8 @@
     "sourceUrl": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
     "sourceVersion": "hf-maxwell-model-maxwell-v1-flash",
     "license": "Open-Source",
-    "contentHash": "ac49f93f503bcc84931a5f982984eb4723b65b6b768a3c0ddbfb5fce64c38829",
-    "lastHarvestedAt": "2026-11-26T07:00:49.653Z",
+    "contentHash": "dc659b6b4984e047437318d01396fb4b236b32eea2915bdacc42badc2dba9b78",
+    "lastHarvestedAt": "2026-11-29T19:55:48.436Z",
     "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash"
   },
   "hf-minimaxai-minimax-h3-image-pe": {

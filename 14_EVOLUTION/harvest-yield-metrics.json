@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T19:46:49.815Z",
-  "total_cycles_completed": 13643,
-  "total_learnings_persisted": 13643,
-  "total_rules_promoted": 12207,
+  "last_updated": "2026-11-29T19:56:05.221Z",
+  "total_cycles_completed": 13646,
+  "total_learnings_persisted": 13646,
+  "total_rules_promoted": 12208,
   "history": [
-    {
-      "timestamp": "2026-11-28T23:19:06.606Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T23:28:24.702Z",
-      "repository": "briaai/Fibo-2.0-dev",
-      "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T23:28:33.461Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T23:28:40.957Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1382,27 @@
       "repository": "nex-agi/Nex-N2.6",
       "learningId": "learn-huggingface-nex-agi-nex-n2-6",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T19:55:48.442Z",
+      "repository": "maxwell-model/Maxwell-V1-Flash",
+      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T19:55:49.748Z",
+      "repository": "matthart1983/netwatch",
+      "learningId": "learn-github-matthart1983-netwatch",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T19:56:05.221Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

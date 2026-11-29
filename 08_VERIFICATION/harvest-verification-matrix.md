@@ -14392,3 +14392,7 @@
 | `CYCLE-20261129-R5RB` | `2026-11-29T19:37:43.655Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`98518fb1...`) |
 | `CYCLE-20261129-RIOT` | `2026-11-29T19:38:00.413Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`12c1dd4e...`) |
 | `CYCLE-20261129-2V64` | `2026-11-29T19:46:49.804Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | Yes (`bf2583b0...`) |
+| `CYCLE-20261129-EES0` | `2026-11-29T19:55:48.432Z` | `maxwell-model/Maxwell-V1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | Yes (`dc659b6b...`) |
+| `CYCLE-20261129-EFRO` | `2026-11-29T19:55:49.716Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md` | Yes (`b4488ef9...`) |
+| `CYCLE-20261129-ERQ3` | `2026-11-29T19:56:05.211Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11269` | Yes (`9a911e2d...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T19:56:35.237Z` | `matthart1983-netwatch` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7C937564` [Domain D] | Yes (`980e28b4...`) |

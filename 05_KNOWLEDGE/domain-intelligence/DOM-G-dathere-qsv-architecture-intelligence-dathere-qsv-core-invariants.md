@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "798b8928",
+  "source_version": "f4114e43",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T16:55:29.450Z",
+  "timestamp": "2026-11-29T19:56:05.467Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `798b8928`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T16:55:29.450Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `f4114e43`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T19:56:05.467Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T16:55:27.534Z  
+> **Harvest Timestamp**: 2026-11-29T19:56:03.982Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2293,248 +2293,190 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `798b8928` (2026-11-29)
-**Commit Message**: bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0) (#5136)
+### Incident Patch 1: `f4114e43` (2026-11-29)
+**Commit Message**: fix(stats): skip NaN cells in float min/max (#5137)
 
-* bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0)
+* fix(stats): skip NaN cells in float min/max
 
-Each pair does exactly the same work, reads columns the same way
-(col['...']) and writes byte-identical output, so it isolates the cost
-of the interpreter:
-- luau_passthrough / py_passthrough: `map x 1`, per-row overhead
-- luau_upper / py_upper: uppercase one column
-- luau_distance / py_distance: parse two floats, sqrt, format
-  (distance.luau, distance_py.py)
-New luau benchmarks also pair with existing py ones:
-- luau_filter_col / py_filter: the same col['Location'] == '' expression
-- luau_dateformat / py_dateformat: one day-of-week column (dt_dow.luau);
-  LuaDate vs Python's datetime, so it compares date libraries too
+A "NaN" cell at the start of a Float column seeded both min and max, and
+every later comparison against NaN is false, so both stayed NaN. A NaN
+later on broke sort_order/sortiness, and the parallel merge was
+order-dependent (a NaN-first chunk could pin the merged result).
 
-Every new benchmark has a --verify check: maps keep all rows and append
-their column; filters return exactly 254,695 rows.
+Skip NaN in the TFloat arm of TypedMinMax, as the mean, sum and
+quantiles already do. An all-NaN column now reports empty
+min/max/range/sort_order, like an all-null column.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* bench: run both sides of the luau/py pairs on qsv_py_bin; tighter checks
+* docs(changelog): stats NaN min/max fix (#5137) [skip ci]
 
-From review:
-- both sides of each pair now run on the Python-enabled $qsv_py_bin, so
-  the PGO-built $qsv_bin doesn't skew the comparison; the comment says
-  they time the whole c
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): correct schema note for #5137 [skip ci]
+
+schema omitted the bounds when stats returned NaN; it did not emit them.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(stats): document NaN skipping in min/max; correct sort_order claim
+
+STATS_DEFINITIONS now notes that min/max/range/sort_order/sortiness
+skip NaN. Verified against 29.0.0: a NaN after the first row did NOT
+break sort_order (only a leading NaN and all-NaN columns were wrong),
+so the CHANGELOG and
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ## [Unreleased]
+@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `sqlp`, `joinp --sql-filter`, `profile`, `scoresql`: new `QSV_SQL_DISABLE_FILE_WRITES` environment variable. When set, Polars SQL's `COPY ... TO` fails with "writing files is disabled by QSV_SQL_DISABLE_FILE_WRITES" and writes nothing; reading files and `--output` are unaffected. Without it, `COPY ... TO` can write any path the query names. The qsv MCP server sets it in plugin mode (Cowork and the Claude Code plugin). ([#5081](https://github.com/dathere/qsv/pull/5081))
  
- ### Added
-+- **`scripts/benchmarks.sh` 10.2.0: matched `luau` vs `py` benchmarks** ([#5136](https://github.com/dathere/qsv/pull/5136)). Each pair does exactly the same work, reads columns the same way (`col['...']`) and writes byte-identical output: `luau_passthrough`/`py_passthrough` (`map x 1`, per-row overhead), `luau_upper`/`py_upper` (uppercase one column) and `luau_distance`/`py_distance` (parse two floats, square root, format). Two new luau benchmarks pair with existing py ones: `luau_filter_col` with `py_filter` (the same `col['Location'] == ''` expression) and `luau_dateformat` with `py_dateformat` (one day-of-week column; LuaDate vs Python's datetime, so it compares the date libraries too). The existing mirrors weren't like for like: `py_dateformat` computes one column where `luau_multi` computes three, and `py_filter` reads `col['Location']` where `luau_filter` reads the `Location` global. Both sides of every pair run on the Python-enabled binary (`qsv_py_bin`), so the PGO-built `qsv_bin` doesn't skew them, and they only run when it is available. They time the whole command: `py` also builds a dict of every column for each row, while `luau` binds values lazily. Every new benchmark checks its output: a map must keep all rows and fill its new column on as many rows as its source column, and the filter must return the rows with an empty Location, counted independently with `search`.
- - `timebucketp`: new Polars-powered command that buckets time-series data into time windows over a date, datetime or integer index column. Window mode (`--every`, `--period`, `--offset`) groups rows into fixed or overlapping windows that need not be calendar units (e.g. `--every 15m --period 1h`), with `--label`, `--closed`, `--start-by` (incl. a weekday) and `--boundaries`; `--rolling` instead gives each row a trailing `(index - period, index]` window. `--by` computes windows per group, and `--agg` takes several `func:column` aggregations at once (first, last, sum, min, max, mean, median, quantile@<p>, len), output as `<column>_<func>`. `--fill-gaps` also emits the empty windows between each group's first and last window (count, sum and len 0, other aggregations empty); it needs the default left labels, since window ends are not evenly spaced with calendar or overlapping periods. Ambiguous dates such as `01/03/2024` are read month-first like the rest of qsv (Polars alone reads them day-first), or day-first with `QSV_PREFER_DMY`; `--date-format` sets an explicit index format. An index that mixes dates and datetimes, as `datefmt` writes midnight values, is read as datetimes, its dates as midnight ([#5130](https://github.com/dathere/qsv/pull/5130), [#5131](https://github.com/dathere/qsv/pull/5131)). Text columns holding only dates are parsed the same way for min/max/mean/median/quantile, so they compare as dates rather than text, while first/last keep the values as written. Dates need 4-digit years unless `--date-format` is given (chrono would read `10/05/24` as the year 10). `--sorted` skips the sort for pre-sorted input, but still verifies the order: Polars' lazy `group_by_dynamic` does not check it without `--by` and silently builds wrong windows from unsorted input. Enables Polars' `dynamic_group_by` feature ([#5112](https://github.com/dathere/qsv/pull/5112)).
- - `sqlp`: new SQL from the Polars bump to `08b2814` (all failed on `93d31f0`): `INSERT INTO <table> VALUES ...` and `UPDATE <table> SET ...` on registered tables ([#30958](https://github.com/pola-rs/polars/pull/30958)), which change the table for the statements after them in a `.sql` script but never the input file; `COPY <table> FROM '<file>'`, which appends a file's rows to a table as in Postgres (give `(HEADER true)` for a file with a header row; without it the header is read as a data row, which fails on a numeric column) ([#30975](https://github.com/pola-rs/polars/pull/30975)); `UNNEST ... WITH ORDINALITY` ([#31017](https://github.com/pola-rs/polars/pull/31017)); window frames that end before the current row, e.g. `ROWS BETWEEN 2 PRECEDING AND 1 PRECEDING` ([#31022](https://github.com/pola-rs/polars/pull/31022)); `SHOW FUNCTIONS` ([#31002](https://github.com/pola-rs/polars/pull/31002)); and the functions `REGEXP_SUBSTR`, `JSON_EXTRACT_PATH` and `JSON_EXTRACT_PATH_TEXT` ([#31003](https://github.com/pola-rs/polars/pull/31003)). `RANDOM()` in `LIMIT`/`OFFSET` is drawn once, so it no longer fails ([#30944](https://github.com/pola-rs/polars/pull/30944)). `QSV_SQL_DISABLE_FILE_WRITES` still refuses `COPY ... TO`; it doesn't block `INSERT`, `UPDATE` or `COPY ... FROM`, which write no files (SQL could already read any file through `read_csv()`). ([#5111](https://github.com/dathere/qsv/pull/5111))
- - `validate`, `stats`: new `--quote`, `--escape` and `--no-quoting` options for reading CSV data quoted with another character (e.g. `'`), with quotes esc
+ ### Fixed
++- `stats`: `NaN` cells are now skipped by a Float column's `min`, `max`, `range`, `sort_order` and `sortiness`, as they already were by the mean, sum and quantiles ([#5137](https://github.com/dathere/qsv/pull/5137)). A leading `NaN` pinned both `min` and `max` at `NaN` for the whole column (`NaN,1,2` reported `min=NaN max=NaN`), and an indexed parallel run could differ by chunking. `schema` omitted `minimum`/`maximum` for such a column; it now infers them from the numeric values. An all-`NaN` column now has empty `min`/`max`/`range`/`sort_order` (it reported `NaN`, `NaN` and `Unsorted`), like an all-null column.
+ - `luau`: the MAIN script now reads a global's current value when a function changed it during the same row. With `--begin "count = 0; function inc() count = count + 1 end"` and `inc(); return count`, rows got 0, 1, 2… instead of 1, 2, 3…, because Luau resolved globals the chunk only reads when the chunk was loaded. The MAIN script is also loaded once instead of on every row, cutting 12–22% of instructions on NYC 311 1M (e.g. `luau map` with `string.gsub` 5.4 s → 4.2 s) ([#5133](https://github.com/dathere/qsv/pull/5133)).
+ - Help docs (`docs/help/*.md`): `<placeholder>` text such as `<file>`, `<column>` or `quantile@<p>` was read by GitHub as HTML, so it vanished from option tables, descriptions and examples (e.g. "Write output to  instead of stdout."), and `<p>` split table cells. The help generator now escapes it outside code spans, keeping its own `<br>`/`<ul>`/`<li>` tags and `<https://...>` links. `timebucketp`'s `--start-by` values were missing from its help doc, and its `--label` values ran together; both now render as lists ([#5132](https://github.com/dathere/qsv/pull/5132)).
+ - JSONL/NDJSON inputs: object and array values are written as their JSON text (e.g. `{"k": 1}`, `["a", "b"]`), so a file with nested values converts instead of failing with "CSV format does not support nested data". This also covers a nested key that first appears after the first 100 rows, which #5125's whole-file inference would otherwise have turned into that error (before #5125 such a key was silently dropped). A `.pschema.json` still decides the columns. The `sqlp` help also notes that only a query selecting a late `read_ndjson()` key fails, and that a `.pschema.json` can type a column as a date before `CAST` runs. ([#5127](https://github.com/dathere/qsv/pull/5127))
 ```
 
-**File**: `scripts/README.md` (modified, +13/-8)
+**File**: `docs/STATS_DEFINITIONS.md` (modified, +1/-1)
 ```diff
-@@ -28,14 +28,19 @@ See [benchmarks.sh](benchmarks.sh) for more details.
- 
- > [!NOTE]
- > **Two binaries are benchmarked.** All commands run against the PGO-optimized prebuilt
--> `qsv` (`qsv_bin`), except the `py_*` benchmarks, which run against a python-enabled
--> `qsvpyNNN` flavor (`qsv_py_bin`, defaults to `qsvpy313`) since the `python` feature is
--> not compiled into the regular prebuilt qsv. The py benchmarks are skipped if no
--> python-enabled binary is found. Because of this, the Luau-vs-Python comparison
--> (qsv issue #1351) is not strictly binary-for-binary: Luau runs on the PGO-optimized
--> binary while Python runs on the non-PGO `qsvpyNNN` flavor. The comparison still reflects
--> the interpreter-overhead gap it was designed to show, as PGO has little effect on the
--> interpreter hot loops.
-+> `qsv` (`qsv_bin`), except the `py_*` benchmarks and the luau side of the matched
-+> luau/py pairs, which run against a python-enabled `qsvpyNNN` flavor (`qsv_py_bin`,
-+> defaults to `qsvpy314`) since the `python` feature is not compiled into the regular
-+> prebuilt qsv. They are skipped if no python-enabled binary is found (and the luau side of
-+> the pairs if it lacks the `luau` feature).
-+>
-+> The matched pairs (`luau_passthrough`/`py_passthrough`, `luau_upper`/`py_upper`,
-+> `luau_distance`/`py_distance`, `luau_filter_col`/`py_filter` and
-+> `luau_dateformat`/`py_dateformat`) do the same work and write byte-identical output on
-+> one binary, so they compare the two commands binary for binary (qsv issue #1351). They
-+> time the whole command, not just the interpreter: `py` also builds a dict of every column
-+> for each row, while `luau` hands a value to Luau only when the script reads it. The other
-+> `luau_*` benchmarks still run on the PGO-optimized `qsv_bin`.
- 
- ## gen_benchmark_viz.py - interactive benchmark Data Schematic generator
- 
+@@ -243,7 +243,7 @@ Date and DateTime statistics are only computed when `--infer-dates` is enabled.
+ | Identifier | Level | Summary | Computation |
+ |:---|:---:|:---|:---|
+ | `sum` | Variable | Sum of all values in the column. | Rolling sum. Integers sum to Integer until a Float is encountered, then switches to Float. Integer sums are exact even when the running total passes the 64-bit range and comes back; only a final total outside it shows `*OVERFLOW*` or `*UNDERFLOW*`. `NaN` cells are skipped (a column of only `NaN` cells has no sum, as it has no mean), as they are by every numeric statistic, including the exact median, quartiles, MAD, percentiles and the weighted statistics; they still count as values for `nullcount`, `sparsity` and `cardinality`. An infinite Float total (from an `inf` or `-inf` cell) is empty with the default rounding; with `--round 9999` it is written as "inf" or "-inf". |
+-| `min` | Variable | Minimum value found. | Tracks minimum value during the scan. |
++| `min` | Variable | Minimum value found. | Tracks minimum value during the scan. In a Float column, `NaN` cells are skipped by `min`, `max`, `range`, `sort_order` and `sortiness`; a Float column of only `NaN` cells has none of them, like an all-NULL column. |
+ | `max` | Variable | Maximum value found. | Tracks maximum value during the scan. |
+ | `range` | Variable | Difference between Max and Min. | `max - min`. |
+ | `sort_order` | Variable | Sorting status of the column. | Checked during scan. Returns "Ascending", "Descending", or "Unsorted". |
 ```
 
-**File**: `scripts/benchmarks.sh` (modified, +50/-2)
+**File**: `src/cmd/stats.rs` (modified, +6/-1)
 ```diff
-@@ -44,7 +44,7 @@
- arg_pat="$1"
- 
- # the version of this script
--bm_version=10.1.2
-+bm_version=10.2.0
- 
- # runs of a benchmark whose means are within this percentage of each other tie in the rank
- # column (see the delta & rank comments near the end)
-@@ -154,7 +154,7 @@ if [[ "$arg_pat" == "help" ]]; then
-   echo "  benchmarking: $raw_version"
-   echo "  dogfooding: $benchmarker_version"
-   echo "  qsv binary: $qsv_bin"
--  echo "  qsv python binary: $qsv_py_bin (py benchmarks only)"
-+  echo "  qsv python binary: $qsv_py_bin (py benchmarks and both sides of the luau/py pairs)"
-   echo "  qsv benchmarker binary: $qsv_benchmarker_bin"
-   echo "  benchmark data: $data"
-   echo "  benchmark data url: $benchmark_data_url"
-@@ -234,6 +234,17 @@ else
-     echo "      - skipping py benchmarks to avoid misattributing results to the wrong version."
-   fi
- fi
-+# the matched luau/py pairs run both commands on $qsv_py_bin, so it also needs the luau
-+# feature. The prebuilt qsvpyNNN flavors have it; a custom build may not, and then only the
-+# luau side of the pairs is skipped.
-+has_py_luau=0
-+if [[ "$has_python" -eq 1 ]]; then
-+  if "$qsv_py_bin" luau --help &>/dev/null; then
-+    has_py_luau=1
-+  else
-+    echo "NOTE: $qsv_py_bin lacks the luau feature - skipping the luau side of the luau/py pairs."
-+  fi
-+fi
- 
- # check if $qsv_bin has the synthesize command. Like the python check above, this is a SOFT
- # check - synthesize is feature-gated and is NOT compiled into every build (including some
-@@ -1654,6 +1665,43 @@ if [[ "$has_python" -eq 1 ]]; then
-   run py_dateformat "$qsv_py_bin py map dow --helper dt_format_py.py \"qsv_uh.dtformat(col['Created Date'])\" $data"
-   run py_script "$qsv_py_bin py map turnaround_time --helper turnaround_time_py.py \"qsv_uh.turnaround(col['Created Date'], col['Closed Date'])\" $data"
-   run py_script_batchall "$qsv_py_bin py map turnaround_time --batch 0 --helper turnaround_time_py.py \"qsv_uh.turnaround(col['Created Date'], col['Closed Date'])\" $data"
-+  # Matched luau/py pairs: each does exactly the same work, reads columns the same way
-+  # (col['...']) and writes byte-identical output. Both sides run on $qsv_py_bin, so a
-+  # build difference (e.g. the PGO-built $qsv_bin) doesn't skew the pair. They time the
-+  # whole command, not just the interpreter: py also builds a dict of every column for each
-+  # row, while luau hands a value to Luau only when the script reads it.
-+  #   luau_passthrough / py_passthrough: map x 1 (per-row overhead)
-+  #   luau_upper / py_upper: uppercase one column (Descriptor is ASCII-only in the sample;
-+  #     Luau's string.upper only changes ASCII letters, Python's str.upper any letter)
-+  #   luau_distance / py_distance: parse two floats, square root, format
-+  #   luau_filter_col / py_filter: the same col['Location'] == '' expression
-+  #   luau_dateformat / py_dateformat: one day-of-week column; LuaDate vs Python's datetime,
-+  #     so it compares the date libraries as much as the interpreters
-+  # a map keeps every row and appends the column named $1, which must be non-empty on as
-+  # many rows as column $2 of $data (on every row when $2 is empty)
-+  verify_map_column() {
-+    local nonempty_src='"$QSVBM_ROWCOUNT"'
-+    if [ -n "${2:-}" ]; then
-+      # shellcheck disable=SC2016
-+      nonempty_src=$(printf '"$("$QSVBM_QSV" search --select %q . %q | "$QSVBM_QSV" count)"' "$2" "$data")
-+    fi
-+    # shellcheck disable=SC2016
-+    printf 'test "$("$QSVBM_QSV" count "$QSVBM_STDOUT")" = "$QSVBM_ROWCOUNT" && test "$("$QSVBM_QSV" headers --just-names "$QSVBM_STDOUT" | tail -n 1)" = %q && test "$("$QSVBM_QSV" search --select %q . "$QSVBM_STDOUT" | "$QSVBM_QSV" count)" = %s' "$1" "$1" "$nonempty_src"
-+  }
-+  # exactly the rows with an empty Location, in order: byte-identical to an independent
-+  # search of $data (both are written by qsv's CSV writer)
-+  # shellcheck disable=SC2016
-+  verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
-+  run --verify "$(verify_map_column x)" py_passthrough "$qsv_py_bin py map x 1 $data"
-+  run --verify "$(verify_map_column descriptor_upper Descriptor)" py_upper "$qsv_py_bin py map descriptor_upper \"col['Descriptor'].upper()\" $data"
-+  run --verify "$(verify_map_column distance Latitude)" py_distance "$qsv_py_bin py map distance --helper distance_py.py \"qsv_uh.distance(col['Latitude'], col['Longitude'])\" $data"
-+  if [[ "$has_py_luau" -eq 1 ]]; then
-+    run --verify "$(verify_map_column x)" luau_passthrough "$qsv_py_bin luau map x 1 $data"
-+    run --verify "$(verify_map_column descriptor_upper Descriptor)" luau_upper "$qsv_py_bin luau map descriptor_upper \"string.upper(col['Descriptor'])\" $data"
-+    run --verify "$(verify_map_column distance Latitude)" luau_distance "$qsv_py_bin luau map distance file:distance.luau $data"
-+    run --verify "$verify_filter_location" luau_filter_col "$qsv_py_bin luau filter \"col['Location'] == ''\"
+@@ -7273,7 +7273,12 @@ impl TypedMinMax {
+                 self.floats.add(float_val);
+             },
+             TFloat => {
+-                self.floats.add(float_val);
++                // a "NaN" cell is skipped, as the mean skips it: MinMax seeds min AND max from
++                // the first sample, and every later `<`/`>` against NaN is false, so a leading
++                // NaN would pin both at NaN (and make chunk merges order-dependent).
++                if !float_val.is_nan() {
++                    self.floats.add(float_val);
++                }
+             },
+             // TString length & lex captured above.
+             TString | TNull => {},
 ```
 
-**File**: `scripts/distance.luau` (added, +14/-0)
+**File**: `tests/test_stats.rs` (modified, +90/-0)
 ```diff
-@@ -0,0 +1,14 @@
-+-- Euclidean distance (in degrees) of each NYC 311 request from City Hall.
-+-- Used by the `luau_distance` benchmark; distance_py.py does the same work, step for step,
-+-- for `py_distance`, so the pair compares Luau and Python on per-row parsing and arithmetic.
-+local latitude = col["Latitude"]
-+local longitude = col["Longitude"]
-+if latitude == "" or longitude == "" then
-+    return ""
-+end
-+local lat = tonumber(latitude)
-+local lon = tonumber(longitude)
-+if not lat or not lon then
-+    return ""
-+end
-+return string.format("%.6f", math.sqrt((lat - 40.7128) ^ 2 + (lon + 74.006) ^ 2))
-```
-
-**File**: `scripts/distance_py.py` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+# Python equivalent of distance.luau for the qsv benchmarks.
-+# Used by the `py_distance` benchmark, paired with `luau_distance`, to compare the Python
-+# interpreter against Luau on per-row parsing and arithmetic: the Euclidean distance (in
-+# degrees) of each NYC 311 request from City Hall. It does the same work as distance.luau,
-+# step for step: rows without coordinates return "" before any conversion.
-+import math
+@@ -11226,6 +11226,96 @@ fn stats_nan_cell_after_integers_keeps_the_integer_total() {
+     );
+ }
+ 
++/// The min/max-derived stats columns, which must also skip a "NaN" cell.
++const NAN_BLIND_MINMAX_STATS: [&str; 5] = ["min", "max", "range", "sort_order", "sortiness"];
 +
++#[test]
++fn stats_nan_cells_are_skipped_by_min_max() {
++    // a leading NaN used to seed min AND max, and every later comparison against NaN is
++    // false, so both stayed NaN for good; NaN cells elsewhere must stay harmless too
++    let without = stats_first_row("stats_nan_min_max_without", "v\n1.5\n3.5\n4.5\n", &[]);
++    assert_eq!(
++        NAN_BLIND_MINMAX_STATS.map(|s| without[s].as_str()),
++        ["1.5", "4.5", "3", "Ascending", "1"]
++    );
++    for (name, csv) in [
++        ("first", "v\nNaN\n1.5\n3.5\n4.5\n"),
++        ("middle", "v\n1.5\nnan\n3.5\n4.5\n"),
++        ("last", "v\n1.5\n3.5\n4.5\nNAN\n"),
++    ] {
++        let with = stats_first_row(&format!("stats_nan_min_max_{name}"), csv, &[]);
++        for stat in NAN_BLIND_MINMAX_STATS {
++            assert_eq!(with[stat], without[stat], "{stat} (NaN {name})");
++        }
++    }
++    // a NaN after integers widens the column to Float without becoming its min/max
++    let row = stats_first_row("stats_nan_min_max_after_ints", "v\n1\n2\nNaN\n", &[]);
++    assert_eq!(
++        [&row["type"], &row["min"], &row["max"], &row["sort_order"]],
++        ["Float", "1.0", "2.0", "Ascending"]
++    );
++}
 +
-+def distance(latitude, longitude):
-+    if latitude == "" or longitude == "":
-+        return ""
-+    try:
-+        lat = float(latitude)
-+        lon = float(longitude)
-+    except ValueError:
-+        return ""
-+    return f"{math.sqrt((lat - 40.7128) ** 2 + (lon + 74.006) ** 2):.6f}"
-```
-
-**File**: `scripts/dt_dow.luau` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+-- Day of week of each NYC 311 request's "Created Date".
-+-- Used by the `luau_dateformat` benchmark, paired with `py_dateformat` (dt_format_py.py),
-+-- which computes the same single column. It times LuaDate (pure Luau) against Python's
-+-- datetime (C), so it compares the date libraries as much as the interpreters.
-+-- Like dt_format_py.py, an empty or unparseable date gives "" instead of failing the run.
-+local date = require "./date"
++#[test]
++fn stats_all_nan_column_has_no_min_max() {
++    // like an all-NULL column: no min, max, range or sort order, rather than "NaN"
++    let row = stats_first_row("stats_all_nan_column_has_no_min_max", "v\nNaN\nnan\n", &[]);
++    assert_eq!(row["type"], "Float");
++    for stat in NAN_BLIND_MINMAX_STATS {
++        assert_eq!(row[stat], "", "{stat}");
++    }
++}
 +
-+local created = col["Created Date"]
-+if created == "" then
-+    return ""
-+end
-+local ok, parsed = pcall(date, created)
-+if not ok then
-+    return ""
-+end
-+return parsed:fmt("%a")
-```
-
----
-
-### Incident Patch 2: `6110749d` (2026-11-29)
-**Commit Message**: deps: bump ipnet from 2.12.2 to 2.12.3
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -3928,9 +3928,9 @@ checksum = "71dd52191aae121e8611f1e8dc3e324dd0dd1dee1e6dd91d10ee07a3cfb4d9d8"
- 
- [[package]]
- name = "ipnet"
--version = "2.12.2"
-+version = "2.12.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0"
-+checksum = "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
- 
- [[package]]
- name = "is_terminal_polyfill"
++#[test]
++fn stats_nan_first_chunk_does_not_pin_merged_min_max() {
++    // an indexed file runs in parallel chunks; neither the chunk that starts with a NaN nor
++    // NaN-only chunks in the middle (an empty float MinMax) may skew the merged min/max
++    let ascending =
++        |r: std::ops::RangeInclusive<i32>| -> String { r.map(|i| format!("{i}.5\n")).collect() };
++    for (name, csv, max, range) in [
++        (
++            "nan_first",
++            format!("v\nNaN\n{}", ascending(1..=3999)),
++            "3999.5",
++            "3998",
++        ),
++        (
++            "nan_block_middle",
++            format!(
++                "v\n{}{}{}",
++                ascending(1..=1000),
++                "NaN\n".repeat(2000),
++                ascending(1001..=2000)
++            ),
++            "2000.5",
++            "1999",
++        ),
++    ] {
++        let wrk = Workdir::new(&format!("stats_nan_chunk_min_max_{name}"));
++        wrk.create_from_string("d.csv", &csv);
++        let mut idx = wrk.command("index");
++        idx.arg("d.csv");
++        wrk.assert_success(&mut idx);
++        let mut cmd = wrk.command("stats");
++        cmd.args(["--jobs", "4"]).arg("d.csv");
++        let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++        let row: std::collections::HashMap<_, _> =
++            got[0].iter().cloned().zip(got[1].iter().cloned()).collect();
++        assert_eq!(
++            [
++                &row["type"],
++                &row["min"],
++                &row["max"],
++                &row["range"],
++                &row["sort_order"],
++                &row["sortiness"]
++            ],
++            ["Float", "1.5", max, range, "Ascending", "1"],
++            "{name}"
++        );
++    }
++}
++
+ #[test]
+ fn stats_weighted_nan_cells_are_skipped() {
+     // one NaN value used to blank the weighted mean and stddev of the whole column
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5137** (2026-11-29): fix(stats): skip NaN cells in float min/max (@jqnatividad)
 - **PR #5136** (2026-11-29): bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0) (@jqnatividad)
 - **PR #5135** (2026-11-29): perf(luau): bind a row's values to Lua only when a script reads them (@jqnatividad)
 - **PR #5134** (2026-11-29): perf(luau): create the column-name Lua strings once, not per row (@jqnatividad)
 - **PR #5133** (2026-11-29): perf(luau): load the MAIN script once; fix globals read before the row's calls (@jqnatividad)
 - **PR #5132** (2026-11-28): fix(help): escape <placeholders> in generated help docs; fix timebucketp option lists (@jqnatividad)
-- **PR #5131** (2026-11-28): fix(timebucketp): accept a year-first date after a day/month-first datetime (@jqnatividad)
 
 ---
 
@@ -2554,13 +2496,13 @@ From review:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0)
+## X. stats): skip NaN cells in float min/max
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `798b8928`: bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4114e43`: stats): skip NaN cells in float min/max. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2568,7 +2510,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`scripts/benchmarks.sh` 10.2.0: matched `luau` vs `py` benchmarks** ([#5136](https://github.com/dathere/qsv/pull/5136)). Each pair does exactly the same work, reads columns the same way (`col['...']`) and writes byte-identical output: `luau_passthrough`/`py_passthrough` (`map x 1`, per-row overhead), `luau_upper`/`py_upper` (uppercase one column) and `luau_distance`/`py_distance` (parse two floats, square root, format). Two new luau benchmarks pair with existing py ones: `luau_filter_col` with `py_filter` (the same `col['Location'] == ''` expression) and `luau_dateformat` with `py_dateformat` (one day-of-week column; LuaDate vs Python's datetime, so it compares the date libraries too). The existing mirrors weren't like for like: `py_dateformat` computes one column where `luau_multi` computes three, and `py_filter` reads `col['Location']` where `luau_filter` reads the `Location` global. Both sides of every pair run on the Python-enabled binary (`qsv_py_bin`), so the PGO-built `qsv_bin` doesn't skew them, and they only run when it is available. They time the whole command: `py` also builds a dict of every column for each row, while `luau` binds values lazily. Every new benchmark 
+- `stats`: `NaN` cells are now skipped by a Float column's `min`, `max`, `range`, `sort_order` and `sortiness`, as they already were by the mean, sum and quantiles ([#5137](https://github.com/dathere/qsv/pull/5137)). A leading `NaN` pinned both `min` and `max` at `NaN` for the whole column (`NaN,1,2` reported `min=NaN max=NaN`), and an indexed parallel run could differ by chunking. `schema` omitted `minimum`/`maximum` for such a column; it now infers them from the numeric values. An all-`NaN` column now has empty `min`/`max`/`range`/`sort_order` (it reported `NaN`, `NaN` and `Unsorted`), like an all-null column.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2578,7 +2520,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `798b8928` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4114e43` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

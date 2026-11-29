@@ -4,24 +4,24 @@
 {
   "source_repository": "matthart1983/netwatch",
   "source_url": "https://github.com/matthart1983/netwatch",
-  "source_version": "b2780b05",
+  "source_version": "b9c96faa",
   "license": "MIT",
-  "timestamp": "2026-11-22T18:21:28.335Z",
+  "timestamp": "2026-11-29T19:55:49.988Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matthart1983-netwatch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matthart1983/netwatch](https://github.com/matthart1983/netwatch) (Revision: `b2780b05`).  
-> **License**: MIT | **Timestamp**: `2026-11-22T18:21:28.335Z`  
+> **Provenance**: Harvested from [matthart1983/netwatch](https://github.com/matthart1983/netwatch) (Revision: `b9c96faa`).  
+> **License**: MIT | **Timestamp**: `2026-11-29T19:55:49.988Z`  
 > **Learning ID**: `learn-github-matthart1983-netwatch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matthart1983/netwatch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T18:21:17.845Z  
+> **Harvest Timestamp**: 2026-11-29T19:55:49.113Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Network diagnostics in your terminal. Inspect traffic, connections and network behaviour. Built with Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3735 stars
+- **Stars / Engagement**: 3889 stars
 
 ---
 
@@ -2239,62 +2239,72 @@ fn report(args: &[String]) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b2780b05` (2026-11-21)
-**Commit Message**: Merge pull request #219 from matthart1983/fix/sbom-audit-hardening
+### Incident Patch 1: `b9c96faa` (2026-11-28)
+**Commit Message**: Merge pull request #222 from matthart1983/docs/remove-diagnose-intro
 
-release: SBOM for every target, checked against each binary (#218 + hardening)
+docs(readme): remove the Diagnose intro and its demo GIF
 
-**File**: `.github/workflows/release.yml` (modified, +26/-2)
+**File**: `README.md` (modified, +0/-10)
 ```diff
-@@ -503,13 +503,37 @@ jobs:
-       - name: Install cargo-cyclonedx
-         uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-         with:
--          tool: cargo-cyclonedx
-+          tool: cargo-cyclonedx@0.5.9
-       - name: Generate the SBOM
-         id: sbom
-         run: |
--          cargo cyclonedx --format json --spec-version 1.5 --all-features --override-filename netwatch.cdx
-+          cargo cyclonedx --format json --spec-version 1.5 --all-features --target all --override-filename netwatch.cdx
-           mv netwatch.cdx.json "netwatch-${RELEASE_TAG#v}.cdx.json"
-           echo "path=netwatch-${RELEASE_TAG#v}.cdx.json" >> "$GITHUB_OUTPUT"
-+      # The one SBOM is attested against every artifact, so it must name
-+      # every crate each binary links. Checked against the cargo-auditable
-+      # list inside each binary; phantom is waived because the SBOM covers
-+      # all platforms and each binary links only its own.
-+      # taiki-e/install-action has no manifest entry for sbom-attest, so it
-+      # is built from the exact crates.io version with its own lockfile
-+      # rather than fetched as an unchecked binary.
-+      - name: Install sbom-attest
-+        run: cargo install --locked sbom-attest --version 0.4.6
-+      - name: Check the SBOM against every binary
-+        env:
-+          SBOM_PATH: ${{ steps.sbom.outputs.path }}
-+        run: |
-+          set -euo pipefail
-+          shopt -s nullglob
-+          dir=$(mktemp -d)
-+          n=0
-+          for a in *.tar.gz; do tar xzf "$a" -C "$dir"; done
-+          for a in *.zip; do unzip -q -o "$a" -d "$dir"; done
-+          for bin in "$dir"/netwatch-*; do
-+            sbom-attest audit "$SBOM_PATH" --binary "$bin" --waive phantom --summary "$GITHUB_STEP_SUMMARY"
-+            n=$((n + 1))
-+          done
-+          [ "$n" -gt 0 ]
-       - name: Attest the SBOM
-         uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4.1.0
-         with:
+@@ -28,16 +28,6 @@
+ 
+ netwatch shows what your machine is doing on the network: every connection and the process behind it where the OS exposes that, the latency of each hop on the way out, and, with capture permissions, the packets decoded up to the application layer. It is one binary and needs no configuration.
+ 
+-The Diagnose tab is the part most network tools leave to you. It learns what normal looks like on your network, opens an issue when that breaks, ranks the likely causes by the checks each one passed, and closes the issue itself once the fix has held.
+-
+-<p align="center">
+-  <img src="docs/media/demo-diagnose-light.gif" alt="netwatch's Diagnose tab replaying a recorded incident: a slow DNS resolver is flagged at many times its baseline, three causes are ranked with the checks each one passed, a fix is staged and confirmed, and the issue closes once its verify condition has held" width="900">
+-</p>
+-
+-<p align="center">
+-  <em><code>netwatch --demo</code> replays this recorded incident through the real engine at 6×. The resolver switch is simulated and touches nothing on your machine; live, netwatch gives you the step to run and closes the issue once its verify condition holds. The rules shown are <a href="docs/DIAGNOSE.md#rule-maturity">beta</a>.</em>
+-</p>
+-
+ ## Install
+ 
+ ```bash
+```
+
+---
+
+### Incident Patch 2: `b7cac0e0` (2026-11-28)
+**Commit Message**: docs(readme): remove the Diagnose intro and its demo GIF
+
+Drop the Diagnose paragraph, the embedded demo GIF and its caption from
+the top of the README, and delete docs/media/demo-diagnose-light.gif,
+which nothing else references. The .tape recipe stays so the GIF can be
+re-recorded.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +0/-10)
+```diff
+@@ -28,16 +28,6 @@
+ 
+ netwatch shows what your machine is doing on the network: every connection and the process behind it where the OS exposes that, the latency of each hop on the way out, and, with capture permissions, the packets decoded up to the application layer. It is one binary and needs no configuration.
+ 
+-The Diagnose tab is the part most network tools leave to you. It learns what normal looks like on your network, opens an issue when that breaks, ranks the likely causes by the checks each one passed, and closes the issue itself once the fix has held.
+-
+-<p align="center">
+-  <img src="docs/media/demo-diagnose-light.gif" alt="netwatch's Diagnose tab replaying a recorded incident: a slow DNS resolver is flagged at many times its baseline, three causes are ranked with the checks each one passed, a fix is staged and confirmed, and the issue closes once its verify condition has held" width="900">
+-</p>
+-
+-<p align="center">
+-  <em><code>netwatch --demo</code> replays this recorded incident through the real engine at 6×. The resolver switch is simulated and touches nothing on your machine; live, netwatch gives you the step to run and closes the issue once its verify condition holds. The rules shown are <a href="docs/DIAGNOSE.md#rule-maturity">beta</a>.</em>
+-</p>
+-
+ ## Install
+ 
+ ```bash
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #222** (2026-11-28): docs(readme): remove the Diagnose intro and its demo GIF (@matthart1983)
 - **PR #219** (2026-11-21): release: SBOM for every target, checked against each binary (#218 + hardening) (@matthart1983)
 - **PR #218** (2026-11-21): release: SBOM for every target, checked against each binary with sbom-attest (@Mattbusel)
+- **PR #217** (closed): build(deps): bump the actions group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #214** (closed): build(deps): bump the cargo-minor group with 4 updates (@dependabot[bot])
 - **PR #212** (2026-11-19): deny: ignore RUSTSEC-2026-0543 (chrono unmaintained) until it is replaced (@matthart1983)
-- **PR #211** (2026-11-18): release workflow: install apt-utils when the runner lacks apt-ftparchive (@matthart1983)
-- **PR #210** (2026-11-14): build(deps): bump the actions group with 5 updates (@dependabot[bot])
-- **PR #209** (2026-11-14): build(deps): bump jsonschema from 0.60.2 to 0.61.1 (@dependabot[bot])
 
 ---
 
@@ -2308,60 +2318,6 @@ release: SBOM for every target, checked against each binary (#218 + hardening)
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in release.yml
-
-**RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `b2780b05`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-          tool: cargo-cyclonedx@0.5.9
-          cargo cyclonedx --format json --spec-version 1.5 --all-features --target all --override-filename netwatch.cdx
-      # The one SBOM is attested against every artifact, so it must name
-      # every crate each binary links. Checked against the cargo-auditable
-      # list inside each binary; phantom is waived because the SBOM covers
-      # all platforms and each binary links only its own.
-      # taiki-e/install-action has no manifest entry for sbom-attest, so it
-      # is built from the exact crates.io version with its own lockfile
-      # rather than fetched as an unchecked binary.
-      - name: Install sbom-attest
-        run: cargo install --locked sbom-attest --version 0.4.6
-      - name: Check the SBOM against every binary
-        env:
-          SBOM_PATH: ${{ steps.sbom.outputs.path }}
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          dir=$(mktemp -d)
-          n=0
-          for a in *.tar.gz; do tar xzf "$a" -C "$dir"; done
-          for a in *.zip; do unzip -q -o "$a" -d "$dir"; done
-          for bin in "$dir"/netwatch-*; do
-            sbom-attest audit "$SBOM_PATH" --binary "$bin" --waive pha
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-          tool: cargo-cyclonedx
-          cargo cyclonedx --format json --spec-version 1.5 --all-features --override-filename netwatch.cdx
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b2780b05` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T19:47:04.028Z",
+  "last_updated": "2026-11-29T19:56:38.414Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27608,
+  "total_items": 27611,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "798b8928",
-      "content_hash": "b3e5cfdbb93cc0c1456362fa284379f059b6d6cf109ee7c959fcfd5b9531a707",
+      "source_version": "f4114e43",
+      "content_hash": "3e2e0732717302db62516e45759a57c21f211518d70c657fbdd9bf7d58101bd4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T16:55:30.029Z"
+      "persisted_at": "2026-11-29T19:56:05.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f052627300abbbe37790b6d3ff6d3c8a8d9f08626bd58b8a6ee5e543b7d0ce9",
+      "content_hash": "918b6eb08e5e5a06a066440fe56ad5658721533f259d1d3577058f73eb5b14cc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T15:51:31.524Z"
+      "persisted_at": "2026-11-29T19:56:38.414Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -220984,8 +220984,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "798b8928",
-      "content_hash": "93152c6fe23ef0305f2a27249dfa8f2d5194ae6602193de3660a961534734b3b",
+      "source_version": "f4114e43",
+      "content_hash": "9a911e2dc95ac7be2d66a81f1c2533b3a2021ab47178dcde2417cce25158371b",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221273,6 +221273,11 @@
           "number": 11255,
           "title": "add matched luau vs py benchmarks (benchmarks.sh 10.2.0)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11269,
+          "title": "skip NaN cells in float min/max",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221280,7 +221285,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T16:55:28.764Z",
+      "verified_at": "2026-11-29T19:56:04.967Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222482,10 +222487,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "798b8928",
-      "content_hash": "7f783f1ab17543ac31d28981fbd6b0d2037950e9a7516c8b526ab2e2e5169eb1",
+      "source_version": "f4114e43",
+      "content_hash": "416867427e7f0fbacbc73a51b838568d4b2709e702bd05c0f71a7576ec33d312",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T16:55:29.744Z"
+      "persisted_at": "2026-11-29T19:56:05.686Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -222555,9 +222560,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "717640ed485bc1d15baa96cd95fc14c955606e827f26b196bc92d2955c5d2c81",
+      "content_hash": "a700652ca6b60fed8d5896f597ec3a875d99ddade13b5505b375ace950a29009",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T15:51:31.226Z"
+      "persisted_at": "2026-11-29T19:56:38.179Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -228786,8 +228791,8 @@
       "slug": "matthart1983-netwatch",
       "platform": "github",
       "source_url": "https://github.com/matthart1983/netwatch",
-      "source_version": "b2780b05",
-      "content_hash": "b5282a21b43ea1af48c7817417bc271e0b4409d1c8c9b4d2254b3d6f243911ea",
+      "source_version": "b9c96faa",
+      "content_hash": "b4488ef9b3fbb91f4a774325e208036fc25fae03b82b09bd965bec58af82a718",
       "dossier_path": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "promoted_rules": [
@@ -228822,7 +228827,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-22T18:21:27.745Z",
+      "verified_at": "2026-11-29T19:55:49.439Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228864,10 +228869,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "repository": "matthart1983/netwatch",
-      "source_version": "78f85143",
-      "content_hash": "2264c685aae2d291a54ecd8b2110ee5261a2c16b409a7e916233fb6d5d5e3df0",
+      "source_version": "b9c96faa",
+      "content_hash": "22058b2aaa4630e3ba2c3985fe3f01f9a37fa9b0fc6a5660c8e1a1b0b8182f0f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-19T19:23:17.878Z"
+      "persisted_at": "2026-11-29T19:55:49.992Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona",
@@ -228876,10 +228881,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/matthart1983-netwatch-agent-contract-matthart1983-netwatch-autonomous-specialist.md",
       "title": "Agent Contract: matthart1983/netwatch Autonomous Specialist Persona",
       "repository": "matthart1983/netwatch",
-      "source_version": "b2780b05",
-      "content_hash": "efa998b1807a3046b858839d7945ccf57e4916f8a28a795105a71a47f9f5ff20",
+      "source_version": "b9c96faa",
+      "content_hash": "fb83485816d63e14f16a3c5462d886e8c0071a0c6931f64f9f9f3321a133a75a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-22T18:21:28.830Z"
+      "persisted_at": "2026-11-29T19:55:50.194Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch",
@@ -229181,9 +229186,9 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce2b726c2457178a64a2f356e7d55495d22b980ba1fb19b93458ab85b4ed2421",
+      "content_hash": "4747c44aad742062ed5924a2633d958491c04f3792f738f84008ac45fbd67aec",
       "domain_letter": "G",
-      "persisted_at": "2026-11-22T18:21:38.121Z"
+      "persisted_at": "2026-11-29T19:56:35.806Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona",
@@ -229193,9 +229198,9 @@
       "title": "Agent Contract: matthart1983-netwatch-learnings Autonomous Specialist Persona",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d4c4413a65d8b78be64bfe6a80b31c5b9268049a8f5535a71faeffa77e34a86",
+      "content_hash": "dc1b4e1524a6a4c1fbb6c5d69c998fa28a8c774a01e0ad0323c85242e886219a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-22T18:21:38.313Z"
+      "persisted_at": "2026-11-29T19:56:36.025Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning",
@@ -279427,7 +279432,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "ac49f93f503bcc84931a5f982984eb4723b65b6b768a3c0ddbfb5fce64c38829",
+      "content_hash": "dc659b6b4984e047437318d01396fb4b236b32eea2915bdacc42badc2dba9b78",
       "dossier_path": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
       "promoted_rules": [],
@@ -279436,7 +279441,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T07:00:49.301Z",
+      "verified_at": "2026-11-29T19:55:48.161Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279453,9 +279458,9 @@
       "title": "Research & Knowledge Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
       "repository": "maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "1e31dccfeb6b677bcda49190b5b1f2077c2553da821dbf166113afa5dd1ceb58",
+      "content_hash": "f355e0dd57a23fe31734ad6a95f8c7e3af868b05caa481bf64b9ed289a2dbdb3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T07:00:49.918Z"
+      "persisted_at": "2026-11-29T19:55:48.675Z"
     },
     "candidate_directive-build-deps-ui-bump-filesize-in-server-src-main-webapp-web-inf-rails": {
       "item_id": "candidate_directive-build-deps-ui-bump-filesize-in-server-src-main-webapp-web-inf-rails",
@@ -279513,9 +279518,9 @@
       "title": "Research & Knowledge Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c9a88b0e45c0a44b59ac96208fe204c4be233801912797922fec11f9044ee25",
+      "content_hash": "e2a8b179780f37189300b31c5ba8f0f9a99cea7f71df5b2a900614379299bfec",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T07:01:01.638Z"
+      "persisted_at": "2026-11-29T19:56:36.538Z"
     },
     "rule-8959": {
       "learning_id": "rule-8959",
@@ -380007,6 +380012,44 @@
       "content_hash": "12aae9ec38d1fba51a4302ca04fba19736ed667fd710ea3be6903d144886b161",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T19:38:06.273Z"
+    },
+    "rule-11269": {
+      "learning_id": "rule-11269",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11269,
+      "title": "skip NaN cells in float min/max",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "f4114e43",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T19:56:04.967Z"
+    },
+    "candidate_directive-skip-nan-cells-in-float-min-max": {
+      "item_id": "candidate_directive-skip-nan-cells-in-float-min-max",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ERX6-skip-nan-cells-in-float-min-max.md",
+      "title": "skip NaN cells in float min/max",
+      "repository": "dathere/qsv",
+      "source_version": "f4114e43",
+      "content_hash": "8d7c7bba8166b439d22e116c992beacc8ade0fd6bb0491b097fa944eadfa1200",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T19:56:05.470Z"
+    },
+    "candidate_directive-stats-skip-nan-cells-in-float-min-max": {
+      "item_id": "candidate_directive-stats-skip-nan-cells-in-float-min-max",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FGZB-stats-skip-nan-cells-in-float-min-max.md",
+      "title": "stats): skip NaN cells in float min/max",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0eaac73e2ddced547f5fbbb20499eba9227cbc6e8ab854aad1dc906ed4b4282f",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T19:56:37.952Z"
     }
   },
   "ai-builder-brain": {

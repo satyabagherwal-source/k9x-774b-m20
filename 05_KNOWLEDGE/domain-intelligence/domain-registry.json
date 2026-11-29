@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T19:47:03.809Z",
-  "total_records": 2967,
+  "last_updated": "2026-11-29T19:56:38.179Z",
+  "total_records": 2968,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1074,
+      "total": 1075,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1154,7 +1154,8 @@
         "DOM-D-F10F1A65",
         "DOM-D-1D25D05E",
         "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-woof-core-invariants",
-        "DOM-D-54846C0D"
+        "DOM-D-54846C0D",
+        "DOM-D-7C937564"
       ]
     },
     "E": {
@@ -13024,8 +13025,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "7f783f1ab17543ac31d28981fbd6b0d2037950e9a7516c8b526ab2e2e5169eb1",
-      "created_at": "2026-11-29T16:55:29.744Z"
+      "content_hash": "416867427e7f0fbacbc73a51b838568d4b2709e702bd05c0f71a7576ec33d312",
+      "created_at": "2026-11-29T19:56:05.686Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13093,8 +13094,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "717640ed485bc1d15baa96cd95fc14c955606e827f26b196bc92d2955c5d2c81",
-      "created_at": "2026-11-29T15:51:31.226Z"
+      "content_hash": "a700652ca6b60fed8d5896f597ec3a875d99ddade13b5505b375ace950a29009",
+      "created_at": "2026-11-29T19:56:38.179Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -15014,8 +15015,8 @@
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "repository": "matthart1983/netwatch",
-      "content_hash": "b78dad86cf387e875e916690dfbaec547156622f9593f69db8e0adb9f6614af5",
-      "created_at": "2026-11-22T18:21:28.529Z"
+      "content_hash": "22058b2aaa4630e3ba2c3985fe3f01f9a37fa9b0fc6a5660c8e1a1b0b8182f0f",
+      "created_at": "2026-11-29T19:55:49.992Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -15083,8 +15084,8 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-learnings-architecture-intelligence-matthart1983-netwatch-.md",
       "repository": "matthart1983-netwatch-learnings",
-      "content_hash": "ce2b726c2457178a64a2f356e7d55495d22b980ba1fb19b93458ab85b4ed2421",
-      "created_at": "2026-11-22T18:21:38.121Z"
+      "content_hash": "4747c44aad742062ed5924a2633d958491c04f3792f738f84008ac45fbd67aec",
+      "created_at": "2026-11-29T19:56:35.806Z"
     },
     "DOM-D-4E8F92EB": {
       "record_id": "DOM-D-4E8F92EB",
@@ -27990,8 +27991,8 @@
       "title": "Research & Knowledge Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-maxwell-model-maxwell-v1-flash-research-knowledge-intelligence-maxwell-model-.md",
       "repository": "maxwell-model/Maxwell-V1-Flash",
-      "content_hash": "1e31dccfeb6b677bcda49190b5b1f2077c2553da821dbf166113afa5dd1ceb58",
-      "created_at": "2026-11-26T07:00:49.918Z"
+      "content_hash": "f355e0dd57a23fe31734ad6a95f8c7e3af868b05caa481bf64b9ed289a2dbdb3",
+      "created_at": "2026-11-29T19:55:48.675Z"
     },
     "DOM-D-5CFF0AF4": {
       "record_id": "DOM-D-5CFF0AF4",
@@ -28143,8 +28144,8 @@
       "title": "Research & Knowledge Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-maxwell-model-maxwell-v1-flash-learnings-research-knowledge-intelligence-hf-m.md",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
-      "content_hash": "1c9a88b0e45c0a44b59ac96208fe204c4be233801912797922fec11f9044ee25",
-      "created_at": "2026-11-26T07:01:01.638Z"
+      "content_hash": "e2a8b179780f37189300b31c5ba8f0f9a99cea7f71df5b2a900614379299bfec",
+      "created_at": "2026-11-29T19:56:36.538Z"
     },
     "domain_intelligence-technical-construction-intelligence-fastapi-fastapi-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fastapi-fastapi-core-invariants",
@@ -50632,6 +50633,48 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T16:37:51.096Z"
+    },
+    "DOM-D-7C937564": {
+      "record_id": "DOM-D-7C937564",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): matthart1983/netwatch",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  \n> **Source**: github ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  \n> **Source Version**: `b9c96faa`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structu",
+      "content_hash": "980e28b40401eee11df99400ba467de0ddf256a7ab7ad1c8d68ae394fb6ae935",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  \n> **Source**: github ([https://github.com/matt -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  \n> **Source**: github ([https://github.com/matt",
+      "provenance": {
+        "source_uri": "project://matthart1983-netwatch/matthart1983-netwatch-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T19:56:08.732Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (matthart1983-netwatch)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of matthart1983-netwatch"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T19:56:35.200Z"
     }
   }
 }

@@ -14425,3 +14425,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-11-29T19:37:43.660Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bc3c4091` | Multi-dimensional audit evidence | 2026-11-29T19:38:00.419Z |
 | `learn-huggingface-nex-agi-nex-n2-6` | `https://huggingface.co/nex-agi/Nex-N2.6` | `hf-nex-agi` | Multi-dimensional audit evidence | 2026-11-29T19:46:49.809Z |
+| `learn-huggingface-maxwell-model-maxwell-v1-flash` | `https://huggingface.co/maxwell-model/Maxwell-V1-Flash` | `hf-maxwell` | Multi-dimensional audit evidence | 2026-11-29T19:55:48.436Z |
+| `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `b9c96faa` | Multi-dimensional audit evidence | 2026-11-29T19:55:49.721Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f4114e43` | Multi-dimensional audit evidence | 2026-11-29T19:56:05.216Z |
+| `learn-dom-d-7c937564` | `project://matthart1983-netwatch` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md` | 2026-11-29T19:56:35.237Z |
