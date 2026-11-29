@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T18:11:14.233Z",
+  "last_updated": "2026-11-29T18:21:27.170Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -9700,8 +9700,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fbce25219d116d775895c45fbdb5412d5b2d2b2a4760b295ae27eb1d79edf722",
-      "created_at": "2026-11-29T17:56:59.939Z"
+      "content_hash": "653517ef50ede2b97247a56b28409fcdc56665dedee086e799ab3ace347b5990",
+      "created_at": "2026-11-29T18:21:27.170Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12358,8 +12358,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "dcb0cc3fdf6960e366b97c435c354715134b91d04afe9f753c5061028db364bc",
-      "created_at": "2026-11-29T15:11:15.012Z"
+      "content_hash": "84cac575469f95a45663b4ce543e91d66465c6724cf9d88fffd6bb80bab4af24",
+      "created_at": "2026-11-29T18:21:25.671Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16853,8 +16853,8 @@
       "title": "Research & Knowledge Intelligence: higurashi-ai/Haru-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-higurashi-ai-haru-4b-research-knowledge-intelligence-higurashi-ai-haru-4b-cor.md",
       "repository": "higurashi-ai/Haru-4B",
-      "content_hash": "46cbb6d735613f8f318ed8dd55e5eb8af1f0f7e215bb4fb020e704c34435d15a",
-      "created_at": "2026-11-26T05:38:31.448Z"
+      "content_hash": "fb591b9dcc06346cac6897e847f75a66009ce115ddb35e44dc34fe743e243bd9",
+      "created_at": "2026-11-29T18:21:12.768Z"
     },
     "DOM-D-B30F5813": {
       "record_id": "DOM-D-B30F5813",
@@ -16904,8 +16904,8 @@
       "title": "Research & Knowledge Intelligence: hf-higurashi-ai-haru-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-higurashi-ai-haru-4b-learnings-research-knowledge-intelligence-hf-higurashi-a.md",
       "repository": "hf-higurashi-ai-haru-4b-learnings",
-      "content_hash": "918ae844827d4392eebbaf809a13d7c61b29b6221d2b0a2fbe7332e91c354ad0",
-      "created_at": "2026-11-26T05:38:44.266Z"
+      "content_hash": "a6a9add3226c470f1a233f0b9a9fc2aa77ad53f013feec61c57d72bb0618e950",
+      "created_at": "2026-11-29T18:21:24.001Z"
     },
     "DOM-D-D4002B93": {
       "record_id": "DOM-D-D4002B93",

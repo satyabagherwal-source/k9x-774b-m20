@@ -14374,3 +14374,4 @@
 | `CYCLE-20261129-5C9I` | `2026-11-29T17:56:46.806Z` | `adventists-ai/Sophon-Realtime-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md` | Yes (`1dff9696...`) |
 | `CYCLE-20261129-NME7` | `2026-11-29T18:10:59.743Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | Yes (`d80182b2...`) |
 | `CYCLE-20261129-NOIB` | `2026-11-29T18:11:02.483Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11260` | Yes (`a71f8b55...`) |
+| `CYCLE-20261129-0R5J` | `2026-11-29T18:21:12.439Z` | `higurashi-ai/Haru-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | Yes (`9e9334ac...`) |
