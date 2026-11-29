@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T07:17:51.382Z",
+  "last_updated": "2026-11-29T07:30:03.422Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17991,14 +17991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ricursiveai-ripple-65b-preview",
-      "content_hash": "bdc2d0f12bd5adf9433f6926a50375ed8b9cd8c2f538a4370f7be438caaf22be",
-      "verified_at": "2026-11-26T00:17:50.476Z",
+      "content_hash": "758aa8f37279aefd6a97b7cb835c428e1bff6363084be34a422834d41ecf7157",
+      "verified_at": "2026-11-29T07:30:03.421Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T00:17:50.476Z"
+      "last_updated": "2026-11-29T07:30:03.421Z"
     },
     "apache/pinot": {
       "repository": "apache/pinot",

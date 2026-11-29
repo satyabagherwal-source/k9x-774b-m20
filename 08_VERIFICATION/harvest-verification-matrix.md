@@ -14286,3 +14286,4 @@
 | `CYCLE-20261129-06WW` | `2026-11-29T07:08:55.424Z` | `PrunaAI/P-Image-OSS-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md` | Yes (`65e99506...`) |
 | `CYCLE-20261129-0G61` | `2026-11-29T07:09:07.417Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11214` | Yes (`2203ae7d...`) |
 | `CYCLE-20261129-BOG8` | `2026-11-29T07:17:51.368Z` | `nvidia/NVIDIA-NemotronLabs-RE-USE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md` | Yes (`8f90b351...`) |
+| `CYCLE-20261129-RDAN` | `2026-11-29T07:30:03.407Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`758aa8f3...`) |

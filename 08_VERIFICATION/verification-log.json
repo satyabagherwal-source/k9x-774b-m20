@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-OS7W",
-    "timestamp": "2026-11-27T09:44:40.412Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "951c774eca9364aa4d93e5cf8a5f07df47304dafeee0d1c32e13fdd88e3ba493",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-OWG9",
     "timestamp": "2026-11-27T09:44:45.897Z",
     "repository": "tw93/Mole",
@@ -7490,6 +7475,21 @@
     "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
     "contentHash": "8f90b351ebd8600044bca6bb3c84095430078c6efb8010e96778993087709b19",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-RDAN",
+    "timestamp": "2026-11-29T07:30:03.407Z",
+    "repository": "ricursiveAI/Ripple-65B-Preview",
+    "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
+    "contentHash": "758aa8f37279aefd6a97b7cb835c428e1bff6363084be34a422834d41ecf7157",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

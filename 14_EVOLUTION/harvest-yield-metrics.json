@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T07:17:51.379Z",
-  "total_cycles_completed": 13548,
-  "total_learnings_persisted": 13548,
+  "last_updated": "2026-11-29T07:30:03.418Z",
+  "total_cycles_completed": 13549,
+  "total_learnings_persisted": 13549,
   "total_rules_promoted": 12151,
   "history": [
-    {
-      "timestamp": "2026-11-28T15:36:02.548Z",
-      "repository": "rtk-ai/rtk",
-      "learningId": "learn-github-rtk-ai-rtk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T15:36:15.645Z",
       "repository": "matrixorigin/matrixone",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-11-29T07:17:51.379Z",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
       "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T07:30:03.418Z",
+      "repository": "ricursiveAI/Ripple-65B-Preview",
+      "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

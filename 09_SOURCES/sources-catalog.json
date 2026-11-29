@@ -11955,8 +11955,8 @@
     "sourceUrl": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
     "sourceVersion": "hf-ricursiveai-ripple-65b-preview",
     "license": "Open-Source",
-    "contentHash": "bdc2d0f12bd5adf9433f6926a50375ed8b9cd8c2f538a4370f7be438caaf22be",
-    "lastHarvestedAt": "2026-11-26T00:17:50.461Z",
+    "contentHash": "758aa8f37279aefd6a97b7cb835c428e1bff6363084be34a422834d41ecf7157",
+    "lastHarvestedAt": "2026-11-29T07:30:03.412Z",
     "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview"
   },
   "apache-pinot": {

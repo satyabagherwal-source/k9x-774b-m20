@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T07:18:05.772Z",
+  "last_updated": "2026-11-29T07:30:18.220Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb74c916046adce91b59cc805ea025396dada344ef931e536d5c385966d9de9c",
+      "content_hash": "a8e99c3c23a0c176c957f87ed70a5e93fd54ea052efef95474883792d09c7d9c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T07:18:05.586Z"
+      "persisted_at": "2026-11-29T07:30:18.029Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "feca0ec6cc3b5ebb42d333ad40a7f2c421f465b5cd0cb6bcefab582d1647ea2e",
+      "content_hash": "09385fa0bc00c2efd999c385014ae4f5658940377251b270012c38829d433c43",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T07:18:05.772Z"
+      "persisted_at": "2026-11-29T07:30:18.220Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "08aa1d71bd0598d9e66c70b5d25a88316b7ee0a07f252ae9756dbf3a61eebec5",
+      "content_hash": "b075b4cb9bcb64bc9cd036e27934eb09e1e22bc5ad313e38a5dd3440637f7d03",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T07:18:04.353Z"
+      "persisted_at": "2026-11-29T07:30:16.764Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -221339,7 +221339,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
       "source_version": "hf-ricursiveai-ripple-65b-preview",
-      "content_hash": "bdc2d0f12bd5adf9433f6926a50375ed8b9cd8c2f538a4370f7be438caaf22be",
+      "content_hash": "758aa8f37279aefd6a97b7cb835c428e1bff6363084be34a422834d41ecf7157",
       "dossier_path": "07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md",
       "promoted_rules": [],
@@ -221348,7 +221348,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T00:17:50.232Z",
+      "verified_at": "2026-11-29T07:30:03.109Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221365,9 +221365,9 @@
       "title": "Research & Knowledge Intelligence: ricursiveAI/Ripple-65B-Preview Core Invariants",
       "repository": "ricursiveAI/Ripple-65B-Preview",
       "source_version": "hf-ricursiveai-ripple-65b-preview",
-      "content_hash": "b9104a92db1c3215e5414b57ce470f0cc1845f66489b87a314a6bc6ab1775608",
+      "content_hash": "96f468d5eb2b67b2242e2509c17d966fcc395efeb8d36506cfabb57d19815df6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T00:17:50.688Z"
+      "persisted_at": "2026-11-29T07:30:03.665Z"
     },
     "learn-github-yvgude-lean-ctx": {
       "learning_id": "learn-github-yvgude-lean-ctx",
@@ -221896,9 +221896,9 @@
       "title": "Research & Knowledge Intelligence: hf-ricursiveai-ripple-65b-preview-learnings Core Invariants",
       "repository": "hf-ricursiveai-ripple-65b-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "56b6e3197f251b6d6d59a0d7704632befde1799bfef3e29daada43b5757279c1",
+      "content_hash": "4162ce680d151f33da2eddb597041f0ef8185f3e53ec6a8135164cc5cd1d2aed",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T00:18:08.550Z"
+      "persisted_at": "2026-11-29T07:30:15.552Z"
     },
     "domain_intelligence-technical-construction-intelligence-invertase-react-native-firebase-learnings-co": {
       "item_id": "domain_intelligence-technical-construction-intelligence-invertase-react-native-firebase-learnings-co",
@@ -279005,9 +279005,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf64bcb2d4a8980c203c8ee050e8901c30a2e604fd9f01fc4d066e4ddaefca29",
+      "content_hash": "59a696cc18efcc6739ea8ae4781d9cf26758530f1ad7a32ed85a2c93ebff08ff",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T07:18:04.149Z"
+      "persisted_at": "2026-11-29T07:30:16.548Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -302427,9 +302427,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3bd7dc82fb58949e4ec335cbe4cbbd1a3bd530af9c83ebac8fa7de4db3b8843e",
+      "content_hash": "58e147a9de17cdb4197fd7ca7deea1ad77089be31dd402a74c7ea3cfffdc56bc",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T07:18:05.378Z"
+      "persisted_at": "2026-11-29T07:30:17.816Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -364300,13 +364300,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BZ2N-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RO8K-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "77d99631840fe196fc2f4030eef97018dc6c6b291baa4063c59ac35f9eef10a3",
+      "content_hash": "2dd23d596f07c16221e6b6b7c100abdae5ea3fd8d59b20a75b7853a143f715fc",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T07:18:05.135Z"
+      "persisted_at": "2026-11-29T07:30:17.588Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -376460,13 +376460,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BY56-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RN99-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e789dc718c8fb34d7c245680221216e522df334e3f00831347ae411048744f0",
+      "content_hash": "c00c0ba6141cb3db17b8ac75ce2dce522431064dc97df4eff9f607e1aacee947",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T07:18:03.931Z"
+      "persisted_at": "2026-11-29T07:30:16.317Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",

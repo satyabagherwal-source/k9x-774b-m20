@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T07:18:05.135Z",
+  "last_updated": "2026-11-29T07:30:17.588Z",
   "directives": [
     {
       "id": "CD-001",
@@ -33609,14 +33609,14 @@
     },
     {
       "id": "CD-RN99",
-      "directive_title": "fix test panic",
-      "source_repo": "authzed/spicedb",
-      "source_commit": "c9e95eba",
-      "staged_file": "11_INBOX/candidate-directives/CD-RN99-fix-test-panic.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-19",
-      "domain_letter": "K"
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "source_repo": "zulip-zulip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RN99-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "A"
     },
     {
       "id": "CD-ROMT",
@@ -49829,11 +49829,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-BZ2N",
+      "id": "CD-RO8K",
       "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BZ2N-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RO8K-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -79661,6 +79661,24 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F793E7-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-85DE7C",
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-85DE7C-soft-deactivation-fix-interrupted-catch-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-C22DB0",
+      "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C22DB0-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
       "staged_date": "2026-11-29"
     }
   ]
