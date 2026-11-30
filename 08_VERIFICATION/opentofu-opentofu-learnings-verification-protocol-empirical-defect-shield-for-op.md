@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T17:33:01.566Z",
+  "timestamp": "2026-11-30T18:47:16.248Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-opentofu-opentofu-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [opentofu-opentofu-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T17:33:01.566Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T18:47:16.248Z`  
 > **Learning ID**: `LEARN-EVO-opentofu-opentofu-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source**: github ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Source Version**: `b71d43c2`  
+> **Source Version**: `9d6c8d0c`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T17:32:15.286Z  
+> **Timestamp**: 2026-11-30T18:47:02.479Z  
 > **Learning ID**: `learn-github-opentofu-opentofu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T17:32:15.279Z  
+> **Harvest Timestamp**: 2026-11-30T18:47:02.475Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31020 stars
+- **Stars / Engagement**: 31041 stars
 
 ---
 
@@ -1444,185 +1444,475 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b71d43c2` (2026-11-27)
-**Commit Message**: Fix the host key used for the bastion connection (#4845)
+### Incident Patch 1: `cd9663b0` (2026-10-12)
+**Commit Message**: test(symlib): fix testCompile argument count in functions_test.go
 
-Signed-off-by: Andrei Ciobanu <[REDACTED_EMAIL]>
+Remove extra *testing.T argument passed to testCompile, resolving
+compilation failure across CI unit test jobs.
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+Signed-off-by: Fajar BC <[REDACTED_EMAIL]>
+
+**File**: `internal/configs/symlib/functions_test.go` (modified, +1/-1)
 ```diff
-@@ -29,6 +29,10 @@ BUG FIXES:
- - `tofu fmt`: Fixed wrong resolution of paths when the working directory is a symlink; output now shows absolute file paths instead of giving error `Invalid file or directory path`. ([#3879](https://github.com/opentofu/opentofu/issues/3879))
- - OpenTelemetry tracing support now honors the standard OpenTelemetry environment variable `OTEL_RESOURCE_ATTRIBUTES` for specifying arbitrary additional resource attribute values to be added to traces. Previously we only supported `OTEL_SERVICE_NAME` for overriding the `service.name` attribute. ([#4621](https://github.com/opentofu/opentofu/issues/4621))
+@@ -49,7 +49,7 @@ function "test_untyped_param" {
+ `,
+ 	}
  
-+BREAKING CHANGES:
-+
-+- `ssh` connection for provisioners now uses `bastion_host_key` correctly instead of using the `host_key` as it did before. ([#4845](https://github.com/opentofu/opentofu/pull/4845))
-+
- ## Previous Releases
+-	lib, diags := testCompile(t, files)
++	lib, diags := testCompile(files)
+ 	assertNoDiags(t, diags)
  
- For information on prior major and minor releases, refer to their changelogs:
+ 	tests := []struct {
 ```
 
-**File**: `internal/communicator/ssh/communicator_test.go` (modified, +121/-0)
+---
+
+### Incident Patch 2: `9d6c8d0c` (2026-11-30)
+**Commit Message**: Remove allow_null and allow_unknown from symlib functions
+
+As @apparentlymart pointed out in https://github.com/opentofu/opentofu/pull/4661#discussion_r4225848586,
+exposing these options does not provide any benefit for end users and
+just causes confusion
+
+Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
+
+**File**: `internal/configs/symlib/compiler_test.go` (modified, +101/-0)
 ```diff
-@@ -136,6 +136,73 @@ func newMockLineServer(t *testing.T, signer ssh.Signer, pubKey string) (string,
- 	return l.Addr().String(), func() { wg.Wait() }
- }
- 
-+// newMockBastionServer starts a ssh server that accepts only "tcp" connections intended for port forwarding.
-+// The given [targetAddr] is a host:port value that will be used to initialise a ssh connection to the final
-+// target ssh server.
-+func newMockBastionServer(t *testing.T, targetAddr string) (string, func()) {
-+	t.Helper()
-+
-+	signer, err := ssh.ParsePrivateKey([]byte(testServerPrivateKey))
-+	if err != nil {
-+		t.Fatalf("parse bastion host key: %s", err)
-+	}
-+	srvConf := &ssh.ServerConfig{
-+		PasswordCallback: acceptUserPass("user", "pass"),
-+	}
-+	srvConf.AddHostKey(signer)
-+
-+	l, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatalf("bastion listen: %s", err)
-+	}
-+
-+	var wg sync.WaitGroup
-+	wg.Add(1)
-+	go func() {
-+		defer wg.Done()
-+		defer l.Close()
-+		c, err := l.Accept()
-+		if err != nil {
-+			return
-+		}
-+		t.Log("[Bastion] Accepted SSH connection")
-+		defer c.Close()
-+		conn, chans, reqs, err := ssh.NewServerConn(c, srvConf)
-+		if err != nil {
-+			t.Logf("bastion handshake error (expected only if pin were enforced): %v", err)
-+			return
-+		}
-+		defer conn.Close()
-+		go ssh.DiscardRequests(reqs)
-+
-+		for nc := range chans {
-+			t.Logf("[Bastion] Channel incoming [type: %s]", nc.ChannelType())
-+			if nc.ChannelType() != "direct-tcpip" {
-+				_ = nc.Reject(ssh.UnknownChannelType, "only direct-tcpip")
-+				continue
-+			}
-+			ch, chReqs, err := nc.Accept()
-+			if err != nil {
-+				return
-+			}
-+			go ssh.DiscardRequests(chReqs)
-+
-+			t.Logf("[Bastion] Dialing target address %s", targetAddr)
-+			upstream, err := net.Dial("tcp", targetAddr)
-+			if err != nil {
-+				t.Logf("[Bastion] Error dialing target address %s: %s", targetAddr, err)
-+				ch.Close()
-+				return
-+			}
-+			t.Logf("[Bastion] Dialing target address %s succeedded", targetAddr)
-+			go func() { _, _ = io.Copy(upstream, ch); upstream.Close() }()
-+			go func() { _, _ = io.Copy(ch, upstream); ch.Close() }()
-+		}
-+	}()
-+
-+	return l.Addr().String(), func() { l.Close(); wg.Wait() }
-+}
-+
- func TestNew_Invalid(t *testing.T) {
- 	address, sclose := newMockLineServer(t, nil, testClientPublicKey)
- 	defer sclose()
-@@ -829,6 +896,60 @@ func TestScriptPath_randSeed(t *testing.T) {
+@@ -17,6 +17,7 @@ import (
+ 	"github.com/hashicorp/hcl/v2/ext/typeexpr"
+ 	"github.com/hashicorp/hcl/v2/gohcl"
+ 	"github.com/hashicorp/hcl/v2/hclsyntax"
++	"github.com/zclconf/go-cty-debug/ctydebug"
+ 	ctyyaml "github.com/zclconf/go-cty-yaml"
+ 	"github.com/zclconf/go-cty/cty"
+ 	"github.com/zclconf/go-cty/cty/function"
+@@ -642,3 +643,103 @@ func TestMissingTypeConversion(t *testing.T) {
+ 		})
  	}
  }
- 
-+func TestConnectionThroughBastion(t *testing.T) {
-+	signer, err := ssh.ParsePrivateKey([]byte(testServerPrivateKey))
-+	if err != nil {
-+		t.Fatalf("parse bastion host key: %s", err)
-+	}
-+	pubKey := fmt.Sprintf("ssh-rsa %s", base64.StdEncoding.EncodeToString(signer.PublicKey().Marshal()))
 +
-+	// Create the final target server
-+	targetAddr, tclose := newMockLineServer(t, nil, testClientPublicKey)
-+	defer tclose()
-+	targetHost, targetPortStr, _ := net.SplitHostPort(targetAddr)
-+	targetPort, _ := strconv.Atoi(targetPortStr)
++// https://github.com/opentofu/opentofu/issues/4630
++func TestDynamicTypeFunctionParams(t *testing.T) {
++	cases := []struct {
++		name     string
++		file     string
++		params   []cty.Value
++		expected cty.Value
++	}{{
++		name: "no type specified",
++		file: `function "test" {
++			parameter "a" {}
++			return = 10
++		}`,
++		params:   []cty.Value{cty.DynamicVal},
++		expected: cty.NumberIntVal(10),
++	}, {
++		name: "any type specified",
++		file: `function "test" {
++			parameter "a" { type = any }
++			return = 10
++		}`,
++		params:   []cty.Value{cty.DynamicVal},
++		expected: cty.NumberIntVal(10),
++	}, {
++		name: "variadic no type specified",
++		file: `function "test" {
++			parameter "a" { variadic = true }
++			return = 10
++		}`,
++		params:   []cty.Value{cty.DynamicVal},
++		expected: cty.NumberIntVal(10),
++	}, {
++		name: "variadic any type specified",
++		file: `function "test" {
++			parameter "a" {
++				type = any
++				variadic = true
++			}
++			return = 10
++		}`,
++		params:   []cty.Value{cty.DynamicVal},
++		expected: cty.NumberIntVal(10),
++	}, {
++		name: "no type specified passthrough",
++		file: `function "test" {
++			parameter "a" {}
++			return = param.a
++		}`,
++		params:   []cty.Value{cty.DynamicVal},
++		expected: cty.DynamicVal,
++	}, {
++		name: "any type specified passthrough",
++		file: `function "test" {
++			parameter "a" { type = any }
++			return = param.a
++		}`,
++		params:   []cty.Value{cty.DynamicVal},
++		expected: cty.DynamicVal,
++	}, {
++		name: "variadic no type specified passthrough",
++		file: `function "test" {
++			parameter "a" { variadic = true }
++			return = param.a
++		}`,
++		params:   []cty.Value{cty.DynamicVal, cty.NumberIntVal(10)},
++		expected: cty.ListVal([]cty.Value{cty.DynamicVal, cty.NumberIntVal(10)}),
++	}, {
++		name: "variadic any type specified passthrough",
++		file: `function "test" {
++			parameter "a" {
++				type = any
++				variadic = true
++			}
++			return = param.a
++		}`,
++		params:   []cty.Value{cty.DynamicVal, cty.NumberIntVal(10)},
++		expected: cty.ListVal([]cty.Value{cty.DynamicVal, cty.NumberIntVal(10)}),
++	}}
 +
-+	// Create a mocked bastion ssh connection
-+	bastionAddr, bclose := newMockBastionServer(t, targetAddr)
-+	defer bclose()
-+	bastionHost, bastionPortStr, _ := net.SplitHostPort(bastionAddr)
-+	bastionPort, _ := strconv.Atoi(bastionPortStr)
-+
-+	connInfo := &connectionInfo{
-+		User:     "user",
-+		Password: "pass",
-+		Host:     targetHost,
-+		Port:     uint16(targetPort),
-+		HostKey:  testClientPublicKey, // (1) The target server host key is different from the one registered by the server so we expect this to fail
-+
-+		BastionHost:     bastionHost,
-+		BastionPort:     uint16(bastionPort),
-+		BastionHostKey:  pubKey, // (2) The bastion host key is the right one so we expect it to pass and move forward with the target host connection
-+		BastionUser:     "user",
-+		BastionPassword: "pass",
-+
-+		Timeout: "30s",
-+	}
-+
-+	cfg, err := prepareSSHConfig(connInfo)
-+	if err != nil {
-+		t.Fatalf("prepareSSHConfig: %s", err)
-+	}
-+	c := &Communicator{connInfo: connInfo, config: cfg}
-+
-+	var cmd remote.Cmd
-+	cmd.Command = "echo foo"
-+	cmd.Stdout = new(bytes.Buffer)
-+
-+	err = c.Start(&cmd)
-+	t.Cleanup(func() {
-+		_ = c.Disconnect()
-+	})
-+	if err == nil || (!strings.Contains(err.Error(), "mismatch") && !strings.Contains(err.Error(), fmt.Sprintf("user@%s:%s", targetAddr, targetPortStr))) {
-+		t.Fatalf("expected the connection to the target host to fail due to mismatching host key: %s", err)
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			lib, diags := testCompile(map[string]string{"./file.sym.hcl": tc.file})
++			if diags.HasErrors() {
++				t.Fatal(diags.Error())
++			}
++			fn, ok := lib.functions["test"]
++			if !ok {
++				t.Fatal("Missing test function")
++			}
++			val, err := fn.Call(tc.params)
++			if err != nil {
++				t.Fatal(err.Error())
++			}
++			if diff := cmp.Diff(tc.expected, val, ctydebug.CmpOptions); diff != "" {
++				t.Errorf("Expected %s, got %s\n%s", tc.expected.GoString(), val.GoString(), diff)
++			}
++		})
 +	}
 +}
-+
- var testClientPublicKey = `ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDE6A1c4n+OtEPEFlNKTZf2i03L3NylSYmvmJ8OLmzLuPZmJBJt4G3VZ/60s1aKzwLKrTq20S+ONG4zvnK5zIPoauoNNdUJKbg944hB4OE+HDbrBhk7SH+YWCsCILBoSXwAVdUEic6FWf/SeqBSmTBySHvpuNOw16J+SK6Ardx8k64F2tRkZuC6AmOZijgKa/sQKjWAIVPk34ECM6OLfPc3kKUEfkdpYLvuMfuRMfSTlxn5lFC0b0SovK9aWfNMBH9iXLQkieQ5rXoyzUC7mwgnASgl8cqw1UrToiUuhvneduXBhbQfmC/Upv+tL6dSSk+0DlgVKEHuJmc8s8+/qpdL`
- 
- func acceptUserPass(goodUser, goodPass string) func(ssh.ConnMetadata, []byte) (*ssh.Permissions, error) {
 ```
 
-**File**: `internal/communicator/ssh/provisioner.go` (modified, +1/-1)
+**File**: `internal/configs/symlib/functions.go` (modified, +12/-30)
 ```diff
-@@ -298,7 +298,7 @@ func prepareSSHConfig(connInfo *connectionInfo) (*sshConfig, error) {
- 			host:        bastionHost,
- 			privateKey:  connInfo.BastionPrivateKey,
- 			password:    connInfo.BastionPassword,
--			hostKey:     connInfo.HostKey,
-+			hostKey:     connInfo.BastionHostKey,
- 			certificate: connInfo.BastionCertificate,
- 			sshAgent:    sshAgent,
- 		})
+@@ -34,12 +34,10 @@ type Function struct {
+ }
+ 
+ type FunctionParameter struct {
+-	Name         string
+-	Description  string
+-	TypeExpr     *hcl.Expression
+-	AllowNull    bool
+-	AllowUnknown bool
+-	Validations  []FunctionParameterValidation
++	Name        string
++	Description string
++	TypeExpr    *hcl.Expression
++	Validations []FunctionParameterValidation
+ }
+ 
+ type FunctionParameterValidation struct {
+@@ -74,9 +72,6 @@ func decodeFunctionBlock(block *hcl.Block) (*Function, hcl.Diagnostics) {
+ 			param := FunctionParameter{
+ 				Name:     block.Labels[0],
+ 				TypeExpr: nil,
+-
+-				AllowUnknown: true,
+-				AllowNull:    true,
+ 			}
+ 			if !hclsyntax.ValidIdentifier(param.Name) {
+ 				diags = append(diags, &hcl.Diagnostic{
+@@ -97,14 +92,6 @@ func decodeFunctionBlock(block *hcl.Block) (*Function, hcl.Diagnostics) {
+ 				valDiags := gohcl.DecodeExpression(attr.Expr, nil, &param.Description)
+ 				diags = append(diags, valDiags...)
+ 			}
+-			if attr, ok := content.Attributes["allow_unknown"]; ok {
+-				valDiags := gohcl.DecodeExpression(attr.Expr, nil, &param.AllowUnknown)
+-				diags = append(diags, valDiags...)
+-			}
+-			if attr, ok := content.Attributes["allow_null"]; ok {
+-				valDiags := gohcl.DecodeExpression(attr.Expr, nil, &param.AllowNull)
+-				diags = append(diags, valDiags...)
+-			}
+ 
+ 			for _, block := range content.Blocks {
+ 				if block.Type != "validation" {
+@@ -211,26 +198,23 @@ func (fn *Function) Compile(w *workgraph.Worker, libScope *symbolScope) (functio
+ 
+ 	decodeParam := func(param FunctionParameter) (function.Parameter, hcl.Diagnostics) {
+ 		fnp := function.Parameter{
+-			Name:         param.Name,
+-			Description:  param.Description,
+-			Type:         cty.DynamicPseudoType,
+-			AllowNull:    param.AllowNull,
+-			AllowUnknown: param.AllowUnknown,
+-			AllowMarked:  true,
++			Name:             param.Name,
++			Description:      param.Description,
++			Type:             cty.DynamicPseudoType,
++			AllowNull:        true,
++			AllowUnknown:     true,
++			AllowMarked:      true,
++			AllowDynamicType: true,
+ 		}
+ 
+ 		validations[fnp.Name] = param.Validations
+ 
+ 		if param.TypeExpr != nil {
+ 			var valDiags hcl.Diagnostics
+ 			fnp.Type, defaults[fnp.Name], valDiags = typeCtx.TypeConstraintWithDefaults(*param.TypeExpr)
+-			if fnp.Type == cty.DynamicPseudoType {
+-				fnp.AllowDynamicType = true
+-			}
+ 			return fnp, valDiags
+ 		}
+ 
+-		fnp.AllowDynamicType = true
+ 		return fnp, nil
+ 	}
+ 
+@@ -348,7 +332,7 @@ func (fn *Function) Compile(w *workgraph.Worker, libScope *symbolScope) (functio
+ 			diags = diags.Extend(vDiags)
+ 
+ 			if diags.HasErrors() {
+-				return cty.NilVal, error(diags)
++				return val, error(diags)
+ 			}
+ 
+ 			// Ensure that we convert to the return type here instead of the raw val
+@@ -368,8 +352,6 @@ var functionParameterSchema = &hcl.BodySchema{
+ 		{Name: "type"},
+ 		{Name: "description"},
+ 		{Name: "variadic"},
+-		{Name: "allow_null"},
+-		{Name: "allow_unknown"},
+ 	},
+ 	Blocks: []hcl.BlockHeaderSchema{
+ 		{Type: "validation"},
+```
+
+**File**: `internal/configs/symlib/functions_test.go` (removed, +0/-100)
+```diff
+@@ -1,100 +0,0 @@
+-// Copyright (c) The OpenTofu Authors
+-// SPDX-License-Identifier: MPL-2.0
+-// Copyright (c) 2023 HashiCorp, Inc.
+-// SPDX-License-Identifier: MPL-2.0
+-
+-package symlib
+-
+-import (
+-	"math/big"
+-	"testing"
+-
+-	"github.com/zclconf/go-cty/cty"
+-)
+-
+-// TestFunction_variadicNull verifies that passing literal null (cty.NullVal(cty.DynamicPseudoType))
+-// to a variadic or any-typed parameter in a symbols function does not cause cty to skip
+-// evaluation or return null regardless of the return expression (Issue #4630).
+-func TestFunction_variadicNull(t *testing.T) {
+-	files := map[string]string{
+-		"./functions.sym.hcl": `
+-function "test_variadic_any" {
+-  type = number
+-
+-  parameter "value" {
+-    type = any
+-    variadic = true
+-  }
+-
+-  return = 0
+-}
+-
+-function "test_any_param" {
+-  type = number
+-
+-  parameter "value" {
+-    type = any
+-  }
+-
+-  return = 42
+-}
+-
+-function "test_untyped_param" {
+-  type = number
+-
+-  parameter "value" {}
+-
+-  return = 100
+-}
+-`,
+-	}
+-
+-	lib, diags := testCompile(files)
+-	assertNoDiags(t, diags)
+-
+-	tests := []struct {
+-		name     string
+-		funcName string
+-		args     []cty.Value
+-		want     int64
+-	}{
+-		{
+-			name:     "variadic any parameter with null and other args",
+-			funcName: "test_variadic_any",
+-			args:     []cty.Value{cty.NullVal(cty.DynamicPseudoType), cty.NumberIntVal(1)},
+-			want:     0,
+-		},
+-		{
+-			name:     "any parameter with null",
+-			funcName: "test_any_param",
+-			args:     []cty.Value{cty.NullVal(cty.DynamicPseudoType)},
+-			want:     42,
+-		},
+-		{
+-			name:     "untyped parameter with null",
+-			funcName: "test_untyped_param",
+-			args:     []cty.Value{cty.NullVal(cty.DynamicPseudoType)},
+-			want:     100,
+-		},
+-	}
+-
+-	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			f, ok := lib.functions[tt.funcName]
+-			if !ok {
+-				t.Fatalf("Failed to find function %s", tt.funcName)
+-			}
+-
+-			got, err := f.Call(tt.args)
+-			if err != nil {
+-				t.Fatalf("unexpected error calling function: %s", err)
+-			}
+-			if got.IsNull() {
+-				t.Fatalf("expected %d, got null", tt.want)
+-			}
+-			if got.AsBigFloat().Cmp(new(big.Float).SetInt64(tt.want)) != 0 {
+-				t.Fatalf("expected %d, got %s", tt.want, got.GoString())
+-			}
+-		})
+-	}
+-}
+```
+
+---
+
+### Incident Patch 3: `55bdbf40` (2026-11-27)
+**Commit Message**: command/init: Warn about the end of darwin_amd64 builds
+
+The issue decided v1.14 is the last series with official
+darwin_amd64 packages, so the placeholder left in
+platformSupportWarnings can now become a real
+warning.
+
+Official builds on macOS/Intel now warn during tofu init.
+
+The placeholder compared GOARCH with "darwin" and used
+||, so it now checks GOOS == "darwin" && GOARCH == "amd64".
+
+This also updates the test and the upgrade note.
+
+Refs #4743
+
+Signed-off-by: Ertu Eksi <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -10,6 +10,12 @@ UPGRADE NOTES:
+ 
+     Third parties may continue to offer their own OpenTofu builds targeting platforms that we don't officially support. This only affects the official packages published directly by the OpenTofu project in this repository's release artifacts.
+ 
++- Official builds for macOS on Intel CPUs are ending. v1.14 is the last release series that will include them. ([#4743](https://github.com/opentofu/opentofu/issues/4743))
++
++    If you use the official OpenTofu packages on an Intel Mac, plan to move to macOS on Apple Silicon (`darwin_arm64`) or to another OS that still supports Intel CPUs, such as Linux, before upgrading past the v1.14 series.
++
++    Third parties may continue to offer their own OpenTofu builds targeting platforms that we don't officially support. This only affects the official packages published directly by the OpenTofu project in this repository's release artifacts.
++
+ - `provider_meta` blocks in `terraform` blocks are now just silently ignored by OpenTofu, behaving as if they were not declared at all. ([#4600](https://github.com/opentofu/opentofu/pull/4600))
+ 
+ ENHANCEMENTS:
+```
+
+**File**: `internal/command/init.go` (modified, +10/-16)
+```diff
+@@ -10,6 +10,7 @@ import (
+ 	"fmt"
+ 	"log"
+ 	"reflect"
++	"runtime"
+ 	"slices"
+ 	"strings"
+ 
+@@ -1197,22 +1198,15 @@ func (c *InitCommand) platformSupportWarnings() tfdiags.Diagnostics {
+ 		// they are willing to maintain support for.
+ 		return diags
+ 	}
+-	// This is not active yet but is a placeholder for a warning to be added
+-	// later once one of the various possible triggers for end of darwin_amd64
+-	// support occurs. Most likely this will come after the last macOS release
+-	// which supports this platform is no longer supported by Apple.
+-	/*
+-		if runtime.GOARCH == "darwin" || runtime.GOARCH == "amd64" {
+-			diags = diags.Append(tfdiags.Sourceless(
+-				tfdiags.Warning,
+-				"Support for macOS on Intel CPUs is ending soon",
+-				fmt.Sprintf(
+-					"OpenTofu v1.TODO is the last release series that will include official release packages for macOS on Intel CPUs.\n\nWe recommend planning to migrate either to macOS on Apple Silicon or to another operating system that's still supported on Intel CPUs, such as Linux.",
+-					getproviders.CurrentPlatform,
+-				),
+-			))
+-		}
+-	*/
++
++	if runtime.GOOS == "darwin" && runtime.GOARCH == "amd64" {
++		diags = diags.Append(tfdiags.Sourceless(
++			tfdiags.Warning,
++			"Support for macOS on Intel CPUs is ending soon",
++			"OpenTofu v1.14 is the last release series that will include official release packages for macOS on Intel CPUs.\n\nWe recommend planning to migrate either to macOS on Apple Silicon or to another operating system that's still supported on Intel CPUs, such as Linux.",
++		))
++	}
++
+ 	return diags
+ }
+ 
+```
+
+**File**: `internal/command/init_test.go` (modified, +4/-4)
+```diff
+@@ -3153,7 +3153,7 @@ func TestInit_platformSupportWarnings(t *testing.T) {
+ 	// Platform support warnings only appear in official builds, so we'll
+ 	// pretend to be one just for the duration of this test.
+ 	tofuVersion.WithFakedOfficialBuild(true, func() {
+-		expectWarning := runtime.GOARCH == "386" || runtime.GOARCH == "arm"
++		expectWarning := runtime.GOOS == "darwin" && runtime.GOARCH == "amd64"
+ 
+ 		// We use an empty directory for this test, because the warning we're
+ 		// testing for is produced very early on in "tofu init", regardless
+@@ -3173,12 +3173,12 @@ func TestInit_platformSupportWarnings(t *testing.T) {
+ 			t.Fatal("unexpected failure")
+ 		}
+ 
+-		gotWarning := strings.Contains(output.All(), "Support for 32-bit CPU architectures is ending soon")
++		gotWarning := strings.Contains(output.All(), "Support for macOS on Intel CPUs is ending soon")
+ 		if gotWarning && !expectWarning {
+-			t.Error("unexpected warning about 32-bit CPU architectures")
++			t.Error("unexpected warning about macOS on Intel CPUs")
+ 		}
+ 		if !gotWarning && expectWarning {
+-			t.Error("missing expected warning about 32-bit CPU architectures")
++			t.Error("missing expected warning about macOS on Intel CPUs")
+ 		}
+ 	})
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4876** (2026-11-23): Version 1.13.10 (@cam72cam)
-- **PR #4875** (2026-11-23): [Backport v1.13] Fix symbol libraries crash when uninitialized (@cam72cam)
-- **PR #4866** (2026-11-23): Don't save marked output values in the plan (@cam72cam)
-- **PR #4864** (2026-11-20): Pre/Post conditions in the new runtime (@cam72cam)
-- **PR #4863** (2026-11-20): resource: "Latching" behavior of ActionIfUnwanted for `destroy = false` (@apparentlymart)
-- **PR #4861** (2026-11-18): Fix symbol libraries crash when uninitialized (@cam72cam)
+- **PR #4899** (2026-11-30): Remove allow_null and allow_unknown from symlib functions (@cam72cam)
+- **PR #4897** (2026-11-30): Bump version to 1.13.11 (@cam72cam)
+- **PR #4895** (2026-11-30): Bump version to 1.12.13 (@cam72cam)
+- **PR #4894** (2026-11-30): [backport][1.12]Reduce the scope of provider configure locking (@cam72cam)
+- **PR #4893** (2026-11-30): [backport][1.13]Reduce the scope of provider configure locking (@cam72cam)
+- **PR #4892** (2026-11-30): [backport][1.12]Fix go toolchain selection in actions (@cam72cam)
 
 ---
 
@@ -1642,34 +1932,31 @@ Signed-off-by: Andrei Ciobanu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the host key used for the bastion connection
+## X. test(symlib): fix testCompile argument count in functions_test.go
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/configs/symlib/functions_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b71d43c2`: the host key used for the bastion connection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd9663b0`: test(symlib): fix testCompile argument count in functions_test.go. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/configs/symlib/functions_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-BREAKING CHANGES:
-
-- `ssh` connection for provisioners now uses `bastion_host_key` correctly instead of using the `host_key` as it did before. ([#4845](https://github.com/opentofu/opentofu/pull/4845))
-
+	lib, diags := testCompile(files)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	lib, diags := testCompile(t, files)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b71d43c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd9663b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

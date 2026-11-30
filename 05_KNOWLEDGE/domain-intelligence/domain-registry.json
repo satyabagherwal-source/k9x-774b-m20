@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T18:37:26.855Z",
+  "last_updated": "2026-11-30T18:47:16.654Z",
   "total_records": 3018,
   "domains": {
     "A": {
@@ -11329,8 +11329,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "f8d835edf60980b3ec43d4de19eece49ce935702cda850e15594ec2709a9b485",
-      "created_at": "2026-11-27T17:32:17.535Z"
+      "content_hash": "8721451e20cb50c197e3d58bbe9a6a318e4bbdd8573fb74d84414df3d66e62d6",
+      "created_at": "2026-11-30T18:47:04.047Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -16097,8 +16097,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "db909c6c139990a0719ba782f6189877ec7759ee8132fb14621fad10f4e3f5a5",
-      "created_at": "2026-11-30T16:03:06.819Z"
+      "content_hash": "674dcf8c888f6af53cd13c318d896e2bd0ce90d197ee0ae8b48f1b30d30b505d",
+      "created_at": "2026-11-30T18:47:10.775Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17153,8 +17153,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-large-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-research-knowledge-intelligence-baai-bge-large-en-v1-5.md",
       "repository": "BAAI/bge-large-en-v1.5",
-      "content_hash": "9dd932130905917f25fc014a42afeaf70c7209fdd8d6ba4b619e3517c6596dd0",
-      "created_at": "2026-11-27T02:18:11.814Z"
+      "content_hash": "18a5005dd802869d5cd795e7455bcbc3ca2d5b778c509498f16eadb6454be493",
+      "created_at": "2026-11-30T18:46:53.175Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -17231,8 +17231,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-large-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-large-en-v1.5-learnings",
-      "content_hash": "79450bc3efe41d01e37d0a2e333d3f5e835a715baca04777438af3aa00f2ac7e",
-      "created_at": "2026-11-27T02:18:22.508Z"
+      "content_hash": "d826e6a14361b4f8eeaead2fdd40b01218450d8b9ba80a485d5b92593a67f860",
+      "created_at": "2026-11-30T18:47:15.349Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants",
@@ -18888,8 +18888,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "3fdb013ebd0939b91c30c7f0249d470fa6e5eb57e7215d35b524f6278d0ef412",
-      "created_at": "2026-11-28T02:41:26.273Z"
+      "content_hash": "83a7a0f39b82184b75b150cabde59b0186d3c16112e375e40c88dc6b2cb4186e",
+      "created_at": "2026-11-30T18:47:09.889Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -23985,8 +23985,8 @@
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "repository": "topgrade-rs/topgrade",
-      "content_hash": "fb98c8d7a38e4f949e3ffe48293db9bc92c9f605bd78c5fca4d0a2ab54993379",
-      "created_at": "2026-11-29T09:41:44.299Z"
+      "content_hash": "8492c453283ac842d680bb67586a47e34a018fa0349f05d418854a306ed8c2fc",
+      "created_at": "2026-11-30T18:46:55.726Z"
     },
     "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
@@ -23994,8 +23994,8 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-learnings-architecture-intelligence-topgrade-rs-topgrade-le.md",
       "repository": "topgrade-rs-topgrade-learnings",
-      "content_hash": "1d49fc3e3c76b72f3734c5dfb884c4005caa1886652d81578a1a5618a615e243",
-      "created_at": "2026-11-29T09:42:35.008Z"
+      "content_hash": "c40140b9892dd88cd3bbac00666657109033479bc20d8d0bbc2b798da26544a5",
+      "created_at": "2026-11-30T18:47:14.545Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants",
@@ -28935,8 +28935,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "436a3747ecaed1d2d89fc59dd3ab2e4b2631c5ad68255878e6606a634d079005",
-      "created_at": "2026-11-27T17:33:02.039Z"
+      "content_hash": "554a0c501e75e93e91df5d22b0415358d8670dc07ca82691141d673c08ddf7e9",
+      "created_at": "2026-11-30T18:47:16.654Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",

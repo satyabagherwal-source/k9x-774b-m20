@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T18:37:23.706Z",
+  "updated_at": "2026-11-30T18:47:16.103Z",
   "stats": {
-    "total_discovered": 11813,
-    "approved_pending_harvest": 11212,
+    "total_discovered": 11817,
+    "approved_pending_harvest": 11216,
     "harvested_count": 0,
     "rejected_count": 601,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11243,
+      "COMMUNITY_AND_EXPERT": 11247,
       "OFFICIAL_DOCUMENTATION": 323,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -255708,6 +255708,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
         "fileName": "domcyrus-rustnet-learnings.md"
+      }
+    },
+    "SRC-A39B2C55E606": {
+      "id": "SRC-A39B2C55E606",
+      "url": "https://github.com/opentofu/opentofu/pull/4661",
+      "title": "https://github.com/opentofu/opentofu/pull/4661",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T18:47:15.887Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
+        "fileName": "opentofu-opentofu-learnings.md"
+      }
+    },
+    "SRC-3B9F614E84C4": {
+      "id": "SRC-3B9F614E84C4",
+      "url": "https://github.com/opentofu/opentofu/issues/4630",
+      "title": "https://github.com/opentofu/opentofu/issues/4630",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T18:47:15.962Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
+        "fileName": "opentofu-opentofu-learnings.md"
+      }
+    },
+    "SRC-5D8933ACA80D": {
+      "id": "SRC-5D8933ACA80D",
+      "url": "https://github.com/opentofu/opentofu/issues/4743",
+      "title": "https://github.com/opentofu/opentofu/issues/4743",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T18:47:16.034Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
+        "fileName": "opentofu-opentofu-learnings.md"
+      }
+    },
+    "SRC-863C604CD676": {
+      "id": "SRC-863C604CD676",
+      "url": "https://github.com/opentofu/opentofu/pull/4600",
+      "title": "https://github.com/opentofu/opentofu/pull/4600",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T18:47:16.103Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
+        "fileName": "opentofu-opentofu-learnings.md"
       }
     }
   }

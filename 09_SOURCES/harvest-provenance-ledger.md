@@ -14737,3 +14737,8 @@ Every entry in this ledger must capture:
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `27b1a19b` | Multi-dimensional audit evidence | 2026-11-30T18:26:29.478Z |
 | `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-11-30T18:37:11.726Z |
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `fab99625` | Multi-dimensional audit evidence | 2026-11-30T18:37:13.200Z |
+| `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-11-30T18:46:52.934Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `17253fe5` | Multi-dimensional audit evidence | 2026-11-30T18:46:55.245Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `9d6c8d0c` | Multi-dimensional audit evidence | 2026-11-30T18:47:03.572Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `14c6fa86` | Multi-dimensional audit evidence | 2026-11-30T18:47:09.386Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a4fd5d86` | Multi-dimensional audit evidence | 2026-11-30T18:47:10.262Z |

@@ -14704,3 +14704,8 @@
 | `CYCLE-20261130-NEG1` | `2026-11-30T18:26:29.473Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11410` | Yes (`e220fe9f...`) |
 | `CYCLE-20261130-1609` | `2026-11-30T18:37:11.721Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`a86f571e...`) |
 | `CYCLE-20261130-1756` | `2026-11-30T18:37:13.194Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md` | Yes (`71953510...`) |
+| `CYCLE-20261130-DMGZ` | `2026-11-30T18:46:52.931Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`ff8ded50...`) |
+| `CYCLE-20261130-DO95` | `2026-11-30T18:46:55.241Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11411` | Yes (`29f44671...`) |
+| `CYCLE-20261130-DUOH` | `2026-11-30T18:47:03.569Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11412` | Yes (`695a1189...`) |
+| `CYCLE-20261130-DZ5Z` | `2026-11-30T18:47:09.383Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11413` | Yes (`3e32b4a5...`) |
+| `CYCLE-20261130-DZUA` | `2026-11-30T18:47:10.258Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`43f54623...`) |

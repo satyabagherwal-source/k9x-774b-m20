@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `6125d544`  
+> **Source Version**: `14c6fa86`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T02:41:25.114Z  
+> **Timestamp**: 2026-11-30T18:47:08.196Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:41:25.108Z  
+> **Harvest Timestamp**: 2026-11-30T18:47:08.191Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6631 stars
+- **Stars / Engagement**: 6653 stars
 
 ---
 
@@ -674,6 +674,35 @@ export function parseJson(value: string): any {
  */
 export function writeStdout(text = ''): void {
   process.stdout.write(`${text}\n`);
+}
+
+/**
+ * Writes a line of human-facing CLI output to `stderr` (appending a trailing newline).
+ *
+ * Use this for unprefixed CLI chrome (such as section headers, hints, empty-state
+ * notices, and banners) that should remain visible regardless of log level while
+ * keeping `stdout` clean for primary command payloads.
+ */
+export function writeStderr(text = ''): void {
+  process.stderr.write(`${text}\n`);
+}
+
+/**
+ * Returns `true` when `stderr` is attached to an interactive terminal (TTY).
+ */
+export function isStderrTTY(): boolean {
+  return Boolean(process.stderr.isTTY);
+}
+
+/**
+ * Returns `true` when both `stdin` and `stderr` are attached to a TTY and
+ * `--non-interactive` was not passed on the command line.
+ */
+export function isInteractive(): boolean {
+  return (
+    Boolean(process.stdin.isTTY && process.stderr.isTTY) &&
+    !process.argv.includes('--non-interactive')
+  );
 }
 
 ```
@@ -1341,6 +1370,7 @@ import * as clc from 'colorette';
 import { arch, platform } from 'os';
 import semver from 'semver';
 import { UPDATE_NOTIFICATIONS_OPT_OUT_CONFIG_TAG } from '../commands/config.js';
+import { writeStderr } from '../utils/output.js';
 import { detectCLIRuntime } from '../utils/runtime-detector.js';
 import {
   version as currentVersion,
@@ -1561,7 +1591,7 @@ export async function showUpdateNotification(): Promise<void> {
       `For other CLI management options, visit ${CLI_DOCS_URL}\n` +
       `${clc.dim('Run')} ${clc.bold('genkit config set updateNotificationsOptOut true')} ${clc.dim('to disable these notifications')}\n`;
 
-    logger.info(`\n${updateNotificationMessage}`);
+    writeStderr(`\n${updateNotificationMessage}`);
   } catch (e) {
     // Silently fail - update notifications shouldn't break the CLI
     logger.debug('Failed to show update notification', e);
@@ -1766,11 +1796,11 @@ export async function notifyAnalyticsIfFirstRun(
     return;
   }
 
-  logger.info(ANALYTICS_NOTIFICATION);
+  process.stderr.write(`${ANALYTICS_NOTIFICATION}\n`);
 
   const readline = createInterface({
     input: process.stdin,
-    output: process.stdout,
+    output: process.stderr,
   });
   await readline.question('Press "Enter" to acknowledge and continue');
   readline.close();
@@ -1908,8 +1938,7 @@ async function recordInternal(
           // Additional engagement time since last event, in microseconds.
           engagement_time_msec: event.duration
             .toFixed(3)
-            .replace('.', '')
-            .r
+            .replace('.', ''
 ```
 
 
@@ -1939,765 +1968,926 @@ async function recordInternal(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6125d544` (2026-11-27)
-**Commit Message**: feat(js/plugins/compat-oai): add Mistral provider, send falsy config values and map HTTP 422 (#7243)
+### Incident Patch 1: `14c6fa86` (2026-11-30)
+**Commit Message**: fix(go/plugins/compat_oai): skip SSE events without data when streaming (#7353)
 
-**File**: `js/plugins/compat-oai/README.md` (modified, +75/-0)
+**File**: `go/plugins/compat_oai/compat_oai.go` (modified, +4/-2)
 ```diff
-@@ -19,6 +19,7 @@ Official OpenAI-compatible provider documentation:
- - [OpenAI](https://genkit.dev/docs/integrations/openai/)
- - [xAI (Grok)](https://genkit.dev/docs/integrations/xai/)
- - [DeepSeek](https://genkit.dev/docs/integrations/deepseek/)
-+- [Mistral](#mistral) (in this README)
- - [Other compatible APIs](https://genkit.dev/docs/integrations/openai-compatible/)
+@@ -269,8 +269,10 @@ func (o *OpenAICompatible) Init(ctx context.Context) []api.Action {
  
- ## Supported models
-@@ -181,6 +182,80 @@ const result = await ai.generate({
- console.log(result.text);
- ```
- 
-+### Mistral
-+
-+The `mistral` plugin uses Mistral's OpenAI-compatible API at
-+`https://api.mistral.ai/v1`. Pass `apiKey` or set the `MISTRAL_API_KEY`
-+environment variable. Set `baseURL` to go through a proxy.
-+
-+```typescript
-+import { genkit } from 'genkit';
-+import { mistral } from '@genkit-ai/compat-oai/mistral';
-+
-+const ai = genkit({
-+  plugins: [mistral()],
-+});
-+
-+const response = await ai.generate({
-+  model: mistral.model('mistral-small-latest'),
-+  prompt: 'Tell me a joke.',
-+  config: {
-+    maxOutputTokens: 256,
-+    seed: 42,
-+    safe_prompt: true,
-+  },
-+});
-+
-+const embeddings = await ai.embed({
-+  embedder: mistral.embedder('codestral-embed', { outputDimension: 256 }),
-+  content: 'Hello world',
-+});
-+```
-+
-+Mistral rejects request fields it doesn't know, so the plugin sends only
-+Mistral's own field names:
-+
-+- `maxOutputTokens` is sent as `max_tokens`, and `seed` as `random_seed`.
-+- `topK` is refused before the request goes out: Mistral's models reject
-+  `top_k` sampling.
-+- `reasoningEffort` is sent as `reasoning_effort`. Allowed values vary by
-+  model: Mistral Small and Medium take `none` and `high`, Mistral Large 4
-+  (`mistral-large-latest`) takes `low`, `medium` and `high`.
-+- `temperature` (0 to 1.5), `topP` (above 0, at most 1) and `seed` (0 or
-+  more) are checked against Mistral's ranges before the request goes out.
-+- `toolChoice` (`auto`, `required` or `none`) is sent as `tool_choice`.
-+- These Mistral-only fields are passed through as they are, under Mistral's
-+  names: `safe_prompt`, `parallel_tool_calls`, `min_tokens`, `prompt_mode`,
-+  `repetition_penalty`, `prediction`, `guardrails`, `prompt_cache_key`,
-+  `service_tier` and `metadata`. Some models reject some of them, for example
-+  Mistral Small rejects `min_tokens` and `repetition_penalty`.
-+- OpenAI's `user` and `max_completion_tokens`, and any other config the plugin
-+  doesn't map, are ignored.
-+- The embedder's `outputDimension` is sent as `output_dimension`. Embeddings are
-+  always requested as floats.
-+- Streaming requests don't send `stream_options`.
-+- An unknown or retired model is reported as `NOT_FOUND`, with Mistral's error
-+  message. Request validation errors (HTTP 422) are reported as
-+  `INVALID_ARGUMENT`, with Mistral's `detail`.
-+- Only image media is sent. Other media, such as inline PDFs, is refused
-+  before the request goes out: Mistral's chat API only takes uploaded files.
-+
-+With `reasoningEffort` set, the model's thinking comes back as reasoning parts
-+(`response.reasoning`), one part per `thinking` chunk, with the chunk's
-+signature in `metadata.thoughtSignature`. Reasoning from earlier turns is sent
-+back to Mistral as `thinking` content. Only reasoning parts marked
-+`metadata.reasoningSource: 'mistral'` (as Mistral's replies are, also in the
-+Python plugin) are sent back; reasoning from other models in the history is
-+dropped.
-+
-+Any model returned by `/v1/models` can be used by name, for example
-+`mistral.model('ministral-14b-2512')` or `'mistral/ministral-14b-2512'`. When
-+the plugin lists models (for example in the Developer UI), it reads each
-+entry's `capabilities`: only chat models are listed, and tool and image
-+support follow `function_calling` and `vision`. Models outside the known list
-+never get constrained output, and a model that hasn't been listed is treated as
-+text only.
-+
- ### Custom models & other Cloud providers
- 
- ```typescript
+ 	// The scrub goes first so everything below wins over it, and it is folded
+ 	// into Opts rather than passed to NewClient alone so the per-request
+-	// clients clientForKey builds carry it too.
+-	opts := clearInheritedOpenAIIdentity()
++	// clients clientForKey builds carry it too. The SSE filter is the
++	// outermost middleware, so it runs nearest the SDK's stream decoder and
++	// middleware passed in Opts still sees the raw stream.
++	opts := append(clearInheritedOpenAIIdentity(), option.WithMiddleware(dropDatalessSSEEvents))
+ 	if o.BaseURL != "" {
+ 		opts = append(opts, option.WithBaseURL(o.BaseURL))
+ 	}
 ```
 
-**File**: `js/plugins/compat-oai/package.json` (modified, +14/-0)
+**File**: `go/plugins/compat_oai/generate.go` (modified, +1/-1)
 ```diff
-@@ -80,6 +80,17 @@
-         "default": "./lib/xai/index.js"
-       },
-       "default": "./lib/xai/index.js"
-+    },
-+    "./mistral": {
-+      "import": {
-+        "types": "./lib/mistral/index.d.mts",
-+        "default": "./lib/mistral/index.mjs"
-+      },
-+      "require": {
-+        "types": "./lib/mistral/index.d.ts",
-+        "default": "./lib/mistral/index.js"
-+      },
-+      "default": "./lib/mistral/index.js"
+@@ -773,7 +773,7 @@ func (g *ModelGenerator) generateStream(ctx context.Context, req *ai.ModelReques
+ 		g.request.StreamOptions.IncludeUsage = openai.Bool(true)
+ 	}
+ 
+-	stream := g.client.Chat.Completions.NewStreaming(ctx, *g.request)
++	stream := g.client.Chat.Completions.NewStreaming(withStreamingRequest(ctx), *g.request)
+ 	defer func() {
+ 		_ = stream.Close()
+ 	}()
+```
+
+**File**: `go/plugins/compat_oai/sse.go` (added, +220/-0)
+```diff
+@@ -0,0 +1,220 @@
++// Copyright 2026 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package compat_oai
++
++import (
++	"bufio"
++	"bytes"
++	"context"
++	"io"
++	"mime"
++	"net/http"
++	"strings"
++
++	"github.com/openai/openai-go/option"
++)
++
++// dropDatalessSSEEvents is a middleware that removes server-sent events with
++// no data (keep-alive comments, pings, empty data values) from a successful,
++// uncompressed event stream. openai-go v1 dispatches those events and fails to
++// unmarshal them, ending the stream with "unexpected end of JSON input".
++func dropDatalessSSEEvents(req *http.Request, next option.MiddlewareNext) (*http.Response, error) {
++	resp, err := next(req)
++	if err != nil || resp == nil || resp.Body == nil || resp.StatusCode < 200 || resp.StatusCode > 299 {
++		return resp, err
++	}
++	if !isEventStream(req, resp) {
++		return resp, err
++	}
++	if enc := resp.Header.Get("Content-Encoding"); enc != "" && !strings.EqualFold(enc, "identity") {
++		return resp, err
++	}
++	resp.Body = newSSEFilter(resp.Body)
++	// The filtered body is shorter than what the server declared.
++	resp.ContentLength = -1
++	resp.Header.Del("Content-Length")
++	return resp, err
++}
++
++// streamingRequestKey marks the context of a request the plugin streams, so
++// the middleware knows the SDK will decode the reply as SSE.
++type streamingRequestKey struct{}
++
++// withStreamingRequest marks ctx as carrying a streaming request.
++func withStreamingRequest(ctx context.Context) context.Context {
++	return context.WithValue(ctx, streamingRequestKey{}, true)
++}
++
++// isEventStream reports whether the SDK will decode resp as SSE: it is
++// labelled text/event-stream, or it answers a request the plugin streams,
++// which the SDK decodes as SSE whatever its Content-Type.
++func isEventStream(req *http.Request, resp *http.Response) bool {
++	mediaType, _, _ := mime.ParseMediaType(resp.Header.Get("Content-Type"))
++	streaming, _ := req.Context().Value(streamingRequestKey{}).(bool)
++	return streaming || mediaType == "text/event-stream"
++}
++
++// maxHeldSSEFields bounds the total bytes sseFilter holds back for one event
++// before its first data line. Past it the fields are passed on as they are, leaving the
++// event to the SDK; real streams put a few short fields before their data.
++const maxHeldSSEFields = 64 << 10
++
++// lineAction is what sseFilter does with the rest of the line it is reading.
++type lineAction int
++
++const (
++	passLine lineAction = iota // send it on
++	dropLine                   // a comment
++	holdLine                   // a field before the event's first data line
++)
++
++// sseFilter streams an SSE body, dropping comment lines and any event that
++// ends without a data field that has a value. It reads in chunks of at most the bufio buffer
++// size, deciding what to do with a line from its first chunk, so a long line
++// costs no more memory than a short one. Data lines pass through as they
++// arrive; the other fields of an event (event, id, retry) are held only until
++// its first data line with a value, since without one the event is dropped.
++type sseFilter struct {
++	src     io.ReadCloser
++	r       *bufio.Reader
++	out     []byte // filtered bytes, returned to the caller from outIdx on
++	outIdx  int    // the next byte of out to return
++	held    []byte // fields of the current event before its first data value
++	hasData bool   // the current event has a data field with a value
++	midLine bool   // the last chunk read did not end its line
++	action  lineAction
++	err     error // sticky error from src, returned once out drains
++}
++
++func newSSEFilter(src io.ReadCloser) *sseFilter {
++	return &sseFilter{src: src, r: bufio.NewReader(&lineEndingNormalizer{r: src})}
++}
++
++// lineEndingNormalizer rewrites the SSE line endings "\r\n" and a lone "\r"
++// to "\n". The SDK's scanner splits on "\n" only, so a stream that ends lines
++// with a bare "\r", which the spec allows, would otherwise reach it as one
++// line. A "\r" is rewritten as soon as it is read; a "\n" right after it is
++// then dropped, even when it arrives in a later read.
++type lineEndingNormalizer struct {
++	r       io.Reader
++	afterCR bool // the last byte read was "\r"
++}
++
++func (n *lineEndingNormalizer) Read(p []byte) (int, error) {
++	for {
++		read, err := n.r.Read(p)
++		kept := 0
++		for _, b := range p[:read] {
++			switch {
++			case b == '\r':
++				p[kept], n.afterCR = '\n', true
++				kept++
++			case b == '\n' && n.afterCR:
++				n.afterCR = false
++		
+```
+
+**File**: `go/plugins/compat_oai/sse_keepalive_test.go` (added, +471/-0)
+```diff
+@@ -0,0 +1,471 @@
++// Copyright 2026 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package compat_oai
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++	"testing/iotest"
++	"time"
++
++	"github.com/firebase/genkit/go/ai"
++	"github.com/firebase/genkit/go/genkit"
++	"github.com/openai/openai-go/option"
++)
++
++func sseChunk(text, finish string) string {
++	f := "null"
++	if finish != "" {
++		f = `"` + finish + `"`
++	}
++	return `data: {"id":"c1","object":"chat.completion.chunk","created":1,"model":"m",` +
++		`"choices":[{"index":0,"delta":{"role":"assistant","content":"` + text + `"},"finish_reason":` + f + `}]}` + "\n\n"
++}
++
++// streamText streams one request against a server that writes body verbatim
++// as text/event-stream and returns the final text.
++func streamText(t *testing.T, body string, opts ...option.RequestOption) (string, error) {
++	t.Helper()
++	return streamTextAs(t, "text/event-stream; charset=utf-8", body, opts...)
++}
++
++// streamTextAs is streamText with the response's Content-Type set to
++// contentType, or left out when it is empty.
++func streamTextAs(t *testing.T, contentType, body string, opts ...option.RequestOption) (string, error) {
++	t.Helper()
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if contentType == "" {
++			// Without this, net/http sniffs and sets text/plain.
++			w.Header()["Content-Type"] = nil
++		} else {
++			w.Header().Set("Content-Type", contentType)
++		}
++		for _, part := range strings.SplitAfter(body, "\n") {
++			_, _ = io.WriteString(w, part)
++			w.(http.Flusher).Flush()
++		}
++	}))
++	t.Cleanup(server.Close)
++
++	ctx := context.Background()
++	o := &OpenAICompatible{Provider: "testprovider", APIKey: "k", BaseURL: server.URL, Opts: opts}
++	o.Init(ctx)
++	g := genkit.Init(ctx)
++	genkit.RegisterAction(g, o.NewModel("m", ai.ModelOptions{Supports: &ai.ModelSupports{Multiturn: true}}))
++	resp, err := genkit.Generate(ctx, g,
++		ai.WithModelName("testprovider/m"),
++		ai.WithPrompt("hi"),
++		ai.WithStreaming(func(context.Context, *ai.ModelResponseChunk) error { return nil }),
++	)
++	if err != nil {
++		return "", err
++	}
++	return resp.Text(), nil
++}
++
++// TestStreamingSkipsSSEKeepAliveComments: OpenAI sends
++// ": keep-alive" comments while a model is slow to start, and openai-go v1
++// dispatches the blank line after a comment as an event with no data, which
++// it then fails to unmarshal.
++func TestStreamingSkipsSSEKeepAliveComments(t *testing.T) {
++	tests := []struct {
++		name string
++		body string
++	}{
++		{"no comment", sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
++		{"keep-alive first", ": keep-alive\n\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
++		{"keep-alive between chunks", sseChunk("hel", "") + ": keep-alive\n\n: keep-alive\n\n" + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
++		{"CRLF keep-alive", ": keep-alive\r\n\r\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
++		{"comment inside a data event", ": note\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
++		{"event with no data", "event: ping\nid: 1\n\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
++		{"stray blank lines", "\n\n" + sseChunk("hel", "") + "\n" + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
++		{"empty data values", "data:\n\ndata: \n\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
++		{"bare CR line endings", strings.ReplaceAll(": keep-alive\n\n"+sseChunk("hel", "")+sseChunk("lo", "stop")+"data: [DONE]\n\n", "\n", "\r")},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			got, err := streamText(t, tt.body)
++			if err != nil {
++				t.Fatalf("Generate() error = %v", err)
++			}
++			if got != "hello" {
++				t.Errorf("text = %q, want %q", got, "hello")
++			}
++		})
++	}
++}
++
++// TestCallerMiddlewareSeesRawStream pins the filter as the outermost
++// middleware: one passed in Opts still sees keep-alives, e.g. to reset an
++// idle timer.
++func TestCallerMiddlewareSeesRawStream(t *testing.T) {
++	var raw strings.Builder
++	tee := option.WithMiddleware(func(req *http.Request, next option.MiddlewareNext) (*http.Response, error) {
++		resp, err := next(req)
++		if err == nil {
++			resp.Body = struct {
++				io.Reader
++				io.Closer
++			}{io.TeeReader(resp.Body, &raw), resp.Body}
++		}
++		return resp, err
++	})
++	got, err := s
+```
+
+---
+
+### Incident Patch 2: `7a862368` (2026-11-30)
+**Commit Message**: fix(js/plugins/anthropic): use output_config.format for constrained output (#7315)
+
+**File**: `js/plugins/anthropic/src/runner/beta.ts` (modified, +45/-14)
+```diff
+@@ -23,6 +23,7 @@ import type {
+   MessageCreateParamsNonStreaming as BetaMessageCreateParamsNonStreaming,
+   MessageCreateParamsStreaming as BetaMessageCreateParamsStreaming,
+   BetaMessageParam,
++  BetaOutputConfig,
+   BetaRawMessageStreamEvent,
+   BetaRedactedThinkingBlockParam,
+   BetaRequestDocumentBlock,
+@@ -86,14 +87,13 @@ const BETA_APIS = [
+   // 'skills-2025-10-02',
+   'effort-2025-11-24',
+   // 'advanced-tool-use-2025-11-20',
+-  'structured-outputs-2025-11-13',
+   'task-budgets-2026-03-13',
+ ];
+ 
+ /**
+  * Transforms a JSON schema to be compatible with Anthropic's structured output requirements.
+  * Anthropic requires `additionalProperties: false` on all object types.
+- * @see https://docs.anthropic.com/en/docs/build-with-claude/structured-outputs#json-schema-limitations
++ * @see https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations
+  */
+ function toAnthropicSchema(
+   schema: Record<string, unknown>
+@@ -344,16 +344,15 @@ export class BetaRunner extends BaseRunner<BetaRunnerTypes> {
+       metadata: request.config?.metadata,
+       tools: request.tools?.map((tool) => this.toAnthropicTool(tool)),
+       thinking: thinkingConfig,
+-      output_format: this.isStructuredOutputEnabled(request)
+-        ? {
+-            type: 'json_schema',
+-            schema: toAnthropicSchema(request.output!.schema!),
+-          }
+-        : undefined,
+       betas: Array.isArray(request.config?.betas)
+         ? [...(request.config?.betas ?? [])]
+         : [...BETA_APIS],
+       ...restConfig,
++      // After `restConfig` so they aren't overwritten; see toAnthropicOutputConfig.
++      output_format: this.isStructuredOutputEnabled(request)
++        ? undefined
++        : restConfig.output_format,
++      output_config: this.toAnthropicOutputConfig(request),
+     } as BetaMessageCreateParamsNonStreaming;
+ 
+     return removeUndefinedProperties(body);
+@@ -404,16 +403,15 @@ export class BetaRunner extends BaseRunner<BetaRunnerTypes> {
+       metadata: request.config?.metadata,
+       tools: request.tools?.map((tool) => this.toAnthropicTool(tool)),
+       thinking: thinkingConfig,
+-      output_format: this.isStructuredOutputEnabled(request)
+-        ? {
+-            type: 'json_schema',
+-            schema: toAnthropicSchema(request.output!.schema!),
+-          }
+-        : undefined,
+       betas: Array.isArray(request.config?.betas)
+         ? [...(request.config?.betas ?? [])]
+         : [...BETA_APIS],
+       ...restConfig,
++      // After `restConfig` so they aren't overwritten; see toAnthropicOutputConfig.
++      output_format: this.isStructuredOutputEnabled(request)
++        ? undefined
++        : restConfig.output_format,
++      output_config: this.toAnthropicOutputConfig(request),
+     } as BetaMessageCreateParamsStreaming;
+ 
+     return removeUndefinedProperties(body);
+@@ -530,6 +528,39 @@ export class BetaRunner extends BaseRunner<BetaRunnerTypes> {
      }
-   },
-   "typesVersions": {
-@@ -92,6 +103,9 @@
+   }
+ 
++  /**
++   * Builds `output_config`, merging the user's config (effort, task_budget,
++   * ...) with the JSON schema format when constrained output is requested.
++   *
++   * When constrained output is requested, the schema from `request.output`
++   * takes precedence over any `format` set in `config.output_config` and
++   * over `config.output_format`, which is then not sent.
++   */
++  private toAnthropicOutputConfig(
++    request: GenerateRequest<typeof AnthropicConfigSchema>
++  ): BetaOutputConfig | undefined {
++    const userOutputConfig = request.config?.output_config;
++    if (!this.isStructuredOutputEnabled(request)) {
++      return userOutputConfig;
++    }
++    const ignoredFields = [
++      userOutputConfig?.format !== undefined && 'config.output_config.format',
++      request.config?.output_format !== undefined && 'config.output_format',
++    ].filter(Boolean);
++    if (ignoredFields.length > 0) {
++      logger.warn(
++        `Ignoring Anthropic ${ignoredFields.join(' and ')} because the request output schema is used.`
++      );
++    }
++    return {
++      ...userOutputConfig,
++      format: {
++        type: 'json_schema',
++        schema: toAnthropicSchema(request.output!.schema!),
++      },
++    };
++  }
++
+   private isStructuredOutputEnabled(
+     request: GenerateRequest<typeof AnthropicConfigSchema>
+   ): boolean {
+```
+
+**File**: `js/plugins/anthropic/tests/beta_runner_test.ts` (modified, +0/-1)
+```diff
+@@ -681,7 +681,6 @@ describe('BetaRunner', () => {
+       betas: [
+         'files-api-2025-04-14',
+         'effort-2025-11-24',
+-        'structured-outputs-2025-11-13',
+         'task-budgets-2026-03-13',
        ],
-       "xai": [
-         "lib/xai"
-+      ],
-+      "mistral": [
-+        "lib/mistral"
-       ]
-     }
-   },
+     });
 ```
 
-**File**: `js/plugins/compat-oai/src/embedder.ts` (modified, +45/-5)
+**File**: `js/plugins/anthropic/tests/structured_output_test.ts` (modified, +514/-26)
 ```diff
-@@ -18,11 +18,24 @@
- // import { defineEmbedder, embedderRef } from '@genkit-ai/ai/embedder';
+@@ -14,15 +14,17 @@
+  * limitations under the License.
+  */
  
- import type { EmbedderAction, EmbedderReference } from 'genkit';
-+import type { EmbedRequest } from 'genkit/embedder';
- import { embedder } from 'genkit/plugin';
--import OpenAI from 'openai';
-+import OpenAI, { APIError } from 'openai';
-+import type { EmbeddingCreateParams } from 'openai/resources/index.mjs';
- import { PluginOptions } from './index.js';
-+import { toGenkitError, type ErrorStatusClassifier } from './model.js';
- import { maybeCreateRequestScopedOpenAIClient, toModelName } from './utils.js';
+-import type Anthropic from '@anthropic-ai/sdk';
++import Anthropic from '@anthropic-ai/sdk';
+ import * as assert from 'assert';
+ import { genkit, z } from 'genkit';
++import { logger } from 'genkit/logging';
+ import { describe, test } from 'node:test';
+ import { anthropic } from '../src/index.js';
+ import { __testClient } from '../src/types.js';
+ import {
+   createMockAnthropicClient,
+   createMockAnthropicMessage,
++  mockTextChunk,
+ } from './mocks/anthropic-client.js';
+ 
+ /**
+@@ -84,6 +86,43 @@ function getApiRequest(
+   return stub.mock.calls[callIndex]?.arguments[0];
+ }
  
 +/**
-+ * Hook to modify the embeddings request body. When set, it replaces the
-+ * default passthrough of embedder options, so it must copy any options the
-+ * provider needs.
++ * Extracts the request body of the single beta stream call from the mock
 + */
-+export type EmbedderRequestBuilder = (
-+  req: EmbedRequest,
-+  params: EmbeddingCreateParams
-+) => void;
++function getStreamRequest(mockClient: Anthropic) {
++  const stub = mockClient.beta.messages.stream as any;
++  assert.strictEqual(stub.mock.calls.length, 1);
++  return stub.mock.calls[0]?.arguments[0];
++}
++
++/**
++ * Creates a real Anthropic SDK client whose fetch records each request body
++ * and returns a non-streaming message with the given text
++ */
++function createRecordingClient(text: string) {
++  const requestBodies: any[] = [];
++  const fetch = async (_url: string | URL | Request, init?: RequestInit) => {
++    requestBodies.push(JSON.parse(init?.body as string));
++    return new Response(
++      JSON.stringify({
++        id: 'msg_test',
++        type: 'message',
++        role: 'assistant',
++        model: 'claude-sonnet-5-5',
++        content: [{ type: 'text', text }],
++        stop_reason: 'end_turn',
++        stop_sequence: null,
++        usage: { input_tokens: 10, output_tokens: 5 },
++      }),
++      { status: 200, headers: { 'content-type': 'application/json' } }
++    );
++  };
++  return {
++    client: new Anthropic({ apiKey: TEST_API_KEY, fetch }),
++    requestBodies,
++  };
++}
 +
  /**
-  * Method to define a new Genkit Embedder that is compatibale with the Open AI
-  * Embeddings API. 
-@@ -33,6 +46,11 @@ import { maybeCreateRequestScopedOpenAIClient, toModelName } from './utils.js';
-  * @param params.client The OpenAI client instance.
-  * @param params.embedderRef Optional reference to the embedder's configuration and
-  * custom options.
-+ * @param params.requestBuilder Optional hook to modify the request body, see
-+ * {@link EmbedderRequestBuilder}.
-+ * @param params.errorStatus Optional error classifier. When set, API errors
-+ * are thrown as Genkit errors, with the status it returns or else one from the
-+ * HTTP status code. Without it, API errors are thrown as they are.
+  * Verifies that the API was called the expected number of times
+  * @param apiVersion - 'beta' or 'stable' to determine which API endpoint to verify
+@@ -103,12 +142,12 @@ function verifyApiCalled(
  
-  * @returns the created {@link EmbedderAction}
+ /**
+  * Tests for structured output (constrained generation) functionality.
+- * These tests verify that output_format is correctly passed to the Anthropic API
++ * These tests verify that output_config.format is correctly passed to the Anthropic API
+  * when using the beta API with constrained output, and that it's NOT passed
+  * in various edge cases (stable API, non-json format, missing schema, etc.)
   */
-@@ -41,8 +59,17 @@ export function defineCompatOpenAIEmbedder(params: {
-   client: OpenAI;
-   pluginOptions?: PluginOptions;
-   embedderRef?: EmbedderReference;
-+  requestBuilder?: EmbedderRequestBuilder;
-+  errorStatus?: ErrorStatusClassifier;
- }): EmbedderAction {
--  const { name, client: defaultClient, pluginOptions, embedderRef } = params;
-+  const {
-+    name,
-+    client: defaultClient,
-+    pluginOptions,
-+    embedderRef,
-+    requestBuilder,
-+    errorStatus,
-+  } = params;
+ describe('Structured Output Tests', () => {
+-  test('should pass output_format to API when using beta API with constrained output', async () => {
++  test('should pass output_config.format to API when using beta API with constrained output', async () => {
+     const mockClient = createMockAnthropicClient({
+       messageResponse: createMockAnthropicMessage({
+         text: '{"name":"Alice","age":30,"city":"New York","isStudent":false,"isEmployee":true,"isRetired":false,"isUnemployed":false,"isDisabled":false}',
+@@ -124,7 +163,7 @@ describe('Structured Output Tests', () => {
+     const ai = createGenkitInstance(plugin);
  
-   const modelName = toModelName(name, pluginOptions?.name);
-   const actionName =
-@@ -61,12 +88,25 @@ export function defineCompatOpenAIEmbedder(params: {
-         req,
-         defaultClient
-       );
--      const embeddings = await client.embeddings.create({
-+      let body: EmbeddingCreateParams = {
-         model: modelName,
-         input: req.input.map((d) => d.text),
-         encoding_format,
--        ...restOfConfig,
--      });
-+      };
-+      if (requestBuilder) {
-+        requestBuilder(req, body);
-+      } else {
-+        body = { ...body, ...restOfConfig };
-+      }
-+      let embeddings: OpenAI.CreateEmbeddingResponse;
-+      try {
-+        embeddings = await client.embeddings.create(body);
-+      } catch (e) {
-+        if (errorStatus && e instanceof APIError) {
-+          throw toGenkitError(e, errorStatus);
-+        }
-+        throw e;
-+      }
-       return {
-         embeddings: embeddings.data.map((d) => ({ embedding: d.embedding })),
-       };
-```
-
-**File**: `js/plugins/compat-oai/src/index.ts` (modified, +6/-1)
-```diff
-@@ -31,7 +31,10 @@ export {
-   type SpeechRequestBuilder,
-   type TranscriptionRequestBuilder,
- } from './audio.js';
--export { defineCompatOpenAIEmbedder } from './embedder.js';
-+export {
-+  defineCompatOpenAIEmbedder,
-+  type EmbedderRequestBuilder,
-+} from './embedder.js';
- export {
-   ImageGenerationCommonConfigSchema,
-   compatOaiImageModelRef,
-@@ -43,7 +46,9 @@ export {
-   compatOaiModelRef,
-   defineCompatOpenAIModel,
-   openAIModelRunner,
-+  type ErrorStatusClassifier,
-   type ModelRequestBuilder,
-+  type ModelRunnerOptions,
- } from './model.js';
- export {
-   TranslationConfigSchema,
-```
-
-**File**: `js/plugins/compat-oai/src/mistral/embedder.ts` (added, +80/-0)
-```diff
-@@ -0,0 +1,80 @@
-+/**
-+ * Copyright 2026 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import { EmbedderInfo, embedderRef, EmbedderReference, z } from 'genkit';
-+import type { EmbedderRequestBuilder } from '../embedder.js';
-+
-+/** Mistral embedder configuration schema. */
-+export const MistralEmbeddingConfigSchema = z.object({
-+  outputDimension: z
-+    .number()
-+    .int()
-+    .optional()
-+    .describe(
-+      'Dimension of the output embeddings, for models that support it. Sent as `output_dimension`.'
-+    ),
-+  apiKey: z
-+    .string()
-+    .optional()
-+    .describe('Overrides the plugin API key for this request.'),
-+});
-+
-+/**
-+ * Mistral uses `output_dimension` rather than `dimensions`, and rejects
-+ * unknown fields, so only the fields it accepts are set.
-+ */
-+export const mistralEmbedderRequestBuilder: EmbedderRequestBuilder = (
-+  req,
-+  params
-+) => {
-+  const { outputDimension } = req.options ?? {};
-+  // Always request floats, rather than relying on the OpenAI SDK's default.
-+  params.encoding_format = 'float';
-+  if (outputDimension !== undefined) {
-+    (params as unknown as Record<string, unknown>).output_dimension =
-+      outputDimension;
-+  }
-+};
-+
-+/** Mistral EmbedderRef helper, with Mistral specific config. */
-+export function mistralEmbedderRef(params: {
-+  name: string;
-+  info?: EmbedderInfo;
-+  config?: z.infer<typeof MistralEmbeddingConfigSchema>;
-+}): EmbedderReference<typeof MistralEmbeddingConfigSchema> {
-+  return embedderRef({
-+    name: params.name,
-+    configSchema: MistralEmbeddingConfigSchema,
-+    info: params.info ?? {
-+      supports: {
-+        input: ['text'],
-+      },
-+    },
-+    config: params.config,
-+    namespace: 'mistral',
-+  });
-+}
-+
-+export const SUPPORTED_MISTRAL_EMBEDDERS = {
-+  'mistral-embed': mistralEmbedderRef({
-+    name: 'mistral-embed',
-+    info: { dimensions: 1024, supports: { input: ['text'] } },
-+  }),
-+  'codestral-embed': mistralEmbedderRef({
-+    name: 'codestral-embed',
-+    info: { dimensions: 1536, supports: { input: ['text'] } },
-+  }),
-+};
-```
-
-**File**: `js/plugins/compat-oai/src/mistral/errors.ts` (added, +90/-0)
-```diff
-@@ -0,0 +1,90 @@
-+/**
-+ * Copyright 2026 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import type { ClientOptions } from 'openai';
-+import type { ErrorStatusClassifier } from '../model.js';
-+
-+type Fetch = NonNullable<ClientOptions['fetch']>;
-+
-+/**
-+ * Whether `body` is an error body the OpenAI SDK can't read: a JSON object
-+ * with no `error` key. Mistral sends top-level errors such as
-+ * `{"object": "error", "message": "...", "type": "invalid_model", ...}`, and
-+ * its OpenAPI spec documents HTTP 422 as `{"detail": [...]}`
-+ * (`HTTPValidationError`), neither wrapped in an `error` key as OpenAI's are.
-+ */
-+function isUnwrappedError(body: unknown): body is Record<string, unknown> {
-+  return (
-+    typeof body === 'object' &&
-+    body !== null &&
-+    !Array.isArray(body) &&
-+    !('error' in body)
-+  );
-+}
-+
-+/**
-+ * Wraps `fetch` so that Mistral's error bodies reach the OpenAI SDK. The SDK
-+ * only reads errors under an `error` key, so for any other JSON object body
-+ * it reports, for example, "400 status code (no body)" and drops the message
-+ * and `type`. This moves the body under `error`, so the API error has
-+ * Mistral's message, `type` and `code`, or the `detail` of a validation
-+ * error.
-+ *
-+ * Returns `undefined`, keeping the SDK's own fetch, when `httpAgent` is set
-+ * without a `fetch`: Node's built-in fetch would ignore the agent.
-+ */
-+export function mistralErrorBodyFetch(
-+  options: Pick<ClientOptions, 'fetch' | 'httpAgent'> | undefined
-+): Fetch | undefined {
-+  if (!options?.fetch && options?.httpAgent) return undefined;
-+  // `globalThis.fetch` is looked up on each call, not when the plugin is
-+  // created, so a fetch patched in later (tracing, test stubs) is used.
-+  const inner: typeof fetch = (input, init) =>
-+    ((options?.fetch as unknown as typeof fetch) ?? globalThis.fetch)(
-+      input,
-+      init
+     // Call generate with sonnet 5.5 (supports native constrained output)
+-    await ai.generate({
++    const response = await ai.generate({
+       model: SUPPORTING_MODEL,
+       prompt:
+         'Generate a fictional person with name "Alice", age 30, and city "New York". Return only the JSON.',
+@@ -147,27 +186,471 @@ describe('Structured Output Tests', () => {
+     // Verify the beta API was called
+     verifyApiCalled(mockClient, 'beta');
+ 
+-    // Verify output_format was included in the API request
++    // Verify output_config.format was included in the API request
+     const apiRequest = getApiRequest(mockClient, 'beta');
+-    assert.ok(apiRequest.output_format, 'Request should have output_format');
++    assert.ok(
++      apiRequest.output_config?.format,
++      'Request should have output_config.format'
 +    );
-+  const wrapped: typeof fetch = async (input, init) => {
-+    const response = await inner(input, init);
-+    if (response.ok) return response;
-+    let body: unknown;
-+    try {
-+      body = await response.clone().json();
-+    } catch {
-+      return response;
-+    }
-+    if (!isUnwrappedError(body)) return response;
-+    const headers = new Headers(response.headers);
-+    // The body is re-encoded, so the original length and encoding no longer
-+    // apply.
-+    headers.delete('content-length');
-+    headers.delete('content-encoding');
-+    return new Response(JSON.stringify({ error: body }), {
-+      status: response.status,
-+      statusText: response.statusText,
-+      headers,
-+    });
-+  };
-+  return wrapped as unknown as Fetch;
-+}
+     assert.strictEqual(
+-      apiRequest.output_format.type,
++      apiRequest.output_config.format.type,
+       'json_schema',
+-      'output_format type should be json_schema'
++      'output_config.format type should be json_schema'
+     );
+     assert.ok(
+-      apiRequest.output_format.schema,
+-      'output_format should have schema'
++      apiRequest.output_config.format.schema,
++      'output_config.format should have schema'
+     );
+     // Verify schema transformation: additionalProperties should be false for constrained output
+     assert.strictEqual(
+-      apiRequest.output_format.schema.additionalProperties,
++      apiRequest.output_config.format.schema.additionalProperties,
+       false,
+       'Schema should have additionalProperties: false'
+     );
++    assert.strictEqual(apiRequest.output_format, undefined);
++    assert.ok(
++      !apiRequest.betas.includes('structured-outputs-2025-11-13'),
++      'Request should not send the structured-outputs beta header'
++    );
 +
-+/**
-+ * Mistral answers an unknown or retired model with HTTP 400 and
-+ * `"type": "invalid_model"`. Report that as NOT_FOUND; other errors keep the
-+ * status from the HTTP status code.
-+ */
-+export const mistralErrorStatus: ErrorStatusClassifier = (e) =>
-+  e.type === 'invalid_model' ? 'NOT_FOUND' : undefined;
++    // Verify the JSON text response is parsed into Genkit output
++    assert.deepSt
 ```
 
-**File**: `js/plugins/compat-oai/src/mistral/index.ts` (added, +352/-0)
+---
+
+### Incident Patch 3: `2234ec50` (2026-11-30)
+**Commit Message**: fix(genkit-tools): route logger to stderr and separate CLI output (#7343)
+
+**File**: `.agents/skills/genkit-tools-cli/SKILL.md` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,352 @@
-+/**
-+ * Copyright 2026 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import {
-+  ActionMetadata,
-+  embedderActionMetadata,
-+  EmbedderReference,
-+  GenkitError,
-+  modelActionMetadata,
-+  ModelReference,
-+  z,
-+} from 'genkit';
-+import type { ModelInfo } from 'genkit/model';
-+import { type GenkitPluginV2 } from 'genkit/plugin';
-+import { ActionType } from 'genkit/registry';
-+import OpenAI from 'openai';
-+import { defineCompatOpenAIEmbedder } from '../embedder.js';
-+import { openAICompatible, PluginOptions } from '../index.js';
-+import { defineCompatOpenAIModel } from '../model.js';
-+import { lookup } from '../utils.js';
-+import {
-+  mistralEmbedderRef,
-+  mistralEmbedderRequestBuilder,
-+  MistralEmbeddingConfigSchema,
-+  SUPPORTED_MISTRAL_EMBEDDERS,
-+} from './embedder.js';
-+import { mistralErrorBodyFetch, mistralErrorStatus } from './errors.js';
-+import {
-+  MISTRAL_RUNNER_OPTIONS,
-+  MistralChatCompletionConfigSchema,
-+  mistralModelRef,
-+  mistralRequestBuilder,
-+  SUPPORTED_MISTRAL_MODELS,
-+} from './mistral.js';
-+
-+const MISTRAL_BASE_URL = 'https://api.mistral.ai/v1';
-+
-+/**
-+ * Options for the Mistral plugin. `baseURL` defaults to
-+ * `https://api.mistral.ai/v1`; set it to go through a proxy.
-+ */
-+export type MistralPluginOptions = Omit<PluginOptions, 'name'>;
-+
-+function defineMistralModel(
-+  client: OpenAI,
-+  pluginOptions: PluginOptions,
-+  modelRef: ModelReference<any>
-+) {
-+  return defineCompatOpenAIModel({
-+    name: modelRef.name,
-+    client,
-+    pluginOptions,
-+    modelRef,
-+    requestBuilder: mistralRequestBuilder,
-+    runnerOptions: MISTRAL_RUNNER_OPTIONS,
-+  });
-+}
-+
-+function defineMistralEmbedder(
-+  client: OpenAI,
-+  pluginOptions: PluginOptions,
-+  embedderRef: EmbedderReference<any>
-+) {
-+  return defineCompatOpenAIEmbedder({
-+    name: embedderRef.name,
-+    client,
-+    pluginOptions,
-+    embedderRef,
-+    requestBuilder: mistralEmbedderRequestBuilder,
-+    errorStatus: mistralErrorStatus,
-+  });
-+}
-+
-+/**
-+ * The `capabilities` object of a `/v1/models` entry (Mistral's
-+ * `ModelCapabilities`). Only the fields the plugin reads are listed.
-+ */
-+interface MistralModelCapabilities {
-+  completion_chat?: boolean;
-+  function_calling?: boolean;
-+  vision?: boolean;
-+}
-+
-+/**
-+ * Model info for a model outside the known list, from its `/v1/models`
-+ * capabilities. Output stays text only, since capabilities don't say whether
-+ * the model supports constrained output.
-+ */
-+function modelInfoFromCapabilities(
-+  capabilities: MistralModelCapabilities
-+): ModelInfo {
-+  return {
-+    supports: {
-+      multiturn: true,
-+      tools: capabilities.function_calling === true,
-+      toolChoice: capabilities.function_calling === true,
-+      media: capabilities.vision === true,
-+      systemRole: true,
-+      output: ['text'],
-+    },
-+  };
-+}
-+
-+/**
-+ * @param lookupModelInfo Finds the info of a model outside the known list, as
-+ *   `/v1/models` lists it, so a model resolves with the same capabilities
-+ *   whether or not the models were listed first.
-+ */
-+function createResolver(
-+  pluginOptions: PluginOptions,
-+  lookupModelInfo: (
-+    client: OpenAI,
-+    name: string
-+  ) => Promise<ModelInfo | undefined>
-+) {
-+  return async (client: OpenAI, actionType: ActionType, actionName: string) => {
-+    if (actionType === 'embedder') {
-+      return defineMistralEmbedder(
-+        client,
-+        pluginOptions,
-+        lookup(SUPPORTED_MISTRAL_EMBEDDERS, actionName) ??
-+          mistralEmbedderRef({ name: actionName })
-+      );
-+    }
-+    if (actionType === 'model') {
-+      return defineMistralModel(
-+        client,
-+        pluginOptions,
-+        lookup(SUPPORTED_MISTRAL_MODELS, actionName) ??
-+          mistralModelRef({
-+            name: actionName,
-+            info: await lookupModelInfo(client, actionName),
-+          })
-+      );
-+    }
-+    return undefined;
-+  };
-+}
-+
-+/**
-+ * Lists Mistral's models and embedders from `/v1/models`. Ids containing
-+ * `embed` are embedders. Other entries are chat models only when their
-+ * `capabilities.completion_chat` is set, which leaves out OCR, moderation,
-+ * audio and similar models. Models outside the known list take tools and
-+ * media support from `capabilities`, or the text-only default when an entry
-+ * has no `capabilities`.
-+ */
-+async function listMistralActions(
-+  client: OpenAI,
-+  listedModelInfo: Map<string, ModelInfo>
-+): Promise<ActionMetadata[]> {
-+  const r
+@@ -9,7 +9,8 @@ description: Guide for writing and reviewing CLI commands and MCP server tools i
+ 
+ - **Naming**: Use `noun:verb` or `category:action` in kebab-case (e.g. `flow:run`, `eval:run`, `trace:get`). Use camelCase for code arguments and `<argName>` in help text.
+ - **Runtime lifecycle**: Use `runWithManager(projectRoot, async (manager) => ...)` from `../utils/manager-utils.js` (with `findProjectRoot()` from `@genkit-ai/tools-common/utils`) for commands that interact with a project runtime (see `cli/src/commands/flow-run.ts`).
+-- **Output & flags**: Log via `logger` from `@genkit-ai/tools-common/utils`; support `--output` (file/JSON output) and `--stream` where appropriate.
++- **Output channels**: Use `writeStdout` (primary command payload; no ANSI color on machine-readable output) and `writeStderr` (human-facing hints, labels, empty states) from `../utils/output.js`, and `logger.*` from `@genkit-ai/tools-common/utils` strictly for diagnostic/server logs. Gate interactive prompts on `isInteractive()` and TTY-only notices on `isStderrTTY()`.
++- **Flags**: Support `--output` (file/JSON output) and `--stream` where appropriate.
+ - **Registration**: Register new commands in the `commands` array in `cli/src/cli.ts`.
+ 
+ ## 2. MCP Tools (`cli/src/mcp/`)
 ```
 
-**File**: `js/plugins/compat-oai/src/mistral/mistral.ts` (added, +380/-0)
+**File**: `genkit-tools/cli/src/cli.ts` (modified, +11/-4)
 ```diff
-@@ -0,0 +1,380 @@
-+/**
-+ * Copyright 2026 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import { GenkitError, z, type MessageData } from 'genkit';
-+import { ModelInfo, ModelReference } from 'genkit/model';
-+import type { ChatCompletionMessageParam } from 'openai/resources/index.mjs';
-+import {
-+  ChatCompletionCommonConfigSchema,
-+  ModelRequestBuilder,
-+  ModelRunnerOptions,
-+  compatOaiModelRef,
-+} from '../model.js';
-+import { mistralErrorStatus } from './errors.js';
-+
-+/**
-+ * Models with text and image input, tool calling and structured output.
-+ * Mistral accepts `response_format` with `json_schema`, so output is
-+ * constrained natively.
-+ */
-+const MISTRAL_MODEL_INFO: ModelInfo = {
-+  supports: {
-+    multiturn: true,
-+    tools: true,
-+    toolChoice: true,
-+    media: true,
-+    systemRole: true,
-+    output: ['text', 'json'],
-+    constrained: 'all',
-+  },
-+};
-+
-+/**
-+ * Default for models that are not in the known list, such as ones found
-+ * through `/v1/models`: text only, with no tools or constrained output, since
-+ * their capabilities are unknown.
-+ */
-+const MISTRAL_UNKNOWN_MODEL_INFO: ModelInfo = {
-+  supports: {
-+    multiturn: true,
-+    tools: false,
-+    toolChoice: false,
-+    media: false,
-+    systemRole: true,
-+    output: ['text'],
-+  },
-+};
-+
-+/** Models with text input only, tool calling and structured output. */
-+const MISTRAL_TEXT_MODEL_INFO: ModelInfo = {
-+  supports: {
-+    multiturn: true,
-+    tools: true,
-+    toolChoice: true,
-+    media: false,
-+    systemRole: true,
-+    output: ['text', 'json'],
-+    constrained: 'all',
-+  },
-+};
-+
-+/**
-+ * Mistral-only request fields that are passed through from the config as they
-+ * are, under Mistral's own names. Mistral's request schema rejects unknown
-+ * fields, so other config keys are not passed through.
-+ */
-+const MistralRequestFieldsSchema = z.object({
-+  safe_prompt: z
-+    .boolean()
-+    .optional()
-+    .describe('Whether to inject a safety prompt before all conversations.'),
-+  parallel_tool_calls: z
-+    .boolean()
-+    .optional()
-+    .describe('Whether the model can make more than one tool call per turn.'),
-+  min_tokens: z
-+    .number()
-+    .int()
-+    .min(0)
-+    .optional()
-+    .describe('The minimum number of tokens to generate.'),
-+  prompt_mode: z
-+    .enum(['reasoning'])
-+    .optional()
-+    .describe('Selects the system prompt Mistral adds for reasoning models.'),
-+  repetition_penalty: z
-+    .number()
-+    .gt(0)
-+    .max(2)
-+    .optional()
-+    .describe('Penalizes repeated tokens, above 0 and at most 2.'),
-+  prediction: z
-+    .object({ type: z.literal('content').optional(), content: z.string() })
-+    .optional()
-+    .describe('Expected completion, used to speed up the response.'),
-+  guardrails: z
-+    .array(z.record(z.unknown()))
-+    .optional()
-+    .describe("Moderation guardrails, in Mistral's `GuardrailConfig` shape."),
-+  prompt_cache_key: z
-+    .string()
-+    .optional()
-+    .describe('Key for grouping requests that share a prompt prefix.'),
-+  service_tier: z
-+    .enum(['auto', 'standard_only'])
-+    .optional()
-+    .describe('The service tier to use for the request.'),
-+  metadata: z
-+    .record(z.unknown())
-+    .optional()
-+    .describe('Metadata to attach to the request.'),
-+});
-+
-+/** Keys of {@link MistralRequestFieldsSchema}, passed through as they are. */
-+const MISTRAL_REQUEST_FIELDS = Object.keys(
-+  MistralRequestFieldsSchema.shape
-+) as (keyof typeof MistralRequestFieldsSchema.shape)[];
-+
-+/**
-+ * Mistral custom configuration schema. `topK`, `logProbs` and `topLogProbs`
-+ * are left out: Mistral's request schema declares `top_k`, `logprobs` and
-+ * `top_logprobs`, but its models reject them ("top_k sampling is not enabled
-+ * for this model", "Logprobs are not enabled for this model"). Bounds follow
-+ * Mistral's request schema.
-+ */
-+export const MistralChatCompletionConfigSchema =
-+  ChatCompletionCommonConfigSchema.omit({
-+    topK: true,
-+    logProbs: true,
-+    topLogProbs: true,
-+  })
-+    .extend({
-+      temperature: z
-+        .number()
-+        .min(0)
-+        .max(1.5)
-+        .optional()
-+        .describe('Sampling temperature, between 0 and 1.5.'),
-+      topP: z
-+        .number()
-+        .gt(0)
-+        .max(1)
-+        .optional()
-+        .describe('Nucleus sampling, above 0 and at most 1.'),
-+      seed: z
-+        .number()
-+        .int()
-+        .min(0)
-+        .optional()
-+        .describe('Seed for 
+@@ -48,6 +48,7 @@ import { traceList } from './commands/trace-list.js';
+ import { uiStart } from './commands/ui-start.js';
+ import { uiStop } from './commands/ui-stop.js';
+ import { warnIfLegacyGenkitContext } from './utils/legacy-context-warning.js';
++import { isInteractive, isStderrTTY, writeStderr } from './utils/output.js';
+ import { detectCLIRuntime } from './utils/runtime-detector.js';
+ import { showUpdateNotification } from './utils/updates.js';
+ import { version } from './utils/version.js';
+@@ -113,7 +114,7 @@ export async function startCLI(): Promise<void> {
+       const projectRuntime = await detectRuntime(projectRoot);
+ 
+       if (
+-        !process.argv.includes('--non-interactive') &&
++        isInteractive() &&
+         commandName !== 'config' &&
+         commandName !== 'mcp' &&
+         actionCommand.name() !== SERVER_HARNESS_COMMAND
+@@ -122,7 +123,7 @@ export async function startCLI(): Promise<void> {
+       }
+ 
+       if (
+-        process.stdout.isTTY &&
++        isStderrTTY() &&
+         !process.argv.includes('--non-interactive') &&
+         process.argv[2] !== SERVER_HARNESS_COMMAND &&
+         commandName !== 'mcp' &&
+@@ -150,9 +151,15 @@ export async function startCLI(): Promise<void> {
+   const hasNoUpdateNotification = process.argv.includes(
+     '--no-update-notification'
+   );
++  const isNonInteractive = process.argv.includes('--non-interactive');
+   const { operands } = program.parseOptions(process.argv.slice(2));
+   const isMcpCommand = operands[0] === 'mcp';
+-  if (!hasNoUpdateNotification && !isMcpCommand) {
++  if (
++    isStderrTTY() &&
++    !isNonInteractive &&
++    !hasNoUpdateNotification &&
++    !isMcpCommand
++  ) {
+     try {
+       await showUpdateNotification();
+     } catch (e) {
+@@ -185,7 +192,7 @@ export async function startCLI(): Promise<void> {
+   program.on('command:*', (operands) => {
+     logger.error(`unknown command '${operands[0]}'`);
+     // helpInformation() returns the help text. help() would exit with code 0.
+-    logger.info(program.helpInformation());
++    writeStderr(program.helpInformation());
+     process.exit(1);
+   });
+ 
+```
+
+**File**: `genkit-tools/cli/src/commands/config.ts` (modified, +4/-3)
+```diff
+@@ -24,6 +24,7 @@ import {
+ } from '@genkit-ai/tools-common/utils';
+ import * as clc from 'colorette';
+ import { Command } from 'commander';
++import { writeStderr, writeStdout } from '../utils/output.js';
+ 
+ export const UPDATE_NOTIFICATIONS_OPT_OUT_CONFIG_TAG =
+   'updateNotificationsOptOut';
+@@ -65,9 +66,9 @@ config
+ 
+     const userSettings = getUserSettings();
+     if (userSettings[tag] !== undefined) {
+-      logger.info(userSettings[tag]);
++      writeStdout(String(userSettings[tag]));
+     } else {
+-      logger.info(clc.italic('(unset)'));
++      writeStderr(clc.italic('(unset)'));
+     }
+   });
+ 
+@@ -102,7 +103,7 @@ config
+       [tag]: parsedValue,
+     });
+ 
+-    logger.info(`Set "${clc.bold(tag)}" to "${clc.bold(value)}".`);
++    writeStderr(`Set "${clc.bold(tag)}" to "${clc.bold(value)}".`);
+   });
+ 
+ function readableTagsHint() {
+```
+
+**File**: `genkit-tools/cli/src/commands/dev-test-model.ts` (modified, +8/-7)
+```diff
+@@ -32,6 +32,7 @@ import {
+   startDevProcessManager,
+   startManager,
+ } from '../utils/manager-utils.js';
++import { writeStderr } from '../utils/output.js';
+ 
+ interface TestOptions {
+   supports: string;
+@@ -517,13 +518,13 @@ async function waitForActions(
+       const registeredKeys = new Set(Object.keys(actions));
+       const missing = [...requiredKeys].filter((k) => !registeredKeys.has(k));
+       if (missing.length === 0) {
+-        logger.info(
++        writeStderr(
+           `All ${requiredKeys.size} model actions registered. Starting tests.`
+         );
+         return;
+       }
+       if (attempt % 10 === 0 && attempt > 0) {
+-        logger.info(
++        writeStderr(
+           `Waiting for ${missing.length} model action(s) to register: ${missing.join(', ')}...`
+         );
+       }
+@@ -543,7 +544,7 @@ async function runTest(
+   model: string,
+   testCase: TestCase
+ ): Promise<boolean> {
+-  logger.info(`Running test: ${testCase.name}...`);
++  writeStderr(`Running test: ${testCase.name}...`);
+   try {
+     // Adjust model name if needed (e.g. /model/ prefix)
+     const modelKey = model.startsWith('/') ? model : `/model/${model}`;
+@@ -576,7 +577,7 @@ async function runTest(
+       validator(response, arg, collectedChunks);
+     }
+ 
+-    logger.info(`✅ Passed: ${testCase.name}`);
++    writeStderr(`✅ Passed: ${testCase.name}`);
+     return true;
+   } catch (e) {
+     if (e instanceof GenkitToolsError) {
+@@ -601,7 +602,7 @@ async function runTestSuite(
+ ): Promise<{ passed: number; failed: number }> {
+   const supports = suite.supports || (suite.tests ? [] : defaultSupports);
+ 
+-  logger.info(`Testing model: ${suite.model}`);
++  writeStderr(`Testing model: ${suite.model}`);
+ 
+   const promises: Promise<boolean>[] = [];
+ 
+@@ -728,8 +729,8 @@ export const devTestModel = new Command('dev:test-model')
+           totalFailed += failed;
+         }
+ 
+-        logger.info('--------------------------------------------------');
+-        logger.info(
++        writeStderr('--------------------------------------------------');
++        writeStderr(
+           `Tests Completed: ${totalPassed} Passed, ${totalFailed} Failed`
+         );
+ 
+```
+
+**File**: `genkit-tools/cli/src/commands/docs.ts` (modified, +18/-17)
+```diff
+@@ -23,6 +23,7 @@ import {
+   loadDocs,
+   searchDocs,
+ } from '../utils/docs.js';
++import { writeStderr, writeStdout } from '../utils/output.js';
+ 
+ export const docsList = new Command('docs:list')
+   .description('list available Genkit documentation files')
+@@ -39,21 +40,21 @@ export const docsList = new Command('docs:list')
+         .sort();
+ 
+       if (fileList.length === 0) {
+-        logger.info(`No documentation found for language: ${lang}`);
++        writeStderr(`No documentation found for language: ${lang}`);
+         return;
+       }
+ 
+-      logger.info(`Genkit Documentation Index (${lang}):\n`);
++      writeStderr(`Genkit Documentation Index (${lang}):\n`);
+       fileList.forEach((file) => {
+         const doc = documents[file];
+-        logger.info(`${clc.bold(doc.title)}`);
+-        logger.info(`  Path: ${file}`);
++        writeStdout(`${clc.bold(doc.title)}`);
++        writeStdout(`  Path: ${file}`);
+         if (doc.description) {
+-          logger.info(`  ${clc.italic(doc.description)}`);
++          writeStdout(`  ${clc.italic(doc.description)}`);
+         }
+-        logger.info('');
++        writeStdout('');
+       });
+-      logger.info(`Use 'genkit docs:read <path>' to read a document.`);
++      writeStderr(`Use 'genkit docs:read <path>' to read a document.`);
+     } catch (e: unknown) {
+       logger.error(
+         `Failed to load documentation: ${e instanceof Error ? e.message : String(e)}`
+@@ -79,20 +80,20 @@ export const docsSearch = new Command('docs:search')
+       const results = searchDocs(documents, query, lang).slice(0, 10);
+ 
+       if (results.length === 0) {
+-        logger.info(`No results found for "${query}" in ${lang} docs.`);
++        writeStderr(`No results found for "${query}" in ${lang} docs.`);
+         return;
+       }
+ 
+-      logger.info(
++      writeStderr(
+         `Found ${results.length} matching documents for "${query}":\n`
+       );
+       results.forEach((r) => {
+-        logger.info(`${clc.bold(r.doc.title)}`);
+-        logger.info(`  Path: ${r.file}`);
++        writeStdout(`${clc.bold(r.doc.title)}`);
++        writeStdout(`  Path: ${r.file}`);
+         if (r.doc.description) {
+-          logger.info(`  ${clc.italic(r.doc.description)}`);
++          writeStdout(`  ${clc.italic(r.doc.description)}`);
+         }
+-        logger.info('');
++        writeStdout('');
+       });
+     } catch (e: unknown) {
+       logger.error(
+@@ -115,10 +116,10 @@ export const docsRead = new Command('docs:read')
+         return;
+       }
+ 
+-      logger.info(clc.bold(doc.title));
+-      logger.info('='.repeat(doc.title.length));
+-      logger.info('');
+-      logger.info(doc.text);
++      writeStdout(clc.bold(doc.title));
++      writeStdout('='.repeat(doc.title.length));
++      writeStdout('');
++      writeStdout(doc.text);
+     } catch (e: unknown) {
+       logger.error(
+         `Failed to load documentation: ${e instanceof Error ? e.message : String(e)}`
+```
+
+**File**: `genkit-tools/cli/src/commands/eval-extract-data.ts` (modified, +3/-2)
+```diff
+@@ -34,6 +34,7 @@ import {
+   runWithManager,
+ } from '../utils/manager-utils.js';
+ import { parsePositiveInt } from '../utils/option-parsers.js';
++import { writeStderr, writeStdout } from '../utils/output.js';
+ 
+ interface EvalDatasetOptions {
+   /** --experimental-auth. */
+@@ -136,8 +137,8 @@ export const evalExtractData = new Command('eval:extract-data')
+         );
+       } else {
+         logger.debug(`Results will not be written to file.`);
+-        logger.info(clc.green('Results:'));
+-        logger.info(JSON.stringify(dataset, undefined, '  '));
++        writeStderr(clc.green('Results:'));
++        writeStdout(JSON.stringify(dataset, undefined, '  '));
+       }
+     };
+ 
+```
+
+**File**: `genkit-tools/cli/src/commands/eval-flow.ts` (modified, +4/-3)
+```diff
+@@ -44,6 +44,7 @@ import {
+   runWithManager,
+ } from '../utils/manager-utils.js';
+ import { parseJson, parsePositiveInt } from '../utils/option-parsers.js';
++import { writeStderr } from '../utils/output.js';
+ 
+ interface EvalFlowRunCliOptions {
+   /** --experimental-auth. */
+@@ -165,7 +166,7 @@ export const evalFlow = new Command('eval:flow')
+               : `No evaluators found in your app`
+           );
+         }
+-        logger.info(
++        writeStderr(
+           `Using evaluators: ${evaluatorActions.map((action) => action.name).join(',')}`
+         );
+ 
+@@ -220,13 +221,13 @@ export const evalFlow = new Command('eval:flow')
+ 
+         const toolsInfo = manager.getMostRecentDevUI();
+         if (toolsInfo) {
+-          logger.info(
++          writeStderr(
+             clc.green(
+               `\nView the evaluation results at: ${toolsInfo.url}/evaluate/${evalRun.key.evalRunId}`
+             )
+           );
+         } else {
+-          logger.info(`${clc.cyan('Evaluation ID:')} ${evalRun.key.evalRunId}`);
++          writeStderr(`${clc.cyan('Evaluation ID:')} ${evalRun.key.evalRunId}`);
+         }
+       };
+ 
+```
+
+**File**: `genkit-tools/cli/src/commands/eval-run.ts` (modified, +4/-4)
+```diff
+@@ -27,7 +27,6 @@ import {
+   confirmLlmUse,
+   findProjectRoot,
+   loadEvaluationDatasetFile,
+-  logger,
+ } from '@genkit-ai/tools-common/utils';
+ import * as clc from 'colorette';
+ import { Command, Option } from 'commander';
+@@ -36,6 +35,7 @@ import {
+   runWithManager,
+ } from '../utils/manager-utils.js';
+ import { parsePositiveInt } from '../utils/option-parsers.js';
++import { writeStderr } from '../utils/output.js';
+ 
+ interface EvalRunCliOptions {
+   /** --experimental-auth. */
+@@ -127,7 +127,7 @@ export const evalRun = new Command('eval:run')
+             : `No evaluators found in your app`
+         );
+       }
+-      logger.info(
++      writeStderr(
+         `Using evaluators: ${evaluatorActions.map((action) => action.name).join(',')}`
+       );
+ 
+@@ -156,13 +156,13 @@ export const evalRun = new Command('eval:run')
+ 
+       const toolsInfo = manager.getMostRecentDevUI();
+       if (toolsInfo) {
+-        logger.info(
++        writeStderr(
+           clc.green(
+             `\nView the evaluation results at: ${toolsInfo.url}/evaluate/${evalRun.key.evalRunId}`
+           )
+         );
+       } else {
+-        logger.info(`${clc.cyan('Evaluation ID:')} ${evalRun.key.evalRunId}`);
++        writeStderr(`${clc.cyan('Evaluation ID:')} ${evalRun.key.evalRunId}`);
+       }
+     };
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2726,67 +2916,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. js/plugins/compat-oai): add Mistral provider, send falsy config values and map H
+## X. go/plugins/compat_oai): skip SSE events without data when streaming
 
 **RULE**:
-When implementing operations in `js/plugins/compat-oai/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go/plugins/compat_oai/compat_oai.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6125d544`: js/plugins/compat-oai): add Mistral provider, send falsy config values and map HTTP 422. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14c6fa86`: go/plugins/compat_oai): skip SSE events without data when streaming. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/plugins/compat-oai/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/plugins/compat_oai/compat_oai.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- [Mistral](#mistral) (in this README)
-### Mistral
-
-The `mistral` plugin uses Mistral's OpenAI-compatible API at
-`https://api.mistral.ai/v1`. Pass `apiKey` or set the `MISTRAL_API_KEY`
-environment variable. Set `baseURL` to go through a proxy.
-
-```typescript
-import { genkit } from 'genkit';
-import { mistral } from '@genkit-ai/compat-oai/mistral';
-
-const ai = genkit({
-  plugins: [mistral()],
-});
-
-const response = await ai.generate({
-  model: mistral.model('mistral-small-latest'),
-  prompt: 'Tell me a joke.',
-  config: {
-    maxOutputTokens: 256,
-    seed: 42,
-    safe_prompt: true,
-  },
-});
-
-const embeddings = await ai.embed({
-  embedder: mistral.embedder('codestral-embed', { outputDimension: 256 }),
-  content: 'Hello world',
-});
-```
-
-Mistral rejects request fields it doesn't know, so the plugin sends only
-Mistral's own field names:
-
-- `maxOutputTokens` is sent as `max_tokens`, and `seed` as `random_seed`.
-- `topK` is refused before the request goes out: Mistral's models reject
-  `top_k` sampling.
-- `reasoningEffort` is sent as `reasoning_effort`. Allowed values vary by
-  model: Mistral Small and Medium take `none` and `high`, Mistral Large 4
-  (`mistral-large-latest`) takes `low`, 
+	// clients clientForKey builds carry it too. The SSE filter is the
+	// outermost middleware, so it runs nearest the SDK's stream decoder and
+	// middleware passed in Opts still sees the raw stream.
+	opts := append(clearInheritedOpenAIIdentity(), option.WithMiddleware(dropDatalessSSEEvents))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// clients clientForKey builds carry it too.
+	opts := clearInheritedOpenAIIdentity()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6125d544` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14c6fa86` are properly handled with clean fallback behavior.

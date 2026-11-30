@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T18:37:13.281Z",
+  "last_updated": "2026-11-30T18:47:10.315Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1715,14 +1715,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
-      "content_hash": "f75797e7fa56a402608054749c081a378baf1a5656952df76ccf21ed93bb7a08",
-      "verified_at": "2026-11-27T02:18:11.484Z",
+      "content_hash": "ff8ded5092e67515c8b5b5f83883fd1e2b02f8bc6178ed714300032b025bfc98",
+      "verified_at": "2026-11-30T18:46:52.941Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T02:18:11.484Z"
+      "last_updated": "2026-11-30T18:46:52.941Z"
     },
     "zai-org/GLM-5.3": {
       "repository": "zai-org/GLM-5.3",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "95c6ed8c38ad4e613ed13a63c476619c946d202612352218b433e8350bc40701",
-      "verified_at": "2026-11-30T16:49:15.812Z",
+      "content_hash": "43f5462328712bc040493c9352302ea282086d2f15eb85842afd55e63e45eb34",
+      "verified_at": "2026-11-30T18:47:10.315Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:49:15.812Z"
+      "last_updated": "2026-11-30T18:47:10.315Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "74d7d2a5e34c1f484240bb6b6d183bca9d7088ee1b5a73484d380765440edafb",
-      "verified_at": "2026-11-28T02:41:25.806Z",
+      "content_hash": "3e32b4a546ffee407b337ffc6fffcdfe6be773c32d0ee94473b7ef047b72d182",
+      "verified_at": "2026-11-30T18:47:09.393Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T02:41:25.806Z"
+      "last_updated": "2026-11-30T18:47:09.393Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "35265a76ed857642bddc401ae0a5f7421e19ecf2f883552fafacfd0a2ffd4a33",
-      "verified_at": "2026-11-27T17:32:16.922Z",
+      "content_hash": "695a118938e4e78511cca49a82dc5ae06124d017deba3f0964a1751b58fa812d",
+      "verified_at": "2026-11-30T18:47:03.579Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T17:32:16.922Z"
+      "last_updated": "2026-11-30T18:47:03.579Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -10356,14 +10356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topgrade-rs-topgrade",
-      "content_hash": "8d921c87574bb7838085f62deccb5a63b295d164c41bde55ef3e0cf3bdf85adf",
-      "verified_at": "2026-11-29T09:41:44.029Z",
+      "content_hash": "29f446713fd648103fc0a1f8b5c92ad276134719f4e81b8f5e37911e4dd34b6e",
+      "verified_at": "2026-11-30T18:46:55.252Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T09:41:44.029Z"
+      "last_updated": "2026-11-30T18:46:55.252Z"
     },
     "lucide-icons/lucide": {
       "repository": "lucide-icons/lucide",

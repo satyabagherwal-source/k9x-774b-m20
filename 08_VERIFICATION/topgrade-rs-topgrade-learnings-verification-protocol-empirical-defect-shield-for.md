@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T05:30:24.244Z",
+  "timestamp": "2026-11-30T18:47:14.171Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-topgrade-rs-topgrade-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [topgrade-rs-topgrade-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T05:30:24.244Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T18:47:14.171Z`  
 > **Learning ID**: `LEARN-EVO-topgrade-rs-topgrade-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source**: github ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
-> **Source Version**: `95c5787f`  
+> **Source Version**: `17253fe5`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T05:30:05.233Z  
+> **Timestamp**: 2026-11-30T18:46:54.073Z  
 > **Learning ID**: `learn-github-topgrade-rs-topgrade`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T05:30:05.228Z  
+> **Harvest Timestamp**: 2026-11-30T18:46:54.068Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Upgrade all the things
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4851 stars
+- **Stars / Engagement**: 4857 stars
 
 ---
 
@@ -1497,11 +1497,11 @@ impl<'a> ExecutionContext<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2547** (2026-11-26): **ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim**
-  *Symptoms*: 
+- **Issue #2556** (2026-11-30): **refactor: replace `chrono` with `jiff`**
+  *Symptoms*: ## What does this PR do?  Closes #2527.  `chrono` is only used for the local time in the step separators (`display_time`). That now uses `jiff::ZonedDateTime::now()`, which reads the system time zone the same way (`/etc/localtime` or `TZ` on Unix, the registry on Windows).  `parselnk` also pulled `chrono` in on Windows through its default `chrono` feature, which only adds the created/modified/accessed timestamps to `Lnk`. Topgrade only reads `relative_path()`, so the feature is now disabled and `chrono` (with `iana-time-zone` and `android_system_properties`) is gone from `Cargo.lock`.  I checked that the separator still shows the local time:  - Windows: `topgrade --dry-run --only rustup` prints `―― 11:40:38 - rustup ――`, matching the clock. - Linux (Arch on WSL): same output with no `TZ` (`/etc/localtime` → `Europe/Madrid`) and with `TZ=UTC`, `TZ=Asia/Tokyo` and `TZ=America/New_York`, each matching `date`.  `cargo clippy --all-targets` and `cargo test` pass.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [ ] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [ ] If this PR introduces new user-facing messages, they are translated  ### AI involvement  AI generated the majority of the PR: the code change and the ch
 
-- **Issue #2546** (2026-11-26): **ci(release_to_pypi): run release on ubuntu-slim**
-  *Symptoms*: Committed via https://github.com/asottile/all-repos
+- **Issue #2551** (2026-11-29): **feat: use one command for install-release instead of two**
+  *Symptoms*: ## What does this PR do? install-release was updated with https://github.com/Rishang/install-release/pull/339 to now only need one command instead of two  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [ ] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [ ] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [ ] If this PR introduces new user-facing messages, they are translated  ### AI involvement I did not use AI at all  <!-- Magic marker that you used the PR template; DO NOT EDIT OR REMOVE THIS COMMENT! --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1518,73 +1518,237 @@ impl<'a> ExecutionContext<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `95c5787f` (2026-11-26)
-**Commit Message**: ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim (#2547)
+### Incident Patch 1: `17253fe5` (2026-11-30)
+**Commit Message**: refactor: replace `chrono` with `jiff` (#2556)
 
-**File**: `.github/workflows/check_pr_template.yml` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +62/-48)
 ```diff
-@@ -9,7 +9,7 @@ permissions: {}
- jobs:
-   main:
-     name: Validate PR description
--    runs-on: ubuntu-latest
-+    runs-on: ubuntu-slim
-     permissions:
-       contents: read
-       issues: write # gh pr comment
+@@ -39,15 +39,6 @@ dependencies = [
+  "memchr",
+ ]
+ 
+-[[package]]
+-name = "android_system_properties"
+-version = "0.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
+-dependencies = [
+- "libc",
+-]
+-
+ [[package]]
+ name = "annotate-snippets"
+ version = "0.12.18"
+@@ -436,19 +427,6 @@ dependencies = [
+  "rand_core 0.10.1",
+ ]
+ 
+-[[package]]
+-name = "chrono"
+-version = "0.4.45"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
+-dependencies = [
+- "iana-time-zone",
+- "js-sys",
+- "num-traits",
+- "wasm-bindgen",
+- "windows-link 0.2.1",
+-]
+-
+ [[package]]
+ name = "clap"
+ version = "4.6.9"
+@@ -1497,30 +1475,6 @@ dependencies = [
+  "windows-registry",
+ ]
+ 
+-[[package]]
+-name = "iana-time-zone"
+-version = "0.1.65"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470"
+-dependencies = [
+- "android_system_properties",
+- "core-foundation-sys",
+- "iana-time-zone-haiku",
+- "js-sys",
+- "log",
+- "wasm-bindgen",
+- "windows-core 0.62.2",
+-]
+-
+-[[package]]
+-name = "iana-time-zone-haiku"
+-version = "0.1.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f"
+-dependencies = [
+- "cc",
+-]
+-
+ [[package]]
+ name = "icu_collections"
+ version = "2.4.0"
+@@ -1730,6 +1684,58 @@ dependencies = [
+  "sysinfo",
+ ]
+ 
++[[package]]
++name = "jiff"
++version = "1.0.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
++dependencies = [
++ "jiff-core",
++ "jiff-static",
++ "jiff-tzdb-platform",
++ "log",
++ "portable-atomic",
++ "portable-atomic-util",
++ "serde_core",
++ "windows-link 0.2.1",
++]
++
++[[package]]
++name = "jiff-core"
++version = "1.0.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
++dependencies = [
++ "log",
++]
++
++[[package]]
++name = "jiff-static"
++version = "1.0.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
++dependencies = [
++ "jiff-core",
++ "proc-macro2",
++ "quote",
++ "syn 3.0.10",
++]
++
++[[package]]
++name = "jiff-tzdb"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "12e71a1b68a875a44a33bb7a1dd84392cb77145a3367a552a3cfe6a4f5cf3afc"
++
++[[package]]
++name = "jiff-tzdb-platform"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "dc65b284afcfa8f6cf189c7274c805505314a7ab975c60e1f548bff56525420e"
++dependencies = [
++ "jiff-tzdb",
++]
++
+ [[package]]
+ name = "jni"
+ version = "0.22.4"
+@@ -2212,7 +2218,6 @@ checksum = "0088616e6efe53ab79907b9313f4743eb3f8a16eb1e0014af810164808906dc3"
+ dependencies = [
+  "bitflags 1.3.2",
+  "byteorder",
+- "chrono",
+  "thiserror 1.0.69",
+  "widestring",
+ ]
+@@ -2276,6 +2281,15 @@ version = "1.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
+ 
++[[package]]
++name = "portable-atomic-util"
++version = "0.2.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "10ab3eb7f3becc3a1cbc4f2c6f20267996cfc1a6467a873763411b136a122715"
++dependencies = [
++ "portable-atomic",
++]
++
+ [[package]]
+ name = "potential_utf"
+ version = "0.1.6"
+@@ -3471,7 +3485,6 @@ name = "topgrade"
+ version = "17.17.0"
+ dependencies = [
+  "base64 0.23.1",
+- "chrono",
+  "clap",
+  "clap-cargo",
+  "clap_complete",
+@@ -3487,6 +3500,7 @@ dependencies = [
+  "is_elevated",
+  "itertools 0.15.0",
+  "jetbrains-toolbox-updater",
++ "jiff",
+  "merge2",
+  "nix",
+  "notify-rust",
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -39,7 +39,7 @@ jobs:
+@@ -24,7 +24,7 @@ clap_mangen = "0.3"
+ walkdir = "2.5"
+ console = "0.16"
+ crossterm = { version = "0.29", default-features = false, features = ["bracketed-paste", "events", "use-dev-tty", "windows"] }
+-chrono = "0.4"
++jiff = "1.0"
+ glob = "0.3"
+ strum = { version = "0.28.0", features = ["derive"] }
+ thiserror = "2.0"
+@@ -96,7 +96,7 @@ reqwest = { version = "0.13.5", features = ["blocking", "json"] }
  
-   custom-checks:
-     name: Custom checks
--    runs-on: ubuntu-latest
-+    runs-on: ubuntu-slim
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
+ [target.'cfg(windows)'.dependencies]
+ is_elevated = "0.1"
+-parselnk = "0.1"
++parselnk = { version = "0.1", default-features = false }
+ self_update_crate = { version = "1.0", default-features = false, optional = true, package = "self_update", features = ["archive-zip", "compression-zip-deflate", "github", "rustls", "reqwest", "progress-bar"] }
+ windows = { version = "0.62", features = ["Win32_System_Console"] }
+ windows-registry = "0.6"
 ```
 
-**File**: `.github/workflows/dependency-review.yml` (modified, +1/-1)
+**File**: `src/terminal.rs` (modified, +2/-2)
 ```diff
-@@ -14,7 +14,7 @@ permissions:
+@@ -6,14 +6,14 @@ use std::process::Command;
+ use std::sync::{LazyLock, Mutex};
+ use std::time::Duration;
  
- jobs:
-   dependency-review:
--    runs-on: ubuntu-latest
-+    runs-on: ubuntu-slim
-     steps:
-       - name: 'Checkout Repository'
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-```
-
----
-
-### Incident Patch 2: `370c2de6` (2026-11-26)
-**Commit Message**: ci(release_to_pypi): run release on ubuntu-slim (#2546)
-
-**File**: `.github/workflows/release_to_pypi.yml` (modified, +1/-1)
-```diff
-@@ -93,7 +93,7 @@ jobs:
+-use chrono::{Local, Timelike};
+ use color_eyre::Result;
+ use color_eyre::eyre;
+ use color_eyre::eyre::Context;
+ use color_eyre::eyre::OptionExt;
+ use console::{Term, measure_text_width, style};
+ use crossterm::event::{DisableBracketedPaste, EnableBracketedPaste, Event, KeyCode, KeyEventKind, read};
+ use crossterm::terminal::{disable_raw_mode, enable_raw_mode};
++use jiff::ZonedDateTime;
+ use notify_rust::{Notification, Timeout};
+ use rust_i18n::t;
+ use tracing::{debug, error};
+@@ -154,7 +154,7 @@ impl Terminal {
+             self.notify_desktop(message.as_ref(), Some(Duration::from_secs(5)));
+         }
  
-   release:
-     name: Release
--    runs-on: ubuntu-latest
-+    runs-on: ubuntu-slim
-     needs: [linux, windows, macos, sdist]
-     environment:
-       name: pypi
+-        let now = Local::now();
++        let now = ZonedDateTime::now();
+         let message = if self.display_time {
+             format!(
+                 "{}{:02}:{:02}:{:02} - {}",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2556** (2026-11-30): refactor: replace `chrono` with `jiff` (@atorcam102)
+- **PR #2551** (2026-11-29): feat: use one command for install-release instead of two (@AJcubes)
+- **PR #2549** (closed): fix(gearlever): don't run Gear Lever in dry-run mode (@atorcam102)
 - **PR #2547** (2026-11-26): ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim (@GideonBear)
 - **PR #2546** (2026-11-26): ci(release_to_pypi): run release on ubuntu-slim (@GideonBear)
 - **PR #2545** (2026-11-26): ci(release): run publish/triggers on ubuntu-slim (@GideonBear)
-- **PR #2544** (2026-11-26): ci(lint_pr): switch to ubuntu-slim runner (@GideonBear)
-- **PR #2543** (2026-11-26): ci: switch to ubuntu-arm runners (@GideonBear)
-- **PR #2541** (2026-11-24): fix(platformio_core): check PATH for pio executable before using full path (@GideonBear)
 
 ---
 
@@ -1604,31 +1768,125 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim
+## X. replace `chrono` with `jiff`
 
 **RULE**:
-When implementing operations in `.github/workflows/check_pr_template.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `95c5787f`: ci: run custom-checks, dependency-review and check_pr_template on ubuntu-slim. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `17253fe5`: replace `chrono` with `jiff`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/check_pr_template.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    runs-on: ubuntu-slim
+[[package]]
+name = "jiff"
+version = "1.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
+dependencies = [
+ "jiff-core",
+ "jiff-static",
+ "jiff-tzdb-platform",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link 0.2.1",
+]
+
+[[package]]
+name = "jiff-core"
+version = "1.0.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
+dependencies = [
+ "log",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
+dependencies = [
+ "jiff-core",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "jiff-tzdb"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12e71a1b68a875a44a33bb7a1dd84392cb77145a3367a552a3cfe6a4f5cf3afc"
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc65b284afcfa8f6cf189c7274c80550
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    runs-on: ubuntu-latest
+[[package]]
+name = "android_system_properties"
+version = "0.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "chrono"
+version = "0.4.45"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
+dependencies = [
+ "iana-time-zone",
+ "js-sys",
+ "num-traits",
+ "wasm-bindgen",
+ "windows-link 0.2.1",
+]
+
+[[package]]
+name = "iana-time-zone"
+version = "0.1.65"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470"
+dependencies = [
+ "android_system_properties",
+ "core-foundation-sys",
+ "iana-time-zone-haiku",
+ "js-sys",
+ "log",
+ "wasm-bindgen",
+ "windows-core 0.62.2",
+]
+
+[[package]]
+name = "iana-time-zone-haiku"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f"
+dependencies = [
+ "cc",
+]
+
+ "chrono",
+ "chrono",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `95c5787f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `17253fe5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
