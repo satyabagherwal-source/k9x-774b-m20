@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T20:24:47.710Z",
+  "last_updated": "2026-11-30T20:35:43.643Z",
   "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28077,
+  "total_items": 28080,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "9b4d6a5e",
-      "content_hash": "d9948de3e60af1ed426cae659b9f6133b4d01016237f1a852ffab734038bbbcb",
+      "source_version": "c54c0668",
+      "content_hash": "c5596685ebd417956b931e0abd97384825e9ddc6d261307a69526d72018ed21b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:30:38.954Z"
+      "persisted_at": "2026-11-30T20:34:59.718Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f9285b9069f7252a56fc0651d9f0c791926e2688b49762d399870a698c9bd39",
+      "content_hash": "2bca7acbc43efad2701de02f11dcfe0de6ece94cf4872d43355c7118eabb7658",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:30:43.668Z"
+      "persisted_at": "2026-11-30T20:35:43.643Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -113541,10 +113541,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "1e21e539",
-      "content_hash": "9064545eec415a3db448918d6b78ef6b347efae599021518a58ed0736947aab3",
+      "source_version": "af5978f1",
+      "content_hash": "1fc2a52ea944cdd777954dee56f98c23e1f0d8fad9225e834daad6cfdd39af26",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T03:44:23.845Z"
+      "persisted_at": "2026-11-30T20:34:55.998Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113602,9 +113602,9 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1459046a7cd40745024aaa7c91768471e93e1bf332d552e58dd78884db5675b",
+      "content_hash": "0a95ac2334820c192773057dd2bf4d21f5f02b67cf4dde1c40febe4bd341b44c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T03:44:27.944Z"
+      "persisted_at": "2026-11-30T20:35:40.001Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning",
@@ -221134,8 +221134,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "9b4d6a5e",
-      "content_hash": "199ff5cd5b51ef562c7e4fccdeecc8c49776553a2474f8f2c613caec25811857",
+      "source_version": "c54c0668",
+      "content_hash": "a36977c0b7c83fd38e223aadb9726ae3b09cb92650e0167df7e3165fccab96e4",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221478,6 +221478,11 @@
           "number": 11395,
           "title": "viz gallery): size Data Schematic grid cells to each panel's height [skip ci]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11433,
+          "title": "support deployment-owned CARTO basemap keys",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221485,7 +221490,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T16:30:37.939Z",
+      "verified_at": "2026-11-30T20:34:58.410Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239463,7 +239468,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-3B",
       "source_version": "hf-liquidai-d1-3b",
-      "content_hash": "3adb18faf1f574ecbc320dcbb673ba374f5c8a36f145c40db1a0a4f013c3b609",
+      "content_hash": "e652f569dd0221634c5f9397010da0a5b92855a67e8cac4f75ad8646fc2e6d0a",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
       "promoted_rules": [],
@@ -239472,7 +239477,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T04:09:46.235Z",
+      "verified_at": "2026-11-30T20:34:40.879Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239489,9 +239494,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "repository": "LiquidAI/d1-3B",
       "source_version": "hf-liquidai-d1-3b",
-      "content_hash": "f6e40a64a20a8c8805b76152f078fe9d8a238f0d855391215fe8f4e65f142634",
+      "content_hash": "ad91bd2703432251a0b3b27ab389ed33b9c08769b37196bb1941c74ef6bdf85b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T04:09:46.954Z"
+      "persisted_at": "2026-11-30T20:34:41.594Z"
     },
     "learn-github-google-tcmalloc": {
       "learning_id": "learn-github-google-tcmalloc",
@@ -239763,9 +239768,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "repository": "hf-liquidai-d1-3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a73f506ea887acb23fbc8ad776d983226ae7d926a5d2e73e6360c990cb4f347a",
+      "content_hash": "fec9554e5c121fb1aed4afbce60e114184efb95486dc9a01db1ef0863efb49cb",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T04:09:58.507Z"
+      "persisted_at": "2026-11-30T20:35:03.167Z"
     },
     "candidate_directive-player-prevent-ios-video-enhancement-menu-crash": {
       "item_id": "candidate_directive-player-prevent-ios-video-enhancement-menu-crash",
@@ -243148,10 +243153,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "49155ae3",
-      "content_hash": "104d0fadc6dda2bec7e7468bc10b798bf121de9401ffbb9316031c7db996d5ec",
+      "source_version": "c54c0668",
+      "content_hash": "6cce6783768bf9273982d4a729d108cabc562a0d95da58bc53b19cb62a8945ba",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T14:59:21.224Z"
+      "persisted_at": "2026-11-30T20:34:59.430Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants",
@@ -245211,8 +245216,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "1e21e539",
-      "content_hash": "fa0c08332eece45567cb2968911bc00d690f28fb2c33fbce9d62c9e09bdcd905",
+      "source_version": "af5978f1",
+      "content_hash": "7a96beeeecc17a37b53aebc7388815c4866c243cdb15b859b9303142f7792d1d",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -245277,7 +245282,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T03:44:23.184Z",
+      "verified_at": "2026-11-30T20:34:55.290Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255550,9 +255555,9 @@
       "title": "Technical Construction Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "e96a5a64f31ca6bfefef453b6dde0677ae145ef068b0ac5b6ceb5a5f1675f3c6",
+      "content_hash": "d280771929a9a70482e513a75055e192153f47c8b547ef1daaf07c25ea6c248e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-21T21:32:22.737Z"
+      "persisted_at": "2026-11-30T20:35:43.318Z"
     },
     "learn-huggingface-videorebirthai-hyperflow-h3-flash": {
       "learning_id": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
@@ -386913,6 +386918,44 @@
       "content_hash": "88e340cf50460ecfcd3fa74bc51ac93dd98b3301c7460401747070a9ba95d199",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T20:15:18.381Z"
+    },
+    "rule-11433": {
+      "learning_id": "rule-11433",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11433,
+      "title": "support deployment-owned CARTO basemap keys",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "c54c0668",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T20:34:58.410Z"
+    },
+    "candidate_directive-support-deployment-owned-carto-basemap-keys": {
+      "item_id": "candidate_directive-support-deployment-owned-carto-basemap-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8N96-support-deployment-owned-carto-basemap-keys.md",
+      "title": "support deployment-owned CARTO basemap keys",
+      "repository": "dathere/qsv",
+      "source_version": "c54c0668",
+      "content_hash": "7bf80fe179ba6a6014f53a98340896eabd74ca882c14fb32d04ae4c5503a367b",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:34:59.137Z"
+    },
+    "candidate_directive-viz-support-deployment-owned-carto-basemap-keys": {
+      "item_id": "candidate_directive-viz-support-deployment-owned-carto-basemap-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9L37-viz-support-deployment-owned-carto-basemap-keys.md",
+      "title": "viz): support deployment-owned CARTO basemap keys",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2192f9761dd376139271cb0513752a7b302b653ace382cd3b6950b93808f72ff",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:35:42.994Z"
     }
   },
   "ai-builder-brain": {

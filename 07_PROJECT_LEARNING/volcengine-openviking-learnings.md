@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `1e21e539`  
+> **Source Version**: `af5978f1`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T03:44:22.369Z  
+> **Timestamp**: 2026-11-30T20:34:54.825Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T03:44:22.364Z  
+> **Harvest Timestamp**: 2026-11-30T20:34:54.819Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 42984 stars
+- **Stars / Engagement**: 43065 stars
 
 ---
 
@@ -1490,359 +1490,489 @@ class AsyncProgressTracker:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1e21e539` (2026-11-28)
-**Commit Message**: Refactor/compile state store (#8541)
+### Incident Patch 1: `af5978f1` (2026-11-30)
+**Commit Message**: feat(frontend): sync December 3 shared UI and prepare React 0.3.0 (#8663)
 
-* feat(compile): support SQL configuration and run storage
+* sync(frontend): import December 3 release
 
-* refactor(compile): derive run history from task storage
+* fix(frontend): reconcile tests after upstream subtree sync
 
-* fix(compile): restore baseline after cancellation
+* chore(react): prepare 0.3.0 release
 
-* test(compile): simplify recovery fault injection
+* fix(frontend): keep hosted integration details outside the public package
 
-* fix(compile): preserve in-flight runs during storage upgrades
+* fix(frontend): port release review fixes to the December snapshot
 
-Keep legacy Run files and private checkpoints until execution settlement. Upgrade SQLite lifecycle columns automatically and publish separate MySQL/PostgreSQL migration scripts. Document upgrade requirements and consolidate duplicate test coverage.
+* chore(react): regenerate 0.3.0 notes from public Git history
 
-* fix(compile): document protocol methods without ellipsis
+* fix(frontend): resolve UI lint and type checking failures
 
-* fix(compile): clean up SQL configs on user deletion
+* test(frontend): preserve bindings when splitting diagnostic tests
 
-* fix(compile): restore independent run persistence
+* fix(frontend): unblock the React 0.3.0 release checks
 
-Restore File and SQL Compile configuration and Run storage after reverting
-b186d96e4. Keep Task/Work storage independent, restore the Run schemas and
-history APIs, and remove the reverted Task lifecycle columns and migrations.
+* fix(frontend): carry shared release review fixes
 
-Retain cancellation baseline compensation and SQL identity cleanup. Replay
-legacy finished Runs without changing their results or timestamps, distinguish
-new finalization awaiting a durable outcome, and settle terminal Tasks wh
-
-**File**: `docs/en/api/23-agent-runtime.md` (modified, +16/-23)
+**File**: `frontend/.changeset/acl-permission-refresh.md` (removed, +0/-11)
 ```diff
-@@ -12,7 +12,7 @@ Ordinary Compile validates normalized directory URIs when creating or updating c
- - A directory tagged `compile_target=true` at any strict ancestor or descendant of `to` causes rejection. The tag on `to` itself permits reuse.
- - `to` cannot be `viking://user/{user_id}/memories/experiences` or any of its descendants. The `~/` alias and trailing slashes do not bypass this restriction; similar names such as `experiences2` are not rejected by this rule.
- 
--Creation acquires an account-isolated, Compile-only virtual tree lease before checking visible index tags. Strict parent/child targets are rejected while tagging is pending; identical targets share independent holders and retain serialized execution. Lock contention waits up to one second, without waiting for Compile or indexing. The lease covers no actual output files and is handed to the existing tagging queue until tags are searchable or the target disappears. Leases can expire during service outages, leaving an admission gap before recovery; they are not permanent reservations. Index checks respect the current request's tenant and permissions. The independent `skill="memory"` consolidation mode without `from` does not apply these directory constraints or target-tagging steps.
-+Compile can also reject nested targets while target tagging is pending. Requests for the same target are allowed, and their executions run in sequence. The independent `skill="memory"` consolidation mode without `from` does not use these directory constraints or target tags.
- 
- ### Create configuration
- 
-@@ -55,7 +55,7 @@ Missing or invalid `compile_name` is rejected; the server never generates a fall
- 
- `args.owner_user_id` optionally selects the configuration owner within the current account; omission defaults to the authenticated user. Creation, updates, and named execution use this same parameter. It only selects configuration ownership or location: it does not change execution identity, grant data permissions, or enter saved Runtime arguments. `args.owner_id` does not select a configuration owner.
- 
--Creation synchronously validates inputs, permissions and visible directory tags, creates `to` if needed, and durably enqueues an independent internal tagging Task. It does not wait for directory indexes, embeddings or tag visibility. A file at `to` or failure to durably enqueue the internal task returns an error. A QueueFS consumer prepares the root directory index and applies `compile_target=true`, retrying failures without recursively tagging descendants or replacing existing content, summaries and other tags. If the target path no longer exists, tagging stops for that path without recreating it. Configuration creation does not execute Compile, create a run, or snapshot sources.
-+Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
- 
- Scheduling controls are stored separately from Runtime arguments. A non-null schedule enables updates unless `auto_update=false` is explicit. A schedule requires `frequency` (`daily` or `weekly`) and uses Beijing time (`Asia/Shanghai`).
- 
-@@ -93,9 +93,9 @@ Passing `compile_name` when executing Compile reuses the configuration's saved `
- 
- Submitting `from`, `to`, and a Skill URI directly is deprecated. Accepted requests include the deprecation date and migration guide in the `Deprecation` and `Link` response headers. Send the inputs and a `compile_name` to `POST /api/v1/compile/create` once, then send only `compile_name` to `POST /api/v1/compile` for each run.
- 
--A full-input request always performs a one-off full compile, including when the same output has saved configurations. It does not read or write saved configuration/run files and does not snapshot sources. Target start/finish snapshots, cancellation and recovery still apply. `skill="memory"` remains an independent in-place consolidation mode without `from`; it cannot be saved or scheduled through the creation endpoint.
-+A full-input request always performs a one-off full compile, even if saved configurations use the same target. It does not change saved configurations or add to their run history. `skill="memory"` remains an independent in-place consolidation mode without `from`; it cannot be saved or scheduled through the creation endpoint.
- 
--Both ordinary execution forms validate the target, create its directory when needed, and durably enqueue independent tagging before submitting the Compile execution task. Background index or tag delays do not block submission, output writes or Compile finalization, and tagging failures do not fail Compile. Acceptance does not mean the tag is searchable; the virtual lease protects pending targets as described above. Explicit start/finish snapshots, output `snapshot_id`, Outputs and rollback retain their existing semantics. The tag is a directory retrieval marker; task completion, failure or cancell
-```
-
-**File**: `docs/en/getting-started/13-compile.md` (modified, +2/-0)
-```diff
-@@ -59,6 +59,8 @@ The first run is full. Subsequent runs use the last successful baseline. The nam
- 
- The direct `ov compile --from … --to … --skill …` form is deprecated and still performs a one-off full compile.
- 
-+To change the Compile storage backend, see the [server configuration guide](../guides/01-configuration.md#compile-store).
-+
- ## Open the body page
- 
- ```bash
-```
-
-**File**: `docs/en/guides/01-configuration.md` (modified, +37/-1)
-```diff
-@@ -1410,6 +1410,7 @@ Storage configuration for context data, including file storage (RAGFS) and vecto
- | `vectordb` | object | Vector database storage configuration | {} |
- | `task_store` | object | Durable Task/Work backend configuration | `{"provider":"file"}` |
- | `watch_store` | object | Watch store: `file` (single process), `sqlite` (one host), or `mysql` / `postgres` (shared) | `{"provider":"file"}` |
-+| `compile_store` | object | Compile configuration and run history storage | `{"provider":"file"}` |
- 
- 
- ```json
-@@ -1431,7 +1432,7 @@ Storage configuration for context data, including file storage (RAGFS) and vecto
- 
- Task records use the local FileStore by default. To share Task/Work state across
- OpenViking processes, provision `openviking/service/sql/task_store_init.sql` in
--MySQL, apply the SQL changes under `openviking/service/sql/changes/`, configure
-+MySQL, apply the MySQL SQL changes under `openviking/service/sql/changes/`, configure
- a stable top-level `service_name`, and select the relational backend:
- 
- ```json
-@@ -1513,6 +1514,41 @@ deduplication, and service/owner isolation as MySQL. Keep `service_name` stable
- across processes sharing tasks. Changing providers does not migrate existing
- tasks; plan the data migration before switching a deployed store.
- 
-+Task schema changes are maintained as separate files under
-+`openviking/service/sql/changes/`; published init files remain unchanged.
-+Operators select the scripts for their backend and current schema and execute
-+them before upgrading. Replace `ov_tasks` when using a custom table prefix.
-+SQLite creates its tables automatically at startup.
-+
-+#### Compile store
-+
-+Configure `storage.compile_store` in `ov.conf`. This setting controls saved
-+Compile configurations and their run history; Task/Work storage is configured separately.
-+
-+The file provider retains the original configuration and Run paths. Named
-+executions persist their snapshots and outcomes in the selected Compile store;
-+one-off executions retain private recovery checkpoints in Task. Switching
-+providers does not migrate existing configurations or runs.
-+
-+| `provider` | Setup |
-+|------------|-------|
-+| `file` (default) | No extra configuration. |
-+| `mysql` | Install `openviking[mysql]` and run `openviking/service/sql/compile_store_init.sql` before startup. MySQL 5.7.44 requires InnoDB with 16 KiB pages, `DYNAMIC` row format, and large index prefixes enabled. |
-+| `postgres` | Install `openviking[postgres]` and run `openviking/service/sql/compile_store_postgres_init.sql` before startup. |
-+| `sqlite` | Install `openviking[sqlite]`. The server creates tables at startup. Set `params.path` for a custom location; the default is `<workspace>/compile_store/compile.db`. Use SQLite for local storage. |
-+
-+For MySQL and PostgreSQL, set `params.host`, `params.port`, `params.user`,
-+`params.password`, and `params.database` as appropriate. The default ports are
-+`3306` and `5432`, respectively. `params.table` sets the table prefix (default
-+`ov_compile`); use that same prefix when provisioning the tables. The prefix
-+must start with an ASCII letter, contain only ASCII letters, digits, or
-+underscores, and fit within 51 characters on MySQL or 47 on PostgreSQL. Instances
-+sharing Compile data must use the same database, table prefix, and `service_name`.
-+
-+Changing providers does not migrate existing configurations or history. Stop
-+Compile writes and migrate existing data before switching a deployment. The
-+initialization scripts and SQLite startup do not upgrade pre-existing SQL tables.
-+
- #### watch_store
- 
- For durable local Watch metadata, install `openviking[sqlite]` and select
-```
-
-**File**: `docs/zh/api/23-agent-runtime.md` (modified, +16/-23)
-```diff
-@@ -12,7 +12,7 @@ OpenViking 管理 Compile 配置、执行任务、快照和恢复。配置的 Ag
- - `to` 的任何严格祖先或后代目录带有 `compile_target=true` 时拒绝请求；`to` 自身已有该 tag 时允许复用。
- - `to` 不能是 `viking://user/{user_id}/memories/experiences` 或其任意层级子目录。`~/` 别名和末尾斜杠不能绕过限制；`experiences2` 等相似名称不被这条规则拒绝。
- 
--创建时先取得按账号隔离的 Compile 专用虚拟树锁，再检查可见索引标签。补标期间，严格父子目标拒绝创建；相同目标共享独立持有凭证，执行仍按现有流程串行处理。锁竞争最多等待 1 秒，不等待 Compile 或索引完成。锁不覆盖真实产物路径，由现有补标队列接管，直到 tag 可查询或目标路径消失。服务中断期间租约可能过期，恢复前仍可能出现受理空窗；租约不提供永久占位。索引检查遵循当前请求的租户和权限范围。不传 `from` 的独立 `skill="memory"` 就地整理模式不应用这些目录约束或目标打标流程。
-+目标标签尚未可查询时，Compile 也可能拒绝互为祖先或后代的目标。相同目标可以复用，任务依次执行。不传 `from` 的独立 `skill="memory"` 就地整理模式不使用这些目录约束和目标标签。
- 
- ### 创建配置
- 
-@@ -55,7 +55,7 @@ curl -X POST http://localhost:1933/api/v1/compile/create \
- 
- `args.owner_user_id` 可选，用于选择当前 account 内的配置归属用户，省略时使用当前认证用户。创建、更新和按名称执行统一使用该参数；它只决定配置归属或定位，不改变执行身份、不授予数据访问权限，也不进入保存的 Runtime 参数。`args.owner_id` 不再用于选择配置归属用户。
- 
--创建接口同步校验输入、权限及可见的目录标签，必要时创建 `to`，并持久入队独立的内部补标 Task；不等待目录索引、embedding 或 tag 可见性。`to` 是文件或内部任务未能持久入队时返回错误。QueueFS 消费者负责根目录索引和 `compile_target=true` 补齐，失败后重试，不递归标记子目录，并保留已有内容、摘要和其他 tag。目标路径不存在时停止该路径的补标，不重建目录。创建配置本身不执行 Compile、不创建 run、不拍来源快照。
-+创建接口校验输入和权限，必要时创建 `to`，无需等待目标标签可查询。创建配置不会执行 Compile，也不会产生运行记录。
- 
- 调度控制与 Runtime 参数分开保存。非空计划默认开启自动更新，除非显式指定 `auto_update=false`。计划必填 `frequency`（`daily` 或 `weekly`），使用北京时间（`Asia/Shanghai`）。
- 
-@@ -92,9 +92,9 @@ POST /api/v1/compile
- 
- 直接提交 `from`、`to` 和 Skill URI 的写法已弃用。受理时，`Deprecation` 和 `Link` 响应头提供弃用日期和迁移指南。请先将这些输入连同 `compile_name` 提交到 `POST /api/v1/compile/create`，再向 `POST /api/v1/compile` 仅提交 `compile_name`。
- 
--传完整输入时始终执行一次性全量编译，即使同一输出目录已有持久配置，也不查找、复用或更新配置。不读写 compile 配置和 run 文件、不拍来源快照；目标开始/结束快照、取消和失败恢复仍然执行。`skill="memory"` 保留不传 `from` 的独立就地整理行为，不支持通过创建接口保存配置或开启定时执行。
-+传完整输入时始终执行一次性全量编译，即使同一输出目录已有配置，也不会修改配置或写入该配置的运行历史。`skill="memory"` 保留不传 `from` 的独立就地整理行为，不支持通过创建接口保存配置或开启定时执行。
- 
--两种普通执行形式都先完成目标校验、必要的目录创建及独立补标任务持久入队，再提交 Compile 执行任务。后台索引或 tag 延迟不阻塞 Compile 提交、产物写入或收尾，也不使 Compile 因补标失败而失败。受理成功不代表 tag 已可查询，补标期间由上述虚拟树锁保护目标。Compile 的显式开始/结束快照、产物 `snapshot_id`、Outputs 和回滚流程保持原有语义。该 tag 是目录检索标记，任务完成、失败或取消不会自动移除它。
-+两种普通执行形式都会校验目标，必要时创建目录。受理成功不代表目标标签已经可查询。补标独立进行，失败不会使 Compile 失败。
- 
- 执行接口拒绝调度控制。`args.mode`、`last_compile_time`、`changes` 和 `operation_id` 不是公开执行参数；执行计划由 OpenViking 生成。
- 
-@@ -175,13 +175,19 @@ Python 示例使用 `SyncHTTPClient`；使用 `AsyncHTTPClient` 时添加 `await
- | `GET /api/v1/compile/runs/{task_id}?compile_name={compile_name}` | 本次执行冻结的 run |
- | `GET /api/v1/compile/runs/{task_id}/outputs?compile_name={compile_name}` | 由本次快照推导的变更产出，包含 `outputs` 和 `next_cursor` |
- 
--运行历史查询按当前账号和用户限定范围。runs 目录不存在时返回空列表；指定 run 不存在时，详情和产出接口返回 404。
-+配置列表默认使用 `scope=user`。账号管理员可以指定 `scope=account`，查看当前账号内各用户的配置。可传 `compile_name` 按名称筛选。
- 
--列表接受 `limit`（1–100，默认 20）及可选 `cursor`。原样传递 `next_cursor`；null 表示结束。产出项包含 `uri`、`snapshot_id`、`latest_snapshot_id`、`change_type`。`snapshot_id` 固定为本次 run 的产出快照；`latest_snapshot_id` 为查询时该文件最近变更的 commit，无历史时为 null。最近变更可能是后续删除，此时读取该版本正文返回 404。仅查询本页产出的文件历史，查询失败直接报错。
-+运行历史按当前账号、用户和 `compile_name` 查询。没有匹配的运行记录时返回空列表；指定运行记录不存在时，详情和产出接口返回 `404`。
- 
--配置更新必填 `compile_name`、`from`、`skill` 和顶层 `auto_update`，可选 `instruction`、`args` 替换已保存值。`to` 可选，省略或为 null 时沿用该配置已保存的目标目录；显式传入的 `to` 规范化后必须与已保存的目标目录一致，修改目标目录返回 `400 INVALID_ARGUMENT`，配置保持不变；`from`、`skill` 等其他参数仍可修改。顶层 `update_schedule` 省略或为 null 时保留已保存的计划。启用自动更新需要本次提供或已保存的计划；关闭时保留计划，清除执行凭据和下次触发时间，并取消调度注册，是否启用计划由 `auto_update` 决定。更新请求的 `args` 不接受调度控制。更新配置保留上次成功执行的 `progress`。执行时比较指令、Skill 及其快照、`model_name`，不一致时全量编译；已有源目录计算增量，新增源目录完整处理。更新同样校验目录约束并持久入队独立补标任务，不等待 tag 就绪。配置更新不执行编译、不重置调用时间。
-+列表接受 `limit`（1–100，默认 20）及可选 `cursor`。原样传递 `next_cursor`；null 表示结束。产出项包含 `uri`、`snapshot_id`、`latest_snapshot_id`、`change_type`。`snapshot_id` 是本次运行的产出快照；`latest_snapshot_id` 为查询时该文件的最新变更版本，无历史时为 null。最近变更可能是后续删除，此时读取该版本正文返回 `404`。
- 
--创建配置时，`state.json` 的顶层字段 `updated_by` 记录配置归属用户的 ID。更新时可在请求体顶层传入字符串 `updated_by` 指定记录的值，省略时记录当前认证用户的 ID。
-+配置更新必填 `compile_name`、`from`、`skill` 和顶层 `auto_update`。可选的 `instruction` 和 `args` 替换已保存的值。省略 `to` 或传 null 时沿用已保存的目标目录。传入不同的目录会返回 `400 INVALID_ARGUMENT`，配置保持不变。
-+
-+省略顶层 `update_schedule` 或传 null 时保留已有计划。开启自动更新需要本次提供或已保存的计划；关闭自动更新会保留计划并清除下次触发时间。更新时不要在 `args` 中传调度参数。
-+
-+更新配置不会启动 Compile、重置调用时间或丢弃上次成功的增量基线。指令、Skill、Skill 版本或 `model_name` 变化时，下一次运行需要全量编译。增量运行中新加入的来源目录会完整处理。
-+
-+配置列表返回 `updated_by`，初始值为配置归属用户的 ID。更新时可在请求体顶层传入字符串 `updated_by`，最多 255 个 Unicode 字符；省略时记录当前认证用户的 ID。
- 
- 嵌套 `args` 的私有字段在公开响应中脱敏并加密保存供执行使用：公开参数不变时保留私有值，修改含私有字段的嵌套子树时须重新传入这些私有字段，删除子树则同时删除其保存的私有值。
- 
-@@ -203,26 +209,13 @@ run 冻结保存 `task_id`、`actor`、`status`、`created_at`、`started_at`、
- | `finish_snapshot` | 发布或回滚完成后保留的目标快照；尚未提交时为 null |
- | `skill_snapshot_id` | Skill 快照；系统 Skill 为 null |
- 
--无变化时可复用开始快照。失败、取消不推进成功源基线。执行计划及必要恢复检查点保存在私有 Task 状态；公共配置、run 和 Task 不暴露执行凭据。
-+无变化时可复用开始快照。失败、取消不推进成功源基线。公开的配置、运行记录和任务响应不返回执行凭据。
- 
- VikingBot 在已知来源、worker 或写入失败仍未解决时返回 `result.completion_status: "partial"`。
- 已确认输出会保留，命名 Compile 保留原成功源基线，使遗漏且未再次变化的输入仍能进入下一轮。
- 其他结果省略该标记；没有标记不代表语义覆盖完整或索引成功。
- 
--Compile 业务文件仅有：
+@@ -1,11 +0,0 @@
+----
+-'@openviking/react': patch
+----
 -
--```text
--/local/{account_id}/_system/compile/tasks/{user_id}/{configuration_directory}/state.json
--/loc
+-## en-US
+-
+-Recheck node permissions before opening ACL management and close the panel when access is revoked. Temporary load failures remain retryable.
+-
+-## zh-CN
+-
+-打开节点权限管理前重新校验权限，权限被撤销时关闭弹窗并刷新权限状态；临时加载失败仍可重试。
 ```
 
-**File**: `docs/zh/getting-started/13-compile.md` (modified, +2/-0)
+**File**: `frontend/.changeset/acl-search-placeholder.md` (removed, +0/-11)
 ```diff
-@@ -59,6 +59,8 @@ ov task status <cmp_task_id>
- 
- 直接传入 `ov compile --from … --to … --skill …` 的写法已弃用，仍可执行一次性全量编译。
- 
-+如需更换 Compile 的存储后端，参见[服务端配置](../guides/01-configuration.md#compile-store)。
-+
- ## 打开正文
- 
- ```bash
+@@ -1,11 +0,0 @@
+----
+-'@openviking/react': patch
+----
+-
+-## en-US
+-
+-Keep the ACL principal search placeholder consistent when opening and closing the picker.
+-
+-## zh-CN
+-
+-保持 ACL 用户和用户组搜索框展开、关闭时的占位文案一致。
 ```
 
-**File**: `docs/zh/guides/01-configuration.md` (modified, +31/-1)
+**File**: `frontend/.changeset/agent-connect-acceptance.md` (removed, +0/-11)
 ```diff
-@@ -1414,6 +1414,7 @@ Glob 引擎配置，用于路径模式匹配。这些设置为服务端配置，
- | `vectordb` | object | 向量库存储配置 | {} |
- | `task_store` | object | 持久化 Task/Work 后端配置 | `{"provider":"file"}` |
- | `watch_store` | object | Watch 存储：`file`（单进程）、`sqlite`（同机）或 `mysql` / `postgres`（多节点共享） | `{"provider":"file"}` |
-+| `compile_store` | object | Compile 配置和运行历史的存储后端 | `{"provider":"file"}` |
- 
- 
- ```json
-@@ -1436,7 +1437,7 @@ Glob 引擎配置，用于路径模式匹配。这些设置为服务端配置，
- Task 记录默认使用本地 FileStore。需要多个 OpenViking 进程共享
- Task/Work 状态时，先在 MySQL 中执行
- `openviking/service/sql/task_store_init.sql`，再按顺序执行
--`openviking/service/sql/changes/` 下的变更脚本，配置稳定的顶层
-+`openviking/service/sql/changes/` 下适用于 MySQL 的变更脚本，配置稳定的顶层
- `service_name` 后选择关系型后端：
- 
- ```json
-@@ -1512,6 +1513,35 @@ Task/Work/Event 更新使用 READ COMMITTED 事务，先锁 Task 行，再修改
- 共享任务的进程应使用稳定且相同的 `service_name`。切换 provider 不会自动迁移
- 已有任务；生产部署切换前需安排数据迁移。
- 
-+Task 表结构变更通过 `openviking/service/sql/changes/` 下的独立文件维护，
-+已发布的 init 文件保持不变。运维根据后端和当前表结构选择增量脚本，在升级前执行。
-+自定义表名前缀需替换脚本中的 `ov_tasks`。SQLite 在启动时自动建表。
-+
-+#### Compile store
-+
-+在 `ov.conf` 中设置 `storage.compile_store`。这项配置只影响已保存的 Compile
-+配置和运行历史；Task/Work 存储独立配置。
-+
-+File 后端沿用原有配置和 Run 路径。命名执行的快照和结果保存在选定的
-+Compile 存储中，一次性执行在 Task 中保留私有恢复检查点。
-+切换 provider 不会自动迁移已有配置或运行记录。
-+
-+| `provider` | 部署方式 |
-+|------------|----------|
-+| `file`（默认） | 无需额外配置。 |
-+| `mysql` | 安装 `openviking[mysql]`，启动前执行 `openviking/service/sql/compile_store_init.sql`。MySQL 5.7.44 使用 InnoDB，需配置 16 KiB 页、`DYNAMIC` 行格式并启用大索引前缀。 |
-+| `postgres` | 安装 `openviking[postgres]`，启动前执行 `openviking/service/sql/compile_store_postgres_init.sql`。 |
-+| `sqlite` | 安装 `openviking[sqlite]`，服务启动时自动建表。可通过 `params.path` 指定本地数据库路径，默认是 `<workspace>/compile_store/compile.db`。 |
-+
-+MySQL 和 PostgreSQL 按需配置 `params.host`、`params.port`、`params.user`、
-+`params.password` 和 `params.database`，默认端口分别为 `3306` 和 `5432`。
-+`params.table` 设置表前缀（默认 `ov_compile`），建表时使用相同前缀。前缀须以
-+ASCII 字母开头，只含 ASCII 字母、数字或下划线；MySQL 最多 51 个字符，
-+PostgreSQL 最多 47 个字符。共享 Compile 数据的实例须使用相同的数据库、表前缀和 `service_name`。
-+
-+切换后端不会自动迁移已有配置或历史。已有部署切换前应先停止 Compile 写入并迁移数据。
-+初始化脚本和 SQLite 自动建表均不会升级已有 SQL 表。
-+
- #### watch_store
- 
- 需要本地持久化 Watch 元数据时，安装 `openviking[sqlite]` 并选择 `sqlite`。
+@@ -1,11 +0,0 @@
+----
+-'@openviking/react': patch
+----
+-
+-## en-US
+-
+-Show the Agent connection copy action as a primary button and correct the MCP and SDK icons.
+-
+-## zh-CN
+-
+-将 Agent 接入复制操作显示为主按钮，并修正 MCP 与 SDK 图标。
 ```
 
-**File**: `openviking/server/routers/tasks.py` (modified, +1/-1)
+**File**: `frontend/.changeset/agent-connect-icons-background.md` (removed, +0/-11)
 ```diff
-@@ -101,7 +101,7 @@ async def cancel_task(
-     ):
-         lifecycle = get_service().compile.lifecycle
-         if lifecycle is not None:
--            await lifecycle.store.cancel_queued_run(task)
-+            await lifecycle.cancel_queued_run(task)
-     return Response(status="ok", result=task.to_dict())
+@@ -1,11 +0,0 @@
+----
+-'@openviking/react': patch
+----
+-
+-## en-US
+-
+-Reduce developer integration icons to 16px in the list and 24px in the detail header. Extend the AgentConnect background to fill taller containers and keep its lower glow at the bottom.
+-
+-## zh-CN
+-
+-将自定义接入方式的列表图标缩小至 16px、详情图标缩小至 24px。AgentConnect 背景铺满更高的容器，底部渐变随面板高度延伸。
+```
+
+**File**: `frontend/.changeset/agent-connect-navigation-scroll.md` (removed, +0/-11)
+```diff
+@@ -1,11 +0,0 @@
+----
+-'@openviking/react': patch
+----
+-
+-## en-US
+-
+-Keep the AgentConnect navigation visible while scrolling long desktop setup guides, with an independently scrollable agent list in short viewports. Preserve the horizontal navigation on narrow screens.
+-
+-## zh-CN
+-
+-桌面端滚动较长的接入指南时保持 AgentConnect 导航可见，并在较矮视口中独立滚动 Agent 列表；窄屏继续使用横向导航。
+```
+
+**File**: `frontend/.changeset/agent-connect-prelaunch.md` (removed, +0/-11)
+```diff
+@@ -1,11 +0,0 @@
+----
+-'@openviking/react': patch
+----
+-
+-## en-US
+-
+-Add `AgentConnect.isPrelaunch` to use the prelaunch service endpoint across all displayed and copied integration instructions. When enabled it overrides `baseUrl`; existing endpoints remain unchanged by default.
+-
+-## zh-CN
+-
+-新增 `AgentConnect.isPrelaunch`，统一切换所有接入说明展示和复制内容中的预发布服务地址。开启时优先于 `baseUrl`，默认保持现有地址行为。
+```
+
+**File**: `frontend/.changeset/align-compile-skill-choice.md` (removed, +0/-11)
+```diff
+@@ -1,11 +0,0 @@
+----
+-'@openviking/react': patch
+----
+-
+-## en-US
+-
+-Show selected compile Skills in the picker field and remove the repeated single candidate after selection. Align candidate spacing and checked indicators with the console. Preserve candidate descriptions, using the URI only when no valid description is supplied.
+-
+-## zh-CN
+-
+-在编译 Skill 选择框中回显已选路径，选中后不再重复展示唯一候选，并对齐候选项间距与选中图标。保留候选项原有描述，仅在缺少合法描述时回退显示 URI。
+```
+
+**File**: `frontend/.changeset/align-file-browser-history-scope.md` (removed, +0/-15)
+```diff
+@@ -1,15 +0,0 @@
+----
+-'@openviking/react': patch
+----
+-
+-## en-US
+-
+-- Show Version history only for experience files and Wiki nodes; ordinary text files, server-managed settings such as `settings/user_config.json` and other resources no longer offer it.
+-- Remove the post-save manual snapshot flow, its labels and the `POST /api/v1/snapshot/commit` call. Wiki versions keep coming from compilation and edit saves.
+-- Show `viking://` on a first-level directory's breadcrumb instead of only its name.
+-
+-## zh-CN
+-
+-- 版本历史只在经验文件和 Wiki 节点上显示；普通文本文件、`settings/user_config.json` 这类服务端配置和其他资源都不再提供。
+-- 移除保存后的手动快照流程、相关文案与 `POST /api/v1/snapshot/commit` 调用；Wiki 版本仍由编译和编辑保存产生。
+-- 一级目录的面包屑显示 `viking://` 前缀，不再只剩目录名。
+```
+
+---
+
+### Incident Patch 2: `f9f5f2b5` (2026-11-30)
+**Commit Message**: fix(tasks): serialize SQLite writers before connection checkout (#8631)
+
+* fix(tasks): serialize SQLite writers before connection checkout
+
+* test(tasks): narrow task records in SQLite writer regression
+
+**File**: `openviking/service/task_store_sqlite.py` (modified, +11/-4)
+```diff
+@@ -2,6 +2,7 @@
+ # SPDX-License-Identifier: AGPL-3.0
+ """SQLite connection and write transactions for the durable Task/Work store."""
+ 
++import asyncio
+ import sqlite3
+ from contextlib import asynccontextmanager
+ from pathlib import Path
+@@ -47,6 +48,8 @@ def _connection_options(values: dict[str, object]) -> tuple[URL, dict[str, objec
+     def _configure_engine(self, engine: AsyncEngine) -> None:
+         assert self._url.database is not None
+         Path(self._url.database).parent.mkdir(parents=True, exist_ok=True)
++        # load() runs on the SQL runtime; recreate the lock when reopening on a new loop.
++        self._write_lock = asyncio.Lock()
+ 
+         @event.listens_for(engine.sync_engine, "connect")
+         def configure_connection(connection: Any, _record: Any) -> None:
+@@ -70,10 +73,14 @@ async def _initialize_schema(self, engine: AsyncEngine) -> None:
+ 
+     @asynccontextmanager
+     async def _transaction(self) -> AsyncGenerator[AsyncSession, None]:
+-        async with self._session_factory() as session:
+-            async with session.begin():
+-                await session.execute(text("BEGIN IMMEDIATE"))
+-                yield session
++        session_factory = self._session_factory
++        # Queue local writers before taking a pool connection. SQLite's busy timeout
++        # still applies to writers outside this store, not to our own write backlog.
++        async with self._write_lock:
++            async with session_factory() as session:
++                async with session.begin():
++                    await session.execute(text("BEGIN IMMEDIATE"))
++                    yield session
+ 
+     @staticmethod
+     def _is_duplicate_error(exc: IntegrityError) -> bool:
+```
+
+**File**: `tests/service/test_task_store_sqlite.py` (modified, +79/-0)
+```diff
+@@ -223,6 +223,85 @@ async def hold_write():
+         await second.close()
+ 
+ 
++@pytest.mark.asyncio
++async def test_sqlite_local_writers_queue_without_blocking_reads_and_cancel_cleanly(tmp_path):
++    store = SQLiteTaskWorkStore(
++        params={"path": str(tmp_path / "tasks.db"), "busy_timeout_ms": 50, "maxsize": 2}
++    )
++    locked, release = threading.Event(), threading.Event()
++    holder = None
++    writers = []
++    cancelled = None
++    try:
++        await store.load()
++        await store.create(TaskRecord(task_id="existing", task_type="compile", **OWNER))
++
++        async def hold_write(stage="uncommitted"):
++            async with store._transaction() as session:
++                await session.execute(text("UPDATE ov_tasks SET stage=:stage"), {"stage": stage})
++                locked.set()
++                await asyncio.to_thread(release.wait)
++
++        holder = asyncio.create_task(store._sql_runtime.run(hold_write))
++        assert await asyncio.to_thread(locked.wait, 3)
++        writers = [
++            asyncio.create_task(
++                store.create(TaskRecord(task_id=f"queued-{index}", task_type="compile", **OWNER))
++            )
++            for index in range(3)
++        ]
++        cancelled = asyncio.create_task(
++            store.create(TaskRecord(task_id="cancelled", task_type="compile", **OWNER))
++        )
++        # The holder outlives the configured SQLite timeout. Local waiters must
++        # queue outside the connection pool instead of timing out inside SQLite.
++        await asyncio.sleep(0.15)
++        assert all(not writer.done() for writer in [*writers, cancelled])
++        existing = await asyncio.wait_for(store.get_task("existing", **OWNER), 3)
++        assert existing is not None and existing.stage is None
++        cancelled.cancel()
++        with pytest.raises(asyncio.CancelledError):
++            await asyncio.wait_for(cancelled, 3)
++        release.set()
++        await asyncio.wait_for(holder, 3)
++        results = await asyncio.wait_for(asyncio.gather(*writers), 3)
++        assert all(result.created for result in results)
++        assert await store.get_task("cancelled", **OWNER) is None
++        existing = await store.get_task("existing", **OWNER)
++        assert existing is not None and existing.stage == "uncommitted"
++
++        # Cancellation while holding the writer lock must roll back before the
++        # next queued operation can proceed.
++        locked.clear()
++        release.clear()
++        holder = asyncio.create_task(store._sql_runtime.run(lambda: hold_write("rolled-back")))
++        assert await asyncio.to_thread(locked.wait, 3)
++        writer = asyncio.create_task(
++            store.create(TaskRecord(task_id="after-rollback", task_type="compile", **OWNER))
++        )
++        writers.append(writer)
++        holder.cancel()
++        with pytest.raises(asyncio.CancelledError):
++            await asyncio.wait_for(holder, 3)
++        release.set()
++        assert (await asyncio.wait_for(writer, 3)).created
++        existing = await store.get_task("existing", **OWNER)
++        assert existing is not None and existing.stage == "uncommitted"
++        await store.close()
++        await store.load()
++        assert (
++            await store.create(TaskRecord(task_id="reopened", task_type="compile", **OWNER))
++        ).created
++    finally:
++        release.set()
++        tasks = [*writers, *(task for task in (holder, cancelled) if task is not None)]
++        for task in tasks:
++            if not task.done():
++                task.cancel()
++        await asyncio.gather(*tasks, return_exceptions=True)
++        await store.close()
++
++
+ @pytest.mark.asyncio
+ async def test_sqlite_unrelated_unique_violation_is_not_business_conflict(tmp_path):
+     from openviking.service.task_tracker import TaskTracker
+```
+
+---
+
+### Incident Patch 3: `18dcfaab` (2026-11-30)
+**Commit Message**: fix(parse): resolve encoded Markdown document destinations (#8312)
+
+* fix(parse): resolve encoded Markdown document destinations
+
+* fix(parse): 统一 Markdown 相对链接的地址解析
+
+先区分文件路径、查询和锚点，再解码一次本地路径。使用解析器的实际入库位置改写链接，并移除本次 PR 的测试改动。
+
+* fix(parse): 按实际入库目录改写 Markdown 链接
+
+复用目录导入的路径命名规则计算链接起点和落点。保留无法解码为 UTF-8 的字面文件名查找。
+
+---------
+
+Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+
+**File**: `openviking/parse/parsers/directory.py` (modified, +2/-2)
+```diff
+@@ -44,7 +44,7 @@
+ from openviking.parse.parsers.upload_utils import detect_and_convert_encoding, is_text_file
+ from openviking.storage.viking_fs import LS_ALL_NODES
+ from openviking.utils.path_safety import (
+-    _normalize_storage_segments,
++    normalize_storage_path_segments,
+     normalize_storage_target_uri,
+ )
+ from openviking_cli.exceptions import InvalidArgumentError
+@@ -75,7 +75,7 @@ def _normalize_output_target(path: str, writer: Optional[ParseArtifactWriter]) -
+     if writer is None:
+         raise ValueError("non-Viking output paths require an artifact writer")
+     root = writer.ref.root.rstrip("/")
+-    relative_path = _normalize_storage_segments(writer.relative_path(path))
++    relative_path = normalize_storage_path_segments(writer.relative_path(path))
+     return f"{root}/{relative_path}" if relative_path else root
  
  
 ```
 
-**File**: `openviking/service/compile_scheduler.py` (modified, +15/-14)
+**File**: `openviking/parse/parsers/markdown.py` (modified, +51/-38)
 ```diff
-@@ -158,18 +158,17 @@ async def _run(self) -> None:
+@@ -20,12 +20,13 @@
+ import asyncio
+ import hashlib
+ import os
++import posixpath
+ import re
+ import time
+ from dataclasses import dataclass, field
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple, Union
+-from urllib.parse import unquote
++from urllib.parse import quote, unquote
  
-     async def scan_once(self, now: Optional[datetime] = None) -> None:
-         now = now or datetime.now(TZ)
--        for account_id in await self._store.list_accounts():
--            async for compile_name, record in self._store.iter_records(account_id):
--                try:
--                    owner_user_id = record["execution_context"]["owner_user_id"]
--                    if is_due(record, now):
--                        await self.trigger_if_due(account_id, owner_user_id, compile_name, now)
--                    elif record["auto_update"]:
--                        await self.reschedule(account_id, owner_user_id, compile_name, record)
--                except Exception:
--                    logger.debug(
--                        "compile schedule check failed name_hash=%s", short_hash(str(compile_name))
--                    )
-+        async for account_id, compile_name, record in self._store.list_configs():
-+            try:
-+                owner_user_id = record["execution_context"]["owner_user_id"]
-+                if is_due(record, now):
-+                    await self.trigger_if_due(account_id, owner_user_id, compile_name, now)
-+                elif record["auto_update"]:
-+                    await self.reschedule(account_id, owner_user_id, compile_name, record)
-+            except Exception:
-+                logger.debug(
-+                    "compile schedule check failed name_hash=%s", short_hash(str(compile_name))
-+                )
+ import yaml
  
-     async def reschedule(
-         self,
-@@ -230,7 +229,9 @@ async def trigger_if_due(
-         from openviking.service.compile_service import CompileRequest
+@@ -45,6 +46,7 @@
+     DOCUMENTATION_EXTENSIONS,
+     IGNORE_EXTENSIONS,
+ )
++from openviking.utils.path_safety import normalize_storage_path_segments
+ from openviking_cli.utils.config.parser_config import ParserConfig
+ from openviking_cli.utils.logger import get_logger
  
-         now = now or datetime.now(TZ)
--        async with self._store.edit(account_id, owner_user_id, compile_name) as record:
-+        async with self._compile._require_lifecycle().edit_config(
-+            account_id, owner_user_id, compile_name
-+        ) as record:
-             if not is_due(record, now):
-                 await self.reschedule(
-                     account_id, owner_user_id, compile_name, record, raise_on_error=True
-@@ -323,7 +324,7 @@ async def handle(self, request: Any) -> Any:
-             return CallbackResult(CallbackStatus.COMPLETED, "not_found")
+@@ -64,8 +66,8 @@
+ # contains ")" is captured truncated; it then fails the on-disk existence check
+ # and is left unchanged (conservative). Such filenames are unsupported.
+ _MD_LINK_RE = re.compile(r"(!?)\[([^\]]*)\]\(([^)]+)\)")
+-# Splits a link target into its path part and optional "#fragment"/"?query" suffix.
+-_MD_FRAGMENT_RE = re.compile(r"^([^#?]*)([#?].*)?$")
++# Keep the original query and fragment spelling while resolving the local path.
++_MD_DESTINATION_RE = re.compile(r"([^#?\r\n]*)(\?[^#\r\n]*)?(#[^\r\n]*)?")
+ # Extensions whose targets become directories on ingest (see _rewrite_single_link).
+ _MD_DIR_EXTS = {".md", ".markdown", ".mdown", ".mkd"}
+ 
+@@ -1087,41 +1089,49 @@ async def _rewrite_single_link(
+     ) -> str:
+         """Rewrite one link target; return original `link` if it must not change."""
+         raw = link.strip()
+-        if (
+-            not raw
+-            or raw.startswith("#")
+-            or raw.startswith("/")
+-            or raw.startswith("mailto:")
+-            or "://" in raw
+-        ):
++        destination = unwrap_link_destination(raw)
++        match = _MD_DESTINATION_RE.fullmatch(destination)
++        if match is None:
+             return link
+-
+-        m = _MD_FRAGMENT_RE.match(raw)
+-        if m is None:
++        path_part, query, fragment = match.groups(default="")
++        if not path_part or path_part.startswith(("/", "mailto:")) or "://" in path_part:
+             return link
+-        path_part = m.group(1)
+-        suffix = m.group(2) or ""
+-        if not path_part:
+-            return link  # pure fragment/query
+ 
+-        target_disk = os.path.normpath(os.path.join(src_dir, path_part))
+-        if not os.path.exists(target_disk):
++        try:
++            local_path = unquote(path_part, errors="strict")
++        except UnicodeDecodeError:
++            # Existing source filenames can contain literal percent sequences like %FF.
++            local_path = path_part
++        if os.path.isabs(local_path):
+             return link
++
++        target_disk = os.path.normpath(os.path.join(src_dir, local_path))
          try:
-             if (
--                await self._scheduler._store.get(
-+                await self._scheduler._compile._require_lifecycle().get_config(
-                     identity.account_id, identity.user_id, compile_name
-                 )
-                 is None
+-            if os.path.commonpath([import_root_abs, target_disk]) != import_root_abs:
++            target_source_path = Path(target_disk).relative_to(import_root_abs)
++            import_root = os.path.realpath(import_root_abs)
++            if os.path.commonpath([import_root, os.path.realpath(target_disk)]) != import_root:
+                 return link
+         except ValueError:
+-            return link  # different drives, etc.
++            return link  # outside the import root or on a different drive
++        if not os.path.exists(target_disk):
++            return link
+ 
+-        def _to_rel(new_disk: str, keep_suffix: bool) -> str:
+-            r = os.path.relpath(new_disk, source_new_dir).replace(os.sep, "/")
+-            return (r + suffix) if keep_suffix else (r if r.endswith("/") else r + "/")
++        target_output_path = normalize_storage_path_segments(target_source_path.as_posix())
++
++        def _to_rel(output_path: str, keep_suffix: bool) -> str:
++            relative = posixpath.relpath(output_path, source_new_dir)
++            if local_path != path_part:
++                relative = quote(relative, safe="/")
++            if keep_suffix:
++                relative += query + fragment
++            elif not relative.endswith("/"):
++                relative += "/"
++            return f"<{relative}>" if destination != raw else relative
+ 
+         ext = os.path.splitext(target_disk)[1].lower()
+         if ext not in _MD_DIR_EXTS:
+-            # Non-.md target (image, sibling directory, ...): keep its path; only the
+-            # source's added depth shifts the relative prefix.
+-            return _to_rel(target_disk, keep_suffix=True)
++            # Non-Markdown targets use the directory import's storage path.
++            return _to_rel(target_output_path, keep_suffix=True)
+ 
+         # .md target → on ingest MarkdownParser turns it into some layout (a directory
+         # of section files, or — in future variants — a single file). Resolve against
+@@ -1133,13 +1143,13 @@ def _to_rel(new_disk: str, keep_suffix: bool) -> str:
+         if not layout:
+             return link  # target unparsable → leave the link untouched
+ 
+-        target_parent = os.path.dirname(target_disk)
++        target_parent = posixpath.dirname(target_output_pat
+```
+
+**File**: `openviking/utils/path_safety.py` (modified, +3/-2)
+```diff
+@@ -42,7 +42,8 @@ def sanitize_relative_viking_path(rel_path: str) -> str:
+     return rel_path.replace("\\", "/")
+ 
+ 
+-def _normalize_storage_segments(path: str) -> str:
++def normalize_storage_path_segments(path: str) -> str:
++    """Apply storage naming to whitespace-bearing segments of a slash-separated path."""
+     return "/".join(
+         VikingURI.sanitize_segment(segment)
+         if any(character.isspace() for character in segment)
+@@ -70,7 +71,7 @@ def normalize_storage_target_uri(uri: str) -> str:
+     normalized = validate_safe_viking_uri_path(uri)
+     prefix = f"{VikingURI.SCHEME}://"
+     path = normalized[len(prefix) :]
+-    return f"{prefix}{_normalize_storage_segments(path)}"
++    return f"{prefix}{normalize_storage_path_segments(path)}"
+ 
+ 
+ def safe_join_viking_uri(base_uri: str, rel_path: str) -> str:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8619** (2026-11-28): docs(superagent): sync architecture diagram, add use-case visuals, and polish README (@ZaynJarvis)
-- **PR #8618** (2026-11-28): feat(superagent): adopt halftone dither fade setup banner (@ZaynJarvis)
-- **PR #8612** (closed): feat(superagent): give the Core OpenViking's skill management and recall (@openviking-superagent)
-- **PR #8603** (closed): fix(privacy): replace registered values typed right next to non-ASCII text (@t0saki)
-- **PR #8602** (2026-11-27): fix(privacy): match values next to non-ASCII text, simplify the Betterleaks import (@t0saki)
-- **PR #8597** (2026-11-27): fix(superagent): keep card images named by img_key or i18n_img_key (@ZaynJarvis)
+- **PR #8667** (closed): fix(docs): configure public read CORS for TOS assets (@zhouliangyi-dance)
+- **PR #8663** (2026-11-30): feat(frontend): sync December 3 shared UI and prepare React 0.3.0 (@yufeng201)
+- **PR #8655** (closed): fix(parser): preserve formatted heading anchors (@wuning159)
+- **PR #8651** (2026-11-30): test(superagent): compare Windows updater paths by their canonical names (@krsish)
+- **PR #8649** (2026-11-30): chore(superagent): release 0.5.7-preview (@krsish)
+- **PR #8648** (closed): fix(storage): 限制 cp/mv 向量失败时的目录回滚范围 (@Leeminjing)
 
 ---
 
@@ -1856,37 +1986,3 @@ new finalization awaiting a durable outcome, and settle terminal Tasks wh
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Refactor/compile state store
-
-**RULE**:
-When implementing operations in `docs/en/api/23-agent-runtime.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `1e21e539`: Refactor/compile state store. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/api/23-agent-runtime.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-// Verified production-grade fix pattern:
-Compile can also reject nested targets while target tagging is pending. Requests for the same target are allowed, and their executions run in sequence. The independent `skill="memory"` consolidation mode without `from` does not use these directory constraints or target tags.
-Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
-A full-input request always performs a one-off full compile, even if saved configurations use the same target. It does not change saved configurations or add to their run history. `skill="memory"` remains an independent in-place consolidation mode without `from`; it cannot be saved or scheduled through the creation endpoint.
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-// Induced defect failure mode:
-Creation acquires an account-isolated, Compile-only virtual tree lease before checking visible index tags. Strict parent/child targets are rejected while tagging is pending; identical targets share independent holders and retain serialized execution. Lock contention waits up to one second, without waiting for Compile or indexing. The lease covers no actual output files and is handed to the existing tagging queue until tags are searchable or the target disappears. Leases can expire during service outages, leaving an admission gap before recovery; they are not permanent reservations. Index checks respect the current request's tenant and permissions. The independent `skill="memory"` consolidation mode without `from` does not apply these directory constraints or target-tagging steps.
-Creation synchronously validates inputs, permissions and visible directory tags, creates `to` if needed, and durably enqueues an independent internal tagging Task. It does not wait for directory indexes, embeddings or tag visibility. A file at `to` or failure to durably enqueue the internal task returns an error. A QueueFS consumer prepares the root directory index and applies `compile_target=true`, retryi
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1e21e539` are properly handled with clean fallback behavior.

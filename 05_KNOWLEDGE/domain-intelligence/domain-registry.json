@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T20:24:47.507Z",
-  "total_records": 3024,
+  "last_updated": "2026-11-30T20:35:43.318Z",
+  "total_records": 3025,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1096,
+      "total": 1097,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1178,7 +1178,8 @@
         "DOM-D-71D913C5",
         "domain_intelligence-research-knowledge-intelligence-ccore-inkling-2-mini-3d-coder-core-invariants",
         "DOM-D-B65D5B75",
-        "domain_intelligence-research-knowledge-intelligence-hf-ccore-inkling-2-mini-3d-coder-learnings-core-"
+        "domain_intelligence-research-knowledge-intelligence-hf-ccore-inkling-2-mini-3d-coder-learnings-core-",
+        "DOM-D-D8EA86C8"
       ]
     },
     "E": {
@@ -9601,8 +9602,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "9064545eec415a3db448918d6b78ef6b347efae599021518a58ed0736947aab3",
-      "created_at": "2026-11-29T03:44:23.845Z"
+      "content_hash": "1fc2a52ea944cdd777954dee56f98c23e1f0d8fad9225e834daad6cfdd39af26",
+      "created_at": "2026-11-30T20:34:55.998Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -9670,8 +9671,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "e1459046a7cd40745024aaa7c91768471e93e1bf332d552e58dd78884db5675b",
-      "created_at": "2026-11-29T03:44:27.944Z"
+      "content_hash": "0a95ac2334820c192773057dd2bf4d21f5f02b67cf4dde1c40febe4bd341b44c",
+      "created_at": "2026-11-30T20:35:40.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -18194,8 +18195,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-research-knowledge-intelligence-liquidai-d1-3b-core-invariants.md",
       "repository": "LiquidAI/d1-3B",
-      "content_hash": "f6e40a64a20a8c8805b76152f078fe9d8a238f0d855391215fe8f4e65f142634",
-      "created_at": "2026-11-27T04:09:46.954Z"
+      "content_hash": "ad91bd2703432251a0b3b27ab389ed33b9c08769b37196bb1941c74ef6bdf85b",
+      "created_at": "2026-11-30T20:34:41.594Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants",
@@ -18272,8 +18273,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-learnings-research-knowledge-intelligence-hf-liquidai-d1-3b-le.md",
       "repository": "hf-liquidai-d1-3b-learnings",
-      "content_hash": "a73f506ea887acb23fbc8ad776d983226ae7d926a5d2e73e6360c990cb4f347a",
-      "created_at": "2026-11-27T04:09:58.507Z"
+      "content_hash": "fec9554e5c121fb1aed4afbce60e114184efb95486dc9a01db1ef0863efb49cb",
+      "created_at": "2026-11-30T20:35:03.167Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants",
@@ -19059,8 +19060,8 @@
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "104d0fadc6dda2bec7e7468bc10b798bf121de9401ffbb9316031c7db996d5ec",
-      "created_at": "2026-11-30T14:59:21.224Z"
+      "content_hash": "6cce6783768bf9273982d4a729d108cabc562a0d95da58bc53b19cb62a8945ba",
+      "created_at": "2026-11-30T20:34:59.430Z"
     },
     "DOM-D-11540386": {
       "record_id": "DOM-D-11540386",
@@ -22969,8 +22970,8 @@
       "title": "Technical Construction Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-learnings-technical-construction-intelligence-dathere-qsv-learnings-.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "e96a5a64f31ca6bfefef453b6dde0677ae145ef068b0ac5b6ceb5a5f1675f3c6",
-      "created_at": "2026-11-21T21:32:22.737Z"
+      "content_hash": "d280771929a9a70482e513a75055e192153f47c8b547ef1daaf07c25ea6c248e",
+      "created_at": "2026-11-30T20:35:43.318Z"
     },
     "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant",
@@ -51703,6 +51704,48 @@
       "repository": "tencent-tds-kuiklyui-learnings",
       "content_hash": "00ed196604374fb1e6fbf0a0fbfa1033ffa3a2179058fc61848c4968dd22b5ce",
       "created_at": "2026-11-30T20:15:14.450Z"
+    },
+    "DOM-D-D8EA86C8": {
+      "record_id": "DOM-D-D8EA86C8",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): volcengine/OpenViking",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  \n> **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  \n> **Source Version**: `af5978f1`  \n> **License**: AGPL-3.0  \n> **Synthesized By**: zero-clone-st",
+      "content_hash": "1ed364cdc775b053e56a1e42528ba84a53094b3d89e2a98a481bbf2f15f6d3d6",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  \n> **Source**: github ([https://github.com/volc -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  \n> **Source**: github ([https://github.com/volc",
+      "provenance": {
+        "source_uri": "project://volcengine-openviking/volcengine-openviking-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T20:35:03.484Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (volcengine-openviking)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of volcengine-openviking"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T20:35:39.495Z"
     }
   }
 }

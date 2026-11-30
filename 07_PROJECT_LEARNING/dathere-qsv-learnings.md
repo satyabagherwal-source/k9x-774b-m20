@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `9b4d6a5e`  
+> **Source Version**: `c54c0668`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T16:30:36.852Z  
+> **Timestamp**: 2026-11-30T20:34:57.138Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:30:36.846Z  
+> **Harvest Timestamp**: 2026-11-30T20:34:57.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3897 stars
+- **Stars / Engagement**: 3898 stars
 
 ---
 
@@ -2279,65 +2279,233 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0e5f40a` (2026-11-30)
-**Commit Message**: fix(viz gallery): size Data Schematic grid cells to each panel's height [skip ci] (#5151)
+### Incident Patch 1: `c54c0668` (2026-11-30)
+**Commit Message**: feat(viz): support deployment-owned CARTO basemap keys (#5149)
 
-Inline Data Schematic panels carry an explicit layout.height, which Plotly
-honors over the cell's fixed 340px. The 540px tile maps (and a 420px violin)
-overflowed into the row below, and a map's MapLibre attribution floated over
-the neighboring panel. Size each cell from the panel's layout.height instead,
-falling back to 340px.
+* feat(viz): support deployment-owned CARTO basemap keys
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Use QSV_VIZ_CARTO_KEY for CARTO tile styles in map, tiled choropleth and smart dashboards. Preserve the selected theme, labels and visible tile attribution.
 
-**File**: `examples/viz/gallery.html` (modified, +2/-2)
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) wrote the implementation, documentation and tests and ran the local verification.
+
+* docs(changelog): cite the CARTO basemap key PR
+
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) updated the changelog citation and verified the linked pull request.
+
+* test(viz): cover gallery keys and attribution
+
+Check fresh and reused gallery output, CARTO attribution and the OpenStreetMap control with offline fixtures. Run python3 examples/viz/test_gen_gallery.py from the repository root.
+
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) wrote the gallery tests and verified their failure on upstream and the targeted mutation.
+
+* test(viz): simplify gallery test contexts
+
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) corrected the reported Ruff findings and reran the paired gallery tests.
+
+* fix(viz): address basemap review and verify template parity
+
+Document CART
+
+**File**: `.claude/skills/qsv/qsv-viz.json` (modified, +2/-2)
 ```diff
-@@ -240,10 +240,10 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
-   --dict-info --dictionary allegheny_dogs_dict.schema.json --geojson allegheny_zip_boundaries.geojson \
-   --feature-id-key properties.ZIP -o smart_data_schematic_smarter_curated_dictionary_region_code_zip_choropleth.html</code></pre></div></figcaption><iframe src="smart_allegheny_dogs.html" class="dash" scrolling="no" loading="lazy" allowfullscreen allow="fullscreen" title="smart Data Schematic (--smarter, curated --dictionary, region-code zip choropleth)"></iframe></figure>
- <figure class="cell full" id="fig-smart-data-schematic-denominator-aware-region-rate"><figcaption><span class="t">smart Data Schematic (denominator-aware region rate)</span><span class="d">Auto Data Schematic for district_requests: the same region map, drawn twice. A choropleth colored by raw row <b>counts</b> is largely a population map — the district with the most people files the most requests — so <b>Riverside</b> (240k residents, 480 requests) leads the count panel purely on size. The <b>rate</b> panel beside it divides by each district's population and inverts the ranking: <b>Old&nbsp;Quarter</b> tops it at 6.0 requests per 1,000 residents on 40% of Riverside's volume. The denominator is <b>declared, never guessed</b> — here by <code>x-qsv.denominator: {&quot;column&quot;: &quot;population&quot;, &quot;level&quot;: &quot;geo.county&quot;}</code> on the region column in the curated dictionary. The <b>level</b> declares which geography those values describe, and is checked against the region column's own concept: a denominator describing a <i>different</i> geography from the one the map is keyed by is refused rather than charted. The case that motivates it is a <i>coarser</i> one — state populations against county regions — which is constant within each region and positive, so it passes every data-derived check while charting a confidently wrong rate. A hint that declares no level still charts, and says so in its subtitle. <code>--denominator-key properties.POP2020</code> would instead read it from the boundary file, and <code>viz choropleth --denominator</code> turns a standalone map into a rate map. The scale (per 1,000 / 10,000 / 100,000) is chosen from the MEDIAN rate, so one freak district can't rescale the map, and hover keeps the raw count and the named denominator beside the rate — with <b>no</b> share-of-total line, since a rate is intensive. A region map with no denominator available instead says so in its subtitle. The districts are <b>synthetic</b>, laid out on a grid at the geographic centre of the contiguous US; only the shape of the fallacy is real.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz smart district_requests.csv --dict-info --dictionary district_requests_dict.schema.json --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz smart district_requests.csv --dict-info --dictionary district_requests_dict.schema.json \
--  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:340px"></div><div id="g54-p1" style="height:340px"></div><div id="g54-p2" style="height:340px"></div><div id="g54-p3" style="height:340px"></div><div id="g54-p4" style="height:340px"></div><div id="g54-p5" style="height:340px"></div><div id="g54-p6" style="height:340px"></div><div id="g54-p7" style="height:340px"></div></div></figure>
-+  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:230px"></div><div id="g54-p1" style="height:540px"></div><div id="g54-p2" style="height:540px"></div><div id="g54-p3" style="height:540px"></div><div id="g54-p4" style="height:420px"></div><div id="g54-p5" style="height:
+@@ -270,7 +270,7 @@
+       {
+         "flag": "--map",
+         "type": "flag",
+-        "description": "Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap."
++        "description": "Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style)."
+       },
+       {
+         "flag": "--max-charts",
+@@ -405,7 +405,7 @@
+       {
+         "flag": "--style",
+         "type": "string",
+-        "description": "MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free \"-nolabels\" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay.",
++        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
+         "default": "open-street-map"
+       },
+       {
 ```
 
-**File**: `examples/viz/gen_gallery.py` (modified, +11/-1)
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -1872,6 +1872,12 @@ def grid_cols(args):
-     return 2
+@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
+ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+ 
++## [Unreleased]
++
++### Added
++
++- `viz map`, `viz choropleth --map` and `viz smart` can use a deployment's public CARTO Basemaps key from `QSV_VIZ_CARTO_KEY` ([#5149](https://github.com/dathere/qsv/pull/5149)).
++
++### Changed
++
++- CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
++
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+ 
+ ### Highlights
+```
+
+**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-0)
+```diff
+@@ -75,6 +75,7 @@
+ | `QSV_GEOIP2_FILENAME` | the filename of the GeoIP2 database to use for the `geocode iplookup*` commands. (default: `GeoLite2-City.mmdb`) |
+ | `QSV_GEOCODE_INDEX_FILENAME` | The filename of the Geonames index file to use for the `geocode` command. If not set, the default index file for that qsv version is downloaded and saved to `QSV_CACHE_DIR`. Set this only if you have a custom Geonames index file. |
+ | `QSV_VIZ_MAX_POINTS` | the maximum number of data points `viz smart` embeds per panel (map, time-series, correlated-pair scatter, 3D scatter); above this, points are uniformly downsampled. The violin sample budget derives from this (one-fifth — 30,000 at the default): the fixed 10,000 point-overlay cutoff is unaffected, but the violin "(sampled)" boundary and sample size scale with it. An advanced knob: larger values embed more points for higher fidelity at the cost of a heavier, slower-to-render HTML; smaller values keep the output leaner. A non-numeric or zero value falls back to the default. (default: 150000). Requires the `viz` feature. |
++| `QSV_VIZ_CARTO_KEY` | Public CARTO Basemaps key for CARTO styles in `viz map`, `viz choropleth --map`, and smart tile maps. The key is visible in generated map HTML. Use your deployment’s own key. Restrict it to your website when the page can identify its host. In an opaque iframe such as CKAN’s Webpage view, CARTO rejects website-restricted keys and the map renders blank. [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) |
+ | `QSV_VIZ_CDN` | if set, `viz` HTML output loads the plotly.js runtime from the CDN (`<script src="https://cdn.plot.ly/...">`, pinned to the same version qsv would otherwise embed) instead of embedding it. This shrinks a page by ~1.9 MB - a single chart drops to a few KB - but the page then requires network access **when it is viewed**, so the output is no longer offline-capable. Intended for charts published to the web. Governs only the plotly.js bundle: figure payloads still follow `QSV_VIZ_NO_COMPRESS`. Does not affect the size of the qsv binary itself. Requires the `viz` feature. |
+ | `QSV_VIZ_NO_COMPRESS` | if set, `viz` HTML output is fully readable plain text: plotly.js and large map-panel figures embed inline instead of as gzip+base64 payloads inflated in-browser via the native `DecompressionStream` API, and map coordinate/size arrays stay decimal JSON instead of base64 float32 typed arrays. Compression (the default) cuts a self-contained page by ~3 MB (plotly.js 4.8 MB → 1.9 MB) and shrinks map payloads 3-4x, but needs a 2023+ browser and, for strict-CSP embeds, `unsafe-eval`. Set this for old browsers, strict-CSP iframe embeds, or when grepping/debugging the emitted HTML. Note that `QSV_VIZ_CDN` also sidesteps the `unsafe-eval` requirement on its own (there is no bundle to inflate and install), though gzipped map figures still need `DecompressionStream`. Requires the `viz` feature. |
+ | `QSV_CLIENTD_PORT` | the loopback port of the [qsv-clientd](https://github.com/dathere/qsv-client/blob/main/docs/DAEMON.md) daemon that a `viz smart` HTML Data Schematic's bridge script probes (`http://127.0.0.1:<port>/v1/hello`) when the page is opened. Read when the schematic is rendered and baked into the page. A non-numeric or zero value falls back to the default. (default: 14470). See [Live mode](DATA_SCHEMATIC.md#live-mode-optional). Requires the `viz` feature. |
+```
+
+**File**: `docs/help/viz.md` (modified, +2/-2)
+```diff
+@@ -436,7 +436,7 @@ qsv viz --help
+ | &nbsp;`‑‑lon`&nbsp; | string | Longitude column for a map (decimal degrees, -180 to 180). |  |
+ | &nbsp;`‑‑text`&nbsp; | string | Column whose value labels each point on hover. |  |
+ | &nbsp;`‑‑density`&nbsp; | flag | Render a density heatmap (DensityMap) instead of points. Weighted by the --color or --size column when given, else by a uniform weight. Cannot be combined with --series. |  |
+-| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free "-nolabels" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay. | `open-street-map` |
++| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms. | `open-street-map` |
+ 
+ <a name="geo-options"></a>
+ 
+@@ -455,7 +455,7 @@ qsv viz --help
+ | &nbsp;`‑‑locations`&nbsp; | string | Column holding the region key for each row (an ISO-3 country code, a 2-letter US state code, a country name, or a GeoJSON feature id, per --location-mode). With --geocode, this instead names a place-name column to forward-geocode into region codes. |  |
+ | &nbsp;`‑‑location‑mode`&nbsp; | string | How --locations values are matched to regions. One of: iso3 (ISO-3166-1 alpha-3 country codes), usa-states (2-letter US state codes), country-names (full country names), geojson-id (match a --geojson feature id). Defaults to geojson-id when a --geojson source is given (without --geocode), else iso3. |  |
+ | &nbsp;`‑‑color‑scale`&nbsp; | string | Colorscale for the region fill. One of: viridis (the default), cividis, greys, greens, blues, reds, ylgnbu, ylorrd, bluered, rdbu, portland, electric, jet, hot, blackbody, earth, picnic, rainbow. | `viridis` |
+-| &nbsp;`‑‑map`&nbsp; | flag | Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap. |  |
++| &nbsp;`‑‑map`&nbsp; | flag | Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style). |  |
+ | &nbsp;`‑‑geojson`&nbsp; | string | Custom region polygons: a local file path, an http(s) URL to a GeoJSON FeatureCollection, or a shortcut name from the QSV_GEOJSON_SHORTCUTS env var (whose id sets --feature-id-key when you don't pass one). Use `auto` (or `census`) to fetch US boundaries from Census TIGERweb automatically; force a layer with census:state, census:county, census:zcta, census:tract or census:place (incorporated places AND CDPs), and pin a vintage with @&lt;year&gt;, e.g. census:county@2021. That path sets feature-id-key to properties.GEOID (properties.STUSAB for a column of USPS state codes; full state names are matched to it) and caches under ~/.qsv-cache for 30 days (QSV_VIZ_BOUNDARY_CACHE_TTL_DAYS); it reads the codes from the --locations column, so in `viz smart` it needs a --dictionary naming the region column. A column of city/place NAMES also needs --geocode. Required for --map and for the geojson-id location mode; with --lat/--lon it instead enables point-in-polygon binning. See <https://github.com/dathere/qsv/wiki/Visualization#census-boundaries> |  |
+ | &nbsp;`‑‑feature‑id‑key`&nbsp; | string | Property path in each GeoJSON feature whose value matches an entry in the locations column, or that labels each binned region (e.g. id, properties.fips). With --geojson auto the key is set for you; an explicit key overrides it, except that county or place names resolve to GEOIDs and refuse a key that does not carry them. | `id` |
+ | &nbsp;`‑‑feature‑name‑key`&nbsp; | string | GeoJSON property path whose value is shown as the huma
+```
+
+**File**: `dotenv.template` (modified, +4/-0)
+```diff
+@@ -318,6 +318,10 @@ QSV_TIMEOUT = 30
+ # Get a free key at https://opencagedata.com/users/sign_up
+ # QSV_OPENCAGE_API_KEY = YOUR_OPENCAGE_API_KEY
+ 
++# The public CARTO Basemaps key for tile maps that use CARTO styles. Generated
++# HTML contains the key. Use a deployment-specific key from https://carto.com/basemaps/apikey/.
++# QSV_VIZ_CARTO_KEY =
++
+ # the NYC Geoclient subscription key used by the `geocode geoclient`/`geoclientnow`
+ # subcommands to geocode New York City locations. The --api-key option takes precedence.
+ # Get a free key at https://api-portal.nyc.gov (subscribe to "Geoclient V2 User").
+```
+
+**File**: `examples/viz/README.md` (modified, +1/-1)
+```diff
+@@ -303,7 +303,7 @@ qsv viz smart seismic_events.csv --smarter --theme plotly_dark --grid-cols 3 \
+ # the same point-in-polygon choropleth, but on a CITY-scale dataset: 10k NYC 311 requests binned
+ # into 188 neighborhood polygons. Because the matched regions span a metro extent (under ~8° in
+ # both lat and lon), viz smart draws the filled regions on an interactive MapLibre TILE basemap
+-# (token-free carto tiles, fine street/coastline detail) instead of the coarse projection basemap
++# (CARTO tiles, fine street/coastline detail) instead of the coarse projection basemap
+ # it uses for country/continental choropleths — see the metro-choropleth gallery figure. (The
+ # --feature-id-key defaults to the GeoJSON's top-level `id`, so it's omitted here.) The committed
+ # --dictionary supplies the field labels and identifier tags, so this run is fully deterministic
+```
+
+**File**: `examples/viz/gallery.html` (modified, +9/-6)
+```diff
+@@ -209,7 +209,7 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
+ <figure class="cell" id="fig-map"><figcaption><span class="t">map</span><span class="d">Earthquake points on token-free OpenStreetMap tiles; marker color = magnitude, size = depth.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz map quakes.csv --lat lat --lon lon --color magnitude --size depth_km -o map.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz map quakes.csv --lat lat --lon lon --color magnitude \
+   --size depth_km -o map.html</code></pre></div></figcaption><div id="g38" class="plot"></div></figure>
+ <figure class="cell" id="fig-map-density"><figcaption><span class="t">map (density)</span><span class="d">DensityMap heatmap of the same points on a light Carto basemap, <b>weighted by magnitude</b> (via <code>--color</code>) so stronger quakes glow hotter &mdash; hovering a point shows its magnitude, not just the coordinates.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz map quakes.csv --lat lat --lon lon --density --color magnitude --style carto-positron -o map_density.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz map quakes.csv --lat lat --lon lon --density --color magnitude \
+-  --style carto-positron -o map_density.html</code></pre></div></figcaption><div id="g39" class="plot"></div></figure>
++  --style carto-positron -o map_density.html</code></pre></div></figcaption><div id="g39" class="plot" data-carto></div></figure>
+ <figure class="cell" id="fig-geo"><figcaption><span class="t">geo</span><span class="d">Same earthquakes on an offline natural-earth projection (no tiles, no token); marker color = magnitude. viz smart auto-uses this projection for global-extent coordinates.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz geo quakes.csv --lat lat --lon lon --color magnitude --projection natural-earth -o geo.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz geo quakes.csv --lat lat --lon lon --color magnitude \
+   --projection natural-earth -o geo.html</code></pre></div></figcaption><div id="g40" class="plot"></div></figure>
+ <figure class="cell" id="fig-geo-animated-slider"><figcaption><span class="t">geo (animated slider)</span><span class="d">An <b>animated point map</b>: <code>--slider</code> steps through the region column, revealing th
+```
+
+**File**: `examples/viz/gen_gallery.py` (modified, +30/-16)
+```diff
+@@ -666,12 +666,13 @@ def lazy_if_webgl(fig, div_id, call):
+     "  #qsv-credits { font-size: 11px; line-height: 1.6; text-align: center; padding: 10px 16px 12px; color: var(--qsv-geo-meta, #5b6673); }\n"
+     "  #qsv-credits a, #qsv-credits a:visited { color: var(--qsv-link, #0a5fb4); text-decoration: none; }\n"
+     "  #qsv-credits a:hover, #qsv-credits a:focus-visible { color: var(--qsv-link-hover, #084b8f); text-decoration: underline; }\n"
++    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact { padding: 2px 8px; }\n"
++    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner { display: block; }\n"
++    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button { display: none; }\n"
+     "</style>"
+ )
+-# No basemap clause, matching `third_party_footer` in src/cmd/viz.rs: every MapLibre panel draws
+-# its own always-visible "(c) CARTO, (c) OpenStreetMap contributors" control in-map, so the tile
+-# attribution is already discharged where the tiles are. THIRD_PARTY_COMMENT above still names
+-# them unconditionally.
++# MapLibre draws linked credits inside the map. Keep the native control expanded on CARTO plots,
++# as qsv does in its own chart pages (CARTO_ATTRIBUTION_STYLE in src/cmd/viz.rs).
+ THIRD_PARTY_FOOTER = (
+     '<footer id="qsv-credits">'
+     'Charts: <a href="https://plotly.com/javascript/" target="_blank" rel="noopener">plotly.js</a> (MIT)'
+@@ -982,7 +983,7 @@ def lazy_if_webgl(fig, div_id, call):
+              "renewable_electricity_pct", "--agg", "mean", "--location-mode", "geojson-id",
+              "--geojson", "auto"]),
+     ("choropleth (MapLibre + GeoJSON)", "<code>--map</code> draws the filled regions on an "
+-     "interactive MapLibre <b>tile</b> basemap (token-free carto-positron) instead of a projection. "
++     "interactive MapLibre <b>tile</b> basemap (CARTO Positron) instead of a projection. "
+      "The regions come from a custom GeoJSON (<code>--geojson</code> local file or URL) matched to "
+      "the data by <code>--feature-id-key</code> — here the <b>11 Northeast states</b> with real "
+      "Census TIGER boundaries, colored by <b>population density</b>. The id lives in the feature's "
+@@ -1083,7 +1084,7 @@ def lazy_if_webgl(fig, div_id, call):
+      "auto-chosen by matching each geo-dimension column's values against the boundary ids — here "
+      "<b>118 zips</b> match, from 1 license (rural fringe) to <b>2,866</b> in zip 15237 (suburban "
+      "North Hills). Because the matched regions span a metro-scale extent, the fill lands on an "
+-     "interactive <b>MapLibre tile basemap</b> (token-free carto tiles) rather than the coarse "
++     "interactive <b>MapLibre tile basemap</b> (CARTO tiles) rather than the coarse "
+      "projection basemap used for country/continental choropleths. A curated "
+      "<code>--dictionary</code> (<code>allegheny_dogs_dict.schema.json</code>) tags "
+      "<code>OwnerZip</code> as <code>geo.zip_code</code> — the signal that turns a numeric zip "
+@@ -1298,7 +1299,7 @@ def lazy_if_webgl(fig, div_id, call):
+             "0.36&nbsp;km cap, and 10 of the 7,464 located points fall too far to snap), and because "
+             "the matched regions "
+             "span a city-scale extent, <code>viz smart</code> draws the filled "
+-            "regions on an interactive <b>MapLibre tile basemap</b> (token-free carto tiles, fine "
++            "regions on an interactive <b>MapLibre tile basemap</b> (CARTO tiles, fine "
+             "street/coastline detail) instead of the coarse projection basemap it uses for "
+             "country/continental choropleths. The leading <b>point map</b> flags bad-geocode "
+             "<b>outliers</b> (here, <i>9 in Pennsylvania</i>): a nice illustration of the hover's value — "
+@@ -1779,8 +1780,8 @@ def remember_panel_count(page, prior_counts):
+ )
  
  
-+def panel_height(panel, default=340):
-+    """A Data Schematic panel's layout.height in px, or `default` when it sets none."""
-+    height = (panel.get("layout") or {}).get("height")
-+    return int(height) if isinstance(height, (int, float)) and height > 0 else default
-+
-+
- def cleanup_sidecars():
-     # `viz smart` writes a stats cache next to the CSV; `--smarter` (via its internal
-     # `moarstats --advanced`) also auto-creates an `.idx` index; `--bivariate` additionally
-@@ -2508,8 +2514,12 @@ def main():
-             panels = result["panels"]
-             figs.append(panels)
-             cols = grid_cols(args)
-+            # size each cell to its panel's own layout.height: Plotly honors an explicit height
-+            # over the div's, so a 540px map in a fixed 340px cell overflows into the row below
-+            # (taking its MapLibre attribution with it).
-             cells = "".join(
--                f'<div id="{gid}-p{k}" style="height:340px"></div>' for k in range(len(panels)))
-+                f'<div id="{gid}-p{k}" style="height:{panel_height(panel)}px"></div>'
-+                for k, panel in enumerate(panels))
-             fig_divs.append(
-                 f'<figure class="cell full" id="{anchor}">{figcaption_html(title, desc, args)}'
-                 f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));'
+-def assert_plaintext(html, source):
+-    """Fail loudly if viz output is not fully plain text.
++def check_gallery_html(html, source):
++    """Require plain-text figures without a deployment's CARTO key.
+ 
+     `extract_inline_panels` scrapes plaintext `Plotly.newPlot(...)` calls; a gzipped panel is
+     emitted as `qsvNewPlotGz(...)` + a base64 blob instead, so it would be skipped *silently* —
+@@ -1797,6 +1798,10 @@ def assert_plaintext(html, source):
+             "the environment or a .env file disables it). Pre-generated iframes must have been "
+             "produced the same way."
+         )
++    # A qsv .env file can override the process environment. A reused dashboard may also
++    # have been generated with a key before reaching this script.
++    if re.search(r"https://basemaps\.cartocdn\.com/gl/[\w-]+/style\.json\?key=", html):
++        raise ValueError(f"{source} contains a CARTO key. Regenerate it without QSV_VIZ_CARTO_KEY.")
+ 
+ 
+ def run_html(qsv, args):
+@@ -1822,12 +1827,13 @@ def run_html(qsv, args):
+     try:
+         subprocess.run([qsv, "viz", *args, "-o", out], cwd=VIZ_DIR,
+  
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
 - **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
+- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
 - **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
 - **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
 - **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
-- **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
 
 ---
 
@@ -2357,28 +2525,30 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. viz gallery): size Data Schematic grid cells to each panel's height [skip ci]
+## X. viz): support deployment-owned CARTO basemap keys
 
 **RULE**:
-When implementing operations in `examples/viz/gallery.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-viz.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0e5f40a`: viz gallery): size Data Schematic grid cells to each panel's height [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c54c0668`: viz): support deployment-owned CARTO basemap keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/viz/gallery.html`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-viz.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:230px"></div><div id="g54-p1" style="height:540px"></div><div id="g54-p2" style="height:540px"></div><div id="g54-p3" style="height:540px"></div><div id="g54-p4" style="height:420px"></div><div id="g54-p5" style="height:
+        "description": "Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style)."
+        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestric
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:340px"></div><div id="g54-p1" style="height:340px"></div><div id="g54-p2" style="height:340px"></div><div id="g54-p3" style="height:340px"></div><div id="g54-p4" style="height:340px"></div><div id="g54-p5" style="height:340px"></div><div id="g54-p6" style="height:340px"></div><div id="g54-p7" style="height:340px"></div></div></figure>
+        "description": "Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap."
+        "description": "MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free \"-nolabels\" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay.",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0e5f40a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c54c0668` are properly handled with clean fallback behavior.

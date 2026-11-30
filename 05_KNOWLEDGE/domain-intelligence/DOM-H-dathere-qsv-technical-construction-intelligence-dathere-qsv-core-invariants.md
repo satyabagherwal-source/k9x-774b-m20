@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "49155ae3",
+  "source_version": "c54c0668",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T14:59:20.964Z",
+  "timestamp": "2026-11-30T20:34:59.130Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `49155ae3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T14:59:20.964Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `c54c0668`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T20:34:59.130Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:59:19.506Z  
+> **Harvest Timestamp**: 2026-11-30T20:34:57.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3897 stars
+- **Stars / Engagement**: 3898 stars
 
 ---
 
@@ -2293,213 +2293,233 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `49155ae3` (2026-11-30)
-**Commit Message**: benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (#5150) [skip ci]
+### Incident Patch 1: `c54c0668` (2026-11-30)
+**Commit Message**: feat(viz): support deployment-owned CARTO basemap keys (#5149)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* feat(viz): support deployment-owned CARTO basemap keys
 
-**File**: `scripts/benchmarks.sh` (modified, +10/-7)
+Use QSV_VIZ_CARTO_KEY for CARTO tile styles in map, tiled choropleth and smart dashboards. Preserve the selected theme, labels and visible tile attribution.
+
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) wrote the implementation, documentation and tests and ran the local verification.
+
+* docs(changelog): cite the CARTO basemap key PR
+
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) updated the changelog citation and verified the linked pull request.
+
+* test(viz): cover gallery keys and attribution
+
+Check fresh and reused gallery output, CARTO attribution and the OpenStreetMap control with offline fixtures. Run python3 examples/viz/test_gen_gallery.py from the repository root.
+
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) wrote the gallery tests and verified their failure on upstream and the targeted mutation.
+
+* test(viz): simplify gallery test contexts
+
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) corrected the reported Ruff findings and reran the paired gallery tests.
+
+* fix(viz): address basemap review and verify template parity
+
+Document CART
+
+**File**: `.claude/skills/qsv/qsv-viz.json` (modified, +2/-2)
 ```diff
-@@ -44,7 +44,7 @@
- arg_pat="$1"
- 
- # the version of this script
--bm_version=10.3.0
-+bm_version=10.4.0
- 
- # runs of a benchmark whose means are within this percentage of each other tie in the rank
- # column (see the delta & rank comments near the end)
-@@ -1655,8 +1655,15 @@ run jsonl_batchall "$qsv_bin" jsonl benchmark_data.jsonl --batch 0
- run jsonl_j1 "$qsv_bin" jsonl -j 1 benchmark_data.jsonl
- run luau_filter "$qsv_bin" luau filter \"Location == \'\'\" "$data"
- run luau_filter_colidx "$qsv_bin" luau filter --colindex \"Location == \'\'\" "$data"
--run luau_filter_no_globals "$qsv_bin" luau filter --no-globals \"Location == \'\'\" "$data"
--run luau_filter_no_globals_colidx "$qsv_bin" luau filter --no-globals --colindex \"Location == \'\'\" "$data"
-+# exactly the rows with an empty Location, in order: byte-identical to an independent
-+# search of $data (both are written by qsv's CSV writer)
-+# shellcheck disable=SC2016
-+verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
-+# --no-globals leaves column names unbound, so these read Location through col. Through
-+# 30.0.0 they ran as luau_filter_no_globals(_colidx) with "Location == ''", which is nil == ''
-+# under --no-globals: they timed a filter that kept no rows.
-+run --verify "$verify_filter_location" luau_filter_no_globals_col "$qsv_bin" luau filter --no-globals \"col[\'Location\'] == \'\'\" "$data"
-+run --verify "$verify_filter_location" luau_filter_no_globals_col_colidx "$qsv_bin" luau filter --no-globals --colindex \"col[\'Location\'] == \'\'\" "$data"
- run luau_multi "$qsv_bin" luau map dow,hourday,weekno "file:dt_format.luau" "$data"
- run luau_multi_colidx "$qsv_bin" luau map dow,hourday,weekno "file:dt_format.luau" --colindex "$data"
- run luau_multi_no_globals "$qsv_bin" luau map dow,hourday,weekno --no-globals "file:dt_format.luau" "$data"
-@@ -1698,10 +1705,6 @@ if [[ "$has_python" -eq 1 ]]; then
-     # shellcheck disable=SC2016
-     printf 'test "$("$QSVBM_QSV" count "$QSVBM_STDOUT")" = "$QSVBM_ROWCOUNT" && test "$("$QSVBM_QSV" headers --just-names "$QSVBM_STDOUT" | tail -n 1)" = %q && test "$("$QSVBM_QSV" search --select %q . "$QSVBM_STDOUT" | "$QSVBM_QSV" count)" = %s' "$1" "$1" "$nonempty_src"
-   }
--  # exactly the rows with an empty Location, in order: byte-identical to an independent
--  # search of $data (both are written by qsv's CSV writer)
--  # shellcheck disable=SC2016
--  verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
-   run --verify "$(verify_map_column x)" py_passthrough "$qsv_py_bin py map x 1 $data"
-   run --verify "$(verify_map_column descriptor_upper Descriptor)" py_upper "$qsv_py_bin py map descriptor_upper \"col['Descriptor'].upper()\" $data"
-   run --verify "$(verify_map_column distance Latitude)" py_distance "$qsv_py_bin py map distance --helper distance_py.py \"qsv_uh.distance(col['Latitude'], col['Longitude'])\" $data"
+@@ -270,7 +270,7 @@
+       {
+         "flag": "--map",
+         "type": "flag",
+-        "description": "Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap."
++        "description": "Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style)."
+       },
+       {
+         "flag": "--max-charts",
+@@ -405,7 +405,7 @@
+       {
+         "flag": "--style",
+         "type": "string",
+-        "description": "MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free \"-nolabels\" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay.",
++        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
+         "default": "open-street-map"
+       },
+       {
 ```
 
----
-
-### Incident Patch 2: `d9e5457d` (2026-11-30)
-**Commit Message**: docs(benchmarks): publish the 30.0.0 run (#5148)
-
-* docs(benchmarks): publish the 30.0.0 run
-
-Regenerated benchmarks/ (13 charts, index.html, hero.png and the wiki page)
-from the 30.0.0 bench-box run: 317 benchmarks, bm 10.3.0, prebuilt PGO.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(benchmarks): regenerate with the 30.0.0 geoclient results
-
-Picks up 014e45d54: geocode_geoclient_cache and _nocache are back in the
-30.0.0 run (319 benchmarks), so the treemap covers the whole suite again.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(benchmarks): fix stale captions; keep live Geoclient out of speedups
-
-- sqlp schema-cache caption: compute the multiplier from the run (~4.0x for
-  the same aggregation with --cache-schema) instead of "about a third".
-- Change-by-family caption: neutral wording instead of "most families
-  cluster just north of zero", which 30.0.0's -2% median contradicts.
-- Biggest-speedups chart: exclude geocode_geoclient_nocache, which mostly
-  times NYC's rate-limited API and the network, not qsv.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `benchmarks/Benchmarks.wiki.md` (modified, +2/-2)
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -1,6 +1,6 @@
- # Benchmarks
+@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
+ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
--qsv's benchmark suite runs 305 benchmarks on a **1,000,000-row × 41-column, 520 MB**
-+qsv's benchmark suite runs 319 benchmarks on a **1,000,000-row × 41-column, 520 MB**
- sample of NYC's 311 data, timed with [hyperfine](https://github.com/sharkdp/hyperfine)
- (2 warmups + 3 timed runs each). See
- [`scripts/results/README.md`](https://github.com/dathere/qsv/blob/master/scripts/results/README.md)
-@@ -25,6 +25,6 @@ without losing speed, and this release's biggest speedups.
- > **Note:** cross-version numbers are not strictly apples-to-apples — commands gain features
- > over time. Treat the historical trend as a broad trajectory, not an exact speedup.
++## [Unreleased]
++
++### Added
++
++- `viz map`, `viz choropleth --map` and `viz smart` can use a deployment's public CARTO Basemaps key from `QSV_VIZ_CARTO_KEY` ([#5149](https://github.com/dathere/qsv/pull/5149)).
++
++### Changed
++
++- CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
++
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
  
--_Last generated for qsv 29.0.0 (aarch64-apple-darwin). Regenerate with
-+_Last generated for qsv 30.0.0 (aarch64-apple-darwin). Regenerate with
- `python3 scripts/gen_benchmark_viz.py` and copy this page's link — the Data Schematic itself
- redeploys to GitHub Pages automatically on push to `master`._
+ ### Highlights
 ```
 
-**File**: `benchmarks/change_by_family.html` (modified, +1/-1)
+**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-0)
 ```diff
-@@ -17,7 +17,7 @@
- 
-         <script type="module">
-             const graph_div = document.getElementById("plotly-html-element");
--            await Plotly.newPlot(graph_div, {"data":[{"type":"box","x":["apply","apply","apply","apply","apply","apply","apply","apply","exclude","exclude","exclude","exclude","exclude","exclude","exclude","exclude","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","search","search","search","search","search","search","search","search","search","search","slice","slice","slice","slice","slice","slice","split","split","split","split","split","split","split","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate"],"y":[-0.99,-3.38,-0.83,-0.35,-0.04,-0.73,-0.52,0.31,-0.96,-0.74,0.21,0.23,-0.43,0.72,1.09,0.51,4.34,5.91,0.32,-1.14,-1.65,-0.53,0.13,-1.38,2.34,2.42,-0.57,0.18,3.22,-6.03,-0.26,-0.03,3.09,-0.29,0.18,2.69,-0.07,0.48,-0.89,0.66,3.64,-0.43,0.47,-0.46,0.06,9.15,10.32,10.69,10.72,10.42,10.27,8.59,11.12,10.86,1.39,1.64,2.05,-1.74,1.49,2.47,0.56,0.65,0.23,2.13,6.61,1.21,-0.81,1.85,10.53,0.4,0.65,3.23,3.23,2.31,2.45,1.99,2.85,3.55,-1.25,-1.91,2.84,2.57,2.26,2.25,5.95,1.76,4.58,1.79,7.34,11.66,8.33,-14.45,11.03,-2.27,4.95,3.03,2.58,2.73,0.24,-1.28,-1.33,-1.68,0.28,1.03,1.49,0.43,2.49,3.23,5.75,0.86,0.47,-4.43,15.3,-1.76,-4.29,16.43,15.19,26.29,17.42,28.21,15.98,7.67,12.54,12.22,23.07,-4.94,16.2,3.32,16.77,14.33,7.16,7.38,-1.17,8.65,11.14,2.6,4.19,1.35,0.47,2.1,2.26,2.53,2.08,3.07,0.69,-0.41,2.25,0.83,-0.39,2.48,2.08,0.06,2.27,-1.02,-1.01,1.94,1.5],"boxpoints":"outliers","quartilemethod":"linear"}],"layout":{"title":{"text":"Release-over-release change by command family"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"family"},"type":"category"},"yaxis":{"title":{"text":"% faster vs previous version"},"range":[-18.0,32.0]}},"config":{"responsive":true},"frames":null});
-+            await Plotly.newPlot(graph_div, {"data":[{"type":"box","x":["apply","apply","apply","apply","apply","apply","apply","apply","exclude","exclude","exclude","exclude","exclude","exclude","exclude","exclude","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","search","search","search","search","search","search","search","search","search","search","slice","slice","slice","slice","slice","slice","split","split","split","split","split","split","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate"],"y":[-0.81,-0.07,-1.37,-4.71,-6.18,-5.65,-4.2,-5.97,-4.82,-2.73,-3.55,-3.42,-0.51,-0.48,-3.47,-3.68,-2.11,-0.56,-2.05,-2.18,-2.09,-3.39,-1.18,-2.2,-2.63,-0.85,0.06,-3.66,-1.89,-3.3,-0.03,-2.16,-3.77,-3.75,-0.49,-1.1,0.97,1.0,0.26,-2.89,-0.81,87.47,42.57,87.69,24.39,9.9,1.93,2.0,-4.72,-1.99,-11.04,8.71,-10.43,-17.28,-2.8,-3.73,-2.86,1.02,-2.48,-3.6,-0.91,-0.08,-0.23,-3.59,-3.68,-1.25,-0.16,-3.05,-7.4,0.25,-1.95,-2.63,-3.03,-0.55,-1.59,-1.74,-2.46,-1.97,1.1,1.54,-1.82,-4.88,0.93,-0.95,-7.46,-0.74,-7.05,-0.65,-9.35,-8.15,-13.42,10.42,-12.47,-7.3,-0.54,-1.17,-3.21,-0.36,0.24,0.66,1.09,0.84,0.9,-1.18,1.62,-1.3,-2.06,-5.83,-4.67,-4.23,-3.38,-6.76,-3.63,-3.05,-6.11,-3.73,0.46,-5.78,0.0
+@@ -75,6 +75,7 @@
+ | `QSV_GEOIP2_FILENAME` | the filename of the GeoIP2 database to use for the `geocode iplookup*` commands. (default: `GeoLite2-City.mmdb`) |
+ | `QSV_GEOCODE_INDEX_FILENAME` | The filename of the Geonames index file to use for the `geocode` command. If not set, the default index file for that qsv version is downloaded and saved to `QSV_CACHE_DIR`. Set this only if you have a custom Geonames index file. |
+ | `QSV_VIZ_MAX_POINTS` | the maximum number of data points `viz smart` embeds per panel (map, time-series, correlated-pair scatter, 3D scatter); above this, points are uniformly downsampled. The violin sample budget derives from this (one-fifth — 30,000 at the default): the fixed 10,000 point-overlay cutoff is unaffected, but the violin "(sampled)" boundary and sample size scale with it. An advanced knob: larger values embed more points for higher fidelity at the cost of a heavier, slower-to-render HTML; smaller values keep the output leaner. A non-numeric or zero value falls back to the default. (default: 150000). Requires the `viz` feature. |
++| `QSV_VIZ_CARTO_KEY` | Public CARTO Basemaps key for CARTO styles in `viz map`, `viz choropleth --map`, and smart tile maps. The key is visible in generated map HTML. Use your deployment’s own key. Restrict it to your website when the page can identify its host. In an opaque iframe such as CKAN’s Webpage view, CARTO rejects website-restricted keys and the map renders blank. [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) |
+ | `QSV_VIZ_CDN` | if set, `viz` HTML output loads the plotly.js runtime from the CDN (`<script src="https://cdn.plot.ly/...">`, pinned to the same version qsv would otherwise embed) instead of embedding it. This shrinks a page by ~1.9 MB - a single chart drops to a few KB - but the page then requires network access **when it is viewed**, so the output is no longer offline-capable. Intended for charts published to the web. Governs only the plotly.js bundle: figure payloads still follow `QSV_VIZ_NO_COMPRESS`. Does not affect the size of the qsv binary itself. Requires the `viz` feature. |
+ | `QSV_VIZ_NO_COMPRESS` | if set, `viz` HTML output is fully readable plain text: plotly.js and large map-panel figures embed inline instead of as gzip+base64 payloads inflated in-browser via the native `DecompressionStream` API, and map coordinate/size arrays stay decimal JSON instead of base64 float32 typed arrays. Compression (the default) cuts a self-contained page by ~3 MB (plotly.js 4.8 MB → 1.9 MB) and shrinks map payloads 3-4x, but needs a 2023+ browser and, for strict-CSP embeds, `unsafe-eval`. Set this for old browsers, strict-CSP iframe embeds, or when grepping/debugging the emitted HTML. Note that `QSV_VIZ_CDN` also sidesteps the `unsafe-eval` requirement on its own (there is no bundle to inflate and install), though gzipped map figures still need `DecompressionStream`. Requires the `viz` feature. |
+ | `QSV_CLIENTD_PORT` | the loopback port of the [qsv-clientd](https://github.com/dathere/qsv-client/blob/main/docs/DAEMON.md) daemon that a `viz smart` HTML Data Schematic's bridge script probes (`http://127.0.0.1:<port>/v1/hello`) when the page is opened. Read when the schematic is rendered and baked into the page. A non-numeric or zero value falls back to the default. (default: 14470). See [Live mode](DATA_SCHEMATIC.md#live-mode-optional). Requires the `viz` feature. |
 ```
 
-**File**: `benchmarks/count_callout.html` (modified, +1/-1)
+**File**: `docs/help/viz.md` (modified, +2/-2)
 ```diff
-@@ -17,7 +17,7 @@
+@@ -436,7 +436,7 @@ qsv viz --help
+ | &nbsp;`‑‑lon`&nbsp; | string | Longitude column for a map (decimal degrees, -180 to 180). |  |
+ | &nbsp;`‑‑text`&nbsp; | string | Column whose value labels each point on hover. |  |
+ | &nbsp;`‑‑density`&nbsp; | flag | Render a density heatmap (DensityMap) instead of points. Weighted by the --color or --size column when given, else by a uniform weight. Cannot be combined with --series. |  |
+-| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free "-nolabels" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay. | `open-street-map` |
++| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms. | `open-street-map` |
  
-         <script type="module">
-             const graph_div = document.getElementById("plotly-html-element");
--            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["no index","with index"],"y":[5780347.0,90909091.0],"textposition":"outside","texttemplate":["5.78M","90.9M"],"textfont":{"size":10},"cliponaxis":false}],"layout":{"title":{"text":"count: the index-read superpower"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"index_status"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
-+            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["no index","with index"],"y":[3984064.0,83333333.0],"textposition":"outside","texttemplate":["3.98M","83.3M"],"textfont":{"size":10},"cliponaxis":false}],"layout":{"title":{"text":"count: the index-read superpower"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"index_status"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
-         </script>
-     </div>
- <style>
+ <a name="geo-options"></a>
+ 
+@@ -455,7 +455,7 @@ qsv viz --help
+ | &nbsp;`‑‑locations`&nbsp; | string | Column holding the region key for each row (an ISO-3 country code, a 2-letter US state code, a country name, or a GeoJSON feature id, per --location-mode). With --geocode, this instead names a place-name column to forward-geocode into region codes. |  |
+ | &nbsp;`‑‑location‑mode`&nbsp; | string | How --locations values are matched to regions. One of: iso3 (ISO-3166-1 alpha-3 country codes), usa-states (2-letter US state codes), country-names (full country names), geojson-id (match a --geojson feature id). Defaults to geojson-id when a --geojson source is given (without --geocode), else iso3. |  |
+ | &nbsp;`‑‑color‑scale`&nbsp; | string | Colorscale for the region fill. One of: viridis (the default), cividis, greys, greens, blues, reds, ylgnbu, ylorrd, bluered, rdbu, portland, electric, jet, hot, blackbody, earth, picnic, rainbow. | `viridis` |
+-| &nbsp;`‑‑map`&nbsp; | flag | Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap. |  |
++| &nbsp;`‑‑map`&nbsp; | flag | Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style). |  |
+ | &nbsp;`‑‑geojson`&nbsp; | string | Custom region polygons: a local file path, an http(s) URL to a GeoJSON FeatureCollection, or a shortcut name from the QSV_GEOJSON_SHORTCUTS env var (whose id sets --feature-id-key when you don't pass one). Use `auto` (or `census`) to fetch US boundaries from Census TIGERweb automatically; force a layer with census:state, census:county, census:zcta, census:tract or census:place (incorporated places AND CDPs), and pin a vintage with @&lt;year&gt;, e.g. census:county@2021. That path sets feature-id-key to properties.GEOID (properties.STUSAB for a column of USPS state codes; full state names are matched to it) and caches under ~/.qsv-cache for 30 days (QSV_VIZ_BOUNDARY_CACHE_TTL_DAYS); it reads the codes from the --locations column, so in `viz smart` it needs a --dictionary naming the region column. A column of city/place NAMES also needs --geocode. Required for --map and for the geojson-id location mode; with --lat/--lon it instead enables point-in-polygon binning. See <https://github.com/dathere/qsv/wiki/Visualization#census-boundaries> |  |
+ | &nbsp;`‑‑feature‑id‑key`&nbsp; | string | Property path in each GeoJSON feature whose value matches an entry in the locations column, or that labels each binned region (e.g. id, properties.fips). With --geojson auto the key is set for you; an explicit key overrides it, except that county or place names resolve to GEOIDs and refuse a key that does not carry them. | `id` |
+ | &nbsp;`‑‑feature‑name‑key`&nbsp; | string | GeoJSON property path whose value is shown as the huma
 ```
 
-**File**: `benchmarks/freq_growth.html` (modified, +1/-1)
+**File**: `dotenv.template` (modified, +4/-0)
 ```diff
-@@ -17,7 +17,7 @@
+@@ -318,6 +318,10 @@ QSV_TIMEOUT = 30
+ # Get a free key at https://opencagedata.com/users/sign_up
+ # QSV_OPENCAGE_API_KEY = YOUR_OPENCAGE_API_KEY
  
-         <script type="module">
-             const graph_div = document.getElementById("plotly-html-element");
--            await Plotly.newPlot(graph_div, {"data":[{"type":"scatter","name":"frequency","mode":"lines","x":["0.113.0","0.114.0","0.115.0","0.116.0","0.117.0","0.118.0","0.119.0","0.120.0","0.121.0","0.122.0","0.123.0","0.124.1","0.125.0","0.126.0","0.127.0","0.128.0","0.129.1","0.130.0","0.131.1","0.132.0","0.133.1","0.134.0","0.135.0","0.136.0","0.137.0","0.138.0","1.0.0","2.0.0","2.1.0","2.2.1","3.0.0","3.1.1","3.2.0","3.3.0","4.0.0","5.0.3","5.1.0","6.0.1","7.0.1","7.1.0","8.0.0","8.1.1","9.1.0","10.0.0","11.0.2","12.0.0","14.0.0","15.0.0","15.0.1","16.0.0","16.1.0","17.0.0","18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":[1.0,0.9949144080264717,0.9391003680746984,0.9720571285924462,0.977424220696102,0.9508277697222709,0.9525327044726652,0.8492673029631872,0.8522655449152047,0.8555612209669795,0.9752704791344667,0.9835773886348306,0.9785050749693271,0.938064660048758,0.8359013581053448,0.9253174843448748,0.9305039914593923,0.9201867461240619,0.9138556488577999,0.9198680667314648,0.909163094801808,0.9393924908512458,0.8309326152424353,0.9341050685957393,0.8944640078182677,0.9256414750606818,0.9460847580957844,0.9314839305916283,0.9205054255166589,0.9176452779681002,1.0804160890602676,0.9535577898521859,0.947436489852717,0.8633502764543731,0.89748615072473,0.9057505696394142,0.9454128757097255,0.8265374952862007,0.9608050903721644,0.9350929747127902,0.9545881865549164,0.9688650233432655,0.9559611636046889,1.0883857295367996,1.0777843284097368,1.0734290433775766,1.017885880909511,1.0186666454213738,0.9894410894586169,1.0592982679775012,1.0289281218629998,1.090621796608189,1.0661020730094488,1.0648193884542456,1.0618397361334628,1.050914344290593,1.0451250019917462,1.3521699410974255,1.5253668796507274,1.6556483266676227,1.0937660999484802,1.887463683827552,1.875468060357877,1.9229990917637312,1.7716210689569092,1.8327543991034487,1.9160625036515346]},{"type":"scatter","name":"frequency_index","mode":"lines","x":["0.113.0","0.114.0","0.115.0","0.116.0","0.117.0","0.118.0","0.119.0","0.120.0","0.121.0","0.122.0","0.123.0","0.124.1","0.125.0","0.126.0","0.127.0","0.128.0","0.129.1","0.130.0","0.131.1","0.132.0","0.133.1","0.134.0","0.135.0","0.136.0","0.137.0","0.138.0","1.0.0","2.0.0","2.1.0","2.2.1","3.0.0","3.1.1","3.2.0","3.3.0","4.0.0","5.0.3","5.1.0","6.0.1","7.0.1","7.1.0","8.0.0","8.1.1","9.1.0","10.0.0","11.0.2","12.0.0","14.0.0","15.0.0","15.0.1","16.0.0","16.1.0","17.0.0","18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":[1.0,0.9509949603187892,0.8442397364631818,1.0464454341492817,1.0052311807253123,0.9956666694571878,0.986282146803737,0.852848843049928,0.8521540032816529,0.8605632387904765,1.0071660583330542,0.9716298178347789,0.9582834527676389,0.986282146803737,0.8691409520141982,0.9268785788433848,0.8921104292937749,0.9005552439473596,0.9044469745169608,1.0402044335800154,0.9947196363392827,1.048542510799317,0.9816558115393631,0.9985161403743763,1.0013834008639453,0.9881448196765228,0.36009861701771423,1.0613039128687674,1.0269334125841343,0.3503331882262331,1.1575727070287647,1.1240016910558215,1.0776985734855842,1.0866519606201654,1.0548850165756958,0.9928328952215115,1.0433155158557412,1.103845059103238,0.8845697434952952,0.8749539564008975,0.897466137025751,0.8875699025550011,0.9013306600140643,0.9219780748752637,0.9083732377858889,0.8898344104745002,0.8181748735893916,0.8055777634531025,0.8168971637142953,0.8018743930616482,0.7688799685229213,0.8324944329102903,0.8200982402973579,0.8391707547801628,0.8371563473194253,1.1003635351438235,1.0855238924421524,1.8230753775575126,1.9970333271941867,1.8686522619964505,2.084552791079262,3.095992532565382,3.353991561464019,3.3647762281083615,3.375629960151358,3.4309691340454744,3.3865548504838765]},{"type":"scatter","name":"frequency_no_limit","mode":"lines","x":["0.127.0","0.128.0","0.129.1","0.130.0","0.131.1","0.132.0","0.133.1","0.134.0","0.135.0","0.136.0","0.137.0","0.138.0","1.0.0","2.0.0","2.1.0","2.2.1","3.0.0","3.1.1","3.2.0","3.3.0","4.0.0","5.0.3","5.1.0","6.0.1","7.0.1","7.1.0","8.0.0","8.1.1","9.1.0","10.0.0","11.0.2","12.0.0","14.0.0","15.0.0","15.0.1","16.0.0","16.1.0","17.0.0","18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":[1.0,1.0716226519365288,1.0720729479549909,1.0759055811121288,1.01588316865121,1.046206511894467,0.923644122869409,1.093144754818935,1.0110629544535812,1.082506511382767,1.0364586264948037,1.1004313631176859,1.0877974895996971,1.0889539316471113,1.0820459813638852,1.0734238360103774,1.1930541839152216,1.1685335189098742,1.1706724249975695,1.1288307142820593,1.1226391440282049,1.1179826738372896,1.2003305582135528
++# The public CARTO Basemaps key for tile maps that use CARTO styles. Generated
++# HTML contains the key. Use a deployment-specific key from https://carto.com/basemaps/apikey/.
++# QSV_VIZ_CARTO_KEY =
++
+ # the NYC Geoclient subscription key used by the `geocode geoclient`/`geoclientnow`
+ # subcommands to geocode New York City locations. The --api-key option takes precedence.
+ # Get a free key at https://api-portal.nyc.gov (subscribe to "Geoclient V2 User").
 ```
 
-**File**: `benchmarks/gainers.html` (modified, +1/-1)
+**File**: `examples/viz/README.md` (modified, +1/-1)
 ```diff
-@@ -17,7 +17,7 @@
- 
-         <script type="module">
-             const graph_div = document.getElementById("plotly-html-element");
--            await Plotly.newPlot(graph_div, {"data":[{"type":"scatter","mode":"markers","x":["to_ods","writestat_dta","writestat_xpt","snappy_compress","stats_everything_index","stats_everything_approx_index","stats_everything_infer_dates_index","sortcheck_unsorted","extdedup","stats_everything_create_cache","stats_everything_sorted","stats_everything","stats_everything_j1","stats_everything_index_j1","stats_cardinality"],"y":[41.2,38.99,32.16,30.9,28.21,26.29,23.07,22.85,17.56,17.42,16.77,16.43,16.2,15.98,15.3],"hovertext":["name: to_ods\u003cbr\u003edelta (%): 41.2\u003cbr\u003edelta (%): 41.2\u003cbr\u003edelta (%): 41.2","name: writestat_dta\u003cbr\u003edelta (%): 38.99\u003cbr\u003edelta (%): 38.99\u003cbr\u003edelta (%): 38.99","name: writestat_xpt\u003cbr\u003edelta (%): 32.16\u003cbr\u003edelta (%): 32.16\u003cbr\u003edelta (%): 32.16","name: snappy_compress\u003cbr\u003edelta (%): 30.9\u003cbr\u003edelta (%): 30.9\u003cbr\u003edelta (%): 30.9","name: stats_everything_index\u003cbr\u003edelta (%): 28.21\u003cbr\u003edelta (%): 28.21\u003cbr\u003edelta (%): 28.21","name: stats_everything_approx_index\u003cbr\u003edelta (%): 26.29\u003cbr\u003edelta (%): 26.29\u003cbr\u003edelta (%): 26.29","name: stats_everything_infer_dates_index\u003cbr\u003edelta (%): 23.07\u003cbr\u003edelta (%): 23.07\u003cbr\u003edelta (%): 23.07","name: sortcheck_unsorted\u003cbr\u003edelta (%): 22.85\u003cbr\u003edelta (%): 22.85\u003cbr\u003edelta (%): 22.85","name: extdedup\u003cbr\u003edelta (%): 17.56\u003cbr\u003edelta (%): 17.56\u003cbr\u003edelta (%): 17.56","name: stats_everything_create_cache\u003cbr\u003edelta (%): 17.42\u003cbr\u003edelta (%): 17.42\u003cbr\u003edelta (%): 17.42","name: stats_everything_sorted\u003cbr\u003edelta (%): 16.77\u003cbr\u003edelta (%): 16.77\u003cbr\u003edelta (%): 16.77","name: stats_everything\u003cbr\u003edelta (%): 16.43\u003cbr\u003edelta (%): 16.43\u003cbr\u003edelta (%): 16.43","name: stats_everything_j1\u003cbr\u003edelta (%): 16.2\u003cbr\u003edelta (%): 16.2\u003cbr\u003edelta (%): 16.2","name: stats_everything_index_j1\u003cbr\u003edelta (%): 15.98\u003cbr\u003edelta (%): 15.98\u003cbr\u003edelta (%): 15.98","name: stats_cardinality\u003cbr\u003edelta (%): 15.3\u003cbr\u003edelta (%): 15.3\u003cbr\u003edelta (%): 15.3"],"hoverinfo":"text","marker":{"size":[40,37,28,26,23,20,16,16,9,9,8,7,7,7,6],"color":[41.2,38.99,32.16,30.9,28.21,26.29,23.07,22.85,17.56,17.42,16.77,16.43,16.2,15.98,15.3],"colorscale":"Viridis","showscale":true,"colorbar":{"title":{"text":"delta (%)"}}}}],"layout":{"title":{"text":"Biggest speedups this release"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"name"}},"yaxis":{"title":{"text":"% faster vs previous version"}}},"config":{"responsive":true},"frames":null});
-+            await Plotly.newPlot(graph_div, {"data":[{"type":"scatter","mode":"markers","x":["luau_filter_no_globals","luau_filter","luau_filter_colidx","luau_filter_no_globals_colidx","split_chunks_index","luau_multi","stats_everything_infer_dates_index_with_cache","luau_script_debug","joinp_left","readstat_dta_select","validate_dynenum_index","validate_dynenum_valid_output_index","extdedup_csv","geocode_reverse","luau_multi_no_globals"],"y":[87.69,87.47,42.57,24.39,10.42,9.9,9.31,8.71,5.46,4.1,2.81,2.62,2.27,2.0,2.0],"hovertext":["name: luau_filter_no_globals\u003cbr\u003edelta (%): 87.69\u003cbr\u003edelta (%): 87.69\u003cbr\u003edelta (%): 87.69","name: luau_filter\u003cbr\u003edelta (%): 87.47\u003cbr\u003edelta (%): 87.47\u003cbr\u003edelta (%): 87.47","name: luau_filter_colidx\u003cbr\u003edelta (%): 42.57\u003cbr\u003edelta (%): 42.57\u003cbr\u003edelta (%): 42.57","name: luau_filter_no_globals_colidx\u003cbr\u003edelta (%): 24.39\u003cbr\u003edelta (%): 24.39\u003cbr\u003edelta (%): 24.39","name: split_chunks_index\u003cbr\u003edelta (%): 10.42\u003cbr\u003edelta (%): 10.42\u003cbr\u003edelta (%): 10.42","name: luau_multi\u003cbr\u003edelta (%): 9.9\u003cbr\u003edelta (%): 9.9\u003cbr\u003edelta (%): 9.9","name: stats_everything_infer_dates_index_with_cache\u003cbr\u003edelta (%): 9.31\u003cbr\u003edelta (%): 9.31\u003cbr\u003edelta (%): 9.31","name: luau_script_debug\u003cbr\u003edelta (%): 8.71\u003cbr\u003edelta (%): 8.71\u003cbr\u003edelta (%): 8.71","name: joinp_left\u003cbr\u003edelta (%): 5.46\u003cbr\u003edelta (%): 5.46\u003cbr\u003edelta (%): 5.46","name: readstat_dta_select\u003cbr\u003edelta (%): 4.1\u003cbr\u003edelta (%): 4.1\u003cbr\u003edelta (%): 4.1","name: validate_dynenum_index\u003cbr\u003edelta (%): 2.81\u003cbr\u003edelta (%): 2.81\u003cbr\u003edelta (%): 2.81","name: validate_dynenum_valid_output_index\u003cbr\u003edelta (%): 2.62\u003cbr\u003edelta (%): 2.62\u003cbr\u003edelta (%): 2.62","name: extdedup_csv\u003cbr\u003edelta (%): 2.27\u003cbr\u003edelta (%): 2.27\u003cbr\u003edelta (%): 2.27","name: geocode_reverse\u003cbr\u00
+@@ -303,7 +303,7 @@ qsv viz smart seismic_events.csv --smarter --theme plotly_dark --grid-cols 3 \
+ # the same point-in-polygon choropleth, but on a CITY-scale dataset: 10k NYC 311 requests binned
+ # into 188 neighborhood polygons. Because the matched regions span a metro extent (under ~8° in
+ # both lat and lon), viz smart draws the filled regions on an interactive MapLibre TILE basemap
+-# (token-free carto tiles, fine street/coastline detail) instead of the coarse projection basemap
++# (CARTO tiles, fine street/coastline detail) instead of the coarse projection basemap
+ # it uses for country/continental choropleths — see the metro-choropleth gallery figure. (The
+ # --feature-id-key defaults to the GeoJSON's top-level `id`, so it's omitted here.) The committed
+ # --dictionary supplies the field labels and identifier tags, so this run is fully deterministic
 ```
 
-**File**: `benchmarks/heatmap.html` (modified, +1/-1)
+**File**: `examples/viz/gallery.html` (modified, +9/-6)
 ```diff
-@@ -17,7 +17,7 @@
- 
-         <script type="module">
-             const graph_div = document.getElementById("plotly-html-element");
--            await Plotly.newPlot(graph_div, {"data":[{"type":"heatmap","colorscale":"Viridis","x":["18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":["count","frequency","search","stats","searchset"],"z":[[1.0,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,1.0,0.90909091,1.0,0.90909091,1.0,0.83333333,0.90909091],[0.23902816034091676,0.24458708953487202,0.24399996462000512,0.32071507849631364,0.31638987412346825,0.5313587229529851,0.582061000601155,0.5446426910268098,0.6075696719023975,0.9023667691568185,0.9775638982532348,0.980707227797452,0.9838706873387504,1.0,0.9870548868770413],[0.5619834592727277,0.5284974727461113,0.5326370405639702,0.7846153814769232,0.7527675148782293,0.7906976412093037,0.9532709460560784,0.9902912324271858,0.9488372102511627,0.9400921386359459,0.9622640816603804,1.0,0.9807691248461585,0.9622640816603804,0.9902912324271858],[0.7283949393580352,0.7195121951219512,0.713709604620974,0.7729256575283935,0.7629309993879341,0.7468353287721617,0.9725273013626521,0.9943820204831463,0.9833333274333338,0.8428571125142883,0.9567566027189321,0.9888266989609039,0.9619565082717403,0.9267014743036732,1.0],[0.5994863934903948,0.5874214506138247,0.5979513647605598,0.6807579221866057,0.6991016789581045,0.6980565331420502,0.7140671583241801,0.9377507789558629,0.9550101619182115,0.9415320772903544,0.9688795924771917,0.989406573864443,0.9936170451234001,0.933999835616029,1.0]]}],"layout":{"title":{"text":"Relative throughput vs each command\u0027s recent peak"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"version"},"type":"category"},"yaxis":{"title":{"text":"name"},"type":"category"}},"config":{"responsive":true},"frames":null});
-+            await Plotly.newPlot(graph_div, {"data":[{"type":"heatmap","colorscale":"Viridis","x":["19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0","30.0.0"],"y":["stats","count","frequency","search","searchset"],"z":[[0.7195121951219512,0.713709604620974,0.7729256575283935,0.7629309993879341,0.7468353287721617,0.9725273013626521,0.9943820204831463,0.9833333274333338,0.8428571125142883,0.9567566027189321,0.9888266989609039,0.9619565082717403,0.9267014743036732,1.0,0.9672130538196774],[0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,1.0,0.90909091,1.0,0.90909091,1.0,0.83333333,0.90909091,0.83333333],[0.24458708953487202,0.24399996462000512,0.32071507849631364,0.31638987412346825,0.5313587229529851,0.582061000601155,0.5446426910268098,0.6075696719023975,0.9023667691568185,0.9775638982532348,0.980707227797452,0.9838706873387504,1.0,0.9870548868770413,0.9682537746032027],[0.5284974727461113,0.5326370405639702,0.7846153814769232,0.7527675148782293,0.7906976412093037,0.9532709460560784,0.9902912324271858,0.9488372102511627,0.9400921386359459,0.9622640816603804,1.0,0.9807691248461585,0.9622640816603804,0.9902912324271858,0.9444444784444429],[0.5874214506138247,0.5979513647605598,0.6807579221866057,0.6991016789581045,0.6980565331420502,0.7140671583241801,0.9377507789558629,0.9550101619182115,0.9415320772903544,0.9688795924771917,0.989406573864443,0.9936170451234001,0.933999835616029,1.0,0.7593493383545165]]}],"layout":{"title":{"text":"Relative throughput vs each command\u0027s recent peak"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"version"},"type":"category"},"yaxis":{"title":{"text":"name"},"type":"category"}},"config":{"responsive":true},"frames":null});
-         </script>
-     </div>
- <style>
+@@ -209,7 +209,7 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
+ <figure class="cell" id="fig-map"><figcaption><span class="t">map</span><span class="d">Earthquake points on token-free OpenStreetMap tiles; marker color = magnitude, size = depth.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz map quakes.csv --lat lat --lon lon --color magnitude --size depth_km -o map.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz map quakes.csv --lat lat --lon lon --color magnitude \
+   --size depth_km -o map.html</code></pre></div></figcaption><div id="g38" class="plot"></div></figure>
+ <figure class="cell" id="fig-map-density"><figcaption><span class="t">map (density)</span><span class="d">DensityMap heatmap of the same points on a light Carto basemap, <b>weighted by magnitude</b> (via <code>--color</code>) so stronger quakes glow hotter &mdash; hovering a point shows its magnitude, not just the coordinates.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz map quakes.csv --lat lat --lon lon --density --color magnitude --style carto-positron -o map_density.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz map quakes.csv --lat lat --lon lon --density --color magnitude \
+-  --style carto-positron -o map_density.html</code></pre></div></figcaption><div id="g39" class="plot"></div></figure>
++  --style carto-positron -o map_density.html</code></pre></div></figcaption><div id="g39" class="plot" data-carto></div></figure>
+ <figure class="cell" id="fig-geo"><figcaption><span class="t">geo</span><span class="d">Same earthquakes on an offline natural-earth projection (no tiles, no token); marker color = magnitude. viz smart auto-uses this projection for global-extent coordinates.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz geo quakes.csv --lat lat --lon lon --color magnitude --projection natural-earth -o geo.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz geo quakes.csv --lat lat --lon lon --color magnitude \
+   --projection natural-earth -o geo.html</code></pre></div></figcaption><div id="g40" class="plot"></div></figure>
+ <figure class="cell" id="fig-geo-animated-slider"><figcaption><span class="t">geo (animated slider)</span><span class="d">An <b>animated point map</b>: <code>--slider</code> steps through the region column, revealing th
 ```
 
-**File**: `benchmarks/index.html` (modified, +29/-28)
+**File**: `examples/viz/gen_gallery.py` (modified, +30/-16)
 ```diff
-@@ -49,13 +49,13 @@
- <header>
- <h1 id=top>qsv benchmark Data Schematic<a class=anchor href='#top' aria-label='Permalink to “qsv benchmark Data Schematic”'>#</a></h1>
- <p class=sub>Interactive charts of the qsv benchmark suite, rendered with <code>qsv viz</code> — a live showcase of the command charting its own performance.</p>
--<div class=meta><span><b>qsv</b> 29.0.0</span><span><b>Platform</b> aarch64-apple-darwin</span><span><b>CPU</b> Apple M2 Pro (12 cores)</span><span><b>RAM</b> 32 GiB</span><span><b>Build</b> prebuilt-pgo</span><span><b>Dataset</b> NYC 311 — 1M rows × 41 cols (520 MB)</span></div>
-+<div class=meta><span><b>qsv</b> 30.0.0</span><span><b>Platform</b> aarch64-apple-darwin</span><span><b>CPU</b> Apple M2 Pro (12 cores)</span><span><b>RAM</b> 32 GiB</span><span><b>Build</b> prebuilt-pgo</span><span><b>Dataset</b> NYC 311 — 1M rows × 41 cols (520 MB)</span></div>
- </header>
- <div class=caveat><b>Read me first.</b> Throughput is records/sec = the rows a benchmark reads ÷ the mean of 3 runs (2 warmups) via hyperfine. That is the full 1M rows for almost every benchmark; <code>geoconvert_csv2geojsonl</code> (745,305 rows), <code>to_ods</code> (500,000), the <code>pragmastat_50k*</code> series (50,000) and the geoclient benchmarks (NYC addresses: <code>geocode_geoclient_cache</code> 100,000, <code>geocode_geoclient_nocache</code> 10,000) read a smaller or different dataset. <code>geocode_geoclient_nocache</code> makes live calls to NYC's Geoclient API, which qsv deliberately paces at about 40 requests/sec to stay under the API's quota, so its throughput is set by that rate limit, not by qsv's speed; <code>geocode_geoclient_cache</code> is the measure of qsv's own geocoding speed. Cross-version numbers are <b>not strictly apples-to-apples</b> — commands gain features over time, so a command's benchmark in an old release may do less work than today's. Read the historical charts (the trend, the flagship deep-dives and the heatmap) as broad trajectory, not exact speedup. <code>count</code> gets its own panel below (not the shared-scale charts) because with an index it just reads a stored row count (tens of millions of records/sec) and would flatten every other bar.</div>
- <main>
- <section>
- <h2 id=index_advantage>The index advantage<a class=anchor href='#index_advantage' aria-label='Permalink to “The index advantage”'>#</a></h2>
--<p class=desc>Build an index once and qsv can skip the opening scan on every run after. The payoff is lopsided — 6.1x for stats down to 2.4x for tojsonl on this run, and next to nothing for streaming commands, so only the pairs where an index actually moves the needle are shown here.</p>
-+<p class=desc>Build an index once and qsv can skip the opening scan on every run after. The payoff is lopsided — 6.1x for stats down to 1.9x for searchset on this run, and next to nothing for streaming commands, so only the pairs where an index actually moves the needle are shown here.</p>
- <iframe class=chart loading=lazy scrolling=no src='index_advantage.html'></iframe>
- <details class=vizsrc><summary>see the qsv viz command</summary><pre><code>figs.append(viz(&quot;bar&quot;, index_src,
-                 [&quot;--x&quot;, &quot;command&quot;, &quot;--y&quot;, &quot;recs_per_sec&quot;, &quot;--series&quot;, &quot;index_status&quot;,
-@@ -64,11 +64,11 @@ <h2 id=index_advantage>The index advantage<a class=anchor href='#index_advantage
-                 &quot;Build an index once and qsv can skip the opening scan on every run after. &quot;
-                 f&quot;The payoff is lopsided — {ip_span} on this run, and next to nothing for &quot;
-                 &quot;streaming commands, so only the pairs where an index actually moves the &quot;
--                &quot;needle are shown here.&quot;))</code></pre><a class=srclink href='https://github.com/dathere/qsv/blob/master/scripts/gen_benchmark_viz.py#L810-L817' target=_blank rel=noopener>view on GitHub ↗ (gen_benchmark_viz.py, lines 810–817)</a></details>
-+                &quot;needle are shown here.&quot;))</code></pre><a class=srclink href='https://github.com/dathere/qsv/blob/master/scripts/gen_benchmark_viz.py#L812-L819' target=_blank rel=noopener>view on GitHub ↗ (gen_benchmark_viz.py, lines 812–819)</a></details>
- </section>
- <section>
- <h2 id=count_callout>count with an index is effectively instant<a class=anchor href='#count_callout' aria-label='Permalink to “count with an index is effectively instant”'>#</a></h2>
--<p class=desc>The index advantage at its extreme. With an index, count doesn&#x27;t scan at all — it reads a row count qsv already stored, a ~16x jump from ~5.8M to ~91M rows/sec. It sits on its own axis precisely because that number would flatten every other bar on the page. The un-indexed bar scans the file to count it, so it tracks whatever the current scan path costs; the indexed bar reads the stored count and does not.</p>
-+<p class=desc>The index advantage at its extreme. With an index, count doesn&#x27;t scan at all — it 
-```
-
-**File**: `benchmarks/index_advantage.html` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@
+@@ -666,12 +666,13 @@ def lazy_if_webgl(fig, div_id, call):
+     "  #qsv-credits { font-size: 11px; line-height: 1.6; text-align: center; padding: 10px 16px 12px; color: var(--qsv-geo-meta, #5b6673); }\n"
+     "  #qsv-credits a, #qsv-credits a:visited { color: var(--qsv-link, #0a5fb4); text-decoration: none; }\n"
+     "  #qsv-credits a:hover, #qsv-credits a:focus-visible { color: var(--qsv-link-hover, #084b8f); text-decoration: underline; }\n"
++    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact { padding: 2px 8px; }\n"
++    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner { display: block; }\n"
++    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button { display: none; }\n"
+     "</style>"
+ )
+-# No basemap clause, matching `third_party_footer` in src/cmd/viz.rs: every MapLibre panel draws
+-# its own always-visible "(c) CARTO, (c) OpenStreetMap contributors" control in-map, so the tile
+-# attribution is already discharged where the tiles are. THIRD_PARTY_COMMENT above still names
+-# them unconditionally.
++# MapLibre draws linked credits inside the map. Keep the native control expanded on CARTO plots,
++# as qsv does in its own chart pages (CARTO_ATTRIBUTION_STYLE in src/cmd/viz.rs).
+ THIRD_PARTY_FOOTER = (
+     '<footer id="qsv-credits">'
+     'Charts: <a href="https://plotly.com/javascript/" target="_blank" rel="noopener">plotly.js</a> (MIT)'
+@@ -982,7 +983,7 @@ def lazy_if_webgl(fig, div_id, call):
+              "renewable_electricity_pct", "--agg", "mean", "--location-mode", "geojson-id",
+              "--geojson", "auto"]),
+     ("choropleth (MapLibre + GeoJSON)", "<code>--map</code> draws the filled regions on an "
+-     "interactive MapLibre <b>tile</b> basemap (token-free carto-positron) instead of a projection. "
++     "interactive MapLibre <b>tile</b> basemap (CARTO Positron) instead of a projection. "
+      "The regions come from a custom GeoJSON (<code>--geojson</code> local file or URL) matched to "
+      "the data by <code>--feature-id-key</code> — here the <b>11 Northeast states</b> with real "
+      "Census TIGER boundaries, colored by <b>population density</b>. The id lives in the feature's "
+@@ -1083,7 +1084,7 @@ def lazy_if_webgl(fig, div_id, call):
+      "auto-chosen by matching each geo-dimension column's values against the boundary ids — here "
+      "<b>118 zips</b> match, from 1 license (rural fringe) to <b>2,866</b> in zip 15237 (suburban "
+      "North Hills). Because the matched regions span a metro-scale extent, the fill lands on an "
+-     "interactive <b>MapLibre tile basemap</b> (token-free carto tiles) rather than the coarse "
++     "interactive <b>MapLibre tile basemap</b> (CARTO tiles) rather than the coarse "
+      "projection basemap used for country/continental choropleths. A curated "
+      "<code>--dictionary</code> (<code>allegheny_dogs_dict.schema.json</code>) tags "
+      "<code>OwnerZip</code> as <code>geo.zip_code</code> — the signal that turns a numeric zip "
+@@ -1298,7 +1299,7 @@ def lazy_if_webgl(fig, div_id, call):
+             "0.36&nbsp;km cap, and 10 of the 7,464 located points fall too far to snap), and because "
+             "the matched regions "
+             "span a city-scale extent, <code>viz smart</code> draws the filled "
+-            "regions on an interactive <b>MapLibre tile basemap</b> (token-free carto tiles, fine "
++            "regions on an interactive <b>MapLibre tile basemap</b> (CARTO tiles, fine "
+             "street/coastline detail) instead of the coarse projection basemap it uses for "
+             "country/continental choropleths. The leading <b>point map</b> flags bad-geocode "
+             "<b>outliers</b> (here, <i>9 in Pennsylvania</i>): a nice illustration of the hover's value — "
+@@ -1779,8 +1780,8 @@ def remember_panel_count(page, prior_counts):
+ )
  
-         <script type="module">
-             const graph_div = document.getElementById("plotly-html-element");
--            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[721501.0,1779359.0,864304.0,923361.0,160953.0],"name":"no index"},{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[3236246.0,4854369.0,2141328.0,5649718.0,391543.0],"name":"with index"}],"layout":{"title":{"text":"The index advantage"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"command"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
-+            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[706714.0,1769912.0,850340.0,893655.0,154967.0],"name":"no index"},{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[3174603.0,4629630.0,1626016.0,5464481.0,387747.0],"name":"with index"}],"layout":{"title":{"text":"The index advantage"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"command"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
-         </script>
-     </div>
- <style>
+ 
+-def assert_plaintext(html, source):
+-    """Fail loudly if viz output is not fully plain text.
++def check_gallery_html(html, source):
++    """Require plain-text figures without a deployment's CARTO key.
+ 
+     `extract_inline_panels` scrapes plaintext `Plotly.newPlot(...)` calls; a gzipped panel is
+     emitted as `qsvNewPlotGz(...)` + a base64 blob instead, so it would be skipped *silently* —
+@@ -1797,6 +1798,10 @@ def assert_plaintext(html, source):
+             "the environment or a .env file disables it). Pre-generated iframes must have been "
+             "produced the same way."
+         )
++    # A qsv .env file can override the process environment. A reused dashboard may also
++    # have been generated with a key before reaching this script.
++    if re.search(r"https://basemaps\.cartocdn\.com/gl/[\w-]+/style\.json\?key=", html):
++        raise ValueError(f"{source} contains a CARTO key. Regenerate it without QSV_VIZ_CARTO_KEY.")
+ 
+ 
+ def run_html(qsv, args):
+@@ -1822,12 +1827,13 @@ def run_html(qsv, args):
+     try:
+         subprocess.run([qsv, "viz", *args, "-o", out], cwd=VIZ_DIR,
+  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
 - **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
+- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
 - **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
 - **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
 - **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
-- **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
-- **PR #5144** (2026-11-30): deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (@jqnatividad)
 
 ---
 
@@ -2519,46 +2539,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) [ski
+## X. viz): support deployment-owned CARTO basemap keys
 
 **RULE**:
-When implementing operations in `scripts/benchmarks.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-viz.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `49155ae3`: benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c54c0668`: viz): support deployment-owned CARTO basemap keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/benchmarks.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-viz.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-bm_version=10.4.0
-# exactly the rows with an empty Location, in order: byte-identical to an independent
-# search of $data (both are written by qsv's CSV writer)
-# shellcheck disable=SC2016
-verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
-# --no-globals leaves column names unbound, so these read Location through col. Through
-# 30.0.0 they ran as luau_filter_no_globals(_colidx) with "Location == ''", which is nil == ''
-# under --no-globals: they timed a filter that kept no rows.
-run --verify "$verify_filter_location" luau_filter_no_globals_col "$qsv_bin" luau filter --no-globals \"col[\'Location\'] == \'\'\" "$data"
-run --verify "$verify_filter_location" luau_filter_no_globals_col_colidx "$qsv_bin" luau filter --no-globals --colindex \"col[\'Location\'] == \'\'\" "$data"
+        "description": "Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style)."
+        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestric
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-bm_version=10.3.0
-run luau_filter_no_globals "$qsv_bin" luau filter --no-globals \"Location == \'\'\" "$data"
-run luau_filter_no_globals_colidx "$qsv_bin" luau filter --no-globals --colindex \"Location == \'\'\" "$data"
-  # exactly the rows with an empty Location, in order: byte-identical to an independent
-  # search of $data (both are written by qsv's CSV writer)
-  # shellcheck disable=SC2016
-  verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
+        "description": "Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap."
+        "description": "MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free \"-nolabels\" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay.",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `49155ae3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c54c0668` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

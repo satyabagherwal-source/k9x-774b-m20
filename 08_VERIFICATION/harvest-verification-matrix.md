@@ -14741,3 +14741,7 @@
 | `CYCLE-20261130-IC3H` | `2026-11-30T20:14:31.613Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11432` | Yes (`b7f80190...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T20:15:13.526Z` | `tencent-tds-kuiklyui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CB00EAB7` [Domain H] | Yes (`c2a7f6cd...`) |
 | `CYCLE-20261130-V8D9` | `2026-11-30T20:24:33.309Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | Yes (`65770443...`) |
+| `CYCLE-20261130-89G9` | `2026-11-30T20:34:41.242Z` | `LiquidAI/d1-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | Yes (`e652f569...`) |
+| `CYCLE-20261130-8KJW` | `2026-11-30T20:34:55.628Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | Yes (`7a96beee...`) |
+| `CYCLE-20261130-8MYQ` | `2026-11-30T20:34:58.754Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11433` | Yes (`a36977c0...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T20:35:39.550Z` | `volcengine-openviking` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D8EA86C8` [Domain D] | Yes (`1ed364cd...`) |

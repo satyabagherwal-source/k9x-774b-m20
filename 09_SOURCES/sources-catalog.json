@@ -185,8 +185,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-3B",
     "sourceVersion": "hf-liquidai-d1-3b",
     "license": "Open-Source",
-    "contentHash": "3adb18faf1f574ecbc320dcbb673ba374f5c8a36f145c40db1a0a4f013c3b609",
-    "lastHarvestedAt": "2026-11-27T04:09:46.649Z",
+    "contentHash": "e652f569dd0221634c5f9397010da0a5b92855a67e8cac4f75ad8646fc2e6d0a",
+    "lastHarvestedAt": "2026-11-30T20:34:41.247Z",
     "learningId": "learn-huggingface-liquidai-d1-3b"
   },
   "hf-cactus-compute-whistle": {
@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "1e21e539",
+    "sourceVersion": "af5978f1",
     "license": "AGPL-3.0",
-    "contentHash": "fa0c08332eece45567cb2968911bc00d690f28fb2c33fbce9d62c9e09bdcd905",
-    "lastHarvestedAt": "2026-11-29T03:44:23.431Z",
+    "contentHash": "7a96beeeecc17a37b53aebc7388815c4866c243cdb15b859b9303142f7792d1d",
+    "lastHarvestedAt": "2026-11-30T20:34:55.633Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "9b4d6a5e",
+    "sourceVersion": "c54c0668",
     "license": "NOASSERTION",
-    "contentHash": "199ff5cd5b51ef562c7e4fccdeecc8c49776553a2474f8f2c613caec25811857",
-    "lastHarvestedAt": "2026-11-30T16:30:38.228Z",
+    "contentHash": "a36977c0b7c83fd38e223aadb9726ae3b09cb92650e0167df7e3165fccab96e4",
+    "lastHarvestedAt": "2026-11-30T20:34:58.759Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {

@@ -14774,3 +14774,7 @@ Every entry in this ledger must capture:
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `d37f14f7` | Multi-dimensional audit evidence | 2026-11-30T20:14:31.619Z |
 | `learn-dom-h-cb00eab7` | `project://tencent-tds-kuiklyui` | `c6f6afc2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md` | 2026-11-30T20:15:13.526Z |
 | `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-30T20:24:33.314Z |
+| `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-30T20:34:41.247Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `af5978f1` | Multi-dimensional audit evidence | 2026-11-30T20:34:55.633Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c54c0668` | Multi-dimensional audit evidence | 2026-11-30T20:34:58.759Z |
+| `learn-dom-d-d8ea86c8` | `project://volcengine-openviking` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | 2026-11-30T20:35:39.550Z |

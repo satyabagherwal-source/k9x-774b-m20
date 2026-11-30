@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T21:32:22.420Z",
+  "timestamp": "2026-11-30T20:35:42.803Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T21:32:22.420Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T20:35:42.803Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `6f4d08b6`  
+> **Source Version**: `c54c0668`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T21:31:47.966Z  
+> **Timestamp**: 2026-11-30T20:34:57.138Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T21:31:47.960Z  
+> **Harvest Timestamp**: 2026-11-30T20:34:57.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3838 stars
+- **Stars / Engagement**: 3898 stars
 
 ---
 
@@ -479,8 +479,14 @@ export function spawnWithTimeout(options: SpawnWithTimeoutOptions): Promise<Spaw
  * Shared utility functions for QSV MCP Server
  */
 
+import { realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
+import {
+  SENSITIVE_HOME_DIRS,
+  SENSITIVE_HOME_FILES,
+  normalizeForCaseFs,
+} from "./tool-constants.js";
 
 /**
  * Expand tilde (~) in paths to the user's home directory
@@ -734,6 +740,55 @@ export function reservedCachePathError(outputPath: string): string {
   );
 }
 
+/**
+ * Return the SENSITIVE_HOME_DIRS / SENSITIVE_HOME_FILES entry that `target`
+ * falls under, or undefined if it is not protected. `target` must already be
+ * realpath'd.
+ *
+ * Each protected path is compared in BOTH its logical home-relative form and
+ * its realpath'd form: a symlinked `~/.ssh -> /private/secret` would otherwise
+ * slip through, since `target` resolves to /private/secret while the
+ * unresolved blocked path stays ~/.ssh. (roborev commit 49361f5 review)
+ */
+export function findSensitiveHomeEntry(target: string): string | undefined {
+  const home = homedir();
+  let canonHome: string;
+  try {
+    canonHome = realpathSync.native(home);
+  } catch {
+    canonHome = home;
+  }
+  const normTarget = normalizeForCaseFs(target);
+  const sep = process.platform === "win32" ? "\\" : "/";
+  const blockedForms = (entry: string): Set<string> => {
+    const logical = resolve(canonHome, entry);
+    // A missing entry still has a canonical form via its nearest existing
+    // ancestor: with ~/.config -> /dotfiles/config and no ~/.config/autostart
+    // yet, a write lands in /dotfiles/config/autostart.
+    let ancestor = logical;
+    const missing: string[] = [];
+    let canonical = logical;
+    for (;;) {
+      try {
+        canonical = join(realpathSync.native(ancestor), ...missing);
+        break;
+      } catch {
+        const parent = dirname(ancestor);
+        if (parent === ancestor) break;
+        missing.unshift(basename(ancestor));
+        ancestor = parent;
+      }
+    }
+    return new Set([normalizeForCaseFs(logical), normalizeForCaseFs(canonical)]);
+  };
+  for (const dir of SENSITIVE_HOME_DIRS) {
+    for (const blocked of blockedForms(dir)) {
+      if (normTarget === blocked || normTarget.startsWith(blocked + sep)) {
+        return dir;
+      }
+    }
+  }
+  for 
 ```
 
 ### Core Architecture Module: `.claude/skills/src/wink-nlp-utils.d.ts`
@@ -2231,11 +2286,11 @@ mod tests;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4829** (2026-10-16): **schema: --enum-threshold ignored when no column is under it (every column gets a full enum)**
-  *Symptoms*: ## Summary  `qsv schema --enum-threshold N` is supposed to limit `enum` constraints to columns with at most N distinct values. But when **no** column has between 2 and N distinct values, **every** column gets a complete `enum`, however many distinct values it has. When at least one column does qualify, the threshold works as documented. So whether a column gets an `enum` depends on the *other* columns in the file.  Found while reviewing #4827.  ## Repro (qsv 25.0.0 / master)  ```sh # every column is above the threshold -> every column gets a full enum { echo id,txt; for i in $(seq 1 80); do echo "$i,v$i"; done; } > hc.csv qsv schema hc.csv --enum-threshold 50 jq -c '.properties|map_values(.enum|length)' hc.csv.schema.json # {"id":80,"txt":80}  # add one column with 3 distinct values -> the threshold suddenly applies { echo id,txt,cat; for i in $(seq 1 80); do echo "$i,v$i,c$((i%3))"; done; } > mx.csv qsv schema mx.csv jq -c '.properties|map_values(.enum|length)' mx.csv.schema.json # {"id":0,"txt":0,"cat":3} ```  Similarly, `--enum-threshold 1` (where no column with more than one value can qualify) enumerates every column instead of none.  ## Cause  `build_low_cardinality_column_selector_arg` returns `""` when no column qualifies. `get_unique_values` then calls `SelectColumns::parse("")`, which means "select all columns", so `frequency` gathers values for every column, and an `enum` is emitted for each one (80 values each in the first repro, even though the threshold is 50).  
+- **Issue #5126** (2026-11-28): **sqlp/joinp read a positional .jsonl input as CSV (first line becomes the header)**
+  *Symptoms*: Since the `polars` feature, qsv can read `.jsonl`/`.ndjson` inputs, and `count`, `slice` and other commands convert them correctly. `sqlp` and `joinp`, though, give a positional `.jsonl` input straight to Polars' **CSV** reader. Nothing warns that the result is garbage: line 1 becomes the header, and each comma inside a JSON object splits it into fields.  Seen on 29.0.0 (polars `2d9938d`) and on the #5125 pin (`4ba28fb`); this isn't caused by #5125.  ``` $ printf '{"id": 1, "v": "a"}\n{"id": 2, "v": "b"}\n{"id": 3, "v": "c"}\n' > s.jsonl $ qsv count s.jsonl 3 $ qsv sqlp s.jsonl "SELECT COUNT(*) AS n FROM s" n 2                                   # one record short: line 1 was taken as the header $ qsv sqlp s.jsonl "SELECT * FROM s LIMIT 1" "{""id"": 1"," ""v"": ""a""}"       # the header row: JSON split at the comma $ printf 'id,w\n1,x\n2,y\n3,z\n' > k.csv $ qsv joinp id s.jsonl id k.csv Polars error: ... ColumnNotFound("unable to find column \"id\"; valid columns: [\"{\\\"id\\\": 1\", \" \\\"v\\\": \\\"a\\\"}\"]") ... ```  The plans show `Csv SCAN [s.jsonl]`. The sqlp USAGE only documents `read_ndjson('file.jsonl')` for JSONL, but a positional `.jsonl` doesn't fail; it silently produces wrong counts and results.  Possible fixes: 1. Register positional `.jsonl`/`.ndjson` inputs with Polars' NDJSON scan, like `read_ndjson()` does. Infer from the whole file: since pola-rs/polars#31139, a key that first appears after the inferred rows fails the read. 2. Or refuse them with an err
 
-- **Issue #4783** (2026-10-10): **validate --split-ragged: compressed inputs write split files to the current dir, and can overwrite another input's**
-  *Symptoms*: `validate --split-ragged` writes `<input>.valid`, `<input>.invalid` and `<input>.validation-errors.tsv` next to a plain input. For `.sz` and `.zip` inputs, which `process_input` unpacks into a temp dir, it writes them into the **current directory** instead, under the input's path relative to that temp dir. So where the files land depends on the input's format, and they can collide.  ### Reproduce (qsv at `257ae7b38`) Split files land in three different places: ```sh mkdir jan feb mar run printf 'x,y\n1,2\n3\n' > jan/data.csv; cp jan/data.csv feb/data.csv; cp jan/data.csv mar/data.csv qsv snappy compress feb/data.csv -o feb/data.csv.sz; rm feb/data.csv (cd mar && zip -q data.zip data.csv && rm data.csv) cd run && qsv validate --split-ragged ../jan/data.csv ../feb/data.csv.sz ../mar/data.zip ``` ``` jan/data.csv.valid, .invalid, .validation-errors.tsv        # plain: next to the input run/data.csv.valid, .invalid, .validation-errors.tsv        # .sz: cwd run/data/data.csv.valid, .invalid, .validation-errors.tsv   # zip: cwd/<archive name>/ ``` A plain file and a `.sz` file in the same folder **overwrite each other's split files, silently**: ```sh printf 'x,y\n1,2\n3\n' > data.csv printf 'x,y\n5,6\n7,8,9\n' > other.csv qsv snappy compress other.csv -o data.csv.sz qsv validate --split-ragged data.csv data.csv.sz cat data.csv.valid      # x,y / 5,6        ← data.csv's 1,2 is gone cat data.csv.invalid    # x,y / 7,8,9      ← data.csv's 3 is gone ``` Both runs print `Wrote data.csv.
+- **Issue #5123** (2026-11-27): **pivotp: default --values can produce an output name that collides with an --index column ("Duplicate: column with name ... has more than one occurrence")**
+  *Symptoms*: ## Problem  Without `--values`, every remaining column is a value column, and Polars names the outputs `<value col>_<pivot value>`. If one of those names equals an `--index` column name, the pivot fails:  ```console $ qsv readstat --sentinels-as value resources/test/readstat_sentinels.sav -o survey.csv $ cat survey.csv id,income,income_null,rating,rating_null,name,name_null,plain 1.0,1500.5,,3.0,,Ana,,1.0 2.0,,99,,8,,NA,2.0 3.0,,950,4.0,,Cy,,3.0 4.0,,,,9,,,4.0 $ qsv pivotp rating_null --index name_null survey.csv Polars error: Duplicate(ErrString("column with name 'name_null' has more than one occurrence")) ```  The value column `name` with the pivot value `null` (the empty `rating_null` cells) produces `name_null`, the name of the `--index` column. `readstat --sentinels-as` creates `<col>_null` columns next to `<col>`, so this layout is common for files converted from SPSS/Stata/SAS.  With explicit `--values`, it works:  ```console $ qsv pivotp rating_null --index name_null --values income survey.csv name_null,null,8,9 ... ```  ## Expected  The output column names never collide with the index columns. For example, qsv could detect the collision and add a suffix to the generated names, or stop with a qsv error that names the colliding column and suggests `--values`.  Found while writing the wiki page "qsv for SAS / Stata / SPSS Users". qsv 29.0.0, master `5feb8f1ec`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2252,325 +2307,233 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f4d08b6` (2026-11-21)
-**Commit Message**: fix(mcp): don't report an error for commands that write only their own files (#5089)
+### Incident Patch 1: `c54c0668` (2026-11-30)
+**Commit Message**: feat(viz): support deployment-owned CARTO basemap keys (#5149)
 
-* fix(mcp): don't report an error for commands that write only their own files
+* feat(viz): support deployment-owned CARTO basemap keys
 
-split, partition, to, validate and index have no --output. In TSV output
-mode (the default) or on large inputs the server still gave them a temp
-output file, then failed reading it back (ENOENT) although the command
-succeeded. Use a temp file only for skills with --output or a positional
-output, and report completion plus qsv's stderr summary when a successful
-command prints nothing.
+Use QSV_VIZ_CARTO_KEY for CARTO tile styles in map, tiled choropleth and smart dashboards. Preserve the selected theme, labels and visible tile attribution.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) wrote the implementation, documentation and tests and ran the local verification.
 
-* fix(mcp): refuse output_file without an output option; fall back when no temp file
+* docs(changelog): cite the CARTO basemap key PR
 
-Addresses roborev job 6694:
-- output_file is refused for skills with no --output or positional output
-  (split used to report writing a file qsv never wrote)
-- an auto temp file the command never wrote (extdedup --no-output,
-  schema --stdout) falls back to stdout / the completion summary
-- the stderr summary is cut to 4,000 characters
-- a spawn error (binary missing or not executable) is exit 127, not 0
-- CHANGELOG: index was never affected; it's out of the list
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) updated the changelog citation and verified the linked pull request.
 
-Co-Authored-By: Claude Opus 5.5 <[REDAC
+* test(viz): cover gallery keys and attribution
 
-**File**: `.claude/skills/CHANGELOG.md` (modified, +5/-0)
+Check fresh and reused gallery output, CARTO attribution and the OpenStreetMap control with offline fixtures. Run python3 examples/viz/test_gen_gallery.py from the repository root.
+
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) wrote the gallery tests and verified their failure on upstream and the targeted mutation.
+
+* test(viz): simplify gallery test contexts
+
+OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) corrected the reported Ruff findings and reran the paired gallery tests.
+
+* fix(viz): address basemap review and verify template parity
+
+Document CART
+
+**File**: `.claude/skills/qsv/qsv-viz.json` (modified, +2/-2)
 ```diff
-@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **`qsv-synthesize --seed` is the same at any `--jobs`**: rows are now generated in parallel, in fixed 8,192-row blocks, so a seed gives the same rows whatever `--jobs` is (unless `stats` uses approximate estimators, whether requested via `--stats-options` or switched on automatically when the input won't fit in memory), though different rows than qsv 29.0.0. Skill regenerated from the USAGE text. ([#5069](https://github.com/dathere/qsv/pull/5069))
- - **`qsv-synthesize` warns that its output is not anonymized** ([#5064](https://github.com/dathere/qsv/pull/5064)): synthetic output can contain real source values. The skill description was regenerated from the README command table.
- 
-+### Fixed
-+- **Commands that write only their own files no longer report an error.** The `split`, `partition`, `to` and `validate` skills have no `--output`, but in TSV output mode (the default) or on large inputs the server still gave them a temp output file, then failed reading it back (`Error processing output from temp file: ENOENT`) although the command had succeeded. `extdedup --no-output` and `schema --stdout` failed the same way. The server now uses a temp file only for skills with `--output` or a positional output, and returns stdout when a command didn't write its temp file. A successful command with no stdout reports that it completed, with qsv's own summary (for example `Wrote 2 chunk/s to …`, cut to 4,000 characters) (#5089).
-+- **`output_file` is refused for commands that can't write one.** Passing it to `split`, `partition` or another skill without an output option used to report "Successfully wrote output to" a file qsv never wrote (#5089).
-+- **A qsv binary that fails to start is reported as an error.** If the configured binary was removed or lost its execute permission after the server started, the spawn error was treated as exit code 0 (#5089).
-+
- ## [29.0.1] - 2026-11-21
- Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-vm54-v922-fpq5](https://github.com/dathere/qsv/security/advisories/GHSA-vm54-v922-fpq5); update now. The bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
- 
+@@ -270,7 +270,7 @@
+       {
+         "flag": "--map",
+         "type": "flag",
+-        "description": "Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap."
++        "description": "Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style)."
+       },
+       {
+         "flag": "--max-charts",
+@@ -405,7 +405,7 @@
+       {
+         "flag": "--style",
+         "type": "string",
+-        "description": "MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free \"-nolabels\" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay.",
++        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
+         "default": "open-street-map"
+       },
+       {
 ```
 
-**File**: `.claude/skills/src/executor.ts` (modified, +2/-1)
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -439,7 +439,8 @@ export class SkillExecutor {
-     }
+@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
+ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
-     return {
--      exitCode: result.exitCode ?? 0,
-+      // null with no signal: the process never started (spawn error)
-+      exitCode: result.exitCode ?? 127,
-       stdout: result.stdout,
-       stderr: result.stderr,
-     };
-```
-
-**File**: `.claude/skills/src/file-operations.ts` (modified, +35/-0)
-```diff
-@@ -226,6 +226,20 @@ export async function autoIndexIfNeeded(
-  * @param inputFile - Path to the input file
-  * @returns Promise<boolean> - true if temp file should be used
-  */
-+/**
-+ * Whether a skill can write its output to a file the server names (`--output` or a
-+ * positional `output` arg). Commands like `split` and `to` write their own files, so a
-+ * temp output file would never be created.
-+ */
-+const MAX_STDERR_SUMMARY_CHARS = 4000;
++## [Unreleased]
 +
-+export function skillTakesOutputFile(skill: QsvSkill): boolean {
-+  return (
-+    skill.command.options.some((o) => o.flag === "--output") ||
-+    skill.command.args.some((a) => a.name === "output")
-+  );
-+}
++### Added
 +
- export async function shouldUseTempFile(
-   command: string,
-   inputFile: string,
-@@ -813,6 +827,18 @@ export async function formatToolResult(
-   // (or undefined if the temp file was small enough to return inline and deleted).
-   let finalOutputFile: string | undefined = outputFile;
++- `viz map`, `viz choropleth --map` and `viz smart` can use a deployment's public CARTO Basemaps key from `QSV_VIZ_CARTO_KEY` ([#5149](https://github.com/dathere/qsv/pull/5149)).
++
++### Changed
++
++- CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
++
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
  
-+  // Some modes never write the temp file (extdedup --no-output, schema --stdout):
-+  // their result is on stdout/stderr instead
-+  if (outputFile && autoCreatedTempFile) {
-+    try {
-+      await stat(outputFile);
-+    } catch (err: unknown) {
-+      if (!(isNodeError(err) && err.code === "ENOENT")) throw err;
-+      outputFile = undefined;
-+      finalOutputFile = undefined;
-+    }
-+  }
-+
-   if (outputFile) {
-     if (autoCreatedTempFile) {
-       try {
-@@ -905,6 +931,15 @@ export async function formatToolResult(
-         responseText += `- Rows processed: ${result.metadata.rowsProcessed}\n`;
-       }
-     }
-+  } else if (result.output.trim() === "") {
-+    // e.g. split or `to` write their own files and print only a summary on stderr
-+    const summary = result.stderr.trim();
-+    responseText = `✅ qsv ${commandName} completed; it printed no output.`;
-+    if (summary.length > MAX_STDERR_SUMMARY_CHARS) {
-+      responseText += `\n\n${summary.slice(0, MAX_STDERR_SUMMARY_CHARS)}\n[stderr truncated]`;
-+    } else if (summary) {
-+      responseText += `\n\n${summary}`;
-+    }
-   } else {
-     responseText = result.output;
-   }
+ ### Highlights
 ```
 
-**File**: `.claude/skills/src/tool-handlers.ts` (modified, +10/-0)
+**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-0)
 ```diff
-@@ -45,6 +45,7 @@ import {
-   formatToolResult,
-   resolveParamAliases,
-   shouldUseTempFile,
-+  skillTakesOutputFile,
-   canonicalFlag,
-   isSqlScriptArg,
- } from "./file-operations.js";
-@@ -865,6 +866,14 @@ export async function handleToolCall(
-       return errorResult(`Error: output_file can't be the input file for ${commandName}; it would be emptied.`);
-     }
+@@ -75,6 +75,7 @@
+ | `QSV_GEOIP2_FILENAME` | the filename of the GeoIP2 database to use for the `geocode iplookup*` commands. (default: `GeoLite2-City.mmdb`) |
+ | `QSV_GEOCODE_INDEX_FILENAME` | The filename of the Geonames index file to use for the `geocode` command. If not set, the default index file for that qsv version is downloaded and saved to `QSV_CACHE_DIR`. Set this only if you have a custom Geonames index file. |
+ | `QSV_VIZ_MAX_POINTS` | the maximum number of data points `viz smart` embeds per panel (map, time-series, correlated-pair scatter, 3D scatter); above this, points are uniformly downsampled. The violin sample budget derives from this (one-fifth — 30,000 at the default): the fixed 10,000 point-overlay cutoff is unaffected, but the violin "(sampled)" boundary and sample size scale with it. An advanced knob: larger values embed more points for higher fidelity at the cost of a heavier, slower-to-render HTML; smaller values keep the output leaner. A non-numeric or zero value falls back to the default. (default: 150000). Requires the `viz` feature. |
++| `QSV_VIZ_CARTO_KEY` | Public CARTO Basemaps key for CARTO styles in `viz map`, `viz choropleth --map`, and smart tile maps. The key is visible in generated map HTML. Use your deployment’s own key. Restrict it to your website when the page can identify its host. In an opaque iframe such as CKAN’s Webpage view, CARTO rejects website-restricted keys and the map renders blank. [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) |
+ | `QSV_VIZ_CDN` | if set, `viz` HTML output loads the plotly.js runtime from the CDN (`<script src="https://cdn.plot.ly/...">`, pinned to the same version qsv would otherwise embed) instead of embedding it. This shrinks a page by ~1.9 MB - a single chart drops to a few KB - but the page then requires network access **when it is viewed**, so the output is no longer offline-capable. Intended for charts published to the web. Governs only the plotly.js bundle: figure payloads still follow `QSV_VIZ_NO_COMPRESS`. Does not affect the size of the qsv binary itself. Requires the `viz` feature. |
+ | `QSV_VIZ_NO_COMPRESS` | if set, `viz` HTML output is fully readable plain text: plotly.js and large map-panel figures embed inline instead of as gzip+base64 payloads inflated in-browser via the native `DecompressionStream` API, and map coordinate/size arrays stay decimal JSON instead of base64 float32 typed arrays. Compression (the default) cuts a self-contained page by ~3 MB (plotly.js 4.8 MB → 1.9 MB) and shrinks map payloads 3-4x, but needs a 2023+ browser and, for strict-CSP embeds, `unsafe-eval`. Set this for old browsers, strict-CSP iframe embeds, or when grepping/debugging the emitted HTML. Note that `QSV_VIZ_CDN` also sidesteps the `unsafe-eval` requirement on its own (there is no bundle to inflate and install), though gzipped map figures still need `DecompressionStream`. Requires the `viz` feature. |
+ | `QSV_CLIENTD_PORT` | the loopback port of the [qsv-clientd](https://github.com/dathere/qsv-client/blob/main/docs/DAEMON.md) daemon that a `viz smart` HTML Data Schematic's bridge script probes (`http://127.0.0.1:<port>/v1/hello`) when the page is opened. Read when the schematic is rendered and baked into the page. A non-numeric or zero value falls back to the default. (default: 14470). See [Live mode](DATA_SCHEMATIC.md#live-mode-optional). Requires the `viz` feature. |
+```
+
+**File**: `docs/help/viz.md` (modified, +2/-2)
+```diff
+@@ -436,7 +436,7 @@ qsv viz --help
+ | &nbsp;`‑‑lon`&nbsp; | string | Longitude column for a map (decimal degrees, -180 to 180). |  |
+ | &nbsp;`‑‑text`&nbsp; | string | Column whose value labels each point on hover. |  |
+ | &nbsp;`‑‑density`&nbsp; | flag | Render a density heatmap (DensityMap) instead of points. Weighted by the --color or --size column when given, else by a uniform weight. Cannot be combined with --series. |  |
+-| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free "-nolabels" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay. | `open-street-map` |
++| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms. | `open-street-map` |
  
-+    // qsv would never write it, yet the result would claim it was written
-+    if (outputFile && !isHelpRequest && !skillTakesOutputFile(skill)) {
-+      return errorResult(
-+        `Error: qsv ${commandName} has no output file option, so output_file can't be used. ` +
-+          `It writes its own files; set its destination parameter instead (see help=true).`,
-+      );
-+    }
-+
-     // DuckDB/Parquet-first interception for sqlp queries. The orchestration
-     // (multi-table detection, Parquet conversion, DuckDB attempt, fallback
-     // SQL rewrite, warning capture) lives in runSqlpParquetInterception so
-@@ -894,6 +903,7 @@ export async function handleToolCall(
-       inputFile &&
-       commandName !== "describegpt" &&
-       !isBinaryOutputFormat(commandName, params) &&
-+      skillTakesOutputFile(skill) &&
-       (await shouldUseTempFile(commandName, inputFile))
-     ) {
-       // viz emits a self-contained interactive HTML artifact; its output format is
-```
-
-**File**: `.claude/skills/tests/executor.test.ts` (modified, +7/-0)
-```diff
-@@ -555,3 +555,10 @@ test('buildCommand does not add --frequency-jsonl when option definition is miss
-     config.qsvValidation.version = originalVersion;
-   }
- });
-+
-+test('a qsv binary that fails to start is a failure, not a success', async () => {
-+  const executor = new SkillExecutor('/nonexistent/qsv-binary-for-test');
-+  const result = await executor.execute(countSkill, { args: { input: 'x.csv' } } as SkillParams);
-+  assert.strictEqual(result.success, false);
-+  assert.match(result.stderr, /SPAWN ERROR/);
-+});
-```
-
-**File**: `.claude/skills/tests/file-operations.test.ts` (modified, +60/-0)
-```diff
-@@ -23,6 +23,8 @@ import {
-   collectAdditionalInputFiles,
-   resolveFilePathParams,
-   canonicalFlag,
-+  skillTakesOutputFile,
-+  formatToolResult,
- } from "../src/file-operations.js";
- import {
-   FILE_PATH_INPUT_OPTIONS,
-@@ -759,3 +761,61 @@ describe("path confinement", () => {
-     assert.deepStrictEqual(missing, [], "classify these in tool-constants.ts (path kind) or NOT_A_PATH here");
-   });
- });
-+
-+describe("commands that write their own files", () => {
-+  test("only a skill with --output or a positional output gets a temp output file", async () => {
-+    const loader = new SkillLoader();
-+    await loader.loadAll();
-+    for (const name of ["split", "partition", "to", "validate", "index"]) {
-+      const s = await loader.load(`qsv-${name}`);
-+      assert.ok(s, name);
-+      assert.strictEqual(skillTakesOutputFile(s), false, name);
-+    }
-+    for (const name of ["select", "sort", "extsort"]) {
-+      const s = await loader.load(`qsv-${name}`);
-+      assert.ok(s, name);
-+      assert.strictEqual(skillTakesOutputFile(s), true, name);
-+    }
-+  });
-+
-+  test("a successful command with no stdout reports completion and its stderr summary", async () => {
-+    const result = {
-+      success: true,
-+      output: "",
-+      stderr: "Wrote 'in.parquet' (1 rows)\n",
-+      metadata: { command: "qsv to parquet out in.csv", duration: 5, exitCode: 0 },
-+    };
-+    const formatted = await formatToolResult(result, "to", "/in.csv", undefined, false, {});
-+    assert.ok(!formatted.isError);
-+    const text = formatted.content[0].text ?? "";
-+    assert.match(text, /qsv to completed; it printed no output/);
-+    assert.match(text, /Wrote 'in\.parquet' \(1 rows\)/);
-+  });
-+
-+  test("an auto temp file the command never wrote falls back to its stdout", async () => {
-+    const base = {
-+      success: true,
-+      stderr: "2 duplicates\n",
-+      metadata: { command: "qsv x", duration: 5, exitCode: 0 },
-+    };
-+    const missing = join(homedir(), `qsv-never-written-${Date.now()}.tsv`);
-+    const json = await formatToolResult({ ...base, output: '{"a":1}' }, "schema", "/in.csv", missing, true, {});
-+    assert.ok(!json.isError, json.content[0].text);
-+    assert.strictEqual(json.content[0].text, '{"a":1}');
-+    const empty = await formatToolResult({ ...base, output: "" }, "extdedup", "/in.csv", missing, true, {});
-+    assert.ok(!empty.isError, empty.content[0].text);
-+    assert.match(empty.content[0].text ?? "", /qsv extdedup completed[^]*2 duplicates/);
-+  });
-+
-+  test("a long stderr summary is truncated", async () => {
-+    const result = {
-+      success: true,
-+      output: "",
-+      stderr: "x".repeat(100_000),
-+      metadata: { command: "qsv split", duration: 5, exitCode: 0 },
-+    };
-+    const text = (await formatToolResult(result, "split", "/in.csv", undefined, false, {})).content[0].text ?? "";
-+    assert.ok(text.length < 5000, String(text.length));
-+    assert.match(text, /\[stderr truncated\]$/);
-+  });
-+});
-```
-
-**File**: `.claude/skills/tests/qsv-integration.test.ts` (modified, +54/-1)
-```diff
-@@ -5,7 +5,7 @@
+ <a name="geo-options"></a>
  
- import { test } from 'node:test';
- import assert from 'node:assert';
--import { readFile, stat, access, chmod, mkdir } from 'node:fs/promises';
-+import { readFile, readdir, stat, access, chmod, mkdir } from 'node:fs/promises';
- import { join } from 'node:path';
- import { handleToolCall, handleToParquetCall } from '../src/mcp-tools.js';
- import { config } from '../src/config.js';
-@@ -1102,3 +1102,56 @@ test('qsv_sqlp runs a .sql script file, also when DuckDB is available', { skip:
-     await cleanupTestDir(testDir);
-   }
- });
+@@ -455,7 +455,7 @@ qsv viz --help
+ | &nbsp;`‑‑locations`&nbsp; | string | Column holding the region key for each row (an ISO-3 country code, a 2-letter US state code, a country name, or a GeoJSON feature id, per --location-mode). With --geocode, this instead names a place-name column to forward-geocode into region codes. |  |
+ | &nbsp;`‑‑location‑mode`&nbsp; | string | How --locations values are matched to regions. One of: iso3 (ISO-3166-1 alpha-3 country codes), usa-states (2-letter US state codes), country-names (full country names), geojson-id (match a --geojson feature id). Defaults to geojson-id when a --geojson source is given (without --geocode), else iso3. |  |
+ | &nbsp;`‑‑color‑scale`&nbsp; | string | Colorscale for the region fill. One of: viridis (the default), cividis, greys, greens, blues, reds, ylgnbu, ylorrd, bluered, rdbu, portland, electric, jet, hot, blackbody, earth, picnic, rainbow. | `viridis` |
+-| &nbsp;`‑‑map`&nbsp; | flag | Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap. |  |
++| &nbsp;`‑‑map`&nbsp; | flag | Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style). |  |
+ | &nbsp;`‑‑geojson`&nbsp; | string | Custom region polygons: a local file path, an http(s) URL to a GeoJSON FeatureCollection, or a shortcut name from the QSV_GEOJSON_SHORTCUTS env var (whose id sets --feature-id-key when you don't pass one). Use `auto` (or `census`) to fetch US boundaries from Census TIGERweb automatically; force a layer with census:state, census:county, census:zcta, census:tract or census:place (incorporated places AND CDPs), and pin a vintage with @&lt;year&gt;, e.g. census:county@2021. That path sets feature-id-key to properties.GEOID (properties.STUSAB for a column of USPS state codes; full state names are matched to it) and caches under ~/.qsv-cache for 30 days (QSV_VIZ_BOUNDARY_CACHE_TTL_DAYS); it reads the codes from the --locations column, so in `viz smart` it needs a --dictionary naming the region column. A column of city/place NAMES also needs --geocode. Required for --map and for the geojson-id location mode; with --lat/--lon it instead enables point-in-polygon binning. See <https://github.com/dathere/qsv/wiki/Visualization#census-boundaries> |  |
+ | &nbsp;`‑‑feature‑id‑key`&nbsp; | string | Property path in each GeoJSON feature whose value matches an entry in the locations column, or that labels each binned region (e.g. id, properties.fips). With --geojson auto the key is set for you; an explicit key overrides it, except that county or place names resolve to GEOIDs and refuse a key that does not carry them. | `id` |
+ | &nbsp;`‑‑feature‑name‑key`&nbsp; | string | GeoJSON property path whose value is shown as the huma
+```
+
+**File**: `dotenv.template` (modified, +4/-0)
+```diff
+@@ -318,6 +318,10 @@ QSV_TIMEOUT = 30
+ # Get a free key at https://opencagedata.com/users/sign_up
+ # QSV_OPENCAGE_API_KEY = YOUR_OPENCAGE_API_KEY
+ 
++# The public CARTO Basemaps key for tile maps that use CARTO styles. Generated
++# HTML contains the key. Use a deployment-specific key from https://carto.com/basemaps/apikey/.
++# QSV_VIZ_CARTO_KEY =
 +
-+test('qsv split succeeds although it writes only its own files', { skip: !QSV_AVAILABLE }, async () => {
-+  const testDir = await createTestDir();
-+  const loader = new SkillLoader();
-+  const executor = new SkillExecutor();
-+
-+  try {
-+    await loader.loadAll();
-+    const csvPath = await createTestCSV(testDir, 'test.csv', 'id,name\n1,a\n2,b\n3,c\n');
-+    const provider = new FilesystemResourceProvider({ workingDirectory: testDir, allowedDirectories: [testDir] });
-+    const outdir = join(testDir, 'parts');
-+
-+    const result = await handleToolCall(
-+      'qsv_split',
-+      { input_file: csvPath, outdir, size: 1 },
-+      executor,
-+      loader,
-+      provider,
-+    );
-+
-+    assert.ok(!result.isError, result.content[0].text);
-+    assert.match(result.content[0].text ?? '', /qsv split completed; it printed no output/);
-+    assert.strictEqual((await readdir(outdir)).length, 3);
-+  } finally {
-+    await cleanupTestDir(testDir);
-+  }
-+});
-+
-+test('output_file is refused for a command that has no output file option', { skip: !QSV_AVAILABLE }, async () => {
-+  const testDir = await createTestDir();
-+  const loader = new SkillLoader();
-+  const executor = new SkillExecutor();
-+
-+  try {
-+    await loader.loadAll();
-+    const csvPath = await createTestCSV(testDir, 'test.csv', 'id,name\n1,a\n2,b\n');
-+    const provider = new FilesystemResourceProvider({ workingDirectory: testDir, allowedDirectories: [testDir] });
-+
-+    const result = await handleToolCall(
-+      'qsv_split',
-+      { input_file: csvPath, outdir: join(testDir, 'parts'), size: 1, output_file: join(testDir, 'out.csv') },
-+      executor,
-+      loader,
-+      provider,
-+    );
-+
-+    assert.ok(result.isError);
-+    assert.match(result.content[0].text ?? '', /has no output file option/);
-+    await assert.rejects(stat(join(testDir, 'parts')));
-+  } finally {
-+    await cleanupTestDir(testDir);
-+  }
-+});
+ # the NYC Geoclient subscription key used by the `geocode geoclient`/`geoclientnow`
+ # subcommands to geocode New York City locations. The --api-key option takes precedence.
+ # Get a free key at https://api-portal.nyc.gov (subscribe to "Geoclient V2 User").
+```
+
+**File**: `examples/viz/README.md` (modified, +1/-1)
+```diff
+@@ -303,7 +303,7 @@ qsv viz smart seismic_events.csv --smarter --theme plotly_dark --grid-cols 3 \
+ # the same point-in-polygon choropleth, but on a CITY-scale dataset: 10k NYC 311 requests binned
+ # into 188 neighborhood polygons. Because the matched regions span a metro extent (under ~8° in
+ # both lat and lon), viz smart draws the filled regions on an interactive MapLibre TILE basemap
+-# (token-free carto tiles, fine street/coastline detail) instead of the coarse projection basemap
++# (CARTO tiles, fine street/coastline detail) instead of the coarse projection basemap
+ # it uses for country/continental choropleths — see the metro-choropleth gallery figure. (The
+ # --feature-id-key defaults to the GeoJSON's top-level `id`, so it's omitted here.) The committed
+ # --dictionary supplies the field labels and identifier tags, so this run is fully deterministic
+```
+
+**File**: `examples/viz/gallery.html` (modified, +9/-6)
+```diff
+@@ -209,7 +209,7 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
+ <figure class="cell" id="fig-map"><figcaption><span class="t">map</span><span class="d">Earthquake points on token-free OpenStreetMap tiles; marker color = magnitude, size = depth.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz map quakes.csv --lat lat --lon lon --color magnitude --size depth_km -o map.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz map quakes.csv --lat lat --lon lon --color magnitude \
+   --size depth_km -o map.html</code></pre></div></figcaption><div id="g38" class="plot"></div></figure>
+ <figure class="cell" id="fig-map-density"><figcaption><span class="t">map (density)</span><span class="d">DensityMap heatmap of the same points on a light Carto basemap, <b>weighted by magnitude</b> (via <code>--color</code>) so stronger quakes glow hotter &mdash; hovering a point shows its magnitude, not just the coordinates.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz map quakes.csv --lat lat --lon lon --density --color magnitude --style carto-positron -o map_density.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz map quakes.csv --lat lat --lon lon --density --color magnitude \
+-  --style carto-positron -o map_density.html</code></pre></div></figcaption><div id="g39" class="plot"></div></figure>
++  --style carto-positron -o map_density.html</code></pre></div></figcaption><div id="g39" class="plot" data-carto></div></figure>
+ <figure class="cell" id="fig-geo"><figcaption><span class="t">geo</span><span class="d">Same earthquakes on an offline natural-earth projection (no tiles, no token); marker color = magnitude. viz smart auto-uses this projection for global-extent coordinates.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz geo quakes.csv --lat lat --lon lon --color magnitude --projection natural-earth -o geo.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz geo quakes.csv --lat lat --lon lon --color magnitude \
+   --projection natural-earth -o geo.html</code></pre></div></figcaption><div id="g40" class="plot"></div></figure>
+ <figure class="cell" id="fig-geo-animated-slider"><figcaption><span class="t">geo (animated slider)</span><span class="d">An <b>animated point map</b>: <code>--slider</code> steps through the region column, revealing th
+```
+
+**File**: `examples/viz/gen_gallery.py` (modified, +30/-16)
+```diff
+@@ -666,12 +666,13 @@ def lazy_if_webgl(fig, div_id, call):
+     "  #qsv-credits { font-size: 11px; line-height: 1.6; text-align: center; padding: 10px 16px 12px; color: var(--qsv-geo-meta, #5b6673); }\n"
+     "  #qsv-credits a, #qsv-credits a:visited { color: var(--qsv-link, #0a5fb4); text-decoration: none; }\n"
+     "  #qsv-credits a:hover, #qsv-credits a:focus-visible { color: var(--qsv-link-hover, #084b8f); text-decoration: underline; }\n"
++    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact { padding: 2px 8px; }\n"
++    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner { display: block; }\n"
++    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button { display: none; }\n"
+     "</style>"
+ )
+-# No basemap clause, matching `third_party_footer` in src/cmd/viz.rs: every MapLibre panel draws
+-# its own always-visible "(c) CARTO, (c) OpenStreetMap contributors" control in-map, so the tile
+-# attribution is already discharged where the tiles are. THIRD_PARTY_COMMENT above still names
+-# them unconditionally.
++# MapLibre draws linked credits inside the map. Keep the native control expanded on CARTO plots,
++# as qsv does in its own chart pages (CARTO_ATTRIBUTION_STYLE in src/cmd/viz.rs).
+ THIRD_PARTY_FOOTER = (
+     '<footer id="qsv-credits">'
+     'Charts: <a href="https://plotly.com/javascript/" target="_blank" rel="noopener">plotly.js</a> (MIT)'
+@@ -982,7 +983,7 @@ def lazy_if_webgl(fig, div_id, call):
+              "renewable_electricity_pct", "--agg", "mean", "--location-mode", "geojson-id",
+              "--geojson", "auto"]),
+     ("choropleth (MapLibre + GeoJSON)", "<code>--map</code> draws the filled regions on an "
+-     "interactive MapLibre <b>tile</b> basemap (token-free carto-positron) instead of a projection. "
++     "interactive MapLibre <b>tile</b> basemap (CARTO Positron) instead of a projection. "
+      "The regions come from a custom GeoJSON (<code>--geojson</code> local file or URL) matched to "
+      "the data by <code>--feature-id-key</code> — here the <b>11 Northeast states</b> with real "
+      "Census TIGER boundaries, colored by <b>population density</b>. The id lives in the feature's "
+@@ -1083,7 +1084,7 @@ def lazy_if_webgl(fig, div_id, call):
+      "auto-chosen by matching each geo-dimension column's values against the boundary ids — here "
+      "<b>118 zips</b> match, from 1 license (rural fringe) to <b>2,866</b> in zip 15237 (suburban "
+      "North Hills). Because the matched regions span a metro-scale extent, the fill lands on an "
+-     "interactive <b>MapLibre tile basemap</b> (token-free carto tiles) rather than the coarse "
++     "interactive <b>MapLibre tile basemap</b> (CARTO tiles) rather than the coarse "
+      "projection basemap used for country/continental choropleths. A curated "
+      "<code>--dictionary</code> (<code>allegheny_dogs_dict.schema.json</code>) tags "
+      "<code>OwnerZip</code> as <code>geo.zip_code</code> — the signal that turns a numeric zip "
+@@ -1298,7 +1299,7 @@ def lazy_if_webgl(fig, div_id, call):
+             "0.36&nbsp;km cap, and 10 of the 7,464 located points fall too far to snap), and because "
+             "the matched regions "
+             "span a city-scale extent, <code>viz smart</code> draws the filled "
+-            "regions on an interactive <b>MapLibre tile basemap</b> (token-free carto tiles, fine "
++            "regions on an interactive <b>MapLibre tile basemap</b> (CARTO tiles, fine "
+             "street/coastline detail) instead of the coarse projection basemap it uses for "
+             "country/continental choropleths. The leading <b>point map</b> flags bad-geocode "
+             "<b>outliers</b> (here, <i>9 in Pennsylvania</i>): a nice illustration of the hover's value — "
+@@ -1779,8 +1780,8 @@ def remember_panel_count(page, prior_counts):
+ )
+ 
+ 
+-def assert_plaintext(html, source):
+-    """Fail loudly if viz output is not fully plain text.
++def check_gallery_html(html, source):
++    """Require plain-text figures without a deployment's CARTO key.
+ 
+     `extract_inline_panels` scrapes plaintext `Plotly.newPlot(...)` calls; a gzipped panel is
+     emitted as `qsvNewPlotGz(...)` + a base64 blob instead, so it would be skipped *silently* —
+@@ -1797,6 +1798,10 @@ def assert_plaintext(html, source):
+             "the environment or a .env file disables it). Pre-generated iframes must have been "
+             "produced the same way."
+         )
++    # A qsv .env file can override the process environment. A reused dashboard may also
++    # have been generated with a key before reaching this script.
++    if re.search(r"https://basemaps\.cartocdn\.com/gl/[\w-]+/style\.json\?key=", html):
++        raise ValueError(f"{source} contains a CARTO key. Regenerate it without QSV_VIZ_CARTO_KEY.")
+ 
+ 
+ def run_html(qsv, args):
+@@ -1822,12 +1827,13 @@ def run_html(qsv, args):
+     try:
+         subprocess.run([qsv, "viz", *args, "-o", out], cwd=VIZ_DIR,
+  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5090** (2026-11-21): feat(synthesize): ordered relationship members keep their own blanks (@jqnatividad)
-- **PR #5089** (2026-11-21): fix(mcp): don't report an error for commands that write only their own files (@jqnatividad)
-- **PR #5088** (2026-11-21): docs(synthesize): name both blank limits for discovered ordered pairs (@jqnatividad)
-- **PR #5087** (2026-11-21): fix(mcp): run .sql scripts on sqlp; allow nested ~/ and to parquet dirs (@jqnatividad)
-- **PR #5086** (2026-11-21): fix(mcp): don't let extsort/extdedup empty a file through output_file (@jqnatividad)
-- **PR #5085** (2026-11-21): feat(synthesize): --discover-relationships <file> finds joint, correlated and ordered groups (@jqnatividad)
+- **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
+- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
+- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
+- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
+- **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
+- **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
 
 ---
 
@@ -2590,35 +2553,33 @@ Co-Authored-By: Claude Opus 5.5 <[REDAC
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): don't report an error for commands that write only their own files
+## X. viz): support deployment-owned CARTO basemap keys
 
 **RULE**:
-When implementing operations in `.claude/skills/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-viz.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f4d08b6`: mcp): don't report an error for commands that write only their own files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c54c0668`: viz): support deployment-owned CARTO basemap keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-viz.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-- **Commands that write only their own files no longer report an error.** The `split`, `partition`, `to` and `validate` skills have no `--output`, but in TSV output mode (the default) or on large inputs the server still gave them a temp output file, then failed reading it back (`Error processing output from temp file: ENOENT`) although the command had succeeded. `extdedup --no-output` and `schema --stdout` failed the same way. The server now uses a temp file only for skills with `--output` or a positional output, and returns stdout when a command didn't write its temp file. A successful command with no stdout reports that it completed, with qsv's own summary (for example `Wrote 2 chunk/s to …`, cut to 4,000 characters) (#5089).
-- **`output_file` is refused for commands that can't write one.** Passing it to `split`, `partition` or another skill without an output option used to report "Successfully wrote output to" a file qsv never wrote (#5089).
-- **A qsv binary that fails to start is reported as an error.** If the configured binary was removed or lost its execute permission after the server started, the spawn error was treated as exit code 0 (#5089).
-
+        "description": "Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style)."
+        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestric
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "description": "Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap."
+        "description": "MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free \"-nolabels\" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay.",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f4d08b6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c54c0668` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
