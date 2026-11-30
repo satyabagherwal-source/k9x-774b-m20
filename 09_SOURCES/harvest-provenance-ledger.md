@@ -14694,3 +14694,6 @@ Every entry in this ledger must capture:
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `abd6e301` | Multi-dimensional audit evidence | 2026-11-30T15:44:04.413Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `a01f35f3` | Multi-dimensional audit evidence | 2026-11-30T15:44:13.353Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `511d0652` | Multi-dimensional audit evidence | 2026-11-30T15:44:17.783Z |
+| `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-11-30T15:53:35.380Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `34810b99` | Multi-dimensional audit evidence | 2026-11-30T15:53:42.833Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `cbd0c1d1` | Multi-dimensional audit evidence | 2026-11-30T15:53:46.428Z |

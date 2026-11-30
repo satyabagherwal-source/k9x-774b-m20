@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T15:44:25.496Z",
-  "total_records": 3012,
+  "last_updated": "2026-11-30T15:53:52.892Z",
+  "total_records": 3014,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1090,
+      "total": 1092,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1172,7 +1172,9 @@
         "DOM-D-5C9992DA",
         "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learnings-",
         "DOM-D-3A05DB2D",
-        "DOM-D-D07C6E5F"
+        "DOM-D-D07C6E5F",
+        "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-learnings-core-invariants"
       ]
     },
     "E": {
@@ -15465,8 +15467,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-research-knowledge-intelligence-sente.md",
       "repository": "sentence-transformers/all-mpnet-base-v2",
-      "content_hash": "17d61de1e4d85be94e1dbaa8cbb834fa6cc2822f8e2fac96ba44ef60e9d6a070",
-      "created_at": "2026-11-26T23:11:34.969Z"
+      "content_hash": "f3e60bf4c286b0b50ed20783e07acc976ba45f6da5d6f9fa09f1c4864cec0c19",
+      "created_at": "2026-11-30T15:53:35.617Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants",
@@ -15525,8 +15527,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-mpnet-base-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-learnings-research-knowledge-intellig.md",
       "repository": "hf-sentence-transformers-all-mpnet-base-v2-learnings",
-      "content_hash": "7990f76f627f3e0fb647459b525acafdc6d3ded8eae8ba0a39c5a76bbf1ac953",
-      "created_at": "2026-11-26T23:11:53.717Z"
+      "content_hash": "f64bdb783d86ca53039336d3894668f5b3fd39f4abd66c9a47947821d6360706",
+      "created_at": "2026-11-30T15:53:50.204Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants",
@@ -17798,8 +17800,8 @@
       "title": "Technical Construction Intelligence: callstack/agent-device Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-technical-construction-intelligence-callstack-agent-devic.md",
       "repository": "callstack/agent-device",
-      "content_hash": "72b0cf821b5a32a5ac70e554ec83f123dff2f3be07bbbe129cda959fecb00bd6",
-      "created_at": "2026-11-29T14:52:04.192Z"
+      "content_hash": "226b7f8708c68ba10f366277f8a536c78eb90bc623c4d3ed545cfeb79e53990e",
+      "created_at": "2026-11-30T15:53:43.286Z"
     },
     "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants",
@@ -17876,8 +17878,8 @@
       "title": "Technical Construction Intelligence: callstack-agent-device-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-learnings-technical-construction-intelligence-callstack-a.md",
       "repository": "callstack-agent-device-learnings",
-      "content_hash": "397e21943fb4e252ed085f7f0d04d92b17e2f47a6a94458868e6a762ab5a7ac5",
-      "created_at": "2026-11-29T14:52:18.962Z"
+      "content_hash": "13f3252f10e38aa805a9355b2acec113168883753664f42329f28ede5478bce0",
+      "created_at": "2026-11-30T15:53:50.917Z"
     },
     "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants",
@@ -51478,6 +51480,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-30T15:29:21.890Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: DNSControl/dnscontrol Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dnscontrol-dnscontrol-research-knowledge-intelligence-dnscontrol-dnscontrol-core.md",
+      "repository": "DNSControl/dnscontrol",
+      "content_hash": "acce24e27362401120d272b35e890c68de74abae39ed8a4909e8bab338bc7ba8",
+      "created_at": "2026-11-30T15:53:46.878Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dnscontrol-dnscontrol-learnings-research-knowledge-intelligence-dnscontrol-dnsco.md",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "content_hash": "7a42b0afd49dd1fa195a53b7b68463aa7f872e73c94261af1e7c636f708597f2",
+      "created_at": "2026-11-30T15:53:52.892Z"
     }
   }
 }

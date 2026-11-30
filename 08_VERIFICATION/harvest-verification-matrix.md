@@ -14661,3 +14661,6 @@
 | `CYCLE-20261130-UJ3S` | `2026-11-30T15:44:04.408Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11387` | Yes (`63bff381...`) |
 | `CYCLE-20261130-UQ05` | `2026-11-30T15:44:13.349Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11388` | Yes (`9d323795...`) |
 | `CYCLE-20261130-UTF7` | `2026-11-30T15:44:17.779Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11389` | Yes (`57f718e3...`) |
+| `CYCLE-20261130-6RO0` | `2026-11-30T15:53:35.376Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`8e9f84cb...`) |
+| `CYCLE-20261130-6XF0` | `2026-11-30T15:53:42.828Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11390` | Yes (`435fea2f...`) |
+| `CYCLE-20261130-706V` | `2026-11-30T15:53:46.423Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11391` | Yes (`3428ede5...`) |

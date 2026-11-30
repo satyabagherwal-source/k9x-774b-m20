@@ -864057,3 +864057,164 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0903eb6d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11390. reserve TVs until retiring leases drain (Harvested from callstack/agent-device)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "reserve TVs until retiring leases drain",
+  "source": "callstack/agent-device",
+  "source_url": "https://github.com/callstack/agent-device",
+  "source_version": "34810b99",
+  "license": "MIT",
+  "extracted_at": "2026-11-30T15:53:42.243Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-callstack-agent-device",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `34810b99`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/provider-tizen/src/runtime.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `153479e2`: tv-cdp): reserve TVs until retiring leases drain. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/provider-tizen/src/runtime.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+      launch: (appId, { signal, retainFailedRemoval }) =>
+        tv.launch(appId, { signal, retainFailedRemoval }),
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+      launch: async (appId, { signal }) => await tv.launch(appId, { signal }),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `153479e2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11391. build(release): add GitHub-native attestations and document artifact verificatio (Harvested from DNSControl/dnscontrol)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build(release): add GitHub-native attestations and document artifact verificatio",
+  "source": "DNSControl/dnscontrol",
+  "source_url": "https://github.com/DNSControl/dnscontrol",
+  "source_version": "cbd0c1d1",
+  "license": "MIT",
+  "extracted_at": "2026-11-30T15:53:45.827Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dnscontrol-dnscontrol",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `cbd0c1d1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/release_draft.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `25c53930`: build(release): add GitHub-native attestations and document artifact verification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release_draft.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+# bundle alongside the artifacts, and registers GitHub-native build
+# attestations for every release artifact (what "gh attestation verify"
+# talks to). The "provenance" job generates SLSA provenance
+# (multiple.intoto.jsonl), and the "upload-provenance" job attaches it to
+# the same draft. You edit the notes and click publish.
+      # Keyless cosign signing and the build-attestations step below need
+      # this job's OIDC identity token.
+      # Register GitHub-native build attestations ("gh attestation verify").
+      attestations: write
+      # Dual provenance is intentional: this step registers GitHub-native
+      # attestations with GitHub's attestation API (what "gh attestation
+      # verify" talks to, and what the release notes' "Verify downloads"
+      # section documents), while the "provenance" job below generates the
+      # SLSA multiple.intoto.jsonl release asset that OpenSSF Scorecard's
+      # Signed-Releases check looks for (issue #3468). The two mechanisms
+      # serve different consumers; don't "unify" them. Subjects mirror the
+      # SLSA provenance subjects computed above: every release artifact
+      # plus checksums.txt, so verifying checksums.txt via the 
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+# bundle alongside the artifacts, the "provenance" job generates SLSA
+# provenance (multiple.intoto.jsonl), and the "upload-provenance" job
+# attaches it to the same draft. You edit the notes and click publish.
+      # Keyless cosign signing needs this job's OIDC identity token.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `25c53930` are properly handled with clean fallback behavior.

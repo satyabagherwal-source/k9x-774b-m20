@@ -1105,8 +1105,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-all-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "9a6f82ca70a6c978dd59cde9291fd55bad8cfd85b10e8940a9f4133f6d363700",
-    "lastHarvestedAt": "2026-11-26T23:11:34.602Z",
+    "contentHash": "8e9f84cb7e25573659ee62f2c419d84a3c4eb9df613c20a608395484dac30027",
+    "lastHarvestedAt": "2026-11-30T15:53:35.380Z",
     "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2"
   },
   "hf-baai-bge-reranker-v2-m3": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "4e43910a",
+    "sourceVersion": "cbd0c1d1",
     "license": "MIT",
-    "contentHash": "9de288f35058bbc2fdd22bf9ec66f17402bb479cced8d81920f3007e664affaf",
-    "lastHarvestedAt": "2026-11-27T18:35:02.680Z",
+    "contentHash": "3428ede5a399659fde44de540f72d408829e8138db33b1ddab0aa73dbe2c5e6c",
+    "lastHarvestedAt": "2026-11-30T15:53:46.428Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -6103,10 +6103,10 @@
     "repository": "callstack/agent-device",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/agent-device",
-    "sourceVersion": "47e3fbe2",
+    "sourceVersion": "34810b99",
     "license": "MIT",
-    "contentHash": "0f23c7ec989874b952cde0d3cdd51456e3523372a39d3e0a24c305c60eddd5a3",
-    "lastHarvestedAt": "2026-11-29T14:52:03.723Z",
+    "contentHash": "435fea2f3803a3bd1262c5b3e6c38a44446483d757726f86a167ddbc72e82aab",
+    "lastHarvestedAt": "2026-11-30T15:53:42.833Z",
     "learningId": "learn-github-callstack-agent-device"
   },
   "open-policy-agent-opa": {

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-8LG3",
-    "timestamp": "2026-11-28T20:59:35.955Z",
-    "repository": "Kuddev/pebrel",
-    "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "310bfe7ffdbf23d01744e61e8494a6fff20c0bddaa2e22134daf362363c1ebc2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-8P8O",
-    "timestamp": "2026-11-28T20:59:40.872Z",
-    "repository": "jithin-sabu/purge-app",
-    "learningId": "learn-github-jithin-sabu-purge-app",
-    "contentHash": "ba7a1500daa5ae8f2b46f38410a6247c39ec3135a3588b479a7be2d2b9bad9fa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-JYHI",
-    "timestamp": "2026-11-28T21:08:26.070Z",
-    "repository": "XHToken/Spark-X2.6-4B",
-    "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
-    "contentHash": "1bf62bf919257ffaf8c3ca0edf94e6e376433097a86772a19709d0e00364c56a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-K060",
     "timestamp": "2026-11-28T21:08:28.248Z",
     "repository": "zeronsh/zeron",
@@ -7490,6 +7445,51 @@
     "repository": "trinodb/trino",
     "learningId": "learn-github-trinodb-trino",
     "contentHash": "57f718e3f779ceb82751102ce7624090b0ad9a512e73eafaae538f5cdcfc24ce",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-6RO0",
+    "timestamp": "2026-11-30T15:53:35.376Z",
+    "repository": "sentence-transformers/all-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "8e9f84cb7e25573659ee62f2c419d84a3c4eb9df613c20a608395484dac30027",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-6XF0",
+    "timestamp": "2026-11-30T15:53:42.828Z",
+    "repository": "callstack/agent-device",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "435fea2f3803a3bd1262c5b3e6c38a44446483d757726f86a167ddbc72e82aab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-706V",
+    "timestamp": "2026-11-30T15:53:46.423Z",
+    "repository": "DNSControl/dnscontrol",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "3428ede5a399659fde44de540f72d408829e8138db33b1ddab0aa73dbe2c5e6c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
