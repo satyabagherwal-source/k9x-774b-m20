@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T05:25:10.300Z",
-  "total_cycles_completed": 13777,
-  "total_learnings_persisted": 13777,
-  "total_rules_promoted": 12274,
+  "last_updated": "2026-11-30T05:35:26.056Z",
+  "total_cycles_completed": 13779,
+  "total_learnings_persisted": 13779,
+  "total_rules_promoted": 12275,
   "history": [
-    {
-      "timestamp": "2026-11-29T12:31:38.071Z",
-      "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-      "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T13:04:21.118Z",
-      "repository": "VideoRebirthAI/hyperflow-h3-flash",
-      "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T13:04:35.536Z",
       "repository": "pingcap/autoflow",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T05:25:10.300Z",
       "repository": "zeronsh/zeron",
       "learningId": "learn-github-zeronsh-zeron",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T05:35:10.312Z",
+      "repository": "akhilaaa3/Jev-Omni",
+      "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T05:35:26.056Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

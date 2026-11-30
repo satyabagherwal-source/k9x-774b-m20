@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-KVLW",
-    "timestamp": "2026-11-28T06:13:21.284Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "d7e1aa8b16d7e98510cf5807f0a67dcf52f1ec2e0d28fad54c6598c4467f399d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-W6OZ",
-    "timestamp": "2026-11-28T06:22:08.867Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "6efeb35f699ea81ac6659f8d7228c499580b6c00f37250e4f65cb1e317ebbdc6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-7I52",
     "timestamp": "2026-11-28T06:30:56.918Z",
     "repository": "chroma-core/chroma",
@@ -7490,6 +7460,36 @@
     "repository": "zeronsh/zeron",
     "learningId": "learn-github-zeronsh-zeron",
     "contentHash": "82e6b81eec5553ad0797bc97185a53efb7827201b49fb90050fbc3e2164a3a1e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-3H7H",
+    "timestamp": "2026-11-30T05:35:10.301Z",
+    "repository": "akhilaaa3/Jev-Omni",
+    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+    "contentHash": "c64890777bedad79da8e50cfe95639b88e3d9c1a0058a17460404a0858bb576a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-3TCS",
+    "timestamp": "2026-11-30T05:35:26.044Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "bdd3d63e05125340e3626bbaa8e6db95debac1079db569ebddb757ee57046b11",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

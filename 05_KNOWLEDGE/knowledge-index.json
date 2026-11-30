@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T05:25:22.232Z",
+  "last_updated": "2026-11-30T05:35:33.193Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27787,
+  "total_items": 27789,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113626,9 +113626,9 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "repository": "akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "d01eec05ffcb241125acf0494399a2fdc329dd64f6d9022c9aa4edc081a79a88",
+      "content_hash": "4fecaaf3e5f092a47adc14bace8b770faf898f3642b01727efce92dc29947e7c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T14:13:29.462Z"
+      "persisted_at": "2026-11-30T05:35:10.654Z"
     },
     "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140": {
       "item_id": "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140",
@@ -113674,9 +113674,9 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
       "source_version": "HEAD",
-      "content_hash": "16c41cb17b6f84f27607271a2d64d43da785d461701fac95e7c9faca58964f35",
+      "content_hash": "3957ab2b33fd68a7f1a919370540a51eaeeb0643a38873e6aa44c855a4f11318",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T14:13:41.405Z"
+      "persisted_at": "2026-11-30T05:35:30.420Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "item_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "358ea8cac947afff0963071b5ed7cc9856745b25fdb8cfdbc3bdf29e0c6d800e",
+      "content_hash": "2da08758d195cd76753014ea74eb15b5a9dc1df96a1d054f6d9107b1687a5e7f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T05:25:21.898Z"
+      "persisted_at": "2026-11-30T05:35:32.908Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4710df279393ecced09ab96c20f5f4e535c064e7a4e6821755a373e584ec737f",
+      "content_hash": "f3e2d563aa8dfdb6237dc26d628e123e4c1a22996d36847e052dd33b0af80bcd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T05:25:22.232Z"
+      "persisted_at": "2026-11-30T05:35:33.193Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -219435,8 +219435,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "a340b121",
-      "content_hash": "2e6391e431b99510fc09c8b1b9d87205bd7f9914c0047bf3719dafc0ab43adf8",
+      "source_version": "80ba32f0",
+      "content_hash": "bdd3d63e05125340e3626bbaa8e6db95debac1079db569ebddb757ee57046b11",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -219504,6 +219504,11 @@
           "number": 11232,
           "title": "map every immutable file once and read it in place; table-level rec",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11332,
+          "title": "Compose decomposed (NFD) input in the RAG tokenizer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219511,7 +219516,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T09:41:56.938Z",
+      "verified_at": "2026-11-30T05:35:25.711Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219565,10 +219570,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "a340b121",
-      "content_hash": "9a1c933820866e2f3bee666a249f5c0e3a683e0a452e7fa3ab28d05ba350ab01",
+      "source_version": "80ba32f0",
+      "content_hash": "f6abdebc00c22f7a02fa7e44272d9c7929bbff86dc3a7a56e5c88f0abae4b15e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T09:41:57.945Z"
+      "persisted_at": "2026-11-30T05:35:27.034Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -219748,9 +219753,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "28852c015a2ca0fedeee05eb7d1f48d12f807567db376414d9aefd4a283de052",
+      "content_hash": "5e8f902aec566666d6689d213ad2c6f95187da0ac99f38aa946009b2009af9ee",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T01:36:42.319Z"
+      "persisted_at": "2026-11-30T05:35:31.834Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -290864,7 +290869,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "f0f2a723f360b1508b271b85f297e75b5c50ab85af8968c7fdd70519b4ae35c5",
+      "content_hash": "c64890777bedad79da8e50cfe95639b88e3d9c1a0058a17460404a0858bb576a",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "promoted_rules": [
@@ -290889,7 +290894,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T14:13:28.802Z",
+      "verified_at": "2026-11-30T05:35:09.944Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305158,10 +305163,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "a340b121",
-      "content_hash": "01d2936f1c91e0191e3e5a4d2f6385c3da2ff4df4992e0ca01e42f45fe5e94b7",
+      "source_version": "80ba32f0",
+      "content_hash": "cd2e9e6599d9144dd15f446028d062023c036216536324b5d29026dab44ea1ee",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T09:41:57.722Z"
+      "persisted_at": "2026-11-30T05:35:26.747Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -325217,9 +325222,9 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "555b28cfbfc407e4fb0c7d1f9d2510152b1c23264968a1d4ad038cf0f31f8e2c",
+      "content_hash": "5cc6d2de328bdedbed8b8849b46d17ad2cb15c5304eb7d683032536eea0f6d8e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T01:36:42.010Z"
+      "persisted_at": "2026-11-30T05:35:31.532Z"
     },
     "rule-9884": {
       "learning_id": "rule-9884",
@@ -363282,13 +363287,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QUXC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3YEQ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6eaaad0e36aac606443bde1ef2ea3fb189a3d53219487629fe634210c747cab9",
+      "content_hash": "7f0aa45163afa5329a3be8cdfe5abba563449c93704c074ff4eefa0fbd61e66e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T05:25:21.556Z"
+      "persisted_at": "2026-11-30T05:35:32.600Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -382619,6 +382624,32 @@
       "content_hash": "e144810cadae6571914682eb7aa7f5e44872ebb5bfc52e06570a8adceb2888f6",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T05:25:19.268Z"
+    },
+    "rule-11332": {
+      "learning_id": "rule-11332",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11332,
+      "title": "Compose decomposed (NFD) input in the RAG tokenizer",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "80ba32f0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T05:35:25.711Z"
+    },
+    "candidate_directive-compose-decomposed-nfd-input-in-the-rag-tokenizer": {
+      "item_id": "candidate_directive-compose-decomposed-nfd-input-in-the-rag-tokenizer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3XD0-compose-decomposed-nfd-input-in-the-rag-tokenizer.md",
+      "title": "Compose decomposed (NFD) input in the RAG tokenizer",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75947010f1404be6e321738ee29baa9afe4e310aea60fab828c754a353c25ba7",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T05:35:31.242Z"
     }
   },
   "ai-builder-brain": {

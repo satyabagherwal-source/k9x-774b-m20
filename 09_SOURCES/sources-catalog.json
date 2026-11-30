@@ -485,8 +485,8 @@
     "sourceUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
     "sourceVersion": "hf-akhilaaa3-jev-omni",
     "license": "Open-Source",
-    "contentHash": "f0f2a723f360b1508b271b85f297e75b5c50ab85af8968c7fdd70519b4ae35c5",
-    "lastHarvestedAt": "2026-11-26T14:13:29.145Z",
+    "contentHash": "c64890777bedad79da8e50cfe95639b88e3d9c1a0058a17460404a0858bb576a",
+    "lastHarvestedAt": "2026-11-30T05:35:10.306Z",
     "learningId": "learn-huggingface-akhilaaa3-jev-omni"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "a340b121",
+    "sourceVersion": "80ba32f0",
     "license": "Apache-2.0",
-    "contentHash": "2e6391e431b99510fc09c8b1b9d87205bd7f9914c0047bf3719dafc0ab43adf8",
-    "lastHarvestedAt": "2026-11-29T09:41:57.222Z",
+    "contentHash": "bdd3d63e05125340e3626bbaa8e6db95debac1079db569ebddb757ee57046b11",
+    "lastHarvestedAt": "2026-11-30T05:35:26.049Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {

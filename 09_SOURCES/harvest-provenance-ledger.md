@@ -14567,3 +14567,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-11-30T05:14:40.187Z |
 | `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-30T05:25:07.249Z |
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `7ac34e0b` | Multi-dimensional audit evidence | 2026-11-30T05:25:10.292Z |
+| `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-11-30T05:35:10.306Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `80ba32f0` | Multi-dimensional audit evidence | 2026-11-30T05:35:26.049Z |

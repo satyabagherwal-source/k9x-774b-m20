@@ -14534,3 +14534,5 @@
 | `CYCLE-20261130-D41I` | `2026-11-30T05:14:40.182Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`708fd80c...`) |
 | `CYCLE-20261130-QJVV` | `2026-11-30T05:25:07.243Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`502323c8...`) |
 | `CYCLE-20261130-QM8E` | `2026-11-30T05:25:10.286Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11331` | Yes (`82e6b81e...`) |
+| `CYCLE-20261130-3H7H` | `2026-11-30T05:35:10.301Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`c6489077...`) |
+| `CYCLE-20261130-3TCS` | `2026-11-30T05:35:26.044Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11332` | Yes (`bdd3d63e...`) |
