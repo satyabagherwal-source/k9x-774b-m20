@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `2fd4ba5d`  
+> **Source Version**: `6b33b2c8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:48:46.941Z  
+> **Timestamp**: 2026-11-30T02:07:43.065Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:48:46.936Z  
+> **Harvest Timestamp**: 2026-11-30T02:07:43.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12828 stars
+- **Stars / Engagement**: 12832 stars
 
 ---
 
@@ -2016,479 +2016,403 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2fd4ba5d` (2026-11-29)
-**Commit Message**: test(custom): make the global -C cwd test fail when the child ignores -C (#4938)
+### Incident Patch 1: `6b33b2c8` (2026-11-30)
+**Commit Message**: Remove Gemini CLI extension and simplify Antigravity install URL (#4948)
 
-`custom_subcommand_respects_global_dash_c_flag` could not fail. Its mock
-child printed a fixed `ok`, so the test passed even if `wt -C <dir>
-<custom>` ran the child in the parent's directory. The only thing
-carrying `-C` to a custom subcommand is `cmd.current_dir(dir)` in
-[`run_custom`](https://github.com/max-sixty/worktrunk/blob/e7b98db1dce2e8dc32bc927e7da518a615fbc790/src/commands/custom.rs#L139),
-and no other test checks the child's cwd. The directives test passes
-`-C` too, but only asserts `WORKTRUNK_SHELL_CWD`.
+Removes the Gemini CLI extension (`gemini-extension.json`, root
+`hooks/hooks.json`, `GEMINI CLI` detection in `wt config show`, its test
+helpers/snapshots, and its docs/Nix entries) and simplifies `wt config
+plugins antigravity install` and docs to install directly from
+`https://github.com/max-sixty/worktrunk`.
 
-The test still uses the cross-platform mock, so it runs on Unix and
-Windows. The mock now gets `WORKTRUNK_TEST_MOCK_CONFIG_DIR=.`, so it
-reads its config from its own cwd. Only the `-C` target directory holds
-that config and a `sentinel.txt` the mock prints. `wt` starts from a
-different tempdir, and the test asserts stdout is exactly the sentinel.
-I checked it both ways: it passes as written, and with the `current_dir`
-line removed it fails. In that case the child finds no config in the
-parent's cwd and runs as plain `wt`, which prints its usage instead of
-the sentinel.
+Google moved consumer, Pro/Ultra, and Gemini 4+ users from Gemini CLI to
+Antigravity in June 2026, keeping Gemini CLI only for Enterprise Code
+Assist. Keeping `gemini-extension.json` at the repo root broke `agy
+plugin install https://github.com/max-sixty/worktrunk` — Antigravity saw
+the Gemini manifest first, copied the entire Rust repository into
+`~/.gemini/config/plugins/worktrunk/`, and imported dead Gemini hook
+events. Without `gemini-extension.json`, `agy plugin install
+https://github.com/max-sixty/worktrunk` auto-discovers `plugins/`, skips
+the Codex-only `plugins/worktrunk-markers`, and installs
+`plugins/worktrunk/` natively with its
+`.antigravity-plugin/plugin.json`, skills, and hooks.
 
----------
+Requested by @max-sixty as follow-up to #4947. Verified with `agy plugin
+install .` in an isolated `HOME` (c
 
-Co-aut
-
-**File**: `tests/integration_tests/custom.rs` (modified, +19/-20)
+**File**: `.claude/skills/release/SKILL.md` (modified, +1/-1)
 ```diff
-@@ -438,36 +438,35 @@ fn custom_subcommand_propagates_exit_code() {
+@@ -83,7 +83,7 @@ Give each a distinct charter. At least two receive no grep and no keyword list,
  
- #[test]
- fn custom_subcommand_respects_global_dash_c_flag() {
--    // `wt -C <dir> foo` should run `wt-foo` with `<dir>` as its cwd. We verify
--    // by reading argv, not cwd, because MockResponse doesn't reflect cwd —
--    // instead we run `pwd` via a shell wrapper using the `file` response. Too
--    // fiddly; simpler: use a unique temp dir as cwd and have the mock emit
--    // `$PWD` via its stderr field. Alas, MockResponse just emits literals.
--    //
--    // Instead: point `-C` at a sentinel dir, and have the mock exit 0. The
--    // assertion is indirect — if wt fails to chdir to the dir (because it
--    // doesn't exist from the parent's cwd), the child will still run because
--    // we pass an absolute path. So we verify by confirming the child ran and
--    // exited cleanly even though the parent's cwd is unrelated.
-+    // `wt -C <dir> foo` runs `wt-foo` with `<dir>` as its cwd. The mock reads
-+    // its config from `.`, and only the `-C` directory holds that config and
-+    // the sentinel it prints, so a child started anywhere else can't print it.
-+    let name = "wt-wt-test-extcmd-cwd";
-+    let bin_dir = mock_bin_dir(name, MockResponse::file("sentinel.txt"));
-     let target_dir = worktrunk::testing::tempdir().unwrap();
--    let dir = mock_bin_dir("wt-wt-test-extcmd-cwd", MockResponse::output("ok\n"));
-+    std::fs::copy(
-+        bin_dir.path().join(format!("{name}.json")),
-+        target_dir.path().join(format!("{name}.json")),
-+    )
-+    .unwrap();
-+    std::fs::write(target_dir.path().join("sentinel.txt"), "target-sentinel\n").unwrap();
-+    let parent_dir = worktrunk::testing::tempdir().unwrap();
+ - **Behavioral (no grep):** read each change and ask what it could destroy: files, branches, worktrees, uncommitted or untracked work, committed-but-unpushed commits. Flag any change whose worst case is lost user data.
+ - **Blast-radius (no grep):** for every function and file the diff touches, trace callers and callees. Flag any path that can now reach a destructive primitive (branch deletion, worktree removal, filesystem removal, history rewrite), even when that call sits outside the diff.
+-- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `hooks/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
++- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
+ - **Keyword scan (grep):** one finder runs the pattern filter over the full diff as a cross-check, never as the primary method. It takes no pathspec; a path allowlist would recreate the blind spots the no-grep finders exist to avoid (the densest destructive code, the tree walk in `src/remove_dir.rs`, sits outside `src/git/`).
+   ```bash
+   git log v<last-version>..HEAD -p \
+```
+
+**File**: `.claude/skills/running-tend/SKILL.md` (modified, +2/-3)
+```diff
+@@ -210,7 +210,7 @@ Reach for narrower asks only when the diagnostic is overkill:
  
-     let mut cmd = wt_command();
--    prepend_path(&mut cmd, dir.path());
--    cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", dir.path());
--    cmd.current_dir(std::env::temp_dir());
--    cmd.args([
--        "-C",
--        target_dir.path().to_str().unwrap(),
--        "wt-test-extcmd-cwd",
--    ]);
-+    prepend_path(&mut cmd, bin_dir.path());
-+    cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", ".")
-+        .current_dir(parent_dir.path())
-+        .arg("-C")
-+        .arg(target_dir.path())
-+        .arg("wt-test-extcmd-cwd");
+ ### Don't ship fixes you can't verify
  
-     let output = cmd.output().expect("failed to run wt");
-     assert!(
-         output.status.success(),
-         "stderr: {}",
-         String::from_utf8_lossy(&output.stderr)
-     );
-+    assert_eq!(String::from_utf8_lossy(&output.stdout), "target-sentinel\n");
- }
+-When the bug or proposed fix turns on runtime state the bot can't observe from CI — plugin hooks firing inside an agent CLI (Claude Code, Codex, Gemini), shell-integration side effects, interactive prompt rendering, signal forwarding into a TTY — do **not** open a PR premised on the hypothesis. Signals to stop:
++When the bug or proposed fix turns on runtime state the bot can't observe from CI — plugin hooks firing inside an agent CLI (Claude Code, Codex, Antigravity), shell-integration side effects, interactive prompt rendering, signal forwarding into a TTY — do **not** open a PR premised on the hypothesis. Signals to stop:
  
- #[test]
+ - The proposed transition fires inside a running agent session the bot can't drive from a test (`PostToolUse`, `Stop`, `Notification`, statusline redraws).
+ - The "analysis" in the issue is an LLM-written trace pasted by the reporter, not a verified observation. Treat that as a starting hypothesis, not ground truth — a Claude-written explanation of why X is broken is no more trustworthy than the bot's own first guess.
+@@ -400,7 +400,6 @@ one's notes with `gh release view`.
+ | Claude Code | `gh api repos/anthropics/claude-code/contents/CHANGELOG.md -H 'Accept: application/vnd.github.raw'`, plus `curl -sL https://code.claude.com/docs/en/statusline.md` for the statusline JSON schema | statusline stdin JSON, `WorktreeCreate`/`WorktreeRemove` hooks, plugin marketplace, `/wt-switch-create` |
+ | Codex | `openai/codex` | plugin marketplace |
+ | Antigravity | `curl -sL https://antigravity.google/docs/changelog.md` and `curl -sL https://antigravity.google/docs/hooks.md` | plugin layout (`plugins/worktrunk/.antigravity-plugin/plugin.json`, `hooks.json`), lifecycle hooks (`SessionEnd`, worktree hooks), `agy plugin install` |
+-| Gemini CLI | `google-gemini/gemini-cli` | native extension loading |
+ | OpenCode | `anomalyco/opencode` | plugins API in `~/.config/opencode/plugins/` |
+ | Pi | `earendil-works/pi` | the extension events `dev/pi-extension.ts` uses, loaded from `~/.pi/agent/extensions/` |
+ | oh-my-pi | `can1357/oh-my-pi` | the hook events `dev/omp-hook.ts` uses, loaded from `~/.omp/agent/hooks/pre/` by its extension runner |
+@@ -409,7 +408,7 @@ What to flag:
+ 
+ - **New statusline JSON fields** — `src/commands/statusline.rs` parses `workspace.current_dir`, `model.display_name`, `context_window.used_percentage`, and `rate_limits.{five_hour,seven_day}.{used_percentage,resets_at}`. A newly added field (session cost, PR review state) may be worth surfacing in `wt list statusline`.
+ - **Renamed or removed hook events** — `WorktreeCreate`/`WorktreeRemove` route agent worktree creation through `wt`; a renamed event silently disables isolation rather than erroring.
+-- **Changed plugin install mechanisms** — `wt config plugins <app> install` and the Gemini extension manifest break if the marketplace, plugins directory, or hook API changes.
++- **Changed plugin install mechanisms** — `wt config plugins <app> install` breaks if the marketplace, plugins directory, or hook API changes.
+ 
+ ### Projects that carry Worktrunk
+ 
+```
+
+**File**: `.claude/skills/running-tend/references/review-pr.md` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ lets `wt remove` delete a branch. Deletions include:
+ - `git reset --hard`, `git checkout -f`, `git clean` with `-f` / `-d` / `-x`
+ - `rm -rf`, `std::fs::remove_dir_all`, `std::fs::remove_file`
+ - shipped automation that runs the above: `plugins/*/hooks/hooks.json`,
+-  `hooks/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy
++  `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy
+ 
+ The hold is for what a user can't get back: a worktree, a repository, a branch,
+ uncommitted work, or a file worktrunk writes on their behalf (its own config and
+```
+
+**File**: `docs/public/llms.txt` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ copy-on-write build caches.
+ 
+ ## Reference
+ 
+-- [Agent Integration](https://worktrunk.dev/claude-code.md): Worktrunk plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi, Antigravity, and Gemini CLI: a configuration skill, wt list activity tracking, and worktree isolation for Claude Code and OpenCode.
++- [Agent Integration](https://worktrunk.dev/claude-code.md): Worktrunk plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi, and Antigravity: a configuration skill, wt list activity tracking, and worktree isolation for Claude Code and OpenCode.
+ - [Extending Worktrunk](https://worktrunk.dev/extending.md): Three ways to add custom behavior: hooks for lifecycle automation, aliases for reusable commands, and custom subcommands for standalone tools.
+ - [LLM Commit Messages](https://worktrunk.dev/llm-commits.md): Generate commit messages from diffs using any LLM. Integrates with wt merge, wt step commit, and wt step squash.
+ - [Tips & Patterns](https://worktrunk.dev/tips-patterns.md): Practical recipes for Worktrunk workflows: repo layout, aliases and hooks, per-worktree dev servers and databases, agent handoffs, and branch status.
+```
+
+**File**: `docs/src/content/docs/claude-code.md` (modified, +11/-19)
+```diff
+@@ -1,20 +1,20 @@
+ ---
+ title: "Agent Integration"
+-description: "Worktrunk plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi, Antigravity, and Gemini CLI: a configuration skill, wt list activity tracking, and worktree isolation for Claude Code and OpenCode."
++description: "Worktrunk plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi, and Antigravity: a configuration skill, wt list activity tracking, and worktree isolation for Claude Code and OpenCode."
+ sidebar:
+   order: 21
+ ---
+ Worktrunk ships a plugin for each supported agent CLI. What a plugin provides depends on the hooks that CLI exposes:
+ 
+-| Capability | Claude Code | Codex | OpenCode | Pi | oh-my-pi | Antigravity | Gemini CLI |
+-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+-| Configuration skill | ✓ | ✓ |  |  |  | ✓ | ✓ |
+-| Activity tracking (🤖/💬 in `wt list`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+-| Worktree isolation | ✓ |  | ✓ |  |  |  |  |
+-| `/wt-switch-create` skill | ✓ |  |  |  |  |  |  |
+-| `/wt-diff` pane | ✓ |  |  |  |  |  |  |
++| Capability | Claude Code | Codex | OpenCode | Pi | oh-my-pi | Antigravity |
++|---|:-:|:-:|:-:|:-:|:-:|:-:|
++| Configuration skill | ✓ | ✓ |  |  |  | ✓ |
++| Activity tracking (🤖/💬 in `wt list`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
++| Worktree isolation | ✓ |  | ✓ |  |  |  |
++| `/wt-switch-create` skill | ✓ |  |  |  |  |  |
++| `/wt-diff` pane | ✓ |  |  |  |  |  |
+ 
+-The configuration skill is documentation the agent reads to help set up LLM commits, hooks, and troubleshooting. Activity tracking shows which worktrees have running sessions. Worktree isolation needs worktree-lifecycle hooks, which only Claude Code and OpenCode 2 expose, so Codex, Pi, oh-my-pi, Antigravity, and Gemini users invoke `wt switch --create` and `wt remove` directly.
++The configuration skill is documentation the agent reads to help set up LLM commits, hooks, and troubleshooting. Activity tracking shows which worktrees have running sessions. Worktree isolation needs worktree-lifecycle hooks, which only Claude Code and OpenCode 2 expose, so Codex, Pi, oh-my-pi, and Antigravity users invoke `wt switch --create` and `wt remove` directly.
+ 
+ ## Installation
+ 
+@@ -83,19 +83,11 @@ wt config plugins antigravity install
+ Manual equivalent:
+ 
+ ```bash
+-agy plugin install https://github.com/max-sixty/worktrunk/tree/main/plugins/worktrunk
++agy plugin install https://github.com/max-sixty/worktrunk
+ ```
+ 
+ Installing once makes the plugin available across Antigravity App, Antigravity CLI, and Antigravity IDE. `wt config plugins antigravity uninstall` (or `agy plugin uninstall worktrunk`) removes it.
+ 
+-### Gemini CLI
+-
+-```bash
+-gemini extensions install https://github.com/max-sixty/worktrunk
+-```
+-
+-Gemini loads the extension natively from the repository, so there is no `wt` wrapper. `gemini extensions uninstall worktrunk` removes it.
+-
+ ## Configuration skill
+ 
+ With the `/worktrunk` skill, the agent can help with:
+@@ -129,7 +121,7 @@ $ wt list
+ - 🤖 — agent is working
+ - 💬 — agent is waiting or idle
+ 
+-Claude Code, Codex, OpenCode, Pi, oh-my-pi, and Gemini CLI clear the marker when a session ends. Antigravity has no session-end hook, so its marker stays at 💬 after a session closes until another session runs in that worktree. A stale marker can also remain if an agent process is killed before its session-end hook runs. In every case, `wt config state marker clear` removes a marker manually.
++Claude Code, Codex, OpenCode, Pi, and oh-my-pi clear the marker when a session ends. Antigravity has no session-end hook, so its marker stays at 💬 after a session closes until another session runs in that worktree. A stale marker can also remain if an agent process is killed before its session-end hook runs. In every case, `wt config state marker clear` removes a marker manually.
+ 
+ ### Manual status markers
+ 
+```
+
+**File**: `docs/tests/built-site.test.mjs` (modified, +1/-1)
+```diff
+@@ -630,7 +630,7 @@ test('short wide tables become labeled records without capturing dense tables',
+     /\bwt-responsive-records\b/,
+   );
+   assert.doesNotMatch(
+-    findTable('/claude-code/', ['Capability', 'Claude Code', 'Codex', 'OpenCode', 'Pi', 'oh-my-pi', 'Antigravity', 'Gemini CLI']).attributes,
++    findTable('/claude-code/', ['Capability', 'Claude Code', 'Codex', 'OpenCode', 'Pi', 'oh-my-pi', 'Antigravity']).attributes,
+     /\bwt-responsive-records\b/,
+   );
+   assert.doesNotMatch(
+```
+
+**File**: `flake.nix` (modified, +0/-2)
+```diff
+@@ -46,7 +46,6 @@
+ 
+         # Filter source to include Cargo files, askama templates, compile-time
+         # data, and the agent skills the package installs.
+-        # Gemini's loader requires its manifest at the repo root (see #2807).
+         # The benchmark fixture definition stays extensionless so Cargo does not
+         # auto-discover it as a bench target.
+         src = pkgs.lib.cleanSourceWith {
+@@ -59,7 +58,6 @@
+             || (pkgs.lib.hasInfix "/dev/" p)
+             || (baseNameOf (dirOf p) == "dev")
+             || (pkgs.lib.hasInfix "/skills/" p)
+-            || (baseNameOf p == "gemini-extension.json")
+             || (baseNameOf p == "imported-fixture");
+         };
+ 
+```
+
+**File**: `gemini-extension.json` (removed, +0/-5)
+```diff
+@@ -1,5 +0,0 @@
+-{
+-  "name": "worktrunk",
+-  "version": "0.1.0",
+-  "description": "Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows. This extension provides configuration guidance (LLM commit messages, project hooks, worktree paths) and automatic activity tracking (🤖/💬 indicators in `wt list` showing active Gemini CLI sessions)."
+-}
 ```
 
 ---
 
-### Incident Patch 2: `a48a95fa` (2026-11-29)
-**Commit Message**: ci: bump Ubuntu runner images from ubuntu-24.04 to ubuntu-26.04 (#4942)
+### Incident Patch 2: `6aa9dc1e` (2026-11-30)
+**Commit Message**: feat(list): measure ^…± as what merging into the default branch would add (#4931)
 
-`ubuntu-latest` now resolves to Ubuntu 26.04 in the
-[`actions/runner-images` availability
-table](https://github.com/actions/runner-images#available-images), so
-the `ubuntu-24.04` pins have fallen off `-latest` and are the next image
-due (announced in actions/runner-images#14748). This moves the
-`ubuntu-24.04` runners in the non-tend workflows to `ubuntu-26.04`,
-except for the three nightly rows below. It is split from the rest of
-the week's pin pass, which found nothing else drifted, so a red Linux
-leg decides only this bump.
+`^…±` now shows what merging the branch into the default branch would
+add. It diffs the default branch's tree against the tree `git merge-tree
+--write-tree <target> <branch>` produces, where it used to show the
+three-dot diff from the merge-base. JSON `default_branch.diff` (v2) and
+`main.diff` (v1) carry the same number. The integration probe already
+reduces this quantity to a yes/no answer, so a squash-merged branch
+marked `⊂` now shows `+0 -0`, not its full original diff. Implements the
+approach @max-sixty picked in #3842.
 
-Three nightly rows deliberately stay on 24.04, and a comment at each one
-plus the `ci.yaml` header records why:
+On a clone of this repo with 16 branches, 4 of them squash-merged, the
+four `⊂` rows went from `+20`…`+80` to `+0 -0`, and the other 12 rows
+kept the same counts. A new integration test covers both kinds of row.
+Unit tests cover the cache read, the conflict fallback, an orphan branch
+and a sparse checkout.
 
-- `full-tests (git-2.43.0)`: its install step pins Git 2.43.0 from
-Ubuntu's package sources, and only noble carries that version (resolute
-ships `1:2.53.0`, per Launchpad's published `git` sources).
-- `release-target` for `x86_64-unknown-linux-musl` (`ubuntu-24.04`) and
-`aarch64-unknown-linux-musl` (`ubuntu-24.04-arm`): on 26.04 both fail to
-link with `undefined reference to 'renameat2'`. renamore 0.3.2's
-`build.rs` test-compiles `renameat2` with `musl-gcc`, and resolute's
-mus
+## Disadvantages
 
-**File**: `.github/workflows/affected.yaml` (modified, +2/-2)
+- **Conflicting merges keep the three-dot number.** A conflicting merge
+produces no tree to diff, so those rows fall back to the merge-base
+diff. `patch_id_match` rows are integrated *because* merge-tree
+conflicted, so a squash merge whose files the default 
+
+**File**: `docs/public/schema/list-v2.json` (modified, +1/-1)
 ```diff
-@@ -101,7 +101,7 @@ jobs:
-       fail-fast: false
-       matrix:
-         include:
--          - os: ubuntu-24.04
-+          - os: ubuntu-26.04
-             name: linux
-           - os: macos-26
-             name: macos
-@@ -178,7 +178,7 @@ jobs:
-       fail-fast: false
-       matrix:
-         include:
--          - os: ubuntu-24.04
-+          - os: ubuntu-26.04
-             name: linux
-           - os: macos-26
-             name: macos
+@@ -220,7 +220,7 @@
+               "type": "null"
+             }
+           ],
+-          "description": "Lines added/deleted vs the default branch; null while unresolved."
++          "description": "Lines merging into the default branch would add/delete; null while unresolved."
+         },
+         "integration": {
+           "$ref": "#/$defs/Nullable_JsonIntegration",
 ```
 
-**File**: `.github/workflows/benchmarks.yaml` (modified, +3/-3)
+**File**: `docs/src/content/docs/list.md` (modified, +2/-2)
 ```diff
-@@ -32,7 +32,7 @@ env:
- 
- jobs:
-   benchmarks:
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
-@@ -92,7 +92,7 @@ jobs:
-   append-gist:
-     needs: benchmarks
-     if: github.repository_owner == 'max-sixty' && github.event_name == 'schedule'
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     environment:
-       name: tend
-       # A secret scope, not a deploy target — see .github/AGENTS.md.
-@@ -142,7 +142,7 @@ jobs:
-       - benchmarks
-       - append-gist
-     if: always() && contains(needs.*.result, 'failure') && github.repository_owner == 'max-sixty' && github.event_name == 'schedule'
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     environment:
-       name: tend
-       # A secret scope, not a deploy target — see .github/AGENTS.md.
+@@ -81,7 +81,7 @@ $ wt list --format=json
+ | Status | Compact symbols (see below) |
+ | @± | Uncommitted changes, including untracked files: +added -deleted lines |
+ | ^↕ | Commits ahead/behind default branch |
+-| ^…± | Line diffs since the merge-base (three-dot) with the default branch |
++| ^…± | Lines merging into the default branch would add and delete; the merge-base diff (three-dot) when the merge would conflict |
+ | Summary | LLM-generated branch summary; requires `--full`, `summary = true`, and [`commit.generation`](/config/#commit) |
+ | Remote⇅ | Commits ahead/behind tracking branch |
+ | CI | PR/MR number colored by pipeline status; `--full` only |
+@@ -357,7 +357,7 @@ Independent facts; the table's priority-collapsed symbol is `display.state`.
+ |-------|------|-------------|
+ | `ahead` | number/null | Commits ahead of the default branch (null for orphans) |
+ | `behind` | number/null | Commits behind the default branch (null for orphans) |
+-| `diff` | object/null | Lines changed vs the default branch: `{added, deleted}` |
++| `diff` | object/null | Lines merging into the default branch would change, as in `^…±`: `{added, deleted}` |
+ | `orphan` | boolean/null | No common ancestor with the default branch |
+ | `integration` | object/null | `{reason}` — which check found the content [integrated](/remove/#branch-cleanup) (see [integration reasons](#integration-reasons)); absent when determined not-integrated, null when undetermined (a check timed out or was skipped) |
+ | `merge_conflicts` | boolean/null | Merging into the default branch would conflict, simulated locally with `git merge-tree` |
 ```
 
-**File**: `.github/workflows/ci.yaml` (modified, +13/-8)
+**File**: `plugins/worktrunk/skills/worktrunk/reference/list.md` (modified, +2/-2)
 ```diff
-@@ -4,7 +4,12 @@ name: ci
- # The tend-weekly workflow checks for updates and opens bump PRs (see
- # .claude/skills/running-tend/SKILL.md → "Weekly Maintenance: CI Pin Bumps").
- # - windows-2025: Pinned to current -latest equivalent
--# - ubuntu-24.04, macos-26: Pinned to current -latest equivalents
-+# - ubuntu-26.04, macos-26: Pinned to current -latest equivalents
-+# - ubuntu-24.04 (nightly.yaml git-2.43.0 row): its package sources carry
-+#   the minimum supported Git, 2.43.0
-+# - ubuntu-24.04, ubuntu-24.04-arm (nightly.yaml release-target musl rows): newer
-+#   Ubuntu musl makes renamore skip the renameat2 wrapper that Rust's
-+#   self-contained musl needs
- 
- on:
-   push:
-@@ -26,7 +31,7 @@ env:
- 
- jobs:
-   lint:
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
-@@ -48,7 +53,7 @@ jobs:
-     # `pub mod` in src/lib.rs starts using one of those crates, library
-     # consumers (e.g. worktrunk-sync) would silently regain the transitive
-     # dependency graph. These checks fail before that can ship.
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
-@@ -75,7 +80,7 @@ jobs:
-       fail-fast: false
-       matrix:
-         include:
--          - os: ubuntu-24.04
-+          - os: ubuntu-26.04
-             name: linux
-           - os: macos-26
-             name: macos
-@@ -153,7 +158,7 @@ jobs:
-   # = …)]` code, which only the full `test` matrix compiles; acceptable for a
-   # gate whose job is broken links and stale locks, not platform behavior.
-   fast-checks:
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
-@@ -176,7 +181,7 @@ jobs:
- 
-   # Check if Cargo/CI files changed (for conditional jobs below)
-   changes:
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     permissions:
-       contents: read
-       pull-requests: read
-@@ -204,7 +209,7 @@ jobs:
-             - '.github/workflows/publish-docs.yaml'
- 
-   msrv:
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     needs: changes
-     if: needs.changes.outputs.cargo == 'true' || github.event_name == 'workflow_dispatch'
-     steps:
-@@ -229,7 +234,7 @@ jobs:
-       run: cargo msrv verify
- 
-   check-docs:
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     needs: changes
-     if: needs.changes.outputs.docs == 'true' || github.event_name == 'workflow_dispatch'
-     steps:
+@@ -67,7 +67,7 @@ $ wt list --format=json
+ | Status | Compact symbols (see below) |
+ | @± | Uncommitted changes, including untracked files: +added -deleted lines |
+ | ^↕ | Commits ahead/behind default branch |
+-| ^…± | Line diffs since the merge-base (three-dot) with the default branch |
++| ^…± | Lines merging into the default branch would add and delete; the merge-base diff (three-dot) when the merge would conflict |
+ | Summary | LLM-generated branch summary; requires `--full`, `summary = true`, and [`commit.generation`](https://worktrunk.dev/config/#commit) |
+ | Remote⇅ | Commits ahead/behind tracking branch |
+ | CI | PR/MR number colored by pipeline status; `--full` only |
+@@ -341,7 +341,7 @@ Independent facts; the table's priority-collapsed symbol is `display.state`.
+ |-------|------|-------------|
+ | `ahead` | number/null | Commits ahead of the default branch (null for orphans) |
+ | `behind` | number/null | Commits behind the default branch (null for orphans) |
+-| `diff` | object/null | Lines changed vs the default branch: `{added, deleted}` |
++| `diff` | object/null | Lines merging into the default branch would change, as in `^…±`: `{added, deleted}` |
+ | `orphan` | boolean/null | No common ancestor with the default branch |
+ | `integration` | object/null | `{reason}` — which check found the content [integrated](https://worktrunk.dev/remove/#branch-cleanup) (see [integration reasons](#integration-reasons)); absent when determined not-integrated, null when undetermined (a check timed out or was skipped) |
+ | `merge_conflicts` | boolean/null | Merging into the default branch would conflict, simulated locally with `git merge-tree` |
 ```
 
-**File**: `.github/workflows/coverage.yaml` (modified, +1/-1)
+**File**: `skills/worktrunk/reference/list.md` (modified, +2/-2)
 ```diff
-@@ -27,7 +27,7 @@ env:
- 
- jobs:
-   code-coverage:
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
+@@ -67,7 +67,7 @@ $ wt list --format=json
+ | Status | Compact symbols (see below) |
+ | @± | Uncommitted changes, including untracked files: +added -deleted lines |
+ | ^↕ | Commits ahead/behind default branch |
+-| ^…± | Line diffs since the merge-base (three-dot) with the default branch |
++| ^…± | Lines merging into the default branch would add and delete; the merge-base diff (three-dot) when the merge would conflict |
+ | Summary | LLM-generated branch summary; requires `--full`, `summary = true`, and [`commit.generation`](https://worktrunk.dev/config/#commit) |
+ | Remote⇅ | Commits ahead/behind tracking branch |
+ | CI | PR/MR number colored by pipeline status; `--full` only |
+@@ -341,7 +341,7 @@ Independent facts; the table's priority-collapsed symbol is `display.state`.
+ |-------|------|-------------|
+ | `ahead` | number/null | Commits ahead of the default branch (null for orphans) |
+ | `behind` | number/null | Commits behind the default branch (null for orphans) |
+-| `diff` | object/null | Lines changed vs the default branch: `{added, deleted}` |
++| `diff` | object/null | Lines merging into the default branch would change, as in `^…±`: `{added, deleted}` |
+ | `orphan` | boolean/null | No common ancestor with the default branch |
+ | `integration` | object/null | `{reason}` — which check found the content [integrated](https://worktrunk.dev/remove/#branch-cleanup) (see [integration reasons](#integration-reasons)); absent when determined not-integrated, null when undetermined (a check timed out or was skipped) |
+ | `merge_conflicts` | boolean/null | Merging into the default branch would conflict, simulated locally with `git merge-tree` |
 ```
 
-**File**: `.github/workflows/nightly.yaml` (modified, +15/-8)
+**File**: `src/cli/mod.rs` (modified, +2/-2)
 ```diff
-@@ -64,7 +64,7 @@ jobs:
-     #
-     # `dorny/paths-filter` works against the GitHub API for PR events, so
-     # no checkout step is needed.
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     permissions:
-       pull-requests: read
-     outputs:
-@@ -110,7 +110,7 @@ jobs:
-     # everywhere.
-     needs: gate
-     if: needs.gate.outputs.run == 'true'
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
-@@ -169,8 +169,10 @@ jobs:
-       fail-fast: false
-       matrix:
-         include:
--          - os: ubuntu-24.04
-+          - os: ubuntu-26.04
-             name: linux
-+          # Held on 24.04: its package sources carry Git 2.43.0, which the
-+          # install step below pins; newer Ubuntu releases don't ship it.
-           - os: ubuntu-24.04
-             name: git-2.43.0
-             git: '2.43.0'
-@@ -243,6 +245,11 @@ jobs:
-     # PTY tests are intentionally off because they read $SHELL from the
-     # runner env, which resolves differently on `ubuntu-24.04-arm` and
-     # masks musl/arm signal with environment noise.
-+    #
-+    # The musl rows stay on 24.04. renamore's build script probes for
-+    # `renameat2` with `musl-gcc`; newer Ubuntu musl provides it, so the probe
-+    # passes and renamore skips its syscall wrapper, but rustc links against
-+    # Rust's self-contained musl, which lacks the symbol, and the link fails.
-     needs: gate
-     if: needs.gate.outputs.run == 'true'
-     strategy:
-@@ -288,7 +295,7 @@ jobs:
-     # PRs touching deps.
-     needs: gate
-     if: needs.gate.outputs.run == 'true'
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
-@@ -325,7 +332,7 @@ jobs:
-     # under-specifies.
-     needs: gate
-     if: needs.gate.outputs.run == 'true'
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
-@@ -372,7 +379,7 @@ jobs:
-     # describe ascends to the outer repo) surfaces only on this no-git build.
-     needs: gate
-     if: needs.gate.outputs.run == 'true'
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
-@@ -397,7 +404,7 @@ jobs:
-     # docs or link failure opens the nightly-failure issue.
-     needs: gate
-     if: needs.gate.outputs.run == 'true'
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     env:
-       # Authenticate lychee requests to GitHub to avoid rate limiting
-       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-@@ -434,7 +441,7 @@ jobs:
-     # take ~10-15 min without a binary cache; nightly cadence absorbs it.
-     needs: gate
-     if: needs.gate.outputs.run == 'true'
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     steps:
-     - name: 📂 Checkout code
-       uses: actions/checkout@v7
+@@ -862,7 +862,7 @@ $ wt list --format=json
+ | Status | Compact symbols (see below) |
+ | @± | Uncommitted changes, including untracked files: +added -deleted lines |
+ | ^↕ | Commits ahead/behind default branch |
+-| ^…± | Line diffs since the merge-base (three-dot) with the default branch |
++| ^…± | Lines merging into the default branch would add and delete; the merge-base diff (three-dot) when the merge would conflict |
+ | Summary | LLM-generated branch summary; requires `--full`, `summary = true`, and [`commit.generation`](/config/#commit) |
+ | Remote⇅ | Commits ahead/behind tracking branch |
+ | CI | PR/MR number colored by pipeline status; `--full` only |
+@@ -1136,7 +1136,7 @@ Independent facts; the table's priority-collapsed symbol is `display.state`.
+ |-------|------|-------------|
+ | `ahead` | number/null | Commits ahead of the default branch (null for orphans) |
+ | `behind` | number/null | Commits behind the default branch (null for orphans) |
+-| `diff` | object/null | Lines changed vs the default branch: `{added, deleted}` |
++| `diff` | object/null | Lines merging into the default branch would change, as in `^…±`: `{added, deleted}` |
+ | `orphan` | boolean/null | No common ancestor with the default branch |
+ | `integration` | object/null | `{reason}` — which check found the content [integrated](/remove/#branch-cleanup) (see [integration reasons](#integration-reasons)); absent when determined not-integrated, null when undetermined (a check timed out or was skipped) |
+ | `merge_conflicts` | boolean/null | Merging into the default branch would conflict, simulated locally with `git merge-tree` |
 ```
 
-**File**: `.github/workflows/publish-docs.yaml` (modified, +2/-2)
+**File**: `src/commands/list/collect/mod.rs` (modified, +2/-1)
 ```diff
-@@ -18,7 +18,7 @@ concurrency:
- 
- jobs:
-   build-docs:
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
- 
-     steps:
-       - name: 📂 Checkout code
-@@ -34,7 +34,7 @@ jobs:
- 
-   deploy-docs:
-     needs: build-docs
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
- 
-     # Don't attempt to publish if on a fork
-     if: ${{ github.repository_owner == 'max-sixty' }}
+@@ -347,6 +347,7 @@
+ //! | `is-ancestor/` | `git::repository::sha_cache` | `{base_sha}-{head_sha}.json` | Never — content-addressed |
+ //! | `has-added-changes/` | `git::repository::sha_cache` | `{branch_sha}-{target_sha}.json` | Never — content-addressed |
+ //! | `diff-stats/` | `git::repository::sha_cache` | `{base_sha}-{head_sha}.json` | Never — content-addressed |
++//! | `merge-add-stats/` | `git::repository::sha_cache` | `{target_sha}-{branch_sha}.json` | Never — content-addressed |
+ //! | `ahead-behind/` | `git::repository::sha_cache` | `{base_sha}-{head_sha}.json` | Never — content-addressed |
+ //! | `merge-base/` | `git::repository::sha_cache` | `{sha1}-{sha2}.json` (sorted) | Never — content-addressed |
+ //! | `ci-status/` | `commands::list::ci_status::cache` | `{branch}.json` | TTL 30–60s + HEAD SHA check |
+@@ -374,7 +375,7 @@
+ //! | `WouldMergeAdd` | `sha_cache` (merge-add-probe) |
+ //! | `IsAncestor` | `sha_cache` (is-ancestor) |
+ //! | `HasFileChanges` | `sha_cache` (has-added-changes) |
+-//! | `BranchDiff` | `sha_cache` (diff-stats, skipped when sparse checkout is active) |
++//! | `BranchDiff` | `sha_cache` (merge-add-stats; diff-stats for the three-dot fallback on a conflicting merge; both skipped when sparse checkout is active) |
+ //! | `AheadBehind`, `Upstream` | `sha_cache` (ahead-behind for counts, merge-base for the orphan check); on a cold cache both columns are pre-filled from `for-each-ref %(ahead-behind:SHA)` walks — one against the default branch (`^↕`, in `RefSnapshot::capture_ahead_behind`) and one per unique upstream SHA (`Remote⇅`, in `Repository::prime_upstream_ahead_behind_cache`) |
+ //! | `CiStatus` | `ci_status::cache` |
+ //! | `SummaryGenerate` | `summary` |
 ```
 
-**File**: `.github/workflows/release.yaml` (modified, +10/-10)
+**File**: `src/commands/list/collect/tasks.rs` (modified, +5/-2)
 ```diff
-@@ -58,7 +58,7 @@ concurrency:
- jobs:
-   # Run 'dist plan' (or host) to determine what tasks we need to do
-   plan:
--    runs-on: "ubuntu-24.04"
-+    runs-on: "ubuntu-26.04"
-     outputs:
-       val: ${{ steps.plan.outputs.manifest }}
-       tag: ${{ !github.event.pull_request && github.ref_name || '' }}
-@@ -259,7 +259,7 @@ jobs:
-     needs:
-       - plan
-       - build-local-artifacts
--    runs-on: "ubuntu-24.04"
-+    runs-on: "ubuntu-26.04"
-     env:
-       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-       BUILD_MANIFEST_NAME: target/distrib/global-dist-manifest.json
-@@ -310,7 +310,7 @@ jobs:
-     if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.publishing == 'true' && (needs.build-global-artifacts.result == 'skipped' || needs.build-global-artifacts.result == 'success') && (needs.build-local-artifacts.result == 'skipped' || needs.build-local-artifacts.result == 'success') }}
-     env:
-       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
--    runs-on: "ubuntu-24.04"
-+    runs-on: "ubuntu-26.04"
-     # id-token and attestations are for the packslip step below.
-     # Gate OIDC on admin-controlled tags, alongside the other release jobs.
-     environment: release
-@@ -424,7 +424,7 @@ jobs:
-     needs:
-       - plan
-       - host
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     environment: release
-     permissions:
-       contents: read
-@@ -446,7 +446,7 @@ jobs:
-     needs:
-       - plan
-       - host
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     environment: release
-     if: ${{ needs.plan.outputs.publishing == 'true' }}
-     env:
-@@ -469,7 +469,7 @@ jobs:
-     needs:
-       - plan
-       - host
--    runs-on: "ubuntu-24.04"
-+    runs-on: "ubuntu-26.04"
-     environment: release
-     env:
-       GITHUB_USER: "worktrunk-bot"
-@@ -500,7 +500,7 @@ jobs:
-     needs:
-       - plan
-       - host
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     environment: release
-     if: ${{ needs.plan.outputs.publishing == 'true' }}
-     steps:
-@@ -533,7 +533,7 @@ jobs:
-       - plan
-       - host
-     if: ${{ always() && needs.plan.result == 'success' && (needs.plan.outputs.publishing != 'true' || needs.host.result == 'success') && !fromJson(needs.plan.outputs.val).announcement_is_prerelease }}
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     permissions:
-       contents: read
-     steps:
-@@ -574,7 +574,7 @@ jobs:
-       - plan
-       - build-pypi-wheels
-     if: ${{ needs.plan.outputs.publishing == 'true' }}
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-26.04
-     environment: release
-     permissions:
-       id-token: write
-@@ -599,7 +599,7 @@ jobs:
-     # still allowing individual publish jobs to skip themselves (for prereleases).
-     # "host" however must run to completion, no skipping allowed!
-     if: ${{ always() && needs.host.result == 'success' && (needs.publish-cargo.result == 'success' || needs.publish-cargo.result == 'skipped') && (needs.publish-winget.result == 'success' || needs.publish-winget.result == 'skipped') && (needs.publish-homebrew.result == 'success' || needs.publish-homebrew.result == 'skipped') && (needs.publish-aur.result == 'success' || needs.publish-aur.result == 'skipped') }}
--    runs-on: "ubuntu-24.04"
-+    runs-on: "ubuntu-26.04"
-     env:
-       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-     steps:
+@@ -448,10 +448,13 @@ fn compute_is_ancestor(ctx: &TaskContext) -> anyhow::Result<TaskResult> {
+     })
+ }
+ 
+-/// Branch diff stats vs the mainline tip (informational stats).
++/// Branch diff stats: what merging the branch into the mainline tip would add.
+ ///
+ /// Measures against [`TaskContext::comparison_base`] — the upstream-aware
+ /// default-branch tip — so a stale local default doesn't inflate the diff.
++/// The merged-tree measure agrees with the `⊂` integration probe, so a
++/// squash-merged branch reads as adding nothing rather than as its full
++/// three-dot diff; see [`Repository::merge_add_diff_stats_by_sha`].
+ fn compute_branch_diff(ctx: &TaskContext) -> anyhow::Result<TaskResult> {
+     // When no comparison base resolves, return empty diff (cells show empty)
+     let Some(base) = ctx.comparison_base() else {
+@@ -465,7 +468,7 @@ fn compute_branch_diff(ctx: &TaskContext) -> anyhow::Result<TaskResult> {
+     // rebase-in-progress rationale.
+     let base_sha = ctx.resolve_sha(base)?;
+     let head_sha = ctx.branch_check_sha()?;
+-    let diff = repo.branch_diff_stats_by_sha(&base_sha, &head_sha)?;
++    let diff = repo.merge_add_diff_stats_by_sha(&base_sha, &head_sha)?;
+ 
+     Ok(TaskResult::BranchDiff {
+         item_idx: ctx.item_idx,
+```
+
+**File**: `src/commands/list/json_output.rs` (modified, +1/-1)
+```diff
+@@ -195,7 +195,7 @@ pub struct JsonMain {
+     /// Commits behind default branch
+     pub behind: usize,
+ 
+-    /// Lines added/deleted vs default branch
++    /// Lines merging into the default branch would add/delete
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub diff: Option<JsonDiff>,
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4948** (2026-11-30): Remove Gemini CLI extension and simplify Antigravity install URL (@max-sixty)
+- **PR #4947** (2026-11-29): Add Antigravity plugin support (@max-sixty)
 - **PR #4942** (2026-11-29): ci: bump Ubuntu runner images from ubuntu-24.04 to ubuntu-26.04 (@worktrunk-bot)
 - **PR #4940** (2026-11-29): docs(demos): update wt list column headers in demo snapshots (@worktrunk-bot)
 - **PR #4938** (2026-11-29): test(custom): make the global -C cwd test fail when the child ignores -C (@worktrunk-bot)
 - **PR #4937** (closed): fix(help): rewrite the help renderer to keep words whole, wrap paragraphs, and color JSON (@max-sixty)
-- **PR #4935** (2026-11-28): test: make three completion and shell-install assertions able to fail (@worktrunk-bot)
-- **PR #4934** (2026-11-28): docs(hook): say that declining or --no-hooks skips user hooks too, and that base is unset outside switch (@worktrunk-bot)
 
 ---
 
@@ -2508,65 +2432,28 @@ mus
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(custom): make the global -C cwd test fail when the child ignores -C
+## X. Remove Gemini CLI extension and simplify Antigravity install URL
 
 **RULE**:
-When implementing operations in `tests/integration_tests/custom.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/release/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2fd4ba5d`: test(custom): make the global -C cwd test fail when the child ignores -C. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b33b2c8`: Remove Gemini CLI extension and simplify Antigravity install URL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/custom.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/release/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // `wt -C <dir> foo` runs `wt-foo` with `<dir>` as its cwd. The mock reads
-    // its config from `.`, and only the `-C` directory holds that config and
-    // the sentinel it prints, so a child started anywhere else can't print it.
-    let name = "wt-wt-test-extcmd-cwd";
-    let bin_dir = mock_bin_dir(name, MockResponse::file("sentinel.txt"));
-    std::fs::copy(
-        bin_dir.path().join(format!("{name}.json")),
-        target_dir.path().join(format!("{name}.json")),
-    )
-    .unwrap();
-    std::fs::write(target_dir.path().join("sentinel.txt"), "target-sentinel\n").unwrap();
-    let parent_dir = worktrunk::testing::tempdir().unwrap();
-    prepend_path(&mut cmd, bin_dir.path());
-    cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", ".")
-        .current_dir(parent_dir.path())
-        .arg("-C")
-        .arg(target_dir.path())
-        .arg("wt-test-extcmd-cwd");
-    assert_eq!(String::from_utf8_lossy(&output.stdout), "target-sentinel\n");
+- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // `wt -C <dir> foo` should run `wt-foo` with `<dir>` as its cwd. We verify
-    // by reading argv, not cwd, because MockResponse doesn't reflect cwd —
-    // instead we run `pwd` via a shell wrapper using the `file` response. Too
-    // fiddly; simpler: use a unique temp dir as cwd and have the mock emit
-    // `$PWD` via its stderr field. Alas, MockResponse just emits literals.
-    //
-    // Instead: point `-C` at a sentinel dir, and have the mock exit 0. The
-    // assertion is indirect — if wt fails to chdir to the dir (because it
-    // doesn't exist from the parent's cwd), the child will still run because
-    // we pass an absolute path. So we verify by confirming the child ran and
-    // exited cleanly even though the parent's cwd is unrelated.
-    let dir = mock_bin_dir("wt-wt-test-extcmd-cwd", MockResponse::output("ok\n"));
-    prepend_path(&mut cmd, dir.path());
-    cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", dir.path());
-    cmd.current_dir(std::env::temp_dir());
-    cmd.args([
-        "-C",
-        target_dir.path().to_str().unwrap(),
-        "wt-test-extcmd-cwd",
-    ]);
+- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `hooks/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2fd4ba5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b33b2c8` are properly handled with clean fallback behavior.

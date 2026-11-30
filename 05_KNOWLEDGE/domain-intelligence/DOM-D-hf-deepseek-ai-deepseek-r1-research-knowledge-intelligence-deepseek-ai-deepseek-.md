@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
   "source_version": "hf-deepseek-ai-deepseek-r1",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T23:11:20.169Z",
+  "timestamp": "2026-11-30T02:07:43.367Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [deepseek-ai/DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) (Revision: `hf-deepsee`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T23:11:20.169Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T02:07:43.367Z`  
 > **Learning ID**: `learn-huggingface-deepseek-ai-deepseek-r1`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/deepseek-ai/DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:11:19.207Z  
+> **Harvest Timestamp**: 2026-11-30T02:07:42.333Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

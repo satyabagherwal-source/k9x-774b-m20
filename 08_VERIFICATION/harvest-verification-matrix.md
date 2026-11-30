@@ -14492,3 +14492,6 @@
 | `CYCLE-20261130-07P7` | `2026-11-30T01:48:41.083Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11312` | Yes (`fd564d0d...`) |
 | `CYCLE-20261130-D1YY` | `2026-11-30T01:58:40.186Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`fa1af685...`) |
 | `CYCLE-20261130-D757` | `2026-11-30T01:58:46.891Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3068` | Yes (`6bc791d7...`) |
+| `CYCLE-20261130-OOVZ` | `2026-11-30T02:07:43.103Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`14b21ede...`) |
+| `CYCLE-20261130-OPX5` | `2026-11-30T02:07:44.441Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11313` | Yes (`59bae78d...`) |
+| `CYCLE-20261130-P14L` | `2026-11-30T02:07:58.965Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11314` | Yes (`fd4797fd...`) |

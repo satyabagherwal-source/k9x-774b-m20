@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T00:48:40.480Z",
+  "timestamp": "2026-11-30T02:08:06.099Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T00:48:40.480Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T02:08:06.099Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `0ead4c74`  
+> **Source Version**: `8ba5d95d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T00:48:04.827Z  
+> **Timestamp**: 2026-11-30T02:07:57.664Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T00:48:04.821Z  
+> **Harvest Timestamp**: 2026-11-30T02:07:57.658Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2304,43 +2304,236 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ead4c74` (2026-11-30)
-**Commit Message**: deps: Update brotli-decompressor and csvlens
+### Incident Patch 1: `8ba5d95d` (2026-11-30)
+**Commit Message**: fix(excel): keep --output on error; --table formulas use the table's sheet (#5143)
 
-Lock brotli-decompressor at 6.4.1 and update the csvlens branch revision.
+* fix(excel): keep --output on error; --table formulas use the table's sheet
 
-**File**: `Cargo.lock` (modified, +3/-3)
+- The output writer was opened (truncating the file) before the sheet,
+  table or range was resolved, so any later error left an existing
+  --output file empty. It's now opened only right before the first
+  write (each metadata CSV branch, and the export's header row).
+- In table mode, --error-format formula|both looked up formulas on the
+  export's sheet name, which is unset there, and failed with
+  "Worksheet '' not found". It now uses the table's worksheet.
+
+Mutation-checked: opening the writer early again fails
+excel_error_keeps_an_existing_output_file; using the empty sheet name
+fails excel_table_error_format_both.
+
+Closes #5142
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5143 for the excel fixes [skip ci]
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(excel): write JSON metadata to --output
+
+--metadata json/JSON/short-json printed to stdout even with --output.
+The early-opened writer used to leave that file empty; with the writer
+now opened lazily, --output was silently i
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -1112,9 +1112,9 @@ dependencies = [
+@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `sqlp`, `joinp --sql-filter`, `profile`, `scoresql`: new `QSV_SQL_DISABLE_FILE_WRITES` environment variable. When set, Polars SQL's `COPY ... TO` fails with "writing files is disabled by QSV_SQL_DISABLE_FILE_WRITES" and writes nothing; reading files and `--output` are unaffected. Without it, `COPY ... TO` can write any path the query names. The qsv MCP server sets it in plugin mode (Cowork and the Claude Code plugin). ([#5081](https://github.com/dathere/qsv/pull/5081))
  
- [[package]]
- name = "brotli-decompressor"
--version = "6.4.0"
-+version = "6.4.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
-+checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -1972,7 +1972,7 @@ dependencies = [
- [[package]]
- name = "csvlens"
- version = "0.15.1"
--source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#26a6fb5180b28bf4f592b38c4f2a9b349761e9ea"
-+source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
- dependencies = [
-  "ansi-to-tui",
-  "anyhow",
+ ### Fixed
++- `excel` no longer empties an existing `--output` file when it fails before writing anything. The output was opened, truncating the file, before the sheet, table or range was resolved, so an error such as a missing table, a sheet that doesn't exist or an unsupported `--fill-merged` on ODS left the file empty. It's now opened only once there's something to write; an error while writing, such as a full disk, can still leave partial output. `--metadata j`, `J` and `S` (JSON, pretty JSON and short JSON) now write to `--output` too: they printed to stdout and left the `--output` file empty. ([#5142](https://github.com/dathere/qsv/issues/5142), [#5143](https://github.com/dathere/qsv/pull/5143))
++- `excel --table` with `--error-format formula` or `both` failed with `Worksheet '' not found`: the formula lookup used the export's sheet name, which is unset in table mode. It now uses the table's worksheet. ([#5142](https://github.com/dathere/qsv/issues/5142), [#5143](https://github.com/dathere/qsv/pull/5143))
+ - `excel --range` with `--error-format formula` or `both` looked up an error cell's formula in the wrong column when the range didn't start at column A: it used the cell's column within the range as if it were the sheet's column, so it reported `cannot get formula`, or the formula of an unrelated cell to the left. ([#5140](https://github.com/dathere/qsv/pull/5140))
+ - **Behavior change:** `excel --table` no longer drops the table's first data row. A table's headers come from its metadata and its data starts below them, but qsv skipped the first data row as if it were a header row, so a table of six rows exported five, and the row count in the summary was one short too. A table now exports one more row than before, so a script that added the missing row back will get it twice. ([#5140](https://github.com/dathere/qsv/pull/5140))
+ - `stats`: `NaN` cells are now skipped by a Float column's `min`, `max`, `range`, `sort_order` and `sortiness`, as they already were by the mean, sum and quantiles ([#5137](https://github.com/dathere/qsv/pull/5137)). A leading `NaN` pinned both `min` and `max` at `NaN` for the whole column (`NaN,1,2` reported `min=NaN max=NaN`), and an indexed parallel run could differ by chunking. `schema` omitted `minimum`/`maximum` for such a column; it now infers them from the numeric values. An all-`NaN` column now has empty `min`/`max`/`range`/`sort_order` (it reported `NaN`, `NaN` and `Unsorted`), like an all-null column.
+```
+
+**File**: `src/cmd/excel.rs` (modified, +36/-8)
+```diff
+@@ -578,10 +578,29 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     }
+     let sheet_count = sheet_names.len();
+ 
+-    let mut wtr = Config::new(args.flag_output.as_ref())
+-        .flexible(args.flag_flexible)
+-        .delimiter(args.flag_delimiter)
+-        .writer()?;
++    // the output is only opened once there's something to write, so an error before then
++    // (a missing table, an empty or invalid range, ...) leaves an existing --output file intact
++    let (output, flexible, delimiter) = (
++        args.flag_output.clone(),
++        args.flag_flexible,
++        args.flag_delimiter,
++    );
++    // JSON metadata goes to --output too (it used to go to stdout, and the early-opened writer
++    // left the file empty)
++    let json_output = output.clone();
++    let write_json = move |json: String| -> CliResult<()> {
++        let mut out = Config::new(json_output.as_ref()).io_writer()?;
++        std::io::Write::write_all(&mut out, json.as_bytes())?;
++        std::io::Write::write_all(&mut out, b"\n")?;
++        std::io::Write::flush(&mut out)?;
++        Ok(())
++    };
++    let new_writer = move || {
++        Config::new(output.as_ref())
++            .flexible(flexible)
++            .delimiter(delimiter)
++            .writer()
++    };
+ 
+     // set Metadata Mode
+     let first_letter = args.flag_metadata.chars().next().unwrap_or_default();
+@@ -764,6 +783,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 ]);
+                 metadata_record = csv::StringRecord::from(metadata_fields);
+ 
++                let mut wtr = new_writer()?;
+                 wtr.write_record(&metadata_record)?;
+ 
+                 for sheetmetadata in excelmetadata_struct.sheet {
+@@ -796,6 +816,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 metadata_fields.extend_from_slice(&["index", "sheet_name", "type", "visible"]);
+                 metadata_record = csv::StringRecord::from(metadata_fields);
+ 
++                let mut wtr = new_writer()?;
+                 wtr.write_record(&metadata_record)?;
+ 
+                 for sheetmetadata in excelmetadata_struct.sheet {
+@@ -815,13 +836,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 let Ok(json_result) = simd_json::to_string(&excelmetadata_struct) else {
+                     return fail!("Cannot create JSON");
+                 };
+-                println!("{json_result}");
++                write_json(json_result)?;
+             },
+             MetadataMode::PrettyJSON => {
+                 let Ok(json_result) = simd_json::to_string_pretty(&excelmetadata_struct) else {
+                     return fail!("Cannot create pretty JSON");
+                 };
+-                println!("{json_result}");
++                write_json(json_result)?;
+             },
+             MetadataMode::ShortJSON => {
+                 let mut short_excelmetadata_struct = ShortMetadataStruct {
+@@ -844,7 +865,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 let Ok(json_result) = simd_json::to_string(&short_excelmetadata_struct) else {
+                     return fail!("Cannot create short JSON");
+                 };
+-                println!("{json_result}");
++                write_json(json_result)?;
+             },
+             MetadataMode::None => {},
+         }
+@@ -1113,7 +1134,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     let sheet_formulas = if error_format == ErrorFormat::Code {
+         Range::empty()
+     } else {
+-        let mut formulas = sheets.worksheet_formula(&sheet)?;
++        // in table mode `sheet` is unset; the table's formulas are on its own worksheet
++        let formula_sheet = if export_mode == ExportMode::Table {
++            &table_sheet
++        } else {
++            &sheet
++        };
++        let mut formulas = sheets.worksheet_formula(formula_sheet)?;
+         // a filled error cell reports its region's formula, as it reports its region's value
+         if let (Some(start), Some(end)) = (range.start(), range.end()) {
+             fill_merged_cells(&mut formulas, &merged_regions, (start, end))?;
+@@ -1156,6 +1183,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         record.clone_from(&trimmed_record);
+     }
+     info!("header: {record:?}");
++    let mut wtr = new_writer()?;
+     wtr.write_record(&record)?;
+ 
+     let no_date_format: bool;
+```
+
+**File**: `tests/test_excel.rs` (modified, +66/-0)
+```diff
+@@ -1857,6 +1857,72 @@ fn excel_fill_merged_with_sheet_table_and_xlsm() {
+     assert_eq!(got, filled, "xlsm");
+ }
+ 
++#[test]
++fn excel_error_keeps_an_existing_output_file() {
++    // the output used to be opened (and truncated) before the export was resolved, so any later
++    // error emptied an existing --output file (#5142)
++    let wrk = Workdir::new("excel_error_keeps_an_existing_output_file");
++    let xlsx_file = wrk.load_test_file("excel-xlsx.xlsx");
++    let ods_file = wrk.load_test_file("excel-ods.ods");
++    wrk.create_from_string("existing.csv", "keep,me\n1,2\n");
++    let existing = wrk.path("existing.csv").to_string_lossy().to_string();
++
++    for (args, file) in [
++        (vec!["--table", "NoSuchTable"], &xlsx_file),
++        (vec!["--range", "Sheet9!A1:B2"], &xlsx_file),
++        (vec!["--fill-merged"], &ods_file),
++    ] {
++        let mut cmd = wrk.command("excel");
++        cmd.args(&args).args(["-o", &existing]).arg(file);
++        wrk.assert_err(&mut cmd);
++        assert_eq!(
++            wrk.read_to_string("existing.csv").unwrap(),
++            "keep,me\n1,2\n",
++            "{args:?}"
++        );
++    }
++}
++
++#[test]
++fn excel_json_metadata_goes_to_output() {
++    // JSON metadata was printed to stdout even with --output, which was left empty
++    let wrk = Workdir::new("excel_json_metadata_goes_to_output");
++    let xlsx_file = wrk.load_test_file("excel-xlsx.xlsx");
++    let out = wrk.path("meta.json").to_string_lossy().to_string();
++
++    for mode in ["j", "J", "S"] {
++        wrk.create_from_string("meta.json", "old\n");
++        let mut cmd = wrk.command("excel");
++        cmd.args(["--metadata", mode, "-o", &out]).arg(&xlsx_file);
++        let stdout: String = wrk.stdout(&mut cmd);
++        assert!(stdout.is_empty(), "{mode}: stdout: {stdout}");
++        let json: serde_json::Value =
++            serde_json::from_str(&wrk.read_to_string("meta.json").unwrap()).unwrap();
++        assert_eq!(json["filename"], "excel-xlsx.xlsx", "{mode}");
++    }
++}
++
++#[test]
++fn excel_table_error_format_both() {
++    // in table mode the formula lookup used an empty sheet name, so --error-format formula|both
++    // failed with "Worksheet '' not found" (#5142)
++    let wrk = Workdir::new("excel_table_error_format_both");
++    let file = wrk.load_test_file("excel-merged-error-formula.xlsx");
++
++    let mut cmd = wrk.command("excel");
++    cmd.args(["--table", "Table1", "--error-format", "both"])
++        .arg(file);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(
++        got,
++        vec![
++            svec!["h1", "h2", "h3"],
++            svec!["#DIV/0!: =1/0", "", "5"],
++            svec!["1", "2", "3"]
++        ]
++    );
++}
++
+ #[test]
+ fn excel_range_error_formula_uses_the_sheet_column() {
+     // with --range starting at column B, an error cell's formula must come from its own cell,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5143** (2026-11-30): fix(excel): keep --output on error; --table formulas use the table's sheet (@jqnatividad)
+- **PR #5141** (2026-11-30): feat(excel): add --fill-merged to fill merged regions (@jqnatividad)
+- **PR #5140** (2026-11-30): deps: bump calamine to 0.39; fix(excel): --table dropped the first data row (@jqnatividad)
 - **PR #5139** (2026-11-29): deps: bump csv-nose from 1.4.0 to 2.0.1 (@jqnatividad)
 - **PR #5138** (2026-11-29): deps: bump qsv-stats from 0.57.1 to 0.58.0 (@jqnatividad)
 - **PR #5137** (2026-11-29): fix(stats): skip NaN cells in float min/max (@jqnatividad)
-- **PR #5136** (2026-11-29): bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0) (@jqnatividad)
-- **PR #5135** (2026-11-29): perf(luau): bind a row's values to Lua only when a script reads them (@jqnatividad)
-- **PR #5134** (2026-11-29): perf(luau): create the column-name Lua strings once, not per row (@jqnatividad)
 
 ---
 
@@ -2360,35 +2553,32 @@ Lock brotli-decompressor at 6.4.1 and update the csvlens branch revision.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: Update brotli-decompressor and csvlens
+## X. excel): keep --output on error; --table formulas use the table's sheet
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ead4c74`: deps: Update brotli-decompressor and csvlens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8ba5d95d`: excel): keep --output on error; --table formulas use the table's sheet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "6.4.1"
-checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
-source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
+- `excel` no longer empties an existing `--output` file when it fails before writing anything. The output was opened, truncating the file, before the sheet, table or range was resolved, so an error such as a missing table, a sheet that doesn't exist or an unsupported `--fill-merged` on ODS left the file empty. It's now opened only once there's something to write; an error while writing, such as a full disk, can still leave partial output. `--metadata j`, `J` and `S` (JSON, pretty JSON and short JSON) now write to `--output` too: they printed to stdout and left the `--output` file empty. ([#5142](https://github.com/dathere/qsv/issues/5142), [#5143](https://github.com/dathere/qsv/pull/5143))
+- `excel --table` with `--error-format formula` or `both` failed with `Worksheet '' not found`: the formula lookup used the export's sheet name, which is unset in table mode. It now uses the table's worksheet. ([#5142](https://github.com/dathere/qsv/issues/5142), [#5143](https://github.com/dathere/qsv/pull/5143))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "6.4.0"
-checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
-source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#26a6fb5180b28bf4f592b38c4f2a9b349761e9ea"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ead4c74` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8ba5d95d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

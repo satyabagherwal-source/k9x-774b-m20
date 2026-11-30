@@ -14525,3 +14525,6 @@ Every entry in this ledger must capture:
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `8563ac6a` | Multi-dimensional audit evidence | 2026-11-30T01:48:41.088Z |
 | `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-11-30T01:58:40.191Z |
 | `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `ea7b5e63` | Multi-dimensional audit evidence | 2026-11-30T01:58:46.896Z |
+| `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-11-30T02:07:43.109Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `6b33b2c8` | Multi-dimensional audit evidence | 2026-11-30T02:07:44.446Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8ba5d95d` | Multi-dimensional audit evidence | 2026-11-30T02:07:58.970Z |

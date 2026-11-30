@@ -265,8 +265,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
     "sourceVersion": "hf-deepseek-ai-deepseek-r1",
     "license": "Open-Source",
-    "contentHash": "82de649c34871ee4acea5f47b3f0a4d0d94ef37f424e3b49f4af60aae437e359",
-    "lastHarvestedAt": "2026-11-29T23:11:19.927Z",
+    "contentHash": "14b21edeb69faf3bb74937e7d53bde9915bfaf69eba1acfc46621c7dbf69ff26",
+    "lastHarvestedAt": "2026-11-30T02:07:43.109Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-r1"
   },
   "hf-moonshotai-kimi-k3": {
@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "2fd4ba5d",
+    "sourceVersion": "6b33b2c8",
     "license": "Apache-2.0",
-    "contentHash": "cd1be538c3308b11c3e0acba43fce43fcbcc9446756819d40a7fef87f841ae43",
-    "lastHarvestedAt": "2026-11-29T21:48:48.164Z",
+    "contentHash": "59bae78de549934e291d68b5bd60cb201e4ae8d4d98104f8aa4d983f87e47ce3",
+    "lastHarvestedAt": "2026-11-30T02:07:44.446Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "06fb3017",
+    "sourceVersion": "8ba5d95d",
     "license": "NOASSERTION",
-    "contentHash": "d2cf458fcf4033f783b5f186db387bf450970f22fed815c4295ec8b744d52814",
-    "lastHarvestedAt": "2026-11-30T01:30:31.998Z",
+    "contentHash": "fd4797fda02ae48afbf35081091b02fda0995f4f6fe3d145c3e4885f0af613d4",
+    "lastHarvestedAt": "2026-11-30T02:07:58.970Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {

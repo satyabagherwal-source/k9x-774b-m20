@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T01:59:00.369Z",
+  "last_updated": "2026-11-30T02:08:06.695Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27735,
+  "total_items": 27740,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "06fb3017",
-      "content_hash": "26dcc4d561bb4b1e8e2766ef7931affbfdf4eaff40375d84ee9708ba88e832fe",
+      "source_version": "8ba5d95d",
+      "content_hash": "9a6aaf1ca9d30a9322576d86ceb5e7dc5a8f8770d02f470bb4f01a0d2cd90526",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:30:32.942Z"
+      "persisted_at": "2026-11-30T02:07:59.656Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "83f5dbb0dd11fcc16da36d91b4cde84ca1b4e08443517fdd526c7d0ea83b6655",
+      "content_hash": "a6f16c896e9b3c333874135736af14d62a0d47d150b59fc046ebe8b09f351afc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:48:41.136Z"
+      "persisted_at": "2026-11-30T02:08:06.695Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -220984,8 +220984,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "06fb3017",
-      "content_hash": "d2cf458fcf4033f783b5f186db387bf450970f22fed815c4295ec8b744d52814",
+      "source_version": "8ba5d95d",
+      "content_hash": "fd4797fda02ae48afbf35081091b02fda0995f4f6fe3d145c3e4885f0af613d4",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221293,6 +221293,11 @@
           "number": 11309,
           "title": "bump calamine to 0.39; fix(excel): --table dropped the first data row",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11314,
+          "title": "keep --output on error; --table formulas use the table's sheet",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221300,7 +221305,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T01:30:31.651Z",
+      "verified_at": "2026-11-30T02:07:58.708Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222507,10 +222512,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "06fb3017",
-      "content_hash": "a3ec3b6722d68fb133a9707d755351d2e514e554dcfb461b41ea962ffe644a18",
+      "source_version": "8ba5d95d",
+      "content_hash": "f36058f8f927cb55fca616cb7e9d658e0bf66fe7294a1c7b58494164f6b90bb8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T01:30:32.652Z"
+      "persisted_at": "2026-11-30T02:07:59.445Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -222580,9 +222585,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "db9a4005aa2f3c1cc970c4cc5cd43e475a4641995aed4cf628be20b4a65f1310",
+      "content_hash": "d13f1c9c52968ae3e3d537ed80313a22d10079927158d39db89770e8256f8b6e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T00:48:40.886Z"
+      "persisted_at": "2026-11-30T02:08:06.464Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -242245,8 +242250,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "2fd4ba5d",
-      "content_hash": "cd1be538c3308b11c3e0acba43fce43fcbcc9446756819d40a7fef87f841ae43",
+      "source_version": "6b33b2c8",
+      "content_hash": "59bae78de549934e291d68b5bd60cb201e4ae8d4d98104f8aa4d983f87e47ce3",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -242314,6 +242319,11 @@
           "number": 11282,
           "title": "test(custom): make the global -C cwd test fail when the child ignores -C",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11313,
+          "title": "Remove Gemini CLI extension and simplify Antigravity install URL",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242321,7 +242331,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T21:48:47.907Z",
+      "verified_at": "2026-11-30T02:07:44.162Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242363,10 +242373,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "2fd4ba5d",
-      "content_hash": "a3c28112109b4e6fff7e7a6483773d0feeeb21df201571f22b08086004f0cf0e",
+      "source_version": "6b33b2c8",
+      "content_hash": "ad5e1af9de4e0bb0961ddac54980c9b8735b94c5b0b23e9d6f6b9de7c3d0359f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T21:48:48.614Z"
+      "persisted_at": "2026-11-30T02:07:44.960Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -242375,10 +242385,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "2fd4ba5d",
-      "content_hash": "339188fb71e79c356a85a88cf443686df22329c5e404c8905c8a8a372e235591",
+      "source_version": "6b33b2c8",
+      "content_hash": "3e8430a017d7b8655c21330464847d1578f1d6ed220c0c3343075b36b8e0c529",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T21:48:48.807Z"
+      "persisted_at": "2026-11-30T02:07:45.178Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -242400,9 +242410,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0ff147d235a5539d8f5fd00a012177ca91324a283a1dee631713f209ba1752f",
+      "content_hash": "c61e9fc744fa465d7d10b1e056d291d41d8e078d2b3c04774fa9b5d7ed697eb9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T21:49:26.886Z"
+      "persisted_at": "2026-11-30T02:08:04.195Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -242412,9 +242422,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2793506f0aee8989bcff2df25637a5347149b2c9223889c6f1b1d7ba0559a89",
+      "content_hash": "047c14d5ff0cdceacde518a9c8f73358b4be259afeac40b6d4bea248c9a79f35",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T21:49:27.133Z"
+      "persisted_at": "2026-11-30T02:08:04.427Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -287843,7 +287853,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
       "source_version": "hf-deepseek-ai-deepseek-r1",
-      "content_hash": "82de649c34871ee4acea5f47b3f0a4d0d94ef37f424e3b49f4af60aae437e359",
+      "content_hash": "14b21edeb69faf3bb74937e7d53bde9915bfaf69eba1acfc46621c7dbf69ff26",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md",
       "promoted_rules": [],
@@ -287852,7 +287862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T23:11:19.654Z",
+      "verified_at": "2026-11-30T02:07:42.802Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287869,9 +287879,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-R1",
       "source_version": "hf-deepseek-ai-deepseek-r1",
-      "content_hash": "9f672e9d1bbe0b0c6e4f90c936a5a9ac866c014573850079ed527195e6282c18",
+      "content_hash": "89e3f94a0a29ad6f0f56c3dd1337e7ca4fab6ab302c2626f3fae9e13a9e374db",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T23:11:20.170Z"
+      "persisted_at": "2026-11-30T02:07:43.368Z"
     },
     "rule-9077": {
       "learning_id": "rule-9077",
@@ -288011,9 +288021,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
       "source_version": "HEAD",
-      "content_hash": "79ec63f7ed0e20655727508ca12fe07529ddf1b45574a8ea2298f9894114e5db",
+      "content_hash": "508a0a4254c6ab876dde2dcbe945bee6d9eaf71c35f0ea6cbaef062b525da474",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T23:11:35.789Z"
+      "persisted_at": "2026-11-30T02:08:04.902Z"
     },
     "rule-9078": {
       "learning_id": "rule-9078",
@@ -381862,6 +381872,70 @@
       "content_hash": "adf65f669d86da7b29ef5891b77ac4749f5063ec4080183cb48665517ad886f7",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T01:58:58.713Z"
+    },
+    "rule-11313": {
+      "learning_id": "rule-11313",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11313,
+      "title": "Remove Gemini CLI extension and simplify Antigravity install URL",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "6b33b2c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T02:07:44.162Z"
+    },
+    "candidate_directive-remove-gemini-cli-extension-and-simplify-antigravity-install-url": {
+      "item_id": "candidate_directive-remove-gemini-cli-extension-and-simplify-antigravity-install-url",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P500-remove-gemini-cli-extension-and-simplify-antigravity-install-url.md",
+      "title": "Remove Gemini CLI extension and simplify Antigravity install URL",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e9da31bfbfdf86d8bf1b4a69cdc7f6051211f219de4f3a1a4a32b508c399c33",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T02:08:03.989Z"
+    },
+    "rule-11314": {
+      "learning_id": "rule-11314",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11314,
+      "title": "keep --output on error; --table formulas use the table's sheet",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "8ba5d95d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T02:07:58.708Z"
+    },
+    "candidate_directive-keep-output-on-error-table-formulas-use-the-table-s-sheet": {
+      "item_id": "candidate_directive-keep-output-on-error-table-formulas-use-the-table-s-sheet",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P1BZ-keep-output-on-error-table-formulas-use-the-table-s-sheet.md",
+      "title": "keep --output on error; --table formulas use the table's sheet",
+      "repository": "dathere/qsv",
+      "source_version": "8ba5d95d",
+      "content_hash": "f6417d2942d99aa34adeab9afc06aa792e62ad84b2a33f22895e8bd7d70ca4e2",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T02:07:59.235Z"
+    },
+    "candidate_directive-excel-keep-output-on-error-table-formulas-use-the-table-s-sheet": {
+      "item_id": "candidate_directive-excel-keep-output-on-error-table-formulas-use-the-table-s-sheet",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P6QT-excel-keep-output-on-error-table-formulas-use-the-table-s-sheet.md",
+      "title": "excel): keep --output on error; --table formulas use the table's sheet",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b52f7dd798f2c6dfe4229d7c54a86991de99485984437d3281a688cdc042170c",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T02:08:06.248Z"
     }
   },
   "ai-builder-brain": {

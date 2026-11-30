@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T01:58:46.907Z",
+  "last_updated": "2026-11-30T02:07:58.978Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -290,14 +290,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "content_hash": "82de649c34871ee4acea5f47b3f0a4d0d94ef37f424e3b49f4af60aae437e359",
-      "verified_at": "2026-11-29T23:11:19.935Z",
+      "content_hash": "14b21edeb69faf3bb74937e7d53bde9915bfaf69eba1acfc46621c7dbf69ff26",
+      "verified_at": "2026-11-30T02:07:43.118Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T23:11:19.935Z"
+      "last_updated": "2026-11-30T02:07:43.118Z"
     },
     "moonshotai/Kimi-K3": {
       "repository": "moonshotai/Kimi-K3",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "cd1be538c3308b11c3e0acba43fce43fcbcc9446756819d40a7fef87f841ae43",
-      "verified_at": "2026-11-29T21:48:48.171Z",
+      "content_hash": "59bae78de549934e291d68b5bd60cb201e4ae8d4d98104f8aa4d983f87e47ce3",
+      "verified_at": "2026-11-30T02:07:44.454Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:48:48.171Z"
+      "last_updated": "2026-11-30T02:07:44.454Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "d2cf458fcf4033f783b5f186db387bf450970f22fed815c4295ec8b744d52814",
-      "verified_at": "2026-11-30T01:30:32.008Z",
+      "content_hash": "fd4797fda02ae48afbf35081091b02fda0995f4f6fe3d145c3e4885f0af613d4",
+      "verified_at": "2026-11-30T02:07:58.978Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T01:30:32.008Z"
+      "last_updated": "2026-11-30T02:07:58.978Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
