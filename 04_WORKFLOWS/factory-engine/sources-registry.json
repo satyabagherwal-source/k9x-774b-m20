@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-11-30T08:03:36.536Z",
+    "lastChecked": "2026-11-30T09:20:39.976Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-11-30T08:03:36.536Z"
+    "lastVerified": "2026-11-30T09:20:39.976Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T09:08:17.225Z",
-    "lastVerified": "2026-11-30T09:08:17.225Z",
+    "lastChecked": "2026-11-30T09:20:42.925Z",
+    "lastVerified": "2026-11-30T09:20:42.925Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1359,9 +1359,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-11-30T04:16:45.128Z",
+    "lastChecked": "2026-11-30T09:20:34.851Z",
     "revisionIdentifier": "fd42a8ca",
-    "lastVerified": "2026-11-30T04:16:45.128Z"
+    "lastVerified": "2026-11-30T09:20:34.851Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -2831,5 +2831,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pemistahl-grex": {
+    "name": "grex",
+    "officialUrl": "https://github.com/pemistahl/grex",
+    "lastChecked": "2026-11-30T09:20:24.779Z",
+    "revisionIdentifier": "99cc3477",
+    "lastVerified": "2026-11-30T09:20:24.779Z"
+  },
+  "hf-google-bert-bert-base-uncased": {
+    "name": "google-bert/bert-base-uncased",
+    "officialUrl": "https://huggingface.co/google-bert/bert-base-uncased",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T09:20:27.409Z",
+    "lastVerified": "2026-11-30T09:20:27.409Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+    "contentHash": "5ebd311579d0ee8a7e5548c771be59ed7600330557db32c99e4d8b89935458a9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ritz078-transform": {
+    "name": "transform",
+    "officialUrl": "https://github.com/ritz078/transform",
+    "lastChecked": "2026-11-30T09:20:29.932Z",
+    "revisionIdentifier": "ff755793",
+    "lastVerified": "2026-11-30T09:20:29.932Z"
+  },
+  "dosco-graphjin": {
+    "name": "dosco/deeporg",
+    "officialUrl": "https://github.com/dosco/graphjin",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T09:20:38.261Z",
+    "lastVerified": "2026-11-30T09:20:38.261Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "dea6527a3908134681bc5f878818509489a10941fdf1ac3e9f38d8de10427d4e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "seekstorm-seekstorm": {
+    "name": "SeekStorm",
+    "officialUrl": "https://github.com/SeekStorm/SeekStorm",
+    "lastChecked": "2026-11-30T09:20:37.310Z",
+    "revisionIdentifier": "4bb74f4c",
+    "lastVerified": "2026-11-30T09:20:37.310Z"
   }
 }

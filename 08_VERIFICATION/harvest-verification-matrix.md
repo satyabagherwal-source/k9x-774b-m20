@@ -14575,3 +14575,5 @@
 | `CYCLE-20261130-P5KX` | `2026-11-30T09:07:58.977Z` | `google/electra-base-discriminator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md` | Yes (`f442214e...`) |
 | `CYCLE-20261130-PFHZ` | `2026-11-30T09:08:11.831Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11348` | Yes (`2e537a73...`) |
 | `CYCLE-20261130-PGVG` | `2026-11-30T09:08:13.612Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11349` | Yes (`02786848...`) |
+| `CYCLE-20261130-57NL` | `2026-11-30T09:20:28.161Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`5ebd3115...`) |
+| `CYCLE-20261130-5GDJ` | `2026-11-30T09:20:39.463Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11350` | Yes (`dea6527a...`) |

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-GGWM",
-    "timestamp": "2026-11-28T11:17:51.382Z",
-    "repository": "cypress-io/cypress",
-    "learningId": "learn-github-cypress-io-cypress",
-    "contentHash": "2264c1b562b119daa2b5495ff1167a00e8b776681720dfd5dc3a35af44bea3b2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-GHFR",
-    "timestamp": "2026-11-28T11:17:52.071Z",
-    "repository": "wzh4869/AppPorts",
-    "learningId": "learn-github-wzh4869-appports",
-    "contentHash": "c373da087da4cdb06814b8b9ca6faece66426b00f3121cf8558e13d785418faa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-MV9I",
     "timestamp": "2026-11-28T11:22:49.926Z",
     "repository": "oven-sh/bun",
@@ -7490,6 +7460,36 @@
     "repository": "doobidoo/mcp-memory-service",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
     "contentHash": "02786848f040dc3ed7fc2b3203608e0e655a9f4400093cfe2227c53f7b92e6f2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-57NL",
+    "timestamp": "2026-11-30T09:20:28.161Z",
+    "repository": "google-bert/bert-base-uncased",
+    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+    "contentHash": "5ebd311579d0ee8a7e5548c771be59ed7600330557db32c99e4d8b89935458a9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-5GDJ",
+    "timestamp": "2026-11-30T09:20:39.463Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "dea6527a3908134681bc5f878818509489a10941fdf1ac3e9f38d8de10427d4e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -14608,3 +14608,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T09:07:58.983Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `6bfc4fb5` | Multi-dimensional audit evidence | 2026-11-30T09:08:11.836Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `74a059d4` | Multi-dimensional audit evidence | 2026-11-30T09:08:13.617Z |
+| `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T09:20:28.165Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `66574bbc` | Multi-dimensional audit evidence | 2026-11-30T09:20:39.468Z |

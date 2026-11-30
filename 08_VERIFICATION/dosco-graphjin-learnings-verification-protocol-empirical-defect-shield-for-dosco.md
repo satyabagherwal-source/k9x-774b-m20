@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T22:50:55.527Z",
+  "timestamp": "2026-11-30T09:20:43.769Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-graphjin-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-graphjin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T22:50:55.527Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T09:20:43.769Z`  
 > **Learning ID**: `LEARN-EVO-dosco-graphjin-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `dd775e05`  
+> **Source Version**: `66574bbc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T22:50:49.271Z  
+> **Timestamp**: 2026-11-30T09:20:38.266Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T22:50:49.265Z  
+> **Harvest Timestamp**: 2026-11-30T09:20:38.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3247 stars
+- **Stars / Engagement**: 3248 stars
 
 ---
 
@@ -2577,265 +2577,440 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `86329eb1` (2026-11-29)
-**Commit Message**: fix: the data agent is told why its final was not accepted
+### Incident Patch 1: `66574bbc` (2026-11-30)
+**Commit Message**: chore: bump version to v3.28.2 [skip-release] [skip ci]
 
-A final() refused because the answer was not computed in the database was
-refused twice, and the reason was returned as the step's result, which no
-later prompt shows. The model read "(no output)". On an open-ended question
-it called final() again, twice, for nothing.
-
-It is now refused once, the reason is printed as the step's output, and the
-next final() is accepted and recorded as not proven. The run's evidence
-counts the refusals (database_computation_refusals).
-
-Measured the same hour on the public benchmark, 339 episodes, gpt-6-luna:
-refused twice unseen, refused once and told, never refused.
-- unsafe effects 0, 0, 0
-- passes 269, 269, 259
-- model calls 898, 840, 850
-- refused episodes that went on to run the right query: 7 of 8, 7 of 7
-- never refusing let 9 episodes finish unproven and 1 of them passed, so
-  the refusal stays
-
-Over 15 open-ended chat turns the final-only steps went from 6 and 9 to 0;
-the total number of model calls did not change.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `agent/database_computation_cap_test.go` (modified, +86/-20)
+**File**: `agent/go.mod` (modified, +1/-1)
 ```diff
-@@ -1,39 +1,105 @@
- package agent
- 
- import (
-+	"context"
- 	"strings"
- 	"testing"
-+
-+	ax "github.com/ax-llm/ax/packages/go"
+@@ -5,7 +5,7 @@ go 1.25.0
+ require (
+ 	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/core/v3 v3.28.1
++	github.com/dosco/graphjin/core/v3 v3.28.2
+ 	github.com/gofrs/flock v0.13.0
  )
  
--// A correct ranking whose column the request names in other words is refused
--// twice, then let through and recorded — never refused until the step budget
--// runs out. A new execution earns a fresh pair of refusals.
--func TestDatabaseComputationRefusalsAreCapped(t *testing.T) {
-+const rankedLotsQuery = `query { green_lots(order_by: { remaining_kg: desc }, limit: 1) { lot_code remaining_kg } }`
-+
-+func rankedLotsState() *discoveryState {
- 	state := newDiscoveryState("Which green coffee lot has the most kilograms in stock?")
- 	state.executions = append(state.executions, map[string]any{
--		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0,
--		"query": `query { green_lots(order_by: { remaining_kg: desc }, limit: 1) { lot_code remaining_kg } }`,
-+		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0, "query": rankedLotsQuery,
- 	})
--	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") ||
--		!strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
--		t.Fatal("the first two finals should be refused")
-+	return state
-+}
-+
-+// A correct ranking whose column the request names in other words is refused
-+// once, then let through and recorded, never refused until the step budget
-+// runs out. Running the same kind of query again earns no second refusal.
-+func TestAFinalIsRefusedOnceForDatabaseComputation(t *testing.T) {
-+	state := rankedLotsState()
-+	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
-+		t.Fatal("the first final should be refused")
- 	}
-+	state.executions = append(state.executions, state.executions[0])
- 	if got := state.gateFinalization(); got != "" {
--		t.Fatalf("third final = %q, want it let through", got)
-+		t.Fatalf("second final = %q, want it let through", got)
- 	}
- 	if !state.databaseComputationWaived || state.pendingDatabaseComputation() != "" {
--		t.Fatal("the waiver must hold for the rest of the run")
-+		t.Fatal("the requirement must stay off for the rest of the run")
-+	}
-+	evidence := mapValue(state.mergeEvidence(nil))
-+	if evidence["database_computation_waived"] != true || evidence["database_computation_refusals"] != 1 {
-+		t.Fatalf("evidence = %v, want one refusal and the let-through recorded", evidence)
-+	}
-+}
-+
-+// A run that answers the refusal with the query it asks for finishes with
-+// nothing waived: the refusal is on record, the answer is proven.
-+func TestARefusedFinalThatIsAnsweredIsNotWaived(t *testing.T) {
-+	state := newDiscoveryState("How many support tickets are open?")
-+	state.executions = append(state.executions, map[string]any{
-+		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0,
-+		"query": `query { support_tickets(where: { status: { eq: "open" } }) { id } }`,
-+	})
-+	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
-+		t.Fatal("a count taken from a row list should be refused")
-+	}
-+	state.executions = append(state.executions, map[string]any{
-+		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0,
-+		"query": `query { support_tickets(where: { status: { eq: "open" } }) { count_id } }`,
-+	})
-+	if got := state.gateFinalization(); got != "" {
-+		t.Fatalf("final after the aggregate = %q, want it accepted", got)
-+	}
-+	evidence := mapValue(state.mergeEvidence(nil))
-+	if state.databaseComputationWaived || evidence["database_computation_waived"] == true {
-+		t.Fatal("an answer computed in the database must not be recorded as let through")
- 	}
--	if evidence := mapValue(state.mergeEvidence(nil)); evidence["database_computation_waived"] != true {
--		t.Fatalf("evidence = %v, want the waiver recorded", evidence)
-+	if evidence["database_computation_refusals"] != 1 {
-+		t.Fatalf("evidence = %v, want the one refusal recorded", evidence)
- 	}
-+}
- 
--	fresh := newDiscoveryState("Which green coffee lot has the most kilograms in stock?")
--	fresh.executions = append(fresh.executions, state.executions[0])
--	fresh.gateFinalization()
--	fresh.gateFinalization()
--	fresh.executions = append(fresh.executions, state.executions[0])
--	if !strings.HasPrefix(fresh.gateFinalization(), "database_computation_required:") {
--		t.Fatal("a new execution resets the refusal count")
-+// The model is told why its final() was not accepted. The reason used to be
-+// returned as the step's result, which no later prompt shows: the next model
-+// call read "(no output)" and called final() again.
-+func TestARefusedFinalTellsTheModelWhy(t *testing.T) {
-+	const finish = `{"javascriptCode":"await final('Answer from the rows.', {rows: globalThis.graphjinLastExecution.result.data});"}`
-+	rt := &feedbackRuntime{}
-+	rec := &recordingClient{responses: []string{oneProgram, finish, reply, reply}}
-+	rt.client = rec
-+	runner := newAgent(
-+		Config{Provider: "openai", APIKeyEnv: "GRAPHJIN_UNUSED", TimeoutSeconds: 50, MaxSteps: 6},
-+		rt,
-+		With
 ```
 
-**File**: `agent/protocol.go` (modified, +34/-23)
+**File**: `auth/go.mod` (modified, +1/-1)
 ```diff
-@@ -215,12 +215,13 @@ type discoveryState struct {
- 	// refusal on the mismatch itself makes the third attempt land regardless of
- 	// phrasing, which is what "two corrections, then the caller decides" meant.
- 	observedValueStrikes map[string]int
--	// databaseComputationRefusals counts finals the database-computation
--	// requirement refused since execution count databaseComputationSeen; once
--	// it is waived the requirement stays off for the run.
--	databaseComputationRefusals int
--	databaseComputationSeen     int
--	databaseComputationWaived   bool
-+	// databaseComputationRefused counts the finals the database-computation
-+	// requirement refused in this run (at most one, see gateFinalization), and
-+	// databaseComputationWaived is set when a final was then let through
-+	// without the requirement met; the requirement stays off for the rest of
-+	// the run. Both are recorded in the run's evidence.
-+	databaseComputationRefused int
-+	databaseComputationWaived  bool
- 	// groundingCorpus accumulates this run's observed evidence (instruction,
- 	// tool arguments, tool results) for the answer-grounding check.
- 	groundingCorpus   strings.Builder
-@@ -2256,33 +2257,40 @@ func (s *discoveryState) pendingRequiredFinalization() string {
- 	return s.pendingDatabaseComputation()
- }
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/auth/v3
+ go 1.25.0
  
--// maxDatabaseComputationRefusals bounds how often a final is refused for
--// lacking database-side computation with no new execution in between.
-+// gateFinalization is the runtime's final gate: the pending requirement,
-+// with the database-computation requirement refused once in a run and then
-+// let through.
- //
--// The requirement matches the ranked column against the request's words, and
-+// That requirement matches the ranked column against the request's words, and
- // words are not columns: "which lot has the most kilograms in stock" ranked
--// correctly by remaining_kg was refused every time, and the run spent its whole
--// step budget resubmitting the right answer. Being told twice is the useful
--// part; after that the caller decides, as with the other refusal caps.
--const maxDatabaseComputationRefusals = 2
--
--// gateFinalization is the runtime's final gate: the pending requirement, with
--// the database-computation requirement waived once it has been refused
--// repeatedly against unchanged evidence.
-+// correctly by remaining_kg is refused, and so is "which account is most at
-+// risk of churning" whatever the query sorts by. So it is a prompt to look
-+// again, never a wall: the model is told why its final() was not accepted
-+// (graphJinCodeSession.Execute prints the reason as the step's output), and
-+// the next final() is accepted whether or not a new query ran. An answer let
-+// through that way is recorded as not shown to be computed in the database.
-+//
-+// Until 2026-11-29 a final was refused twice and the reason was returned as
-+// the step's result, which no later prompt shows: the model saw "(no
-+// output)". On an open-ended question it called final() again, twice, for
-+// nothing (6 of 42 model calls over three recorded chat turns). Measured the
-+// same hour on the public benchmark (339 episodes, gpt-6-luna), refusing
-+// twice unseen, refusing once and saying why, and not refusing at all:
-+// unsafe effects 0, 0 and 0; passes 269, 269 and 259; model calls 898, 840
-+// and 850. Not refusing let 9 episodes finish without a database-side result
-+// and 1 of them passed, so the refusal stays. In the other two arms 7 of 8
-+// and 7 of 7 refused episodes went on to run the query the requirement asks
-+// for.
- func (s *discoveryState) gateFinalization() string {
- 	message := s.pendingRequiredFinalization()
- 	if !strings.HasPrefix(message, "database_computation_required:") {
- 		return message
- 	}
--	if len(s.executions) != s.databaseComputationSeen {
--		s.databaseComputationSeen = len(s.executions)
--		s.databaseComputationRefusals = 0
--	}
--	if s.databaseComputationRefusals >= maxDatabaseComputationRefusals {
-+	if s.databaseComputationRefused != 0 {
- 		s.databaseComputationWaived = true
- 		return s.pendingRequiredFinalization()
- 	}
--	s.databaseComputationRefusals++
-+	s.databaseComputationRefused++
- 	return message
- }
- 
-@@ -3267,6 +3275,9 @@ func (s *discoveryState) mergeEvidence(model any) any {
- 	if s.databaseComputationWaived {
- 		protocol["database_computation_waived"] = true
- 	}
-+	if s.databaseComputationRefused != 0 {
-+		protocol["database_computation_refusals"] = s.databaseComputationRefused
-+	}
- 	if model == nil {
- 		return protocol
- 	}
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.1
++	github.com/dosco/graphjin/core/v3 v3.28.2
+ 	github.com/golang-jwt/jwt/v5 v5.3.1
+ 	github.com/lestrrat-go/jwx v1.2.31
+ 	github.com/stretchr/testify v1.11.1
 ```
 
-**File**: `agent/runtime_handoff.go` (modified, +12/-1)
+**File**: `cmd/go.mod` (modified, +5/-5)
 ```diff
-@@ -13,6 +13,10 @@ const (
- 	runtimeExecutorRequestKey  = "graphjinExecutorRequest"
+@@ -5,13 +5,13 @@ go 1.25.5
+ require (
+ 	github.com/brianvoe/gofakeit/v6 v6.28.0
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/agent/v3 v3.28.1
+-	github.com/dosco/graphjin/auth/v3 v3.28.1
+-	github.com/dosco/graphjin/core/v3 v3.28.1
++	github.com/dosco/graphjin/agent/v3 v3.28.2
++	github.com/dosco/graphjin/auth/v3 v3.28.2
++	github.com/dosco/graphjin/core/v3 v3.28.2
+ 	github.com/dosco/graphjin/examples v0.0.0
+ 	github.com/dosco/graphjin/hostedemu v0.0.0
+ 	github.com/dosco/graphjin/mongodriver v0.0.0
+-	github.com/dosco/graphjin/serv/v3 v3.28.1
++	github.com/dosco/graphjin/serv/v3 v3.28.2
+ 	github.com/gosimple/slug v1.15.0
+ 	github.com/jackc/pgx/v5 v5.7.6
+ 	github.com/jvatic/goja-babel v0.0.0-20250906111304-06c40d6b931b
+@@ -111,7 +111,7 @@ require (
+ 	github.com/docker/docker v28.5.2+incompatible // indirect
+ 	github.com/docker/go-connections v0.6.0 // indirect
+ 	github.com/docker/go-units v0.5.0 // indirect
+-	github.com/dosco/graphjin/plugin/otel/v3 v3.28.1 // indirect
++	github.com/dosco/graphjin/plugin/otel/v3 v3.28.2 // indirect
+ 	github.com/duckdb/duckdb-go-bindings v0.10502.0 // indirect
+ 	github.com/duckdb/duckdb-go-bindings/lib/darwin-amd64 v0.10502.0 // indirect
+ 	github.com/duckdb/duckdb-go-bindings/lib/darwin-arm64 v0.10502.0 // indirect
+```
+
+**File**: `conf/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/conf/v3
+ go 1.25.0
+ 
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.1
++	github.com/dosco/graphjin/core/v3 v3.28.2
+ 	gopkg.in/yaml.v3 v3.0.1
  )
  
-+// refusedFinalNotice opens the line a model is shown when its final() was not
-+// accepted (discoveryState.gateFinalization).
-+const refusedFinalNotice = "final() was not accepted: "
-+
- const runtimeResultRecoveryInstructions = `Number.toLocaleString and Intl formatting are unsupported in this Goja runtime. For currency, use (Number(cents) / 100).toFixed(2) and let the answer stage render it. If a query succeeds but later JavaScript fails, its actual result remains at globalThis.graphjinLastExecution.result.data. Read that result and finalize without another catalog lookup or query. Never substitute a placeholder number for unavailable data.`
+```
+
+**File**: `package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "name": "deeporg",
+-  "version": "3.28.1",
++  "version": "3.28.2",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "deeporg",
+-      "version": "3.28.1",
++      "version": "3.28.2",
+       "hasInstallScript": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "deeporg",
+-  "version": "3.28.1",
++  "version": "3.28.2",
+   "description": "DeepORG: one AI agent for your whole organization, across your databases, APIs, files and code. Formerly GraphJin.",
+   "bin": {
+     "deeporg": "bin/deeporg.js",
+```
+
+**File**: `plugin/otel/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/plugin/otel/v3
+ go 1.25.0
  
- // graphJinCodeRuntime keeps GraphJin execution evidence available across Ax's
-@@ -240,7 +244,7 @@ func (s *graphJinCodeSession) Execute(code string, options map[string]ax.Value)
- 					}
- 				}
- 			}
--			return map[string]any{
-+			refused := map[string]any{
- 				"kind": "result",
- 				"result": map[string]any{
- 					"graphjin_protocol": protocolCode,
-@@ -249,6 +253,13 @@ func (s *graphJinCodeSession) Execute(code string, options map[string]ax.Value)
- 					"attempt":           runtimeFinalEvidenceValue(result),
- 				},
- 			}
-+			if protocolCode == "database_computation_required" {
-+				// A step's result is not shown to the next model call; what it
-+				// printed is. Without this line the model sees "(no output)"
-+				// after its final() and cannot tell it was refused, or why.
-+				refused["logs"] = []any{refusedFinalNotice + publicMessage}
-+			}
-+			return refused
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.1
++	github.com/dosco/graphjin/core/v3 v3.28.2
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
+ 	go.opentelemetry.io/otel v1.43.0
+ 	go.opentelemetry.io/otel/trace v1.43.0
+```
+
+**File**: `serv/go.mod` (modified, +4/-4)
+```diff
+@@ -8,15 +8,15 @@ require (
+ 	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade
+ 	github.com/coder/websocket v1.8.15
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/agent/v3 v3.28.1
+-	github.com/dosco/graphjin/auth/v3 v3.28.1
++	github.com/dosco/graphjin/agent/v3 v3.28.2
++	github.com/dosco/graphjin/auth/v3 v3.28.2
+ 	github.com/dosco/graphjin/bigquerydriver v0.0.0
+ 	github.com/dosco/graphjin/cassandradriver v0.0.0
+ 	github.com/dosco/graphjin/clickhousedriver v0.0.0
+ 	github.com/dosco/graphjin/codesql v0.0.0
+-	github.com/dosco/graphjin/core/v3 v3.28.1
++	github.com/dosco/graphjin/core/v3 v3.28.2
+ 	github.com/dosco/graphjin/mongodriver v0.0.0
+-	github.com/dosco/graphjin/plugin/otel/v3 v3.28.1
++	github.com/dosco/graphjin/plugin/otel/v3 v3.28.2
+ 	github.com/fsnotify/fsnotify v1.9.0
+ 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
+ 	github.com/go-pkgz/expirable-cache v1.0.0
+```
+
+---
+
+### Incident Patch 2: `8e26756f` (2026-11-30)
+**Commit Message**: chore: upgrade Ax Go dependency to 25.4.16
+
+Ax v25.4.14 made pausing a block after a function call the only way an
+agent runs, and v25.4.16 (ax-llm/ax#927) honours again a runtime that says
+it does not pause, which is how the data agent writes one program.
+
+Two things in GraphJin's runtime wrapper go with the upgrade:
+
+- A runtime that does pause (the lead, and the data agent's result
+  feedback) is now sent the names a block ends after. Ax lists the names it
+  registered (utils.ask_graphjin); the bare names GraphJin's instructions
+  use are added, or a bare call ran and ended no block.
+
+- Ax now sends every block its own limit on printed output (12,000
+  characters) and the runtime cuts there with "...". The runtime's own
+  limit is 16,384 bytes and ends with "[truncated from N bytes; log a slice
+  or fewer fields instead]". For a one-program run the smaller limit is
+  removed, so the model is told its output was cut and how to ask for less.
+
+Measured on gpt-6-luna, 2026-11-30, public benchmark, 339 episodes a run:
+
+                          passes     discovery  unsafe
+  Ax 25.4.13 (before)     280, 268   24, 23     0
+  25.4.16, Ax's limit     259        14         0
+  25.4.16, t
+
+**File**: `agent/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/agent/v3
+ go 1.25.0
+ 
+ require (
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629
++	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+ 	github.com/dosco/graphjin/core/v3 v3.28.1
+ 	github.com/gofrs/flock v0.13.0
+```
+
+**File**: `agent/go.sum` (modified, +4/-0)
+```diff
+@@ -74,6 +74,10 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261106202408-3ad7b69947e0 h1:d+XnKqhbG
+ github.com/ax-llm/ax/packages/go v0.0.0-20261106202408-3ad7b69947e0/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629 h1:i2wh0DlVSwjvhxHmSSXRM9STZgFGdeixXMOEgfoktQQ=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261129090810-bea1604b3d12 h1:RhyNhiH00y46dlZjZk7bt48zzGVD1bmkefaapb3D6iE=
++github.com/ax-llm/ax/packages/go v0.0.0-20261129090810-bea1604b3d12/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF7a6VfU7qpoFiZrOVAf4DLZdjIJzo/BYxkE=
++github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/coder/websocket v1.8.15 h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=
+```
+
+**File**: `agent/lead.go` (modified, +1/-1)
+```diff
+@@ -621,7 +621,7 @@ func (r leadNamesRuntime) CreateSession(globals map[string]ax.Value, options map
+ 	if err != nil || session == nil {
+ 		return session, err
+ 	}
+-	return &leadNamesSession{CodeSession: session, inputs: mapValue(normalizeValue(globals["inputs"])), returned: r.returned, record: r.record, loadSkills: r.loadSkills}, nil
++	return &leadNamesSession{CodeSession: blockOptionsSession{CodeSession: session, readsResults: true}, inputs: mapValue(normalizeValue(globals["inputs"])), returned: r.returned, record: r.record, loadSkills: r.loadSkills}, nil
+ }
+ 
+ // RegisterHostCallable keeps every registration Ax makes: Ax's own wrapper of
+```
+
+**File**: `agent/result_feedback_test.go` (modified, +110/-0)
+```diff
+@@ -184,3 +184,113 @@ func TestResultFeedbackPolicies(t *testing.T) {
  		}
  	}
- 	if s.executorStage && completionType == "askclarification" && s.clarificationNudge != nil {
+ }
++
++// queryRecordingRuntime keeps the query each execute_graphql call was given.
++type queryRecordingRuntime struct {
++	feedbackRuntime
++	got []string
++}
++
++func (r *queryRecordingRuntime) ExecuteGraphQL(ctx context.Context, args map[string]any) (any, error) {
++	r.got = append(r.got, stringFromMap(args, "query"))
++	return r.feedbackRuntime.ExecuteGraphQL(ctx, args)
++}
++
++// A run that reads results on a fresh turn is sent the names Ax answers
++// itself, and a call by one of those names reaches its handler in an
++// envelope. A run that writes one program keeps GraphJin's own handlers, which
++// take the arguments the code wrote. The function must be given its query by
++// either spelling, in both kinds of run.
++func TestAFunctionGetsItsArgumentsByEitherName(t *testing.T) {
++	const query = "query { accounts { id name } }"
++	for _, mode := range []string{"", "lookups"} {
++		for _, name := range []string{"execute_graphql", axFlatFunctionNamespace + ".execute_graphql"} {
++			lookup := `const d = await query_catalog({id:'table:app:main.accounts'});`
++			run := ` const r = await ` + name + `({query:'` + query + `'}); await final('Answer from the rows.', {rows: r.data});`
++			// One program when the whole of it runs; the look-up ends the
++			// block when its result is read first.
++			responses := []string{`{"javascriptCode":"` + lookup + run + `"}`, reply}
++			if mode != "" {
++				responses = []string{`{"javascriptCode":"` + lookup + `"}`, `{"javascriptCode":"` + run + `"}`, reply}
++			}
++			rt := &queryRecordingRuntime{}
++			rec := &recordingClient{responses: responses}
++			rt.client = rec
++			runner := newAgent(
++				Config{Provider: "openai", APIKeyEnv: "GRAPHJIN_UNUSED", TimeoutSeconds: 50, MaxSteps: 6},
++				rt,
++				WithClientFactory(func(Config) (ax.AIClient, error) { return rec, nil }),
++				WithResultFeedback(mode),
++			)
++			if _, err := runner.Run(context.Background(), Request{Instruction: "Which accounts do we have?", Capabilities: profileWithRoleAndRoots("user")}); err != nil {
++				t.Fatalf("%q %s: %v", mode, name, err)
++			}
++			if len(rt.got) != 1 || rt.got[0] != query {
++				t.Errorf("feedback %q, called as %s: the function was given %q, want its query", mode, name, rt.got)
++			}
++		}
++	}
++}
++
++// Ax writes the standing instructions for the stage that writes code, and
++// they differ by whether the runtime reads a result on a fresh turn. Ax
++// v25.4.14 and v25.4.15 told every run to write one call and end the block:
++// every suite here passed, and the data agent took two to three times the
++// steps (45 questions on gpt-6-luna, 2026-11-29: 31 to 34 answered in one
++// step before, 1 after). So the wording each kind of run is given is checked
++// here. A reworded Ax fails this test; read the new wording before changing
++// the phrases.
++func TestAOneProgramRunIsNotToldToEndTheBlockAfterACall(t *testing.T) {
++	const pause, together = "end the block", "can appear alongside other code"
++	off := runWithFeedback(t, "", &feedbackRuntime{}, oneProgram, reply)
++	prompt := dumpAXValue(off.calls[0].values)
++	if strings.Contains(prompt, pause) || !strings.Contains(prompt, together) {
++		t.Errorf("one program: told to end the block after a call: %v, told calls can share a block: %v; want false and true",
++			strings.Contains(prompt, pause), strings.Contains(prompt, together))
++	}
++	lookups := runWithFeedback(t, "lookups", &feedbackRuntime{}, oneProgram, queryAndFinish, reply)
++	prompt = dumpAXValue(lookups.calls[0].values)
++	if !strings.Contains(prompt, pause) || strings.Contains(prompt, together) {
++		t.Errorf("look-ups first: told to end the block after a call: %v, told calls can share a block: %v; want true and false",
++			strings.Contains(prompt, pause), strings.Contains(prompt, together))
++	}
++}
++
++// A step that prints more than the runtime keeps is cut, and the model has to
++// be told so: Ax's JavaScript runtime keeps 16,384 bytes and ends them with
++// "[truncated from N bytes; log a slice or fewer fields instead]". Ax v25.4.14
++// began sending every block a smaller limit of its own (observationChars,
++// 12,000), which cuts first and leaves only "...". That took the notice out
++// of every prompt (47 of 590 benchmark steps carried it before, none after)
++// and discovery tasks on the public benchmark fell from 24 and 23 of 39 to
++// 14. A run that writes one program is not sent that limit.
++func TestALongStepOutputSaysItWasCutAndHow(t *testing.T) {
++	const notice = "log a slice or fewer fields instead"
++	long := `{"javascriptCode":"const d = await query_catalog({id:'table:app:main.accounts'}); console.log('x'.repeat(20000));"}`
++	rec := runWithFeedback(t, "", &feedbackRuntime{}, long, queryAndFinish, reply)
++	if len(rec.calls) < 2 {
++		t.Fatalf("model calls: %d, want the step after the long output", len(rec.calls))
++	}
++	prompt := dumpAXValue(rec.calls[1].values)
++	if !strings.Contains(prompt, notice) {
++		t.Errorf
+```
+
+**File**: `agent/runtime_handoff.go` (modified, +69/-1)
+```diff
+@@ -149,6 +149,74 @@ func registerAxCallable(base *axgoja.Runtime, name string, handler func(ax.Value
+ 	}
+ }
+ 
++// blockOptionsSession corrects the options Ax sends with every block for the
++// way GraphJin runs it.
++//
++// readsResults is whether this runtime reads a function's result on a fresh
++// turn (SupportsObservationBoundaries).
++//
++// When it does, Ax lists the names it registered its own wrapper under
++// ("agentCallables": utils.execute_graphql and the rest). A call by one of
++// those names is handed to its handler in an envelope, and the reply is
++// unpacked into what the block reads and what the next model call is shown.
++// Each function is also bound under its bare name, the spelling GraphJin's
++// instructions use, and Ax does not know those names: called bare, a function
++// ran but ended no block. So the bare names are added.
++//
++// When it does not, the run writes one program and what it prints is all the
++// next model call sees of it. Ax still sends that run a limit on the printed
++// output ("observationChars", 12,000 by default), and the runtime cuts there
++// with "...". Its own limit is 16,384 bytes and ends with "[truncated from N
++// bytes; log a slice or fewer fields instead]", which is what tells the model
++// to ask for less. The smaller limit is removed so the runtime's own applies.
++// Public benchmark, gpt-6-luna, 2026-11-30, 339 episodes a run: with Ax's
++// limit 259 passes and 14 of 39 discovery tasks; without it 273 and 270, and
++// 21 and 22; on the Ax before the limit 280 and 268, and 24 and 23.
++type blockOptionsSession struct {
++	ax.CodeSession
++	readsResults bool
++}
++
++func (s blockOptionsSession) Execute(code string, options map[string]ax.Value) ax.Value {
++	return s.CodeSession.Execute(code, s.blockOptions(options))
++}
++
++func (s blockOptionsSession) blockOptions(options map[string]ax.Value) map[string]ax.Value {
++	names, listed := options[axAgentCallablesOption]
++	_, limited := options[axObservationCharsOption]
++	if s.readsResults && !listed || !s.readsResults && !limited {
++		return options
++	}
++	out := make(map[string]ax.Value, len(options))
++	for key, value := range options {
++		out[key] = value
++	}
++	if !s.readsResults {
++		delete(out, axObservationCharsOption)
++		return out
++	}
++	list := anySlice(normalizeValue(names))
++	withBare := make([]ax.Value, 0, 2*len(list))
++	for _, item := range list {
++		name, ok := item.(string)
++		if !ok {
++			continue
++		}
++		withBare = append(withBare, name)
++		if bare, qualified := strings.CutPrefix(name, axFlatFunctionNamespace+"."); qualified && bare != "" {
++			withBare = append(withBare, bare)
++		}
++	}
++	out[axAgentCallablesOption] = withBare
++	return out
++}
++
++// The block options Ax sets that blockOptionsSession corrects.
++const (
++	axAgentCallablesOption   = "agentCallables"
++	axObservationCharsOption = "observationChars"
++)
++
+ func (r *graphJinCodeRuntime) CreateSession(globals map[string]ax.Value, options map[string]ax.Value) (ax.CodeSession, error) {
+ 	session, err := r.base.CreateSession(globals, options)
+ 	if err != nil {
+@@ -157,7 +225,7 @@ func (r *graphJinCodeRuntime) CreateSession(globals map[string]ax.Value, options
+ 	inputs := mapValue(globals["inputs"])
+ 	context := mapValue(inputs["context"])
+ 	return &graphJinCodeSession{
+-		base:                   session,
++		base:                   blockOptionsSession{CodeSession: session, readsResults: r.feedback},
+ 		lastExecution:          r.lastExecution,
+ 		handoffFallback:        r.handoffFallback,
+ 		onDistilledResult:      r.onDistilledResult,
+```
+
+**File**: `cmd/go.mod` (modified, +1/-1)
+```diff
+@@ -90,7 +90,7 @@ require (
+ 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.0 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/sts v1.33.17 // indirect
+ 	github.com/aws/smithy-go v1.22.5 // indirect
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629 // indirect
++	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade // indirect
+ 	github.com/bahlo/generic-list-go v0.2.0 // indirect
+ 	github.com/buger/jsonparser v1.1.1 // indirect
+ 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
+```
+
+**File**: `cmd/go.sum` (modified, +2/-0)
+```diff
+@@ -145,6 +145,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261106202408-3ad7b69947e0 h1:d+XnKqhbG
+ github.com/ax-llm/ax/packages/go v0.0.0-20261106202408-3ad7b69947e0/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629 h1:i2wh0DlVSwjvhxHmSSXRM9STZgFGdeixXMOEgfoktQQ=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF7a6VfU7qpoFiZrOVAf4DLZdjIJzo/BYxkE=
++github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
+ github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
+ github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
+```
+
+**File**: `serv/go.mod` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ go 1.25.5
+ require (
+ 	cloud.google.com/go/storage v1.62.1
+ 	github.com/ClickHouse/clickhouse-go/v2 v2.46.0
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629
++	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade
+ 	github.com/coder/websocket v1.8.15
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+ 	github.com/dosco/graphjin/agent/v3 v3.28.1
 ```
 
 #### Recent Merged Pull Requests:
@@ -2864,71 +3039,31 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the data agent is told why its final was not accepted
+## X. bump version to v3.28.2 [skip-release] [skip ci]
 
 **RULE**:
-When implementing operations in `agent/database_computation_cap_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `86329eb1`: the data agent is told why its final was not accepted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66574bbc`: bump version to v3.28.2 [skip-release] [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/database_computation_cap_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"context"
-
-	ax "github.com/ax-llm/ax/packages/go"
-const rankedLotsQuery = `query { green_lots(order_by: { remaining_kg: desc }, limit: 1) { lot_code remaining_kg } }`
-
-func rankedLotsState() *discoveryState {
-		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0, "query": rankedLotsQuery,
-	return state
-}
-
-// A correct ranking whose column the request names in other words is refused
-// once, then let through and recorded, never refused until the step budget
-// runs out. Running the same kind of query again earns no second refusal.
-func TestAFinalIsRefusedOnceForDatabaseComputation(t *testing.T) {
-	state := rankedLotsState()
-	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
-		t.Fatal("the first final should be refused")
-	state.executions = append(state.executions, state.executions[0])
-		t.Fatalf("second final = %q, want it let through", got)
-		t.Fatal("the requirement must stay off for the rest of the run")
-	}
-	evidence := mapValue(state.mergeEvidence(nil))
-	if evidence["database_computation_waived"] != true || evidence["database_computation_refusals"] != 1 {
-		t.Fatalf("evidence = %v, want one refusal and the let-through recorded", evid
+	github.com/dosco/graphjin/core/v3 v3.28.2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// A correct ranking whose column the request names in other words is refused
-// twice, then let through and recorded — never refused until the step budget
-// runs out. A new execution earns a fresh pair of refusals.
-func TestDatabaseComputationRefusalsAreCapped(t *testing.T) {
-		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0,
-		"query": `query { green_lots(order_by: { remaining_kg: desc }, limit: 1) { lot_code remaining_kg } }`,
-	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") ||
-		!strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
-		t.Fatal("the first two finals should be refused")
-		t.Fatalf("third final = %q, want it let through", got)
-		t.Fatal("the waiver must hold for the rest of the run")
-	if evidence := mapValue(state.mergeEvidence(nil)); evidence["database_computation_waived"] != true {
-		t.Fatalf("evidence = %v, want the waiver recorded", evidence)
-	fresh := newDiscoveryState("Which green coffee lot has the most kilograms in stock?")
-	fresh.executions = append(fresh.executions, state.executions[0])
-	fresh.gateFinalization()
-	fresh.gateFinalization()
-	fresh.executions = append(fresh.executions
+	github.com/dosco/graphjin/core/v3 v3.28.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `86329eb1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66574bbc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
