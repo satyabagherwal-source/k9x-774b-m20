@@ -1085,8 +1085,8 @@
     "sourceUrl": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
     "sourceVersion": "hf-naiveai-naive-n0.5-flash",
     "license": "Open-Source",
-    "contentHash": "24c5e9b3a9d2771fc82432bc01dc8952e48ee00c726703a578220a3956d553c9",
-    "lastHarvestedAt": "2026-11-26T22:50:49.552Z",
+    "contentHash": "e468a00e740f5d3be62c5977493924323ac165922166ea07c5e2497164c7d244",
+    "lastHarvestedAt": "2026-11-30T15:28:28.233Z",
     "learningId": "learn-huggingface-naiveai-naive-n0-5-flash"
   },
   "hf-openai-clip-vit-base-patch32": {
@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "f77c037a",
+    "sourceVersion": "d8bd2ec2",
     "license": "NOASSERTION",
-    "contentHash": "605cd6031e42293fdcad9068489d9bfb83fd760f48c615e54b4c691d667bce94",
-    "lastHarvestedAt": "2026-11-29T22:27:38.508Z",
+    "contentHash": "3671ea8cbf1b58fd481bd8a1323d523eb9d50b0757b8b5c67edc17018c7c7ccc",
+    "lastHarvestedAt": "2026-11-30T15:28:43.403Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {

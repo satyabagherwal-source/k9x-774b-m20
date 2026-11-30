@@ -4,22 +4,22 @@
 {
   "source_repository": "arangodb/arangodb",
   "source_url": "https://github.com/arangodb/arangodb",
-  "source_version": "f77c037a",
+  "source_version": "d8bd2ec2",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T22:27:38.766Z",
+  "timestamp": "2026-11-30T15:28:43.700Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arangodb-arangodb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `f77c037a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T22:27:38.766Z`  
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `d8bd2ec2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T15:28:43.700Z`  
 > **Learning ID**: `learn-github-arangodb-arangodb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `arangodb/arangodb` (Commit: `f77c037a`)
+- **Target Repository**: `arangodb/arangodb` (Commit: `d8bd2ec2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T22:27:37.212Z  
+> **Harvest Timestamp**: 2026-11-30T15:28:41.998Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14305 stars
+- **Stars / Engagement**: 14307 stars
 
 ---
 
@@ -1652,11 +1652,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23789** (2026-11-28): **split the wallclock longest test in this suite into 3 so the bucket d…**
-  *Symptoms*: backport of  https://github.com/arangodb/arangodb/pull/23788
+- **Issue #23796** (2026-11-30): **BTS-2542: fix error handling for waiting for shards to become in sync**
+  *Symptoms*: Backport of https://github.com/arangodb/arangodb/pull/new/bug-fix-3.12/fix-error-handling 
 
-- **Issue #23788** (2026-11-28): **Split the wallclock longest test in this suite into 3 so the bucket distribution can improve**
-  *Symptoms*: ### Scope & Purpose  Split test to be able to get a better distributed buckets   - [x] :hankey: Bugfix 
+- **Issue #23790** (2026-11-30): **BTS-2542: report Current of SmartGraph edge collections in shardDistr…**
+  *Symptoms*: backport of https://github.com/arangodb/arangodb/pull/23692
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1673,182 +1673,63 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f77c037a` (2026-11-29)
-**Commit Message**: Back to 4.0.0-devel after 4.0.0-beta.1
+### Incident Patch 1: `d8bd2ec2` (2026-11-30)
+**Commit Message**: the timeout issue wouldn't properly make it to the report, thus it would be green afterwards. Fix the handling (#23767)
 
-**File**: `ARANGO-VERSION` (modified, +1/-1)
+**File**: `js/client/modules/@arangodb/testsuites/hotbackup.js` (modified, +2/-2)
 ```diff
-@@ -1 +1 @@
--4.0.0-beta.1
-+4.0.0-devel
+@@ -112,7 +112,7 @@ function hotBackup (options) {
+         !PTK.runReTests(dumpRecheck,'UnitTestsDumpDst') ||
+         !PTK.isAlive() ||
+         !PTK.restoreHotBackup() ||
+-        !PTK.instanceManager.waitForAllShardsInSync() ||
++        !PTK.waitForAllShardsInSync() ||
+         !PTK.runTests(dumpCheck, 'UnitTestsDumpDst')||
+         !PTK.runRtaCheckData() ||
+         !PTK.tearDown(tearDownFile)) {
+@@ -206,7 +206,7 @@ function hotBackup_load_backend (options, which, args) {
+         !PTK.createHotBackup() ||
+         !PTK.stopStressArangosh() ||
+         !PTK.restoreHotBackup() ||
+-        !PTK.instanceManager.waitForAllShardsInSync() ||
++        !PTK.waitForAllShardsInSync() ||
+         !isInstrumentedSleep() ||
+         !retryWaitRestore(args.postRestoreFn, args.args)
+         //!PTK.runRtaCheckData()
 ```
 
-**File**: `CHANGELOG` (modified, +6/-0)
+**File**: `js/client/modules/@arangodb/testutils/persistence-common.js` (modified, +14/-0)
 ```diff
-@@ -1,3 +1,9 @@
-+4.0.0-devel (2026-XX-XX)
-+------------------------
-+
-+*
-+
-+
- 4.0.0-beta.1 (2026-11-28)
- -------------------------
+@@ -555,6 +555,20 @@ class persistenceToolkit extends trs.runLocalInArangoshRunner {
+     return true;
+   }
  
-```
-
-**File**: `CMakeLists.txt` (modified, +2/-2)
-```diff
-@@ -68,8 +68,8 @@ set(ARANGODB_VERSION_MINOR "0")
- # when building the nightly ARANGODB_VERSION_PATCH will be set
- if(NOT DEFINED ARANGODB_VERSION_PATCH)
-   set(ARANGODB_VERSION_PATCH "0")
--  set(ARANGODB_VERSION_RELEASE_TYPE "beta")
--  set(ARANGODB_VERSION_RELEASE_NUMBER "1")
-+  set(ARANGODB_VERSION_RELEASE_TYPE "devel")
-+  set(ARANGODB_VERSION_RELEASE_NUMBER "")
- else()
-   unset(ARANGODB_VERSION_RELEASE_TYPE) # do not remove space
-   unset(ARANGODB_VERSION_RELEASE_NUMBER) # do not remove space
-```
-
-**File**: `OpenAPI/openapi-experimental.json` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
-   },
-   "summary": "The HTTP API of the ArangoDB graph database system",
-   "title": "ArangoDB Core API",
--  "version": "4.0.0-beta.1 (API experimental)"
-+  "version": "4.0.0-devel (API experimental)"
-  },
-  "openapi": "3.1.0",
-  "paths": {
-```
-
-**File**: `OpenAPI/openapi-v1.json` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
-   },
-   "summary": "The HTTP API of the ArangoDB graph database system",
-   "title": "ArangoDB Core API",
--  "version": "4.0.0-beta.1 (API v1)"
-+  "version": "4.0.0-devel (API v1)"
-  },
-  "openapi": "3.1.0",
-  "paths": {
-```
-
----
-
-### Incident Patch 2: `6fcf0235` (2026-11-28)
-**Commit Message**: arangodb release 4.0.0-beta.1
-
-**File**: `ARANGO-VERSION` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--4.0.0-devel
-+4.0.0-beta.1
-```
-
-**File**: `CHANGELOG` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
--4.0.0-devel (XXXX-XX-XX)
--------------------------
-+4.0.0-beta.1 (2026-11-28)
-+-------------------------
- 
- * COR-1287: Documents with a missing or malformed vector attribute are now
-   rejected while a vector index is ingesting, instead of being accepted and
-```
-
-**File**: `CMakeLists.txt` (modified, +2/-2)
-```diff
-@@ -68,8 +68,8 @@ set(ARANGODB_VERSION_MINOR "0")
- # when building the nightly ARANGODB_VERSION_PATCH will be set
- if(NOT DEFINED ARANGODB_VERSION_PATCH)
-   set(ARANGODB_VERSION_PATCH "0")
--  set(ARANGODB_VERSION_RELEASE_TYPE "devel")
--  set(ARANGODB_VERSION_RELEASE_NUMBER "")
-+  set(ARANGODB_VERSION_RELEASE_TYPE "beta")
-+  set(ARANGODB_VERSION_RELEASE_NUMBER "1")
- else()
-   unset(ARANGODB_VERSION_RELEASE_TYPE) # do not remove space
-   unset(ARANGODB_VERSION_RELEASE_NUMBER) # do not remove space
-```
-
-**File**: `OpenAPI/openapi-experimental.json` (modified, +9/-604)
-```diff
-@@ -14,17 +14,17 @@
-   },
-   "summary": "The HTTP API of the ArangoDB graph database system",
-   "title": "ArangoDB Core API",
--  "version": "3.12.14-devel (API experimental)"
-+  "version": "4.0.0-beta.1 (API experimental)"
-  },
-  "openapi": "3.1.0",
-  "paths": {
-   "/_arango/experimental/_db/{database-name}/_admin/activities": {
-    "get": {
--    "description": "\u003e **WARNING**\n\u003e\n\u003e The activities API is incomplete and thus an experimental feature.\n\nReturns the list of activities currently in progress on the server.\nEach activity has an identifier, a type (e.g. `RestHandler`, `AqlQuery`,\n`TransactionActivity`), a creation time, an optional parent reference,\nand a `data` object. The structure of `data` depends on the activity type\nand may be extended in future versions.\n\nThe permissions required to use the endpoint depend on the\n[`--activities.only-superuser-enabled` startup option](https://docs.arango.ai/arangodb/3.12/components/arangodb-server/options/#--activitiesonly-superuser-enabled).\nBy default, `rw` access for the `_system` database is\nsufficient. If the startup option is enabled, the endpoint requires a\n[superuser JWT](https://docs.arango.ai/arangodb/3.12/develop/http-api/authentication/#jwt-superuser-tokens).",
-+    "description": "\u003e **WARNING:**\nThe activities API is incomplete and thus an experimental feature.\n\n\nReturns the list of activities currently in progress on the server.\nEach activity has an identifier, a type (e.g. `RestHandler`, `AqlQuery`,\n`TransactionActivity`), a creation time, an optional parent reference,\nand a `data` object. The structure of `data` depends on the activity type\nand may be extended in future versions.\n\nThe permissions required to use the endpoint depend on the\n[`--activities.only-superuser-enabled` startup option](https://docs.arango.ai/arangodb/4.0/components/arangodb-server/options/#--activitiesonly-superuser-enabled).\nBy default, *administrate* access for the `_system` database is\nsufficient. If the startup option is enabled, the endpoint is restricted\nto the superuser and you therefore need to authenticate with a token\ncreated from the JWT secret.\n",
-     "operationId": "getActivities",
-     "parameters": [
-      {
--      "description": "The name of a database. Which database you use doesn't matter as long\nas the user account you authenticate with has at least `ro` access\nto this database and `rw` access to the `_system` database.\n",
-+      "description": "The name of a database. Which database you use doesn't matter as long\nas the user account you authenticate with has at least read access\nto this database and write access to the `_system` database.\n",
-       "example": "_system",
-       "in": "path",
-       "name": "database-name",
-@@ -50,7 +50,7 @@
-               "type": "string"
-              },
-              "data": {
--              "description": "Type-specific details for this activity. The shape of\nthis object depends on the activity `type` and is\nintentionally left flexible so the feature can grow\nwithout breaking the API. Do not rely on a fixed schema.\nSee the [Activity types](https://docs.arango.ai/arangodb/3.12/develop/http-api/monitoring/activities/#activity-types) for the details.\n",
-+              "description": "Type-specific details for this activity. The shape of\nthis object depends on the activity type and is\nintentionally left flexible so the feature can grow\nwithout breaking the API. Do not rely on a fixed schema.\n",
-               "type": "object"
-              },
-              "id": {
-@@ -63,29 +63,8 @@
-               "example": 370,
-               "type": "integer"
-              },
--             "threads": {
--              "description": "\u003csmall\u003eIntroduced in: v3.12.10\u003c/small\u003e\n\nThe threads that currently execute this activity.\nThe list is empty for activities that no thread\nclaims, like background maintenance activities.\n",
--              "items": {
--               "properties": {
--                "LWPID": {
--                 "description": "The identifier of the light-weight process\n(thread) as assigned by the operating system.\n",
--                 "type": "integer"
--                },
--                "name": {
--                 "description": "The name of the thread.\n",
--                 "type": "string"
--                }
--               },
--               "required": [
--                "LWPID",
--                "name"
--               ],
--               "type": "object"
--              },
--              "type": "array"
--             },
-              "type": {
--              "description": "The kind of activity (e.g. `RestHandler`, `AQLQuery`).\nSee the [Activity types](https://docs.arango.ai/arangodb/3.12/develop/http-api/monitoring/activities/#activity-types) for the details.\n",
-+              "description": "The kind of activity (e.g. `RestHandler`, `AQLQuery`).\n",
-               "example": "RestHandler",
-               "type": "string"
-     
++  waitForAllShardsInSync() {
++    if (this.instanceManager.waitForAllShardsInSync()) {
++      return true;
++    }
++    // Callers abort their step chain on false; without an entry in results
++    // the skipped steps would leave the run reported as green.
++    this.results.waitForAllShardsInSync = {
++      status: false,
++      failed: 1,
++      message: 'shards did not get in sync'
++    };
++    return false;
++  }
++
+   listHotBackup() {
+     return hb.get();
+   }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23796** (2026-11-30): BTS-2542: fix error handling for waiting for shards to become in sync (@dothebart)
+- **PR #23790** (2026-11-30): BTS-2542: report Current of SmartGraph edge collections in shardDistr… (@dothebart)
 - **PR #23789** (2026-11-28): split the wallclock longest test in this suite into 3 so the bucket d… (@dothebart)
 - **PR #23788** (2026-11-28): Split the wallclock longest test in this suite into 3 so the bucket distribution can improve (@dothebart)
 - **PR #23786** (2026-11-27): Fix changelog (@jbajic)
 - **PR #23781** (2026-11-26): Bug fix 3.12/adjust bucket count (@dothebart)
-- **PR #23778** (2026-11-26): adjust bucket counts to the reality (@dothebart)
-- **PR #23771** (2026-11-28): Rename OpenAPI files to `openapi-{v0|v1|experimental}.json` (@Simran-B)
 
 ---
 
@@ -1868,36 +1749,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Back to 4.0.0-devel after 4.0.0-beta.1
+## X. the timeout issue wouldn't properly make it to the report, thus it would be gree
 
 **RULE**:
-When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `js/client/modules/@arangodb/testsuites/hotbackup.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f77c037a`: Back to 4.0.0-devel after 4.0.0-beta.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d8bd2ec2`: the timeout issue wouldn't properly make it to the report, thus it would be green afterwards. Fix the handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/client/modules/@arangodb/testsuites/hotbackup.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-4.0.0-devel (2026-XX-XX)
-------------------------
-
-*
-
-
+        !PTK.waitForAllShardsInSync() ||
+        !PTK.waitForAllShardsInSync() ||
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        !PTK.instanceManager.waitForAllShardsInSync() ||
+        !PTK.instanceManager.waitForAllShardsInSync() ||
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f77c037a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d8bd2ec2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

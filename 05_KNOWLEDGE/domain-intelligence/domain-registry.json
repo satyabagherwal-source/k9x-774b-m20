@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T15:19:09.433Z",
-  "total_records": 3011,
+  "last_updated": "2026-11-30T15:29:25.690Z",
+  "total_records": 3012,
   "domains": {
     "A": {
       "total": 29,
@@ -3037,7 +3037,7 @@
       ]
     },
     "L": {
-      "total": 33,
+      "total": 34,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3071,7 +3071,8 @@
         "domain_intelligence-deployment-operations-intelligence-siderolabs-talos-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-learnings-core-invariants",
-        "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-learnings-core-invariant"
+        "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-learnings-core-invariant",
+        "DOM-L-BAA30567"
       ]
     },
     "M": {
@@ -17164,8 +17165,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "f5332c13a2f6314306f4ca0cc21dbb13a815cc72391f63516d8feaf1af5aef07",
-      "created_at": "2026-11-29T22:27:38.995Z"
+      "content_hash": "ee2ba5d07bbcd71a7294b5864325f5b2aa2984ff83cc6f222370f812506b78b6",
+      "created_at": "2026-11-30T15:28:43.986Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -17233,8 +17234,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "ed5d32a76934bd56272f0fbedf6db4e739a0471bedf1387cbf08904fcf76dc10",
-      "created_at": "2026-11-28T22:38:12.081Z"
+      "content_hash": "304b23ded8aa14451d1ea1904f474b2791e81a9a9c05207efa3e21e1564199cf",
+      "created_at": "2026-11-30T15:29:23.120Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",
@@ -18661,8 +18662,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "501456d45d7e7d44c8e0ce112f7ba70358c63d6be5063b7f5e503f3387f3f3ef",
-      "created_at": "2026-11-30T10:35:03.412Z"
+      "content_hash": "2a581fcd3c671c098511a06c8ae000e4e672e4413a496c0d8b8b968c0fe7bef3",
+      "created_at": "2026-11-30T15:29:25.690Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -33238,8 +33239,8 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-research-knowledge-intelligence-naiveai-naive-n0-5-f.md",
       "repository": "NaiveAI/Naive-N0.5-Flash",
-      "content_hash": "60684f7171bd6256e353ffba9b12e1be48007fbe585da6caa070226e90ca26bd",
-      "created_at": "2026-11-26T22:50:49.835Z"
+      "content_hash": "acc1d5c15641bf728a766adc0cce6bdaddb946fbd0fec339b15b5c6fd3b2d9f1",
+      "created_at": "2026-11-30T15:28:28.527Z"
     },
     "DOM-D-0BC48FAB": {
       "record_id": "DOM-D-0BC48FAB",
@@ -33289,8 +33290,8 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-learnings-research-knowledge-intelligence-hf-naiveai.md",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
-      "content_hash": "0f99cc4c0a6d67a5333aa4e7990e00f8f137d24eef8e8ad9a159291cc8eedbf6",
-      "created_at": "2026-11-26T22:51:02.901Z"
+      "content_hash": "86726220a3baf2de6cae38815a4f120254d6428e26f7006b3b4f6111c83e7957",
+      "created_at": "2026-11-30T15:28:47.554Z"
     },
     "DOM-H-6F9CB66B": {
       "record_id": "DOM-H-6F9CB66B",
@@ -51435,6 +51436,48 @@
       "repository": "goss-org-goss-learnings",
       "content_hash": "f968d9ec4b44df4407bb511f9d8fd9855f48781d06384b6a7916762bec1b945f",
       "created_at": "2026-11-30T15:19:08.382Z"
+    },
+    "DOM-L-BAA30567": {
+      "record_id": "DOM-L-BAA30567",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "the timeout issue wouldn't properly make it to the report, thus it would be gree",
+      "content": "When implementing operations in `js/client/modules/@arangodb/testsuites/hotbackup.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "653597ebead4d8c9db33dc7d61759b97d507aeb37610ef4c21a8cd33726357fc",
+      "summary": "Prevents defects observed in production commit `d8bd2ec2`: the timeout issue wouldn't properly make it to the report, thus it would be green -> When implementing operations in `js/client/modules/@arangodb/testsuites/hotbackup.js`, engineers MUST enforce rigorous boundary validation, ",
+      "provenance": {
+        "source_uri": "project://arangodb-arangodb/arangodb-arangodb-learnings.md",
+        "source_version": "d8bd2ec2",
+        "observed_at": "2026-11-30T15:28:42.003Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (arangodb-arangodb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of arangodb-arangodb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T15:29:21.890Z"
     }
   }
 }

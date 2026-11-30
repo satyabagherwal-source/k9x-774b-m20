@@ -14687,3 +14687,6 @@ Every entry in this ledger must capture:
 | `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `4a57a5f9` | Multi-dimensional audit evidence | 2026-11-30T15:18:56.951Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `2bebbebc` | Multi-dimensional audit evidence | 2026-11-30T15:18:58.830Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ab1c43f9` | Multi-dimensional audit evidence | 2026-11-30T15:19:02.903Z |
+| `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-11-30T15:28:28.233Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `d8bd2ec2` | Multi-dimensional audit evidence | 2026-11-30T15:28:43.403Z |
+| `learn-dom-l-baa30567` | `project://arangodb-arangodb` | `d8bd2ec2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/arangodb-arangodb-learnings.md` | 2026-11-30T15:29:21.950Z |

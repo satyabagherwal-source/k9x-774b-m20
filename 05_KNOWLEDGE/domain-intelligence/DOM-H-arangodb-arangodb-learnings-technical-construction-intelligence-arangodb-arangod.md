@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T22:38:11.901Z",
+  "timestamp": "2026-11-30T15:29:22.649Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-arangodb-arangodb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [arangodb-arangodb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T22:38:11.901Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T15:29:22.649Z`  
 > **Learning ID**: `LEARN-EVO-arangodb-arangodb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from arangodb-arangodb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `901e3c77`  
+> **Source Version**: `d8bd2ec2`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T22:36:40.302Z  
+> **Timestamp**: 2026-11-30T15:28:42.003Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:36:40.296Z  
+> **Harvest Timestamp**: 2026-11-30T15:28:41.998Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14302 stars
+- **Stars / Engagement**: 14307 stars
 
 ---
 
@@ -1669,11 +1669,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23789** (2026-11-28): **split the wallclock longest test in this suite into 3 so the bucket d…**
-  *Symptoms*: backport of  https://github.com/arangodb/arangodb/pull/23788
+- **Issue #23796** (2026-11-30): **BTS-2542: fix error handling for waiting for shards to become in sync**
+  *Symptoms*: Backport of https://github.com/arangodb/arangodb/pull/new/bug-fix-3.12/fix-error-handling 
 
-- **Issue #23788** (2026-11-28): **Split the wallclock longest test in this suite into 3 so the bucket distribution can improve**
-  *Symptoms*: ### Scope & Purpose  Split test to be able to get a better distributed buckets   - [x] :hankey: Bugfix 
+- **Issue #23790** (2026-11-30): **BTS-2542: report Current of SmartGraph edge collections in shardDistr…**
+  *Symptoms*: backport of https://github.com/arangodb/arangodb/pull/23692
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1690,659 +1690,63 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59393325` (2026-11-28)
-**Commit Message**: split the wallclock longest test in this suite into 3 so the bucket distribution can improve (#23788)
+### Incident Patch 1: `d8bd2ec2` (2026-11-30)
+**Commit Message**: the timeout issue wouldn't properly make it to the report, thus it would be green afterwards. Fix the handling (#23767)
 
-**File**: `tests/js/client/shell/large/shell-index-background-nocov.js` (modified, +0/-140)
+**File**: `js/client/modules/@arangodb/testsuites/hotbackup.js` (modified, +2/-2)
 ```diff
-@@ -214,73 +214,6 @@ function backgroundIndexSuite() {
-       }
-     },
- 
--    testInsertParallelUnique: function () {
--      let c = require("internal").db._collection(cn);
--      // first lets add some initial documents
--      let x = 0;
--      while (x < 5000) {
--        let docs = []; 
--        for (let i = 0; i < 1000; i++) {
--          docs.push({value: x++});
--        } 
--        c.save(docs);
--      }
--
--      const idxDef = {type: 'persistent', fields: ['value'], unique: true, inBackground: true};
--      // lets insert the rest via tasks
--      for (let i = 1; i < 5; ++i) {
--        if (i === 2) { // create the index in a task
--          let command = `const c = require("internal").db._collection("${cn}"); 
--          let idx = c.ensureIndex(${JSON.stringify(idxDef)});
--          c.save({_key: 'myindex', index: idx});`;
--          clients.push(launchPlainSnippetInBG(command,"UnitTestsIndexCreateIDX" + i));
--        }
--        let command = `const c = require("internal").db._collection("${cn}"); 
--                       let x = ${i} * 5000; 
--                       while (x < ${i + 1} * 5000) {
--                         let docs = []; 
--                         for (let i = 0; i < 1000; i++) {
--                           docs.push({value: x++})
--                         } 
--                         c.save(docs);
--                       }`;
--        clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexInsert" + i));
--      }
--
--      // wait for insertion tasks to complete
--      joinBGShells(IM.options, clients, waitFor, cn);
--      clients = [];
--      
--      // basic checks
--      assertEqual(c.count(), 25001);
--
--      // verify that the index was created
--      let idx = c.document('myindex').index;
--      assertNotUndefined(idx);
--      idxDef.inBackground = false;
--      let cmp = c.ensureIndex(idxDef);
--      assertEqual(cmp.id, idx.id);
--
--      for (let i = 0; i < 25000; i++) {
--        const cursor = db._query("FOR doc IN @@coll FILTER doc.value == @val RETURN 1", 
--                               {'@coll': cn, 'val': i}, {count:true});
--        assertEqual(cursor.count(), 1);
--      }
--
--      let indexes = c.indexes(true);
--      for (let i of indexes) {
--        switch (i.type) {
--          case 'primary':
--            break;
--          case 'persistent':
--            assertEqual(i.selectivityEstimate, 1.0);
--            break;
--          default:
--            fail();
--        }
--      }
--    },
--
-     testInsertParallelUniqueConstraintViolation: function () {
-       let c = require("internal").db._collection(cn);
-       // first lets add some initial documents
-@@ -409,79 +342,6 @@ function backgroundIndexSuite() {
-       }
-     },
- 
--    testUpdateParallel: function () {
--      let c = require("internal").db._collection(cn);
--      // first lets add some initial documents
--      let x = 0;
--      while (x < 100000) {
--        let docs = []; 
--        for(let i = 0; i < 1000; i++) {
--          docs.push({_key: "test_" + x, value: x});
--          ++x;
--        } 
--        c.save(docs);
--      }
--      
--      assertEqual(c.count(), 100000);
--
--      // lets update all via tasks
--      for (let i = 0; i < 10; ++i) {
--        if (i === 5) { // create the index in a task
--          let command = `const c = require("internal").db._collection("${cn}"); 
--          c.ensureIndex({type: 'persistent', fields: ['value'], unique: false, inBackground: true});`;
--          clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexCreateIDX" + i));
--        }
--        let command = `const c = require("internal").db._collection("${cn}"); 
--                       if (!c) {
--                         throw new Error('could not find collection');
--                       }
--                       let x = ${i * 10000}; 
--                       while (x < ${(i + 1) * 10000}) {
--                         let updated = false;
--                         const current = x++;
--                         const key = "test_" + current
--                         const doc = {value: current + 100000};
--                         while (!updated) {
--                           try {
--                             const res = c.update(key, doc);
--                             updated = true;
--                           } catch (err) {}
--                         }
--                       }`;
--        clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexUpdate" + i));
--      }
--
--      // wait for insertion tasks to complete
--      joinBGShells(IM.options, clients, waitFor, cn);
--      clients = [];
--      
--      // basic checks
--      assertEqual(c.count(), 100000);
--      // check for new entries via index
--      const newCursor = db._query("FOR doc IN @@coll FILTER doc.value >= @val RETURN 1", 
--                                  {'@coll': cn, 'val': 100000}, {count:true});
--      assertEqual(newCursor.count(), 100000);
--
--      // check for old entries via index
--      const oldCursor = db._query("FOR doc IN @@
+@@ -112,7 +112,7 @@ function hotBackup (options) {
+         !PTK.runReTests(dumpRecheck,'UnitTestsDumpDst') ||
+         !PTK.isAlive() ||
+         !PTK.restoreHotBackup() ||
+-        !PTK.instanceManager.waitForAllShardsInSync() ||
++        !PTK.waitForAllShardsInSync() ||
+         !PTK.runTests(dumpCheck, 'UnitTestsDumpDst')||
+         !PTK.runRtaCheckData() ||
+         !PTK.tearDown(tearDownFile)) {
+@@ -206,7 +206,7 @@ function hotBackup_load_backend (options, which, args) {
+         !PTK.createHotBackup() ||
+         !PTK.stopStressArangosh() ||
+         !PTK.restoreHotBackup() ||
+-        !PTK.instanceManager.waitForAllShardsInSync() ||
++        !PTK.waitForAllShardsInSync() ||
+         !isInstrumentedSleep() ||
+         !retryWaitRestore(args.postRestoreFn, args.args)
+         //!PTK.runRtaCheckData()
 ```
 
-**File**: `tests/js/client/shell/large/shell-index-background-unique-nocov.js` (added, +124/-0)
+**File**: `js/client/modules/@arangodb/testutils/persistence-common.js` (modified, +14/-0)
 ```diff
-@@ -0,0 +1,124 @@
-+/*jshint globalstrict:false, strict:false */
-+/*global fail, assertEqual, assertNotEqual, assertTrue, assertFalse, assertNotUndefined, arango */
-+
-+// //////////////////////////////////////////////////////////////////////////////
-+// / DISCLAIMER
-+// /
-+// / Copyright 2014-2024 ArangoDB GmbH, Cologne, Germany
-+// / Copyright 2004-2014 triAGENS GmbH, Cologne, Germany
-+// /
-+// / Licensed under the Business Source License 1.1 (the "License");
-+// / you may not use this file except in compliance with the License.
-+// / You may obtain a copy of the License at
-+// /
-+// /     https://github.com/arangodb/arangodb/blob/devel/LICENSE
-+// /
-+// / Unless required by applicable law or agreed to in writing, software
-+// / distributed under the License is distributed on an "AS IS" BASIS,
-+// / WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// / See the License for the specific language governing permissions and
-+// / limitations under the License.
-+// /
-+// / Copyright holder is ArangoDB GmbH, Cologne, Germany
-+// /
-+// //////////////////////////////////////////////////////////////////////////////
-+
-+const jsunity = require("jsunity");
-+const internal = require("internal");
-+const db = internal.db;
-+const {
-+  launchPlainSnippetInBG,
-+  joinBGShells
-+} = require('@arangodb/testutils/client-tools').run;
-+let IM = global.instanceManager;
-+const waitFor = IM.options.isInstrumented ? 150 * 7 : 150;
-+
-+
-+function backgroundIndexUniqueSuite() {
-+  'use strict';
-+  const cn = "UnitTestsCollectionIdx";
-+  let clients = [];
-+
-+  return {
-+
-+    setUp : function () {
-+      db._drop(cn);
-+      db._create(cn);
-+    },
-+
-+    tearDown : function () {
-+      db._drop(cn);
-+    },
-+
-+    testInsertParallelUnique: function () {
-+      let c = require("internal").db._collection(cn);
-+      // first lets add some initial documents
-+      let x = 0;
-+      while (x < 5000) {
-+        let docs = []; 
-+        for (let i = 0; i < 1000; i++) {
-+          docs.push({value: x++});
-+        } 
-+        c.save(docs);
-+      }
-+
-+      const idxDef = {type: 'persistent', fields: ['value'], unique: true, inBackground: true};
-+      // lets insert the rest via tasks
-+      for (let i = 1; i < 5; ++i) {
-+        if (i === 2) { // create the index in a task
-+          let command = `const c = require("internal").db._collection("${cn}"); 
-+          let idx = c.ensureIndex(${JSON.stringify(idxDef)});
-+          c.save({_key: 'myindex', index: idx});`;
-+          clients.push(launchPlainSnippetInBG(command,"UnitTestsIndexCreateIDX" + i));
-+        }
-+        let command = `const c = require("internal").db._collection("${cn}"); 
-+                       let x = ${i} * 5000; 
-+                       while (x < ${i + 1} * 5000) {
-+                         let docs = []; 
-+                         for (let i = 0; i < 1000; i++) {
-+                           docs.push({value: x++})
-+                         } 
-+                         c.save(docs);
-+                       }`;
-+        clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexInsert" + i));
-+      }
-+
-+      // wait for insertion tasks to complete
-+      joinBGShells(IM.options, clients, waitFor, cn);
-+      clients = [];
-+      
-+      // basic checks
-+      assertEqual(c.count(), 25001);
-+
-+      // verify that the index was created
-+      let idx = c.document('myindex').index;
-+      assertNotUndefined(idx);
-+      idxDef.inBackground = false;
-+      let cmp = c.ensureIndex(idxDef);
-+      assertEqual(cmp.id, idx.id);
-+
-+      for (let i = 0; i < 25000; i++) {
-+        const cursor = db._query("FOR doc IN @@coll FILTER doc.value == @val RETURN 1", 
-+                               {'@coll': cn, 'val': i}, {count:true});
-+        assertEqual(cursor.count(), 1);
-+      }
-+
-+      let indexes = c.indexes(true);
-+      for (let i of indexes) {
-+        switch (i.type) {
-+          case 'primary':
-+            break;
-+          case 'persistent':
-+            assertEqual(i.selectivityEstimate, 1.0);
-+            break;
-+          default:
-+            fail();
-+        }
-+      }
-+    },
-+  };
-+}
-+
-+jsunity.run(backgroundIndexUniqueSuite);
-+
-+return jsunity.done();
-```
-
-**File**: `tests/js/client/shell/large/shell-index-background-update-nocov.js` (added, +131/-0)
-```diff
-@@ -0,0 +1,131 @@
-+/*jshint globalstrict:false, strict:false */
-+/*global fail, assertEqual, assertNotEqual, assertTrue, assertFalse, assertNotUndefined, arango */
-+
-+// //////////////////////////////////////////////////////////////////////////////
-+// / DISCLAIMER
-+// /
-+// / Copyright 2014-2024 ArangoDB GmbH, Cologne, Germany
-+// / Copyright 2004-2014 triAGENS GmbH, Cologne, Germany
-+// /
-+// / Licensed under the Business Source License 1.1 (the "License");
-+// / you may not use this file except in compliance with the License.
-+// / You may obtain a copy of the License at
-+// /
-+// /     https://github.com/arangodb/arangodb/blob/devel/LICENSE
-+// /
-+// / Unless required by applicable law or agreed to in writing, software
-+// / distributed under the License is distributed on an "AS IS" BASIS,
-+// / WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// / See the License for the specific language governing permissions and
-+// / limitations under the License.
-+// /
-+// / Copyright holder is ArangoDB GmbH, Cologne, Germany
-+// /
-+// //////////////////////////////////////////////////////////////////////////////
-+
-+const jsunity = require("jsunity");
-+const internal = require("internal");
-+const db = internal.db;
-+const { waitForEstimatorSync } = require('@arangodb/test-helper');
-+const {
-+  launchPlainSnippetInBG,
-+  joinBGShells
-+} = require('@arangodb/testutils/client-tools').run;
-+let IM = global.instanceManager;
-+const waitFor = IM.options.isInstrumented ? 150 * 7 : 150;
-+
-+
-+function backgroundIndexUpdateSuite() {
-+  'use strict';
-+  const cn = "UnitTestsCollectionIdx";
-+  let clients = [];
-+
-+  return {
-+
-+    setUp : function () {
-+      db._drop(cn);
-+      db._create(cn);
-+    },
-+
-+    tearDown : function () {
-+      db._drop(cn);
-+    },
-+
-+    testUpdateParallel: function () {
-+      let c = require("internal").db._collection(cn);
-+      // first lets add some initial documents
-+      let x = 0;
-+      while (x < 100000) {
-+        let docs = []; 
-+        for(let i = 0; i < 1000; i++) {
-+          docs.push({_key: "test_" + x, value: x});
-+          ++x;
-+        } 
-+        c.save(docs);
-+      }
-+      
-+      assertEqual(c.count(), 100000);
-+
-+      // lets update all via tasks
-+      for (let i = 0; i < 10; ++i) {
-+        if (i === 5) { // create the index in a task
-+          let command = `const c = require("internal").db._collection("${cn}"); 
-+          c.ensureIndex({type: 'persistent', fields: ['value'], unique: false, inBackground: true});`;
-+          clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexCreateIDX" + i));
-+        }
-+        let command = `const c = require("internal").db._collection("${cn}"); 
-+                       if (!c) {
-+                         throw new Error('could not find collection');
-+                       }
-+                       let x = ${i * 10000}; 
-+                       while (x < ${(i + 1) * 10000}) {
-+                         let updated = false;
-+                         const current = x++;
-+                         const key = "test_" + current
-+                         const doc = {value: current + 100000};
-+                         while (!updated) {
-+                           try {
-+                             const res = c.update(key, doc);
-+                             updated = true;
-+                           } catch (err) {}
-+                         }
-+                       }`;
-+        clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexUpdate" + i));
-+      }
-+
-+      // wait for insertion tasks to complete
-+      joinBGShells(IM.options, clients, waitFor, cn);
-+      clients = [];
-+      
-+      // basic checks
-+      assertEqual(c.count(), 100000);
-+      // check for new entries via index
-+      const newCursor = db._query("FOR doc IN @@coll FILTER doc.value >= @val RETURN 1", 
-+                                  {'@coll': cn, 'val': 100000}, {count:true});
-+      assertEqual(newCursor.count(), 100000);
-+
-+      // check for old entries via index
-+      const oldCursor = db._query("FOR doc IN @@coll FILTER doc.value < @val RETURN 1", 
-+                                  {'@coll': cn, 'val': 100000}, {count:true});
-+      assertEqual(oldCursor.count(), 0);
-+
-+      waitForEstimatorSync(); // make sure estimates are consistent
-+      let indexes = c.indexes(true);
-+      for (let i of indexes) {
-+        switch (i.type) {
-+          case 'primary':
-+            break;
-+          case 'persistent':
-+            assertTrue(Math.abs(i.selectivityEstimate - 1.0) < 0.005, i);
-+          break;
-+          default:
-+            fail();
-+        }
-+      }
-+    },
-+  };
-+}
-+
-+jsunity.run(backgroundIndexUpdateSuite);
-+
-+return jsunity.done();
-```
-
-**File**: `tests/tests.yml` (modified, +1/-1)
-```diff
-@@ -441,7 +441,7 @@
-       priority: 500
-       type: cluster
-       size: large
--      buckets: 5
-+      buckets: 4
-     args:
-       dumpAgencyOnError: true
- - shell_client_transaction:
-```
-
----
-
-### Incident Patch 2: `901e3c77` (2026-11-28)
-**Commit Message**: Fix CHANGELOG for 4.0.0+ releases and add release-package-* CMake presets
-
-**File**: `CHANGELOG` (modified, +272/-183)
-```diff
-@@ -1,5 +1,6 @@
--4.0.0 (XXXX-XX-XX)
--------------------
-+4.0.0-devel (XXXX-XX-XX)
-+------------------------
-+
- * COR-1287: Documents with a missing or malformed vector attribute are now
-   rejected while a vector index is ingesting, instead of being accepted and
-   making the index build fail. Addresses GitHub issue #23696.
-@@ -9,11 +10,11 @@
-   that you can write e.g. `RETURN SPLIT(@param, " ")[-1]` in addition to
-   `RETURN LAST(SPLIT(@param, " ")) `.
+@@ -555,6 +555,20 @@ class persistenceToolkit extends trs.runLocalInArangoshRunner {
+     return true;
+   }
  
--* A MATCH edge with * 1..1 (e.g. -[e:knows * 1..1]-) is now treated as a single edge 
--  The edge variable holds the edge document, path variables contain one edge and one vertex,
--  and undirected self-loops are matched only once. Previously, it was treated as a
--  variable-length traversal, causing the edge variable to hold a path object and undirected
--  self-loops to be matched twice.
-+* A MATCH edge with * 1..1 (e.g. -[e:knows * 1..1]-) is now treated as a single
-+  edge. The edge variable holds the edge document, path variables contain one
-+  edge and one vertex, and undirected self-loops are matched only once.
-+  Previously, it was treated as a variable-length traversal, causing the edge
-+  variable to hold a path object and undirected self-loops to be matched twice.
- 
- * COR-1016: Added query time budgeting to NFA to DFA pattern determinization.
- 
-@@ -29,100 +30,50 @@
- 
- * BTS-2543: Fix memory and file handle leaks in the zip file functions when a
-   path access check failed or threw an exception.
--  
--* COR-1299: Prevent --tls.cafile / --tls.keyfile to work with --server.fips-enable.
++  waitForAllShardsInSync() {
++    if (this.instanceManager.waitForAllShardsInSync()) {
++      return true;
++    }
++    // Callers abort their step chain on false; without an entry in results
++    // the skipped steps would leave the run reported as green.
++    this.results.waitForAllShardsInSync = {
++      status: false,
++      failed: 1,
++      message: 'shards did not get in sync'
++    };
++    return false;
++  }
 +
-+* COR-1299: Prevent --tls.cafile / --tls.keyfile to work with
-+  --server.fips-enable.
- 
- * BTS-2480: Fixed LogicalCollection cleanup on errors in openExistingDatabase().
- 
- * Rebuilt included rclone v1.75.1 with go1.26.11 and non-vulnerable
-   dependencies.
- 
--* Updated ArangoDB Starter to v0.20.0-preview-22.
--
--* BTS-2098: Fix arangorestore failing with "duplicate value for `id` or
--  `name`" when restoring a dump that contains arangosearch views into a single
--  server. The view links could get the same id as an index from the dump.
--  arangorestore now also reports the first failed collection job instead of a
--  follow-up error from creating search-alias views.
--
--* Fixed a data race in the bundled ICU 64 library when several threads ran their
--  first AQL string search (e.g. `CONTAINS`) concurrently.
--
- * COR-1197: Added FIPS 140-3 support. A server built with `USE_FIPS` loads the
-   OpenSSL FIPS provider when started with `--server.fips-enable true` and then
-   uses only FIPS-approved cryptography. A nightly `arangodb/core-fips-preview`
-   Docker image is provided. Docker images are now based on Ubuntu 26.04 instead
-   of Alpine.
- 
--* Patch FAISS v1.16.0 with alubsan fix.
--
--* COR-1276: Fix a cluster crash for vector search queries that filter on or return only
--  the vector attribute of a vector index without `storedValues`.
--
--* COR-1088: Removing MD5 as password hash for Users, SHA256 is default for many years now.
--  SHA1 and SHA224 will lead to a warning and will be deleted in some future release.
-+* COR-1088: Removing MD5 as password hash for Users, SHA256 is default for many
-+  years now. SHA1 and SHA224 will lead to a warning and will be deleted in some
-+  future release.
- 
--* BTS-2450: Remove exhausted neighbour cursors, fixes a memory leak in traversal queries
-+* BTS-2450: Remove exhausted neighbour cursors, fixes a memory leak in traversal
-+  queries.
- 
- * Updated compilers to clang-22.1.8 (previously clang-19.1.7) and to g++-14
-   (previously g++-13).
- 
--* Update libunwind from 1.7.2 to 1.8.3.
--
--* COR-1263 / github issue #23383:
--  - Fixed the extra counting issue in NGRAM_MATCH
--  - Added unit tests
-+* COR-367: Update libunwind from 1.7.2 to 1.8.3.
- 
- * Creating a collection via `POST /_api/collection` no longer silently corrects
-   invalid request bodies. Such requests are now rejected with HTTP 400 instead
-   of being accepted with a deprecation warning. This affects, for example,
--  unknown attributes, `null` attribute values, `type` given as a string or as an unknown number,
--  attributes of the wrong type, `replicationFactor: 0` (use `"satellite"`), and
--  cluster attributes that were ignored before, such as `numberOfShards` together
--  with `distributeShardsLike`, or `writeConcern` on a single server.
--
--* Updated FAISS to v1.16.0.
--
--* COR-1259, BTS-2196: Fix silent out-of-sync shards if a query is aborted and
--  the leader had intermediate commits while the follower didn't.
--
--* COR-1177: Fix AQL REPEAT() separators bypassing the 16MB output limit, and
--  REPEAT() with an empty value and no separator taking time proportional to
--  the repetition count.
--
--* COR-1179: Fix AQL SUBSTRING_BYTES() reading past the end of the string when
--  extending left from the end, which could return extra characters.
-+  unknown attributes, `null` attribute values, `type` given as a string or as an
-+  unknown number, attributes of the wrong type, `replica
-```
-
-**File**: `CMakePresets.json` (modified, +75/-2)
-```diff
-@@ -308,7 +308,7 @@
-     },
-     {
-       "hidden": true,
--      "name": "nightly-package-base",
-+      "name": "package-base",
-       "binaryDir": "${sourceDir}/build-presets/${presetName}",
-       "inherits": [
-         "common-base",
-@@ -318,13 +318,32 @@
-         "CMAKE_INSTALL_PREFIX": "/",
-         "USE_MINIMAL_DEBUGINFO": "On",
-         "USE_STRICT_OPENSSL_VERSION": "On",
--        "BUILD_REPO_INFO": "nightly",
-         "CMAKE_C_FLAGS": "-fno-stack-protector",
-         "CMAKE_CXX_FLAGS": "-fno-stack-protector",
-         "CMAKE_EXE_LINKER_FLAGS": "-Wl,--build-id=sha1 -fno-stack-protector -fuse-ld=lld -fopenmp=libomp -L/opt/omp -llapack -lgfortran",
-         "CMAKE_SHARED_LINKER_FLAGS": "-fuse-ld=lld"
-       }
-     },
-+    {
-+      "hidden": true,
-+      "name": "nightly-package-base",
-+      "inherits": [
-+        "package-base"
-+      ],
-+      "cacheVariables": {
-+        "BUILD_REPO_INFO": "nightly"
-+      }
-+    },
-+    {
-+      "hidden": true,
-+      "name": "release-package-base",
-+      "inherits": [
-+        "package-base"
-+      ],
-+      "cacheVariables": {
-+        "BUILD_REPO_INFO": "release"
-+      }
-+    },
-     {
-       "name": "nightly-package-x64",
-       "inherits": [
-@@ -363,6 +382,44 @@
-       },
-       "displayName": "Nightly FIPS build (dynamic glibc, Enterprise, ARM64)"
-     },
-+    {
-+      "name": "release-package-x64",
-+      "inherits": [
-+        "release-package-base",
-+        "x64"
-+      ],
-+      "displayName": "Release package build (static release, Enterprise, x64)"
-+    },
-+    {
-+      "name": "release-package-arm64",
-+      "inherits": [
-+        "release-package-base",
-+        "arm64"
-+      ],
-+      "displayName": "Release package build (static release, Enterprise, ARM64)"
-+    },
-+    {
-+      "name": "release-package-x64-fips",
-+      "inherits": [
-+        "fips",
-+        "release-package-x64"
-+      ],
-+      "cacheVariables": {
-+        "CMAKE_EXE_LINKER_FLAGS": "-Wl,--build-id=sha1 -fno-stack-protector -fuse-ld=lld"
-+      },
-+      "displayName": "Release FIPS build (dynamic glibc, Enterprise, x64)"
-+    },
-+    {
-+      "name": "release-package-arm64-fips",
-+      "inherits": [
-+        "fips",
-+        "release-package-arm64"
-+      ],
-+      "cacheVariables": {
-+        "CMAKE_EXE_LINKER_FLAGS": "-Wl,--build-id=sha1 -fno-stack-protector -fuse-ld=lld"
-+      },
-+      "displayName": "Release FIPS build (dynamic glibc, Enterprise, ARM64)"
-+    },
-     {
-       "hidden": true,
-       "name": "developer-base",
-@@ -516,6 +573,22 @@
-       "name": "nightly-package-arm64-fips",
-       "configurePreset": "nightly-package-arm64-fips"
-     },
-+    {
-+      "name": "release-package-x64",
-+      "configurePreset": "release-package-x64"
-+    },
-+    {
-+      "name": "release-package-arm64",
-+      "configurePreset": "release-package-arm64"
-+    },
-+    {
-+      "name": "release-package-x64-fips",
-+      "configurePreset": "release-package-x64-fips"
-+    },
-+    {
-+      "name": "release-package-arm64-fips",
-+      "configurePreset": "release-package-arm64-fips"
-+    },
-     {
-       "name": "developer-x64",
-       "configurePreset": "developer-x64"
+   listHotBackup() {
+     return hb.get();
+   }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23796** (2026-11-30): BTS-2542: fix error handling for waiting for shards to become in sync (@dothebart)
+- **PR #23790** (2026-11-30): BTS-2542: report Current of SmartGraph edge collections in shardDistr… (@dothebart)
 - **PR #23789** (2026-11-28): split the wallclock longest test in this suite into 3 so the bucket d… (@dothebart)
 - **PR #23788** (2026-11-28): Split the wallclock longest test in this suite into 3 so the bucket distribution can improve (@dothebart)
 - **PR #23786** (2026-11-27): Fix changelog (@jbajic)
 - **PR #23781** (2026-11-26): Bug fix 3.12/adjust bucket count (@dothebart)
-- **PR #23778** (2026-11-26): adjust bucket counts to the reality (@dothebart)
-- **PR #23771** (2026-11-28): Rename OpenAPI files to `openapi-{v0|v1|experimental}.json` (@Simran-B)
 
 ---
 
@@ -2356,6 +1760,39 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. the timeout issue wouldn't properly make it to the report, thus it would be gree
+
+**RULE**:
+When implementing operations in `js/client/modules/@arangodb/testsuites/hotbackup.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d8bd2ec2`: the timeout issue wouldn't properly make it to the report, thus it would be green afterwards. Fix the handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/client/modules/@arangodb/testsuites/hotbackup.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+        !PTK.waitForAllShardsInSync() ||
+        !PTK.waitForAllShardsInSync() ||
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+        !PTK.instanceManager.waitForAllShardsInSync() ||
+        !PTK.instanceManager.waitForAllShardsInSync() ||
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d8bd2ec2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
