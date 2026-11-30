@@ -1425,8 +1425,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
     "sourceVersion": "hf-autotrust-jev-35b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "4685e8634809ad2e38db37995e606bd712356a9e5b60ba9f291374b7c25cbee3",
-    "lastHarvestedAt": "2026-11-27T07:21:51.750Z",
+    "contentHash": "088036754682ed67fc9faefd70044c6ae1991f48a24d5dcf2884a5ef47c50cab",
+    "lastHarvestedAt": "2026-11-30T23:44:40.248Z",
     "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4"
   },
   "leonxlnx-taste-skill": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "d7eecf44",
+    "sourceVersion": "4398f639",
     "license": "MIT",
-    "contentHash": "52b515d58092fedbf9dc7f131ec80b6fdd86b20d8eabc403961a0c880f91be68",
-    "lastHarvestedAt": "2026-11-30T02:54:51.383Z",
+    "contentHash": "c40c2d29adbb34e5fbd35fd4dc03ce4b28f4240cd49204429e4fc6fdc3154c53",
+    "lastHarvestedAt": "2026-11-30T23:44:53.971Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "618c2546",
+    "sourceVersion": "33da2f33",
     "license": "NOASSERTION",
-    "contentHash": "a71f8b559cdd941aa39cd05cb32af68cd68f9df22558a18d0ab54c418ab716b0",
-    "lastHarvestedAt": "2026-11-29T18:11:02.489Z",
+    "contentHash": "0fd7602d42e1bd2f872262848fdd02ecaba100f2036c0656f4451873fe597855",
+    "lastHarvestedAt": "2026-11-30T23:44:43.152Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T23:35:30.603Z",
+  "last_updated": "2026-11-30T23:45:00.107Z",
   "total_records": 3042,
   "domains": {
     "A": {
@@ -9251,10 +9251,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "26fe208129b8112ba2f6bd866ce3eafe4cdf55534987b8ca288e832937542dcb",
-      "created_at": "2026-11-30T19:53:05.412Z"
+      "content_hash": "c7492bd21d7ae0d954a587f1916fb2bdb82895a93733517a70224ab30b1edca8",
+      "created_at": "2026-11-30T23:44:54.469Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -19779,8 +19779,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-research-knowledge-intelligence-autotrust-autotrust-d.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-      "content_hash": "c0b3a20e0712990ea61604aa2ca490317abe2632f3388d38b13a2ad49d8a93d4",
-      "created_at": "2026-11-27T07:21:51.977Z"
+      "content_hash": "dfc0a2d58fbacdbf73270b95477f72e81d3c48bedb5fafadaf9bb79653e420d6",
+      "created_at": "2026-11-30T23:44:40.500Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants",
@@ -19839,8 +19839,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-learnings-research-knowledge-intelligence-hf-autotrus.md",
       "repository": "hf-autotrust-jev-35b-nvfp4-learnings",
-      "content_hash": "1ec320f17c9083e9b7a694cf485f4d4da5e6ffb505fb7f26625ef72423649c2a",
-      "created_at": "2026-11-27T07:22:09.083Z"
+      "content_hash": "4b20a7c797b6591d6b4436137e04cf497c0835a13505a16d6ce4cbd85e7935f8",
+      "created_at": "2026-11-30T23:44:59.230Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants",
@@ -25204,8 +25204,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "977871be533d7f93d30ec04b83b64c86c7708b24a233fc4ec56aaed4b3cf7c39",
-      "created_at": "2026-11-29T06:22:47.829Z"
+      "content_hash": "c21379cfc0b2c30e5989289a28847e40840f15940fd662e89101ccc19172137c",
+      "created_at": "2026-11-30T23:45:00.107Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -46416,8 +46416,8 @@
       "title": "Quality & Verification Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-quality-verification-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "cda01d0ae4d1747d982974aa14509f8290e14b36491a033df3c14b41badf35e9",
-      "created_at": "2026-11-26T09:47:54.502Z"
+      "content_hash": "74d355550d521dd87c249ce274f0ebf198133bddaa4eac87b9d0902596f59697",
+      "created_at": "2026-11-30T23:44:43.659Z"
     },
     "domain_intelligence-quality-verification-intelligence-oven-sh-bun-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oven-sh-bun-learnings-core-invariants",
@@ -46425,8 +46425,8 @@
       "title": "Quality & Verification Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-learnings-quality-verification-intelligence-oven-sh-bun-learnings-co.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "8ec9220c61b66b0079fd312f69b91b4aeeb8bd839010c31689b198c2ad795a86",
-      "created_at": "2026-11-26T09:52:54.572Z"
+      "content_hash": "9f99fc66de397aa61d59eb5f9bd99990875f4093928f395acb377f64b9363998",
+      "created_at": "2026-11-30T23:44:58.304Z"
     },
     "DOM-D-439581EA": {
       "record_id": "DOM-D-439581EA",

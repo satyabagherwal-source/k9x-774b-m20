@@ -14805,3 +14805,6 @@
 | `CYCLE-20261130-NUQG` | `2026-11-30T23:34:46.360Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11460` | Yes (`99eb9b20...`) |
 | `CYCLE-20261130-NY2A` | `2026-11-30T23:34:50.674Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11461` | Yes (`de4f6bfa...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T23:35:27.568Z` | `hf-mistralai-mistral-multimodal-embed-1b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-83164F17` [Domain D] | Yes (`12089eed...`) |
+| `CYCLE-20261130-0KZ7` | `2026-11-30T23:44:40.243Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`08803675...`) |
+| `CYCLE-20261130-0N7U` | `2026-11-30T23:44:43.146Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11462` | Yes (`0fd7602d...`) |
+| `CYCLE-20261130-0VKE` | `2026-11-30T23:44:53.966Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11428` | Yes (`c40c2d29...`) |

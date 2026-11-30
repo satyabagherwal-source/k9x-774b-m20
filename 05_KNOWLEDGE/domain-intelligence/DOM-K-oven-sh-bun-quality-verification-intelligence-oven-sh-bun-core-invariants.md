@@ -4,24 +4,24 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "e13b16bc",
+  "source_version": "33da2f33",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-26T09:47:54.212Z",
+  "timestamp": "2026-11-30T23:44:43.430Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `e13b16bc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-26T09:47:54.212Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `33da2f33`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T23:44:43.430Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oven-sh/bun:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T09:47:50.957Z  
+> **Harvest Timestamp**: 2026-11-30T23:44:41.843Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 96982 stars
+- **Stars / Engagement**: 97109 stars
 
 ---
 
@@ -992,11 +992,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #49611** (2026-11-26): **macOS arm64: terminating or closing a Worker leaks 1 kqueue fd and 540,672 bytes (528 KiB) per Worker**
-  *Symptoms*: ### What version of Bun is running? 1.3.14+0d9b296af  ### What platform is your computer? Darwin 25.5.0 arm64 arm (macOS Apple Silicon)  ### What steps can reproduce the bug? 1. Create a minimal file-backed worker `worker.js`: ```js self.onmessage = () => postMessage(1); ``` 2. Spawn and terminate (or self-close) N Workers sequentially in a single Bun process, then inspect the live process with `lsof -p <pid> | grep KQUEUE` and `heap -s <pid>`: ```js // repro.js const workerUrl = new URL("./worker.js", import.meta.url).href; for (let i = 0; i < 50; i++) {   const w = new Worker(workerUrl);   await new Promise(resolve => {     w.onmessage = resolve;     w.postMessage(0);   });   w.terminate(); } Bun.gc(true); await Bun.sleep(15000); ``` 3. Run `bun repro.js` and measure `KQUEUE` fds and `DefaultMallocZone` 528 KB blocks while sleeping.  ### What is the expected behavior? After a `Worker` finishes (via `worker.terminate()` or `self.close()` + `close` event + GC), its OS thread, `kqueue` fd, and event-loop allocation are all reclaimed. Both `KQUEUE` count and native heap size should return to baseline (or remain bounded).  ### What do you see instead? The OS thread exits, but **every single `Worker` permanently leaks exactly 1 `KQUEUE` fd and one 540,672-byte (528 KiB) allocation in `DefaultMallocZone`**. The leak grows linearly with total Workers created and is not reclaimed by `self.close()`, awaiting the `close` event, repeated `Bun.gc(true)`, or waiting several seconds. In l
+- **Issue #49710** (2026-11-28): **Bun.build: a build queued behind another reuses its directory listings and cannot resolve a file created in between**
+  *Symptoms*: ### What version of Bun is running?  1.4.4+38afee6c8  ### What platform is your computer?  Linux 6.17.0 x86_64  ### What steps can reproduce the bug?  Save as `repro.ts` and run `bun repro.ts`:  ```ts // Two Bun.build calls queued together. The first lists dir/ and, while it runs, creates dir/created.js. // The second imports dir/created.js and fails with "Could not resolve". import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs' import { tmpdir } from 'node:os' import { join } from 'node:path'  const base = mkdtempSync(join(tmpdir(), 'bun-stale-listing-')) const dir = join(base, 'dir') mkdirSync(dir) const listed = join(dir, 'listed.js') const created = join(dir, 'created.js') writeFileSync(listed, 'export default "listed"') const entry = (name: string, target: string) => { 	const path = join(base, name) 	writeFileSync(path, `export { default } from ${JSON.stringify(target)}`) 	return path } const createOnLoad: Bun.BunPlugin = { 	name: 'create-on-load', 	setup(build) { 		build.onLoad({ filter: /listed\.js$/ }, () => { 			if (!existsSync(created)) writeFileSync(created, 'export default "created"') 			return undefined 		}) 	}, }  const first = Bun.build({ entrypoints: [entry('first.js', listed)], plugins: [createOnLoad], throw: false }) const second = Bun.build({ entrypoints: [entry('second.js', created)], throw: false }) console.log('first:', (await first).success) const result = await second console.log('second:', result.success, result.logs.map(String).
 
-- **Issue #49610** (2026-11-26): **bun:test: expect(p).rejects / .resolves on a promise that never settles spins at 100% CPU and ignores the test timeout**
-  *Symptoms*: ### What version of Bun is running?  1.4.5 (a7733435c), also 1.4.4  ### What platform is your computer?  Darwin 25.4.0 arm64  ### What steps can reproduce the bug?  ```ts // repro.test.ts import { test, expect } from "bun:test";  test("never-settling promise", () => {   expect(new Promise(() => {})).rejects.toThrow(); }, 2000); ```  ```sh bun test ./repro.test.ts ```  ### What is the expected behavior?  The test fails after its 2 s timeout, like any other test whose promise never settles.  ### What do you see instead?  `bun test` never finishes and uses ~100% of a CPU core (98–99% in `ps`) until it is killed. The 2 s timeout never fires.  Same result with:  - `await expect(new Promise(() => {})).rejects.toThrow()` in an `async` test - `expect(new Promise(() => {})).resolves.toBe(1)`  For comparison, `await new Promise(() => {})` alone in a test with a 2000 ms timeout correctly fails with "this test timed out after 2000ms".  ### Additional information  It looks like the matcher waits for the promise synchronously in a busy loop, and the per-test timeout isn't checked inside that loop.  This hurt us in practice: a test whose code under test was half-written (a promise that never settled) spun for 11 hours of CPU before anyone noticed.  Related, closed issues that cover other cases of the same matcher: #14670 (Bun shell promise), #40949 (Promise subclass with an overridden `then`), #36828 and #46506 (NAPI promises). This one is a plain `Promise` that simply never settles.  (Opus
+- **Issue #49704** (2026-11-28): **bun test --parallel: async child never delivers stdout/exit under CPU load (macOS)**
+  *Symptoms*: ### What version of Bun is running?  1.4.4 (5d9cc0f4f)  ### What platform is your computer?  macOS 26.7.3 arm64 (12 cores)  ### What steps can reproduce the bug?  Async child processes sometimes never deliver stdout, `exit` or `close` when tests run under `bun test --parallel` (which implies `--isolate`) on a busy machine. The child is spawned (it has a pid and `spawn` fires), but the worker never sees anything else from it, so `child_process.execFile` never calls back and the test hits its timeout.  Repro: 60 identical test files, plus CPU load.  ```ts // fNN.test.ts (60 copies) import { test, expect } from "bun:test"; import { execFile } from "node:child_process"; const run = (cmd: string, args: string[]) =>   new Promise<string>((resolve, reject) => {     execFile(cmd, args, { timeout: 30_000 }, (e, out) => (e ? reject(e) : resolve(out.trim())));   }); test("printf", async () => {   expect(await run("printf", ["abc"])).toBe("abc"); }, 5000); test("false", async () => {   await expect(run("false", [])).rejects.toBeDefined(); }, 5000); ```  ```sh for i in $(seq 1 12); do yes > /dev/null & done for k in $(seq 1 30); do bun test --parallel=6 --only-failures --coverage; done pkill -x yes ```  ### What is the expected behavior?  Every test passes in a few ms.  ### What do you see instead?  `(fail) printf [5000.00ms] ^ this test timed out after 5000ms.` In the hung case, listeners on the ChildProcess show `pid` set and `spawn` fired, and nothing else: no `stdout` data or `end`, n
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1013,402 +1013,1353 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e321d89` (2026-11-25)
-**Commit Message**: dns, core: do not panic when the OS has no random bytes to give (#49568)
+### Incident Patch 1: `e192713c` (2026-11-30)
+**Commit Message**: aot: fix builds that never end or overflow the stack while built-ins are resolved (#49698)
 
 ### What does this PR do?
 
-Bun panicked when `getrandom()` was refused (Linux before 3.17, a
-seccomp filter) and `/dev/urandom` could not be opened, for example with
-no file descriptor left. `os_entropy()` now returns whether it got the
-bytes, on all platforms, and its two callers go on:
+Fixes problems in how the ahead-of-time compiler finds out which
+built-ins a file uses, one commit each, and one wrong declaration.
 
-- A DNS query fails with `ECONNREFUSED`, as it does when it gets no
-socket. The resolver is a caller since oven-sh/bun#49429.
-- `fast_random()` (temporary names, the bundler's chunk key, retry
-jitter) uses the clock for that call. `Bun.build()` and `cc()` reach it.
+Builds and test runs that did not end, or overflowed the stack:
 
-A failed `open` is no longer remembered, so both recover once a
-descriptor is free.
+- A test file in which two constants are made of one another's methods
+(`const a = b.m(), b = a.m()`) and that spies on a built-in: the build
+never ended.
+- A long chain of constants that hold one prototype, a long row of `&&`
+in front of a store into a built-in (test runs), and a key that is
+handed from function to function many times: the stack overflowed.
 
-Other sources of random bytes, in BoringSSL and WebKit, are not changed.
+Time that grew with the square or the cube of the source:
 
-### How did you verify your code works?
+- keys that are constants which hold one another
+- `Object.defineProperty(module, "exports", ..)`, repeated
+- `this` in a long row of operators
+- built-ins in a long row of `||`, `??` and `&&`
+- keys that callers pass, and objects that spread one another (same
+commit as the stack overflow above)
 
-- New tests in `node-dns.test.js` and `bundler/cli.test.ts` preload a
-shim that refuses `getrandom()`. Three of the four cases fail on the
-previous build. The fourth is the case that was there already.
-- `cargo test -p bun_dns_client`: 233 tests, 100% of lines and branches.
-- By hand under a seccomp filter (`ENOSYS`, `EPERM`): errors while no
-descriptor is free, answ
+And `Subprocess.stdin` / `Subprocess.writable` are declared to answer
+with a `ReadableStream` too, which is what `Bun.spawn` stores there when
+it reads the child's 
 
-**File**: `src/bun_core/util.rs` (modified, +29/-29)
+**File**: `src/aot/builtins/resolve/mention_use.rs` (modified, +40/-1)
 ```diff
-@@ -2352,7 +2352,9 @@ pub fn is_writable(fd: Fd) -> Pollable {
- // thread-local PRNG once per thread. Prefer `bun_boringssl_sys::rand_bytes`
- // (userspace DRBG, no syscall per call) unless the bytes are asked for in
- // batches.
--pub fn os_entropy(bytes: &mut [u8]) {
-+/// Returns whether the system filled `bytes`.
-+#[must_use]
-+pub fn os_entropy(bytes: &mut [u8]) -> bool {
-     #[cfg(any(target_os = "linux", target_os = "android"))]
-     {
-         let mut filled = 0usize;
-@@ -2365,34 +2367,31 @@ pub fn os_entropy(bytes: &mut [u8]) {
-                     0,
-                 )
-             };
--            if rc < 0 {
--                let err = crate::ffi::errno();
--                if err == libc::EINTR {
-+            if rc <= 0 {
-+                if rc < 0 && crate::ffi::errno() == libc::EINTR {
-                     continue;
-                 }
-                 // Linux before 3.17 returns ENOSYS, and a seccomp filter can return EPERM.
-                 use std::io::Read;
-                 // It stays open: there may be no descriptor left the next time.
--                static URANDOM: Once<std::io::Result<std::fs::File>> = Once::new();
--                let file = URANDOM.get_or_init(|| std::fs::File::open("/dev/urandom"));
--                if !(file.as_ref()).is_ok_and(|mut f| f.read_exact(&mut bytes[filled..]).is_ok()) {
--                    panic!("getrandom failed: errno {err}");
--                }
--                return;
-+                static URANDOM: Once<std::fs::File> = Once::new();
-+                let file = URANDOM.get().or_else(|| {
-+                    let file = std::fs::File::open("/dev/urandom").ok()?;
-+                    Some(URANDOM.get_or_init(|| file))
-+                });
-+                return file.is_some_and(|mut f| f.read_exact(&mut bytes[filled..]).is_ok());
-             }
-             filled += rc as usize;
+@@ -1,5 +1,5 @@
+ use super::SourceDialect;
+-use super::mentions::mentioned_id;
++use super::mentions::{STEPS_CLIMBED_WITHOUT_NOTES, mentioned_id};
+ use super::resolver::{
+     ExprState, HolderKind, HooksOfInstanceof, ResolvedValue, Resolver, is_of_loader,
+ };
+@@ -113,10 +113,44 @@ impl Resolver<'_, '_> {
+         value.is_some_and(|value| value.path.id == BuiltinId::ModuleObjectExports)
+     }
+ 
++    /// The outermost operator of a row of `||`, `??` and `&&` that may answer with what `operand` answers.
++    pub(super) fn find_end_of_row(&self, operand: ExprId) -> ExprId {
++        let (hir, bound) = (self.input.hir, self.input.bound);
++        let mut node = operand;
++        let mut climbed = Vec::new();
++        while let Parent::Expr(parent) = bound.parent_of_expr(node)
++            && match hir[parent].kind {
++                ExprKind::Binary { op, right, .. } => match op {
++                    BinOp::Or | BinOp::Nullish => true,
++                    BinOp::And => node == right,
++                    _ => false,
++                },
++                _ => false,
++            }
++        {
++            node = parent;
++            if let Some(&end) = self.ends_of_rows.borrow().get(&node) {
++                node = end;
++                break;
++            }
++            climbed.push(node);
++        }
++        if !climbed.is_empty() {
++            let mut ends = self.ends_of_rows.borrow_mut();
++            ends.extend(climbed.into_iter().map(|expr| (expr, node)));
++        }
++        node
++    }
++
+     pub(super) fn classify_use(&self, e: ExprId) -> MentionUse {
+         let input = self.input;
+         let mut node = e;
++        let mut steps = 0;
+         loop {
++            steps += 1;
++            if steps % STEPS_CLIMBED_WITHOUT_NOTES == 0 {
++                node = self.find_end_of_row(node);
++            }
+             let flow = match input.bound.parent_of_expr(node) {
+                 Parent::Expr(parent) => self.classify_expr_parent(e, node, parent),
+                 Parent::Stmt(stmt) => {
+@@ -417,7 +451,12 @@ impl Resolver<'_, '_> {
+             return false;
          }
-+        true
-     }
-     #[cfg(any(target_os = "macos", target_os = "ios", target_os = "freebsd"))]
-     {
-         // getentropy caps at 256 bytes per call.
--        for chunk in bytes.chunks_mut(256) {
-+        bytes.chunks_mut(256).all(|chunk| {
-             // SAFETY: chunk is a valid writable slice ≤ 256 bytes.
--            let rc = unsafe { libc::getentropy(chunk.as_mut_ptr().cast(), chunk.len()) };
--            if rc != 0 {
--                panic!("getentropy failed");
--            }
--        }
-+            unsafe { libc::getentropy(chunk.as_mut_ptr().cast(), chunk.len()) == 0 }
-+        })
-     }
-     #[cfg(windows)]
-     {
-@@ -2401,13 +2400,10 @@ pub fn os_entropy(bytes: &mut [u8]) {
-             #[link_name = "SystemFunction036"]
-             fn RtlGenRandom(buf: *mut u8, len: u32) -> u8;
-         }
--        for chunk in bytes.chunks_mut(u32::MAX as usize) {
-+        bytes.chunks_mut(u32::MAX as usize).all(|chunk| {
-             // SAFETY: chunk fits in u32; RtlGenRandom writes exactly that many bytes.
--            let ok = unsafe { RtlGenRandom(chunk.as_mut_ptr(), chunk.len() as u32) };
--            if ok == 0 {
--                panic!("RtlGenRandom failed");
--            }
--        }
-+            unsafe { RtlGenRandom(chunk.as_mut_ptr(), chunk.len() as u32) != 0 }
-+        })
-     }
+         let mut node = e;
++        let mut steps = 0;
+         loop {
++            steps += 1;
++            if steps % STEPS_CLIMBED_WITHOUT_NOTES == 0 {
++                node = self.find_end_of_row(node);
++            }
+             let parent = match bound.parent_of_expr(node) {
+                 Parent::Expr(parent) => parent,
+                 Parent::PropKey(_)
+```
+
+**File**: `src/aot/builtins/resolve/mentions.rs` (modified, +64/-33)
+```diff
+@@ -25,12 +25,16 @@ use bun_sema::hir::{
+ use bun_sema::import_sites::ImportSiteKind;
+ use smallvec::{SmallVec, smallvec};
+ 
+-enum WhoseThis {
++#[derive(Copy, Clone)]
++pub(super) enum WhoseThis {
+     OfFunction(FnId),
+     OfFileOrMember,
+     Unknown,
  }
  
-@@ -3105,11 +3101,12 @@ pub mod rand {
++/// A climb from an expression that is longer than this notes where it came.
++pub(super) const STEPS_CLIMBED_WITHOUT_NOTES: u32 = 32;
++
+ pub(super) fn expose_in(called: &mut Vec<BuiltinId>, exposed: &mut Vec<BuiltinId>, id: BuiltinId) {
+     called.push(id);
+     if makes_require(id) {
+@@ -236,11 +240,30 @@ impl Resolver<'_, '_> {
+     }
  
- /// Port of `bun.fastRandom()`. Thread-local xoshiro256++ seeded once per
- /// process from the OS CSPRNG (or `BUN_DEBUG_HASH_RANDOM_SEED` in debug).
-+/// The clock stands in for as long as the OS has no seed to give.
- pub fn fast_random() -> u64 {
-     use core::cell::Cell;
-     use core::sync::atomic::{AtomicU64, Ordering as O};
-     static SEED: AtomicU64 = AtomicU64::new(0);
--    fn random_seed() -> u64 {
-+    fn random_seed() -> Option<u64> {
-         let mut v = SEED.load(O::Relaxed);
-         while v == 0 {
-             // Should also apply to canary builds, but bun_core has no `canary`
-@@ -3118,23 +3115,26 @@ pub fn fast_random() -> u64 {
-             #[cfg(debug_assertions)]
-             if let Some(n) = crate::env_var::BUN_DEBUG_HASH_RANDOM_SEED.get() {
-                 SEED.store(n, O::Relaxed);
--                return n;
-+                return Some(n);
-             }
-             let mut buf = [0u8; 8];
--            os_entropy(&mut buf);
--            v = u64::from_ne_bytes(buf);
-+            v = os_entropy(&mut buf).then(|| u64::from_ne_bytes(buf))?;
-             SEED.store(v, O::Relaxed);
-             v = SEED.load(O::Relaxed);
-         }
--        v
-+        Some(v)
-     }
-     thread_local! {
-         static PRNG: Cell<Option<rand::DefaultPrng>> = const { Cell::new(None) };
-     }
-     PRNG.with(|p| {
--        let mut prng = p
-+        let prng = p
-             .take()
--            .unwrap_or_else(|| rand::DefaultPrng::init(random_seed()));
-+            .or_else(|| random_seed().map(rand::DefaultPrng::init));
-+        let Some(mut prng) = prng else {
-+            let now = crate::time::nano_timestamp() as u64;
-+            return rand::DefaultPrng::init(now ^ (u64::from(std::process::id()) << 32)).next_u64();
+     fn find_whose_this(&self, this: ExprId) -> WhoseThis {
++        let mut climbed = Vec::new();
++        let found = self.climb_to_whose_this(this, &mut climbed);
++        if !climbed.is_empty() {
++            let mut answers = self.whose_this_is_below.borrow_mut();
++            answers.extend(climbed.into_iter().map(|expr| (expr, found)));
++        }
++        found
++    }
++
++    /// Adds to `climbed` what a later climb need not climb again.
++    fn climb_to_whose_this(&self, this: ExprId, climbed: &mut Vec<ExprId>) -> WhoseThis {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let mut parent = bound.parent_of_expr(this);
++        let mut steps = 0;
+         loop {
+             let function = match parent {
+                 Parent::Expr(user) => {
++                    steps += 1;
++                    if steps > STEPS_CLIMBED_WITHOUT_NOTES {
++                        if let Some(&found) = self.whose_this_is_below.borrow().get(&user) {
++                            return found;
++                        }
++                        climbed.push(user);
++                    }
+                     parent = bound.parent_of_expr(user);
+                     continue;
+                 }
+@@ -798,42 +821,50 @@ impl Resolver<'_, '_> {
+     fn count_steps_up_where_only_looked_at(&self, value: ExprId) -> Option<u32> {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let is_of_bun = self.input.dialect == SourceDialect::Runtime;
+-        match self.classify_use(value) {
+-            MentionUse::Inspected => Some(0),
+-            MentionUse::Aliased => {
+-                let Parent::VarInit(declaration) =
+-                    bound.parent_of_expr(self.outermost_assertion_of(value))
+-                else {
+-                    return None;
+-                };
+-                let Binding::Symbol(holder) = bound.initialized_binding(hir[declaration].pat)
+-                else {
+-                    return None;
+-                };
+-                let reads = self.names_of(holder);
+-                let mut steps = reads.map(|read| self.count_steps_up_where_only_looked_at(read));
+-                steps.try_fold(0, |most, steps| Some(most.max(steps?)))
+-            }
+-            MentionUse::Exposed => {
+-                let operand = self.outermost_assertion_of(value);
+-                match self.find_call_taking_first(operand)? {
+-                    (
+-                        answer,
+-                        _,
+-                        BuiltinId::ObjectGetPrototypeOf | BuiltinId::ReflectGetPrototypeOf,
+-                    ) => Some(self.count_steps_up_where_only_looked_at(answer)? + 1),
+-                    (_, _, BuiltinId::ReflectSetPrototypeOf) => is_of_bun.then_some(0),
+-                    (answer, _, BuiltinId::ObjectSetPrototypeOf) => {
+-                        (is_of_bun && self.is_answer_dropped(answer)).then_some(0)
++        let mut most = 0;
++        let mut pending: SmallVec<[(ExprId, u32); 4]> = smallvec![(value, 0)];
++        while let Some((value, steps)) = pending.pop() {
++            match self.classify_use(value) {
++                MentionUse::Inspected => most = most.max(steps),
++                MentionUse::Aliased => {
++                    let Parent::VarInit(declaration) =
++                        bound.parent_of_expr(self.outermost_assertion_of(value))
++                    else {
++                        return None;
++                    };
++                    let Binding::Symbol(holder) = bound.initialized_binding(hir[declaration].pat)
++                    else {
++                        return None;
++                    };
++                    most = most.max(steps);
++                    pending.extend(self.names_of(holder).map(|read| (read, steps)));
++                }
++                MentionUse::Exposed => {
++                    let operand = self.outermost_assertion_of(value);
++                    match self.find_call_taking_first(operand)? {
++                        (
++                            answer,
++                            _,
++                            BuiltinId::ObjectGetPrototypeOf | BuiltinId::ReflectGetPrototypeOf,
++                        ) => pending.push((answer, steps + 1)),
++                        (_, _, BuiltinId::ReflectSetPrototypeOf) if is_of_bun => {
++                            most = most.max(steps);
++                        }
 + 
 ```
 
-**File**: `src/dns/client/client.rs` (modified, +2/-1)
+**File**: `src/aot/builtins/resolve/module_objects.rs` (modified, +25/-7)
 ```diff
-@@ -88,7 +88,8 @@ impl<S: System, R> Client<S, R> {
-         config.timeout = timeout.map(|timeout| timeout.max(MIN_TIMEOUT));
-         let mut servers = Servers::default();
-         servers.replace(core::mem::take(&mut config.servers).into_iter());
--        let seed = (0..4).fold(0, |seed, _| seed << 16 | u64::from(system.random()));
-+        let seed = (0..4).try_fold(0, |seed, _| Some(seed << 16 | u64::from(system.random()?)));
-+        let seed = seed.unwrap_or_else(|| system.now().as_nanos() as u64);
-         Self {
-             system,
-             config,
-```
-
-**File**: `src/dns/client/system.rs` (modified, +2/-2)
-```diff
-@@ -83,8 +83,8 @@ pub trait System: Sized {
-     /// Seconds since the Unix epoch.
-     fn wall_clock(&self) -> i64;
+@@ -1,5 +1,5 @@
+ use super::mention_use::MentionUse;
+-use super::mentions::{keeps_what_is_laid_over_it, mentioned_id};
++use super::mentions::{STEPS_CLIMBED_WITHOUT_NOTES, keeps_what_is_laid_over_it, mentioned_id};
+ use super::module_cache::{is_module_cache, name_of_module_cache};
+ use super::resolver::{ExprState, ResolvedValue, Resolver};
+ use super::{
+@@ -15,6 +15,7 @@ use bun_sema::hir::{
+     StmtKind, UnOp,
+ };
+ use bun_sema::import_sites::{OwnRequire, answers_with_require, find_own_require, is_made_require};
++use core::ops::Range;
+ use smallvec::{SmallVec, smallvec};
  
--    /// Nobody else can predict it.
--    fn random(&mut self) -> u16;
-+    /// Nobody else can predict it. `None` if the system has none to give.
-+    fn random(&mut self) -> Option<u16>;
- 
-     fn connect(
-         &mut self,
-```
-
-**File**: `src/dns/client/tests/client/machine.rs` (modified, +5/-3)
-```diff
-@@ -64,6 +64,8 @@ pub(crate) struct World {
-     /// Once they are used up, the numbers are odd and take long to repeat.
-     pub(crate) randoms: VecDeque<u16>,
-     last_random: u16,
-+    /// But for those in `randoms`.
-+    pub(crate) has_no_randoms: bool,
-     pub(crate) files: BTreeMap<Vec<u8>, (Option<Vec<u8>>, FileStamp)>,
-     pub(crate) has_no_stamps: bool,
-     pub(crate) hosts_reads: usize,
-@@ -180,11 +182,11 @@ impl System for Machine {
-         self.world.borrow().wall_clock
+ const HOLDER_ESCAPED: (ModuleObjectOwner, ModuleObjectUse) = (
+@@ -133,7 +134,12 @@ impl Resolver<'_, '_> {
+     pub(super) fn is_only_tested(&self, e: ExprId) -> bool {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let mut node = e;
++        let mut steps = 0;
+         loop {
++            steps += 1;
++            if steps % STEPS_CLIMBED_WITHOUT_NOTES == 0 {
++                node = self.find_end_of_row(node);
++            }
+             let parent = match bound.parent_of_expr(node) {
+                 Parent::Expr(parent) => parent,
+                 Parent::Stmt(statement) => return is_test_or_dropped(hir, node, statement),
+@@ -269,6 +275,23 @@ impl Resolver<'_, '_> {
+         }
      }
  
--    fn random(&mut self) -> u16 {
-+    fn random(&mut self) -> Option<u16> {
-         let world = &mut *self.world.borrow_mut();
--        world.randoms.pop_front().unwrap_or_else(|| {
-+        world.randoms.pop_front().or_else(|| {
-             world.last_random = world.last_random.wrapping_add(10) | 1;
--            world.last_random
-+            (!world.has_no_randoms).then_some(world.last_random)
-         })
++    fn names_this_within(&self, range: &Range<u32>) -> bool {
++        let hir = self.input.hir;
++        let places = self.places_of_this.get_or_init(|| {
++            let names_this = |it: &&hir::Expr| matches!(it.kind, ExprKind::This | ExprKind::Super);
++            let mut places: Vec<u32> = hir
++                .exprs
++                .iter()
++                .filter(names_this)
++                .map(|it| it.pos)
++                .collect();
++            places.sort_unstable();
++            places
++        });
++        let first = places.partition_point(|&place| place < range.start);
++        places.get(first).is_some_and(|&place| place < range.end)
++    }
++
+     fn is_given_exports_by_descriptor(&self, e: ExprId) -> bool {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let operand = self.outermost_assertion_of(e);
+@@ -319,12 +342,7 @@ impl Resolver<'_, '_> {
+             }
+         });
+         let written_at = hir[user].pos..hir[user].end;
+-        names_exports
+-            && is_written_out
+-            && !(0..hir.exprs.len() as u32).map(ExprId).any(|it| {
+-                matches!(hir[it].kind, ExprKind::This | ExprKind::Super)
+-                    && written_at.contains(&hir[it].pos)
+-            })
++        names_exports && is_written_out && !self.names_this_within(&written_at)
      }
  
+     fn find_use_of_object(&self, e: ExprId, owner: ModuleObjectOwner) -> Option<ModuleObjectUse> {
 ```
 
-**File**: `src/dns/client/tests/client/transport.rs` (modified, +31/-0)
+**File**: `src/aot/builtins/resolve/resolver.rs` (modified, +79/-11)
 ```diff
-@@ -68,6 +68,37 @@ fn ids_on_a_socket_differ() {
-     assert_eq!(ids, [7, 8, 9]);
+@@ -1,5 +1,5 @@
+ use super::aliases::declared_names;
+-use super::mentions::expose_in;
++use super::mentions::{WhoseThis, expose_in};
+ use super::unnamed_uses::SyntaxOutsideExpressions;
+ use super::written_members::find_what_opens_where_handed_on;
+ use super::{
+@@ -21,7 +21,7 @@ use bun_sema::bind::{
+     Binding, BindingInitializer, CommonJsVariable, Decl, InitialState, Parent, SymbolId,
+ };
+ use bun_sema::fold::{Constant, Decision, KnownSets};
+-use bun_sema::hir::{BinOp, Chain, ExprId, ExprKind, Flags, FnId, MemberKey, UnOp};
++use bun_sema::hir::{self, BinOp, Chain, ExprId, ExprKind, Flags, FnId, MemberKey, UnOp};
+ use bun_sema::import_sites::find_module_printed_as_require;
+ use bun_sema::util::{FxHashMap, FxHashSet, SharedSort};
+ use core::cell::{Cell, OnceCell, RefCell};
+@@ -181,6 +181,7 @@ pub struct FileFacts {
+     symbols_exported_by_name: FxHashSet<SymbolId>,
+     symbols_exported_where_declared: FxHashSet<SymbolId>,
+     syntax_outside_expressions: OnceLock<SyntaxOutsideExpressions>,
++    names_by_text: OnceLock<Vec<(u32, u32)>>,
  }
  
-+#[test]
-+fn no_random_numbers() {
-+    for mut setup in [one_server(), over_tcp(), resolv_conf("options rotate")] {
-+        setup.world.has_no_randoms = true;
-+        let mut test = setup.start();
-+        assert_eq!(test.resolve(RecordType::A, "a.test"), ["ECONNREFUSED"]);
-+        assert!(test.is_idle() && test.sent().is_empty());
-+
-+        test.world().has_no_randoms = false;
-+        let query = test.ask("b.test");
-+        test.world().has_no_randoms = true;
-+        assert_eq!(test.resolve(RecordType::A, "c.test"), ["3: ECONNREFUSED"]);
-+        assert_eq!(test.deliver(&query, &good(&query)), ["2: 1.1.1.1/60"]);
-+        assert!(test.is_idle());
-+    }
+ /// Each place of the file that names a variable, as (the variable, the expression), in ascending order.
+@@ -198,6 +199,19 @@ fn list_names_by_variable(input: &ResolveInput<'_, '_>) -> Vec<(u32, u32)> {
+     names_by_variable
+ }
+ 
++/// Each expression of the file that is a name, as (the name, the expression), in ascending order.
++fn list_names_by_text(hir: &hir::File<'_>) -> Vec<(u32, u32)> {
++    let exprs = (0u32..).zip(hir.exprs.iter());
++    let mut names: Vec<(u32, u32)> = exprs
++        .filter_map(|(expr, written)| match written.kind {
++            ExprKind::Ident(name) => Some((name.0, expr)),
++            _ => None,
++        })
++        .collect();
++    names.sort_unstable();
++    names
 +}
 +
-+#[test]
-+fn random_numbers_run_out() {
-+    let mut test = one_server().start();
-+    test.ask("a.test");
-+    test.world().has_no_randoms = true;
-+    test.world().randoms.push_back(8);
-+    assert_eq!(test.wait(2000), NOTHING);
-+    assert_eq!(test.sent_one().id(), 8);
-+    assert_eq!(test.resolve(RecordType::A, "b.test"), ["2: ECONNREFUSED"]);
-+    assert_eq!(test.wait(3999), NOTHING);
-+    assert_eq!(test.wait(1), ["ECONNREFUSED"]);
-+    assert!(test.is_idle());
-+}
-+
- #[test]
- fn half_of_the_ids_fill_a_socket() {
-     for setup in [one_server(), over_tcp()] {
-```
-
-**File**: `src/dns/client/transport.rs` (modified, +11/-4)
-```diff
-@@ -406,7 +406,9 @@ impl<S: System, R> Client<S, R> {
-                 last_error: Error::ETIMEOUT,
-             }),
+ fn entries_within(entries: &[(u32, u32)], keys: Range<u32>) -> &[(u32, u32)] {
+     let start = entries.partition_point(|entry| entry.0 < keys.start);
+     let end = entries.partition_point(|entry| entry.0 < keys.end);
+@@ -219,6 +233,7 @@ impl FileFacts {
+             symbols_exported_by_name: core::mem::take(&mut resolver.exported_symbols),
+             symbols_exported_where_declared: FxHashSet::default(),
+             syntax_outside_expressions: OnceLock::new(),
++            names_by_text: OnceLock::new(),
          };
--        if self.servers.any_failed() && self.system.random().is_multiple_of(PROBE_ODDS) {
-+        if self.servers.any_failed()
-+            && (self.system.random()).is_some_and(|it| it.is_multiple_of(PROBE_ODDS))
-+        {
-             self.probe(&question, self.config.transport);
-         }
-         self.send(question, None);
-@@ -481,7 +483,7 @@ impl<S: System, R> Client<S, R> {
-         let mut query = find(&mut self.queries, &question);
-         let (server, transport) = match (&mut query, probed) {
-             (Some(query), _) => {
--                let random = self.config.rotate.then(|| self.system.random());
-+                let random = self.config.rotate.then(|| self.system.random()).flatten();
-                 let out_of_turn = query.last_error == Error::ECONNREFUSED;
-                 let server = self.servers.choose(random, &mut query.avoided, out_of_turn);
-                 (server, query.transport)
-@@ -554,7 +556,12 @@ impl<S: System, R> Client<S, R> {
-         let id = match late_tries.copied().find(is_ours) {
-             Some((_, id)) => id,
-             None => loop {
--                let id = self.system.random();
-+                let Some(id) = self.system.random() else {
-+                    self.connections.idle.push(socket);
-+                    let end = Step::End(question, Err(Error::ECONNREFUSED));
-+                    self.steps.push_back(end);
-+                    return Ok(());
-+                };
-                 if !connection.tries.contains_key(&id) {
-                     break id;
-                 }
-@@ -983,7 +990,7 @@ fn back_off(
-     let doubled = (timeout.as_millis() as u64).saturating_mul(2u64.saturating_pow(rounds as u32));
-     let doubled = Duration::from_millis(doubled).min(max.unwrap_or(Duration::MAX));
-     let doubled = doubled.as_millis() as u64;
--    let jitter = f32::from(system.random()) / f32::from(u16::MAX) * 0.5;
-+    let jitter = f32::from(system.random().unwrap_or(0)) / f32::from(u16::MAX) * 0.5;
-     timeout.max(Duration::from_millis(
-         doubled - (doubled as f32 * jitter) as u64,
-     ))
+         for (name, symbol) in declared_names(input) {
+             let flags = input.bound.modifier_flags(hir, Decl::Var(name));
+@@ -346,15 +361,21 @@ pub(super) struct Resolver<'a, 's> {
+     pub(super) may_hold_made_require: bool,
+     pub(super) hooks_of_instanceof_supposed: Cell<HooksOfInstanceof>,
+     pub(super) functions_reading_this: OnceCell<FunctionsReadingThis>,
++    pub(super) places_of_this: OnceCell<Vec<u32>>,
++    pub(super) ends_of_rows: RefCell<FxHashMap<ExprId, ExprId>>,
++    pub(super) whose_this_is_below: RefCell<FxHashMap<ExprId, WhoseThis>>,
+     pub(super) exposes_spy_receivers: OnceCell<bool>,
+     pub(super) imported_spy_implementations: OnceCell<Vec<ExprId>>,
+     pub(super) output: ResolverOutput,
+     within: Option<&'a [Range<u32>]>,
+     named_outside: OnceCell<FxHashSet<SymbolId>>,
+     names_by_variable: OnceCell<Vec<(u32, u32)>>,
++    names_by_text: OnceCell<Vec<(u32, u32)>>,
+     pub(super) kept_variables: RefCell<FxHashMap<(SymbolId, BuiltinId), bool>>,
+     pub(super) variables_asked_for_numbers: RefCell<FxHashMap<(SymbolId, u32), bool>>,
+     pub(super) variables_that_may_be_undefined: RefCell<FxHashMap<SymbolId, bool>>,
++    /// By variable, and by whether the key is the variable itself: what `symbol_that_key_is` found behind it.
++    variables_followed_to_symbols: RefCell<FxHashMap<(SymbolId, bool), bool>>,
+     pub(super) variables_let_out_of_sight: OnceCell<FxHashSet<SymbolId>>,
+     known_sets: RefCell<KnownSets<'a, 's>>,
+     evaluated: Range<u32>,
+@@ -494,9 +515,11 @@ impl<'a, 's> Resolver<'a, 's> {
+             has_seen_declarations: false,
+             named_outside: OnceCell::new(),
+             names_by_variable: OnceCell::new(),
++            names_by_text: OnceCell::new(),
+             kept_variables: RefCell::default(),
+             variables_asked_for_numbers: RefCell::default(),
+             variables_that_may_be_undefined: RefCell::default(),
++            variables_followed_to_symbols: RefCell::default(),
+             variables_let_out_of_sight: OnceCell::new(),
+             known_sets: RefCell::new(KnownSets::new(
+                 input.hir,
+@@ -519,6 +542,9 @@ impl<'a, 's> Resolver<'a, 's> {
+                     .any(|it| it.1 == RuntimeModule::NodeModule),
+             hooks_of_instanceof_supposed: Cell::new(HooksOfInstanceof::OnWhatIsNoBuiltin),
+             functions_reading_this: OnceCell::new(),
++            places_of_this: OnceCell::new(),
++            ends_of_rows: RefCell::default(),
++            whose_this_is_below: RefCell::default(),
+             exposes_spy_receivers: OnceCell::new(),
+             imported_spy_implementations: OnceCell::new(),
+             output: ResolverOutput::default
 ```
 
-**File**: `src/dns/os.rs` (modified, +12/-9)
+**File**: `src/aot/builtins/resolve/stores_behind_tests.rs` (modified, +51/-30)
 ```diff
-@@ -109,6 +109,12 @@ impl<P: Poll> Os<P> {
-             randoms: Default::default(),
+@@ -5,6 +5,7 @@ use bun_sema::atom::{Atom, known};
+ use bun_sema::bind::{Binding, Parent, SymbolId};
+ use bun_sema::fold::{Constant, FoldedValue};
+ use bun_sema::hir::{BinOp, ExprId, ExprKind, MemberKey, NodeData, StmtId, StmtKind, UnOp};
++use smallvec::SmallVec;
+ 
+ #[derive(Copy, Clone)]
+ enum Node {
+@@ -92,7 +93,18 @@ impl Resolver<'_, '_> {
+     fn leaves_variable_filled(&self, test: ExprId, member: BuiltinId, variable: SymbolId) -> bool {
+         let hir = self.input.hir;
+         let leaves = |part: ExprId| self.leaves_variable_filled(part, member, variable);
+-        let test = hir.skip_type_assertions(test);
++        let mut test = hir.skip_type_assertions(test);
++        while let ExprKind::Binary {
++            op: BinOp::And | BinOp::Or | BinOp::Nullish | BinOp::EqEqEq | BinOp::NotEqEq,
++            left,
++            right,
++        } = hir[test].kind
++        {
++            if !leaves(right) {
++                return false;
++            }
++            test = hir.skip_type_assertions(left);
++        }
+         match hir[test].kind {
+             ExprKind::Ident(_) => self.find_variable_named(test).is_some(),
+             ExprKind::This
+@@ -106,11 +118,6 @@ impl Resolver<'_, '_> {
+                 op: UnOp::Not | UnOp::Typeof | UnOp::Void,
+                 operand,
+             } => leaves(operand),
+-            ExprKind::Binary {
+-                op: BinOp::And | BinOp::Or | BinOp::Nullish | BinOp::EqEqEq | BinOp::NotEqEq,
+-                left,
+-                right,
+-            } => leaves(left) && leaves(right),
+             ExprKind::Assign {
+                 op: None,
+                 target,
+@@ -155,42 +162,56 @@ impl Resolver<'_, '_> {
+         member: BuiltinId,
+         filled: Option<SymbolId>,
+     ) -> Option<bool> {
+-        let (hir, decisions) = (self.input.hir, self.input.decisions);
+-        let test = hir.skip_type_assertions(test);
+-        if self.reads_member(test, member, filled) {
+-            return Some(true);
++        let hir = self.input.hir;
++        // A row of tests nests to the left, as deep as it is long.
++        let mut row: SmallVec<[(BinOp, ExprId, ExprId); 8]> = SmallVec::new();
++        let mut first = hir.skip_type_assertions(test);
++        while let ExprKind::Binary {
++            op: op @ (BinOp::And | BinOp::Or),
++            left,
++            right,
++        } = hir[first].kind
++        {
++            row.push((op, left, right));
++            first = hir.skip_type_assertions(left);
          }
-     }
-+
-+    fn renew_randoms(&mut self) -> Option<()> {
-+        let mut randoms = [[0; 2]; _];
-+        bun_core::util::os_entropy(randoms.as_flattened_mut())
-+            .then(|| self.randoms = randoms.into_iter())
+-        let answer = |test: ExprId| self.find_answer_where_member_is_there(test, member, filled);
+         let answer_behind = |left: ExprId, right: ExprId| {
+             let filled = self
+                 .find_variable_filled_with_member(left, member)
+                 .or(filled)
+                 .filter(|&variable| self.leaves_variable_filled(left, member, variable));
+             self.find_answer_where_member_is_there(right, member, filled)
+         };
++        let mut answer = self.find_answer_of_single_test(first, member, filled);
++        while let Some((op, left, right)) = row.pop() {
++            let behind = answer_behind(left, right);
++            let settles = op == BinOp::Or;
++            answer = match (answer, behind) {
++                (Some(it), _) | (_, Some(it)) if it == settles => Some(settles),
++                (Some(_), Some(_)) => Some(!settles),
++                _ => None,
++            };
++        }
++        answer
 +    }
++
++    fn find_answer_of_single_test(
++        &self,
++        test: ExprId,
++        member: BuiltinId,
++        filled: Option<SymbolId>,
++    ) -> Option<bool> {
++        let (hir, decisions) = (self.input.hir, self.input.decisions);
++        if self.reads_member(test, member, filled) {
++            return Some(true);
++        }
+         match hir[test].kind {
+             ExprKind::Unary {
+                 op: UnOp::Not,
+                 operand,
+-            } => answer(operand).map(|it| !it),
+-            ExprKind::Binary {
+-                op: BinOp::And,
+-                left,
+-                right,
+-            } => match (answer(left), answer_behind(left, right)) {
+-                (Some(false), _) | (_, Some(false)) => Some(false),
+-                (Some(true), Some(true)) => Some(true),
+-                _ => None,
+-            },
+-            ExprKind::Binary {
+-                op: BinOp::Or,
+-                left,
+-                right,
+-            } => match (answer(left), answer_behind(left, right)) {
+-                (Some(true), _) | (_, Some(true)) => Some(true),
+-                (Some(false), Some(false)) => Some(false),
+-                _ => None,
+-            },
++            } => self
++                .find_answer_where_member_is_there(operand, member, filled)
++                .map(|it| !it),
+             ExprKind::Binary {
+                 op: op @ (BinOp::EqEq | BinOp::EqEqEq | BinOp::NotEq | BinOp::NotEqEq),
+                 left,
+```
+
+**File**: `src/aot/builtins/resolve/tests.rs` (modified, +1/-0)
+```diff
+@@ -36,6 +36,7 @@ mod evaluated_text;
+ mod exposure;
+ mod folding;
+ mod imports;
++mod long_sources;
+ mod module_cache;
+ mod module_objects;
+ mod module_values;
+```
+
+**File**: `src/aot/builtins/resolve/tests/long_sources.rs` (added, +349/-0)
+```diff
+@@ -0,0 +1,349 @@
++use super::*;
++use crate::builtins::resolve::ModuleObjectUse;
++
++fn with_long<R>(setup: Setup, source: &str, then: impl FnOnce(&Case<'_, '_>) -> R) -> R {
++    with_parts(setup, source, Some(&[source]), then)
++}
++
++fn row(operand: &str, operator: &str, count: usize) -> String {
++    vec![operand; count].join(operator)
++}
++
++fn adds(case: &Case<'_, '_>, holder: BuiltinId, name: &str) -> bool {
++    let name = case.atoms.intern(name.as_bytes());
++    case.resolved.names_added().contains(&(holder, name))
++}
++
++#[test]
++fn mocks_that_are_made_of_one_another() {
++    let source = "import { spyOn } from 'bun:test'; function f() { const a = b.clone(), b = a.clone(); a.mockReturnThis(); } spyOn(console, 'log');";
++    with_long(TEST_RUN, source, |case| {
++        assert!(case.resolved.exposed().contains(&BuiltinId::Console));
++    });
++}
++
++#[test]
++fn mock_that_is_handed_on_through_many_constants() {
++    let mut source =
++        String::from("import { jest, spyOn } from 'bun:test'; const m0 = jest.fn();\n");
++    for index in 1..40 {
++        source += &format!("const m{index} = m{}.mockName('a');\n", index - 1);
++    }
++    source += "m39.mockReturnThis(); spyOn(console, 'log');";
++    with_long(TEST_RUN, &source, |case| {
++        assert!(!case.resolved.exposed().contains(&BuiltinId::Console));
++    });
++}
++
++#[test]
++fn constants_that_hold_one_symbol_as_keys() {
++    let count = 4_000;
++    let mut source = String::from("const s0 = Symbol.iterator, list = [];\n");
++    for index in 1..count {
++        source += &format!("const s{index} = s{};\nlist[s{index}];\n", index - 1);
++    }
++    with_long(PROGRAM, &source, |case| {
++        assert!(!case.resolved.uses().lets_in_what_nobody_names);
++    });
++}
++
++#[test]
++fn exports_that_are_given_by_descriptors() {
++    let source = "Object.defineProperty(module, 'exports', { value: 1, configurable: true });\n";
++    let count = 10_000;
++    with_long(SCRIPT, &source.repeat(count), |case| {
++        let mentions = case.resolved.module_object_mentions();
++        assert_eq!(mentions.len(), count);
++        assert!(
++            mentions
++                .iter()
++                .all(|it| it.object_use == ModuleObjectUse::Object)
++        );
++    });
++    let reads_this = "Object.defineProperty(module, 'exports', { get() { return this; } });";
++    with_long(SCRIPT, reads_this, |case| {
++        let mentions = case.resolved.module_object_mentions();
++        assert_eq!(mentions[0].object_use, ModuleObjectUse::Escaped);
++    });
++}
++
++#[test]
++fn this_in_a_long_row_of_operators() {
++    let sloppy = format!("function f() {{ return {}; }}", row("this.a", "+", 30_000));
++    with_long(SCRIPT, &sloppy, |_| {});
++    for (head, is_global) in [("", true), ("'use strict';", false)] {
++        let source = format!(
++            "{head} function f() {{ return {} + g(this); }}",
++            row("this.a", "+", 100)
++        );
++        with_long(SCRIPT, &source, |case| {
++            assert_eq!(case.resolved.exposes_global_object(), is_global, "{head}");
++        });
++    }
++}
++
++#[test]
++fn built_ins_in_a_long_row_of_operators() {
++    let source = format!("var found = {};", row("module.parent", "||", 20_000));
++    with_long(SCRIPT, &source, |_| {});
++    for count in [1, 40, 80] {
++        let source = format!("f({});", row("process", "||", count));
++        with_long(PROGRAM, &source, |case| {
++            assert!(
++                case.resolved.exposed().contains(&BuiltinId::Process),
++                "{count}"
++            );
++        });
++        let source = format!("({}) === null;", row("process", "||", count));
++        with_long(PROGRAM, &source, |case| {
++            assert!(
++                !case.resolved.exposed().contains(&BuiltinId::Process),
++                "{count}"
++            );
++        });
++    }
++}
++
++#[test]
++fn constants_that_hold_one_prototype() {
++    for count in [10, 40_000] {
++        let mut source = String::from("const p0 = Object.getPrototypeOf(process);\n");
++        for index in 1..count {
++            source += &format!("const p{index} = p{};\n", index - 1);
++        }
++        with_long(PROGRAM, &source, |case| {
++            assert!(
++                !case.resolved.exposed().contains(&BuiltinId::Process),
++                "{count}"
++            );
++        });
++    }
++}
++
++#[test]
++fn stores_behind_long_rows_of_tests() {
++    for (operator, test, is_replaced) in [
++        ("&&", "!Array.prototype.at", false),
++        ("&&", "Array.prototype.at", true),
++        ("||", "!Array.prototype.at", true),
++    ] {
++        let operands = row("globalThis.a", operator, 15_000);
++        let source = format!("if ({test} {operator} {operands}) Array.prototype.at = f;");
++        with_long(TEST_RUN, &source, |case| {
++            let replaced = case.resolved.replaced_members();
++            let is_listed = replaced.contains(&BuiltinId::ArrayPrototypeAt);
++            assert_eq!(is_listed, is_replaced, "{operator} {test}");
++       
+```
+
+**File**: `src/aot/builtins/resolve/written_members.rs` (modified, +130/-99)
+```diff
+@@ -19,7 +19,7 @@ use bun_sema::hir::{
+     BinOp, CallId, ClassId, ExprId, ExprKind, Flags, FnBody, FnId, MemberKey, MemberKind, NodeData,
+     PatId, PatKind, PropKey, PropKind, StmtKind,
+ };
+-use bun_sema::import_sites::{ImportSiteKind, find_values_of_parameter};
++use bun_sema::import_sites::{ImportSiteKind, find_values_passed_for};
+ use bun_sema::util::{FxHashSet, SharedSort};
+ use smallvec::{SmallVec, smallvec};
+ use std::sync::OnceLock;
+@@ -54,6 +54,21 @@ enum WrittenKey {
+ 
+ type WrittenKeys = SmallVec<[WrittenKey; 2]>;
+ 
++#[derive(Copy, Clone)]
++enum PlaceOfKeys {
++    Key(ExprId),
++    /// An object that is written out, whose own keys are asked for.
++    Object(ExprId),
++}
++
++#[derive(Default)]
++struct WalkOverKeys {
++    pending: SmallVec<[PlaceOfKeys; 4]>,
++    asked: FxHashSet<ExprId>,
++    objects_seen: FxHashSet<ExprId>,
++    keys: WrittenKeys,
++}
++
+ struct NamesOfWriters {
+     spy_on: BuiltinName,
+     extend: Option<BuiltinName>,
+@@ -637,6 +652,8 @@ impl Resolver<'_, '_> {
+     fn is_mock_of_another_object(&self, mock: ExprId) -> bool {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let mut mock = hir.skip_type_assertions(mock);
++        // Twice as far each time, the variable at which the walk looks whether it came back.
++        let (mut marked, mut followed, mut next_mark) = (None, 0, 8);
+         loop {
+             match hir[mock].kind {
+                 ExprKind::Call(call) => {
+@@ -671,9 +688,16 @@ impl Resolver<'_, '_> {
+                                 && bound.binding_stability(name) == BindingStability::Stable =>
+                         {
+                             let initializer = hir.skip_type_assertions(hir[declaration].init);
+-                            if matches!(hir[initializer].kind, ExprKind::Ident(_)) {
++                            if marked == Some(name)
++                                || matches!(hir[initializer].kind, ExprKind::Ident(_))
++                            {
+                                 return false;
+                             }
++                            followed += 1;
++                            if followed == next_mark {
++                                marked = Some(name);
++                                next_mark *= 2;
++                            }
+                             mock = initializer;
+                         }
+                         _ => return false,
+@@ -821,7 +845,14 @@ impl Resolver<'_, '_> {
+     }
+ 
+     fn find_written_keys(&self, key: ExprId) -> Option<WrittenKeys> {
+-        self.find_written_keys_once(key, &mut SmallVec::new())
++        let mut walk = WalkOverKeys::default();
++        walk.pending.push(PlaceOfKeys::Key(key));
++        while let Some(place) = walk.pending.pop() {
++            if !self.step_to_keys(place, &mut walk) {
++                return None;
++            }
++        }
++        Some(walk.keys)
+     }
+ 
+     /// The names that an operand of a call spells, where every value that it may have is written in the program.
+@@ -834,14 +865,20 @@ impl Resolver<'_, '_> {
+         names.collect()
+     }
+ 
+-    fn find_written_keys_once(
+-        &self,
+-        key: ExprId,
+-        asked: &mut SmallVec<[ExprId; 4]>,
+-    ) -> Option<WrittenKeys> {
++    /// Returns whether `place` is known to write no other keys than it adds, with what it leaves to walk over.
++    fn step_to_keys(&self, place: PlaceOfKeys, walk: &mut WalkOverKeys) -> bool {
++        match place {
++            PlaceOfKeys::Key(key) => self.step_to_key(key, walk),
++            PlaceOfKeys::Object(object) => self.step_to_keys_of_object(object, walk),
++        }
++    }
++
++    fn step_to_key(&self, key: ExprId, walk: &mut WalkOverKeys) -> bool {
+         let input = self.input;
+         if let Some((_, symbol)) = self.symbol_that_key_is(key) {
+-            return Some(smallvec![WrittenKey::Symbol(table::name_of_symbol(symbol))]);
++            walk.keys
++                .push(WrittenKey::Symbol(table::name_of_symbol(symbol)));
++            return true;
+         }
+         let written = key;
+         let key = input.hir.skip_type_assertions(key);
+@@ -861,36 +898,40 @@ impl Resolver<'_, '_> {
+         if !passes_every_assertion(input.hir, written, None)
+             || !passing.all(|value| passes_every_assertion(input.hir, written, value))
+         {
+-            return None;
++            return false;
+         }
+         if values.is_empty() {
+-            let mut keys = WrittenKeys::new();
+-            if asked.contains(&key) {
+-                return Some(keys);
++            if !walk.asked.insert(key) {
++                return true;
+             }
+-            asked.push(key);
+-            let passed = find_values_of_parameter(input.hir, input.bound, input.decisions, key);
++            let passed =
++                find_values_passed_for(input.hir, input.bound, input.decisions, key, &|name| {
++                    self.places_that_write(name)
++                });
+             if let Some(passed) = passed {
+-           
+```
+
+---
+
+### Incident Patch 2: `f713c234` (2026-11-30)
+**Commit Message**: install: fix a panic on a $name override in a migration (#49588)
+
+### What does this PR do?
+
+`bun install`, next to a `package-lock.json` that is older than these
+two entries for `react`:
+
+```jsonc
+// package.json
+{ "workspaces": ["a"], "devDependencies": { "react": "18.2.0" }, "overrides": { "react": "$react" } }
+// a/package.json
+{ "peerDependencies": { "react": "^17.0.0 || ^18.0.0" } }
+```
+
+```
+panic: range end index 107 out of range for slice of length 89
+```
+
+`bun add react` next to a `yarn.lock` of Yarn 2+ does the same.
+
+The strings of the lockfile are counted, then appended. The count took
+the range of the root. The append took the longer range of the member,
+as the migrated root has no row for `react` yet.
+
+`StringBuilder::append` now grows the buffer if the count was too low.
+How `$name` resolves does not change: the install puts the range of the
+root in place of the member's, as it does today for a short range.
+
+The first commit took the range of the root during the migration. The
+second takes that back: the rule then counted as applied, so an alias, a
+folder or a tarball was never installed. Three of the tests pin that.
+
+Not fixed here: in this state `bun pm migrate` sa
+
+**File**: `src/install/lockfile.rs` (modified, +6/-5)
+```diff
+@@ -3114,14 +3114,13 @@ impl<'a> StringBuilder<'a> {
+         Ok(())
+     }
+ 
+-    /// Keys the pool by the hash of `slice`, as `count` does, so it never writes uncounted bytes.
++    /// Grows the buffer if `count` was too low.
+     pub(crate) fn append<T: StringBuilderType>(&mut self, slice: &[u8]) -> T {
+         let hash = SemverStringBuilder::string_hash(slice);
+         if SemverString::can_inline(slice) {
+             return T::from_init(self.string_bytes.as_slice(), slice, hash);
+         }
+ 
+-        debug_assert!(self.len <= self.cap); // didn't count everything
+         debug_assert!(self.allocated); // must call allocate first
+ 
+         let string_entry = self.string_pool.get_or_put(hash).expect("unreachable");
+@@ -3134,13 +3133,15 @@ impl<'a> StringBuilder<'a> {
+             return T::from_pooled(*string_entry.value_ptr, hash);
+         }
+ 
+-        // Safe indexing into the region `allocate()` already resized.
+         let start = self.off + self.len;
+         let end = start + slice.len();
++        self.len += slice.len();
++        if self.len > self.cap {
++            self.cap = self.len;
++            self.string_bytes.resize(end, 0);
++        }
+         self.string_bytes[start..end].copy_from_slice(slice);
+         let final_slice = &self.string_bytes[start..end];
+-        self.len += slice.len();
+-        debug_assert!(self.len <= self.cap);
+ 
+         let appended = SemverString::init(self.string_bytes.as_slice(), final_slice);
+         // Equal hashes don't mean equal strings, so the second string isn't added to the pool.
+```
+
+**File**: `test/cli/install/migration/migrate.test.ts` (modified, +47/-0)
+```diff
+@@ -2296,6 +2296,53 @@ describe("package-lock.json migration fixes", () => {
+     await frozen(dir);
+   });
+ 
++  test.concurrent.each([
++    ["2.0.0", "no-deps@2.0.0"],
++    ["npm:a-dep@1.0.1", "a-dep@1.0.1"],
++    ["file:./fork", "no-deps@file:fork"],
++  ])(
++    "a $ref override of a dependency that is newer than the lockfile, and longer in a member: %s",
++    async (spec, id) => {
++      using registry = localRegistry();
++      const locked = (name: string) => ({
++        version: "1.0.0",
++        resolved: registry.tarball(name, "1.0.0"),
++        integrity: registry.integrity(name, "1.0.0"),
++      });
++      const root = { name: "root", workspaces: ["a"], dependencies: { "one-fixed-dep": "1.0.0" } };
++      const a = { name: "a", version: "1.0.0" };
++      using dir = synthetic(
++        "npm-migrate-ref-without-row",
++        {
++          "package.json": JSON.stringify({
++            ...root,
++            devDependencies: { "no-deps": spec },
++            overrides: { "no-deps": "$no-deps" },
++          }),
++          "a/package.json": JSON.stringify({ ...a, dependencies: { "no-deps": ">=1.0.0 <2.0.0 || >=3.0.0" } }),
++          "fork/package.json": JSON.stringify({ name: "no-deps", version: "9.0.0" }),
++          "package-lock.json": npmLock("root", {
++            "": root,
++            a,
++            "node_modules/a": { resolved: "a", link: true },
++            "node_modules/no-deps": locked("no-deps"),
++            "node_modules/one-fixed-dep": { ...locked("one-fixed-dep"), dependencies: { "no-deps": "1.0.0" } },
++          }),
++        },
++        registry.url,
++      );
++
++      const { stderr, exitCode } = await run(dir, "install", "--lockfile-only");
++      expect(stderr).toContain("migrated lockfile from package-lock.json");
++      const { lock } = await readLock(dir);
++      expect(lock.overrides).toStrictEqual({ "no-deps": spec });
++      const copies = Object.keys(lock.packages).filter(key => key.endsWith("no-deps"));
++      expect([...new Set(copies.map(key => lock.packages[key][0]))]).toStrictEqual([id]);
++      expect(exitCode).toBe(0);
++      await frozen(dir);
++    },
++  );
++
+   test.concurrent("nested and version-scoped overrides migrate into a lockfileVersion 3 bun.lock", async () => {
+     using dir = overridesFixture({ overrides: { "arg@4": "4.1.3", ws: { arg: "4.1.3" } } });
+     const { text, lock } = await migrate(dir);
+```
+
+**File**: `test/cli/install/migration/yarn-berry.test.ts` (modified, +31/-0)
+```diff
+@@ -2061,6 +2061,37 @@ catalogs:
+     expect(url.exitCode).toBe(0);
+   });
+ 
++  test.concurrent("bun add as the first command, of a name that an override refers to", async () => {
++    const range = "^1.0.0 || ^2.0.0 || ^3.0.0";
++    const { packageDir: dir } = await testRegistry.createTestDir({
++      bunfigOpts: { linker: "hoisted" },
++      files: {
++        "package.json": JSON.stringify({
++          name: "root",
++          workspaces: ["a"],
++          dependencies: { "one-fixed-dep": "1.0.0" },
++          overrides: { "no-deps": "$no-deps" },
++        }),
++        "a/package.json": JSON.stringify({ name: "a", peerDependencies: { "no-deps": range } }),
++        "yarn.lock": yarnLock({
++          "root@workspace:.": [`resolution: "root@workspace:."`, `dependencies:`, `  one-fixed-dep: "npm:1.0.0"`],
++          "a@workspace:a": [`resolution: "a@workspace:a"`, `peerDependencies:`, `  no-deps: "${range}"`],
++          "one-fixed-dep@npm:1.0.0": [
++            `resolution: "one-fixed-dep@npm:1.0.0"`,
++            `dependencies:`,
++            `  no-deps: "npm:1.0.0"`,
++          ],
++          "no-deps@npm:1.0.0": [`resolution: "no-deps@npm:1.0.0"`],
++        }),
++      },
++    });
++
++    const { stderr, exitCode } = await run(dir, "add", "no-deps@npm:a-dep@1.0.1");
++    expect(stderr).toContain("migrated lockfile from yarn.lock");
++    expect(lockedVersions(await bunLockOf(dir))).toEqual(["a-dep@1.0.1", "a@workspace:a", "one-fixed-dep@1.0.0"]);
++    expect(exitCode).toBe(0);
++  });
++
+   test.concurrent("bun update <name> as the first command updates that package only", async () => {
+     const dir = await fixture("basic");
+ 
+```
+
+---
+
+### Incident Patch 3: `84bca406` (2026-11-30)
+**Commit Message**: install: write the strings of the lockfile in one pass, and fix the id of a prerelease download (#49779)
+
+**File**: `src/install/PackageManager.rs` (modified, +0/-1)
+```diff
+@@ -1974,7 +1974,6 @@ fn find_workspace_root_above<'a>(
+                 names,
+                 &json_source,
+                 prop.loc,
+-                None,
+                 Package::WorkspaceMap::MissingWorkspace::Skip,
+             );
+             drop(log);
+```
+
+**File**: `src/install/PackageManager/PackageManagerEnqueue.rs` (modified, +3/-16)
+```diff
+@@ -593,11 +593,6 @@ pub fn enqueue_dependency_to_root(
+             version: version.clone(),
+             behavior,
+         };
+-        dummy.count_with_different_buffers(name, version_buf, &mut builder);
+-
+-        if let Err(err) = builder.allocate() {
+-            return DependencyToEnqueue::Failure(err.into());
+-        }
+ 
+         // The importing file can belong to any package, so no `npm:` alias is registered for this
+         // import. The project's own aliases were registered when its package.json was parsed.
+@@ -609,7 +604,6 @@ pub fn enqueue_dependency_to_root(
+                 &mut builder,
+             )
+             .expect("unreachable");
+-        builder.clamp();
+         let index = lf.dependencies.len();
+         lf.dependencies.push(dep);
+         lf.resolutions.push(invalid_package_id);
+@@ -2872,7 +2866,7 @@ fn enqueue_local_tarball(
+     // callback runs on a ThreadPool worker and must not read
+     // `lockfile.packages` / `lockfile.buffers.string_bytes`: those buffers
+     // can be reallocated concurrently by the main thread while processing
+-    // other dependencies (e.g. `appendPackage` / `StringBuilder.allocate`
++    // other dependencies (e.g. `appendPackage` / `StringBuilder.append`
+     // in `Package.fromNPM`).
+     let (tarball_path, normalize) =
+         match local_tarball_base_dir(&this.lockfile, subject.dependency(), path) {
+@@ -3277,7 +3271,7 @@ fn get_or_put_resolved_package_with_find_result(
+         find_result.version,
+         find_result.package,
+         Features::NPM,
+-    )?;
++    );
+     // appendPackage sets the PackageID on the package
+     let package = this.lockfile.append_package(&package)?;
+ 
+@@ -3764,15 +3758,10 @@ fn get_or_put_resolved_package(
+                 let mut package = Package::default();
+ 
+                 {
+-                    // Copied out of `string_bytes`, which `StringBuilder::allocate` may grow.
++                    // Copied out of `string_bytes`, which `append` may grow.
+                     let name_slice: Vec<u8> = this.lockfile.str(&name).to_vec();
+                     let mut builder = this.lockfile.string_builder();
+ 
+-                    builder.count(&name_slice);
+-                    builder.count(&folder_path);
+-
+-                    builder.allocate().unwrap_or_oom();
+-
+                     package.name = builder.append::<SemverString>(&name_slice);
+                     package.name_hash = name_hash;
+ 
+@@ -3782,8 +3771,6 @@ fn get_or_put_resolved_package(
+ 
+                     package.scripts.filled = true;
+                     package.meta.set_has_install_script(false);
+-
+-                    builder.clamp();
+                 }
+ 
+                 package = this.lockfile.append_package(&package).unwrap_or_oom();
+```
+
+**File**: `src/install/PackageManager/install_with_manager.rs` (modified, +0/-32)
+```diff
+@@ -284,14 +284,9 @@ pub fn install_with_manager(
+ 
+                 if !had_any_diffs {
+                     // always grab latest scripts for root package
+-                    maybe_root
+-                        .scripts
+-                        .count(&lockfile.buffers.string_bytes, builder);
+-                    builder.allocate()?;
+                     lf.packages.items_scripts_mut()[0] = maybe_root
+                         .scripts
+                         .clone_into(&lockfile.buffers.string_bytes, builder);
+-                    builder.clamp();
+                     if bare_update {
+                         transitive = TransitiveUpdate::plan(manager, &direct_deps_before)?;
+                         transitive.enqueue(manager)?;
+@@ -322,38 +317,13 @@ pub fn install_with_manager(
+                             .collect()
+                     };
+ 
+-                    for new_dep in new_dependencies {
+-                        new_dep.count(&lockfile.buffers.string_bytes, builder);
+-                    }
+-
+-                    for path in lockfile.workspace_paths.values() {
+-                        builder.count(path.slice(&lockfile.buffers.string_bytes));
+-                    }
+-                    for version in lockfile.workspace_versions.values() {
+-                        version.count(&lockfile.buffers.string_bytes, builder);
+-                    }
+-                    for patch_dep in lockfile.patched_dependencies.values() {
+-                        builder.count(patch_dep.path.slice(&lockfile.buffers.string_bytes));
+-                    }
+-
+-                    lockfile
+-                        .overrides
+-                        .count(&lockfile.buffers.string_bytes, builder);
+-                    lockfile
+-                        .catalogs
+-                        .count(&lockfile.buffers.string_bytes, builder);
+-                    maybe_root
+-                        .scripts
+-                        .count(&lockfile.buffers.string_bytes, builder);
+-
+                     let off = lf.dependencies.len() as u32;
+                     let len = (new_dependencies.len() + kept_pruned.len()) as u32;
+                     let old_resolutions_list = lf.packages.items_resolutions()[0];
+                     lf.packages.items_dependencies_mut()[0] =
+                         lockfile::DependencySlice::new(off, len);
+                     lf.packages.items_resolutions_mut()[0] =
+                         lockfile::PackageIDSlice::new(off, len);
+-                    builder.allocate()?;
+ 
+                     let all_name_hashes: Vec<PackageNameHash> = if !summary.overrides_changed {
+                         Vec::new()
+@@ -487,8 +457,6 @@ pub fn install_with_manager(
+                         }
+                     }
+ 
+-                    builder.clamp();
+-
+                     manager
+                         .summary
+                         .overridden_names
+```
+
+**File**: `src/install/PackageManager/package_json_write_back.rs` (modified, +0/-15)
+```diff
+@@ -542,14 +542,6 @@ fn sync_lockfile(
+ 
+         let known = &mut manager.known_npm_aliases;
+         let (mut builder, lf) = manager.lockfile.string_builder_split();
+-        for &(_, si) in &changed {
+-            scratch_deps[si].count(sbuf, &mut builder);
+-        }
+-        if sync_maps {
+-            scratch.overrides.count(sbuf, &mut builder);
+-            scratch.catalogs.count(sbuf, &mut builder);
+-        }
+-        builder.allocate()?;
+         let rows = row.mut_(lf.dependencies.as_mut_slice());
+         for &(ti, si) in &changed {
+             rows[ti] = scratch_deps[si].clone_in(known, sbuf, &mut builder)?;
+@@ -558,7 +550,6 @@ fn sync_lockfile(
+             *lf.overrides = scratch.overrides.clone(known, sbuf, &mut builder)?;
+             *lf.catalogs = scratch.catalogs.clone(known, sbuf, &mut builder)?;
+         }
+-        builder.clamp();
+         rewritten.extend(changed.iter().map(|&(ti, _)| row.off + ti as DependencyID));
+     }
+     // `steer_used_catalogs_to_latest` ran, also when the root is not edited.
+@@ -568,19 +559,13 @@ fn sync_lockfile(
+     {
+         let known = &mut manager.known_npm_aliases;
+         let (mut builder, lf) = manager.lockfile.string_builder_split();
+-        scratch.catalogs.count(sbuf, &mut builder);
+-        builder.allocate()?;
+         *lf.catalogs = scratch.catalogs.clone(known, sbuf, &mut builder)?;
+-        builder.clamp();
+     }
+     // A `$name` of the root can name a literal that only a member declares.
+     if overrides_changed && edited.iter().all(|e| e.target.name_hash.is_some()) {
+         let known = &mut manager.known_npm_aliases;
+         let (mut builder, lf) = manager.lockfile.string_builder_split();
+-        scratch.overrides.count(sbuf, &mut builder);
+-        builder.allocate()?;
+         *lf.overrides = scratch.overrides.clone(known, sbuf, &mut builder)?;
+-        builder.clamp();
+     }
+     // An override can decide a rewritten row, so the rows are bound once the overrides are synced.
+     let link_workspace_packages = manager.options.link_workspace_packages;
+```
+
+**File**: `src/install/PackageManager/processDependencyList.rs` (modified, +0/-14)
+```diff
+@@ -66,11 +66,6 @@ impl<'a> ResolverContext for GitResolver<'a> {
+         true
+     }
+ 
+-    fn count(&mut self, builder: &mut StringBuilder<'_>, _json: &Expr) {
+-        builder.count(self.resolved);
+-        builder.count(self.locked_repo.as_deref().unwrap_or_default());
+-    }
+-
+     fn resolve(
+         &mut self,
+         builder: &mut StringBuilder<'_>,
+@@ -113,10 +108,6 @@ impl<'a> ResolverContext for TarballResolver<'a> {
+         true
+     }
+ 
+-    fn count(&mut self, builder: &mut StringBuilder<'_>, _json: &Expr) {
+-        builder.count(self.url);
+-    }
+-
+     fn resolve(
+         &mut self,
+         builder: &mut StringBuilder<'_>,
+@@ -439,11 +430,6 @@ impl PackageManager {
+                     {
+                         let mut builder = self.lockfile.string_builder();
+ 
+-                        builder.count(&fallback_name);
+-                        resolver.count(&mut builder, &Expr::default());
+-
+-                        bun_core::handle_oom(builder.allocate());
+-
+                         let name = builder.append::<ExternalString>(&fallback_name);
+                         pkg.name = name.value;
+                         pkg.name_hash = name.hash;
+```
+
+**File**: `src/install/PackageManager/workspace_manifests.rs` (modified, +0/-5)
+```diff
+@@ -69,10 +69,6 @@ impl ScratchManifests {
+         let installed = &manager.lockfile;
+         let buf = installed.buffers.string_bytes.as_slice();
+         let (mut builder, scratch) = self.lockfile.string_builder_split();
+-        for path in installed.workspace_paths.values() {
+-            builder.count(path.slice(buf));
+-        }
+-        builder.allocate()?;
+         for (name_hash, path) in installed
+             .workspace_paths
+             .keys()
+@@ -82,7 +78,6 @@ impl ScratchManifests {
+             let path = builder.append::<Semver::String>(path.slice(buf));
+             scratch.workspace_paths.put(*name_hash, path)?;
+         }
+-        builder.clamp();
+ 
+         self.parse_root(
+             manager,
+```
+
+**File**: `src/install/PackageManagerTask.rs` (modified, +9/-2)
+```diff
+@@ -55,12 +55,19 @@ impl Id {
+         self.0
+     }
+ 
+-    pub(crate) fn for_npm_package(package_name: &[u8], package_version: semver::Version) -> Id {
++    pub(crate) fn for_npm_package(package_name: &[u8], version: semver::Version) -> Id {
+         let mut hasher = Wyhash11::init(0);
+         hasher.update(b"npm-package:");
+         hasher.update(package_name);
+         hasher.update(b"@");
+-        hasher.update(bun_core::bytes_of(&package_version));
++        // Not the bytes of `version`: the offset of a long tag moves when the lockfile is cleaned.
++        hasher.update(bun_core::bytes_of(&[
++            version.major,
++            version.minor,
++            version.patch,
++            version.tag.pre.hash,
++            version.tag.build.hash,
++        ]));
+         Id(hasher.final_())
+     }
+ 
+```
+
+**File**: `src/install/bin.rs` (modified, +8/-42)
+```diff
+@@ -51,32 +51,6 @@ impl Default for Bin {
  }
  
- impl<P: Poll> System for Os<P> {
-@@ -127,15 +133,11 @@ impl<P: Poll> System for Os<P> {
-         bun_core::time::timestamp()
-     }
- 
--    fn random(&mut self) -> u16 {
--        loop {
--            if let Some(random) = self.randoms.next() {
--                return u16::from_ne_bytes(random);
+ impl Bin {
+-    pub(crate) fn count<B: StringBuilder>(
+-        &self,
+-        buf: &[u8],
+-        extern_strings: &[ExternalString],
+-        builder: &mut B,
+-    ) -> u32 {
+-        match self.tag {
+-            Tag::File => builder.count(self.file().slice(buf)),
+-            Tag::NamedFile => {
+-                builder.count(self.named_file()[0].slice(buf));
+-                builder.count(self.named_file()[1].slice(buf));
 -            }
--            let mut randoms = [[0; 2]; _];
--            bun_core::util::os_entropy(randoms.as_flattened_mut());
--            self.randoms = randoms.into_iter();
-+    fn random(&mut self) -> Option<u16> {
-+        if self.randoms.len() == 0 {
-+            self.renew_randoms()?;
+-            Tag::Dir => builder.count(self.dir().slice(buf)),
+-            Tag::Map => {
+-                let list = self.map().get(extern_strings);
+-                for extern_string in list {
+-                    builder.count(extern_string.slice(buf));
+-                }
+-                return list.len() as u32; // @truncate
+-            }
+-            _ => {}
+-        }
+-
+-        0
+-    }
+-
+     pub(crate) fn eql(
+         l: &Bin,
+         r: &Bin,
+@@ -129,17 +103,12 @@ impl Bin {
          }
-+        self.randoms.next().map(u16::from_ne_bytes)
      }
  
-     fn connect(
-@@ -144,7 +146,8 @@ impl<P: Poll> System for Os<P> {
-         server: SocketAddr,
-         local: Option<IpAddr>,
-     ) -> Option<Socket<P>> {
--        self.randoms = Default::default();
-+        // First: it may take a descriptor, which it needs only once.
-+        self.renew_randoms()?;
-         let mut address = Address::from_ip(server.ip(), server.port());
-         if let SocketAddr::V6(server) = server {
-             address.set_scope_id(server.scope_id());
-```
-
-**File**: `test/bundler/cli.test.ts` (modified, +36/-0)
-```diff
-@@ -1232,3 +1232,39 @@ describe.concurrent("diagnostic markup", () => {
-     expect(stderr).not.toContain("\x1b[");
-   });
- });
-+
-+const cc = Bun.which("cc") || Bun.which("gcc") || Bun.which("clang");
-+test.skipIf(!isLinux || !cc)("bun build works without getrandom() and /dev/urandom", async () => {
-+  using dir = tempDir("build-no-getrandom", {
-+    "index.js": `console.log(1);`,
-+    "shim.c": `
-+      #define _GNU_SOURCE
-+      #include <dlfcn.h>
-+      #include <errno.h>
-+      #include <string.h>
-+      #include <unistd.h>
-+      long getrandom(void) { return errno = ENOSYS, -1; }
-+      static int refuse(const char *name, const char *path, int flags, int mode) {
-+        if (strcmp(path, "/dev/urandom")) return ((int (*)(const char *, int, ...))dlsym(RTLD_NEXT, name))(path, flags, mode);
-+        write(2, "refused\\n", 8);
-+        return errno = EMFILE, -1;
-+      }
-+      int open(const char *path, int flags, int mode) { return refuse("open", path, flags, mode); }
-+      int open64(const char *path, int flags, int mode) { return refuse("open64", path, flags, mode); }
-+    `,
-+  });
-+  const shim = join(String(dir), "shim.so");
-+  await Bun.$`${cc} -shared -fPIC -o ${shim} ${join(String(dir), "shim.c")} -ldl`.env(bunEnv).quiet();
-+  await using proc = Bun.spawn({
-+    cmd: [bunExe(), "build", "index.js"],
-+    env: { ...bunEnv, LD_PRELOAD: [shim, bunEnv.LD_PRELOAD].filter(Boolean).join(":") },
-+    cwd: String(dir),
-+    stderr: "pipe",
-+  });
-+  const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
-+  expect({ stdout, stderr, exitCode }).toEqual({
-+    stdout: "// index.js\nconsole.log(1);\n",
-+    stderr: expect.stringMatching(/^(refused\n)+$/),
-+    exitCode: 0,
-+  });
-+});
+-    /// Callers pass the precomputed offset of the writable tail within
+-    /// `all_extern_strings` (a full-buffer view would alias the writable
+-    /// tail, which is UB under Stacked Borrows) and we build the
+-    /// `ExternalStringList` directly. Named `clone_with_buffers` to avoid
+-    /// shadowing `Clone::clone`.
++    /// Named `clone_with_buffers` to avoid shadowing `Clone::clone`.
+     pub(crate) fn clone_with_buffers<B: StringBuilder>(
+         &self,
+         buf: &[u8],
+         prev_external_strings: &[ExternalString],
+-        extern_strings_slice_off: u32,
+-        extern_strings_slice: &mut [ExternalString],
++        extern_strings: &mut Vec<ExternalString>,
+         builder: &mut B,
+     ) -> Bin {
+         match self.tag {
+@@ -160,17 +129,14 @@ impl Bin {
+                 Value::init_dir(builder.append_string(self.dir().slice(buf))),
+             ),
+             Tag::Map => {
+-                for (i, extern_string) in self.map().get(prev_external_strings).iter().enumerate() {
+-                    extern_strings_slice[i] =
+-                        builder.append_external_string(extern_string.slice(buf));
+-                }
++                let list = self.map().get(prev_external_strings);
++                let off = extern_strings.len() as u32;
++                extern_strings
++                    .extend((list.iter()).map(|s| builder.append_external_string(s.slice(buf))));
+ 
+                 Bin::new(
+                     Tag::Map,
+-                    Value::init_map(ExternalStringList::new(
+-                        extern_strings_slice_off,
+-                        extern_strings_slice.len() as u32,
+-                    )),
++                    Value::init_map(ExternalStringList::new(off, list.len() as u32)),
+                 )
+             }
+         }
+@@ -419,7 +385,7 @@ pub enum ToJsonStyle {
+ }
+ 
+ // The canonical
+-// `bun_semver::StringBuilder` trait (count + append<T> + provided
++// `bun_semver::StringBuilder` trait (append<T> + provided
+ // append_string/append_external_string wrappers). Re-exported so
+ // `bin_real::StringBuilder` paths still resolve.
+ pub use bun_semver::StringBuilder;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49587** (closed): node:path: answer from the operands' own code units (@robobun)
-- **PR #49582** (closed): dns: read the system config again after the fallback server refuses (@robobun)
-- **PR #49578** (2026-11-26): Bun.diff: compare a Latin-1 text with a UTF-16 text without a copy (@alii)
-- **PR #49577** (2026-11-25): redis: deprecate getBuffer() (@alii)
-- **PR #49573** (2026-11-25): Bun.diff: whole words in more scripts, and throw for unsupported options (@alii)
-- **PR #49568** (2026-11-25): dns, core: do not panic when the OS has no random bytes to give (@dylan-conway)
+- **PR #49786** (2026-11-30): install: a fetch says what it is for (@alii)
+- **PR #49781** (2026-11-30): install: do not spin while a script waits for a free slot (@alii)
+- **PR #49779** (2026-11-30): install: write the strings of the lockfile in one pass, and fix the id of a prerelease download (@alii)
+- **PR #49778** (2026-11-30): ipc: keep an ack that is read before the write is reported (Windows) (@alii)
+- **PR #49747** (closed): nowebkit (@aphrody-dev)
+- **PR #49742** (2026-11-30): ci: bake qemu-user into the Linux images for verify-baseline (@dylan-conway)
 
 ---
 
@@ -1428,84 +2379,62 @@ descriptor is free, answ
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dns, core: do not panic when the OS has no random bytes to give
+## X. aot: fix builds that never end or overflow the stack while built-ins are resolve
 
 **RULE**:
-When implementing operations in `src/bun_core/util.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/aot/builtins/resolve/mention_use.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e321d89`: dns, core: do not panic when the OS has no random bytes to give. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e192713c`: aot: fix builds that never end or overflow the stack while built-ins are resolved. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/bun_core/util.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/aot/builtins/resolve/mention_use.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Returns whether the system filled `bytes`.
-#[must_use]
-pub fn os_entropy(bytes: &mut [u8]) -> bool {
-            if rc <= 0 {
-                if rc < 0 && crate::ffi::errno() == libc::EINTR {
-                static URANDOM: Once<std::fs::File> = Once::new();
-                let file = URANDOM.get().or_else(|| {
-                    let file = std::fs::File::open("/dev/urandom").ok()?;
-                    Some(URANDOM.get_or_init(|| file))
-                });
-                return file.is_some_and(|mut f| f.read_exact(&mut bytes[filled..]).is_ok());
-        true
-        bytes.chunks_mut(256).all(|chunk| {
-            unsafe { libc::getentropy(chunk.as_mut_ptr().cast(), chunk.len()) == 0 }
-        })
-        bytes.chunks_mut(u32::MAX as usize).all(|chunk| {
-            unsafe { RtlGenRandom(chunk.as_mut_ptr(), chunk.len() as u32) != 0 }
-        })
-/// The clock stands in for as long as the OS has no seed to give.
-    fn random_seed() -> Option<u64> {
-                return Some(n);
-            v = os_entropy(&mut buf).then(|| u64::from_ne_bytes(buf))?;
-        Some(v)
-        let prng = p
-            .or_else(|| random_seed().map(rand::DefaultPrng::init));
-        let Some(mut pr
+use super::mentions::{STEPS_CLIMBED_WITHOUT_NOTES, mentioned_id};
+    /// The outermost operator of a row of `||`, `??` and `&&` that may answer with what `operand` answers.
+    pub(super) fn find_end_of_row(&self, operand: ExprId) -> ExprId {
+        let (hir, bound) = (self.input.hir, self.input.bound);
+        let mut node = operand;
+        let mut climbed = Vec::new();
+        while let Parent::Expr(parent) = bound.parent_of_expr(node)
+            && match hir[parent].kind {
+                ExprKind::Binary { op, right, .. } => match op {
+                    BinOp::Or | BinOp::Nullish => true,
+                    BinOp::And => node == right,
+                    _ => false,
+                },
+                _ => false,
+            }
+        {
+            node = parent;
+            if let Some(&end) = self.ends_of_rows.borrow().get(&node) {
+                node = end;
+                break;
+            }
+            climbed.push(node);
+        }
+        if !climbed.is_empty() {
+            let mut ends = self.ends_of_rows.borrow_mut();
+            ends.extend(climbed.into_iter().map(|expr| (expr, node)));
+        }
+        node
+    }
+
+        let mut steps = 0;
+            step
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-pub fn os_entropy(bytes: &mut [u8]) {
-            if rc < 0 {
-                let err = crate::ffi::errno();
-                if err == libc::EINTR {
-                static URANDOM: Once<std::io::Result<std::fs::File>> = Once::new();
-                let file = URANDOM.get_or_init(|| std::fs::File::open("/dev/urandom"));
-                if !(file.as_ref()).is_ok_and(|mut f| f.read_exact(&mut bytes[filled..]).is_ok()) {
-                    panic!("getrandom failed: errno {err}");
-                }
-                return;
-        for chunk in bytes.chunks_mut(256) {
-            let rc = unsafe { libc::getentropy(chunk.as_mut_ptr().cast(), chunk.len()) };
-            if rc != 0 {
-                panic!("getentropy failed");
-            }
-        }
-        for chunk in bytes.chunks_mut(u32::MAX as usize) {
-            let ok = unsafe { RtlGenRandom(chunk.as_mut_ptr(), chunk.len() as u32) };
-            if ok == 0 {
-                panic!("RtlGenRandom failed");
-            }
-        }
-    fn random_seed() -> u64 {
-                return n;
-            os_entropy(&mut buf);
-            v = u64::from_ne_bytes(buf);
-        v
-        let mut prng = p
-            .unwrap_or_else(|| rand::Def
+use super::mentions::mentioned_id;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e321d89` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e192713c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

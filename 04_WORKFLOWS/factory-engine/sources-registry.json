@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-11-30T23:04:37.837Z",
+    "lastChecked": "2026-11-30T23:44:51.070Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-11-30T23:04:37.837Z"
+    "lastVerified": "2026-11-30T23:44:51.070Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T23:34:54.354Z",
-    "lastVerified": "2026-11-30T23:34:54.354Z",
+    "lastChecked": "2026-11-30T23:44:57.425Z",
+    "lastVerified": "2026-11-30T23:44:57.425Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1065,12 +1065,12 @@
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T02:54:49.981Z",
-    "lastVerified": "2026-11-30T02:54:49.981Z",
+    "lastChecked": "2026-11-30T23:44:53.066Z",
+    "lastVerified": "2026-11-30T23:44:53.066Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "52b515d58092fedbf9dc7f131ec80b6fdd86b20d8eabc403961a0c880f91be68",
+    "contentHash": "c40c2d29adbb34e5fbd35fd4dc03ce4b28f4240cd49204429e4fc6fdc3154c53",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -1447,12 +1447,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
-    "name": "zama-ai/tfhe-rs",
+    "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T19:05:59.396Z",
-    "lastVerified": "2026-11-30T19:05:59.396Z",
+    "lastChecked": "2026-11-30T23:44:46.213Z",
+    "lastVerified": "2026-11-30T23:44:46.213Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -1461,7 +1461,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1231d188"
   },
   "alibaba-zvec": {
     "name": "zvec",
@@ -1566,9 +1567,9 @@
   "moby-buildkit": {
     "name": "buildkit",
     "officialUrl": "https://github.com/moby/buildkit",
-    "lastChecked": "2026-11-30T04:25:57.907Z",
+    "lastChecked": "2026-11-30T23:44:43.707Z",
     "revisionIdentifier": "ad25d4b2",
-    "lastVerified": "2026-11-30T04:25:57.907Z"
+    "lastVerified": "2026-11-30T23:44:43.707Z"
   },
   "cilium-cilium": {
     "name": "cilium/cilium",
@@ -7233,5 +7234,46 @@
     "lastChecked": "2026-11-30T23:34:38.215Z",
     "revisionIdentifier": "53f8709f",
     "lastVerified": "2026-11-30T23:34:38.215Z"
+  },
+  "oven-sh-bun": {
+    "name": "oven-sh/bun",
+    "officialUrl": "https://github.com/oven-sh/bun",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T23:44:41.843Z",
+    "lastVerified": "2026-11-30T23:44:41.843Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "0fd7602d42e1bd2f872262848fdd02ecaba100f2036c0656f4451873fe597855",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-jev-35b-nvfp4": {
+    "name": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+    "officialUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T23:44:39.466Z",
+    "lastVerified": "2026-11-30T23:44:39.466Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+    "contentHash": "088036754682ed67fc9faefd70044c6ae1991f48a24d5dcf2884a5ef47c50cab",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mohamedrejeb-compose-rich-editor": {
+    "name": "compose-rich-editor",
+    "officialUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
+    "lastChecked": "2026-11-30T23:44:41.283Z",
+    "revisionIdentifier": "3254ff75",
+    "lastVerified": "2026-11-30T23:44:41.283Z"
   }
 }

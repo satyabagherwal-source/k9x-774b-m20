@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T06:22:47.372Z",
+  "timestamp": "2026-11-30T23:44:59.732Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-turso-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-turso-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T06:22:47.372Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T23:44:59.732Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-turso-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase-turso-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `3274d1e6`  
+> **Source Version**: `4398f639`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T06:22:41.173Z  
+> **Timestamp**: 2026-11-30T23:44:53.072Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T06:22:41.165Z  
+> **Harvest Timestamp**: 2026-11-30T23:44:53.066Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25393 stars
+- **Stars / Engagement**: 25409 stars
 
 ---
 
@@ -1460,14 +1460,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12677** (2026-11-29): **postgres: report a NOT NULL domain in pg_type.typnotnull**
-  *Symptoms*: `pg_type` gave `typnotnull` 0 for every domain. A domain made with `CREATE DOMAIN d AS int NOT NULL` showed as nullable, where PostgreSQL has `typnotnull` true. `pg_dump` reads `typnotnull` to write `NOT NULL` in the `CREATE DOMAIN` statement, and `information_schema.columns` reads it to find that a column of the domain is not nullable.  Now `typnotnull` is true for a domain that is `NOT NULL`. The domain already keeps the flag in its type definition (`not_null`). The row builder for `pg_type` did not read it.  The new catalog test checks `typnotnull` for a plain domain and a `NOT NULL` domain. It fails without the change. It also passes on PostgreSQL 18.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  A maintainer asked Autofixer to review this pull request. The review of `4a0aa018c2b6` is [here](https://github.com/tursodatabase/turso/pull/12677#pullrequestreview-6101333039).  ✅ **Verdict: looks good to merge.**  <sub>Automated review by Autofixer; maintainers decide what to merge. Autofixer reviews every new commit pushed to this pull request, up to 3 reviews each time the `autofixer: review-requested` label is added. It then removes the label; adding the label again asks for more.</sub>  <!-- autofixer:ratings:eyJ2ZXJzaW9uIjoxLCJoZWFkU2hhIjoiNGEwYWEwMThjMmI2M2RhODdlNzQ1YTk1M2Q2NTE0OTFmMWE0OTZkMSIsImltcGFjdCI6eyJjYXRlZ29yeSI6IlBvc3RncmVTUUwgY29tcGF0aWJpbGl0eSIsInJlYWNoIjoiZWRnZS1jYXNlIn0sInJpc2siOnsibGV2ZWwiOiJsb3ciLCJhcmVhcyI6W3siYXJlYSI6IlBvc3RncmVTUUwgY29tcGF0aWJpbGl0eSIsImRvbmUiOjQsIm9wZW4iOjB9XX0sImNvbmZpZGVuY2UiOnsibGV2ZWwiOiJoaWdoIiwiYmVoYXZpb3VyQ2hhbmdlIjp0cnVlLCJoYXMiOlsiZmxpcC10ZXN0I
-  > ### Autofixer follow-ups  - Root cause: none filed. A skeptical check knocked down "A domain's NOT NULL and CHECK show up as constraints of each table using it": #11649 does not come from copying domain checks into tables. Its message 'value for domain pos violates check constraint "pos_0"' comes from emit_domain_cast_constraints, the CAST check code the fix wants to reuse, which names each inner domain (td.name) and makes the name pos_0. - Filed #12679: pg_dump fails on any database that has a domain - Filed #12680: psql \dD shows no Check for a domain, and pg_constraint lists no domain… - Not filed, over the limit of 2 issues per pull request: A column whose type is a NOT NULL domain shows attnotnull true in pg_attribute - Not filed: CREATE DOMAIN with both NULL and NOT NULL is accepted instead of rejected. Duplicate of #10824: Reproduces on main, but #10824 already reports that CREATE DOMAIN accepts conflicting NULL/NOT NULL.  Autofixer checked this one on `main` but files at most 2
+- **Issue #12756** (2026-11-30): **core/error: give numeric errors their own error kinds**
+  *Symptoms*: ## What was wrong  The `numeric` type raised every error as `LimboError::Constraint`. A caller could not tell a number that is out of range from a failed constraint, from bad text, or from a zero divisor. The PostgreSQL frontend reported SQLSTATE 23000 for all of them. PostgreSQL gives 22003 for a number that does not fit and 22P02 for bad text.  ## What this PR does  - Adds `LimboError::NumberOutOfRange` for a number that does not fit its type. Invalid numeric text is now `InvalidTextRepresentation`, and a zero divisor is `DivisionByZero`. The messages do not change. - The PostgreSQL frontend maps `NumberOutOfRange` to 22003. - Adds `LimboError::is_constraint_failure`. It is true for `Constraint`, `ConstraintViolation` and these three kinds. The conflict handling of the VDBE, the trigger subprogram handling, `sqlite_result_code`, the C API and the SDK kit ask it where they matched on `Constraint`. A value that numeric refuses still gives `SQLITE_CONSTRAINT` (19), and `OR IGNORE`, `OR FAIL` and `OR ROLLBACK` treat it as they treat a value that inet refuses. - The gap test `numeric-p-s-overflow` loses its `@compat-gap` and its `@tursopg` answer, because a numeric with too many digits now fails with 22003.  ## Testing  - `numeric_conflict.sqltest` pins the messages and the `OR IGNORE`/`FAIL`/`ROLLBACK` behavior for bad text, overflow and division by zero, including inside a trigger. - A Rust test in `tests/integration/custom_types.rs` runs the same sequences on an inet column a
 
-- **Issue #12676** (2026-11-29): **postgres/conformance: add gap tests for arrays**
-  *Symptoms*: ## What this adds  Gap tests in `postgres/conformance/pg-sqltests/gaps/arrays.sqltest` for differences between tursopg and PostgreSQL that matter for how arrays are built next. Each test has the PostgreSQL 18 answer, which I checked on a real server (`make run-one-postgres` passes), and the current tursopg answer.  | Test | PostgreSQL | tursopg | | -- | -- | -- | | `ragged-array-is-refused` | `2202E` | accepts inner arrays of different lengths and reads the length of a dimension from the first one | | `two-dimensional-array-text-input` | reads `{{1,2},{3,4}}` | refuses it (`23000`) | | `two-dimensional-array-text-output` | prints `{{1,2},{3,4}}` | prints the inner arrays as bytes | | `array-dims` | `[1:2]`, `[1:2][1:2]` | no such function | | `enum-comparison-uses-the-order-of-the-labels` | `'sad' < 'happy'` is true | compares labels | | `enum-array-sorts-by-the-order-of-the-labels` | sorts by the order of the enum | sorts by label | | `array-of-int2vector` | `{"1 2"}` | refuses it, with the SQLSTATE of a syntax error (`42601`) | | `concatenation-of-arrays-of-different-element-types` | `42883` | `{1,2,a}` | | `containment-of-arrays-of-different-element-types` | `42883` | `f` | | `equality-of-arrays-of-different-element-types` | `42883` | `0A000` |  The texts of the two-dimensional tests are joined from parts, because the test files read two braces in a row as a macro.  These tests change no code. When a gap is fixed, its test fails with "gap fixed", and the fix removes `@comp
+- **Issue #12746** (2026-11-30): **docs/sql-reference: update mvcc and recursive cte status**
+  *Symptoms*: ## Background  The pages in `docs/sql-reference/` are the source for the SQL reference on docs.turso.tech. `scripts/sync-sql-reference.py` in `tursodatabase/turso-docs` copies them to that repo. Thus, changes to the SQL reference must be made here first.  ## Problem  Some pages show old feature statuses:  - `pragmas.mdx` calls the MVCC journal mode experimental. MVCC and `BEGIN CONCURRENT` are production ready since Turso 0.8.0. - `create-sequence.mdx` (2 places) and `create-table.mdx` (1 place) use the old name `journal_mode=experimental_mvcc`. The old name still works as an alias, but the current name is `journal_mode=mvcc`. - `select.mdx` says that recursive CTEs are not supported. `WITH RECURSIVE` queries are supported, and the feature is in beta.  These changes were first made in tursodatabase/turso-docs#431. They were removed from that PR so that the two repos stay in sync.  ## Solution  Update the text on these four pages. There are 2 commits: one for MVCC, one for recursive CTEs. The text about window functions is already correct here, so this PR does not change it.  ## Results  This PR changes only documentation. No code changed, and I did not run tests. I did not render the pages. After merge, the turso-docs sync brings the changes to docs.turso.tech.  🤖 Generated with [Claude Code](https://claude.com/claude-code). This PR was prepared by an agent. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1484,743 +1481,553 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3db392e6` (2026-11-28)
-**Commit Message**: Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajjanshetty
+### Incident Patch 1: `4398f639` (2026-11-30)
+**Commit Message**: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
 
-## Description
+## Background
 
-turso_pg and turso_pg_server did not compile with `--cfg nightly`. With
-that cfg, `ValueBlob` is a `Vec` that uses `TursoAllocator`, and
-`Value::from_blob` takes a `ValueBlob`. The bytea code passed a
-`std::vec::Vec<u8>` to `Value::from_blob` in four places: the input of
-bytea, `byteacat` and the cast from an integer in turso_pg, and a bytea
-parameter in binary format in turso_pg_server. Stable builds did not see
-this, because `ValueBlob` is a std `Vec` there. The nightly cfg CI job
-did not check these crates.
+SQLite keeps the name of a table, index, view or trigger as the `CREATE`
+statement wrote it, and shows that name in `sqlite_schema`, in the
+PRAGMAs and in error messages. It ignores the case of ASCII letters only
+when it compares names.
 
-- `byteacat` builds its result in a `ValueBlob`, as `Value::exec_concat`
-does for blobs.
-- The input of bytea and the cast from an integer copy their bytes into
-a `ValueBlob` with `Value::from_slice`.
-- A bytea parameter in binary format copies its bytes with
-`Value::from_slice`. If that allocation fails, the client gets an out-
-of-memory error.
-- These allocations can fail. A failed allocation makes the statement
-fail with `OutOfMemory`. It does not panic.
-- The nightly cfg CI job also checks turso_pg and turso_pg_server.
+Turso put every name in lowercase and used the lowercase name
+everywhere. #12688 and #12733 made the name of a table and of an index
+an `Ident`, so that each place that uses a name says how.
 
-## Motivation and context
+## Problem
 
-This bug was found in
+Output had the lowercase name where SQLite has the name as written:
 
-**File**: `.github/workflows/nightly-cfg.yml` (modified, +4/-3)
-```diff
-@@ -40,6 +40,7 @@ jobs:
-         env:
-           RUSTFLAGS: "--cfg nightly"
-         # The explicit toolchain bypasses the rust-toolchain.toml stable pin.
--        # --all-targets so cfg(test) code is covered too. turso_sqlite has the
--        # allocation-failure test that only builds with --cfg nightly.
--        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite --all-targets --locked
-+        # --all-targets so cfg(test) code is covered too. turso_sqlite and
-+        # turso_pg have allocation-failure tests that only build with --cfg
-+        # nightly.
-+        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite -p turso_pg -p turso_pg_server --all-targets --locked
+```sql
+CREATE TABLE "MixedCase_Table" (id INTEGER PRIMARY KEY);
+SELECT name FROM sqlite_master;
+-- SQLite: MixedCase_Table
+-- Turso:  mixedcase_table
 ```
 
-**File**: `postgres/frontend/Cargo.toml` (modified, +1/-1)
+Code that looks an object up by the exact name it created then found
+nothing. ORMs do this: SQLAlchemy, Django and Peewee read the table
+list, do not find their table, and try to create it again.
+
+## Solution
+
+Each commit changes one group of places from the lowercase name to the
+name as written.
+
+| Commit | What has the written name now | Issues |
+| --- | --- | --- |
+| find mixed-case sqlite_schema rows that SQLite wrote | Nothing ye
+
+**File**: `.claude/skills/cdc/SKILL.md` (modified, +1/-0)
 ```diff
-@@ -32,7 +32,7 @@ turso_pg_parser = { workspace = true }
- turso_sqlite = { workspace = true }
+@@ -12,6 +12,7 @@ CDC is per connection: `PRAGMA capture_data_changes_conn(...)` makes each write
+ - v2 columns: change_id, change_time, change_txn_id, change_type, table_name, id, before, after, updates. v2 is the current version.
+ - change_type is 1 (insert), 0 (update), -1 (delete), 2 (COMMIT record, v2 only).
+ - The version of each CDC table is a row in the `turso_cdc_version` table (columns table_name, version).
++- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
+ - When the pragma is enabled and the CDC table already exists without a version row, the version is set to v1. A new CDC table gets the requested version (v2 by default).
+ - Writes to the CDC table and to `turso_cdc_version` are not captured.
  
- [dev-dependencies]
--turso_core = { workspace = true, features = ["io_memory_yield", "test_helper"] }
-+turso_core = { workspace = true, features = ["allocation_metric", "io_memory_yield", "test_helper"] }
- 
- [lints]
- workspace = true
 ```
 
-**File**: `postgres/frontend/casts.rs` (modified, +1/-1)
+**File**: `cli/app.rs` (modified, +17/-2)
 ```diff
-@@ -328,7 +328,7 @@ fn from_bytea(value: &Value, target: IntegerType) -> Result<Value> {
- 
- fn to_bytea(value: &Value, source: IntegerType) -> Result<Value> {
-     match value {
--        Value::Numeric(Numeric::Integer(number)) => Ok(int_to_bytea(*number, source)),
-+        Value::Numeric(Numeric::Integer(number)) => int_to_bytea(*number, source),
-         other => Ok(other.clone()),
-     }
- }
-```
-
-**File**: `postgres/frontend/pg_type/bytea.rs` (modified, +5/-2)
-```diff
-@@ -60,7 +60,10 @@ fn bytea_input(text: &str) -> Result<Value> {
-         Some(hex) => read_hex(hex)?,
-         None => read_escape_format(text)?,
-     };
--    Ok(Value::from_blob(bytes))
-+    // A Value::Blob holds a ValueBlob, which turso_core allocates with its own
-+    // allocator when it is built with --cfg nightly. Copy the bytes into one,
-+    // and return an error if that allocation fails.
-+    Ok(Value::from_slice(&bytes)?)
- }
- 
- impl RegisteredType for Bytea {
-@@ -151,7 +154,7 @@ mod tests {
- 
-     fn read(text: &str) -> Result<Vec<u8>, String> {
-         match bytea_input(text) {
--            Ok(Value::Blob(bytes)) => Ok(bytes),
-+            Ok(Value::Blob(bytes)) => Ok(bytes.to_vec()),
-             Ok(other) => panic!("{other} is not a blob"),
-             Err(error) => Err(error.to_string()),
+@@ -1561,8 +1561,9 @@ impl Limbo {
+             }
+             _ => {}
          }
-```
-
-**File**: `postgres/frontend/pg_type/bytea_functions.rs` (modified, +29/-15)
-```diff
-@@ -5,12 +5,13 @@
- use super::IntegerType;
- use crate::error::sqlstate_error;
- use crate::functions::{like_matches, pg_scalar_function, Boolean};
-+use turso_core::alloc::TursoTryWithCapacityExt;
- use turso_core::native_ext::{FunctionArity, ReturnType, ScalarReturn};
--use turso_core::{OpenOptions, Register, Result, Value};
-+use turso_core::{OpenOptions, Register, Result, Value, ValueBlob};
- use turso_pg_parser::sqlstate::{SQLSTATE_DATATYPE_MISMATCH, SQLSTATE_NUMERIC_VALUE_OUT_OF_RANGE};
- 
- /// A bytea value. Returning one gives the function the type `bytea`.
--pub(crate) struct Bytea(pub(crate) Vec<u8>);
-+pub(crate) struct Bytea(pub(crate) ValueBlob);
- 
- impl ScalarReturn for Bytea {
-     const TYPE: Option<ReturnType> = Some(ReturnType::Custom("bytea"));
-@@ -26,7 +27,11 @@ pub(crate) fn register_bytea_functions(options: OpenOptions) -> OpenOptions {
-             "byteacat",
-             FunctionArity::Exact(2),
-             true,
--            |_, args| Ok(byteas(args)?.map(|(left, right)| Bytea(byteacat(left, right)))),
-+            |_, args| {
-+                byteas(args)?
-+                    .map(|(left, right)| Ok(Bytea(byteacat(left, right)?)))
-+                    .transpose()
-+            },
-         ))
-         .extension_function(pg_scalar_function(
-             "bytealike",
-@@ -66,8 +71,12 @@ fn byteas(args: &[Register]) -> Result<Option<(&[u8], &[u8])>> {
- }
- 
- /// PostgreSQL's `byteacat`: the bytes of `left` followed by those of `right`.
--pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Vec<u8> {
--    [left, right].concat()
-+/// A failed allocation returns an error.
-+pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Result<ValueBlob> {
-+    let mut bytes = ValueBlob::try_with_capacity_ext(left.len() + right.len())?;
-+    bytes.extend_from_slice(left);
-+    bytes.extend_from_slice(right);
-+    Ok(bytes)
- }
- 
- /// PostgreSQL's `bytealike`: whether `text` matches the LIKE `pattern`, byte
-@@ -78,11 +87,12 @@ pub(crate) fn bytealike(text: &[u8], pattern: &[u8]) -> Result<bool> {
- }
- 
- /// PostgreSQL's cast from an integer of type `from` to bytea (`int2_bytea`,
--/// `int4_bytea` and `int8_bytea`): its bytes, most significant first.
--pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Value {
-+/// `int4_bytea` and `int8_bytea`): its bytes, most significant first. A
-+/// failed allocation returns an error.
-+pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Result<Value> {
-     let bytes = value.to_be_bytes();
-     let width = usize::from(from.digits());
--    Value::from_blob(bytes[bytes.len() - width..].to_vec())
-+    Ok(Value::from_slice(&bytes[bytes.len() - width..])?)
- }
- 
- /// PostgreSQL's cast from bytea to an integer of type `target` (`bytea_int2`,
-@@ -117,10 +127,14 @@ mod tests {
-         bytealike(text, pattern).unwrap()
-     }
- 
-+    fn blob(bytes: &[u8]) -> Value {
-+        Value::from_slice(bytes).unwrap()
-+    }
-+
-     #[test]
-     fn concatenation_joins_the_bytes() {
--        assert_eq!(byteacat(b"\xff", b"\x00"), vec![0xff, 0x00]);
--        assert_eq!(byteacat(b"", b""), Vec::<u8>::new());
-+        assert_eq!(*byteacat(b"\xff", b"\x00").unwrap(), [0xff, 0x00]);
-+        assert!(byteacat(b"", b"").unwrap().is_empty());
-     }
- 
-     #[test]
-@@ -180,12 +194,12 @@ mod tests {
- 
-     #[test]
-     fn an_integer_casts_to_its_bytes() {
--        assert_eq!(int_to_bytea(1, Int2), Value::from_blob(vec![0, 1]));
--        assert_eq!(int_to_bytea(-1, Int2), Value::from_blob(vec![0xff, 0xff]));
--        assert_eq!(int_to_bytea(258, Int4), Value::from_blob(vec![0, 0, 1, 2]));
-+        assert_eq!(int_to_bytea(1, Int2).unwrap(), blob(&[0, 1]));
-+        assert_eq!(int_to_bytea(-1, Int2).unwrap(), blob(&[0xff, 0xff]));
-+        assert_eq!(int_to_bytea(258, Int4).unwrap(), blob(&[0, 0, 1, 2]));
-         assert_eq!(
--            int_to_bytea(-2, Int8),
--            Value::from_blob(vec![0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
-+            int_to_bytea(-2, Int8).unwrap(),
-+            blob(&[0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
++        let table_condition = schema_pattern_condition(table_name);
+         let sql = format!(
+-            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND (tbl_name = '{table_name}' OR name = '{table_name}') AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
++            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND {table_condition} AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
          );
-     }
  
-```
-
-**File**: `postgres/frontend/tests/bytea_allocation.rs` (added, +113/-0)
-```diff
-@@ -0,0 +1,113 @@
-+//! A bytea result whose allocation fails makes the statement fail with
-+//! `OutOfMemory`, without a panic.
-+#![cfg(nightly)]
-+#![feature(allocator_api)]
-+
-+use std::{cell::Cell, num::NonZero, ptr::NonNull};
-+use turso_core::alloc::{
-+    current_allocation_site, set_allocator, AllocError, AllocationSite, ApiAllocator, Global,
-+    Layout, TursoAllocBackend, ValueBlobAllocationSite,
-+};
-+use turso_core::Value;
-+use turso_pg::{Connection, DatabaseOpts, LimboError, OpenFlags};
-+
-+#[derive(Clone, Copy)]
-+enum Fault {
-+    None,
-+    /// Fail allocations of this many bytes.
-+    Size(usize),
-+    /// Fail the allocations of `Value::from_slice`.
-+    BlobFromSlice,
-+}
-+
-+thread_local! {
-+    static FAULT: Cell<Fault> = const { Cell::new(Fault::None) };
-+}
-+
-+struct FaultBackend;
-+
-+unsafe impl TursoAllocBackend for FaultBackend {
-+    fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, AllocError> {
-+        let fail = match FAULT.get() {
-+            Fault::None => false,
-+            Fault::Size(size) => layout.size() == size,
-+            Fault::BlobFromSlice => {
-+                current_allocation_site()
-+                    == Some(AllocationSite::ValueBlob(
-+                        ValueBlobAllocationSite::FromSlice,
-+                    ))
-+            }
-+        };
-+        if fail {
-+            return Err(AllocError);
-+        }
-+        Global.allocate(layout)
-+    }
-+
-+    unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
-+        unsafe { Global.deallocate(ptr, layout) }
-+    }
-+}
-+
-+static BACKEND: FaultBackend = FaultBackend;
-+
-+#[test]
-+fn bytea_allocation_failure_returns_out_of_memory() {
-+    unsafe { set_allocator(&BACKEND).unwrap() };
-+    let (_io, db) =
-+        turso_pg::open_database(":memory:", None, OpenFlags::default(), DatabaseOpts::new())
-+            .unwrap();
-+    let conn = Connection::connect(&db).unwrap();
-+    conn.execute("CREATE TABLE t (b BYTEA, v INT4, s TEXT)")
-+        .unwrap();
-+    let value = vec![7u8; 3001];
-+    let mut insert = conn
-+        .prepare("INSERT INTO t VALUES ($1, 258, '\\xdead')")
-+        .unwrap();
-+    insert
-+        .bind_at(NonZero::new(1).unwrap(), blob(&value))
-+        .unwrap();
-+    insert.run_ignore_rows().unwrap();
-+
-+    // byteacat, for ||. The fault matches only the size of the result.
-+    let concat = "SELECT b || b FROM t";
-+    let fault = Fault::Size(2 * value.len());
-+    assert!(matches!(
-+        query(&conn, concat, fault),
-+        Err(LimboError::OutOfMemory)
-+    ));
-+    assert_eq!(
-+        query(&conn, "SELECT b FROM t", fault).unwrap(),
-+        [[blob(&value)]]
-+    );
-+    assert_eq!(
-+        query(&conn, concat, Fault::None).unwrap(),
-+        [[blob(&[value.as_slice(), value.as_slice()].concat())]]
-+    );
-+
-+    // The cast from an integer and the input of bytea from text.
-+    for (sql, bytes) in [
-+        ("SELECT v::bytea FROM t", &[0, 0, 1, 2][..]),
-+        ("SELECT s::bytea FROM t", &[0xde, 0xad][..]),
-+    ] {
-+        let result = query(&conn, sql, Fault::BlobFromSlice);
-+        assert!(
-+            matches!(result, Err(LimboError::OutOfMemory)),
-+            "{sql}: {result:?}"
-+        );
-+        assert_eq!(query(&conn, sql, Fault::None).unwrap(), [[blob(bytes)]]);
-+    }
-+}
-+
-+/// Runs `sql` with `fault` active and returns its rows or its error.
-+fn query(conn: &Connection, sql: &str, fault: Fault) -> Result<Vec<Vec<Value>>, LimboError> {
-+    let mut stmt = conn.prepare(sql).unwrap();
-+    FAULT.set(fault);
-+    let result = stmt.run_collect_rows();
-+    FAULT.set(Fault::None);
-+    result.map_err(|error| error.core_error().clone())
-+}
-+
-+fn blob(bytes: &[u8]) -> Value {
-+    Value::from_slice(bytes).unwrap()
-+}
-```
-
-**File**: `postgres/frontend/tests/embedded_errors.rs` (modified, +1/-1)
-```diff
-@@ -1064,7 +1064,7 @@ fn copy_text_encoding_returns_one_record_per_row() {
-     update
-         .bind_at(
-             std::num::NonZero::new(1).unwrap(),
--            Value::from_blob(vec![0, 255]),
-+            Value::from_slice(&[0, 255]).unwrap(),
-         )
-         .unwrap();
-     update.run_ignore_rows().unwrap();
-```
-
-**File**: `postgres/server/lib.rs` (modified, +7/-5)
-```diff
-@@ -1019,7 +1019,9 @@ fn binary_parameter_value(
- ) -> PgWireResult<Value> {
-     match BinaryEncoding::of(pg_type) {
-         Some(BinaryEncoding::Text) => pg_bytes_to_value(bytes, pg_type, Some(connection)),
--        Some(BinaryEncoding::Bytea) => Ok(Value::from_blob(bytes.to_vec())),
-+        // A failed allocation of the copy is an out-of-memory error.
-+        Some(BinaryEncoding::Bytea) => Value::from_slice(bytes)
-+            .map_err(|error| pg_error(turso_core::LimboError::from(error).into())),
-         Some(
-             BinaryEncoding::Bool
-             | BinaryEncoding::Int2
-@@ -1367,7 +1369,7 @@ mod tests {
-             let mut stmt = conn
-                 .prepare(r#"UPDATE "A""B;C" SET data = $1 WHERE id = $2"#)
-                 .unwrap();
--            stmt.bind_at(NonZero::new(1).unwrap(), Value::from_blob(bytes))
-+            stmt.bind_at(NonZero::new(1).unwrap(), Value::from_slice(&bytes).unwrap())
-                 .unwrap();
-             stmt.bind_at(NonZero::new(2).unwrap(), Value::from_i64(id))
-                 .unwrap();
-@@ -1764,7 +1766,7 @@ mod tests {
-             (
-                 vec![Some(Type::BYTEA)],
-                 b"\\x41",
--                Some(Value::from_blob(b"\\x41".to_vec())),
-+                Some(Value::from_slice(b"\\x41").unwrap()),
-             ),
-             (vec![Some(Type::INT8)], b"\0\0\0\0\0\0\0\x2a", None),
-             (vec![Some(Type::TIMESTAMPTZ)], b"\0\0\0\0\0\0\0\0", None),
-@@ -2415,13 +2417,13 @@ mod tests {
-     #[test]
-     fn test_pg_bytes_to_value_bytea() {
-         let val = pg_bytes_to_value(b"\\xDEADBEEF", &Type::BYTEA, None).unwrap();
--        assert_eq!(val, Value::from_blob(vec![0xDE, 0xAD, 0xBE, 0xEF]));
-+        assert_eq!(val, Value::from_slice(&[0xDE, 0xAD, 0xBE, 0xEF]).unwrap());
-     }
+         let mut found = false;
+@@ -1672,9 +1673,11 @@ impl Limbo {
  
-     #[test]
-     fn test_pg_bytes_to_value_bytea_reads_the_escape_format() {
-         let val = pg_bytes_to_value(b"a\\101\\\\", &Type::BYTEA, None).unwrap();
--        assert_eq!(val, Value::from_blob(b"aA\\".to_vec()));
-+        assert_eq!(val, Value::from_slice(b"aA\\").unwrap());
-     }
- 
-     #[test]
-```
-
----
-
-### Incident Patch 2: `69469477` (2026-11-29)
-**Commit Message**: Merge 'postgres: report a NOT NULL domain in pg_type.typnotnull' from Glauber Costa
-
-`pg_type` gave `typnotnull` 0 for every domain. A domain made with
-`CREATE DOMAIN d AS int NOT NULL` showed as nullable, where PostgreSQL
-has `typnotnull` true. `pg_dump` reads `typnotnull` to write `NOT NULL`
-in the `CREATE DOMAIN` statement, and `information_schema.columns` reads
-it to find that a column of the domain is not nullable.
-
-Now `typnotnull` is true for a domain that is `NOT NULL`. The domain
-already keeps the flag in its type definition (`not_null`). The row
-builder for `pg_type` did not read it.
-
-The new catalog test checks `typnotnull` for a plain domain and a `NOT
-NULL` domain. It fails without the change. It also passes on PostgreSQL
-18.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Closes #12677
-
-**File**: `postgres/conformance/pg-sqltests/catalog.sqltest` (modified, +10/-0)
-```diff
-@@ -3052,3 +3052,13 @@ expect {
-     t|-1|text
-     d|329730|numeric(5,-2)
- }
-+
-+test pg-type-reports-a-not-null-domain-as-typnotnull {
-+    CREATE DOMAIN dn AS int;
-+    CREATE DOMAIN dnn AS int NOT NULL;
-+    SELECT typname, typnotnull FROM pg_type WHERE typname IN ('dn', 'dnn') ORDER BY typname;
-+}
-+expect {
-+    dn|f
-+    dnn|t
-+}
-```
-
-**File**: `postgres/frontend/catalog.rs` (modified, +2/-1)
-```diff
-@@ -2177,6 +2177,7 @@ impl SnapshotRows for PgTypeTable {
+         for name in self.database_names()? {
+             let prefix = (name != "main").then_some(&name);
++            // Like sqlite3, match the table with LIKE, which ignores case.
+             let sql = match maybe_table {
+                 Some(ref tbl_name) => format!(
+-                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name = '{tbl_name}' ORDER BY 1"
++                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name LIKE '{}' ORDER BY 1",
++                    tbl_name.replace('\'', "''")
+                 ),
+                 None => format!("SELECT name FROM {name}.sqlite_schema WHERE type='index' ORDER BY 1"),
              };
-             let oid = user_type_oid(&td.name);
-             let storage = type_storage(&schema, &td.name);
-+            let not_null = i64::from(td.is_domain && td.not_null);
-             rows.push(vec![
-                 Value::from_i64(oid),             // oid
-                 Value::Text(name.clone().into()), // typname
-@@ -2202,7 +2203,7 @@ impl SnapshotRows for PgTypeTable {
-                 Value::Null,                      // typanalyze
-                 Value::build_text("i"),           // typalign
-                 Value::build_text(storage),       // typstorage
--                Value::from_i64(0),               // typnotnull
-+                Value::from_i64(not_null),        // typnotnull
-                 Value::from_i64(typbasetype),     // typbasetype
-                 Value::from_i64(-1),              // typtypmod
-                 Value::from_i64(0),               // typndims
+@@ -2537,6 +2540,18 @@ impl EqpTreeEntry {
+     }
+ }
+ 
++/// The condition with which sqlite3 matches the PATTERN of `.schema` to the
++/// rows of `sqlite_schema`: `lower(tbl_name)` with LIKE, or with GLOB when
++/// the pattern has a GLOB wildcard. LIKE ignores case.
++fn schema_pattern_condition(pattern: &str) -> String {
++    let quoted = pattern.replace('\'', "''");
++    if pattern.contains(['*', '?', '[']) {
++        format!("lower(tbl_name) GLOB '{quoted}'")
++    } else {
++        format!("lower(tbl_name) LIKE '{quoted}' ESCAPE '\\'")
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+**File**: `cli/commands/args.rs` (modified, +2/-2)
+```diff
+@@ -5,7 +5,7 @@ use crate::{input::OutputMode, opcodes_dictionary::OPCODE_DESCRIPTIONS};
+ 
+ #[derive(Debug, Clone, Args)]
+ pub struct IndexesArgs {
+-    /// Name of table
++    /// LIKE pattern for the names of the tables
+     pub tbl_name: Option<String>,
+ }
+ 
+@@ -30,7 +30,7 @@ pub struct OpenArgs {
+ #[derive(Debug, Clone, Args)]
+ pub struct SchemaArgs {
+     // TODO depends on PRAGMA table_list for completions
+-    /// Table name to visualize schema
++    /// LIKE pattern, or GLOB pattern, for the names of the tables
+     pub table_name: Option<String>,
+ }
+ 
+```
+
+**File**: `cli/commands/import.rs` (modified, +3/-2)
+```diff
+@@ -34,9 +34,10 @@ impl<'a> ImportFile<'a> {
+     }
+ 
+     pub fn import_csv(&mut self, args: ImportArgs) {
+-        // Check if the target table exists
++        // Check if the target table exists. The user names the table, and
++        // table names do not depend on case.
+         let table_check_query = format!(
+-            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}';",
++            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}' COLLATE NOCASE;",
+             args.table
+         );
+ 
+```
+
+**File**: `cli/input.rs` (modified, +1/-1)
+```diff
+@@ -382,7 +382,7 @@ pub const AFTER_HELP_MSG: &str = r#"Usage Examples:
+    .listvfs
+ 
+ 15. To show names of indexes:
+-   .indexes ?TABLE?
++   .indexes ?PATTERN?
+ 
+ 16. To turn on column headers in list mode:
+    .headers on
+```
+
+**File**: `core/connection.rs` (modified, +17/-1)
+```diff
+@@ -4244,7 +4244,23 @@ impl Connection {
+                     }
+                     match sub {
+                         SyncRowStep::Start => {
+-                            let sequence_name = autoincrement_sequence_name(&rows[*idx].0);
++                            // The row has the table name as CREATE TABLE
++                            // wrote it, or the normalized name when an older
++                            // Turso version wrote the row. The sequence has
++                            // the normalized name. A row with another
++                            // spelling names no table, as in SQLite.
++                            let row_name = &rows[*idx].0;
++                            let normalized_name = crate::util::normalize_ident(row_name);
++                            let names_table = *row_name == normalized_name
++                                || self.with_schema(MAIN_DB_ID, |s| {
++                                    s.written_table_row_name(&normalized_name).as_ref()
++                                        == Some(row_name)
++                                });
++                            if !names_table {
++                                *idx += 1;
++                                continue;
++                            }
++                            let sequence_name = autoincrement_sequence_name(&normalized_name);
+                             let backing_table_name = sequence_backing_table_name(&sequence_name);
+                             let has_backing = self.with_schema(MAIN_DB_ID, |s| {
+                                 s.get_btree_table(NamespaceId::ROOT, &backing_table_name)
+```
+
+**File**: `core/dialect/catalog.rs` (modified, +4/-0)
+```diff
+@@ -249,6 +249,9 @@ pub struct CreateIndex<'a> {
+     pub written_name: &'a ast::Name,
+     pub table: &'a str,
+     pub written_table: &'a ast::Name,
++    /// The name of the table as its CREATE statement wrote it. The row of
++    /// the index stores it in tbl_name, as in SQLite.
++    pub declared_table: &'a str,
+     pub statement: &'a ast::Stmt,
+     pub root_reg: usize,
+ }
+@@ -422,6 +425,7 @@ pub struct DropColumn<'a> {
+ 
+ /// A new trigger on `table`. A trigger of the temp database can be on a
+ /// table of another database, so the table comes with its own database.
++/// `name` and `table` are the names as the statement wrote them.
+ #[derive(Debug, Clone, Copy)]
+ pub struct CreateTrigger<'a> {
+     pub namespace: NamespaceId,
+```
+
+**File**: `core/schema.rs` (modified, +79/-34)
+```diff
+@@ -1778,7 +1778,9 @@ impl Schema {
+                     }
+                     relations.push((
+                         *namespace,
+-                        index.name.as_str().to_string(),
++                        // The name that code looks the index up by, as for
++                        // the other relations.
++                        index.name.to_ascii_lowercase(),
+                         RelationKind::Index,
+                     ));
+                 }
+@@ -1932,6 +1934,15 @@ impl Schema {
+         self.namespace(namespace).broken_views.contains(name)
+     }
+ 
++    /// The name of a B-tree table as the CREATE TABLE statement wrote it,
++    /// with the prefix of its namespace. `row_name` is the normalized form
++    /// of that name. None when the schema has no such table.
++    pub fn written_table_row_name(&self, row_name: &str) -> Option<String> {
++        let (namespace, name) = self.demangle_name(row_name);
++        let table = self.get_btree_table(namespace, name)?;
++        Some(mangle_name(namespace, table.name.as_str()))
++    }
++
+     pub fn remove_broken_view(&mut self, namespace: NamespaceId, name: &str) -> bool {
+         self.namespace_mut(namespace).broken_views.remove(name)
+     }
+@@ -2701,7 +2712,7 @@ impl Schema {
+         !objects
+             .indexes
+             .iter()
+-            .any(|idx| idx.1.iter().any(|i| i.name.as_str() == name))
++            .any(|idx| idx.1.iter().any(|i| i.name.eq_ignore_ascii_case(name)))
+     }
+ 
+     pub fn add_materialized_view(
+@@ -3394,7 +3405,7 @@ impl Schema {
+             .indexes
+             .get(&name)?
+             .iter()
+-            .find(|index| index.name.as_str() == index_name)
++            .find(|index| index.name.eq_ignore_ascii_case(index_name))
+     }
+ 
+     pub fn remove_indices_for_table(&mut self, namespace: NamespaceId, table_name: &str) {
+@@ -4651,9 +4662,13 @@ impl Schema {
+                         Stmt::CreateMaterializedView { .. } => {
+                             // The view is built in a later pass, when the
+                             // root pages of its hidden state tables are known.
+-                            // Its key is the row's name, namespace and all.
+-                            view_info
+-                                .insert(name.to_string(), (namespace, sql.to_string(), root_page));
++                            // Its key is the row's name, namespace and all,
++                            // normalized as the keys of its state tables are:
++                            // the row keeps the case that CREATE gave the name.
++                            view_info.insert(
++                                normalize_ident(name),
++                                (namespace, sql.to_string(), root_page),
++                            );
+                         }
+                         Stmt::CreateView {
+                             view_name: _,
+@@ -4662,8 +4677,10 @@ impl Schema {
+                             ..
+                         } => {
+                             if !self.namespace_names_loaded {
++                                // Normalized like the key of a materialized
++                                // view, so the dependencies of views match.
+                                 view_info.insert(
+-                                    name.to_string(),
++                                    normalize_ident(name),
+                                     (namespace, sql.to_string(), root_page),
+                                 );
+                             } else {
+@@ -4685,7 +4702,9 @@ impl Schema {
+ 
+                 let sql = maybe_sql.expect("sql should be present for trigger");
+                 let (namespace, trigger_name) = self.demangle_name(name);
+-                let trigger_name = trigger_name.to_string();
++                // The schema row keeps the case that CREATE TRIGGER gave the
++                // name. The schema looks up triggers by normalized name.
++                let trigger_name = normalize_ident(trigger_name);
+                 if !namespace.is_root() {
+                     self.add_namespace_of_object(namespace);
+                 }
+@@ -4811,7 +4830,7 @@ impl Schema {
+         for fk in &child.foreign_keys {
+             if let Some(updated_cols) = updated_cols {
+                 let is_self_ref = fk.parent_namespace == namespace
+-                    && child.name.eq_ignore_ascii_case(&fk.parent_table);
++                    && child.name.eq_ignore_ascii_case(fk.parent_table.as_str());
+                 if !is_self_ref && !fk.child_key_assigned(&child, updated_cols) {
+                     continue;
+                 }
+@@ -4821,7 +4840,7 @@ impl Schema {
+                 .ok_or_else(|| {
+                     fk_mismatch_err(
+                         &child.name.to_ascii_lowercase(),
+-                        &normalize_ident(&fk.parent_table),
++                        &normalize_ident(fk.parent_table.as_str()),
+                     )
+                 })?;
+             out.push_within_ca
 ```
 
 ---
 
-### Incident Patch 3: `a6e1ff18` (2026-11-28)
-**Commit Message**: core/vdbe: build arrays through the array codec
+### Incident Patch 2: `8a8b3e87` (2026-11-30)
+**Commit Message**: Merge branch 'fix-datatype-mismatch-rollback' into bindings-datatype-mismatch-error
 
-Array values were built in five places, each by writing the elements as
-a record. A lower bound would need a change in each of them.
-
-encode_array is now the one place that writes an array. ARRAY[...],
-array_agg, array_append, array_prepend, array_cat, array_remove,
-slices, string_to_array, the array casts and the array operators call
-it. The stored bytes do not change.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `core/vdbe/array.rs` (modified, +63/-46)
+**File**: `core/translate/expr/translator.rs` (modified, +0/-6)
 ```diff
-@@ -1,9 +1,10 @@
- use std::collections::BTreeSet;
- use std::fmt::Write;
- 
-+use super::array_value::{encode_array, DEFAULT_LOWER_BOUND};
- use crate::dialect::Dialect;
- use crate::numeric::Numeric;
--use crate::types::{ImmutableRecord, Value, ValueIterator};
-+use crate::types::{Value, ValueIterator};
- use crate::Result;
- 
- /// Extract values from a record-format array blob.
-@@ -164,13 +165,6 @@ fn parse_pg_text_array(text: &str, unquoted: UnquotedElements) -> Option<Vec<Val
-     Some(elements)
- }
- 
--/// Pack values into a record-format array blob.
--pub(crate) fn values_to_record_blob(values: &[Value]) -> Result<Value> {
--    Ok(Value::Blob(
--        ImmutableRecord::from_values(values, values.len())?.into_payload(),
--    ))
--}
--
- /// Serialize a record-format array blob to PostgreSQL text representation.
- /// Uses `{...}` delimiters and PG quoting rules:
- /// - NULL elements → uppercase `NULL` (unquoted)
-@@ -310,7 +304,7 @@ pub(crate) fn exec_array_append(arr: &Value, elem: &Value) -> Result<Value> {
-         return Ok(Value::Null);
-     };
-     elements.push(elem.clone());
--    values_to_record_blob(&elements)
-+    encode_array(DEFAULT_LOWER_BOUND, &elements)
- }
- 
- pub(crate) fn exec_array_prepend(arr: &Value, elem: &Value) -> Result<Value> {
-@@ -321,7 +315,7 @@ pub(crate) fn exec_array_prepend(arr: &Value, elem: &Value) -> Result<Value> {
-     let mut result = Vec::with_capacity(elements.len() + 1);
-     result.push(elem.clone());
-     result.extend(elements);
--    values_to_record_blob(&result)
-+    encode_array(DEFAULT_LOWER_BOUND, &result)
- }
- 
- pub(crate) fn exec_array_cat(a: &Value, b: &Value) -> Result<Value> {
-@@ -335,7 +329,7 @@ pub(crate) fn exec_array_cat(a: &Value, b: &Value) -> Result<Value> {
-         return Ok(Value::Null);
-     };
-     elems_a.extend(elems_b);
--    values_to_record_blob(&elems_a)
-+    encode_array(DEFAULT_LOWER_BOUND, &elems_a)
- }
- 
- pub(crate) fn exec_array_remove(arr: &Value, target: &Value) -> Result<Value> {
-@@ -346,7 +340,7 @@ pub(crate) fn exec_array_remove(arr: &Value, target: &Value) -> Result<Value> {
-         return Ok(Value::Null);
-     };
-     let result: Vec<Value> = elements.into_iter().filter(|e| e != target).collect();
--    values_to_record_blob(&result)
-+    encode_array(DEFAULT_LOWER_BOUND, &result)
- }
- 
- pub(crate) fn exec_array_contains(arr: &Value, target: &Value) -> Value {
-@@ -420,7 +414,7 @@ pub(crate) fn exec_array_slice(arr: &Value, start: &Value, end: &Value) -> Resul
-     };
-     let end = end_idx.min(elements.len());
-     let start = start_idx.min(end);
--    values_to_record_blob(&elements[start..end])
-+    encode_array(DEFAULT_LOWER_BOUND, &elements[start..end])
- }
- 
- /// Split a string into an array using a delimiter.
-@@ -459,7 +453,7 @@ pub(crate) fn exec_string_to_array(
-                 Value::build_text(s)
-             })
-             .collect();
--        return values_to_record_blob(&values);
-+        return encode_array(DEFAULT_LOWER_BOUND, &values);
-     }
- 
-     let delim_str = match delimiter {
-@@ -486,7 +480,7 @@ pub(crate) fn exec_string_to_array(
-         })
-         .collect();
- 
--    values_to_record_blob(&values)
-+    encode_array(DEFAULT_LOWER_BOUND, &values)
- }
- 
- /// Join array elements into a string with a delimiter.
-@@ -619,8 +613,12 @@ pub(crate) fn make_array_from_registers(
-     start_reg: usize,
-     count: usize,
- ) -> Result<Value> {
--    let record = ImmutableRecord::from_registers(&registers[start_reg..start_reg + count], count)?;
--    Ok(Value::Blob(record.into_payload()))
-+    encode_array(
-+        DEFAULT_LOWER_BOUND,
-+        registers[start_reg..start_reg + count]
-+            .iter()
-+            .map(|register| register.get_value()),
-+    )
- }
- 
- #[cfg(test)]
-@@ -662,7 +660,11 @@ mod tests {
- 
-     #[test]
-     fn test_compute_array_length_valid_array() {
--        let blob = values_to_record_blob(&[Value::from_i64(1), Value::from_i64(2)]).unwrap();
-+        let blob = encode_array(
-+            DEFAULT_LOWER_BOUND,
-+            &[Value::from_i64(1), Value::from_i64(2)],
-+        )
-+        .unwrap();
-         assert_eq!(compute_array_length(&blob), Some(2));
-     }
- 
-@@ -673,13 +675,16 @@ mod tests {
- 
-     #[test]
-     fn test_array_remove_all_occurrences() {
--        let arr = values_to_record_blob(&[
--            Value::from_i64(1),
--            Value::from_i64(2),
--            Value::from_i64(3),
--            Value::from_i64(2),
--            Value::from_i64(1),
--        ])
-+        let arr = encode_array(
-+            DEFAULT_LOWER_BOUND,
-+            &[
-+                Value::from_i64(1),
-+                Value::from_i64(2),
-+                Value::from_i64(3),
-+                Value::from_i64(2),
-+                Value::from_i64(1),
-+            ],
-+        )
-         .unwrap();
-         let result = exec_array_remove(&arr, &Value::from_i64(2)).unwrap();
-         let Value::Blob(blob) = &result else {
-@@ -749,11 +754,14 @@ mod tests {
- 
-     #[test]
-     fn test_exec_array_contains_streaming() {
--       
-```
-
-**File**: `core/vdbe/array_value.rs` (modified, +23/-12)
-```diff
-@@ -1,5 +1,5 @@
- use crate::storage::sqlite3_ondisk::{read_varint, write_varint_to_vec};
--use crate::types::{ImmutableRecord, Value, ValueIterator};
-+use crate::types::{AsValueRef, ImmutableRecord, RecordBuf, Value, ValueIterator};
- use crate::{LimboError, Result};
- 
- pub const DEFAULT_LOWER_BOUND: i32 = 1;
-@@ -35,22 +35,33 @@ impl ArrayValue {
-     }
- 
-     pub fn encode(&self) -> Result<Value> {
--        let record = ImmutableRecord::from_values(&self.elements, self.elements.len())?;
--        if self.lower_bound == DEFAULT_LOWER_BOUND || self.elements.is_empty() {
--            return Ok(Value::Blob(record.into_payload()));
--        }
--        if i64::from(self.lower_bound) + self.elements.len() as i64 > i64::from(i32::MAX) {
-+        encode_array(self.lower_bound, &self.elements)
-+    }
-+}
-+
-+/// Stores `elements` as an array whose first element has subscript `lower_bound`.
-+pub fn encode_array<'a>(
-+    lower_bound: i32,
-+    elements: impl IntoIterator<Item = impl AsValueRef + 'a> + Clone,
-+) -> Result<Value> {
-+    let is_empty = elements.clone().into_iter().next().is_none();
-+    if lower_bound > DEFAULT_LOWER_BOUND && !is_empty {
-+        let length = elements.clone().into_iter().count() as i64;
-+        if i64::from(lower_bound) + length > i64::from(i32::MAX) {
-             return Err(LimboError::ArrayBoundTooLarge {
-                 which: "lower",
--                bound: i64::from(self.lower_bound),
-+                bound: i64::from(lower_bound),
-             });
-         }
--        let payload = record.into_payload();
--        let mut framed = Vec::with_capacity(FRAME_LEN + payload.len());
--        write_varint_to_vec(FRAME_MARK | u64::from(self.lower_bound as u32), &mut framed);
--        framed.extend_from_slice(&payload);
--        Ok(Value::from_slice(&framed)?)
-     }
-+    let payload = ImmutableRecord::build(elements, RecordBuf::alloc())?.into_payload();
-+    if lower_bound == DEFAULT_LOWER_BOUND || is_empty {
-+        return Ok(Value::Blob(payload));
-+    }
-+    let mut framed = Vec::with_capacity(FRAME_LEN + payload.len());
-+    write_varint_to_vec(FRAME_MARK | u64::from(lower_bound as u32), &mut framed);
-+    framed.extend_from_slice(&payload);
-+    Ok(Value::from_slice(&framed)?)
- }
- 
- /// Fails when a record header size, a 64-bit number in the file, is larger than its record.
-```
-
-**File**: `core/vdbe/execute.rs` (modified, +9/-9)
-```diff
-@@ -149,8 +149,9 @@ impl OpenedBTree {
- use super::{
-     array::{
-         array_values_from_blob, compute_array_length, exec_array_slice, make_array_from_registers,
--        parse_text_array, serialize_array_from_blob, values_to_record_blob,
-+        parse_text_array, serialize_array_from_blob,
-     },
-+    array_value::{encode_array, DEFAULT_LOWER_BOUND},
-     insn::{
-         AddSequenceData, AggStepData, ArrayEncodeData, ArrayEncodeTarget, ClearBtreeCount, Cookie,
-         IntegrityCkData, IvmSumKind, RegisterOrLiteral, SorterOpenData,
-@@ -2868,8 +2869,7 @@ pub fn op_array_encode(
-     let coerced_elements = convert_array_elements(raw_elements, *dimensions, data)?;
- 
-     // Serialize coerced elements as a native record-format BLOB
--    let record = ImmutableRecord::from_values(&coerced_elements, coerced_elements.len())?;
--    state.registers[*reg].set_blob(record.into_payload())?;
-+    state.registers[*reg].set_value(encode_array(DEFAULT_LOWER_BOUND, &coerced_elements)?);
- 
-     state.pc += 1;
-     Ok(InsnFunctionStepResult::Step)
-@@ -2921,7 +2921,7 @@ fn convert_array_elements(
-                 let sub_elements =
-                     array_values_from_blob(&sub_array).map_err(|_| not_an_array())?;
-                 let sub_elements = convert_array_elements(sub_elements, dimensions - 1, data)?;
--                values_to_record_blob(&sub_elements)?
-+                encode_array(DEFAULT_LOWER_BOUND, &sub_elements)?
+@@ -3419,12 +3419,6 @@ fn translate_raise_expr(
+             if !in_trigger && *resolve_type != ResolveType::Abort {
+                 crate::bail_parse_error!("RAISE() may only be used within a trigger-program");
              }
-             (2.., Value::Numeric(_) | Value::Text(_)) => return Err(not_an_array()),
-             (1, element @ (Value::Numeric(_) | Value::Text(_) | Value::Blob(_))) => {
-@@ -3319,17 +3319,17 @@ pub fn op_array_concat(
-             let mut elems_a = array_values_from_blob(lb)?;
-             let elems_b = array_values_from_blob(rb)?;
-             elems_a.extend(elems_b);
--            values_to_record_blob(&elems_a)?
-+            encode_array(DEFAULT_LOWER_BOUND, &elems_a)?
-         }
-         (Value::Blob(lb), _) => {
-             let mut elems = array_values_from_blob(lb)?;
-             elems.push(rhs_ref.clone());
--            values_to_record_blob(&elems)?
-+            encode_array(DEFAULT_LOWER_BOUND, &elems)?
-         }
-         (_, Value::Blob(rb)) => {
-             let mut elems = array_values_from_blob(rb)?;
-             elems.insert(0, lhs_ref.clone());
--            values_to_record_blob(&elems)?
-+            encode_array(DEFAULT_LOWER_BOUND, &elems)?
-         }
-         _ => {
-             // Neither is an array blob — fall back to string concat
-@@ -3390,7 +3390,7 @@ pub fn op_array_set_element(
-         state.registers[*dest].set_blob(blob.clone())?;
-     } else {
-         elements[idx] = new_val;
--        state.registers[*dest].set_value(values_to_record_blob(&elements)?);
-+        state.registers[*dest].set_value(encode_array(DEFAULT_LOWER_BOUND, &elements)?);
-     }
- 
-     state.pc += 1;
-@@ -8515,7 +8515,7 @@ fn finalize_agg_payload(func: &AggFunc, payload: &mut [Value], take_first: bool)
-                 )));
+-            // RAISE(ABORT) undoes the statement, so the statement needs a
+-            // savepoint. RAISE(FAIL) keeps the earlier changes and
+-            // RAISE(ROLLBACK) undoes the whole transaction, so they do not.
+-            if *resolve_type == ResolveType::Abort {
+-                program.mark_may_abort();
+-            }
+             let err_code = if in_trigger {
+                 SQLITE_CONSTRAINT_TRIGGER
              } else {
-                 let elements = &payload[1..1 + count];
--                Value::Blob(ImmutableRecord::from_values(elements, count)?.into_payload())
-+                encode_array(DEFAULT_LOWER_BOUND, elements)?
-             }
+```
+
+**File**: `core/translate/stmt_journal.rs` (modified, +3/-2)
+```diff
+@@ -18,8 +18,9 @@
+ //!   constraint violation, FK violation, RAISE(ABORT) in a trigger). If a
+ //!   multi-write statement can never abort, partial rollback is moot. The
+ //!   analysis here covers the statement's own constraints; the program
+-//!   builder adds function calls, RAISE(ABORT) and trigger bodies that may
+-//!   abort as it emits them (`ProgramBuilder::may_abort`).
++//!   builder adds function calls, halts that raise an ABORT error (such as
++//!   RAISE(ABORT) or a window frame offset check) and trigger bodies that
++//!   may abort as it emits them (`ProgramBuilder::may_abort`).
+ //!
+ //! Both flags default to `true` (conservative). Each DML translate path calls
+ //! into this module to set them to `false` when safe.
+```
+
+**File**: `core/translate/trigger_exec.rs` (modified, +0/-3)
+```diff
+@@ -531,9 +531,6 @@ fn execute_trigger_commands(
+         return Ok(false);
+     }
+     let Some(depth) = program.nested_subprogram_depth() else {
+-        // The parent now halts with an error at this point, after it may
+-        // have written rows.
+-        program.mark_may_abort();
+         return Ok(true);
+     };
+     connection.start_trigger_compilation(trigger.clone());
+```
+
+**File**: `core/vdbe/builder.rs` (modified, +41/-3)
+```diff
+@@ -1179,9 +1179,9 @@ impl ProgramBuilder {
+         self.flags.may_abort() || self.emitted_function_call || self.emitted_abort
+     }
+ 
+-    /// Record that code emitted into this program may raise an ABORT: a
+-    /// RAISE(ABORT), a call to a trigger subprogram whose body may abort, or
+-    /// the error halt that replaces a trigger call nested too deeply.
++    /// Record that code emitted into this program may raise an ABORT: a call
++    /// to a trigger subprogram whose body may abort. `emit_insn` records the
++    /// halts that raise an error by itself (see [`Self::halt_may_abort`]).
+     /// Mirrors the sqlite3MayAbort() calls that SQLite makes while it codes
+     /// these, which set the flag on the top-level statement.
+     pub const fn mark_may_abort(&mut self) {
+@@ -1595,6 +1595,17 @@ impl ProgramBuilder {
+         if matches!(insn, Insn::Function { .. } | Insn::TypeConversion { .. }) {
+             self.emitted_function_call = true;
          }
-         AggFunc::Mode => {
++        if let Insn::Halt {
++            err_code, on_error, ..
++        }
++        | Insn::HaltIfNull {
++            err_code, on_error, ..
++        } = &insn
++        {
++            if self.halt_may_abort(*err_code, *on_error) {
++                self.emitted_abort = true;
++            }
++        }
+         if let Insn::Column {
+             cursor_id,
+             column,
+@@ -1608,6 +1619,33 @@ impl ProgramBuilder {
+         self.insns.push((insn, self.insns.len()));
+     }
+ 
++    /// Whether a Halt or HaltIfNull with these operands raises an error that
++    /// undoes the statement (ABORT), so the statement needs a savepoint.
++    /// SQLite calls sqlite3MayAbort() for each halt it codes with OE_Abort:
++    /// constraint halts (sqlite3HaltConstraint), window frame and nth_value
++    /// argument checks (window.c windowCheckValue), and RAISE(ABORT). Turso
++    /// halts that carry no resolve type use the program's: a constraint
++    /// error takes the statement's OR clause, and any other error (or a
++    /// foreign key violation) ignores it and undoes the statement.
++    /// SQLITE_FULL (AUTOINCREMENT out of rowids) is left out: SQLite raises
++    /// it from OP_NewRowid without sqlite3MayAbort(), and without a statement
++    /// journal it rolls back the transaction.
++    fn halt_may_abort(&self, err_code: usize, on_error: Option<ResolveType>) -> bool {
++        use crate::error::{SQLITE_CONSTRAINT, SQLITE_CONSTRAINT_FOREIGNKEY, SQLITE_FULL};
++        if err_code == 0 || err_code == SQLITE_FULL {
++            return false;
++        }
++        match on_error {
++            Some(resolve_type) => resolve_type == ResolveType::Abort,
++            None if err_code & 0xff == SQLITE_CONSTRAINT
++                && err_code != SQLITE_CONSTRAINT_FOREIGNKEY =>
++            {
++                self.resolve_type == ResolveType::Abort
++            }
++            None => true,
++        }
++    }
++
+     /// Emit a deferred table seek when the index can identify a table row.
+     pub fn emit_deferred_seek(&mut self, index_cursor_id: CursorID, table_cursor_id: CursorID) {
+         let cursor_type = self.get_cursor_type(index_cursor_id);
+```
+
+**File**: `tests/integration/conflict_resolution.rs` (modified, +108/-1)
+```diff
+@@ -601,7 +601,7 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
+     let ddl = "CREATE TABLE t(id INTEGER PRIMARY KEY, v TEXT)";
+     let mut failures: Vec<String> = Vec::new();
+ 
+-    let trigger_sets: [&[&str]; 3] = [
++    let trigger_sets: [&[&str]; 6] = [
+         &[],
+         &[
+             "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN SELECT 1; END",
+@@ -613,6 +613,26 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
+             "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
+              SELECT RAISE(ABORT, 'never') WHERE new.v = 'never'; END",
+         ],
++        // RAISE(FAIL), RAISE(ROLLBACK) and RAISE(IGNORE) do not undo the
++        // statement, so they do not make it may-abort.
++        &[
++            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
++            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
++             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
++        ],
++        &[
++            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
++            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
++             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
++        ],
++        &[
++            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
++            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
++             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
++        ],
+     ];
+ 
+     for triggers in trigger_sets {
+@@ -682,6 +702,93 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
+     Ok(())
+ }
+ 
++/// A trigger body that halts with an error at runtime makes the firing
++/// statement may-abort, so the statement opens a savepoint and the error
++/// undoes the rows it wrote before, whatever its conflict clause. SQLite
++/// emits these halts with OE_Abort and calls sqlite3MayAbort() for them
++/// (window.c windowCheckValue). Each statement below writes rows 1 and 2 and
++/// then fails in the trigger that fires for row 3.
++#[turso_macros::test]
++fn test_trigger_body_runtime_error_undoes_statement(tmp_db: TempDatabase) -> anyhow::Result<()> {
++    drop(tmp_db);
++
++    let triggers = [
++        // frame starting offset must be a non-negative integer
++        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++         SELECT sum(x) OVER (ROWS new.n PRECEDING) FROM s; END",
++        // second argument to nth_value must be a positive integer
++        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++         SELECT nth_value(x, new.n + 1) OVER () FROM s; END",
++        // frame starting offset must be a non-negative number
++        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++         SELECT sum(x) OVER (ORDER BY x RANGE new.n PRECEDING) FROM s; END",
++    ];
++    let mut failures: Vec<String> = Vec::new();
++
++    for trigger in triggers {
++        for clause in ["ABORT", "FAIL", "ROLLBACK", "IGNORE", "REPLACE"] {
++            let failing_sql =
++                format!("UPDATE OR {clause} t SET n = CASE WHEN id = 3 THEN -1 ELSE 1 END");
++            let label = format!("{failing_sql} with {trigger}");
++            let label = label.as_str();
++
++            let limbo_db = TempDatabase::builder()
++                .with_db_name("trigger_runtime_error.db")
++                .build();
++            let limbo_conn = limbo_db.connect_limbo();
++            let sqlite_conn = rusqlite::Connection::open_in_memory().unwrap();
++
++            for sql in [
++                "CREATE TABLE t(id INTEGER PRIMARY KEY, n INT)",
++                "CREATE TABLE s(x INT)",
++                "INSERT INTO s VALUES (1), (2)",
++                "INSERT INTO t VALUES (1, 0), (2, 0), (3, 0)",
++                trigger,
++                "BEGIN",
++                "INSERT INTO s VALUES (3)",
++            ] {
++                limbo_conn.execute(sql).unwrap();
++                sqlite_conn.execute_batch(sql).unwrap();
++            }
++
++            let limbo_result = limbo_try_exec(&limbo_conn, &failing_sql);
++            let sqlite_result = sqlite_try_exec(&sqlite_conn, &failing_sql);
++            if limbo_result.is_ok() != sqlite_result.is_ok() {
++                failures.push(format!(
++                    "[{label}] result: sqlite={sqlite_result:?}, limbo={limbo_result:?}"
++                ));
++            }
++
++            let limbo_autocommit = limbo_conn.get_auto_commit();
++            let sqlite_autocommit = sqlite_conn.is_autocommit();
++            if limbo_autocommit != sqlite_autocommit {
++                failures.push(format!(
++                    "[{label}] autocommit: sqlite={sqlite_autocommit}, limbo={limbo_autocommit}"
++                ));
++            }
++
++            for verify_sql in [
++                "SELECT id, n FROM t ORDER BY id",
++                "SELECT x FROM s ORDER BY x
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12677** (2026-11-29): postgres: report a NOT NULL domain in pg_type.typnotnull (@glommer)
-- **PR #12676** (2026-11-29): postgres/conformance: add gap tests for arrays (@glommer)
-- **PR #12672** (2026-11-29): docs: describe how arrays work inside, and correct the array function examples (@glommer)
-- **PR #12671** (closed): core: read sizes from the file as 64 bits (@glommer)
-- **PR #12666** (2026-11-28): postgres: build bytea values with the turso allocator (@avinassh)
-- **PR #12663** (2026-11-29): postgres: add information_schema.tables and information_schema.columns (@glommer)
+- **PR #12756** (2026-11-30): core/error: give numeric errors their own error kinds (@glommer)
+- **PR #12746** (2026-11-30): docs/sql-reference: update mvcc and recursive cte status (@vstevanovic)
+- **PR #12745** (2026-11-30): sql_gen: generate LIKE, untyped columns, count(*) and subqueries in FROM (@jussisaurio)
+- **PR #12744** (2026-11-30): differential-fuzzer: run integrity_check after each committed write (@jussisaurio)
+- **PR #12742** (2026-11-30): bindings: report datatype mismatch as its own error (@jussisaurio)
+- **PR #12737** (2026-11-30): core/vdbe: report datatype mismatch as its own error, not a constraint error (@jussisaurio)
 
 ---
 
@@ -2240,36 +2047,31 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajja
+## X. Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
 
 **RULE**:
-When implementing operations in `.github/workflows/nightly-cfg.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/cdc/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3db392e6`: Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajjanshetty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4398f639`: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nightly-cfg.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/cdc/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        # --all-targets so cfg(test) code is covered too. turso_sqlite and
-        # turso_pg have allocation-failure tests that only build with --cfg
-        # nightly.
-        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite -p turso_pg -p turso_pg_server --all-targets --locked
+- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        # --all-targets so cfg(test) code is covered too. turso_sqlite has the
-        # allocation-failure test that only builds with --cfg nightly.
-        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite --all-targets --locked
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3db392e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4398f639` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

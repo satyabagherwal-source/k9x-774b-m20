@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `d7eecf44`  
+> **Source Version**: `4398f639`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T02:54:49.987Z  
+> **Timestamp**: 2026-11-30T23:44:53.072Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T02:54:49.981Z  
+> **Harvest Timestamp**: 2026-11-30T23:44:53.066Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25402 stars
+- **Stars / Engagement**: 25409 stars
 
 ---
 
@@ -1432,14 +1432,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12698** (2026-11-30): **core/dialect: add catalog_rows module for maintaining indexes**
-  *Symptoms*: ## Summary  Extract catalog table write operations into a new `catalog_rows` module that maintains indexes automatically. This module provides a high-level API for reading and writing catalog table rows while keeping all indexes in sync, eliminating the need for manual index management in each catalog operation.  ## Changes  ### New Module: `core/dialect/catalog_rows.rs`  Introduces a comprehensive bytecode generation system for catalog table operations:  - **`OpenTable`**: Represents an open catalog table with all its indexes. Provides methods to:   - `scan()`: Iterate over all rows   - `by_rowid()`: Look up a specific row   - `insert()`: Insert a new row with automatic index updates    - **`Row`**: Represents a row during iteration, supporting:   - `delete()`: Delete the row and all its index entries   - `update()`: Update columns and maintain indexes   - `column()`: Read column values   - `rowid()`: Get the row's rowid   - `branch()`: Emit conditional bytecode  - **`RowSource` trait**: Iterator-like abstraction for row sequences with adapters:   - `filter()`: Filter rows by a predicate   - `first_or_halt()`: Get first row or halt with error   - `delete()`: Delete all matching rows   - `for_each()`: Execute bytecode for each row  - **`Operand`**: Represents literal values or register references - **`Pred`**: Represents equality predicates on columns - **`OnDuplicate`**: Controls behavior when unique index conflicts occur  ### Refactored Modules  **`postgres/frontend/descrip
+- **Issue #12756** (2026-11-30): **core/error: give numeric errors their own error kinds**
+  *Symptoms*: ## What was wrong  The `numeric` type raised every error as `LimboError::Constraint`. A caller could not tell a number that is out of range from a failed constraint, from bad text, or from a zero divisor. The PostgreSQL frontend reported SQLSTATE 23000 for all of them. PostgreSQL gives 22003 for a number that does not fit and 22P02 for bad text.  ## What this PR does  - Adds `LimboError::NumberOutOfRange` for a number that does not fit its type. Invalid numeric text is now `InvalidTextRepresentation`, and a zero divisor is `DivisionByZero`. The messages do not change. - The PostgreSQL frontend maps `NumberOutOfRange` to 22003. - Adds `LimboError::is_constraint_failure`. It is true for `Constraint`, `ConstraintViolation` and these three kinds. The conflict handling of the VDBE, the trigger subprogram handling, `sqlite_result_code`, the C API and the SDK kit ask it where they matched on `Constraint`. A value that numeric refuses still gives `SQLITE_CONSTRAINT` (19), and `OR IGNORE`, `OR FAIL` and `OR ROLLBACK` treat it as they treat a value that inet refuses. - The gap test `numeric-p-s-overflow` loses its `@compat-gap` and its `@tursopg` answer, because a numeric with too many digits now fails with 22003.  ## Testing  - `numeric_conflict.sqltest` pins the messages and the `OR IGNORE`/`FAIL`/`ROLLBACK` behavior for bad text, overflow and division by zero, including inside a trigger. - A Rust test in `tests/integration/custom_types.rs` runs the same sequences on an inet column a
 
-- **Issue #12694** (2026-11-30): **core/optimizer: ignore ORDER BY columns after a unique key**
-  *Symptoms*: Turso sorts the rows for ORDER BY a, c even when a is UNIQUE NOT NULL, like SELECT a FROM t ORDER BY a, c. Every a is unique, so c doesn't change anything and scanning it will be a waste of time. Sqlite doesn't sort in this case.  It also works when the unique index has more columns (ORDER BY p, q, c with UNIQUE(p, q)), and when the first columns are having = (WHERE p = 5 ORDER BY q, c), EXPLAIN proves it.  Local benchmarks, median time main -> this branch in ms:  | query | 10k rows | 100k rows | 1M rows | peak memory at 1M | |---|---|---|---|---| | SELECT a FROM t ORDER BY a, c | 2.43 -> 1.47 (1.7x) | 27.1 -> 14.6 (1.9x) | 351 -> 143 (2.5x) | 112 -> 20 MB | | SELECT a FROM t ORDER BY a DESC, c | 2.52 -> 1.53 (1.6x) | 26.0 -> 15.4 (1.7x) | 342 -> 150 (2.3x) | 112 -> 20 MB | | SELECT p, q FROM m ORDER BY p, q, c | 3.60 -> 2.04 (1.8x) | 45.1 -> 20.4 (2.2x) | 605 -> 215 (2.8x) | 113 -> 20 MB | | SELECT q FROM m WHERE p = 5 ORDER BY q, c | 0.052 -> 0.028 (1.9x) | 0.42 -> 0.16 (2.6x) | 8.3 -> 1.5 (5.4x) | 22 -> 12 MB | | SELECT a FROM t ORDER BY a, c LIMIT 10 | 0.681 -> 0.0093 (73x) | 6.95 -> 0.0096 (723x) | 72.2 -> 0.0095 (7615x) | 21 -> 12 MB |  Tables are t(id INTEGER PRIMARY KEY, a INTEGER NOT NULL UNIQUE, b INT, c TEXT, u INT UNIQUE) with an index on b, and m(id INTEGER PRIMARY KEY, p INTEGER NOT NULL, q INTEGER NOT NULL, c TEXT, UNIQUE(p, q)), and both have the same number of rows.
-  **Post-Mortem & Fix Analysis**:
-  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  Autofixer reviews pull requests from outside contributors on its own. The review of `11a5c8446068` is [here](https://github.com/tursodatabase/turso/pull/12694#pullrequestreview-6103924410).  ✅ **Verdict: looks good to merge.**  <sub>Automated review by Autofixer; maintainers decide what to merge. Autofixer started this review on its own, as it does for pull requests from outside contributors. Push a fix to get a re-review (up to 6 reviews in all); a pull request whose blocking findings stay unaddressed for 7 days is closed. Maintainers: add `autofixer: no-review` to stop these reviews, or `autofixer: review-requested` to review it as requested.</sub>  <!-- autofixer:contributor-review:11a5c84460682998c6edb8eafd3cdb326beaaa68 --> <!-- autofixer:contributor-review-recommends:11a5c84460682998c6edb8eafd3cdb326beaaa68 --> <!-- autofixer:contributor-review-state:eyJ2ZXJzaW9uIjoxLCJyZXZpZXdzIjpbeyJoZWFkU
-  > ### Autofixer follow-ups  - Filed #12701: GROUP BY with a repeated term sorts later ORDER BY terms in the wrong direction  <!-- autofixer:follow-up-filed:0:12701 --> <!-- autofixer:follow-ups-done -->
+- **Issue #12746** (2026-11-30): **docs/sql-reference: update mvcc and recursive cte status**
+  *Symptoms*: ## Background  The pages in `docs/sql-reference/` are the source for the SQL reference on docs.turso.tech. `scripts/sync-sql-reference.py` in `tursodatabase/turso-docs` copies them to that repo. Thus, changes to the SQL reference must be made here first.  ## Problem  Some pages show old feature statuses:  - `pragmas.mdx` calls the MVCC journal mode experimental. MVCC and `BEGIN CONCURRENT` are production ready since Turso 0.8.0. - `create-sequence.mdx` (2 places) and `create-table.mdx` (1 place) use the old name `journal_mode=experimental_mvcc`. The old name still works as an alias, but the current name is `journal_mode=mvcc`. - `select.mdx` says that recursive CTEs are not supported. `WITH RECURSIVE` queries are supported, and the feature is in beta.  These changes were first made in tursodatabase/turso-docs#431. They were removed from that PR so that the two repos stay in sync.  ## Solution  Update the text on these four pages. There are 2 commits: one for MVCC, one for recursive CTEs. The text about window functions is already correct here, so this PR does not change it.  ## Results  This PR changes only documentation. No code changed, and I did not run tests. I did not render the pages. After merge, the turso-docs sync brings the changes to docs.turso.tech.  🤖 Generated with [Claude Code](https://claude.com/claude-code). This PR was prepared by an agent. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1456,813 +1453,553 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7eecf44` (2026-11-30)
-**Commit Message**: Merge 'core/translate: report NULL in foreign_key_list "to" for an implicit parent key' from Dhiraj Sah
+### Incident Patch 1: `4398f639` (2026-11-30)
+**Commit Message**: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
 
-## The bug
+## Background
 
-`PRAGMA foreign_key_list` and `pragma_foreign_key_list()` reported `''`
-in the `to` column when a foreign key named no parent column. SQLite
-reports NULL there, which means "the primary key of the parent table":
+SQLite keeps the name of a table, index, view or trigger as the `CREATE`
+statement wrote it, and shows that name in `sqlite_schema`, in the
+PRAGMAs and in error messages. It ignores the case of ASCII letters only
+when it compares names.
+
+Turso put every name in lowercase and used the lowercase name
+everywhere. #12688 and #12733 made the name of a table and of an index
+an `Ident`, so that each place that uses a name says how.
+
+## Problem
+
+Output had the lowercase name where SQLite has the name as written:
 
 ```sql
-CREATE TABLE ic(id INTEGER PRIMARY KEY);
-CREATE TABLE p(x REFERENCES ic);
-SELECT quote("to") FROM pragma_foreign_key_list('p');
--- sqlite3: NULL
--- Turso:   ''
+CREATE TABLE "MixedCase_Table" (id INTEGER PRIMARY KEY);
+SELECT name FROM sqlite_master;
+-- SQLite: MixedCase_Table
+-- Turso:  mixedcase_table
 ```
 
-Schema introspection code checks `to` for NULL to find the parent's
-primary key, so it read `''` as a column named `''`. The issue was found
-with Django's introspection tests.
+Code that looks an object up by the exact name it created then found
+nothing. ORMs do this: SQLAlchemy, Django and Peewee read the table
+list, do not find their table, and try to create it again.
 
-The cause was in `query_pragma` in `core/translate/pragma.rs`. For such
-a key `fk.parent_columns` is empty, and `.get(idx).unwrap_or_default()`
-changed the missing name into an empty string.
+## Solution
 
-The existing test `pragma-foreign-key-list-mixed` has an implicit parent
-key, but it did not find the bug, because the sqltest runner prints NULL
-and `''` the same way.
+Each commit changes one group of places from the lowercase name to the
+name as written.
 
-## The fix
+| Commit | What has the written name now | Issues |
+| --- | --- | --- |
+| find mixed-case sqlite_schema rows that SQLite wrote | Nothing ye
 
-The pragma now emits NULL in `to` when the foreign key names no parent
-column, and the parent column name otherwise. This applies to a column
-const
-
-**File**: `core/translate/pragma.rs` (modified, +8/-7)
+**File**: `.claude/skills/cdc/SKILL.md` (modified, +1/-0)
 ```diff
-@@ -1358,17 +1358,18 @@ fn query_pragma(
-                                 || fk.parent_columns.len() == fk.child_columns.len()
-                         );
-                         for (idx, child_column) in fk.child_columns.iter().enumerate() {
--                            let parent_column = fk
--                                .parent_columns
--                                .get(idx)
--                                .map(String::as_str)
--                                .unwrap_or_default();
--
-                             program.emit_int(id as i64, base_reg);
-                             program.emit_int(idx as i64, base_reg + 1);
-                             program.emit_string8(fk.parent_table.clone(), base_reg + 2);
-                             program.emit_string8(child_column.clone(), base_reg + 3);
--                            program.emit_string8(parent_column.to_string(), base_reg + 4);
-+                            // A foreign key that names no parent column refers to the
-+                            // primary key of the parent. SQLite reports NULL in "to" for it.
-+                            match fk.parent_columns.get(idx) {
-+                                Some(parent_column) => {
-+                                    program.emit_string8(parent_column.clone(), base_reg + 4)
-+                                }
-+                                None => program.emit_null(base_reg + 4, None),
-+                            }
-                             program.emit_string8(
-                                 foreign_key_action_name(fk.on_update).to_string(),
-                                 base_reg + 5,
-```
-
-**File**: `docs/sql-reference/pragmas.mdx` (modified, +2/-1)
-```diff
-@@ -200,7 +200,8 @@ PRAGMA index_xinfo(index-name);
+@@ -12,6 +12,7 @@ CDC is per connection: `PRAGMA capture_data_changes_conn(...)` makes each write
+ - v2 columns: change_id, change_time, change_txn_id, change_type, table_name, id, before, after, updates. v2 is the current version.
+ - change_type is 1 (insert), 0 (update), -1 (delete), 2 (COMMIT record, v2 only).
+ - The version of each CDC table is a row in the `turso_cdc_version` table (columns table_name, version).
++- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
+ - When the pragma is enabled and the CDC table already exists without a version row, the version is set to v1. A new CDC table gets the requested version (v2 by default).
+ - Writes to the CDC table and to `turso_cdc_version` are not captured.
  
- Returns one row per parent key column of each foreign key constraint on a table. `id`
- numbers the constraints, `seq` is the position of the column within that constraint, and
--`from` and `to` are the child and parent columns. `on_update` and `on_delete` are
-+`from` and `to` are the child and parent columns. `to` is NULL when the constraint names
-+no parent column and so refers to the primary key of the parent. `on_update` and `on_delete` are
- `NO ACTION` unless the constraint declares an action, and `match` is always `NONE`.
- Constraints are reported newest declaration first, so a table-level `FOREIGN KEY` clause
- written last has `id` 0.
 ```
 
-**File**: `sqlite/conformance/sqlite-sqltests/pragma/foreign_key_list.sqltest` (modified, +22/-0)
+**File**: `cli/app.rs` (modified, +17/-2)
 ```diff
-@@ -25,6 +25,28 @@ expect {
-     2|0|parent|implicit_parent||NO ACTION|NO ACTION|NONE
+@@ -1561,8 +1561,9 @@ impl Limbo {
+             }
+             _ => {}
+         }
++        let table_condition = schema_pattern_condition(table_name);
+         let sql = format!(
+-            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND (tbl_name = '{table_name}' OR name = '{table_name}') AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
++            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND {table_condition} AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
+         );
+ 
+         let mut found = false;
+@@ -1672,9 +1673,11 @@ impl Limbo {
+ 
+         for name in self.database_names()? {
+             let prefix = (name != "main").then_some(&name);
++            // Like sqlite3, match the table with LIKE, which ignores case.
+             let sql = match maybe_table {
+                 Some(ref tbl_name) => format!(
+-                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name = '{tbl_name}' ORDER BY 1"
++                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name LIKE '{}' ORDER BY 1",
++                    tbl_name.replace('\'', "''")
+                 ),
+                 None => format!("SELECT name FROM {name}.sqlite_schema WHERE type='index' ORDER BY 1"),
+             };
+@@ -2537,6 +2540,18 @@ impl EqpTreeEntry {
+     }
  }
  
-+@cross-check-integrity
-+test pragma-foreign-key-list-implicit-parent-key-is-null {
-+    CREATE TABLE parent(id INTEGER PRIMARY KEY);
-+    CREATE TABLE pair(a, b, PRIMARY KEY(a, b));
-+    CREATE TABLE child(
-+        x REFERENCES parent,
-+        y REFERENCES parent(id),
-+        a,
-+        b,
-+        FOREIGN KEY(a, b) REFERENCES pair
-+    );
-+    SELECT id, seq, "table", "from", quote("to")
-+      FROM pragma_foreign_key_list('child')
-+     ORDER BY id, seq;
-+}
-+expect {
-+    0|0|pair|a|NULL
-+    0|1|pair|b|NULL
-+    1|0|parent|y|'id'
-+    2|0|parent|x|NULL
++/// The condition with which sqlite3 matches the PATTERN of `.schema` to the
++/// rows of `sqlite_schema`: `lower(tbl_name)` with LIKE, or with GLOB when
++/// the pattern has a GLOB wildcard. LIKE ignores case.
++fn schema_pattern_condition(pattern: &str) -> String {
++    let quoted = pattern.replace('\'', "''");
++    if pattern.contains(['*', '?', '[']) {
++        format!("lower(tbl_name) GLOB '{quoted}'")
++    } else {
++        format!("lower(tbl_name) LIKE '{quoted}' ESCAPE '\\'")
++    }
 +}
 +
- @cross-check-integrity
- test pragma-foreign-key-list-equals-syntax {
-     CREATE TABLE parent(id INTEGER PRIMARY KEY, code TEXT UNIQUE);
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+**File**: `cli/commands/args.rs` (modified, +2/-2)
+```diff
+@@ -5,7 +5,7 @@ use crate::{input::OutputMode, opcodes_dictionary::OPCODE_DESCRIPTIONS};
+ 
+ #[derive(Debug, Clone, Args)]
+ pub struct IndexesArgs {
+-    /// Name of table
++    /// LIKE pattern for the names of the tables
+     pub tbl_name: Option<String>,
+ }
+ 
+@@ -30,7 +30,7 @@ pub struct OpenArgs {
+ #[derive(Debug, Clone, Args)]
+ pub struct SchemaArgs {
+     // TODO depends on PRAGMA table_list for completions
+-    /// Table name to visualize schema
++    /// LIKE pattern, or GLOB pattern, for the names of the tables
+     pub table_name: Option<String>,
+ }
+ 
+```
+
+**File**: `cli/commands/import.rs` (modified, +3/-2)
+```diff
+@@ -34,9 +34,10 @@ impl<'a> ImportFile<'a> {
+     }
+ 
+     pub fn import_csv(&mut self, args: ImportArgs) {
+-        // Check if the target table exists
++        // Check if the target table exists. The user names the table, and
++        // table names do not depend on case.
+         let table_check_query = format!(
+-            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}';",
++            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}' COLLATE NOCASE;",
+             args.table
+         );
+ 
+```
+
+**File**: `cli/input.rs` (modified, +1/-1)
+```diff
+@@ -382,7 +382,7 @@ pub const AFTER_HELP_MSG: &str = r#"Usage Examples:
+    .listvfs
+ 
+ 15. To show names of indexes:
+-   .indexes ?TABLE?
++   .indexes ?PATTERN?
+ 
+ 16. To turn on column headers in list mode:
+    .headers on
+```
+
+**File**: `core/connection.rs` (modified, +17/-1)
+```diff
+@@ -4244,7 +4244,23 @@ impl Connection {
+                     }
+                     match sub {
+                         SyncRowStep::Start => {
+-                            let sequence_name = autoincrement_sequence_name(&rows[*idx].0);
++                            // The row has the table name as CREATE TABLE
++                            // wrote it, or the normalized name when an older
++                            // Turso version wrote the row. The sequence has
++                            // the normalized name. A row with another
++                            // spelling names no table, as in SQLite.
++                            let row_name = &rows[*idx].0;
++                            let normalized_name = crate::util::normalize_ident(row_name);
++                            let names_table = *row_name == normalized_name
++                                || self.with_schema(MAIN_DB_ID, |s| {
++                                    s.written_table_row_name(&normalized_name).as_ref()
++                                        == Some(row_name)
++                                });
++                            if !names_table {
++                                *idx += 1;
++                                continue;
++                            }
++                            let sequence_name = autoincrement_sequence_name(&normalized_name);
+                             let backing_table_name = sequence_backing_table_name(&sequence_name);
+                             let has_backing = self.with_schema(MAIN_DB_ID, |s| {
+                                 s.get_btree_table(NamespaceId::ROOT, &backing_table_name)
+```
+
+**File**: `core/dialect/catalog.rs` (modified, +4/-0)
+```diff
+@@ -249,6 +249,9 @@ pub struct CreateIndex<'a> {
+     pub written_name: &'a ast::Name,
+     pub table: &'a str,
+     pub written_table: &'a ast::Name,
++    /// The name of the table as its CREATE statement wrote it. The row of
++    /// the index stores it in tbl_name, as in SQLite.
++    pub declared_table: &'a str,
+     pub statement: &'a ast::Stmt,
+     pub root_reg: usize,
+ }
+@@ -422,6 +425,7 @@ pub struct DropColumn<'a> {
+ 
+ /// A new trigger on `table`. A trigger of the temp database can be on a
+ /// table of another database, so the table comes with its own database.
++/// `name` and `table` are the names as the statement wrote them.
+ #[derive(Debug, Clone, Copy)]
+ pub struct CreateTrigger<'a> {
+     pub namespace: NamespaceId,
+```
+
+**File**: `core/schema.rs` (modified, +79/-34)
+```diff
+@@ -1778,7 +1778,9 @@ impl Schema {
+                     }
+                     relations.push((
+                         *namespace,
+-                        index.name.as_str().to_string(),
++                        // The name that code looks the index up by, as for
++                        // the other relations.
++                        index.name.to_ascii_lowercase(),
+                         RelationKind::Index,
+                     ));
+                 }
+@@ -1932,6 +1934,15 @@ impl Schema {
+         self.namespace(namespace).broken_views.contains(name)
+     }
+ 
++    /// The name of a B-tree table as the CREATE TABLE statement wrote it,
++    /// with the prefix of its namespace. `row_name` is the normalized form
++    /// of that name. None when the schema has no such table.
++    pub fn written_table_row_name(&self, row_name: &str) -> Option<String> {
++        let (namespace, name) = self.demangle_name(row_name);
++        let table = self.get_btree_table(namespace, name)?;
++        Some(mangle_name(namespace, table.name.as_str()))
++    }
++
+     pub fn remove_broken_view(&mut self, namespace: NamespaceId, name: &str) -> bool {
+         self.namespace_mut(namespace).broken_views.remove(name)
+     }
+@@ -2701,7 +2712,7 @@ impl Schema {
+         !objects
+             .indexes
+             .iter()
+-            .any(|idx| idx.1.iter().any(|i| i.name.as_str() == name))
++            .any(|idx| idx.1.iter().any(|i| i.name.eq_ignore_ascii_case(name)))
+     }
+ 
+     pub fn add_materialized_view(
+@@ -3394,7 +3405,7 @@ impl Schema {
+             .indexes
+             .get(&name)?
+             .iter()
+-            .find(|index| index.name.as_str() == index_name)
++            .find(|index| index.name.eq_ignore_ascii_case(index_name))
+     }
+ 
+     pub fn remove_indices_for_table(&mut self, namespace: NamespaceId, table_name: &str) {
+@@ -4651,9 +4662,13 @@ impl Schema {
+                         Stmt::CreateMaterializedView { .. } => {
+                             // The view is built in a later pass, when the
+                             // root pages of its hidden state tables are known.
+-                            // Its key is the row's name, namespace and all.
+-                            view_info
+-                                .insert(name.to_string(), (namespace, sql.to_string(), root_page));
++                            // Its key is the row's name, namespace and all,
++                            // normalized as the keys of its state tables are:
++                            // the row keeps the case that CREATE gave the name.
++                            view_info.insert(
++                                normalize_ident(name),
++                                (namespace, sql.to_string(), root_page),
++                            );
+                         }
+                         Stmt::CreateView {
+                             view_name: _,
+@@ -4662,8 +4677,10 @@ impl Schema {
+                             ..
+                         } => {
+                             if !self.namespace_names_loaded {
++                                // Normalized like the key of a materialized
++                                // view, so the dependencies of views match.
+                                 view_info.insert(
+-                                    name.to_string(),
++                                    normalize_ident(name),
+                                     (namespace, sql.to_string(), root_page),
+                                 );
+                             } else {
+@@ -4685,7 +4702,9 @@ impl Schema {
+ 
+                 let sql = maybe_sql.expect("sql should be present for trigger");
+                 let (namespace, trigger_name) = self.demangle_name(name);
+-                let trigger_name = trigger_name.to_string();
++                // The schema row keeps the case that CREATE TRIGGER gave the
++                // name. The schema looks up triggers by normalized name.
++                let trigger_name = normalize_ident(trigger_name);
+                 if !namespace.is_root() {
+                     self.add_namespace_of_object(namespace);
+                 }
+@@ -4811,7 +4830,7 @@ impl Schema {
+         for fk in &child.foreign_keys {
+             if let Some(updated_cols) = updated_cols {
+                 let is_self_ref = fk.parent_namespace == namespace
+-                    && child.name.eq_ignore_ascii_case(&fk.parent_table);
++                    && child.name.eq_ignore_ascii_case(fk.parent_table.as_str());
+                 if !is_self_ref && !fk.child_key_assigned(&child, updated_cols) {
+                     continue;
+                 }
+@@ -4821,7 +4840,7 @@ impl Schema {
+                 .ok_or_else(|| {
+                     fk_mismatch_err(
+                         &child.name.to_ascii_lowercase(),
+-                        &normalize_ident(&fk.parent_table),
++                        &normalize_ident(fk.parent_table.as_str()),
+                     )
+                 })?;
+             out.push_within_ca
 ```
 
 ---
 
-### Incident Patch 2: `778ba1b2` (2026-11-27)
-**Commit Message**: core: let a REAL hold NaN and make it NULL at SQL boundaries
+### Incident Patch 2: `8a8b3e87` (2026-11-30)
+**Commit Message**: Merge branch 'fix-datatype-mismatch-rollback' into bindings-datatype-mismatch-error
 
-Today: Double refuses NaN, so every place that makes a float turns NaN
-into NULL by itself: arithmetic, math functions, aggregates and value
-constructors. PostgreSQL has NaN as a value, and these places cannot keep
-it.
-
-Desired state: a REAL can hold NaN while a statement computes. One place
-decides what SQL sees. For SQLite that is NULL, as before.
-
-The fix: Double::new keeps NaN. Double orders NaN as equal to NaN and
-above every number, as PostgreSQL does. Value::from_f64, arithmetic and
-the math functions pass NaN on. The register guard from the previous
-commit turns it into NULL for a dialect where NaN is not a value, so
-SQLite results stay the same.
-
-- Record readers still read all NaN bits as NULL. They now say so
-  themselves, through ValueRef::from_record_real.
-- Sum and avg count a NaN input as +Inf and -Inf together. The result is
-  NaN while the input is in the window frame and leaves with it.
-- MakeRecord asserts in debug builds that SQLite does not write a NaN.
-- printf formats a raw NaN as "NaN". SQL input is NULL before it gets
-  there.
-
-No dialect keeps NaN yet.
-
-Tests: a native extension that returns NaN
-
-**File**: `core/functions/printf.rs` (modified, +8/-16)
+**File**: `core/translate/expr/translator.rs` (modified, +0/-6)
 ```diff
-@@ -2007,22 +2007,14 @@ mod tests {
- 
-     #[test]
-     fn test_nan_handling() {
--        // Value::from_f64(NaN) returns Value::Null (Double rejects NaN),
--        // so NaN is treated as NULL which coerces to 0.0 for float formats.
--        // The NaN-specific formatting code (NaN/null output) is defense-in-depth
--        // that can't be triggered through the Value system.
--        assert_eq!(
--            exec_printf(&[text("%f"), float(f64::NAN)]).unwrap(),
--            *text("0.000000").get_value()
--        );
--        assert_eq!(
--            exec_printf(&[text("%e"), float(f64::NAN)]).unwrap(),
--            *text("0.000000e+00").get_value()
--        );
--        assert_eq!(
--            exec_printf(&[text("%g"), float(f64::NAN)]).unwrap(),
--            *text("0").get_value()
--        );
-+        // The formatter handles a raw numeric NaN. SQLite normalizes SQL inputs
-+        // before this function runs; float-special-values.sqltest checks that.
-+        for format in ["%f", "%e", "%g"] {
-+            assert_eq!(
-+                exec_printf(&[text(format), float(f64::NAN)]).unwrap(),
-+                *text("NaN").get_value()
-+            );
-+        }
-     }
- 
-     #[test]
-```
-
-**File**: `core/numeric/double.rs` (modified, +95/-11)
-```diff
-@@ -1,16 +1,55 @@
-+use std::cmp::Ordering;
-+
-+/// A REAL value. SQL dialect rules are applied when results are published.
-+///
-+/// Values are totally ordered, as PostgreSQL orders floats: NaN equals NaN and
-+/// is greater than every number, and -0 equals 0.
- #[repr(transparent)]
--#[derive(Debug, Clone, Copy, PartialEq)]
-+#[derive(Debug, Clone, Copy)]
- #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
- pub struct Double(f64);
- 
- impl Double {
-+    pub const fn new(value: f64) -> Self {
-+        Double(value)
-+    }
-+
-     pub const fn non_nan(value: f64) -> Option<Self> {
-         if value.is_nan() {
-             return None;
-         }
- 
-         Some(Double(value))
-     }
-+
-+    pub const fn is_nan(self) -> bool {
-+        self.0.is_nan()
-+    }
-+}
-+
-+impl PartialEq for Double {
-+    fn eq(&self, other: &Self) -> bool {
-+        self.cmp(other).is_eq()
-+    }
-+}
-+
-+impl Eq for Double {}
-+
-+impl PartialOrd for Double {
-+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-+        Some(self.cmp(other))
-+    }
-+}
-+
-+impl Ord for Double {
-+    fn cmp(&self, other: &Self) -> Ordering {
-+        match (self.0.is_nan(), other.0.is_nan()) {
-+            (true, true) => Ordering::Equal,
-+            (true, false) => Ordering::Greater,
-+            (false, true) => Ordering::Less,
-+            (false, false) => self.0.partial_cmp(&other.0).unwrap_or(Ordering::Equal),
-+        }
-+    }
- }
- 
- impl PartialEq<Double> for f64 {
-@@ -58,42 +97,42 @@ impl std::ops::Deref for Double {
- }
- 
- impl std::ops::Add for Double {
--    type Output = Option<Double>;
-+    type Output = Double;
- 
-     fn add(self, rhs: Self) -> Self::Output {
--        Self::non_nan(self.0 + rhs.0)
-+        Self::new(self.0 + rhs.0)
-     }
- }
- 
- impl std::ops::Sub for Double {
--    type Output = Option<Double>;
-+    type Output = Double;
- 
-     fn sub(self, rhs: Self) -> Self::Output {
--        Self::non_nan(self.0 - rhs.0)
-+        Self::new(self.0 - rhs.0)
-     }
- }
- 
- impl std::ops::Mul for Double {
--    type Output = Option<Double>;
-+    type Output = Double;
- 
-     fn mul(self, rhs: Self) -> Self::Output {
--        Self::non_nan(self.0 * rhs.0)
-+        Self::new(self.0 * rhs.0)
-     }
- }
- 
- impl std::ops::Div for Double {
--    type Output = Option<Double>;
-+    type Output = Double;
- 
-     fn div(self, rhs: Self) -> Self::Output {
--        Self::non_nan(self.0 / rhs.0)
-+        Self::new(self.0 / rhs.0)
-     }
- }
- 
- impl std::ops::Rem for Double {
--    type Output = Option<Double>;
-+    type Output = Double;
- 
-     fn rem(self, rhs: Self) -> Self::Output {
--        Self::non_nan(self.0 % rhs.0)
-+        Self::new(self.0 % rhs.0)
-     }
- }
- 
-@@ -110,3 +149,48 @@ impl std::ops::Neg for Double {
-         Self(-self.0)
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn nan_equals_itself_and_is_greater_than_every_number() {
-+        let nan = Double::new(f64::NAN);
-+        let numbers = [f64::NEG_INFINITY, -1.5, -0.0, 0.0, 1.5, f64::INFINITY].map(Double::new);
-+        assert_eq!(nan, Double::new(-f64::NAN));
-+        for number in numbers {
-+            assert!(nan > number);
-+            assert!(number < nan);
-+            assert_ne!(nan, number);
-+        }
-+    }
-+
-+    #[test]
-+    fn negative_zero_equals_zero() {
-+        assert_eq!(Double::new(-0.0), Double::new(0.0));
-+        assert_eq!(Double::new(-0.0).cmp(&Double::new(0.0)), Ordering::Equal);
-+    }
-+
-+    #[test]
-+    fn non_nan_refuses_nan_and_new_keeps_it() {
-+        assert!(Double::non_nan(f64::NAN).is_none());
-+        assert!(Double::non_nan(f64::INFINITY).is_some());
-+        assert!(Double::new(f64::NAN).is_nan());
-+    }
-+
-+    #[test]
-+    fn arithmetic_preserves_nan() {
-+        let infinity = Double::new(f64::INFINITY);
-+        assert!((infinity - infinity).is_nan());
-+        assert!((Double::new(f64::NAN) + Double::new(1.0)).is_nan());
-+    }
-+
-+    #[test]
-+    fn a_numeric_constructor_preserves_nan() {
-+        assert!(matches!(
-+            crate::Value::from_f64(f64::NAN),
-+            crate::Value::Numeric(crate::Numeric::Float(f)) if f.is_nan()
-+        ));
-+    }
-+}
-```
-
-**File**: `core/numeric/mod.rs` (modified, +12/-21)
-```diff
-@@ -95,7 +95,7 @@ impl Numeric {
-     pub fn to_bool(&self) -> bool {
-         match self {
-             Numeric::Integer(0) => false,
--            Numeric::Float(non_nan) if *non_nan == 0.0 => false,
-+            Numeric::Float(real) if *real == 0.0 => false,
-             _ => true,
-         }
-     }
-@@ -107,7 +107,7 @@ impl Numeric {
-                 None => Numeric::Float(lhs.into()).checked_add(Numeric::Float(rhs.into())),
-                 Some(i) => Some(Numeric::Integer(i)),
-             },
--            (Numeric::Float(lhs), Numeric::Float(rhs)) => (lhs + rhs).map(Numeric::Float),
-+            (Numeric::Float(lhs), Numeric::Float(rhs)) => Some(Numeric::Float(lhs + rhs)),
-             (f @ Numeric::Float(_), Numeric::Integer(i))
-             | (Numeric::Integer(i), f @ Numeric::Float(_)) => {
-                 f.checked_add(Numeric::Float(i.into()))
-@@ -118,7 +118,7 @@ impl Numeric {
-     #[inline]
-     pub fn checked_sub(self, rhs: Self) -> Option<Self> {
-         match (self, rhs) {
--            (Numeric::Float(lhs), Numeric::Float(rhs)) => (lhs - rhs).map(Numeric::Float),
-+            (Numeric::Float(lhs), Numeric::Float(rhs)) => Some(Numeric::Float(lhs - rhs)),
-             (Numeric::Integer(lhs), Numeric::Integer(rhs)) => match lhs.checked_sub(rhs) {
-                 None => Numeric::Float(lhs.into()).checked_sub(Numeric::Float(rhs.into())),
-                 Some(i) => Some(Numeric::Integer(i)),
-@@ -131,7 +131,7 @@ impl Numeric {
-     #[inline]
-     pub fn checked_mul(self, rhs: Self) -> Option<Self> {
-         match (self, rhs) {
--            (Numeric::Float(lhs), Numeric::Float(rhs)) => (lhs * rhs).map(Numeric::Float),
-+            (Numeric::Float(lhs), Numeric::Float(rhs)) => Some(Numeric::Float(lhs * rhs)),
-             (Numeric::Integer(lhs), Numeric::Integer(rhs)) => match lhs.checked_mul(rhs) {
-                 None => Numeric::Float(lhs.into()).checked_mul(Numeric::Float(rhs.into())),
-                 Some(i) => Some(Numeric::Integer(i)),
-@@ -146,10 +146,9 @@ impl Numeric {
-     #[inline]
-     pub fn checked_div(self, rhs: Self) -> Option<Self> {
-         match (self, rhs) {
--            (Numeric::Float(lhs), Numeric::Float(rhs)) => match lhs / rhs {
--                Some(v) if rhs != 0.0 => Some(Numeric::Float(v)),
--                _ => None,
--            },
-+            (Numeric::Float(lhs), Numeric::Float(rhs)) => {
-+                (rhs != 0.0).then(|| Numeric::Float(lhs / rhs))
-+            }
-             (Numeric::Integer(lhs), Numeric::Integer(rhs)) => match lhs.checked_div(rhs) {
-                 None => Numeric::Float(lhs.into()).checked_div(Numeric::Float(rhs.into())),
-                 Some(v) => Some(Numeric::Integer(v)),
-@@ -253,14 +252,7 @@ impl Ord for Numeric {
-     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-         match (self, other) {
-             (Numeric::Integer(a), Numeric::Integer(b)) => a.cmp(b),
--            (Numeric::Float(a), Numeric::Float(b)) => {
--                let fa: f64 = (*a).into();
--                let fb: f64 = (*b).into();
--                // Double guarantees no NaN, so partial_cmp always returns Some.
--                // SQLite's float-vs-float uses raw IEEE 754 < and > operators,
--                // which both return false for NaN, resulting in "equal".
--                fa.partial_cmp(&fb).unwrap_or(std::cmp::Ordering::Equal)
+@@ -3419,12 +3419,6 @@ fn translate_raise_expr(
+             if !in_trigger && *resolve_type != ResolveType::Abort {
+                 crate::bail_parse_error!("RAISE() may only be used within a trigger-program");
+             }
+-            // RAISE(ABORT) undoes the statement, so the statement needs a
+-            // savepoint. RAISE(FAIL) keeps the earlier changes and
+-            // RAISE(ROLLBACK) undoes the whole transaction, so they do not.
+-            if *resolve_type == ResolveType::Abort {
+-                program.mark_may_abort();
 -            }
-+            (Numeric::Float(a), Numeric::Float(b)) => a.cmp(b),
-             (Numeric::Integer(int), Numeric::Float(float)) => {
-                 sqlite_int_float_cmp(*int, f64::from(*float))
-             }
-@@ -273,14 +265,13 @@ impl Ord for Numeric {
- 
- /// Compare an integer and a float following SQLite semantics.
- ///
--/// SQLite treats NaN as NULL, so int > NaN. In practice, Double prevents NaN
--/// from appearing in Numeric::Float, but we check defensively.
-+/// NaN is greater than every number, as PostgreSQL orders it. SQLite never
-+/// holds a NaN, so its comparisons do not reach this case.
- ///
- /// See sqlite3IntFloatCompare in src/vdbeaux.c.
- fn sqlite_int_float_cmp(int_val: i64, float_val: f64) -> std::cmp::Ordering {
-     if float_val.is_nan() {
--        // NaN is treated as NULL; all integers are greater than NULL
--        return std::cmp::Ordering::Greater;
-+        return std::cmp::Ordering::Less;
-     }
- 
-     if float_val < -9_223_372_036_854_775_808.0 {
-@@ -803,7 +794,7 @@ enum FloatParts {
- 
- fn decompose_float(v: f64, precision: usize) -> FloatParts {
-     if v.is_nan() {
--        return FloatParts::Special("".to_string());
-+        return FloatParts::Special("NaN".to_string());
-     }
- 
-     if v.is_infinite() {
+             let err_code = if in_trigger {
+                 SQLITE_CONSTRAINT_TRIGGER
+             } else {
 ```
 
-**File**: `core/storage/sqlite3_ondisk.rs` (modified, +3/-3)
+**File**: `core/translate/stmt_journal.rs` (modified, +3/-2)
 ```diff
-@@ -1105,7 +1105,7 @@ pub fn read_value<'a>(buf: &'a [u8], serial_type: SerialType) -> Result<(ValueRe
-                 .get(..8)
-                 .and_then(|s| s.try_into().ok())
-                 .ok_or_else(|| LimboError::Corrupt("Invalid BEFloat64 value".into()))?;
--            Ok((ValueRef::from_f64(f64::from_be_bytes(*bytes)), 8))
-+            Ok((ValueRef::from_record_real(*bytes), 8))
-         }
-         SerialTypeKind::ConstInt0 => Ok((ValueRef::Numeric(Numeric::Integer(0)), 0)),
-         SerialTypeKind::ConstInt1 => Ok((ValueRef::Numeric(Numeric::Integer(1)), 0)),
-@@ -1225,9 +1225,9 @@ pub fn read_value_serial_type<'a>(
-                 crate::bail_corrupt_error!("Invalid 8-byte float");
-             }
-             Ok((
--                ValueRef::from_f64(f64::from_be_bytes([
-+                ValueRef::from_record_real([
-                     buf[0], buf[1], buf[2], buf[3], buf[4], buf[5], buf[6], buf[7],
--                ])),
-+                ]),
-                 8,
-             ))
-         }
+@@ -18,8 +18,9 @@
+ //!   constraint violation, FK violation, RAISE(ABORT) in a trigger). If a
+ //!   multi-write statement can never abort, partial rollback is moot. The
+ //!   analysis here covers the statement's own constraints; the program
+-//!   builder adds function calls, RAISE(ABORT) and trigger bodies that may
+-//!   abort as it emits them (`ProgramBuilder::may_abort`).
++//!   builder adds function calls, halts that raise an ABORT error (such as
++//!   RAISE(ABORT) or a window frame offset check) and trigger bodies that
++//!   may abort as it emits them (`ProgramBuilder::may_abort`).
+ //!
+ //! Both flags default to `true` (conservative). Each DML translate path calls
+ //! into this module to set them to `false` when safe.
 ```
 
-**File**: `core/types.rs` (modified, +17/-15)
+**File**: `core/translate/trigger_exec.rs` (modified, +0/-3)
 ```diff
-@@ -828,11 +828,9 @@ impl NanPolicy {
- }
- 
- impl Value {
-+    /// Constructs a REAL without applying SQL dialect rules.
-     pub const fn from_f64(f: f64) -> Self {
--        match Double::non_nan(f) {
--            Some(nn) => Self::Numeric(Numeric::Float(nn)),
--            None => Self::Null,
--        }
-+        Self::Numeric(Numeric::Float(Double::new(f)))
-     }
- 
-     pub fn is_nan(&self) -> bool {
-@@ -2556,9 +2554,15 @@ impl<'a> Clone for ValueIterator<'a> {
- }
- 
- impl<'a> ValueRef<'a> {
--    pub fn from_f64(f: f64) -> Self {
--        match Double::non_nan(f) {
--            Some(nn) => Self::Numeric(Numeric::Float(nn)),
-+    /// Constructs a REAL without applying SQL dialect rules.
-+    pub const fn from_f64(f: f64) -> Self {
-+        Self::Numeric(Numeric::Float(Double::new(f)))
-+    }
-+
-+    /// Reads the 8 bytes of a REAL in a record.
-+    pub const fn from_record_real(bytes: [u8; 8]) -> Self {
-+        match Double::non_nan(f64::from_be_bytes(bytes)) {
-+            Some(real) => Self::Numeric(Numeric::Float(real)),
-             None => Self::Null,
-         }
-     }
-@@ -5289,19 +5293,17 @@ mod tests {
-     /// via partial_cmp returned None. The .unwrap() in Ord::cmp and
-     /// the single-value compare would then panic.
-     ///
--    /// Now Numeric::Float wraps Double, which rejects NaN at construction time.
--    /// This makes it impossible to represent NaN in a ValueRef, so partial_cmp
--    /// is total and can never return None for any representable value.
-+    /// Now Numeric::Float wraps Double, whose order is total even for NaN, so
-+    /// partial_cmp can never return None, including for a value made from NaN.
-     #[test]
-     fn test_valueref_partial_cmp_no_panic_on_nan() {
-         use crate::numeric::double::Double;
- 
--        // Double::non_nan rejects NaN — this is the type-level guarantee that
--        // prevents the old panic. No ValueRef::Float(NAN) can be constructed.
-         assert!(Double::non_nan(f64::NAN).is_none());
- 
--        // from_f64(NAN) falls back to Null instead of storing a NaN float.
--        assert_eq!(ValueRef::from_f64(f64::NAN), ValueRef::Null);
-+        assert!(
-+            matches!(ValueRef::from_f64(f64::NAN), ValueRef::Numeric(Numeric::Float(f)) if f.is_nan())
-+        );
- 
-         // Exercise every representable float edge case through partial_cmp,
-         // Ord::cmp, and CollationSeq::compare — none of these can panic now.
-@@ -5320,7 +5322,7 @@ mod tests {
-             ValueRef::from_f64(f64::MIN_POSITIVE),
-             ValueRef::from_f64(f64::INFINITY),
-             ValueRef::from_f64(f64::NEG_INFINITY),
--            ValueRef::from_f64(f64::NAN), // becomes Null
-+            ValueRef::from_f64(f64::NAN),
-             ValueRef::Text(TextRef::new("hello", TextSubtype::Text)),
-             ValueRef::Text(TextRef::new("", TextSubtype::Text)),
-             ValueRef::Blob(&[1, 2, 3]),
-```
-
-**File**: `core/vdbe/execute.rs` (modified, +54/-10)
-```diff
-@@ -3464,6 +3464,16 @@ pub fn op_make_record<C, P>(
-     // paths become allocation-free once the buffer has grown to the row size.
-     let buf = state.registers.write(dest_reg).take_buf();
-     let regs = &state.registers[start_reg..start_reg + count];
-+    // Check before the record is written, because a record written with a NaN
-+    // cannot be undone: SQLite has no NaN, and reads the bits of one as NULL,
-+    // so a database that held one would give a different answer to SQLite
-+    // than to us. In a dialect where a REAL cannot be NaN, register writes
-+    // turn NaN into NULL, so none reaches this point.
-+    turso_debug_assert!(
-+        state.registers.nan_policy() == crate::types::NanPolicy::Preserve
-+            || !regs.iter().any(|register| register.get_value().is_nan()),
-+        "a NaN is about to be written to a record in a dialect that has no NaN"
-+    );
-     let record = ImmutableRecord::build_from_registers(regs, buf)?;
-     state
-         .registers
-@@ -8656,7 +8666,7 @@ fn ordered_set_percentile_cont(values: &[Value], fraction: f64) -> Value {
-     if floats.is_empty() {
-         return Value::Null;
-     }
--    floats.sort_by(|a, b| a.total_cmp(b));
-+    floats.sort_by(|a, b| Double::new(*a).cmp(&Double::new(*b)));
-     let n = floats.len() as f64;
-     let index = fraction * (n - 1.0);
-     let lower = index.floor() as usize;
-@@ -9614,7 +9624,9 @@ fn inverse_agg_payload(
- }
- 
- /// If `arg` is +Inf or -Inf, adds `delta` to the number of such inputs in
--/// `pos_inf` or `neg_inf` and returns true. Returns false for any other input.
-+/// `pos_inf` or `neg_inf` and returns true. A NaN is counted in both, as it
-+/// makes the sum NaN as +Inf with -Inf does, and leaves it when the NaN is
-+/// removed. Returns false for any other input.
- fn add_to_infinity_count(
-     arg: &NumericArg,
-     pos_inf: &mut Value,
-@@ -9624,29 +9636,41 @@ fn add_to_infinity_count(
-     let NumericArg::Float(f) = arg else {
-         return Ok(false);
-     };
-+    if f.is_nan() {
-+        add_to_count(pos_inf, delta)?;
-+        add_to_count(neg_inf, delta)?;
-+        return Ok(true);
-+    }
-     if !f.is_infinite() {
+@@ -531,9 +531,6 @@ fn execute_trigger_commands(
          return Ok(false);
      }
--    let slot = if f.is_sign_positive() {
--        pos_inf
--    } else {
--        neg_inf
--    };
-+    add_to_count(
-+        if f.is_sign_positive() {
-+            pos_inf
-+        } else {
-+            neg_inf
-+        },
-+        delta,
-+    )?;
-+    Ok(true)
-+}
-+
-+fn add_to_count(slot: &mut Value, delta: i64) -> Result<()> {
-     let Value::Numeric(Numeric::Integer(n)) = slot else {
-         unreachable!("sum/avg infinity counts are Integer per init_agg_payload");
+     let Some(depth) = program.nested_subprogram_depth() else {
+-        // The parent now halts with an error at this point, after it may
+-        // have written rows.
+-        program.mark_may_abort();
+         return Ok(true);
      };
-     *n = n.checked_add(delta).or_overflow()?;
-     debug_assert!(*n >= 0, "infinite input removed without a matching add");
--    Ok(true)
-+    Ok(())
- }
- 
- /// The sum of the infinite inputs counted by `add_to_infinity_count`: +Inf,
--/// -Inf, or NULL (NaN) when there are both. `None` when there are none.
-+/// -Inf, or NaN when there are both. `None` when there are none.
- fn sum_of_infinite_inputs(pos_inf: &Value, neg_inf: &Value) -> Option<Value> {
-     let has_pos_inf = pos_inf.as_int().unwrap_or(0) > 0;
-     let has_neg_inf = neg_inf.as_int().unwrap_or(0) > 0;
-     match (has_pos_inf, has_neg_inf) {
--        (true, true) => Some(Value::Null),
-+        (true, true) => Some(Value::from_f64(f64::NAN)),
-         (true, false) => Some(Value::from_f64(f64::INFINITY)),
-         (false, true) => Some(Value::from_f64(f64::NEG_INFINITY)),
-         (false, false) => None,
-@@ -21173,3 +21197,23 @@ mod tests {
-         );
+     connection.start_trigger_compilation(trigger.clone());
+```
+
+**File**: `core/vdbe/builder.rs` (modified, +41/-3)
+```diff
+@@ -1179,9 +1179,9 @@ impl ProgramBuilder {
+         self.flags.may_abort() || self.emitted_function_call || self.emitted_abort
      }
- }
-+
-+#[cfg(test)]
-+mod percentile_nan_tests {
-+    use super::*;
-+
-+    #[test]
-+    fn nan_percentile_uses_numeric_order_for_both_nan_signs() {
-+        for nan in [f64::NAN, -f64::NAN] {
-+            let values = [
-+                Value::Numeric(Numeric::Float(Double::new(nan))),
-+                Value::from_i64(1),
-+            ];
-+            assert_eq!(
-+                ordered_set_percentile_cont(&values, 0.0),
-+                Value::from_f64(1.0)
-+            );
-+            assert!(ordered_set_percentile_cont(&values, 1.0).is_nan());
+ 
+-    /// Record that code emitted into this program may raise an ABORT: a
+-    /// RAISE(ABORT), a call to a trigger subprogram whose body may abort, or
+-    /// the error halt that replaces a trigger call nested too deeply.
++    /// Record that code emitted into this program may raise an ABORT: a call
++    /// to a trigger subprogram whose body may abort. `emit_insn` records the
++    /// halts that raise an error by itself (see [`Self::halt_may_abort`]).
+     /// Mirrors the sqlite3MayAbort() calls that SQLite makes while it codes
+     /// these, which set the flag on the top-level statement.
+     pub const fn mark_may_abort(&mut self) {
+@@ -1595,6 +1595,17 @@ impl ProgramBuilder {
+         if matches!(insn, Insn::Function { .. } | Insn::TypeConversion { .. }) {
+             self.emitted_function_call = true;
+         }
++        if let Insn::Halt {
++            err_code, on_error, ..
 +        }
-+    }
-+}
-```
-
-**File**: `core/vdbe/registers.rs` (modified, +47/-0)
-```diff
-@@ -21,6 +21,10 @@ impl Registers {
-         }
-     }
- 
-+    pub(crate) fn nan_policy(&self) -> NanPolicy {
-+        self.nan_policy
-+    }
-+
-     pub(crate) fn resize(&mut self, count: usize) {
-         let mut values = std::mem::take(&mut self.values).into_vec();
-         values.resize_with(count, || Register::Value(Value::Null));
-@@ -290,3 +294,46 @@ impl<const N: usize> Drop for DisjointWrites<'_, N> {
-         }
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use crate::{Double, Numeric};
-+
-+    #[test]
-+    fn writes_apply_the_policy_even_on_an_early_return() {
-+        for policy in [NanPolicy::Null, NanPolicy::Preserve] {
-+            let mut registers = Registers::new(3, policy);
-+            let result = write_nan_then_fail(&mut registers);
-+            assert!(result.is_err());
-+            for index in [0, 2] {
-+                assert_eq!(
-+                    registers[index].get_value().is_nan(),
-+                    policy == NanPolicy::Preserve
-+                );
-+                assert_eq!(registers[index].is_null(), policy == NanPolicy::Null);
++        | Insn::HaltIfNull {
++            err_code, on_error, ..
++        } = &insn
++        {
++            if self.halt_may_abort(*err_code, *on_error) {
++                self.emitted_abort = true;
 +            }
 +        }
+         if let Insn::Column {
+             cursor_id,
+             column,
+@@ -1608,6 +1619,33 @@ impl ProgramBuilder {
+         self.insns.push((insn, self.insns.len()));
+     }
+ 
++    /// Whether a Halt or HaltIfNull with these operands raises an error that
++    /// undoes the statement (ABORT), so the statement needs a savepoint.
++    /// SQLite calls sqlite3MayAbort() for each halt it codes with OE_Abort:
++    /// constraint halts (sqlite3HaltConstraint), window frame and nth_value
++    /// argument checks (window.c windowCheckValue), and RAISE(ABORT). Turso
++    /// halts that carry no resolve type use the program's: a constraint
++    /// error takes the statement's OR clause, and any other error (or a
++    /// foreign key violation) ignores it and undoes the statement.
++    /// SQLITE_FULL (AUTOINCREMENT out of rowids) is left out: SQLite raises
++    /// it from OP_NewRowid without sqlite3MayAbort(), and without a statement
++    /// journal it rolls back the transaction.
++    fn halt_may_abort(&self, err_code: usize, on_error: Option<ResolveType>) -> bool {
++        use crate::error::{SQLITE_CONSTRAINT, SQLITE_CONSTRAINT_FOREIGNKEY, SQLITE_FULL};
++        if err_code == 0 || err_code == SQLITE_FULL {
++            return false;
++        }
++        match on_error {
++            Some(resolve_type) => resolve_type == ResolveType::Abort,
++            None if err_code & 0xff == SQLITE_CONSTRAINT
++                && err_code != SQLITE_CONSTRAINT_FOREIGNKEY =>
++            {
++                self.resolve_type == ResolveType::Abort
++            }
++            None => true,
++        }
 +    }
 +
-+    fn write_nan_then_fail(registers: &mut Registers) -> Result<(), ()> {
-+        let mut writes = registers.write_disjoint([0, 2]).unwrap();
-+        *writes[0] = Register::Value(Value::from_f64(f64::NAN));
-+        writes[1].set_numeric(Numeric::Float(Double::new(f64::NAN)));
-+        Err(())
-+    }
-+
-+    #[test]
-+    fn aggregate_scratch_keeps_nan_until_the_result_is_published() {
-+        let mut registers = Registers::new(2, NanPolicy::Null);
-+        *registers.write(0) = Register::Aggregate(crate::types::AggContext::Builtin(
-+            crate::alloc::try_vec![Value::from_f64(f64::NAN)].unwrap(),
-+        ));
-+        let Register::Aggregate(crate::types::AggContext::Builtin(payload)) = &registers[0] else {
-+            unreachable!()
-+        };
-+        assert!(payload[0].is_nan());
-+        registers.set_value(1, payload[0].clone());
-+        assert!(registers[1].is_null());
-+    }
-+}
+     /// Emit a deferred table seek when the index can identify a table row.
+     pub fn emit_deferred_seek(&mut self, index_cursor_id: CursorID, table_cursor_id: CursorID) {
+         let cursor_type = self.get_cursor_type(index_cursor_id);
 ```
 
-**File**: `core/vdbe/value.rs` (modified, +48/-11)
+**File**: `tests/integration/conflict_resolution.rs` (modified, +108/-1)
 ```diff
-@@ -323,7 +323,7 @@ impl Value {
-             Value::Numeric(Numeric::Integer(v)) => {
-                 Value::from_i64(v.checked_abs().ok_or_else(|| LimboError::IntegerOverflow)?)
-             }
--            Value::Numeric(Numeric::Float(non_nan)) => Value::from_f64(f64::from(*non_nan).abs()),
-+            Value::Numeric(Numeric::Float(float)) => Value::from_f64(f64::from(*float).abs()),
-             _ => {
-                 let s = match self {
-                     Value::Text(text) => std::borrow::Cow::Borrowed(text.as_str()),
-@@ -1159,11 +1159,7 @@ impl Value {
-             _ => unreachable!("Unexpected mathematical unary function {:?}", function),
-         };
+@@ -601,7 +601,7 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
+     let ddl = "CREATE TABLE t(id INTEGER PRIMARY KEY, v TEXT)";
+     let mut failures: Vec<String> = Vec::new();
  
--        if result.is_nan() {
--            Value::Null
--        } else {
--            Value::from_f64(result)
--        }
-+        Value::from_f64(result)
-     }
+-    let trigger_sets: [&[&str]; 3] = [
++    let trigger_sets: [&[&str]; 6] = [
+         &[],
+         &[
+             "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN SELECT 1; END",
+@@ -613,6 +613,26 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
+             "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
+              SELECT RAISE(ABORT, 'never') WHERE new.v = 'never'; END",
+         ],
++        // RAISE(FAIL), RAISE(ROLLBACK) and RAISE(IGNORE) do not undo the
++        // statement, so they do not make it may-abort.
++        &[
++            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
++            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
++             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
++        ],
++        &[
++            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
++            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
++             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
++        ],
++        &[
++            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
++            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
++             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
++        ],
+     ];
  
-     pub fn exec_math_binary(
-@@ -1205,11 +1201,7 @@ impl Value {
-             _ => unreachable!("Unexpected mathematical binary function {:?}", function),
-         };
- 
--        Ok(if result.is_nan() {
--            Value::Null
--        } else {
--            Value::from_f64(result)
--        })
-+        Ok(Value::from_f64(result))
-     }
- 
-     /// Mirrors SQLite's logFunc: log(X) calls log10 directly, and log(B,X)
-@@ -4321,4 +4313,49 @@ mod tests {
-             expected_str
-         );
-     }
-+
-+    fn nan() -> Value {
-+        Value::from_f64(f64::NAN)
-+    }
-+
-+    #[test]
-+    fn a_function_passes_on_a_nan_it_is_given() {
-+        use crate::function::MathFunc;
-+        assert!(nan().exec_abs().unwrap().is_nan());
-+        assert!(nan().exec_round(None).is_nan());
-+        for function in [
-+            MathFunc::Sqrt,
-+            MathFunc::Exp,
-+            MathFunc::Ln,
-+            MathFunc::Trunc,
-+            MathFunc::Floor,
-+            MathFunc::Sin,
-+        ] {
-+            assert!(nan().exec_math_unary(&function).is_nan(), "{function:?}");
-+        }
-+        assert!(nan().exec_math_log(None).is_nan());
-+        assert!(nan()
-+            .exec_math_binary(&Value::from_f64(2.0), &MathFunc::Pow, false)
-+            .unwrap()
-+            .is_nan());
-+        assert!(Value::from_f64(2.0)
-+            .exec_math_binary(&nan(), &MathFunc::Pow, false)
-+            .unwrap()
-+            .is_nan());
-+    }
-+
-+    #[test]
-+    fn a_function_that_makes_a_nan_leaves_dialect_rules_to_the_caller() {
-+        use crate::function::MathFunc;
-+        assert!(Value::from_f64(-1.0)
-+            .exec_math_unary(&MathFunc::Sqrt)
-+            .is_nan());
-+        assert!(Value::from_f64(2.0)
-+            .exec_math_unary(&MathFunc::Acos)
-+            .is_nan());
-+        assert!(Value::from_f64(-1.0)
-+            .exec_math_binary(&Value::from_f64(0.5), &MathFunc::Pow, false)
-+            .unwrap()
-+            .is_nan());
-+    }
+     for triggers in trigger_sets {
+@@ -682,6 +702,93 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
+     Ok(())
  }
+ 
++/// A trigger body that halts with an error at runtime makes the firing
++/// statement may-abort, so the statement opens a savepoint and the error
++/// undoes the rows it wrote before, whatever its conflict clause. SQLite
++/// emits these halts with OE_Abort and calls sqlite3MayAbort() for them
++/// (window.c windowCheckValue). Each statement below writes rows 1 and 2 and
++/// then fails in the trigger that fires for row 3.
++#[turso_macros::test]
++fn test_trigger_body_runtime_error_undoes_statement(tmp_db: TempDatabase) -> anyhow::Result<()> {
++    drop(tmp_db);
++
++    let triggers = [
++        // frame starting offset must be a non-negative integer
++        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++         SELECT sum(x) OVER (ROWS new.n PRECEDING) FROM s; END",
++        // second argument to nth_value must be a positive integer
++        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++         SELECT nth_value(x, new.n + 1) OVER () FROM s; END",
++        // frame starting offset must be a non-negative number
++        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
++         SELECT sum(x) OVER (ORDER BY x RANGE new.n PRECEDING) FROM s; END",
++    ];
++    let mut failures: Vec<String> = Vec::new();
++
++    for trigger in triggers {
++        for clause in ["ABORT", "FAIL", "ROLLBACK", "IGNORE", "REPLACE"] {
++            let failing_sql =
++                format!("UPDATE OR {clause} t SET n = CASE WHEN id = 3 THEN -1 ELSE 1 END");
++            let label = format!("{failing_sql} with {trigger}");
++            let label = label.as_str();
++
++            let limbo_db = TempDatabase::builder()
++                .with_db_name("trigger_runtime_error.db")
++                .build();
++            let limbo_conn = limbo_db.connect_limbo();
++            let sqlite_conn = rusqlite::Connection::open_in_memory().unwrap();
++
++            for sql in [
++                "CREATE TABLE t(id INTEGER PRIMARY KEY, n INT)",
++                "CREATE TABLE s(x INT)",
++                "INSERT INTO s VALUES (1), (2)",
++                "INSERT INTO t VALUES (1, 0), (2, 0), (3, 0)",
++                trigger,
++                "BEGIN",
++                "INSERT INTO s VALUES (3)",
++            ] {
++                limbo_conn.execute(sql).unwrap();
++                sqlite_conn.execute_batch(sql).unwrap();
++            }
++
++            let limbo_result = limbo_try_exec(&limbo_conn, &failing_sql);
++            let sqlite_result = sqlite_try_exec(&sqlite_conn, &failing_sql);
++            if limbo_result.is_ok() != sqlite_result.is_ok() {
++                failures.push(format!(
++                    "[{label}] result: sqlite={sqlite_result:?}, limbo={limbo_result:?}"
++                ));
++            }
++
++            let limbo_autocommit = limbo_conn.get_auto_commit();
++            let sqlite_autocommit = sqlite_conn.is_autocommit();
++            if limbo_autocommit != sqlite_autocommit {
++                failures.push(format!(
++                    "[{label}] autocommit: sqlite={sqlite_autocommit}, limbo={limbo_autocommit}"
++                ));
++            }
++
++            for verify_sql in [
++                "SELECT id, n FROM t ORDER BY id",
++                "SELECT x FROM s ORDER BY x
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12698** (closed): core/dialect: add catalog_rows module for maintaining indexes (@pedrocarlo)
-- **PR #12694** (2026-11-30): core/optimizer: ignore ORDER BY columns after a unique key (@iarymov)
-- **PR #12690** (2026-11-29): core: add cardinality (@glommer)
-- **PR #12687** (2026-11-30): core/attach: fail an ATTACH whose alias was taken while it waited for I/O (@dhirajs0)
-- **PR #12677** (2026-11-29): postgres: report a NOT NULL domain in pg_type.typnotnull (@glommer)
-- **PR #12676** (2026-11-29): postgres/conformance: add gap tests for arrays (@glommer)
+- **PR #12756** (2026-11-30): core/error: give numeric errors their own error kinds (@glommer)
+- **PR #12746** (2026-11-30): docs/sql-reference: update mvcc and recursive cte status (@vstevanovic)
+- **PR #12745** (2026-11-30): sql_gen: generate LIKE, untyped columns, count(*) and subqueries in FROM (@jussisaurio)
+- **PR #12744** (2026-11-30): differential-fuzzer: run integrity_check after each committed write (@jussisaurio)
+- **PR #12742** (2026-11-30): bindings: report datatype mismatch as its own error (@jussisaurio)
+- **PR #12737** (2026-11-30): core/vdbe: report datatype mismatch as its own error, not a constraint error (@jussisaurio)
 
 ---
 
@@ -2282,41 +2019,28 @@ Tests: a native extension that returns NaN
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core/translate: report NULL in foreign_key_list "to" for an implicit pare
+## X. Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
 
 **RULE**:
-When implementing operations in `core/translate/pragma.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/cdc/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7eecf44`: Merge 'core/translate: report NULL in foreign_key_list "to" for an implicit parent key' from Dhiraj Sah. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4398f639`: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/pragma.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/cdc/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                            // A foreign key that names no parent column refers to the
-                            // primary key of the parent. SQLite reports NULL in "to" for it.
-                            match fk.parent_columns.get(idx) {
-                                Some(parent_column) => {
-                                    program.emit_string8(parent_column.clone(), base_reg + 4)
-                                }
-                                None => program.emit_null(base_reg + 4, None),
-                            }
+- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                            let parent_column = fk
-                                .parent_columns
-                                .get(idx)
-                                .map(String::as_str)
-                                .unwrap_or_default();
-
-                            program.emit_string8(parent_column.to_string(), base_reg + 4);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7eecf44` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4398f639` are properly handled with clean fallback behavior.

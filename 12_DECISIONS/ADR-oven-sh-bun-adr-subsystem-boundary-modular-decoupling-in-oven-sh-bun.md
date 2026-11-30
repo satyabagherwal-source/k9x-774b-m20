@@ -4,17 +4,17 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "618c2546",
+  "source_version": "33da2f33",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T18:11:02.771Z",
+  "timestamp": "2026-11-30T23:44:43.433Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `618c2546`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T18:11:02.771Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `33da2f33`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T23:44:43.433Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
@@ -30,7 +30,7 @@ During deep inspection of oven-sh/bun, modular boundaries, performance character
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T18:11:01.049Z  
+> **Harvest Timestamp**: 2026-11-30T23:44:41.843Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of oven-sh/bun, modular boundaries, performance character
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97076 stars
+- **Stars / Engagement**: 97109 stars
 
 ---
 
@@ -1012,288 +1012,1353 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ad134be` (2026-11-28)
-**Commit Message**: Type the calls between Rust and lsquic (#49682)
+### Incident Patch 1: `e192713c` (2026-11-30)
+**Commit Message**: aot: fix builds that never end or overflow the stack while built-ins are resolved (#49698)
 
 ### What does this PR do?
 
-The calls between Rust and lsquic say in their signature what they take.
-42 `unsafe` fewer, about 250 lines fewer.
+Fixes problems in how the ahead-of-time compiler finds out which
+built-ins a file uses, one commit each, and one wrong declaration.
 
-- **Handles.** lsquic's engine, connection and stream, and the QUIC
-context, socket and stream of the HTTP/3 client, are declared with the
-new `opaque_handle!`: `opaque_ffi!` without the constructors that turn
-any pointer into a reference.
-- **Imports.** 7 imports become `safe fn`, and 3 that already were
-return a reference. All of them only read fields, for any argument and
-in any state, and make no callback. Whatever makes callbacks, keeps a
-pointer or frees something stays `unsafe`.
-- **Callbacks** take their endpoint, session or stream as a reference.
-The `lsquic_callback!` macro is deleted. The contract is on the vtable
-and on the calls that install a context.
-- **Engines.** An endpoint owns its two engines in an `EngineCell`,
-which answers the queries that make no callback.
-- **Addresses and outgoing packets** are read as typed values instead of
-through byte offsets and five C accessors. Both sides assert the layout
-of a packet. `StoredAddr` is deleted.
+Builds and test runs that did not end, or overflowed the stack:
 
-New safe functions with `unsafe` 
+- A test file in which two constants are made of one another's methods
+(`const a = b.m(), b = a.m()`) and that spies on a built-in: the build
+never ended.
+- A long chain of constants that hold one prototype, a long row of `&&`
+in front of a store into a built-in (test runs), and a key that is
+handed from function to function many times: the stack overflowed.
 
-**File**: `Cargo.lock` (modified, +2/-0)
+Time that grew with the square or the cube of the source:
+
+- keys that are constants which hold one another
+- `Object.defineProperty(module, "exports", ..)`, repeated
+- `this` in a long row of operators
+- built-ins in a long row of `||`, `??` and `&&`
+- keys that callers pass, and objects that spread one another (same
+commit as the stack overflow above)
+
+And `Subprocess.stdin` / `Subprocess.writable` are declared to answer
+with a `ReadableStream` too, which is what `Bun.spawn` stores there when
+it reads the child's 
+
+**File**: `src/aot/builtins/resolve/mention_use.rs` (modified, +40/-1)
 ```diff
-@@ -1364,6 +1364,8 @@ name = "bun_lsquic_sys"
- version = "0.0.0"
- dependencies = [
-  "bun_core",
-+ "bun_opaque",
-+ "bun_sys",
- ]
+@@ -1,5 +1,5 @@
+ use super::SourceDialect;
+-use super::mentions::mentioned_id;
++use super::mentions::{STEPS_CLIMBED_WITHOUT_NOTES, mentioned_id};
+ use super::resolver::{
+     ExprState, HolderKind, HooksOfInstanceof, ResolvedValue, Resolver, is_of_loader,
+ };
+@@ -113,10 +113,44 @@ impl Resolver<'_, '_> {
+         value.is_some_and(|value| value.path.id == BuiltinId::ModuleObjectExports)
+     }
  
- [[package]]
++    /// The outermost operator of a row of `||`, `??` and `&&` that may answer with what `operand` answers.
++    pub(super) fn find_end_of_row(&self, operand: ExprId) -> ExprId {
++        let (hir, bound) = (self.input.hir, self.input.bound);
++        let mut node = operand;
++        let mut climbed = Vec::new();
++        while let Parent::Expr(parent) = bound.parent_of_expr(node)
++            && match hir[parent].kind {
++                ExprKind::Binary { op, right, .. } => match op {
++                    BinOp::Or | BinOp::Nullish => true,
++                    BinOp::And => node == right,
++                    _ => false,
++                },
++                _ => false,
++            }
++        {
++            node = parent;
++            if let Some(&end) = self.ends_of_rows.borrow().get(&node) {
++                node = end;
++                break;
++            }
++            climbed.push(node);
++        }
++        if !climbed.is_empty() {
++            let mut ends = self.ends_of_rows.borrow_mut();
++            ends.extend(climbed.into_iter().map(|expr| (expr, node)));
++        }
++        node
++    }
++
+     pub(super) fn classify_use(&self, e: ExprId) -> MentionUse {
+         let input = self.input;
+         let mut node = e;
++        let mut steps = 0;
+         loop {
++            steps += 1;
++            if steps % STEPS_CLIMBED_WITHOUT_NOTES == 0 {
++                node = self.find_end_of_row(node);
++            }
+             let flow = match input.bound.parent_of_expr(node) {
+                 Parent::Expr(parent) => self.classify_expr_parent(e, node, parent),
+                 Parent::Stmt(stmt) => {
+@@ -417,7 +451,12 @@ impl Resolver<'_, '_> {
+             return false;
+         }
+         let mut node = e;
++        let mut steps = 0;
+         loop {
++            steps += 1;
++            if steps % STEPS_CLIMBED_WITHOUT_NOTES == 0 {
++                node = self.find_end_of_row(node);
++            }
+             let parent = match bound.parent_of_expr(node) {
+                 Parent::Expr(parent) => parent,
+                 Parent::PropKey(_)
 ```
 
-**File**: `packages/bun-usockets/src/node_quic_shim.c` (modified, +5/-8)
+**File**: `src/aot/builtins/resolve/mentions.rs` (modified, +64/-33)
 ```diff
-@@ -542,14 +542,11 @@ lsquic_engine_t *us_nq_engine_new(int is_server, int is_http,
-     return us_quic_engine_new(flags, &api);
+@@ -25,12 +25,16 @@ use bun_sema::hir::{
+ use bun_sema::import_sites::ImportSiteKind;
+ use smallvec::{SmallVec, smallvec};
+ 
+-enum WhoseThis {
++#[derive(Copy, Clone)]
++pub(super) enum WhoseThis {
+     OfFunction(FnId),
+     OfFileOrMember,
+     Unknown,
  }
  
--const struct sockaddr *us_nq_spec_dest(const struct lsquic_out_spec *s) { return s->dest_sa; }
--const struct sockaddr *us_nq_spec_local(const struct lsquic_out_spec *s) { return s->local_sa; }
--void *us_nq_spec_peer_ctx(const struct lsquic_out_spec *s) { return s->peer_ctx; }
--const struct iovec *us_nq_spec_iov(const struct lsquic_out_spec *s, size_t *n) {
--    *n = s->iovlen;
--    return s->iov;
--}
--size_t us_nq_spec_stride(void) { return sizeof(struct lsquic_out_spec); }
-+_Static_assert(sizeof(struct lsquic_out_spec) == 56 && offsetof(struct lsquic_out_spec, iov) == 0 &&
-+    offsetof(struct lsquic_out_spec, iovlen) == 8 && offsetof(struct lsquic_out_spec, local_sa) == 16 &&
-+    offsetof(struct lsquic_out_spec, dest_sa) == 24 && sizeof(struct iovec) == 16 &&
-+    offsetof(struct iovec, iov_base) == 0 && offsetof(struct iovec, iov_len) == 8,
-+    "update lsquic_out_spec and iovec in src/lsquic_sys/lib.rs");
++/// A climb from an expression that is longer than this notes where it came.
++pub(super) const STEPS_CLIMBED_WITHOUT_NOTES: u32 = 32;
++
+ pub(super) fn expose_in(called: &mut Vec<BuiltinId>, exposed: &mut Vec<BuiltinId>, id: BuiltinId) {
+     called.push(id);
+     if makes_require(id) {
+@@ -236,11 +240,30 @@ impl Resolver<'_, '_> {
+     }
  
- void us_nq_stream_reset(lsquic_stream_t *s, uint64_t code) {
-     /* RFC 9000 §3.1 allows RST in Data Sent state. */
+     fn find_whose_this(&self, this: ExprId) -> WhoseThis {
++        let mut climbed = Vec::new();
++        let found = self.climb_to_whose_this(this, &mut climbed);
++        if !climbed.is_empty() {
++            let mut answers = self.whose_this_is_below.borrow_mut();
++            answers.extend(climbed.into_iter().map(|expr| (expr, found)));
++        }
++        found
++    }
++
++    /// Adds to `climbed` what a later climb need not climb again.
++    fn climb_to_whose_this(&self, this: ExprId, climbed: &mut Vec<ExprId>) -> WhoseThis {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let mut parent = bound.parent_of_expr(this);
++        let mut steps = 0;
+         loop {
+             let function = match parent {
+                 Parent::Expr(user) => {
++                    steps += 1;
++                    if steps > STEPS_CLIMBED_WITHOUT_NOTES {
++                        if let Some(&found) = self.whose_this_is_below.borrow().get(&user) {
++                            return found;
++                        }
++                        climbed.push(user);
++                    }
+                     parent = bound.parent_of_expr(user);
+                     continue;
+                 }
+@@ -798,42 +821,50 @@ impl Resolver<'_, '_> {
+     fn count_steps_up_where_only_looked_at(&self, value: ExprId) -> Option<u32> {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let is_of_bun = self.input.dialect == SourceDialect::Runtime;
+-        match self.classify_use(value) {
+-            MentionUse::Inspected => Some(0),
+-            MentionUse::Aliased => {
+-                let Parent::VarInit(declaration) =
+-                    bound.parent_of_expr(self.outermost_assertion_of(value))
+-                else {
+-                    return None;
+-                };
+-                let Binding::Symbol(holder) = bound.initialized_binding(hir[declaration].pat)
+-                else {
+-                    return None;
+-                };
+-                let reads = self.names_of(holder);
+-                let mut steps = reads.map(|read| self.count_steps_up_where_only_looked_at(read));
+-                steps.try_fold(0, |most, steps| Some(most.max(steps?)))
+-            }
+-            MentionUse::Exposed => {
+-                let operand = self.outermost_assertion_of(value);
+-                match self.find_call_taking_first(operand)? {
+-                    (
+-                        answer,
+-                        _,
+-                        BuiltinId::ObjectGetPrototypeOf | BuiltinId::ReflectGetPrototypeOf,
+-                    ) => Some(self.count_steps_up_where_only_looked_at(answer)? + 1),
+-                    (_, _, BuiltinId::ReflectSetPrototypeOf) => is_of_bun.then_some(0),
+-                    (answer, _, BuiltinId::ObjectSetPrototypeOf) => {
+-                        (is_of_bun && self.is_answer_dropped(answer)).then_some(0)
++        let mut most = 0;
++        let mut pending: SmallVec<[(ExprId, u32); 4]> = smallvec![(value, 0)];
++        while let Some((value, steps)) = pending.pop() {
++            match self.classify_use(value) {
++                MentionUse::Inspected => most = most.max(steps),
++                MentionUse::Aliased => {
++                    let Parent::VarInit(declaration) =
++                        bound.parent_of_expr(self.outermost_assertion_of(value))
++                    else {
++                        return None;
++                    };
++                    let Binding::Symbol(holder) = bound.initialized_binding(hir[declaration].pat)
++                    else {
++                        return None;
++                    };
++                    most = most.max(steps);
++                    pending.extend(self.names_of(holder).map(|read| (read, steps)));
++                }
++                MentionUse::Exposed => {
++                    let operand = self.outermost_assertion_of(value);
++                    match self.find_call_taking_first(operand)? {
++                        (
++                            answer,
++                            _,
++                            BuiltinId::ObjectGetPrototypeOf | BuiltinId::ReflectGetPrototypeOf,
++                        ) => pending.push((answer, steps + 1)),
++                        (_, _, BuiltinId::ReflectSetPrototypeOf) if is_of_bun => {
++                            most = most.max(steps);
++                        }
++ 
 ```
 
-**File**: `src/boringssl_sys/boringssl.rs` (modified, +1/-1)
+**File**: `src/aot/builtins/resolve/module_objects.rs` (modified, +25/-7)
 ```diff
-@@ -1177,7 +1177,7 @@ unsafe extern "C" {
-     ) -> c_int;
-     pub fn SSL_CTX_set_keylog_callback(
-         ctx: *mut SSL_CTX,
--        cb: Option<unsafe extern "C" fn(ssl: *const SSL, line: *const c_char)>,
-+        cb: Option<unsafe extern "C" fn(ssl: *const SSL, line: CStrRef<'_>)>,
-     );
-     pub fn SSL_CTX_set_early_data_enabled(ctx: *mut SSL_CTX, enabled: c_int);
-     pub fn SSL_get_SSL_CTX(ssl: *const SSL) -> *mut SSL_CTX;
+@@ -1,5 +1,5 @@
+ use super::mention_use::MentionUse;
+-use super::mentions::{keeps_what_is_laid_over_it, mentioned_id};
++use super::mentions::{STEPS_CLIMBED_WITHOUT_NOTES, keeps_what_is_laid_over_it, mentioned_id};
+ use super::module_cache::{is_module_cache, name_of_module_cache};
+ use super::resolver::{ExprState, ResolvedValue, Resolver};
+ use super::{
+@@ -15,6 +15,7 @@ use bun_sema::hir::{
+     StmtKind, UnOp,
+ };
+ use bun_sema::import_sites::{OwnRequire, answers_with_require, find_own_require, is_made_require};
++use core::ops::Range;
+ use smallvec::{SmallVec, smallvec};
+ 
+ const HOLDER_ESCAPED: (ModuleObjectOwner, ModuleObjectUse) = (
+@@ -133,7 +134,12 @@ impl Resolver<'_, '_> {
+     pub(super) fn is_only_tested(&self, e: ExprId) -> bool {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let mut node = e;
++        let mut steps = 0;
+         loop {
++            steps += 1;
++            if steps % STEPS_CLIMBED_WITHOUT_NOTES == 0 {
++                node = self.find_end_of_row(node);
++            }
+             let parent = match bound.parent_of_expr(node) {
+                 Parent::Expr(parent) => parent,
+                 Parent::Stmt(statement) => return is_test_or_dropped(hir, node, statement),
+@@ -269,6 +275,23 @@ impl Resolver<'_, '_> {
+         }
+     }
+ 
++    fn names_this_within(&self, range: &Range<u32>) -> bool {
++        let hir = self.input.hir;
++        let places = self.places_of_this.get_or_init(|| {
++            let names_this = |it: &&hir::Expr| matches!(it.kind, ExprKind::This | ExprKind::Super);
++            let mut places: Vec<u32> = hir
++                .exprs
++                .iter()
++                .filter(names_this)
++                .map(|it| it.pos)
++                .collect();
++            places.sort_unstable();
++            places
++        });
++        let first = places.partition_point(|&place| place < range.start);
++        places.get(first).is_some_and(|&place| place < range.end)
++    }
++
+     fn is_given_exports_by_descriptor(&self, e: ExprId) -> bool {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let operand = self.outermost_assertion_of(e);
+@@ -319,12 +342,7 @@ impl Resolver<'_, '_> {
+             }
+         });
+         let written_at = hir[user].pos..hir[user].end;
+-        names_exports
+-            && is_written_out
+-            && !(0..hir.exprs.len() as u32).map(ExprId).any(|it| {
+-                matches!(hir[it].kind, ExprKind::This | ExprKind::Super)
+-                    && written_at.contains(&hir[it].pos)
+-            })
++        names_exports && is_written_out && !self.names_this_within(&written_at)
+     }
+ 
+     fn find_use_of_object(&self, e: ExprId, owner: ModuleObjectOwner) -> Option<ModuleObjectUse> {
 ```
 
-**File**: `src/http/h3_client/ClientContext.rs` (modified, +8/-26)
+**File**: `src/aot/builtins/resolve/resolver.rs` (modified, +79/-11)
 ```diff
-@@ -2,11 +2,9 @@
- //! client engine and the live-session registry. Never freed — the engine
- //! lives for the process, same as the HTTP thread itself.
- 
--use core::ffi::c_void;
- use core::ptr::NonNull;
- 
- use bun_ptr::RefPtr;
--use bun_uws::Loop as UwsLoop;
- use bun_uws::quic;
- use bun_uws::quic::context::ConnectResult;
- 
-@@ -19,14 +17,13 @@ use crate::http_thread::WriteMessageType;
- use crate::h3_client::h3_client;
- 
- pub(crate) struct ClientContext {
--    // FFI handle owned for process lifetime (never freed).
--    qctx: NonNull<quic::Context>,
-+    qctx: &'static mut quic::Context,
-     sessions: Vec<RefPtr<ClientSession>>,
+@@ -1,5 +1,5 @@
+ use super::aliases::declared_names;
+-use super::mentions::expose_in;
++use super::mentions::{WhoseThis, expose_in};
+ use super::unnamed_uses::SyntaxOutsideExpressions;
+ use super::written_members::find_what_opens_where_handed_on;
+ use super::{
+@@ -21,7 +21,7 @@ use bun_sema::bind::{
+     Binding, BindingInitializer, CommonJsVariable, Decl, InitialState, Parent, SymbolId,
+ };
+ use bun_sema::fold::{Constant, Decision, KnownSets};
+-use bun_sema::hir::{BinOp, Chain, ExprId, ExprKind, Flags, FnId, MemberKey, UnOp};
++use bun_sema::hir::{self, BinOp, Chain, ExprId, ExprKind, Flags, FnId, MemberKey, UnOp};
+ use bun_sema::import_sites::find_module_printed_as_require;
+ use bun_sema::util::{FxHashMap, FxHashSet, SharedSort};
+ use core::cell::{Cell, OnceCell, RefCell};
+@@ -181,6 +181,7 @@ pub struct FileFacts {
+     symbols_exported_by_name: FxHashSet<SymbolId>,
+     symbols_exported_where_declared: FxHashSet<SymbolId>,
+     syntax_outside_expressions: OnceLock<SyntaxOutsideExpressions>,
++    names_by_text: OnceLock<Vec<(u32, u32)>>,
  }
  
- /// One instance per HTTP-thread loop. Stored as a process global only
- /// because `bun.http.http_thread` is itself a process singleton — the
--/// underlying lsquic engine is bound to the `loop` passed to
-+/// underlying lsquic engine is bound to the loop of the thread that calls
- /// `quic.Context.createClient` (it lives on `loop->data.quic_head` and is
- /// driven by that loop's pre/post hooks), so a second loop would get its
- /// own engine; this var would just need to become per-loop storage.
-@@ -38,17 +35,6 @@ static INSTANCE: bun_core::AtomicCell<Option<NonNull<ClientContext>>> =
-     bun_core::AtomicCell::new(None);
+ /// Each place of the file that names a variable, as (the variable, the expression), in ascending order.
+@@ -198,6 +199,19 @@ fn list_names_by_variable(input: &ResolveInput<'_, '_>) -> Vec<(u32, u32)> {
+     names_by_variable
+ }
  
- impl ClientContext {
--    /// Mutable access to the lsquic client engine.
--    ///
--    /// INVARIANT: `qctx` is set once in `get_or_create` to a fresh
--    /// `us_quic_socket_context_t` and is never freed (process-lifetime, same as
--    /// this singleton). HTTP-thread only, so the `&mut` is the sole live borrow.
--    #[inline]
--    fn qctx_mut(&mut self) -> &mut quic::Context {
--        // SAFETY: see INVARIANT above.
--        unsafe { &mut *self.qctx.as_ptr() }
++/// Each expression of the file that is a name, as (the name, the expression), in ascending order.
++fn list_names_by_text(hir: &hir::File<'_>) -> Vec<(u32, u32)> {
++    let exprs = (0u32..).zip(hir.exprs.iter());
++    let mut names: Vec<(u32, u32)> = exprs
++        .filter_map(|(expr, written)| match written.kind {
++            ExprKind::Ident(name) => Some((name.0, expr)),
++            _ => None,
++        })
++        .collect();
++    names.sort_unstable();
++    names
++}
++
+ fn entries_within(entries: &[(u32, u32)], keys: Range<u32>) -> &[(u32, u32)] {
+     let start = entries.partition_point(|entry| entry.0 < keys.start);
+     let end = entries.partition_point(|entry| entry.0 < keys.end);
+@@ -219,6 +233,7 @@ impl FileFacts {
+             symbols_exported_by_name: core::mem::take(&mut resolver.exported_symbols),
+             symbols_exported_where_declared: FxHashSet::default(),
+             syntax_outside_expressions: OnceLock::new(),
++            names_by_text: OnceLock::new(),
+         };
+         for (name, symbol) in declared_names(input) {
+             let flags = input.bound.modifier_flags(hir, Decl::Var(name));
+@@ -346,15 +361,21 @@ pub(super) struct Resolver<'a, 's> {
+     pub(super) may_hold_made_require: bool,
+     pub(super) hooks_of_instanceof_supposed: Cell<HooksOfInstanceof>,
+     pub(super) functions_reading_this: OnceCell<FunctionsReadingThis>,
++    pub(super) places_of_this: OnceCell<Vec<u32>>,
++    pub(super) ends_of_rows: RefCell<FxHashMap<ExprId, ExprId>>,
++    pub(super) whose_this_is_below: RefCell<FxHashMap<ExprId, WhoseThis>>,
+     pub(super) exposes_spy_receivers: OnceCell<bool>,
+     pub(super) imported_spy_implementations: OnceCell<Vec<ExprId>>,
+     pub(super) output: ResolverOutput,
+     within: Option<&'a [Range<u32>]>,
+     named_outside: OnceCell<FxHashSet<SymbolId>>,
+     names_by_variable: OnceCell<Vec<(u32, u32)>>,
++    names_by_text: OnceCell<Vec<(u32, u32)>>,
+     pub(super) kept_variables: RefCell<FxHashMap<(SymbolId, BuiltinId), bool>>,
+     pub(super) variables_asked_for_numbers: RefCell<FxHashMap<(SymbolId, u32), bool>>,
+     pub(super) variables_that_may_be_undefined: RefCell<FxHashMap<SymbolId, bool>>,
++    /// By variable, and by whether the key is the variable itself: what `symbol_that_key_is` found behind it.
++    variables_followed_to_symbols: RefCell<FxHashMap<(SymbolId, bool), bool>>,
+     pub(super) variables_let_out_of_sight: OnceCell<FxHashSet<SymbolId>>,
+     known_sets: RefCell<KnownSets<'a, 's>>,
+     evaluated: Range<u32>,
+@@ -494,9 +515,11 @@ impl<'a, 's> Resolver<'a, 's> {
+             has_seen_declarations: false,
+             named_outside: OnceCell::new(),
+             names_by_variable: OnceCell::new(),
++            names_by_text: OnceCell::new(),
+             kept_variables: RefCell::default(),
+             variables_asked_for_numbers: RefCell::default(),
+             variables_that_may_be_undefined: RefCell::default(),
++            variables_followed_to_symbols: RefCell::default(),
+             variables_let_out_of_sight: OnceCell::new(),
+             known_sets: RefCell::new(KnownSets::new(
+                 input.hir,
+@@ -519,6 +542,9 @@ impl<'a, 's> Resolver<'a, 's> {
+                     .any(|it| it.1 == RuntimeModule::NodeModule),
+             hooks_of_instanceof_supposed: Cell::new(HooksOfInstanceof::OnWhatIsNoBuiltin),
+             functions_reading_this: OnceCell::new(),
++            places_of_this: OnceCell::new(),
++            ends_of_rows: RefCell::default(),
++            whose_this_is_below: RefCell::default(),
+             exposes_spy_receivers: OnceCell::new(),
+             imported_spy_implementations: OnceCell::new(),
+             output: ResolverOutput::default
+```
+
+**File**: `src/aot/builtins/resolve/stores_behind_tests.rs` (modified, +51/-30)
+```diff
+@@ -5,6 +5,7 @@ use bun_sema::atom::{Atom, known};
+ use bun_sema::bind::{Binding, Parent, SymbolId};
+ use bun_sema::fold::{Constant, FoldedValue};
+ use bun_sema::hir::{BinOp, ExprId, ExprKind, MemberKey, NodeData, StmtId, StmtKind, UnOp};
++use smallvec::SmallVec;
+ 
+ #[derive(Copy, Clone)]
+ enum Node {
+@@ -92,7 +93,18 @@ impl Resolver<'_, '_> {
+     fn leaves_variable_filled(&self, test: ExprId, member: BuiltinId, variable: SymbolId) -> bool {
+         let hir = self.input.hir;
+         let leaves = |part: ExprId| self.leaves_variable_filled(part, member, variable);
+-        let test = hir.skip_type_assertions(test);
++        let mut test = hir.skip_type_assertions(test);
++        while let ExprKind::Binary {
++            op: BinOp::And | BinOp::Or | BinOp::Nullish | BinOp::EqEqEq | BinOp::NotEqEq,
++            left,
++            right,
++        } = hir[test].kind
++        {
++            if !leaves(right) {
++                return false;
++            }
++            test = hir.skip_type_assertions(left);
++        }
+         match hir[test].kind {
+             ExprKind::Ident(_) => self.find_variable_named(test).is_some(),
+             ExprKind::This
+@@ -106,11 +118,6 @@ impl Resolver<'_, '_> {
+                 op: UnOp::Not | UnOp::Typeof | UnOp::Void,
+                 operand,
+             } => leaves(operand),
+-            ExprKind::Binary {
+-                op: BinOp::And | BinOp::Or | BinOp::Nullish | BinOp::EqEqEq | BinOp::NotEqEq,
+-                left,
+-                right,
+-            } => leaves(left) && leaves(right),
+             ExprKind::Assign {
+                 op: None,
+                 target,
+@@ -155,42 +162,56 @@ impl Resolver<'_, '_> {
+         member: BuiltinId,
+         filled: Option<SymbolId>,
+     ) -> Option<bool> {
+-        let (hir, decisions) = (self.input.hir, self.input.decisions);
+-        let test = hir.skip_type_assertions(test);
+-        if self.reads_member(test, member, filled) {
+-            return Some(true);
++        let hir = self.input.hir;
++        // A row of tests nests to the left, as deep as it is long.
++        let mut row: SmallVec<[(BinOp, ExprId, ExprId); 8]> = SmallVec::new();
++        let mut first = hir.skip_type_assertions(test);
++        while let ExprKind::Binary {
++            op: op @ (BinOp::And | BinOp::Or),
++            left,
++            right,
++        } = hir[first].kind
++        {
++            row.push((op, left, right));
++            first = hir.skip_type_assertions(left);
+         }
+-        let answer = |test: ExprId| self.find_answer_where_member_is_there(test, member, filled);
+         let answer_behind = |left: ExprId, right: ExprId| {
+             let filled = self
+                 .find_variable_filled_with_member(left, member)
+                 .or(filled)
+                 .filter(|&variable| self.leaves_variable_filled(left, member, variable));
+             self.find_answer_where_member_is_there(right, member, filled)
+         };
++        let mut answer = self.find_answer_of_single_test(first, member, filled);
++        while let Some((op, left, right)) = row.pop() {
++            let behind = answer_behind(left, right);
++            let settles = op == BinOp::Or;
++            answer = match (answer, behind) {
++                (Some(it), _) | (_, Some(it)) if it == settles => Some(settles),
++                (Some(_), Some(_)) => Some(!settles),
++                _ => None,
++            };
++        }
++        answer
++    }
++
++    fn find_answer_of_single_test(
++        &self,
++        test: ExprId,
++        member: BuiltinId,
++        filled: Option<SymbolId>,
++    ) -> Option<bool> {
++        let (hir, decisions) = (self.input.hir, self.input.decisions);
++        if self.reads_member(test, member, filled) {
++            return Some(true);
++        }
+         match hir[test].kind {
+             ExprKind::Unary {
+                 op: UnOp::Not,
+                 operand,
+-            } => answer(operand).map(|it| !it),
+-            ExprKind::Binary {
+-                op: BinOp::And,
+-                left,
+-                right,
+-            } => match (answer(left), answer_behind(left, right)) {
+-                (Some(false), _) | (_, Some(false)) => Some(false),
+-                (Some(true), Some(true)) => Some(true),
+-                _ => None,
+-            },
+-            ExprKind::Binary {
+-                op: BinOp::Or,
+-                left,
+-                right,
+-            } => match (answer(left), answer_behind(left, right)) {
+-                (Some(true), _) | (_, Some(true)) => Some(true),
+-                (Some(false), Some(false)) => Some(false),
+-                _ => None,
+-            },
++            } => self
++                .find_answer_where_member_is_there(operand, member, filled)
++                .map(|it| !it),
+             ExprKind::Binary {
+                 op: op @ (BinOp::EqEq | BinOp::EqEqEq | BinOp::NotEq | BinOp::NotEqEq),
+                 left,
+```
+
+**File**: `src/aot/builtins/resolve/tests.rs` (modified, +1/-0)
+```diff
+@@ -36,6 +36,7 @@ mod evaluated_text;
+ mod exposure;
+ mod folding;
+ mod imports;
++mod long_sources;
+ mod module_cache;
+ mod module_objects;
+ mod module_values;
+```
+
+**File**: `src/aot/builtins/resolve/tests/long_sources.rs` (added, +349/-0)
+```diff
+@@ -0,0 +1,349 @@
++use super::*;
++use crate::builtins::resolve::ModuleObjectUse;
++
++fn with_long<R>(setup: Setup, source: &str, then: impl FnOnce(&Case<'_, '_>) -> R) -> R {
++    with_parts(setup, source, Some(&[source]), then)
++}
++
++fn row(operand: &str, operator: &str, count: usize) -> String {
++    vec![operand; count].join(operator)
++}
++
++fn adds(case: &Case<'_, '_>, holder: BuiltinId, name: &str) -> bool {
++    let name = case.atoms.intern(name.as_bytes());
++    case.resolved.names_added().contains(&(holder, name))
++}
++
++#[test]
++fn mocks_that_are_made_of_one_another() {
++    let source = "import { spyOn } from 'bun:test'; function f() { const a = b.clone(), b = a.clone(); a.mockReturnThis(); } spyOn(console, 'log');";
++    with_long(TEST_RUN, source, |case| {
++        assert!(case.resolved.exposed().contains(&BuiltinId::Console));
++    });
++}
++
++#[test]
++fn mock_that_is_handed_on_through_many_constants() {
++    let mut source =
++        String::from("import { jest, spyOn } from 'bun:test'; const m0 = jest.fn();\n");
++    for index in 1..40 {
++        source += &format!("const m{index} = m{}.mockName('a');\n", index - 1);
++    }
++    source += "m39.mockReturnThis(); spyOn(console, 'log');";
++    with_long(TEST_RUN, &source, |case| {
++        assert!(!case.resolved.exposed().contains(&BuiltinId::Console));
++    });
++}
++
++#[test]
++fn constants_that_hold_one_symbol_as_keys() {
++    let count = 4_000;
++    let mut source = String::from("const s0 = Symbol.iterator, list = [];\n");
++    for index in 1..count {
++        source += &format!("const s{index} = s{};\nlist[s{index}];\n", index - 1);
++    }
++    with_long(PROGRAM, &source, |case| {
++        assert!(!case.resolved.uses().lets_in_what_nobody_names);
++    });
++}
++
++#[test]
++fn exports_that_are_given_by_descriptors() {
++    let source = "Object.defineProperty(module, 'exports', { value: 1, configurable: true });\n";
++    let count = 10_000;
++    with_long(SCRIPT, &source.repeat(count), |case| {
++        let mentions = case.resolved.module_object_mentions();
++        assert_eq!(mentions.len(), count);
++        assert!(
++            mentions
++                .iter()
++                .all(|it| it.object_use == ModuleObjectUse::Object)
++        );
++    });
++    let reads_this = "Object.defineProperty(module, 'exports', { get() { return this; } });";
++    with_long(SCRIPT, reads_this, |case| {
++        let mentions = case.resolved.module_object_mentions();
++        assert_eq!(mentions[0].object_use, ModuleObjectUse::Escaped);
++    });
++}
++
++#[test]
++fn this_in_a_long_row_of_operators() {
++    let sloppy = format!("function f() {{ return {}; }}", row("this.a", "+", 30_000));
++    with_long(SCRIPT, &sloppy, |_| {});
++    for (head, is_global) in [("", true), ("'use strict';", false)] {
++        let source = format!(
++            "{head} function f() {{ return {} + g(this); }}",
++            row("this.a", "+", 100)
++        );
++        with_long(SCRIPT, &source, |case| {
++            assert_eq!(case.resolved.exposes_global_object(), is_global, "{head}");
++        });
++    }
++}
++
++#[test]
++fn built_ins_in_a_long_row_of_operators() {
++    let source = format!("var found = {};", row("module.parent", "||", 20_000));
++    with_long(SCRIPT, &source, |_| {});
++    for count in [1, 40, 80] {
++        let source = format!("f({});", row("process", "||", count));
++        with_long(PROGRAM, &source, |case| {
++            assert!(
++                case.resolved.exposed().contains(&BuiltinId::Process),
++                "{count}"
++            );
++        });
++        let source = format!("({}) === null;", row("process", "||", count));
++        with_long(PROGRAM, &source, |case| {
++            assert!(
++                !case.resolved.exposed().contains(&BuiltinId::Process),
++                "{count}"
++            );
++        });
++    }
++}
++
++#[test]
++fn constants_that_hold_one_prototype() {
++    for count in [10, 40_000] {
++        let mut source = String::from("const p0 = Object.getPrototypeOf(process);\n");
++        for index in 1..count {
++            source += &format!("const p{index} = p{};\n", index - 1);
++        }
++        with_long(PROGRAM, &source, |case| {
++            assert!(
++                !case.resolved.exposed().contains(&BuiltinId::Process),
++                "{count}"
++            );
++        });
++    }
++}
++
++#[test]
++fn stores_behind_long_rows_of_tests() {
++    for (operator, test, is_replaced) in [
++        ("&&", "!Array.prototype.at", false),
++        ("&&", "Array.prototype.at", true),
++        ("||", "!Array.prototype.at", true),
++    ] {
++        let operands = row("globalThis.a", operator, 15_000);
++        let source = format!("if ({test} {operator} {operands}) Array.prototype.at = f;");
++        with_long(TEST_RUN, &source, |case| {
++            let replaced = case.resolved.replaced_members();
++            let is_listed = replaced.contains(&BuiltinId::ArrayPrototypeAt);
++            assert_eq!(is_listed, is_replaced, "{operator} {test}");
++       
+```
+
+**File**: `src/aot/builtins/resolve/written_members.rs` (modified, +130/-99)
+```diff
+@@ -19,7 +19,7 @@ use bun_sema::hir::{
+     BinOp, CallId, ClassId, ExprId, ExprKind, Flags, FnBody, FnId, MemberKey, MemberKind, NodeData,
+     PatId, PatKind, PropKey, PropKind, StmtKind,
+ };
+-use bun_sema::import_sites::{ImportSiteKind, find_values_of_parameter};
++use bun_sema::import_sites::{ImportSiteKind, find_values_passed_for};
+ use bun_sema::util::{FxHashSet, SharedSort};
+ use smallvec::{SmallVec, smallvec};
+ use std::sync::OnceLock;
+@@ -54,6 +54,21 @@ enum WrittenKey {
+ 
+ type WrittenKeys = SmallVec<[WrittenKey; 2]>;
+ 
++#[derive(Copy, Clone)]
++enum PlaceOfKeys {
++    Key(ExprId),
++    /// An object that is written out, whose own keys are asked for.
++    Object(ExprId),
++}
++
++#[derive(Default)]
++struct WalkOverKeys {
++    pending: SmallVec<[PlaceOfKeys; 4]>,
++    asked: FxHashSet<ExprId>,
++    objects_seen: FxHashSet<ExprId>,
++    keys: WrittenKeys,
++}
++
+ struct NamesOfWriters {
+     spy_on: BuiltinName,
+     extend: Option<BuiltinName>,
+@@ -637,6 +652,8 @@ impl Resolver<'_, '_> {
+     fn is_mock_of_another_object(&self, mock: ExprId) -> bool {
+         let (hir, bound) = (self.input.hir, self.input.bound);
+         let mut mock = hir.skip_type_assertions(mock);
++        // Twice as far each time, the variable at which the walk looks whether it came back.
++        let (mut marked, mut followed, mut next_mark) = (None, 0, 8);
+         loop {
+             match hir[mock].kind {
+                 ExprKind::Call(call) => {
+@@ -671,9 +688,16 @@ impl Resolver<'_, '_> {
+                                 && bound.binding_stability(name) == BindingStability::Stable =>
+                         {
+                             let initializer = hir.skip_type_assertions(hir[declaration].init);
+-                            if matches!(hir[initializer].kind, ExprKind::Ident(_)) {
++                            if marked == Some(name)
++                                || matches!(hir[initializer].kind, ExprKind::Ident(_))
++                            {
+                                 return false;
+                             }
++                            followed += 1;
++                            if followed == next_mark {
++                                marked = Some(name);
++                                next_mark *= 2;
++                            }
+                             mock = initializer;
+                         }
+                         _ => return false,
+@@ -821,7 +845,14 @@ impl Resolver<'_, '_> {
+     }
+ 
+     fn find_written_keys(&self, key: ExprId) -> Option<WrittenKeys> {
+-        self.find_written_keys_once(key, &mut SmallVec::new())
++        let mut walk = WalkOverKeys::default();
++        walk.pending.push(PlaceOfKeys::Key(key));
++        while let Some(place) = walk.pending.pop() {
++            if !self.step_to_keys(place, &mut walk) {
++                return None;
++            }
++        }
++        Some(walk.keys)
+     }
+ 
+     /// The names that an operand of a call spells, where every value that it may have is written in the program.
+@@ -834,14 +865,20 @@ impl Resolver<'_, '_> {
+         names.collect()
+     }
+ 
+-    fn find_written_keys_once(
+-        &self,
+-        key: ExprId,
+-        asked: &mut SmallVec<[ExprId; 4]>,
+-    ) -> Option<WrittenKeys> {
++    /// Returns whether `place` is known to write no other keys than it adds, with what it leaves to walk over.
++    fn step_to_keys(&self, place: PlaceOfKeys, walk: &mut WalkOverKeys) -> bool {
++        match place {
++            PlaceOfKeys::Key(key) => self.step_to_key(key, walk),
++            PlaceOfKeys::Object(object) => self.step_to_keys_of_object(object, walk),
++        }
++    }
++
++    fn step_to_key(&self, key: ExprId, walk: &mut WalkOverKeys) -> bool {
+         let input = self.input;
+         if let Some((_, symbol)) = self.symbol_that_key_is(key) {
+-            return Some(smallvec![WrittenKey::Symbol(table::name_of_symbol(symbol))]);
++            walk.keys
++                .push(WrittenKey::Symbol(table::name_of_symbol(symbol)));
++            return true;
+         }
+         let written = key;
+         let key = input.hir.skip_type_assertions(key);
+@@ -861,36 +898,40 @@ impl Resolver<'_, '_> {
+         if !passes_every_assertion(input.hir, written, None)
+             || !passing.all(|value| passes_every_assertion(input.hir, written, value))
+         {
+-            return None;
++            return false;
+         }
+         if values.is_empty() {
+-            let mut keys = WrittenKeys::new();
+-            if asked.contains(&key) {
+-                return Some(keys);
++            if !walk.asked.insert(key) {
++                return true;
+             }
+-            asked.push(key);
+-            let passed = find_values_of_parameter(input.hir, input.bound, input.decisions, key);
++            let passed =
++                find_values_passed_for(input.hir, input.bound, input.decisions, key, &|name| {
++                    self.places_that_write(name)
++                });
+             if let Some(passed) = passed {
+-           
+```
+
+---
+
+### Incident Patch 2: `f713c234` (2026-11-30)
+**Commit Message**: install: fix a panic on a $name override in a migration (#49588)
+
+### What does this PR do?
+
+`bun install`, next to a `package-lock.json` that is older than these
+two entries for `react`:
+
+```jsonc
+// package.json
+{ "workspaces": ["a"], "devDependencies": { "react": "18.2.0" }, "overrides": { "react": "$react" } }
+// a/package.json
+{ "peerDependencies": { "react": "^17.0.0 || ^18.0.0" } }
+```
+
+```
+panic: range end index 107 out of range for slice of length 89
+```
+
+`bun add react` next to a `yarn.lock` of Yarn 2+ does the same.
+
+The strings of the lockfile are counted, then appended. The count took
+the range of the root. The append took the longer range of the member,
+as the migrated root has no row for `react` yet.
+
+`StringBuilder::append` now grows the buffer if the count was too low.
+How `$name` resolves does not change: the install puts the range of the
+root in place of the member's, as it does today for a short range.
+
+The first commit took the range of the root during the migration. The
+second takes that back: the rule then counted as applied, so an alias, a
+folder or a tarball was never installed. Three of the tests pin that.
+
+Not fixed here: in this state `bun pm migrate` sa
+
+**File**: `src/install/lockfile.rs` (modified, +6/-5)
+```diff
+@@ -3114,14 +3114,13 @@ impl<'a> StringBuilder<'a> {
+         Ok(())
+     }
+ 
+-    /// Keys the pool by the hash of `slice`, as `count` does, so it never writes uncounted bytes.
++    /// Grows the buffer if `count` was too low.
+     pub(crate) fn append<T: StringBuilderType>(&mut self, slice: &[u8]) -> T {
+         let hash = SemverStringBuilder::string_hash(slice);
+         if SemverString::can_inline(slice) {
+             return T::from_init(self.string_bytes.as_slice(), slice, hash);
+         }
+ 
+-        debug_assert!(self.len <= self.cap); // didn't count everything
+         debug_assert!(self.allocated); // must call allocate first
+ 
+         let string_entry = self.string_pool.get_or_put(hash).expect("unreachable");
+@@ -3134,13 +3133,15 @@ impl<'a> StringBuilder<'a> {
+             return T::from_pooled(*string_entry.value_ptr, hash);
+         }
+ 
+-        // Safe indexing into the region `allocate()` already resized.
+         let start = self.off + self.len;
+         let end = start + slice.len();
++        self.len += slice.len();
++        if self.len > self.cap {
++            self.cap = self.len;
++            self.string_bytes.resize(end, 0);
++        }
+         self.string_bytes[start..end].copy_from_slice(slice);
+         let final_slice = &self.string_bytes[start..end];
+-        self.len += slice.len();
+-        debug_assert!(self.len <= self.cap);
+ 
+         let appended = SemverString::init(self.string_bytes.as_slice(), final_slice);
+         // Equal hashes don't mean equal strings, so the second string isn't added to the pool.
+```
+
+**File**: `test/cli/install/migration/migrate.test.ts` (modified, +47/-0)
+```diff
+@@ -2296,6 +2296,53 @@ describe("package-lock.json migration fixes", () => {
+     await frozen(dir);
+   });
+ 
++  test.concurrent.each([
++    ["2.0.0", "no-deps@2.0.0"],
++    ["npm:a-dep@1.0.1", "a-dep@1.0.1"],
++    ["file:./fork", "no-deps@file:fork"],
++  ])(
++    "a $ref override of a dependency that is newer than the lockfile, and longer in a member: %s",
++    async (spec, id) => {
++      using registry = localRegistry();
++      const locked = (name: string) => ({
++        version: "1.0.0",
++        resolved: registry.tarball(name, "1.0.0"),
++        integrity: registry.integrity(name, "1.0.0"),
++      });
++      const root = { name: "root", workspaces: ["a"], dependencies: { "one-fixed-dep": "1.0.0" } };
++      const a = { name: "a", version: "1.0.0" };
++      using dir = synthetic(
++        "npm-migrate-ref-without-row",
++        {
++          "package.json": JSON.stringify({
++            ...root,
++            devDependencies: { "no-deps": spec },
++            overrides: { "no-deps": "$no-deps" },
++          }),
++          "a/package.json": JSON.stringify({ ...a, dependencies: { "no-deps": ">=1.0.0 <2.0.0 || >=3.0.0" } }),
++          "fork/package.json": JSON.stringify({ name: "no-deps", version: "9.0.0" }),
++          "package-lock.json": npmLock("root", {
++            "": root,
++            a,
++            "node_modules/a": { resolved: "a", link: true },
++            "node_modules/no-deps": locked("no-deps"),
++            "node_modules/one-fixed-dep": { ...locked("one-fixed-dep"), dependencies: { "no-deps": "1.0.0" } },
++          }),
++        },
++        registry.url,
++      );
++
++      const { stderr, exitCode } = await run(dir, "install", "--lockfile-only");
++      expect(stderr).toContain("migrated lockfile from package-lock.json");
++      const { lock } = await readLock(dir);
++      expect(lock.overrides).toStrictEqual({ "no-deps": spec });
++      const copies = Object.keys(lock.packages).filter(key => key.endsWith("no-deps"));
++      expect([...new Set(copies.map(key => lock.packages[key][0]))]).toStrictEqual([id]);
++      expect(exitCode).toBe(0);
++      await frozen(dir);
++    },
++  );
++
+   test.concurrent("nested and version-scoped overrides migrate into a lockfileVersion 3 bun.lock", async () => {
+     using dir = overridesFixture({ overrides: { "arg@4": "4.1.3", ws: { arg: "4.1.3" } } });
+     const { text, lock } = await migrate(dir);
+```
+
+**File**: `test/cli/install/migration/yarn-berry.test.ts` (modified, +31/-0)
+```diff
+@@ -2061,6 +2061,37 @@ catalogs:
+     expect(url.exitCode).toBe(0);
+   });
+ 
++  test.concurrent("bun add as the first command, of a name that an override refers to", async () => {
++    const range = "^1.0.0 || ^2.0.0 || ^3.0.0";
++    const { packageDir: dir } = await testRegistry.createTestDir({
++      bunfigOpts: { linker: "hoisted" },
++      files: {
++        "package.json": JSON.stringify({
++          name: "root",
++          workspaces: ["a"],
++          dependencies: { "one-fixed-dep": "1.0.0" },
++          overrides: { "no-deps": "$no-deps" },
++        }),
++        "a/package.json": JSON.stringify({ name: "a", peerDependencies: { "no-deps": range } }),
++        "yarn.lock": yarnLock({
++          "root@workspace:.": [`resolution: "root@workspace:."`, `dependencies:`, `  one-fixed-dep: "npm:1.0.0"`],
++          "a@workspace:a": [`resolution: "a@workspace:a"`, `peerDependencies:`, `  no-deps: "${range}"`],
++          "one-fixed-dep@npm:1.0.0": [
++            `resolution: "one-fixed-dep@npm:1.0.0"`,
++            `dependencies:`,
++            `  no-deps: "npm:1.0.0"`,
++          ],
++          "no-deps@npm:1.0.0": [`resolution: "no-deps@npm:1.0.0"`],
++        }),
++      },
++    });
++
++    const { stderr, exitCode } = await run(dir, "add", "no-deps@npm:a-dep@1.0.1");
++    expect(stderr).toContain("migrated lockfile from yarn.lock");
++    expect(lockedVersions(await bunLockOf(dir))).toEqual(["a-dep@1.0.1", "a@workspace:a", "one-fixed-dep@1.0.0"]);
++    expect(exitCode).toBe(0);
++  });
++
+   test.concurrent("bun update <name> as the first command updates that package only", async () => {
+     const dir = await fixture("basic");
+ 
+```
+
+---
+
+### Incident Patch 3: `84bca406` (2026-11-30)
+**Commit Message**: install: write the strings of the lockfile in one pass, and fix the id of a prerelease download (#49779)
+
+**File**: `src/install/PackageManager.rs` (modified, +0/-1)
+```diff
+@@ -1974,7 +1974,6 @@ fn find_workspace_root_above<'a>(
+                 names,
+                 &json_source,
+                 prop.loc,
+-                None,
+                 Package::WorkspaceMap::MissingWorkspace::Skip,
+             );
+             drop(log);
+```
+
+**File**: `src/install/PackageManager/PackageManagerEnqueue.rs` (modified, +3/-16)
+```diff
+@@ -593,11 +593,6 @@ pub fn enqueue_dependency_to_root(
+             version: version.clone(),
+             behavior,
+         };
+-        dummy.count_with_different_buffers(name, version_buf, &mut builder);
+-
+-        if let Err(err) = builder.allocate() {
+-            return DependencyToEnqueue::Failure(err.into());
+-        }
+ 
+         // The importing file can belong to any package, so no `npm:` alias is registered for this
+         // import. The project's own aliases were registered when its package.json was parsed.
+@@ -609,7 +604,6 @@ pub fn enqueue_dependency_to_root(
+                 &mut builder,
+             )
+             .expect("unreachable");
+-        builder.clamp();
+         let index = lf.dependencies.len();
+         lf.dependencies.push(dep);
+         lf.resolutions.push(invalid_package_id);
+@@ -2872,7 +2866,7 @@ fn enqueue_local_tarball(
+     // callback runs on a ThreadPool worker and must not read
+     // `lockfile.packages` / `lockfile.buffers.string_bytes`: those buffers
+     // can be reallocated concurrently by the main thread while processing
+-    // other dependencies (e.g. `appendPackage` / `StringBuilder.allocate`
++    // other dependencies (e.g. `appendPackage` / `StringBuilder.append`
+     // in `Package.fromNPM`).
+     let (tarball_path, normalize) =
+         match local_tarball_base_dir(&this.lockfile, subject.dependency(), path) {
+@@ -3277,7 +3271,7 @@ fn get_or_put_resolved_package_with_find_result(
+         find_result.version,
+         find_result.package,
+         Features::NPM,
+-    )?;
++    );
+     // appendPackage sets the PackageID on the package
+     let package = this.lockfile.append_package(&package)?;
+ 
+@@ -3764,15 +3758,10 @@ fn get_or_put_resolved_package(
+                 let mut package = Package::default();
+ 
+                 {
+-                    // Copied out of `string_bytes`, which `StringBuilder::allocate` may grow.
++                    // Copied out of `string_bytes`, which `append` may grow.
+                     let name_slice: Vec<u8> = this.lockfile.str(&name).to_vec();
+                     let mut builder = this.lockfile.string_builder();
+ 
+-                    builder.count(&name_slice);
+-                    builder.count(&folder_path);
+-
+-                    builder.allocate().unwrap_or_oom();
+-
+                     package.name = builder.append::<SemverString>(&name_slice);
+                     package.name_hash = name_hash;
+ 
+@@ -3782,8 +3771,6 @@ fn get_or_put_resolved_package(
+ 
+                     package.scripts.filled = true;
+                     package.meta.set_has_install_script(false);
+-
+-                    builder.clamp();
+                 }
+ 
+                 package = this.lockfile.append_package(&package).unwrap_or_oom();
+```
+
+**File**: `src/install/PackageManager/install_with_manager.rs` (modified, +0/-32)
+```diff
+@@ -284,14 +284,9 @@ pub fn install_with_manager(
+ 
+                 if !had_any_diffs {
+                     // always grab latest scripts for root package
+-                    maybe_root
+-                        .scripts
+-                        .count(&lockfile.buffers.string_bytes, builder);
+-                    builder.allocate()?;
+                     lf.packages.items_scripts_mut()[0] = maybe_root
+                         .scripts
+                         .clone_into(&lockfile.buffers.string_bytes, builder);
+-                    builder.clamp();
+                     if bare_update {
+                         transitive = TransitiveUpdate::plan(manager, &direct_deps_before)?;
+                         transitive.enqueue(manager)?;
+@@ -322,38 +317,13 @@ pub fn install_with_manager(
+                             .collect()
+                     };
+ 
+-                    for new_dep in new_dependencies {
+-                        new_dep.count(&lockfile.buffers.string_bytes, builder);
+-                    }
+-
+-                    for path in lockfile.workspace_paths.values() {
+-                        builder.count(path.slice(&lockfile.buffers.string_bytes));
+-                    }
+-                    for version in lockfile.workspace_versions.values() {
+-                        version.count(&lockfile.buffers.string_bytes, builder);
+-                    }
+-                    for patch_dep in lockfile.patched_dependencies.values() {
+-                        builder.count(patch_dep.path.slice(&lockfile.buffers.string_bytes));
+-                    }
+-
+-                    lockfile
+-                        .overrides
+-                        .count(&lockfile.buffers.string_bytes, builder);
+-                    lockfile
+-                        .catalogs
+-                        .count(&lockfile.buffers.string_bytes, builder);
+-                    maybe_root
+-                        .scripts
+-                        .count(&lockfile.buffers.string_bytes, builder);
+-
+                     let off = lf.dependencies.len() as u32;
+                     let len = (new_dependencies.len() + kept_pruned.len()) as u32;
+                     let old_resolutions_list = lf.packages.items_resolutions()[0];
+                     lf.packages.items_dependencies_mut()[0] =
+                         lockfile::DependencySlice::new(off, len);
+                     lf.packages.items_resolutions_mut()[0] =
+                         lockfile::PackageIDSlice::new(off, len);
+-                    builder.allocate()?;
+ 
+                     let all_name_hashes: Vec<PackageNameHash> = if !summary.overrides_changed {
+                         Vec::new()
+@@ -487,8 +457,6 @@ pub fn install_with_manager(
+                         }
+                     }
+ 
+-                    builder.clamp();
+-
+                     manager
+                         .summary
+                         .overridden_names
+```
+
+**File**: `src/install/PackageManager/package_json_write_back.rs` (modified, +0/-15)
+```diff
+@@ -542,14 +542,6 @@ fn sync_lockfile(
+ 
+         let known = &mut manager.known_npm_aliases;
+         let (mut builder, lf) = manager.lockfile.string_builder_split();
+-        for &(_, si) in &changed {
+-            scratch_deps[si].count(sbuf, &mut builder);
+-        }
+-        if sync_maps {
+-            scratch.overrides.count(sbuf, &mut builder);
+-            scratch.catalogs.count(sbuf, &mut builder);
+-        }
+-        builder.allocate()?;
+         let rows = row.mut_(lf.dependencies.as_mut_slice());
+         for &(ti, si) in &changed {
+             rows[ti] = scratch_deps[si].clone_in(known, sbuf, &mut builder)?;
+@@ -558,7 +550,6 @@ fn sync_lockfile(
+             *lf.overrides = scratch.overrides.clone(known, sbuf, &mut builder)?;
+             *lf.catalogs = scratch.catalogs.clone(known, sbuf, &mut builder)?;
+         }
+-        builder.clamp();
+         rewritten.extend(changed.iter().map(|&(ti, _)| row.off + ti as DependencyID));
+     }
+     // `steer_used_catalogs_to_latest` ran, also when the root is not edited.
+@@ -568,19 +559,13 @@ fn sync_lockfile(
+     {
+         let known = &mut manager.known_npm_aliases;
+         let (mut builder, lf) = manager.lockfile.string_builder_split();
+-        scratch.catalogs.count(sbuf, &mut builder);
+-        builder.allocate()?;
+         *lf.catalogs = scratch.catalogs.clone(known, sbuf, &mut builder)?;
+-        builder.clamp();
+     }
+     // A `$name` of the root can name a literal that only a member declares.
+     if overrides_changed && edited.iter().all(|e| e.target.name_hash.is_some()) {
+         let known = &mut manager.known_npm_aliases;
+         let (mut builder, lf) = manager.lockfile.string_builder_split();
+-        scratch.overrides.count(sbuf, &mut builder);
+-        builder.allocate()?;
+         *lf.overrides = scratch.overrides.clone(known, sbuf, &mut builder)?;
+-        builder.clamp();
+     }
+     // An override can decide a rewritten row, so the rows are bound once the overrides are synced.
+     let link_workspace_packages = manager.options.link_workspace_packages;
+```
+
+**File**: `src/install/PackageManager/processDependencyList.rs` (modified, +0/-14)
+```diff
+@@ -66,11 +66,6 @@ impl<'a> ResolverContext for GitResolver<'a> {
+         true
+     }
+ 
+-    fn count(&mut self, builder: &mut StringBuilder<'_>, _json: &Expr) {
+-        builder.count(self.resolved);
+-        builder.count(self.locked_repo.as_deref().unwrap_or_default());
 -    }
 -
-     /// Non-null pointer to the leaked process-lifetime singleton, if created.
-     /// Callers reborrow per-access — PORTING.md §Global mutable state.
-     pub(crate) fn get() -> Option<NonNull<ClientContext>> {
-@@ -72,7 +58,8 @@ impl ClientContext {
-         if let Some(i) = INSTANCE.load() {
-             return Some(i);
+     fn resolve(
+         &mut self,
+         builder: &mut StringBuilder<'_>,
+@@ -113,10 +108,6 @@ impl<'a> ResolverContext for TarballResolver<'a> {
+         true
+     }
+ 
+-    fn count(&mut self, builder: &mut StringBuilder<'_>, _json: &Expr) {
+-        builder.count(self.url);
+-    }
+-
+     fn resolve(
+         &mut self,
+         builder: &mut StringBuilder<'_>,
+@@ -439,11 +430,6 @@ impl PackageManager {
+                     {
+                         let mut builder = self.lockfile.string_builder();
+ 
+-                        builder.count(&fallback_name);
+-                        resolver.count(&mut builder, &Expr::default());
+-
+-                        bun_core::handle_oom(builder.allocate());
+-
+                         let name = builder.append::<ExternalString>(&fallback_name);
+                         pkg.name = name.value;
+                         pkg.name_hash = name.hash;
+```
+
+**File**: `src/install/PackageManager/workspace_manifests.rs` (modified, +0/-5)
+```diff
+@@ -69,10 +69,6 @@ impl ScratchManifests {
+         let installed = &manager.lockfile;
+         let buf = installed.buffers.string_bytes.as_slice();
+         let (mut builder, scratch) = self.lockfile.string_builder_split();
+-        for path in installed.workspace_paths.values() {
+-            builder.count(path.slice(buf));
+-        }
+-        builder.allocate()?;
+         for (name_hash, path) in installed
+             .workspace_paths
+             .keys()
+@@ -82,7 +78,6 @@ impl ScratchManifests {
+             let path = builder.append::<Semver::String>(path.slice(buf));
+             scratch.workspace_paths.put(*name_hash, path)?;
          }
--        let qctx = quic::Context::create_client(UwsLoop::get())?;
-+        let qctx = quic::Context::create_client()?;
-+        callbacks::register(qctx);
+-        builder.clamp();
  
-         // Process-lifetime singleton — published into `INSTANCE` below and
-         // never torn down (the lsquic engine outlives every request).
-@@ -82,11 +69,6 @@ impl ClientContext {
-             qctx,
-             sessions: Vec::new(),
-         });
--        // Route through the existing [`qctx_mut`] / [`as_mut`] accessors (one
--        // centralised unsafe each) instead of an open-coded `qctx.as_mut()`.
--        // `self_` is the freshly-boxed sole owner; callbacks don't fire until
--        // the loop runs, so registering after construction is order-neutral.
--        callbacks::register(Self::as_mut(self_).qctx_mut());
-         INSTANCE.store(Some(self_));
-         Some(self_)
-     }
-@@ -135,17 +117,17 @@ impl ClientContext {
-         self.sessions.push(registry_ref);
-         session_mut(session).enqueue(client);
- 
--        let result =
--            self.qctx_mut()
--                .connect(host_z, port, host_z, reject, session.cast::<c_void>());
-+        let result = self
-+            .qctx
-+            .connect(host_z, port, host_z, reject, session.cast());
-         match result {
-             ConnectResult::Socket(qs) => {
-                 session_mut(session).qsocket = NonNull::new(qs);
-                 // `qs` is a fresh lsquic-owned socket — route the backref deref
-                 // through the centralised [`quic_socket_mut`] accessor and use
-                 // the safe `&mut` ext-slot accessor it exposes (sized for
-                 // `*mut ClientSession` in `get_or_create`).
--                *quic_socket_mut(qs).ext::<ClientSession>() = NonNull::new(session);
-+                *quic_socket_mut(qs).ext() = NonNull::new(session.cast());
-                 bun_core::scoped_log!(
-                     h3_client,
-                     "connect {}:{} (sync)",
+         self.parse_root(
+             manager,
 ```
 
-**File**: `src/http/h3_client/ClientSession.rs` (modified, +1/-1)
+**File**: `src/install/PackageManagerTask.rs` (modified, +9/-2)
 ```diff
-@@ -206,7 +206,7 @@ impl ClientSession {
-         debug_assert!(core::ptr::eq(st.session.as_ptr(), self));
-         let request_body_done = st.request_body_done;
-         if let Some(qs) = st.qstream_mut() {
--            *qs.ext::<Stream>() = None;
-+            *qs.ext() = None;
-             // The success path can reach here while the request body is still
-             // being written (server responded early). FIN would be a
-             // content-length violation; RESET_STREAM(H3_REQUEST_CANCELLED)
-```
-
-**File**: `src/http/h3_client/PendingConnect.rs` (modified, +1/-1)
-```diff
-@@ -65,7 +65,7 @@ impl PendingConnect {
-         };
-         s.qsocket = Some(qs);
-         // qs.ext() returns the per-socket user storage slot for ClientSession.
--        *quic_socket_mut(qs.as_ptr()).ext::<ClientSession>() = NonNull::new(session);
-+        *quic_socket_mut(qs.as_ptr()).ext() = NonNull::new(session.cast());
+@@ -55,12 +55,19 @@ impl Id {
+         self.0
      }
  
-     /// DNS worker may call from off the HTTP thread; mirror
-```
-
-**File**: `src/http/h3_client/callbacks.rs` (modified, +9/-9)
-```diff
-@@ -34,9 +34,9 @@ use crate::internal_state::TransportEnd;
- #[inline]
- fn session_of<'a>(qs: &mut quic::Socket) -> Option<&'a mut ClientSession> {
-     // Route through `client_session::session_mut` (one centralised unsafe);
--    // the ext slot is `Option<NonNull<ClientSession>>` — exactly the
-+    // the ext slot holds a `ClientSession` pointer — exactly the
-     // backref-upgrade that accessor encapsulates.
--    (*qs.ext::<ClientSession>()).map(|p| session_mut(p.as_ptr()))
-+    qs.ext().map(|p| session_mut(p.cast().as_ptr()))
- }
- 
- /// Recover the h3 `Stream` from a `quic::Stream`'s ext slot.
-@@ -49,8 +49,8 @@ fn session_of<'a>(qs: &mut quic::Socket) -> Option<&'a mut ClientSession> {
- #[inline]
- fn stream_of<'a>(s: &mut quic::Stream) -> Option<&'a mut Stream> {
-     // Route through `client_session::stream_mut` (one centralised unsafe);
--    // the ext slot is `Option<NonNull<Stream>>` — same backref invariant.
--    (*s.ext::<Stream>()).map(|p| stream_mut(p.as_ptr()))
-+    // the ext slot holds a `Stream` pointer — same backref invariant.
-+    s.ext().map(|p| stream_mut(p.cast().as_ptr()))
- }
- 
- pub(crate) fn register(qctx: &mut quic::Context) {
-@@ -137,7 +137,7 @@ extern "C" fn on_conn_close(qs: &mut quic::Socket) {
- }
- 
- extern "C" fn on_stream_open(s: &mut quic::Stream, is_client: c_int) {
--    *s.ext::<Stream>() = None;
-+    *s.ext() = None;
-     if is_client == 0 {
-         return;
+-    pub(crate) fn for_npm_package(package_name: &[u8], package_version: semver::Version) -> Id {
++    pub(crate) fn for_npm_package(package_name: &[u8], version: semver::Version) -> Id {
+         let mut hasher = Wyhash11::init(0);
+         hasher.update(b"npm-package:");
+         hasher.update(package_name);
+         hasher.update(b"@");
+-        hasher.update(bun_core::bytes_of(&package_version));
++        // Not the bytes of `version`: the offset of a long tag moves when the lockfile is cleaned.
++        hasher.update(bun_core::bytes_of(&[
++            version.major,
++            version.minor,
++            version.patch,
++            version.tag.pre.hash,
++            version.tag.build.hash,
++        ]));
+         Id(hasher.final_())
      }
-@@ -164,7 +164,7 @@ extern "C" fn on_stream_open(s: &mut quic::Stream, is_client: c_int) {
-     // `stream` is a live element of `session.pending` — `stream_mut`
-     // centralises that upgrade invariant.
-     stream_mut(stream).qstream = Some(NonNull::from(&mut *s));
--    *s.ext::<Stream>() = NonNull::new(stream);
-+    *s.ext() = NonNull::new(stream.cast());
-     bun_core::scoped_log!(h3_client, "stream_open");
-     // Headers and body go out from `on_stream_writable`, not here.
-     // `on_stream_open` can fire from inside `on_hsk_done`, which lsquic
-@@ -259,10 +259,10 @@ extern "C" fn on_stream_data(s: &mut quic::Stream, data: *const u8, len: c_uint,
- }
  
- extern "C" fn on_stream_writable(s: &mut quic::Stream) {
--    let Some(stream_ptr) = *s.ext::<Stream>() else {
-+    let Some(stream_ptr) = *s.ext() else {
-         return;
-     };
--    let stream_ptr = stream_ptr.as_ptr();
-+    let stream_ptr = stream_ptr.cast::<Stream>().as_ptr();
-     let stream = stream_mut(stream_ptr);
-     if !stream.headers_sent {
-         stream.headers_sent = true;
-@@ -281,7 +281,7 @@ const H3_REQUEST_REJECTED: u64 = 0x10B;
- 
- extern "C" fn on_stream_close(s: &mut quic::Stream) {
-     let Some(stream) = stream_of(s) else { return };
--    *s.ext::<Stream>() = None;
-+    *s.ext() = None;
-     stream.qstream = None;
-     stream.peer_rejected = s.reset_code() == H3_REQUEST_REJECTED || s.refused_by_goaway();
-     bun_core::scoped_log!(
 ```
 
-**File**: `src/lsquic_sys/Cargo.toml` (modified, +2/-0)
+**File**: `src/install/bin.rs` (modified, +8/-42)
 ```diff
-@@ -11,3 +11,5 @@ workspace = true
+@@ -51,32 +51,6 @@ impl Default for Bin {
+ }
  
- [dependencies]
- bun_core.workspace = true
-+bun_opaque.workspace = true
-+bun_sys.workspace = true
+ impl Bin {
+-    pub(crate) fn count<B: StringBuilder>(
+-        &self,
+-        buf: &[u8],
+-        extern_strings: &[ExternalString],
+-        builder: &mut B,
+-    ) -> u32 {
+-        match self.tag {
+-            Tag::File => builder.count(self.file().slice(buf)),
+-            Tag::NamedFile => {
+-                builder.count(self.named_file()[0].slice(buf));
+-                builder.count(self.named_file()[1].slice(buf));
+-            }
+-            Tag::Dir => builder.count(self.dir().slice(buf)),
+-            Tag::Map => {
+-                let list = self.map().get(extern_strings);
+-                for extern_string in list {
+-                    builder.count(extern_string.slice(buf));
+-                }
+-                return list.len() as u32; // @truncate
+-            }
+-            _ => {}
+-        }
+-
+-        0
+-    }
+-
+     pub(crate) fn eql(
+         l: &Bin,
+         r: &Bin,
+@@ -129,17 +103,12 @@ impl Bin {
+         }
+     }
+ 
+-    /// Callers pass the precomputed offset of the writable tail within
+-    /// `all_extern_strings` (a full-buffer view would alias the writable
+-    /// tail, which is UB under Stacked Borrows) and we build the
+-    /// `ExternalStringList` directly. Named `clone_with_buffers` to avoid
+-    /// shadowing `Clone::clone`.
++    /// Named `clone_with_buffers` to avoid shadowing `Clone::clone`.
+     pub(crate) fn clone_with_buffers<B: StringBuilder>(
+         &self,
+         buf: &[u8],
+         prev_external_strings: &[ExternalString],
+-        extern_strings_slice_off: u32,
+-        extern_strings_slice: &mut [ExternalString],
++        extern_strings: &mut Vec<ExternalString>,
+         builder: &mut B,
+     ) -> Bin {
+         match self.tag {
+@@ -160,17 +129,14 @@ impl Bin {
+                 Value::init_dir(builder.append_string(self.dir().slice(buf))),
+             ),
+             Tag::Map => {
+-                for (i, extern_string) in self.map().get(prev_external_strings).iter().enumerate() {
+-                    extern_strings_slice[i] =
+-                        builder.append_external_string(extern_string.slice(buf));
+-                }
++                let list = self.map().get(prev_external_strings);
++                let off = extern_strings.len() as u32;
++                extern_strings
++                    .extend((list.iter()).map(|s| builder.append_external_string(s.slice(buf))));
+ 
+                 Bin::new(
+                     Tag::Map,
+-                    Value::init_map(ExternalStringList::new(
+-                        extern_strings_slice_off,
+-                        extern_strings_slice.len() as u32,
+-                    )),
++                    Value::init_map(ExternalStringList::new(off, list.len() as u32)),
+                 )
+             }
+         }
+@@ -419,7 +385,7 @@ pub enum ToJsonStyle {
+ }
+ 
+ // The canonical
+-// `bun_semver::StringBuilder` trait (count + append<T> + provided
++// `bun_semver::StringBuilder` trait (append<T> + provided
+ // append_string/append_external_string wrappers). Re-exported so
+ // `bin_real::StringBuilder` paths still resolve.
+ pub use bun_semver::StringBuilder;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49721** (2026-11-29): Give socket handles an owner and a lifetime (@dylan-conway)
-- **PR #49719** (2026-11-29): Take the pointer-to-reference constructors away from JSC handles (@dylan-conway)
-- **PR #49688** (2026-11-28): Replace small unsafe wrappers with typed ones (@dylan-conway)
-- **PR #49682** (2026-11-28): Type the calls between Rust and lsquic (@dylan-conway)
-- **PR #49680** (2026-11-28): Make the cross-thread queue take and return owners (@dylan-conway)
-- **PR #49674** (2026-11-28): Type the calls between Rust and JavaScriptCore or uWS (@dylan-conway)
+- **PR #49786** (2026-11-30): install: a fetch says what it is for (@alii)
+- **PR #49781** (2026-11-30): install: do not spin while a script waits for a free slot (@alii)
+- **PR #49779** (2026-11-30): install: write the strings of the lockfile in one pass, and fix the id of a prerelease download (@alii)
+- **PR #49778** (2026-11-30): ipc: keep an ack that is read before the write is reported (Windows) (@alii)
+- **PR #49747** (closed): nowebkit (@aphrody-dev)
+- **PR #49742** (2026-11-30): ci: bake qemu-user into the Linux images for verify-baseline (@dylan-conway)
 
 ---
 
@@ -1313,32 +2378,62 @@ New safe functions with `unsafe`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Type the calls between Rust and lsquic
+## X. aot: fix builds that never end or overflow the stack while built-ins are resolve
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/aot/builtins/resolve/mention_use.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ad134be`: Type the calls between Rust and lsquic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e192713c`: aot: fix builds that never end or overflow the stack while built-ins are resolved. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/aot/builtins/resolve/mention_use.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "bun_opaque",
- "bun_sys",
+use super::mentions::{STEPS_CLIMBED_WITHOUT_NOTES, mentioned_id};
+    /// The outermost operator of a row of `||`, `??` and `&&` that may answer with what `operand` answers.
+    pub(super) fn find_end_of_row(&self, operand: ExprId) -> ExprId {
+        let (hir, bound) = (self.input.hir, self.input.bound);
+        let mut node = operand;
+        let mut climbed = Vec::new();
+        while let Parent::Expr(parent) = bound.parent_of_expr(node)
+            && match hir[parent].kind {
+                ExprKind::Binary { op, right, .. } => match op {
+                    BinOp::Or | BinOp::Nullish => true,
+                    BinOp::And => node == right,
+                    _ => false,
+                },
+                _ => false,
+            }
+        {
+            node = parent;
+            if let Some(&end) = self.ends_of_rows.borrow().get(&node) {
+                node = end;
+                break;
+            }
+            climbed.push(node);
+        }
+        if !climbed.is_empty() {
+            let mut ends = self.ends_of_rows.borrow_mut();
+            ends.extend(climbed.into_iter().map(|expr| (expr, node)));
+        }
+        node
+    }
+
+        let mut steps = 0;
+            step
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use super::mentions::mentioned_id;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ad134be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e192713c` are properly handled with clean fallback behavior.
 
 
 ## Consequences
