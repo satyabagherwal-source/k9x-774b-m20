@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T04:17:03.694Z",
+  "last_updated": "2026-11-30T04:26:08.080Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e14a9e3539f031d5fba1412c1266286e846372c5021ed775716496146dbff1d6",
+      "content_hash": "de6485eaebf5fb9ad4a6bd2c1756420aa225acd0e024478c3bb611fad65198ed",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T04:17:03.502Z"
+      "persisted_at": "2026-11-30T04:26:07.863Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "98cdcf09819acec2416bb13bd5fa00da517d6cb52e0d7b8f88d46407a53a4a44",
+      "content_hash": "98f3729bef74781d4588693aa1bd97a8ce9c278df0e02cb502f811bd8729bf3e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T04:17:03.694Z"
+      "persisted_at": "2026-11-30T04:26:08.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112546,9 +112546,9 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "repository": "apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "9e0f4fc1af5dcf46803d9dc56dfa32cc7e182118dbd14b556d75abdfb506484e",
+      "content_hash": "8496d2b1e8a9600e487ccc6767be8e5918b81892db437b47d5472f3130ca60dd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:08:09.280Z"
+      "persisted_at": "2026-11-30T04:25:53.907Z"
     },
     "candidate_directive-deps-update-go-dependencies": {
       "item_id": "candidate_directive-deps-update-go-dependencies",
@@ -112678,9 +112678,9 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "repository": "hf-apple-lensvlm-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b39fa5c803c70c1d9792f1e605f4211c1958d1a7f8cba83bf5cb4ab89f02f31",
+      "content_hash": "10aa11264220848c9e7613a2ae8c648ac544e2fd98909611d44c87f6a9ac5751",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:08:29.525Z"
+      "persisted_at": "2026-11-30T04:26:05.870Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d29b2e4e62d30311d808911db149ac8eeb1db406dec4186c7cf1ca324bc54e53",
+      "content_hash": "ac5a44266a560544631e7dec2a185e7014d51e7b0006e816612d51597b73d42b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T04:07:57.656Z"
+      "persisted_at": "2026-11-30T04:26:06.717Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f374ef789b48a64d7642d3d20932a93a102f7020f7d40c09cb20be14b4f9784",
+      "content_hash": "bc5c51cf62abff96bf33f2fa21b5db298d4fcbd2a2878ba0a7c1ebb150e4cd11",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T04:07:57.877Z"
+      "persisted_at": "2026-11-30T04:26:06.955Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -290138,7 +290138,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "3fcfd0fc3b03b768bc7760edf300f0c307b7c2f6e3dc957941ab091c3687301d",
+      "content_hash": "7aee5fbc59c5b655ddb54cc0011644e03fab10bf1a3d53985d443086f0087082",
       "dossier_path": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "promoted_rules": [],
@@ -290147,7 +290147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T13:08:08.686Z",
+      "verified_at": "2026-11-30T04:25:53.369Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -363257,13 +363257,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZBGA-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MNTN-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c220a5d15a7cf934de07b419ed0b6f751d85408a096253ad2b37fbbc9c492740",
+      "content_hash": "6110ae1a83d954703105ad043b9150646741b1a4f79480b0cd242ca4688010d3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T04:07:57.377Z"
+      "persisted_at": "2026-11-30T04:26:06.495Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -382271,13 +382271,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-B0OS-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MOPA-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "180e177a1d2acd5790c1aa2ad2630ccbc77bb6a4438bbfad1a2bf6e403f61ddb",
+      "content_hash": "85638cb3d1914e715c049a199168786a7b73d0d5759167a156a85314424a2152",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T04:17:03.293Z"
+      "persisted_at": "2026-11-30T04:26:07.631Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",

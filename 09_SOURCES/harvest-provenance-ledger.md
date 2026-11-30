@@ -14553,3 +14553,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-11-30T04:07:43.818Z |
 | `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-11-30T04:16:38.679Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `66d7c060` | Multi-dimensional audit evidence | 2026-11-30T04:16:56.645Z |
+| `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-11-30T04:25:53.656Z |

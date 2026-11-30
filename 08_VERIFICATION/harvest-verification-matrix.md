@@ -14520,3 +14520,4 @@
 | `CYCLE-20261130-Z0ZQ` | `2026-11-30T04:07:43.814Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md` | Yes (`de98c2bb...`) |
 | `CYCLE-20261130-AHOZ` | `2026-11-30T04:16:38.675Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`575b304c...`) |
 | `CYCLE-20261130-AVK1` | `2026-11-30T04:16:56.641Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11326` | Yes (`abeb9f15...`) |
+| `CYCLE-20261130-MDWZ` | `2026-11-30T04:25:53.651Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`7aee5fbc...`) |
