@@ -14555,3 +14555,5 @@
 | `CYCLE-20261130-2AEI` | `2026-11-30T06:58:13.674Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`2c87aba9...`) |
 | `CYCLE-20261130-DSG4` | `2026-11-30T07:07:10.276Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`77105a54...`) |
 | `CYCLE-20261130-DSQN` | `2026-11-30T07:07:10.655Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | Yes (`c11cbd58...`) |
+| `CYCLE-20261130-POAH` | `2026-11-30T07:16:24.761Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`2da7b016...`) |
+| `CYCLE-20261130-PQG2` | `2026-11-30T07:16:27.554Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11340` | Yes (`9dc05f52...`) |

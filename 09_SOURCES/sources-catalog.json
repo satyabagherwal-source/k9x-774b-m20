@@ -595,8 +595,8 @@
     "sourceUrl": "https://huggingface.co/PSRben/VisionHOPE",
     "sourceVersion": "hf-psrben-visionhope",
     "license": "Open-Source",
-    "contentHash": "f0f302d50445461f20cdfc23815520e12a5a341e123b216f78fb51fa32e8e45a",
-    "lastHarvestedAt": "2026-11-26T16:00:04.576Z",
+    "contentHash": "2da7b01665198d058610c95110678a25050a67db8271a83ead6f77f9b19f4706",
+    "lastHarvestedAt": "2026-11-30T07:16:24.766Z",
     "learningId": "learn-huggingface-psrben-visionhope"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "55b8042c",
+    "sourceVersion": "43687a6c",
     "license": "Apache-2.0",
-    "contentHash": "bb525a4151acc5c143e4f169a9ea7fa3b354f98d46f2ae4a4f24829ce785b1c0",
-    "lastHarvestedAt": "2026-11-28T23:01:15.632Z",
+    "contentHash": "9dc05f52a513bf29511671bc84b30b48575e365c8cf885ebe7eab24253643ec5",
+    "lastHarvestedAt": "2026-11-30T07:16:27.558Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-Z8TZ",
-    "timestamp": "2026-11-28T08:16:30.071Z",
-    "repository": "rollup/rollup",
-    "learningId": "learn-github-rollup-rollup",
-    "contentHash": "68011006157b47d9c83090a2f5697217f8e7cd5b57b52cef1bb55ebc15a05207",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-S4TK",
-    "timestamp": "2026-11-28T08:38:57.896Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "95a230309321b931cc3b7f84a58d6eb82fb2949c5340b9298df7785cf4e16f26",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-PQ05",
     "timestamp": "2026-11-28T09:05:04.997Z",
     "repository": "parcel-bundler/parcel",
@@ -7492,6 +7462,36 @@
     "contentHash": "c11cbd584dbc6b6d4df44c8ed29815921bfa591f8ae124ad070a5ac52170a090",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-POAH",
+    "timestamp": "2026-11-30T07:16:24.761Z",
+    "repository": "PSRben/VisionHOPE",
+    "learningId": "learn-huggingface-psrben-visionhope",
+    "contentHash": "2da7b01665198d058610c95110678a25050a67db8271a83ead6f77f9b19f4706",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-PQG2",
+    "timestamp": "2026-11-30T07:16:27.554Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "9dc05f52a513bf29511671bc84b30b48575e365c8cf885ebe7eab24253643ec5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

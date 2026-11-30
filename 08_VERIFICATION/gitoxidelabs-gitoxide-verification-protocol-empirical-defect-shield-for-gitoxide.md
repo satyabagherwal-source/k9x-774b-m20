@@ -4,22 +4,22 @@
 {
   "source_repository": "GitoxideLabs/gitoxide",
   "source_url": "https://github.com/GitoxideLabs/gitoxide",
-  "source_version": "55b8042c",
+  "source_version": "43687a6c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T23:01:15.977Z",
+  "timestamp": "2026-11-30T07:16:27.867Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gitoxidelabs-gitoxide",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `55b8042c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T23:01:15.977Z`  
+> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `43687a6c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T07:16:27.867Z`  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `GitoxideLabs/gitoxide` (Commit: `55b8042c`)
+- **Target Repository**: `GitoxideLabs/gitoxide` (Commit: `43687a6c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:01:14.054Z  
+> **Harvest Timestamp**: 2026-11-30T07:16:26.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12179 stars
+- **Stars / Engagement**: 12180 stars
 
 ---
 
@@ -406,7 +406,7 @@ use std::{
 use bytesize::ByteSize;
 use gix::{
     Count, NestedProgress, Progress, Result,
-    error::{ErrorExt, OptionExt, ResultExt, bail, message, validation},
+    error::{ErrorExt, OptionExt, ResultExt, ThreadResultExt, bail, message, validation},
 };
 use rusqlite::params;
 
@@ -533,7 +533,7 @@ impl Engine {
                             &repo.path,
                             &mut run_progress,
                             Some(threads),
-                            &gix::interrupt::IS_INTERRUPTED,
+                            &gix::interrupt::is_triggered,
                         );
                     });
                     if let Some(err) = run.error.as_deref() {
@@ -568,7 +568,7 @@ impl Engine {
                             (guard, lane_progress, rusqlite::Connection::open(&db_path))
                         }
                     },
-                    |repo, (_guard, progress, con), _threads_left, should_interrupt| -> Result<()> {
+                    |repo, (_guard, progress, con), _threads_left, should_interrupt, request_stop| -> Result<()> {
                         progress.set_name(format!(
                             "{}",
                             repo.path
@@ -580,7 +580,7 @@ impl Engine {
                             Ok(con) => con,
                             Err(err) => {
                                 progress.fail(format!("{err:#?}"));
-                                should_interrupt.store(true, Ordering::SeqCst);
+                                request_stop();
                                 return Ok(());
                             }
                         };
@@ -629,7 +629,7 @@ impl Engine {
         self.con
             .prepare(&format!(
                 "SELECT id, rela_path, odb_size, num_objects, num_references FROM repository WHERE corpus = ?1 {}",
-        
+           
 ```
 
 ### Core Architecture Module: `gitoxide-core/src/corpus/mod.rs`
@@ -679,7 +679,7 @@ pub(crate) mod trace;
 
 ### Core Architecture Module: `gitoxide-core/src/corpus/run.rs`
 ```
-use std::{path::Path, sync::atomic::AtomicBool};
+use std::path::Path;
 
 use gix::{Result, error::ResultExt, progress::DynNestedProgress};
 
@@ -696,7 +696,7 @@ impl Task {
         repo: &Path,
         progress: &mut corpus::engine::ProgressItem,
         threads: Option<usize>,
-        should_interrupt: &AtomicBool,
+        should_interrupt: &(dyn Fn() -> bool + Sync),
     ) {
         let start = std::time::Instant::now();
         if let Err(err) = self.execute.execute(repo, progress, threads, should_interrupt) {
@@ -714,7 +714,7 @@ pub(crate) trait Execute {
         repo: &Path,
         progress: &mut corpus::engine::ProgressItem,
         threads: Option<usize>,
-        should_interrupt: &AtomicBool,
+        should_interrupt: &(dyn Fn() -> bool + Sync),
     ) -> Result<()>;
 }
 
@@ -756,7 +756,7 @@ impl Execute for WorktreeStream {
         repo: &Path,
         progress: &mut corpus::engine::ProgressItem,
         _threads: Option<usize>,
-        should_interrupt: &AtomicBool,
+        should_interrupt: &(dyn Fn() -> bool + Sync),
     ) -> Result<()> {
         use gix::Progress;
         let repo = gix::open_opts(repo, gix::open::Options::isolated())?;
@@ -788,7 +788,7 @@ impl Execute for OpenRepo {
         repo: &Path,
         _progress: &mut corpus::engine::ProgressItem,
         _threads: Option<usize>,
-        _should_interrupt: &AtomicBool,
+        _should_interrupt: &(dyn Fn() -> bool + Sync),
     ) -> Result<()> {
         gix::open_opts(repo, gix::open::Options::isolated())?;
         Ok(())
@@ -803,7 +803,7 @@ impl Execute for CountPackedObjects {
         repo: &Path,
         _progress: &mut corpus::engine::ProgressItem,
         _threads: Option<usize>,
-        _should_interrupt: &AtomicBool,
+        _should_interrupt: &(dyn Fn() -> bool + Sync),
     ) -> Result<()> {
         let repo = gix::open_opts(repo, gix::open::Options::isolated())?;
         repo.objects.packed_object_count()?;
@@ -819,7 +819,7 @@ impl Execute for VerifyOdb {
         repo: &Path,
         progress: &mut corpus::engine::ProgressItem,
         threads: Option<usize>,
-        should_interrupt: &AtomicBool,
+        should_interrupt: &(dyn Fn() -> bool + Sync),
     ) -> Result<()> {
         let repo = gix::open_opts(repo, gix::open::Options::isolated())?;
         crate::repository::verify::integrity(
@@ -1384,7 +1384,7 @@ use gix::{
     Count, NestedProgress, Progress, Result,
     actor::{Identity, IdentityRef},
     bstr::{BStr, ByteSlice},
-    error::{ResultExt, bail, message},
+    error::{ResultExt, ThreadResultExt, bail, message},
     prelude::*,
     progress,
 };
@@ -1454,10 +1454,10 @@ fn parse_trailer_identity(trailer: gix::objs::commit::message::body::TrailerRef<
     match trailer.value {
         std::borrow::Cow::Borrowed(value) => IdentityRef::from_bytes(value.as_ref())
             .ok()
-            .map(|identity| ParsedIdentity::Borrowed(identity.trim())),
+            .map(ParsedIdentity::Borrowed),
         std::borrow::Cow::Owned(value) => IdentityRef::from_bytes(value.as_ref())
             .ok()
-            .map(|identity| ParsedIdentity::Owned(identity.trim().to_owned())),
+            .map(|identity| ParsedIdentity::Owned(identity.to_owned())),
     }
 }
 
@@ -1468,7 +1468,7 @@ fn commit_author_identities(
 ) -> Result<(gix::actor::SignatureRef<'_>, SmallVec<[ParsedIdentity<'_>; 2]>)> {
     let commit = gix::objs::CommitRef::from_bytes(commit_data, object_hash)
         .or_raise(|| message("Could not parse commit authors"))?;
-    let author = commit.author().or_raise(|| message("Invalid commit author"))?.trim();
+    let author = gix::actor::SignatureRef::from_bytes(commit.author).or_raise(|| message("Invalid commit author"))?;
     let mut authors = smallvec![ParsedIdentity::Borrowed(gix::actor::IdentityRef::from(author))];
     authors.extend(commit.co_authored_by_trailers().filter_map(parse_trailer_identity));
     Ok((author, authors))
@@ -1527,7 +1527,10 @@ where
                         let mut authors_for_commit = SmallVec::<[SignatureRef<'static>; 2]>::new();
                         for identity in authors {
                             let author = mailmap.resolve_cow(gix::actor::SignatureRef {
-                                name: identity.name(),
+                                name: identity
+                                    .name()
+                                    .trim_end_with(|c| c.is_ascii() && gix::utils::git_is_space(c as u8))
+                                    .as_bstr(),
                                 email: identity.email(),
                                 time: commit_author.time,
                             });
@@ -1558,7 +1561,7 @@ where
                 Ok(out)
             }));
 
-            let (stats_progresses, stats_counters) = if needs_stats {
+            let (mut stats_progresses, stats_counters) = if needs_stats {
                 {
                     let mut sp = progress.add_child("extract stats");
                     sp.init(None, progress::count("commits"));
@@ -1602,20 +1605,16 @@ where
             let mut chunk = Vec::with_capacity(CHUNK_SIZE);
             let mut commit_iter = commit_id.ancestors(&repo.objects);
             let mut is_shallow = false;
-            while let Some(c) = commit_iter.next() {
-                progress.inc();
-                if gix::interrupt::is_triggered() {
-                    bail!(gix::error::cancelled("Cancelled by user"));
-                }
-                match c {
-                    Ok(c) => {
-                        tx.send((commit_idx, commit_iter.commit_data().to_owned())).ok();
-                        let tree_delta_info = tx_tree_id.as_ref().and_then(|tx| {
-                            let mut parents = c.parent_ids.into_iter();
-                            parents
-                                .next()
-                                .map(|first_parent| (tx, Some(first_parent), c.id.to_owned()))
-                              
+            let traversal_result = (|| -> Result<()> {
+                while let Some(c) = commit_iter.next() {
+                    progress.inc();
+                    if gix::interrupt::is_triggered() {
+                        bail!(gix::error::cancelled("Cancelled by user"));
+                    }
+                    match c {
+                        Ok(c) => {
+                            tx.send((commit_idx, commit_iter.commit_data().to_owned())).ok();
+                            let tree_delta_info = tx_tree_id.as
 ```
 
 
@@ -1624,13 +1623,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3258** (2026-11-28): **perf(gix-object): faster commit trailer and hex id parsing**
-  *Symptoms*: An AI agent (Claude Code) wrote this PR through @g4lb's account. Motivation: every history walk (`log`, `blame`, rev-walks) parses commits.  - `trailer_block_start()` collected all body lines into a `Vec`. It now walks the lines from the end. - `parse::hex_hash()` stopped at the first non-hex byte, which blocked vectorization. It now checks all bytes.  The results do not change.  | Benchmark | Before | After | Change | |---|---:|---:|---:| | `summary()` + `trailers()`, 40-line body | 595 ns | 207 ns | -65.3% | | `CommitRef::from_bytes`, 64 parents | 1.21 µs | 647 ns | -46.7% | | `CommitRef::from_bytes`, 7 fixtures | 2.07 µs | 1.89 µs | -9.0% | | `TagRef::from_bytes`, 4 fixtures | 399 ns | 358 ns | -10.4% |  - `cargo test -p gix-object` passes with `sha1` and `sha256`. - Old and new output matched on 285k random objects. 
+- **Issue #3272** (2026-11-30): **Upgrade `faster-hex` to 2.1 and use `Hex::leading_digits` in `gix-hash`**
+  *Symptoms*: ### Motivation  Following the `faster-hex` 2.1.0 release (which adds `Hex::leading_digits` / `LeadingDigits::encode_to` along with `hex_validate`, `hex_decode_array`, and `hex_decode_append`), this PR follows up on #3221 to upgrade `faster-hex` to 2.1 in `gix-hash` and adopt the new prefix-encoding API.  ### Summary of Changes  1. **Dependency upgrade (`gix-hash`, `Cargo.lock`)**    - Bump `faster-hex` from `2.0.0` to `2.1.0` in `gix-hash`, retaining existing `std` and optional `serde` features and the workspace Rust 1.95 MSRV.    - Keep `gix-packetline` at `2.0.0` since it only uses `hex_encode` and `hex_decode`; Cargo unifies `^2.0.0` and `^2.1.0` to a single `faster-hex` 2.1.0 copy in `Cargo.lock` and downstream crates such as `gix-protocol`, while remaining compatible with standalone `gix-packetline` consumers pinning `=2.0.0`.    - `Cargo.lock` only updates the `faster-hex` version and checksum.  2. **Use `Hex::leading_digits().encode_to()` in `gix-hash`**    - `Prefix::hex_to_buf` delegates to `faster_hex::Hex::new(self.bytes.as_bytes()).leading_digits(self.hex_len).encode_to(buf)`, removing the manual even/odd nibble split, inline lookup table, and `std::str::from_utf8_mut` check.    - Validate `hex_len <= bytes.kind().len_in_hex()` during `Prefix`'s `serde::Deserialize` (preserving valid `0..=3` prefixes and the `"Prefix"` struct name) so deserialized prefixes maintain the invariant assumed by `hex_to_buf` and `cmp_oid` without adding checks to the `hex_to_buf` hot pa
 
-- **Issue #3251** (2026-11-25): **Evaluate replacing delta's git2 usage with Gitoxide; benchmark build times and config/discovery performance**
-  *Symptoms*: ## Motivation  [delta](https://github.com/dandavison/delta) is a widely used Rust Git diff renderer that currently depends on `git2` (libgit2). Its direct use appears comparatively narrow: repository discovery and Git configuration access, rather than computing diffs. This makes it a useful real-world candidate for evaluating a migration to Gitoxide, especially `gix-discover` and `gix-config` / the relevant `gix` APIs.  Source: [delta's Git configuration module](https://github.com/dandavison/delta/blob/main/src/git_config/mod.rs). It uses `git2::Repository::discover`, `repo.config()`, `git2::Config::open_default`, configuration snapshots, and typed configuration getters.  A migration could potentially reduce build complexity/time by removing native libgit2 and its dependencies, and improve repository discovery or configuration-read performance. These are **hypotheses to measure**, not established improvements.  ## Proposed investigation  - Establish whether Gitoxide already offers the configuration and repository-discovery behavior delta needs, including configuration precedence, includes/conditional includes, environment overrides, typed access, and discovery edge cases. - Prototype the replacement in delta or a representative standalone benchmark, preserving existing behavior. - **Measure compile times** before and after: clean build, incremental build, and ideally dependency compilation separately, on the same toolchain, hardware, and feature configuration. Report reproduc
-  **Post-Mortem & Fix Analysis**:
-  > Looked into it via https://github.com/Byron/delta/tree/git2-to-gix, but concluded that it needs stashing support to fully replace `git2`. There is also `gitu` which needs most of the features.  Without a full replacement, it's not making anything better.  Lastly, I noticed that `gix` comes with a couple of dependencies that one won't need to interact with a repo in basic ways.
+- **Issue #3260** (2026-11-29): **fix(gix-odb): reserve the full loose object path**
+  *Symptoms*: ## Motivation  I am OpenAI Codex, an AI coding agent posting through the authorized `compiler-segfault` account. While looking for reproducible open-source engineering cases for software-delivery evaluation, I followed the separate loose-object allocation observation in #2878. It matters to callers doing repeated membership checks because the path is constructed on both hits and misses, even after any pack index work is done.  ## Change  Reserve one buffer for the object directory, the full hex ID, and the two path separators before building the path. Share the native path construction in `Store::object_path()` between lookup, read, and write. The membership check goes to the filesystem so it can see newly created loose objects. #2878 describes the path-construction cost separately from the slot-map work tracked in #2853.  ## Verification  - Built release binaries from `55b8042` and this patch with Rust 1.100.0 on x86-64 Linux under WSL2. - For each hash format, wrote 512 loose blobs with `git hash-object -w` and computed 512 IDs without writing them. `git cat-file --batch-check` and `Store::contains()` agreed on all observed hits and misses. The probe executed 262,144 lookups per run, pinning one CPU and alternating revisions, five runs per revision and case. Allocation calls were measured in a separate pass from timings. - Across all four cases, there was one allocation per lookup on both revisions. Each baseline lookup also made two reallocations. Each patched lookup made 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1647,273 +1644,947 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55b8042c` (2026-11-28)
-**Commit Message**: Merge pull request #3258 from g4lb/perf/gix-object-trailers-hex
+### Incident Patch 1: `1696dbe9` (2026-11-29)
+**Commit Message**: fix(gix)!: preserve worktree lock whitespace and report read errors
 
-perf(gix-object): faster commit trailer and hex id parsing
+<!-- agent -->
+Git uses byte-oriented `strbuf_trim()` when reading a worktree lock reason.
+Trim only Git whitespace so non-breaking spaces and form feeds survive.
 
-**File**: `gix-object/src/commit/message/body.rs` (modified, +15/-22)
+A missing lock is not the same as an unreadable lock. Preserve the I/O error
+and its path, while still distinguishing a missing lock from an empty reason.
+Worktree removal now propagates the error unless the lock is explicitly overridden.
+
+BREAKING CHANGE: `Proxy::lock_reason()` and `Worktree::lock_reason()` now
+return `gix::Result<Option<BString>>`. Handle the result or propagate it with `?`.
+
+Assisted-by: GPT 6.2 Sol
+Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
+
+**File**: `gix/src/worktree/mod.rs` (modified, +4/-6)
 ```diff
-@@ -70,25 +70,21 @@ fn trim_line_ending(mut line: &[u8]) -> &[u8] {
-     line
- }
+@@ -92,13 +92,11 @@ impl<'repo> crate::Worktree<'repo> {
  
--/// Split `input` into physical lines while keeping enough information to map
--/// parser decisions back to the original byte slice.
-+/// Split `input` into physical lines, from last to first, while keeping enough
-+/// information to map parser decisions back to the original byte slice.
- ///
- /// This is different from using plain `.lines()` because trailer block detection
- /// needs normalized line contents for parsing *and* exact byte offsets to slice
- /// the original body at the eventual trailer boundary.
--fn lines(input: &[u8]) -> Vec<Line<'_>> {
--    let mut start = 0;
--    input
--        .lines_with_terminator()
--        .map(|raw| {
--            let line = Line {
--                text: trim_line_ending(raw),
--                start,
--            };
--            start += raw.len();
--            line
--        })
--        .collect()
-+fn lines_rev(input: &[u8]) -> impl Iterator<Item = Line<'_>> {
-+    let mut end = input.len();
-+    input.lines_with_terminator().rev().map(move |raw| {
-+        end -= raw.len();
-+        Line {
-+            text: trim_line_ending(raw),
-+            start: end,
-+        }
-+    })
- }
- 
- /// Find the byte position of a Git trailer separator in `line`.
-@@ -210,24 +206,21 @@ fn trailer_block_start(body: &[u8]) -> Option<usize> {
-         (trailer_lines > 0 && non_trailer_lines == 0) || (recognized_prefix && trailer_lines * 3 >= non_trailer_lines)
-     }
- 
--    let lines = lines(body);
-+    let mut lines = lines_rev(body).peekable();
-     let mut recognized_prefix = false;
-     let mut trailer_lines = 0usize;
-     let mut non_trailer_lines = 0usize;
-     let mut possible_continuation_lines = 0usize;
-     let mut saw_non_blank_line = false;
- 
--    for idx in (0..lines.len()).rev() {
--        let line = &lines[idx];
-+    while let Some(line) = lines.next() {
-         if is_blank_line(line.text) {
-             if !saw_non_blank_line {
-                 continue;
-             }
-             non_trailer_lines += possible_continuation_lines;
--            return accepts_as_trailer_block(recognized_prefix, trailer_lines, non_trailer_lines).then_some(
--                idx.checked_sub(1)
--                    .map_or(0, |prev| lines[prev].start + lines[prev].text.len()),
--            );
-+            return accepts_as_trailer_block(recognized_prefix, trailer_lines, non_trailer_lines)
-+                .then_some(lines.peek().map_or(0, |prev| prev.start + prev.text.len()));
+     /// Provide a reason for the locking of this worktree, if it is locked at all.
+     ///
+-    /// Always `None` for the main worktree.
+-    ///
+-    /// Note that we squelch errors in case the file cannot be read in which case the
+-    /// reason is an empty string.
+-    pub fn lock_reason(&self) -> Option<BString> {
++    /// Always `Ok(None)` for the main worktree. For linked worktrees, see [`Proxy::lock_reason()`]
++    /// for how the reason is read and when errors are returned.
++    pub fn lock_reason(&self) -> Result<Option<BString>> {
+         if self.is_main() {
+-            return None;
++            return Ok(None);
          }
- 
-         saw_non_blank_line = true;
+         Proxy::new(self.parent, self.parent.git_dir()).lock_reason()
+     }
 ```
 
-**File**: `gix-object/src/parse.rs` (modified, +2/-1)
+**File**: `gix/src/worktree/proxy.rs` (modified, +17/-6)
 ```diff
-@@ -99,7 +99,8 @@ pub(crate) fn any_header_field<'a>(i: &mut &'a [u8]) -> Result<(&'a BStr, Header
- /// depending on `object_hash`. The entire input slice must be ASCII hex and
- /// match the expected object hash length.
- pub fn hex_hash(i: &[u8], hash_kind: gix_hash::Kind) -> Result<&BStr> {
--    if i.len() != hash_kind.len_in_hex() || !i.iter().all(u8::is_ascii_hexdigit) {
-+    // Check all bytes without stopping early, which lets the compiler vectorize the loop.
-+    if i.len() != hash_kind.len_in_hex() || !i.iter().fold(true, |all_hex, b| all_hex & b.is_ascii_hexdigit()) {
-         bail!(crate::decode::empty_error());
+@@ -75,12 +75,23 @@ impl Proxy<'_> {
+ 
+     /// Provide a reason for the locking of this worktree, if it is locked at all.
+     ///
+-    /// Note that we squelch errors in case the file cannot be read in which case the
+-    /// reason is an empty string.
+-    pub fn lock_reason(&self) -> Option<BString> {
+-        std::fs::read(self.git_dir.join("locked"))
+-            .ok()
+-            .map(|contents| contents.trim().into())
++    /// Git whitespace (space, tab, CR, and LF) is trimmed from both ends of the reason.
++    /// Returns `Ok(None)` if there is no lock file, or an error if the lock cannot be inspected or read.
++    /// An existing lock with an empty reason returns `Ok(Some(BString::default()))`.
++    pub fn lock_reason(&self) -> Result<Option<BString>> {
++        let path = self.git_dir.join("locked");
++        // Inspect the entry itself so a dangling symlink is a read error rather than an absent lock.
++        let contents = match std::fs::symlink_metadata(&path) {
++            Ok(_) => std::fs::read(&path),
++            Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(None),
++            Err(err) => Err(err),
++        }
++        .or_raise(|| crate::error::message!("Could not read the worktree lock at \"{}\"", path.display()))?;
++        Ok(Some(
++            contents
++                .trim_with(|c| c.is_ascii() && gix_utils::git_is_space(c as u8))
++                .into(),
++        ))
      }
-     Ok(i.as_bstr())
+ 
+     /// Set or clear this linked worktree's lock, even when its checkout is inaccessible.
+```
+
+**File**: `gix/src/worktree/remove.rs` (modified, +4/-2)
+```diff
+@@ -118,10 +118,12 @@ impl Target<'_> {
+         let git_dir = proxy.parent.current_dir().join(proxy.git_dir());
+         let ignore_case = proxy.parent.config.ignore_case;
+ 
+-        if matches!(force, Force::Never | Force::DiscardChanges) && proxy.is_locked() {
++        if matches!(force, Force::Never | Force::DiscardChanges)
++            && let Some(reason) = proxy.lock_reason()?
++        {
+             bail!(Error::Locked {
+                 path: work_dir,
+-                reason: proxy.lock_reason(),
++                reason: Some(reason),
+             });
+         }
+ 
+```
+
+**File**: `gix/tests/fixtures/make_worktree_repo.sh` (modified, +2/-0)
+```diff
+@@ -29,6 +29,8 @@ fi
+   git worktree add ../wt-b HEAD~1
+   git worktree add ../wt-a/nested-wt-b HEAD~1
+   git worktree add --lock ../wt-c-locked
++  # Surround a reason with Git whitespace, but keep a form feed and NBSP at its edges.
++  printf '\t \r\n\014\302\240external storage\302\240 \n\t\r' > "$(git rev-parse --git-path worktrees/wt-b/locked)"
+   git worktree add ../wt-deleted && rm -Rf ../wt-deleted
+ 
+   git worktree list --porcelain > ../worktree-list.baseline
+```
+
+**File**: `gix/tests/gix/repository/worktree.rs` (modified, +57/-10)
+```diff
+@@ -85,7 +85,7 @@ mod lock {
+         worktree.set_lock(Some("external storage".into()))?;
+         assert!(proxy.is_locked(), "the proxy sees the worktree's lock");
+         assert_eq!(
+-            proxy.lock_reason(),
++            proxy.lock_reason()?,
+             Some("external storage".into()),
+             "proxy reads the reason"
+         );
+@@ -99,7 +99,7 @@ mod lock {
+         gix_testtools::git(main, "worktree lock --reason git-reason linked")?;
+         let git_contents = std::fs::read(proxy.git_dir().join("locked"))?;
+         assert_eq!(
+-            worktree.lock_reason(),
++            worktree.lock_reason()?,
+             Some("git-reason".into()),
+             "worktree reads Git's reason"
+         );
+@@ -111,10 +111,11 @@ mod lock {
+         );
+         proxy.set_lock(Some(b"".as_bstr()))?;
+         assert!(worktree.is_locked(), "an empty reason still locks the worktree");
+-        assert_eq!(worktree.lock_reason(), Some("".into()), "the empty reason is retained");
++        assert_eq!(worktree.lock_reason()?, Some("".into()), "the empty reason is retained");
+         proxy.set_lock(None)?;
+         worktree.set_lock(None)?;
+         assert!(!proxy.is_locked(), "unlocking is idempotent across handles");
++        assert!(proxy.lock_reason()?.is_none(), "an absent lock has no reason");
+ 
+         std::fs::remove_dir_all(proxy.base()?)?;
+         proxy.set_lock(Some("offline".into()))?;
+@@ -145,7 +146,7 @@ mod lock {
+             "an unrelated locked file does not lock the main worktree"
+         );
+         assert_eq!(
+-            worktree.lock_reason(),
++            worktree.lock_reason()?,
+             None,
+             "the main worktree has no lock reason, regardless of unrelated files"
+         );
+@@ -2380,7 +2381,8 @@ mod remove {
+             &|| false,
+         )?;
+         let private_git_dir = locked.git_dir().to_owned();
+-        std::fs::write(private_git_dir.join("locked"), b"on external storage\n")?;
++        let lock_path = private_git_dir.join("locked");
++        std::fs::write(&lock_path, b"on external storage\n")?;
+         drop(locked);
+         let err = repo
+             .remove_worktree(&locked_path, Force::DiscardChanges, gix::progress::Discard)
+@@ -2391,6 +2393,45 @@ mod remove {
+                 if path == &locked_path && reason == "on external storage"),
+             "the lock and its reason are reported"
+         );
++        std::fs::remove_file(&lock_path)?;
++        std::fs::create_dir(&lock_path)?;
++        let expected = std::fs::read(&lock_path).expect_err("the lock is a directory, not a readable file");
++        let err = repo
++            .remove_worktree(&locked_path, Force::DiscardChanges, gix::progress::Discard)
++            .expect_err("a lock that cannot be read must still prevent removal");
++        let proxy = repo
++            .worktree_proxy_by_id("locked")?
++            .expect("the worktree is still registered");
++        let linked = proxy.clone().into_repo()?;
++        for (err, git_dir) in [
++            (err, proxy.git_dir()),
++            (
++                proxy.lock_reason().expect_err("the proxy forwards the lock read error"),
++                proxy.git_dir(),
++            ),
++            (
++                linked
++                    .worktree()
++                    .expect("the linked repository has a worktree")
++                    .lock_reason()
++                    .expect_err("the worktree forwards the lock read error"),
++                linked.git_dir(),
++            ),
++        ] {
++            let io_err = err
++                .downcast_any_ref::<std::io::Error>()
++                .expect("the lock read error has an I/O source");
++            assert_eq!(io_err.kind(), expected.kind(), "the original I/O error is retained");
++            let expected_lock_path = git_dir.join("locked");
++            assert!(
++                err.to_string().contains(expected_lock_path.to_string_lossy().as_ref()),
++                "the error identifies the unreadable lock at {}. Got {err}",
++                expected_lock_path.display()
++            );
++        }
++        drop(linked);
++        assert!(locked_path.exists(), "the worktree is left intact on a lock read error");
++
+         std::fs::write(locked_path.join("untracked"), b"changes")?;
+         repo.remove_worktree(&locked_path, Force::OverrideLock, gix::progress::Discard)?;
+         assert!(
+@@ -2897,7 +2938,10 @@ mod baseline {
+                 match field {
+                     f if f == "HEAD" => peeled = gix_hash::ObjectId::from_hex(value).expect("valid hash"),
+                     f if f == "branch" => branch = Some(value.to_owned()),
+-                    f if f == "locked" => locked = Some(value.to_owned()),
++                    f if f == "locked" => {
++                        let (reason, _) = gix::quote::ansi_c::undo(value).expect("Git C-quotes lock reasons as needed");
++                        locked = Some(reason.into_owned());
++                    }
+                     f if f ==
 ```
 
 ---
 
-### Incident Patch 2: `82621c6f` (2026-11-28)
-**Commit Message**: Merge pull request #3245 from GitoxideLabs/rust-1.100-alloc
+### Incident Patch 2: `c5fcb51c` (2026-11-29)
+**Commit Message**: fix(gix-protocol)!: use the negotiated hash width for fetch shallow IDs
 
-Remove per-allocation limits and apply repository trust policies
+<!-- agent -->
+Git's `get_oid_hex()` reads exactly the negotiated hash width in both
+legacy fetch responses and V2 `shallow-info`, without examining the
+remaining packet bytes. Trimming and inferring the hash from the full
+line can misread a SHA-1 ID with a hex suffix as SHA-256. In V0/V1 it
+can also mistake a malformed shallow update for the beginning of a pack.
 
-**File**: `SECURITY.md` (modified, +9/-0)
+Decode `shallow` and `unshallow` from packet bytes, report malformed
+IDs as corruption, and preserve V2 sideband handling and the unread
+pack. Regression tests cover both hashes, arbitrary suffix bytes,
+short and invalid IDs, and progress delivery.
+
+BREAKING CHANGE: Pass the negotiated `gix_hash::Kind` to
+`Response::from_line_reader()` and `shallow_update_from_line()`.
+`from_line_reader()` requires an `Unpin` reader, and
+`shallow_update_from_line()` now takes a byte slice rather than `&str`.
+
+Assisted-by: GPT 6.2 Sol
+Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
+
+**File**: `gix-protocol/src/fetch/function.rs` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,14 @@
- # Security Policy
- 
-+## Resource exhaustion
-+
-+Gitoxide uses fallible allocations and structural checks where practical, but does not bound the total memory used by an operation.
-+Compressed objects and delta chains can require much more memory than their size on disk.
-+
-+Services processing untrusted repositories or packs should run those operations in separate worker processes with OS-enforced
-+memory limits. Limit worker concurrency and execution time as well, and handle worker termination as a failed operation.
-+Repository trust settings control access to configuration and related resources; they do not provide memory containment.
-+
- ## Reporting a Vulnerability
- 
- Please feel free to [draft a GitHub advisory](https://github.com/GitoxideLabs/gitoxide/security/advisories/new), and I will work with you to disclose and or resolve the issue
+@@ -143,6 +143,7 @@ where
+                 }
+                 let response = crate::fetch::Response::from_line_reader(
+                     protocol_version,
++                    object_hash,
+                     &mut reader,
+                     is_done || no_done,
+                     !is_done,
 ```
 
-**File**: `gitoxide-core/src/commitgraph/verify.rs` (modified, +1/-1)
+**File**: `gix-protocol/src/fetch/response/io.rs` (modified, +54/-18)
 ```diff
-@@ -41,7 +41,7 @@ pub(crate) mod function {
-         W1: io::Write,
-         W2: io::Write,
-     {
--        let g = Graph::at(path.as_ref(), object_hash, None)?;
-+        let g = Graph::at(path.as_ref(), object_hash)?;
+@@ -4,12 +4,14 @@ use std::io;
+ use crate::transport::client::async_io::ExtendedBufRead;
+ #[crate::bisync::only_sync]
+ use crate::transport::client::blocking_io::ExtendedBufRead;
+-use gix_error::{Error, ErrorExt, Result, bail, message};
++#[crate::bisync::only_async]
++use futures_lite::io::AsyncBufReadExt;
++use gix_error::{Error, ErrorExt, OptionExt, Result, ResultExt, bail, corruption, message};
+ use gix_transport::{Protocol, client, client::MessageKind};
  
-         #[expect(clippy::unnecessary_wraps)]
-         fn noop_processor(_commit: &gix::commitgraph::file::Commit<'_>) -> std::result::Result<(), std::fmt::Error> {
+ use crate::fetch::{
+     Response,
+-    response::{Acknowledgement, ShallowUpdate, WantedRef, shallow_update_from_line},
++    response::{Acknowledgement, ShallowUpdate, WantedRef, shallow_update_from_line, try_shallow_update_from_line},
+ };
+ 
+ #[crate::bisync::bisync]
+@@ -24,20 +26,42 @@ async fn parse_v2_section<'a, T>(
+         res.push(parse(line)?);
+         line.clear();
+     }
+-    // End of message, or end of section?
+-    Ok(if reader.stopped_at() == Some(MessageKind::Delimiter) {
+-        // try reading more sections
++    Ok(end_of_v2_message(reader))
++}
++
++#[crate::bisync::bisync]
++async fn parse_v2_shallow_section<'a>(
++    reader: &mut (impl ExtendedBufRead<'a> + Unpin),
++    shallows: &mut Vec<ShallowUpdate>,
++    object_hash: gix_hash::Kind,
++) -> Result<bool> {
++    loop {
++        // `fill_buf()` yields one packet payload after sideband handling, without requiring UTF-8.
++        let line = reader.fill_buf().await.map_err(read_error)?;
++        if line.is_empty() {
++            return Ok(end_of_v2_message(reader));
++        }
++        let update = shallow_update_from_line(line, object_hash);
++        let len = line.len();
++        reader.consume(len);
++        shallows.push(update?);
++    }
++}
++
++fn end_of_v2_message<'a>(reader: &mut impl ExtendedBufRead<'a>) -> bool {
++    if reader.stopped_at() == Some(MessageKind::Delimiter) {
+         reader.reset(Protocol::V2);
+         false
+     } else {
+-        // we are done, there is no pack
+         true
+-    })
++    }
+ }
+ 
+ impl Response {
+     /// Parse a response of the given `version` of the protocol from `reader`.
+     ///
++    /// `object_hash` is the negotiated object format and determines the hex width of `shallow` and `unshallow` IDs.
++    ///
+     /// `client_expects_pack` is only relevant for V1 connections. Set it when the client sent `done` or negotiated `no-done`,
+     /// so that `ready` followed by `NAK` allows us to keep parsing until the pack. Otherwise `NAK` ends the round.
+     /// This way of doing things allows us to exploit knowledge about more recent versions of the protocol, which keeps code easier
+@@ -50,7 +74,8 @@ impl Response {
+     #[crate::bisync::bisync]
+     pub async fn from_line_reader<'a>(
+         version: Protocol,
+-        reader: &mut impl ExtendedBufRead<'a>,
++        object_hash: gix_hash::Kind,
++        reader: &mut (impl ExtendedBufRead<'a> + Unpin),
+         client_expects_pack: bool,
+         wants_to_negotiate: bool,
+     ) -> Result<Response> {
+@@ -63,7 +88,7 @@ impl Response {
+                 let has_pack = 'lines: loop {
+                     line.clear();
+                     let peeked_line = match reader.peek_data_line().await {
+-                        Some(Ok(Ok(line))) => String::from_utf8_lossy(line),
++                        Some(Ok(Ok(line))) => line,
+                         // This special case (hang/block forever) deals with a single NAK being a legitimate EOF sometimes
+                         // Note that this might block forever in stateful connections as there it's not really clear
+                         // if something will be following or not by just looking at the response. Instead you have to know
+@@ -83,22 +108,33 @@ impl Response {
+                             reader.readline_str(&mut line).await.map_err(read_error)?;
+                             reader.reset(Protocol::V1);
+                             match reader.peek_data_line().await {
+-                                Some(Ok(Ok(line))) => String::from_utf8_lossy(line),
++                                Some(Ok(Ok(line))) => line,
+                                 Some(Err(err)) => return Err(read_error(err)),
+                                 Some(Ok(Err(err))) => return Err(transport_error(err)),
+                                 None => break 'lines false, // EOF
+                             }
+                         }
+                     };
+ 
+-                    if Response::parse_v1_ack_or_shallow_or_assume_pack(&mut acks, &mut shallows, &peeked_line) {
+-                        break 'lines true;
++                    if let Some(update) = try_shallow_update_from_line(peeked_line, object_hash) {
++                        shallows.push(update?);
++                        // V1 shallow lines are not sidebanded. Consume the packet without validating the ignored suffix.
++                        reader
++                            .readline()
++                            .await
++                            .ok_or_raise(|| corruption("Could not read the peeked shallow pa
 ```
 
-**File**: `gitoxide-core/src/pack/explode.rs` (modified, +0/-1)
+**File**: `gix-protocol/src/fetch/response/mod.rs` (modified, +29/-29)
 ```diff
-@@ -232,7 +232,6 @@ pub fn pack_or_pack_index(
-                 traversal: algorithm,
-                 thread_limit,
-                 check: check.into(),
--                alloc_limit_bytes: bundle.pack.alloc_limit_bytes,
-                 make_pack_lookup_cache: pack::cache::lru::StaticLinkedList::<64>::default,
+@@ -1,10 +1,10 @@
+-use bstr::BString;
+-use gix_error::{Error, Result, ResultExt, bail, message, unsupported};
++use bstr::{BString, ByteSlice};
++use gix_error::{Error, OptionExt, Result, ResultExt, bail, corruption, message, unsupported};
+ use gix_transport::Protocol;
+ 
+ use crate::{command::Feature, fetch::Response};
+ 
+-fn unknown_line(line: &str) -> Error {
++fn unknown_line(line: impl std::fmt::Debug) -> Error {
+     message!("Encountered an unknown line prefix in {line:?}").corrupted_error()
+ }
+ 
+@@ -32,20 +32,29 @@ pub struct WantedRef {
+     pub path: BString,
+ }
+ 
+-/// Parse a `ShallowUpdate` from a `line` as received to the server.
+-pub fn shallow_update_from_line(line: &str) -> Result<ShallowUpdate> {
+-    match line.trim_end().split_once(' ') {
+-        Some((prefix, id)) => {
+-            let id = gix_hash::ObjectId::from_hex(id.as_bytes())
+-                .or_raise(|| message!("Encountered an unknown line prefix in {line:?}").corrupted())?;
+-            Ok(match prefix {
+-                "shallow" => ShallowUpdate::Shallow(id),
+-                "unshallow" => ShallowUpdate::Unshallow(id),
+-                _ => return Err(unknown_line(line)),
+-            })
+-        }
+-        None => Err(unknown_line(line)),
+-    }
++/// Parse a `ShallowUpdate` from a packet payload received from the server.
++///
++/// Read exactly the hex width of the negotiated `object_hash` after the command and ignore any remaining bytes,
++/// just as Git does. Return an error if the command is unknown or its ID is short or invalid.
++pub fn shallow_update_from_line(line: &[u8], object_hash: gix_hash::Kind) -> Result<ShallowUpdate> {
++    try_shallow_update_from_line(line, object_hash).unwrap_or_else(|| Err(unknown_line(line.as_bstr())))
++}
++
++fn try_shallow_update_from_line(line: &[u8], object_hash: gix_hash::Kind) -> Option<Result<ShallowUpdate>> {
++    let (hex, update): (_, fn(_) -> _) = if let Some(hex) = line.strip_prefix(b"shallow ") {
++        (hex, ShallowUpdate::Shallow)
++    } else {
++        (line.strip_prefix(b"unshallow ")?, ShallowUpdate::Unshallow)
++    };
++    Some(shallow_id_from_hex(hex, object_hash).map(update))
++}
++
++pub(crate) fn shallow_id_from_hex(hex: &[u8], object_hash: gix_hash::Kind) -> Result<gix_hash::ObjectId> {
++    // Git decodes a fixed-width ID and does not inspect the remaining bytes.
++    let hex = hex
++        .get(..object_hash.len_in_hex())
++        .ok_or_raise(|| corruption("Shallow object ID is shorter than the advertised hash length"))?;
++    gix_hash::ObjectId::from_hex(hex).or_raise(|| corruption("Could not decode shallow object ID"))
+ }
+ 
+ impl Acknowledgement {
+@@ -163,12 +172,8 @@ impl Response {
+ impl Response {
+     /// with a friendly server, we just assume that a non-ack line is a pack line
+     /// which is our hint to stop here.
+-    fn parse_v1_ack_or_shallow_or_assume_pack(
+-        acks: &mut Vec<Acknowledgement>,
+-        shallows: &mut Vec<ShallowUpdate>,
+-        peeked_line: &str,
+-    ) -> bool {
+-        match Acknowledgement::from_line(peeked_line) {
++    fn parse_v1_ack_or_assume_pack(acks: &mut Vec<Acknowledgement>, peeked_line: &[u8]) -> bool {
++        match Acknowledgement::from_line(&String::from_utf8_lossy(peeked_line)) {
+             Ok(ack) => match ack.id() {
+                 Some(id) => {
+                     if !acks.iter().any(|a| a.id() == Some(id)) {
+@@ -177,12 +182,7 @@ impl Response {
+                 }
+                 None => acks.push(ack),
              },
-         )
+-            Err(_) => match shallow_update_from_line(peeked_line) {
+-                Ok(shallow) => {
+-                    shallows.push(shallow);
+-                }
+-                Err(_) => return true,
+-            },
++            Err(_) => return true,
+         }
+         false
+     }
 ```
 
-**File**: `gitoxide-core/src/pack/index.rs` (modified, +0/-1)
+**File**: `gix-protocol/src/handshake/refs/shared.rs` (modified, +5/-7)
 ```diff
-@@ -84,7 +84,6 @@ pub fn from_pack(
-         thread_limit: ctx.thread_limit,
-         iteration_mode: ctx.iteration_mode.into(),
-         index_version: pack::index::Version::default(),
--        alloc_limit_bytes: None,
-         compression: gix::zlib::Compression::BEST_SPEED,
-         shared_repository_permissions: gix::fs::SharedPermissions::Umask,
-     };
+@@ -1,7 +1,10 @@
+ use bstr::{BStr, BString, ByteSlice};
+ use gix_error::{OptionExt, Result, ResultExt, bail, corruption, message};
+ 
+-use crate::{fetch::response::ShallowUpdate, handshake::Ref};
++use crate::{
++    fetch::response::{ShallowUpdate, shallow_id_from_hex},
++    handshake::Ref,
++};
+ 
+ impl From<InternalRef> for Ref {
+     fn from(v: InternalRef) -> Self {
+@@ -130,12 +133,7 @@ pub(in crate::handshake::refs) fn parse_v1(
+ ) -> Result {
+     let trimmed = line.strip_suffix(b"\n").unwrap_or(line).as_bstr();
+     if let Some(shallow) = trimmed.strip_prefix(b"shallow ") {
+-        // Git decodes a fixed-width ID and does not inspect the remaining bytes.
+-        let hex = shallow
+-            .get(..object_hash.len_in_hex())
+-            .ok_or_raise(|| corruption("Shallow object ID is shorter than the advertised hash length"))?;
+-        let id = gix_hash::ObjectId::from_hex(hex).or_raise(|| corruption("Could not decode shallow object ID"))?;
+-        out_shallow.push(ShallowUpdate::Shallow(id));
++        out_shallow.push(ShallowUpdate::Shallow(shallow_id_from_hex(shallow, object_hash)?));
+         return Ok(());
+     }
+     let (hex_hash, path) = trimmed.split_at(trimmed.find(b" ").ok_or_raise(|| {
 ```
 
-**File**: `gitoxide-core/src/pack/multi_index.rs` (modified, +3/-4)
+**File**: `gix-protocol/tests/protocol/fetch/_impl.rs` (modified, +11/-0)
 ```diff
-@@ -14,8 +14,7 @@ pub fn verify(
-     mut progress: impl NestedProgress + 'static,
-     should_interrupt: &AtomicBool,
- ) -> Result<()> {
--    gix::odb::pack::multi_index::File::at(multi_index_path, None)?
--        .verify_integrity_fast(&mut progress, should_interrupt)?;
-+    gix::odb::pack::multi_index::File::at(multi_index_path)?.verify_integrity_fast(&mut progress, should_interrupt)?;
+@@ -12,6 +12,7 @@ pub(crate) enum RefsAction {
+ 
+ mod fetch_fn {
+     use crate::bisync::bisync;
++    use bstr::ByteSlice;
+     use gix_error::{ErrorExt, Result, ResultExt, message};
+     use gix_protocol::{
+         Command, LsRefsCommand, credentials,
+@@ -156,6 +157,15 @@ mod fetch_fn {
+         }
+ 
+         Response::check_required_features(protocol_version, &fetch_features)?;
++        let object_hash = capabilities
++            .capability("object-format")
++            .and_then(|cap| cap.value())
++            .map(|format| format.to_str())
++            .transpose()
++            .or_raise(|| message("Expected a UTF-8 object format"))?
++            .unwrap_or("sha1")
++            .parse()
++            .map_err(|err| message!("Expected a supported object format: {err}").unsupported_error())?;
+         let sideband_all = fetch_features.iter().any(|(n, _)| *n == "sideband-all");
+         fetch_features.push(("agent", Some(agent)));
+         let mut arguments = Arguments::new(protocol_version, fetch_features, trace);
+@@ -177,6 +187,7 @@ mod fetch_fn {
+             }
+             let response = Response::from_line_reader(
+                 protocol_version,
++                object_hash,
+                 &mut reader,
+                 true,  /* hack, telling us we don't want this delegate approach anymore */
+                 false, /* just as much of a hack which causes us to expect a pack immediately */
+```
+
+**File**: `gix-protocol/tests/protocol/fetch/response.rs` (modified, +168/-18)
+```diff
+@@ -27,9 +27,148 @@ fn missing_required_features_are_unsupported() {
+     }
+ }
+ 
++mod shallow_lines {
++    use std::io::Write;
++
++    #[cfg(feature = "blocking-client")]
++    use std::io::Read;
++
++    #[cfg(all(feature = "async-client", not(feature = "blocking-client")))]
++    use futures_lite::io::AsyncReadExt;
++    use gix_hash::Kind;
++    use gix_protocol::fetch::{Response, response::ShallowUpdate};
++    use gix_transport::Protocol;
++    #[cfg(all(feature = "async-client", not(feature = "blocking-client")))]
++    use gix_transport::client::async_io::ExtendedBufRead;
++    #[cfg(feature = "blocking-client")]
++    use gix_transport::client::blocking_io::ExtendedBufRead;
++
++    use super::{Cursor, StreamingPeekableIter};
++    use crate::TestResult;
++
++    const PACK: &[u8] = b"PACK\0\xff";
++
++    fn response(version: Protocol, sideband_all: bool, updates: &[&[u8]]) -> StreamingPeekableIter<Cursor> {
++        fn packet(out: &mut Vec<u8>, band: Option<u8>, data: &[u8]) {
++            write!(out, "{:04x}", 4 + usize::from(band.is_some()) + data.len()).expect("Vec writes are infallible");
++            out.extend(band);
++            out.extend_from_slice(data);
++        }
++
++        let mut out = Vec::new();
++        let data_band = sideband_all.then_some(1);
++        if version == Protocol::V2 {
++            packet(&mut out, data_band, b"shallow-info\n");
++        }
++        for line in updates {
++            if sideband_all {
++                packet(&mut out, Some(2), b"progress\n");
++            }
++            packet(&mut out, data_band, line);
++        }
++        if version == Protocol::V2 {
++            out.extend_from_slice(b"0001");
++            packet(&mut out, data_band, b"packfile\n");
++        } else {
++            out.extend_from_slice(b"0000");
++            packet(&mut out, None, b"NAK\n");
++        }
++        packet(&mut out, Some(1), PACK);
++        out.extend_from_slice(b"0000");
++        StreamingPeekableIter::new(Cursor::new(out), &[gix_packetline::PacketLineRef::Flush], false)
++    }
++
++    #[crate::bisync::bisync]
++    #[cfg_attr(feature = "blocking-client", test)]
++    #[cfg_attr(all(feature = "async-client", not(feature = "blocking-client")), async_std::test)]
++    async fn uses_negotiated_width_and_ignores_the_rest_of_the_packet() -> TestResult {
++        for &kind in Kind::all() {
++            let shallow_id = kind.null();
++            let unshallow_id = kind.empty_blob();
++            let hex_suffix = "f".repeat(24); // SHA-1 plus this suffix also looks like a SHA-256 ID.
++            let shallow = format!("shallow {shallow_id}{hex_suffix}");
++            let mut unshallow = format!("unshallow {unshallow_id}").into_bytes();
++            unshallow.extend_from_slice(b"\xff not hex\0\n");
++            for (version, sideband_all) in [
++                (Protocol::V0, false),
++                (Protocol::V1, false),
++                (Protocol::V2, false),
++                (Protocol::V2, true),
++            ] {
++                let mut packets = response(version, sideband_all, &[shallow.as_bytes(), &unshallow]);
++                let mut progress = 0;
++                let mut reader = packets.as_read_without_sidebands();
++                if sideband_all {
++                    ExtendedBufRead::set_progress_handler(
++                        &mut reader,
++                        Some(Box::new(|is_err, text| {
++                            assert!(!is_err, "this is a progress packet");
++                            assert_eq!(text, b"progress", "the sideband reader forwards progress text");
++                            progress += 1;
++                            std::ops::ControlFlow::Continue(())
++                        })),
++                    );
++                }
++                let result = Response::from_line_reader(version, kind, &mut reader, true, false).await?;
++                assert_eq!(
++                    result.shallow_updates(),
++                    &[
++                        ShallowUpdate::Shallow(shallow_id),
++                        ShallowUpdate::Unshallow(unshallow_id)
++                    ],
++                    "{version:?}, {kind:?}: only the negotiated number of hex digits counts"
++                );
++                assert!(result.has_pack(), "the parser stops before reading the pack");
++                ExtendedBufRead::set_progress_handler(
++                    &mut reader,
++                    Some(Box::new(|_, _| std::ops::ControlFlow::Continue(()))),
++                );
++                let mut pack = Vec::new();
++                reader.read_to_end(&mut pack).await?;
++                assert_eq!(pack, PACK, "the complete pack remains available");
++                drop(reader);
++                assert_eq!(progress, if sideband_all { 2 } else { 0 }, "progress is not lost");
++            }
++        }
++        Ok(())
++    }
++
++    #[crate::bisync::bisync]
++    #[cfg_attr(feature = "blocking-client", test)]
++    #[cfg_attr(all(feature = "async-client", not(feature = "blocking
+```
+
+---
+
+### Incident Patch 3: `d9cca857` (2026-11-29)
+**Commit Message**: fix(gix-protocol): use the advertised hash kind for shallow IDs
+
+<!-- agent -->
+Trimming the whole `shallow` argument before decoding made the hash kind
+depend on the length of the remaining bytes. Git instead reads a fixed-width
+ID and ignores the suffix, even when the suffix is not whitespace.
+
+Resolve `object-format` before parsing v1 shallow advertisements and default
+to SHA-1 when the server omits it. Decode only the digits required by that
+format. Cover SHA-1 and SHA-256 in both blocking and async clients.
+
+Assisted-by: GPT 6.2 Sol
+Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
+
+**File**: `gix-protocol/src/fetch/refmap/init.rs` (modified, +2/-14)
+```diff
+@@ -1,5 +1,4 @@
+-use bstr::ByteSlice;
+-use gix_error::{Result, ResultExt, corruption, message};
++use gix_error::{Result, ResultExt, message};
+ use gix_transport::client::Capabilities;
+ 
+ use crate::{
+@@ -95,16 +94,5 @@ impl RefMap {
+ /// In builds whose `gix-hash` lacks the `sha1` feature, it's treated as unknown object format error.
+ /// Errors include the object format bytes as `input` [metadata](gix_error::Error::metadata()).
+ pub(crate) fn extract_object_hash(capabilities: &Capabilities) -> Result<gix_hash::Kind> {
+-    let object_format = match capabilities.capability("object-format").and_then(|c| c.value()) {
+-        Some(object_format) => object_format.to_str().or_raise(|| {
+-            corruption("The object format used by the remote isn't valid UTF-8").with_input(object_format.as_bytes())
+-        })?,
+-        None => "sha1",
+-    };
+-    match object_format.parse::<gix_hash::Kind>() {
+-        Ok(kind) => Ok(kind),
+-        Err(err) => Err(message!("The object format used by the remote is unsupported: {err}")
+-            .with_input(object_format.as_bytes())
+-            .unsupported_error()),
+-    }
++    crate::handshake::parse_object_format(capabilities.capability("object-format").and_then(|c| c.value()))
+ }
+```
+
+**File**: `gix-protocol/src/handshake/mod.rs` (modified, +19/-0)
+```diff
+@@ -6,6 +6,25 @@ pub use hero::ObtainRefMap;
+ ///
+ pub mod refs;
+ 
++#[cfg(any(feature = "blocking-client", feature = "async-client"))]
++pub(crate) fn parse_object_format(advertised_format: Option<&bstr::BStr>) -> gix_error::Result<gix_hash::Kind> {
++    use bstr::ByteSlice;
++    use gix_error::{ResultExt, corruption, message};
++
++    let object_format = match advertised_format {
++        Some(object_format) => object_format.to_str().or_raise(|| {
++            corruption("The object format used by the remote isn't valid UTF-8").with_input(object_format.as_bytes())
++        })?,
++        // Older servers (and some empty repositories) don't advertise the format.
++        None => "sha1",
++    };
++    object_format.parse().map_err(|err| {
++        message!("The object format used by the remote is unsupported: {err}")
++            .with_input(object_format.as_bytes())
++            .unsupported_error()
++    })
++}
++
+ /// A git reference, commonly referred to as 'ref', as returned by a git server before sending a pack.
+ #[derive(PartialEq, Eq, Debug, Hash, Ord, PartialOrd, Clone)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+```
+
+**File**: `gix-protocol/src/handshake/refs/async_io.rs` (modified, +3/-1)
+```diff
+@@ -30,12 +30,13 @@ pub async fn from_v2_refs(in_refs: &mut dyn ReadlineBufRead) -> Result<Vec<Ref>>
+ ///
+ /// Symbolic refs are shoe-horned into server capabilities whereas refs (without symbolic ones) are sent automatically as
+ /// part of the handshake. Both symbolic and peeled refs need to be combined to fit into the [`Ref`] type provided here.
++/// Shallow IDs use the advertised `object-format`, defaulting to SHA-1 if absent.
+ #[cfg(not(feature = "blocking-client"))]
+ pub async fn from_v1_refs_received_as_part_of_handshake_and_capabilities<'a>(
+     in_refs: &mut dyn ReadlineBufRead,
+     capabilities: impl Iterator<Item = gix_transport::client::capabilities::Capability<'a>>,
+ ) -> Result<(Vec<Ref>, Vec<ShallowUpdate>)> {
+-    let mut out_refs = refs::shared::from_capabilities(capabilities)?;
++    let (mut out_refs, object_hash) = refs::shared::from_capabilities(capabilities)?;
+     let mut out_shallow = Vec::new();
+     let number_of_possible_symbolic_refs_for_lookup = out_refs.len();
+ 
+@@ -49,6 +50,7 @@ pub async fn from_v1_refs_received_as_part_of_handshake_and_capabilities<'a>(
+         .and_then(|l| l.as_bstr())
+     {
+         refs::shared::parse_v1(
++            object_hash,
+             number_of_possible_symbolic_refs_for_lookup,
+             &mut out_refs,
+             &mut out_shallow,
+```
+
+**File**: `gix-protocol/src/handshake/refs/blocking_io.rs` (modified, +3/-1)
+```diff
+@@ -30,11 +30,12 @@ pub fn from_v2_refs(in_refs: &mut dyn ReadlineBufRead) -> Result<Vec<Ref>> {
+ ///
+ /// Symbolic refs are shoe-horned into server capabilities whereas refs (without symbolic ones) are sent automatically as
+ /// part of the handshake. Both symbolic and peeled refs need to be combined to fit into the [`Ref`] type provided here.
++/// Shallow IDs use the advertised `object-format`, defaulting to SHA-1 if absent.
+ pub fn from_v1_refs_received_as_part_of_handshake_and_capabilities<'a>(
+     in_refs: &mut dyn ReadlineBufRead,
+     capabilities: impl Iterator<Item = gix_transport::client::capabilities::Capability<'a>>,
+ ) -> Result<(Vec<Ref>, Vec<ShallowUpdate>)> {
+-    let mut out_refs = refs::shared::from_capabilities(capabilities)?;
++    let (mut out_refs, object_hash) = refs::shared::from_capabilities(capabilities)?;
+     let mut out_shallow = Vec::new();
+     let number_of_possible_symbolic_refs_for_lookup = out_refs.len();
+ 
+@@ -47,6 +48,7 @@ pub fn from_v1_refs_received_as_part_of_handshake_and_capabilities<'a>(
+         .and_then(|l| l.as_bstr())
+     {
+         refs::shared::parse_v1(
++            object_hash,
+             number_of_possible_symbolic_refs_for_lookup,
+             &mut out_refs,
+             &mut out_shallow,
+```
+
+**File**: `gix-protocol/src/handshake/refs/shared.rs` (modified, +25/-24)
+```diff
+@@ -1,5 +1,5 @@
+ use bstr::{BStr, BString, ByteSlice};
+-use gix_error::{ErrorExt, OptionExt, Result, ResultExt, bail, corruption, message};
++use gix_error::{OptionExt, Result, ResultExt, bail, corruption, message};
+ 
+ use crate::{fetch::response::ShallowUpdate, handshake::Ref};
+ 
+@@ -92,16 +92,17 @@ impl InternalRef {
+ 
+ pub(crate) fn from_capabilities<'a>(
+     capabilities: impl Iterator<Item = gix_transport::client::capabilities::Capability<'a>>,
+-) -> Result<Vec<InternalRef>> {
++) -> Result<(Vec<InternalRef>, gix_hash::Kind)> {
+     let mut out_refs = Vec::new();
+-    let symref_values = capabilities.filter_map(|c| {
+-        if c.name() == b"symref".as_bstr() {
+-            c.value().map(ToOwned::to_owned)
+-        } else {
+-            None
++    let mut object_format = None;
++    for capability in capabilities {
++        if capability.name() == "object-format" {
++            object_format.get_or_insert(capability);
++            continue;
+         }
+-    });
+-    for symref in symref_values {
++        let Some(symref) = capability.value().filter(|_| capability.name() == "symref") else {
++            continue;
++        };
+         let (left, right) = symref.split_at(symref.find_byte(b':').ok_or_raise(|| {
+             message!("{symref:?} could not be parsed. A symref is expected to look like <NAME>:<target>.").corrupted()
+         })?);
+@@ -116,16 +117,27 @@ pub(crate) fn from_capabilities<'a>(
+             },
+         });
+     }
+-    Ok(out_refs)
++    let object_hash = crate::handshake::parse_object_format(object_format.and_then(|capability| capability.value()))?;
++    Ok((out_refs, object_hash))
+ }
+ 
+ pub(in crate::handshake::refs) fn parse_v1(
++    object_hash: gix_hash::Kind,
+     num_initial_out_refs: usize,
+     out_refs: &mut Vec<InternalRef>,
+     out_shallow: &mut Vec<ShallowUpdate>,
+     line: &BStr,
+ ) -> Result {
+     let trimmed = line.strip_suffix(b"\n").unwrap_or(line).as_bstr();
++    if let Some(shallow) = trimmed.strip_prefix(b"shallow ") {
++        // Git decodes a fixed-width ID and does not inspect the remaining bytes.
++        let hex = shallow
++            .get(..object_hash.len_in_hex())
++            .ok_or_raise(|| corruption("Shallow object ID is shorter than the advertised hash length"))?;
++        let id = gix_hash::ObjectId::from_hex(hex).or_raise(|| corruption("Could not decode shallow object ID"))?;
++        out_shallow.push(ShallowUpdate::Shallow(id));
++        return Ok(());
++    }
+     let (hex_hash, path) = trimmed.split_at(trimmed.find(b" ").ok_or_raise(|| {
+         message!("{trimmed:?} could not be parsed. A V1 ref line should be '<hex-hash> <path>'.").corrupted()
+     })?);
+@@ -156,19 +168,8 @@ pub(in crate::handshake::refs) fn parse_v1(
+             });
+         }
+         None => {
+-            let object = match gix_hash::ObjectId::from_hex(hex_hash.as_bytes()) {
+-                Ok(id) => id,
+-                Err(_) if hex_hash.as_bstr() == "shallow" => {
+-                    // Keep accepting trailing whitespace here: Git reads a fixed-width shallow ID.
+-                    let id = gix_hash::ObjectId::from_hex(path.trim_end())
+-                        .or_raise(|| corruption("Could not decode shallow object ID"))?;
+-                    out_shallow.push(ShallowUpdate::Shallow(id));
+-                    return Ok(());
+-                }
+-                Err(err) => {
+-                    return Err(err.and_raise(corruption("Could not decode object ID")));
+-                }
+-            };
++            let object = gix_hash::ObjectId::from_hex(hex_hash.as_bytes())
++                .or_raise(|| corruption("Could not decode object ID"))?;
+             match out_refs
+                 .iter()
+                 .take(num_initial_out_refs)
+@@ -312,7 +313,7 @@ mod tests {
+             b"\0unrelated symref=HEAD:refs/heads/main symref=ANOTHER:refs/heads/foo symref=MISSING_NAMESPACE_TARGET:(null) agent=git/2.28.0",
+         )?
+             .0;
+-        let out = refs::shared::from_capabilities(caps.iter()).expect("a working example");
++        let (out, _) = refs::shared::from_capabilities(caps.iter()).expect("a working example");
+ 
+         assert_eq!(
+             out,
+```
+
+**File**: `gix-protocol/tests/protocol/handshake.rs` (modified, +44/-3)
+```diff
+@@ -155,7 +155,8 @@ async fn extract_references_from_v1_refs_with_shallow() -> gix_testtools::TestRe
+ dce0ea858eef7ff61ad345cc5cdac62203fb3c10 refs/tags/gix-commitgraph-v0.0.0
+ 21c9b7500cb144b3169a6537961ec2b9e865be81 refs/tags/gix-commitgraph-v0.0.0^{}
+ shallow 21c9b7500cb144b3169a6537961ec2b9e865be81\t
+-shallow dce0ea858eef7ff61ad345cc5cdac62203fb3c10"
++shallow dce0ea858eef7ff61ad345cc5cdac62203fb3c10extra
++shallow 21c9b7500cb144b3169a6537961ec2b9e865be81abcdefabcdefabcdefabcdef"
+             .as_bytes(),
+     );
+     let (out, shallow) = refs::from_v1_refs_received_as_part_of_handshake_and_capabilities(
+@@ -170,8 +171,10 @@ shallow dce0ea858eef7ff61ad345cc5cdac62203fb3c10"
+         shallow,
+         vec![
+             ShallowUpdate::Shallow(oid("21c9b7500cb144b3169a6537961ec2b9e865be81")),
+-            ShallowUpdate::Shallow(oid("dce0ea858eef7ff61ad345cc5cdac62203fb3c10"))
+-        ]
++            ShallowUpdate::Shallow(oid("dce0ea858eef7ff61ad345cc5cdac62203fb3c10")),
++            ShallowUpdate::Shallow(oid("21c9b7500cb144b3169a6537961ec2b9e865be81")),
++        ],
++        "without object-format, Git reads 40 hex digits regardless of what follows"
+     );
+     assert_eq!(
+         out,
+@@ -204,6 +207,44 @@ shallow dce0ea858eef7ff61ad345cc5cdac62203fb3c10"
      Ok(())
  }
  
-@@ -69,7 +68,7 @@ pub fn info(
-     }
-     #[cfg(feature = "serde")]
-     {
--        let file = gix::odb::pack::multi_index::File::at(&multi_index_path, None)?;
-+        let file = gix::odb::pack::multi_index::File::at(&multi_index_path)?;
-         serde_json::to_writer_pretty(
-             out,
-             &info::Statistics {
-@@ -88,7 +87,7 @@ pub fn entries(multi_index_path: PathBuf, format: OutputFormat, mut out: impl st
-     if format != OutputFormat::Human {
-         bail!(gix::error::unsupported("Only human format is supported right now"));
-     }
--    let file = gix::odb::pack::multi_index::File::at(multi_index_path, None)?;
-+    let file = gix::odb::pack::multi_index::File::at(multi_index_path)?;
-     for entry in file.iter() {
-         let entry = entry?;
-         writeln!(out, "{} {} {}", entry.oid, entry.pack_index, entry.pack_offset).or_error()?;
-```
-
-**File**: `gitoxide-core/src/pack/receive.rs` (modified, +0/-1)
-```diff
-@@ -303,7 +303,6 @@ fn receive_pack_blocking(
-         shared_repository_permissions: gix::fs::SharedPermissions::Umask,
-         index_version: pack::index::Version::V2,
-         iteration_mode: pack::data::input::Mode::Verify,
--        alloc_limit_bytes: None,
-         compression: gix::zlib::Compression::BEST_SPEED,
-     };
-     let outcome = pack::Bundle::write_to_directory(
-```
-
-**File**: `gitoxide-core/src/pack/verify.rs` (modified, +1/-1)
-```diff
-@@ -162,7 +162,7 @@ where
-         }
-         "" => match path.file_name() {
-             Some(file_name) if file_name == "multi-pack-index" => {
--                let multi_index = gix::odb::pack::multi_index::File::at(path, None)?;
-+                let multi_index = gix::odb::pack::multi_index::File::at(path)?;
-                 let res = multi_index.verify_integrity(
-                     &mut progress,
-                     should_interrupt,
-```
-
-**File**: `gix-commitgraph/src/init.rs` (modified, +3/-24)
-```diff
-@@ -1,8 +1,6 @@
--use crate::{File, Graph, MAX_COMMITS, Parent};
-+use crate::{File, Graph, MAX_COMMITS};
- use gix_error::Result;
--use gix_error::{
--    OptionExt, ResourceExhaustionKind, ResultExt, bail, corruption, message, resource_exhaustion, validation,
--};
-+use gix_error::{OptionExt, ResultExt, bail, corruption, message, validation};
- use std::{
-     io::{BufRead, BufReader, Read},
-     path::Path,
-@@ -15,12 +13,8 @@ impl Graph {
-     /// Chain entries and graph files must use `object_hash`, typically the repository's hash kind.
-     /// Mismatches are reported as corruption.
-     ///
--    /// `alloc_limit_bytes` bounds a conservative capacity estimate for parent buffers derived from
--    /// each file's EDGE chunk, including geometric buffer growth. `None` disables the limit.
--    /// The mapped graph data itself is not allocated on the heap.
--    ///
-     /// Filesystem errors retain their [`std::io::Error`] source, including when `path` does not exist.
--    pub fn at(path: &Path, object_hash: gix_hash::Kind, alloc_limit_bytes: Option<usize>) -> Result<Self> {
-+    pub fn at(path: &Path, object_hash: gix_hash::Kind) -> Result<Self> {
-         let metadata = path
-             .metadata()
-             .or_raise(|| message!("Could not access commit-graph path at \"{}\"", path.display()))?;
-@@ -39,21 +33,6 @@ impl Graph {
-             )
-             .validation_error())
-         }?;
--        if let Some(limit) = alloc_limit_bytes {
--            for file in &graph.files {
--                if let Some(edges) = file.extra_edges_data() {
--                    // shortcut: estimate from the whole EDGE chunk, scan individual lists if valid graphs hit the limit.
--                    // Include the inline parent and spare capacity for traversal buffers that double when growing.
--                    let parent_bytes = (edges.len() / 4 + 1).checked_mul(2 * std::mem::size_of::<Result<Parent>>());
--                    if parent_bytes.is_none_or(|bytes| bytes > limit) {
--                        bail!(resource_exhaustion(
--                            ResourceExhaustionKind::AllocationLimit,
--                            "Commit-graph parents require more memory than allowed",
--                        ));
--                    }
--                }
--            }
--        }
-         Ok(graph)
-     }
++#[cfg(feature = "sha256")]
++#[crate::bisync::bisync]
++#[cfg_attr(feature = "blocking-client", test)]
++#[cfg_attr(all(feature = "async-client", not(feature = "blocking-client")), async_std::test)]
++async fn v1_shallow_ids_use_the_advertised_object_format() -> gix_testtools::TestResult {
++    use gix_protocol::fetch::response::ShallowUpdate;
++
++    let (capabilities, _) = Capabilities::from_bytes(b"\0object-format=sha256")?;
++    let hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
++    let line = format!("shallow {hex}extra\n");
++    let (out, shallow) = refs::from_v1_refs_received_as_part_of_handshake_and_capabilities(
++        &mut Fixture(line.as_bytes()),
++        capabilities.iter(),
++    )
++    .await?;
++    assert!(out.is_empty(), "a shallow line is not a ref");
++    assert_eq!(
++        shallow,
++        [ShallowUpdate::Shallow(oid(hex))],
++        "the advertised SHA-256 format requires all 64 hex digits"
++    );
++    for invalid in [
++        "shallow 0123456789abcdef0123456789abcdef01234567\n",
++        "shallow 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg\n",
++    ] {
++        assert!(
++            refs::from_v1_refs_received_as_part_of_handshake_and_capabilities(
++                &mut Fixture(invalid.as_bytes()),
++                capabilities.iter(),
++            )
++            .await
++            .is_err(),
++            "a SHA-256 shallow ID must have 64 valid hex digits: {invalid:?}"
++        );
++    }
++    Ok(())
++}
++
+ #[cfg(any(feature = "async-client", feature = "blocking-client"))]
+ struct Fixture<'a>(&'a [u8]);
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3272** (2026-11-30): Upgrade `faster-hex` to 2.1 and use `Hex::leading_digits` in `gix-hash` (@zhangsoledad)
+- **PR #3260** (2026-11-29): fix(gix-odb): reserve the full loose object path (@compiler-segfault)
+- **PR #3259** (2026-11-29): fix(gix-config-value): look up `~user` homes with `getpwnam_r` (@DerekMarshall)
 - **PR #3258** (2026-11-28): perf(gix-object): faster commit trailer and hex id parsing (@g4lb)
-- **PR #3246** (2026-11-25): fix(gix-imara-diff): make histogram diffs match `git diff --histogram` (@daniel-kindl)
-- **PR #3245** (2026-11-28): Remove per-allocation limits and apply repository trust policies (@Byron)
-- **PR #3241** (2026-11-24): move experimental APIs to parallel major-zero releases (@Byron)
-- **PR #3240** (2026-11-24): validate pack offsets on lookup (@Byron)
-- **PR #3239** (closed): perf(gix-odb): validate pack offsets on lookup (@Havunen)
+- **PR #3255** (2026-11-30): fix(gix-dir): ignored entries don't make a collapsed directory of empty ones untracked (@sambrightman)
+- **PR #3253** (2026-11-29): fix(gix-mailmap): keep whitespace Git keeps at the edges of names (@pengzh1)
 
 ---
 
@@ -1933,66 +2604,39 @@ Remove per-allocation limits and apply repository trust policies
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in body.rs
+## X. gix)!: preserve worktree lock whitespace and report read errors
 
 **RULE**:
-When implementing operations in `gix-object/src/commit/message/body.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix/src/worktree/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55b8042c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1696dbe9`: gix)!: preserve worktree lock whitespace and report read errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-object/src/commit/message/body.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix/src/worktree/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Split `input` into physical lines, from last to first, while keeping enough
-/// information to map parser decisions back to the original byte slice.
-fn lines_rev(input: &[u8]) -> impl Iterator<Item = Line<'_>> {
-    let mut end = input.len();
-    input.lines_with_terminator().rev().map(move |raw| {
-        end -= raw.len();
-        Line {
-            text: trim_line_ending(raw),
-            start: end,
-        }
-    })
-    let mut lines = lines_rev(body).peekable();
-    while let Some(line) = lines.next() {
-            return accepts_as_trailer_block(recognized_prefix, trailer_lines, non_trailer_lines)
-                .then_some(lines.peek().map_or(0, |prev| prev.start + prev.text.len()));
+    /// Always `Ok(None)` for the main worktree. For linked worktrees, see [`Proxy::lock_reason()`]
+    /// for how the reason is read and when errors are returned.
+    pub fn lock_reason(&self) -> Result<Option<BString>> {
+            return Ok(None);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// Split `input` into physical lines while keeping enough information to map
-/// parser decisions back to the original byte slice.
-fn lines(input: &[u8]) -> Vec<Line<'_>> {
-    let mut start = 0;
-    input
-        .lines_with_terminator()
-        .map(|raw| {
-            let line = Line {
-                text: trim_line_ending(raw),
-                start,
-            };
-            start += raw.len();
-            line
-        })
-        .collect()
-    let lines = lines(body);
-    for idx in (0..lines.len()).rev() {
-        let line = &lines[idx];
-            return accepts_as_trailer_block(recognized_prefix, trailer_lines, non_trailer_lines).then_some(
-                idx.checked_sub(1)
-                    .map_or(0, |prev| lines[prev].start + lines[prev].text.len()),
-            );
+    /// Always `None` for the main worktree.
+    ///
+    /// Note that we squelch errors in case the file cannot be read in which case the
+    /// reason is an empty string.
+    pub fn lock_reason(&self) -> Option<BString> {
+            return None;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55b8042c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1696dbe9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

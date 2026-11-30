@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T07:07:24.806Z",
-  "total_records": 2994,
+  "last_updated": "2026-11-30T07:16:38.513Z",
+  "total_records": 2996,
   "domains": {
     "A": {
       "total": 29,
@@ -39,7 +39,7 @@
       ]
     },
     "B": {
-      "total": 26,
+      "total": 28,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -66,7 +66,9 @@
         "domain_intelligence-product-intelligence-kube-rs-kube-core-invariants",
         "domain_intelligence-product-intelligence-kube-rs-kube-learnings-core-invariants",
         "domain_intelligence-product-intelligence-goodrain-rainbond-core-invariants",
-        "DOM-B-67232C2A"
+        "DOM-B-67232C2A",
+        "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-core-invariants",
+        "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants"
       ]
     },
     "C": {
@@ -9727,8 +9729,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "34e3c560dee7a6ca0483eae7beb7816d34d4ca8c980aaff34f303ca9f0287eef",
-      "created_at": "2026-11-30T06:58:27.778Z"
+      "content_hash": "187a66067c846edafef49e083bda11f99a38b6b801c1b44133bcbf9625abfd8a",
+      "created_at": "2026-11-30T07:16:38.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -10657,8 +10659,8 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-research-knowledge-intelligence-psrben-visionhope-core-inva.md",
       "repository": "PSRben/VisionHOPE",
-      "content_hash": "552da59aab3d33ccb09393ff944fe6180f1301b0d840febfda159e5bbeb9adf7",
-      "created_at": "2026-11-26T16:00:04.907Z"
+      "content_hash": "84c1c4b0e9191c4a7d15b9f2d8ffc68baa736a5c904485530a3d9f36f9b534a0",
+      "created_at": "2026-11-30T07:16:25.066Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants",
@@ -10717,8 +10719,8 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-learnings-research-knowledge-intelligence-hf-psrben-visionh.md",
       "repository": "hf-psrben-visionhope-learnings",
-      "content_hash": "2e33a20daecfefb19a3e1a6dfb18715593c87a9364144644de0808e55ecbb1e5",
-      "created_at": "2026-11-26T16:00:20.450Z"
+      "content_hash": "a03c58452ac899ea08f13ea64a9bb586a449faf93913fd797b0141df87028b71",
+      "created_at": "2026-11-30T07:16:37.447Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -51166,6 +51168,24 @@
       "repository": "pingcap/autoflow",
       "content_hash": "13350dd35411deb8abc57d77d1f690547e77cc960b3851199239bb082ff0c5ee",
       "created_at": "2026-11-30T06:48:06.118Z"
+    },
+    "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: GitoxideLabs/gitoxide Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gitoxidelabs-gitoxide-product-intelligence-gitoxidelabs-gitoxide-core-invariants.md",
+      "repository": "GitoxideLabs/gitoxide",
+      "content_hash": "a3edce977cd641d0ade18ea48b1a68c2985cf6734159ccea65a4bf7024e43319",
+      "created_at": "2026-11-30T07:16:28.239Z"
+    },
+    "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gitoxidelabs-gitoxide-learnings-product-intelligence-gitoxidelabs-gitoxide-learn.md",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "content_hash": "8cfb683aeafcd245b0ede590306aa3469b2b05e6ad2d61101315763f8c623c30",
+      "created_at": "2026-11-30T07:16:36.645Z"
     }
   }
 }

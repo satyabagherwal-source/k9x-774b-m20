@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T07:07:10.714Z",
-  "total_cycles_completed": 13798,
-  "total_learnings_persisted": 13798,
-  "total_rules_promoted": 12284,
+  "last_updated": "2026-11-30T07:16:27.565Z",
+  "total_cycles_completed": 13800,
+  "total_learnings_persisted": 13800,
+  "total_rules_promoted": 12285,
   "history": [
-    {
-      "timestamp": "2026-11-29T15:46:02.790Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T15:46:03.792Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T15:50:46.125Z",
       "repository": "facebook/sam-3d-body-dinov3",
@@ -1403,6 +1389,20 @@
       "repository": "o2sh/onefetch",
       "learningId": "learn-github-o2sh-onefetch",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:16:24.772Z",
+      "repository": "PSRben/VisionHOPE",
+      "learningId": "learn-huggingface-psrben-visionhope",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:16:27.565Z",
+      "repository": "GitoxideLabs/gitoxide",
+      "learningId": "learn-github-gitoxidelabs-gitoxide",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

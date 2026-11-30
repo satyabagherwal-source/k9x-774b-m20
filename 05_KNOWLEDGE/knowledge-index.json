@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T07:07:24.806Z",
+  "last_updated": "2026-11-30T07:16:38.761Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27809,
+  "total_items": 27814,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "34e3c560dee7a6ca0483eae7beb7816d34d4ca8c980aaff34f303ca9f0287eef",
+      "content_hash": "187a66067c846edafef49e083bda11f99a38b6b801c1b44133bcbf9625abfd8a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T06:58:27.778Z"
+      "persisted_at": "2026-11-30T07:16:38.513Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1018c0cffef22352f79dfcdd4e5fabaf6c30cd563806b2549842b5c4f1c220e7",
+      "content_hash": "462810407f82a852be37c0fd1d7d9f552b18161453e44723d92aa3c807355e92",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:58:28.013Z"
+      "persisted_at": "2026-11-30T07:16:38.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -212351,7 +212351,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "f0f302d50445461f20cdfc23815520e12a5a341e123b216f78fb51fa32e8e45a",
+      "content_hash": "2da7b01665198d058610c95110678a25050a67db8271a83ead6f77f9b19f4706",
       "dossier_path": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "promoted_rules": [],
@@ -212360,7 +212360,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:00:04.231Z",
+      "verified_at": "2026-11-30T07:16:24.409Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212377,9 +212377,9 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "repository": "PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "552da59aab3d33ccb09393ff944fe6180f1301b0d840febfda159e5bbeb9adf7",
+      "content_hash": "84c1c4b0e9191c4a7d15b9f2d8ffc68baa736a5c904485530a3d9f36f9b534a0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T16:00:04.907Z"
+      "persisted_at": "2026-11-30T07:16:25.066Z"
     },
     "learn-github-argoproj-argo-workflows": {
       "learning_id": "learn-github-argoproj-argo-workflows",
@@ -212527,9 +212527,9 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "repository": "hf-psrben-visionhope-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e33a20daecfefb19a3e1a6dfb18715593c87a9364144644de0808e55ecbb1e5",
+      "content_hash": "a03c58452ac899ea08f13ea64a9bb586a449faf93913fd797b0141df87028b71",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T16:00:20.450Z"
+      "persisted_at": "2026-11-30T07:16:37.447Z"
     },
     "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet": {
       "item_id": "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet",
@@ -250405,8 +250405,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "55b8042c",
-      "content_hash": "bb525a4151acc5c143e4f169a9ea7fa3b354f98d46f2ae4a4f24829ce785b1c0",
+      "source_version": "43687a6c",
+      "content_hash": "9dc05f52a513bf29511671bc84b30b48575e365c8cf885ebe7eab24253643ec5",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -250489,6 +250489,11 @@
           "number": 11168,
           "title": "Empirical Invariant Guard in body.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11340,
+          "title": "!: preserve worktree lock whitespace and report read errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250496,7 +250501,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:01:15.303Z",
+      "verified_at": "2026-11-30T07:16:27.192Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250550,10 +250555,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "55b8042c",
-      "content_hash": "985d089b4e5148edb153de2faad601356410570b83daecc90932df2363babaee",
+      "source_version": "43687a6c",
+      "content_hash": "169527b8febd4b01e00142adbbdfdbc88008bf3b69f2ee8213cff3b14f02abfd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:01:16.583Z"
+      "persisted_at": "2026-11-30T07:16:28.529Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -250742,9 +250747,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "248865f35c0eb75672d430282c63e33c202215efd9d878b699a0e862d12c6477",
+      "content_hash": "72f2cd3cb4c2e968325b95592a6f2d81b0407dd04dc2c68f6405739f2fe1b3e3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:01:25.831Z"
+      "persisted_at": "2026-11-30T07:16:36.891Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -363322,13 +363327,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2L1Q-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PYMD-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "01c0f70392ad82eb1faae0dc785c41a5484fab13f31f029dc5b56b1bebb7d0ff",
+      "content_hash": "519549b5e2e5ab86915fe349fc2afae0961cb1d730f4492969f985d200f83bdd",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T06:58:27.475Z"
+      "persisted_at": "2026-11-30T07:16:38.155Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -382944,6 +382949,68 @@
       "content_hash": "9cd03091187a312748d25fe0c8c39a10f3726b3a165a087b82abf653d4f4ca57",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T07:07:22.530Z"
+    },
+    "rule-11340": {
+      "learning_id": "rule-11340",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11340,
+      "title": "!: preserve worktree lock whitespace and report read errors",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "43687a6c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T07:16:27.192Z"
+    },
+    "candidate_directive-preserve-worktree-lock-whitespace-and-report-read-errors": {
+      "item_id": "candidate_directive-preserve-worktree-lock-whitespace-and-report-read-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PQOM-preserve-worktree-lock-whitespace-and-report-read-errors.md",
+      "title": "!: preserve worktree lock whitespace and report read errors",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "43687a6c",
+      "content_hash": "7f87abbd87ae020bb97f9ad33f42d96f85b593bac800d49ea6df4d3673254cdd",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-30T07:16:27.868Z"
+    },
+    "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gitoxidelabs-gitoxide-product-intelligence-gitoxidelabs-gitoxide-core-invariants.md",
+      "title": "Product Intelligence: GitoxideLabs/gitoxide Core Invariants",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "43687a6c",
+      "content_hash": "a3edce977cd641d0ade18ea48b1a68c2985cf6734159ccea65a4bf7024e43319",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-30T07:16:28.239Z"
+    },
+    "candidate_directive-gix-preserve-worktree-lock-whitespace-and-report-read-errors": {
+      "item_id": "candidate_directive-gix-preserve-worktree-lock-whitespace-and-report-read-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PX8H-gix-preserve-worktree-lock-whitespace-and-report-read-errors.md",
+      "title": "gix)!: preserve worktree lock whitespace and report read errors",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c251f3d4a568565d8a670811457dadfa270d1bd4ec2b3cfa7572ffd9b482180e",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-30T07:16:36.354Z"
+    },
+    "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gitoxidelabs-gitoxide-learnings-product-intelligence-gitoxidelabs-gitoxide-learn.md",
+      "title": "Product Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8cfb683aeafcd245b0ede590306aa3469b2b05e6ad2d61101315763f8c623c30",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-30T07:16:36.645Z"
     }
   },
   "ai-builder-brain": {
