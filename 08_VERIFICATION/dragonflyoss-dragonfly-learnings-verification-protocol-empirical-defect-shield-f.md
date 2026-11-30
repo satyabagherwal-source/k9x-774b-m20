@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T07:39:28.883Z",
+  "timestamp": "2026-11-30T08:27:38.563Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dragonflyoss-dragonfly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dragonflyoss-dragonfly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T07:39:28.883Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T08:27:38.563Z`  
 > **Learning ID**: `LEARN-EVO-dragonflyoss-dragonfly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
-> **Source Version**: `6ec85c29`  
+> **Source Version**: `6a55ed0f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T07:39:23.272Z  
+> **Timestamp**: 2026-11-30T08:26:44.768Z  
 > **Learning ID**: `learn-github-dragonflyoss-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T07:39:23.266Z  
+> **Harvest Timestamp**: 2026-11-30T08:26:30.239Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Delivers efficient, stable, and secure data distribution and acceleration powered by P2P technology, with an optional content‑addressable filesystem that accelerates OCI container launch.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3369 stars
+- **Stars / Engagement**: 3372 stars
 
 ---
 
@@ -1179,333 +1179,292 @@ func runScheduler(ctx context.Context, d dfpath.Dfpath, dynconfigPath string) er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ec85c29` (2026-11-27)
-**Commit Message**: feat(scheduler): add StatImageManifest and AnnounceImageManifest (#5148)
+### Incident Patch 1: `6a55ed0f` (2026-11-30)
+**Commit Message**: feat(scheduler): find the task on the seed peer when the scheduler has no available peer (#5154)
 
-* feat(scheduler): add StatImageManifest and AnnounceImageManifest
+* feat(scheduler): list the peer from the seed peer if the task has no peer
 
-The peer announces the image manifest that a tag is resolved to from
-the registry, and the scheduler returns it to the other peers until the
-ttl expires, so the tag can be resolved when the registry is unavailable.
-The scheduler keeps the digest, the media type and the content length of
-the image manifest, it does not access the registry.
+ListPeers with the task id returns the peers that succeeded to download
+the task. If the scheduler restarted or the peers expired, the scheduler
+has no peer of the task, although the seed peer still has the task in
+its local storage.
 
-- Add scheduler/cache, the go-redis/cache with the local TinyLFU cache as
-  the manager. It only uses the local cache if redis is not enabled.
-- The record carries its own expiration time, because the local cache
-  does not expire a record by the ttl of the request. The local cache
-  keeps 100000 records for at most 7 days.
-- Add the metrics of the two RPCs.
-- Bump d7y.io/api to v2.3.14.
+If the scheduler has no succeeded peer of the task, stat the task in the
+local storage of the seed peer selected by the task id, and return the
+seed peer as the peer when it has the complete task. The peer and the
+task in the response are not the resources in the scheduler, so the id
+of the peer and the url of the task are empty.
 
-Related to dragonflyoss/dragonfly#5116.
+Related to #5116.
 
 Signed-off-by: Chlins Zhang <[REDACTED_EMAIL]>
 
-* refactor(scheduler): tidy image manifest handlers and tests
+* fix(scheduler): leave the task when its last peer is deleted
 
-Add an info log when a peer stats an image manifest and reuse a shared
-host-scoped logger and cache key in both StatImageManifest and
-AnnounceImageManifest, without changin
+A task becomes Running when a peer registers, and it only becomes
+Succeeded when a peer finishes downloading back-to-source, so a task
+that was downloaded from the parents stays Running. When all the peers
+of the task are deleted, because the hosts left or the peers expired,
+the task is still Running until the task GC reclai
 
-**File**: `deploy/docker-compose/template/scheduler.template.yaml` (modified, +13/-0)
+**File**: `scheduler/resource/standard/peer_manager.go` (modified, +8/-0)
 ```diff
-@@ -72,6 +72,19 @@ scheduler:
-     # then HostTTl will be reset.
-     hostTTL: 1h
- 
-+# Cache configuration.
-+cache:
-+  # Redis cache configuration.
-+  redis:
-+    # Cache TTL.
-+    ttl: 720h
-+  # Local cache configuration.
-+  local:
-+    # Size of LFU cache.
-+    size: 100000
-+    # Cache TTL.
-+    ttl: 168h
+@@ -136,6 +136,14 @@ func (p *peerManager) Delete(key string) {
+ 		p.Map.Delete(key)
+ 		peer.Task.DeletePeer(key)
+ 		peer.Host.DeletePeer(key)
 +
- # Dynamic data configuration.
- dynConfig:
-   # Dynamic config refresh interval.
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module d7y.io/dragonfly/v2
- go 1.25.0
- 
- require (
--	d7y.io/api/v2 v2.3.12
-+	d7y.io/api/v2 v2.3.17
- 	d7y.io/hashring v0.3.0
- 	github.com/Showmax/go-fqdn v1.0.0
- 	github.com/VividCortex/mysqlerr v1.0.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -53,8 +53,8 @@ cloud.google.com/go/storage v1.5.0/go.mod h1:tpKbwo567HUNpVclU5sGELwQWBDZ8gh0Zeo
- cloud.google.com/go/storage v1.6.0/go.mod h1:N7U0C8pVQ/+NIKOBQyamJIeKQKkZ+mxpohlUTyfDhBk=
- cloud.google.com/go/storage v1.8.0/go.mod h1:Wv1Oy7z6Yz3DshWRJFhqM/UCfaWIRTdp0RXyy7KQOVs=
- cloud.google.com/go/storage v1.10.0/go.mod h1:FLPqc6j+Ki4BU591ie1oL6qBQGu2Bl/tZ9ullr3+Kg0=
--d7y.io/api/v2 v2.3.12 h1:NNhsmc/kRXs0zu1JS450fZ78jy30obx7LiwhCJKNKXk=
--d7y.io/api/v2 v2.3.12/go.mod h1:hQOqfvk0SSuSUZ25VrF/L4dlP4JnREaUiUui07muLws=
-+d7y.io/api/v2 v2.3.17 h1:b7r+i/rXOvZ5tvkaHeM+7GWVEZBookFLN1ofTHebnTY=
-+d7y.io/api/v2 v2.3.17/go.mod h1:hQOqfvk0SSuSUZ25VrF/L4dlP4JnREaUiUui07muLws=
- d7y.io/hashring v0.3.0 h1:qGIkSNa/g6hSFYV2mBE+mZU16NzzMiCKobti072ACL0=
- d7y.io/hashring v0.3.0/go.mod h1:NY2/+76/hCcBzcTEJiqJG2AX0gzlSq+YJJgSJyZWd1c=
- dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7gZCb22OMCxBHrMx7a5I7Hp++hsVxbQ4BYO7hU=
-```
-
-**File**: `pkg/redis/redis.go` (modified, +8/-0)
-```diff
-@@ -73,6 +73,9 @@ const (
- 
- 	// ApplicationsNamespace prefix of applications namespace cache key.
- 	ApplicationsNamespace = "applications"
-+
-+	// ManifestTagsNamespace prefix of manifest tags namespace cache key.
-+	ManifestTagsNamespace = "manifest-tags"
- )
- 
- // NewRedis returns a new redis client.
-@@ -258,3 +261,8 @@ func MakePersistentCacheHostsInScheduler(schedulerClusterID uint) string {
- func MakePersistentCachePeersOfPersistentCacheHostInScheduler(schedulerClusterID uint, hostID string) string {
- 	return MakeKeyInScheduler(SchedulerClustersNamespace, fmt.Sprintf("%d:%s:%s:%s", schedulerClusterID, PersistentCacheHostsNamespace, hostID, PersistentCachePeersForPersistentCacheTaskNamespace))
- }
-+
-+// MakeManifestTagKeyInScheduler make manifest tag key in scheduler.
-+func MakeManifestTagKeyInScheduler(schedulerClusterID uint, reference string) string {
-+	return MakeKeyInScheduler(SchedulerClustersNamespace, fmt.Sprintf("%d:%s:%s", schedulerClusterID, ManifestTagsNamespace, reference))
-+}
-```
-
-**File**: `scheduler/cache/cache.go` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+/*
-+ *     Copyright 2026 The Dragonfly Authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *      http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package cache
-+
-+import (
-+	"time"
-+
-+	"github.com/go-redis/cache/v9"
-+	"github.com/redis/go-redis/v9"
-+
-+	"d7y.io/dragonfly/v2/scheduler/config"
-+)
-+
-+// Cache is cache client.
-+type Cache struct {
-+	*cache.Cache
-+	TTL time.Duration
-+}
-+
-+// New cache instance, it only uses the local cache if rdb is nil.
-+func New(cfg *config.Config, rdb redis.UniversalClient) *Cache {
-+	// If the attribute TTL of cache.Item(cache's instance) is 0, redis expiration time is 1 hour.
-+	// cfg.Cache.Local.TTL sets the expiration time of TinyLFU.
-+	return &Cache{
-+		Cache: cache.New(&cache.Options{
-+			Redis:      rdb,
-+			LocalCache: cache.NewTinyLFU(cfg.Cache.Local.Size, cfg.Cache.Local.TTL),
-+		}),
-+		TTL: cfg.Cache.Redis.TTL,
-+	}
-+}
-```
-
-**File**: `scheduler/config/config.go` (modified, +45/-0)
-```diff
-@@ -41,6 +41,9 @@ type Config struct {
- 	// Database configuration.
- 	Database DatabaseConfig `yaml:"database" mapstructure:"database"`
- 
-+	// Cache configuration.
-+	Cache CacheConfig `yaml:"cache" mapstructure:"cache"`
-+
- 	// Dynconfig configuration.
- 	DynConfig DynConfig `yaml:"dynConfig" mapstructure:"dynConfig"`
- 
-@@ -146,6 +149,27 @@ type DatabaseConfig struct {
- 	Redis RedisConfig `yaml:"redis" mapstructure:"redis"`
++		// If the task has no peer, the task leaves and the next
++		// register triggers the seed peer again.
++		if peer.Task.PeerCount() == 0 && peer.Task.FSM.Can(TaskEventLeave) {
++			if err := peer.Task.FSM.Event(context.Background(), TaskEventLeave); err != nil {
++				peer.Task.Log.Errorf("task fsm event failed: %s", err.Error())
++			}
++		}
+ 	}
  }
  
-+type CacheConfig struct {
-+	// Redis cache configuration.
-+	Redis RedisCacheConfig `yaml:"redis" mapstructure:"redis"`
-+
-+	// Local cache configuration.
-+	Local LocalCacheConfig `yaml:"local" mapstructure:"local"`
-+}
-+
-+type RedisCacheConfig struct {
-+	// Cache TTL.
-+	TTL time.Duration `yaml:"ttl" mapstructure:"ttl"`
-+}
-+
-+type LocalCacheConfig struct {
-+	// Size of LFU cache.
-+	Size int `yaml:"size" mapstructure:"size"`
-+
-+	// Cache TTL.
-+	TTL time.Duration `yaml:"ttl" mapstructure:"ttl"`
-+}
-+
- type DownloadTinyConfig struct {
- 	// Scheme is download tiny task scheme.
- 	Scheme string `yaml:"scheme" mapstructure:"scheme"`
-@@ -376,6 +400,15 @@ func New() *Config {
- 				PoolTimeout: DefaultRedisPoolTimeout,
- 			},
- 		},
-+		Cache: CacheConfig{
-+			Redis: RedisCacheConfig{
-+				TTL: DefaultRedisCacheTTL,
-+			},
-+			Local: LocalCacheConfig{
-+				Size: DefaultLFUCacheSize,
-+				TTL:  DefaultLFUCacheTTL,
-+			},
-+		},
- 		DynConfig: DynConfig{
- 			RefreshInterval: DefaultDynConfigRefreshInterval,
- 		},
-@@ -511,6 +544,18 @@ func (cfg *Config) Validate() error {
- 		}
- 	}
- 
-+	if cfg.Cache.Redis.TTL <= 0 {
-+		return errors.New("redis requires parameter ttl")
-+	}
-+
-+	if cfg.Cache.Local.Size <= 0 {
-+		return errors.New("local requires parameter size")
-+	}
-+
-+	if cfg.Cache.Local.TTL <= 0 {
-+		return errors.New("local requires parameter ttl")
-+	}
-+
- 	if cfg.DynConfig.RefreshInterval <= 0 {
- 		return errors.New("dynconfig requires parameter refreshInterval")
- 	}
 ```
 
-**File**: `scheduler/config/config_test.go` (modified, +48/-0)
+**File**: `scheduler/resource/standard/peer_manager_test.go` (modified, +23/-0)
 ```diff
-@@ -111,6 +111,15 @@ func TestConfig_Load(t *testing.T) {
- 				PoolTimeout: 1 * time.Second,
+@@ -235,6 +235,29 @@ func TestPeerManager_Delete(t *testing.T) {
+ 				_, loaded = mockPeer.Host.LoadPeer(mockPeer.ID)
+ 				assert.False(loaded)
+ 				assert.Equal(int32(0), mockPeer.Host.PeerCount.Load())
++				assert.True(mockPeer.Task.FSM.Is(TaskStateLeave))
++			},
++		},
++		{
++			name: "delete the last peer of the running task",
++			mock: func(m *gc.MockGCMockRecorder) {
++				m.Add(gomock.Any()).Return(nil).Times(1)
++			},
++			expect: func(t *testing.T, peerManager PeerManager, mockPeer *Peer) {
++				assert := assert.New(t)
++				mockPeerE := NewPeer(idgen.PeerID(), mockPeer.Task, mockPeer.Host)
++				peerManager.LoadOrStore(mockPeer)
++				peerManager.LoadOrStore(mockPeerE)
++				assert.NoError(mockPeer.Task.FSM.Event(context.Background(), TaskEventDownload))
++
++				peerManager.Delete(mockPeer.ID)
++				assert.True(mockPeer.Task.FSM.Is(TaskStateRunning))
++
++				peerManager.Delete(mockPeerE.ID)
++				assert.True(mockPeer.Task.FSM.Is(TaskStateLeave))
++
++				assert.NoError(mockPeer.Task.FSM.Event(context.Background(), TaskEventDownload))
++				assert.True(mockPeer.Task.FSM.Is(TaskStateRunning))
  			},
  		},
-+		Cache: CacheConfig{
-+			Redis: RedisCacheConfig{
-+				TTL: 1 * time.Second,
-+			},
-+			Local: LocalCacheConfig{
-+				Size: 10000,
-+				TTL:  1 * time.Second,
-+			},
-+		},
- 		DynConfig: DynConfig{
- 			RefreshInterval: 10 * time.Second,
- 		},
-@@ -346,6 +355,45 @@ func TestConfig_Validate(t *testing.T) {
- 				assert.Error(err)
- 			},
- 		},
-+		{
-+			name:   "redis requires parameter ttl",
-+			config: New(),
-+			mock: func(cfg *Config) {
-+				cfg.Manager = mockManagerConfig
-+				cfg.Database.Redis = mockRedisConfig
-+				cfg.Cache.Redis.TTL = 0
-+			},
-+			expect: func(t *testing.T, err error) {
-+				assert := assert.New(t)
-+				assert.EqualError(err, "redis requires parameter ttl")
-+			},
-+		},
-+		{
-+			name:   "local requires parameter size",
-+			config: New(),
-+			mock: func(cfg *Config) {
-+				cfg.Manager = mockManagerConfig
-+				cfg.Database.Redis = mockRedisConfig
-+				cfg.Cache.Local.Size = 0
-+			},
-+			expect: func(t *testing.T, err error) {
-+				assert := assert.New(t)
-+				assert.EqualError(err, "local requires parameter size")
-+			},
-+		},
-+		{
-+			name:   "local requires parameter ttl",
-+			config: New(),
-+			mock: func(cfg *Config) {
-+				cfg.Manager = mockManagerConfig
-+				cfg.Database.Redis = mockRedisConfig
-+				cfg.Cache.Local.TTL = 0
-+			},
-+			expect: func(t *testing.T, err error) {
-+				assert := assert.New(t)
-+				assert.EqualError(err, "local requires parameter ttl")
-+			},
-+		},
  		{
- 			name:   "redis tls allows insecureSkipVerify only",
- 			config: New(),
 ```
 
-**File**: `scheduler/config/constants.go` (modified, +12/-0)
+**File**: `scheduler/service/service_v2.go` (modified, +95/-6)
 ```diff
-@@ -63,6 +63,18 @@ const (
- 	DefaultRedisPoolTimeout = 10 * time.Second
- )
+@@ -1244,14 +1244,13 @@ func (v *V2) ListPeers(ctx context.Context, req *schedulerv2.ListPeersRequest) (
+ 			return peer.ID
+ 		}
+ 	} else {
+-		task, loaded := v.resource.TaskManager().Load(req.GetTaskId())
+-		if !loaded {
+-			return &schedulerv2.ListPeersResponse{}, nil
+-		}
+-
+ 		// Filter peers by task id. List the peers that succeeded to download the
+ 		// task in the order of the host id, one peer for each host.
+-		taskPeers := task.LoadPeers()
++		var taskPeers []*standard.Peer
++		if task, loaded := v.resource.TaskManager().Load(req.GetTaskId()); loaded {
++			taskPeers = task.LoadPeers()
++		}
++
+ 		hostIDs := make(map[string]struct{}, len(taskPeers))
+ 		peers = make([]*standard.Peer, 0, len(taskPeers))
+ 		for _, peer := range taskPeers {
+@@ -1271,6 +1270,96 @@ func (v *V2) ListPeers(ctx context.Context, req *schedulerv2.ListPeersRequest) (
+ 			}
+ 		}
  
-+const (
-+	// DefaultRedisCacheTTL is default ttl for redis cache.
-+	DefaultRedisCacheTTL = 720 * time.Hour
++		// If the scheduler has no succeeded peer of the task, list the seed peer
++		// selected by the task id, which may not have the task.
++		if len(seedPeers) == 0 && len(peers) == 0 {
++			host, err := v.resource.SeedPeer().Select(ctx, req.GetTaskId())
++			if err != nil {
++				return nil, status.Error(codes.NotFound, err.Error())
++			}
 +
-+	// DefaultLFUCacheTTL is default ttl for lfu cache.
-+	DefaultLFUCacheTTL = 168 * time.Hour
++			return &schedulerv2.ListPeersResponse{
++				Peers: []*commonv2.Peer{
++					{
++						Task: &commonv2.Task{
++							Id: req.GetTaskId(),
++						},
++						Host: &commonv2.Host{
++							Id:              host.ID,
++							Type:            uint32(host.Type),
++							Name:            host.Name,
++							Hostname:        host.Hostname,
++							Ip:              host.IP,
++							Port:            host.Port,
++							DownloadPort:    host.DownloadPort,
++							ProxyPort:       host.ProxyPort,
++							Os:              host.OS,
++							Platform:        host.Platform,
++							PlatformFamily:  host.PlatformFamily,
++							PlatformVersion: host.PlatformVersion,
++							KernelVersion:   host.KernelVersion,
++							Cpu: &commonv2.CPU{
++								LogicalCount:   host.CPU.LogicalCount,
++								PhysicalCount:  host.CPU.PhysicalCount,
++								Percent:        host.CPU.Percent,
++								ProcessPercent: host.CPU.ProcessPercent,
++								Times: &commonv2.CPUTimes{
++									User:      host.CPU.Times.User,
++									System:    host.CPU.Times.System,
++									Idle:      host.CPU.Times.Idle,
++									Nice:      host.CPU.Times.Nice,
++									Iowait:    host.CPU.Times.Iowait,
++									Irq:       host.CPU.Times.Irq,
++									Softirq:   host.CPU.Times.Softirq,
++									Steal:     host.CPU.Times.Steal,
++									Guest:     host.CPU.Times.Guest,
++									GuestNice: host.CPU.Times.GuestNice,
++								},
++							},
++							Memory: &commonv2.Memory{
++								Total:              host.Memory.Total,
++								Available:          host.Memory.Available,
++								Used:               host.Memory.Used,
++								UsedPercent:        host.Memory.UsedPercent,
++								ProcessUsedPercent: host.Memory.ProcessUsedPercent,
++								Free:               host.Memory.Free,
++							},
++							Network: &commonv2.Network{
++								TcpConnectionCount:       host.Network.TCPConnectionCount,
++								UploadTcpConnectionCount: host.Network.UploadTCPConnectionCount,
++								Location:                 &host.Network.Location,
++								Idc:                      &host.Network.IDC,
++								RxBandwidth:              &host.Network.RxBandwidth,
++								MaxRxBandwidth:           host.Network.MaxRxBandwidth,
++								TxBandwidth:              &host.Network.TxBandwidth,
++								MaxTxBandwidth:           host.Network.MaxTxBandwidth,
++							},
++							Disk: &commonv2.Disk{
++								Total:             host.Disk.Total,
++								Free:              host.Disk.Free,
++								Used:              host.Disk.Used,
++								UsedPercent:       host.Disk.UsedPercent,
++								InodesTotal:       host.Disk.InodesTotal,
++								InodesUsed:        host.Disk.InodesUsed,
++								InodesFree:        host.Disk.InodesFree,
++								InodesUsedPercent: host.Disk.InodesUsedPercent,
++								WriteBandwidth:    host.Disk.WriteBandwidth,
++								ReadBandwidth:     host.Disk.ReadBandwidth,
++							},
++							Build: &commonv2.Build{
++								GitVersion: host.Build.GitVersion,
++								GitCommit:  &host.Build.GitCommit,
++								GoVersion:  &host.Build.GoVersion,
++								Platform:   &host.Build.Platform,
++							},
++							SchedulerClusterId: host.SchedulerClusterID,
++							DisableShared:      host.DisableShared,
++						},
++					},
++				},
++			}, nil
++		}
 +
-+	// DefaultLFUCacheSize is default size for lfu cache. A record of the manifest tag
-+	// takes about 500 bytes, so the lfu cache takes about 47MiB when it is full.
-+	DefaultLFUCacheSize = 100 * 1000
-+)
+ 		tokenizer = func(peer *standard.Peer) string {
+ 			return peer.Host.ID
+ 		}
+```
+
+**File**: `scheduler/service/service_v2_test.go` (modified, +61/-9)
+```diff
+@@ -2281,12 +2281,12 @@ func TestServiceV2_ListPeers(t *testing.T) {
+ 		taskID    *string
+ 		pageSize  int32
+ 		pageToken string
+-		mock      func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder)
++		mock      func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder)
+ 		expect    func(t *testing.T, resp *schedulerv2.ListPeersResponse, err error)
+ 	}{
+ 		{
+ 			name: "task id is not specified",
+-			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder) {
++			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder) {
+ 				peer := standard.NewPeer("foo", task, host)
+ 				peer.FSM.SetState(standard.PeerStateRunning)
+ 				seedPeer := standard.NewPeer("bar", task, seedHost)
+@@ -2314,24 +2314,71 @@ func TestServiceV2_ListPeers(t *testing.T) {
+ 			},
+ 		},
+ 		{
+-			name:   "task not found",
++			name:   "task not found and no available seed peer",
+ 			taskID: &mockTaskID,
+-			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder) {
++			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder) {
+ 				gomock.InOrder(
+ 					mr.TaskManager().Return(taskManager).Times(1),
+ 					mt.Load(gomock.Eq(mockTaskID)).Return(nil, false).Times(1),
++					mr.SeedPeer().Return(seedPeerManager).Times(1),
++					ms.Select(gomock.Any(), gomock.Eq(mockTaskID)).Return(nil, errors.New("foo")).Times(1),
++				)
++			},
++			expect: func(t *testing.T, resp *schedulerv2.ListPeersResponse, err error) {
++				assert := assert.New(t)
++				assert.Equal(codes.NotFound, status.Code(err))
++				assert.Nil(resp)
++			},
++		},
++		{
++			name:   "task not found and seed peer is selected",
++			taskID: &mockTaskID,
++			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder) {
++				gomock.InOrder(
++					mr.TaskManager().Return(taskManager).Times(1),
++					mt.Load(gomock.Eq(mockTaskID)).Return(nil, false).Times(1),
++					mr.SeedPeer().Return(seedPeerManager).Times(1),
++					ms.Select(gomock.Any(), gomock.Eq(mockTaskID)).Return(seedHost, nil).Times(1),
+ 				)
+ 			},
+ 			expect: func(t *testing.T, resp *schedulerv2.ListPeersResponse, err error) {
+ 				assert := assert.New(t)
+ 				assert.NoError(err)
+-				assert.Empty(resp.Peers)
++				assert.Len(resp.Peers, 1)
++				assert.Nil(resp.NextPageToken)
++				assert.Empty(resp.Peers[0].Id)
++				assert.Equal(mockTaskID, resp.Peers[0].Task.Id)
++				assert.Equal(mockRawSeedHost.ID, resp.Peers[0].Host.Id)
++				assert.Equal(mockRawSeedHost.IP, resp.Peers[0].Host.Ip)
++				assert.Equal(mockRawSeedHost.Port, resp.Peers[0].Host.Port)
++			},
++		},
++		{
++			name:   "task has no succeeded peer and seed peer is selected",
++			taskID: &mockTaskID,
++			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder) {
++				runningPeer := standard.NewPeer(mockPeerID, task, host)
++				runningPeer.FSM.SetState(standard.PeerStateRunning)
++				task.StorePeer(runningPeer)
 +
- const (
- 	// DefaultSchedulerAlgorithm is default algorithm for scheduler.
- 	DefaultSchedulerAlgorithm = "default"
++				gomock.InOrder(
++					mr.TaskManager().Return(taskManager).Times(1),
++					mt.Load(gomock.Eq(mockTaskID)).Return(task, true).Times(1),
++					mr.SeedPeer().Return
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5154** (2026-11-30): feat(scheduler): find the task on the seed peer when the scheduler has no available peer (@chlins)
 - **PR #5148** (2026-11-27): feat(scheduler): add StatImageManifest and AnnounceImageManifest (@chlins)
 - **PR #5146** (2026-11-24): chore(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.4 (@dependabot[bot])
 - **PR #5145** (closed): chore(deps): bump golang.org/x/sync from 0.22.0 to 0.25.0 (@dependabot[bot])
 - **PR #5144** (closed): chore(deps): bump github/codeql-action/init from 4.36.2 to 4.39.4 (@dependabot[bot])
 - **PR #5143** (2026-11-24): chore(deps): bump github.com/bits-and-blooms/bitset from 1.29.0 to 1.30.0 (@dependabot[bot])
-- **PR #5142** (2026-11-24): chore(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (@dependabot[bot])
 
 ---
 
@@ -1525,33 +1484,28 @@ AnnounceImageManifest, without changin
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. scheduler): add StatImageManifest and AnnounceImageManifest
+## X. scheduler): find the task on the seed peer when the scheduler has no available p
 
 **RULE**:
-When implementing operations in `deploy/docker-compose/template/scheduler.template.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scheduler/resource/standard/peer_manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ec85c29`: scheduler): add StatImageManifest and AnnounceImageManifest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a55ed0f`: scheduler): find the task on the seed peer when the scheduler has no available peer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/docker-compose/template/scheduler.template.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `scheduler/resource/standard/peer_manager.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Cache configuration.
-cache:
-  # Redis cache configuration.
-  redis:
-    # Cache TTL.
-    ttl: 720h
-  # Local cache configuration.
-  local:
-    # Size of LFU cache.
-    size: 100000
-    # Cache TTL.
-    ttl: 168h
 
+		// If the task has no peer, the task leaves and the next
+		// register triggers the seed peer again.
+		if peer.Task.PeerCount() == 0 && peer.Task.FSM.Can(TaskEventLeave) {
+			if err := peer.Task.FSM.Event(context.Background(), TaskEventLeave); err != nil {
+				peer.Task.Log.Errorf("task fsm event failed: %s", err.Error())
+			}
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1561,7 +1515,7 @@ cache:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ec85c29` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a55ed0f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

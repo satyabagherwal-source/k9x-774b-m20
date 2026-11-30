@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T06:55:23.583Z",
+  "timestamp": "2026-11-30T08:27:40.640Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matrixorigin-matrixone-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matrixorigin-matrixone-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T06:55:23.583Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T08:27:40.640Z`  
 > **Learning ID**: `LEARN-EVO-matrixorigin-matrixone-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matrixorigin-matrixone-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
-> **Source Version**: `8b1e884e`  
+> **Source Version**: `98b20975`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T06:55:17.750Z  
+> **Timestamp**: 2026-11-30T08:26:51.138Z  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T06:55:17.743Z  
+> **Harvest Timestamp**: 2026-11-30T08:26:36.991Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1469,6 +1469,10 @@ type serviceRoleState struct {
 type serviceSupervisor struct {
 	roles [serviceRoleCount]serviceRoleState
 
+	// Set before any role starts. A Python-only process must exit on worker
+	// failure so its process supervisor can restart it.
+	pythonWorkerRequired bool
+
 	shutdownOnce       sync.Once
 	shutdownErr        error
 	dynamicCleanupOnce sync.Once
@@ -2377,11 +2381,14 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #33129** (2026-11-24): **Return fileservice read buffer allocation errors**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  - #33095  ## What this PR does / why we need it:  Fileservice panics when it needs a new read buffer and the allocator returns `ENOMEM`. Return the allocator error to the caller before reading or marking the entry complete. A read with sufficient existing capacity reuses that buffer without allocating.  If a LocalFS read fails after allocating a new buffer, its rollback clears the owning entry and releases the buffer once. If the read reuses an existing buffer, LocalFS publishes the resized slice only after both the read and cache conversion succeed. Disk cache reads retain their existing fallback on errors.  ### Validation  - Main baseline `e17d5541537d30252009a9a2d4c70ab5480d3bc3` (macOS arm64, Go 1.27.1). The issue's one-byte reproducer panicked after one allocation attempt when a buffer was needed. The existing-buffer case read the byte with zero allocations. The issue reports the same baseline behavior on `4.2-dev`. - Main candidate `be16d27be8fb21cd716620c4c7b86f1bc8e1f238` (macOS arm64, Go 1.27.1 with CGo). `make -j8 build`, the issue's reproducer, focused fileservice tests, QA probes, and changed-code lint passed. - `4.2-dev` candidate `fe121f6df07f1ac60826c5df1651c7ecbe108d96` (macOS arm64, Go 1.26.4 with CGo). Its branch-specific `make -j8 build` and the same reproducer, focused filese
+- **Issue #33491** (2026-11-30): **ci: enable capacity-aware UT Coverage for main and 4.2-dev PRs**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #33416.  ## What this PR does / why we need it:  Merging this PR enables capacity-aware UT Coverage for eligible PRs targeting **both `main` and `4.2-dev`**. GitHub loads the `pull_request_target` entrypoint from `main` for both targets. The release target must pass its own S3 fixture check. The shared entrypoint, workers and contract pin `d1dd33c68b25d1c57f0b4d154de98a6f9dbc711d`. The scheduler can move a stalled reservation to another CS pool and use Shanghai when it confirms insufficient CS capacity. [CI #508](https://github.com/matrixorigin/CI/pull/508)  **Live progress during rollout.** An older parent running a new Shanghai worker can still display “preparing Coverage UT” while tests are running. Open `GROUP0` or `GROUP1`, expand `Wait for selected group, including its UT result`, and follow the URL after `open worker for live UT logs`. Open the worker job and its `Run coverage unit tests` step for live output. The parent propagates the worker’s terminal result. [Example of the worker link in a parent log](https://github.com/matrixorigin/matrixone/actions/runs/46298015015/job/141456512207)  **Validation.** Replayed the authorization receipts and file metadata from a real PR for each target through the pinned selector. Both passed eligibility from the default-branch workflow. The
 
-- **Issue #33128** (2026-11-24): **fix(disttae): tie insert logtail buffers to snapshot lifetime**
-  *Symptoms*: ## What type of PR is this?  - [x] BUG  ## Which issue(s) this PR fixes  Fixes #33118. Regression introduced by #33052.  ## What changed  Insert replay passed the engine mpool to protobuf decoding. This copied column data/area into native vectors, but retiring a row removes the row and index entries without owning the last reference to that batch. Multiple partition snapshots may still read it. Consequently, freeing on row removal would be unsafe; leaving the copy as-is leaks it.  Use a read-only view of the received logtail instead: the client unmarshals each response into fresh Go buffers, and a snapshot keeps exactly the referenced buffers alive. Direct/local insert callers (notably catalog bootstrap) can supply a protobuf view over mutable engine vectors, so detach those inputs on the Go heap when retaining row data. Both entry points use the same replay implementation. No per-row release, finalizer, background task, or wire/SQL format change.  ## Validation  - Same test on unchanged main `07d7baa32a`: after actual object retirement the replay pool retained 67 B (received), 67 B (local), and 103 B (keys-only). The fix returns all three to zero and an older snapshot still returns the original key and out-of-line varchar. - Negative control: merely changing the original decoder argument to nil clears the pool but makes the local snapshot return key 0 after its source is overwritten (expected 42). - Full logtailreplay package passes both normal and race builds. The exact reg
+- **Issue #33487** (2026-11-30): **ci: enable the Python UDF wheel cache in Shanghai Coverage**
+  *Symptoms*: ## Summary  Update all four immutable CI references for routed Coverage to `fbe329ef34f33871e96bbcf3a2a1e1a3bdc6a190`. The dispatcher, both workers, and the pinned contract now point at the same CI release. CI #510 added installation from the runner wheelhouse and CI #511 selected that action in the Shanghai IDC worker. The published Shanghai runner contains the matching Python UDF wheels.  ## Validation  - `actionlint` 1.7.12 and `git diff --check` passed. - All 11 MatrixOne Coverage identity and pin contract tests passed with the exact merged CI companion. - All 141 companion routing, admission, and capacity tests passed in the runner base image with `jq`. - The current MatrixOne Python UDF requirements match the published wheelhouse checksum.  After merge, a Shanghai routed Coverage job running through the protected entrypoint can verify the image wheelhouse with `Installing Python UDF wheels from the runner image`. [CI #510](https://github.com/matrixorigin/CI/pull/510) · [CI #511](https://github.com/matrixorigin/CI/pull/511) · [Runner release](https://github.com/matrixorigin/ci-images/actions/runs/46354323420/job/141634763247)
+  **Post-Mortem & Fix Analysis**:
+  > ### Qodo reviews are paused for this user.  Troubleshooting steps vary by plan [Learn more →](https://docs.qodo.ai/subscription-plans#what-you%E2%80%99ll-see-when-reviews-are-paused)   **On a Teams plan?** Reviews resume once this user has a paid seat *and* their Git account is linked in Qodo. [Link Git account →](https://docs.qodo.ai/subscription-plans#linking-a-git-account)  **Using GitHub Enterprise Server, GitLab Self-Managed, or Bitbucket Data Center?** These require an Enterprise plan - Contact us [Contact us →](https://docs.qodo.ai/qodo-support#support) 
+  > This pull request is merged. <!-- mergify:queue-control-withdrawn:queue -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2398,14 +2405,14 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32c9bc65` (2026-11-23)
-**Commit Message**: fix(prepare): never allocate for parameter binding after the first execution (#33076) (#33081)
+### Incident Patch 1: `e75a4d2c` (2026-11-29)
+**Commit Message**: fix(function): return row-local NULL for fractional powers of negative bases (#33147)
 
 ## What type of PR is this?
 
-- [ ] API-change
+- [x] API-change
 - [x] BUG
-- [x] Improvement
+- [ ] Improvement
 - [ ] Documentation
 - [ ] Feature
 - [ ] Test and CI
@@ -2413,1331 +2420,1324 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-issue #33076
+Fixes #33126.
 
 ## What this PR does / why we need it:
 
-Fixes the sysbench regression from #33011 (typed prepared parameters)
-without reverting it. The affected workloads are `random_points`,
-`random_ranges` and `nopk_random_points`, with ps-mode=auto.
+Restore MatrixOne's row-local NULL behavior for `POW` and `POWER` when a
+finite negative base has a finite non-integer exponent. Both aliases use
+the same evaluator. For example, a projection of `POWER(base, 0.5)` over
+bases `1, -2, 4` now returns `1, NULL, 2`.
 
-**Rule applied:** a prepared statement allocates what parameter binding
-needs, holds it in the statement, and reuses it. After the first
-execution, binding allocates only when a value needs more room than
-before.
+Previously, #32863 captured a domain error outside the per-row callback
+and returned it after evaluating the batch. That made a single invalid
+row abort the statement with MySQL error 1690. This change restores the
+behavior from #28375 requested by #33126 and supersedes the
+MySQL-compatible exception introduced for #31155.
 
-### Cause
-Binding allocated on every EXECUTE and in every expression executor:
-- `installTypedPrepareParams` built a new batch, plus one vector per
-parameter, on every execution.
-- Each `ParamExpressionExecutor` copied its parameter: a `Dup` of the
-typed value, or a new constant for a string. The per-EXECUTE diagnostic
-probes (`ProbePreparedDiagnosticCandidatesWithProof`) and `EvalFoldExpr`
-build fresh executor trees, so every `?` in `k IN (?, …)` wa
+The evaluator passes non-finite results from `math.Pow` to the existing
+NULL-on-error vector helper. A shared internal error marker avoids
+formatting an error for each invalid row. The tests cover both aliases,
+mixed vectors, masks, aggregates, nullable writes, NOT NULL constraints,
+a
 
-**File**: `pkg/container/vector/vector.go` (modified, +23/-3)
+**File**: `pkg/frontend/authenticate.go` (modified, +12/-2)
 ```diff
-@@ -6377,25 +6377,45 @@ func (v *Vector) window(start, end int, logicalRows bool) (*Vector, error) {
- 	return v.readOnlyWindow(start, end), nil
+@@ -12808,9 +12808,10 @@ func InitFunction(ses *Session, execCtx *ExecCtx, tenant *TenantInfo, cf *tree.C
+ 		}
+ 	}
+ 
++	sqlMode := sessionSQLModeForParser(ses)
+ 	var body string
+ 	if !isPython {
+-		body = cf.Body
++		body = encodeSQLUdfDefinitionBody(cf.Body, sqlMode)
+ 	} else {
+ 		if cf.Import {
+ 			return moerr.NewNotSupportedNoCtx("Python artifact import requires the immutable artifact catalog")
+@@ -12887,7 +12888,7 @@ func InitFunction(ses *Session, execCtx *ExecCtx, tenant *TenantInfo, cf *tree.C
+ 		retType:  retTypeStr,
+ 		body:     body,
+ 		lang:     cf.Language,
+-		sqlMode:  sessionSQLModeForParser(ses),
++		sqlMode:  sqlMode,
+ 		dbName:   dbName,
+ 	}
+ 
+@@ -12960,6 +12961,15 @@ func InitFunction(ses *Session, execCtx *ExecCtx, tenant *TenantInfo, cf *tree.C
+ 	)
  }
  
-+// WindowInto is Window into a descriptor the caller already holds: w becomes a
-+// read-only reference to [start, end) of v's memory without allocating a new
-+// Vector. w must be read-only (a reference or a zero Vector); whatever it
-+// referenced before is dropped.
-+func (v *Vector) WindowInto(w *Vector, start, end int) error {
-+	if !w.IsReadOnly() {
-+		return moerr.NewInternalErrorNoCtx("vector window target owns memory")
++// Store definition metadata only when the body binds POW itself. Calls to
++// other SQL functions are bound with the callee's own persisted policy.
++func encodeSQLUdfDefinitionBody(body, sqlMode string) string {
++	if plan2.SQLUdfBodyReferencesPower(body, sqlMode) {
++		return function.EncodeSQLUdfBody(body)
 +	}
-+	if !v.validWindowRange(start, end, false) {
-+		return moerr.NewInvalidInputNoCtx("invalid vector window")
-+	}
-+	v.readOnlyWindowInto(w, start, end)
-+	return nil
++	return body
 +}
 +
- // readOnlyWindow is a read-only reference to [start, end) of v's memory. Row
- // metadata is copied.
- func (v *Vector) readOnlyWindow(start, end int) *Vector {
--	w := &Vector{typ: v.typ, class: v.class, length: end - start, sorted: v.sorted}
-+	w := &Vector{}
-+	v.readOnlyWindowInto(w, start, end)
-+	return w
-+}
-+
-+func (v *Vector) readOnlyWindowInto(w *Vector, start, end int) {
-+	*w = Vector{typ: v.typ, class: v.class, length: end - start, sorted: v.sorted}
- 	nulls.Range(&v.nsp, uint64(start), uint64(end), uint64(start), &w.nsp)
- 	if v.IsConst() {
- 		if !v.IsConstNull() {
- 			w.data = v.data
- 		}
- 		w.area = v.area
--		return w
-+		return
- 	}
- 	if start != end {
- 		w.data = v.data[start*v.typ.TypeSize() : end*v.typ.TypeSize()]
- 	}
- 	if v.typ.IsVarlen() {
- 		w.area = v.area
- 	}
--	return w
- }
- 
- func (v *Vector) validWindowRange(start, end int, logicalRows bool) bool {
+ func escapeSQLStringForDoubleQuotes(s string) string {
+ 	if s == "" {
+ 		return s
 ```
 
-**File**: `pkg/frontend/computation_wrapper.go` (modified, +128/-17)
+**File**: `pkg/frontend/authenticate_test.go` (modified, +94/-0)
 ```diff
-@@ -30,6 +30,7 @@ import (
- 	"github.com/mohae/deepcopy"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
- 	"github.com/matrixorigin/matrixone/pkg/container/batch"
- 	"github.com/matrixorigin/matrixone/pkg/container/types"
- 	"github.com/matrixorigin/matrixone/pkg/container/vector"
-@@ -1831,13 +1832,15 @@ func initExecuteStmtParamWithResolverInSession(
- 				showPublicationPatternPositions = []int32{0}
- 			}
- 		}
--		params, paramVals, paramIsBin, _, _, _, err := buildExecuteUserParamsWithMemberOfPositions(
--			cwft.proc, executionSes.GetTxnCompileCtx().ResolveVariablePrepareParamKind, execPlan.Args, prepareStmt.jsonComparisonParamPositions,
-+		params, paramVals, paramIsBin, _, _, _, err := buildExecuteUserParamsInto(
-+			&prepareStmt.userParams, cwft.proc, executionSes.GetTxnCompileCtx().ResolveVariablePrepareParamKind, execPlan.Args, prepareStmt.jsonComparisonParamPositions,
- 			prepareStmt.jsonMemberOfParamPositions, prepareStmt.inetNtoaParamPositions, showPublicationPatternPositions)
- 		if err != nil {
- 			return nil, nil, nil, originSQL, false, err
- 		}
--		cwft.proc.SetOwnedPrepareParamsWithIsBin(params, paramIsBin)
-+		// The statement owns the parameters; the process borrows them.
-+		cwft.proc.SetPrepareParamsWithIsBin(params, paramIsBin)
-+		prepareStmt.userParams.lend(cwft.proc)
- 		cwft.proc.SetPrepareParamsStringSource(types.StringSourceSQLPrepare)
- 		cwft.paramVals = paramVals
- 		if !sourceBindingQuery {
-@@ -1867,7 +1870,7 @@ func initExecuteStmtParamWithResolverInSession(
- 		// still read their parameters with source types. A parameter whose
- 		// source type cannot be determined keeps the TEXT transport.
- 		if bindings, bindErr := preparedExecutionBindings(reqCtx, cwft.paramVals, prepareStmt.ParamTypes, nil); bindErr == nil {
--			if err = installTypedPrepareParams(cwft.proc, bindings); err != nil {
-+			if err = installTypedPrepareParams(cwft.proc, bindings, &prepareStmt.typedParams); err != nil {
- 				return nil, nil, nil, originSQL, false, err
- 			}
- 		}
-@@ -1881,7 +1884,7 @@ func initExecuteStmtParamWithResolverInSession(
- 		if err != nil {
- 			return nil, nil, nil, originSQL, false, err
- 		}
--		if err = installTypedPrepareParams(cwft.proc, cwft.paramBindings); err != nil {
-+		if err = installTypedPrepareParams(cwft.proc, cwft.paramBindings, &prepareStmt.typedParams); err != nil {
- 			return nil, nil, nil, originSQL, false, err
- 		}
- 		// Update only after the full protocol payload and typed bindings are
-@@ -2630,6 +2633,82 @@ func untypedUserParamKindForType(typ types.T) (types.StringConversionKind, bool)
- 	}
- }
- 
-+// executeUserParams is the storage SQL EXECUTE ... USING binds its
-+// parameters into. A prepared statement owns one for its whole life and every
-+// execution rewrites it in place: the TEXT vector restarts from an empty area
-+// that keeps its capacity and the slices are reused, so after the first
-+// execution binding allocates only when a value needs more room than before.
-+// The process borrows the vector.
-+type executeUserParams struct {
-+	mp           *mpool.MPool
-+	vec          *vector.Vector
-+	vals         []any
-+	isBin        []bool
-+	binaryString []bool
-+	domains      []types.RuntimeStringDomain
-+	kinds        []types.StringConversionKind
-+	types        []types.T
-+	borrowers    []*process.Process
-+}
-+
-+// release frees the storage, detaching the processes that borrowed it.
-+func (u *executeUserParams) release() {
-+	if u == nil || u.vec == nil {
-+		return
-+	}
-+	for _, proc := range u.borrowers {
-+		if proc != nil && proc.GetPrepareParams() == u.vec {
-+			proc.SetPrepareParams(nil)
-+		}
-+	}
-+	u.vec.Free(u.mp)
-+	*u = executeUserParams{}
-+}
-+
-+// lend records that proc borrows the storage. A process that no longer
-+// borrows it (freed, or rebound to other parameters) is forgotten, so an
-+// owner that runs many executions, each on a fresh process, such as a stored
-+// procedure, retains only the processes that still borrow the storage.
-+func (u *executeUserParams) lend(proc *process.Process) {
-+	u.borrowers = slices.DeleteFunc(u.borrowers, func(borrower *process.Process) bool {
-+		return borrower != proc && (borrower == nil || borrower.GetPrepareParams() != u.vec)
-+	})
-+	if !slices.Contains(u.borrowers, proc) {
-+		u.borrowers = append(u.borrowers, proc)
-+	}
-+}
-+
-+func resetSlice[T any](s []T, n int) []T {
-+	if cap(s) < n {
-+		return make([]T, n)
-+	}
-+	s = s[:n]
-+	clear(s)
-+	return s
-+}
-+
-+// prepare readies the storage for an execution with n parameters.
-+func (u *executeUserParams) prepare(proc *process.Process, n int) {
-+	if u.vec != nil && u.mp != proc.Mp() {
-+		// The vector is rewritten through this execution's pool.
-+		u.release()
-+	}
-+	if u.vec == nil {
-+		u.mp = proc.Mp()
-+		u.vec = vector.NewVec(types.T_text.ToType(), u.mp)
-+	} else {
-+		u.vec.CleanOnlyData()
-+	}
-+	u.vals = resetSlice(u.vals, n)
-+	u.isBin = resetSlice(u.isBin, n)
-+	u.binaryString = resetSlice(u.binaryString, n)
-+	u.domains = resetSlice(u.d
-```
-
-**File**: `pkg/frontend/computation_wrapper_test.go` (modified, +96/-4)
-```diff
-@@ -20,13 +20,15 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"fmt"
-+	"strconv"
- 	"strings"
- 	"testing"
- 	"time"
- 
- 	"github.com/golang/mock/gomock"
- 	"github.com/matrixorigin/matrixone/pkg/catalog"
- 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
- 	moruntime "github.com/matrixorigin/matrixone/pkg/common/runtime"
- 	"github.com/matrixorigin/matrixone/pkg/config"
- 	"github.com/matrixorigin/matrixone/pkg/container/batch"
-@@ -429,16 +431,17 @@ func TestInitExecuteStmtParamPreservesStaticBinarySourceType(t *testing.T) {
- 	require.NoError(t, ses.SetUserDefinedVar("binary_param", "now-text", ""))
- 	_, _, _, _, _, err = initExecuteStmtParam(execCtx, ses, cw, execPlan, "")
- 	require.NoError(t, err)
--	require.Zero(t, params.Length(), "the previous owned params must be released on successful replacement")
--	require.Nil(t, params.GetData())
-+	// The statement owns its parameter storage and every execution rewrites it.
-+	require.Same(t, params, cw.proc.GetPrepareParams(), "the statement's parameter storage is reused")
- 	require.False(t, cw.proc.GetPrepareParamIsBin(0))
- 	require.Equal(t, "now-text", cw.proc.GetPrepareParams().GetStringAt(0))
- 	require.Equal(t, types.StringSourceSQLPrepare, cw.proc.GetPrepareParamsStringSource())
- 
- 	current := cw.proc.GetPrepareParams()
- 	cw.proc.SetPrepareParams(vector.NewVec(types.T_text.ToType(), cw.proc.Mp()))
--	require.Zero(t, current.Length())
--	require.Nil(t, current.GetData())
-+	// The process only borrowed them: installing other parameters frees nothing
-+	// of the statement's, which releases its storage when it is closed.
-+	require.Equal(t, "now-text", current.GetStringAt(0))
- 	require.False(t, cw.proc.GetPrepareParamIsBin(0), "binary metadata must not leak into the next execution")
- 	cw.proc.GetPrepareParams().Free(cw.proc.Mp())
- 	cw.proc.SetPrepareParams(nil)
-@@ -7444,3 +7447,92 @@ func requireTypedParamOid(t *testing.T, proc *process.Process, i int, want types
- 	require.NotNil(t, typed, "parameter %d must carry a typed value", i)
- 	require.Equal(t, want, typed.GetType().Oid)
- }
-+
-+// SQL EXECUTE ... USING binds into storage the statement owns: after the first
-+// execution it allocates only when a value needs more room than before.
-+func TestBuildExecuteUserParamsReusesStatementStorage(t *testing.T) {
-+	proc := testutil.NewProcess(t)
-+	values := map[string]any{}
-+	proc.SetResolveVariableFunc(func(name string, _, _ bool) (any, error) { return values[name], nil })
-+	args := []*plan.Expr{
-+		{Expr: &plan.Expr_V{V: &plan.VarRef{Name: "n"}}},
-+		{Expr: &plan.Expr_V{V: &plan.VarRef{Name: "s"}}},
-+	}
-+	var store executeUserParams
-+	t.Cleanup(store.release)
-+	bind := func(n int64, s string) *vector.Vector {
-+		values["n"], values["s"] = n, s
-+		params, vals, _, _, _, _, err := buildExecuteUserParamsInto(&store, proc, nil, args, nil, nil)
-+		require.NoError(t, err)
-+		require.Len(t, vals, 2)
-+		proc.SetPrepareParamsWithIsBin(params, store.isBin)
-+		store.lend(proc)
-+		return params
-+	}
-+	long := func(c byte, n int) string { return strings.Repeat(string(c), n) }
-+
-+	first := bind(1, long('a', 40))
-+	allocs := proc.Mp().Stats().NumAlloc.Load()
-+	for i, c := range []byte("bcd") {
-+		params := bind(int64(i+2), long(c, 40))
-+		require.Same(t, first, params)
-+		require.Equal(t, strconv.Itoa(i+2), params.GetStringAt(0))
-+		require.Equal(t, long(c, 40), params.GetStringAt(1))
-+	}
-+	require.Equal(t, allocs, proc.Mp().Stats().NumAlloc.Load(), "re-executing must not allocate")
-+
-+	// A longer value grows the storage; the same vector is still used.
-+	require.Same(t, first, bind(9, long('x', 200)))
-+	require.Equal(t, long('x', 200), first.GetStringAt(1))
-+
-+	// Releasing the statement detaches the process that borrowed it.
-+	store.release()
-+	require.Nil(t, proc.GetPrepareParams())
-+	require.Zero(t, proc.Mp().CurrNB())
-+}
-+
-+// A stored procedure can run the same EXECUTE ... USING many times, each on a
-+// fresh process over the same session pool. The statement storage must not
-+// retain every process it ever lent to: a finished process is forgotten.
-+func TestExecuteUserParamsForgetsFinishedProcesses(t *testing.T) {
-+	mp := mpool.MustNewZeroNoFixed()
-+	t.Cleanup(func() { mpool.DeleteMPool(mp) })
-+	values := map[string]any{"s": "value"}
-+	args := []*plan.Expr{{Expr: &plan.Expr_V{V: &plan.VarRef{Name: "s"}}}}
-+	var store executeUserParams
-+	t.Cleanup(store.release)
-+
-+	var first *vector.Vector
-+	for i := range 32 {
-+		proc := testutil.NewProcessWithMPool(t, "", mp)
-+		proc.SetResolveVariableFunc(func(name string, _, _ bool) (any, error) { return values[name], nil })
-+		params, _, _, _, _, _, err := buildExecuteUserParamsInto(&store, proc, nil, args, nil, nil)
-+		require.NoError(t, err)
-+		if i == 0 {
-+			first = params
-+		}
-+		require.Same(t, first, params, "the storage is reused on the same pool")
-+		proc.SetPrepareParamsWithIsBin(params, store.isBin)
-+		store.lend(proc)
-+		require.Len(t, store.borrowers, 1, "only the current execution'
-```
-
-**File**: `pkg/frontend/mysql_protocol.go` (modified, +7/-0)
-```diff
-@@ -1080,6 +1080,13 @@ func (mp *MysqlProtocolImpl) ParseExecuteData(ctx context.Context, proc *process
- 			newParamTypes = true
- 		}
- 
-+		// Every position is rewritten below (long data, NULL or a value), so
-+		// this execution starts from an empty area that keeps its capacity: the
-+		// statement's parameter storage grows only when this execution's strings
-+		// need more room than any earlier one, and is otherwise reused.
-+		stmt.params.CleanOnlyData()
-+		stmt.params.SetLength(numParams)
-+
- 		// get paramters and set value to session variables
- 		for i := 0; i < numParams; i++ {
- 			// Materialize each streamed parameter only once. Long data takes
-```
-
-**File**: `pkg/frontend/mysql_protocol_execute_boundary_test.go` (modified, +44/-0)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"context"
- 	"encoding/binary"
- 	"net"
-+	"strings"
- 	"testing"
- 	"time"
- 
-@@ -282,3 +283,46 @@ func TestParseExecuteDataNonzeroNewTypesWithNullParam(t *testing.T) {
- 	require.Equal(t, []byte{byte(defines.MYSQL_TYPE_TINY), 0}, stmt.ParamTypes)
- 	require.True(t, stmt.params.GetNulls().Contains(0))
- }
-+
-+// A string parameter is rewritten into the statement's existing parameter
-+// storage: after the first execution its area grows only for a longer value.
-+func TestParseExecuteDataReusesStringParamStorage(t *testing.T) {
-+	ctx := context.Background()
-+	proto, proc, stmt := newBinaryPrepareProtocolTestCase(t, "select ?")
-+	defer stmt.Close()
-+	packet := func(value string) []byte {
-+		data := []byte{0, 1, 0, 0, 0, 0, 1, byte(defines.MYSQL_TYPE_VAR_STRING), 0}
-+		data = append(data, byte(len(value)))
-+		return append(data, value...)
-+	}
-+	long := func(c byte, n int) string { return strings.Repeat(string(c), n) }
-+
-+	require.NoError(t, proto.ParseExecuteData(ctx, proc, stmt, packet(long('a', 40)), 0))
-+	require.Equal(t, long('a', 40), stmt.params.GetStringAt(0))
-+	area := len(stmt.params.GetArea())
-+	allocs := proc.Mp().Stats().NumAlloc.Load()
-+	for _, c := range []byte("bcdef") {
-+		require.NoError(t, proto.ParseExecuteData(ctx, proc, stmt, packet(long(c, 40)), 0))
-+		require.Equal(t, long(c, 40), stmt.params.GetStringAt(0))
-+		require.Equal(t, area, len(stmt.params.GetArea()), "the area is reused, not appended to")
-+	}
-+	require.Equal(t, allocs, proc.Mp().Stats().NumAlloc.Load(), "re-executing must not allocate")
-+
-+	// A longer value grows the storage once; shorter ones reuse it.
-+	require.NoError(t, proto.ParseExecuteData(ctx, proc, stmt, packet(long('x', 100)), 0))
-+	require.Equal(t, long('x', 100), stmt.params.GetStringAt(0))
-+	allocs = proc.Mp().Stats().NumAlloc.Load()
-+	for _, n := range []int{100, 40, 3, 100} {
-+		require.NoError(t, proto.ParseExecuteData(ctx, proc, stmt, packet(long('y', n)), 0))
-+		require.Equal(t, long('y', n), stmt.params.GetStringAt(0))
-+	}
-+	require.Equal(t, allocs, proc.Mp().Stats().NumAlloc.Load())
-+
-+	// NULL after a value, then a value again.
-+	require.NoError(t, proto.ParseExecuteData(ctx, proc, stmt,
-+		[]byte{0, 1, 0, 0, 0, 1, 0}, 0))
-+	require.True(t, stmt.params.GetNulls().Contains(0))
-+	require.NoError(t, proto.ParseExecuteData(ctx, proc, stmt, packet("z"), 0))
-+	require.False(t, stmt.params.GetNulls().Contains(0))
-+	require.Equal(t, "z", stmt.params.GetStringAt(0))
-+}
-```
-
-**File**: `pkg/frontend/mysql_protocol_test.go` (modified, +1/-1)
-```diff
-@@ -6883,7 +6883,7 @@ func installTestTypedPrepareParams(t *testing.T, proc *process.Process, typs ...
- 	for i, typ := range typs {
- 		bindings[i] = plan.PreparedSourceBinding{Position: int32(i), Type: typ}
- 	}
--	require.NoError(t, installTypedPrepareParams(proc, bindings))
-+	require.NoError(t, installTypedPrepareParams(proc, bindings, nil))
- 	for i := range typs {
- 		require.NotNil(t, proc.GetTypedPrepareParam(i), "parameter %d must carry a typed value", i)
- 	}
-```
-
-**File**: `pkg/frontend/prepared_typed_params.go` (modified, +183/-77)
-```diff
-@@ -18,13 +18,51 @@ import (
- 	"strconv"
- 	"time"
- 
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-+	"github.com/matrixorigin/matrixone/pkg/common/util"
- 	"github.com/matrixorigin/matrixone/pkg/container/batch"
- 	"github.com/matrixorigin/matrixone/pkg/container/types"
- 	"github.com/matrixorigin/matrixone/pkg/container/vector"
+@@ -62,6 +62,7 @@ import (
+ 	mysqlparser "github.com/matrixorigin/matrixone/pkg/sql/parsers/dialect/mysql"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
  	plan2 "github.com/matrixorigin/matrixone/pkg/sql/plan"
- 	"github.com/matrixorigin/matrixone/pkg/vm/process"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
+ 	"github.com/matrixorigin/matrixone/pkg/stage"
+ 	"github.com/matrixorigin/matrixone/pkg/testutil"
+ 	"github.com/matrixorigin/matrixone/pkg/util/sysview"
+@@ -729,6 +730,99 @@ func Test_initFunction(t *testing.T) {
+ 	})
+ }
+ 
++func TestSQLUdfCatalogPowerBody(t *testing.T) {
++	ctrl := gomock.NewController(t)
++	ses := newSes(nil, ctrl)
++	t.Cleanup(ses.Close)
++	bh := &backgroundExecTest{}
++	bh.init()
++	stub := gostub.StubFunc(&NewBackgroundExec, bh)
++	defer stub.Reset()
++
++	ctx := defines.AttachAccountId(t.Context(), sysAccountID)
++	const db = "testdb"
++	const name = "tested"
++	const modified = "2026-11-26 12:00:00"
++	compiler := &TxnCompilerContext{dbName: db, execCtx: &ExecCtx{ses: ses, reqCtx: ctx}}
++	_, lookup := udfCatalogLookup(ctx, nil, name, db)
++	bh.sql2result["select active_revision, namespace_version, security_type from mo_catalog.mo_user_defined_function where function_id = 42;"] = resolveUdfCatalogResult(
++		[]string{"active_revision", "namespace_version", "security_type"}, []interface{}{int64(0), int64(0), "DEFINER"},
++	)
++	for _, tc := range []struct {
++		name, body, sqlMode string
++		power               bool
++	}{
++		{"addab", "$1 + $2", "", false},
++		{"nested function", "other_fn($1)", "", false},
++		{"nested function receives POW", "other_fn(pow($1,0.5))", "", true},
++		{"scalar", "pow($1,0.5)", "", true},
++		{"query with uppercase call", "SELECT POWER($1,0.5)", "", true},
++		{"query contains power in subquery", "select (select PoW($1,0.5))", "", true},
++		{"first query owns call", "select PoW($1,0.5); select 0", "", true},
++		{"trailing statement is unused", "select $1; select PoW($1,0.5)", "", false},
++		{"first nonempty query owns call", "; /* comment */ ; select PoW($1,0.5); select 0", "", true},
++		{"first nonempty set query owns call", "; (select 1 where 1=0) union all select PoW($1,0.5);", "", true},
++		{"trailing query after first nonempty query is unused", "; select $1; select PoW($1,0.5)", "", false},
++		{"CAST and CASE", "cast(case when $2 then power($1,0.5) else 0 end as double)", "", true},
++		{"CTE name with parenthesized columns", "with power(x) as (select $1) select x from power", "", false},
++		{"ordinary comment", "/* POWER($1,0.5) */ $1", "", false},
++		{"executable comment", "/*! POWER($1,0.5) */", "", true},
++		{"string literal", "'escaped ''POWER($1,0.5)'''", "", false},
++		{"identifier named POW", "select `POW` from t", "", false},
++		{"ANSI quoted table and real call", `SELECT POWER($1,0.5) FROM "app"."table"`, "ANSI_QUOTES", true},
++		{"ANSI qualified column", `SELECT "a"."POWER" FROM "app"."table" AS "a"`, "ANSI_QUOTES", false},
++		{"double quoted string", `SELECT "POWER($1,0.5)"`, "", false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			raw := encodeSQLUdfDefinitionBody(tc.body, tc.sqlMode)
++			if tc.power {
++				require.Equal(t, function.EncodeSQLUdfBody(tc.body), raw)
++			} else {
++				require.Equal(t, tc.body, raw, "unrelated SQL body must be unchanged in the catalog")
++			}
++			for _, record := range []struct {
++				raw    string
++				legacy bool
++			}{
++				{tc.body, true}, // Unmarked catalog records include the released writer.
++				{raw, !tc.power},
++			} {
++				bh.sql2result[lookup] = resolveUdfCatalogResult(
++					[]string{"function_id", "args", "body", "language", "rettype", "db", "modified_time", "sql_mode"},
++					[]interface{}{int64(42), "[]", record.raw, "sql", "double", db, modified, tc.sqlMode},
++				)
++				udf, err := compiler.ResolveUdf(name, nil)
++				require.NoError(t, err)
++				require.NotNil(t, udf)
++				require.Equal(t, tc.body, udf.Body)
++				require.Equal(t, record.legacy, udf.LegacyPower)
++			}
++		})
++	}
++}
++
++func TestSQLUdfPowerMarkerMatchesANSIParser(t *testing.T) {
++	const mode = "ANSI_QUOTES"
++	for _, sql := range []string{
++		`SELECT "POWER"($1,0.5)`,
++		`SELECT "app"."POWER"($1,0.5)`,
++		`SELECT app.POWER($1,0.5)`,
++	} {
++		stmt, err := mysqlparser.ParseOneWithSQLMode(t.Context(), sql, 1, mode)
++		if stmt != nil {
++			stmt.Free()
++		}
++		require.Error(t, err, "%s", sql)
++		require.Equal(t, sql, encodeSQLUdfDefinitionBody(sql, mode))
++	}
++
++	const sql = `SELECT POWER($1,0.5) FROM "app"."table"`
++	stmt, err := mysqlparser.ParseOneWithSQLMode(t.Context(), sql, 1, mode)
++	require.NoError(t, err)
++	defer stmt.Free()
++	require.Equal(t, function.EncodeSQLUdfBody(sql), encodeSQLUdfDefinitionBody(sql, mode))
++}
++
+ func TestHandleGrantPrivilegeForcesPessimisticRC(t *testing.T) {
+ 	ctrl := gomock.NewController(t)
+ 	bh := &backgroundExecTest{}
+```
+
+**File**: `pkg/frontend/clone_database_source.go` (modified, +41/-35)
+```diff
+@@ -31,6 +31,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/dialect"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/dialect/mysql"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
++	plan2 "github.com/matrixorigin/matrixone/pkg/sql/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
+ 	pythonudf "github.com/matrixorigin/matrixone/pkg/udf/python"
+ )
+@@ -452,23 +453,14 @@ func collectCloneRoutineReferences(
+ 		return references, cloneRoutineDependenciesUninspectable, nil
+ 	}
+ 
+-	parseBody := body
+-	parseAsExpression := isFunction && !cloneSQLFunctionBodyIsQuery(body)
+-	if parseAsExpression {
+-		// SQL UDF metadata stores scalar bodies without a SELECT wrapper. Parse
+-		// them as a projection so calls to another SQL UDF remain visible to the
+-		// dependency graph without changing the stored definition.
+-		parseBody = "select " + body
++	if isFunction {
++		body, _ = function.DecodeSQLUdfBody(body)
+ 	}
+-	statements, err := parsers.ParseWithSQLMode(
+-		ctx, dialect.MYSQL, parseBody, lowerCaseTableNames, sqlMode,
+-	)
++	statements, parseAsExpression, err := parseCloneRoutineBody(ctx, body, sqlMode, lowerCaseTableNames, isFunction)
+ 	if err != nil {
+ 		if parseAsExpression {
+-			// Existing scalar UDF clone support does not parse these bodies. Keep
+-			// that compatibility behavior, but let the caller omit this
+-			// uninspectable SQL routine whenever the clone already omits a
+-			// relation.
++			// Preserve historical scalar metadata that cannot be parsed and
++			// let the caller omit it if the clone already omits a relation.
+ 			return references, cloneRoutineDependenciesUninspectable, nil
+ 		}
+ 		return references, cloneRoutineDependenciesUninspectable, err
+@@ -937,6 +929,7 @@ func rewriteCloneStoredProcedureBodies(
+ 			srcDBName,
+ 			dstDBName,
+ 			lowerCaseTableNames,
++			false,
+ 		)
+ 		if err != nil {
+ 			return nil, err
+@@ -974,20 +967,6 @@ func rewriteCloneUserDefinedFunctionBodies(
+ 	return rewritten, nil
+ }
+ 
+-func cloneSQLFunctionBodyIsQuery(body string) bool {
+-	trimmed := strings.TrimSpace(body)
+-	lower := strings.ToLower(trimmed)
+-	return strings.HasPrefix(lower, "select ") ||
+-		strings.HasPrefix(lower, "select\n") ||
+-		strings.HasPrefix(lower, "select\t") ||
+-		strings.HasPrefix(lower, "with ") ||
+-		strings.HasPrefix(lower, "with\n") ||
+-		strings.HasPrefix(lower, "with\t")
+-}
+-
+-// SQL UDF query bodies need the same case-insensitive query detection as the
+-// binder. Scalar expressions cannot contain a qualified table reference, so
+-// they need no database remap and remain byte-for-byte unchanged.
+ func rewriteCloneSQLFunctionBody(
+ 	ctx context.Context,
+ 	body string,
+@@ -996,12 +975,17 @@ func rewriteCloneSQLFunctionBody(
+ 	dstDBName string,
+ 	lowerCaseTableNames int64,
+ ) (string, error) {
+-	if !cloneSQLFunctionBodyIsQuery(body) {
+-		return body, nil
++	sql, nullOnNonFinite := function.DecodeSQLUdfBody(body)
++	rewritten, err := plan2.RewriteSQLUdfBodyPreservingArguments(sql, sqlMode, dstDBName, func(protected string) (string, error) {
++		return rewriteCloneSQLRoutineBody(ctx, protected, sqlMode, srcDBName, dstDBName, lowerCaseTableNames, true)
++	})
++	if err != nil {
++		return "", err
+ 	}
+-	return rewriteCloneSQLRoutineBody(
+-		ctx, body, sqlMode, srcDBName, dstDBName, lowerCaseTableNames,
+-	)
++	if nullOnNonFinite {
++		rewritten = function.EncodeSQLUdfBody(rewritten)
++	}
++	return rewritten, nil
+ }
+ 
+ func rewriteCloneSQLRoutineBody(
+@@ -1011,18 +995,26 @@ func rewriteCloneSQLRoutineBody(
+ 	srcDBName string,
+ 	dstDBName string,
+ 	lowerCaseTableNames int64,
++	isFunction bool,
+ ) (string, error) {
+ 	if srcDBName == "" || srcDBName == dstDBName {
+ 		return body, nil
+ 	}
+ 
+-	stmts, err := parsers.ParseWithSQLMode(ctx, dialect.MYSQL, body, lowerCaseTableNames, sqlMode)
++	stmts, parseAsExpression, err := parseCloneRoutineBody(ctx, body, sqlMode, lowerCaseTableNames, isFunction)
+ 	if err != nil {
++		if parseAsExpression {
++			return body, nil
++		}
+ 		return "", err
+ 	}
+ 	defer freeStatements(stmts)
+ 
+-	options := []tree.FmtCtxOption{tree.WithSingleQuoteString(), tree.WithQuoteIdentifier()}
++	options := []tree.FmtCtxOption{
++		tree.WithSingleQuoteString(),
++		tree.WithQuoteIdentifier(),
++		tree.WithPreserveBinaryHexLiterals(),
++	}
+ 	if mysql.ParseSQLModeFlags(sqlMode).Has(mysql.SQLModeNoBackslashEscapes) {
+ 		options = append(options, tree.WithNoBackslashEscape())
+ 	}
+@@ -1036,9 +1028,23 @@ func rewriteCloneSQLRoutineBody(
+ 	if rewritten == original {
+ 		return body, nil
+ 	}
++	if parseAsExpression {
++		rewritten = strings.TrimPrefix(rewritten, "select ")
++	}
+ 	return rewritten, nil
+ }
+ 
++func parseCloneRoutineBody(
++	ctx context.Context, body, sqlMode string, lowerCaseTableNames int64, isFunction bool,
++) (statements []tree.Statement, parseAsExpression bool, err error) {
++	if isFunction {
++		statements, _, queryBody, err := function.ParseSQLUdfBody(ctx, body, lowerCaseTableNames, sqlMode)
++		return statements, !queryBody, err
++	}
++	statements, err = pa
+```
+
+**File**: `pkg/frontend/clone_database_source_test.go` (modified, +322/-2)
+```diff
+@@ -27,14 +27,17 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+ 	"github.com/matrixorigin/matrixone/pkg/defines"
+ 	"github.com/matrixorigin/matrixone/pkg/fileservice"
+-	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
+ 	pythonudf "github.com/matrixorigin/matrixone/pkg/udf/python"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	mock_frontend "github.com/matrixorigin/matrixone/pkg/frontend/test"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/timestamp"
++	"github.com/matrixorigin/matrixone/pkg/sql/parsers"
++	"github.com/matrixorigin/matrixone/pkg/sql/parsers/dialect"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
++	sqlplan "github.com/matrixorigin/matrixone/pkg/sql/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
  )
  
-+// typedPrepareParams is the typed form of a prepared statement's parameters.
-+// The statement owns it for its whole life: vectors are allocated the first
-+// time a position is bound in a type and are overwritten in place by every
-+// later execution, so steady-state parameter binding allocates nothing. The
-+// process only borrows the batch and the conversion store.
-+type typedPrepareParams struct {
-+	mp *mpool.MPool
-+	// batch is what the process sees: column i is parameter i, or nil when
-+	// this execution has no typed value for it.
-+	batch *batch.Batch
-+	// slots own the vectors; a slot keeps its vector while the batch hides it.
-+	slots       []*vector.Vector
-+	conversions *process.TypedParamConversions
-+}
-+
-+// release frees everything the statement owns. A process that still borrows
-+// the batch is detached first.
-+func (t *typedPrepareParams) release(procs ...*process.Process) {
-+	if t == nil || t.mp == nil {
-+		return
-+	}
-+	for _, proc := range procs {
-+		if proc != nil && t.batch != nil && proc.GetTypedPrepareParams() == t.batch {
-+			proc.SetBorrowedTypedPrepareParams(nil, nil)
-+		}
-+	}
-+	for i, vec := range t.slots {
-+		if vec != nil {
-+			vec.Free(t.mp)
-+			t.slots[i] = nil
-+		}
-+	}
-+	t.conversions.Free()
-+	*t = typedPrepareParams{}
-+}
-+
- // installTypedPrepareParams gives the process each bound parameter as one row
- // of its source SQL type, so a ParamRef bound to that type is evaluated without
- // a TEXT round trip. The values come from the TEXT transport, which holds the
-@@ -33,22 +71,85 @@ import (
- // A position is left without a typed value (nil column) when its binding is a
- // string or unsupported type, or when its text does not parse exactly; the
- // executor then keeps the TEXT transport for that position.
--func installTypedPrepareParams(proc *process.Process, bindings []plan2.PreparedSourceBinding) error {
-+//
-+// With a statement-owned store the values are written into the store's
-+// vectors and the process borrows them. Without one (store == nil) the
-+// process gets a batch of its own.
-+func installTypedPrepareParams(proc *process.Process, bindings []plan2.PreparedSourceBinding, store *typedPrepareParams) error {
- 	params := proc.GetPrepareParams()
- 	if params == nil || params.Length() == 0 || len(bindings) == 0 {
- 		return nil
- 	}
-+	if store == nil {
-+		return installOwnedTypedPrepareParams(proc, params.Length(), bindings)
-+	}
-+	if store.mp != nil && store.mp != proc.Mp() {
-+		// The store is rewritten through this execution's pool.
-+		store.release(proc)
-+	}
-+	n := params.Length()
-+	if store.mp == nil {
-+		store.mp = proc.Mp()
-+		store.conversions = process.NewTypedParamConversions(store.mp)
-+	}
-+	if store.batch == nil || len(store.batch.Vecs) != n {
-+		for i := n; i < len(store.slots); i++ {
-+			if store.slots[i] != nil {
-+				store.slots[i].Free(store.mp)
-+			}
-+		}
-+		if cap(store.slots) >= n {
-+			store.slots = store.slots[:n]
-+		} else {
-+			store.slots = append(store.slots, make([]*vector.Vector, n-len(store.slots))...)
-+		}
-+		store.batch = batch.NewWithSize(n)
-+	}
-+	bat := store.batch
-+	clear(bat.Vecs)
-+	installed := false
-+	for _, binding := range bindings {
-+		pos := int(binding.Position)
-+		if pos < 0 || pos >= n || params.IsNull(uint64(pos)) {
-+			continue
-+		}
-+		raw, err := proc.GetPrepareParamsAt(pos)
-+		if err != nil {
-+			return err
-+		}
-+		ok, err := setTypedPrepareParam(&store.slots[pos], proc, binding.Type, raw, store.mp)
-+		if err != nil {
-+			return err
-+		}
-+		if ok {
-+			bat.Vecs[pos] = store.slots[pos]
-+			installed = true
-+		}
-+	}
-+	if !installed {
-+		return nil
-+	}
-+	bat.SetRowCount(1)
-+	if err := store.conversions.Refresh(bat); err != nil {
-+		return err
-+	}
-+	proc.SetBorrowedTypedPrepareParams(bat, store.conversions)
-+	return nil
-+}
-+
-+func installOwnedTypedPrepareParams(proc *process.Process, n int, bindings []plan2.PreparedSourceBinding) error {
- 	var typed *batch.Batch
- 	for _, binding := range bindings {
- 		pos := int(binding.Position)
--		if pos < 0 || pos >= params.Length() || params.IsNull(uint64(pos)) {
-+		if pos < 0 || pos >= n || proc.GetPrepareParams().IsNull(uint64(pos)) {
- 			continue
- 		}
- 		raw, err := proc.GetPrepareParamsAt(pos)
- 		if err != nil {
- 			return err
- 		}
--		vec, ok, err := typedPrepareParam(proc, binding.Type, string(raw))
-+		var vec *vector.Vector
-+		ok, err := setTypedPrepareParam(&vec, proc, binding.Type, raw, proc.Mp())
- 		if err != nil {
- 			if typed != nil {
- 				typed.Clean(proc.Mp())
-@@ -59,7 +160,7 @@ func installTypedPrepareParams(proc *process.Process, bindings 
-```
-
-**File**: `pkg/frontend/prepared_typed_params_test.go` (modified, +64/-2)
-```diff
-@@ -155,14 +155,76 @@ func TestInstallTypedPrepareParams(t *testing.T) {
- 		{Position: 2, Type: types.T_int64.ToType()},
- 		{Position: 3, Type: types.T_float64.ToType()},
- 	}
--	require.NoError(t, installTypedPrepareParams(proc, bindings))
-+	require.NoError(t, installTypedPrepareParams(proc, bindings, nil))
- 	require.Equal(t, int64(7), vector.GetFixedAtNoTypeCheck[int64](proc.GetTypedPrepareParam(0), 0))
- 	require.Nil(t, proc.GetTypedPrepareParam(1), "string binding keeps the TEXT transport")
- 	require.Nil(t, proc.GetTypedPrepareParam(2), "NULL keeps the TEXT transport")
- 	require.Equal(t, 2.5, vector.GetFixedAtNoTypeCheck[float64](proc.GetTypedPrepareParam(3), 0))
+ // filterCloneDatabaseRoutines keeps independent routine families and omits
+@@ -764,7 +767,7 @@ func TestRewriteCloneRoutineBodiesPreserveOpaqueLanguagesAndRejectInvalidSQL(t *
+ 	})
  
- 	// Nothing typed: no batch is installed.
- 	proc.SetOwnedPrepareParamsWithIsBin(params, nil)
--	require.NoError(t, installTypedPrepareParams(proc, bindings[1:3]))
-+	require.NoError(t, installTypedPrepareParams(proc, bindings[1:3], nil))
- 	require.Nil(t, proc.GetTypedPrepareParams())
+ 	t.Run("identity mapping does not parse the body", func(t *testing.T) {
+-		body, err := rewriteCloneSQLRoutineBody(ctx, "not valid SQL", "", "source_db", "source_db", 1)
++		body, err := rewriteCloneSQLRoutineBody(ctx, "not valid SQL", "", "source_db", "source_db", 1, false)
+ 		require.NoError(t, err)
+ 		require.Equal(t, "not valid SQL", body)
+ 	})
+@@ -1297,3 +1300,320 @@ func TestCloneDatabaseTargetLockProcessUsesOwningBackgroundTxn(t *testing.T) {
+ 	require.Same(t, cloneTxn, lockProc.GetTxnOperator())
+ 	require.Same(t, outerTxn, ses.proc.GetTxnOperator())
  }
 +
-+// A prepared statement allocates its typed parameters on the first execution
-+// only; later executions rewrite them in place and the process borrows them.
-+func TestInstallTypedPrepareParamsReusesStatementStorage(t *testing.T) {
-+	proc := testutil.NewProcess(t)
-+	t.Cleanup(func() { proc.SetPrepareParams(nil) })
-+	bindings := []plan2.PreparedSourceBinding{
-+		{Position: 0, Type: types.T_int64.ToType()},
-+		{Position: 1, Type: types.T_float64.ToType()},
-+		{Position: 2, Type: types.T_json.ToType()},
-+	}
-+	execute := func(store *typedPrepareParams, values ...string) {
-+		params := vector.NewVec(types.T_text.ToType(), proc.Mp())
-+		for _, v := range values {
-+			require.NoError(t, vector.AppendBytes(params, []byte(v), false, proc.Mp()))
-+		}
-+		proc.SetOwnedPrepareParamsWithIsBin(params, nil)
-+		require.NoError(t, installTypedPrepareParams(proc, bindings, store))
-+	}
-+	var store typedPrepareParams
-+	int32Type := types.T_int32.ToType()
-+
-+	execute(&store, "7", "2.5", `{"a":1}`)
-+	first := []*vector.Vector{proc.GetTypedPrepareParam(0), proc.GetTypedPrepareParam(1), proc.GetTypedPrepareParam(2)}
-+	narrowed, err := proc.GetTypedPrepareParamAsInteger(0, int32Type)
-+	require.NoError(t, err)
-+	require.Equal(t, int32(7), vector.GetFixedAtNoTypeCheck[int32](narrowed, 0))
-+
-+	// Second execution: new values, no allocation for parameter binding.
-+	params := vector.NewVec(types.T_text.ToType(), proc.Mp())
-+	for _, v := range []string{"8", "3.5", `{"b":22}`} {
-+		require.NoError(t, vector.AppendBytes(params, []byte(v), false, proc.Mp()))
-+	}
-+	proc.SetOwnedPrepareParamsWithIsBin(params, nil)
-+	allocs := proc.Mp().Stats().NumAlloc.Load()
-+	require.NoError(t, installTypedPrepareParams(proc, bindings, &store))
-+	again, err := proc.GetTypedPrepareParamAsInteger(0, int32Type)
-+	require.NoError(t, err)
-+	require.Equal(t, allocs, proc.Mp().Stats().NumAlloc.Load(), "an execution after the first must not allocate")
-+	for i, vec := range first {
-+		require.Same(t, vec, proc.GetTypedPrepareParam(i))
-+	}
-+	require.Same(t, narrowed, again)
-+	require.Equal(t, int64(8), vector.GetFixedAtNoTypeCheck[int64](proc.GetTypedPrepareParam(0), 0))
-+	require.Equal(t, 3.5, vector.GetFixedAtNoTypeCheck[float64](proc.GetTypedPrepareParam(1), 0))
-+	require.Equal(t, int32(8), vector.GetFixedAtNoTypeCheck[int32](again, 0))
-+
-+	// A value that no longer fits the narrowed type is not served converted.
-+	execute(&store, "3000000000", "1", "1")
-+	tooWide, err := proc.GetTypedPrepareParamAsInteger(0, int32Type)
-+	require.NoError(t, err)
-+	require.Nil(t, tooWide)
-+
-+	// The process only borrows: replacing its parameters frees nothing of the
-+	// statement's, and releasing the statement detaches the process.
-+	execute(&store, "9", "1", "1")
-+	require.NotNil(t, proc.GetTypedPrepareParams())
-+	store.release(proc)
-+	require.Nil(t, proc.GetTypedPrepareParams())
-+	proc.SetPrepareParams(nil)
-+	require.Zero(t, proc.Mp().CurrNB())
++type clonedPowerUdfCompiler struct {
++	*sqlplan.MockCompilerContext
++	definition function.Udf
 +}
++
++func (c *clonedPowerUdfCompiler) ResolveUdf(name string, _ []*plan.Expr) (*function.Udf, error) {
++	if name == "cloned_pow" {
++		return &c.definition, nil
++	}
++	return nil, nil
++}
++
++func TestCloneSQLUdfPreservesPowerDefinition(t *testing.T) {
++	const query = "select power($1,0.5) from source_db.nation where n_nationkey = 1"
++	for _, modern := range []bool{false, true} {
++		t.Run(fmt.Sprintf("modern=%v", modern), func(t *testing.T) {
++			body := query
++			if modern {
++				body = function.EncodeSQLUdfBody(body)
++			}
++			refs, _, err := collectCloneRoutineReferences(t.Context(), body, "sql", "", "source_db", 1, true)
++			require.NoError(t, err)
++			require.NotEmpty(t, refs.tables)
++			clone, err := rewriteCloneSQLFunctionBody(t.Context(), body, "", "source_db", "tpch", 1)
++			require.NoError(t, err)
++			text, current := function.DecodeSQLUdfBody(clone)
++			require.Equal(t, modern, current)
++			require.Contains(t, text, "`tpch`.`nation`")
++
++			compiler := &clonedPowerUdfCompiler{
++				MockCompilerContext: sqlplan.NewMockCompilerContext(true, newPlanTestProcess(t)),
++				definition:          function.Udf{Body: text, Language: "sql", LegacyPower: !current},
++			}
++			const call = "select cloned_pow(cast(? as double))"
++			stmt, err := parsers.ParseOne(t.Context(), dialect.MYSQL, call, 1)
++			require.NoError(t, err)
++			defer stmt.Free()
++			built, err := sqlplan.BuildPlan(compiler, stmt, true, nil)
++			require.NoError(t, err)
++			found := false
++			require.NoError(t, plan.VisitExpressionsInOwner(built.GetQuery(), func(root *plan.Expr) error {
++				return plan.VisitExprTree(root, func(expr *plan.Expr) error {
++					call := expr.GetF()
++					if call.GetFunc() == nil {
++						return nil
++					}
++					id, ordinal := function.DecodeOverloadID(call.Func.Obj)
++					if id != function.POW {
++						return nil
++					}
++					found = true
++					if modern {
++						require.Equal(t, int32(1), ordinal)
++					} else {
++						require.Zero(t, ordinal)
++					}
++					bindsArgument := false
++					require.NoError(t, plan.VisitExprTree(call.Args[0], func(arg *plan.Expr) error {
++						if param := arg.GetP(); param != nil {
++							// BuildPlan retains the lexer's one-based position here.
++							require.Equal(t, int32(1), param.Pos)
++							bindsArgument = true
++						}
++						return nil
++					}))
++					require.True(t, bindsArgument, "the cloned POWER receives the caller's first parameter")
++					return nil
++				})
++			}))
++			require.True(t, found, "the cloned POWER must remain executable for a prepared argument")
++		})
++	}
++}
++
++func TestCloneScalarSQLUdfRemapsPowerSubquery(t *testing.T) {
++	const sqlMode = "ANSI_QUOTES"
++	const sql = `pow((select n_nationkey from "source_db"."nation" where n_nationkey = $1),0.5)`
++	for _, tc := range []struct {
++		name    string
++		body    string
++		ordinal int32
++	}{
++		{name: "released", body: sql, ordinal: 0},
++		{name: "current", body: function.EncodeSQLUdfBody(sql), ordinal: 1},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			refs, status, err := collectCloneRoutineReferences(t.Context(), tc.body, "sql", sqlMode, "source_db", 1, true)
++			require.NoError(t, err)
++			require.Equal(t, cloneRoutineDependenciesInspected, status)
++			require.Contains(t, refs.tables, cloneDatabaseObjectKey("source_db", "nation", 1))
++
++			clone, err := rewriteClo
+```
+
+**File**: `pkg/frontend/compiler_context.go` (modified, +3/-0)
+```diff
+@@ -1242,6 +1242,9 @@ func (tcc *TxnCompilerContext) resolveUdfInDatabase(name string, args []*plan.Ex
+ 					udf.NullPolicy = revision.NullPolicy
+ 				}
+ 			}
++			// Keep revision validation on the catalog bytes. Decode only the
++			// authoritative executable body after selecting the active revision.
++			udf.Body, udf.LegacyPower = function.DecodeUdfCatalogBody(udf.Language, udf.Body)
+ 			// Known legacy rows contribute their logical signature to overload
+ 			// ranking. Their body is never eligible for execution.
+ 			legacyPython := udf.Language == string(tree.PYTHON) && udf.Revision == 0
+```
+
+**File**: `pkg/frontend/compiler_context_test.go` (modified, +67/-0)
+```diff
+@@ -228,6 +228,8 @@ func TestResolveUdfBindsExactPythonRevisionAndNamespace(t *testing.T) {
+ 	require.Equal(t, uint64(1), resolved.NamespaceVersion)
+ 	require.Equal(t, uint64(88), resolved.DatabaseID)
+ 	require.NotEmpty(t, resolved.NamespaceFingerprint)
++	require.Equal(t, body, resolved.Body)
++	require.False(t, resolved.LegacyPower)
+ 	require.Equal(t, []types.Type{types.T_int64.ToType()}, resolved.ArgsType)
+ 	require.Contains(t, background.executedSqls, candidateSQL)
+ 	require.Contains(t, background.executedSqls, pythonRevisionCatalogSQL(nil, 44))
+@@ -264,6 +266,71 @@ func TestResolveUdfKeepsLegacySQLRoutineReadableWithoutRevisionCatalog(t *testin
+ 	require.Contains(t, background.executedSqls, "select active_revision, namespace_version, security_type from mo_catalog.mo_user_defined_function where function_id = 52;")
+ }
+ 
++func TestResolveUdfDecodesActiveSQLPowerRevision(t *testing.T) {
++	ctx := defines.AttachAccountId(t.Context(), 0)
++	ses := &Session{feSessionImpl: feSessionImpl{}}
++	ses.SetAccountId(0)
++	background := &backgroundExecTestWithHistory{}
++	background.init()
++	previousNewBackgroundExec := NewBackgroundExec
++	NewBackgroundExec = func(context.Context, FeSession, ...*BackgroundExecOption) BackgroundExec {
++		return background
++	}
++	t.Cleanup(func() { NewBackgroundExec = previousNewBackgroundExec })
++
++	const (
++		functionID = int64(52)
++		args       = `[{"name":"value","type":"double"}]`
++		argTypes   = `["double"]`
++		sql        = "power($1,0.5)"
++		retType    = "double"
++	)
++	compiler := &TxnCompilerContext{execCtx: &ExecCtx{reqCtx: ctx, ses: ses}}
++	compiler.SetDatabase("app")
++	_, candidateSQL := udfCatalogLookup(ctx, nil, "f", "app")
++	headSQL := fmt.Sprintf("select active_revision, namespace_version, security_type from mo_catalog.mo_user_defined_function where function_id = %d;", functionID)
++	background.sql2result[headSQL] = resolveUdfCatalogResult(
++		[]string{"active_revision", "namespace_version", "security_type"}, []interface{}{int64(1), int64(1), "DEFINER"},
++	)
++	revisionSQL := fmt.Sprintf("select revision, args, arg_types, body, rettype, language, definition_schema_version, definition_fingerprint, volatility, null_policy, security_type from mo_catalog.mo_function_revisions where function_id = %d and revision = 1 and namespace_version = 1;", functionID)
++	background.sql2result["select dat_id from mo_catalog.mo_database where datname = 'app' and account_id = 0;"] = singleInt64Result("dat_id", 88)
++	background.sql2result[routineNamespacesSQL([]uint64{uint64(functionID)}, nil)] = namespaceRows(namespaceMember(uint64(functionID), "candidate-state"))
++
++	for _, tc := range []struct {
++		name, baseBody, revisionBody string
++		legacy                       bool
++	}{
++		{"released revision", function.EncodeSQLUdfBody(sql), sql, true},
++		{"current revision", sql, function.EncodeSQLUdfBody(sql), false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			background.sql2result[candidateSQL] = resolveUdfCatalogResult(
++				[]string{"function_id", "args", "body", "language", "rettype", "db", "modified_time", "sql_mode"},
++				[]interface{}{functionID, args, tc.baseBody, "sql", retType, "app", "2026-09-20 00:00:00", "ANSI_QUOTES"},
++			)
++			fingerprint, err := function.SQLRoutineFingerprint(tc.revisionBody, argTypes, retType)
++			require.NoError(t, err)
++			background.sql2result[revisionSQL] = resolveUdfCatalogResult(
++				[]string{"revision", "args", "arg_types", "body", "rettype", "language", "definition_schema_version", "definition_fingerprint", "volatility", "null_policy", "security_type"},
++				[]interface{}{int64(1), args, argTypes, tc.revisionBody, retType, "sql", int64(udf.SQLDefinitionSchemaVersion), fingerprint, "VOLATILE", udf.NullCallHandler, "DEFINER"},
++			)
++			argType := types.T_float64.ToType()
++			resolved, err := compiler.ResolveUdf("f", []*pbplan.Expr{{Typ: plan2.MakePlan2Type(&argType)}})
++			require.NoError(t, err)
++			require.Equal(t, functionID, resolved.FunctionID)
++			require.Equal(t, uint64(1), resolved.Revision)
++			require.Equal(t, sql, resolved.Body)
++			require.Equal(t, tc.legacy, resolved.LegacyPower)
++			require.Equal(t, fingerprint, resolved.DefinitionFingerprint)
++			require.NotNil(t, resolved.SQLMode)
++			require.Equal(t, "ANSI_QUOTES", *resolved.SQLMode)
++			call, err := resolved.GetRoutineCall()
++			require.NoError(t, err)
++			require.Equal(t, []byte(fingerprint), call.GetSql().DefinitionFingerprint)
++		})
++	}
++}
++
+ func resolveUdfCatalogResult(columns []string, row []interface{}) *MysqlResultSet {
+ 	result := &MysqlResultSet{}
+ 	for index, name := range columns {
+```
+
+**File**: `pkg/frontend/python_udf_catalog_test.go` (modified, +8/-2)
+```diff
+@@ -661,7 +661,7 @@ func TestPersistSQLCreatePublishesSharedRevisionWhenCatalogIsReady(t *testing.T)
+ 		args:     `[{"name":"value","type":"bigint"}]`,
+ 		argTypes: `["bigint"]`,
+ 		retType:  "bigint",
+-		body:     "select value + 1",
++		body:     encodeSQLUdfDefinitionBody("select power($1,0.5)", ""),
+ 		lang:     string(tree.SQL),
+ 		dbName:   "db1",
+ 	}
+@@ -676,7 +676,13 @@ func TestPersistSQLCreatePublishesSharedRevisionWhenCatalogIsReady(t *testing.T)
+ 	require.Equal(t, findSQL, bh.executedSqls[3])
+ 	require.Contains(t, bh.executedSqls[4], "insert into mo_catalog.mo_function_revisions")
+ 	require.Contains(t, bh.executedSqls[4], `"sql_revision"`)
+-	require.Contains(t, bh.executedSqls[4], `"select value + 1"`)
++	expectedBody := function.EncodeSQLUdfBody("select power($1,0.5)")
++	require.Equal(t, expectedBody, definition.body)
++	require.Contains(t, bh.executedSqls[2], `"`+escapeSQLStringForDoubleQuotes(expectedBody)+`"`)
++	require.Contains(t, bh.executedSqls[4], `"`+escapeSQLStringForDoubleQuotes(expectedBody)+`"`)
++	fingerprint, err := function.SQLRoutineFingerprint(expectedBody, definition.argTypes, definition.retType)
++	require.NoError(t, err)
++	require.Contains(t, bh.executedSqls[4], `"`+fingerprint+`"`)
+ 	require.Contains(t, bh.executedSqls[5], "active_revision = 1, namespace_version = 1")
+ }
+ 
+```
+
+**File**: `pkg/frontend/table_dump.go` (modified, +695/-21)
+```diff
+@@ -24,11 +24,15 @@ import (
+ 	"io"
+ 	"path"
+ 	"path/filepath"
++	"reflect"
++	"slices"
+ 	"sort"
+ 	"strings"
+ 	"sync/atomic"
+ 
++	"github.com/google/uuid"
+ 	"github.com/matrixorigin/matrixone/pkg/catalog"
++	"github.com/matrixorigin/matrixone/pkg/common/collation"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
+ 	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
+@@ -358,17 +362,15 @@ func tableSchemaHashWithOptions(
+ 	} else if tableDumpHasLegacyTextMetadata(def) {
+ 		normalizeTableDumpLegacyTextMetadata(def)
+ 	}
++	return tableSchemaFingerprint(def)
++}
++
++func tableSchemaFingerprint(def *plan.TableDef) (string, error) {
+ 	// For ordinary tables, reconstruct the DDL from the expanded TableDef. This
+ 	// makes CREATE TABLE ... LIKE ... compare equal to an equivalent explicit
+ 	// CREATE TABLE statement stored by another cluster.
+ 	if canReconstructTableSchema(def) {
+-		clone := *def
+-		clone.Name = "__table_dump_target__"
+-		clone.DbName = ""
+-		clone.Createsql = ""
+-		// This is persisted fingerprint input, not the replayable manifest DDL.
+-		// Keep the historical comment and default bytes so existing archives remain loadable.
+-		canonical, err := sqlplan.ConstructCreateTableSQLForSchemaHash(&clone)
++		canonical, err := tableDumpCanonicalCreate(def)
+ 		if err != nil {
+ 			return "", moerr.NewInternalErrorNoCtxf("cannot reconstruct table schema: %v", err)
+ 		}
+@@ -416,6 +418,15 @@ func tableSchemaHashWithOptions(
+ 	return hex.EncodeToString(sum[:]), nil
+ }
+ 
++func tableDumpCanonicalCreate(def *plan.TableDef) (string, error) {
++	clone := *def
++	clone.Name = "__table_dump_target__"
++	clone.DbName = ""
++	clone.Createsql = ""
++	// Keep the historical comment and default bytes in persisted fingerprints.
++	return sqlplan.ConstructCreateTableSQLForSchemaHash(&clone)
++}
++
+ // Internal index relations cannot be altered directly, so their table-level
+ // default charset does not affect stored objects. It is also not stable: an
+ // index created with an implicit legacy default and the same index recreated
+@@ -1698,6 +1709,619 @@ var lockTableDumpLoadTargets = func(
+ 	return nil
+ }
+ 
++// tableDumpReleasedPowerSchemaHash reconstructs the released fingerprint
++// for v1 LOAD or for a bound re-dump of a released table. The original DDL
++// must confirm the implicit table collation or automatic CHECK name.
++func tableDumpReleasedPowerSchemaHash(ctx context.Context, target *plan.TableDef, manifest *tableDumpManifest, checkAliases map[string]string) (string, error) {
++	if !canReconstructTableSchema(target) {
++		return "", nil
++	}
++	sourceDDL := parseTableDumpCreateDeclaration(ctx, manifest.CreateSQL)
++	if sourceDDL == nil {
++		return "", nil
++	}
++	defer sourceDDL.Free()
++	targetDDL := parseTableDumpCreateDeclaration(ctx, target.Createsql)
++	if targetDDL == nil {
++		return "", nil
++	}
++	defer targetDDL.Free()
++	sourceMatches := tableDumpCreateTableMatches(&sourceDDL.Table, manifest.SourceDatabase, manifest.SourceTable)
++	targetMatches := tableDumpCreateTableMatches(&targetDDL.Table, target.DbName, target.Name)
++	sourceNames, sourceImplicit := collectTableDumpCheckDeclarations(sourceDDL)
++	targetNames, targetImplicit := collectTableDumpCheckDeclarations(targetDDL)
++	if len(sourceNames) != len(target.Checks) || len(targetNames) != len(target.Checks) {
++		return "", nil
++	}
++	legacy := *target
++	legacy.Checks = make([]*plan.CheckDef, len(target.Checks))
++	var renderedTargetNames map[int]bool
++	var sourceCompositeShow bool
++	renamed := false
++	for i, check := range target.Checks {
++		if check == nil {
++			return "", nil
++		}
++		releasedName := fmt.Sprintf("__mo_chk_%d", i+1)
++		currentName := fmt.Sprintf("%s_chk_%d", target.Name, i+1)
++		if !strings.EqualFold(sourceNames[i], targetNames[i]) {
++			switch {
++			case sourceNames[i] == "" && targetNames[i] == releasedName && check.Name == releasedName:
++				// The release's SHOW CREATE explicitly spelled the anonymous
++				// name. Verify the entire declaration after removing this label.
++				if renderedTargetNames == nil {
++					renderedTargetNames = make(map[int]bool)
++				}
++				renderedTargetNames[i] = true
++			case manifest.Version == tableDumpBoundFormatVersion && !sourceImplicit &&
++				sourceNames[i] == releasedName && targetNames[i] == "" &&
++				(check.Name == currentName || check.Name == releasedName):
++				// A v3 replayable SHOW CREATE for a packed composite key
++				// must be proved below against the complete old declaration.
++				sourceCompositeShow = true
++			default:
++				return "", nil
++			}
++		}
++		copy := *check
++		if targetNames[i] == "" && check.Name == currentName && (sourceNames[i] == "" || sourceCompositeShow && sourceNames[i] == releasedName) {
++			copy.Name = releasedName
++			if checkAliases != nil {
++				checkAliases[strings.ToLower(check.Name)] = copy.Name
++			}
++			renamed = true
++		}
++		legacy.Checks[i] = &copy
++	}
++	if !sourceMatches || !targetMatches || len(renderedTargetNames) != 0 {
++		
 ```
 
 ---
 
-### Incident Patch 2: `e17d5541` (2026-11-23)
-**Commit Message**: fix(tae): bound catalog recovery memory on main (#33090)
+### Incident Patch 2: `8c9e170a` (2026-11-30)
+**Commit Message**: fix(lockservice): let async waiter notifications proceed on a full queue (#33460)
 
 ## What type of PR is this?
 
+- [ ] API-change
 - [x] BUG
-- [x] Improvement
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Refs #33072. Backports #33078 from `4.2-dev` to `main`.
+Fixes #33197
 
 ## What this PR does / why we need it:
 
-TAE recovery accumulated each entire system table in off-heap batches
-before replaying the catalog. A large catalog therefore needed
-substantial transient memory in addition to its recovered schemas.
+An asynchronous waiter notification can run with a transaction or table
+mutex held. A full notification channel can stall that producer while a
+worker waits for the same mutex.
 
-Scan visible catalog rows one block at a time using the existing
-snapshot and tombstone machinery, copy retained values into owned
-schemas, and submit validated tables to the existing database-sharded
-executor. Allow a blocked submission to withdraw on cancellation and
-wait for already-admitted tasks before returning. Release DB-owned
-vector pool buffers on failed open and normal close without invalidating
-checked-out vectors.
+Bring the waiter notification fix from #33178 to main. The buffered send
+is nonblocking. At capacity, the notifier links the already-admitted
+context on the ready list and wakes a worker. A worker unlinks the
+context before resuming the lock operation. Shutdown drains both paths.
+The existing waiter status transition and timeout checker retain
+ownership of terminal results.
 
-The main-branch port keeps its existing catalog type encoding,
-rename/object replay and persisted tombstone read paths. It also
-preserves the released `NextColSeqnum == 0` ordinal fallback, including
-for evolved schemas, while rejecting non-ordinal sequence data that
-cannot safely be recovered without its high-water ma
+Tests cover live worker wakeup, shutdown drain, direct timeout
+completion with no duplicate enqueue, and notification after releasing
+the table and holder mutexes. The owning LockService package passed
+under race. The focused tests and incremental formatting, vet, molint,
+and lint were checked after rebasing.
 
-**File**: `pkg/vm/engine/tae/catalog/catalog_replay_stream_test.go` (added, +348/-0)
+In eight pa
+
+**File**: `pkg/lockservice/lock_table_local.go` (modified, +2/-5)
 ```diff
-@@ -0,0 +1,348 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package catalog
-+
-+import (
-+	"context"
-+	"errors"
-+	"sync"
-+	"testing"
-+
-+	pkgcatalog "github.com/matrixorigin/matrixone/pkg/catalog"
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-+	"github.com/matrixorigin/matrixone/pkg/container/batch"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+	"github.com/matrixorigin/matrixone/pkg/objectio"
-+	apipb "github.com/matrixorigin/matrixone/pkg/pb/api"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/containers"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/iface/txnif"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/options"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+type deferredCatalogReplay struct {
-+	jobs map[uint64][]func()
-+}
-+
-+func (r *deferredCatalogReplay) Submit(_ context.Context, db uint64, fn func()) error {
-+	r.jobs[db] = append(r.jobs[db], fn)
-+	return nil
-+}
-+
-+func TestReplaySystemTablesOwnsRowsAcrossBlocks(t *testing.T) {
-+	mp := mpool.MustNew("catalog-replay-stream")
-+	defer mpool.DeleteMPool(mp)
-+	packer := types.NewPacker()
-+	defer packer.Close()
-+	cat := MockCatalog(&nilReplayDataFactory{})
-+	defer cat.Close()
-+
-+	integer := types.T_int64.ToType()
-+	integerBytes, err := types.Encode(&integer)
-+	require.NoError(t, err)
-+	textType := types.T_varchar.ToType()
-+	textBytes, err := types.Encode(&textType)
-+	require.NoError(t, err)
-+	rowIDType := types.T_Rowid.ToType()
-+	rowIDBytes, err := types.Encode(&rowIDType)
-+	require.NoError(t, err)
-+	generated, err := types.Encode(&plan.GeneratedCol{OriginString: "id + 1", IsStored: true})
-+	require.NoError(t, err)
-+	extra, err := (&apipb.SchemaExtra{BlockMaxRows: 128, ObjectMaxBlocks: 8, NextColSeqnum: 4}).Marshal()
-+	require.NoError(t, err)
-+
-+	makeDB := func(id uint64, name string) *batch.Batch {
-+		b, e := pkgcatalog.GenCreateDatabaseTuple("", 0, 1, 2, name, id, "", mp, packer)
-+		require.NoError(t, e)
-+		return b
-+	}
-+	makeTable := func(id, dbID uint64, name, dbName string) *batch.Batch {
-+		table := pkgcatalog.Table{
-+			TableId: id, DatabaseId: dbID, TableName: name, DatabaseName: dbName,
-+			Comment: "owned comment " + name, CreateSql: "create " + name,
-+		}
-+		if name == "alpha" {
-+			table.ExtraInfo = extra
-+		} else {
-+			// Released schemas may have a nonzero version but no high water mark.
-+			table.Version = 1
-+		}
-+		b, e := pkgcatalog.GenCreateTableTuple(table, mp, packer)
-+		require.NoError(t, e)
-+		return b
-+	}
-+	makeColumns := func(cols ...pkgcatalog.Column) *batch.Batch {
-+		b, e := pkgcatalog.GenCreateColumnTuples(cols, mp, packer)
-+		require.NoError(t, e)
-+		return b
-+	}
-+	col := func(id, dbID uint64, name, dbName, colName string, number int32, typ []byte) pkgcatalog.Column {
-+		return pkgcatalog.Column{TableId: id, DatabaseId: dbID, TableName: name, DatabaseName: dbName,
-+			Name: colName, Num: number, Seqnum: uint16(number - 1), Typ: typ}
-+	}
-+
-+	// Deliberately interleave tables and split each table's columns across
-+	// blocks. Source bytes are overwritten and freed before queued replay runs.
-+	alphaLabel := col(101, 11, "alpha", "db1", "label", 2, textBytes)
-+	alphaLabel.Seqnum = 3
-+	alphaLabel.HasGenerated = 1
-+	alphaLabel.GeneratedExpr = generated
-+	legacyBlock := makeColumns(col(101, 11, "alpha", "db1", "id", 1, integerBytes), col(102, 12, "beta", "db2", "id", 1, integerBytes))
-+	generatedIdx := pkgcatalog.MO_COLUMNS_ATT_GENERATED_IDX
-+	generatedType := *legacyBlock.Vecs[generatedIdx].GetType()
-+	legacyBlock.Vecs[generatedIdx].Free(mp)
-+	legacyBlock.Vecs[generatedIdx] = vector.NewConstNull(generatedType, legacyBlock.RowCount(), mp)
-+	// Exercise both a NULL sequence and an absent sequence vector on different
-+	// blocks of the same evolved legacy table. Finalize must recover ordinals.
-+	legacyBlock.Vecs[pkgcatalog.MO_COLUMNS_ATT_SEQNUM_IDX].GetNulls().Add(1)
-+	legacyLabel := makeColumns(col(102, 12, "beta", "db2", "label", 2, textBytes))
-+	blocks := map[uint64][]*batch.Batch{
-+		pkgcatalog.MO_DATABASE_ID: {
-+			makeDB(11, "db1"), makeDB(12, "db2"),
-+		},
-+		pkgcatalog.MO_TABLES_ID: {
-+			makeTable(102, 12, "beta", "db2"), makeTable(101, 11, "alpha", "db1"),
-+		},
-+		pkgcatalog.MO_COLUMNS_ID: {
-+			legacyLabel,
-+			makeColumns(alphaLabel),
-+			legacyBlock,
-+			makeColumns(col(101, 11, "alpha", "db1", PhyAddrColumnName, 3,
+@@ -1015,11 +1015,8 @@ func (l *localLockTable) close(reason closeReason) {
+ 	}
+ 	l.mu.closed = true
+ 
+-	// Detach the terminal snapshot while holding l.mu, then notify waiters
+-	// outside the lock. Async waiter notification can block on waiterEvents'
+-	// bounded admission queue, while its consumers may need l.mu to finish the
+-	// notified lock context. Holding l.mu across notification would therefore
+-	// create a close -> eventC -> worker -> l.mu wait cycle.
++	// Detach the terminal snapshot under l.mu. Notify outside the mutex so
++	// asynchronous waiters can re-enter the table to finish cleanup.
+ 	store := l.mu.store
+ 	l.mu.store = newBtreeBasedStorage()
+ 	ownerLocalWaits := l.mu.ownerLocalWaits
 ```
 
-**File**: `pkg/vm/engine/tae/catalog/catalogreplay.go` (modified, +223/-196)
+**File**: `pkg/lockservice/lock_table_local_test.go` (modified, +24/-6)
 ```diff
-@@ -14,8 +14,11 @@
- package catalog
+@@ -67,8 +67,6 @@ func TestCloseLocalLockTableNotifiesOutsideTableMutex(t *testing.T) {
+ 			reuse.RunReuseTests(func() {
+ 				logger := getLogger("")
+ 				events := newWaiterEvents(1, nil, nil, time.Hour, nil, logger)
+-				// A one-element queue makes the old close -> eventC -> worker ->
+-				// table mutex cycle deterministic with only three waiters.
+ 				events.eventC = make(chan *lockContext, 1)
+ 				events.start()
  
- import (
-+	"bytes"
-+	"cmp"
- 	"context"
- 	"fmt"
-+	"slices"
- 
- 	pkgcatalog "github.com/matrixorigin/matrixone/pkg/catalog"
- 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-@@ -29,6 +32,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/containers"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/iface/txnif"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/wal"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/options"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/txn/txnbase"
- )
- 
-@@ -37,7 +41,7 @@ const (
- )
- 
- type ObjectListReplayer interface {
--	Submit(uint64, func())
-+	Submit(context.Context, uint64, func()) error
- }
- 
- //#region Replay WAL related
-@@ -295,113 +299,248 @@ func (catalog *Catalog) onReplayUpdateObject(
- 
- //#region Replay Checkpoint related
- 
--func (catalog *Catalog) RelayFromSysTableObjects(
-+type replayTableKey struct {
-+	id   uint64
-+	name string
-+}
-+
-+type replayTable struct {
-+	db     *DBEntry
-+	id     uint64
-+	schema *Schema
-+	// Missing sequence metadata must not silently renumber evolved columns.
-+	nonOrdinalSeq bool
-+	missingSeq    bool
-+}
-+
-+func replayVector(bat *containers.Batch, name string) *vector.Vector {
-+	idx, ok := bat.Nameidx[name]
-+	if !ok {
-+		return nil
-+	}
-+	return bat.Vecs[idx].GetDownstreamVector()
-+}
-+
-+func replayFixed[T any](bat *containers.Batch, name string, row int) T {
-+	v := replayVector(bat, name)
-+	if v == nil || v.IsNull(uint64(row)) {
-+		var zero T
-+		return zero
-+	}
-+	return vector.GetFixedAtNoTypeCheck[T](v, row)
-+}
-+
-+func replayString(bat *containers.Batch, name string, row int) string {
-+	v := replayVector(bat, name)
-+	if v == nil || v.IsNull(uint64(row)) {
-+		return ""
-+	}
-+	return v.GetStringAt(row)
-+}
-+
-+// replayBytes returns a view that must be copied before the scanner advances.
-+func replayBytes(bat *containers.Batch, name string, row int) []byte {
-+	v := replayVector(bat, name)
-+	if v == nil || v.IsNull(uint64(row)) {
-+		return nil
-+	}
-+	return v.GetBytesAt(row)
-+}
-+
-+func requireReplayFields(bat *containers.Batch, row int, names ...string) error {
-+	for _, name := range names {
-+		v := replayVector(bat, name)
-+		if v == nil || v.IsNull(uint64(row)) {
-+			return moerr.NewInternalErrorNoCtxf("missing required catalog field %s", name)
-+		}
-+	}
-+	return nil
-+}
-+
-+// ReplayFromSysTableObjects rebuilds the catalog without retaining raw system
-+// table batches. Only owned schemas and their lookup by table identity remain
-+// live while columns are read. Replay tasks do not borrow scanner buffers.
-+func (catalog *Catalog) ReplayFromSysTableObjects(
- 	ctx context.Context,
- 	readTxn txnif.AsyncTxn,
--	readFunc func(context.Context, *TableEntry, txnif.AsyncTxn) *containers.Batch,
--	sortFunc func([]containers.Vector, int) error,
-+	scan func(context.Context, *TableEntry, txnif.AsyncTxn, func(*containers.Batch, int) error) error,
- 	replayer ObjectListReplayer,
--) (closeCB []func()) {
--	closeCB = make([]func(), 0)
-+) error {
- 	db, err := catalog.GetDatabaseByID(pkgcatalog.MO_CATALOG_ID)
- 	if err != nil {
--		panic(err)
-+		return err
- 	}
- 	dbTbl, err := db.GetTableEntryByID(pkgcatalog.MO_DATABASE_ID)
- 	if err != nil {
--		panic(err)
-+		return err
- 	}
- 	tableTbl, err := db.GetTableEntryByID(pkgcatalog.MO_TABLES_ID)
- 	if err != nil {
--		panic(err)
-+		return err
- 	}
- 	columnTbl, err := db.GetTableEntryByID(pkgcatalog.MO_COLUMNS_ID)
- 	if err != nil {
--		panic(err)
-+		return err
- 	}
- 
--	////  Note: do not use ckp-end as txnNode
--	// Running
--	// ------+------+---------+----+-----------+-> time
--	//       |      |         |    |           |
--	//  create-db-s |         |  ckp-end     drop-db-c
--	//         create-db-c  drop-db-s
--	//
--	// Replay
--	// -----------------------+----+-----------+-> time
--	//                        |    |           |
--	//                  drop-db-s  |          drop-db-c
--	//                             ckp-end
--	//                             create-db-s
--	//                             create-db-c
--	// create-db entry was replayed from checkpoint and drop-db entry was replayed from WAL
--	// If ckp-end was used, the create-db and drop-db are disordered, leading to ExpectedDup error
--
-+	// Keep checkpoint-created entries before WAL operations that may drop them.
- 	panguEpoch := types.BuildTS(42424242, 0)
--	txnNode := &txnbase.TxnMVCCNode{
--		Start:   panguEpoch,
--		Prepare: panguEpoch,
--		End:     panguEpoch,
-+	txnNode := &txnbase.TxnMVCCNode{Start: panguEpoch, Prepare: panguEpoch, End: panguEpoch}
-+	if err = scan(ctx, dbTbl, readTxn, func(bat *containers.Batch, row int) error {
-+		if err := requireReplayFields(bat, row, pkgcatalog.SystemDBAttr_ID, pkgcatalog.SystemDBAttr_Name); err != nil {
-+			return err
-+		}
-+		catalog.onReplayCreateDB(
-+			replayFixed[uint64](bat, pkgcatalog.SystemDBAttr_ID, row),
-+			replayString(bat, pkgcatalog.SystemDBAttr_Name, row), txnNode,
-+			replayFixed[uint32](bat, pkgcatalog.SystemDBAttr_AccID, row),
-+			rep
+@@ -89,13 +87,22 @@ func TestCloseLocalLockTableNotifiesOutsideTableMutex(t *testing.T) {
+ 				})
+ 				handled := make(chan struct{}, 3)
+ 				waiters := make([]*waiter, 0, 3)
++				var tableUnlocked bool
+ 				for i := 0; i < 3; i++ {
+ 					w := acquireWaiter(
+ 						pb.WaitTxn{TxnID: []byte(fmt.Sprintf("waiter-%d", i))},
+ 						"test",
+ 						logger,
+ 					)
+ 					w.setStatus(blocking)
++					if i == 0 {
++						w.beforeSwapStatusAdjustFunc = func() {
++							tableUnlocked = lt.mu.TryRLock()
++							if tableUnlocked {
++								lt.mu.RUnlock()
++							}
++						}
++					}
+ 					w.event = event{
+ 						c: &lockContext{
+ 							txn: &activeTxn{RWMutex: &sync.RWMutex{}},
+@@ -107,7 +114,7 @@ func TestCloseLocalLockTableNotifiesOutsideTableMutex(t *testing.T) {
+ 								handled <- struct{}{}
+ 							},
+ 						},
+-						eventC: events.eventC,
++						queue: events,
+ 					}
+ 					lock.addWaiter(logger, w)
+ 					waiters = append(waiters, w)
+@@ -122,8 +129,9 @@ func TestCloseLocalLockTableNotifiesOutsideTableMutex(t *testing.T) {
+ 				select {
+ 				case <-closed:
+ 				case <-time.After(5 * time.Second):
+-					t.Fatal("local lock table close deadlocked with a full waiter event queue")
++					t.Fatal("local lock table close did not finish")
+ 				}
++				require.True(t, tableUnlocked, "table mutex held during notification")
+ 				for _, w := range waiters {
+ 					require.ErrorIs(t, w.mustRecvNotification(logger).err, ErrLockTableNotFound)
+ 					w.close("test", logger)
+@@ -173,13 +181,22 @@ func TestRemoveLocalLockTableClosesOutsideHolderMutex(t *testing.T) {
+ 				})
+ 				handled := make(chan struct{}, 3)
+ 				waiters := make([]*waiter, 0, 3)
++				var holderUnlocked bool
+ 				for i := 0; i < 3; i++ {
+ 					w := acquireWaiter(
+ 						pb.WaitTxn{TxnID: []byte(fmt.Sprintf("waiter-%d", i))},
+ 						"test",
+ 						logger,
+ 					)
+ 					w.setStatus(blocking)
++					if i == 0 {
++						w.beforeSwapStatusAdjustFunc = func() {
++							holderUnlocked = holder.TryRLock()
++							if holderUnlocked {
++								holder.RUnlock()
++							}
++						}
++					}
+ 					w.event = event{
+ 						c: &lockContext{
+ 							txn: &activeTxn{RWMutex: &sync.RWMutex{}},
+@@ -190,7 +207,7 @@ func TestRemoveLocalLockTableClosesOutsideHolderMutex(t *testing.T) {
+ 								handled <- struct{}{}
+ 							},
+ 						},
+-						eventC: events.eventC,
++						queue: events,
+ 					}
+ 					lock.addWaiter(logger, w)
+ 					waiters = append(waiters, w)
+@@ -208,8 +225,9 @@ func TestRemoveLocalLockTableClosesOutsideHolderMutex(t *testing.T) {
+ 				case count := <-removed:
+ 					require.Equal(t, 1, count)
+ 				case <-time.After(5 * time.Second):
+-					t.Fatal("table close retained the holder mutex while the waiter queue was full")
++					t.Fatal("table removal did not finish")
+ 				}
++				require.True(t, holderUnlocked, "holder mutex held during notification")
+ 				for _, w := range waiters {
+ 					require.ErrorIs(t, w.mustRecvNotification(logger).err, ErrLockTableNotFound)
+ 					w.close("test", logger)
 ```
 
-**File**: `pkg/vm/engine/tae/catalog/schema.go` (modified, +27/-60)
+**File**: `pkg/lockservice/service.go` (modified, +4/-6)
 ```diff
-@@ -659,66 +659,33 @@ func (s *Schema) Marshal() (buf []byte, err error) {
- 	return
+@@ -3460,9 +3460,8 @@ func (m *lockTableHolders) set(group uint32, id uint64, new lockTable) lockTable
+ 	if result.changed {
+ 		m.version.Add(1)
+ 	}
+-	// Closing can synchronously publish into the bounded waiter-event queue.
+-	// The holder mutation and version publication must therefore complete
+-	// before lifecycle callbacks run and potentially re-enter table lookup.
++	// Publish the holder update before closing the old table. Its
++	// notifications can resume callbacks that look up the current binding.
+ 	if result.toClose != nil {
+ 		result.toClose.close(closeReasonBindChanged)
+ 	}
+@@ -3558,9 +3557,8 @@ func (m *lockTableHolders) detachWithFilter(
  }
  
--func (s *Schema) ReadFromBatch(
--	bat *containers.Batch,
--	tids []uint64,
--	nullables, isHiddens, clusterbys, autoIncrements []int8,
--	idxes []int32,
--	seqNums []uint16,
--	offset int,
--	checkFn func(currentName string, currentTid uint64) (goNext bool),
--) (next int) {
--	nameVec := bat.GetVectorByName(pkgcatalog.SystemColAttr_RelName)
--	defer func() {
--		slices.SortStableFunc(s.ColDefs, func(i, j *ColDef) int {
--			return i.Idx - j.Idx
--		})
--	}()
--	for {
--		if offset >= nameVec.Length() {
--			break
--		}
--		name := nameVec.GetDownstreamVector().GetStringAt(offset)
--		id := tids[offset]
--		// every schema has 1 rowid column as last column, if have one, break
--		if !checkFn(name, id) {
--			break
--		}
--		def := new(ColDef)
--		def.Name = bat.GetVectorByName((pkgcatalog.SystemColAttr_Name)).GetDownstreamVector().GetStringAt(offset)
--		// unmarshal before releasing, no need to copy
--		data := bat.GetVectorByName((pkgcatalog.SystemColAttr_Type)).GetDownstreamVector().GetBytesAt(offset)
--		types.Decode(data, &def.Type)
--		nullable := nullables[offset]
--		def.NullAbility = !i82bool(nullable)
--		isHidden := isHiddens[offset]
--		def.Hidden = i82bool(isHidden)
--		isClusterBy := clusterbys[offset]
--		def.ClusterBy = i82bool(isClusterBy)
--		if def.ClusterBy {
--			def.SortKey = true
--		}
--		isAutoIncrement := autoIncrements[offset]
--		def.AutoIncrement = i82bool(isAutoIncrement)
--		def.Comment = bat.GetVectorByName((pkgcatalog.SystemColAttr_Comment)).GetDownstreamVector().GetStringAt(offset)
--		def.OnUpdate = bat.GetVectorByName((pkgcatalog.SystemColAttr_Update)).GetDownstreamVector().CloneBytesAt(offset)
--		def.Default = bat.GetVectorByName((pkgcatalog.SystemColAttr_DefaultExpr)).GetDownstreamVector().CloneBytesAt(offset)
--		def.Idx = int(idxes[offset]) - 1
--		def.SeqNum = seqNums[offset]
--		def.EnumValues = bat.GetVectorByName((pkgcatalog.SystemColAttr_EnumValues)).GetDownstreamVector().GetStringAt(offset)
--		s.NameMap[def.Name] = def.Idx
--		s.ColDefs = append(s.ColDefs, def)
--		if def.Name == PhyAddrColumnName {
--			def.PhyAddr = true
--		}
--		constraint := bat.GetVectorByName(pkgcatalog.SystemColAttr_ConstraintType).GetDownstreamVector().GetStringAt(offset)
--		if constraint == "p" {
--			def.SortKey = true
--			def.Primary = true
--		}
--		offset++
--	}
--	return offset
-+// readReplayColumn copies a catalog row before the scanner releases its block.
-+func (s *Schema) readReplayColumn(bat *containers.Batch, row int) error {
-+	def := new(ColDef)
-+	def.Name = replayString(bat, pkgcatalog.SystemColAttr_Name, row)
-+	if err := types.Decode(replayBytes(bat, pkgcatalog.SystemColAttr_Type, row), &def.Type); err != nil {
-+		return err
-+	}
-+	def.NullAbility = !i82bool(replayFixed[int8](bat, pkgcatalog.SystemColAttr_NullAbility, row))
-+	def.Hidden = i82bool(replayFixed[int8](bat, pkgcatalog.SystemColAttr_IsHidden, row))
-+	def.ClusterBy = i82bool(replayFixed[int8](bat, pkgcatalog.SystemColAttr_IsClusterBy, row))
-+	def.SortKey = def.ClusterBy
-+	def.AutoIncrement = i82bool(replayFixed[int8](bat, pkgcatalog.SystemColAttr_IsAutoIncrement, row))
-+	def.Comment = replayString(bat, pkgcatalog.SystemColAttr_Comment, row)
-+	def.OnUpdate = bytes.Clone(replayBytes(bat, pkgcatalog.SystemColAttr_Update, row))
-+	def.Default = bytes.Clone(replayBytes(bat, pkgcatalog.SystemColAttr_DefaultExpr, row))
-+	def.GeneratedCol = bytes.Clone(replayBytes(bat, pkgcatalog.SystemColAttr_Generated, row))
-+	def.Idx = int(replayFixed[int32](bat, pkgcatalog.SystemColAttr_Num, row)) - 1
-+	def.SeqNum = replayFixed[uint16](bat, pkgcatalog.SystemColAttr_Seqnum, row)
-+	def.EnumValues = replayString(bat, pkgcatalog.SystemColAttr_EnumValues, row)
-+	def.PhyAddr = def.Name == PhyAddrColumnName
-+	if replayString(bat, pkgcatalog.SystemColAttr_ConstraintType, row) == "p" {
-+		def.SortKey = true
-+		def.Primary = true
-+	}
-+	s.NameMap[def.Name] = def.Idx
-+	s.ColDefs = append(s.ColDefs, def)
-+	return nil
- }
- 
- func (s *Schema) AppendColDef(def *ColDef) (err error) {
+ func closeLockTables(removed []lockTable, reason closeReason) {
+-	// No holder lock is retained across table.close. An event consumer may
+-	// need the same holder to finish the callback that frees event-queue
+-	// capacity.
++	// Close outside the holder lock so waiter callbacks can look up the
++	// current table.
+ 	for _, table := range removed {
+ 		table.close(reason)
+ 	}
 ```
 
-**File**: `pkg/vm/engine/tae/containers/pool.go` (modified, +29/-0)
+**File**: `pkg/lockservice/waiter.go` (modified, +2/-4)
 ```diff
-@@ -87,6 +87,17 @@ func (e *vectorPoolElement) put() {
- 	if !e.inUse.CompareAndSwap(true, false) {
- 		panic("vectorPoolElement.put: vector is not in use")
- 	}
-+	// Close may have skipped this slot while it was checked out.
-+	if e.pool.closed.Load() {
-+		e.freeIfIdle()
-+	}
-+}
-+
-+func (e *vectorPoolElement) freeIfIdle() {
-+	if e.inUse.CompareAndSwap(false, true) {
-+		e.vec.Free(e.mp)
-+		e.inUse.Store(false)
-+	}
+@@ -314,10 +314,8 @@ func (w *waiter) notify(
+ 	return w.notifyWithEvent(value, logger, true)
  }
  
- func (e *vectorPoolElement) isIdle() bool {
-@@ -95,6 +106,7 @@ func (e *vectorPoolElement) isIdle() bool {
- 
- type VectorPool struct {
- 	name           string
-+	closed         atomic.Bool
- 	maxAlloc       int
- 	ratio          float64
- 	fixSizedPool   []*vectorPoolElement
-@@ -167,6 +179,9 @@ func (p *VectorPool) String() string {
- 
- func (p *VectorPool) GetVector(t *types.Type) *vectorWrapper {
- 	p.totalStats.Add(1)
-+	if p.closed.Load() {
-+		return NewVector(*t, Options{Allocator: p.mp})
-+	}
- 	if t.IsFixedLen() {
- 		if len(p.fixSizedPool) > 0 {
- 			for i := 0; i < 4; i++ {
-@@ -206,6 +221,20 @@ func (p *VectorPool) GetMPool() *mpool.MPool {
- 	return p.mp
+-// notifyWithoutEvent is used by waiterEvents.check, which already runs on the
+-// event-consumer goroutine. Sending back into its own bounded eventC can
+-// self-deadlock when the channel is full; the checker instead resumes the lock
+-// context directly after releasing waiterEvents.mu.
++// notifyWithoutEvent transfers the timeout result to the waiter.
++// The checker resumes the lock context directly after releasing waiterEvents.mu.
+ func (w *waiter) notifyWithoutEvent(
+ 	value notifyValue,
+ 	logger *log.MOLogger,
+```
+
+**File**: `pkg/lockservice/waiter_events.go` (modified, +72/-11)
+```diff
+@@ -57,6 +57,7 @@ type lockContext struct {
+ 	rangeLastWaitKey   []byte
+ 	lockWaitDeadline   time.Time
+ 	lockWaitTimeoutErr error
++	nextReady          *lockContext
  }
  
-+// Close releases idle buffers. Checked-out vectors remain valid and release
-+// their backing memory when returned; allocations after Close are unpooled.
-+func (p *VectorPool) Close() {
-+	if !p.closed.CompareAndSwap(false, true) {
+ func (l *localLockTable) newLockContext(
+@@ -139,23 +140,34 @@ func getLockWaitDeadline(createAt time.Time, opts LockOptions) (time.Time, error
+ }
+ 
+ type event struct {
+-	c      *lockContext
+-	eventC chan *lockContext
++	c     *lockContext
++	queue *waiterEvents
+ }
+ 
+ func (e event) notified() {
+-	if e.eventC != nil {
+-		e.eventC <- e.c
++	if e.queue == nil {
 +		return
 +	}
-+	for _, e := range p.fixSizedPool {
-+		e.freeIfIdle()
-+	}
-+	for _, e := range p.varlenPool {
-+		e.freeIfIdle()
-+	}
-+}
-+
- func (p *VectorPool) Allocated() int {
- 	size := 0
- 	size += p.FixedSizeAllocated()
-```
-
-**File**: `pkg/vm/engine/tae/containers/pool_lifetime_test.go` (added, +112/-0)
-```diff
-@@ -0,0 +1,112 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package containers
-+
-+import (
-+	"fmt"
-+	"sync"
-+	"testing"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestVectorPoolClosePreservesBorrowers(t *testing.T) {
-+	mp := mpool.MustNewZero()
-+	defer mpool.DeleteMPool(mp)
-+	pool := NewVectorPool(t.Name(), 2, WithMPool(mp))
-+	other := NewVectorPool(t.Name()+"-other", 2, WithMPool(mp))
-+	fixedType, bytesType := types.T_int64.ToType(), types.T_varchar.ToType()
-+	idle := pool.GetVector(&fixedType)
-+	idle.Append(int64(42), false)
-+	idle.Close()
-+	held := pool.GetVector(&bytesType)
-+	held.Append([]byte("still valid"), false)
-+	independent := other.GetVector(&fixedType)
-+	independent.Append(int64(17), false)
-+	before := mp.CurrNB()
-+
-+	pool.Close()
-+	pool.Close()
-+	require.Less(t, mp.CurrNB(), before)
-+	require.Equal(t, []byte("still valid"), held.Get(0))
-+	require.Equal(t, int64(17), independent.Get(0))
-+	held.Close()
-+	independent.Close()
-+	other.Close()
-+	require.Zero(t, mp.CurrNB())
-+
-+	// A caller racing with or arriving after Close gets an ordinary, unpooled
-+	// vector whose lifetime remains independent of the closed pool.
-+	after := pool.GetVector(&fixedType)
-+	after.Append(int64(9), false)
-+	require.Equal(t, int64(9), after.Get(0))
-+	after.Close()
-+	require.Zero(t, mp.CurrNB())
-+}
-+
-+func TestVectorPoolCloseConcurrentBorrowAndReturn(t *testing.T) {
-+	mp := mpool.MustNewZero()
-+	defer mpool.DeleteMPool(mp)
-+	pool := NewVectorPool(t.Name(), 16, WithMPool(mp))
-+	typ := types.T_int64.ToType()
-+	const workers, iterations = 16, 200
-+	var ready, done sync.WaitGroup
-+	ready.Add(workers)
-+	done.Add(workers)
-+	release := make(chan struct{})
-+	errCh := make(chan error, workers)
-+	for worker := 0; worker < workers; worker++ {
-+		go func(worker int) {
-+			defer done.Done()
-+			held := pool.GetVector(&typ)
-+			held.Append(int64(worker), false)
-+			ready.Done()
-+			<-release
-+			if got := held.Get(0); got != int64(worker) {
-+				errCh <- fmt.Errorf("held vector: got %v, want %d", got, worker)
-+				held.Close()
-+				return
-+			}
-+			held.Close()
-+			for i := 0; i < iterations; i++ {
-+				v := pool.GetVector(&typ)
-+				v.Append(int64(i), false)
-+				if got := v.Get(0); got != int64(i) {
-+					errCh <- fmt.Errorf("vector: got %v, want %d", got, i)
-+					v.Close()
-+					return
-+				}
-+				v.Close()
-+			}
-+		}(worker)
-+	}
-+	ready.Wait()
-+	closed := make(chan struct{})
-+	go func() {
-+		pool.Close()
-+		close(closed)
-+	}()
-+	close(release)
-+	done.Wait()
-+	<-closed
-+	pool.Close()
-+	close(errCh)
-+	for err := range errCh {
-+		require.NoError(t, err)
-+	}
-+	require.Zero(t, mp.CurrNB())
-+}
-```
-
-**File**: `pkg/vm/engine/tae/db/checkpoint/replay.go` (modified, +20/-16)
-```diff
-@@ -36,7 +36,6 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/iface/txnif"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/sm"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logtail"
--	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/mergesort"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/tables"
- 	"go.uber.org/zap"
- 
-@@ -63,7 +62,7 @@ type CkpReplayer struct {
- 	readDuration, applyDuration       time.Duration
- 	readCount, applyCount, totalCount int
- 
--	objectReplayWorker []sm.Queue
-+	objectReplayWorker []sm.ContextQueue
- 	wg                 sync.WaitGroup
- 	objectCountMap     map[uint64]int
- }
-@@ -360,6 +359,7 @@ func (c *CkpReplayer) ReplayThreeTablesObjectlist(phase string) (
- }
- 
- func (c *CkpReplayer) ReplayCatalog(
-+	ctx context.Context,
- 	readTxn txnif.AsyncTxn,
- 	phase string,
- ) (err error) {
-@@ -382,21 +382,21 @@ func (c *CkpReplayer) ReplayCatalog(
- 		return
++	select {
++	case e.queue.eventC <- e.c:
++	default:
++		// The notifier may hold a mutex needed by a worker.
++		e.queue.pushReady(e.c)
  	}
+ }
  
--	// logutil.Info(c.r.catalog.SimplePPString(common.PPL3))
--	sortFunc := func(cols []containers.Vector, pkidx int) (err2 error) {
--		_, err2 = mergesort.SortBlockColumns(cols, pkidx, c.r.rt.VectorPool.Transient)
--		return
+ // waiterEvents is used to handle all notified waiters. And use a pool to retry the lock op,
+ // to avoid too many goroutine blocked.
+ type waiterEvents struct {
+-	logger            *log.MOLogger
+-	workers           int
+-	detector          *detector
+-	eventC            chan *lockContext
++	logger   *log.MOLogger
++	workers  int
++	detector *detector
++	eventC   chan *lockContext
++	readyC   chan struct{}
++	ready    struct {
++		sync.Mutex
++		head, tail *lockContext
++	}
+ 	checkOrphanC      chan checkOrphan
+ 	txnHolder         activeTxnHolder
+ 	remoteLockTimeout time.Duration
+@@ -191,6 +203,7 @@ func newWaiterEvents(
+ 		remoteLockTimeout: remoteLockTimeout,
+ 		unlock:            unlock,
+ 		eventC:            make(chan *lockContext, 10000),
++		readyC:            make(chan struct{}, 1),
+ 		checkOrphanC:      make(chan checkOrphan, 64),
+ 		checkC:            make(chan struct{}, 1),
+ 		stopper:           stopper.NewStopper("waiter-events", stopper.WithLogger(logger.RawLogger())),
+@@ -207,7 +220,7 @@ func (mw *waiterEvents) start() {
+ 
+ func (mw *waiterEvents) close() {
+ 	// Seal event admission before stopping workers. Every notification accepted
+-	// before this close remains readable from the buffered channel; workers
++	// before this close remains in the channel or on the ready list. Workers
+ 	// drain those contexts to their normal terminal callback instead of leaving
+ 	// pooled lock contexts and response ownership stranded.
+ 	close(mw.eventC)
+@@ -228,8 +241,8 @@ func (mw *waiterEvents) close() {
+ func (mw *waiterEvents) add(c *lockContext) {
+ 	if c.opts.async {
+ 		c.w.event = event{
+-			eventC: mw.eventC,
+-			c:      c,
++			queue: mw,
++			c:     c,
+ 		}
+ 	}
+ 	// The sync path enforces LockWaitTimeout via context.WithTimeoutCause in
+@@ -294,6 +307,47 @@ func (mw *waiterEvents) wakeCheck() {
+ 	}
+ }
+ 
++// Keep the admitted context until a worker takes it. The waiter status
++// transition admits a context once per wait.
++func (mw *waiterEvents) pushReady(c *lockContext) {
++	mw.ready.Lock()
++	if mw.ready.tail == nil {
++		mw.ready.head = c
++	} else {
++		mw.ready.tail.nextReady = c
++	}
++	mw.ready.tail = c
++	mw.ready.Unlock()
++	mw.wakeReady()
++}
++
++func (mw *waiterEvents) wakeReady() {
++	select {
++	case mw.readyC <- struct{}{}:
++	default:
++	}
++}
++
++func (mw *waiterEvents) popReady() *lockContext {
++	mw.ready.Lock()
++	c := mw.ready.head
++	if c == nil {
++		mw.ready.Unlock()
++		return nil
++	}
++	mw.ready.head = c.nextReady
++	c.nextReady = nil
++	more := mw.ready.head != nil
++	if !more {
++		mw.ready.tail = nil
++	}
++	mw.ready.Unlock()
++	if more {
++		mw.wakeReady()
++	}
++	return c
++}
++
+ func (mw *waiterEvents) handle(ctx context.Context) {
+ 	timeout := defaultLazyCheckDuration.Load().(time.Duration)
+ 	timer := time.NewTimer(timeout)
+@@ -313,6 +367,10 @@ func (mw *waiterEvents) handle(ctx context.Context) {
+ 				return
+ 			}
+ 			mw.handleEvent(c)
++		case <-mw.readyC:
++			if c := mw.popReady(); c != nil {
++				mw.handleEvent(c)
++			}
+ 		case v := <-mw.checkOrphanC:
+ 			mw.checkOrphan(v)
+ 		case <-mw.checkC:
+@@ -339,6 +397,9 @@ func (mw *waiterEvents) drainEvents() {
+ 	for c := range mw.eventC {
+ 		mw.handleEvent(c)
+ 	}
++	for c := mw.popReady(); c != nil; c = mw.popReady() {
++		mw.handleEvent(c)
++	}
+ }
+ 
+ func (mw *waiterEvents) check(timeout time.Duration) {
+```
+
+**File**: `pkg/lockservice/waiter_events_test.go` (modified, +55/-17)
+```diff
+@@ -72,7 +72,7 @@ func TestWaiterEventsTimeoutDoesNotSendToFullOwnEventChannel(t *testing.T) {
+ 			resultC <- c.w.wait(context.Background(), logger).err
+ 		},
+ 	}
+-	w.event = event{c: c, eventC: events.eventC}
++	w.event = event{c: c, queue: events}
+ 	events.addToLazyCheckDeadlockC(w)
+ 
+ 	checked := make(chan struct{})
+@@ -87,6 +87,7 @@ func TestWaiterEventsTimeoutDoesNotSendToFullOwnEventChannel(t *testing.T) {
+ 	}
+ 	require.ErrorIs(t, <-resultC, ErrLockTimeout)
+ 	require.Len(t, events.eventC, 1)
++	require.Nil(t, events.ready.head, "timeout completion also queued a notification")
+ 	require.Equal(t, int32(1), w.refCount.Load())
+ }
+ 
+@@ -111,21 +112,58 @@ func TestWaiterEventsCloseDropsBlockedWaiters(t *testing.T) {
+ 	require.Equal(t, int32(1), w.refCount.Load())
+ }
+ 
+-func TestWaiterEventsCloseDrainsAdmittedContextsWithoutWorkers(t *testing.T) {
+-	events := newWaiterEvents(0, nil, nil, time.Second, nil, getLogger(""))
+-	handled := make(chan struct{}, 1)
+-	events.eventC <- &lockContext{
+-		txn: &activeTxn{RWMutex: &sync.RWMutex{}},
+-		lockFunc: func(_ *lockContext, _ bool) {
+-			handled <- struct{}{}
+-		},
 -	}
--	closeFn := c.r.catalog.RelayFromSysTableObjects(
--		c.r.ctx,
-+	err = c.r.catalog.ReplayFromSysTableObjects(
-+		ctx,
- 		readTxn,
--		tables.ReadSysTableBatch,
--		sortFunc,
-+		tables.ScanSysTable,
- 		c,
- 	)
-+	// A cancellation or error may arrive after some tasks were submitted.
-+	// They own their schemas and must finish before replay returns.
- 	c.wg.Wait()
--	for _, fn := range closeFn {
--		fn()
-+	if err != nil {
-+		return err
-+	}
-+	if ctx.Err() != nil {
-+		err = context.Cause(ctx)
-+		return err
+-
+-	events.close()
+-
+-	select {
+-	case <-handled:
+-	default:
+-		t.Fatal("waiter events close left an admitted lock context unhandled")
++func TestWaiterEventsDeliverAdmittedContexts(t *testing.T) {
++	for _, test := range []struct {
++		name    string
++		workers int
++	}{
++		{name: "worker", workers: 1},
++		{name: "close", workers: 0},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			events := newWaiterEvents(test.workers, nil, nil, time.Second, nil, getLogger(""))
++			events.eventC = make(chan *lockContext, 1)
++			closeEvents := sync.OnceFunc(events.close)
++			handled := make(chan int, 4)
++			timeout := time.NewTimer(5 * time.Second)
++			defer timeout.Stop()
++			dispatched := make(chan struct{})
++			go func() {
++				defer close(dispatched)
++				for i := range 3 {
++					c := &lockContext{
++						txn: &activeTxn{RWMutex: &sync.RWMutex{}},
++						lockFunc: func(_ *lockContext, _ bool) {
++							handled <- i
++						},
++					}
++					event{c: c, queue: events}.notified()
++				}
++				if test.workers == 0 {
++					closeEvents()
++				} else {
++					events.start()
++				}
++			}()
++			select {
++			case <-dispatched:
++			case <-timeout.C:
++				t.Fatal("notification admission or close did not finish")
++			}
++			defer closeEvents()
++
++			var received []int
++			for range 3 {
++				select {
++				case i := <-handled:
++					received = append(received, i)
++				case <-timeout.C:
++					t.Fatal("an admitted context was not handled")
++				}
++			}
++			closeEvents()
++			require.ElementsMatch(t, []int{0, 1, 2}, received)
++			require.Empty(t, handled)
++		})
  	}
- 	c.resetObjectCountMap()
- 	// logutil.Info(c.r.catalog.SimplePPString(common.PPL0))
-@@ -446,11 +446,15 @@ func (c *CkpReplayer) ReplayObjectlist(ctx context.Context, phase string) (err e
- 	return
  }
- 
--func (c *CkpReplayer) Submit(tid uint64, replayFn func()) {
-+func (c *CkpReplayer) Submit(ctx context.Context, tid uint64, replayFn func()) error {
- 	c.wg.Add(1)
- 	workerOffset := tid % uint64(len(c.objectReplayWorker))
-+	if _, err := c.objectReplayWorker[workerOffset].EnqueueWithContext(ctx, replayFn); err != nil {
-+		c.wg.Done()
-+		return err
-+	}
- 	c.objectCountMap[tid] = c.objectCountMap[tid] + 1
--	c.objectReplayWorker[workerOffset].Enqueue(replayFn)
-+	return nil
- }
- 
- func (c *CkpReplayer) resetObjectCountMap() {
-@@ -465,7 +469,7 @@ func (r *runner) BuildReplayer(
- 		dir:            dir,
- 		objectCountMap: make(map[uint64]int),
- 	}
--	objectWorker := make([]sm.Queue, DefaultObjectReplayWorkerCount)
-+	objectWorker := make([]sm.ContextQueue, DefaultObjectReplayWorkerCount)
- 	for i := 0; i < DefaultObjectReplayWorkerCount; i++ {
- 		objectWorker[i] = sm.NewSafeQueue(10000, 100, func(items ...any) {
- 			for _, item := range items {
 ```
 
-**File**: `pkg/vm/engine/tae/db/checkpoint/replay_cancel_test.go` (added, +181/-0)
+---
+
+### Incident Patch 3: `231b68c2` (2026-11-29)
+**Commit Message**: Release merge spill buffers on panic (#32160)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+- #32156
+
+## What this PR does / why we need it:
+
+A merge spill can leave its current output buffer owned by nobody when a
+sink or buffer allocation panics, retaining memory after the sinker
+closes. Track ownership through the streaming, accumulate, and pipeline
+paths so that errors and panics return each buffer exactly once while
+preserving the original error or panic.
+
+Validation on the reviewed commit:
+- The ioutil package passed normally and under the race detector,
+including on/off-heap, partial/full-block, error and panic cases.
+- Producer/worker handoff, reset, and replacement-fetch panic tests each
+passed 100 race runs; merge sort tests passed.
+- go vet, incremental golangci-lint, gofmt, and diff checks passed on
+the reviewed commit.
+- Ubuntu/x86 UT passed on `e72ca7101584`. The Coverage jobs stopped
+after HTTP 403 responses from the worker metadata API in [run
+46104447855](https://github.com/matrixorigin/matrixone/actions/runs/46104447855).
+- Reb
+
+**File**: `pkg/objectio/ioutil/sinker.go` (modified, +33/-11)
 ```diff
-@@ -0,0 +1,181 @@
+@@ -1223,6 +1223,11 @@ func (sinker *Sinker) trySpillMergeSortStreaming(
+ 	if err != nil {
+ 		return err
+ 	}
++	defer func() {
++		if buffer != nil {
++			sinker.putBackBuffer(buffer)
++		}
++	}()
+ 	streamSinker := func(data *batch.Batch) (*batch.Batch, error) {
+ 		sinkStart := time.Now()
+ 		if err := fSinker.Sink(ctx, data); err != nil {
+@@ -1241,7 +1246,6 @@ func (sinker *Sinker) trySpillMergeSortStreaming(
+ 		sinker.mp,
+ 		sinker.putBackOneInMemory,
+ 	)
+-	sinker.putBackBuffer(buffer)
+ 	return err
+ }
+ 
+@@ -1251,9 +1255,13 @@ func (sinker *Sinker) trySpillMergeSortAccumulate(
+ 	ctx context.Context, fSinker FileSinker,
+ ) error {
+ 	var sorted []*batch.Batch
++	var buffer *batch.Batch
+ 	innersinker := func(data *batch.Batch) (*batch.Batch, error) {
+ 		sorted = append(sorted, data)
+-		return sinker.fetchBuffer()
++		buffer = nil // sorted owns data now.
++		var err error
++		buffer, err = sinker.fetchBuffer()
++		return buffer, err
+ 	}
+ 	defer func() {
+ 		for i, bat := range sorted {
+@@ -1263,10 +1271,16 @@ func (sinker *Sinker) trySpillMergeSortAccumulate(
+ 		sorted = sorted[:0]
+ 	}()
+ 
+-	buffer, err := sinker.fetchBuffer()
++	var err error
++	buffer, err = sinker.fetchBuffer()
+ 	if err != nil {
+ 		return err
+ 	}
++	defer func() {
++		if buffer != nil {
++			sinker.putBackBuffer(buffer)
++		}
++	}()
+ 	buffer, err = mergeutil.MergeSortBatches(
+ 		sinker.staged.inMemory,
+ 		sinker.schema.sortKeyIdx,
+@@ -1275,7 +1289,10 @@ func (sinker *Sinker) trySpillMergeSortAccumulate(
+ 		sinker.mp,
+ 		sinker.putBackOneInMemory,
+ 	)
+-	sinker.putBackBuffer(buffer)
++	if buffer != nil {
++		sinker.putBackBuffer(buffer)
++		buffer = nil
++	}
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -1314,6 +1331,7 @@ func (sinker *Sinker) trySpillMergeSortPipeline(ctx context.Context) (err error)
+ 	var (
+ 		pending     []*batch.Batch
+ 		pendingSize int
++		buffer      *batch.Batch
+ 	)
+ 	cleanupPending := func() {
+ 		for _, bat := range pending {
+@@ -1324,11 +1342,7 @@ func (sinker *Sinker) trySpillMergeSortPipeline(ctx context.Context) (err error)
+ 		pending = nil
+ 		pendingSize = 0
+ 	}
+-	defer func() {
+-		if err != nil {
+-			cleanupPending()
+-		}
+-	}()
++	defer cleanupPending()
+ 
+ 	submitPending := func() error {
+ 		if len(pending) == 0 {
+@@ -1342,19 +1356,26 @@ func (sinker *Sinker) trySpillMergeSortPipeline(ctx context.Context) (err error)
+ 
+ 	streamSubmit := func(data *batch.Batch) (*batch.Batch, error) {
+ 		pending = append(pending, data)
++		buffer = nil // pending owns data now.
+ 		pendingSize += data.Size()
+ 		if pendingSize >= submitThreshold {
+ 			if err := submitPending(); err != nil {
+ 				return nil, err
+ 			}
+ 		}
+-		return sinker.fetchBuffer()
++		buffer, err = sinker.fetchBuffer()
++		return buffer, err
+ 	}
+ 
+-	buffer, err := sinker.fetchBuffer()
++	buffer, err = sinker.fetchBuffer()
+ 	if err != nil {
+ 		return err
+ 	}
++	defer func() {
++		if buffer != nil {
++			sinker.putBackBuffer(buffer)
++		}
++	}()
+ 	buffer, err = mergeutil.MergeSortBatches(
+ 		sinker.staged.inMemory,
+ 		sinker.schema.sortKeyIdx,
+@@ -1365,6 +1386,7 @@ func (sinker *Sinker) trySpillMergeSortPipeline(ctx context.Context) (err error)
+ 	)
+ 	if buffer != nil {
+ 		sinker.putBackBuffer(buffer)
++		buffer = nil
+ 	}
+ 	if err != nil {
+ 		return err
+```
+
+**File**: `pkg/objectio/ioutil/sinker_merge_ownership_test.go` (added, +505/-0)
+```diff
+@@ -0,0 +1,505 @@
 +// Copyright 2026 Matrix Origin
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -3752,896 +3752,214 @@ cannot safely be recovered without its high-water ma
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package checkpoint
-+
-+import (
-+	"context"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/catalog"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/sm"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/txn/txnbase"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+type enqueueContext struct {
-+	context.Context
-+	once    sync.Once
-+	entered chan struct{}
-+}
-+
-+// Observe the cancellation being read by the real catalog scanner.
-+type observedReplayContext struct {
-+	context.Context
-+	once     sync.Once
-+	observed chan struct{}
-+}
-+
-+func (c *observedReplayContext) Value(key any) any {
-+	c.once.Do(func() { close(c.observed) })
-+	return c.Context.Value(key)
-+}
-+
-+func TestReplayCatalogWaitsForAcceptedTasksOnCancellation(t *testing.T) {
-+	cat := catalog.MockCatalog(nil)
-+	r := &CkpReplayer{
-+		r:              &runner{catalog: cat},
-+		ckpEntries:     []*CheckpointEntry{{}},
-+		objectCountMap: make(map[uint64]int),
-+	}
-+	started, release := make(chan struct{}), make(chan struct{})
-+	var releaseOnce sync.Once
-+	q := sm.NewSafeQueue(1, 1, func(items ...any) {
-+		for _, item := range items {
-+			item.(func())()
-+			r.wg.Done()
-+		}
-+	})
-+	r.objectReplayWorker = []sm.ContextQueue{q}
-+	q.Start()
-+	var replayDone chan struct{}
-+	t.Cleanup(func() {
-+		releaseOnce.Do(func() { close(release) })
-+		q.Stop()
-+		if replayDone != nil {
-+			select {
-+			case <-replayDone:
-+			case <-time.After(5 * time.Second):
-+				t.Error("catalog replay goroutine did not stop")
-+				return
-+			}
-+		}
-+		cat.Close()
-+	})
-+	require.NoError(t, r.Submit(context.Background(), 1, func() {
-+		close(started)
-+		<-release
-+	}))
-+	select {
-+	case <-started:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("accepted replay task did not start")
-+	}
-+
-+	ctx, cancel := context.WithCancel(context.Background())
-+	cancel()
-+	observed := &observedReplayContext{Context: ctx, observed: make(chan struct{})}
-+	result := make(chan error, 1)
-+	replayDone = make(chan struct{})
-+	go func() {
-+		defer close(replayDone)
-+		result <- r.ReplayCatalog(observed, txnbase.MockTxnReaderWithNow(), "test")
-+	}()
-+	select {
-+	case <-observed.observed:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("catalog scanner did not observe cancellation")
-+	}
-+	select {
-+	case err := <-result:
-+		t.Fatalf("catalog replay returned before the accepted task finished: %v", err)
-+	case <-time.After(100 * time.Millisecond):
-+	}
-+	releaseOnce.Do(func() { close(release) })
-+	select {
-+	case err := <-result:
-+		require.ErrorIs(t, err, context.Canceled)
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("catalog replay did not return after the accepted task finished")
-+	}
-+}
-+
-+func (c *enqueueContext) Done() <-chan struct{} {
-+	c.once.Do(func() { close(c.entered) })
-+	return c.Context.Done()
-+}
-+
-+func TestReplaySubmissionCancellationDrainsAcceptedWork(t *testing.T) {
-+	r := &CkpReplayer{objectCountMap: make(map[uint64]int)}
-+	q := sm.NewSafeQueue(1, 1, func(items ...any) {
-+		for _, item := range items {
-+			item.(func())()
-+			r.wg.Done()
-+		}
-+	})
-+	r.objectReplayWorker = []sm.ContextQueue{q}
-+	q.Start()
-+	ctx, cancel := context.WithCancel(context.Background())
-+	release := make(chan struct{})
-+	var releaseOnce sync.Once
-+	t.Cleanup(func() {
-+		cancel()
-+		releaseOnce.Do(func() { close(release) })
-+		q.Stop()
-+	})
-+
-+	started := make(chan struct{})
-+	var ran atomic.Int32
-+	require.NoError(t, r.Submit(context.Background(), 1, func() {
-+		close(started)
-+		<-release
-+		ran.Add(1)
-+	}))
-+	select {
-+	case <-started:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("first replay task did not start")
-+	}
-+	require.NoError(t, r.Submit(context.Background(), 2, func() { ran.Add(1) }))
-+
-+	waiting := &enqueueContext{Context: ctx, entered: make(chan struct{})}
-+	result := make(chan error, 1)
-+	go func() { result <- r.Submit(waiting, 3, func() { ran.Add(100) }) }()
-+	select {
-+	case <-waiting.entered:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("third replay task did not reach the full queue")
-+	}
-+	cancel()
-+	select {
-+	case err := <-result:
-+		require.ErrorIs(t, err, context.Canceled)
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("canceled submission remained blocked")
-+	}
-+	require.Equal(t, map[uint64]int{1: 1, 2: 1}, r.objectCountMap)
-+
-+	releaseOnce.Do(func() { close(release) })
-+	drained := make(chan struct{})
-```
-
-**File**: `pkg/vm/engine/tae/db/controller.go` (modified, +1/-0)
-```diff
-@@ -920,6 +920,7 @@ func (c *Controller) replayFromCheckpoints(ctx context.Context) (
- 
- 	// 2. replay all table Entries
- 	if err = ckpReplayer.ReplayCatalog(
-+		ctx,
- 		db.TxnMgr.OpenOfflineTxn(checkpointed),
- 		Phase_Open,
- 	); err != nil {
-```
-
----
-
-### Incident Patch 3: `ba102575` (2026-11-23)
-**Commit Message**: fix: drain proxy connection work during shutdown (#33104)
-
-## What type of PR is this?
-
-- [x] BUG
-- [x] Test and CI
-
-## Which issue(s) this PR fixes:
-
-Refs #32745 (main flaky CI tracker)
-Related: #32744 (4.2-dev flaky CI tracker)
-
-The observed crash was on main in [PR
-#33058](https://github.com/matrixorigin/matrixone/pull/33058). The
-4.2-dev branch uses a different Goetty version and does not contain the
-same test; this PR does not claim that the identical failure has been
-reproduced there or close either tracker.
-
-## What this PR does / why we need it:
-
-Proxy shutdown disconnected sessions without waiting for their handlers.
-A handler could then attempt disconnect cleanup after its query client
-and service runtime had been released, causing a nil-runtime panic.
-
-Make the existing connection owner cancel and drain handlers, tunnel
-pipes and in-progress transfers before releasing shared dependencies.
-Keep event delivery cancellable before it is accepted, retain
-acknowledgements after acceptance, and start both forwarding directions
-before processing traffic so an immediate `COM_QUIT` cannot publish a
-still-used backend to the connection cache. Preserve disconnect cleanup
-for in-flig
-
-**File**: `pkg/proxy/client_close_logging_test.go` (added, +121/-0)
-```diff
-@@ -0,0 +1,121 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package proxy
++package ioutil
 +
 +import (
 +	"context"
 +	"errors"
-+	"io"
-+	"net"
-+	"sync/atomic"
-+	"syscall"
++	"fmt"
++	"sort"
++	"sync"
 +	"testing"
 +	"time"
 +
-+	"github.com/fagongzi/goetty/v2"
-+	"github.com/matrixorigin/matrixone/pkg/common/log"
-+	"github.com/matrixorigin/matrixone/pkg/frontend"
-+	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/fileservice"
++	"github.com/matrixorigin/matrixone/pkg/objectio"
++	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/containers"
 +	"github.com/stretchr/testify/require"
-+	"go.uber.org/zap"
-+	"go.uber.org/zap/zapcore"
-+	"go.uber.org/zap/zaptest/observer"
 +)
 +
-+type scriptedClientCloseConn struct {
-+	net.Conn
-+	closes atomic.Int32
-+	failAt int32
-+	err    error
++type panicFetchBuffer struct {
++	*containers.BatchFreeList
++	calls, panicAt int
++	panicPutAfter  int
++	panicValue     any
++	beforePanic    func()
++	beforeFetch    func(int)
++	freshAt        int
 +}
 +
-+func (c *scriptedClientCloseConn) Close() error {
-+	count := c.closes.Add(1)
-+	_ = c.Conn.Close()
-+	if count == c.failAt {
-+		return c.err
++func (b *panicFetchBuffer) FetchWithTypes(typs []types.Type, mp *mpool.MPool) *batch.Batch {
++	b.calls++
++	if b.beforeFetch != nil {
++		b.beforeFetch(b.calls)
 +	}
-+	if count > 1 {
-+		return net.ErrClosed
++	if b.calls == b.panicAt {
++		if b.beforePanic != nil {
++			b.beforePanic()
++		}
++		panic(b.panicValue)
 +	}
-+	return nil
++	if b.calls == b.freshAt {
++		return batch.NewWithTypes(typs, mp)
++	}
++	return b.BatchFreeList.FetchWithTypes(typs, mp)
 +}
 +
-+func TestHandlerClientCloseReportsUnexpectedErrors(t *testing.T) {
-+	closeErr := errors.New("injected client transport close failure")
-+	for _, tc := range []struct {
-+		name      string
-+		failAt    int32
-+		err       error
-+		wantPhase string
-+	}{
-+		{name: "transport interrupt", failAt: 1, err: closeErr, wantPhase: "interrupt"},
-+		{name: "final cleanup", failAt: 2, err: closeErr, wantPhase: "cleanup"},
-+		{name: "reset during close", failAt: 1, err: syscall.ECONNRESET, wantPhase: "interrupt"},
-+		{name: "already closed", failAt: 1, err: net.ErrClosed},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			core, logs := observer.New(zapcore.ErrorLevel)
-+			local, peer := net.Pipe()
-+			conn := &scriptedClientCloseConn{Conn: local, failAt: tc.failAt, err: tc.err}
-+			session := goetty.NewIOSession(goetty.WithSessionConn(1, conn),
-+				goetty.WithSessionCodec(WithProxyProtocolCodec(frontend.NewSqlCodec())))
-+			h := &handler{
-+				ctx:               context.Background(),
-+				logger:            log.GetServiceLogger(zap.New(core), metadata.ServiceType_PROXY, ""),
-+				counterSet:        newCounterSet(),
-+				connectionLimiter: newConnectionLimiter(1, 1),
++func TestMergeSpillReplacementFetchError(t *testing.T) {
++	for _, mode := range []string{"accumulate", "pipeline"} {
++		t.Run(mode, func(t *testing.T) {
++			const capBytes = 8 << 20
++			mp, err := mpool.NewMPool("replacement-fetch-error", capBytes, mpool.NoFixed)
++			require.NoError(t, err)
++			defer mpool.DeleteMPool(mp)
++			fs, err := fileservice.NewMemoryFS("shared", fileservice.DisabledCacheConfig, nil)
++			require.NoError(t, err)
++			attrs := []string{"a", "b", "c"}
++			typs := []types.Type{types.T_int32.ToType(), types.T_int32.ToType(), types.T_int32.ToType()}
++			buf := &panicFetchBuffer{BatchFreeList: containers.NewBatchFreeList(typs, true)}
++			opts := []SinkerOption{WithBuffer(buf, true), WithOffHeap(), WithMemorySizeThreshold(1 << 30)}
++			if mode == "accumulate" {
++				opts = append(opts, WithDedupAll())
++			} else {
++				opts = append(opts, WithPipelineFlush())
 +			}
-+			done := make(chan error, 1)
-+			finished := make(chan struct{})
-+			t.Cleanup(func() {
-+				_ = local.Close()
-+				_ = peer.Close()
-+				select {
-+				case <-finished:
-+				case <-time.After(5 * time.Second):
-+					t.Error("handler did not stop during cleanup")
++			sinker := NewSinker(2, attrs, typs, mockFactory(nil, nil), mp, fs, opts...)
++			defer sinker.Close()
++			data := containers.MockBatch(typs, 100, 2, nil)
++			defer data.Close()
++			baseline := mp.CurrNB()
++			require.NoError(t, sinker.Write(context.Background(), containers.ToCNBatch(data)))
++			target := buf.calls + 2
++			buf.freshAt = target
++			var filler []byte
++			defer func() {
++				if filler != nil {
++					mp.Free(filler)
 +				}
-+			})
-+			go func() {
-+				defer close(finished)
-+				done <- h.handle(session)
 +			}()
-+			require.NoError(t, peer.SetReadDeadline(time.Now().Add(5*time.Second)))
-+			var header [4]byte
-+			_, err := io.ReadFull(peer, header[:])
-+			require.NoError(t, err)
-+			length := int(header[0]) | int(header[1])<<8 | int(header[2])<<16
-+			_, err = io.ReadFull(peer, make([]byte, length))
-+			require.NoError(t, err)
-+			require.NoError(t, peer.Close())
-+			select {
-+			case err = <-done:
-+				require.NoError(t, err)
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("handler did not finish after client disconnect")
++			buf.beforeFetch = func(call int) {
++				if call == target {
++					// Leave insufficient room for a block vector during PreExtend.
++					filler, err = mp.Alloc(int(capBytes-mp.CurrNB()-1024), true)
++					require.NoError(t, err)
++				}
 +			}
-+			entries := logs.FilterMessage("failed to close tcp connection").All()
-+			if tc.wantPhase == "" {
-+				require.Empty(t, entries)
-+				return
-+			}
-+			require.Len(t, entries, 1)
-+			require.Contains(t, entries[0].ContextMap()["error"], tc.err.Error())
-+			require.Equal(t, tc.wantPhase, entries[0].ContextMap()["phase"])
-+			require.NotZero(t, entries[0].ContextMap()["ConnID"])
++			err = sinker.trySpill(context.Background())
++			require.Error(t, err)
++			require.Equal(t, target, buf.calls)
++			require.NotNil(t, filler)
++			mp.Free(filler)
++			filler = nil
++			require.NoError(t, sinker.Close())
++			require.Equal(t, baseline, mp.CurrNB())
 +		})
 +	}
 +}
-```
-
-**File**: `pkg/proxy/client_conn.go` (modified, +13/-26)
-```diff
-@@ -38,6 +38,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/config"
- 	"github.com/matrixorigin/matrixone/pkg/frontend"
- 	"github.com/matrixorigin/matrixone/pkg/logservice"
-+	"github.com/matrixorigin/matrixone/pkg/logutil"
- 	"github.com/matrixorigin/matrixone/pkg/pb/query"
- 	qclient "github.com/matrixorigin/matrixone/pkg/queryservice/client"
- 	v2 "github.com/matrixorigin/matrixone/pkg/util/metric/v2"
-@@ -594,7 +595,7 @@ func (c *clientConn) HandleEvent(ctx context.Context, e IEvent, resp chan<- []by
- 	return nil
- }
- 
--func (c *clientConn) sendErr(err error, resp chan<- []byte) {
-+func (c *clientConn) sendErr(ctx context.Context, err error, resp chan<- []byte) {
- 	errCode, sqlState, errMsg := frontend.RewriteError(err, "")
- 	payload := c.mysqlProto.MakeErrPayload(
- 		errCode, sqlState, errMsg)
-@@ -603,7 +604,7 @@ func (c *clientConn) sendErr(err error, resp chan<- []byte) {
- 		SequenceID: 1,
- 		Payload:    payload,
- 	}
--	sendResp(packetToBytes(r), resp)
-+	sendRespContext(ctx, packetToBytes(r), resp)
- }
- 
- func (c *clientConn) connAndExec(
-@@ -628,7 +629,7 @@ func (c *clientConn) connAndExec(
- 	}
- 	if err != nil {
- 		if resp != nil {
--			c.sendErr(err, resp)
-+			c.sendErr(ctx, err, resp)
- 		}
- 		return err
- 	}
-@@ -640,7 +641,7 @@ func (c *clientConn) connAndExec(
- 	if err != nil {
- 		c.log.Error("failed to connect to backend server", zap.Error(err))
- 		if resp != nil {
--			c.sendErr(err, resp)
-+			c.sendErr(ctx, err, resp)
- 		}
- 		return err
- 	}
-@@ -650,7 +651,7 @@ func (c *clientConn) connAndExec(
- 		c.log.Error("failed to connect to cn to handle event",
- 			zap.String("query", stmt), zap.String("error", string(r)))
- 		if resp != nil {
--			sendResp(r, resp)
-+			sendRespContext(ctx, r, resp)
- 		}
- 		return moerr.NewInternalErrorNoCtx("access error")
- 	}
-@@ -783,19 +784,11 @@ func recordSetVarStmt(stmts *[]string, stmtMap map[string]struct{}, stmt string)
- 	*stmts = append(*stmts, stmt)
- }
- 
--func (c *clientConn) handleQuitEvent(ctx context.Context) error {
--	return c.handleQuitEventInternal(ctx, true)
--}
--
- // handleQuitCommand handles an intercepted COM_QUIT while c2s is synchronously
- // blocked waiting for the event notification. Sealing is sufficient here: the
- // pipe cannot touch the backend again before it is notified, and it terminates
- // immediately afterwards.
- func (c *clientConn) handleQuitCommand(ctx context.Context) error {
--	return c.handleQuitEventInternal(ctx, false)
--}
--
--func (c *clientConn) handleQuitEventInternal(ctx context.Context, waitClientPipe bool) error {
- 	c.quit.once.Do(func() {
- 		csp, scp := c.tun.getPipes()
- 		discardBackend := func() {
-@@ -826,12 +819,6 @@ func (c *clientConn) handleQuitEventInternal(ctx context.Context, waitClientPipe
- 				abort(err)
- 				return
- 			}
--			if waitClientPipe {
--				if err := csp.waitStopped(pauseCtx); err != nil {
--					abort(err)
--					return
--				}
--			}
- 		}
- 		if scp != nil {
- 			if err := scp.pause(pauseCtx); err != nil {
-@@ -907,14 +894,14 @@ func (c *clientConn) handleUpgradeEvent(
- 	if !c.clientInfo.isSuperTenant() {
- 		err := moerr.NewInternalErrorNoCtx("do not have privilege to execute the statement")
- 		c.log.Error("failed to exec upgrade event", zap.Error(err))
--		c.sendErr(err, resp)
-+		c.sendErr(ctx, err, resp)
- 		return err
- 	}
- 
- 	servers, err := c.router.AllServers(c.sid)
- 	if err != nil {
- 		c.log.Error("failed to select CN server", zap.Error(err))
--		c.sendErr(err, resp)
-+		c.sendErr(ctx, err, resp)
- 		return err
- 	}
- 
-@@ -926,7 +913,7 @@ func (c *clientConn) handleUpgradeEvent(
- 		cid, err := c.genConnID()
- 		if err != nil {
- 			c.log.Error("failed to generate conn ID for upgrade query", zap.Error(err))
--			c.sendErr(err, resp)
-+			c.sendErr(ctx, err, resp)
- 			return err
- 		}
- 		cn.connID = cid
-@@ -935,12 +922,12 @@ func (c *clientConn) handleUpgradeEvent(
- 		// It everything is ok, send ok response at last out of the loop.
- 		if err := c.connAndExec(ctx, cn, e.stmt, nil, protocolMemoryBackground); err != nil {
- 			c.log.Error("failed to execute upgrade query", zap.Error(err))
--			c.sendErr(err, resp)
-+			c.sendErr(ctx, err, resp)
- 			return err
- 		}
- 	}
- 	if resp != nil {
--		sendResp(makeOKPacket(8), resp)
-+		sendRespContext(ctx, makeOKPacket(8), resp)
- 	}
- 	return nil
- }
-@@ -950,8 +937,8 @@ func (c *clientConn) Close() error {
- 	if c.mysqlProto != nil {
- 		tcpConn := c.mysqlProto.GetTcpConnection()
- 		if tcpConn != nil {
--			if err := tcpConn.Close(); err != nil {
--				c.log.Error("failed to close tcp connection", zap.Error(err))
-+			if err := tcpConn.Close(); err != nil && !logutil.IsExpectedConnectionCloseError(err) {
-+				c.log.Error("failed to close tcp connection", zap.String("phase", "cleanup"), zap.Error(err))
- 			}
- 		}
- 		c.mysqlProto.Close()
-```
-
-**File**: `pkg/proxy/conn_cache_test.go` (modified, +4/-7)
-```diff
-@@ -1557,6 +1557,7 @@ func TestPreparedShortConnectionQuitProductionPath(t *testing.T) {
- 				resourcesClosed = true
- 				_ = clientRemote.Close()
- 				_ = tun.Close()
-+				tun.workers.Wait()
- 				clientCleanup()
- 			}
- 			defer closeGenerationResources()
-@@ -1599,20 +1600,16 @@ func TestPreparedShortConnectionQuitProductionPath(t *testing.T) {
- 			go func() {
- 				for {
- 					select {
--					case event, ok := <-tun.reqC:
--						if !ok {
--							eventDone <- nil
--							return
--						}
-+					case event := <-tun.reqC:
- 						if err := client.HandleEvent(ctx, event, tun.respC); err != nil {
- 							eventDone <- err
- 							return
- 						}
- 						if _, ok := event.(*quitEvent); ok {
- 							close(quitHandled)
- 						}
--					case <-ctx.Done():
--						eventDone <- ctx.Err()
-+					case <-tun.ctx.Done():
-+						eventDone <- tun.ctx.Err()
- 						return
- 					}
- 				}
-```
-
-**File**: `pkg/proxy/event.go` (modified, +7/-5)
-```diff
-@@ -80,16 +80,18 @@ func (e *baseEvent) wait() {
- 	<-e.waitC
- }
- 
--// sendReq sends an event to event channel.
--func sendReq(e IEvent, c chan<- IEvent) {
--	c <- e
--}
--
- // sendResp receives an event response from the channel.
- func sendResp(r []byte, c chan<- []byte) {
- 	c <- r
- }
- 
-+func sendRespContext(ctx context.Context, r []byte, c chan<- []byte) {
-+	select {
-+	case c <- r:
-+	case <-ctx.Done():
-+	}
++
++type blockingOwnershipSinker struct {
++	mockFileSinker
++	started chan struct{}
++	release chan struct{}
++	rows    chan int
 +}
 +
- // makeEvent parses an event from message bytes. If we got no
- // supported event, just return nil. If the second return value
- // is true, means that the message has been consumed completely,
-```
-
-**File**: `pkg/proxy/handler.go` (modified, +64/-67)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"context"
- 	"errors"
- 	"fmt"
-+	"io"
- 	"net"
- 
- 	"github.com/fagongzi/goetty/v2"
-@@ -33,6 +34,7 @@ import (
- 	moconfig "github.com/matrixorigin/matrixone/pkg/config"
- 	"github.com/matrixorigin/matrixone/pkg/frontend"
- 	"github.com/matrixorigin/matrixone/pkg/logservice"
-+	"github.com/matrixorigin/matrixone/pkg/logutil"
- 	"github.com/matrixorigin/matrixone/pkg/queryservice/client"
- 	v2 "github.com/matrixorigin/matrixone/pkg/util/metric/v2"
- )
-@@ -282,11 +284,38 @@ func (h *handler) handle(c goetty.IOSession) error {
- 		tunnelOptions = append(tunnelOptions, withCacheReuseBarrier())
- 	}
- 	t := newTunnel(h.ctx, h.logger, h.counterSet, tunnelOptions...)
-+	var cc ClientConn
-+	var sc ServerConn
-+	var st *stopper.Stopper
- 	defer func() {
-+		if cc != nil && cc.RawConn() != nil {
-+			if err := cc.RawConn().Close(); err != nil && !logutil.IsExpectedConnectionCloseError(err) {
-+				h.logger.Error("failed to close tcp connection", zap.Uint32("ConnID", cc.ConnID()), zap.String("phase", "interrupt"), zap.Error(err))
-+			}
-+		}
- 		_ = t.Close()
--		// This defer was installed before the client/server and event-handler
--		// cleanup defers, so reaching it proves the old tunnel generation can no
--		// longer touch a backend that is about to be reused.
-+		if st != nil {
-+			st.Stop()
-+		}
-+		if sc != nil {
-+			cached := false
-+			if clientConn, ok := cc.(*clientConn); ok && h.connCache != nil {
-+				cached = clientConn.isConnCached()
-+			}
-+			if !cached {
-+				serverC := t.getServerConn()
-+				if serverC == nil {
-+					serverC = sc
-+				}
-+				_ = serverC.Close()
-+			}
-+		}
-+		// A cached backend cannot be reused and client state cannot be released
-+		// until all forwarding and transfer work for this tunnel has stopped.
-+		t.workers.Wait()
-+		if cc != nil {
-+			_ = cc.Close()
-+		}
- 		t.markCacheReuseReady()
- 	}()
- 
-@@ -312,11 +341,10 @@ func (h *handler) handle(c goetty.IOSession) error {
- 		return err
- 	}
- 	h.logger.Debug("client conn created")
--	defer func() { _ = cc.Close() }()
- 
- 	// client builds connections with a best CN server and returns
- 	// the server connection.
--	sc, err := cc.BuildConnWithServer(h.ctx, "")
-+	sc, err = cc.BuildConnWithServer(h.ctx, "")
- 	if err != nil {
- 		if isConnEndErr(err) {
- 			return nil
-@@ -333,30 +361,6 @@ func (h *handler) handle(c goetty.IOSession) error {
- 		return err
- 	}
- 	h.logger.Debug("server conn created")
--	defer func() {
--		// If the connCache is nil, means the connection cached feature is not
--		// enabled. Do close the server connection if the connection cache
--		// feature is not enabled.
--		if h.connCache == nil {
--			_ = sc.Close()
--			return
--		}
--		// connCache enabled: only keep backend connection alive when it has
--		// been cached successfully.
--		if clientConn, ok := cc.(*clientConn); ok && clientConn.isConnCached() {
--			return
--		}
--		serverC := t.getServerConn()
--		if serverC == nil {
--			serverC = sc
--		}
--		if serverC != nil {
--			// This connection was not admitted to the cache. A protocol QUIT can
--			// wait indefinitely for a broken CN to close its side; direct Close is
--			// the terminal ownership edge and also removes connManager state.
--			_ = serverC.Close()
--		}
--	}()
- 
- 	goId := goid.Get()
- 
-@@ -368,17 +372,13 @@ func (h *handler) handle(c goetty.IOSession) error {
- 		zap.Int64("goId", goId),
- 	)
- 
--	st := stopper.NewStopper("proxy-conn-handle", stopper.WithLogger(h.logger.RawLogger()))
--	defer st.Stop()
-+	st = stopper.NewStopper("proxy-conn-handle", stopper.WithLogger(h.logger.RawLogger()))
- 	// Starts the event handler go-routine to handle the events comes from tunnel data flow,
- 	// such as, kill connection event.
- 	if err := st.RunNamedTask("event-handler", func(ctx context.Context) {
- 		for {
- 			select {
--			case e, ok := <-t.reqC:
--				if !ok {
--					return
--				}
-+			case e := <-t.reqC:
- 				if err := cc.HandleEvent(ctx, e, t.respC); err != nil {
- 					h.logger.Error("failed to handle event",
- 						zap.Any("event", e), zap.Error(err))
-@@ -403,15 +403,33 @@ func (h *handler) handle(c goetty.IOSession) error {
- 	}
- 
- 	if err := t.run(cc, sc); err != nil {
-+		if h.ctx.Err() != nil {
-+			h.cleanupBackendOnClientDisconnect(io.EOF, cc, t)
-+		}
- 		return err
- 	}
-+	return h.waitForTunnel(cc, t, c.ID(), goId)
++type keyRecordingSinker struct {
++	mockFileSinker
++	keys []int64
 +}
++
++func (s *keyRecordingSinker) Sink(_ context.Context, bat *batch.Batch) error {
++	s.keys = append(s.keys, vector.MustFixedColNoTypeCheck[int64](bat.Vecs[0])...)
++	return nil
++}
++
++func TestMergeSpillResetKeepsNewData(t *testing.T) {
++	for _, mode := range []string{"accumulate", "pipeline"} {
++		t.Run(mode, func(t *testing.T) {
++			proc := testutil.NewProc(t)
++			fs, err := fileservice.NewMemoryFS("shared", fileservice.DisabledCacheConfig, nil)
++			require.NoError(t, err)
++			attrs := []string{"key"}
++			typs := []types.Type{types.T_int64.ToType()}
++			buf := &panicFetchBuffer{BatchFreeList: containers.NewBatchFreeList(typs, true)}
++			file := &keyRecordingSinker{}
++			opts := []SinkerOption{WithBuffer(buf, true), WithMemorySizeThreshold(1 << 30)}
++			if mode == "accumulate" {
++				opts = append(opts, WithDedupAll())
++			} else {
++				opts = append(opts, WithPipelineFlush())
++			}
++			sinker := NewSinker(0, attrs, typs, func(*mpool.MPool, fileservice.FileService) FileSinker { return file }, proc.Mp(), fs, opts...)
++			defer sinker.Close()
++			input := batch.NewWithTypes(typs, proc.Mp())
++			defer i
+```
+
+**File**: `pkg/objectio/ioutil/sinker_stream_error_test.go` (modified, +17/-5)
+```diff
+@@ -32,11 +32,15 @@ import (
+ type trackingStreamSinker struct {
+ 	received *batch.Batch
+ 	err      error
++	panicErr error
+ 	rows     int
+ }
  
-+func (h *handler) waitForTunnel(cc ClientConn, t *tunnel, sessionID uint64, goId int64) error {
-+	var err error
- 	select {
-+	case err = <-t.errC:
- 	case <-h.ctx.Done():
--		return h.ctx.Err()
--	case err := <-t.errC:
--		return h.handleTunnelErr(err, cc, t, c.ID(), goId)
-+		// Preserve an already-published transport error over a later stop.
-+		select {
-+		case err = <-t.errC:
-+		default:
-+			err = h.ctx.Err()
-+		}
+ func (s *trackingStreamSinker) Sink(_ context.Context, b *batch.Batch) error {
+ 	s.received = b
++	if s.panicErr != nil {
++		panic(s.panicErr)
 +	}
-+	if contextErr := h.ctx.Err(); contextErr != nil && errors.Is(err, contextErr) {
-+		// A pipe can label its parent's cancellation as a server disconnect;
-+		// it does not prove that a forwarded statement has stopped on the CN.
-+		h.cleanupBackendOnClientDisconnect(io.EOF, cc, t)
-+		return err
+ 	if s.err != nil {
+ 		return s.err
  	}
-+	r
-```
-
-**File**: `pkg/proxy/handler_test.go` (modified, +18/-9)
-```diff
-@@ -40,6 +40,9 @@ import (
- 	"github.com/lni/goutils/leaktest"
- 	"github.com/prometheus/client_golang/prometheus/testutil"
- 	"github.com/stretchr/testify/require"
-+	"go.uber.org/zap"
-+	"go.uber.org/zap/zapcore"
-+	"go.uber.org/zap/zaptest/observer"
+@@ -52,17 +56,20 @@ func (*trackingStreamSinker) Close() error { return nil }
  
- 	"github.com/matrixorigin/matrixone/pkg/clusterservice"
- 	"github.com/matrixorigin/matrixone/pkg/common/log"
-@@ -219,9 +222,10 @@ func TestHandler_Handle(t *testing.T) {
- 	}()
- 	mc.ForceRefresh(true)
- 
--	// start proxy.
--	s, err := NewServer(ctx, cfg, WithRuntime(runtime.DefaultRuntime()),
--		WithHAKeeperClient(hc))
-+	// Capture the proxy's close diagnostics from construction, before it accepts connections.
-+	core, logs := observer.New(zapcore.ErrorLevel)
-+	proxyRuntime := runtime.NewRuntime(metadata.ServiceType_PROXY, "", zap.New(core))
-+	s, err := NewServer(ctx, cfg, WithRuntime(proxyRuntime), WithHAKeeperClient(hc))
- 	defer func() {
- 		err := s.Close()
- 		require.NoError(t, err)
-@@ -261,6 +265,9 @@ func TestHandler_Handle(t *testing.T) {
- 
- 	require.Equal(t, int64(1), s.counterSet.connAccepted.Load())
- 	require.Equal(t, int64(1), s.counterSet.connTotal.Load())
-+	require.NoError(t, db.Close())
-+	require.Eventually(t, func() bool { return s.counterSet.connTotal.Load() == 0 }, 5*time.Second, 10*time.Millisecond)
-+	require.Empty(t, logs.FilterMessage("failed to close tcp connection").All())
- }
- 
- func TestHandlerCurrentConnections(t *testing.T) {
-@@ -1203,9 +1210,10 @@ func TestDisconnectCleanupSealsMigrationBeforeCapture(t *testing.T) {
- 	tun.mu.sc = current
- 	killed := make(chan ServerConn, 1)
- 	cc := &mockClientConn{killFn: func(sc ServerConn) error { killed <- sc; return nil }}
--	done := make(chan bool, 1)
-+	done := make(chan struct{}, 1)
- 	go func() {
--		done <- h.cleanupBackendOnClientDisconnect(withCode(syscall.ECONNRESET, codeClientDisconnect), cc, tun)
-+		h.cleanupBackendOnClientDisconnect(withCode(syscall.ECONNRESET, codeClientDisconnect), cc, tun)
-+		close(done)
- 	}()
- 	<-entered
- 	// The handler must complete terminal Close before selecting its backend.
-@@ -1219,7 +1227,7 @@ func TestDisconnectCleanupSealsMigrationBeforeCapture(t *testing.T) {
- 	require.ErrorIs(t, tun.replaceServerConn(nil, replacement, false), errPipeClosed)
- 	require.True(t, replacementClosed)
- 	releaseWaiter()
--	require.True(t, <-done)
-+	<-done
- 	require.Same(t, current, <-killed)
- 	require.Same(t, current, tun.getServerConn())
- }
-@@ -1249,9 +1257,10 @@ func TestDisconnectCleanupClosesBackendBeforeNotification(t *testing.T) {
- 		return nil
- 	}}
- 
--	done := make(chan bool, 1)
-+	done := make(chan struct{}, 1)
- 	go func() {
--		done <- h.cleanupBackendOnClientDisconnect(withCode(io.EOF, codeClientDisconnect), cc, tun)
-+		h.cleanupBackendOnClientDisconnect(withCode(io.EOF, codeClientDisconnect), cc, tun)
-+		close(done)
- 	}()
- 
- 	require.Same(t, current, <-notificationStarted)
-@@ -1261,7 +1270,7 @@ func TestDisconnectCleanupClosesBackendBeforeNotification(t *testing.T) {
- 		t.Fatal("backend close waited for control-plane notification")
- 	}
- 	release()
--	require.True(t, <-done)
-+	<-done
- }
- 
- func TestHandler_handleTunnelErrCleansPlainInFlightEOF(t *testing.T) {
-```
-
-**File**: `pkg/proxy/mysql_conn_buf.go` (modified, +17/-9)
-```diff
-@@ -16,6 +16,7 @@ package proxy
- 
- import (
- 	"bufio"
-+	"context"
- 	"fmt"
- 	"io"
- 	"net"
-@@ -204,26 +205,30 @@ func (b *msgBuf) preRecv() (int, error) {
- // mechanism.
- // The first return value is true if the command is handled, means it does not need
- // to be sent through tunnel anymore; false otherwise.
--// The second return value is true means that the transfer happened.
--func (b *msgBuf) consumeClient(msg []byte) bool {
-+func (b *msgBuf) consumeClient(ctx context.Context, msg []byte) (bool, error) {
- 	if b.reqC == nil {
--		return false
-+		return false, nil
- 	}
- 	e, r := makeEvent(msg, b)
- 	if e == nil {
--		return false
-+		return false, nil
- 	}
- 
--	// send this event to the request channel.
--	sendReq(e, b.reqC)
-+	// Once delivered, the event handler owns the acknowledgement. Before
-+	// delivery, cancellation must release a sender whose handler has stopped.
-+	select {
-+	case b.reqC <- e:
-+	case <-ctx.Done():
-+		return false, ctx.Err()
-+	}
- 
- 	// after send, wait the event finished.
- 	e.wait()
- 
- 	// We cannot write to b.src directly here. The response has
- 	// to go to the server conn buf, and lock writeMu then
- 	// write to client.
--	return r
-+	return r, nil
- }
- 
- func (b *msgBuf) debugLogs(data []byte, dataLeft int) {
-@@ -252,7 +257,7 @@ func (b *msgBuf) flushBufDst() error {
- 
- // sendTo sends the data in buffer to destination. handled is true when the
- // complete client command was consumed by the proxy event path instead.
--func (b *msgBuf) sendTo(dst io.Writer) (handled bool, err error) {
-+func (b *msgBuf) sendTo(ctx context.Context, dst io.Writer) (handled bool, err error) {
- 	l, err := b.preRecv()
- 	if err != nil {
- 		return false, err
-@@ -289,7 +294,10 @@ func (b *msgBuf) sendTo(dst io.Writer) (handled bool, err error) {
- 	b.debugLogs(b.buf[readPos:writePos], dataLeft)
- 
- 	if dataLeft == 0 && b.name == connClientName {
--		handled = b.consumeClient(b.buf[readPos:writePos])
-+		handled, err = b.consumeClient(ctx, b.buf[readPos:writePos])
-+		if err != nil {
-+			return false, err
-+		}
- 		// means the query has been handled
- 		if handled {
- 			return true, nil
-```
-
-**File**: `pkg/proxy/mysql_conn_buf_test.go` (modified, +3/-2)
-```diff
-@@ -15,6 +15,7 @@
- package proxy
- 
- import (
-+	"context"
- 	"math"
- 	"net"
- 	"testing"
-@@ -182,7 +183,7 @@ func TestMySQLConnSend(t *testing.T) {
- 			require.Equal(t, "ect 1", string(res[:n]))
- 		}()
- 		d1 := newMySQLConn("source", dst1, 8, nil, nil, false, 0)
--		handled, err := d1.sendTo(src2)
-+		handled, err := d1.sendTo(context.Background(), src2)
- 		require.NoError(t, err)
- 		require.False(t, handled)
- 	})
-@@ -208,7 +209,7 @@ func TestMySQLConnSend(t *testing.T) {
- 			require.Equal(t, q, string(res[5:n]))
- 		}()
- 		d1 := newMySQLConn("source", dst1, 30, nil, nil, false, 0)
--		handled, err := d1.sendTo(src2)
-+		handled, err := d1.sendTo(context.Background(), src2)
- 		require.NoError(t, err)
- 		require.False(t, handled)
- 	})
+ func TestStreamingSpillReleasesMergeBuffer(t *testing.T) {
+ 	for _, offHeap := range []bool{false, true} {
+-		for _, fail := range []bool{false, true} {
++		for _, mode := range []string{"success", "error", "panic"} {
+ 			for _, rows := range []int{100, int(objectio.BlockMaxRows)} {
+-				t.Run(fmt.Sprintf("offHeap=%t/fail=%t/rows=%d", offHeap, fail, rows), func(t *testing.T) {
++				t.Run(fmt.Sprintf("offHeap=%t/mode=%s/rows=%d", offHeap, mode, rows), func(t *testing.T) {
+ 					proc := testutil.NewProc(t)
+ 					fs, err := fileservice.NewMemoryFS("shared", fileservice.DisabledCacheConfig, nil)
+ 					require.NoError(t, err)
+ 					attrs, typs, _ := mockSchema(3, 2)
+ 					wantErr := errors.New("injected stream sink failure")
+ 					file := &trackingStreamSinker{}
+-					if fail {
++					switch mode {
++					case "error":
+ 						file.err = wantErr
++					case "panic":
++						file.panicErr = wantErr
+ 					}
+ 					opts := []SinkerOption{WithMemorySizeThreshold(1)}
+ 					if offHeap {
+@@ -74,10 +81,15 @@ func TestStreamingSpillReleasesMergeBuffer(t *testing.T) {
+ 					defer data.Close()
+ 					beforeBytes, beforeObjects := proc.Mp().OnHeapOutstanding()
+ 					beforeOffHeap := proc.Mp().CurrNB()
+-					err = sinker.Write(context.Background(), containers.ToCNBatch(data))
+-					if fail {
++					if mode == "panic" {
++						require.PanicsWithValue(t, wantErr, func() {
++							_ = sinker.Write(context.Background(), containers.ToCNBatch(data))
++						})
++					} else if mode == "error" {
++						err = sinker.Write(context.Background(), containers.ToCNBatch(data))
+ 						require.ErrorIs(t, err, wantErr)
+ 					} else {
++						err = sinker.Write(context.Background(), containers.ToCNBatch(data))
+ 						require.NoError(t, err)
+ 						require.Equal(t, rows, file.rows)
+ 					}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33129** (2026-11-24): Return fileservice read buffer allocation errors (@iamlinjunhong)
-- **PR #33128** (2026-11-24): fix(disttae): tie insert logtail buffers to snapshot lifetime (@LeftHandCold)
-- **PR #33122** (2026-11-24): [4.2-dev] test(morpc): stabilize blackholed timeout tests (@XuPeng-SH)
-- **PR #33114** (2026-11-23): test(embed): start publication lock test transactions fresh (@fengttt)
-- **PR #33111** (2026-11-24): fix(embed): shorten test unix socket paths (@XuPeng-SH)
-- **PR #33110** (2026-11-23): feat(plan): plan DML on FULLTEXT/vector-indexed tables with the new DML planner (@cpegeric)
+- **PR #33491** (2026-11-30): ci: enable capacity-aware UT Coverage for main and 4.2-dev PRs (@XuPeng-SH)
+- **PR #33487** (2026-11-30): ci: enable the Python UDF wheel cache in Shanghai Coverage (@XuPeng-SH)
+- **PR #33473** (2026-11-30): perf(mpool): support sampling allocation stacks while preserving profile totals (@iamlinjunhong)
+- **PR #33464** (2026-11-30): perf(vector): SIMD min/max and word-at-a-time NULLs (#33463) (@fengttt)
+- **PR #33461** (2026-11-30): fix(lock): preserve lock scope on bookkeeping exhaustion (@XuPeng-SH)
+- **PR #33460** (2026-11-30): fix(lockservice): let async waiter notifications proceed on a full queue (@XuPeng-SH)
 
 ---
 
@@ -4661,55 +3979,43 @@ for in-flig
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prepare): never allocate for parameter binding after the first execution
+## X. function): return row-local NULL for fractional powers of negative bases
 
 **RULE**:
-When implementing operations in `pkg/container/vector/vector.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/frontend/authenticate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32c9bc65`: prepare): never allocate for parameter binding after the first execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e75a4d2c`: function): return row-local NULL for fractional powers of negative bases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/container/vector/vector.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/frontend/authenticate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// WindowInto is Window into a descriptor the caller already holds: w becomes a
-// read-only reference to [start, end) of v's memory without allocating a new
-// Vector. w must be read-only (a reference or a zero Vector); whatever it
-// referenced before is dropped.
-func (v *Vector) WindowInto(w *Vector, start, end int) error {
-	if !w.IsReadOnly() {
-		return moerr.NewInternalErrorNoCtx("vector window target owns memory")
+	sqlMode := sessionSQLModeForParser(ses)
+		body = encodeSQLUdfDefinitionBody(cf.Body, sqlMode)
+		sqlMode:  sqlMode,
+// Store definition metadata only when the body binds POW itself. Calls to
+// other SQL functions are bound with the callee's own persisted policy.
+func encodeSQLUdfDefinitionBody(body, sqlMode string) string {
+	if plan2.SQLUdfBodyReferencesPower(body, sqlMode) {
+		return function.EncodeSQLUdfBody(body)
 	}
-	if !v.validWindowRange(start, end, false) {
-		return moerr.NewInvalidInputNoCtx("invalid vector window")
-	}
-	v.readOnlyWindowInto(w, start, end)
-	return nil
+	return body
 }
 
-	w := &Vector{}
-	v.readOnlyWindowInto(w, start, end)
-	return w
-}
-
-func (v *Vector) readOnlyWindowInto(w *Vector, start, end int) {
-	*w = Vector{typ: v.typ, class: v.class, length: end - start, sorted: v.sorted}
-		return
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	w := &Vector{typ: v.typ, class: v.class, length: end - start, sorted: v.sorted}
-		return w
-	return w
+		body = cf.Body
+		sqlMode:  sessionSQLModeForParser(ses),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32c9bc65` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e75a4d2c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

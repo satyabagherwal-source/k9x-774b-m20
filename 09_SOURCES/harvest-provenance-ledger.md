@@ -14600,3 +14600,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-11-30T07:54:25.009Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `15183b35` | Multi-dimensional audit evidence | 2026-11-30T07:54:33.952Z |
 | `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-11-30T08:08:27.181Z |
+| `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `6a55ed0f` | Multi-dimensional audit evidence | 2026-11-30T08:26:46.345Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `98b20975` | Multi-dimensional audit evidence | 2026-11-30T08:26:52.710Z |
+| `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-11-30T08:27:34.078Z |

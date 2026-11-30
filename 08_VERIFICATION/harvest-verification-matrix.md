@@ -14567,3 +14567,6 @@
 | `CYCLE-20261130-2JQK` | `2026-11-30T07:54:25.004Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`81bc4565...`) |
 | `CYCLE-20261130-2QN0` | `2026-11-30T07:54:33.948Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11344` | Yes (`6dfe6056...`) |
 | `CYCLE-20261130-KLK8` | `2026-11-30T08:08:27.176Z` | `Cloudflare/clef` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md` | Yes (`74a10c5e...`) |
+| `CYCLE-20261130-85OK` | `2026-11-30T08:26:46.340Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11345` | Yes (`ef790ce4...`) |
+| `CYCLE-20261130-8ALD` | `2026-11-30T08:26:52.705Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11346` | Yes (`8bd1c670...`) |
+| `CYCLE-20261130-96IH` | `2026-11-30T08:27:34.073Z` | `Cloudflare/clef-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md` | Yes (`8b29759d...`) |

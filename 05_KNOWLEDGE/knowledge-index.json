@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T08:08:32.846Z",
+  "last_updated": "2026-11-30T08:27:41.388Z",
   "total_verified_learnings": 9160,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27829,
+  "total_items": 27835,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215399,7 +215399,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "df009af6ef6635fce892e982019b24d30a7d5de014213e98e10d15d50c00106d",
+      "content_hash": "8b29759d1ae16d2ec65eeae4e6a3d4e89a8718a1515f10783264e5dd976d4280",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "promoted_rules": [],
@@ -215408,7 +215408,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T17:14:50.156Z",
+      "verified_at": "2026-11-30T08:27:33.707Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215425,9 +215425,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "repository": "Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "c65795a9f3c66421d5d52ca97239971aaac49fc13b227269d41ef86ba653edb1",
+      "content_hash": "43ef3e4061656ec44e27bb53a9399d4b1a76ec22522d84e051492744cff6b7ab",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T17:14:50.655Z"
+      "persisted_at": "2026-11-30T08:27:34.414Z"
     },
     "learn-github-salvo-rs-salvo": {
       "learning_id": "learn-github-salvo-rs-salvo",
@@ -215785,9 +215785,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea3d97e520c11f900dabeaaecb7839518137ecfeef2dfb29cac3ea23fa1533d8",
+      "content_hash": "ea863a01f6c152e471ae3efc08858407c902a26b5a4664349b36ae72e8223f1d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T17:15:10.290Z"
+      "persisted_at": "2026-11-30T08:27:37.828Z"
     },
     "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs": {
       "item_id": "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs",
@@ -224569,8 +224569,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "65405331",
-      "content_hash": "744628ed137ea45f43a2f2557fc05d11eb71f07e32ca3c6b85c8d870fe0516c4",
+      "source_version": "98b20975",
+      "content_hash": "8bd1c6707e4557cdb996d28df2cbe82d4131ecc077b1a9c891998e46b5f0a822",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -224633,6 +224633,11 @@
           "number": 11247,
           "title": "handle decimal256 in switches that left it out (#10181 Step 9), consolidate all",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11346,
+          "title": "return row-local NULL for fractional powers of negative bases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224640,7 +224645,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T15:46:02.432Z",
+      "verified_at": "2026-11-30T08:26:52.378Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224682,10 +224687,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-technical-construction-intelligence-matrixorigin-matrixon.md",
       "title": "Technical Construction Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "8b1e884e",
-      "content_hash": "f55660397d33912f119497a47b65ba2193c6bffd93c29b1da272d0477d097689",
+      "source_version": "98b20975",
+      "content_hash": "4270ec0d6837f0f1102375095aad4a5e900efa043f19824b97bc696ca2a2e7d7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T06:55:19.281Z"
+      "persisted_at": "2026-11-30T08:26:53.389Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone",
@@ -224694,10 +224699,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "b1999539",
-      "content_hash": "fd83183d26b01841650c416a41dc386b792e549141cdaf6b1a1883b9012ef8dd",
+      "source_version": "98b20975",
+      "content_hash": "67016439dae4b7ca6ab6dfb2423ee6c7b5e43ba961329c01ac00ed5c9a4c1462",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:50:19.000Z"
+      "persisted_at": "2026-11-30T08:26:53.665Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -254136,9 +254141,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "49679a672b8e697b52403f3c9ea55bd1d1438eb0f6eec98b21d110d278c1852c",
+      "content_hash": "5c9f8865e9d332f4d3c1e9f3b6cab7627475aa6b73dc3804c27d7c689526277f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T15:51:28.621Z"
+      "persisted_at": "2026-11-30T08:27:41.388Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -289862,8 +289867,8 @@
       "slug": "dragonflyoss-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflyoss/dragonfly",
-      "source_version": "6ec85c29",
-      "content_hash": "775e5e151d1556aed28aad0c02d12d35fa494e18ac7d5317c4b0a9172e7a3c09",
+      "source_version": "6a55ed0f",
+      "content_hash": "ef790ce4014d774c714daf050a17794af304f50c31ac2bfb79bbd9b501707636",
       "dossier_path": "07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
       "promoted_rules": [
@@ -289886,6 +289891,11 @@
           "number": 10852,
           "title": "add StatImageManifest and AnnounceImageManifest",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11345,
+          "title": "find the task on the seed peer when the scheduler has no available p",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289893,7 +289903,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T07:39:24.269Z",
+      "verified_at": "2026-11-30T08:26:46.010Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289935,10 +289945,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-content-information-intelligence-dragonflyoss-dragonfly-c.md",
       "title": "Content & Information Intelligence: dragonflyoss/dragonfly Core Invariants",
       "repository": "dragonflyoss/dragonfly",
-      "source_version": "6ec85c29",
-      "content_hash": "8539c5544e77ef89c15a499a26335f3191c8f46fae0a4310c3953d87053f0867",
+      "source_version": "6a55ed0f",
+      "content_hash": "8d7a805bf85bd53227828753afe5c1dfa12ab113ece5fc5c96f97d53dd04f15b",
       "domain_letter": "I",
-      "persisted_at": "2026-11-27T07:39:25.013Z"
+      "persisted_at": "2026-11-30T08:26:47.021Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly",
@@ -289947,10 +289957,10 @@
       "relative_path": "08_VERIFICATION/dragonflyoss-dragonfly-verification-protocol-empirical-defect-shield-for-dragonf.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflyoss/dragonfly",
       "repository": "dragonflyoss/dragonfly",
-      "source_version": "6ec85c29",
-      "content_hash": "6315d53295247fce6076c6789d8f851b5aa21a9015d9b53626d0b1bad75ef565",
+      "source_version": "6a55ed0f",
+      "content_hash": "f969e302567a4dd58ac8583ef1f0eaa4eceba9019c4da660e6f3cdc692415a96",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T07:39:25.230Z"
+      "persisted_at": "2026-11-30T08:26:47.296Z"
     },
     "learn-huggingface-xingchen-agi-xing4-0-29b-a4b": {
       "learning_id": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
@@ -290011,9 +290021,9 @@
       "title": "Content & Information Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
       "repository": "dragonflyoss-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "60503e23299405d0f96a52a4254d81917244f267aa4582f899a67215a173c128",
+      "content_hash": "0bac8c1b5c13b320db707fee135d5ae1cc5b9bc2713614d7827c55bc571138d6",
       "domain_letter": "I",
-      "persisted_at": "2026-11-27T07:39:29.249Z"
+      "persisted_at": "2026-11-30T08:27:39.023Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly-learnin",
@@ -290023,9 +290033,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflyoss-dragonfly-learnings",
       "repository": "dragonflyoss-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "67d3767fb73bf05df9387696604ca2a38e7e1011530a5f9d59e51653eb3ca2ba",
+      "content_hash": "0dcb6deccd6035d8d9a615f49b6a7dd076e130eea697aa22235ef6041aa0657e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T07:39:29.467Z"
+      "persisted_at": "2026-11-30T08:27:39.308Z"
     },
     "learn-huggingface-supersoniclabs-julia-1": {
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
@@ -332049,9 +332059,9 @@
       "title": "Technical Construction Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "357eb287d307a77be9657a58192965e0dbde0bd0e05a743b1c4167cdfe8c147e",
+      "content_hash": "caa053fd1e9d3090d7a16404689eedf19b2362611a33045ee1290e4db817fe60",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T06:55:23.893Z"
+      "persisted_at": "2026-11-30T08:27:41.098Z"
     },
     "rule-10037": {
       "learning_id": "rule-10037",
@@ -383240,6 +383250,82 @@
       "content_hash": "e28b072d5040b2287d924c9176736802f84e4ba00fcccb821fdd4b635c5a4016",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T07:54:38.468Z"
+    },
+    "rule-11345": {
+      "learning_id": "rule-11345",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11345,
+      "title": "find the task on the seed peer when the scheduler has no available p",
+      "source_url": "https://github.com/dragonflyoss/dragonfly",
+      "source_version": "6a55ed0f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T08:26:46.010Z"
+    },
+    "candidate_directive-find-the-task-on-the-seed-peer-when-the-scheduler-has-no-available-p": {
+      "item_id": "candidate_directive-find-the-task-on-the-seed-peer-when-the-scheduler-has-no-available-p",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-85YF-find-the-task-on-the-seed-peer-when-the-scheduler-has-no-available-p.md",
+      "title": "find the task on the seed peer when the scheduler has no available p",
+      "repository": "dragonflyoss/dragonfly",
+      "source_version": "6a55ed0f",
+      "content_hash": "ce2ff22097440fecba8059d4ae377e8e2bbc9bcf930312d4b5321aa6caa3f464",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-30T08:26:46.696Z"
+    },
+    "rule-11346": {
+      "learning_id": "rule-11346",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11346,
+      "title": "return row-local NULL for fractional powers of negative bases",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "98b20975",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T08:26:52.378Z"
+    },
+    "candidate_directive-return-row-local-null-for-fractional-powers-of-negative-bases": {
+      "item_id": "candidate_directive-return-row-local-null-for-fractional-powers-of-negative-bases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8AV8-return-row-local-null-for-fractional-powers-of-negative-bases.md",
+      "title": "return row-local NULL for fractional powers of negative bases",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "98b20975",
+      "content_hash": "f4766be363ae343e7bb763ddd9066f61fed2586e5b2205242a9fe6c03ea73b46",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T08:26:53.067Z"
+    },
+    "candidate_directive-scheduler-find-the-task-on-the-seed-peer-when-the-scheduler-has-no-available-p": {
+      "item_id": "candidate_directive-scheduler-find-the-task-on-the-seed-peer-when-the-scheduler-has-no-available-p",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9A3L-scheduler-find-the-task-on-the-seed-peer-when-the-scheduler-has-no-available-p.md",
+      "title": "scheduler): find the task on the seed peer when the scheduler has no available p",
+      "repository": "dragonflyoss-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e27e077a6fe01ed418d69001f69402d0dd63edffc1222e8793c32cbf8e992831",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-30T08:27:38.721Z"
+    },
+    "candidate_directive-function-return-row-local-null-for-fractional-powers-of-negative-bases": {
+      "item_id": "candidate_directive-function-return-row-local-null-for-fractional-powers-of-negative-bases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9BPL-function-return-row-local-null-for-fractional-powers-of-negative-bases.md",
+      "title": "function): return row-local NULL for fractional powers of negative bases",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "78b6e13f81fb35fe5e57abb3d71141ee890009952af318c3ff8880559daab7c3",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T08:27:40.816Z"
     }
   },
   "ai-builder-brain": {

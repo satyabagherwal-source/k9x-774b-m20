@@ -695,8 +695,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef-flash",
     "sourceVersion": "hf-cloudflare-clef-flash",
     "license": "Open-Source",
-    "contentHash": "df009af6ef6635fce892e982019b24d30a7d5de014213e98e10d15d50c00106d",
-    "lastHarvestedAt": "2026-11-26T17:14:50.423Z",
+    "contentHash": "8b29759d1ae16d2ec65eeae4e6a3d4e89a8718a1515f10783264e5dd976d4280",
+    "lastHarvestedAt": "2026-11-30T08:27:34.078Z",
     "learningId": "learn-huggingface-cloudflare-clef-flash"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "65405331",
+    "sourceVersion": "98b20975",
     "license": "Apache-2.0",
-    "contentHash": "744628ed137ea45f43a2f2557fc05d11eb71f07e32ca3c6b85c8d870fe0516c4",
-    "lastHarvestedAt": "2026-11-29T15:46:02.783Z",
+    "contentHash": "8bd1c6707e4557cdb996d28df2cbe82d4131ecc077b1a9c891998e46b5f0a822",
+    "lastHarvestedAt": "2026-11-30T08:26:52.710Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -3513,10 +3513,10 @@
     "repository": "dragonflyoss/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflyoss/dragonfly",
-    "sourceVersion": "6ec85c29",
+    "sourceVersion": "6a55ed0f",
     "license": "Apache-2.0",
-    "contentHash": "775e5e151d1556aed28aad0c02d12d35fa494e18ac7d5317c4b0a9172e7a3c09",
-    "lastHarvestedAt": "2026-11-27T07:39:24.550Z",
+    "contentHash": "ef790ce4014d774c714daf050a17794af304f50c31ac2bfb79bbd9b501707636",
+    "lastHarvestedAt": "2026-11-30T08:26:46.345Z",
     "learningId": "learn-github-dragonflyoss-dragonfly"
   },
   "sigstore-cosign": {

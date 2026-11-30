@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T08:08:32.629Z",
+  "last_updated": "2026-11-30T08:27:41.098Z",
   "total_records": 2998,
   "domains": {
     "A": {
@@ -11282,8 +11282,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-research-knowledge-intelligence-cloudflare-clef-flash-c.md",
       "repository": "Cloudflare/clef-flash",
-      "content_hash": "c65795a9f3c66421d5d52ca97239971aaac49fc13b227269d41ef86ba653edb1",
-      "created_at": "2026-11-26T17:14:50.655Z"
+      "content_hash": "43ef3e4061656ec44e27bb53a9399d4b1a76ec22522d84e051492744cff6b7ab",
+      "created_at": "2026-11-30T08:27:34.414Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants",
@@ -11369,8 +11369,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-learnings-research-knowledge-intelligence-hf-cloudflare.md",
       "repository": "hf-cloudflare-clef-flash-learnings",
-      "content_hash": "ea3d97e520c11f900dabeaaecb7839518137ecfeef2dfb29cac3ea23fa1533d8",
-      "created_at": "2026-11-26T17:15:10.290Z"
+      "content_hash": "ea863a01f6c152e471ae3efc08858407c902a26b5a4664349b36ae72e8223f1d",
+      "created_at": "2026-11-30T08:27:37.828Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi",
@@ -13721,8 +13721,8 @@
       "title": "Technical Construction Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-technical-construction-intelligence-matrixorigin-matrixon.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "f55660397d33912f119497a47b65ba2193c6bffd93c29b1da272d0477d097689",
-      "created_at": "2026-11-24T06:55:19.281Z"
+      "content_hash": "4270ec0d6837f0f1102375095aad4a5e900efa043f19824b97bc696ca2a2e7d7",
+      "created_at": "2026-11-30T08:26:53.389Z"
     },
     "domain_intelligence-technical-construction-intelligence-openai-gpt-oss-20b-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openai-gpt-oss-20b-core-invariants",
@@ -30518,8 +30518,8 @@
       "title": "Content & Information Intelligence: dragonflyoss/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-content-information-intelligence-dragonflyoss-dragonfly-c.md",
       "repository": "dragonflyoss/dragonfly",
-      "content_hash": "8539c5544e77ef89c15a499a26335f3191c8f46fae0a4310c3953d87053f0867",
-      "created_at": "2026-11-27T07:39:25.013Z"
+      "content_hash": "8d7a805bf85bd53227828753afe5c1dfa12ab113ece5fc5c96f97d53dd04f15b",
+      "created_at": "2026-11-30T08:26:47.021Z"
     },
     "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant",
@@ -30527,8 +30527,8 @@
       "title": "Content & Information Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-learnings-content-information-intelligence-dragonflyoss-d.md",
       "repository": "dragonflyoss-dragonfly-learnings",
-      "content_hash": "60503e23299405d0f96a52a4254d81917244f267aa4582f899a67215a173c128",
-      "created_at": "2026-11-27T07:39:29.249Z"
+      "content_hash": "0bac8c1b5c13b320db707fee135d5ae1cc5b9bc2713614d7827c55bc571138d6",
+      "created_at": "2026-11-30T08:27:39.023Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants",
@@ -40933,8 +40933,8 @@
       "title": "Technical Construction Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-learnings-technical-construction-intelligence-matrixorigi.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "357eb287d307a77be9657a58192965e0dbde0bd0e05a743b1c4167cdfe8c147e",
-      "created_at": "2026-11-24T06:55:23.893Z"
+      "content_hash": "caa053fd1e9d3090d7a16404689eedf19b2362611a33045ee1290e4db817fe60",
+      "created_at": "2026-11-30T08:27:41.098Z"
     },
     "domain_intelligence-architecture-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prof18-feed-flow-core-invariants",
