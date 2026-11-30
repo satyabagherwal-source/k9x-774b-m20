@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-11-30T01:20:33.917Z",
+    "lastChecked": "2026-11-30T01:58:51.400Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-11-30T01:20:33.917Z"
+    "lastVerified": "2026-11-30T01:58:51.400Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T01:48:44.514Z",
-    "lastVerified": "2026-11-30T01:48:44.514Z",
+    "lastChecked": "2026-11-30T01:58:51.407Z",
+    "lastVerified": "2026-11-30T01:58:51.407Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -499,5 +499,67 @@
     "lastChecked": "2026-11-30T01:48:42.132Z",
     "revisionIdentifier": "23065a0b",
     "lastVerified": "2026-11-30T01:48:42.132Z"
+  },
+  "automattic-harper": {
+    "name": "harper",
+    "officialUrl": "https://github.com/Automattic/harper",
+    "lastChecked": "2026-11-30T01:58:36.542Z",
+    "revisionIdentifier": "ff22a642",
+    "lastVerified": "2026-11-30T01:58:36.542Z"
+  },
+  "hf-black-forest-labs-flux.1-dev": {
+    "name": "black-forest-labs/FLUX.1-dev",
+    "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T01:58:39.158Z",
+    "lastVerified": "2026-11-30T01:58:39.158Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+    "contentHash": "fa1af685bd0b107f5c60b67dba21f279289812cdf3b725d66c7b1fe4c55c8ffc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dkhamsing-open-source-ios-apps": {
+    "name": "dkhamsing/open-source-ios-apps",
+    "officialUrl": "https://github.com/dkhamsing/open-source-ios-apps",
+    "sourceType": "github",
+    "technology": "Multi-language",
+    "lastChecked": "2026-11-30T01:58:45.792Z",
+    "lastVerified": "2026-11-30T01:58:45.792Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+    "contentHash": "6bc791d7955834170b2dd21d9acb22adc8bd9d29876b98a66fedbecd236e86aa",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kube-rs-kube": {
+    "name": "kube",
+    "officialUrl": "https://github.com/kube-rs/kube",
+    "lastChecked": "2026-11-30T01:58:43.932Z",
+    "revisionIdentifier": "45bb874b",
+    "lastVerified": "2026-11-30T01:58:43.932Z"
+  },
+  "defguard-defguard": {
+    "name": "defguard",
+    "officialUrl": "https://github.com/DefGuard/defguard",
+    "lastChecked": "2026-11-30T01:58:46.472Z",
+    "revisionIdentifier": "ba842b46",
+    "lastVerified": "2026-11-30T01:58:46.472Z"
+  },
+  "topoteretes-cognee": {
+    "name": "cognee",
+    "officialUrl": "https://github.com/topoteretes/cognee",
+    "lastChecked": "2026-11-30T01:58:49.133Z",
+    "revisionIdentifier": "f63e43e4",
+    "lastVerified": "2026-11-30T01:58:49.133Z"
   }
 }

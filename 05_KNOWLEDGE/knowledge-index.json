@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T01:48:47.188Z",
+  "last_updated": "2026-11-30T01:59:00.369Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27734,
+  "total_items": 27735,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -53280,13 +53280,13 @@
       "rule_number": 3068,
       "title": "[auto] [ci skip] Generate content",
       "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-      "source_version": "a701192d",
+      "source_version": "ea7b5e63",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-26T16:30:49.351Z"
+      "verified_at": "2026-11-30T01:58:46.565Z"
     },
     "rule-3069": {
       "learning_id": "rule-3069",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b75db9fe973fc8e24986101ed5619cb7e1571de3a957167f17eaf19e7d22ef96",
+      "content_hash": "b2a0ec5d5e3745c71c3e51d00fb8e533654f409afde23e4f718c0b528f4dcde9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T01:20:35.129Z"
+      "persisted_at": "2026-11-30T01:59:00.076Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8f9fb08828a74f17a6b8aef897267a4963ef6b7f93c58e729480bdbdf96dd91",
+      "content_hash": "3c3f7c7761120c2d8c76fafd80b5222dd1f854d346fd72e1f6e6227f08db77c7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:20:35.344Z"
+      "persisted_at": "2026-11-30T01:59:00.369Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114981,10 +114981,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "repository": "dkhamsing/open-source-ios-apps",
-      "source_version": "b0c66974",
-      "content_hash": "d4c80353cb235851a068d643ee475e64a805e267d537ffd96a34879d5bc46965",
+      "source_version": "ea7b5e63",
+      "content_hash": "f472b588f47f157ecce36907048e8ecc75218d398c8c9f3ad093a20417257c69",
       "domain_letter": "G",
-      "persisted_at": "2026-11-13T18:52:26.275Z"
+      "persisted_at": "2026-11-30T01:58:47.528Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dkhamsing-open-source-ios-apps": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dkhamsing-open-source-ios-apps",
@@ -114994,9 +114994,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dkhamsing-open-source-ios-apps-learnings",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c233d7037bcade5e461ba8c65c4a30475af29154bc1ca986aa35ef3cd0c9cc5",
+      "content_hash": "1a09900a0d83f0709968a67cd133630a3f84198fa3ce734bb96b9ffa074c2056",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:31:10.749Z"
+      "persisted_at": "2026-11-30T01:58:58.991Z"
     },
     "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change": {
       "item_id": "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change",
@@ -277704,8 +277704,8 @@
       "slug": "dkhamsing-open-source-ios-apps",
       "platform": "github",
       "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-      "source_version": "5844c133",
-      "content_hash": "1606b5d698a839b41debe7c8c3f05f8bf618fc484151aa77ab0e789271be37e9",
+      "source_version": "ea7b5e63",
+      "content_hash": "6bc791d7955834170b2dd21d9acb22adc8bd9d29876b98a66fedbecd236e86aa",
       "dossier_path": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "promoted_rules": [
@@ -277735,7 +277735,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:36:31.838Z",
+      "verified_at": "2026-11-30T01:58:46.565Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287792,7 +287792,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
       "source_version": "hf-black-forest-labs-flux.1-dev",
-      "content_hash": "3beee9cbb7c677496144b3bca94246c520e7a067fab930eba846f64f3bee49d4",
+      "content_hash": "fa1af685bd0b107f5c60b67dba21f279289812cdf3b725d66c7b1fe4c55c8ffc",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
       "promoted_rules": [],
@@ -287801,7 +287801,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T23:00:41.877Z",
+      "verified_at": "2026-11-30T01:58:39.831Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287818,9 +287818,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "repository": "black-forest-labs/FLUX.1-dev",
       "source_version": "hf-black-forest-labs-flux.1-dev",
-      "content_hash": "b7f67de287f4e965924c8e684490865de62673c356d8303b2e78072e4ca79a96",
+      "content_hash": "2ec49c444650b3005f56440f7fad98f1fe37510bd3f5801902227091d5d556d3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T23:00:42.577Z"
+      "persisted_at": "2026-11-30T01:58:40.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -287830,9 +287830,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b7aa5541e3b6e64a0b77985dc35c4dd39e43943c155ae4167ad2f80cb109329",
+      "content_hash": "1f8e8a407b3803382c2d5552d92fc2162a8a61a383bd2297d704b66e138ac418",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T23:01:31.406Z"
+      "persisted_at": "2026-11-30T01:58:51.984Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-r1": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
@@ -320726,13 +320726,13 @@
       "item_id": "candidate_directive-auto-ci-skip-generate-content",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ROSU-auto-ci-skip-generate-content.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DG18-auto-ci-skip-generate-content.md",
       "title": "[auto] [ci skip] Generate content",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7212ad51d2c3668833c541e6d42cb5ba6a2723cbef83b9b16602c720f82f4c2",
+      "content_hash": "c06ce882e598b74998e5b8a831ea91235b1fc2544adcdf76f1d4021e6b7fc50a",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T16:31:10.165Z"
+      "persisted_at": "2026-11-30T01:58:58.414Z"
     },
     "rule-9777": {
       "learning_id": "rule-9777",
@@ -363187,13 +363187,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-02NH-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DH39-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "01b4a23c68130966831d0a47f451295b4d9be12b13c6825f78cd57ce54503c38",
+      "content_hash": "8742e5555330874a97a9e84e817318c3f1b8ea17d649e27e39729b97a741a2e4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T01:20:34.928Z"
+      "persisted_at": "2026-11-30T01:58:59.788Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -381850,6 +381850,18 @@
       "content_hash": "113db363dbcda5b8a42e5590e77c08fbd7ad87a35e8bf7fdfb3ccbc91ad54c96",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T01:48:45.587Z"
+    },
+    "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-learnings-core-invarian": {
+      "item_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-learnings-architecture-intelligence-dkhamsing-ope.md",
+      "title": "Architecture Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
+      "repository": "dkhamsing-open-source-ios-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "adf65f669d86da7b29ef5891b77ac4749f5063ec4080183cb48665517ad886f7",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T01:58:58.713Z"
     }
   },
   "ai-builder-brain": {

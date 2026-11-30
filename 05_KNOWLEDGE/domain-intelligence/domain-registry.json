@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T01:48:46.977Z",
-  "total_records": 2989,
+  "last_updated": "2026-11-30T01:59:00.076Z",
+  "total_records": 2990,
   "domains": {
     "A": {
       "total": 29,
@@ -1313,7 +1313,7 @@
       ]
     },
     "G": {
-      "total": 504,
+      "total": 505,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1818,7 +1818,8 @@
         "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-czy0729-bangumi-core-invariants",
         "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
-        "domain_intelligence-architecture-intelligence-sxyazi-yazi-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-sxyazi-yazi-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-learnings-core-invarian"
       ]
     },
     "H": {
@@ -9722,8 +9723,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b75db9fe973fc8e24986101ed5619cb7e1571de3a957167f17eaf19e7d22ef96",
-      "created_at": "2026-11-30T01:20:35.129Z"
+      "content_hash": "b2a0ec5d5e3745c71c3e51d00fb8e533654f409afde23e4f718c0b528f4dcde9",
+      "created_at": "2026-11-30T01:59:00.076Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -10514,8 +10515,8 @@
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "d4c80353cb235851a068d643ee475e64a805e267d537ffd96a34879d5bc46965",
-      "created_at": "2026-11-13T18:52:26.275Z"
+      "content_hash": "f472b588f47f157ecce36907048e8ecc75218d398c8c9f3ad093a20417257c69",
+      "created_at": "2026-11-30T01:58:47.528Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants",
@@ -29975,8 +29976,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-research-knowledge-intelligence-black-forest-lab.md",
       "repository": "black-forest-labs/FLUX.1-dev",
-      "content_hash": "b7f67de287f4e965924c8e684490865de62673c356d8303b2e78072e4ca79a96",
-      "created_at": "2026-11-29T23:00:42.577Z"
+      "content_hash": "2ec49c444650b3005f56440f7fad98f1fe37510bd3f5801902227091d5d556d3",
+      "created_at": "2026-11-30T01:58:40.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -29984,8 +29985,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-learnings-research-knowledge-intelligence-hf-bla.md",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
-      "content_hash": "2b7aa5541e3b6e64a0b77985dc35c4dd39e43943c155ae4167ad2f80cb109329",
-      "created_at": "2026-11-29T23:01:31.406Z"
+      "content_hash": "1f8e8a407b3803382c2d5552d92fc2162a8a61a383bd2297d704b66e138ac418",
+      "created_at": "2026-11-30T01:58:51.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants",
@@ -51083,6 +51084,15 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-30T00:48:38.119Z"
+    },
+    "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-learnings-core-invarian": {
+      "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-learnings-core-invarian",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-learnings-architecture-intelligence-dkhamsing-ope.md",
+      "repository": "dkhamsing-open-source-ios-apps-learnings",
+      "content_hash": "adf65f669d86da7b29ef5891b77ac4749f5063ec4080183cb48665517ad886f7",
+      "created_at": "2026-11-30T01:58:58.713Z"
     }
   }
 }

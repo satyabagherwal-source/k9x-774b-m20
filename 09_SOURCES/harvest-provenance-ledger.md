@@ -14523,3 +14523,5 @@ Every entry in this ledger must capture:
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `909e8e45` | Multi-dimensional audit evidence | 2026-11-30T01:39:40.121Z |
 | `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T01:48:32.985Z |
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `8563ac6a` | Multi-dimensional audit evidence | 2026-11-30T01:48:41.088Z |
+| `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-11-30T01:58:40.191Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `ea7b5e63` | Multi-dimensional audit evidence | 2026-11-30T01:58:46.896Z |

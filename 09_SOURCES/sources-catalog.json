@@ -215,8 +215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceVersion": "hf-black-forest-labs-flux.1-dev",
     "license": "Open-Source",
-    "contentHash": "3beee9cbb7c677496144b3bca94246c520e7a067fab930eba846f64f3bee49d4",
-    "lastHarvestedAt": "2026-11-29T23:00:42.236Z",
+    "contentHash": "fa1af685bd0b107f5c60b67dba21f279289812cdf3b725d66c7b1fe4c55c8ffc",
+    "lastHarvestedAt": "2026-11-30T01:58:40.191Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev"
   },
   "hf-francisring-prism": {
@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "5844c133",
+    "sourceVersion": "ea7b5e63",
     "license": "CC0-1.0",
-    "contentHash": "1606b5d698a839b41debe7c8c3f05f8bf618fc484151aa77ab0e789271be37e9",
-    "lastHarvestedAt": "2026-11-28T22:36:32.172Z",
+    "contentHash": "6bc791d7955834170b2dd21d9acb22adc8bd9d29876b98a66fedbecd236e86aa",
+    "lastHarvestedAt": "2026-11-30T01:58:46.896Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
