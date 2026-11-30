@@ -14638,3 +14638,5 @@ Every entry in this ledger must capture:
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `45390947` | Multi-dimensional audit evidence | 2026-11-30T11:56:36.907Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `514b9a63` | Multi-dimensional audit evidence | 2026-11-30T11:56:46.212Z |
 | `learn-dom-d-3a05db2d` | `project://nolabs-ai-nono` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md` | 2026-11-30T11:57:25.184Z |
+| `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T12:07:16.406Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `4ef39d1f` | Multi-dimensional audit evidence | 2026-11-30T12:07:17.189Z |

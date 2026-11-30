@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T22:51:01.752Z",
+  "timestamp": "2026-11-30T12:07:26.499Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-actix-actix-web-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [actix-actix-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T22:51:01.752Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T12:07:26.499Z`  
 > **Learning ID**: `LEARN-EVO-actix-actix-web-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actix-actix-web-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `91254d42`  
+> **Source Version**: `4ef39d1f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T22:50:51.053Z  
+> **Timestamp**: 2026-11-30T12:07:15.611Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T22:50:51.048Z  
+> **Harvest Timestamp**: 2026-11-30T12:07:15.491Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 24996 stars
+- **Stars / Engagement**: 25010 stars
 
 ---
 
@@ -1132,6 +1132,7 @@ pub struct Files {
     file_flags: named::Flags,
     use_guards: Option<Rc<dyn Guard>>,
     guards: Vec<Rc<dyn Guard>>,
+    follow_symlinks: bool,
     hidden_files: bool,
     try_compressed: bool,
     read_mode_threshold: u64,
@@ -1159,6 +1160,7 @@ impl Clone for Files {
             path_filter: self.path_filter.clone(),
             use_guards: self.use_guards.clone(),
             guards: self.guards.clone(),
+            follow_symlinks: self.follow_symlinks,
             hidden_files: self.hidden_files,
             try_compressed: self.try_compressed,
             read_mode_threshold: self.read_mode_threshold,
@@ -1337,6 +1339,7 @@ impl Files {
             file_flags: named::Flags::default(),
             use_guards: None,
             guards: Vec::new(),
+            follow_symlinks: true,
             hidden_files: false,
             try_compressed: false,
             read_mode_threshold: 0,
@@ -1392,23 +1395,22 @@ impl Files {
         self
     }
 
-    /// Sets path filtering closure.
+    /// Sets whether to follow symbolic links.
     ///
-    /// The path provided to the closure is relative to `serve_from` path.
-    /// You can safely join this path with the `serve_from` path to get the real path.
-    /// However, the real path may not exist since the filter is called before checking path existence.
+    /// When disabled, a symbolic link in any path component below a configured root makes
+    /// that file or directory unavailable. This also applies to index files and precompressed
+    /// variants. Lookup continues in later roots as it would for a missing file.
+    /// Directory listings can still show link names.
     ///
-    /// When a path doesn't pass the filter, [`Files::default_handler`] is called if set, otherwise,
-    /// `404 Not Found` is returned.
+    /// The service checks paths before opening them. Use serving directories that untrusted
+    /// processes cannot modify during a request.
+    ///
+    /// Defaults to `true`.
     ///
     /// # Examples
-    /// ```
-    /// use std::path::Path;
-    /// use actix_files::Files;
     ///
-    /// // prevent searching subdirectories and following symlinks
-    /// let files_service = Files::new("/", "./static").path_filter(|path, _| {
-    ///     path.components().coun
+    /// ```
+    /// use actix_file
 ```
 
 
@@ -1417,11 +1419,13 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4471** (2026-11-26): **fix(web): reject q=0 media ranges in Acceptable guard**
-  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `guard::Acceptable` returned `true` as soon as it found a media range in the `Accept` header that matched the target type. It did not look at the range's quality value. A range with `q=0` means "not acceptable" (RFC 9110 §12.4.2), so these requests passed the guard:  - `Accept: application/json;q=0` with `Acceptable::new(mime::APPLICATION_JSON)` - `Accept: application/*, application/json;q=0` with the same guard. The more specific `application/json;q=0` should override `application/*` (RFC 9110 §12.5.1).  With this change, the guard picks the most specific media range that matches the target: exact type, then `type/*`, then `*/*` (only when `match_star_star()` is enabled). The guard passes only when that range has a non-zero quality. The guard still ignores media type parameters, so when several ranges are equally specific it uses the highest quality among them. For example, `text/html;level=1;q=0, text/html` still passes `Acceptable::new(mime::TEXT_HTML)`.  Behaviour only changes when a matching range has `q=0`. A missing `Accept` header still fails, and `*/*` still only counts with `match_star_star()`.  ## How I tested  - Added `test_acceptable_zero_quality` in `actix-web/src/guard/accepta
+- **Issue #4482** (2026-11-29): **feat(files): show serving settings in FilesService debug output**
+  *Symptoms*: ## PR Type  Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Stacked on #4478. Formatting `FilesService` with `Debug` previously printed only the type name. The output now includes the serving directories, index, redirect settings, file flags, symlink and hidden-file policies, compression setting, and read threshold.  The regression test checks that a configured index filename and disabled symlink following appear in the output. It failed on the parent commit. `cargo test -p actix-files --all-features` and `cargo +nightly fmt -p actix-files -- --check` passed.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/files-follow-symlinks">t3/files-follow-syml...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/4c4a0a0e4aaf6ec165d33956f28396c6adf04885">4c4a0a0</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:files-service-debug">files-service-debug</span> <a id="cc-sha-link" href="/actix/actix-web/commit/21e30ba3daac356183bcb0b3ef7b966defceada9">21e30ba</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 4 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/files-follow-symlinks">t3/files-follow-syml...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/4c4a0a0e4aaf6ec165d33956f28
 
-- **Issue #4467** (2026-11-26): **perf(router): outline cold decoding path in Quoter::requote**
-  *Symptoms*: <!-- Thanks for considering contributing actix! --> <!-- Please fill out the following to get your PR reviewed quicker. -->  ## PR Type  Refactor  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `Quoter::requote` scans incoming URL path bytes for percent-encoded sequences and returns `None` when no decoding is required (the common case for normal paths). Previously, the heap-allocating decoding loop lived inline inside `Quoter::requote`. Under release LTO (`opt-level = 3`, `lto = true`), this inflated `Quoter::requote` to an 804-byte out-of-line function with a 128-byte stack frame that spilled 12 callee-saved registers (`x19`–`x30`) on every unquoted call.  This change splits the allocation and decoding loop into `#[cold] fn requote_slow`, and outlines lossy UTF-8 conversion in `Quoter::requote_str_lossy` into `#[cold] fn bytes_to_string_lossy`. Runtime semantics are unchanged.  ### Why `#[cold]` alone (without `#[inline(never)]`)  - **`#[inline(never)]` alone** regressed `quoter_unquoted` by **+10.2%** and `quoter_quoted` by **+3.2%**, because without `#[cold]` LLVM treats the slow-path call as a warm branch inside the hot scan loop. - **`#[cold]` alone** produces **zero ARM64 instruction diff** against `#[cold] #[inline(never)]` across all 1,101 lines of `
+- **Issue #4479** (2026-11-29): **fix(files): enforce hidden-file policy on all platforms**
+  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Apply the hidden-file policy to resolved file paths on all platforms. Symlinks to hidden targets now return 404 when hidden files are disabled, including targets outside the serving root. Calling `.use_hidden_files()` allows those files.  Add a Unix regression test for a symlink to an outside-root hidden file. Update the `open_named_file` and `canonicalize_path` documentation to describe the platform-neutral behavior.  Change produced by: gpt-6.2-astra, Codex
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1438,143 +1442,294 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `91254d42` (2026-11-26)
-**Commit Message**: fix(web): reject q=0 media ranges in Acceptable guard (#4471)
+### Incident Patch 1: `f6f18f4f` (2026-11-29)
+**Commit Message**: fix(web): deduplicate allowed methods across overlapping routes (#4477)
 
-The Acceptable guard returned true for the first media range in the Accept header that matched the target type, ignoring its quality value. A range with q=0 means "not acceptable" (RFC 9110 §12.4.2), so a request with `Accept: application/json;q=0` passed `Acceptable::new(mime::APPLICATION_JSON)`.
+* fix(web): deduplicate allowed methods across overlapping routes
 
-The most specific matching media range now decides the outcome, and the guard only passes when its quality value is non-zero.
+- Keep one registered method per request when guards overlap
+- Add regression coverage for the Allow header
+
+* docs(web): note Allow header deduplication
 
 **File**: `actix-web/CHANGES.md` (modified, +1/-0)
 ```diff
-@@ -9,6 +9,7 @@
- - Add `TestRequest::cookie_0_18()` for setting a cookie on a test request.
+@@ -10,6 +10,7 @@
  - Make `HttpResponse::del_cookie()` available with either cookie feature.
  - Enable signed and private cookies for cookie (v0.18) when both `cookies-0_18` and `secure-cookies` are enabled.
-+- Fix `guard::Acceptable` matching media ranges that the `Accept` header marks as not acceptable (`q=0`); the most specific matching media range now decides the outcome.
+ - Fix `guard::Acceptable` matching media ranges that the `Accept` header marks as not acceptable (`q=0`); the most specific matching media range now decides the outcome.
++- List each method once in the `Allow` header of a 405 response when multiple routes match the request path.
  
  ## 4.20.0
  
 ```
 
-**File**: `actix-web/src/guard/acceptable.rs` (modified, +71/-7)
+**File**: `actix-web/src/app.rs` (modified, +21/-0)
 ```diff
-@@ -1,11 +1,15 @@
- use super::{Guard, GuardContext};
--use crate::http::header::Accept;
-+use crate::http::header::{Accept, Quality};
+@@ -487,6 +487,27 @@ mod tests {
+         web, HttpRequest, HttpResponse,
+     };
  
- /// A guard that verifies that an `Accept` header is present and it contains a compatible MIME type.
- ///
- /// An exception is that matching `*/*` must be explicitly enabled because most browsers send this
- /// as part of their `Accept` header for almost every request.
- ///
-+/// The most specific media range that matches the target type decides the outcome. The guard fails
-+/// when that range has a quality value of 0, so `Acceptable::new(mime::APPLICATION_JSON)` rejects
-+/// `Accept: application/*, application/json;q=0`.
-+///
- /// # Examples
- /// ```
- /// use actix_web::{guard::Acceptable, web, HttpResponse};
-@@ -52,16 +56,25 @@ impl Guard for Acceptable {
-         let target_type = self.mime.type_();
-         let target_subtype = self.mime.subtype();
- 
--        for mime in accept.0.into_iter().map(|q| q.item) {
--            return match (mime.type_(), mime.subtype()) {
--                (typ, subtype) if typ == target_type && subtype == target_subtype => true,
--                (typ, mime::STAR) if typ == target_type => true,
--                (mime::STAR, mime::STAR) if self.match_star_star => true,
-+        // The most specific matching media range decides the outcome, so that, for example,
-+        // `application/json;q=0` takes precedence over `application/*` (RFC 9110 §12.5.1).
-+        let mut best_match = None;
++    #[tokio::test(flavor = "local")]
++    async fn test_overlapping_routes_list_allowed_method_once() {
++        let srv = init_service(
++            App::new()
++                .route("/test", web::get().to(HttpResponse::Ok))
++                .route("/{id}", web::get().to(HttpResponse::Created)),
++        )
++        .await;
 +
-+        for item in &accept.0 {
-+            let specificity = match (item.item.type_(), item.item.subtype()) {
-+                (typ, subtype) if typ == target_type && subtype == target_subtype => 2,
-+                (typ, mime::STAR) if typ == target_type => 1,
-+                (mime::STAR, mime::STAR) if self.match_star_star => 0,
-                 _ => continue,
-             };
++        let req = TestRequest::with_uri("/test").to_request();
++        let resp = call_service(&srv, req).await;
++        assert_eq!(resp.status(), StatusCode::OK);
 +
-+            // media type parameters are not compared, so among equally specific ranges the
-+            // highest quality value is used
-+            best_match = best_match.max(Some((specificity, item.quality)));
-         }
- 
--        false
-+        // a quality value of 0 means "not acceptable" (RFC 9110 §12.4.2)
-+        matches!(best_match, Some((_, quality)) if quality > Quality::ZERO)
-     }
- 
-     #[cfg(feature = "experimental-introspection")]
-@@ -107,6 +120,57 @@ mod tests {
-         assert!(Acceptable::new(mime::APPLICATION_JSON).check(&req.guard_ctx()));
-     }
- 
-+    #[test]
-+    fn test_acceptable_zero_quality() {
-+        let req = TestRequest::default()
-+            .insert_header((header::ACCEPT, "application/json;q=0"))
-+            .to_srv_request();
-+        assert!(!Acceptable::new(mime::APPLICATION_JSON).check(&req.guard_ctx()));
-+
-+        let req = TestRequest::default()
-+            .insert_header((header::ACCEPT, "application/*;q=0"))
-+            .to_srv_request();
-+        assert!(!Acceptable::new(mime::APPLICATION_JSON).check(&req.guard_ctx()));
-+
-+        let req = TestRequest::default()
-+            .insert_header((header::ACCEPT, "*/*;q=0"))
-+            .to_srv_request();
-+        assert!(!Acceptable::new(mime::APPLICATION_JSON)
-+            .match_star_star()
-+            .check(&req.guard_ctx()));
-+
-+        // more specific range takes precedence, regardless of order
-+        let req = TestRequest::default()
-+            .insert_header((header::ACCEPT, "application/*, application/json;q=0"))
-+            .to_srv_request();
-+        assert!(!Acceptable::new(mime::APPLICATION_JSON).check(&req.guard_ctx()));
-+
-+        let req = TestRequest::default()
-+            .insert_header((header::ACCEPT, "*/*, application/json;q=0"))
-+            .to_srv_request();
-+        assert!(!Acceptable::new(mime::APPLICATION_JSON)
-+            .match_star_star()
-+            .check(&req.guard_ctx()));
-+
-+        let req = TestRequest::default()
-+            .insert_header((header::ACCEPT, "application/*;q=0, application/json;q=0.5"))
-+            .to_srv_request();
-+        assert!(Acceptable::new(mime::APPLICATION_JSON).check(&req.guard_ctx()));
-+
-+        let req = TestRequest::default()
-+            .insert_header((header::ACCEPT, "*/*;q=0, application/*"))
-+            .to_srv_request();
-+        assert!(Acceptable::new(mime::APPLICATION_JSON)
-+            .match_star_star()
-+            .check(&req.guard_ctx()));
-+
-+        // parameters are not compared, so an equally specific non-zero range still passes
-+        let req = TestRequest::default()
-+            .insert_header((header::ACCEPT, "text/html;level=1;q=0, text/html"))
-+            .to_srv_request();
-+        assert!(Acceptable::new(mime::TEXT_HTML).check(&req.guard_ctx()));
++        let req = TestRequest::with_uri("/test")
++            .method(Method::OPTIONS)
++            .to_request();
++        let resp = call_service(&srv, req).await;
++        assert_eq!(resp.status(), StatusCode::METHOD_NOT_ALLOWED);
++        assert_eq!(resp.headers().get(header::ALLOW).unwrap(), "GET");
 +    }
 +
-     #[test]
-     fn test_acceptable_star() {
-         let req = TestRequest::default()
+     #[tokio::test(flavor = "local")]
+     async fn test_default_resource() {
+         let srv =
+```
+
+**File**: `actix-web/src/guard/mod.rs` (modified, +3/-6)
+```diff
+@@ -399,14 +399,11 @@ pub(crate) struct MethodGuard(HttpMethod);
+ 
+ impl Guard for MethodGuard {
+     fn check(&self, ctx: &GuardContext<'_>) -> bool {
+-        let registered = ctx.req_data_mut().remove::<RegisteredMethods>();
++        let mut extensions = ctx.req_data_mut();
++        let methods = extensions.get_or_insert_with(|| RegisteredMethods(Vec::new()));
+ 
+-        if let Some(mut methods) = registered {
++        if !methods.0.contains(&self.0) {
+             methods.0.push(self.0.clone());
+-            ctx.req_data_mut().insert(methods);
+-        } else {
+-            ctx.req_data_mut()
+-                .insert(RegisteredMethods(vec![self.0.clone()]));
+         }
+ 
+         ctx.head().method == self.0
+```
+
+---
+
+### Incident Patch 2: `4ef39d1f` (2026-11-29)
+**Commit Message**: feat(files): show serving settings in FilesService debug output (#4482)
+
+* feat(files): show serving settings in FilesService debug output
+
+* refactor(files): destructure all fields in FilesService debug output
+
+**File**: `actix-files/CHANGES.md` (modified, +1/-0)
+```diff
+@@ -4,6 +4,7 @@
+ 
+ - Return 404 on all platforms for symlinks that resolve to hidden files or directories unless `Files::use_hidden_files()` is enabled.
+ - Add `Files::follow_symlinks(false)` to disable serving files through symbolic links.
++- Include file-serving settings in the `Debug` output of `FilesService`.
+ 
+ ## 0.7.5
+ 
+```
+
+**File**: `actix-files/src/files.rs` (modified, +15/-0)
+```diff
+@@ -599,6 +599,21 @@ mod tests {
+ 
+     use super::*;
+ 
++    #[tokio::test(flavor = "local")]
++    async fn service_debug_shows_configuration() {
++        let service = Files::new("/", "./tests")
++            .index_file("home.html")
++            .follow_symlinks(false)
++            .new_service(())
++            .await
++            .unwrap();
++
++        let debug = format!("{service:?}");
++        assert!(debug.starts_with("FilesService {"));
++        assert!(debug.contains(r#"index: Some("home.html")"#));
++        assert!(debug.contains("follow_symlinks: false"));
++    }
++
+     #[tokio::test(flavor = "local")]
+     async fn custom_files_listing_renderer() {
+         let srv = test::init_service(
+```
+
+**File**: `actix-files/src/service.rs` (modified, +31/-1)
+```diff
+@@ -27,7 +27,37 @@ impl_more::impl_deref!(FilesService => FilesServiceInner);
+ 
+ impl fmt::Debug for FilesService {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        f.write_str("FilesService")
++        let Self(inner) = self;
++        let FilesServiceInner {
++            directories,
++            index,
++            show_index,
++            redirect_to_slash,
++            default: _,
++            renderer: _,
++            mime_override: _,
++            path_filter: _,
++            file_flags,
++            guards: _,
++            follow_symlinks,
++            hidden_files,
++            try_compressed,
++            size_threshold,
++            with_permanent_redirect,
++        } = inner.as_ref();
++
++        f.debug_struct("FilesService")
++            .field("directories", directories)
++            .field("index", index)
++            .field("show_index", show_index)
++            .field("redirect_to_slash", redirect_to_slash)
++            .field("with_permanent_redirect", with_permanent_redirect)
++            .field("file_flags", file_flags)
++            .field("follow_symlinks", follow_symlinks)
++            .field("hidden_files", hidden_files)
++            .field("try_compressed", try_compressed)
++            .field("size_threshold", size_threshold)
++            .finish_non_exhaustive()
+     }
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `4c4a0a0e` (2026-11-29)
+**Commit Message**: fix(files): enforce hidden-file policy on all platforms (#4479)
+
+* fix(files): enforce hidden-file policy on all platforms
+
+- Check resolved paths for hidden components on every platform
+- Add coverage for symlinks to hidden targets outside the root
+
+* docs(files): note hidden symlink target handling
+
+**File**: `actix-files/CHANGES.md` (modified, +2/-0)
+```diff
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased
+ 
++- Return 404 on all platforms for symlinks that resolve to hidden files or directories unless `Files::use_hidden_files()` is enabled.
++
+ ## 0.7.5
+ 
+ - Reject malformed byte positions in `Range` headers.
+```
+
+**File**: `actix-files/src/lib.rs` (modified, +25/-0)
+```diff
+@@ -1656,6 +1656,31 @@ mod tests {
+         );
+     }
+ 
++    #[cfg(unix)]
++    #[tokio::test(flavor = "local")]
++    async fn symlink_to_hidden_target_outside_root() {
++        let temp = tempfile::Builder::new()
++            .prefix("actix-files-")
++            .tempdir()
++            .unwrap();
++        let root = temp.path().join("www");
++        let hidden = temp.path().join(".hidden");
++        fs::create_dir(&root).unwrap();
++        fs::create_dir(&hidden).unwrap();
++        let target = hidden.join("secret.txt");
++        fs::write(&target, "secret").unwrap();
++        std::os::unix::fs::symlink(&target, root.join("link.txt")).unwrap();
++
++        for (files, expected) in [
++            (Files::new("/", &root), StatusCode::NOT_FOUND),
++            (Files::new("/", &root).use_hidden_files(), StatusCode::OK),
++        ] {
++            let app = test::init_service(App::new().service(files)).await;
++            let req = TestRequest::with_uri("/link.txt").to_request();
++            assert_eq!(test::call_service(&app, req).await.status(), expected);
++        }
++    }
++
+     #[tokio::test(flavor = "local")]
+     async fn test_index_with_show_files_listing() {
+         let service = Files::new(".", ".")
+```
+
+**File**: `actix-files/src/service.rs` (modified, +4/-15)
+```diff
+@@ -56,35 +56,27 @@ impl fmt::Debug for FilesServiceInner {
+ }
+ 
+ impl FilesService {
+-    /// Opens a file after checking its resolved path on Windows.
++    /// Opens a file after applying the hidden-file policy to its resolved path.
+     ///
+-    /// `directory` is the canonical path of the configured serving root. On Windows, returns
+-    /// errors from [`Self::canonicalize_path`]. On all platforms, returns file-open errors.
++    /// `directory` is the canonical path of the configured serving root.
+     fn open_named_file(&self, directory: &Path, path: &Path) -> io::Result<NamedFile> {
+-        #[cfg(windows)]
+         self.canonicalize_path(directory, path)?;
+ 
+-        #[cfg(not(windows))]
+-        let _ = directory;
+-
+         NamedFile::open(path)
+     }
+ 
+-    /// Resolves a path and applies the hidden-file policy to the resolved names on Windows.
++    /// Resolves a path and applies the hidden-file policy to the resolved names.
+     ///
+     /// `directory` must be the canonical path of the configured serving root. When hidden files
+     /// are disabled, checks components below that root for a leading dot. If the resolved path
+     /// is outside the root, checks all of its components instead.
+     ///
+-    /// Returns [`io::ErrorKind::NotFound`] for a hidden path on Windows, or an error from
++    /// Returns [`io::ErrorKind::NotFound`] for a disallowed hidden path, or an error from
+     /// [`Path::canonicalize`] if the path cannot be resolved.
+     fn canonicalize_path(&self, directory: &Path, path: &Path) -> io::Result<PathBuf> {
+         let resolved = path.canonicalize()?;
+ 
+-        #[cfg(windows)]
+         if !self.hidden_files {
+-            // Windows short names can hide a leading dot. Check the resolved names, excluding
+-            // the configured root. For symlinks outside the root, check the full target path.
+             let relative = resolved.strip_prefix(directory).unwrap_or(&resolved);
+ 
+             if relative.components().any(|component| {
+@@ -97,9 +89,6 @@ impl FilesService {
+             }
+         }
+ 
+-        #[cfg(not(windows))]
+-        let _ = directory;
+-
+         Ok(resolved)
+     }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4482** (2026-11-29): feat(files): show serving settings in FilesService debug output (@robjtede)
+- **PR #4479** (2026-11-29): fix(files): enforce hidden-file policy on all platforms (@robjtede)
+- **PR #4478** (2026-11-29): feat(files): add option to disable symlink following (@robjtede)
+- **PR #4477** (2026-11-29): fix(web): deduplicate allowed methods across overlapping routes (@robjtede)
 - **PR #4471** (2026-11-26): fix(web): reject q=0 media ranges in Acceptable guard (@andretorresdg)
 - **PR #4467** (2026-11-26): perf(router): outline cold decoding path in Quoter::requote (@robjtede)
-- **PR #4465** (closed): feat(files): expose directory entries for custom listing renderers (@RubenPari)
-- **PR #4461** (2026-11-25): fix(http): reject repeated Content-Type request fields (@robjtede)
-- **PR #4460** (2026-11-25): fix(http): reject an empty HTTP/1.1 authority (@robjtede)
-- **PR #4459** (2026-11-25): fix(http): reject URI component delimiters in Host (@robjtede)
 
 ---
 
@@ -1594,13 +1749,13 @@ The most specific matching media range now decides the outcome, and the guard on
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): reject q=0 media ranges in Acceptable guard
+## X. web): deduplicate allowed methods across overlapping routes
 
 **RULE**:
 When implementing operations in `actix-web/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `91254d42`: web): reject q=0 media ranges in Acceptable guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f6f18f4f`: web): deduplicate allowed methods across overlapping routes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-web/CHANGES.md`.
@@ -1608,7 +1763,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix `guard::Acceptable` matching media ranges that the `Accept` header marks as not acceptable (`q=0`); the most specific matching media range now decides the outcome.
+- List each method once in the `Allow` header of a 405 response when multiple routes match the request path.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1618,7 +1773,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `91254d42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f6f18f4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

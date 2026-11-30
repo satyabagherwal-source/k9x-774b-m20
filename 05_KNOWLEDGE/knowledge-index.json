@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T11:57:26.454Z",
+  "last_updated": "2026-11-30T12:07:28.976Z",
   "total_verified_learnings": 9161,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27878,
+  "total_items": 27881,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114945,10 +114945,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "91254d42",
-      "content_hash": "4cb2fb382355f2303faf88283e31f1452ebf85f92f669bdff708815daee5d463",
+      "source_version": "4ef39d1f",
+      "content_hash": "c67de700de2f3b709bac1d9a4e1661bd0f7268b94ca2c2be6321d775b04319f7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T22:50:52.933Z"
+      "persisted_at": "2026-11-30T12:07:17.805Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114957,10 +114957,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "91254d42",
-      "content_hash": "b3cba566bfe8b3bec3f445d8896e544f8272d2c026882007bac80b3d9271f2ee",
+      "source_version": "4ef39d1f",
+      "content_hash": "351829ae34f57a238215d154328c90710cee440237a93d2c4155ba5b518bd0be",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T22:50:53.233Z"
+      "persisted_at": "2026-11-30T12:07:18.042Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115042,9 +115042,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "10a7732029ab5e8345face871d3e09c495f170246c87b8d9bfd1c0df70c505af",
+      "content_hash": "8932f72eea1148c9f846ef6446c792607e3aa92df8a59441cae5117aa82e573e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T22:51:02.138Z"
+      "persisted_at": "2026-11-30T12:07:26.952Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115054,9 +115054,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea9197f71e7efa9a56990dfd5d5b8d52b45ebcbc0e8c14d42b7ecf5d6de0d062",
+      "content_hash": "bdcb364e06bc0da1a5f55f77d83daa27362844e1ed3482b7c31c1307295a6cac",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T22:51:02.395Z"
+      "persisted_at": "2026-11-30T12:07:27.190Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -219992,9 +219992,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "0faeed6bd10cb2fb9079260e77d85fd669573b86be468089c3e86cd9136f0fcb",
+      "content_hash": "c4cadb567d9f32a71b31bfdd4b7a827a2730c9fd65ec52cae3cf01d206787eef",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T11:16:01.213Z"
+      "persisted_at": "2026-11-30T12:07:28.722Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220004,9 +220004,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb78356c3cc4cbf23c6b00926744effbb04ec388f7b120dd54ac01eebf13e37a",
+      "content_hash": "ee4860d8d0feef586d952dac5cd2e1eda0842af9300c2eefe31f0073fbac2cd9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:16:01.504Z"
+      "persisted_at": "2026-11-30T12:07:28.976Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -222688,7 +222688,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
       "source_version": "hf-qwen-qwen3.8-flash-next",
-      "content_hash": "a48ee5fd684c647faf0d72b71a6ef6513e9a0888856d034b6fb1ed05dd7ec137",
+      "content_hash": "5d47ad63a59336f39904e593603c4a501eb3bfe2a1f342d7ea7fc2b5250043c4",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md",
       "promoted_rules": [],
@@ -222697,7 +222697,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T19:25:18.216Z",
+      "verified_at": "2026-11-30T12:07:16.080Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222942,9 +222942,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-flash-next-learnings Core Invariants",
       "repository": "hf-qwen-qwen3.8-flash-next-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f3313d92bedea1d1c753b6dc17ddf2853d52ce076779361d337b3433b11d724",
+      "content_hash": "28dd9c002d381aa0eef5f424457997af963d22a50523ab28db606447f286c135",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T19:25:30.529Z"
+      "persisted_at": "2026-11-30T12:07:27.736Z"
     },
     "candidate_directive-docs-fix-dead-links-and-accept-empty-banner-slots-in-url-validation": {
       "item_id": "candidate_directive-docs-fix-dead-links-and-accept-empty-banner-slots-in-url-validation",
@@ -254009,8 +254009,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "91254d42",
-      "content_hash": "186f2247cc5eec3cca3110dbed012879892bf7bbefb0f071f4974c399630bdfe",
+      "source_version": "4ef39d1f",
+      "content_hash": "e48d62559295c9855f277ea2ac6092e2ca4367d6f0633bf59a0e4af22f5c7a36",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -254048,6 +254048,11 @@
           "number": 10787,
           "title": "reject q=0 media ranges in Acceptable guard",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11362,
+          "title": "deduplicate allowed methods across overlapping routes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254055,7 +254060,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T22:50:52.061Z",
+      "verified_at": "2026-11-30T12:07:16.778Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352499,13 +352504,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9T04-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZDO-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c055d521699ddc2f1c2816879993334995d54eaf5ab69ef186da7311b383799c",
+      "content_hash": "f9dd2fb5e9fd2f0bd2a394196db8c9a3f20edc13be2a8533ca872db65fd8ba2c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T11:16:00.917Z"
+      "persisted_at": "2026-11-30T12:07:28.476Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -383962,6 +383967,44 @@
       "content_hash": "16423291d6589b636b434aafa18bde34373116e932923c219057869ba534a524",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T11:56:50.396Z"
+    },
+    "rule-11362": {
+      "learning_id": "rule-11362",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11362,
+      "title": "deduplicate allowed methods across overlapping routes",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "4ef39d1f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T12:07:16.778Z"
+    },
+    "candidate_directive-deduplicate-allowed-methods-across-overlapping-routes": {
+      "item_id": "candidate_directive-deduplicate-allowed-methods-across-overlapping-routes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3QWK-deduplicate-allowed-methods-across-overlapping-routes.md",
+      "title": "deduplicate allowed methods across overlapping routes",
+      "repository": "actix/actix-web",
+      "source_version": "4ef39d1f",
+      "content_hash": "ff845a2242cafde05b29a0ec9bf97967cdc283783e6021242e3f78af7f51c3f0",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T12:07:17.493Z"
+    },
+    "candidate_directive-web-deduplicate-allowed-methods-across-overlapping-routes": {
+      "item_id": "candidate_directive-web-deduplicate-allowed-methods-across-overlapping-routes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3XYO-web-deduplicate-allowed-methods-across-overlapping-routes.md",
+      "title": "web): deduplicate allowed methods across overlapping routes",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3897d6500df377786f508383628235bcde67393f3798fb315d3f4038ea127591",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T12:07:26.641Z"
     }
   },
   "ai-builder-brain": {

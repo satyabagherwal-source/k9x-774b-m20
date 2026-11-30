@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T11:56:46.219Z",
-  "total_cycles_completed": 13846,
-  "total_learnings_persisted": 13846,
-  "total_rules_promoted": 12307,
+  "last_updated": "2026-11-30T12:07:17.195Z",
+  "total_cycles_completed": 13848,
+  "total_learnings_persisted": 13848,
+  "total_rules_promoted": 12308,
   "history": [
-    {
-      "timestamp": "2026-11-29T20:05:30.933Z",
-      "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T20:05:37.974Z",
-      "repository": "necolas/react-native-web",
-      "learningId": "learn-github-necolas-react-native-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T20:13:45.863Z",
       "repository": "internlm/Sage-S2.1-Flash",
@@ -1403,6 +1389,20 @@
       "repository": "nolabs-ai/nono",
       "learningId": "learn-github-nolabs-ai-nono",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T12:07:16.413Z",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T12:07:17.195Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

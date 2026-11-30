@@ -14605,3 +14605,5 @@
 | `CYCLE-20261130-Q0MF` | `2026-11-30T11:56:36.903Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11361` | Yes (`d7b18033...`) |
 | `CYCLE-20261130-Q7SW` | `2026-11-30T11:56:46.208Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md` | Yes (`095d8a1c...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T11:57:25.184Z` | `nolabs-ai-nono` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3A05DB2D` [Domain D] | Yes (`29bf6901...`) |
+| `CYCLE-20261130-3Q29` | `2026-11-30T12:07:16.401Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`5d47ad63...`) |
+| `CYCLE-20261130-3QO0` | `2026-11-30T12:07:17.184Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11362` | Yes (`e48d6255...`) |
