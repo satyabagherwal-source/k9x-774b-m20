@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T23:57:25.840Z",
+  "last_updated": "2026-11-30T00:08:23.085Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -365,14 +365,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1",
-      "content_hash": "db478ca832313c7e3a12897565e320dc86ab16897dbf439345ffd53898c7b658",
-      "verified_at": "2026-11-26T11:49:25.291Z",
+      "content_hash": "c48e7b6b2c53e96fa91ef71a98050cc60fa988aee57b47ab9c733f474b573e1e",
+      "verified_at": "2026-11-30T00:08:23.084Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T11:49:25.291Z"
+      "last_updated": "2026-11-30T00:08:23.084Z"
     },
     "Contrastive-LM/CLM-v0.1-8B": {
       "repository": "Contrastive-LM/CLM-v0.1-8B",

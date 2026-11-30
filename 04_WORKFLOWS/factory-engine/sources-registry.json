@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T23:57:29.291Z",
-    "lastVerified": "2026-11-29T23:57:29.291Z",
+    "lastChecked": "2026-11-30T00:08:34.364Z",
+    "lastVerified": "2026-11-30T00:08:34.364Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -287,9 +287,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T23:30:55.295Z",
+    "lastChecked": "2026-11-30T00:08:34.350Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T23:30:55.295Z"
+    "lastVerified": "2026-11-30T00:08:34.350Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -366,8 +366,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-29T19:37:49.855Z",
-    "lastVerified": "2026-11-29T19:37:49.855Z",
+    "lastChecked": "2026-11-30T00:08:29.402Z",
+    "lastVerified": "2026-11-30T00:08:29.402Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -1335,12 +1335,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T11:49:24.425Z",
-    "lastVerified": "2026-11-26T11:49:24.425Z",
+    "lastChecked": "2026-11-30T00:08:22.054Z",
+    "lastVerified": "2026-11-30T00:08:22.054Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-    "contentHash": "db478ca832313c7e3a12897565e320dc86ab16897dbf439345ffd53898c7b658",
+    "contentHash": "c48e7b6b2c53e96fa91ef71a98050cc60fa988aee57b47ab9c733f474b573e1e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2302,12 +2302,12 @@
     "lastVerified": "2026-11-29T08:11:18.270Z"
   },
   "unhappychoice-gitlogue": {
-    "name": "unhappychoice/gitlogue",
+    "name": "gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T20:05:29.975Z",
-    "lastVerified": "2026-11-28T20:05:29.975Z",
+    "lastChecked": "2026-11-30T00:08:19.372Z",
+    "lastVerified": "2026-11-30T00:08:19.372Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-unhappychoice-gitlogue",
@@ -2316,7 +2316,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "96b6ef53"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -4506,8 +4507,8 @@
     "officialUrl": "https://github.com/Agent-Field/agentfield",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-29T01:34:26.207Z",
-    "lastVerified": "2026-11-29T01:34:26.207Z",
+    "lastChecked": "2026-11-30T00:08:26.929Z",
+    "lastVerified": "2026-11-30T00:08:26.929Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-field-agentfield",
@@ -6654,9 +6655,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-11-29T00:19:30.733Z",
+    "lastChecked": "2026-11-30T00:08:31.884Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-11-29T00:19:30.733Z"
+    "lastVerified": "2026-11-30T00:08:31.884Z"
   },
   "golutra-golutra": {
     "name": "golutra",
@@ -8835,9 +8836,9 @@
   "mohamedrejeb-compose-rich-editor": {
     "name": "compose-rich-editor",
     "officialUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
-    "lastChecked": "2026-11-27T12:32:33.127Z",
+    "lastChecked": "2026-11-30T00:08:24.553Z",
     "revisionIdentifier": "3254ff75",
-    "lastVerified": "2026-11-27T12:32:33.127Z"
+    "lastVerified": "2026-11-30T00:08:24.553Z"
   },
   "oxc-project-oxc": {
     "name": "oxc-project/oxc",

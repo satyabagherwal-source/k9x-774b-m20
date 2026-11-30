@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T23:57:25.836Z",
-  "total_cycles_completed": 13707,
-  "total_learnings_persisted": 13707,
+  "last_updated": "2026-11-30T00:08:23.080Z",
+  "total_cycles_completed": 13708,
+  "total_learnings_persisted": 13708,
   "total_rules_promoted": 12240,
   "history": [
-    {
-      "timestamp": "2026-11-29T04:10:59.620Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T04:25:45.921Z",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
@@ -1403,6 +1396,13 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T00:08:23.080Z",
+      "repository": "Qwen/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-qwen-qwen-image-2-1",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -14461,3 +14461,4 @@
 | `CYCLE-20261129-14JA` | `2026-11-29T23:57:25.174Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11298` | Yes (`6d7f6367...`) |
 | `CYCLE-20261129-151D` | `2026-11-29T23:57:25.825Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11299` | Yes (`bb534371...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T23:58:04.748Z` | `simonschubert-linuxcommandlibrary` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-07C185E1` [Domain D] | Yes (`5cfe0805...`) |
+| `CYCLE-20261130-F862` | `2026-11-30T00:08:23.066Z` | `Qwen/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | Yes (`c48e7b6b...`) |

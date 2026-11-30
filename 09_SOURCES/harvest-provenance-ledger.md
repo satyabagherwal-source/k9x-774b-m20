@@ -14494,3 +14494,4 @@ Every entry in this ledger must capture:
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `47aa000c` | Multi-dimensional audit evidence | 2026-11-29T23:57:25.179Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `15cac6cb` | Multi-dimensional audit evidence | 2026-11-29T23:57:25.831Z |
 | `learn-dom-d-07c185e1` | `project://simonschubert-linuxcommandlibrary` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md` | 2026-11-29T23:58:04.748Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T00:08:23.073Z |
