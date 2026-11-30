@@ -14564,3 +14564,4 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `00998d00` | Multi-dimensional audit evidence | 2026-11-30T04:56:37.754Z |
 | `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-11-30T05:05:31.151Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `9e220b43` | Multi-dimensional audit evidence | 2026-11-30T05:05:45.783Z |
+| `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-11-30T05:14:40.187Z |

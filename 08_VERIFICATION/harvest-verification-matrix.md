@@ -14531,3 +14531,4 @@
 | `CYCLE-20261130-PWTX` | `2026-11-30T04:56:37.749Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11329` | Yes (`1e2450e5...`) |
 | `CYCLE-20261130-1CEJ` | `2026-11-30T05:05:31.147Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`1126a659...`) |
 | `CYCLE-20261130-1NOY` | `2026-11-30T05:05:45.778Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11330` | Yes (`be9bb7d3...`) |
+| `CYCLE-20261130-D41I` | `2026-11-30T05:14:40.182Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`708fd80c...`) |

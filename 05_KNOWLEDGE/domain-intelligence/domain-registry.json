@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T05:05:51.806Z",
+  "last_updated": "2026-11-30T05:14:54.138Z",
   "total_records": 2993,
   "domains": {
     "A": {
@@ -8808,8 +8808,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "de6485eaebf5fb9ad4a6bd2c1756420aa225acd0e024478c3bb611fad65198ed",
-      "created_at": "2026-11-30T04:26:07.863Z"
+      "content_hash": "6803fc7c56dc3032a733c2efc13ed0d0fe21a6bfee5a20a3b4f234d693ff25b4",
+      "created_at": "2026-11-30T05:14:52.943Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9474,8 +9474,8 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-taichuai-zdtaichu5-0-9b-research-knowledge-intelligence-taichuai-zdtaichu5-0-.md",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
-      "content_hash": "b38205cdcce47e71049c8c2ec1584e13ea0a9f5b396b60aa9e9d7f2aebe8f316",
-      "created_at": "2026-11-26T13:55:13.215Z"
+      "content_hash": "af220cf9a248d4319b745f30444deecc0573f0e2525f83a797a8521e70fd09ae",
+      "created_at": "2026-11-30T05:14:40.430Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-core-invariants",
@@ -9534,8 +9534,8 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-taichuai-zdtaichu5-0-9b-learnings-research-knowledge-intelligence-hf-taichuai.md",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
-      "content_hash": "7c0d5f04153d024f4643b4c405e5c4bafbac93b970e0e518f6cd748d708ed4e7",
-      "created_at": "2026-11-26T13:55:32.184Z"
+      "content_hash": "85aaaf57524a2a2041a9c1c053023626796fa4b09182fcfc60357693646d0e43",
+      "created_at": "2026-11-30T05:14:52.024Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -34123,8 +34123,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "88a8bcac20fef3aa99e51b49b9f9c5fb9fae959428b54e2ba91e76d4af5ff347",
-      "created_at": "2026-11-30T04:47:33.612Z"
+      "content_hash": "41dba713c03781c6b7fe93fefc4c4749f9a1171b58811ac39de9221573a44210",
+      "created_at": "2026-11-30T05:14:54.138Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

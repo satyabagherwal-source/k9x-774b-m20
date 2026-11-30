@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-966R",
-    "timestamp": "2026-11-28T06:04:15.123Z",
-    "repository": "arxanas/git-branchless",
-    "learningId": "learn-github-arxanas-git-branchless",
-    "contentHash": "a63859478b16a830ce143f67aec512a5b03f400c7692ef5cc9e89b66241dbf3d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-9DIV",
     "timestamp": "2026-11-28T06:04:24.631Z",
     "repository": "tailscale/tailscale",
@@ -7492,6 +7477,21 @@
     "contentHash": "be9bb7d379acbc37f3f35bd958ae63e2c13d4b64405162312a416a358157930a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-D41I",
+    "timestamp": "2026-11-30T05:14:40.182Z",
+    "repository": "TaichuAI/ZDTaichu5.0-9B",
+    "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+    "contentHash": "708fd80c2abdf920a9d085f33266e1f223295230e9c11cc8e7787c10912d58d8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

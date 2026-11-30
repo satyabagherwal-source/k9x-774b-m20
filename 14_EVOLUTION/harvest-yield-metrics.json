@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T05:05:45.788Z",
-  "total_cycles_completed": 13774,
-  "total_learnings_persisted": 13774,
+  "last_updated": "2026-11-30T05:14:40.192Z",
+  "total_cycles_completed": 13775,
+  "total_learnings_persisted": 13775,
   "total_rules_promoted": 12273,
   "history": [
-    {
-      "timestamp": "2026-11-29T11:47:00.533Z",
-      "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-      "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T11:47:02.682Z",
       "repository": "arxanas/git-branchless",
@@ -1403,6 +1396,13 @@
       "repository": "databendlabs/databend",
       "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T05:14:40.192Z",
+      "repository": "TaichuAI/ZDTaichu5.0-9B",
+      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
