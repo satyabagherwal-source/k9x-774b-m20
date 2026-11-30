@@ -14589,3 +14589,4 @@
 | `CYCLE-20261130-QABY` | `2026-11-30T10:04:51.022Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`9c608eb3...`) |
 | `CYCLE-20261130-B8RQ` | `2026-11-30T10:21:08.774Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11355` | Yes (`56878587...`) |
 | `CYCLE-20261130-G719` | `2026-11-30T10:24:59.805Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`d9cab420...`) |
+| `CYCLE-20261130-SU5H` | `2026-11-30T10:34:49.637Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`a1912d6a...`) |

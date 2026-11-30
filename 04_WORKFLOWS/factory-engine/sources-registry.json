@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T10:25:02.960Z",
-    "lastVerified": "2026-11-30T10:25:02.960Z",
+    "lastChecked": "2026-11-30T10:35:01.178Z",
+    "lastVerified": "2026-11-30T10:35:01.178Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T09:32:38.168Z",
-    "lastVerified": "2026-11-30T09:32:38.168Z",
+    "lastChecked": "2026-11-30T10:35:01.170Z",
+    "lastVerified": "2026-11-30T10:35:01.170Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1688,9 +1688,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-11-30T05:05:37.643Z",
+    "lastChecked": "2026-11-30T10:34:56.168Z",
     "revisionIdentifier": "04661852",
-    "lastVerified": "2026-11-30T05:05:37.643Z"
+    "lastVerified": "2026-11-30T10:34:56.168Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -3125,5 +3125,50 @@
     "lastChecked": "2026-11-30T10:21:03.925Z",
     "revisionIdentifier": "bb96a741",
     "lastVerified": "2026-11-30T10:21:03.925Z"
+  },
+  "timvisee-ffsend": {
+    "name": "ffsend",
+    "officialUrl": "https://github.com/timvisee/ffsend",
+    "lastChecked": "2026-11-30T10:34:46.089Z",
+    "revisionIdentifier": "85aae2f3",
+    "lastVerified": "2026-11-30T10:34:46.089Z"
+  },
+  "hf-comfy-org-minimax-h3": {
+    "name": "Comfy-Org/MiniMax-H3",
+    "officialUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T10:34:48.780Z",
+    "lastVerified": "2026-11-30T10:34:48.780Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3",
+    "contentHash": "a1912d6a254ac61ae0d7dbfa093b087e6d2ad92bd9aa27e3b2cfc1855f5d991b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "shopify-react-native-skia": {
+    "name": "react-native-skia",
+    "officialUrl": "https://github.com/Shopify/react-native-skia",
+    "lastChecked": "2026-11-30T10:34:51.291Z",
+    "revisionIdentifier": "caa24586",
+    "lastVerified": "2026-11-30T10:34:51.291Z"
+  },
+  "argoproj-argo-events": {
+    "name": "argo-events",
+    "officialUrl": "https://github.com/argoproj/argo-events",
+    "lastChecked": "2026-11-30T10:34:53.625Z",
+    "revisionIdentifier": "727b3155",
+    "lastVerified": "2026-11-30T10:34:53.625Z"
+  },
+  "neural-maze-ava-whatsapp-agent-course": {
+    "name": "ava-whatsapp-agent-course",
+    "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
+    "lastChecked": "2026-11-30T10:34:58.579Z",
+    "revisionIdentifier": "338fd687",
+    "lastVerified": "2026-11-30T10:34:58.579Z"
   }
 }

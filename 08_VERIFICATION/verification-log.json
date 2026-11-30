@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-3IA8",
-    "timestamp": "2026-11-28T13:55:44.336Z",
-    "repository": "avajs/ava",
-    "learningId": "learn-github-avajs-ava",
-    "contentHash": "0bd27cc83937356bfd9ef1ef062c050bc5c33287bfc121931020d7bbce56be8f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-3MS2",
     "timestamp": "2026-11-28T13:55:50.162Z",
     "repository": "envoyproxy/envoy",
@@ -7490,6 +7475,21 @@
     "repository": "amazon/chronos-2",
     "learningId": "learn-huggingface-amazon-chronos-2",
     "contentHash": "d9cab420ee9523b83cd4157817c4fa6e0eff4d69eb80d998f29d4ac36338c025",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-SU5H",
+    "timestamp": "2026-11-30T10:34:49.637Z",
+    "repository": "Comfy-Org/MiniMax-H3",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3",
+    "contentHash": "a1912d6a254ac61ae0d7dbfa093b087e6d2ad92bd9aa27e3b2cfc1855f5d991b",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
