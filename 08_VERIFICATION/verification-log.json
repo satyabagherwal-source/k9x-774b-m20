@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-3YHU",
-    "timestamp": "2026-11-29T02:31:54.978Z",
-    "repository": "Pika-Labs/Pika-H3-Flex",
-    "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-    "contentHash": "262875824b5e48b9915a404846e256363b585de28c656c61cc467228a27a45e0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-4ACE",
-    "timestamp": "2026-11-29T02:32:10.334Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "ccdbff9ba09dac602fb93ba64a0395c5b95fe8e1b66af9d8223d1c2689429bf6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-F0I0",
-    "timestamp": "2026-11-29T02:40:30.792Z",
-    "repository": "LiquidAI/LFM3-Audio-2B",
-    "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
-    "contentHash": "837316b6742d3ac43e437fc306f5ddf4547c1fc2282f266de4c310243f694496",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-F1MJ",
     "timestamp": "2026-11-29T02:40:32.251Z",
     "repository": "EL4CTEO/fast-anything",
@@ -7492,6 +7447,51 @@
     "contentHash": "9b16b372128cc9268d3e1dd42943c64c810dc852a42c274950c42e14bf69735f",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-CR7W",
+    "timestamp": "2026-11-30T21:06:10.508Z",
+    "repository": "autotrust/GEV-26B-Decide-NVFP4",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "3357782722f3ae646f523863ee6b99f651f32893d9a2c8f4cf6a4f9048a3c5c6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-CXRP",
+    "timestamp": "2026-11-30T21:06:18.997Z",
+    "repository": "tw93/Mole",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "c181c3da3e85b54844d9a539c9d5360974b2fe55f956692fa1ab411a7df6edce",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-D383",
+    "timestamp": "2026-11-30T21:06:26.067Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "985f16c3467d6abc558bd8afb571099042cef740188ff3257caa40d0415cf530",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

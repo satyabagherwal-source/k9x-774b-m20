@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T21:31:44.168Z",
+  "timestamp": "2026-11-30T21:06:30.417Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-mole-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-mole-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T21:31:44.168Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T21:06:30.417Z`  
 > **Learning ID**: `LEARN-EVO-tw93-mole-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
-> **Source Version**: `c6f5d7eb`  
+> **Source Version**: `7e6c7545`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:31:30.433Z  
+> **Timestamp**: 2026-11-30T21:06:17.716Z  
 > **Learning ID**: `learn-github-tw93-mole`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:31:30.425Z  
+> **Harvest Timestamp**: 2026-11-30T21:06:17.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 76610 stars
+- **Stars / Engagement**: 76709 stars
 
 ---
 
@@ -388,6 +388,9 @@ import (
 const (
 	cacheDirTagFileName  = "CACHEDIR.TAG"
 	cacheDirTagSignature = "Signature: 8a477f597d28d172789f06886806bc55"
+	// A writer names itself in the comment under the signature, well within
+	// this bounded read, as in mo purge.
+	cacheDirTagReadLimit = 1024
 )
 
 // isCleanableDir marks paths safe to delete manually (not handled by mo clean).
@@ -403,8 +406,10 @@ func isCleanableDir(path string) bool {
 
 	baseName := filepath.Base(path)
 
-	// CACHEDIR.TAG marks the whole directory tree as regenerable cache.
-	if hasValidCacheDirTag(path) {
+	// A CACHEDIR.TAG says "leave this out of backups", not "this can be
+	// rebuilt": restic, borg and Kopia users tag a Downloads or VM folder with
+	// it. Only the tag a build tool wrote counts, as in mo purge.
+	if hasBuildToolCacheDirTag(path) {
 		return true
 	}
 
@@ -416,7 +421,10 @@ func isCleanableDir(path string) bool {
 	return false
 }
 
-func hasValidCacheDirTag(path string) bool {
+// hasBuildToolCacheDirTag reports a regular CACHEDIR.TAG that starts with the
+// signature and names Cargo or Swift Package Manager as its writer, the rule
+// mole_cachedir_tag_proves_build_output applies in lib/clean/purge_shared.sh.
+func hasBuildToolCacheDirTag(path string) bool {
 	tagPath := filepath.Join(path, cacheDirTagFileName)
 	info, err := os.Lstat(tagPath)
 	if err != nil || !info.Mode().IsRegular() {
@@ -431,12 +439,16 @@ func hasValidCacheDirTag(path string) bool {
 		_ = file.Close()
 	}()
 
-	buf := make([]byte, len(cacheDirTagSignature))
-	if _, err := io.ReadFull(file, buf); err != nil {
+	head, err := io.ReadAll(io.LimitReader(file, cacheDirTagReadLimit))
+	if err != nil {
+		return false
+	}
+	tag := string(head)
+	if !strings.HasPrefix(tag, cacheDirTagSignature) {
 		return false
 	}
 
-	return string(buf) == cacheDirTagSignature
+	return strings.Contains(tag, "created by cargo") || strings.Contains(tag, "Swift Package Manager")
 }
 
 // isHandledByMoClean checks if a path is cleaned by mo clean.
@@ -1975,11 +1987,8 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
   > @kde31 You can check which apps Mole found on the Sequoia volume before selecting anything. With `jq` installed, this read-only command lists the bundle paths on mounted volumes:  ```sh mo uninstall --list | jq -r '.[] | select(.path | startswith("/Volumes/")) | .path' ```  I traced this to [application discovery in 1.75.0](https://github.com/tw93/Mole/blob/V1.75.0/bin/uninstall.sh#L532-L562). It includes each readable `/Volumes/*/Applications` directory. I tested the duplicate filter with three synthetic rows: two copies of Shared.app collapsed to the copy in `/Applications`, while OnlyThere.app on the Sequoia volume stayed in the list. The interactive picker has the path available but leaves it out of the displayed row.  I suggest showing the volume name on those rows, for example `OnlyThere (Sequoia)`. That would also help people who deliberately keep apps on another disk, and would preserve the existing scan that protects shared leftovers when a second copy exists. 
   > @kde31 Thanks for reporting this. Mole looks for apps in the `Applications` folder of every mounted volume, for people who keep apps on an external disk, and it did not tell a second macOS installation apart from such a disk. It now skips a volume that holds another macOS system, so only the apps of the Mac you are booted into are listed, while apps on an ordinary external disk still show up.  It is on main: `mo update --nightly`, or `brew uninstall mole && brew install --HEAD mole` if Homebrew installed it. Please reopen if the Sequoia apps still appear in `mo uninstall` after that. 
 
-- **Issue #2121** (2026-11-27): **[BUG] mole update 失败**
-  *Symptoms*: <img width="440" height="440" alt="20261127135559_rec_" src="https://github.com/user-attachments/assets/91326984-d143-419e-b2a8-3063ec19fb66" />
-  **Post-Mortem & Fix Analysis**:
-  > <img width="435" height="443" alt="image" src="https://github.com/user-attachments/assets/72702065-d7fa-4271-960d-ac23f334042d" />  开了 cli 代理之后，成功，但还是存在多次 cmd c 没办法终止 update 进程的问题
-  > @yuluo-yx 谢谢反馈，按 Ctrl+C 停不下来是 Mole 这边的问题，Homebrew 安装时 brew 跑在单独的进程组里，Ctrl+C 传不到它，要等更新和升级两步各自的超时走完，现在已经在 main 修好了，按下去会马上退出。  第一次失败是 brew 自己联网出错，开了代理就正常，这部分 Mole 改不了。  想现在就用上修复，可以先装 main 的版本，`brew list --versions mole` 会显示成 HEAD，等正式版发布后再用 `brew uninstall mole && brew install mole` 换回来：  ``` brew uninstall mole && brew install --HEAD mole ```  先关掉了，还有问题随时重开。 
+- **Issue #2130** (2026-11-30): **[BUG] Takes forever on orphaned system services, times out**
+  *Symptoms*: ## Before submitting  Run `mo update` to install the latest stable version, then check `mo --version`. Reproduce the problem with that version. If updating itself fails, report that failure and your installed version.  - [x] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  Orphaned system services always times out. I manually removed the timeout and found that it takes about 5 minutes, only to come back and say it removed nothing (with 3 'protected' services).  ## Steps to reproduce  1. Run command: `mo clean` 2. Wait for it to get to orphaned system services 3. Watch it time out  ## Expected behavior  It shouldn't take this long—I'm not sure why it does.  Please do let me know if you need more info on my system, since I'm really not sure what the cause of this is.  ## Debug logs  <details> <summary>Debug output</summary>  ```text ➤ App leftovers   ⠖ Scanning installed apps...[DEBUG] Using cached app list, age: 264s [DEBUG] Found 246 active/installed apps [DEBUG] PERF [cleanup step: clean_orphaned_app_data] 0.331s   ⠲ Scanning orphaned system services...[DEBUG] Found 6 orphaned system services   ⠴ Checking orphaned system services...Path validation: protected path skipped: /Library/LaunchDaemons/com.adobe.ARMDC.SMJobBlessHelper.plist [DEBUG] Skipped sudo remove for protected path: /Library/LaunchDaemons/com.adobe.ARMDC.SMJobBlessHelper.plist [DEBUG] Skipping protected orphaned service: /Library/LaunchDaemons/com.adobe.AR
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1996,455 +2005,402 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c837c0b1` (2026-11-29)
-**Commit Message**: fix(uninstall): several words name one app before they name several
+### Incident Patch 1: `01cb7ab9` (2026-11-30)
+**Commit Message**: fix(clean): refresh changed launchd registration references (#2147)
 
-zsh cannot pass `T3 Code (Beta)` unquoted, so a user typed
-`mo uninstall T3 Code`. The joined words matched no app name exactly,
-matching fell back to one word at a time, and `Code` added Xcode and
-CrommaCode to a confirmation that removes every listed app. Apps whose
-name holds the joined words are now the query; each word is matched
-alone only when that finds nothing, and words that each exactly name an
-installed app keep their several-app meaning.
+The orphaned-service reference memo from 2e2f3342 keyed entries on whole-second mtime and the registration path, so a same-size rewrite within one second or a changed symlink target could reuse an old Program value before a sudo removal. It now uses subsecond times, reads linked registrations afresh, confirms the file stayed stable while it was read, and reuses the helper identity within one scan.
 
-A blank argument was a substring of every name, so `mo uninstall ""`
-listed every installed app; blank words are now dropped first.
-
-Mole Mac and Mole CLI (Windows) already require every word to hit the
-same app; Mole CLI (Linux) has no by-name uninstall.
-
-Verified: both new tests fail on the previous code (3 apps for
-`T3 Code`, every app for ""), all 16 match_apps_by_name tests and the
-uninstall, remove_file_list and scan_bash32 suites pass, and
-./scripts/check.sh --no-format plus TERM=xterm-256color
-MOLE_TEST_NO_AUTH=1 ./scripts/test.sh pass.
-
-Rollback: git revert this commit; only selection changes, no sink.
-
-**File**: `.claude/rules/uninstall.md` (modified, +1/-0)
-```diff
-@@ -35,6 +35,7 @@ Uninstall changes at minimum: run `MOLE_TEST_NO_AUTH=1 bats tests/uninstall.bats
- - No shell-side directory size cache (the rule and its APFS mtime reason are in `.claude/rules/core.md`). Uninstall preview workers measure every invocation afresh, publish rows in review order, preserve timeout/signal status, and drain before removing their private result directory. The discovery plan carries only the current bundle size until personal-data review calculates the selected leftovers; kept personal data is listed without a size probe. Reuse that invocation's bundle size within its confirmation screen, never across invocations.
- - **Confirmation needs a real terminal unless a test flag is set.** A failed or empty `read` is not Enter: the batch preview returns 3 when stdin is not a TTY (or the single-key read fails) under production, and the batch converts that to exit 1; only `MOLE_TEST_MODE` may drive the prompt through a pipe, because `MOLE_TEST_NO_AUTH` is also used for real-machine repro. A dry run has nothing to confirm, so without a terminal it prints the plan, says nothing was removed and exits 0 (preview status 4). Locked by `real uninstall preview refuses /dev/null without a terminal`, `real uninstall preview refuses a piped n without a terminal` and `dry-run uninstall preview without a terminal ends cleanly after the plan` in `tests/uninstall_review.bats`.
- - **Without Full Disk Access, other apps' containers go unmeasured.** Reading into `~/Library/Containers/<id>` or `~/Library/Group Containers/<id>` raises macOS's "wants to access data from other apps" prompt and `du` blocks until it is answered (measured on the test Mac 2026-11-09). `mole_sizing_would_ask_for_app_data` guards every uninstall size probe: inventory and batch sizes of a PlayCover app, which lives in its container, preview rows, `calculate_total_size`, the post-removal leftover `du` and `mole_delete`'s log size, the last only under `MOLE_UNINSTALL_MODE` so `mo clean` is unchanged. An unknown grant counts as none. Rows, selection and removal stay the same; those rows show no size and stay out of the total. Locked by `without Full Disk Access, other apps' container rows are listed unmeasured` in `tests/uninstall_review.bats` plus `a whole uninstall never runs du on another app's container without Full Disk Access` and `a PlayCover app inside its container is not measured without Full Disk Access` in `tests/uninstall_safety.bats`.
-+- **Several words name one app before they name several.** `match_apps_by_name` takes the joined words as one name first, exactly and then as a substring of a display or bundle name, and matches each word alone only when neither finds an app; a list of words that each exactly name an installed app keeps its several-app meaning. Blank words are dropped first, because an empty or all-space word is a substring of every name and `mo uninstall ""` listed every installed app. zsh cannot pass `T3 Code (Beta)` unquoted, and matching `T3` and `Code` alone added Xcode and CrommaCode to a confirmation that removes every listed app. Locked by `match_apps_by_name joins multi-word args into one exact app name (#1365)`, `match_apps_by_name takes the app whose name holds the joined words before matching each word`, `match_apps_by_name keeps per-word matching when the joined form names nothing`, `match_apps_by_name keeps two-app meaning when every word exactly names its own app` and `match_apps_by_name selects nothing for blank words` in `tests/uninstall.bats`.
- - **By-name uninstall asks once.** `mo uninstall <name>` prints the matched list, then hands off to `batch_uninstall_applications`, whose preview is the single confirmation; the old pre-scan `[y/N]` prompt is gone because it ran before sizing and leftover discovery and could not review anything. Locked by `by-name uninstall shows the batch preview once instead of a pre-scan prompt` in `tests/uninstall.bats`.
- - **Display names are sanitized at render sites.** The by-name matched list and `format_app_display` in `lib/ui/app_selector.sh` pass names through `mole_terminal_safe_text` so bundle-supplied terminal control bytes cannot reach the terminal; stored names, `apps_data`, filtering and matching stay byte-identical. Locked by `by-name matched list renders control characters as placeholders` and `app selector renders control characters in display names inert` in `tests/uninstall.bats`. The batch preview, spinner and completion summaries render through `_uninstall_display_text` in `lib/uninstall/batch.sh`; locked by `batch preview display names are terminal-safe` and `batch preview and summaries render app names through the terminal-safe helper` in `tests/uninstall.bats`. The same sites, the Selected table, the name-sort key in `lib/ui/menu_paginated.sh` and the `--list` text NAME column also drop invisible format marks through `mole_strip_invisible_marks` (`lib/core/log.sh`), which `mole_terminal_safe_text` applies to everything it returns (`mole_termin
-```
-
-**File**: `bin/uninstall.sh` (modified, +22/-3)
-```diff
-@@ -1789,8 +1789,16 @@ trap 'cleanup 143' TERM
- # Performs case-insensitive substring matching on app display names.
- # Returns matched entries from apps_data in selected_apps.
- match_apps_by_name() {
--    local -a search_terms=("$@")
-+    # A blank word is a substring of every name, so it would select every app.
-+    local -a search_terms=()
-+    local raw_term
-+    for raw_term in "$@"; do
-+        if [[ -n "${raw_term//[[:space:]]/}" ]]; then
-+            search_terms+=("$raw_term")
-+        fi
-+    done
-     selected_apps=()
-+    [[ ${#search_terms[@]} -gt 0 ]] || return 0
-     local -a matched_indices=()
- 
-     # Lowercase every display name and bundle directory name in one tr pass,
-@@ -1837,7 +1845,10 @@ match_apps_by_name() {
-     # name, that is the query, UNLESS every word already exactly names its
-     # own installed app: with Foo.app, Bar.app, and "Foo Bar.app" all
-     # present, `mo uninstall Foo Bar` keeps its original two-app meaning
--    # rather than silently collapsing into the third.
-+    # rather than silently collapsing into the third. Without an exact
-+    # name, apps whose name holds the joined words are the query: zsh
-+    # cannot pass "T3 Code (Beta)" unquoted, and "Code" alone also took
-+    # Xcode and CrommaCode.
-     if [[ ${#search_terms[@]} -gt 1 ]]; then
-         local every_word_exact=true
-         local word word_lower word_hit word_idx
-@@ -1859,14 +1870,22 @@ match_apps_by_name() {
-         done
-         if [[ "$every_word_exact" == "false" ]]; then
-             local joined_lower joined_app joined_idx=0
--            joined_lower=$(echo "$*" | /usr/bin/tr '[:upper:]' '[:lower:]')
-+            joined_lower=$(echo "${search_terms[*]}" | /usr/bin/tr '[:upper:]' '[:lower:]')
-             for joined_app in "${apps_data[@]}"; do
-                 if [[ "${app_names_lower[$joined_idx]}" == "$joined_lower" || "${app_dirs_lower[$joined_idx]}" == "$joined_lower" ]]; then
-                     selected_apps=("$joined_app")
-                     return 0
-                 fi
-                 joined_idx=$((joined_idx + 1))
-             done
-+            joined_idx=0
-+            for joined_app in "${apps_data[@]}"; do
-+                if [[ "${app_names_lower[$joined_idx]}" == *"$joined_lower"* || "${app_dirs_lower[$joined_idx]}" == *"$joined_lower"* ]]; then
-+                    selected_apps+=("$joined_app")
-+                fi
-+                joined_idx=$((joined_idx + 1))
-+            done
-+            [[ ${#selected_apps[@]} -eq 0 ]] || return 0
-         fi
-     fi
- 
-```
-
-**File**: `tests/uninstall.bats` (modified, +61/-0)
-```diff
-@@ -6514,6 +6514,67 @@ EOF
-     [[ "$output" != *"Foo Bar"* ]] || return 1
- }
- 
-+@test "match_apps_by_name takes the app whose name holds the joined words before matching each word" {
-+    # zsh cannot pass "T3 Code (Beta)" unquoted, so `mo uninstall T3 Code`
-+    # arrives as two words; "Code" alone also matched Xcode and CrommaCode.
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
-+set -euo pipefail
-+selected_apps=()
-+apps_data=(
-+	"1000|/Applications/T3 Code (Beta).app|T3 Code (Beta)|com.t3tools.t3code|584.3 MB|1000000|570572"
-+	"1001|/Applications/Xcode.app|Xcode|com.apple.dt.Xcode|5.32 GB|1000001|5195312"
-+	"1002|/Applications/CrommaCode.app|CrommaCode|ai.cromma.bees|132.6 MB|1000002|129492"
-+)
-+source "$PROJECT_ROOT/tests/test_match_apps_helper.sh"
-+match_apps_by_name "T3" "Code"
-+echo "count=${#selected_apps[@]}"
-+printf 'sel=%s\n' "${selected_apps[@]}"
-+EOF
-+
-+    [ "$status" -eq 0 ] || {
-+        echo "$output"
-+        return 1
-+    }
-+    [[ "$output" == *"count=1"* ]] || return 1
-+    [[ "$output" == *"|T3 Code (Beta)|"* ]] || return 1
-+    [[ "$output" != *"|Xcode|"* ]] || return 1
-+    [[ "$output" != *"|CrommaCode|"* ]] || return 1
-+}
-+
-+@test "match_apps_by_name selects nothing for blank words" {
-+    # A blank word is a substring of every name: `mo uninstall ""` put every
-+    # installed app into one confirmation, and " " every name with a space.
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
-+set -euo pipefail
-+apps_data=(
-+	"1000|/Applications/T3 Code (Beta).app|T3 Code (Beta)|com.t3tools.t3code|584.3 MB|1000000|570572"
-+	"1001|/Applications/Xcode.app|Xcode|com.apple.dt.Xcode|5.32 GB|1000001|5195312"
-+)
-+selected_apps=()
-+source "$PROJECT_ROOT/tests/test_match_apps_helper.sh"
-+match_apps_by_name ""
-+echo "empty=${#selected_apps[@]}"
-+match_apps_by_name " "
-+echo "space=${#selected_apps[@]}"
-+match_apps_by_name "" ""
-+echo "two_empty=${#selected_apps[@]}"
-+match_apps_by_name "" "Xcode"
-+echo "with_name=${#selected_apps[@]}"
-+printf 'sel=%s\n' "${selected_apps[@]}"
-+EOF
-+
-+    [ "$status" -eq 0 ] || {
-+        echo "$output"
-+        return 1
-+    }
-+    [[ "$output" == *"empty=0"* ]] || return 1
-+    [[ "$output" == *"space=0"* ]] || return 1
-+    [[ "$output" == *"two_empty=0"* ]] || return 1
-+    [[ "$output" == *"with_name=1"* ]] || return 1
-+    [[ "$output" == *"|Xcode|"* ]] || return 1
-+    [[ "$output" != *"|T3 Code (Beta)|"* ]] || return 1
-+}
-+
- @test "batch uninstall reports an inconclusive Homebrew scan before any removal (#1579, #1580)" {
-     run env HOME="$HOME/batch-brew-failure" PROJECT_ROOT="$PROJECT_ROOT" \
-         /bin/bash --noprofile --norc <<'INNER'
-```
-
----
-
-### Incident Patch 2: `7b8693b7` (2026-11-28)
-**Commit Message**: fix(analyze): count overlapping rows once in JSON overview totals (#2137)
-
-The mo analyze --json overview added System Logs and Docker Data again on top of the User Library row that already holds them. A row that sits inside another measured row is now left out of total_size; Home leaves out Library, so User Library still counts beside it. Detail rows are unchanged.
-
-Verified with TestOverviewJSONTotalCountsCoveredRowsOnce, which fails on the previous json.go, and go test ./cmd/analyze.
-
-**File**: `cmd/analyze/json.go` (modified, +27/-3)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"encoding/json"
- 	"fmt"
- 	"os"
-+	"path/filepath"
- 	"sync"
- 	"sync/atomic"
- 	"time"
-@@ -91,14 +92,12 @@ func performOverviewScanForJSONWithEntries(path string, insightEntries, overview
- 		insightPaths[insight.Path] = true
- 	}
- 
--	var totalSize int64
- 	entries := make([]dirEntry, 0, len(overviewEntries))
- 	for _, entry := range measureOverviewEntriesForJSON(overviewEntries, insightPaths) {
- 		// Match the TUI: omit scanned insight/tool entries that ended up empty.
- 		if entry.Size == 0 && entry.State == scanComplete {
- 			continue
- 		}
--		totalSize += max(entry.Size, 0)
- 		entries = append(entries, entry)
- 	}
- 
-@@ -109,10 +108,35 @@ func performOverviewScanForJSONWithEntries(path string, insightEntries, overview
- 		ScanStatus: entryScanState(entries),
- 		Overview:   true,
- 		Entries:    jsonEntriesFromDirEntries(entries, true, insightPaths),
--		TotalSize:  totalSize,
-+		TotalSize:  overviewTotalSize(entries),
- 	}
- }
- 
-+// The overview keeps every measured row, but a parent already accounts for
-+// its children. Home's measurement explicitly excludes Library.
-+func overviewTotalSize(entries []dirEntry) int64 {
-+	home := os.Getenv("HOME")
-+	library := filepath.Join(home, "Library")
-+	var total int64
-+	for _, entry := range entries {
-+		covered := false
-+		for _, parent := range entries {
-+			if parent.Size <= 0 || parent.Path == entry.Path || !pathIsWithin(entry.Path, parent.Path) {
-+				continue
-+			}
-+			if home != "" && parent.Path == home && pathIsWithin(entry.Path, library) {
-+				continue
-+			}
-+			covered = true
-+			break
-+		}
-+		if !covered {
-+			total += max(entry.Size, 0)
-+		}
-+	}
-+	return total
-+}
-+
- func measureOverviewEntriesForJSON(overviewEntries []dirEntry, insightPaths map[string]bool) []dirEntry {
- 	if len(overviewEntries) == 0 {
- 		return nil
-```
-
-**File**: `cmd/analyze/json_test.go` (modified, +32/-0)
-```diff
-@@ -124,3 +124,35 @@ func TestPerformOverviewScanForJSONSchemaWithInjectedEntries(t *testing.T) {
- 		t.Fatalf("expected measured overview size, got %d", result.TotalSize)
- 	}
- }
-+
-+func TestOverviewJSONTotalCountsCoveredRowsOnce(t *testing.T) {
-+	home := t.TempDir()
-+	t.Setenv("HOME", home)
-+	resetOverviewSnapshotForTest()
-+	t.Cleanup(resetOverviewSnapshotForTest)
-+
-+	library := filepath.Join(home, "Library")
-+	docker := filepath.Join(library, "Containers", "com.docker.docker", "Data")
-+	sibling := filepath.Join(home, "Library-Archive")
-+	rows := []dirEntry{
-+		{Name: "Home", Path: home, IsDir: true},
-+		{Name: "User Library", Path: library, IsDir: true},
-+		{Name: "Docker Data", Path: docker, IsDir: true},
-+		{Name: "Library Archive", Path: sibling, IsDir: true},
-+	}
-+	// Seed the same measurements that an overview scan would reuse.
-+	for index, size := range []int64{300, 200, 50, 20} {
-+		if err := storeOverviewSize(rows[index].Path, size); err != nil {
-+			t.Fatal(err)
-+		}
-+	}
-+
-+	result := performOverviewScanForJSONWithEntries("/", rows[2:3], rows)
-+	if len(result.Entries) != len(rows) || result.TotalSize != 500 {
-+		t.Fatalf("expected all four rows and total_size 500, got %+v", result)
-+	}
-+	withoutLibrary := performOverviewScanForJSONWithEntries("/", rows[2:3], []dirEntry{rows[0], rows[2]})
-+	if len(withoutLibrary.Entries) != 2 || withoutLibrary.TotalSize != 350 {
-+		t.Fatalf("expected Docker to count when Library is absent, got %+v", withoutLibrary)
-+	}
-+}
-```
-
-**File**: `docs/incidents.md` (modified, +1/-0)
-```diff
-@@ -159,3 +159,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
- | I-122 | 2026-11-27 | After `mo uninstall` of Logitech G HUB its `.dext` driver extensions stayed registered with no reminder, because the check after removal looked under `/Library/SystemExtensions` for `*.systemextension` only (#2131) | unknown | 33b50b93 | review | `uninstall warns about a driver extension left behind, not only a system extension (#2131)` |
- | I-123 | 2026-11-27 | `mo clean` spent its whole 60 seconds on orphaned system services and removed nothing with three Adobe helpers present, because every helper re-read every launch registration through sudo PlistBuddy, at listing and again before removal (#2130) | unknown | 2e2f3342 | unit | `orphan helper reference scan reads each unchanged registration once across helpers (#2130)` |
- | I-124 | 2026-11-27 | `mo purge` offered the `node_modules`, `.venv`, `dist` or `target` of a project a user LaunchAgent runs from, since an idle or scheduled agent has no live process for the in-use check to find, and the service broke at its next launch (#2133) | unknown | 404666d1 | review | `purge_artifact_launch_agent_protected protects direct Program and ProgramArguments references`, `purge fails closed when LaunchAgents directory is unreadable`, `a selected build folder refused because a LaunchAgent references it says so` |
-+| I-125 | 2026-11-28 | The `mo analyze --json` overview counted System Logs and Docker Data again when a measured parent already included them (#2137) | f294f437 | 995f5fd3 | unit | `TestOverviewJSONTotalCountsCoveredRowsOnce` |
-```
-
----
-
-### Incident Patch 3: `8d94c920` (2026-11-28)
-**Commit Message**: fix(purge): a bare CACHEDIR.TAG no longer proves a folder is build output
-
-restic, borg and Kopia users tag a Downloads or VM folder with CACHEDIR.TAG
-to keep it out of backups, and mo purge offered any tagged folder under a
-project root. A tagged folder now qualifies only under a purge target
-name, or when the tag itself says Cargo (a custom target directory) or
-Swift Package Manager (a --scratch-path) wrote it, as Mole Mac and Mole
-for Windows read it (maintainer 2026-11-28, Mole for Windows c9e2d74d).
-The tag is read through a bounded prefix.
-
-Fixtures that used a bare tag under a non-target name now carry Cargo's,
-so the depth and prune cases still test what they name.
-
-Verified: the new case fails on the previous code; purge.bats 239 of 239,
-check.sh --no-format and the whole test.sh as in the previous commit.
+Verified: the three re-read regressions fail before this change; the clean_apps area and the full suite with this batch.
 Rollback: git revert this commit.
 
-**File**: `.claude/rules/purge-installer.md` (modified, +1/-0)
+**File**: `lib/clean/apps.sh` (modified, +31/-26)
 ```diff
-@@ -32,6 +32,7 @@ paths:
- - **A configured root whose single scan times out is scanned again one direct child at a time (#1666).** One `purge_paths` entry holding 135 projects is one walk with one `MO_PURGE_SCAN_TIMEOUT_SEC` budget, so a single slow project skipped every sibling. Every root is still scanned first as one unit, exactly as before; a root that completes keeps that speed and output. Splitting every root up front was rejected: a flat root with 2000 small children took 54 s instead of 2 s, because each child costs its own processes.
-   - Only a root that is not itself a project and whose single scan returned 124 falls back. Its partial output is discarded, `_purge_list_scan_units` lists the children the root walk would enter (no pruned names, online-only folders, purge targets, symlinks or files), and each child is re-scanned in the shared pool with its own budget. The fallback is capped at that budget times the scan slots; a child that times out or cannot start in time is reported as skipped by its own path. A project root, or a root whose listing fails or has no such child, keeps its timeout and is reported as before.
-   - The configured root stays the safety root: `scan_purge_targets` takes the unit as its fourth argument and keeps depth limits and `is_safe_project_artifact` relative to `$1`, so a direct-child artifact of a non-project root is still refused. Only completed units publish, and a root binds candidates when it is unchanged and at least one of its units completed. The skipped list prints at most ten paths plus an `and N more` line; the heading keeps the full count.
-+  - A `CACHEDIR.TAG` says "leave this out of backups", not "this can be rebuilt": restic, borg and Kopia users tag a Downloads or VM folder with it. `mole_cachedir_tag_proves_build_output` accepts a tagged folder only under a purge target name, or when the tag itself says Cargo (a custom target directory) or Swift Package Manager (a `--scratch-path`) wrote it, as Mole Mac and Mole for Windows read it (maintainer 2026-11-28). Locked by `scan_purge_targets: a backup tool's CACHEDIR.TAG proves nothing outside a build output name` in `tests/purge.bats`.
-   - Each unit is walked by one `find` that prints both target directories and `CACHEDIR.TAG` files, split afterwards by depth (targets to depth 6, tags from depth 2 to 7 of the configured root). Prune names and the dataless prune now also apply to tags at depth 1, which keeps a cache tag inside a top-level `.git` or `Library` out of the menu. The fd path still makes two calls per unit.
-   - Locked in `tests/purge.bats` by `purge falls back to child units when a container root times out and keeps completed siblings (#1666)`, `purge scans a container root that completes as one unit with one find call (#1666)`, `purge keeps target and CACHEDIR.TAG depth coverage when walking scan units (#1666)` (both as one unit and through the fallback), `purge never offers a CACHEDIR.TAG directory inside a depth-one .git or Library (#1666)`, `purge container expansion keeps the root's safety rules for its children (#1666)`, `purge removes every scan unit temp file when one unit is cancelled (#1666)`, `purge reports container children left unscanned at the root cap by path (#1666)`, `purge stops running scan units when a later root listing is interrupted (#1666)` and `purge prints at most ten skipped child paths and keeps the full count (#1666)`.
+@@ -1915,14 +1915,9 @@ clean_orphaned_system_services() {
+         orphaned_count=$((orphaned_count + 1))
+     }
  
+-    # What each registration names as its program, remembered for this run
+-    # under the plist's path and identity (device, inode, mtime, size). Every
+-    # helper asks about every registration, at listing and again before
+-    # removal, and each answer is two or more sudo PlistBuddy reads: three
+-    # Adobe helpers on a Mac with many registrations ran the whole step to its
+-    # 60 second limit and removed nothing (#2130). A registration that is new,
+-    # replaced or rewritten has another identity and is read again, so the
+-    # scan still sees every change; only conclusive answers are remembered.
++    # Every helper asks about every registration at preview and removal.
++    # Re-reading each unchanged plist repeatedly exhausted the section's
++    # 60-second budget (#2130), so memoize conclusive, stable reads per run.
+     _ORPHAN_REFERENCE_MEMO_KEYS=()
+     _ORPHAN_REFERENCE_MEMO_VALUES=()
+ 
+@@ -1935,6 +1930,11 @@ clean_orphaned_system_services() {
+         local deadline="$2"
+         local service_cleanup_deadline="$deadline"
+         local reference_scan_file=""
++        local helper_identity=""
++        # A same-size rewrite can keep the same whole-second mtime. A
++        # symlink's metadata does not describe what PlistBuddy reads.
++        local registration_stat_format='%d:%i:%Fm:%Fc:%z:%HT'
++        local regular_registration_identity='^[0-9]+:[0-9]+:-?[0-9]+\.[0-9]{9}:-?[0-9]+\.[0-9]{9}:[0-9]+:Regular File$'
+ 
+         if ! reference_scan_file=$(create_temp_file 2> /dev/null); then
+             return 2
+@@ -1975,8 +1975,10 @@ clean_orphaned_system_services() {
+                 local referenced_binary=""
+                 local binary_rc=0
+                 local memo_key="" memo_identity="" memo_index=0 memo_hit=false
+-                memo_identity=$(/usr/bin/stat -f '%d:%i:%m:%z' "$plist" 2> /dev/null) || memo_identity=""
+-                if [[ -n "$memo_identity" ]]; then
++                memo_identity=$(LC_ALL=C "$STAT_BSD" -f "$registration_stat_format" "$plist" 2> /dev/null) || memo_identity=""
++                # Only reuse a regular file with a subsecond change time.
++                if [[ "$memo_identity" =~ $regular_registration_identity &&
++                    ! "$memo_identity" =~ \.000000000:[0-9]+:Regular\ File$ ]]; then
+                     memo_key="$plist|$memo_identity"
+                     for ((memo_index = 0; memo_index < ${#_ORPHAN_REFERENCE_MEMO_KEYS[@]}; memo_index++)); do
+                         if [[ "${_ORPHAN_REFERENCE_MEMO_KEYS[memo_index]}" == "$memo_key" ]]; then
+@@ -1987,7 +1989,6 @@ clean_orphaned_system_services() {
+                     done
+                 fi
+                 if [[ "$memo_hit" == "true" ]]; then
+-                    # Remembered as naming no absolute program.
+                     [[ -n "$referenced_binary" ]] || continue
+                 else
+                     referenced_binary=$(_plist_binary_path "$plist") || binary_rc=$?
+@@ -1997,10 +1998,8 @@ clean_orphaned_system_services() {
+                     break
+                 fi
+                 if [[ $binary_rc -ne 0 ]]; then
+-                    # Distinguish a valid plist with no absolute Program from a
+-                    # read failure. Re-read the key after proving the document
+-                    # parses so a transient failed probe cannot become absence
+-                    # evidence. Any still-inconclusive document keeps helpers.
++                    # A readable plist can lack an absolute program. Retry
++                    # the keys after proving the document can be read.
+                     local readable_rc=0
+                     _plist_document_is_readable "$plist" || readable_rc=$?
+                     if mole_rc_timeout_or_signal "$readable_rc"; then
+@@ -2019,24 +2018,30 @@ clean_orphaned_system_services() {
+                     elif [[ $binary_rc -ne 0 && $binary_rc -ne 1 ]]; then
+                         reference_scan_rc=2
+                         break
+-                    elif [[ $binary_rc -eq 1 ]]; then
+-                        if [[ -n "$memo_key" ]]; then
+-                            _ORPHAN_REFERENCE_MEMO_KEYS+=("$memo_key")
+-                            _ORPHAN_REFERENCE_MEMO_VALUES+=("")
+-                        fi
+-                        continue
+                     fi
+                 fi
+-                if [[ "$memo_hit" != "true" && -n "$memo_key" && -n "$referenced_binary" ]]; then
++                if [[ "$memo_hit" != "true" && -n "$memo_key" ]]; then
++                    local confirmed_identity=""
++                    confirmed_identity=$(LC_ALL=C "$STAT_BSD" -f "$registration_stat_format" "$plist" 2> /dev/null) || confirmed_identity=""
++                    if [[ "$confirmed_identity" != "$memo_identity" ]]; then
++                        reference_scan_rc=2
++                        break
++                    fi
+                  
 ```
 
-**File**: `lib/clean/project.sh` (modified, +1/-1)
+**File**: `tests/clean_apps.bats` (modified, +151/-5)
 ```diff
-@@ -1502,7 +1502,7 @@ scan_purge_targets() {
-             fi
-             [[ -n "$tag_file" ]] || continue
-             local cache_dir="${tag_file%/*}"
--            if [[ -n "$cache_dir" ]] && mole_dir_has_cachedir_tag "$cache_dir"; then
-+            if [[ -n "$cache_dir" ]] && mole_cachedir_tag_proves_build_output "$cache_dir"; then
-                 printf '%s\n' "$cache_dir"
-             fi
-         done
-```
-
-**File**: `lib/clean/purge_shared.sh` (modified, +19/-0)
-```diff
-@@ -307,6 +307,25 @@ mole_dir_has_cachedir_tag() {
-     [[ "$signature" == "$MOLE_CACHEDIR_TAG_SIGNATURE" ]]
+@@ -3764,7 +3764,9 @@ bundle_has_installed_app() { return 1; }
+ 
+ tmp_dir=$(mktemp -d)
+ count_file="$tmp_dir/reads"
++identity_count_file="$tmp_dir/helper-identities"
+ : > "$count_file"
++: > "$identity_count_file"
+ plists=()
+ for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+     plist="$tmp_dir/com.example.other$i.plist"
+@@ -3774,7 +3776,8 @@ done
+ # The three registrations that name the helpers sit last, the slow order.
+ for name in one two three; do
+     plist="$tmp_dir/com.example.helper-$name.plist"
+-    /usr/libexec/PlistBuddy -c "Add :Program string /Library/PrivilegedHelperTools/com.example.$name" "$plist" > /dev/null
++    : > "$tmp_dir/helper-$name"
++    /usr/libexec/PlistBuddy -c "Add :Program string $tmp_dir/helper-$name" "$plist" > /dev/null
+     plists+=("$plist")
+ done
+ reference_scan=false
+@@ -3801,10 +3804,25 @@ clean_orphaned_system_services
+ reference_scan=true
+ service_cleanup_deadline=$((SECONDS + 30))
+ reads() { wc -l < "$count_file" | tr -d ' '; }
++candidate_under_check=""
++fail_first_helper_lookup=false
++fixture_stat() {
++    if [[ "${*: -1}" == "$candidate_under_check" ]]; then
++        printf 'lookup\n' >> "$identity_count_file"
++        if [[ "$fail_first_helper_lookup" == "true" && ! -e "$tmp_dir/lookup-retried" ]]; then
++            # Let both stat forms fail on the first identity lookup.
++            [[ "$1" == "-L" ]] || : > "$tmp_dir/lookup-retried"
++            return 1
++        fi
++    fi
++    /usr/bin/stat "$@"
++}
++STAT_BSD=fixture_stat
+ # Called directly, never in a command substitution: the memo lives in this shell.
+ check() {
+     r=0
+-    _orphan_service_helper_is_unreferenced "/Library/PrivilegedHelperTools/com.example.$1" "$service_cleanup_deadline" || r=$?
++    candidate_under_check="$tmp_dir/helper-$1"
++    _orphan_service_helper_is_unreferenced "$candidate_under_check" "$service_cleanup_deadline" || r=$?
  }
  
-+# A cache directory tag says "leave this out of backups", not "this can be
-+# rebuilt": restic, borg and Kopia users tag a Downloads or VM folder with it.
-+# So the tag proves build output only under a purge target name, or when the
-+# tool that wrote it says so (Cargo for a custom target directory, SwiftPM for
-+# a --scratch-path), as Mole Mac and Mole for Windows read it (2026-11-28).
-+mole_cachedir_tag_proves_build_output() {
-+    local dir="${1%/}"
-+    local base="${dir##*/}"
-+    local target
-+    mole_dir_has_cachedir_tag "$dir" || return 1
-+    for target in "${MOLE_PURGE_TARGETS[@]}"; do
-+        [[ "$base" != "$target" ]] || return 0
-+    done
-+    # The writers put their name in the comment under the signature; a bounded
-+    # read keeps a huge tag file from holding the scan.
-+    LC_ALL=C /usr/bin/head -c 1024 "$dir/$MOLE_CACHEDIR_TAG_NAME" 2> /dev/null |
-+        LC_ALL=C /usr/bin/grep -q -e 'created by cargo' -e 'Swift Package Manager'
+ check one; [[ "$r" == "1" ]] || { echo "one: $r"; exit 1; }
+@@ -3815,7 +3833,8 @@ after_three=$(reads)
+ # A second pass, as before removal, over unchanged registrations.
+ for name in one two three; do check "$name"; [[ "$r" == "1" ]] || { echo "again $name: $r"; exit 1; }; done
+ second_pass=$(reads)
+-printf 'READS first=%s three=%s again=%s\n' "$first" "$after_three" "$second_pass"
++helper_identity_checks=$(wc -l < "$identity_count_file" | tr -d ' ')
++printf 'READS first=%s three=%s again=%s helper_identities=%s\n' "$first" "$after_three" "$second_pass" "$helper_identity_checks"
+ # One helper reads up to its own registration; the next two add only the two
+ # registrations not yet read, and the second pass reads nothing.
+ [[ "$after_three" -le $((first + 6)) ]] || { echo "later helpers re-read the inventory"; exit 1; }
+@@ -3824,17 +3843,144 @@ printf 'READS first=%s three=%s again=%s\n' "$first" "$after_three" "$second_pas
+ check four; [[ "$r" == "0" ]] || { echo "four: $r"; exit 1; }
+ # A registration rewritten to name it has another identity and is read again.
+ sleep 1
+-/usr/libexec/PlistBuddy -c "Set :Program /Library/PrivilegedHelperTools/com.example.four" "${plists[0]}" > /dev/null
++/usr/libexec/PlistBuddy -c "Set :Program $tmp_dir/helper-four" "${plists[0]}" > /dev/null
+ check four; [[ "$r" == "1" ]] || { echo "a rewritten registration was not re-read: $r"; exit 1; }
+ # So is a new one.
+ plist="$tmp_dir/com.example.new.plist"
+-/usr/libexec/PlistBuddy -c "Add :Program string /Library/PrivilegedHelperTools/com.example.five" "$plist" > /dev/null
++/usr/libexec/PlistBuddy -c "Add :Program string $tmp_dir/helper-five" "$plist" > /dev/null
+ plists+=("$plist")
+ check five; [[ "$r" == "1" ]] || { echo "a new registration was not read: $r"; exit 1; }
++# A different path to the same binary still claims it.
++: > "$tmp_dir/helper-six"
++ln -s "$tmp_dir/helper-six" "$tmp_dir/helper-alias"
++/usr/libexec/PlistBuddy -c "Add :Program string $tmp_dir/helper-alias" "$tmp_dir/alias.plist" > /dev/null
++plists+=("$tmp_dir/alias.plist")
++check six; [[ "$r" == "1" ]] || { echo "the program's alias was not recognized: $r"; exit 1; }
++fail_first_helper_lookup=true
++check six
++[[ -f "$tmp_dir/lookup-retried" ]] || { echo "the simulated lookup did not fail"; exit 1; }
++[[ "$r" == "1" ]] || { echo "a temporary stat failure hid the program's alias: $r"; exit 1; }
++[[ "$helper_identity_checks" -eq 6 ]] || { echo "expected one helper identity query per scan"; exit 1; }
+ EOF
+ 
+     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+     [[ "$output" == *"READS first="* ]] || { echo "$output"; return 1; }
++    printf '%s\n' "$output"
 +}
 +
- mole_purge_quick_hint_target_names() {
-     local target
-     local excluded
++run_orphan_service_registration_recheck() {
++    run env HOME="$BATS_TEST_TMPDIR/home" PROJECT_ROOT="$PROJECT_ROOT" RECHECK_CASE="$1" \
++        MOLE_TEST_MODE=0 MOLE_TEST_NO_AUTH=0 SYSTEM_CLEAN=true \
++        /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/apps.sh"
++
++start_section_spinner() { :; }
++stop_section_spinner() { :; }
++note_activity() { :; }
++d
 ```
 
-**File**: `tests/purge.bats` (modified, +28/-5)
+---
+
+### Incident Patch 2: `a0128c03` (2026-11-30)
+**Commit Message**: fix: run the installer probes and the clean preview on the system perl (#2151)
+
+A plenv, asdf or perlbrew shim first in PATH exits 127, which stopped install.sh and mo update at the sw_vers probe and made mo clean --dry-run total nothing. Both sites now prefer /usr/bin/perl, as the timeout backend does since c6d3bb4d. Closes #2149.
+
+Verified: the two #2149 regressions, check.sh --no-format and the full no-auth suite on main plus this batch.
+Rollback: git revert this commit.
+
+**File**: `bin/clean.sh` (modified, +7/-2)
 ```diff
-@@ -1398,7 +1398,7 @@ purge_node_modules_is_protected() { return 1; }
- @test "scan_purge_targets: includes valid CACHEDIR.TAG directories in find mode" {
- 	mkdir -p "$HOME/www/python-app/.custom-cache"
- 	touch "$HOME/www/python-app/pyproject.toml"
--	printf 'Signature: 8a477f597d28d172789f06886806bc55\n' > "$HOME/www/python-app/.custom-cache/CACHEDIR.TAG"
-+	printf 'Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.\n' > "$HOME/www/python-app/.custom-cache/CACHEDIR.TAG"
+@@ -303,8 +303,13 @@ emit_deduplicated_dry_run_ledger() {
+         return 0
+     fi
  
- 	scan_output=$(mktemp)
- 	result=$(/bin/bash -c "
-@@ -1415,6 +1415,27 @@ purge_node_modules_is_protected() { return 1; }
- 	[[ "$result" == "FOUND" ]]
+-    local perl_bin=""
+-    perl_bin=$(command -v perl 2> /dev/null || true)
++    # The system perl first, as lib/core/timeout.sh resolves it: a PATH perl
++    # can be a plenv, asdf or perlbrew shim that exits 127 with no version
++    # selected, and the preview then counted nothing and said "already clean".
++    local perl_bin="${MO_TIMEOUT_PERL_BIN:-}"
++    if [[ -z "$perl_bin" || ! -x "$perl_bin" ]]; then
++        perl_bin=$(command -v perl 2> /dev/null || true)
++    fi
+     if [[ -n "$perl_bin" && -x "$perl_bin" ]]; then
+         # shellcheck disable=SC2016  # Embedded Perl uses Perl variables inside single quotes.
+         "$perl_bin" -e '
+```
+
+**File**: `install.sh` (modified, +8/-1)
+```diff
+@@ -251,8 +251,15 @@ run_install_probe_with_timeout() {
+     # Stock macOS has no timeout utility, but it does ship Perl. Supervise the
+     # probe from outside its process group so a shell wrapper and every child
+     # holding inherited output descriptors are terminated at the deadline.
++    # The system perl first, as lib/core/timeout.sh does: a PATH perl can be a
++    # plenv, asdf or perlbrew shim that exits 127 with no version selected, and
++    # check_requirements then read the unstarted sw_vers probe as a failure.
+     local perl_bin=""
+-    perl_bin=$(command -v perl 2> /dev/null || true)
++    if [[ -x /usr/bin/perl ]]; then
++        perl_bin="/usr/bin/perl"
++    else
++        perl_bin=$(command -v perl 2> /dev/null || true)
++    fi
+     [[ -n "$perl_bin" ]] || return 125
+     # shellcheck disable=SC2016 # Perl source is intentionally single-quoted.
+     "$perl_bin" -MPOSIX=:sys_wait_h,setpgid -MTime::HiRes=time,sleep -e '
+```
+
+**File**: `tests/clean_core.bats` (modified, +31/-0)
+```diff
+@@ -1561,6 +1561,8 @@ mkdir -p "$child" "$sibling" "$unknown_child" "$early_child" "$dup_child" "$newl
+ 
+ for engine in perl bash; do
+     if [[ "$engine" == "bash" ]]; then
++        # No perl at all: neither the system perl timeout.sh resolved nor a PATH one.
++        MO_TIMEOUT_PERL_BIN=""
+         command() {
+             if [[ "${1:-}" == "-v" && "${2:-}" == "perl" ]]; then
+                 return 1
+@@ -1667,6 +1669,8 @@ render_case() {
+ }
+ render_case perl mixed
+ render_case perl covered
++# No perl at all: neither the system perl timeout.sh resolved nor a PATH one.
++MO_TIMEOUT_PERL_BIN=""
+ command() {
+     if [[ "${1:-}" == "-v" && "${2:-}" == "perl" ]]; then
+         return 1
+@@ -1698,6 +1702,33 @@ EOF
+     [[ "$output" == *"MIXED_PREVIEW_EQUAL"* ]] || return 1
  }
  
-+@test "scan_purge_targets: a backup tool's CACHEDIR.TAG proves nothing outside a build output name" {
-+	mkdir -p "$HOME/www/python-app/VMs" "$HOME/www/python-app/build" "$HOME/www/python-app/cargo-out"
-+	touch "$HOME/www/python-app/pyproject.toml"
-+	printf 'Signature: 8a477f597d28d172789f06886806bc55\n# restic\n' > "$HOME/www/python-app/VMs/CACHEDIR.TAG"
-+	printf 'Signature: 8a477f597d28d172789f06886806bc55\n' > "$HOME/www/python-app/build/CACHEDIR.TAG"
-+	printf 'Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.\n' > "$HOME/www/python-app/cargo-out/CACHEDIR.TAG"
++@test "dry-run ledger runs the system perl, not a broken PATH shim (#2149)" {
++    # A plenv shim with no version selected: it never runs anything.
++    mole_test_fake_command perl 'echo "plenv: perl: command not found" >&2; exit 127'
 +
-+	scan_output=$(mktemp)
-+	run /bin/bash -c "
-+        source '$PROJECT_ROOT/lib/clean/project.sh'
-+        MO_USE_FIND=1 scan_purge_targets '$HOME/www' '$scan_output'
-+        cat '$scan_output'
-+    "
-+	rm -f "$scan_output"
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_TEST_NO_AUTH=1 \
++        /bin/bash --noprofile --norc << 'EOF'
++set -euo pipefail
++# Resolve the perl backend again with the shim first in PATH, as a fresh run does.
++unset MO_TIMEOUT_INITIALIZED MO_TIMEOUT_BIN MO_TIMEOUT_PERL_BIN
++source "$PROJECT_ROOT/bin/clean.sh"
 +
-+	[ "$status" -eq 0 ]
-+	[[ "$output" != *"/python-app/VMs"* ]] || return 1
-+	[[ "$output" == *"/python-app/build"* ]] || return 1
-+	[[ "$output" == *"/python-app/cargo-out"* ]] || return 1
++DRY_RUN=true
++CLEAN_PREVIEW_FINAL_FILE="$HOME/perl-shim-preview.txt"
++prepare_clean_preview_file
++printf '%s\0%s\0%s\0%s\0%s\0%s\0' "path:/p" 100 1 true "Section" "/p" \
++    >> "$CLEAN_PREVIEW_LEDGER_FILE"
++render_clean_preview_from_ledger
++printf 'TOTAL_KB=%s ITEMS=%s\n' "$total_size_cleaned" "$files_cleaned"
++EOF
++
++    [ "$status" -eq 0 ] || {
++        echo "$output"
++        return 1
++    }
++    [[ "$output" == *"TOTAL_KB=100 ITEMS=1"* ]]
 +}
 +
- @test "scan_purge_targets: ignores invalid CACHEDIR.TAG signatures" {
- 	mkdir -p "$HOME/www/python-app/.custom-cache"
- 	touch "$HOME/www/python-app/pyproject.toml"
-@@ -1438,7 +1459,7 @@ purge_node_modules_is_protected() { return 1; }
- @test "scan_purge_targets: keeps CACHEDIR.TAG under Library out of purge scans" {
- 	mkdir -p "$HOME/www/python-app/Library/fontconfig-cache"
- 	touch "$HOME/www/python-app/pyproject.toml"
--	printf 'Signature: 8a477f597d28d172789f06886806bc55\n' > "$HOME/www/python-app/Library/fontconfig-cache/CACHEDIR.TAG"
-+	printf 'Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.\n' > "$HOME/www/python-app/Library/fontconfig-cache/CACHEDIR.TAG"
- 
- 	scan_output=$(mktemp)
- 	result=$(/bin/bash -c "
-@@ -5049,7 +5070,7 @@ EOF
- 	local root="$HOME/sites-1666-calls"
- 	mkdir -p "$root/a/node_modules" "$root/b/.cache"
- 	touch "$root/a/package.json" "$root/b/package.json"
--	printf 'Signature: 8a477f597d28d172789f06886806bc55\n' > "$root/b/.cache/CACHEDIR.TAG"
-+	printf 'Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.\n' > "$root/b/.cache/CACHEDIR.TAG"
- 	local stub="$HOME/find-1666-calls" log="$HOME/find-1666-calls.log"
- 	cat > "$stub" <<'STUB'
- #!/bin/bash
-@@ -5084,7 +5105,8 @@ EOF
+ @test "dry-run preview propagates live-cache and SQLite safety timeouts" {
+     run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_TEST_NO_AUTH=1 \
+         bash --noprofile --norc << 'EOF'
+```
+
+**File**: `tests/install_checksum.bats` (modified, +30/-0)
+```diff
+@@ -917,6 +917,36 @@ EOF
+ 	[[ "$output" != *"UNEXPECTED_PROBE_SUCCESS"* ]]
  }
  
- @test "purge keeps target and CACHEDIR.TAG depth coverage when walking scan units (#1666)" {
--	local sig='Signature: 8a477f597d28d172789f06886806bc55'
-+	# Cargo's own tag: a bare tag proves nothing under a name that is no target.
-+	local sig=$'Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.'
- 	local box="$HOME/parity-1666"
- 	local container="$box/container" project="$box/project"
- 	# Container root: targets at depth 1, 2, 6 and 7; tags at depth 2, 3, 7 and 8.
-@@ -5140,7 +5162,8 @@ EOF
- }
++@test "installer probes run the system perl, not a broken PATH shim (#2149)" {
++	# A plenv shim with no version selected: it never runs anything.
++	mole_test_fake_command perl 'echo "plenv: perl: command not found" >&2; exit 127'
++
++	run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
++set -euo pipefail
++mole_source_installer
++# Stock macOS has no timeout binary, so every probe takes the perl branch.
++command() {
++	if [[ "${1:-}" == "-v" && ("${2:-}" == "gtimeout" || "${2:-}" == "timeout") ]]; then
++		return 1
++	fi
++	builtin command "$@"
++}
++probe_rc=0
++run_install_probe_with_timeout 5 /bin/echo PROBE_RAN || probe_rc=$?
++printf 'PROBE_RC=%s\n' "$probe_rc"
++EOF
++
++	[ "$status" -eq 0 ] || {
++		echo "$output"
++		return 1
++	}
++	[[ "$output" == *"PROBE_RAN"* ]] || {
++		echo "$output"
++		return 1
++	}
++	[[ "$output" == *"PROBE_RC=0"* ]]
++}
++
+ @test "standalone installer cleans source temp under trailing-slash TMPDIR" {
+ 	local tmp_root="$HOME/installer-tmp"
+ 	mkdir -p "$tmp_root"
+```
+
+---
+
+### Incident Patch 3: `f4a3d316` (2026-11-30)
+**Commit Message**: docs(rules): judge Mole CLI (Linux) changes by its CI, not the devbox
+
+The linux Test workflow already runs shellcheck, the Go tests and the full
+bats suite as the user mole, plus a release install, on arch and aarch64.
+The maintainer asked to rely on it; the devbox stays for interactive, sudo
+and tool-version checks CI cannot run.
+
+**File**: `.claude/rules/github.md` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@ paths:
+ - **Small mechanical fixes on a contributor PR belong on the contributor's branch, not in a review comment.** Contributor-branch edits and pushes need maintainer authorization; a review alone does not authorize them. Confirm `gh pr view <num> --json maintainerCanModify` and the exact fork/head branch before editing. Preserve the contributor's original commits and attribution, but author maintainer fixes as `tw93`, never impersonate the contributor or add AI trailers. Stay on the current branch unless a checkout change is explicitly authorized. Before an authorized push, verify `branch.<name>.pushRemote` and the destination ref; `git push origin HEAD` can land an unrelated branch on this repo without updating the PR. When `maintainerCanModify` is false, or the change is a design choice, a refactor, or work only the author can test, it stays a review comment.
+   - A squash merge gives the PR a new commit, so a `docs/incidents.md` row or `SYNC.md` entry that names the branch's own commit stops resolving and `scripts/audit_incidents.py` fails on `main` (#1993, 2026-11-15). Rewrite that hash to the merge commit in the same turn as the merge, then rerun the audit.
+   - Push a maintainer fix from a detached worktree to the fork's own URL, `git push https://github.com/<fork-owner>/<repo>.git HEAD:<head-branch>`, so no local branch or remote is created, and confirm with `git ls-remote` on that URL: `gh pr view --json headRefOid` lags the push by a while and read as a failed push on 2026-11-21.
+-  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, verified on the devbox with any other open `linux` PRs merged together, and squash merged like any other (maintainer 2026-11-21). That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
++  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, judged by the PR's own `Test` checks (`arch` and `aarch64`: shellcheck, Go tests and the full `bats tests/` as the user `mole`, plus a release install and removal), and squash merged like any other (maintainer 2026-11-21; CI instead of the devbox, maintainer 2026-11-30). When two open `linux` PRs touch the same files, merge one and let the other's checks rerun on the updated base before merging it. The devbox is only for what CI cannot run: interactive screens, sudo prompts, or a user's tool versions. That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
+   - Two CI traps on these PRs: `gh pr ready` starts nothing, because every `pull_request` trigger here uses the default `[opened, synchronize, reopened]` types and excludes `ready_for_review`; an authorized close/reopen can retrigger it. First-time contributor runs can sit at `action_required` until approved through `repos/<owner>/<repo>/actions/runs/<id>/approve`.
  
- @test "purge never offers a CACHEDIR.TAG directory inside a depth-one .git or Library (#1666)" {
--	local sig='Signature: 8a477f597d28d172789f06886806bc55'
-+	# Cargo's own tag, so only the prune can keep these folders out.
-+	local sig=$'Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.'
- 	local root="$HOME/git-tag-1666"
- 	mkdir -p "$root/node_modules" "$root/Library/cache"
- 	touch "$root/package.json"
+ ## Announcements
+```
+
+**File**: `.claude/skills/weekly-audit/SKILL.md` (modified, +4/-2)
+```diff
+@@ -183,8 +183,10 @@ up before it is trusted on new code.
+   so PowerShell that has never run on Windows is not pushed for CI to judge:
+   run both hosts on the VM, or on the ThinkPad when the VM's host is leased
+   (the route is in the `windows` branch's `docs/development-pitfalls.md`),
+-  then push. Linux: the complete `bats tests/`, the Go tests and shellcheck on
+-  the devbox as the user `mole` before pushing `linux`. When the test reaches into a
++  then push. Linux: push the fix to a scratch branch, run
++  `gh workflow run test.yml --ref <branch>` and push `linux` only after its
++  `arch` and `aarch64` jobs pass, then delete the branch; the devbox is only
++  for what that workflow cannot run (maintainer 2026-11-30). When the test reaches into a
+   helper the fix introduced (Pester extracting a function from the script),
+   restoring the old file fails the whole test file at discovery, which proves
+   nothing; break only the judged condition in the new code instead and check
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2137** (2026-11-28): fix(analyze): count overlapping rows once in JSON overview totals (@Yuxin-Qiao)
-- **PR #2136** (2026-11-28): style(uninstall): format identifier review case arms (@Yuxin-Qiao)
-- **PR #2135** (2026-11-28): feat(purge): highlight unconfigured default paths that exist on disk (@DanRioDev)
-- **PR #2134** (2026-11-28): feat(clean): include agent-browser-chrome profiles in automation browser cleanup (@DanRioDev)
-- **PR #2133** (2026-11-28): fix(purge): protect artifacts referenced by user LaunchAgents (@DanRioDev)
-- **PR #2132** (2026-11-28): Keep Ardia browser profiles unselected during uninstall (@r266-tech)
+- **PR #2166** (2026-11-30): fix(uninstall): find Antigravity leftover caches and optional user data (#2165) (@Yuxin-Qiao)
+- **PR #2164** (closed): fix(purge): refresh process holders before each removal (@Yuxin-Qiao)
+- **PR #2163** (2026-11-30): fix(analyze): ignore generic backup-exclusion tags on Windows (@Yuxin-Qiao)
+- **PR #2162** (2026-11-30): fix(analyze): ignore generic backup-exclusion tags on Linux (@Yuxin-Qiao)
+- **PR #2159** (2026-11-30): fix(purge): ignore Finder metadata timestamps on Linux (@Yuxin-Qiao)
+- **PR #2158** (2026-11-30): fix(purge): ignore Finder metadata timestamps (@Yuxin-Qiao)
 
 ---
 
@@ -2464,31 +2420,61 @@ Rollback: git revert this commit.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. uninstall): several words name one app before they name several
+## X. clean): refresh changed launchd registration references
 
 **RULE**:
-When implementing operations in `.claude/rules/uninstall.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/clean/apps.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c837c0b1`: uninstall): several words name one app before they name several. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01cb7ab9`: clean): refresh changed launchd registration references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/uninstall.md`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/clean/apps.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-- **Several words name one app before they name several.** `match_apps_by_name` takes the joined words as one name first, exactly and then as a substring of a display or bundle name, and matches each word alone only when neither finds an app; a list of words that each exactly name an installed app keeps its several-app meaning. Blank words are dropped first, because an empty or all-space word is a substring of every name and `mo uninstall ""` listed every installed app. zsh cannot pass `T3 Code (Beta)` unquoted, and matching `T3` and `Code` alone added Xcode and CrommaCode to a confirmation that removes every listed app. Locked by `match_apps_by_name joins multi-word args into one exact app name (#1365)`, `match_apps_by_name takes the app whose name holds the joined words before matching each word`, `match_apps_by_name keeps per-word matching when the joined form names nothing`, `match_apps_by_name keeps two-app meaning when every word exactly names its own app` and `match_apps_by_name selects nothing for blank words` in `tests/uninstall.bats`.
+    # Every helper asks about every registration at preview and removal.
+    # Re-reading each unchanged plist repeatedly exhausted the section's
+    # 60-second budget (#2130), so memoize conclusive, stable reads per run.
+        local helper_identity=""
+        # A same-size rewrite can keep the same whole-second mtime. A
+        # symlink's metadata does not describe what PlistBuddy reads.
+        local registration_stat_format='%d:%i:%Fm:%Fc:%z:%HT'
+        local regular_registration_identity='^[0-9]+:[0-9]+:-?[0-9]+\.[0-9]{9}:-?[0-9]+\.[0-9]{9}:[0-9]+:Regular File$'
+                memo_identity=$(LC_ALL=C "$STAT_BSD" -f "$registration_stat_format" "$plist" 2> /dev/null) || memo_identity=""
+                # Only reuse a regular file with a subsecond change time.
+                if [[ "$memo_identity" =~ $regular_registration_identity &&
+                    ! "$memo_identity" =~ \.000000000:[0-9]+:Regular\ File$ ]]; then
+                    # A readable plist can lack an absolute program. Retry
+                    # the keys after proving the document can be read.
+                if [[ "$memo_hit" != "true" && -n "$memo_key" ]]; then
+                    local confirmed_identit
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    # What each registration names as its program, remembered for this run
+    # under the plist's path and identity (device, inode, mtime, size). Every
+    # helper asks about every registration, at listing and again before
+    # removal, and each answer is two or more sudo PlistBuddy reads: three
+    # Adobe helpers on a Mac with many registrations ran the whole step to its
+    # 60 second limit and removed nothing (#2130). A registration that is new,
+    # replaced or rewritten has another identity and is read again, so the
+    # scan still sees every change; only conclusive answers are remembered.
+                memo_identity=$(/usr/bin/stat -f '%d:%i:%m:%z' "$plist" 2> /dev/null) || memo_identity=""
+                if [[ -n "$memo_identity" ]]; then
+                    # Remembered as naming no absolute program.
+                    # Distinguish a valid plist with no absolute Program from a
+                    # read failure. Re-read the key after proving the document
+                    # parses so a transient failed probe cannot become absence
+                    # evidence. Any still-inconclusive document keeps helpers.
+                    elif [[ $binary_rc -eq 1 ]]; then
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c837c0b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01cb7ab9` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

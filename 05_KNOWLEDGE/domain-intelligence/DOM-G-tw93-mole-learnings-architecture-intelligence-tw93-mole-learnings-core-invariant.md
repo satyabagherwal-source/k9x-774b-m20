@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T09:45:00.377Z",
+  "timestamp": "2026-11-30T21:06:30.417Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-mole-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-mole-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T09:45:00.377Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T21:06:30.417Z`  
 > **Learning ID**: `LEARN-EVO-tw93-mole-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tw93-mole-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
-> **Source Version**: `3da229e1`  
+> **Source Version**: `7e6c7545`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T09:44:44.647Z  
+> **Timestamp**: 2026-11-30T21:06:17.716Z  
 > **Learning ID**: `learn-github-tw93-mole`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T09:44:44.641Z  
+> **Harvest Timestamp**: 2026-11-30T21:06:17.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 76385 stars
+- **Stars / Engagement**: 76709 stars
 
 ---
 
@@ -360,6 +360,10 @@ func loadOverviewCachedMeasurement(path string) (int64, scanState, error) {
 	if path == "" {
 		return 0, scanComplete, fmt.Errorf("empty path")
 	}
+	// Both cache tiers store the whole folder. Old Downloads needs an age-filtered scan.
+	if isOldDownloadsOverviewPath(path) {
+		return 0, scanComplete, os.ErrNotExist
+	}
 	if snapshot, state, err := loadStoredOverviewMeasurement(path); err == nil {
 		return snapshot, state, nil
 	}
@@ -367,12 +371,7 @@ func loadOverviewCachedMeasurement(path string) (int64, scanState, error) {
 	if err != nil {
 		return 0, scanComplete, err
 	}
-	_ = storeOverviewMeasurement(path, cacheEntry.TotalSize, cacheEntry.State != scanComplete)
-	return cacheEntry.TotalSize, cacheEntry.State, nil
-}
-
-// moleCacheRoot is the single definition of the shared cache location; both
-// accessors below build on it so t
+	_ = storeOverviewMeasurement(path, cacheEntry.TotalSize, cacheEntry.State != scanComplet
 ```
 
 ### Core Architecture Module: `cmd/analyze/cleanable.go`
@@ -391,6 +390,9 @@ import (
 const (
 	cacheDirTagFileName  = "CACHEDIR.TAG"
 	cacheDirTagSignature = "Signature: 8a477f597d28d172789f06886806bc55"
+	// A writer names itself in the comment under the signature, well within
+	// this bounded read, as in mo purge.
+	cacheDirTagReadLimit = 1024
 )
 
 // isCleanableDir marks paths safe to delete manually (not handled by mo clean).
@@ -406,8 +408,10 @@ func isCleanableDir(path string) bool {
 
 	baseName := filepath.Base(path)
 
-	// CACHEDIR.TAG marks the whole directory tree as regenerable cache.
-	if hasValidCacheDirTag(path) {
+	// A CACHEDIR.TAG says "leave this out of backups", not "this can be
+	// rebuilt": restic, borg and Kopia users tag a Downloads or VM folder with
+	// it. Only the tag a build tool wrote counts, as in mo purge.
+	if hasBuildToolCacheDirTag(path) {
 		return true
 	}
 
@@ -419,7 +423,10 @@ func isCleanableDir(path string) bool {
 	return false
 }
 
-func hasValidCacheDirTag(path string) bool {
+// hasBuildToolCacheDirTag reports a regular CACHEDIR.TAG that starts with the
+// signature and names Cargo or Swift Package Manager as its writer, the rule
+// mole_cachedir_tag_proves_build_output applies in lib/clean/purge_shared.sh.
+func hasBuildToolCacheDirTag(path string) bool {
 	tagPath := filepath.Join(path, cacheDirTagFileName)
 	info, err := os.Lstat(tagPath)
 	if err != nil || !info.Mode().IsRegular() {
@@ -434,12 +441,16 @@ func hasValidCacheDirTag(path string) bool {
 		_ = file.Close()
 	}()
 
-	buf := make([]byte, len(cacheDirTagSignature))
-	if _, err := io.ReadFull(file, buf); err != nil {
+	head, err := io.ReadAll(io.LimitReader(file, cacheDirTagReadLimit))
+	if err != nil {
+		return false
+	}
+	tag := string(head)
+	if !strings.HasPrefix(tag, cacheDirTagSignature) {
 		return false
 	}
 
-	return string(buf) == cacheDirTagSignature
+	return strings.Contains(tag, "created by cargo") || strings.Contains(tag, "Swift Package Manager")
 }
 
 // isHandledByMoClean checks if a path is cleaned by mo clean.
@@ -1673,13 +1684,16 @@ func measureInsightSize(ctx context.Context, path string) (int64, error) {
 }
 
 func measureInsightSizeWithPublication(ctx context.Context, path string, publication *scanPublication) (int64, error) {
-	home := os.Getenv("HOME")
-
-	if home != "" && path == filepath.Join(home, "Downloads") {
+	if isOldDownloadsOverviewPath(path) {
 		return measureOldDownloads(ctx, path, 90)
 	}
 
 	return measureOverviewSizeWithPublication(ctx, path, publication)
+}
+
+func isOldDownloadsOverviewPath(path string) bool {
+	home := os.Getenv("HOME")
+	return home != "" && path == filepath.Join(home, "Downloads")
 }
 
 // measureOldDownloads calculates total size of files in a directory
@@ -1746,6 +1760,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -1830,14 +1845,12 @@ func performOverviewScanForJSONWithEntries(path string, insightEntries, overview
 		insightPaths[insight.Path] = true
 	}
 
-	var totalSize int64
 	entries := make([]dirEntry, 0, len(overviewEntries))
 	for _, entry := range measureOverviewEntriesForJSON(overviewEntries, insightPaths) {
 		// Match the TUI: omit scanned insight/tool entries that ended up empty.
 		if entry.Size == 0 && entry.State == scanComplete {
 			continue
 		}
-		totalSize += max(entry.Size, 0)
 		entries = append(entries, entry)
 	}
 
@@ -1848,8 +1861,33 @@ func performOverviewScanForJSONWithEntries(path string, insightEntries, overview
 		ScanStatus: entryScanState(entries),
 		Overview:   true,
 		Entries:    jsonEntriesFromDirEntries(entries, true, insightPaths),
-		TotalSize:  totalSize,
+		TotalSize:  overviewTotalSize(entries),
 	}
+}
+
+// The overview keeps every measured row, but a parent already accounts for
+// its children. Home's measurement explicitly excludes Library.
+func overviewTotalSize(entries []dirEntry) int64 {
+	home := os.Getenv("HOME")
+	library := filepath.Join(home, "Library")
+	var total int64
+	for _, entry := range entries {
+		covered := false
+		for _, parent := range entries {
+			if parent.Size <= 0 || parent.Path == entry.Path || !pathIsWithin(entry.Path, parent.Path) {
+				continue
+			}
+			if home != "" && parent.Path == home && pathIsWithin(entry.Path, library) {
+				continue
+			}
+			covered = true
+			break
+		}
+		if !covered {
+			total += max(entry.Size, 0)
+		}
+	}
+	return total
 }
 
 func measureOverviewEntriesForJSON(overviewEntries []dirEntry, insightPaths map[string]bool) []dirEntry {
@@ -1945,14 +1983,14 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2121** (2026-11-27): **[BUG] mole update 失败**
-  *Symptoms*: <img width="440" height="440" alt="20261127135559_rec_" src="https://github.com/user-attachments/assets/91326984-d143-419e-b2a8-3063ec19fb66" />
+- **Issue #2139** (2026-11-28): **[BUG] mo uninstall lists applications from another macOS volume**
+  *Symptoms*: I have two macOS installations on my internal storage: 	•	macOS Sequoia 	•	macOS 27 When I run mo uninstall while booted into macOS 27, Mole also lists applications that are installed on the Sequoia volume and are not installed in the currently running system.  Expected behavior: mo uninstall should only list applications belonging to the currently running macOS installation, or clearly distinguish applications installed on other macOS volumes.  Actual behavior: Applications from the other macOS installation are included in the uninstall list. This could lead to accidentally uninstalling applications from an inactive macOS installation.  Environment: 	•	macOS: 27 	•	Internal storage: two macOS volumes (Sequoia and macOS 27) 	•	Mole version: 1.75.0
   **Post-Mortem & Fix Analysis**:
-  > <img width="435" height="443" alt="image" src="https://github.com/user-attachments/assets/72702065-d7fa-4271-960d-ac23f334042d" />  开了 cli 代理之后，成功，但还是存在多次 cmd c 没办法终止 update 进程的问题
-  > @yuluo-yx 谢谢反馈，按 Ctrl+C 停不下来是 Mole 这边的问题，Homebrew 安装时 brew 跑在单独的进程组里，Ctrl+C 传不到它，要等更新和升级两步各自的超时走完，现在已经在 main 修好了，按下去会马上退出。  第一次失败是 brew 自己联网出错，开了代理就正常，这部分 Mole 改不了。  想现在就用上修复，可以先装 main 的版本，`brew list --versions mole` 会显示成 HEAD，等正式版发布后再用 `brew uninstall mole && brew install mole` 换回来：  ``` brew uninstall mole && brew install --HEAD mole ```  先关掉了，还有问题随时重开。 
+  > @kde31 You can check which apps Mole found on the Sequoia volume before selecting anything. With `jq` installed, this read-only command lists the bundle paths on mounted volumes:  ```sh mo uninstall --list | jq -r '.[] | select(.path | startswith("/Volumes/")) | .path' ```  I traced this to [application discovery in 1.75.0](https://github.com/tw93/Mole/blob/V1.75.0/bin/uninstall.sh#L532-L562). It includes each readable `/Volumes/*/Applications` directory. I tested the duplicate filter with three synthetic rows: two copies of Shared.app collapsed to the copy in `/Applications`, while OnlyThere.app on the Sequoia volume stayed in the list. The interactive picker has the path available but leaves it out of the displayed row.  I suggest showing the volume name on those rows, for example `OnlyThere (Sequoia)`. That would also help people who deliberately keep apps on another disk, and would preserve the existing scan that protects shared leftovers when a second copy exists. 
+  > @kde31 Thanks for reporting this. Mole looks for apps in the `Applications` folder of every mounted volume, for people who keep apps on an external disk, and it did not tell a second macOS installation apart from such a disk. It now skips a volume that holds another macOS system, so only the apps of the Mac you are booted into are listed, while apps on an ordinary external disk still show up.  It is on main: `mo update --nightly`, or `brew uninstall mole && brew install --HEAD mole` if Homebrew installed it. Please reopen if the Sequoia apps still appear in `mo uninstall` after that. 
 
-- **Issue #2111** (2026-11-26): **[Mac App Bug] Removes iStat Menus 6 files even though the app is running**
-  *Symptoms*: ### Mole Mac app version  1.21.0  ### macOS version  26.7.3  ### Mac model  M2  ### Affected area  Clean  ### What happened?  Mole removes plist files needed by iStat Menus 6, even though iStat Menus is installed and running, breaking iStat and having to reinstall it and import its settings again. It thinks some of the iStat agents are orphaned. `/Library/LaunchAgents/com.bjango.istatmenus.*`  ### Steps to reproduce  Run Clean in the Mole UI, it will clean iStat Menus 6 plist files breaking the app. It thinks some of the iStat agents are orphaned.  ### Expected behavior  Don't break iStat Menus 6  ### Screenshots or safe logs  _No response_  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
+- **Issue #2130** (2026-11-30): **[BUG] Takes forever on orphaned system services, times out**
+  *Symptoms*: ## Before submitting  Run `mo update` to install the latest stable version, then check `mo --version`. Reproduce the problem with that version. If updating itself fails, report that failure and your installed version.  - [x] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  Orphaned system services always times out. I manually removed the timeout and found that it takes about 5 minutes, only to come back and say it removed nothing (with 3 'protected' services).  ## Steps to reproduce  1. Run command: `mo clean` 2. Wait for it to get to orphaned system services 3. Watch it time out  ## Expected behavior  It shouldn't take this long—I'm not sure why it does.  Please do let me know if you need more info on my system, since I'm really not sure what the cause of this is.  ## Debug logs  <details> <summary>Debug output</summary>  ```text ➤ App leftovers   ⠖ Scanning installed apps...[DEBUG] Using cached app list, age: 264s [DEBUG] Found 246 active/installed apps [DEBUG] PERF [cleanup step: clean_orphaned_app_data] 0.331s   ⠲ Scanning orphaned system services...[DEBUG] Found 6 orphaned system services   ⠴ Checking orphaned system services...Path validation: protected path skipped: /Library/LaunchDaemons/com.adobe.ARMDC.SMJobBlessHelper.plist [DEBUG] Skipped sudo remove for protected path: /Library/LaunchDaemons/com.adobe.ARMDC.SMJobBlessHelper.plist [DEBUG] Skipping protected orphaned service: /Library/LaunchDaemons/com.adobe.AR
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1969,617 +2007,402 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5fd0ed4` (2026-11-27)
-**Commit Message**: fix(protection): route Bitdefender VPN to its uninstaller and guard extension and AI data
+### Incident Patch 1: `01cb7ab9` (2026-11-30)
+**Commit Message**: fix(clean): refresh changed launchd registration references (#2147)
 
-Synced from Mole Mac and Mole CLI (Windows):
-- com.bitdefender.vpn joins the official-uninstaller refusal; Endpoint
-  Security self-protection refuses any other process deleting its files
-  (Mole Mac 26e409f4b). The App Store com.bitdefender.iosvpn stays ordinary.
-- Cleanup refuses Chromium extension stores (extension settings, state,
-  rules, scripts, Service Worker ScriptCache and Database), as the Windows
-  CLI does since e4e29c99; Mole Mac once broke MV3 extensions there.
-  Uninstall mode is unchanged and Service Worker CacheStorage stays.
-- Cleanup refuses the AI tool data folders Mole Mac's PathGuard lists
-  under ~/.claude, ~/.codex, ~/.grok and ~/.gemini.
+The orphaned-service reference memo from 2e2f3342 keyed entries on whole-second mtime and the registration path, so a same-size rewrite within one second or a changed symlink target could reuse an old Program value before a sudo removal. It now uses subsecond times, reads linked registrations afresh, confirms the file stayed stable while it was read, and reuses the helper identity within one scan.
 
-No current row reaches the guarded paths, so nothing users see changes
-today; this keeps a future glob from reaching them.
+Verified: the three re-read regressions fail before this change; the clean_apps area and the full suite with this batch.
+Rollback: git revert this commit.
 
-Verified: the new cases fail 20 times on the previous code and pass now;
-full suite and check.sh --no-format pass. An independent review found no
-P0 or P1 issues.
-
-**File**: `lib/core/app_protection.sh` (modified, +30/-0)
+**File**: `lib/clean/apps.sh` (modified, +31/-26)
 ```diff
-@@ -419,6 +419,21 @@ should_protect_path() {
-                 "$HOME/.bash_history.bak"* | "$HOME/.zsh_history.bak"*)
-                 return 0
-                 ;;
-+            # Chromium extension storage: settings, state, declarative rules and
-+            # the MV3 service worker scripts. Mole Mac once offered Service
-+            # Worker/ScriptCache and broke MV3 extensions. No rule lists these;
-+            # this keeps a future glob from reaching them (Mole CLI (Windows)
-+            # e4e29c99). Service Worker/CacheStorage stays cleanable.
-+            */"Local Extension Settings" | */"Local Extension Settings/"* | \
-+                */"Sync Extension Settings" | */"Sync Extension Settings/"* | \
-+                */"Managed Extension Settings" | */"Managed Extension Settings/"* | \
-+                */"Extension State" | */"Extension State/"* | \
-+                */"Extension Rules" | */"Extension Rules/"* | \
-+                */"Extension Scripts" | */"Extension Scripts/"* | \
-+                */"Service Worker/ScriptCache" | */"Service Worker/ScriptCache/"* | \
-+                */"Service Worker/Database" | */"Service Worker/Database/"*)
-+                return 0
-+                ;;
-         esac
-     fi
+@@ -1915,14 +1915,9 @@ clean_orphaned_system_services() {
+         orphaned_count=$((orphaned_count + 1))
+     }
  
-@@ -579,6 +594,21 @@ should_protect_path() {
-             */.[Cc][Ll][Aa][Uu][Dd][Ee]/[Hh][Ii][Ss][Tt][Oo][Rr][Yy].[Jj][Ss][Oo][Nn][Ll])
-             return 0
-             ;;
-+        # The other AI tool stores Mole Mac's PathGuard refuses: plans, tasks,
-+        # plugins, skills, memories, attachments, generated images and session
-+        # archives are user data, not caches. No rule reaches them today.
-+        */.claude/plans | */.claude/plans/* | */.claude/tasks | */.claude/tasks/* | \
-+            */.claude/plugins | */.claude/plugins/* | */.claude/skills | */.claude/skills/* | \
-+            */.claude/backups | */.claude/backups/* | */.claude/paste-cache | */.claude/paste-cache/* | \
-+            */.codex/archived_sessions | */.codex/archived_sessions/* | \
-+            */.codex/sqlite | */.codex/sqlite/* | */.codex/memories | */.codex/memories/* | \
-+            */.codex/attachments | */.codex/attachments/* | \
-+            */.codex/generated_images | */.codex/generated_images/* | \
-+            */.codex/computer-use | */.codex/computer-use/* | */.codex/plugins | */.codex/plugins/* | \
-+            */.grok/sessions | */.grok/sessions/* | \
-+            */.gemini/antigravity | */.gemini/antigravity/* | */.gemini/tmp | */.gemini/tmp/*)
-+            return 0
-+            ;;
-         # Bluetooth and WiFi configurations
-         */ByHost/com.apple.bluetooth.* | */ByHost/com.apple.wifi.*)
-             return 0
-```
-
-**File**: `lib/core/app_protection_data.sh` (modified, +4/-2)
-```diff
-@@ -189,13 +189,15 @@ readonly OFFICIAL_UNINSTALLER_RULES=(
-     # tool removes, so Mole points to it instead of trashing the app. A wrong
-     # id matches nothing; a match only refuses. TeamViewer: UninstallTeamViewer
-     # (maintainer 2026-11-01). Bitdefender, Intego, Norton and Trend Micro ids
--    # are unconfirmed leads, as in Mole Mac.
-+    # are unconfirmed leads, as in Mole Mac. com.bitdefender.vpn: Endpoint
-+    # Security self-protection refuses any other process deleting its files
-+    # (Mole Mac 26e409f4b); the App Store com.bitdefender.iosvpn stays ordinary.
-     "Adobe Genuine Service|com.adobe.gcclient,gocart.|adobe genuine service"
-     "Avast|com.avast.aafm,com.avast.avast,com.avast.hub|"
-     "AVG|com.avg.hub|avgantivirus,avg antivirus"
-     "Malwarebytes|com.malwarebytes.mbam|"
-     "TeamViewer|com.teamviewer.|"
--    "Bitdefender|com.bitdefender.antivirusformac|"
-+    "Bitdefender|com.bitdefender.antivirusformac,com.bitdefender.vpn|"
-     "Intego|com.intego.virusbarrier.,com.intego.virusbarrier-,com.intego.app.netbarrier|"
-     "Kaspersky|com.kaspersky.kav|"
-     "Norton|com.symantec.nfm|"
-```
-
-**File**: `tests/clean_developer_state.bats` (modified, +30/-0)
-```diff
-@@ -198,3 +198,33 @@ EOF
- @test "Yarn Berry producer and sink preserve dependencies with a custom whitelist" {
-     probe_yarn_berry_boundary custom
- }
-+
-+@test "should_protect_path refuses Chromium extension stores and AI tool data in cleanup only" {
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+chrome="$HOME/Library/Application Support/Google/Chrome/Default"
-+for p in \
-+    "$chrome/Local Extension Settings/abc/000003.log" "$chrome/Sync Extension Settings" \
-+    "$chrome/Managed Extension Settings/abc" "$chrome/Extension State/LOG" \
-+    "$chrome/Extension Rules/000001.ldb" "$chrome/Extension Scripts" \
-+    "$chrome/Service Worker/ScriptCache/index" "$chrome/Service Worker/Database/MANIFEST" \
-+    "$HOME/.claude/plans/p.md" "$HOME/.claude/skills" "$HOME/.claude/paste-cache/x" \
-+    "$HOME/.codex/archived_sessions/2026/a.jsonl" "$HOME/.codex/memories" "$HOME/.codex/generated_images/i.png" \
-+    "$HOME/.grok/sessions/s" "$HOME/.gemini/antigravity/brain" "$HOME/.gemini/tmp/h/logs.json"; do
-+    should_protect_path "$p" || echo "UNPROTECTED|$p"
-+done
-+for p in \
-+    "$chrome/Service Worker/CacheStorage/abc/def" "$chrome/Cache/Cache_Data/f_000001" \
-+    "$HOME/.gemini/antigravity-browser-profile/Default/Cache/x" "$HOME/.codex/.tmp/old" \
-+    "$HOME/.claude/worktrees/w"; do
-+    if should_protect_path "$p"; then echo "OVERPROTECTED|$p"; fi
-+done
-+MOLE_UNINSTALL_MODE=1 should_protect_path "$chrome/Extension State" && echo "UNINSTALL_BLOCKED"
-+echo DONE
-+EOF
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [[ "$output" == *"DONE"* ]] || { echo "$output"; return 1; }
-+    [[ "$output" != *"UNPROTECTED|"* && "$output" != *"OVERPROTECTED|"* && "$output" != *"UNINSTALL_BLOCKED"* ]] || { echo "$output"; return 1; }
-+}
-+
-```
-
-**File**: `tests/uninstall.bats` (modified, +2/-0)
-```diff
-@@ -2705,6 +2705,7 @@ expect com.avg.hub AVG
- expect com.example.app AVG "AVG AntiVirus"
- expect com.malwarebytes.mbam.frontend.application Malwarebytes
- expect com.bitdefender.antivirusformac Bitdefender
-+expect com.bitdefender.vpn Bitdefender
- expect com.intego.virusbarrier.app Intego
- expect com.kaspersky.kav.gui Kaspersky
- expect com.symantec.nfm Norton
-@@ -2714,6 +2715,7 @@ expect com.adobe.gcclient "Adobe Genuine Service"
- expect com.kaspersky.passwordmanager ""
- expect com.intego.washingmachine ""
- expect com.bitdefender.virusscanner ""
-+expect com.bitdefender.iosvpn ""
- expect com.adobe.Photoshop ""
- echo DONE
- EOF
-```
-
----
-
-### Incident Patch 2: `b6b1af96` (2026-11-27)
-**Commit Message**: fix(clean): keep what zsh tab completion reads from Oh My Zsh and Homebrew
-
-clean_dev_shell removed every child of ~/.oh-my-zsh/cache, including
-completions/, which is on fpath: an open zsh that registered _gh or
-_docker loads it on the first Tab and failed with "function definition
-file not found" (#2110). It now keeps completions/.
-
-The generic User app cache sweep also removed ~/Library/Caches/Homebrew
-whole, including api/formula_names.txt and cask_names.txt that zsh
-completion rebuilds from. It now skips that root like Google and mbx; the
-Homebrew section's brew cleanup keeps handling downloads, as Mole Mac
-offers only Homebrew/downloads.
-
-Verified: the three new #2110 cases fail on the old lines and pass now;
-with #2118 and #2113 applied the full suite passed except one host-only
-failure fixed in the next commit, and check.sh --no-format passes.
-Rule lines added to .claude/rules/clean.md and clean-dev.md.
-
-**File**: `.claude/rules/clean-dev.md` (modified, +2/-0)
-```diff
-@@ -27,6 +27,8 @@ General clean target policy, including the owner-command rule, is in `.claude/ru
- - Keep AI-tool cache cleanup conservative. Claude Code, opencode, Copilot CLI, Zed, Warp, Ghostty, and similar developer tools may have active versions, config, credentials, or session state that must not be removed accidentally.
- - `~/.aws/cli/cache` is never cleaned: it holds the temporary credentials of assumed roles and SSO sessions, and AGENTS.md keeps credentials and sessions out of every sweep (Mole Mac lists it unticked, Mole for Windows refuses `.aws`). Locked by `clean_dev_cloud keeps the AWS CLI credential cache` in `tests/clean_dev_caches.bats`.
- - `~/.kube/cache` gives up only kubectl's own `discovery` and `http` folders: kubelogin (`oidc-login`), Azure kubelogin (`kubelogin`) and aws-iam-authenticator keep tokens and cached credentials beside them, and a plugin folder Mole does not know stays too (I-109). Locked by `clean_dev_cloud keeps kubectl credential plugin caches (#2096)` in `tests/clean_dev_caches.bats`.
-+- `~/.sonar` is the SonarScanner user home: only `~/.sonar/cache` is cleaned, because `~/.sonar/ssl` holds the truststore and keystore the user built from a company CA or client certificate, which no tool recreates (I-114). Locked by `clean_dev_cicd keeps the SonarScanner SSL stores (#2117)` in `tests/clean_dev_caches.bats`.
-+- `~/.oh-my-zsh/cache` keeps `completions`: it is on fpath, and an open zsh autoloads a registered completion such as `_gh` from it on the first Tab, so removing it breaks completion in every terminal already open (I-115). Locked by the two `clean_dev_shell` `#2110` cases in `tests/clean_dev_caches.bats`.
- - `clean_t3code_desktop_caches` takes only `Cache` and `Code Cache` under `Partitions/t3code-preview-*` of the `t3code-v2` and `T3 Code (Alpha)` profiles, while no T3 Code app runs. `should_protect_path` does not cover these profiles, so that exact list is the whole boundary: sign-ins, IndexedDB and Service Worker data stay, and `~/.t3` is never a target (its worktrees are `mo purge` scope). Locked by the `clean_t3code_desktop_caches` cases in `tests/clean_ai_cli_caches.bats`.
- - **Docker is asked only on a local engine, and Mole prunes only what the engine rebuilds.** Every Docker query (`docker system df` in Large files, `docker ps` in `mo optimize`, the prune) first reads the endpoint through `mole_docker_endpoint_is_local` in `lib/core/common.sh`, which runs `docker context inspect` (local configuration, honours `DOCKER_HOST`, never dials the engine); anything but a `unix://` socket, or an unknown answer, skips the query, so a remote context neither reports another machine's storage nor hides the Docker Desktop data row (#1922). `clean_docker_unused_data` then runs `docker builder prune -f --filter until=168h` and `docker image prune -f` (dangling only) only after `docker info` answers, so a stopped Docker Desktop is never started; containers, volumes, networks and tagged images are never touched, and no config option exists for any of this. The engine serialises prune against running builds, so there is no process guard. `docker builder` is `docker buildx` once the plugin is installed and prunes the selected buildx builder, which can be a cloud or remote one under a local context, so the build cache prune runs with `BUILDX_BUILDER` set to `docker context show` (the local context's own builder; the legacy builder ignores it) and is skipped when that name is unknown. On the classic image store an image pulled only by digest and used by no container counts as dangling and goes too; that is accepted, since a registry pull restores it. Its whitelist row is the Docker Desktop data folder, every prune that exits 0 logs `REMOVED` (with its size when Docker printed one), a timeout skips that one prune and a signal cancels; the dry run says `would prune` without a size, like the other owner rows. Locked by the `clean_dev_docker` cases in `tests/clean_dev_caches.bats` (`clean_dev_docker pins the build cache prune to the local context builder` for the builder), `large files never queries a remote Docker engine (#1922)` in `tests/clean_user_core.bats` and `idle VM never asks a remote Docker engine about containers (#1922)` in `tests/optimize_perf_diagnosis.bats`; `docker` is a fail-loud stub in `tests/helpers/common.bash`, so a test that forgets its double can never prune the host.
+-    # What each registration names as its program, remembered for this run
+-    # under the plist's path and identity (device, inode, mtime, size). Every
+-    # helper asks about every registration, at listing and again before
+-    # removal, and each answer is two or more sudo PlistBuddy reads: three
+-    # Adobe helpers on a Mac with many registrations ran the whole step to its
+-    # 60 second limit and removed nothing (#2130). A registration that is new,
+-    # replaced or rewritten has another identity and is read again, so the
+-    # scan still sees every change; only conclusive answers are remembered.
++    # Every helper asks about every registration at preview and removal.
++    # Re-reading each unchanged plist repeatedly exhausted the section's
++    # 60-second budget (#2130), so memoize conclusive, stable reads per run.
+     _ORPHAN_REFERENCE_MEMO_KEYS=()
+     _ORPHAN_REFERENCE_MEMO_VALUES=()
  
+@@ -1935,6 +1930,11 @@ clean_orphaned_system_services() {
+         local deadline="$2"
+         local service_cleanup_deadline="$deadline"
+         local reference_scan_file=""
++        local helper_identity=""
++        # A same-size rewrite can keep the same whole-second mtime. A
++        # symlink's metadata does not describe what PlistBuddy reads.
++        local registration_stat_format='%d:%i:%Fm:%Fc:%z:%HT'
++        local regular_registration_identity='^[0-9]+:[0-9]+:-?[0-9]+\.[0-9]{9}:-?[0-9]+\.[0-9]{9}:[0-9]+:Regular File$'
+ 
+         if ! reference_scan_file=$(create_temp_file 2> /dev/null); then
+             return 2
+@@ -1975,8 +1975,10 @@ clean_orphaned_system_services() {
+                 local referenced_binary=""
+                 local binary_rc=0
+                 local memo_key="" memo_identity="" memo_index=0 memo_hit=false
+-                memo_identity=$(/usr/bin/stat -f '%d:%i:%m:%z' "$plist" 2> /dev/null) || memo_identity=""
+-                if [[ -n "$memo_identity" ]]; then
++                memo_identity=$(LC_ALL=C "$STAT_BSD" -f "$registration_stat_format" "$plist" 2> /dev/null) || memo_identity=""
++                # Only reuse a regular file with a subsecond change time.
++                if [[ "$memo_identity" =~ $regular_registration_identity &&
++                    ! "$memo_identity" =~ \.000000000:[0-9]+:Regular\ File$ ]]; then
+                     memo_key="$plist|$memo_identity"
+                     for ((memo_index = 0; memo_index < ${#_ORPHAN_REFERENCE_MEMO_KEYS[@]}; memo_index++)); do
+                         if [[ "${_ORPHAN_REFERENCE_MEMO_KEYS[memo_index]}" == "$memo_key" ]]; then
+@@ -1987,7 +1989,6 @@ clean_orphaned_system_services() {
+                     done
+                 fi
+                 if [[ "$memo_hit" == "true" ]]; then
+-                    # Remembered as naming no absolute program.
+                     [[ -n "$referenced_binary" ]] || continue
+                 else
+                     referenced_binary=$(_plist_binary_path "$plist") || binary_rc=$?
+@@ -1997,10 +1998,8 @@ clean_orphaned_system_services() {
+                     break
+                 fi
+                 if [[ $binary_rc -ne 0 ]]; then
+-                    # Distinguish a valid plist with no absolute Program from a
+-                    # read failure. Re-read the key after proving the document
+-                    # parses so a transient failed probe cannot become absence
+-                    # evidence. Any still-inconclusive document keeps helpers.
++                    # A readable plist can lack an absolute program. Retry
++                    # the keys after proving the document can be read.
+                     local readable_rc=0
+                     _plist_document_is_readable "$plist" || readable_rc=$?
+                     if mole_rc_timeout_or_signal "$readable_rc"; then
+@@ -2019,24 +2018,30 @@ clean_orphaned_system_services() {
+                     elif [[ $binary_rc -ne 0 && $binary_rc -ne 1 ]]; then
+                         reference_scan_rc=2
+                         break
+-                    elif [[ $binary_rc -eq 1 ]]; then
+-                        if [[ -n "$memo_key" ]]; then
+-                            _ORPHAN_REFERENCE_MEMO_KEYS+=("$memo_key")
+-                            _ORPHAN_REFERENCE_MEMO_VALUES+=("")
+-                        fi
+-                        continue
+                     fi
+                 fi
+-                if [[ "$memo_hit" != "true" && -n "$memo_key" && -n "$referenced_binary" ]]; then
++                if [[ "$memo_hit" != "true" && -n "$memo_key" ]]; then
++                    local confirmed_identity=""
++                    confirmed_identity=$(LC_ALL=C "$STAT_BSD" -f "$registration_stat_format" "$plist" 2> /dev/null) || confirmed_identity=""
++                    if [[ "$confirmed_identity" != "$memo_identity" ]]; then
++                        reference_scan_rc=2
++                        break
++                    fi
+                  
 ```
 
-**File**: `.claude/rules/clean.md` (modified, +1/-0)
+**File**: `tests/clean_apps.bats` (modified, +151/-5)
 ```diff
-@@ -54,6 +54,7 @@ Developer and toolchain caches in `lib/clean/dev.sh` also follow `.claude/rules/
- - The fixed rows are measured ahead of the report by a pool of at most four workers under one shared deadline (`_large_prefetch_queue_rows`), and the worktree container search runs beside it; a new fixed row belongs in that list too, or it is measured inline after the pool and adds its full time. `large files queue lists every fixed HOME row the report measures` in `tests/clean_user_core.bats` reads every literal `$HOME` row out of the report source and fails when the queue misses one. The Docker Desktop data row stays queued unconditionally, because whether the report skips it depends on the later `docker system df` probe. That probe runs only on a local engine (`.claude/rules/clean-dev.md`), once, and its row reads `Images 931.5MB, 859.1MB reclaimable`: types and reclaimable figures under 1MB are left out.
- - The snapshot rows (`check_large_file_candidates`, and `clean_local_snapshots` with its `tmutil status` probe) run no `tmutil` while any volume without the `local` flag is mounted (`mole_network_volume_mounted` in `lib/clean/snapshots.sh`); the rows are then absent, with no skip line. Every tmutil verb opens each mounted volume, and the Mac app raised "access files on a network volume" from its scan with an SMB share mounted and no Full Disk Access (2026-11-10); the CLI's call would be charged to the terminal the same way (not reproduced on the CLI). The table is `/sbin/mount` with no arguments, which reads the cached `getmntinfo(MNT_NOWAIT)` table and touches no volume (the same flags the Mac app reads with `getfsstat(MNT_NOWAIT)`); the options are taken after the LAST ` (` so a mount point holding parentheses parses, and `autofs` trigger nodes (`/System/Volumes/Data/home`) do not count. An unreadable or unparsable table also skips (report-only rows, so skipping costs nothing; the Mac app fails open there), and an unparsed line is named in a `debug_log` line. Open item: `clean_time_machine_failed_backups` keeps its `tmutil` calls with a share mounted, since a network Time Machine destination is itself such a mount and skipping would stop that cleanup for every NAS-backup user. Whether those calls raise the network-volume prompt is unsettled; it is settled by running that path on a Mac with an SMB share mounted and the terminal lacking Full Disk Access, once with a network Time Machine destination and once without, and recording whether the prompt appears and which `tmutil` verb raised it. Tests stub `_mole_mount_table`. Locked by `mole_network_volume_mounted reads the local flag of every mount table entry`, `clean_local_snapshots runs no tmutil while a network share is mounted` and `large files lists snapshots with only local volumes and runs no tmutil beside a network share` in `tests/clean_system_maintenance.bats`.
- - The generic Application Support sweep (`clean_application_support_logs`) skips an app folder whose `SingletonLock` (Chromium and Electron write `<host>-<pid>` there while running) names a live pid or cannot be read, and checks again before each cache folder; it cleared Code Cache and GPUCache under running Docker Desktop, VS Code and T3 Code before. A stale lock left by a crash, and apps with no lock, keep the old behaviour. Locked by `clean_application_support_logs keeps caches of a running Electron app` in `tests/clean_user_core.bats`. `clean_service_worker_cache` asks `app_support_path_held_by_singleton` (in `lib/core/file_ops.sh` beside `app_support_dir_in_use`, since both modules use it), which reads a `SingletonLock` one to three folders down the path (`Vivaldi`, `Google/Chrome`, `Arc/User Data`), before its walk and again before each removal, in a dry run too, so a running Chromium browser keeps its Service Worker store (Mole Mac `ProcessGuard.singletonLockOwner`). Locked by `clean_service_worker_cache holds a Chromium store while a SingletonLock one to three folders up is live` in `tests/clean_system_caches.bats`. Discovering unnamed Chromium roots by shape (Mole Mac `discoveredChromiumUserDataRoots`) is an intentional difference: the CLI sweeps Service Worker stores for its named browsers only, with no review step, and keeps to exact known targets.
-+- The generic User app cache sweep never takes `Caches/Google` (Chrome's live cache, cleaned by the Browsers rows after Chrome quits), `Caches/mbx` (a build cache with live target folders and its own eviction) or `Caches/Homebrew`, whose `api/formula_names.txt` and `cask_names.txt` zsh completion rebuilds from; Homebrew downloads go through the Homebrew section's `brew cleanup`, as Mole Mac offers only `Homebrew/downloads` (I-115). Locked by `clean_user_essentials leaves Caches/Google to the Chrome and Android Studio rows`, `clean_user_essentials leaves the mbx build cache root to its own eviction` and `clean_user_essentials leaves the Homebrew cache root to brew cleanup (#2110)` in `tests/clean_user_core.bats`.
- - The generic User 
-```
-
-**File**: `lib/clean/dev.sh` (modified, +12/-1)
-```diff
-@@ -6398,7 +6398,18 @@ clean_dev_misc() {
- clean_dev_shell() {
-     # Git owns its transaction lock; config and history backups can be the
-     # only remaining copy of user state. Neither is an automatic cache target.
--    safe_clean ~/.oh-my-zsh/cache/* "Oh My Zsh cache"
-+    # completions/ is on fpath: an open shell autoloads _gh or _docker from it
-+    # on the first Tab, so removing it breaks completion there (#2110).
-+    local omz_entry
-+    local -a omz_targets=()
-+    for omz_entry in "$HOME/.oh-my-zsh/cache"/*; do
-+        [[ -e "$omz_entry" || -L "$omz_entry" ]] || continue
-+        [[ "${omz_entry##*/}" == "completions" ]] && continue
-+        omz_targets+=("$omz_entry")
-+    done
-+    if [[ ${#omz_targets[@]} -gt 0 ]]; then
-+        safe_clean "${omz_targets[@]}" "Oh My Zsh cache"
+@@ -3764,7 +3764,9 @@ bundle_has_installed_app() { return 1; }
+ 
+ tmp_dir=$(mktemp -d)
+ count_file="$tmp_dir/reads"
++identity_count_file="$tmp_dir/helper-identities"
+ : > "$count_file"
++: > "$identity_count_file"
+ plists=()
+ for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+     plist="$tmp_dir/com.example.other$i.plist"
+@@ -3774,7 +3776,8 @@ done
+ # The three registrations that name the helpers sit last, the slow order.
+ for name in one two three; do
+     plist="$tmp_dir/com.example.helper-$name.plist"
+-    /usr/libexec/PlistBuddy -c "Add :Program string /Library/PrivilegedHelperTools/com.example.$name" "$plist" > /dev/null
++    : > "$tmp_dir/helper-$name"
++    /usr/libexec/PlistBuddy -c "Add :Program string $tmp_dir/helper-$name" "$plist" > /dev/null
+     plists+=("$plist")
+ done
+ reference_scan=false
+@@ -3801,10 +3804,25 @@ clean_orphaned_system_services
+ reference_scan=true
+ service_cleanup_deadline=$((SECONDS + 30))
+ reads() { wc -l < "$count_file" | tr -d ' '; }
++candidate_under_check=""
++fail_first_helper_lookup=false
++fixture_stat() {
++    if [[ "${*: -1}" == "$candidate_under_check" ]]; then
++        printf 'lookup\n' >> "$identity_count_file"
++        if [[ "$fail_first_helper_lookup" == "true" && ! -e "$tmp_dir/lookup-retried" ]]; then
++            # Let both stat forms fail on the first identity lookup.
++            [[ "$1" == "-L" ]] || : > "$tmp_dir/lookup-retried"
++            return 1
++        fi
 +    fi
-     safe_clean ~/.cache/pre-commit/* "pre-commit cache"
- }
- # Network tool caches.
-```
-
-**File**: `lib/clean/user.sh` (modified, +4/-1)
-```diff
-@@ -350,8 +350,11 @@ clean_user_essentials() {
-             # shims, scheduler leases and the live target folders checkouts
-             # link into, and evicts to its own size budget; swept whole it
-             # broke builds, so it stays out like Mole Mac's protected root.
-+            # Homebrew's api/ holds formula_names.txt and cask_names.txt that
-+            # zsh completion rebuilds from (#2110); the Homebrew section runs
-+            # `brew cleanup` for downloads, like Mole Mac's downloads-only row.
-             case "${user_cache_target##*/}" in
--                Google | mbx) continue ;;
-+                Google | mbx | Homebrew) continue ;;
-             esac
-             # Another Chromium browser keeps its live cache in a plain folder
-             # here the way Chrome does under Google; leave it while that
-```
-
-**File**: `tests/clean_dev_caches.bats` (modified, +46/-0)
-```diff
-@@ -501,6 +501,52 @@ EOF
-     rm -rf "$test_home"
++    /usr/bin/stat "$@"
++}
++STAT_BSD=fixture_stat
+ # Called directly, never in a command substitution: the memo lives in this shell.
+ check() {
+     r=0
+-    _orphan_service_helper_is_unreferenced "/Library/PrivilegedHelperTools/com.example.$1" "$service_cleanup_deadline" || r=$?
++    candidate_under_check="$tmp_dir/helper-$1"
++    _orphan_service_helper_is_unreferenced "$candidate_under_check" "$service_cleanup_deadline" || r=$?
  }
  
-+@test "clean_dev_shell keeps the Oh My Zsh completions folder (#2110)" {
-+    # An open zsh autoloads a registered completion from it on the first Tab.
-+    local test_home="$HOME/omz-home"
-+    mkdir -p "$test_home/.oh-my-zsh/cache/completions" "$test_home/.oh-my-zsh/cache/plugin-data"
-+    touch "$test_home/.oh-my-zsh/cache/completions/_gh" "$test_home/.oh-my-zsh/cache/grep-alias"
-+
-+    run env HOME="$test_home" PATH="/usr/bin:/bin" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/dev.sh"
-+DRY_RUN=false
-+safe_clean() {
-+    local description="${!#}"
-+    while [[ $# -gt 1 ]]; do
-+        printf 'CLEAN=%s|%s\n' "$description" "$1"
-+        shift
-+    done
-+}
-+clean_dev_shell
-+EOF
-+
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [[ "$output" == *"CLEAN=Oh My Zsh cache|$test_home/.oh-my-zsh/cache/plugin-data"* ]] || return 1
-+    [[ "$output" == *"CLEAN=Oh My Zsh cache|$test_home/.oh-my-zsh/cache/grep-alias"* ]] || return 1
-+    [[ "$output" != *"completions"* ]] || return 1
-+    rm -rf "$test_home"
-+}
-+
-+@test "clean_dev_shell runs no Oh My Zsh row when only completions exist (#2110)" {
-+    local test_home="$HOME/omz-only-home"
-+    mkdir -p "$test_home/.oh-my-zsh/cache/completions"
-+
-+    run env HOME="$test_home" PATH="/usr/bin:/bin" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/dev.sh"
-+DRY_RUN=false
-+safe_clean() { printf 'CLEAN=%s\n' "$*"; }
-+clean_dev_shell
-+EOF
-+
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [[ "$output" != *"Oh My Zsh"* ]] || return 1
-+    rm -rf "$test_home"
-+}
-+
- @test "clean_dev_cloud stops on GitHub CLI probe or clear cancellation" {
-     local failure_phase failure_rc
-     for failure_phase in help clear; do
-```
-
-**File**: `tests/clean_user_core.bats` (modified, +35/-0)
-```diff
-@@ -380,6 +380,41 @@ EOF
-     rm -rf "$test_home"
- }
+ check one; [[ "$r" == "1" ]] || { echo "one: $r"; exit 1; }
+@@ -3815,7 +3833,8 @@ after_three=$(reads)
+ # A second pass, as before removal, over unchanged registrations.
+ for name in one two three; do check "$name"; [[ "$r" == "1" ]] || { echo "again $name: $r"; exit 1; }; done
+ second_pass=$(reads)
+-printf 'READS first=%s three=%s again=%s\n' "$first" "$after_three" "$second_pass"
++helper_identity_checks=$(wc -l < "$identity_count_file" | tr -d ' ')
++printf 'READS first=%s three=%s again=%s helper_identities=%s\n' "$first" "$after_three" "$second_pass" "$helper_identity_checks"
+ # One helper reads up to its own registration; the next two add only the two
+ # registrations not yet read, and the second pass reads nothing.
+ [[ "$after_three" -le $((first + 6)) ]] || { echo "later helpers re-read the inventory"; exit 1; }
+@@ -3824,17 +3843,144 @@ printf 'READS first=%s three=%s again=%s\n' "$first" "$after_three" "$second_pas
+ check four; [[ "$r" == "0" ]] || { echo "four: $r"; exit 1; }
+ # A registration rewritten to name it has another identity and is read again.
+ sleep 1
+-/usr/libexec/PlistBuddy -c "Set :Program /Library/PrivilegedHelperTools/com.example.four" "${plists[0]}" > /dev/null
++/usr/libexec/PlistBuddy -c "Set :Program $tmp_dir/helper-four" "${plists[0]}" > /dev/null
+ check four; [[ "$r" == "1" ]] || { echo "a rewritten registration was not re-read: $r"; exit 1; }
+ # So is a new one.
+ plist="$tmp_dir/com.example.new.plist"
+-/usr/libexec/PlistBuddy -c "Add :Program string /Library/PrivilegedHelperTools/com.example.five" "$plist" > /dev/null
++/usr/libexec/PlistBuddy -c "Add :Program string $tmp_dir/helper-five" "$plist" > /dev/null
+ plists+=("$plist")
+ check five; [[ "$r" == "1" ]] || { echo "a new registration was not read: $r"; exit 1; }
++# A different path to the same binary still claims it.
++: > "$tmp_dir/helper-six"
++ln -s "$tmp_dir/helper-six" "$tmp_dir/helper-alias"
++/usr/libexec/PlistBuddy -c "Add :Program string $tmp_dir/helper-alias" "$tmp_dir/alias.plist" > /dev/null
++plists+=("$tmp_dir/alias.plist")
++check six; [[ "$r" == "1" ]] || { echo "the program's alias was not recognized: $r"; exit 1; }
++fail_first_helper_lookup=true
++check six
++[[ -f "$tmp_dir/lookup-retried" ]] || { echo "the simulated lookup did not fail"; exit 1; }
++[[ "$r" == "1" ]] || { echo "a temporary stat failure hid the program's alias: $r"; exit 1; }
++[[ "$helper_identity_checks" -eq 6 ]] || { echo "expected one helper identity query per scan"; exit 1; }
+ EOF
  
-+@test "clean_user_essentials leaves the Homebrew cache root to brew cleanup (#2110)" {
-+    # api/ holds the formula and cask name lists zsh completion rebuilds from.
-+    local test_home="$HOME/brew-cache-home"
-+    mkdir -p "$test_home/Library/Caches/Homebrew/api" "$test_home/Library/Caches/ordinary-app/junk"
-+    touch "$test_home/Library/Caches/Homebrew/api/formula_names.txt"
+     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+     [[ "$output" == *"READS first="* ]] || { echo "$output"; return 1; }
++    printf '%s\n' "$output"
++}
 +
-+    run env HOME="$test_home" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
++run_orphan_service_registration_recheck() {
++    run env HOME="$BATS_TEST_TMPDIR/home" PROJECT_ROOT="$PROJECT_ROOT" RECHECK_CASE="$1" \
++        MOLE_TEST_MODE=0 MOLE_TEST_NO_AUTH=0 SYSTEM_CLEAN=true \
++        /bin/bash --noprofile --norc <<'EOF'
 +set -euo pipefail
 +source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/user.sh"
++source "$PROJECT_ROOT/lib/clean/apps.sh"
++
 +start_section_spinner() { :; }
 +stop_section_spinner() { :; }
-+clean_trash() { :; }
-+_clean_recent_items() { :; }
-+_clean_mail_downloads() { :; }
-+safe_clean() {
-+    local description="${!#}"
-+    while [[ $# -gt 1 ]]; do
-+        printf 'CLEAN=%s|%s\n' "$description" "$1"
-+        shift
-+    done
-+}
-+safe_clean_guarded() {
-+    shift
-+    safe_clean "$@"
-+}
-+clean_user_essentials
-+EOF
-+
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [[ "$output" != *"$test_home/Library/Caches/Homebrew"* ]] || return 1
-+    [[ "$output" == *"User app cache|$test_home/Library/Caches/ordinary-app"* ]] || return 1
-+    rm -rf "$test_home"
-+}
-+
- @test "clean_user_essentials leaves the cache root of a running Chromium browser (#2094)" {
-     # Chromium keeps a profile's live HTTP cache at the same path under Caches
-     # as the profile under Application Support, whose SingletonLock names the
++note_activity() { :; }
++d
 ```
 
 ---
 
-### Incident Patch 3: `140f6c35` (2026-11-25)
-**Commit Message**: fix(clean): leave items another user owns out of every user-level preview
+### Incident Patch 2: `a0128c03` (2026-11-30)
+**Commit Message**: fix: run the installer probes and the clean preview on the system perl (#2151)
 
-72e63f39 stopped safe_clean from previewing an item this user cannot
-unlink, but twenty cleaners record their own dry-run rows and remove
-through safe_remove (clean_trash, the Application Support logs, service
-worker caches, group container caches, external volume metadata, Xcode
-DerivedData and device support, cached firmware, safe_find_delete and
-others). Their preview still listed such an item while the real run
-logged it SKIPPED (owned by another user).
+A plenv, asdf or perlbrew shim first in PATH exits 127, which stopped install.sh and mo update at the sw_vers probe and made mo clean --dry-run total nothing. Both sites now prefer /usr/bin/perl, as the timeout backend does since c6d3bb4d. Closes #2149.
 
-They now preview through mole_record_user_sink_dry_run_target, which asks
-the same _mole_user_sink_refuses_on_ownership check safe_remove asks
-before recording. Sudo sinks (safe_sudo_find_delete, orphaned system
-services, CoreSimulator caches, Time Machine) and the cleaners whose run
-does not go through safe_remove (Chromium old versions, which pick sudo
-at run time; container stubs; simctl's unavailable devices) still call
-record_dry_run_cleanup_target directly, so root-owned rows stay listed.
-Over-listing only: nothing was deleted that should not have been.
+Verified: the two #2149 regressions, check.sh --no-format and the full no-auth suite on main plus this batch.
+Rollback: git revert this commit.
 
-Verified: new Bats test "cleaners that record their own preview leave out
-an item another user 
-
-**File**: `lib/clean/app_caches.sh` (modified, +2/-2)
+**File**: `bin/clean.sh` (modified, +7/-2)
 ```diff
-@@ -298,7 +298,7 @@ clean_xcode_derived_data() {
-                 break
-             fi
-             if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                record_dry_run_cleanup_target "$dir" "$dir_size_kb" 1 "$size_known" || continue
-+                mole_record_user_sink_dry_run_target "$dir" "$dir_size_kb" 1 "$size_known" || continue
-             fi
-             size_kb=$((size_kb + dir_size_kb))
-             dry_run_count=$((dry_run_count + 1))
-@@ -1922,7 +1922,7 @@ clean_autodesk_fusion_old_bundles() {
-                 break
-             fi
-             if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                record_dry_run_cleanup_target "$dir" "$size_kb" 1 true || continue
-+                mole_record_user_sink_dry_run_target "$dir" "$size_kb" 1 true || continue
-             fi
-             total_size=$((total_size + size_kb))
-             cleaned_count=$((cleaned_count + 1))
-```
-
-**File**: `lib/clean/apps.sh` (modified, +1/-1)
-```diff
-@@ -67,7 +67,7 @@ clean_ds_store_tree() {
-             fi
-             local preview_size_kb=$(((size + 1023) / 1024))
-             local preview_rc=0
--            record_dry_run_cleanup_target "$ds_file" "$preview_size_kb" 1 true || preview_rc=$?
-+            mole_record_user_sink_dry_run_target "$ds_file" "$preview_size_kb" 1 true || preview_rc=$?
-             if mole_rc_timeout_or_signal "$preview_rc"; then
-                 delete_rc=$preview_rc
-                 break
-```
-
-**File**: `lib/clean/caches.sh` (modified, +2/-2)
-```diff
-@@ -196,7 +196,7 @@ clean_service_worker_cache() {
-             fi
-             if [[ "$DRY_RUN" == "true" ]]; then
-                 if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                    record_dry_run_cleanup_target "$cache_dir" "$size" 1 true || continue
-+                    mole_record_user_sink_dry_run_target "$cache_dir" "$size" 1 true || continue
-                 fi
-             else
-                 local remove_rc=0
-@@ -1044,7 +1044,7 @@ clean_python_bytecode_cache_group() {
-         [[ $guard_rc -eq 0 ]] || continue
-         if [[ "$DRY_RUN" == "true" ]]; then
-             if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                record_dry_run_cleanup_target "$cache_dir" "$size_kb" 1 true || continue
-+                mole_record_user_sink_dry_run_target "$cache_dir" "$size_kb" 1 true || continue
-             elif declare -f register_dry_run_cleanup_target > /dev/null 2>&1; then
-                 register_dry_run_cleanup_target "$cache_dir" || continue
-             fi
-```
-
-**File**: `lib/clean/dev.sh` (modified, +2/-2)
-```diff
-@@ -2554,7 +2554,7 @@ clean_xcode_device_support() {
-                         break
-                     fi
-                     if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                        record_dry_run_cleanup_target "$stale_entry" "$entry_size_kb" 1 "$size_known" || continue
-+                        mole_record_user_sink_dry_run_target "$stale_entry" "$entry_size_kb" 1 "$size_known" || continue
-                     fi
-                     preview_stale_dirs+=("$stale_entry")
-                     stale_size_kb=$((stale_size_kb + entry_size_kb))
-@@ -5496,7 +5496,7 @@ clean_codex_crashpad_pending() {
-         remove_rc=1
-         if [[ "$dry_run_mode" == "true" ]]; then
-             if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                record_dry_run_cleanup_target "$file_path" "$file_size_kb" 1 true || continue
-+                mole_record_user_sink_dry_run_target "$file_path" "$file_size_kb" 1 true || continue
-             fi
-             MOLE_DRY_RUN=1 safe_remove "$file_path" true "$file_size_kb" && remove_rc=0
-         elif safe_remove "$file_path" true "$file_size_kb"; then
-```
-
-**File**: `lib/clean/user.sh` (modified, +12/-12)
-```diff
-@@ -110,7 +110,7 @@ clean_trash() {
-                 [[ $validate_rc -eq 0 ]] || continue
-                 if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
-                     local _MOLE_DRY_RUN_TARGET_PREVALIDATED=true
--                    record_dry_run_cleanup_target "$trash_item" "$trash_item_kb" 1 "$trash_size_known" || continue
-+                    mole_record_user_sink_dry_run_target "$trash_item" "$trash_item_kb" 1 "$trash_size_known" || continue
-                 fi
-                 preview_count=$((preview_count + 1))
-             done < <(command find "$HOME/.Trash" -mindepth 1 -maxdepth 1 -print0 2> /dev/null || true)
-@@ -628,7 +628,7 @@ _clean_mail_downloads() {
-                     local remove_rc=1
-                     if [[ "$dry_run_mode" == "true" ]]; then
-                         if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                            record_dry_run_cleanup_target "$file_path" "$file_size_kb" 1 true || continue
-+                            mole_record_user_sink_dry_run_target "$file_path" "$file_size_kb" 1 true || continue
-                         fi
-                         MOLE_DRY_RUN=1 safe_remove "$file_path" true "$file_size_kb" && remove_rc=0
-                     elif _MOLE_SAFE_REMOVE_FINAL_GUARD=_mail_attachment_delete_guard safe_remove \
-@@ -1081,7 +1081,7 @@ clean_edge_updater_old_versions() {
-         fi
-         if [[ "$DRY_RUN" == "true" ]]; then
-             if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                record_dry_run_cleanup_target "$dir" "$size_kb" 1 "$size_known" || continue
-+                mole_record_user_sink_dry_run_target "$dir" "$size_kb" 1 "$size_known" || continue
-             fi
-             total_size=$((total_size + size_kb))
-             cleaned_count=$((cleaned_count + 1))
-@@ -1509,7 +1509,7 @@ clean_handoff_pasteboard_cache() {
-         mole_rc_timeout "$size_rc" && size_known=false
-         if [[ "$DRY_RUN" == "true" ]]; then
-             if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                record_dry_run_cleanup_target "$item" "$item_kb" 1 "$size_known" || continue
-+                mole_record_user_sink_dry_run_target "$item" "$item_kb" 1 "$size_known" || continue
-             fi
-             cleaned_count=$((cleaned_count + 1))
-             total_kb=$((total_kb + item_kb))
-@@ -1804,7 +1804,7 @@ clean_group_container_caches() {
-                         # SQLite guards have all run after sizing. Avoid only
-                         # repeating that complete eligibility pass.
-                         local _MOLE_DRY_RUN_TARGET_PREVALIDATED=true
--                        record_dry_run_cleanup_target \
-+                        mole_record_user_sink_dry_run_target \
-                             "$item" "$item_size" 1 "$candidate_size_known" || action_rc=$?
-                     fi
-                 else
-@@ -2112,7 +2112,7 @@ clean_external_volume_target() {
-                 continue
-             fi
-             if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                record_dry_run_cleanup_target "$target_path" "$size_kb" 1 true || continue
-+                mole_record_user_sink_dry_run_target "$target_path" "$size_kb" 1 true || continue
-             fi
-             found_any=true
-             cleaned_count=$((cleaned_count + 1))
-@@ -2166,7 +2166,7 @@ clean_external_volume_target() {
-                 continue
-             fi
-             if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                record_dry_run_cleanup_target "$metadata_file" "$size_kb" 1 "$metadata_size_known" || continue
-+                mole_record_user_sink_dry_run_target "$metadata_file" "$size_kb" 1 "$metadata_size_known" || continue
-             fi
-             found_any=true
-             cleaned_count=$((cleaned_count + 1))
-@@ -2883,7 +2883,7 @@ clean_application_support_logs() {
-                     start_section_spinner "Scanning Application Support... $app_count/$total_apps [$app_label, bulk clean]"
-                     if [[ "$DRY_RUN" == "true" ]]; then
-                         if declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                            record_dry_run_cleanup_target "$candidate" 0 1 false || continue
-+                            mole_record_user_sink_dry_run_target "$candidate" 0 1 false || continue
-                         fi
-                     else
-                         # Remove entire candidate directory in one go
-@@ -2920,7 +2920,7 @@ clean_application_support_logs() {
-                         fi
-                     fi
-                     if [[ "$DRY_RUN" == "true" ]] && declare -f record_dry_run_cleanup_target > /dev/null 2>&1; then
--                        record_dry_run_cleanup_target "$item" "$item_size_kb" 1 "$item_size_known" || continue
-+                        mole_record_user_sink_dry_run_target "$item" "$item_size_kb" 1 "$item_size_known" || continue
-
-```
-
-**File**: `lib/core/file_ops.sh` (modified, +13/-1)
-```diff
-@@ -1542,6 +1542,18 @@ _mole_user_sink_refuses_on_ownership() {
-     return 1
- }
+@@ -303,8 +303,13 @@ emit_deduplicated_dry_run_ledger() {
+         return 0
+     fi
  
-+# The preview half of a user-level cleaner that records its own rows and then
-+# removes through safe_remove: an item safe_remove would refuse on ownership is
-+# not listed, so the preview matches the run. Sudo sinks keep calling
-+# record_dry_run_cleanup_target directly, which still lists root-owned rows.
-+mole_record_user_sink_dry_run_target() {
-+    if _mole_user_sink_refuses_on_ownership "$1"; then
-+        debug_log "Preview left out an item another user owns: $1"
-+        return 1
+-    local perl_bin=""
+-    perl_bin=$(command -v perl 2> /dev/null || true)
++    # The system perl first, as lib/core/timeout.sh resolves it: a PATH perl
++    # can be a plenv, asdf or perlbrew shim that exits 127 with no version
++    # selected, and the preview then counted nothing and said "already clean".
++    local perl_bin="${MO_TIMEOUT_PERL_BIN:-}"
++    if [[ -z "$perl_bin" || ! -x "$perl_bin" ]]; then
++        perl_bin=$(command -v perl 2> /dev/null || true)
 +    fi
-+    record_dry_run_cleanup_target "$@"
-+}
-+
- safe_remove() {
-     local path="$1"
-     local silent="${2:-false}"
-@@ -3635,7 +3647,7 @@ safe_find_delete() {
-             [[ $match_size_rc -eq 0 ]] || match_size_kb=0
-             [[ "$match_size_kb" =~ ^[0-9]+$ ]] || match_size_kb=0
-             local preview_rc=0
--            record_dry_run_cleanup_target "$match" "$match_size_kb" 1 true || preview_rc=$?
-+            mole_record_user_sink_dry_run_target "$match" "$match_size_kb" 1 true || preview_rc=$?
-             if [[ $preview_rc -ge 128 ]]; then
-                 delete_rc=$preview_rc
-                 break
+     if [[ -n "$perl_bin" && -x "$perl_bin" ]]; then
+         # shellcheck disable=SC2016  # Embedded Perl uses Perl variables inside single quotes.
+         "$perl_bin" -e '
 ```
 
-**File**: `tests/clean_core.bats` (modified, +37/-0)
+**File**: `install.sh` (modified, +8/-1)
 ```diff
-@@ -287,6 +287,43 @@ EOF
-     [[ "$output" == *"SUDO_SINK_RECORDED=$logs/install.log"* ]] || { echo "$output"; return 1; }
+@@ -251,8 +251,15 @@ run_install_probe_with_timeout() {
+     # Stock macOS has no timeout utility, but it does ship Perl. Supervise the
+     # probe from outside its process group so a shell wrapper and every child
+     # holding inherited output descriptors are terminated at the deadline.
++    # The system perl first, as lib/core/timeout.sh does: a PATH perl can be a
++    # plenv, asdf or perlbrew shim that exits 127 with no version selected, and
++    # check_requirements then read the unstarted sw_vers probe as a failure.
+     local perl_bin=""
+-    perl_bin=$(command -v perl 2> /dev/null || true)
++    if [[ -x /usr/bin/perl ]]; then
++        perl_bin="/usr/bin/perl"
++    else
++        perl_bin=$(command -v perl 2> /dev/null || true)
++    fi
+     [[ -n "$perl_bin" ]] || return 125
+     # shellcheck disable=SC2016 # Perl source is intentionally single-quoted.
+     "$perl_bin" -MPOSIX=:sys_wait_h,setpgid -MTime::HiRes=time,sleep -e '
+```
+
+**File**: `tests/clean_core.bats` (modified, +31/-0)
+```diff
+@@ -1561,6 +1561,8 @@ mkdir -p "$child" "$sibling" "$unknown_child" "$early_child" "$dup_child" "$newl
+ 
+ for engine in perl bash; do
+     if [[ "$engine" == "bash" ]]; then
++        # No perl at all: neither the system perl timeout.sh resolved nor a PATH one.
++        MO_TIMEOUT_PERL_BIN=""
+         command() {
+             if [[ "${1:-}" == "-v" && "${2:-}" == "perl" ]]; then
+                 return 1
+@@ -1667,6 +1669,8 @@ render_case() {
+ }
+ render_case perl mixed
+ render_case perl covered
++# No perl at all: neither the system perl timeout.sh resolved nor a PATH one.
++MO_TIMEOUT_PERL_BIN=""
+ command() {
+     if [[ "${1:-}" == "-v" && "${2:-}" == "perl" ]]; then
+         return 1
+@@ -1698,6 +1702,33 @@ EOF
+     [[ "$output" == *"MIXED_PREVIEW_EQUAL"* ]] || return 1
  }
  
-+@test "cleaners that record their own preview leave out an item another user owns" {
-+    # safe_find_delete stands in for the twenty cleaners that preview through
-+    # mole_record_user_sink_dry_run_target and remove through safe_remove: the
-+    # preview lists nothing the run would skip on ownership.
-+    local logs="$HOME/Library/Logs/OtherUser"
-+    mkdir -p "$logs"
-+    printf 'x' > "$logs/old.log"
-+    chmod 555 "$logs"
-+    rm -f "$HOME/Library/Logs/mole/operations.log"
++@test "dry-run ledger runs the system perl, not a broken PATH shim (#2149)" {
++    # A plenv shim with no version selected: it never runs anything.
++    mole_test_fake_command perl 'echo "plenv: perl: command not found" >&2; exit 127'
 +
-+    local mode
-+    for mode in dry real; do
-+        run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_TEST_MODE=1 MODE="$mode" LOGS="$logs" \
-+            /bin/bash --noprofile --norc << 'EOF'
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_TEST_NO_AUTH=1 \
++        /bin/bash --noprofile --norc << 'EOF'
 +set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
++# Resolve the perl backend again with the shim first in PATH, as a fresh run does.
++unset MO_TIMEOUT_INITIALIZED MO_TIMEOUT_BIN MO_TIMEOUT_PERL_BIN
 +source "$PROJECT_ROOT/bin/clean.sh"
-+if [[ "$MODE" == dry ]]; then DRY_RUN=true; export MOLE_DRY_RUN=1; else DRY_RUN=false; export MOLE_DRY_RUN=0; fi
-+MOLE_CURRENT_COMMAND=clean
-+_mole_path_owned_by_current_user() { [[ "$1" != "$LOGS/"* && -O "$1" ]]; }
-+register_dry_run_cleanup_target() { :; }
-+append_dry_run_cleanup_target() { echo "RECORDED=$1"; }
-+safe_find_delete "$LOGS" "*.log" 0 f || true
-+mole_record_user_sink_dry_run_target "$LOGS/old.log" 1 1 true || echo "WRAPPER_REFUSED"
-+echo "MODE=$MODE DONE"
-+EOF
-+        [ "$status" -eq 0 ] || { chmod 755 "$logs"; echo "$output"; return 1; }
-+        [[ "$output" != *"RECORDED="* ]] || { chmod 755 "$logs"; echo "$output"; return 1; }
-+        [[ "$output" == *"WRAPPER_REFUSED"* && "$output" == *"MODE=$mode DONE"* ]] || { chmod 755 "$logs"; echo "$output"; return 1; }
-+    done
-+    chmod 755 "$logs"
 +
-+    [[ -f "$logs/old.log" ]] || return 1
-+    ! grep -q 'FAILED' "$HOME/Library/Logs/mole/operations.log" 2> /dev/null || { cat "$HOME/Library/Logs/mole/operations.log"; return 1; }
-+    rm -rf "$logs"
++DRY_RUN=true
++CLEAN_PREVIEW_FINAL_FILE="$HOME/perl-shim-preview.txt"
++prepare_clean_preview_file
++printf '%s\0%s\0%s\0%s\0%s\0%s\0' "path:/p" 100 1 true "Section" "/p" \
++    >> "$CLEAN_PREVIEW_LEDGER_FILE"
++render_clean_preview_from_ledger
++printf 'TOTAL_KB=%s ITEMS=%s\n' "$total_size_cleaned" "$files_cleaned"
++EOF
++
++    [ "$status" -eq 0 ] || {
++        echo "$output"
++        return 1
++    }
++    [[ "$output" == *"TOTAL_KB=100 ITEMS=1"* ]]
 +}
 +
- @test "safe_clean leaves out of the preview many files another user owns in one folder" {
-     # More than 20 mostly-file paths take the batched sizing branch of
-     # _safe_clean_impl, whose preview asks the ownership refusal on its own.
+ @test "dry-run preview propagates live-cache and SQLite safety timeouts" {
+     run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_TEST_NO_AUTH=1 \
+         bash --noprofile --norc << 'EOF'
+```
+
+**File**: `tests/install_checksum.bats` (modified, +30/-0)
+```diff
+@@ -917,6 +917,36 @@ EOF
+ 	[[ "$output" != *"UNEXPECTED_PROBE_SUCCESS"* ]]
+ }
+ 
++@test "installer probes run the system perl, not a broken PATH shim (#2149)" {
++	# A plenv shim with no version selected: it never runs anything.
++	mole_test_fake_command perl 'echo "plenv: perl: command not found" >&2; exit 127'
++
++	run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
++set -euo pipefail
++mole_source_installer
++# Stock macOS has no timeout binary, so every probe takes the perl branch.
++command() {
++	if [[ "${1:-}" == "-v" && ("${2:-}" == "gtimeout" || "${2:-}" == "timeout") ]]; then
++		return 1
++	fi
++	builtin command "$@"
++}
++probe_rc=0
++run_install_probe_with_timeout 5 /bin/echo PROBE_RAN || probe_rc=$?
++printf 'PROBE_RC=%s\n' "$probe_rc"
++EOF
++
++	[ "$status" -eq 0 ] || {
++		echo "$output"
++		return 1
++	}
++	[[ "$output" == *"PROBE_RAN"* ]] || {
++		echo "$output"
++		return 1
++	}
++	[[ "$output" == *"PROBE_RC=0"* ]]
++}
++
+ @test "standalone installer cleans source temp under trailing-slash TMPDIR" {
+ 	local tmp_root="$HOME/installer-tmp"
+ 	mkdir -p "$tmp_root"
+```
+
+---
+
+### Incident Patch 3: `f4a3d316` (2026-11-30)
+**Commit Message**: docs(rules): judge Mole CLI (Linux) changes by its CI, not the devbox
+
+The linux Test workflow already runs shellcheck, the Go tests and the full
+bats suite as the user mole, plus a release install, on arch and aarch64.
+The maintainer asked to rely on it; the devbox stays for interactive, sudo
+and tool-version checks CI cannot run.
+
+**File**: `.claude/rules/github.md` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@ paths:
+ - **Small mechanical fixes on a contributor PR belong on the contributor's branch, not in a review comment.** Contributor-branch edits and pushes need maintainer authorization; a review alone does not authorize them. Confirm `gh pr view <num> --json maintainerCanModify` and the exact fork/head branch before editing. Preserve the contributor's original commits and attribution, but author maintainer fixes as `tw93`, never impersonate the contributor or add AI trailers. Stay on the current branch unless a checkout change is explicitly authorized. Before an authorized push, verify `branch.<name>.pushRemote` and the destination ref; `git push origin HEAD` can land an unrelated branch on this repo without updating the PR. When `maintainerCanModify` is false, or the change is a design choice, a refactor, or work only the author can test, it stays a review comment.
+   - A squash merge gives the PR a new commit, so a `docs/incidents.md` row or `SYNC.md` entry that names the branch's own commit stops resolving and `scripts/audit_incidents.py` fails on `main` (#1993, 2026-11-15). Rewrite that hash to the merge commit in the same turn as the merge, then rerun the audit.
+   - Push a maintainer fix from a detached worktree to the fork's own URL, `git push https://github.com/<fork-owner>/<repo>.git HEAD:<head-branch>`, so no local branch or remote is created, and confirm with `git ls-remote` on that URL: `gh pr view --json headRefOid` lags the push by a while and read as a failed push on 2026-11-21.
+-  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, verified on the devbox with any other open `linux` PRs merged together, and squash merged like any other (maintainer 2026-11-21). That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
++  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, judged by the PR's own `Test` checks (`arch` and `aarch64`: shellcheck, Go tests and the full `bats tests/` as the user `mole`, plus a release install and removal), and squash merged like any other (maintainer 2026-11-21; CI instead of the devbox, maintainer 2026-11-30). When two open `linux` PRs touch the same files, merge one and let the other's checks rerun on the updated base before merging it. The devbox is only for what CI cannot run: interactive screens, sudo prompts, or a user's tool versions. That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
+   - Two CI traps on these PRs: `gh pr ready` starts nothing, because every `pull_request` trigger here uses the default `[opened, synchronize, reopened]` types and excludes `ready_for_review`; an authorized close/reopen can retrigger it. First-time contributor runs can sit at `action_required` until approved through `repos/<owner>/<repo>/actions/runs/<id>/approve`.
+ 
+ ## Announcements
+```
+
+**File**: `.claude/skills/weekly-audit/SKILL.md` (modified, +4/-2)
+```diff
+@@ -183,8 +183,10 @@ up before it is trusted on new code.
+   so PowerShell that has never run on Windows is not pushed for CI to judge:
+   run both hosts on the VM, or on the ThinkPad when the VM's host is leased
+   (the route is in the `windows` branch's `docs/development-pitfalls.md`),
+-  then push. Linux: the complete `bats tests/`, the Go tests and shellcheck on
+-  the devbox as the user `mole` before pushing `linux`. When the test reaches into a
++  then push. Linux: push the fix to a scratch branch, run
++  `gh workflow run test.yml --ref <branch>` and push `linux` only after its
++  `arch` and `aarch64` jobs pass, then delete the branch; the devbox is only
++  for what that workflow cannot run (maintainer 2026-11-30). When the test reaches into a
+   helper the fix introduced (Pester extracting a function from the script),
+   restoring the old file fails the whole test file at discovery, which proves
+   nothing; break only the judged condition in the new code instead and check
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2123** (2026-11-27): perf(clean): batch size measurement for cache rules (@luojiyin1987)
-- **PR #2122** (2026-11-27): fix(analyze): clear multi-selection on Escape (@oranshea)
-- **PR #2120** (closed): fix(clean): show elapsed time for Bun cache measurement (@luojiyin1987)
-- **PR #2118** (2026-11-27): fix(clean): keep the SonarScanner truststore and keystore in ~/.sonar (@viniciusdsandrade)
-- **PR #2116** (2026-11-27): fix(clean): count owner cache reductions above 2 GiB on Windows (@r266-tech)
-- **PR #2114** (2026-11-27): fix(status): refresh Mac Studio power with CPU and memory (@PeterNiu7403)
+- **PR #2166** (2026-11-30): fix(uninstall): find Antigravity leftover caches and optional user data (#2165) (@Yuxin-Qiao)
+- **PR #2164** (closed): fix(purge): refresh process holders before each removal (@Yuxin-Qiao)
+- **PR #2163** (2026-11-30): fix(analyze): ignore generic backup-exclusion tags on Windows (@Yuxin-Qiao)
+- **PR #2162** (2026-11-30): fix(analyze): ignore generic backup-exclusion tags on Linux (@Yuxin-Qiao)
+- **PR #2159** (2026-11-30): fix(purge): ignore Finder metadata timestamps on Linux (@Yuxin-Qiao)
+- **PR #2158** (2026-11-30): fix(purge): ignore Finder metadata timestamps (@Yuxin-Qiao)
 
 ---
 
@@ -2599,48 +2422,61 @@ an item another user
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. protection): route Bitdefender VPN to its uninstaller and guard extension and AI
+## X. clean): refresh changed launchd registration references
 
 **RULE**:
-When implementing operations in `lib/core/app_protection.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/clean/apps.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5fd0ed4`: protection): route Bitdefender VPN to its uninstaller and guard extension and AI data. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01cb7ab9`: clean): refresh changed launchd registration references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/core/app_protection.sh`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/clean/apps.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-            # Chromium extension storage: settings, state, declarative rules and
-            # the MV3 service worker scripts. Mole Mac once offered Service
-            # Worker/ScriptCache and broke MV3 extensions. No rule lists these;
-            # this keeps a future glob from reaching them (Mole CLI (Windows)
-            # e4e29c99). Service Worker/CacheStorage stays cleanable.
-            */"Local Extension Settings" | */"Local Extension Settings/"* | \
-                */"Sync Extension Settings" | */"Sync Extension Settings/"* | \
-                */"Managed Extension Settings" | */"Managed Extension Settings/"* | \
-                */"Extension State" | */"Extension State/"* | \
-                */"Extension Rules" | */"Extension Rules/"* | \
-                */"Extension Scripts" | */"Extension Scripts/"* | \
-                */"Service Worker/ScriptCache" | */"Service Worker/ScriptCache/"* | \
-                */"Service Worker/Database" | */"Service Worker/Database/"*)
-                return 0
-                ;;
-        # The other AI tool stores Mole Mac's PathGuard refuses: plans, tasks,
-        # plugins, skills, memories, attachments, generated images and session
-        # 
+    # Every helper asks about every registration at preview and removal.
+    # Re-reading each unchanged plist repeatedly exhausted the section's
+    # 60-second budget (#2130), so memoize conclusive, stable reads per run.
+        local helper_identity=""
+        # A same-size rewrite can keep the same whole-second mtime. A
+        # symlink's metadata does not describe what PlistBuddy reads.
+        local registration_stat_format='%d:%i:%Fm:%Fc:%z:%HT'
+        local regular_registration_identity='^[0-9]+:[0-9]+:-?[0-9]+\.[0-9]{9}:-?[0-9]+\.[0-9]{9}:[0-9]+:Regular File$'
+                memo_identity=$(LC_ALL=C "$STAT_BSD" -f "$registration_stat_format" "$plist" 2> /dev/null) || memo_identity=""
+                # Only reuse a regular file with a subsecond change time.
+                if [[ "$memo_identity" =~ $regular_registration_identity &&
+                    ! "$memo_identity" =~ \.000000000:[0-9]+:Regular\ File$ ]]; then
+                    # A readable plist can lack an absolute program. Retry
+                    # the keys after proving the document can be read.
+                if [[ "$memo_hit" != "true" && -n "$memo_key" ]]; then
+                    local confirmed_identit
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    # What each registration names as its program, remembered for this run
+    # under the plist's path and identity (device, inode, mtime, size). Every
+    # helper asks about every registration, at listing and again before
+    # removal, and each answer is two or more sudo PlistBuddy reads: three
+    # Adobe helpers on a Mac with many registrations ran the whole step to its
+    # 60 second limit and removed nothing (#2130). A registration that is new,
+    # replaced or rewritten has another identity and is read again, so the
+    # scan still sees every change; only conclusive answers are remembered.
+                memo_identity=$(/usr/bin/stat -f '%d:%i:%m:%z' "$plist" 2> /dev/null) || memo_identity=""
+                if [[ -n "$memo_identity" ]]; then
+                    # Remembered as naming no absolute program.
+                    # Distinguish a valid plist with no absolute Program from a
+                    # read failure. Re-read the key after proving the document
+                    # parses so a transient failed probe cannot become absence
+                    # evidence. Any still-inconclusive document keeps helpers.
+                    elif [[ $binary_rc -eq 1 ]]; then
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5fd0ed4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01cb7ab9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -14753,3 +14753,6 @@
 | `CYCLE-20261130-00AY` | `2026-11-30T20:56:15.754Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11437` | Yes (`87592b6e...`) |
 | `CYCLE-20261130-0158` | `2026-11-30T20:56:16.844Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md` | Yes (`9b16b372...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T20:56:56.676Z` | `zenbu-labs-terminal-browser` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-FF6C8BD3` [Domain F] | Yes (`f5469709...`) |
+| `CYCLE-20261130-CR7W` | `2026-11-30T21:06:10.508Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`33577827...`) |
+| `CYCLE-20261130-CXRP` | `2026-11-30T21:06:18.997Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11438` | Yes (`c181c3da...`) |
+| `CYCLE-20261130-D383` | `2026-11-30T21:06:26.067Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11439` | Yes (`985f16c3...`) |

@@ -14786,3 +14786,6 @@ Every entry in this ledger must capture:
 | `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `239a2ee5` | Multi-dimensional audit evidence | 2026-11-30T20:56:15.759Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `f32b7b9e` | Multi-dimensional audit evidence | 2026-11-30T20:56:16.849Z |
 | `learn-dom-f-ff6c8bd3` | `project://zenbu-labs-terminal-browser` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md` | 2026-11-30T20:56:56.676Z |
+| `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-30T21:06:10.513Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `7e6c7545` | Multi-dimensional audit evidence | 2026-11-30T21:06:19.002Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `e9bfc2d6` | Multi-dimensional audit evidence | 2026-11-30T21:06:26.071Z |

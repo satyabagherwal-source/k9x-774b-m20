@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T23:38:27.094Z",
+  "timestamp": "2026-11-30T21:06:31.869Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kividbio-kividb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kividbio-kividb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T23:38:27.094Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T21:06:31.869Z`  
 > **Learning ID**: `LEARN-EVO-kividbio-kividb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `cbc54a4e`  
+> **Source Version**: `e9bfc2d6`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:38:20.209Z  
+> **Timestamp**: 2026-11-30T21:06:24.810Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:38:20.203Z  
+> **Harvest Timestamp**: 2026-11-30T21:06:24.804Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1567 stars
+- **Stars / Engagement**: 1714 stars
 
 ---
 
@@ -1534,11 +1534,11 @@ for size in SIZES:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1079** (2026-11-28): **VRANGE returns all elements instead of an empty array when given reversed infinity bounds (`+ -`)**
-  *Symptoms*: <!-- Security vulnerabilities: do NOT report them here. See SECURITY.md for how to report one privately. -->  **What happened**  `VRANGE key + -` (and `VRANGE key + +` or `VRANGE key - -`) returns all elements of the vector set instead of an empty array.  In `src/commands/vset.rs`, `parse_lex_bound` previously mapped both `b"-"` and `b"+"` to `(None, true)` regardless of whether the bound was `start` or `end`, causing `+` as `start` and `-` as `end` to be treated as unbounded.  **How to reproduce**  1. Add elements to a vector set:    ```    VADD vs VALUES 2 1 0 a    VADD vs VALUES 2 1 0 b    VADD vs VALUES 2 1 0 c    VADD vs VALUES 2 1 0 d    ``` 2. Run `VRANGE` with reversed infinity bounds:    ```    VRANGE vs + -    ``` 3. Observe that `["a", "b", "c", "d"]` is returned instead of `[]`.  **What you expected**  `VRANGE vs + -` (as well as `+` as `start` or `-` as `end`) should return an empty array `[]`, matching Redis `VRANGE` / `ZRANGEBYLEX` semantics where `+` is positive infinity and `-` is negative infinity.  **Environment**  - KiviDB version (`kividb --version`): `1.2.1` (from source, `master` at `e55b4404` / `upstream/master` at `53cae707`) - Build variant (`default`, `lua`, `tls` or `full`): `default` - Installed from (binary, .deb/.rpm, Docker image, built from source): Built from source (`cargo test --test vset`) - OS and architecture: Linux `x86_64` - I/O model, if on Linux (`--io-model`, or the `I/O model` line in the startup log): `tokio` - Client library and 
+- **Issue #1111** (2026-11-30): **ZREMRANGEBYLEX scans the entire sorted set even for empty ranges**
+  *Symptoms*: While benchmarking `ZREMRANGEBYLEX`, i checked that it scans the entire sorted set even when the requested lex range is empty.  The counted B+tree introduced in #1014 already supports efficient lex range lookups for equal-score sorted sets, but `ZREMRANGEBYLEX` still uses the full-scan path.  ### Benchmark results  Empty lex range (average latency):  | Members | KiviDB | Redis 8.10.3 | Slowdown | |---|---:|---:|---:| | 10K | 0.246 ms | 0.052 ms | 4.7× | | 100K | 0.969 ms | 0.141 ms | 6.9× | | 1M | 9.074 ms | 0.135 ms | 67.2× |  Removing 10 members from a 1M-member set (server-side time from SLOWLOG):  | KiviDB | Redis | Slowdown | |---:|---:|---:| | 7.320 ms | 0.056 ms | 130.7× |  These are individual local benchmark runs. All members had the same score and both servers returned the correct removal counts.  ### Root cause  In `src/commands/zset.rs`, `zremrangebylex()` calls:  ```rust let count = inner.remove_where(|member, _| lex_in_range(member)); ```  For large sorted sets, `remove_where()` in `src/zset_table.rs` scans the entire ordered index to find matching members.  This results in O(N) complexity while holding the write lock, even when no members match.  ### Possible improvement  I think we can reuse `one_score_lex_bounds()` and the existing indexed rank-range removal methods for equal-score sets.  For mixed-score sets, we can keep the current filtering behavior following the approach used in #1014 while preserving inclusive/exclusive bounds and removal semantics.  Tes
 
-- **Issue #1075** (2026-11-27): **Config: warn on daemonize yes instead of failing at startup**
-  *Symptoms*: <!-- Security vulnerabilities: do NOT report them here. See SECURITY.md for how to report one privately. -->  **What happened**  Starting KiviDB with a Redis-style configuration file that includes `daemonize yes` fails at startup with a hard error:  `'daemonize yes' is not supported: KiviDB runs in the foreground`  Users migrating from Redis who carry over settings from `redis.conf` hit a startup failure instead of a non-fatal warning like other unsupported/no-op Redis directives (`save`, `hz`, `tcp-keepalive`, `pidfile`, `unixsocket`).  **How to reproduce**  1. Create a config file `kividb.conf` containing `daemonize yes`. 2. Start KiviDB with `--configfile kividb.conf`. 3. KiviDB exits with `line 1: 'daemonize yes' is not supported: KiviDB runs in the foreground`.  **What you expected**  KiviDB should accept `daemonize yes` with a warning (e.g. `'daemonize' is accepted but has no effect: KiviDB runs in the foreground`) and continue starting in the foreground, matching how `save` and similar Redis directives are handled, and document this behavior in `docs/MIGRATING_FROM_REDIS.md`.  In Redis, `daemonize yes` forks into the background. KiviDB always runs in the foreground (managed by systemd, Docker, or a process supervisor).  **Environment**  - KiviDB version (`kividb --version`): `1.2.1` (`upstream/master` at `e55b4404`) - Build variant (`default`, `lua`, `tls` or `full`): `default` - Installed from (binary, .deb/.rpm, Docker image, built from source): built from source - O
+- **Issue #1099** (2026-11-30): **Pipelined quoted-inline commands stall until the next socket read (regression after #917)**
+  *Symptoms*: ## Description  While testing quoted inline commands, i noticed that when a quoted command is followed by another command in the same query buffer, the remaining commands can get stuck until the client sends more data, unquoted inline commands and standard RESP pipelines worked as expected in my tests.  Tested on master at `6b8f59cd` using the Tokio backend.  ## Test results  | Server | Passed | Failed | |---|---:|---:| | KiviDB master (`6b8f59cd`) | 0 | 20 | | KiviDB before #917 (`d1a6712c`) | 10 | 0 | | Redis 8.10.3 | 20 | 0 |  The relevant source files remain unchanged on upstream master at `a1952a85`.  ## Bulk-import impact  I also tested 1,000 quoted inline SET commands using `redis-cli --pipe` against empty databases.  | Server | Errors | Replies | DBSIZE | |---|---:|---:|---:| | KiviDB master | 1 | 874 | 874 | | Before #917 | 0 | 1000 | 1000 | | Redis 8.10.3 | 0 | 1000 | 1000 |  On master the import times out before all commands are executed.  ## Root cause  `next_request()` converts quoted inline commands to RESP in place using `Vec::splice()`.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/resp/parse.rs#L653-L668  This can expand the query buffer and shift the remaining commands forward.  PR #917 introduced a fixed `presented_end` boundary before the parsing loop.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/server.rs#L1481-L1483  When the buffer expands `parse_offset` can move past the o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1555,672 +1555,396 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6693d92e` (2026-11-28)
-**Commit Message**: compat: BullMQ's own test suite in compat.yml (#1084)
+### Incident Patch 1: `13eb7fa8` (2026-11-30)
+**Commit Message**: Clients: timeout closes idle clients, tcp-keepalive on accepted sockets; replica-serve-stale-data no answers MASTERDOWN (#1109)
 
-benchmarks/bullmq-compat runs BullMQ 6.7.10's vitest suite (default config) against Redis and KiviDB as a step in compat.yml; scripts/client_compat takes the same pin. Closes #1072.
+`timeout` closes a client that has been idle for that many seconds; blocked clients, subscribers, `MONITOR`, replicas and a client that has sent `REPLCONF` are left alone. `tcp-keepalive` (default 300) is set on accepted TCP sockets. A replica with `replica-serve-stale-data no` whose link to its master is down answers `MASTERDOWN`, with the commands Redis 8.10 still allows answered; `kividb --ping` counts that reply as up.
 
-**File**: `.github/workflows/compat.yml` (modified, +8/-1)
+Reported by @magic-peach.
+
+Closes #1105
+Closes #1106
+
+**File**: `CHANGELOG.md` (modified, +24/-0)
 ```diff
-@@ -26,7 +26,7 @@ permissions:
- jobs:
-   compat:
-     runs-on: ubuntu-latest
--    timeout-minutes: 75
-+    timeout-minutes: 100
-     env:
-       REDIS_IMAGE: redis:8.10.3@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
-       OUT: ${{ github.workspace }}/compat-results
-@@ -119,6 +119,13 @@ jobs:
-         timeout-minutes: 15
-         run: benchmarks/ci/run-harness.sh sidekiq-mastodon
+@@ -187,6 +187,30 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
-+      # BullMQ's own vitest suite in its default config, in a pinned Node image (it also connects to
-+      # localhost:6379); the tests it does not compare, and why, are in its not-compared.txt.
-+      - name: bullmq
-+        if: ${{ !cancelled() }}
-+        timeout-minutes: 25
-+        run: benchmarks/ci/run-harness.sh bullmq
-+
-       - name: sentry-spans
-         if: ${{ !cancelled() }}
-         timeout-minutes: 5
-```
-
-**File**: `.gitignore` (modified, +1/-0)
-```diff
-@@ -12,6 +12,7 @@
- !scripts/sentinel/requirements.txt
- !benchmarks/redis-exporter-compat/expected-metrics.txt
- !benchmarks/redis-exporter-compat/known-gaps.txt
-+!benchmarks/bullmq-compat/not-compared.txt
- !scripts/client_smoke/requirements.txt
- ./*.py
- *.kdb
-```
-
-**File**: `benchmarks/README.md` (modified, +1/-0)
-```diff
-@@ -63,6 +63,7 @@ add a step for it to `compat.yml` with its own `timeout-minutes`.
- | `sidekiq-unique-jobs` | sidekiq-unique-jobs 8.1.0, its whole rspec suite (1,069 examples; 1 fails on Redis and on KiviDB); `lua` variant | under 1 min per server |
- | `sidekiq-scheduler` | sidekiq-scheduler 6.0.2 with Sidekiq 8, its whole rspec suite (274 examples; the same 5 environment failures on Redis and on KiviDB); `lua` variant | about 30 s per server |
- | `sidekiq-mastodon` | Sidekiq 8.1.7 with Mastodon v4.7.6's `config/sidekiq.yml` queues, 10,000 jobs at 25, 100, 500 and 1,000 threads, every job run once, a scheduled job and a retry (26 checks); `lua` variant | under 1 min per server |
-+| `bullmq` | BullMQ 6.7.10 (pinned by commit), its own vitest suite in its default config (1,133 tests; the ones it does not compare, and why, are in its `not-compared.txt`), in a pinned Node image; `lua` variant | about 6 min per server, after an install and build of about 1 min |
- | `sentry-spans` | getsentry/sentry's span buffer script `add-buffer.lua` (pinned commit), run as Sentry runs it, with real keys (13 checks); `lua` variant | seconds |
- | `client-tracking` | `CLIENT TRACKING ON REDIRECT <id> NOLOOP` with invalidations on `__redis__:invalidate`, the way Frappe uses it (17 checks); default image | seconds |
- | `open-webui-valkey` | Open WebUI's `ValkeyClient` (valkey.py at a pinned commit, valkey-glide-sync 2.5.2) as shipped, 17 checks; default image. Redis fails every check (it is not Valkey), so the job holds KiviDB to `kividb-passes.txt`, and `control.sh` runs the same checks against valkey/valkey-bundle 9.2.0 | seconds |
-```
-
-**File**: `benchmarks/bullmq-compat/ci.sh` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+#!/usr/bin/env bash
-+# CI entry point for this harness (the contract is in benchmarks/README.md).
-+#   ci.sh setup DIR              fetch taskforcesh/bullmq at the commit in version.sh, install it from
-+#                                its own yarn.lock and build it, in the pinned Node image
-+#   ci.sh run DIR PORT OUT.xml   its vitest suite against 127.0.0.1:6379, as JUnit XML
-+# BullMQ's own suite in its default config (vitest.config.ts): the adapter-agnostic tests on
-+# ioredis, about 1,130 of them, which is also all that BullMQ's Valkey CI job runs. The
-+# ioredis-only config (vitest.ioredis.config.ts) is left out: one of its files needs a cluster,
-+# and its relay test expects a version check BullMQ makes only for servers it reads as Redis,
-+# which since #1039 KiviDB's INFO is not (BullMQ reads valkey_version, 9.0.1). Node is the LTS
-+# BullMQ's CI uses. The suite connects to localhost:6379 in places, so it runs with host
-+# networking on port 6379. Needs Docker, git and python3.
-+# postprocess.py reports the tests not-compared.txt lists as skipped on both servers, with its
-+# reason, and numbers the tests BullMQ gives the same name; the JUnit as vitest wrote it is kept
-+# next to OUT.xml as OUT.raw.xml.
-+set -euo pipefail
-+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=version.sh
-+. "$here/version.sh"
-+NODE_IMAGE=${NODE_IMAGE:-node:26.13.1-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5}
-+# BullMQ's packageManager. The Node 26 image has no yarn (nor corepack), so setup fetches its
-+# tarball from npm, checks it against the sha512 npm publishes for it (`dist.integrity`), and
-+# runs yarn from the unpacked copy in DIR/tools.
-+YARN_VERSION=1.22.22
-+YARN_INTEGRITY=sha512-prL3kGtyG7o9Z9Sv8IPfBNrWTDmXB4Qbes8A9rEzt6wkJV8mUvoirjU0Mp3GGAU06Y0XQyA3/2/RQFVuK7MTfg==
-+
-+_node() {
-+  local dir=$1
-+  shift
-+  docker run --rm --network host --user "$(id -u):$(id -g)" \
-+    -e HOME=/tmp -e CI=true -e HUSKY=0 -e YARN_CACHE_FOLDER=/work/yarn-cache \
-+    -v "$dir":/work -w /work/src "$NODE_IMAGE" "$@"
-+}
-+
-+setup() {
-+  local dir=$1
-+  rm -rf "$dir/src" "$dir/tools" "$dir/yarn-cache"
-+  mkdir -p "$dir/src"
-+  git -C "$dir/src" init -q
-+  git -C "$dir/src" fetch -q --depth 1 https://github.com/taskforcesh/bullmq.git "$BULLMQ_COMMIT"
-+  git -C "$dir/src" -c advice.detachedHead=false checkout -q FETCH_HEAD
-+  [ "$(git -C "$dir/src" rev-parse HEAD)" = "$BULLMQ_COMMIT" ] || return 1
-+  docker pull -q "$NODE_IMAGE" >/dev/null
-+  mkdir -p "$dir/tools"
-+  curl -fsSL -o "$dir/tools/yarn.tgz" "https://registry.npmjs.org/yarn/-/yarn-$YARN_VERSION.tgz"
-+  local got
-+  got=sha512-$(python3 -c 'import base64, hashlib, sys; print(base64.b64encode(hashlib.sha512(open(sys.argv[1], "rb").read()).digest()).decode())' "$dir/tools/yarn.tgz")
-+  if [ "$got" != "$YARN_INTEGRITY" ]; then
-+    echo "yarn $YARN_VERSION's tarball does not match its published sha512" >&2
-+    return 1
-+  fi
-+  tar -xzf "$dir/tools/yarn.tgz" -C "$dir/tools"
-+  _node "$dir" node /work/tools/package/bin/yarn.js install --frozen-lockfile --non-interactive
-+  # The build generates the script modules the tests load (`yarn test` would regenerate them for
-+  # each server), and the child-pool tests run the built dist/ in child processes.
-+  _node "$dir" node /work/tools/package/bin/yarn.js build
-+}
-+
-+# run DIR PORT OUT: the suite hardcodes port 6379 in places.
-+run() {
-+  local dir=$1 port=$2 out=$3
-+  if [ "$port" != 6379 ]; then
-+    echo "the suite expects the server on port 6379, not $port" >&2
-+    return 2
-+  fi
-+  rm -f "$dir/junit.xml" "$out" "${out%.xml}.raw.xml"
-+  _node "$dir" node_modules/.bin/vitest run --no-file-parallelism \
-+    --reporter=dot --reporter=junit --outputFile.junit=/work/junit.xml || true
-+  test -s "$dir/junit.xml" || return 1
-+  cp "$dir/junit.xml" "${out%.xml}.raw.xml"
-+  python3 "$here/postprocess.py" "$here/not-compared.txt" "$dir/junit.xml" "$out"
-+}
-+
-+cmd=${1:-}
-+case $cmd in
-+  setup) setup "$2" ;;
-+  run) run "$2" "$3" "$4" ;;
-+  *) echo "usage: ci.sh setup DIR | ci.sh run DIR PORT OUT.xml" >&2; exit 2 ;;
-+esac
-```
-
-**File**: `benchmarks/bullmq-compat/kividb-variant` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+lua
-```
-
-**File**: `benchmarks/bullmq-compat/not-compared.txt` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+# Tests of BullMQ's suite this harness does not compare (postprocess.py): each is reported as
-+# skipped on both servers. One check a line, classname::name as in the JUnit vitest writes,
-+# under a one-line `# reason` that holds until the next blank line.
-+
-+# BullMQ skips it itself (it.skip), on every server.
-+tests/job_scheduler_stress.test.ts::Job Scheduler Stress > should upsert many times with different settings respecting the guarantees
-+tests/script_loader.test.ts::scriptLoader > when using path mappings > mappings can be absolute based on project root
-+tests/script_loader.test.ts::scriptLoader > when using path mappings > substitutes ~ with the project root
-+
-+# Fails on KiviDB only (about 1 run in 6) until it listens on IPv6 as well as IPv4 (#1085): ioredis's connect falls back from ::1 to 127.0.0.1, and the test's teardown can land in between (write EPIPE).
-+tests/metrics.test.ts::metrics > should only keep metrics for "maxDataPoints"
-```
-
-**File**: `benchmarks/bullmq-compat/postprocess.py` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+#!/usr/bin/env python3
-+"""Prepare the JUnit vitest wrote for compare.py: number repeated names, apply not-compared.txt.
-+
-+usage: postprocess.py NOT-COMPARED.txt IN.xml OUT.xml
-+
-+compare.py keys a check by classname::name and keeps the last result for a key, so a test whose
-+name BullMQ repeats (a test copied within a describe, or vitest's "unhandled errors" entries)
-+could hide a failure behind a later pass. The second and later testcases with a name get " (2)",
-+" (3)" and so on, in the order vitest ran them, which is fixed (no file parallelism, tests in
-+sequence).
-+
-+NOT-COMPARED.txt lists one check a line, classname::name, under a `# reason` comment line; the
-+reason holds for the lines under it until a blank line. A listed test whose result was a pass, a
-+fail or a skip becomes a <skipped> with the reason, on both servers, so compare.py does not
-+compare it. A listed test that IN.xml does not have (renamed or gone after a version bump) is
-+printed, so the list does not quietly go stale.
-+"""
-+import collections
-+import sys
-+import xml.etree.ElementTree as ET
-+
-+
-+def listed(path):
-+    """{check: reason}, in the file's order."""
-+    out, reason = {}, None
-+    with open(path, encoding="utf-8") as f:
-+        for line in f:
-+            line = line.strip()
-+            if not line:
-+                reason = None
-+            elif line.startswith("#"):
-+                reason = line.lstrip("#").strip()
-+            elif reason:
-+                out[line] = reason
-+            else:
-+                sys.exit(f"{path}: no reason above {line!r}")
-+    return out
-+
-+
-+def main(list_path, in_path, out_path):
-+    reasons = listed(list_path)
-+    tree = ET.parse(in_path)
-+    seen = collections.Counter()
-+    renamed = 0
-+    marked = set()
-+    for tc in tree.getroot().iter("testcase"):
-+        key = f"{tc.get('classname', '')}::{tc.get('name', '')}"
-+        seen[key] += 1
-+        if seen[key] > 1:
-+            tc.set("name", f"{tc.get('name', '')} ({seen[key]})")
-+            key = f"{tc.get('classname', '')}::{tc.get('name')}"
-+            renamed += 1
-+        if key not in reasons:
-+            continue
-+        marked.add(key)
-+        for child in list(tc):
-+            if child.tag in ("failure", "error", "skipped"):
-+                tc.remove(child)
-+        ET.SubElement(tc, "skipped", message=f"not compared: {reasons[key]}")
-+    tree.write(out_path, encoding="utf-8", xml_declaration=True)
-+    print(f"{renamed} repeated test names numbered; "
-+          f"not compared: {len(marked)} of the {len(reasons)} tests not-compared.txt lists")
-+    for key in reasons:
-+        if key not in marked:
-+            print(f"  not in this run: {key}")
-+
-+
-+if __name__ == "__main__":
-+    if len(sys.argv) != 4:
-+        sys.exit(__doc__)
-+    main(*sys.argv[1:])
-```
-
-**File**: `benchmarks/bullmq-compat/version.sh` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+# The BullMQ release this harness tests, by tag and by commit. scripts/client_compat reads it
-+# too, so the tree pins one version of BullMQ. Sourced, not run.
-+BULLMQ_TAG=v6.7.10
-+BULLMQ_COMMIT=7479e8d73e1740dccd2d0da8053a44b0fb7ada9b
-```
-
----
-
-### Incident Patch 2: `382cecb9` (2026-11-28)
-**Commit Message**: Client smoke suite: the server is built from the branch unless an image is named (#1081)
-
-**File**: `.github/workflows/client-smoke.yml` (modified, +16/-5)
-```diff
-@@ -14,7 +14,7 @@ on:
-   workflow_dispatch:
-     inputs:
-       image:
--        description: "KiviDB image to test (default: docker.io/kividb/kividb at the latest release). It is started empty: the suite begins with FLUSHALL"
-+        description: "KiviDB image to test (default: none, the server is built from the branch the run is started on). It is started empty: the suite begins with FLUSHALL"
-         required: false
-         default: ""
-       clients:
-@@ -48,17 +48,28 @@ jobs:
-         with:
-           dotnet-version: 8.0.x
+ ### Added
  
-+      # No image named: the server is this checkout, built here.
-+      - uses: dtolnay/rust-toolchain@stable
-+        if: ${{ inputs.image == '' }}
-+      - uses: Swatinem/rust-cache@v2
-+        if: ${{ inputs.image == '' }}
-+      - name: Build KiviDB
-+        if: ${{ inputs.image == '' }}
-+        run: cargo build --release --bin kividb
++- **`timeout` closes idle clients, and `tcp-keepalive` turns on TCP
++  keepalive on accepted connections (#1105).** `timeout <seconds>` (default
++  0, off) closes a client that has sent nothing for longer, as `CLIENT KILL`
++  closes it; replicas, a replica's link to its master, `MONITOR`, clients
++  blocked in a command and subscribers are left alone, as in Redis 8.10.
++  `tcp-keepalive <seconds>` (default 300, as in Redis 8.10; 0 off) has the
++  kernel probe a silent client connection, so that one whose peer has gone
++  is closed; a `CONFIG SET` applies to connections accepted after it. Both
++  are set in the file, on the command line or with `CONFIG SET`. Thanks
++  to @magic-peach for the report.
 +
-       - name: Start Redis and KiviDB
-         env:
--          GH_TOKEN: ${{ github.token }}
-           INPUT_IMAGE: ${{ inputs.image }}
-         run: |
-           image=$INPUT_IMAGE
-+          docker run -d --name redis --network host "$REDIS_IMAGE" --port 6379 --save "" --appendonly no
-           if [ -z "$image" ]; then
--            image=docker.io/kividb/kividb:$(gh api repos/kividbio/kividb/releases/latest --jq .tag_name)
-+            image="built from $GITHUB_REF_NAME at ${GITHUB_SHA::8}"
-+            mkdir -p "$RUNNER_TEMP/kividb-data"
-+            nohup target/release/kividb --port 6380 --protected-mode no --dir "$RUNNER_TEMP/kividb-data"               > "$RUNNER_TEMP/kividb.log" 2>&1 &
-+          else
-+            docker run -d --name kividb --network host "$image" --port 6380 --protected-mode no
-           fi
--          docker run -d --name redis --network host "$REDIS_IMAGE" --port 6379 --save "" --appendonly no
--          docker run -d --name kividb --network host "$image" --port 6380 --protected-mode no
-           for port in 6379 6380; do
-             for _ in $(seq 1 30); do
-               (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && break
++- **`replica-serve-stale-data no` answers `-MASTERDOWN` (#1106).** A replica
++  whose link to its master is not up answers
++  `-MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set
++  to 'no'.` instead of its data, except to the commands Redis answers then
++  (`INFO`, `REPLICAOF`, `CONFIG`, `CLIENT`, pub/sub, ...), as in Redis 8.10.
++  In `MULTI` the
++  command is refused as it is queued, and an `EXEC` whose queue holds one
++  is refused whole. `CONFIG SET` changes it at once. The default, `yes`,
++  answers from the replica's data. `kividb --ping` takes a `-MASTERDOWN`
++  for a server that is up: it exits 0, with a note on standard error, so a
++  health check does not restart a replica while its master is away. Thanks
++  to @magic-peach for the report.
++
+ - **`FT.CREATE … FILTER <expr>` index-time filter expressions (#1089).**
+   Restricts an index (`ON HASH` and `ON JSON`) to documents matching the
+   expression across initial backfill, live writes (`HSET`, `JSON.SET`),
 ```
 
-**File**: `docs/COMPATIBILITY.md` (modified, +1/-1)
+**File**: `docs/COMPATIBILITY.md` (modified, +26/-0)
 ```diff
-@@ -35,7 +35,7 @@ other files:
-   KiviDB, and must get the same replies back, of the same kinds (a map, a set, a double), except for
-   the cases listed in `scripts/client_smoke/reported.json`: valkey-glide 2.6 cannot read Redis 8's
-   RESP3 search replies, and reads KiviDB's (`search-resp3-reply auto`). The Client smoke suite
--  workflow runs it by hand, against the latest release's image unless it is given another; the
-+  workflow runs it by hand, against a server built from the branch it is started on unless it is given an image; the
-   clients are pinned to exact versions.
- - BullMQ's and Sidekiq's own test suites, and kill-and-restart soaks
-   (`scripts/client_compat/`).
-```
-
----
-
-### Incident Patch 3: `14a62348` (2026-11-28)
-**Commit Message**: A smoke suite across nine Redis clients, run by hand (#1070)
-
-scripts/client_smoke: 99 cases through nine client libraries over RESP2 and RESP3, against Redis and KiviDB, compared reply for reply. The workflow is started by hand. Closes #1069.
-
-**File**: `.github/workflows/client-smoke.yml` (added, +83/-0)
-```diff
-@@ -0,0 +1,83 @@
-+name: Client smoke suite
-+# scripts/client_smoke: the same 99 commands through nine Redis clients (redis-py, valkey-glide,
-+# ioredis, node-redis, Jedis, Lettuce, go-redis, StackExchange.Redis, redis-rs), over RESP2 and RESP3,
-+# against Redis 8.10.3 and against KiviDB. It fails when a client gets another answer from KiviDB
-+# than from Redis, outside the cases listed in scripts/client_smoke/reported.json. The matrix is in
-+# the job summary. The suite begins with FLUSHALL; here both servers are fresh containers.
-+#
-+# By hand only: Actions minutes cost money, and the clients change on their own schedule, not with
-+# each pull request. Each client and what it pulls in is pinned: requirements.txt (hashed),
-+# package-lock.json, go.sum, packages.lock.json and Cargo.lock with their checksums, pom.xml to exact
-+# versions.
-+
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      image:
-+        description: "KiviDB image to test (default: docker.io/kividb/kividb at the latest release). It is started empty: the suite begins with FLUSHALL"
-+        required: false
-+        default: ""
-+      clients:
-+        description: "Clients to run, comma-separated (default: all nine)"
-+        required: false
-+        default: ""
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  smoke:
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 30
-+    env:
-+      REDIS_IMAGE: redis:8.10.3@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
-+    steps:
-+      - uses: actions/checkout@v4
-+      - uses: actions/setup-node@v4
-+        with:
-+          node-version: 22
-+      - uses: actions/setup-java@v4
-+        with:
-+          distribution: temurin
-+          java-version: 21
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version-file: scripts/client_smoke/go/go.mod
-+          cache-dependency-path: scripts/client_smoke/go/go.sum
-+      - uses: actions/setup-dotnet@v4
-+        with:
-+          dotnet-version: 8.0.x
-+
-+      - name: Start Redis and KiviDB
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          INPUT_IMAGE: ${{ inputs.image }}
-+        run: |
-+          image=$INPUT_IMAGE
-+          if [ -z "$image" ]; then
-+            image=docker.io/kividb/kividb:$(gh api repos/kividbio/kividb/releases/latest --jq .tag_name)
-+          fi
-+          docker run -d --name redis --network host "$REDIS_IMAGE" --port 6379 --save "" --appendonly no
-+          docker run -d --name kividb --network host "$image" --port 6380 --protected-mode no
-+          for port in 6379 6380; do
-+            for _ in $(seq 1 30); do
-+              (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && break
-+              sleep 1
-+            done
-+          done
-+          echo "KiviDB \`$image\` against Redis \`$REDIS_IMAGE\`" >> "$GITHUB_STEP_SUMMARY"
-+
-+      - name: Run the suite
-+        env:
-+          CLIENTS: ${{ inputs.clients }}
-+        run: |
-+          python3 scripts/client_smoke/run.py --redis 127.0.0.1:6379 --kividb 127.0.0.1:6380 \
-+            --clients "$CLIENTS" --work "$RUNNER_TEMP/client-smoke" --out client-smoke-results
-+
-+      - name: Keep the results
-+        if: ${{ !cancelled() }}
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: client-smoke-results
-+          path: client-smoke-results/
-+          retention-days: 14
-```
-
-**File**: `.gitignore` (modified, +1/-0)
-```diff
-@@ -12,6 +12,7 @@
- !scripts/sentinel/requirements.txt
- !benchmarks/redis-exporter-compat/expected-metrics.txt
- !benchmarks/redis-exporter-compat/known-gaps.txt
-+!scripts/client_smoke/requirements.txt
- ./*.py
- *.kdb
- # Test fixtures are committed.
-```
-
-**File**: `CHANGELOG.md` (modified, +11/-0)
-```diff
-@@ -265,6 +265,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-   copy adds about a quarter of the FLOAT32 vectors' memory. `FT.INFO` shows it under
-   `flat_int8_indexes`. x86_64 only.
+@@ -485,6 +485,32 @@ other files:
+   ([#1001](https://github.com/kividbio/kividb/issues/1001)).
  
-+- **A smoke suite across nine client libraries (`scripts/client_smoke`,
-+  the Client smoke suite workflow).** redis-py, valkey-glide, ioredis,
-+  node-redis, Jedis, Lettuce, go-redis, StackExchange.Redis and redis-rs
-+  each send the 99 commands of `cases.json` through their own command API,
-+  over RESP2 and RESP3, to Redis 8.10.3 and to KiviDB. A client's replies
-+  from KiviDB are compared with its replies from Redis, kinds included (a
-+  map against an array, `true` against `1`), so a case needs no expected
-+  value. The cases a client reads from KiviDB only are listed in
-+  `reported.json`; any other difference fails. The job summary is a matrix
-+  of clients and protocols. The workflow runs by hand only.
-+
- - **`search-resp3-reply`: the shape of the search commands' RESP3 replies (#1021).**
-   `auto` (the default) answers `FT.SEARCH`, `FT.AGGREGATE` (and its cursor), `FT.HYBRID`,
-   `FT.INFO` and `FT._LIST` over RESP3 as Redis 8 does, a map, and a valkey-glide client
+ **Server and introspection**
++- `timeout` closes an idle client as Redis 8.10 does, and leaves the same
++  clients alone: replicas and a replica's link to its master, `MONITOR`,
++  clients blocked in a command, and subscribers. It is checked once a
++  second for every client. A client in the middle of a long command is not
++  idle; Redis, which runs one command at a time, does not look while one
++  runs. `tcp-keepalive` sets the probe interval to a third of its value and
++  three probes where the system lets them be set (Linux, macOS, FreeBSD;
++  on Windows the interval only), as Redis does on Linux; a `CONFIG SET`
++  applies to connections accepted after it, as in Redis.
++- Where `timeout` differs from Redis 8.10: a client that ran a command for
++  longer than `timeout` is given a full `timeout` from the end of that
++  command (Redis closes it right after its reply); a client that does not
++  read its replies counts as busy, and is bounded by
++  `client-output-buffer-limit` rather than by `timeout`; and a client that
++  has sent `REPLCONF` is taken for a replica in its handshake and left
++  alone.
++- `replica-serve-stale-data no` answers `-MASTERDOWN` as Redis 8.10 does, with
++  the commands the Redis command table flags `stale` still answered.
++  Differences: a script (`EVAL`, `EVALSHA`, `FCALL` and their `_RO` forms)
++  is refused whatever its flags, where Redis runs one with
++  `#!lua flags=allow-stale` (or a function registered with `allow-stale`);
++  while a replica loads the dataset of a full sync it answers
++  `-LOADING`, where Redis answers `-MASTERDOWN`; and inside `EXEC` each
++  queued command is checked as it runs, so if the link goes down part way
++  through, the later commands answer `-MASTERDOWN` (Redis runs the whole
++  queue once `EXEC` has started).
+ - `HELLO` and `INFO`'s `redis_version` report the Redis release KiviDB
+   follows (`server: redis`, `version: 8.10.0`), as Dragonfly does, so that
+   clients use what that release has: redis-py's and Jedis's client-side
 ```
 
-**File**: `docs/COMPATIBILITY.md` (modified, +7/-0)
+**File**: `docs/CONFIGURATION.md` (modified, +41/-4)
 ```diff
-@@ -30,6 +30,13 @@ other files:
- ## Tested with
+@@ -104,7 +104,7 @@ text from standard input (so `--dir -` as the last argument is an error, as in R
+ not case-sensitive, and `--name=value` is taken too, with spaces in the value (`--dir=/my dir`);
+ `redis-server` does not accept that form. `--bind a b` lists two addresses, as the config
+ file's `bind a b` does (see [Listen addresses](#listen-addresses)). A directive that KiviDB accepts but
+-does not act on (`--save 900 1`, `--tcp-keepalive`, `--io-threads`, ...) logs one warning.
++does not act on (`--save 900 1`, `--hz`, `--io-threads`, ...) logs one warning.
  
- - Redis's own test suite: [REDIS_TEST_SUITE.md](REDIS_TEST_SUITE.md).
-+- Nine client libraries, over RESP2 and RESP3: redis-py, valkey-glide, ioredis, node-redis, Jedis,
-+  Lettuce, go-redis, StackExchange.Redis and redis-rs send the same 99 commands to Redis 8.10 and to
-+  KiviDB, and must get the same replies back, of the same kinds (a map, a set, a double), except for
-+  the cases listed in `scripts/client_smoke/reported.json`: valkey-glide 2.6 cannot read Redis 8's
-+  RESP3 search replies, and reads KiviDB's (`search-resp3-reply auto`). The Client smoke suite
-+  workflow runs it by hand, against the latest release's image unless it is given another; the
-+  clients are pinned to exact versions.
- - BullMQ's and Sidekiq's own test suites, and kill-and-restart soaks
-   (`scripts/client_compat/`).
- - LiteLLM's caches (exact and semantic), router counters and proxy rate limiter (the `lua` build for the
+ The order of precedence, strongest first: a flag of the table below, a directive on the command
+ line, the config file, the default. A flag wins over the directive for the same setting
+@@ -212,6 +212,40 @@ their own. `INFO memory` reports those slabs (the sets', sorted sets',
+ hashes' and lists') as `value_slab_pool_bytes`, apart from `value_slab_bytes` (the keyspace's slabs, which defrag
+ compacts).
+ 
++### Idle clients, keepalive and stale replicas
++
++These three are Redis's, and behave as in Redis 8.10, in the file, on the command line (`--timeout 300`) or with `CONFIG SET`,
++reported by `CONFIG GET` and written by `CONFIG REWRITE`:
++
++- `timeout <seconds>` (default `0`, off): a client that has sent nothing for longer is closed,
++  as `CLIENT KILL` closes it. Checked once a second, so a client is closed within about a second
++  of going past it. Not a replica's link, nor a replica's link to its master, nor a `MONITOR`,
++  nor a client blocked in a command (`BLPOP`, `XREAD BLOCK`, `WAIT`, ...) or subscribed to a
++  channel or pattern (RESP2 or RESP3); nor one in the middle of a command, which has `timeout`
++  from the end of it. A client in a transaction, or watching keys, is closed like any other, and
++  its transaction does not run. A `CONFIG SET` applies to the clients already connected.
++- `tcp-keepalive <seconds>` (default `300`; `0` turns it off): TCP keepalive on each client
++  connection accepted, so that a client that has gone without closing its connection (a host
++  that crashed, a NAT or load balancer that dropped the flow) is found by the kernel and its
++  connection closed. The first probe follows that many seconds of silence; on Linux, macOS and
++  FreeBSD the next ones a third of that apart, and the connection is given up after three
++  unanswered. As in Redis, a `CONFIG SET` applies to the connections accepted after it; those
++  already open keep what they were given.
++- `replica-serve-stale-data <yes|no>` (default `yes`; `slave-serve-stale-data` is the same
++  setting): with `no`, a replica whose link to its master is not up (`master_link_status:down`
++  in `INFO replication`, also while it connects to its master) answers
++  `-MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set to 'no'.` instead of
++  the data it holds. The commands Redis answers then are answered: `INFO`, `REPLICAOF`, `AUTH`,
++  `HELLO`, `CONFIG`, `CLIENT`, `COMMAND`, `ACL`, `ECHO`, `TIME`, `ROLE`, `SELECT`, `SLOWLOG`,
++  `LATENCY`, `SHUTDOWN`, `MULTI`, `WATCH`, the pub/sub commands, and the others the Redis
++  command table flags `stale`. `PING`, `DBSIZE`, `WAIT` and the scripting commands are not. A
++  write is answered `-READONLY` first, as in Redis. Inside `MULTI` a command is refused as it is
++  queued, and `EXEC` answers `EXECABORT`; an `EXEC` whose queue holds a refused command once the
++  link is down is refused whole, with `EXECABORT Transaction discarded because of: MASTERDOWN
++  ...`. Once the link is up, or after `REPLICAOF NO ONE`, the replica answers as before; with
++  `yes` it answers from what it holds. On a master, and on a replica with `yes`, it costs a
++  command nothing.
++
+ ### ACL users in the config file
+ 
+ The config file takes `user <name> <rule>...` lines, as Redis's does: each
+@@ -683,9 +717,12 @@ healthcheck:
+ ```
+ 
+ It connects to `127.0.0.1` on the server's port, sends `PING`, prints `PONG` and exits **0**
+-if the server answers `PONG`. Anything else (no connection, a refused password, an error
+-reply, no reply within about a second, or an argument it cannot read) exits **1**, with the
+-reason on standard error. It starts no server, writes no log and does not touch the data
++if the server answers `PONG`. A replica with `replica-serve-stale-data no` whose link to its
++master is down answers `-MASTERDOWN`; that is a server that is up too: exit **0**, with a note
++on standard error, so that a health or liveness check does not restart a replica while its
++master is away (`-LOADING` still fails the check). Anything else (no connection, a refused
++password, an error reply, no reply within about a second, or an argument it cannot read)
++exits **1**, with the reason on standard error. It starts no server, writes no log and does not touch the data
+ directory.
+ 
+ **It is a separate process.** It does not see the arguments the server was started with (the
 ```
 
-**File**: `scripts/client_smoke/.gitignore` (added, +7/-0)
+**File**: `docs/INSTALL.md` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,7 @@
-+node/node_modules/
-+java/target/
-+rust/target/
-+dotnet/bin/
-+dotnet/obj/
-+dotnet/out/
-+.work/
+@@ -394,7 +394,8 @@ volumes:
+ ```
+ 
+ **Health check.** From 1.3.0 the binary checks itself: `kividb --ping` sends `PING` to the
+-server in the container and exits 0 on `PONG`, 1 otherwise, with no shell needed. The check
++server in the container and exits 0 on `PONG` (and on a replica's `-MASTERDOWN`, with a note),
++1 otherwise, with no shell needed. The check
+ is a separate process: it does not see `command:`, so a `--port`, `--requirepass` or `--tls-*`
+ there must be repeated in `test:` or moved into a config file. It reads the password from
+ `KIVIDB_PASSWORD`, so pass that to the container's environment:
 ```
 
-**File**: `scripts/client_smoke/cases.json` (added, +112/-0)
+**File**: `docs/MIGRATING_FROM_REDIS.md` (modified, +5/-2)
 ```diff
-@@ -0,0 +1,112 @@
-+[
-+  {"name": "flushall", "cmd": ["FLUSHALL"]},
-+  {"name": "ping", "cmd": ["PING"]},
-+  {"name": "echo", "cmd": ["ECHO", "hello"]},
-+  {"name": "client setname", "cmd": ["CLIENT", "SETNAME", "smoke"]},
-+  {"name": "client getname", "cmd": ["CLIENT", "GETNAME"]},
-+
-+  {"name": "set", "cmd": ["SET", "s:1", "one"]},
-+  {"name": "get", "cmd": ["GET", "s:1"]},
-+  {"name": "get missing", "cmd": ["GET", "s:missing"]},
-+  {"name": "set nx on existing", "cmd": ["SET", "s:1", "x", "NX"]},
-+  {"name": "set get", "cmd": ["SET", "s:1", "uno", "GET"]},
-+  {"name": "mset", "cmd": ["MSET", "s:2", "two", "s:3", "three"]},
-+  {"name": "mget with a missing key", "cmd": ["MGET", "s:1", "s:missing", "s:3"]},
-+  {"name": "append", "cmd": ["APPEND", "s:2", "-more"]},
-+  {"name": "getrange", "cmd": ["GETRANGE", "s:2", "1", "4"]},
-+  {"name": "strlen", "cmd": ["STRLEN", "s:2"]},
-+  {"name": "value with a NUL and UTF-8", "cmd": ["SET", "s:bin", "a\u0000b é ✓"]},
-+  {"name": "get value with a NUL and UTF-8", "cmd": ["GET", "s:bin"]},
-+  {"name": "incr", "cmd": ["INCR", "n:1"]},
-+  {"name": "incrby negative", "cmd": ["INCRBY", "n:1", "-10"]},
-+  {"name": "incrbyfloat", "cmd": ["INCRBYFLOAT", "n:f", "1.5"]},
-+  {"name": "incrbyfloat to a whole number", "cmd": ["INCRBYFLOAT", "n:f", "0.5"]},
-+  {"name": "incr on a string: error", "cmd": ["INCR", "s:1"]},
-+  {"name": "getdel", "cmd": ["GETDEL", "s:3"]},
-+  {"name": "exists", "cmd": ["EXISTS", "s:1", "s:3", "n:1"]},
-+
-+  {"name": "expire", "cmd": ["EXPIRE", "s:1", "1000"]},
-+  {"name": "expire nx when it has one", "cmd": ["EXPIRE", "s:1", "1000", "NX"]},
-+  {"name": "persist", "cmd": ["PERSIST", "s:1"]},
-+  {"name": "ttl without one", "cmd": ["TTL", "s:1"]},
-+  {"name": "ttl missing key", "cmd": ["TTL", "s:missing"]},
-+  {"name": "type", "cmd": ["TYPE", "s:1"]},
-+
-+  {"name": "hset", "cmd": ["HSET", "h:1", "a", "1", "b", "2", "c", "3"]},
-+  {"name": "hget", "cmd": ["HGET", "h:1", "b"]},
-+  {"name": "hmget", "cmd": ["HMGET", "h:1", "a", "missing", "c"]},
-+  {"name": "hgetall", "cmd": ["HGETALL", "h:1"], "sort": "pairs"},
-+  {"name": "hgetall missing key", "cmd": ["HGETALL", "h:missing"]},
-+  {"name": "hincrbyfloat", "cmd": ["HINCRBYFLOAT", "h:1", "a", "0.25"]},
-+  {"name": "hexists", "cmd": ["HEXISTS", "h:1", "z"]},
-+  {"name": "hkeys", "cmd": ["HKEYS", "h:1"], "sort": "items"},
-+  {"name": "hexpire", "cmd": ["HEXPIRE", "h:1", "1000", "FIELDS", "2", "a", "missing"]},
-+  {"name": "hpersist", "cmd": ["HPERSIST", "h:1", "FIELDS", "1", "a"]},
-+  {"name": "get on a hash: WRONGTYPE", "cmd": ["GET", "h:1"]},
-+
-+  {"name": "rpush", "cmd": ["RPUSH", "l:1", "a", "b", "c", "d"]},
-+  {"name": "lpush", "cmd": ["LPUSH", "l:1", "z"]},
-+  {"name": "lrange", "cmd": ["LRANGE", "l:1", "0", "-1"]},
-+  {"name": "lpop with a count", "cmd": ["LPOP", "l:1", "2"]},
-+  {"name": "lpos", "cmd": ["LPOS", "l:1", "c"]},
-+  {"name": "blpop with data", "cmd": ["BLPOP", "l:1", "1"]},
-+  {"name": "lmpop", "cmd": ["LMPOP", "2", "l:missing", "l:1", "RIGHT", "COUNT", "1"]},
-+  {"name": "lpop missing key", "cmd": ["LPOP", "l:missing"]},
-+
-+  {"name": "sadd", "cmd": ["SADD", "set:1", "a", "b", "c"]},
-+  {"name": "smembers", "cmd": ["SMEMBERS", "set:1"], "sort": "items"},
-+  {"name": "sismember", "cmd": ["SISMEMBER", "set:1", "b"]},
-+  {"name": "smismember", "cmd": ["SMISMEMBER", "set:1", "a", "x"]},
-+  {"name": "sinter", "cmd": ["SINTER", "set:1", "set:missing"]},
-+  {"name": "scard", "cmd": ["SCARD", "set:1"]},
-+
-+  {"name": "zadd", "cmd": ["ZADD", "z:1", "1", "a", "2.5", "b", "3", "c"]},
-+  {"name": "zscore", "cmd": ["ZSCORE", "z:1", "b"]},
-+  {"name": "zscore missing member", "cmd": ["ZSCORE", "z:1", "x"]},
-+  {"name": "zmscore", "cmd": ["ZMSCORE", "z:1", "a", "x"]},
-+  {"name": "zrange withscores", "cmd": ["ZRANGE", "z:1", "0", "-1", "WITHSCORES"]},
-+  {"name": "zrange byscore rev limit", "cmd": ["ZRANGE", "z:1", "+inf", "(1", "BYSCORE", "REV", "LIMIT", "0", "1"]},
-+  {"name": "zincrby", "cmd": ["ZINCRBY", "z:1", "0.5", "a"]},
-+  {"name": "zrank withscore", "cmd": ["ZRANK", "z:1", "c", "WITHSCORE"]},
-+  {"name": "zpopmin", "cmd": ["ZPOPMIN", "z:1"]},
-+  {"name": "zadd incr", "cmd": ["ZADD", "z:1", "INCR", "10", "c"]},
-+  {"name": "zrange the first with its score", "cmd": ["ZRANGE", "z:1", "0", "0", "WITHSCORES"]},
-+
-+  {"name": "xadd", "cmd": ["XADD", "x:1", "1-1", "f", "v"]},
-+  {"name": "xadd second", "cmd": ["XADD", "x:1", "2-1", "f", "w", "g", "u"]},
-+  {"name": "xlen", "cmd": ["XLEN", "x:1"]},
-+  {"name": "xrange", "cmd": ["XRANGE", "x:1", "-", "+"]},
-+  {"name": "xread", "cmd": ["XREAD", "COUNT", "1", "STREAMS", "x:1", "0"]},
-+  {"name": "xgroup create", "cmd": ["XGROUP", "CREATE", "x:1", "g1", "0"]},
-+  {"name": "xreadgroup", "cmd": ["XREADGROUP", "GROUP", "g1", "c1", "COUNT", "2", "STREAMS", "x:1", ">"]},
-+  {"name": "xpending summary", "cmd": ["XPENDING", "x:1", "g1"]},
-+  {"name": "xack", "cmd": ["XACK", "x:1", "g1", "1-1"]},
-+
-+  {"name": "setbit", "cmd": ["SETBIT", "b:1", "7", "1"]},
-+  {"name
+@@ -57,8 +57,11 @@ you already use carry over, under the same names.
+ directive KiviDB doesn't know stops the server, with an error naming it.
+ Start from KiviDB's own file and carry over the settings you changed.
+ Directives for machinery KiviDB doesn't have (`io-threads`, `hz`,
+-`tcp-keepalive`, `lazyfree-lazy-eviction` and similar)
+-are accepted with a warning and do nothing. `lazyfree-lazy-expire` and
++`tcp-backlog`, `lazyfree-lazy-eviction` and similar)
++are accepted with a warning and do nothing. `timeout`, `tcp-keepalive` and
++`replica-serve-stale-data` are in effect, as in Redis (see
++[CONFIGURATION.md](CONFIGURATION.md#idle-clients-keepalive-and-stale-replicas)).
++`lazyfree-lazy-expire` and
+ `lazyfree-lazy-user-del` are in effect: `lazyfree-lazy-user-del yes` makes
+ `DEL` free a large value in the background, as `UNLINK` does.
+ `rdbcompression` is in effect too: `yes` writes `dump.kdb` compressed
 ```
 
-**File**: `scripts/client_smoke/dotnet/Program.cs` (added, +74/-0)
+**File**: `src/acl.rs` (modified, +31/-9)
 ```diff
-@@ -0,0 +1,74 @@
-+// StackExchange.Redis runner: run.py's contract (host port protocol cases.json).
-+using System.Text.Json;
-+using System.Text.Json.Nodes;
-+using StackExchange.Redis;
+@@ -9,13 +9,37 @@ use std::time::{SystemTime, UNIX_EPOCH};
+ pub static RESTRICTED_KEY_CLIENTS: std::sync::atomic::AtomicUsize =
+     std::sync::atomic::AtomicUsize::new(0);
+ 
+-/// Count of connected clients whose authenticated user's `commands` rule
+-/// string is not the trivial "+@all" (i.e. some command may be denied), or
+-/// who may not use every pub/sub channel.
+-/// Same free-when-zero trick as `RESTRICTED_KEY_CLIENTS`.
++/// The gate of the per-command check in `handler::run_command`: the
++/// clients counted in [`ACL_CMD_CLIENTS`], plus one on a replica with
++/// `replica-serve-stale-data no`, whose check runs where the ACL's does
++/// (`replication::stale`). Same free-when-zero trick as
++/// `RESTRICTED_KEY_CLIENTS`. Whether the ACL itself is asked is decided by
++/// [`ACL_CMD_CLIENTS`], never by this.
+ pub static RESTRICTED_CMD_CLIENTS: std::sync::atomic::AtomicUsize =
+     std::sync::atomic::AtomicUsize::new(0);
+ 
++/// Count of connected clients whose authenticated user's `commands` rule
++/// string is not the trivial "+@all" (i.e. some command may be denied), or
++/// who may not use every pub/sub channel. Changed only together with
++/// [`RESTRICTED_CMD_CLIENTS`], by [`count_cmd_restricted`].
++pub static ACL_CMD_CLIENTS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 +
-+var options = new ConfigurationOptions
-+{
-+    EndPoints = { { args[0], int.Parse(args[1]) } },
-+    Protocol = args[2] == "3" ? RedisProtocol.Resp3 : RedisProtocol.Resp2,
-+    AllowAdmin = true, // FLUSHALL
-+    AbortOnConnectFail = true,
-+    SyncTimeout = 10000,
-+};
-+using var mux = ConnectionMultiplexer.Connect(options);
-+var db = mux.GetDatabase();
-+var cases = JsonNode.Parse(File.ReadAllText(args[3]))!.AsArray();
-+var version = typeof(ConnectionMultiplexer).Assembly
-+    .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
-+    .OfType<System.Reflection.AssemblyInformationalVersionAttribute>().FirstOrDefault()?.InformationalVersion.Split('+')[0] ?? "?";
-+Console.WriteLine(new JsonObject { ["client"] = "StackExchange.Redis", ["version"] = version }.ToJsonString());
-+
-+// A reply as JSON: a map as {"map": [key, value] pairs}, a set as {"set": sorted items}, and a simple
-+// string, a verbatim string and a big number each tagged with its kind; a bulk string is a string.
-+static JsonNode? Norm(RedisResult r)
-+{
-+    if (r.IsNull) return null;
-+    switch (r.Resp3Type)
-+    {
-+        case ResultType.Array:
-+        case ResultType.Push:
-+            return new JsonArray(((RedisResult[])r!).Select(Norm).ToArray());
-+        case ResultType.Set:
-+            return new JsonObject { ["set"] = new JsonArray(((RedisResult[])r!).Select(Norm).OrderBy(n => n?.ToJsonString(), StringComparer.Ordinal).ToArray()) };
-+        case ResultType.Map:
-+            var items = (RedisResult[])r!;
-+            var pairs = new JsonArray();
-+            for (var i = 0; i + 1 < items.Length; i += 2) pairs.Add(new JsonArray(Norm(items[i]), Norm(items[i + 1])));
-+            return new JsonObject { ["map"] = pairs };
-+        case ResultType.Integer:
-+            return JsonValue.Create((long)r);
-+        case ResultType.Double:
-+            var d = (double)r;
-+            return double.IsFinite(d) ? JsonValue.Create(d) : JsonValue.Create(d.ToString());
-+        case ResultType.Boolean:
-+            return JsonValue.Create((bool)r);
-+        case ResultType.SimpleString:
-+            return new JsonObject { ["simple"] = r.ToString() };
-+        case ResultType.VerbatimString:
-+            return new JsonObject { ["verbatim"] = r.ToString() };
-+        case ResultType.BigInteger:
-+            return new JsonObject { ["bignum"] = r.ToString() };
-+        default:
-+            return JsonValue.Create(r.ToString());
++/// A connection's user starts (`true`) or stops being one whose commands
++/// or channels the ACL may refuse: [`ACL_CMD_CLIENTS`] and the gate
++/// [`RESTRICTED_CMD_CLIENTS`] move together. The ACL's own count goes up
++/// first and down last, so that while the gate is open for it, it is
++/// counted.
++pub fn count_cmd_restricted(restricted: bool) {
++    use std::sync::atomic::Ordering::SeqCst;
++    if restricted {
++        ACL_CMD_CLIENTS.fetch_add(1, SeqCst);
++        RESTRICTED_CMD_CLIENTS.fetch_add(1, SeqCst);
++    } else {
++        RESTRICTED_CMD_CLIENTS.fetch_sub(1, SeqCst);
++        ACL_CMD_CLIENTS.fetch_sub(1, SeqCst);
 +    }
 +}
 +
-+foreach (var c in cases)
-+{
-+    var cmd = c!["cmd"]!.AsArray().Select(a => (object)a!.GetValue<string>()).ToArray();
-+    var line = new JsonObject { ["case"] = c["name"]!.GetValue<string>() };
-+    try
-+    {
-+        line["reply"] = Norm(db.Execute((string)cmd[0], cmd.Skip(1).ToArray()));
-+    }
-+    catch (RedisServerException e)
-+    {
-+        line["error"] = e.Message.Split(' ')[0];
-+    }
-+    catch (Exception e) when (e is ArgumentException or RedisCommandException)
-+    {
-+        line["error"] = "client refused the command";
-+    }
-+    Console.WriteLine(line.ToJsonString(new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
-+}
+ /// Bumped on every change to the ACL. A connection compares it with the value
+ /// it last saw before running a command, and re-reads its user's rules when
+ /// they differ; see [`resync_connection`].
+@@ -1674,10 +1698,8 @@ pub fn track_restriction_counters(
+     *key_restricted = new_key_restricted;
+ 
+     let new_cmd_restricted = user.commands != "+@all" || !user.all_channels() || !user.enabled;
+-    if *cmd_restricted && !new_cmd_restricted {
+-        RESTRICTED_CMD_CLIENTS.fetch_sub(1, Relaxed);
+-    } else if !*cmd_restricted && new_cmd_restricted {
+-        RESTRICTED_CMD_CLIENTS.fetch_add(1, Relaxed);
++    if *cmd_restricted != new_cmd_restricted {
++        count_cmd_restricted(new_cmd_restricted);
+     }
+     *cmd_restricted = new_cmd_restricted;
+ }
+@@ -1691,7 +1713,7 @@ pub fn clear_restriction_counters(key_restricted: &mut bool, cmd_restricted: &mu
+         RESTRICTED_KEY_CLIENTS.fetch_sub(1, Relaxed);
+     }
+     if std::mem::take(cmd_restricted) {
+-        RESTRICTED_CMD_CLIENTS.fetch_sub(1, Relaxed);
++        count_cmd_restricted(false);
+     }
+ }
+ 
 ```
 
-**File**: `scripts/client_smoke/dotnet/SmokeSE.csproj` (added, +14/-0)
+**File**: `src/cli_directives.rs` (modified, +9/-2)
 ```diff
-@@ -0,0 +1,14 @@
-+<!-- The StackExchange.Redis runner of scripts/client_smoke (run.py's contract). -->
-+<Project Sdk="Microsoft.NET.Sdk">
-+  <PropertyGroup>
-+    <OutputType>Exe</OutputType>
-+    <TargetFramework>net8.0</TargetFramework>
-+    <Nullable>enable</Nullable>
-+    <ImplicitUsings>enable</ImplicitUsings>
-+    <!-- packages.lock.json: every package and its hash; run.py restores in locked mode. -->
-+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-+  </PropertyGroup>
-+  <ItemGroup>
-+    <PackageReference Include="StackExchange.Redis" Version="[3.4.35]" />
-+  </ItemGroup>
-+</Project>
+@@ -543,8 +543,15 @@ mod tests {
+         // `save 900 1` is warned about; `save ""` is not.
+         let ignored: Vec<_> = w.iter().filter(|m| m.contains("--save")).collect();
+         assert_eq!(ignored.len(), 2, "{w:?}");
+-        for name in ["--tcp-keepalive", "--timeout", "--io-threads"] {
+-            assert_eq!(w.iter().filter(|m| m.contains(name)).count(), 1, "{w:?}");
++        // `io-threads` has no effect and says so; `tcp-keepalive` and `timeout`
++        // are in effect and say nothing.
++        assert_eq!(
++            w.iter().filter(|m| m.contains("--io-threads")).count(),
++            1,
++            "{w:?}"
++        );
++        for name in ["--tcp-keepalive", "--timeout"] {
++            assert_eq!(w.iter().filter(|m| m.contains(name)).count(), 0, "{w:?}");
+         }
+     }
+ 
+```
+
+**File**: `src/client_registry.rs` (modified, +115/-0)
+```diff
+@@ -64,6 +64,12 @@ pub struct Activity {
+     /// Written only by the connection's own loop (or the script it is
+     /// waiting on), so each is a load and a store, no locked instruction.
+     io: [AtomicU64; 7],
++    /// When the idle sweep ([`ClientRegistryInner::close_idle`]) last saw
++    /// the connection in a command (blocked in one included), on the clock
++    /// of `last_interaction`. Written only by the sweep: a command that runs
++    /// longer than `timeout` is not idle, and its client is given the full
++    /// `timeout` from the end of it.
++    busy_seen: AtomicU64,
+     /// `CLIENT LIST`'s `multi` and `watch` (#158): the commands queued in the
+     /// transaction, plus one (0 outside one), in the high half; the keys
+     /// watched in the low. Written by the connection's loop as its replies go
+@@ -90,6 +96,11 @@ pub const REPLY_OUTPUT_SHOWN_FROM: usize = 64 * 1024;
+ /// Clients blocked in a command with a timeout: `clients_in_timeout_table`.
+ static IN_TIMEOUT_TABLE: AtomicU64 = AtomicU64::new(0);
+ 
++/// `timeout`: the seconds a normal client may stay idle before it is
++/// closed; 0 (the default) never closes one. See
++/// [`ClientRegistryInner::close_idle`].
++pub static IDLE_TIMEOUT_SECS: AtomicU64 = AtomicU64::new(0);
++
+ const IO_NET_IN: usize = 0;
+ const IO_NET_OUT: usize = 1;
+ const IO_CMDS: usize = 2;
+@@ -461,6 +472,22 @@ impl Activity {
+         now.saturating_sub(self.last_interaction.load(Ordering::Relaxed))
+     }
+ 
++    /// Whether `timeout` closes the connection at clock reading `now`: idle
++    /// for more than `limit` seconds, counted from its last read or from the
++    /// last time the sweep saw it in a command, whichever is later. A
++    /// connection in a command now is not idle, and is noted as seen so.
++    fn idle_past(&self, now: u64, limit: u64) -> bool {
++        if self.io(IO_RUNNING) != 0 {
++            self.busy_seen.store(now, Ordering::Relaxed);
++            return false;
++        }
++        let since = self
++            .last_interaction
++            .load(Ordering::Relaxed)
++            .max(self.busy_seen.load(Ordering::Relaxed));
++        now.saturating_sub(since) > limit
++    }
++
+     /// The monotonic reading this activity last recorded, for tests and for
+     /// anyone reasoning about the clock directly.
+     #[cfg(test)]
+@@ -635,6 +662,10 @@ pub struct ClientInfo {
+     /// It sent `REPLCONF capa kdb-blocks`: it reads a compressed snapshot
+     /// (#879).
+     pub replica_kdb_blocks: bool,
++    /// It has sent a `REPLCONF`: a replica in its handshake, which can be
++    /// silent for a while before its `PSYNC` (working out its dataset's
++    /// fingerprint after `+DIGEST`). `timeout` leaves it alone.
++    pub replica_handshake: bool,
+     /// Channels, patterns and shard channels this client is subscribed to.
+     pub subscriptions: [usize; 3],
+ }
+@@ -686,6 +717,7 @@ impl ClientInfo {
+             replica_vset_quant: None,
+             replica_slot_imports: false,
+             replica_kdb_blocks: false,
++            replica_handshake: false,
+             subscriptions: [0; 3],
+         };
+         (info, kill_rx)
+@@ -1287,6 +1319,7 @@ impl ClientRegistryInner {
+                 replica_vset_quant: c.replica_vset_quant,
+                 replica_slot_imports: c.replica_slot_imports,
+                 replica_kdb_blocks: c.replica_kdb_blocks,
++                replica_handshake: c.replica_handshake,
+                 subscriptions: c.subscriptions,
+             })
+             .collect()
+@@ -1333,6 +1366,7 @@ impl ClientRegistryInner {
+             replica_vset_quant: c.replica_vset_quant,
+             replica_slot_imports: c.replica_slot_imports,
+             replica_kdb_blocks: c.replica_kdb_blocks,
++            replica_handshake: c.replica_handshake,
+             subscriptions: c.subscriptions,
+         })
+     }
+@@ -1412,6 +1446,61 @@ impl ClientRegistryInner {
+         }
+     }
+ 
++    /// `timeout`: close the clients idle for more than `limit` seconds, as
++    /// `CLIENT KILL` closes them, and say how many. As in Redis, not a
++    /// replica (one in its handshake included), a master's link or a
++    /// `MONITOR`, nor a client blocked in a command, subscribed to anything,
++    /// or in the middle of a command; a client in a transaction or watching
++    /// keys is closed like any other. The clients are looked at a chunk at a
++    /// time under the read lock, and those found again under the write
++    /// lock, so that one that has woken meanwhile is left alone; neither
++    /// lock is held across every client, nor while the log is written.
++    pub fn close_idle(&self, limit: u64) -> usize {
++        const CHUNK: usize = 256;
++        fn closes(client: &ClientInfo, now: u64, limit: u64) -> bool {
++            client.flags == "N"
++                && !client.replica_handshake
++                && !client.blocked
++                && client.subscriptions.iter().all(|n| *n == 0)
++                && client.kill_tx.is_some()
++                && client
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1091** (2026-11-28): FT._LIST and FT.TAGVALS answer a set, and FT.SYNDUMP a map, over RESP3, as Redis does (@azeemshaik025)
-- **PR #1088** (2026-11-28): Listen on IPv4 and IPv6 by default; bind takes a list, as in Redis (@murtazayusuf)
-- **PR #1087** (2026-11-28): compat: a check that fails on KiviDB and is not in Redis's results fails the job (@murtazayusuf)
-- **PR #1084** (2026-11-28): compat: BullMQ's own test suite in compat.yml (#1072) (@lofoneh)
-- **PR #1083** (2026-11-28): RESP3 search replies send their names as simple strings, as Redis does (@murtazayusuf)
-- **PR #1081** (2026-11-28): Client smoke suite: the server is built from the branch unless an image is named (@murtazayusuf)
+- **PR #1115** (2026-11-30): RESTORE and MIGRATE take payloads written by Redis 8.12 (@murtazayusuf)
+- **PR #1114** (2026-11-30): Before the release candidate: test waits, compatibility target, MIGRATE assertion (@murtazayusuf)
+- **PR #1112** (2026-11-30): ZREMRANGEBYLEX finds its range through the index for a set of one score (@murtazayusuf)
+- **PR #1110** (2026-11-30): Cluster: a key being moved is held for scripts and transactions whatever its tag (@murtazayusuf)
+- **PR #1109** (2026-11-30): Clients: `timeout` closes idle clients, `tcp-keepalive` on accepted sockets; `replica-serve-stale-data no` answers MASTERDOWN (@murtazayusuf)
+- **PR #1104** (2026-11-30): Transparent huge pages off for the process (#1102) (@murtazayusuf)
 
 ---
 
@@ -2240,38 +1964,49 @@ scripts/client_smoke: 99 cases through nine client libraries over RESP2 and RESP
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compat: BullMQ's own test suite in compat.yml
+## X. Clients: timeout closes idle clients, tcp-keepalive on accepted sockets; replica
 
 **RULE**:
-When implementing operations in `.github/workflows/compat.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6693d92e`: compat: BullMQ's own test suite in compat.yml. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13eb7fa8`: Clients: timeout closes idle clients, tcp-keepalive on accepted sockets; replica-serve-stale-data no answers MASTERDOWN. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/compat.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    timeout-minutes: 100
-      # BullMQ's own vitest suite in its default config, in a pinned Node image (it also connects to
-      # localhost:6379); the tests it does not compare, and why, are in its not-compared.txt.
-      - name: bullmq
-        if: ${{ !cancelled() }}
-        timeout-minutes: 25
-        run: benchmarks/ci/run-harness.sh bullmq
+- **`timeout` closes idle clients, and `tcp-keepalive` turns on TCP
+  keepalive on accepted connections (#1105).** `timeout <seconds>` (default
+  0, off) closes a client that has sent nothing for longer, as `CLIENT KILL`
+  closes it; replicas, a replica's link to its master, `MONITOR`, clients
+  blocked in a command and subscribers are left alone, as in Redis 8.10.
+  `tcp-keepalive <seconds>` (default 300, as in Redis 8.10; 0 off) has the
+  kernel probe a silent client connection, so that one whose peer has gone
+  is closed; a `CONFIG SET` applies to connections accepted after it. Both
+  are set in the file, on the command line or with `CONFIG SET`. Thanks
+  to @magic-peach for the report.
 
+- **`replica-serve-stale-data no` answers `-MASTERDOWN` (#1106).** A replica
+  whose link to its master is not up answers
+  `-MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set
+  to 'no'.` instead of its data, except to the commands Redis answers then
+  (`INFO`, `REPLICAOF`, `CONFIG`, `CLIENT`, pub/sub, ...), as in Redis 8.10.
+  In `MULTI` the
+  command is refused as it is queued, and an `EXEC` whose queue holds one
+  is refused whole. `CONFIG SET` changes it at once. The de
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    timeout-minutes: 75
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6693d92e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13eb7fa8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
