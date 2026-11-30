@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-OTS3",
-    "timestamp": "2026-11-28T15:36:17.859Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "0f3bd3152c70b5be47fd9fd769ae51b6ea6be5c45624bda11c484ab127a525cd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-SMVZ",
     "timestamp": "2026-11-28T16:35:14.783Z",
     "repository": "lapce/lapce",
@@ -7492,6 +7477,21 @@
     "contentHash": "1915ccf786f257c97b752df35ff20ca48f97d75e7b259da8c935842f05f8900d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-2RLH",
+    "timestamp": "2026-11-30T12:34:31.349Z",
+    "repository": "Tongyi-MAI/Z-Image-Turbo",
+    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+    "contentHash": "3a0f9bbba699b8cb06cb73ac7974064117736fd0308ab746a44c261279bc54a2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

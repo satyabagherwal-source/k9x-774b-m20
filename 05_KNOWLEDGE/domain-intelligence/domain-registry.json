@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T12:22:40.791Z",
+  "last_updated": "2026-11-30T12:34:45.910Z",
   "total_records": 3004,
   "domains": {
     "A": {
@@ -8819,8 +8819,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a2a5ac48e635d7602d6ce0b4778878ba629e43ce247ac476aa88887fa0eddfc1",
-      "created_at": "2026-11-30T10:44:46.640Z"
+      "content_hash": "1bf3ebb1222be05771b5341def12c974954ac50e9c20151372c64bd62dd5b76b",
+      "created_at": "2026-11-30T12:34:44.423Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -13340,8 +13340,8 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tongyi-mai-z-image-turbo-research-knowledge-intelligence-tongyi-mai-z-image-t.md",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
-      "content_hash": "a74c8a0190019baac8426588a5848631ac333cf3fc15128e3fecfafa491986bb",
-      "created_at": "2026-11-26T19:45:43.561Z"
+      "content_hash": "5446ede130b66df0d4f770adbb6380b7b83a6d5e60c2b6fd9dc9e157695b270d",
+      "created_at": "2026-11-30T12:34:31.648Z"
     },
     "DOM-D-38E3B6C2": {
       "record_id": "DOM-D-38E3B6C2",
@@ -13391,8 +13391,8 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tongyi-mai-z-image-turbo-learnings-research-knowledge-intelligence-hf-tongyi-.md",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
-      "content_hash": "cf8d63b38e15481887c986a0bf59e3bd6d54c41ad5cee5ad577c532a3049fa61",
-      "created_at": "2026-11-26T19:45:55.555Z"
+      "content_hash": "302faa0d0ac5b73a1666fdf128ec237a12345ac3d28048fc603286b94a7b8991",
+      "created_at": "2026-11-30T12:34:43.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-2-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-2-5-core-invariants",
@@ -34134,8 +34134,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "44dc5b3e25cf86cc423735c5b8be6a0cc8ab92c386b505fb6402e12eee21751c",
-      "created_at": "2026-11-30T07:54:39.824Z"
+      "content_hash": "3ae570b9a89e957cbb3429feac3912e66b5eb5e7e8058b464dd0b46d23e5c847",
+      "created_at": "2026-11-30T12:34:45.910Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
