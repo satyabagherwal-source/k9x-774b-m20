@@ -14485,3 +14485,6 @@
 | `CYCLE-20261130-CORS` | `2026-11-30T01:30:23.464Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11307` | Yes (`d2cbee93...`) |
 | `CYCLE-20261130-CU49` | `2026-11-30T01:30:30.393Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11308` | Yes (`b1e1068e...`) |
 | `CYCLE-20261130-CVCP` | `2026-11-30T01:30:31.993Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11309` | Yes (`d2cf458f...`) |
+| `CYCLE-20261130-OB9I` | `2026-11-30T01:39:25.830Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`9caaa684...`) |
+| `CYCLE-20261130-OGS0` | `2026-11-30T01:39:32.976Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11310` | Yes (`0259d960...`) |
+| `CYCLE-20261130-OMAD` | `2026-11-30T01:39:40.117Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11311` | Yes (`81d01620...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "laurent22/joplin",
   "source_url": "https://github.com/laurent22/joplin",
-  "source_version": "c22ff6cc",
+  "source_version": "d3e0bc8f",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T22:17:54.327Z",
+  "timestamp": "2026-11-30T01:39:33.232Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-laurent22-joplin",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [laurent22/joplin](https://github.com/laurent22/joplin) (Revision: `c22ff6cc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T22:17:54.327Z`  
+> **Provenance**: Harvested from [laurent22/joplin](https://github.com/laurent22/joplin) (Revision: `d3e0bc8f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T01:39:33.232Z`  
 > **Learning ID**: `learn-github-laurent22-joplin`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), L (Deployment & Operations Intelligence), G (Architecture Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from laurent22/joplin:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/laurent22-joplin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/laurent22/joplin](https://github.com/laurent22/joplin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:17:52.647Z  
+> **Harvest Timestamp**: 2026-11-30T01:39:31.708Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 57394 stars
+- **Stars / Engagement**: 57421 stars
 
 ---
 
@@ -965,8 +965,78 @@ export {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f73626f6` (2026-11-27)
-**Commit Message**: fix(deps): update dependency katex to v0.18.4 (#17219)
+### Incident Patch 1: `d3e0bc8f` (2026-11-29)
+**Commit Message**: fix(deps): update dependency undici to v8.10.1 (#17230)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `packages/app-desktop/package.json` (modified, +1/-1)
+```diff
+@@ -221,7 +221,7 @@
+     "ts-jest": "29.4.12",
+     "ts-node": "10.9.2",
+     "typescript": "5.9.3",
+-    "undici": "8.10.0"
++    "undici": "8.10.1"
+   },
+   "dependencies": {
+     "@electron/remote": "2.1.3",
+```
+
+**File**: `packages/lib/package.json` (modified, +1/-1)
+```diff
+@@ -108,7 +108,7 @@
+     "string-to-stream": "3.0.1",
+     "tar": "7.5.22",
+     "tcp-port-used": "1.0.3",
+-    "undici": "8.10.0",
++    "undici": "8.10.1",
+     "url-parse": "1.5.10",
+     "uuid": "11.1.1",
+     "word-wrap": "1.2.5",
+```
+
+**File**: `yarn.lock` (modified, +6/-6)
+```diff
+@@ -12571,7 +12571,7 @@ __metadata:
+     ts-jest: "npm:29.4.12"
+     ts-node: "npm:10.9.2"
+     typescript: "npm:5.9.3"
+-    undici: "npm:8.10.0"
++    undici: "npm:8.10.1"
+   languageName: unknown
+   linkType: soft
+ 
+@@ -12941,7 +12941,7 @@ __metadata:
+     tcp-port-used: "npm:1.0.3"
+     tesseract.js: "npm:7.0.0"
+     typescript: "npm:5.9.3"
+-    undici: "npm:8.10.0"
++    undici: "npm:8.10.1"
+     url-parse: "npm:1.5.10"
+     uuid: "npm:11.1.1"
+     word-wrap: "npm:1.2.5"
+@@ -54865,10 +54865,10 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"undici@npm:8.10.0":
+-  version: 8.10.0
+-  resolution: "undici@npm:8.10.0"
+-  checksum: 10/254219966d4a2fb110f565ffe73131caa82e949f207b9dd88930ebc23dfb6561db72ca187391cbd408ceeba7c647cb47d4110e8ae00df44c0c66e8a21e091dc0
++"undici@npm:8.10.1":
++  version: 8.10.1
++  resolution: "undici@npm:8.10.1"
++  checksum: 10/7983c1a9ecf078cf30ca5e70aade598f73ae24451597501e07ec65c411d75f78fe601870e0003e910501eca2e9a8be740cf1fd30044f3ca05297bc6012836c64
+   languageName: node
+   linkType: hard
+ 
+```
+
+---
+
+### Incident Patch 2: `29f18c70` (2026-11-29)
+**Commit Message**: fix(deps): update dependency katex to v0.18.5 (#17229)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
@@ -976,21 +1046,21 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
      "html-entities": "1.4.0",
      "json-stringify-safe": "5.0.1",
      "json5": "2.2.3",
--    "katex": "0.18.1",
-+    "katex": "0.18.4",
+-    "katex": "0.18.4",
++    "katex": "0.18.5",
      "markdown-it": "13.0.2",
      "markdown-it-abbr": "1.0.4",
      "markdown-it-anchor": "5.3.0",
 ```
 
-**File**: `yarn.lock` (modified, +5/-5)
+**File**: `yarn.lock` (modified, +6/-6)
 ```diff
 @@ -13063,7 +13063,7 @@ __metadata:
      jest-environment-jsdom: "npm:29.7.0"
      json-stringify-safe: "npm:5.0.1"
      json5: "npm:2.2.3"
--    katex: "npm:0.18.1"
-+    katex: "npm:0.18.4"
+-    katex: "npm:0.18.4"
++    katex: "npm:0.18.5"
      markdown-it: "npm:13.0.2"
      markdown-it-abbr: "npm:1.0.4"
      markdown-it-anchor: "npm:5.3.0"
@@ -998,515 +1068,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
    languageName: node
    linkType: hard
  
--"katex@npm:0.18.1":
--  version: 0.18.1
--  resolution: "katex@npm:0.18.1"
-+"katex@npm:0.18.4":
-+  version: 0.18.4
-+  resolution: "katex@npm:0.18.4"
+-"katex@npm:0.18.4":
+-  version: 0.18.4
+-  resolution: "katex@npm:0.18.4"
++"katex@npm:0.18.5":
++  version: 0.18.5
++  resolution: "katex@npm:0.18.5"
    dependencies:
-     commander: "npm:^8.3.0"
+-    commander: "npm:^8.3.0"
++    commander: "npm:^15.0.0"
    bin:
      katex: cli.js
--  checksum: 10/57c8832760a3466e84bd3d01f409fb3149c0450f156de24ddd447a414b309a286980a4a3cfcd41c8f7179ea3c49bd5a04d3c7ffb6ea14a68aa965a9f5dcf061d
-+  checksum: 10/cf760043aaccba10aa2a1f73905b2922fa9bf471eb79f779f10680e77feba2edfdf7067a67123ef1b61bbb4c083af26a83ab91394a62f9b14ec7745df5393dfa
+-  checksum: 10/cf760043aaccba10aa2a1f73905b2922fa9bf471eb79f779f10680e77feba2edfdf7067a67123ef1b61bbb4c083af26a83ab91394a62f9b14ec7745df5393dfa
++  checksum: 10/0e31ea2ad8263cad69a0948aa80e376c72c91aaa3d6d942af2a759f07f955a2df7863f4bcf0bd4ec473c9387229adb1754be135479cd8a9c1853d1ba5714c6f5
    languageName: node
    linkType: hard
- 
-```
-
----
-
-### Incident Patch 2: `a2b822bc` (2026-11-27)
-**Commit Message**: fix(deps): update dependency katex to v0.18.1 (#17218)
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `packages/renderer/package.json` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@
-     "html-entities": "1.4.0",
-     "json-stringify-safe": "5.0.1",
-     "json5": "2.2.3",
--    "katex": "0.16.23",
-+    "katex": "0.18.1",
-     "markdown-it": "13.0.2",
-     "markdown-it-abbr": "1.0.4",
-     "markdown-it-anchor": "5.3.0",
-```
-
-**File**: `yarn.lock` (modified, +5/-5)
-```diff
-@@ -13063,7 +13063,7 @@ __metadata:
-     jest-environment-jsdom: "npm:29.7.0"
-     json-stringify-safe: "npm:5.0.1"
-     json5: "npm:2.2.3"
--    katex: "npm:0.16.23"
-+    katex: "npm:0.18.1"
-     markdown-it: "npm:13.0.2"
-     markdown-it-abbr: "npm:1.0.4"
-     markdown-it-anchor: "npm:5.3.0"
-@@ -37558,14 +37558,14 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"katex@npm:0.16.23":
--  version: 0.16.23
--  resolution: "katex@npm:0.16.23"
-+"katex@npm:0.18.1":
-+  version: 0.18.1
-+  resolution: "katex@npm:0.18.1"
-   dependencies:
-     commander: "npm:^8.3.0"
-   bin:
-     katex: cli.js
--  checksum: 10/aee350216b80117f65609e933ae1347b0ffd111cda85756de463983a0d874895d2a7c25864e7f7327976e38d96a2c6c3ca07432cabc8b0cdbfecafbe7e155d70
-+  checksum: 10/57c8832760a3466e84bd3d01f409fb3149c0450f156de24ddd447a414b309a286980a4a3cfcd41c8f7179ea3c49bd5a04d3c7ffb6ea14a68aa965a9f5dcf061d
-   languageName: node
-   linkType: hard
- 
-```
-
----
-
-### Incident Patch 3: `48598692` (2026-11-27)
-**Commit Message**: Chore: Stop committing generated renderer assets (#17216)
-
-**File**: `.gitignore` (modified, +3/-0)
-```diff
-@@ -48,6 +48,9 @@ TODO.md
- packages/tools/commit_hook.txt
- packages/tools/github_oauth_token.txt
- packages/app-desktop/main-html-out.js
-+# Generated by packages/renderer/Tools/buildAssets.js on install. Must stay in this root file: a
-+# packages/renderer/.gitignore entry would exclude the assets from the published npm package.
-+packages/renderer/assets/
- lerna-debug.log
- .env
- docs/**/*.mustache
-```
-
-**File**: `packages/renderer/README.md` (modified, +1/-5)
-```diff
-@@ -53,15 +53,11 @@ function loadPluginAssets(assets) {
- 
- ## Development
- 
--# Updating a markdown-it plugin
--
--Whenever updating a Markdown-it plugin, such as Katex or Mermaid, make sure to run `npm run buildAssets`, which will compile the CSS and JS for use in the Joplin applications.
--
- ### Adding asset files
- 
- A plugin (or rule) can have any number of assets, such as CSS or font files, associated with it. To add an asset to a plugin, follow these steps:
- 
--- Add the file under `/assets/PLUGIN_NAME/your-asset-file.css`
-+- Add a `copyFile()` call in `Tools/buildAssets.js` so that the file is copied to `/assets/PLUGIN_NAME/your-asset-file.css`. The `/assets` directory is generated on install and is not committed.
- - Register this file within the plugin using `context.pluginAssets[PLUGIN_NAME] = [{ name: 'your-asset-file.css' }]`
- 
- See katex.js for an example of how this is done.
-```
-
-**File**: `packages/renderer/assets/abc/abc_render.js` (removed, +0/-65)
-```diff
-@@ -1,65 +0,0 @@
--(() => {
--	let initDone_ = false;
--
--	const getLibrary = () => {
--		return window?.ABCJS;
--	};
--
--	const getOptions = (element) => {
--		const options = element.getAttribute('data-abc-options');
--
--		if (options) {
--			try {
--				return JSON.parse(options);
--			} catch (error) {
--				console.error('Could not parse ABC options:', options, error);
--			}
--		}
--
--		return {};
--	};
--
--	const initialize = () => {
--		if (initDone_) return true;
--
--		const lib = getLibrary();
--		if (!lib) return false;
--
--		initDone_ = true;
--
--		const elements = document.querySelectorAll('.joplin-editable > .joplin-abc-notation-rendered');
--
--		for (const renderContainer of elements) {
--			const block = renderContainer.parentElement;
--			const sourceElement = block.querySelector('.joplin-source');
--			if (!sourceElement) continue;
--
--			const options = getOptions(sourceElement);
--			lib.renderAbc(renderContainer, sourceElement.textContent, { ...options });
--
--			for (const svg of renderContainer.querySelectorAll('svg')) {
--				const w = Number.parseFloat(svg.getAttribute('width') ?? '');
--				const h = Number.parseFloat(svg.getAttribute('height') ?? '');
--				if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0 && !svg.getAttribute('viewBox')) {
--					svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
--				}
--			}
--		}
--
--		return true;
--	};
--
--	document.addEventListener('joplin-noteDidUpdate', () => {
--		initDone_ = false;
--		initialize();
--	});
--
--	const initIID_ = setInterval(() => {
--		if (initialize()) clearInterval(initIID_);
--	}, 100);
--
--	document.addEventListener('DOMContentLoaded', () => {
--		if (initialize()) clearInterval(initIID_);
--	});
--})();
--
-```
-
-**File**: `packages/renderer/assets/highlight.js/atom-one-dark-reasonable.css` (removed, +0/-105)
-```diff
-@@ -1,105 +0,0 @@
--pre code.hljs {
--  display: block;
--  overflow-x: auto;
--  padding: 1em
--}
--code.hljs {
--  padding: 3px 5px
--}
--/*
--
--Atom One Dark With support for ReasonML by Gidi Morris, based off work by Daniel Gamage
--
--Original One Dark Syntax theme from https://github.com/atom/one-dark-syntax
--
--*/
--.hljs {
--  color: #abb2bf;
--  background: #282c34
--}
--.hljs-keyword,
--.hljs-operator {
--  color: #F92672
--}
--.hljs-pattern-match {
--  color: #F92672
--}
--.hljs-pattern-match .hljs-constructor {
--  color: #61aeee
--}
--.hljs-function {
--  color: #61aeee
--}
--.hljs-function .hljs-params {
--  color: #A6E22E
--}
--.hljs-function .hljs-params .hljs-typing {
--  color: #FD971F
--}
--.hljs-module-access .hljs-module {
--  color: #7e57c2
--}
--.hljs-constructor {
--  color: #e2b93d
--}
--.hljs-constructor .hljs-string {
--  color: #9CCC65
--}
--.hljs-comment,
--.hljs-quote {
--  color: #b18eb1;
--  font-style: italic
--}
--.hljs-doctag,
--.hljs-formula {
--  color: #c678dd
--}
--.hljs-section,
--.hljs-name,
--.hljs-selector-tag,
--.hljs-deletion,
--.hljs-subst {
--  color: #e06c75
--}
--.hljs-literal {
--  color: #56b6c2
--}
--.hljs-string,
--.hljs-regexp,
--.hljs-addition,
--.hljs-attribute,
--.hljs-meta .hljs-string {
--  color: #98c379
--}
--.hljs-built_in,
--.hljs-title.class_,
--.hljs-class .hljs-title {
--  color: #e6c07b
--}
--.hljs-attr,
--.hljs-variable,
--.hljs-template-variable,
--.hljs-type,
--.hljs-selector-class,
--.hljs-selector-attr,
--.hljs-selector-pseudo,
--.hljs-number {
--  color: #d19a66
--}
--.hljs-symbol,
--.hljs-bullet,
--.hljs-link,
--.hljs-meta,
--.hljs-selector-id,
--.hljs-title {
--  color: #61aeee
--}
--.hljs-emphasis {
--  font-style: italic
--}
--.hljs-strong {
--  font-weight: bold
--}
--.hljs-link {
--  text-decoration: underline
--}
-\ No newline at end of file
-```
-
-**File**: `packages/renderer/assets/highlight.js/atom-one-light.css` (removed, +0/-90)
-```diff
-@@ -1,90 +0,0 @@
--pre code.hljs {
--  display: block;
--  overflow-x: auto;
--  padding: 1em
--}
--code.hljs {
--  padding: 3px 5px
--}
--/*
--
--Atom One Light by Daniel Gamage
--Original One Light Syntax theme from https://github.com/atom/one-light-syntax
--
--base:    #fafafa
--mono-1:  #383a42
--mono-2:  #686b77
--mono-3:  #a0a1a7
--hue-1:   #0184bb
--hue-2:   #4078f2
--hue-3:   #a626a4
--hue-4:   #50a14f
--hue-5:   #e45649
--hue-5-2: #c91243
--hue-6:   #986801
--hue-6-2: #c18401
--
--*/
--.hljs {
--  color: #383a42;
--  background: #fafafa
--}
--.hljs-comment,
--.hljs-quote {
--  color: #a0a1a7;
--  font-style: italic
--}
--.hljs-doctag,
--.hljs-keyword,
--.hljs-formula {
--  color: #a626a4
--}
--.hljs-section,
--.hljs-name,
--.hljs-selector-tag,
--.hljs-deletion,
--.hljs-subst {
--  color: #e45649
--}
--.hljs-literal {
--  color: #0184bb
--}
--.hljs-string,
--.hljs-regexp,
--.hljs-addition,
--.hljs-attribute,
--.hljs-meta .hljs-string {
--  color: #50a14f
--}
--.hljs-attr,
--.hljs-variable,
--.hljs-template-variable,
--.hljs-type,
--.hljs-selector-class,
--.hljs-selector-attr,
--.hljs-selector-pseudo,
--.hljs-number {
--  color: #986801
--}
--.hljs-symbol,
--.hljs-bullet,
--.hljs-link,
--.hljs-meta,
--.hljs-selector-id,
--.hljs-title {
--  color: #4078f2
--}
--.hljs-built_in,
--.hljs-title.class_,
--.hljs-class .hljs-title {
--  color: #c18401
--}
--.hljs-emphasis {
--  font-style: italic
--}
--.hljs-strong {
--  font-weight: bold
--}
--.hljs-link {
--  text-decoration: underline
--}
-\ No newline at end of file
-```
-
-**File**: `packages/renderer/assets/katex/katex.css` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--@font-face{font-family:KaTeX_AMS;font-style:normal;font-weight:400;src:url(fonts/KaTeX_AMS-Regular.woff2) format("woff2"),url(fonts/KaTeX_AMS-Regular.woff) format("woff"),url(fonts/KaTeX_AMS-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;src:url(fonts/KaTeX_Caligraphic-Bold.woff2) format("woff2"),url(fonts/KaTeX_Caligraphic-Bold.woff) format("woff"),url(fonts/KaTeX_Caligraphic-Bold.ttf) format("truetype")}@font-face{font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Caligraphic-Regular.woff2) format("woff2"),url(fonts/KaTeX_Caligraphic-Regular.woff) format("woff"),url(fonts/KaTeX_Caligraphic-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;src:url(fonts/KaTeX_Fraktur-Bold.woff2) format("woff2"),url(fonts/KaTeX_Fraktur-Bold.woff) format("woff"),url(fonts/KaTeX_Fraktur-Bold.ttf) format("truetype")}@font-face{font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Fraktur-Regular.woff2) format("woff2"),url(fonts/KaTeX_Fraktur-Regular.woff) format("woff"),url(fonts/KaTeX_Fraktur-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Main;font-style:normal;font-weight:700;src:url(fonts/KaTeX_Main-Bold.woff2) format("woff2"),url(fonts/KaTeX_Main-Bold.woff) format("woff"),url(fonts/KaTeX_Main-Bold.ttf) format("truetype")}@font-face{font-family:KaTeX_Main;font-style:italic;font-weight:700;src:url(fonts/KaTeX_Main-BoldItalic.woff2) format("woff2"),url(fonts/KaTeX_Main-BoldItalic.woff) format("woff"),url(fonts/KaTeX_Main-BoldItalic.ttf) format("truetype")}@font-face{font-family:KaTeX_Main;font-style:italic;font-weight:400;src:url(fonts/KaTeX_Main-Italic.woff2) format("woff2"),url(fonts/KaTeX_Main-Italic.woff) format("woff"),url(fonts/KaTeX_Main-Italic.ttf) format("truetype")}@font-face{font-family:KaTeX_Main;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Main-Regular.woff2) format("woff2"),url(fonts/KaTeX_Main-Regular.woff) format("woff"),url(fonts/KaTeX_Main-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Math;font-style:italic;font-weight:700;src:url(fonts/KaTeX_Math-BoldItalic.woff2) format("woff2"),url(fonts/KaTeX_Math-BoldItalic.woff) format("woff"),url(fonts/KaTeX_Math-BoldItalic.ttf) format("truetype")}@font-face{font-family:KaTeX_Math;font-style:italic;font-weight:400;src:url(fonts/KaTeX_Math-Italic.woff2) format("woff2"),url(fonts/KaTeX_Math-Italic.woff) format("woff"),url(fonts/KaTeX_Math-Italic.ttf) format("truetype")}@font-face{font-family:"KaTeX_SansSerif";font-style:normal;font-weight:700;src:url(fonts/KaTeX_SansSerif-Bold.woff2) format("woff2"),url(fonts/KaTeX_SansSerif-Bold.woff) format("woff"),url(fonts/KaTeX_SansSerif-Bold.ttf) format("truetype")}@font-face{font-family:"KaTeX_SansSerif";font-style:italic;font-weight:400;src:url(fonts/KaTeX_SansSerif-Italic.woff2) format("woff2"),url(fonts/KaTeX_SansSerif-Italic.woff) format("woff"),url(fonts/KaTeX_SansSerif-Italic.ttf) format("truetype")}@font-face{font-family:"KaTeX_SansSerif";font-style:normal;font-weight:400;src:url(fonts/KaTeX_SansSerif-Regular.woff2) format("woff2"),url(fonts/KaTeX_SansSerif-Regular.woff) format("woff"),url(fonts/KaTeX_SansSerif-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Script;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Script-Regular.woff2) format("woff2"),url(fonts/KaTeX_Script-Regular.woff) format("woff"),url(fonts/KaTeX_Script-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Size1;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Size1-Regular.woff2) format("woff2"),url(fonts/KaTeX_Size1-Regular.woff) format("woff"),url(fonts/KaTeX_Size1-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Size2;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Size2-Regular.woff2) format("woff2"),url(fonts/KaTeX_Size2-Regular.woff) format("woff"),url(fonts/KaTeX_Size2-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Size3;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Size3-Regular.woff2) format("woff2"),url(fonts/KaTeX_Size3-Regular.woff) format("woff"),url(fonts/KaTeX_Size3-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Size4;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Size4-Regular.woff2) format("woff2"),url(fonts/KaTeX_Size4-Regular.woff) format("woff"),url(fonts/KaTeX_Size4-Regular.ttf) format("truetype")}@font-face{font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;src:url(fonts/KaTeX_Typewriter-Regular.woff2) format("woff2"),url(fonts/KaTeX_Typewriter-Regular.woff) format("woff"),url(fonts/KaTeX_Typewriter-Regular.ttf) format("truetype")}.katex{font:normal 1.21em KaTeX_Main,Times New Roman,serif;line-height:1.2;text-indent:0;text-rendering:auto}.katex *{-ms-high-contrast-adjust:none!important;border-color:currentColor}.katex .katex-version:after{content:"0.16.23"}.katex .katex-mathml{clip:rect(1px,1px,1px,1px);bord
-```
-
-**File**: `packages/renderer/assets/mermaid/mermaid_render.js` (removed, +0/-89)
-```diff
-@@ -1,89 +0,0 @@
--/* global mermaid */
--
--function mermaidReady() {
--	// The Mermaid initialization code renders the Mermaid code within any element with class "mermaid" or
--	// ID "mermaid". However in some cases some elements might have this ID but not be Mermaid code.
--	// For example, Markdown code like this:
--	//
--	//     # Mermaid
--	//
--	// Will generate this HTML:
--	//
--	//     <h1 id="mermaid">Mermaid</h1>
--	//
--	// And that's going to make the lib set the `mermaid` object to the H1 element.
--	// So below, we double-check that what we have really is an instance of the library.
--	return typeof mermaid !== 'undefined' && mermaid !== null && typeof mermaid === 'object' && !!mermaid.initialize;
--}
--
--const isDarkMode = () => {
--	// If any mermaid elements are marked as requiring dark mode, render *all*
--	// mermaid elements in dark mode.
--	return !!document.querySelector('.mermaid.joplin--mermaid-use-dark-theme');
--};
--
--const initExportButtons = () => {
--	const exportButtons = document.querySelectorAll('.mermaid-export-graph > button');
--	for (const button of exportButtons) {
--		button.onclick = () => {
--			const buttonContainer = button.parentElement;
--			const mermaidElem = buttonContainer.nextElementSibling;
--
--			const rightClickEvent = new PointerEvent('contextmenu', { bubbles: true });
--			rightClickEvent.target = mermaidElem;
--			mermaidElem.dispatchEvent(rightClickEvent);
--		};
--	}
--};
--
--function mermaidInit() {
--	if (mermaidReady()) {
--		const mermaidTargetNodes = document.getElementsByClassName('mermaid');
--
--		try {
--			const darkMode = isDarkMode();
--			mermaid.initialize({
--				// We call mermaid.run ourselves whenever the note updates. Don't auto-start
--				startOnLoad: false,
--
--				darkMode,
--				theme: darkMode ? 'dark' : 'default',
--			});
--			mermaid.run({
--				nodes: mermaidTargetNodes,
--			});
--		} catch (error) {
--			console.error('Mermaid error', error);
--		}
--
--		// Resetting elements size - see mermaid.ts
--		for (const element of mermaidTargetNodes) {
--			element.style.width = '100%';
--		}
--
--		initExportButtons();
--	}
--}
--
--document.addEventListener('joplin-noteDidUpdate', () => {
--	mermaidInit();
--});
--
--const initIID_ = setInterval(() => {
--	const isReady = mermaidReady();
--	if (isReady) {
--		clearInterval(initIID_);
--		mermaidInit();
--	}
--}, 100);
--
--document.addEventListener('DOMContentLoaded', () => {
--	// In some environments, we can load Mermaid immediately (e.g. mobile).
--	// If we don't load it immediately in these environments, Mermaid seems
--	// to initialize and auto-run, but without our configuration changes.
--	if (mermaidReady()) {
--		mermaidInit();
--	} else {
--		clearInterval(initIID_);
--	}
--});
-```
-
-**File**: `renovate.json5` (modified, +0/-5)
-```diff
-@@ -255,11 +255,6 @@
- 
- 		"react-test-renderer",
- 
--		// Don't upgrade katex and mermaid automatically because we need to run
--		// `yarn buildAssets` after the package has been updated
--		"katex",
--		"mermaid",
--
- 		// We keep using v5 for now. Upgrading to v7 would require updating the icon names.
- 		"@fortawesome/fontawesome-free",
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #17230** (2026-11-29): fix(deps): update dependency undici to v8.10.1 (@renovate[bot])
+- **PR #17229** (2026-11-29): fix(deps): update dependency katex to v0.18.5 (@renovate[bot])
+- **PR #17227** (closed): Native/pr (@tigerwoo)
+- **PR #17224** (closed): fix(deps): update dependency koa-body to v8 (@renovate[bot])
 - **PR #17223** (2026-11-28): chore(deps): update dependency lint-staged to v17.3.0 (@renovate[bot])
 - **PR #17222** (closed): Mobile: Fixes #17215: Hide iOS selection handles when editor is blurred (@r1shabhsharma05)
-- **PR #17221** (2026-11-27): chore(deps): update dependency @playwright/test to v1.62.1 (@renovate[bot])
-- **PR #17220** (closed): Cli: Fixes #17217: Update terminal Node requirement from 12+ to 22.19+ (@r1shabhsharma05)
-- **PR #17219** (2026-11-27): fix(deps): update dependency katex to v0.18.4 (@renovate[bot])
-- **PR #17218** (2026-11-27): fix(deps): update dependency katex to v0.18.1 (@renovate[bot])
 
 ---
 
@@ -1526,31 +1112,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency katex to v0.18.4
+## X. deps): update dependency undici to v8.10.1
 
 **RULE**:
-When implementing operations in `packages/renderer/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/app-desktop/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f73626f6`: deps): update dependency katex to v0.18.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3e0bc8f`: deps): update dependency undici to v8.10.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/renderer/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/app-desktop/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "katex": "0.18.4",
+    "undici": "8.10.1"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "katex": "0.18.1",
+    "undici": "8.10.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f73626f6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3e0bc8f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

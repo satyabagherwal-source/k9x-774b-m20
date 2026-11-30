@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
   "source_version": "hf-baai-bge-small-en-v1.5",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T22:41:32.637Z",
+  "timestamp": "2026-11-30T01:39:26.077Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) (Revision: `hf-baai-bg`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T22:41:32.637Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T01:39:26.077Z`  
 > **Learning ID**: `learn-huggingface-baai-bge-small-en-v1-5`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T22:41:31.574Z  
+> **Harvest Timestamp**: 2026-11-30T01:39:25.128Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

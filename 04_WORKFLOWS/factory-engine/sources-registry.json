@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T01:30:35.774Z",
-    "lastVerified": "2026-11-30T01:30:35.774Z",
+    "lastChecked": "2026-11-30T01:39:43.471Z",
+    "lastVerified": "2026-11-30T01:39:43.471Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -169,9 +169,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-30T00:57:44.252Z",
+    "lastChecked": "2026-11-30T01:39:37.244Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-30T00:57:44.252Z"
+    "lastVerified": "2026-11-30T01:39:37.244Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -362,6 +362,78 @@
     "contentHash": "b1e1068ecf724d143e64fd86f035be5e0c920c48a2b6f3042c50ab5aa0a5a3de",
     "promotedRulesCount": 1,
     "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "surrealdb-surrealdb": {
+    "name": "surrealdb",
+    "officialUrl": "https://github.com/surrealdb/surrealdb",
+    "lastChecked": "2026-11-30T01:39:22.318Z",
+    "revisionIdentifier": "1b73f91b",
+    "lastVerified": "2026-11-30T01:39:22.318Z"
+  },
+  "hf-baai-bge-small-en-v1.5": {
+    "name": "BAAI/bge-small-en-v1.5",
+    "officialUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T01:39:25.128Z",
+    "lastVerified": "2026-11-30T01:39:25.128Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+    "contentHash": "9caaa684d2bc3414698b1cbf16956aa99d646d4a3bb183b9cf89f034496c23e7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "laurent22-joplin": {
+    "name": "laurent22/joplin",
+    "officialUrl": "https://github.com/laurent22/joplin",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-11-30T01:39:31.708Z",
+    "lastVerified": "2026-11-30T01:39:31.708Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-laurent22-joplin",
+    "contentHash": "0259d960ff501855d2c54bbf3c7d4803e4c34ea7ca15384e7076b74dc8ff3eaa",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "open-policy-agent-gatekeeper": {
+    "name": "gatekeeper",
+    "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
+    "lastChecked": "2026-11-30T01:39:29.784Z",
+    "revisionIdentifier": "a2bac802",
+    "lastVerified": "2026-11-30T01:39:29.784Z"
+  },
+  "nolabs-ai-nono": {
+    "name": "nono",
+    "officialUrl": "https://github.com/nolabs-ai/nono",
+    "lastChecked": "2026-11-30T01:39:32.275Z",
+    "revisionIdentifier": "a691745e",
+    "lastVerified": "2026-11-30T01:39:32.275Z"
+  },
+  "vectifyai-pageindex": {
+    "name": "VectifyAI/PageIndex",
+    "officialUrl": "https://github.com/VectifyAI/PageIndex",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-11-30T01:39:38.896Z",
+    "lastVerified": "2026-11-30T01:39:38.896Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vectifyai-pageindex",
+    "contentHash": "81d0162036e8e29fec1ad25adbffbcb1c86159527f55995d013bf1b9a44710bd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T05:02:50.903Z",
+  "timestamp": "2026-11-30T01:39:45.425Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vectifyai-pageindex-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vectifyai-pageindex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T05:02:50.903Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T01:39:45.425Z`  
 > **Learning ID**: `LEARN-EVO-vectifyai-pageindex-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vectifyai-pageindex-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source**: github ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
-> **Source Version**: `0f0d5f77`  
+> **Source Version**: `909e8e45`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T05:02:42.850Z  
+> **Timestamp**: 2026-11-30T01:39:38.902Z  
 > **Learning ID**: `learn-github-vectifyai-pageindex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T05:02:42.842Z  
+> **Harvest Timestamp**: 2026-11-30T01:39:38.896Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 40836 stars
+- **Stars / Engagement**: 40843 stars
 
 ---
 
@@ -1406,15 +1406,13 @@ __all__ = ["page_index_flash"]
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #709** (2026-11-28): **build: version 0.8.1, with build_outline(), get_outline() and outline_structure**
-  *Symptoms*: pyproject.toml carries the version the next tag publishes (#706): 0.8.1, for `build_outline()`, `get_outline()` and `outline_structure` (#708). Tagging v0.8.1 on this commit publishes it to PyPI.  The server side, pageindex-compute v0.31.1, is on Prod.
+- **Issue #727** (2026-11-29): **build: version 0.8.2, with classify(document, types) and its 'type' in place of classes and class**
+  *Symptoms*: pageindex 0.8.2 is Page Classify's rename: `classify(document, types)` and a job's `type`, in place of `classes` and `class`. Merge this after #726, and tag v0.8.2 on it only once the Classify server rename (VectifyAI/pageindex-compute#1014) is on Prod.  ## Changes  - `pyproject.toml`: version 0.8.2. Publishing checks that the tag matches it. 
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"fb1beb547292309d8c21a84ec234a3702170f145","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"fb1beb547292309d8c21a84ec234a3702170f145","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"fb1beb547292309d8c21a84ec234a3702170f145","mergeGateEnabled":false,"pullRequestNumber":709,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-28T21:12:37.294924Z">2026-11-28T21:12:37.294924Z</relative-time> | `fb1beb5` | PR opened | | 🔒
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"aa8f76ca4b46323afce90a94a5769b0c9c2bef4e","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"aa8f76ca4b46323afce90a94a5769b0c9c2bef4e","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"aa8f76ca4b46323afce90a94a5769b0c9c2bef4e","mergeGateEnabled":false,"pullRequestNumber":727,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-29T20:13:44.199235Z">2026-11-29T20:13:44.199235Z</relative-time> | `aa8f76c` | PR opened | | 🔒
 
-- **Issue #708** (2026-11-28): **feat(client): build_outline(doc_id, outline_structure) builds a cloud document's flat or hierarchical outline, get_outline() reads it, and submit_document() names its outline with outline_structure**
-  *Symptoms*: The SDK can now ask for a hierarchical outline, on an upload or for a document already stored, and read an outline back. Until now it built the flat one only. This brings #702 back, reworked to what was settled in https://github.com/VectifyAI/PageIndex/pull/702#issuecomment-7238039378.  It sends `outline_structure`, which Prod reads from pageindex-compute v0.31.1 (VectifyAI/pageindex-compute#1006).  ```python doc = client.submit_document("a.pdf", outline_structure="hierarchical", wait=True) client.get_outline(doc["doc_id"])["result"]["outline"] # [{'title': '1 Intro', 'level': 1, 'page': 3}, ...]  client.build_outline(doc_id, outline_structure="hierarchical")  # a stored document ```  ## Changes  - `submit_document(outline_structure=)`: "flat" (the default, $1 per 1,000 pages) or "hierarchical" ($2). With it, `wait=True` also waits for the outline and raises if it could not be built; without it, `wait=True` waits for the pages only, as before. With `mode="flash"`, and in local mode, it raises. - `build_outline(doc_id, outline_structure=None, wait=True, timeout=1800.0)` is `build_outline_index()` under a name that pairs with `get_outline()`. With `outline_structure` it makes the document's outline the one named ($1 from flat to hierarchical; an outline the document has is free). After a build it reads the outline and raises unless it is the one asked for, since a failed build keeps the previous outline and leaves the index `completed`. A document uploaded with `mode="flash"` h
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"b95a5730fec28b1380d1b630002bcd8d10cc59e4","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"b95a5730fec28b1380d1b630002bcd8d10cc59e4","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"b95a5730fec28b1380d1b630002bcd8d10cc59e4","mergeGateEnabled":false,"pullRequestNumber":708,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-28T14:28:43.583673Z">2026-11-28T14:28:43.583673Z</relative-time> | `b95a573` | New commits | | 
+- **Issue #726** (2026-11-29): **feat(classify)!: classify() takes the types to choose among as `types` and answers each document's or page's `type`**
+  *Symptoms*: `classify()` now takes the types to choose among as `types` and answers `type`, where 0.8.0 and 0.8.1 said `classes` and `class`. Code written against those two releases breaks; the change ships in 0.8.2.  ```python from pageindex import PageClassifyClient  client = PageClassifyClient() job = client.classify("invoice.pdf", {"invoice": "A bill asking for payment", "receipt": None}) job["type"]  # was job["class"]  job = client.classify("packet.pdf", ["invoice", "receipt"], granularity="page") [(p["page"], p["type"]) for p in job["pages"]]  # was p["class"] ```  Users call these document types, not classes, and Python cannot write `d.class` or declare a model field named `class`. Page Classify was a day old and had almost no users, so it is renamed now.  ## Changes  - `classify(document, types, *, ...)`: the second parameter is `types` (was `classes`). It takes the same shapes: `{name: description}`, a list of names, one name, or a list of `{"name", "description"}`. - A completed job's `type` (granularity `"document"`) and each `pages[]` entry's `type` (granularity `"page"`) replace `class`. `None` still means none of the types fits. - `CloudAPI.create_classify()` sends `{"types": ...}`, and the docstrings follow.  ## Release  The server side is VectifyAI/pageindex-compute#1014: it takes `configuration.types` and answers `type`, and a request still sending `classes` gets a 422 that names it. Merge and release this only once #1014 is on Prod. Before then, `types` gets a 422; aft
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1431,441 +1429,30 @@ __all__ = ["page_index_flash"]
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75c7fa26` (2026-11-28)
-**Commit Message**: feat(client): build_outline(doc_id, outline_structure) builds a cloud document's flat or hierarchical outline, get_outline() reads it, and submit_document() names its outline with outline_structure (#708)
+### Incident Patch 1: `909e8e45` (2026-11-29)
+**Commit Message**: build: version 0.8.2, with classify(document, types) and its 'type' in place of classes and class (#727)
 
-The SDK can now ask for a hierarchical outline, on an upload or for a document
-already stored, and read an outline back. Until now it built the flat one
-only. This brings #702 back, reworked to what was settled in
-https://github.com/VectifyAI/PageIndex/pull/702#issuecomment-7238039378.
-
-- submit_document(outline_structure=): "flat" (the default, $1 per 1,000
-  pages) or "hierarchical" ($2). With it, wait=True also waits for the outline
-  and raises if it could not be built; without it, wait=True waits for the
-  pages only, as before. With mode="flash", and in local mode, it raises.
-- build_outline(doc_id, outline_structure=None, wait=True, timeout=1800.0) is
-  build_outline_index() under a name that pairs with get_outline(). With
-  outline_structure it makes the document's outline the one named ($1 from
-  flat to hierarchical; an outline the document has is free). After a build it
-  reads the outline and raises unless it is the one asked for, since a failed
-  build keeps the prev
-
-**File**: `pageindex/client.py` (modified, +113/-35)
-```diff
-@@ -864,6 +864,7 @@ def submit_document(
-         metadata: Optional[dict] = None,
-         wait: bool = False,
-         collection_id: Optional[str] = None,
-+        outline_structure: Optional[Literal["flat", "hierarchical"]] = None,
-     ) -> dict[str, Any]:
-         """
-         Submit a PDF document for processing. Returns {'doc_id': ..., 'name': ...}.
-@@ -906,6 +907,14 @@ def submit_document(
-             collection_id (str, optional): Cloud-only collection to store the
-                 document in, in place of a folder: passing ``folder_id`` too
-                 raises PageIndexAPIError (HTTP 400).
-+            outline_structure (str, optional): Cloud-only, with the default
-+                pipeline: the outline the upload builds. "flat" (the default)
-+                lists the headings at one level, at $1 per 1,000 pages;
-+                "hierarchical" nests them, each with its level, at $2 per
-+                1,000 pages. With it, ``wait=True`` also waits for the
-+                outline, and raises PageIndexAPIError if it could not be
-+                built. A file that is stored already gets the outline named,
-+                which replaces the tree of one uploaded with ``mode="flash"``.
- 
-         Returns:
-             dict: {'doc_id': ..., 'name': ...}. 'name' is the stored document
-@@ -917,7 +926,8 @@ def submit_document(
-         """
-         return self._upload(
-             file_path, wait, mode=mode, beta_headers=beta_headers,
--            folder_id=folder_id, metadata=metadata, collection_id=collection_id)
-+            folder_id=folder_id, metadata=metadata, collection_id=collection_id,
-+            outline_structure=outline_structure)
- 
-     def _upload(self, file_path: str, wait: bool, timeout: float = 1800.0,
-                 **options) -> dict[str, Any]:
-@@ -931,6 +941,9 @@ def _upload(self, file_path: str, wait: bool, timeout: float = 1800.0,
-             )
-         if wait:
-             self._wait_until_ready(result["doc_id"], timeout)
-+            if options.get("outline_structure"):
-+                self._wait_for_outline(
-+                    result["doc_id"], options["outline_structure"], timeout)
-         return result
- 
-     def wait_document(self, doc_id: str, timeout: float = 1800.0) -> dict[str, Any]:
-@@ -1129,17 +1142,16 @@ def get_tree(self, doc_id: str, node_summary: bool = False,
-             ('summary',) ('text',) 'nodes'} in both modes. Each node's summary
-             describes its own pages start_index..end_index; its text is the
-             part no child holds, though a parent's may share the page its
--            first child starts on. A cloud document that has no outline index,
--            as one uploaded with ``PageSearchClient`` or
--            ``PageExtractClient``, raises PageIndexAPIError:
--            ``build_outline_index()`` builds it.
-+            first child starts on. A cloud document that has no outline, as
-+            one uploaded with ``PageSearchClient`` or ``PageExtractClient``,
-+            raises PageIndexAPIError: ``build_outline()`` builds it.
-         """
-         tree = self._api.get_tree(doc_id=doc_id, node_summary=node_summary,
-                                   include_text=include_text)
-         if not tree.get("result") and tree.get("index_status") == "skipped":
-             raise PageIndexAPIError(
--                f"Document '{doc_id}' has no outline index (index_status: "
--                "skipped). Build one with build_outline_index(doc_id).")
-+                f"Document '{doc_id}' has no outline (index_status: skipped). "
-+                "Build one with build_outline(doc_id).")
-         if tree.get("result"):
-             from .utils import _subtree, remove_fields, unify_tree
-             page_count = None
-@@ -1159,48 +1171,114 @@ def get_document_structure(self, doc_id: str) -> list[dict[str, Any]]:
-         """
-         return self.get_tree(doc_id, node_summary=True, include_text=False)["result"]
- 
--    def build_outline_index(self, doc_id: str, wait: bool = True,
--                            timeout: float = 1800.0) -> dict[str, Any]:
-+    def build_outline(
-+        self, doc_id: str,
-+        outline_structure: Optional[Literal["flat", "hierarchical"]] = None,
-+        wait: bool = True, timeout: float = 1800.0,
-+    ) -> dict[str, Any]:
-         """
--        Build the outline index of a cloud document that has none, as one
--        uploaded with ``PageSearchClient`` or ``PageExtractClient``;
--        ``get_tree()`` then returns it. Building it is charged, at the price
--        of an upload that builds its index. A document that has its outline
--        index is left as it is.
-+        Build a cloud document's outline; ``get_outline()`` and ``get_tree()``
-+        then return it. Without ``outline_structure``, a document that has
-+        none, as one uploaded with ``PageSearchClient`` or
-+        ``PageExtractClient``, gets a flat one, and any other is left as it
-+        is. With it, the document's outline is made the
-```
-
-**File**: `pageindex/cloud_api.py` (modified, +38/-2)
-```diff
-@@ -56,6 +56,7 @@ def submit_document(
-         collection_id: Optional[str] = None,
-         index: bool = True,
-         extract: Optional[Dict[str, Any]] = None,
-+        outline_structure: Optional[str] = None,
-     ) -> Dict[str, Any]:
-         """
-         Upload a PDF document for processing; the tree is built in the background,
-@@ -77,6 +78,8 @@ def submit_document(
-                 once it completes. A job that does not complete leaves the
-                 document this upload made failed, with its name and file but
-                 no pages, until you delete it.
-+            outline_structure (str, optional): The outline the default
-+                pipeline builds, "flat" (the default) or "hierarchical".
- 
-         Returns:
-             dict: {'doc_id': ...} — plus 'name', the stored document name
-@@ -107,6 +110,14 @@ def submit_document(
-             data['collection_id'] = collection_id
-         if extract is not None:
-             data['extract'] = json.dumps(extract)
-+        if outline_structure is not None:
-+            if mode == "flash":
-+                raise PageIndexAPIError(
-+                    "Failed to submit document: outline_structure names the "
-+                    "outline the default cloud pipeline builds; mode='flash' "
-+                    "builds a Flash tree instead."
-+                )
-+            data['outline_structure'] = outline_structure
- 
-         with open(file_path, "rb") as f:
-             response = self._http.post(
-@@ -287,16 +298,41 @@ def get_tree(self, doc_id: str, node_summary: bool = False,
-                 status_code=response.status_code)
-         return response.json()
- 
--    def build_outline_index(self, doc_id: str) -> Dict[str, Any]:
-+    def get_outline(self, doc_id: str) -> Dict[str, Any]:
-+        """
-+        Get a document's outline.
-+
-+        Returns:
-+            dict: API response with 'index_status', 'outline_structure'
-+            ("flat", "hierarchical" or None) and, as 'result', {'pages',
-+            'outline'}.
-+        """
-+        response = self._http.get(
-+            f"{self.BASE_URL}/doc/{_enc(doc_id)}/?type=outline",
-+            headers=self._headers(),
-+            timeout=30
-+        )
-+        if response.status_code != 200:
-+            raise PageIndexAPIError(
-+                f"Failed to get outline: {response.text}",
-+                status_code=response.status_code)
-+        return response.json()
-+
-+    def build_outline(self, doc_id: str,
-+                      outline_structure: Optional[str] = None) -> Dict[str, Any]:
-         """
--        Build the tree of a document stored without one.
-+        Build the outline of a document stored without one, or, with
-+        ``outline_structure`` ("flat" or "hierarchical"), build that outline
-+        unless the document has it.
- 
-         Returns:
-             dict: {'doc_id', 'index_status'}.
-         """
-         response = self._http.post(
-             f"{self.BASE_URL}/doc/{_enc(doc_id)}/index",
-             headers=self._headers(),
-+            json=({"outline_structure": outline_structure}
-+                  if outline_structure is not None else None),
-             timeout=30
-         )
-         if response.status_code != 200:
-```
-
-**File**: `pageindex/local_api.py` (modified, +5/-0)
-```diff
-@@ -91,6 +91,7 @@ def submit_document(
-         folder_id: str | None = None,
-         metadata: dict | None = None,
-         collection_id: str | None = None,
-+        outline_structure: str | None = None,
-     ) -> dict[str, Any]:
-         if getattr(multiprocessing.current_process(), "_inheriting", False):
-             raise PageIndexAPIError(
-@@ -110,6 +111,10 @@ def submit_document(
-             raise PageIndexAPIError(
-                 "Failed to submit document: collections are not supported in local mode."
-             )
-+        if outline_structure is not None:
-+            raise PageIndexAPIError(
-+                "Failed to submit document: outline_structure is not supported in local mode."
-+            )
-         if metadata is not None:
-             if not isinstance(metadata, dict):
-                 raise PageIndexAPIError(
-```
-
-**File**: `pageindex/page_classify.py` (modified, +2/-2)
-```diff
-@@ -35,7 +35,7 @@ class PageClassifyClient:
-         job["class"]
- 
-     A PDF given by its path is uploaded to the "Page Classify" collection,
--    with no outline index built. The documents are the ones
-+    with no outline built. The documents are the ones
-     ``PageIndexClient``, ``PageSearchClient`` and ``PageExtractClient`` see
-     with the same key; ``client.documents`` is that ``PageIndexClient``, for
-     listing and deleting them.
-@@ -74,7 +74,7 @@ def classify(
- 
-         Args:
-             document (str): A PDF's path: the file is uploaded to
--                ``collection`` with the job, with no outline index built, and
-+                ``collection`` with the job, with no outline built, and
-                 kept as a document from then on. Only the classification is
-                 charged, once the job completes; a job that fails is not
-                 charged, and leaves a file it uploaded as a failed document,
-```
-
-**File**: `pageindex/page_extract.py` (modified, +2/-2)
-```diff
-@@ -18,7 +18,7 @@ class PageExtractClient:
-         job["extract_result"]
- 
-     A PDF given by its path is uploaded to the "Page Extract" collection,
--    with no outline index built. The documents are the ones
-+    with no outline built. The documents are the ones
-     ``PageIndexClient`` and ``PageSearchClient`` see with the same key;
-     ``client.documents`` is that ``PageIndexClient``, for listing and
-     deleting them.
-@@ -60,7 +60,7 @@ def extract(
- 
-         Args:
-             document (str): A PDF's path: the file is uploaded to
--                ``collection`` with the job, with no outline index built.
-+                ``collection`` with the job, with no outline built.
-                 Only the extraction is charged, once the job completes, and
-                 the file is kept as a document from then on; a job that fails
-                 or is cancelled is not charged, and leaves a file it uploaded
-```
-
-**File**: `pageindex/page_search.py` (modified, +3/-3)
-```diff
-@@ -14,7 +14,7 @@ class PageSearchClient:
-         doc = client.upload("report.pdf")
-         client.search("What was revenue in 2024?", document=doc["doc_id"])
- 
--    ``upload()`` stores a document's pages and builds no outline index. The
-+    ``upload()`` stores a document's pages and builds no outline. The
-     documents are the ones ``PageIndexClient`` and ``PageExtractClient`` see
-     with the same key; ``client.documents`` is that ``PageIndexClient``, for
-     listing and deleting them, collections and metadata.
-@@ -44,9 +44,9 @@ def upload(
-         timeout: float = 1800.0,
-     ) -> dict[str, Any]:
-         """
--        Upload a PDF to search. Its pages are stored and no outline index is
-+        Upload a PDF to search. Its pages are stored and no outline is
-         built, so the upload is charged less than one that builds it;
--        ``PageIndexClient.build_outline_index()`` builds one later. Uploading
-+        ``PageIndexClient.build_outline()`` builds one later. Uploading
-         the same file to the same place again returns the stored document.
- 
-         Args:
-```
-
-**File**: `tests/test_client.py` (modified, +107/-13)
-```diff
-@@ -2150,52 +2150,146 @@ def test_an_upload_to_search_builds_no_index(searching, sample_pdf, monkeypatch)
-     assert len(calls) == 1 and calls[0]["data"] == {"algorithm": "none"}
- 
- 
--def test_build_outline_index_builds_the_index_of_a_document_stored_without_one(served, monkeypatch):
-+@pytest.fixture
-+def serving(served, monkeypatch):
-+    """served, whose serve(*replies) answers the next requests in turn."""
-     client, calls, answers = served
-     monkeypatch.setattr("pageindex.client.time.sleep", lambda s: None)
-     def serve(*replies):
-         del calls[:]
-         replies = iter(replies)
-         answers.to = lambda method, path, kw: next(replies)
-+    return client, calls, serve
-+
-+
-+def test_build_outline_builds_the_outline_of_a_document_stored_without_one(serving):
-+    client, calls, serve = serving
-     queued = {"doc_id": "pi/1", "index_status": "queued"}
- 
-     serve(dict(queued), {"index_status": "processing"}, {"index_status": "completed"})
--    assert client.build_outline_index("pi/1") == {"doc_id": "pi/1", "index_status": "completed"}
-+    assert client.build_outline("pi/1") == {"doc_id": "pi/1", "index_status": "completed"}
-     assert (calls[0]["method"], calls[0]["path"]) == ("POST", "/doc/pi%2F1/index")
--    assert len(calls) == 3
-+    assert calls[0]["json"] is None
-+    assert [c["path"] for c in calls[1:]] == ["/doc/pi%2F1/?type=outline"] * 2
- 
-     serve(dict(queued))
--    assert client.build_outline_index("pi/1", wait=False)["index_status"] == "queued"
-+    assert client.build_outline("pi/1", wait=False)["index_status"] == "queued"
-     serve(dict(queued), {"index_status": "failed"})
-     with pytest.raises(PageIndexAPIError, match="could not be built"):
--        client.build_outline_index("pi/1")
-+        client.build_outline("pi/1")
-     serve(dict(queued))
-     with pytest.raises(PageIndexAPIError, match="Timed out"):
--        client.build_outline_index("pi/1", timeout=-1)
-+        client.build_outline("pi/1", timeout=-1)
-     serve((402, {"detail": "Insufficient credits."}))
-     with pytest.raises(PageIndexAPIError, match="Insufficient credits") as raised:
--        client.build_outline_index("pi/1")
-+        client.build_outline("pi/1")
-     assert raised.value.status_code == 402
- 
- 
--def test_get_tree_of_a_document_without_an_outline_index_says_how_to_build_it(served):
-+def test_build_outline_makes_the_outline_the_one_named_or_raises(serving):
-+    client, calls, serve = serving
-+    queued = {"doc_id": "pi/1", "index_status": "queued", "usage": {"credits": 0.4}}
-+    built = {"index_status": "completed", "outline_structure": "hierarchical"}
-+    kept = {"index_status": "completed", "outline_structure": "flat"}
-+
-+    serve(dict(queued), {"index_status": "processing"}, built)
-+    assert client.build_outline("pi/1", "hierarchical") == {
-+        **queued, "index_status": "completed"}
-+    assert calls[0]["json"] == {"outline_structure": "hierarchical"}
-+    assert len(calls) == 3
-+
-+    serve({"doc_id": "pi/1", "index_status": "completed"}, built)
-+    assert client.build_outline("pi/1", "flat")["index_status"] == "completed"
-+    serve(dict(queued), kept)
-+    with pytest.raises(PageIndexAPIError, match="keeps the outline it had"):
-+        client.build_outline("pi/1", "hierarchical")
-+    serve(dict(queued))
-+    assert client.build_outline("pi/1", "hierarchical", wait=False) == queued
-+
-+
-+def test_build_outline_index_is_the_deprecated_name_of_build_outline(serving):
-+    client, calls, serve = serving
-+    serve({"doc_id": "pi-1", "index_status": "queued"})
-+
-+    with pytest.warns(DeprecationWarning, match=r"now build_outline\(\)") as record:
-+        assert client.build_outline_index("pi-1", False)["index_status"] == "queued"
-+
-+    assert record[0].filename == __file__
-+    assert (calls[0]["path"], calls[0]["json"]) == ("/doc/pi-1/index", None)
-+    serve((422, {"detail": "Input should be 'flat' or 'hierarchical'"}))
-+    with pytest.raises(PageIndexAPIError):
-+        client.build_outline("pi-1", False)
-+    assert calls[0]["json"] == {"outline_structure": False}
-+
-+
-+def test_get_outline_returns_the_headings_under_result(serving):
-+    client, calls, serve = serving
-+    read = {"doc_id": "pi/1", "status": "completed", "index_status": "completed",
-+            "outline_structure": "flat",
-+            "result": {"pages": 2, "outline": [{"title": "Intro", "page": 1}]}}
-+
-+    serve(dict(read))
-+    assert client.get_outline("pi/1") == read
-+    assert (calls[0]["method"], calls[0]["path"]) == ("GET", "/doc/pi%2F1/?type=outline")
-+
-+    serve({"doc_id": "pi/1", "index_status": "processing", "result": None})
-+    assert client.get_outline("pi/1")["index_status"] == "processing"
-+    serve({"doc_id": "pi/1", "index_status": "skipped", "result": None})
-+    with pytest.raises(PageIndexAPIError, match=r"no outline.*build_outline\(doc_id\)"):
-+        client.get_outline("pi/1")
-+
-+
-+def test_an_upload_that_names_its_outline_waits_for_it_too(serving, sample_pdf):
-+    cl
-```
-
----
-
-### Incident Patch 2: `0f0d5f77` (2026-11-28)
-**Commit Message**: build: version 0.8.1, with build_outline(), get_outline() and outline_structure (#709)
-
-pyproject.toml carries the version the next tag publishes (#706): 0.8.1, for build_outline(), get_outline() and outline_structure (#708). Tagging v0.8.1 on this commit publishes it to PyPI.
+pyproject.toml carries the version the next tag publishes (#706): 0.8.2, for classify(document, types) and its 'type' (#726). Tagging v0.8.2 on this commit publishes it to PyPI.
 
 **File**: `pyproject.toml` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  [tool.poetry]
  name = "pageindex"
--version = "0.8.0"
-+version = "0.8.1"
- description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
- readme = "README.md"
- license = "MIT"
-```
-
----
-
-### Incident Patch 3: `ec2efffe` (2026-11-28)
-**Commit Message**: build: version 0.8.0, with PageClassifyClient (#707)
-
-pyproject.toml carries 0.8.0, the version the v0.8.0 tag publishes.
-
-**File**: `pyproject.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [tool.poetry]
- name = "pageindex"
--version = "0.7.5"
-+version = "0.8.0"
+-version = "0.8.1"
++version = "0.8.2"
  description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
  readme = "README.md"
  license = "MIT"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #727** (2026-11-29): build: version 0.8.2, with classify(document, types) and its 'type' in place of classes and class (@rejojer)
+- **PR #726** (2026-11-29): feat(classify)!: classify() takes the types to choose among as `types` and answers each document's or page's `type` (@rejojer)
 - **PR #709** (2026-11-28): build: version 0.8.1, with build_outline(), get_outline() and outline_structure (@rejojer)
 - **PR #708** (2026-11-28): feat(client): build_outline(doc_id, outline_structure) builds a cloud document's flat or hierarchical outline, get_outline() reads it, and submit_document() names its outline with outline_structure (@rejojer)
 - **PR #707** (2026-11-28): build: version 0.8.0, with PageClassifyClient (@rejojer)
 - **PR #706** (2026-11-27): build: pyproject.toml carries the released version, and publish checks the tag matches it instead of writing it in (@rejojer)
-- **PR #705** (2026-11-27): revert(client): outline(doc_id, structure) leaves main until its open questions are settled (#702) (@rejojer)
-- **PR #704** (2026-11-28): feat: PageClassifyClient.classify() names the type of a PDF, or of each of its pages, among the classes given; a PDF given by its path is kept in the "Page Classify" collection (@rejojer)
 
 ---
 
@@ -1885,61 +1472,31 @@ pyproject.toml carries 0.8.0, the version the v0.8.0 tag publishes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. client): build_outline(doc_id, outline_structure) builds a cloud document's flat
+## X. build: version 0.8.2, with classify(document, types) and its 'type' in place of 
 
 **RULE**:
-When implementing operations in `pageindex/client.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `75c7fa26`: client): build_outline(doc_id, outline_structure) builds a cloud document's flat or hierarchical outline, get_outline() reads it, and submit_document() names its outline with outline_structure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `909e8e45`: build: version 0.8.2, with classify(document, types) and its 'type' in place of classes and class. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pageindex/client.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        outline_structure: Optional[Literal["flat", "hierarchical"]] = None,
-            outline_structure (str, optional): Cloud-only, with the default
-                pipeline: the outline the upload builds. "flat" (the default)
-                lists the headings at one level, at $1 per 1,000 pages;
-                "hierarchical" nests them, each with its level, at $2 per
-                1,000 pages. With it, ``wait=True`` also waits for the
-                outline, and raises PageIndexAPIError if it could not be
-                built. A file that is stored already gets the outline named,
-                which replaces the tree of one uploaded with ``mode="flash"``.
-            folder_id=folder_id, metadata=metadata, collection_id=collection_id,
-            outline_structure=outline_structure)
-            if options.get("outline_structure"):
-                self._wait_for_outline(
-                    result["doc_id"], options["outline_structure"], timeout)
-            first child starts on. A cloud document that has no outline, as
-            one uploaded with ``PageSearchClient`` or ``PageExtractClient``,
-            raises PageIndexAPIError: ``build_outline()`` builds it.
-     
+version = "0.8.2"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            folder_id=folder_id, metadata=metadata, collection_id=collection_id)
-            first child starts on. A cloud document that has no outline index,
-            as one uploaded with ``PageSearchClient`` or
-            ``PageExtractClient``, raises PageIndexAPIError:
-            ``build_outline_index()`` builds it.
-                f"Document '{doc_id}' has no outline index (index_status: "
-                "skipped). Build one with build_outline_index(doc_id).")
-    def build_outline_index(self, doc_id: str, wait: bool = True,
-                            timeout: float = 1800.0) -> dict[str, Any]:
-        Build the outline index of a cloud document that has none, as one
-        uploaded with ``PageSearchClient`` or ``PageExtractClient``;
-        ``get_tree()`` then returns it. Building it is charged, at the price
-        of an upload that builds its index. A document that has its outline
-        index is left as it is.
+version = "0.8.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75c7fa26` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `909e8e45` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T01:30:39.971Z",
+  "last_updated": "2026-11-30T01:39:45.762Z",
   "total_records": 2989,
   "domains": {
     "A": {
@@ -10346,8 +10346,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "c7b4532f520e300087dc4e22596f3876f24af463828486ae4b0f459b65e55132",
-      "created_at": "2026-11-28T22:17:54.571Z"
+      "content_hash": "ae59da61958bf73409b9257edf0b3563b09b9d772834e497b018c8c5891fcaa3",
+      "created_at": "2026-11-30T01:39:33.460Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -10424,8 +10424,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "9bce1497a7bd7fd9b0abd94e87d5e1b7a73397229c01cf4c57b4c4515ecdd3d4",
-      "created_at": "2026-11-28T22:18:06.264Z"
+      "content_hash": "4a52fd579868fef0a559248ac4743b03c299bf083407b171dcd590724ad48715",
+      "created_at": "2026-11-30T01:39:44.808Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -20179,8 +20179,8 @@
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "205fa626cdab5e02c235e10c3be18443e37218555721ff948f7c01e8ddc0701e",
-      "created_at": "2026-11-29T05:02:45.043Z"
+      "content_hash": "145903d2cd8ee44073f56e64b5add034ee9954afd9dde4439a85076d4e8eab0d",
+      "created_at": "2026-11-30T01:39:40.565Z"
     },
     "DOM-D-1DE3F011": {
       "record_id": "DOM-D-1DE3F011",
@@ -29825,8 +29825,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-research-knowledge-intelligence-baai-bge-small-en-v1-5.md",
       "repository": "BAAI/bge-small-en-v1.5",
-      "content_hash": "b13ad95a26e74a8520f4dec032465c7e5cb1db66957c738afb1f298d398535ad",
-      "created_at": "2026-11-29T22:41:32.638Z"
+      "content_hash": "e0dc181d0aff8b7c2f50c22a08053fa64ef81af25f76ca8f33d78c0c4a16d895",
+      "created_at": "2026-11-30T01:39:26.078Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria",
@@ -29834,8 +29834,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-small-en-v1.5-learnings",
-      "content_hash": "e02161b2f01946c446a61526cc86c381a013b05c7a394a28d8b54beddaff2d3a",
-      "created_at": "2026-11-29T22:41:53.593Z"
+      "content_hash": "12f94b10d64cb81741fcccd4d3a65351415dd41ba0d95e311916cc156d48576b",
+      "created_at": "2026-11-30T01:39:43.911Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants",
@@ -34206,8 +34206,8 @@
       "title": "Technical Construction Intelligence: vectifyai-pageindex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-learnings-technical-construction-intelligence-vectifyai-page.md",
       "repository": "vectifyai-pageindex-learnings",
-      "content_hash": "a8488c9f44348bfd4ee1ad5dd7d95a1bd29f9c18189c68745790918610918897",
-      "created_at": "2026-11-29T05:02:51.367Z"
+      "content_hash": "93744ea7697d76d4298c276f38501a1880c9d0f7d8abab6ee7e3657d0008a756",
+      "created_at": "2026-11-30T01:39:45.762Z"
     },
     "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants",
