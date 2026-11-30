@@ -14511,3 +14511,4 @@
 | `CYCLE-20261130-G2R3` | `2026-11-30T03:25:00.015Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`ad426b0e...`) |
 | `CYCLE-20261130-G83F` | `2026-11-30T03:25:06.939Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11322` | Yes (`455bd2a6...`) |
 | `CYCLE-20261130-GDNO` | `2026-11-30T03:25:14.149Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11323` | Yes (`2a1daabe...`) |
+| `CYCLE-20261130-RU7C` | `2026-11-30T03:34:08.808Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`a5a91064...`) |

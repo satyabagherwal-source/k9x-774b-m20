@@ -345,8 +345,8 @@
     "sourceUrl": "https://huggingface.co/Lightricks/LTX-2.5",
     "sourceVersion": "hf-lightricks-ltx-2.5",
     "license": "Open-Source",
-    "contentHash": "4abcde27a3a5137c9afeaf00701eea9ea692a997c515bb0090f1111e47bb2acd",
-    "lastHarvestedAt": "2026-11-30T00:38:47.249Z",
+    "contentHash": "a5a91064a22ad97a16dcaf6cf3369a358bdc91d3f336874f9b74a03e08211d4a",
+    "lastHarvestedAt": "2026-11-30T03:34:08.812Z",
     "learningId": "learn-huggingface-lightricks-ltx-2-5"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {

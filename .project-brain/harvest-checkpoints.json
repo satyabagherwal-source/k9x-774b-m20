@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T03:25:14.166Z",
+  "last_updated": "2026-11-30T03:34:08.820Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -410,14 +410,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lightricks-ltx-2-5",
-      "content_hash": "4abcde27a3a5137c9afeaf00701eea9ea692a997c515bb0090f1111e47bb2acd",
-      "verified_at": "2026-11-30T00:38:47.258Z",
+      "content_hash": "a5a91064a22ad97a16dcaf6cf3369a358bdc91d3f336874f9b74a03e08211d4a",
+      "verified_at": "2026-11-30T03:34:08.819Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T00:38:47.258Z"
+      "last_updated": "2026-11-30T03:34:08.819Z"
     },
     "prism-ml/Ternary-Bonsai-2-27B-gguf": {
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
