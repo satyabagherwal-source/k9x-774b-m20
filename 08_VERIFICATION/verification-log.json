@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-UNKQ",
-    "timestamp": "2026-11-28T05:24:58.202Z",
-    "repository": "VectifyAI/PageIndex",
-    "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "c15faa173e386a05b43d4dd07f1475faf756edf21444bc7ee50ce2e03b093551",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-5W1J",
     "timestamp": "2026-11-28T05:33:42.391Z",
     "repository": "restatedev/restate",
@@ -7492,6 +7477,21 @@
     "contentHash": "4397dc4885cd9ed9a175a99fdc240ca883c4173e6484ed942326e2217a5bf0f0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-DYT0",
+    "timestamp": "2026-11-30T04:47:20.436Z",
+    "repository": "HemmingwayAI/Hemmingway-1",
+    "learningId": "learn-huggingface-altworld-hemmingway-1",
+    "contentHash": "96012735f33805dcb769c0f03db64c814fa589f724f9f1007bed328697e543d1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

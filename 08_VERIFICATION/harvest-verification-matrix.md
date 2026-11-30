@@ -14526,3 +14526,4 @@
 | `CYCLE-20261130-ZSOK` | `2026-11-30T04:36:19.316Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md` | Yes (`7f0ffe02...`) |
 | `CYCLE-20261130-ZUD1` | `2026-11-30T04:36:21.493Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11327` | Yes (`36237b0c...`) |
 | `CYCLE-20261130-ZWSV` | `2026-11-30T04:36:24.655Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11328` | Yes (`4397dc48...`) |
+| `CYCLE-20261130-DYT0` | `2026-11-30T04:47:20.436Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`96012735...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T04:36:31.638Z",
+  "last_updated": "2026-11-30T04:47:36.526Z",
   "total_records": 2993,
   "domains": {
     "A": {
@@ -9177,8 +9177,8 @@
       "title": "Research & Knowledge Intelligence: HemmingwayAI/Hemmingway-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-research-knowledge-intelligence-hemmingwayai-hemmingway.md",
       "repository": "HemmingwayAI/Hemmingway-1",
-      "content_hash": "68d4ee34ffb9763aceea01e2a575a3b3ff61686603c4501293f061ab4d18e6fe",
-      "created_at": "2026-11-26T13:26:31.906Z"
+      "content_hash": "f988168c2743f506f262ea10ee828e696fb1a040b7650cb933a65e099122539f",
+      "created_at": "2026-11-30T04:47:20.823Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants",
@@ -9255,8 +9255,8 @@
       "title": "Research & Knowledge Intelligence: hf-altworld-hemmingway-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-learnings-research-knowledge-intelligence-hf-altworld-h.md",
       "repository": "hf-altworld-hemmingway-1-learnings",
-      "content_hash": "162d23fc4822d2832dff9aa418c6e26f8d66dcd549c328bff990b1a177bb62fa",
-      "created_at": "2026-11-26T13:26:50.685Z"
+      "content_hash": "639c01f2332d5180630a08ba4831fa58e0712f4d8926d3c10ee90cba87a9e076",
+      "created_at": "2026-11-30T04:47:31.977Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants",
@@ -18643,8 +18643,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "c74d03b4cd7ffe450f597c7adaf57a97496dd7f3b6f2152a0809dff849efac9b",
-      "created_at": "2026-11-29T23:20:50.923Z"
+      "content_hash": "85fccaad7e9efb969f45621564ba4e35a9d21bbc4be57234f6598202d78c0ac6",
+      "created_at": "2026-11-30T04:47:36.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -34123,8 +34123,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a153193eb95cfc9da4930ea7cdbcbff8cd9fdd8596a2c1b8b50108098eaf6753",
-      "created_at": "2026-11-30T03:10:08.319Z"
+      "content_hash": "88a8bcac20fef3aa99e51b49b9f9c5fb9fae959428b54e2ba91e76d4af5ff347",
+      "created_at": "2026-11-30T04:47:33.612Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

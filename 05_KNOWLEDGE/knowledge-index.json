@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T04:36:32.004Z",
+  "last_updated": "2026-11-30T04:47:36.526Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "577dca23e30700f5b5e3555d6f0dced456ca1369ff61d95964c6448ff572943f",
+      "content_hash": "b536a2a6c3a9c9e96ec960f8661c4b6a2043f97a3318c9bb0fd9bfb16cf7ce6e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T03:10:08.689Z"
+      "persisted_at": "2026-11-30T04:47:33.953Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd2f982d56487cc8592fd326de46c728ecdb63e7d283e81bc6f8d52fbff51a97",
+      "content_hash": "bdd13351c9f92435c1a9d579d91647aaa3bf99f654973b79301bf39921fe1f53",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T03:10:09.009Z"
+      "persisted_at": "2026-11-30T04:47:34.237Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112906,9 +112906,9 @@
       "title": "Research & Knowledge Intelligence: HemmingwayAI/Hemmingway-1 Core Invariants",
       "repository": "HemmingwayAI/Hemmingway-1",
       "source_version": "hf-altworld-hemmingway-1",
-      "content_hash": "68d4ee34ffb9763aceea01e2a575a3b3ff61686603c4501293f061ab4d18e6fe",
+      "content_hash": "f988168c2743f506f262ea10ee828e696fb1a040b7650cb933a65e099122539f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:26:31.906Z"
+      "persisted_at": "2026-11-30T04:47:20.823Z"
     },
     "candidate_directive-full-screen-s-plan-and-step-file-the-live-loopback-gate-s-result": {
       "item_id": "candidate_directive-full-screen-s-plan-and-step-file-the-live-loopback-gate-s-result",
@@ -113038,9 +113038,9 @@
       "title": "Research & Knowledge Intelligence: hf-altworld-hemmingway-1-learnings Core Invariants",
       "repository": "hf-altworld-hemmingway-1-learnings",
       "source_version": "HEAD",
-      "content_hash": "162d23fc4822d2832dff9aa418c6e26f8d66dcd549c328bff990b1a177bb62fa",
+      "content_hash": "639c01f2332d5180630a08ba4831fa58e0712f4d8926d3c10ee90cba87a9e076",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:26:50.685Z"
+      "persisted_at": "2026-11-30T04:47:31.977Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants",
@@ -240846,9 +240846,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "c74d03b4cd7ffe450f597c7adaf57a97496dd7f3b6f2152a0809dff849efac9b",
+      "content_hash": "85fccaad7e9efb969f45621564ba4e35a9d21bbc4be57234f6598202d78c0ac6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T23:20:50.923Z"
+      "persisted_at": "2026-11-30T04:47:36.526Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -290266,7 +290266,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Altworld/Hemmingway-1",
       "source_version": "hf-altworld-hemmingway-1",
-      "content_hash": "198c968955b9cbdf5fe3b0325bb3f672621601d1732f812a913b22799df7434a",
+      "content_hash": "96012735f33805dcb769c0f03db64c814fa589f724f9f1007bed328697e543d1",
       "dossier_path": "07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md",
       "promoted_rules": [],
@@ -290275,7 +290275,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T13:26:31.444Z",
+      "verified_at": "2026-11-30T04:47:20.007Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302933,9 +302933,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a153193eb95cfc9da4930ea7cdbcbff8cd9fdd8596a2c1b8b50108098eaf6753",
+      "content_hash": "88a8bcac20fef3aa99e51b49b9f9c5fb9fae959428b54e2ba91e76d4af5ff347",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T03:10:08.319Z"
+      "persisted_at": "2026-11-30T04:47:33.612Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -364851,13 +364851,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WYG2-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E8Q0-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f81affce9cab33412e57f58290690b5c5383558c84c868652047b386fd3cc5e8",
+      "content_hash": "e436ca31209453a0706acc7d04010f80e003d0b918015bfbe815f7c8811c4937",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T03:10:07.971Z"
+      "persisted_at": "2026-11-30T04:47:33.289Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",

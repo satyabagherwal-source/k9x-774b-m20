@@ -14559,3 +14559,4 @@ Every entry in this ledger must capture:
 | `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `ebe19137` | Multi-dimensional audit evidence | 2026-11-30T04:36:19.322Z |
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `674d59a4` | Multi-dimensional audit evidence | 2026-11-30T04:36:21.500Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `9a791076` | Multi-dimensional audit evidence | 2026-11-30T04:36:24.661Z |
+| `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-11-30T04:47:20.443Z |
