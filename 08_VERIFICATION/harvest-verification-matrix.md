@@ -14495,3 +14495,4 @@
 | `CYCLE-20261130-OOVZ` | `2026-11-30T02:07:43.103Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`14b21ede...`) |
 | `CYCLE-20261130-OPX5` | `2026-11-30T02:07:44.441Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11313` | Yes (`59bae78d...`) |
 | `CYCLE-20261130-P14L` | `2026-11-30T02:07:58.965Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11314` | Yes (`fd4797fd...`) |
+| `CYCLE-20261130-ZGE1` | `2026-11-30T02:16:05.305Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`6851861b...`) |

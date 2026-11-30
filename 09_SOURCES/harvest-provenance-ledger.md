@@ -14528,3 +14528,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-11-30T02:07:43.109Z |
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `6b33b2c8` | Multi-dimensional audit evidence | 2026-11-30T02:07:44.446Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8ba5d95d` | Multi-dimensional audit evidence | 2026-11-30T02:07:58.970Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-11-30T02:16:05.311Z |
