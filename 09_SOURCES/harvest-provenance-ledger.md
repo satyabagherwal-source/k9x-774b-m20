@@ -14742,3 +14742,7 @@ Every entry in this ledger must capture:
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `9d6c8d0c` | Multi-dimensional audit evidence | 2026-11-30T18:47:03.572Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `14c6fa86` | Multi-dimensional audit evidence | 2026-11-30T18:47:09.386Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a4fd5d86` | Multi-dimensional audit evidence | 2026-11-30T18:47:10.262Z |
+| `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-11-30T18:55:35.236Z |
+| `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `ada47a5d` | Multi-dimensional audit evidence | 2026-11-30T18:55:37.738Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `406fcaf8` | Multi-dimensional audit evidence | 2026-11-30T18:55:45.622Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `06e4a719` | Multi-dimensional audit evidence | 2026-11-30T18:55:50.499Z |

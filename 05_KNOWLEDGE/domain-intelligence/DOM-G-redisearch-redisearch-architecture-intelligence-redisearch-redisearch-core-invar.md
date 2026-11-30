@@ -4,24 +4,24 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "14a608df",
+  "source_version": "06e4a719",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T02:50:16.938Z",
+  "timestamp": "2026-11-30T18:55:50.757Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `14a608df`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T02:50:16.938Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `06e4a719`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T18:55:50.757Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from RediSearch/RediSearch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:50:15.400Z  
+> **Harvest Timestamp**: 2026-11-30T18:55:49.287Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -90,6 +90,11 @@ export interface CheckResult extends Check {
   problem?: string;
   /** Markdown saved with the candidate's evidence and included in its PR. */
   report?: string;
+  /**
+   * The statistic a benchmark judge gates on, per benchmark, lower meaning faster; what a
+   * performance claim is measured by.
+   */
+  measurements?: Record<string, number>;
 }
 
 /** Where checks and trials run: the checkout, a directory for their logs, and the claim's signal and environment. */
@@ -199,7 +204,7 @@ import { parseDiff } from './diff.ts';
 import { hash, type NewFinding, type Repro } from './job.ts';
 import type { Profile, Stage } from './ports.ts';
 import { resolveLocation, checkRefs } from './refs.ts';
-import { runnerList, type Proposal, type Review } from './review.ts';
+import { runnerList, type Proposal, type Review, type Reviewer } from './review.ts';
 
 /** Deletions tried per assessment; each runs the stage's test checks. */
 const MAX_DELETIONS = 3;
@@ -220,6 +225,7 @@ export function toFinding(
     verdict: string;
     proof?: string;
     repro?: Repro;
+    deletion?: string;
     link?: string;
   },
 ): NewFinding {
@@ -235,6 +241,8 @@ export function toFinding(
       .filter(Boolean)
       .join('\n'),
     repro: o.repro,
+    deletion: o.deletion,
+    reviewer: { label: r.label, thread: r.thread },
     links: o.link ? [o.link] : [],
   };
 }
@@ -247,7 +255,7 @@ interface Trial {
 }
 
 /** Applies a patch, runs `checks` with it, and takes it out again; a string if it does not apply. */
-async function withPatch(
+export async function withPatch(
   run: CheckEnv,
   patch: string,
   checks: Check[],
@@ -408,6 +416,7 @@ export async function confirmProposals(
         ...{ stage: o.stage, candidate: o.candidate, blocking, verdict },
         proof: result?.confirmed ? result.proof : undefined,
         repro: result?.confirmed ? p.repro : undefined,
+        deletion: result?.confirmed && !p.repro ? p.deletion?.patch : undefined,
         link: r.thread && o.link(r.thread),
       });
       if (earlier === undefined) kept.set(id, findings.push(finding) - 1);
@@ -416,6 +425,21 @@ export async function confirmProposals(
   return findings;
 }
 
+/**
+ * Whether keeping code is faster than deleting it: every measurement with it below every one
+ * without, or the reverse. Overlapping measurements are inconclusive, however their means fall.
+ */
+export function performanceVerdict(
+  kept: number[],
+  removed: number[],
+): 'faster' | 'slower' | 'inconclusive' {
+  if (Math.max(...kept) < Math.min(...removed)) return 'faster';
+  if (Math.min(...kept) > Math.max(...removed)) return 'slower';
+  return 'inconclusive';
+}
+
+/**
+ * Turns plan review
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/diff.ts`
@@ -600,11 +624,18 @@ export function filesOutside(files: string[], paths: string[]): string[] {
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { readLog, runChecks, testRan, type CheckEnv, type CheckResult } from './checks.ts';
-import { confirmProposals, runReproduction } from './confirm.ts';
+import {
+  confirmProposals,
+  performanceVerdict,
+  planFindings,
+  runReproduction,
+  withPatch,
+} from './confirm.ts';
 import { diffStat, parseDiff, patchId, sizeClass, type Size } from './diff.ts';
 import { checkClaim } from './gates.ts';
 import {
   addFindings,
+  awaitsRuling,
   blocksAdmission,
   budget,
   closeFinding,
@@ -612,14 +643,18 @@ import {
   formatFindings,
   hash,
   isAdmitted,
+  needsApproval,
   newState,
   outstanding,
   passed,
   previousStage,
+  proposeDismissal,
+  settleDispute,
   unchanged,
   progressMark,
   replaceFindings,
   repliesDue,
+  repliesOwed,
   RETRO,
   reviewedEvidence,
   runReport,
@@ -628,6 +663,9 @@ import {
   TARGETS,
   validateRetro,
   type Evidence,
+  type FileRef,
+  type Finding,
+  type Measurement,
   type NewFinding,
   type Retro,
   type State,
@@ -635,11 +673,18 @@ import {
 import { citedTests, describePlan, pullRequest, validatePlan, type Plan } from './plan.ts';
 import type { Forge, Host, Profile, Stage, Vcs } from './ports.ts';
 import { checkRefs } from './refs.ts';
-import { reviewStage, type Review } from './review.ts';
+import { disputeBrief, parseVerdict, reviewPlan, reviewStage, type Review } from './review.ts';
 import { stateFile } from './state-file.ts';
 
 /** How long one assessment's checks and reviewers may take. */
 const ASSESSMENT_MINUTES = 90;
+/** How long a reviewer may take to decide a disputed finding. */
+const DISPUTE_MINUTES = 20;
+/** Runs of a disputed benchmark with the code, and as many with its deletion. */
+const MEASUREMENT_ROUNDS = 3;
+/** A no-change reason that rests on speed, which then needs a measurement. */
+const PERFORMANCE_CLAIM =
+  /\b(perf(ormance)?|fast(er)?|speed(s|up)?|slow(er|down)?|vectori[sz]\w*|simd|hot ?path|benchmark\w*|latency|throughput|cache)\b/i;
 
 const REF_SCHEMA = {
   type: 'object',
@@ -724,18 +769,19 @@ export function engine<X extends object>(o: EngineOptions<X>) {
   const operations: Operation[] = [
     {
       name: 'plan',
-      description: `Record or amend the plan ${policy} describe. Amending invalidates every admission and keeps the budget.`,
+      description: `Record or amend the plan ${policy} describe. Blocks while reviewers challenge its design, whose findings it returns. Amending invalidates every admission and keeps the budget.`,
       schema: { type: 'object', properties: { plan: { type: 'object' } }, required: ['plan'] },
-      run: (input, thread) =>
+      run: (input, thread, signal) =>
         enqueue(tool('plan'), async () => {
           const plan = input.plan as Plan<X>;
           const errors = validatePlan(plan, profile);
+          let base = '';
           if (!errors.length) {
             inStageOrder(plan);
             const branches = stages.map((s) => `${plan.branchPrefix}-${s}`);
             const forge = o.forge(plan.repository);
             errors.push(...(await forge.checkRemote({ remote: plan.remote, branches })));
-            const base = await vcs.fetchBranch(plan.remote, plan.baseBranch);
+            base = await vcs.fetchBranch(plan.remote, plan.baseBranch);
             errors.push(...((await profile.checkPlan?.(plan, { root, vcs, base })) ?? []));
           }
           if (errors.length) throw new Error(errors.join('\n'));
@@ -751,8 +797,11 @@ export function engine<X extends object>(o: EngineOptions<X>) {
             );
           state.job.plan = plan;
           state.job.planHash = hash(plan);
+          // Recording the same plan again only reviews it if it never was, as for an older job.
+          if (state.job.planReviewed !== state.job.planHash)
+            await reviewDesign(state, base, signal);
           await save(state);
-          return `${follow}. ${summary(state)}`;
+          return newFindingsMessage(state, `${follow}. ${summary(state)}`);
         }),
     },
     {
@@ -788,7 +837,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
     {
       name: 'close',
       description:
-        'Close a reviewer finding or review comment: fixed, or no-change with the reason it does not apply, citing the files, lines or tests that show it. Failed checks and CI close themselves.',
+        "Close a reviewer finding or review comment: fixed, or no-change with the reason it does not apply, citing the files, lines or tests that show it. A no-change of a confirmed reviewer finding blocks while its reviewer decides; if the reviewer rejects it, the finding waits for a human's ruling. Failed checks and CI close themselves.",
       schema: {
         type: 'object',
         properties: {
@@ -799,27 +848,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
             description:
               'Required for no-change and review threads, where it is the reply: one plain line of at most 280 characters.',
           },
-          evidence: { type: 'array', items: { ...REF_SCHEMA, required: ['path'] } },
-        },
-        required: ['id', 'resolution', 'evidence'],
-      },
-      run: (input, thread) =>
-        withOwnedJob(`${tool('close')} ${input.id} ${input.resolution}`, thread, async (state) => {
-          const { id, resolution, reason, evidence } = input as any;
-          const problems = await checkRefs(root, evidence);
-          if (problems.length)
-            throw new Error(`The evidence does not hold:\n- ${problems.join('\n- ')}`);
-          const finding = closeFinding(state, id, resolution, reason, evidence);
-          // The admitted candidate does not contain the fix, so the stage must be claimed again.
-          if (resolution === 'fixed') delete state.job.admitted[finding.stage];
-          // A no-change answer goes out now; a fix is answered when it is published.
-          if (resolution === 'no-change') await postReplies(state);
-          return `Closed ${id}. ${outstanding(state).length} outstanding.`;
-        }),
-    },
-    {
-      name: 'retro',
-      description: `Once every stage is admitted, nothing is outstanding and CI is green, record the postmort
+          evidence
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -1152,15 +1181,20 @@ export function readFeedback(
     ...{ blocking: true, links: [url] },
   });
   // A PR closed unmerged, or one whose head moved past what the job published, no longer carries
-  // the assessed candidate, so its CI says nothing about it. Its comments are still heard.
-  const failed = (title: string, body: string) => finding('ci', `ci:${stage}`, title, body, pr.url);
+  // the assessed candidate, so its CI says nothing about it. Its comments are still heard. The
+  // finding is raised against the published head: it is about that head, not an older one whose
+  // CI a newer publication has yet to replace.
+  const failed = (title: string, body: string): NewFinding => ({
+    ...finding('ci', `ci:${stage}`, title, body, pr.url),
+    revision: head ?? pr.headRefOid,
+  });
   const stale =
     pr.state === 'CLOSED'
       ? failed(`PR #${number} was closed without merging`, 'Reopen it or publish the stage again.')
       : head && pr.headRefOid !== head
         ? failed(
             `PR #${number} head is ${pr.headRefOid.slice(0, 10)}, not the published ${head.slice(0, 10)}`,
-            'Something else pushed to its branch; claim the stage again.',
+            `Something else pushed ${pr.headRefOid.slice(0, 10)} to its branch; claim the stage again.`,
           )
         : undefined;
 
@@ -1271,11 +1305,7 @@ export function github(o: { root: string; repository: string; ci: CI }): Forge {
     async fetchFeedback({ stage, number, posted, head }) {
       const octokit = await api();
       const query = (after?: string) =>
-        octokit.graphql<any>(FEEDBACK, { owner, name: repo, number, after });
-      const data = await query();
-      // Only review threads are paged in full: they are where unresolved feedback lives.
-      const threads = data.repository.pullRequest.reviewThreads;
-      f
+        octokit.graphql<any>(F
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/job.ts`
@@ -1336,6 +1366,10 @@ export interface Job<X = {}> {
   posted: number[];
   /** A blocker the worker reported; its next claim clears it. */
   blocked?: string;
+  /** The {@link Job.planHash} the reviewers last reviewed; no stage is claimed before it is current. */
+  planReviewed?: string;
+  /** The threads that reviewed the plan, asked again about each amendment. */
+  planReviewers?: { reviewer: string; thread?: string }[];
   /** {@link progressMark} at the last automatic continuation. */
   continued?: string;
   retro?: Retro;
@@ -1372,10 +1406,11 @@ export interface Repro {
 }
 
 /**
- * Who closes a finding: the worker closes reviewer findings and review comments; failed checks and
- * CI close themselves once they pass.
+ * Who closes a finding: the worker closes reviewer findings, plan review findings and review
+ * comments; failed checks and CI close themselves once they pass. A plan finding also closes once
+ * the plan is amended and its reviewer no longer raises it.
  */
-export type FindingSource = 'review' | 'comment' | 'check' | 'ci';
+export type FindingSource = 'review' | 'plan' | 'comment' | 'check' | 'ci';
 
 export interface Finding {
   readonly id: string;
@@ -1390,6 +1425,12 @@ export interface Finding {
   readonly body: string;
   /** The failing test that reproduced it, which every later claim re-runs. */
   readonly repro?: Repro;
+  /** The deletion patch that confirmed it: every test check passed without the code. */
+  readonly deletion?: string;
+  /** The reviewer that raised it, whose thread decides a no-change of a confirmed finding. */
+  readonly reviewer?: { label: string; thread?: string };
+  /** The worker's no-change for a confirmed reviewer finding, until it is closed. */
+  dispute?: Dispute;
   links: string[];
   /** The forge comments to answer and threads to resolve; each is dropped once done. */
   replies?: { pr: number; comment?: number; thread?: string }[];
@@ -1400,9 +1441,48 @@ export interface Finding {
     resolution: 'fixed' | 'no-change' | 'passed' | 'superseded';
     reason?: string;
     evidence?: FileRef[];
+    /** Who accepted the no-change of a confirmed reviewer finding: its reviewer or a human. */
+    approvedBy?: string;
   };
 }
 export type NewFinding = Omit<Finding, 'id'>;
+
+/**
+ * A no-change the worker proposed for a confirmed reviewer finding. Its reviewer gets one
+ * exchange; when it rejects or cannot answer, a human rules, and the finding blocks until then.
+ */
+export interface Dispute {
+  reason: string;
+  evidence: FileRef[];
+  /** The plugin's measurement, when the reason is performance. */
+  performance?: Measurement;
+  /** Why a human must rule: the reviewer's rejection, or why it could not be asked. */
+  escalated?: string;
+  /** The human who ruled that the finding stands, so it must be fixed. */
+  upheld?: string;
+}
+
+/**
+ * A benchmark run alternately with the disputed code and with its confirmed deletion applied,
+ * each value the statistic the benchmark gate judges, lower meaning faster.
+ */
+export interface Measurement {
+  benchmark: string;
+  /** Where the benchmark's input is, which the author says reaches the disputed code. */
+  input: FileRef;
+  kept: number[];
+  removed: number[];
+  verdict: 'faster' | 'slower' | 'inconclusive';
+  logs: string[];
+}
+
+/** Whether a no-change needs its reviewer's or a human's approval: a confirmed reviewer finding. */
+export const needsApproval = (f: Finding) =>
+  (f.source === 'review' || f.source === 'plan') && f.blocking;
+
+/** Whether a finding waits for a human to rule on its dispute. */
+export const awaitsRuling = (f: Finding) =>
+  !f.closed && !!f.dispute?.escalated && !f.dispute.upheld;
 
 /** A postmortem about the next iteration: what went wrong, what to cut, what to change. */
 export interface Retro {
@@ -1480,63 +1560,7 @@ export const reviewedEvidence = (state: State, stage: Stage) =>
  * The replies due on review threads: a no-change answer at once, a fix once its stage's PR moved
  * past the revision the finding was raised on, quoting the head that carries it.
  */
-export function repliesDue(state: State): { finding: Finding; reply: string }[] {
-  return Object.values(state.findings).flatMap((finding) => {
-    const { closed, replies, stage, revision } = finding;
-    if (!closed || !replies?.length) return [];
-    if (closed.resolution !== 'fixed') return [{ finding, reply: closed.reason! }];
-    const head = state.job.prs[stage]?.head;
-    return head && head !== revision
-      ? [{ finding, reply: `Fixed in ${head.slice(0, 10)}: ${closed.reason}` }]
-      : [];
-  });
-}
-
-export function outstanding(state: State): Finding[] {
-  const stages = stageOrder(state.job);
-  return Object.values(state.findings)
-    .filter((f) => !f.closed)
-    .sort((a, b) => stages.indexOf(a.stage) - stages.indexOf(b.stage) || seq(a) - seq(b));
-}
-
-/** CI runs only after publication, so its findings cannot hold back the admission that publishes. */
-export const blocksAdmission = (f: Finding, stage: Stage) =>
-  f.stage === stage && f.blocking && f.source !== 'ci';
-
-/** Every stage admitted, nothing outstanding and every reply posted: the retrospective is next. */
-export function done(state: State): boolean {
-  return (
-    stageOrder(state.job).every((s) => isAdmitted(state.job, s)) &&
-    !outstanding(state).length &&
-    !Object.values(state.findings).some((f) => f.closed && f.replies?.length)
-  );
-}
-
-const seq = (f: Finding) => Number(f.id.slice(1));
-
-function insert(state: State, finding: NewFinding) {
-  const id = `F${++state.job.created}`;
-  state.findings[id] = { id, ...finding };
-}
-
-/**
- * Adds findings whose key is new. A duplicate merges into the existing finding: an open one gains
- * its links, and either gains its replies, so a comment on two stacked PRs is answered on both.
- */
-export function addFindings(state: State, findings: NewFinding[]): void {
-  for (const finding of findings) {
-    const existing = Object.values(state.findings).find((f) => f.key === finding.key);
-    if (!existing) {
-      insert(state, finding);
-      continue;
-    }
-    // The same comment again on a PR it was answered on is new feedback, such as a regression.
-    const again = finding.replies?.find(
-      (r) => existing.closed && existing.answered?.includes(r.pr),
-    );
-    if (again) {
-      const key = `${finding.key}:${again.thread ?? again.comment}`;
-      if (!Object.values(state.findings).some((f) => f.key ==
+export function repliesDue(state: State): { finding: Finding; reply: str
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1831,7 +1855,9 @@ export type Judge<X = {}> = (o: {
   log: string;
   root: string;
   plan: Plan<X>;
-}) => Promise<Pick<CheckResult, 'problem' | 'report'>> | Pick<CheckResult, 'problem' | 'report'>;
+}) =>
+  | Promise<Pick<CheckResult, 'problem' | 'report' | 'measurements'>>
+  | Pick<CheckResult, 'problem' | 'report' | 'measurements'>;
 
 /** What a project brings: its stages, layout, rules, runners, judges, reviewers and hooks. */
 export interface Profile<X = {}> {
@@ -1867,6 +1893,8 @@ export interface Profile<X = {}> {
     candidate: string;
     files: FileChange[];
   }): Promise<string[]>;
+  /** What reviewers of a stage must look at in its diff that the core does not know. */
+  describeChange?(files: FileChange[]): string | undefined;
   /** Sections of the plan the core does not know, as reviewers and PRs read them. */
   describePlan?(plan: Plan<X>): string;
 }
@@ -1879,11 +1907,11 @@ export interface Profile<X = {}> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #12458** (2026-11-29): **[BUG] Flex TAG INDEXEMPTY GC can add empty-valued documents to a nonempty TAG result**
+  *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, a TAG field declared with `INDEXEMPTY` returned an empty-valued HASH for a nonempty TAG query after native index GC. Before GC the query returned only the correct nonempty document; the HASH values did not change.  This was reproduced on Software/Flex only, not Redis Community. Please route to the appropriate Software/Flex component if the fix belongs outside this repository.  **Captured reproduction sequence**  These names are sanitized; no backend connection details or credentials are included.  1. On a dedicated empty Flex database with Search on Flash, create an `ON HASH` index for a unique prefix, schema `f TAG SEPARATOR <U+001F> CASESENSITIVE INDEXEMPTY`. 2. Write HASHes in this order: `empty` with `f=""`, `redis` with `f="redis"`, then `deleted` with `f="search"`. 3. Delete `deleted`. Before GC: `*` returns `empty, redis`; `@f:{redis}` returns only `redis`; `@f:{search}` returns no documents; `@f:{""}` returns only `empty`. 4. Run a native index GC cycle in the isolated test fixture. The captured GC invocation completed successfully. 5. After GC, `@f:{redis}` returns both `empty` and `redis`. `HGET empty f` still returns the empty string. The all-document query still returns the same two surviving HASHes; the deleted `search` value still has no match.  We have not established how frequently an ordinary workload reaches this state or reproduced it on a newer supported Software build.  **Expected behavior
+
 - **Issue #12186** (2026-11-04): **[BUG] FLOAT32 COSINE search returns distance -1 for an identical nonzero subnormal vector**
   *Symptoms*: **Describe the bug**  A `FLOAT32` vector index using the `COSINE` distance metric returns a distance of `-1` when an identical, finite, nonzero subnormal vector is used as both the stored vector and the query vector.  For an identical nonzero vector, the cosine similarity should be `1` and the cosine distance should be `0`. Instead, the returned distance is `-1`, which is outside the expected cosine-distance range and can affect ranking and threshold filtering.  The input value is the smallest positive nonzero IEEE-754 float32 value:  ```text t = 1.401298464324817e-45 vector = [t, t] ```  The result was reproduced consistently.  **To Reproduce**  1. Start Redis Stack:  ```bash docker run --rm --name redis-cosine-repro -p 6379:6379 redis/redis-stack-server:latest ```  2. Install the Python client:  ```bash python -m pip install redis ```  3. Save and run the following script:  ```python import struct import uuid  import redis   client = redis.Redis(host="127.0.0.1", port=6379)  suffix = uuid.uuid4().hex[:8] index_name = f"idx_cosine_subnormal_{suffix}" key_prefix = f"cosine_subnormal_{suffix}:" point_key = f"{key_prefix}0"  # IEEE-754 binary32 bit pattern 0x00000001: # the smallest positive, nonzero float32 value. tiny = struct.unpack("<f", struct.pack("<I", 1))[0]  # The stored vector and query vector are identical. vector_blob = struct.pack("<ff", tiny, tiny)  try:     client.execute_command(         "FT.CREATE",         index_name,         "ON", "HASH",         "PREFIX", "1
-
-- **Issue #11970** (2026-10-26): **[BUG] Duplicate FT.AGGREGATE cursor rows after deletes while index backfill is active**
-  *Symptoms*: ## Describe the bug  A raw redis-py diagnostic observed duplicate physical row IDs across FT.AGGREGATE / FT.CURSOR READ pages immediately after bulk deletes while FT.INFO still reported indexing=1. This reproducer does not use Go, ADBC or Arrow. Please investigate whether this is a defect or an expected limitation during initial backfill, and document a supported readiness/mitigation contract.  ## Environment  - Redis OSS 8.6.2; Search module version 80600 (8.6.0), local Docker standalone. - Client: macOS 26.7.1 arm64, redis-py; diagnostic runs RESP2 and RESP3 separately. - search-max-aggregate-results: 2147483648. - Observations were captured on October 21, 2026. This report uses preserved evidence; it is not a new reproduction against latest master. CPU model was not recorded.  ## To reproduce  1. On a disposable Redis with Search, create a HASH index with sortable NUMERIC __rowid, adv and width fields. 2. Insert row IDs 1..100000, then delete every ID not divisible by 10. No further application writes are made during reads. 3. Query `@__rowid:[1 100000]` with `LOAD 4 @__key @__rowid @width @adv`, `TIMEOUT 0`, `WITHCURSOR COUNT 10000`, `DIALECT 2`. Finish every cursor with `FT.CURSOR READ ... COUNT 10000`. 4. Compare the complete row multiset with IDs 10,20,...,100000. Repeat, and compare with a separate run that first waits for num_docs=10000 and indexing=0.  Preserved executable reproducer (creates/drops only a generated test prefix/index): https://github.com/alberttwong/
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1900,271 +1928,889 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9566c47` (2026-11-27)
-**Commit Message**: [MOD-21503] Fix a crash at shutdown with disk indexes when a worker still holds a dropped index (#12501)
+### Incident Patch 1: `ad490d9c` (2026-11-29)
+**Commit Message**: [MOD-20696] Stop result buffering, reply loops and FT.HYBRID on memory pressure (#12383)
 
-* [MOD-21503] Don't close a disk index after the disk context was closed at shutdown
+* Check query memory at build, before execution
 
-A worker can hold the last reference of an index that was already dropped (for
-example by FLUSHALL) when shutdown closes the disk context. Releasing it then
-closed the index against a freed context.
-
-SearchDisk_CloseIndex now takes a shared lifetime lock and skips the close, leaking
-the handle, when the context is already closed; SearchDisk_Close takes it
-exclusively (bounded wait, then leaves the context open). IndexSpec_FreeUnlinkedData
-leaks the spec as well in that case, except in assert builds. Shutdown no longer
-waits for workers; the files left behind are reclaimed by the storage startup
-cleanup.
+Carried from https://github.com/RediSearch/RediSearch/pull/12122
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* [MOD-21503] Unit test the disk index close against the disk context close
+* Stop the sorter and score normalizer on memory pressure
 
-Covers closing an index while the context is open, skipping the close (and leaking
-the handle) once the context is closed, and the context close waiting for an index
-that is mid-close.
+Carried from https://github.com/RediSearch/RediSearch/pull/12123
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* [MOD-21503] Extract the
+* Stop the grouper on memory pressure
 
-**File**: `src/aggregate/aggregate_exec.c` (modified, +6/-0)
-```diff
-@@ -1415,6 +1415,12 @@ void AREQ_Execute_Callback(blockedClientReqCtx *BCRctx) {
- 
- cleanup:
-   RedisModule_FreeThreadSafeContext(outctx);
-+#ifdef ENABLE_ASSERT
-+  // Sync point (debug): the worker is done with the query and about to release its reference to
-+  // the spec, which is the last one if the index was dropped meanwhile. Worker-only: the request
-+  // itself is freed on other threads too.
-+  SyncPoint_Wait(SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE);
-+#endif
-   IndexSpecRef_Release(execution_ref);
-   blockedClientReqCtx_destroy(BCRctx);
- }
-```
+Carried from https://github.com/RediSearch/RediSearch/pull/12124
 
-**File**: `src/debug_commands.h` (modified, +8/-0)
-```diff
-@@ -171,6 +171,14 @@ void StoreResultsDebugCtx_SetPause(bool pause);
- // SYNC_POINT_GC_BEFORE_DELETED_IDS_REMOVE deterministically wakes into the freed DB
- // (use-after-free) when the disk-GC/teardown handshake was missing.
- #define SYNC_POINT_AFTER_DISK_INDEX_CLOSE               "AfterDiskIndexClose"
-+// A query worker about to release its reference to the spec at the end of its job. Lets a test
-+// make the last reference of a dropped index be released after shutdown closed the disk context,
-+// which is when a worker that was still finishing a request does it.
-+#define SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE             "BeforeAreqSpecRelease"
-+// Disk shutdown: parked right after the disk context is closed, after releasing a worker parked
-+// at SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE. Keeps the process alive so that worker finishes its
-+// release; arm it with an auto-release timeout, since the main thread cannot process a SIGNAL.
-+#define SYNC_POINT_AFTER_DISK_CONTEXT_CLOSE             "AfterDiskContextClose"
- // Disk async loader: parked right after a swap-prefetch is issued for a non-resident key and
- // before the worker waits for the completion (RSE redisearch_disk). Lets a test mutate or delete
- // the key inside the async swap window so the callback hits the docid-mismatch / expired-doc path,
-```
+Conflicts with master resolved: master rewrote the GROUPBY key expansion
+(extractGroups recursion became invokeGroupReducers with a combination
+loop), so the per-row expansion checkpoint moved into that loop. A test
+addition conflicted with a neighbouring master test; both are kept.
 
-**File**: `src/notifications.c` (modified, +9/-0)
-```diff
-@@ -746,6 +746,9 @@ static void DeleteDiskIndexesOnShutdown(RedisModuleCtx *ctx) {
- #endif
- }
- 
-+// Workers are not waited for: one that still holds a dropped index (for example after FLUSHALL)
-+// finds the disk context closed when it releases it, and SearchDisk_CloseIndex then leaks the
-+// index instead of closing it. Its files are reclaimed by the startup cleanup of the storage.
- void ShutdownDiskClose(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subevent, void *data) {
-   SlotCleanup_StopDiskJobs();
-   RedisModule_Log(ctx, "notice", "%s", "Begin releasing RediSearch DiskAPI resources on shutdown");
-@@ -763,6 +766,12 @@ void ShutdownDiskClose(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subev
-     DiskGC_UnlockRuns();
-   }
-   SearchDisk_Close(ctx);
-+#ifdef ENABLE_ASSERT
-+  // Lets a worker that holds a dropped index release it now that the context is closed, and keeps
-+  // the process alive long enough for it to do so.
-+  SyncPoint_Signal(SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE);
-+  SyncPoint_Wait(SYNC_POINT_AFTER_DISK_CONTEXT_CLOSE);
-+#endif
-   RedisModule_Log(ctx, "notice", "%s", "End releasing RediSearch DiskAPI resources");
- }
- 
-```
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/search_disk.c` (modified, +49/-8)
-```diff
-@@ -10,6 +10,7 @@
- #include "search_disk.h"
- #include "slot_cleanup.h"
- 
-+#include <pthread.h>
- #include <stdatomic.h>
- #include <stdint.h>
- #include <stdlib.h>
-@@ -35,6 +36,31 @@ RedisSearchDisk *disk_db = NULL;
- 
- static size_t diskMemoryLimitBytes = 0;
- 
-+// Orders SearchDisk_CloseIndex against SearchDisk_Close. A close that can run on any thread (the
-+// last reference of a dropped index may be released by a worker) takes it shared, so closes stay
-+// parallel; closing the shared context takes it exclusive, so no index is mid-close when the
-+// context goes away and none starts after.
-+static pthread_rwlock_t diskLifetimeLock_g = PTHREAD_RWLOCK_INITIALIZER;
-+
-+// Index handles that SearchDisk_CloseIndex could not close because the disk context was already
-+// closed. Kept in a global only so that they stay reachable and leak checkers (LeakSanitizer,
-+// valgrind) do not report an intentional leak at exit.
-+static pthread_mutex_t leakedDiskIndexesLock_g = PTHREAD_MUTEX_INITIALIZER;
-+static RedisSearchDiskIndexSpec **leakedDiskIndexes_g = NULL;
-+static size_t leakedDiskIndexesLen_g = 0;
-+
-+static void SearchDisk_KeepLeakedIndexReachable(RedisSearchDiskIndexSpec *index) {
-+  pthread_mutex_lock(&leakedDiskIndexesLock_g);
-+  RedisSearchDiskIndexSpec **grown =
-+      rm_realloc(leakedDiskIndexes_g, (leakedDiskIndexesLen_g + 1) * sizeof(*grown));
-+  leakedDiskIndexes_g = grown;
-+  leakedDiskIndexes_g[leakedDiskIndexesLen_g++] = index;
-+  pthread_mutex_unlock(&leakedDiskIndexesLock_g);
-+}
-+
-+// Whether the backend supports async I/O, copied from the backend by SearchDisk_CacheAsyncIOSupport.
-+static _Atomic bool asyncIOSupported_g = false;
-+
- static bool SearchDisk_ApplyResourceState(size_t registeredIndexCount) {
-   RS_ASSERT(disk && disk_db && disk->basic.updateMemoryLimit);
-   return disk->basic.updateMemoryLimit(disk_db, diskMemoryLimitBytes, registeredIndexCount);
-@@ -210,6 +236,7 @@ bool SearchDisk_Initialize(RedisModuleCtx *ctx) {
-     RedisModule_Log(ctx, "warning", "Search Disk is enabled but could not be initialized");
-     return false;
-   }
-+  SearchDisk_CacheAsyncIOSupport();
- 
-   // Register BigModule callbacks for disk usage reporting
-   if (!SearchDisk_RegisterBigModuleCallbacks(ctx)) {
-@@ -246,9 +273,12 @@ void SearchDisk_Close(RedisModuleCtx *ctx) {
-       SlotCleanup_StopDiskJobs();
-     }
-     SearchDisk_StopMetrics();
-+    pthread_rwlock_wrlock(&diskLifetimeLock_g);
-     disk->basic.close(ctx, disk_db);
-     disk_db = NULL;
-+    atomic_store(&asyncIOSupported_g, false);
-     diskMemoryLimitBytes = 0;
-+    pthread_rwlock_unlock(&diskLifetimeLock_g);
-   }
- }
- 
-@@ -417,9 +447,19 @@ void SearchDisk_CloseIndexOnMainThread(RedisModuleCtx *ctx, IndexSpec *spec) {
-   }
- }
- 
--void SearchDisk_CloseIndex(RedisSearchDiskIndexSpec *index) {
--    RS_ASSERT(disk_db && index);
--    disk->basic.closeIndexSpec(disk_db, index);
-+bool SearchDisk_CloseIndex(RedisSearchDiskIndexSpec *index) {
-+  RS_ASSERT(index);
-+  pthread_rwlock_rdlock(&diskLifetimeLock_g);
-+  if (!disk_db) {
-+    pthread_rwlock_unlock(&diskLifetimeLock_g);
-+    SearchDisk_KeepLeakedIndexReachable(index);
-+    RedisModule_Log(RSDummyContext, "notice",
-+                    "Skipped closing a disk index released after the disk context was closed");
-+    return false;
-+  }
-+  disk->basic.closeIndexSpec(disk_db, index);
-+  pthread_rwlock_unlock(&diskLifetimeLock_g);
-+  return true;
- }
- 
- void SearchDisk_IndexSpecRdbSave(RedisModuleIO *rdb, RedisSearchDiskIndexSpec *index) {
-@@ -656,12 +696,13 @@ void SearchDisk_FreeAsyncReadPool(RedisSearchDiskAsyncReadPool pool) {
-     }
- }
- 
-+void SearchDisk_CacheAsyncIOSupport() {
-+    atomic_store(&asyncIOSupported_g, disk && disk_db && disk->basic.isAsyncIOSupported(disk_db));
-+}
-+
- bool SearchDisk_IsAsyncIOSupported() {
--    if (!disk || !disk_db) {
--        return false;
--    }
--    // Check if the underlying disk backend supports async I/O
--    return disk->basic.isAsyncIOSupported(disk_db);
-+    // Workers call this while shutdown may close the disk context, so it must not touch disk_db.
-+    return atomic_load(&asyncIOSupported_g);
- }
- 
- void SearchDisk_SetAsyncIOEnabled(bool enabled) {
-```
+* Stop the safe loader on memory pressure
 
-**File**: `src/search_disk.h` (modified, +20/-1)
+Carried from https://github.com/RediSearch/RediSearch/pull/12125
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* Stop the WITHCOUNT depleter and APPLY/FILTER on memory pressure
+
+Carried from https://github.com/RediSearch/RediSearch/pull/12126
+
+Co-Authored-By: Claude
+
+**File**: `src/aggregate/aggregate_exec.c` (modified, +40/-14)
 ```diff
-@@ -138,9 +138,18 @@ void SearchDisk_CloseIndexOnMainThread(RedisModuleCtx *ctx, IndexSpec *spec);
- /**
-  * @brief Close an index, **Important** must be called once and only once for every index
-  *
-+ * Safe to call from any thread, including after the disk context was closed at shutdown: the last
-+ * reference of a dropped index can be released by a worker that outlives it. In that case the index
-+ * is not closed and, if it was marked for deletion, its files are not destroyed. The leftover is
-+ * reclaimed by the startup cleanup of the storage (or, after a hot restart, as an unclaimed
-+ * database), not by this call.
-+ *
-  * @param index Pointer to the index to close
-+ * @return true if the index was closed; false if the disk context was already closed, in which
-+ *         case the index handle is leaked and everything it may reference, such as the owning
-+ *         IndexSpec, must stay allocated
-  */
--void SearchDisk_CloseIndex(RedisSearchDiskIndexSpec *index);
-+bool SearchDisk_CloseIndex(RedisSearchDiskIndexSpec *index);
+@@ -523,17 +523,24 @@ static void AREQ_StoreResults(AREQ *req, SearchResult **results, int rc, cachedV
+   req->base.reply.hasStoredResults = true;
+ }
  
- /**
-  * @brief Save the disk-related data of the index to the rdb file
-@@ -637,6 +646,16 @@ void SearchDisk_FreeAsyncReadPool(RedisSearchDiskAsyncReadPool pool);
-  */
- bool SearchDisk_IsAsyncIOSupported();
+-static int populateReplyWithResults(RedisModule_Reply *reply,
+-  SearchResult **results, AREQ *req, cachedVars *cv, RespSchema *schema) {
+-    // populate the reply with an array containing the serialized results
+-    int len = array_len(results);
+-    array_foreach(results, res, {
++/**
++ * Serializes and frees the buffered `results`. Returns true when memory pressure cut the replay
++ * short; the caller must then end a cursor, which would otherwise resume past the rows left out.
++ */
++static bool populateReplyWithResults(RedisModule_Reply *reply, SearchResult **results, AREQ *req,
++                                     cachedVars *cv, RespSchema *schema) {
++  bool stopped = false;
++  array_foreach(results, res, {
++    stopped = stopped || StoredResults_ShouldStop(&req->base.limits, req->base.reqConfig.oomPolicy,
++                                                  AREQ_QueryProcessingCtx(req)->err);
++    if (!stopped) {
+       serializeResult(req, reply, res, cv, schema);
+-      SearchResult_Destroy(res);
+-      rm_free(res);
+-    });
+-    array_free(results);
+-    return len;
++    }
++    SearchResult_Destroy(res);
++    rm_free(res);
++  });
++  array_free(results);
++  return stopped;
+ }
+ 
+ static void finishSendChunk(AREQ *req, SearchResult **results, SearchResult *r, bool cursor_done) {
+@@ -745,13 +752,28 @@ static bool shouldSetCursorDone(AREQ *req, int rc) {
+   return true;
+ }
  
 +/**
-+ * @brief Reads the backend's async I/O support into the copy SearchDisk_IsAsyncIOSupported returns.
-+ *
-+ * Done once when the disk context opens (SearchDisk_Initialize), since the backend fixes the
-+ * answer then, and workers must not pass the context to the backend while shutdown may free it.
-+ * Tests that install their own context and backend call it after doing so, and again after
-+ * removing them.
++ * Under ON_OOM FAIL a memory stop before replaying buffered rows is the reply's error, so it is
++ * checked before the header. A timeout that stopped the pipeline or fired a blocked-client
++ * callback owns the reply, so it is not second-guessed here.
 + */
-+void SearchDisk_CacheAsyncIOSupport();
++static void stopBeforeReply(AREQ *req, QueryProcessingCtx *qctx, const ChunkSerializeState *state,
++                            int rc) {
++  if (state->results != NULL && !(AREQ_RequestFlags(req) & QEXEC_F_NOROWS) &&
++      (rc == RS_RESULT_OK || rc == RS_RESULT_EOF) && !QueryError_HasError(qctx->err)) {
++    StoredResults_StopBeforeReply(&req->base.limits, req->base.reqConfig.oomPolicy, qctx->err);
++  }
++}
 +
  /**
-  * @brief Enable or disable async I/O globally
-  *
+  * Serializes results and handles the main reply logic for RESP2.
+  * Returns the final rc value and updates state accordingly.
+  */
+ static int serializeAndReplyResults_Resp2(AREQ *req, RedisModule_Reply *reply, ResultProcessor *rp,
+   QueryProcessingCtx *qctx, int rc, size_t limit, cachedVars *cv, ChunkSerializeState *state) {
+ 
++    stopBeforeReply(req, qctx, state, rc);
++
+     // If an error occurred, or a timeout in strict mode - return a simple error
+     if (handleSendChunkError(req, reply, qctx, rc)) {
+       state->cursor_done = true;
+@@ -775,7 +797,7 @@ static int serializeAndReplyResults_Resp2(AREQ *req, RedisModule_Reply *reply, R
+ 
+     // Results buffered by startPipelineCommon
+     if (state->results != NULL) {
+-      populateReplyWithResults(reply, state->results, req, cv, &schema);
++      state->cursor_done |= populateReplyWithResults(reply, state->results, req, cv, &schema);
+       state->results = NULL;
+       goto done_2;
+     }
+@@ -787,7 +809,8 @@ static int serializeAndReplyResults_Resp2(AREQ *req, RedisModule_Reply *reply, R
+       goto done_2;
+     }
+ 
+-    while (--rp->parent->resultLimit && (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
++    while (--rp->parent->resultLimit && !PipelineRead_ShouldStop(rp->parent, &rc) &&
++           (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
+       serializeResult(req, reply, state->r, cv, &schema);
+       SearchResult_Clear(state->r);
+     }
+@@ -990,6 +1013,8 @@ static void finishSendChunkReply_Resp3(AREQ *req, RedisModule_Reply *reply,
+ static int serializeAndReplyResults_Resp3(AREQ *req, RedisModule_Reply *reply, ResultProcessor *rp,
+   QueryProcessingCtx *qctx, int rc, cachedVars *cv, ChunkSerializeState *state) {
+ 
++    stopBeforeReply(req, qctx, state, rc);
++
+     // If an error occurred, or a timeout in strict mode - return a simple error
+     if (handleSendChunkError(req, reply, qctx, rc)) {
+       state->cursor_done = true;
+@@ -1011,7 +1036,7 @@ static int serializeAndReplyResults_Resp3(AREQ *req, RedisModule_Reply *reply, R
+     }
+ 
+     if (state->results != NULL) {
+-      populateReplyWithResults(reply, state->results, req, cv, &schema);
++      state->cursor_done |= populateReplyWithResults(reply, state->results, req, cv, &schema);
+       state->results = NULL;
+     } else {
+       if (rp->parent->resultLimit && rc == RS_RESULT_OK) {
+@@ -1023,7 +1048,8 @@ static int serializeAndReplyResults_Resp3(AREQ *req, RedisModule_Reply *reply, R
+         goto done_3;
+       }
+ 
+-      while (--rp->parent->resultLimit && (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
++      while (--rp->parent->resultLimit && !PipelineRead_ShouldStop(rp->parent, &rc) &&
++             (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
+         serializeResult(req
 ```
 
-**File**: `src/spec.c` (modified, +10/-1)
+**File**: `src/aggregate/aggregate_exec_common.c` (modified, +53/-23)
 ```diff
-@@ -2261,8 +2261,17 @@ static void IndexSpec_FreeUnlinkedData(IndexSpec *spec) {
-   //  Closing here — before any of the trie/dict/lock
-   // teardown below — keeps every field those callbacks might touch valid.
-   if (spec->diskSpec) {
--    SearchDisk_CloseIndex(spec->diskSpec);
-+    const bool closed = SearchDisk_CloseIndex(spec->diskSpec);
-     spec->diskSpec = NULL;
-+    if (!closed) {
-+      // The disk context is gone (shutdown), so the index was leaked instead of closed and its
-+      // background jobs may still call back into this spec. Leak the spec too; the process is
-+      // exiting. Assert builds free it anyway so that leak checkers (valgrind, ASan) stay quiet;
-+      // compactions of a dropped index were already disabled when it was marked for deletion.
-+#ifndef ENABLE_ASSERT
-+      return;
-+#endif
+@@ -17,6 +17,7 @@
+  #include "util/timeout.h"
+  #include "rmalloc.h"
+ #include "query_error_ffi.h"
++#include "query_memory.h"
+ #include "reply.h"
+ #include "rmutil/rm_assert.h"
+ #include "util/arr/arr.h"
+@@ -69,6 +70,49 @@ int ApplyOomStop(const QueryRequestLimits *limits, RSOomPolicy oomPolicy, QueryE
+   return RS_RESULT_EOF;
+ }
+ 
++bool StoredResults_ShouldStop(QueryRequestLimits *limits, RSOomPolicy oomPolicy, QueryError *err) {
++  // Under FAIL StoredResults_StopBeforeReply decided and the replay completes. A stop already
++  // applied while buffering made the held rows the reply, so only a new one cuts.
++  if (oomPolicy == OomPolicy_Fail || QueryRequestLimits_IsBlockedClientTimedOut(limits) ||
++      QueryRequestLimits_IsMemoryStopped(limits) || !QueryMemory_Checkpoint(limits)) {
++    return false;
++  }
++  QueryError_SetQueryOOMWarning(err);
++  return true;
++}
++
++bool StoredResults_StopBeforeReply(QueryRequestLimits *limits, RSOomPolicy oomPolicy,
++                                   QueryError *err) {
++  // A blocked-client timeout's callback owns the reply, as in ApplyOomStop. A stop requested
++  // while buffering was already applied, so only a new one counts here.
++  if (oomPolicy != OomPolicy_Fail || QueryRequestLimits_IsBlockedClientTimedOut(limits) ||
++      QueryRequestLimits_IsMemoryStopped(limits) || !QueryMemory_CheckpointExact(limits)) {
++    return false;
++  }
++  QueryError_SetCode(err, QUERY_ERROR_CODE_OUT_OF_MEMORY);
++  return true;
++}
++
++static bool oomStopKeepsBufferedRows(const QueryRequestLimits *limits, RSOomPolicy oomPolicy) {
++  return QueryRequestLimits_IsMemoryStopped(limits) && oomPolicy != OomPolicy_Fail &&
++         !QueryRequestLimits_IsBlockedClientTimedOut(limits);
++}
++
++bool PipelineRead_ShouldStop(QueryProcessingCtx *qctx, int *rc) {
++  QueryRequestLimits *limits = qctx->limits;
++  if (!QueryMemory_Checkpoint(limits)) {
++    return false;
++  }
++  // Held rows read nothing upstream, so no per-row check there sees a clock deadline: this one
++  // ends the drain on it.
++  if (oomStopKeepsBufferedRows(limits, qctx->oomPolicy) && !QueryRequestLimits_IsTimedOut(limits)) {
++    RP_EndRowSourceOnStop(qctx);
++    return false;
++  }
++  *rc = RS_RESULT_STOPPED;
++  return true;
++}
++
+  void destroyResults(SearchResult **results) {
+    if (results) {
+      for (size_t i = 0; i < array_len(results); i++) {
+@@ -110,14 +154,7 @@ static inline void debugCheckAndPauseAfterAggregateResult(AREQ *areq) {
+ static inline void debugCheckAndPauseAfterAggregateResult(AREQ *areq) {}
+ #endif
+ 
+-static bool oomStopKeepsBufferedRows(const AREQ *areq) {
+-  const QueryRequestLimits *timeout = &areq->base.limits;
+-  return QueryRequestLimits_IsMemoryStopped(timeout) &&
+-         areq->base.reqConfig.oomPolicy != OomPolicy_Fail &&
+-         !QueryRequestLimits_IsBlockedClientTimedOut(timeout);
+-}
+-
+- SearchResult **AggregateResults(ResultProcessor *rp, AREQ *areq, int *rc) {
++ SearchResult **AggregateResults(ResultProcessor *rp, struct AREQ *areq, int *rc) {
+    SearchResult **results = array_new(SearchResult *, 8);
+    SearchResult r = SearchResult_New();
+    while (rp->parent->resultLimit && (*rc = rp->Next(rp, &r)) == RS_RESULT_OK) {
+@@ -131,23 +168,16 @@ static bool oomStopKeepsBufferedRows(const AREQ *areq) {
+      // clean the search result
+      r = SearchResult_New();
+ 
+-     // Honour a memory stop or a main-thread timeout flag at the row
+-     // boundary: buffering stages (safe loader, sorter yield) can keep emitting
+-     // from internal buffers without re-touching upstream's per-row timeout check.
+-     // An OOM stop under ON_OOM RETURN is the exception: those stages then hand
+-     // over the rows they already hold (see RP_StopPolicy), and read nothing new.
+-     if (areq &&
+-         (QueryRequestLimits_IsMemoryStopped(&areq->base.limits) ||
+-          QueryRequestLimits_IsBlockedClientTimedOut(&areq->base.limits)) &&
+-         !oomStopKeepsBufferedRows(areq)) {
++     // Honour a main-thread timeout flag at the row boundary: buffering
++     // stages (safe loader, sorter yield) can keep emitting from internal
++     // buffers without re-touching upstream's per-row timeout check.
++     if (QueryRequestLimits_IsBlockedClientTimedOut(rp->parent->limits)) {
+        *rc = RS_RESULT_STOPPED;
+        break;
+      }
+-     // Rows handed over after an OOM stop read nothing upstream, so no per-row check there sees
+-     // a clock deadline: this one ends the drain on it.
+-     if (areq && oomStopKeepsBufferedRows(areq) &&
+-         QueryRequestLimits_IsTimedOut(&areq->base.limits)) {
+-       *rc = RS_RESULT_STOPPED;
++     // These rows are what fills memory. Not on the row that fills the limit, which would end a
++     // full cursor chunk: startPipelineCommon checks the stop after.
++     if (rp->parent->resultLimit && PipelineRead_ShouldStop(rp->parent, rc)) {
+        break;
+      }
+    }
+@@ -167,7 +197,7 @@ static bool oomStopKeepsBufferedRows(const AREQ *areq) {
+      // same way, except under ON_
+```
+
+**File**: `src/aggregate/aggregate_exec_common.h` (modified, +35/-7)
+```diff
+@@ -42,21 +42,49 @@ void ReplyWithTimeoutError(RedisModule_Reply *reply);
+ int ApplyOomStop(const struct QueryRequestLimits *limits, RSOomPolicy oomPolicy,
+                  QueryError *err, int rc);
+ 
++/**
++ * Per-row memory checkpoint for replaying the rows a finished pipeline buffered. On true the
++ * caller stops replaying; the query OOM warning is then set in `err`. Never an error: the reply
++ * has started. A no-op under ON_OOM FAIL (StoredResults_StopBeforeReply decided), after a
++ * blocked-client timeout, and once the request was memory-stopped while buffering.
++ */
++bool StoredResults_ShouldStop(struct QueryRequestLimits *limits, RSOomPolicy oomPolicy,
++                              QueryError *err);
++
++/**
++ * Exact memory check under ON_OOM FAIL right before the header of a reply that replays buffered
++ * rows: a reply that has started cannot become an error. On a stop `err` gets the OOM error and the
++ * replay must not start. Checks nothing under RETURN (StoredResults_ShouldStop cuts per row), nor
++ * after a blocked-client timeout, whose callback owns the reply.
++ */
++bool StoredResults_StopBeforeReply(struct QueryRequestLimits *limits, RSOomPolicy oomPolicy,
++                                   QueryError *err);
++
++/**
++ * Per-row memory stop check of the loops that read a pipeline's rows (the inline reply loops and
++ * AggregateResults), on `qctx`'s limits. The reply grows the client output buffer, which only the
++ * memory ratio sees, so this is a reply loop's only memory check. On true `rc` is
++ * RS_RESULT_STOPPED, mapped by the caller (ApplyOomStop). An OOM stop under ON_OOM RETURN does not
++ * end the loop: the rows the stages already hold still come, `qctx`'s row source is ended
++ * (RP_EndRowSourceOnStop), and the clock deadline is read here since those rows read nothing
++ * upstream.
++ */
++bool PipelineRead_ShouldStop(struct QueryProcessingCtx *qctx, int *rc);
++
+ void destroyResults(SearchResult **results);
+ 
+-// TODO: replace `areq` with the borrowed atomic timed-out flag once it lives
+-// on QueryProcessingCtx; the AREQ back-pointer is a temporary plumbing
+-// shortcut for the main-thread RETURN-STRICT abort signal.
++/**
++ * Buffers the pipeline's rows until EOF, an error, the result limit or a stop. A stop returns the
++ * rows buffered so far with RS_RESULT_STOPPED in `rc`. `areq` is only for the debug pause.
++ */
+ SearchResult **AggregateResults(ResultProcessor *rp, struct AREQ *areq, int *rc);
+ 
+ typedef struct CommonPipelineCtx {
+   const struct QueryRequestLimits *limits;
+   RSOomPolicy oomPolicy;
+ 
+-  // AREQ for the request being executed; consulted by AggregateResults (and
+-  // its debug pause loop) to observe the request timeout. NULL on paths without
+-  // a single owning AREQ (e.g. hybrid).
+-  // TODO: migrate to a borrowed atomic flag on QueryProcessingCtx.
++  // AREQ for the request being executed; its debug pause loop releases itself
++  // on the request timeout. A subquery AREQ on hybrid.
+   struct AREQ *areq;
+ } CommonPipelineCtx;
+ 
+```
+
+**File**: `src/aggregate/aggregate_request.c` (modified, +0/-5)
+```diff
+@@ -1946,11 +1946,6 @@ int AREQ_BuildPipelineWithAggregationParams(AREQ *req,
+   // Build errors go to the caller's `status`; the running pipeline reports into the request's own
+   // error slot, which the reply phase reads whenever (and on whichever thread) it runs.
+   Pipeline_Initialize(&req->pipeline, &req->base);
+-  if (IsHybrid(req)) {
+-    // The hybrid reply does not map an OOM stop yet, so hybrid pipelines run without memory
+-    // checkpoints: a stop there would reply as a timeout.
+-    req->pipeline.qctx.limits = NULL;
+-  }
+   if (!IsCoordinator(req)) {
+     QueryPipelineParams params = {
+       .common = {
+```
+
+**File**: `src/geometry/rtree.cpp` (modified, +7/-0)
+```diff
+@@ -10,6 +10,7 @@
+ #include "search_ctx.h"
+ #include "iterators_ffi.h"  // NewGeometryQueryIterator
+ #include "rmalloc.h"        // rm_malloc
++#include "query_memory.h"   // QueryMemory_CheckpointExact
+ 
+ #include <string>     // std::string, std::char_traits
+ #include <sstream>    // std::stringstream
+@@ -401,8 +402,14 @@ auto RTree<cs>::query(const RedisSearchCtx *sctx, const FieldFilterContext* filt
+     std::size_t cap = 0;
+     const auto rm_deleter = [](t_docId* p) noexcept { rm_free(p); };
+     std::unique_ptr<t_docId[], decltype(rm_deleter)> ids{nullptr, rm_deleter};
++    QueryRequestLimits* const limits = sctx ? sctx->limits : nullptr;
+     for (const t_docId id : results) {
+       if (num == cap) {
++        // The doubling is the largest allocation here. The request carries the stop, which the
++        // build checkpoint replies.
++        if (limits && QueryMemory_CheckpointExact(limits)) {
++          return NewGeometryQueryIterator(sctx, filterCtx, nullptr, 0, &allocated_);
++        }
+         cap = cap ? cap * 2 : 16;
+         // rm_realloc frees the old block, so release it from the guard first and
+         // re-seat the guard on the new block before any further work can throw.
+```
+
+**File**: `src/hybrid/hybrid_exec.c` (modified, +138/-9)
+```diff
+@@ -255,9 +255,8 @@ static void startPipelineHybrid(HybridRequest *hreq, ResultProcessor *rp, Search
+   CommonPipelineCtx ctx = {
+     .limits = &hreq->base.limits,
+     .oomPolicy = hreq->base.reqConfig.oomPolicy,
+-    // Borrow a subquery AREQ as the tail's row-boundary timeout-flag proxy:
+-    // HybridRequest_PropagateTimeoutToSubqueries marks every subquery AREQ, so
+-    // AggregateResults can bail between rows while draining buffered tail rows.
++    // Only for AggregateResults' debug pause, which a subquery timeout releases:
++    // HybridRequest_PropagateTimeoutToSubqueries marks every subquery AREQ.
+     .areq = hreq->requests[SEARCH_INDEX],
+   };
+ 
+@@ -307,19 +306,123 @@ static void finishSendChunk_HREQ(HybridRequest *hreq, SearchResult **results, Se
+   qctx->skippedResults = 0;
+ }
+ 
++// A subquery checkpoint stopped the request for memory (its own limits carry the stop).
++static bool HybridRequest_HasMemoryStoppedSubquery(HybridRequest *hreq) {
++  for (size_t i = 0; i < hreq->nrequests; ++i) {
++    if (QueryRequestLimits_IsMemoryStopped(&hreq->requests[i]->base.limits)) {
++      return true;
 +    }
-   }
-   if (spec->pendingDiskRdbState) {
-     SearchDisk_FreeRdbState(spec->pendingDiskRdbState);
++  }
++  return false;
++}
++
++// Under FAIL a soft tail error is not selected as fatal, so it must not mask the OOM failure.
++// The tail slot outranks the subquery slots when the fatal error is selected, so an OOM installed
++// on it would hide a sibling subquery's fatal error: returns false then, leaving the slot alone.
++static bool clearSoftTailErrorForOom(HybridRequest *hreq, QueryError *err) {
++  for (size_t i = 0; i < hreq->nrequests; ++i) {
++    if (QueryError_HasError(&hreq->requests[i]->base.reply.err)) {
++      return false;
++    }
++  }
++  if (!HybridRequest_GetFatalError(hreq)) {
++    QueryError_ClearError(err);
++  }
++  return true;
++}
++
++// Maps each stopped subquery's code through ApplyOomStop with that subquery's own limits, which
++// carry its stop and its deadline, so the merger's codes, the cursor reply and the inline reply
++// agree. Returns RS_RESULT_ERROR on an OOM error (set in `err`), RS_RESULT_STOPPED when a subquery
++// still ends on a timeout, and RS_RESULT_EOF otherwise.
++static int HybridRequest_ApplySubqueryOomStops(HybridRequest *hreq, QueryError *err) {
++  int outcome = RS_RESULT_EOF;
++  for (size_t i = 0; i < hreq->nrequests; ++i) {
++    if (hreq->subqueriesReturnCodes[i] != RS_RESULT_STOPPED) {
++      continue;
++    }
++    hreq->subqueriesReturnCodes[i] = ApplyOomStop(
++        &hreq->requests[i]->base.limits, hreq->base.reqConfig.oomPolicy, err, RS_RESULT_STOPPED);
++    if (hreq->subqueriesReturnCodes[i] == RS_RESULT_ERROR) {
++      return RS_RESULT_ERROR;
++    }
++    if (hreq->subqueriesReturnCodes[i] == RS_RESULT_STOPPED) {
++      outcome = RS_RESULT_STOPPED;
++    }
++  }
++  return outcome;
++}
++
++int HybridRequest_ApplyOomStop(HybridRequest *hreq, int rc) {
++  // The timeout callback owns the reply of a blocked-client timeout: no OOM stop, of a subquery or
++  // of the tail, relabels it.
++  if (QueryRequestLimits_IsBlockedClientTimedOut(&hreq->base.limits)) {
++    return rc;
++  }
++  const RSOomPolicy oomPolicy = hreq->base.reqConfig.oomPolicy;
++  QueryError *err = hreq->tailPipeline->qctx.err;
++  const bool tailStopped =
++      rc == RS_RESULT_STOPPED && QueryRequestLimits_IsMemoryStopped(&hreq->base.limits);
++  if (oomPolicy == OomPolicy_Fail &&
++      (tailStopped || HybridRequest_HasMemoryStoppedSubquery(hreq)) &&
++      !clearSoftTailErrorForOom(hreq, err)) {
++    // A subquery's fatal error is the reply's error; the OOM must not take the tail slot over it.
++    return RS_RESULT_ERROR;
++  }
++  if (HybridRequest_ApplySubqueryOomStops(hreq, err) == RS_RESULT_ERROR) {
++    return RS_RESULT_ERROR;
++  }
++  for (size_t i = 0; i < hreq->nrequests; ++i) {
++    // A subquery stage that kept its rows past the stop may hold no more than the merger's
++    // WINDOW takes, so the merger never reads the subquery's stop.
++    // A tail stop before the merger runs does not wait for the depleter threads that write it.
++    if (RS_AtomicBoolLoadRelaxed(&AREQ_QueryProcessingCtx(hreq->requests[i])->oomCut)) {
++      QueryError_SetQueryOOMWarning(err);
++    }
++  }
++  // A tail stage that kept its rows past an OOM stop may fill the pager's LIMIT, so the reply ends
++  // before the stop is read; when no later cursor read reports it, the reply is cut.
++  const bool lastReply =
++      rc == RS_RESULT_EOF || (rc == RS_RESULT_OK && !(hreq->reqflags & QEXEC_F_IS_CURSOR));
++  if (lastReply && oomPolicy != OomPolicy_Fail && hreq->tailPipeline->qctx.oomCut) {
++    QueryError_SetQueryOOMWarning(err);
++  }
++  return ApplyOomStop(&hreq->base.limits, oomPolicy, err, rc);
++}
++
+ static int HREQ_populateReplyWithResults(RedisModule_Reply *reply,
+   SearchResult **results, HybridRequest *hreq, cachedVars *cv) {
+     // populate the reply with an array containing the serialized results
+     int len = array_len(results);
++    bool stopped = false;
+     array_foreach(results, res, {
+-      serializeResult_h
 ```
 
-**File**: `tests/cpptests/test_cpp_disk_close_lifetime.cpp` (added, +154/-0)
+**File**: `src/hybrid/hybrid_exec.h` (modified, +8/-0)
 ```diff
-@@ -0,0 +1,154 @@
+@@ -60,6 +60,14 @@ void sendChunk_ReplyOnly_HybridEmptyResults(RedisModule_Reply *reply, QueryError
+  */
+ void HREQ_StoreResults(HybridRequest *hreq, SearchResult **results, int rc, cachedVars cv);
+ 
++/**
++ * ApplyOomStop for FT.HYBRID: each stopped subquery (its code in subqueriesReturnCodes) goes
++ * through ApplyOomStop with its own limits, then the tail's `rc` with the request's, with the
++ * error or warning on the tail. Does nothing after a blocked-client timeout, whose reply is the
++ * timeout's. Idempotent.
++ */
++int HybridRequest_ApplyOomStop(HybridRequest *hreq, int rc);
++
+ /**
+  * Helper for error handling in coordinator HREQ execution.
+  * For FAIL policy (deferred reply): stores error for reply_callback to handle.
+```
+
+**File**: `src/hybrid/hybrid_request.c` (modified, +6/-5)
+```diff
+@@ -128,15 +128,18 @@ int HybridRequest_BuildDepletionPipeline(HybridRequest *req, bool depleteInBackg
+         if (isProfile) {
+           areq->profileClocks.profilePipelineBuildTime = rs_wall_clock_elapsed_ns(&parseClock);
+         }
+-        // Only FAIL is decided here: the hybrid reply does not map an OOM stop yet, so under
+-        // RETURN a stop requested now would reply as a timeout.
+-        if (rc == REDISMODULE_OK && areq->base.reqConfig.oomPolicy == OomPolicy_Fail) {
++        if (rc == REDISMODULE_OK) {
+           rc = QueryMemory_CheckBeforeExecution(&areq->base.limits, areq->base.reqConfig.oomPolicy,
+                                                 &areq->base.reply.err);
+         }
+         if (rc != REDISMODULE_OK) {
+             break;
+         }
++        // A subquery stopped at build under ON_OOM RETURN reads no row: its depleter, which may
++        // run on another thread, starts only after this.
++        if (QueryRequestLimits_IsMemoryStopped(&areq->base.limits)) {
++          RP_EndRowSourceOnStop(AREQ_QueryProcessingCtx(areq));
++        }
+ 
+         // Obtain the query processing context for the current AREQ
+         QueryProcessingCtx *qctx = AREQ_QueryProcessingCtx(areq);
+@@ -359,8 +362,6 @@ void HybridRequest_Init(HybridRequest *hybridReq, RedisSearchCtx *sctx, AREQ **r
+     hybridReq->tailPipeline = rm_calloc(1, sizeof(Pipeline));
+     AGPLN_Init(&hybridReq->tailPipeline->ap);
+     Pipeline_Initialize(hybridReq->tailPipeline, &hybridReq->base);
+-    // No memory checkpoints in hybrid pipelines (see AREQ_BuildPipelineWithAggregationParams).
+-    hybridReq->tailPipeline->qctx.limits = NULL;
+     QueryRequest_SetEndProcRef(&hybridReq->base, &hybridReq->tailPipeline->qctx.endProc);
+     // Capture the background-scan-OOM warning flag while the spec is guaranteed
+     // alive (main-thread command handling). The reply path reads only this
+```
+
+---
+
+### Incident Patch 2: `c5d6b8dc` (2026-11-30)
+**Commit Message**: [MOD-21416] Store short decimal values exactly in the numeric index to cut its memory (#12441)
+
+* inverted_index_bencher: benchmark whole blocks of realistic numeric values
+
+The per-representation numeric benchmarks group inputs by encoded size, so
+an input moves between groups when the codec changes how it represents it.
+Fixed blocks of money amounts, coordinates, f32-exact values, full-precision
+doubles and timestamps keep the inputs identical across revisions.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* inverted_index: store short decimal floats exactly as scaled integers
+
+Most float values in numeric fields are short decimals (prices, rates,
+coordinates), and almost none of them is exact in an f32, so each costs 8
+bytes. Use the two unused FLOAT header codes for a decimal representation:
+an info byte holding the scale (1-7) and mantissa length, then the trimmed
+mantissa. The encoder picks it only when mantissa / 10^scale reproduces the
+f64 bit for bit and it is shorter than the float it replaces, so stored
+values and query results do not change.
+
+With _NUMERIC_COMPRESS on, an exact decimal also wins over the lossy f32
+when it is shorter, so short decimals now keep th
+
+**File**: `docs/design/sparse_vector_search.md` (modified, +1/-1)
+```diff
+@@ -66,7 +66,7 @@ Sparse vector search is commonly implemented with an **inverted index**: each no
+ - **Dimension space**: the field declares its dimensionality `DIM` at creation, as dense vector fields do. Valid dimension IDs are `0 … DIM−1`, stored as `u32`, so `DIM` is at most 2³². For learned models `DIM` is the model's vocabulary size (e.g., 30522 for BERT-based SPLADE); for hashed vocabularies it is the hash space.
+ - **Hashmap over trie**: dimension IDs are integers, not strings. No prefix matching is needed, so O(1) hashmap lookup is preferred to O(k) trie traversal.
+ - **Hashmap over an array of size `DIM`**: memory grows with the dimensions that actually occur, not with `DIM`. That keeps a large hash space (e.g., 2³²) cheap, and costs little for small vocabularies.
+-- **Numeric encoder reuse**: the existing `Numeric` encoder (`src/redisearch_rs/inverted_index/src/codec/numeric.rs`) stores `(doc_id, float)` pairs with delta-encoded doc IDs. Weights are converted to `f32` before encoding, so the float-compressing variant stores each one losslessly in 4 bytes.
++- **Numeric encoder reuse**: the existing `Numeric` encoder (`src/redisearch_rs/inverted_index/src/codec/numeric.rs`) stores `(doc_id, float)` pairs with delta-encoded doc IDs. Weights are converted to `f32` before encoding, so the float-compressing variant stores each one losslessly, in at most 4 bytes.
+ 
+ ```
+ ┌──────────────────────────────────────────────────────────────────────────┐
+```
+
+**File**: `src/redisearch_rs/inverted_index/src/codec/numeric.rs` (modified, +380/-273)
+```diff
+@@ -19,13 +19,13 @@
+ //! ```text
+ //! ┌─────────────┬─────────────┬─────────────┐
+ //! │ Header      │ Delta       │ Value       │
+-//! │ (1 byte)    │ (0-7 bytes) │ (0-8 bytes) │
++//! │ (1 byte)    │ (0-7 bytes) │ (0-9 bytes) │
+ //! └─────────────┴─────────────┴─────────────┘
+ //! ```
+ //!
+ //! 1. **Header byte** (1 byte) - always present, encodes type information and metadata
+ //! 2. **Delta bytes** (0-7 bytes) - document ID delta from previous record, may be empty
+-//! 3. **Value bytes** (0-8 bytes) - the numeric value if not encoded in header, may be empty
++//! 3. **Value bytes** (0-9 bytes) - the numeric value if not encoded in header, may be empty
+ //!
+ //! ## Header Byte Layout {#header-layout}
+ //! The header, which is the first section, always takes up one byte and is laid out as follows:
+@@ -70,27 +70,44 @@
+ //!      ┌───┬───┬───┐
+ //!      │ F │ N │ I │
+ //!      └───┴───┴───┘
+-//!        │   │   └─── Infinite flag
++//!        │   │   └─── Infinite flag (decimal when F64 is set too)
+ //!        │   └─────── Negative flag
+ //!        └─────────── F64 flag (0=f32, 1=f64)
+ //! ```
+ //!
+-//! These flags allows for the following combinations:
++//! These flags allow for the following combinations:
+ //!
+-//! | F64 | Neg | Inf | Value Bytes | Description  |
+-//! |-----|-----|-----|-------------|--------------|
+-//! | 0   | 0   | 0   | 4           | Positive f32 |
+-//! | 0   | 1   | 0   | 4           | Negative f32 |
+-//! | 1   | 0   | 0   | 8           | Positive f64 |
+-//! | 1   | 1   | 0   | 8           | Negative f64 |
+-//! | 0   | 0   | 1   | 0           | +∞           |
+-//! | 0   | 1   | 1   | 0           | -∞           |
+-//! | 1   | 0   | 1   | 0           | *Unused*     |
+-//! | 1   | 1   | 1   | 0           | *Unused*     |
++//! | F64 | Neg | Inf | Value Bytes | Description      |
++//! |-----|-----|-----|-------------|------------------|
++//! | 0   | 0   | 0   | 4           | Positive f32     |
++//! | 0   | 1   | 0   | 4           | Negative f32     |
++//! | 1   | 0   | 0   | 8           | Positive f64     |
++//! | 1   | 1   | 0   | 8           | Negative f64     |
++//! | 0   | 0   | 1   | 0           | +∞               |
++//! | 0   | 1   | 1   | 0           | -∞               |
++//! | 1   | 0   | 1   | 2-9         | Positive decimal |
++//! | 1   | 1   | 1   | 2-9         | Negative decimal |
+ //!
+-//! Here value bytes indicate how many bytes follow the delta to represent the value.
+-//! This means for f32 values, 4 bytes will follow the delta, and for f64 values, 8 bytes will
+-//! follow. While the infinite flag indicates no value will follow the delta.
++//! Here value bytes is how many bytes follow the delta to represent the value. An f32 or f64
++//! writes its IEEE 754 bytes, an infinity writes none, and a decimal writes an info byte
++//! followed by its mantissa, laid out [below](#decimal-value).
++//!
++//! #### Decimal value bytes {#decimal-value}
++//!
++//! A decimal stores the magnitude as an integer mantissa and a power-of-ten scale, so that
++//! `magnitude = mantissa / 10^scale` reproduces the original `f64` bit for bit. The value
++//! section starts with one info byte, followed by the mantissa in little-endian order with
++//! trailing zero bytes trimmed:
++//!
++//! ```text
++//! Bit:   7   6   5   4   3   2   1   0
++//!      ┌───┬───┐ ┌───┬───┬───┐ ┌───┬───┬───┐
++//!      │ 0 │ 0 │ │   Scale   │ │ Length - 1│
++//!      └───┴───┘ └───┴───┴───┘ └───┴───┴───┘
++//! ```
++//!
++//! The scale is at most [`Decimal::MAX_SCALE`]. An encoder only picks this representation
++//! when it is exact and shorter than the float it would otherwise write.
+ //!
+ //! #### INT_POS Type (10) - Bits 5-7 {#pos-int-type}
+ //!
+@@ -139,6 +156,7 @@
+ //!      │  │   └─ Delta bytes: 1                  (256 = 0x0100)
+ //!      │  └─ Type: INT_POS (10)
+ //!      └─ Value bytes: 1 (001) (ie 2 bytes are used for the value)
++//! ```
+ 
+ use std::io::{Cursor, IoSlice, Read, Write};
+ 
+@@ -168,6 +186,8 @@ impl Numeric {
+ /// Like the base [`Numeric`] encoder, but attempts to compress float values to f32 when possible.
+ /// This is done by checking if the float value can be represented as f32 without loss of precision,
+ /// or if the difference between the f64 and f32 representation is below a certain threshold.
++/// An exact [decimal](self#decimal-value) still wins when it is shorter than that f32, so
++/// short decimals keep their exact value with compression on.
+ #[derive(Debug)]
+ pub struct NumericFloatCompression;
+ 
+@@ -369,155 +389,80 @@ fn encode_value<W: Write + std::io::Seek>(
+     // Trim trailing zeros from delta so that we store as little as possible
+     let end = delta.iter().rposition(|&b| b != 0).map_or(0, |pos| pos + 1);
+     let delta = &delta[..end];
+-    let delta_bytes = delta.len() as _;
+-
+-    let bytes_written = match value {
+-        Value::TinyInteger(i) => {
+-            let header = Header {
+-                delta_bytes,
+-                typ: HeaderType::Tiny(i),
+-            };
+-
+-            write_all_
+```
+
+**File**: `src/redisearch_rs/inverted_index/tests/integration/codec/numeric.rs` (modified, +425/-66)
+```diff
+@@ -388,25 +388,31 @@ fn numeric_neg_int() {
+     }
+ }
+ 
+-/// Tests for float values which should use the [FLOAT header](super#float-type) format.:w
++/// Exact in an `f32`, but needs more decimal places than a decimal can hold.
++const F32_EXACT: f64 = 0.0009765625;
++
++/// Has no short decimal form, so only an `f64` holds it.
++const F64_ONLY: f64 = 0.1 + 0.2;
++
++/// Tests for float values which should use the [FLOAT header](super#float-type) format.
+ #[test]
+ fn numeric_float() {
+     let inputs = [
+         (
+             0,
+-            3.125,
++            F32_EXACT,
+             5,
+             vec![
+                 0b000_01_000, // FLOAT type, !f64, !negative, !infinite, delta_bytes: 0
+-                0,            // Value: 3.125 in IEEE 754 format
++                0,            // Value: 2^-10 in IEEE 754 format
+                 0,
+-                72,
+-                64,
++                128,
++                58,
+             ],
+         ),
+         (
+             72_057_594_037_927_935,
+-            3.125,
++            F32_EXACT,
+             12,
+             vec![
+                 0b000_01_111, // FLOAT type, !f64, !negative, !infinite, delta_bytes: 7
+@@ -417,27 +423,27 @@ fn numeric_float() {
+                 255,
+                 255,
+                 255,
+-                0, // Value: 3.125 in IEEE 754 format
++                0, // Value: 2^-10 in IEEE 754 format
+                 0,
+-                72,
+-                64,
++                128,
++                58,
+             ],
+         ),
+         (
+             0,
+-            -3.125,
++            -F32_EXACT,
+             5,
+             vec![
+                 0b010_01_000, // FLOAT type, !f64, negative, !infinite, delta_bytes: 0
+-                0,            // Value: 3.125 in IEEE 754 format
++                0,            // Value: 2^-10 in IEEE 754 format
+                 0,
+-                72,
+-                64,
++                128,
++                58,
+             ],
+         ),
+         (
+             72_057_594_037_927_935,
+-            -3.125,
++            -F32_EXACT,
+             12,
+             vec![
+                 0b010_01_111, // FLOAT type, !f64, negative, !infinite, delta_bytes: 7
+@@ -448,10 +454,10 @@ fn numeric_float() {
+                 255,
+                 255,
+                 255,
+-                0, // Value: 3.125 in IEEE 754 format
++                0, // Value: 2^-10 in IEEE 754 format
+                 0,
+-                72,
+-                64,
++                128,
++                58,
+             ],
+         ),
+         (
+@@ -502,23 +508,23 @@ fn numeric_float() {
+         ),
+         (
+             0,
+-            3.124,
++            F64_ONLY,
+             9,
+             vec![
+                 0b100_01_000, // FLOAT type, f64, !negative, !infinite, delta_bytes: 0
+-                203,          // Value: 3.124 in IEEE 754 format
+-                161,
+-                69,
+-                182,
+-                243,
+-                253,
+-                8,
+-                64,
++                52,           // Value: 0.1 + 0.2 in IEEE 754 format
++                51,
++                51,
++                51,
++                51,
++                51,
++                211,
++                63,
+             ],
+         ),
+         (
+             72_057_594_037_927_935,
+-            3.124,
++            F64_ONLY,
+             16,
+             vec![
+                 0b100_01_111, // FLOAT type, f64, !negative, !infinite, delta_bytes: 7
+@@ -529,35 +535,35 @@ fn numeric_float() {
+                 255,
+                 255,
+                 255,
+-                203, // Value: 3.124 in IEEE 754 format
+-                161,
+-                69,
+-                182,
+-                243,
+-                253,
+-                8,
+-                64,
++                52, // Value: 0.1 + 0.2 in IEEE 754 format
++                51,
++                51,
++                51,
++                51,
++                51,
++                211,
++                63,
+             ],
+         ),
+         (
+             0,
+-            -3.124,
++            -F64_ONLY,
+             9,
+             vec![
+                 0b110_01_000, // FLOAT type, f64, negative, !infinite, delta_bytes: 0
+-                203,          // Value: -3.124 in IEEE 754 format
+-                161,
+-                69,
+-                182,
+-                243,
+-                253,
+-                8,
+-                64,
++                52,           // Value: 0.1 + 0.2 in IEEE 754 format
++                51,
++                51,
++                51,
++                51,
++                51,
++                211,
++                63,
+             ],
+         ),
+         (
+             72_057_594_037_927_935,
+-            -3.124,
++            -F64_ONLY,
+             16,
+             vec![
+                 0b110_01_111, // FLOAT type, f64, negative, !infinite, delta_bytes: 7
+@@ -568,14 +574,78 @@ fn numeric_float() {
+                 255,
+          
+```
+
+**File**: `src/redisearch_rs/inverted_index_bencher/Cargo.toml` (modified, +4/-0)
+```diff
+@@ -24,6 +24,10 @@ harness = false
+ name = "add_record"
+ harness = false
+ 
++[[bench]]
++name = "numeric_blocks"
++harness = false
++
+ [dependencies]
+ criterion.workspace = true
+ ffi.workspace = true
+```
+
+**File**: `src/redisearch_rs/inverted_index_bencher/benches/numeric_blocks.rs` (added, +136/-0)
+```diff
+@@ -0,0 +1,136 @@
 +/*
 + * Copyright (c) 2006-Present, Redis Ltd.
 + * All rights reserved.
@@ -2172,183 +2818,365 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 + * Licensed under your choice of the Redis Source Available License 2.0
 + * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
 + * GNU Affero General Public License v3 (AGPLv3).
-+ */
++*/
 +
-+#include "gtest/gtest.h"
-+#include "common.h"
-+#include "module.h"
++//! Encodes and decodes whole blocks of realistic numeric values.
++//!
++//! The per-representation benchmarks in `encoding_decoding` group values by their
++//! encoded size, so the same input lands in different groups whenever the codec picks a
++//! different representation for it. These blocks keep the inputs fixed, so a run on one
++//! revision is directly comparable with a run on another.
 +
-+#include <atomic>
-+#include <chrono>
-+#include <future>
-+#include <thread>
++use std::{hint::black_box, io::Cursor, time::Duration};
 +
-+extern "C" {
-+#include "search_disk.h"
-+extern RedisSearchDiskAPI *disk;
-+extern RedisSearchDisk *disk_db;
-+extern bool isFlex;
-+}
-+
-+namespace {
-+
-+// Closing an index must be ordered against closing the shared disk context, because the last
-+// reference of a dropped index can be released by a worker while shutdown closes the context.
-+class DiskCloseLifetimeTest : public ::testing::Test {
-+ protected:
-+  RedisSearchDiskAPI savedApi{};
-+  RedisSearchDiskAPI *savedDisk = nullptr;
-+  RedisSearchDisk *savedDiskDb = nullptr;
-+  bool savedIsFlex = false;
-+  RedisSearchDiskAPI api{};
-+  // Stands in for an index handle; the mock never dereferences it.
-+  int index = 0;
-+
-+  static inline std::atomic<int> closeIndexCalls{0};
-+  static inline std::atomic<int> closeContextCalls{0};
-+  static inline std::atomic<bool> indexClosedBeforeContext{false};
-+  static inline std::atomic<int> asyncIOQueries{0};
-+  static inline std::promise<void> insideClose;
-+  static inline std::shared_future<void> releaseClose;
-+
-+  void SetUp() override {
-+    savedDisk = disk;
-+    savedDiskDb = disk_db;
-+    savedIsFlex = isFlex;
-+    closeIndexCalls = 0;
-+    closeContextCalls = 0;
-+    indexClosedBeforeContext = false;
-+    asyncIOQueries = 0;
-+
-+    api.basic.isAsyncIOSupported = [](RedisSearchDisk *) {
-+      ++asyncIOQueries;
-+      return true;
-+    };
-+    api.basic.closeIndexSpec = [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) {
-+      ++closeIndexCalls;
-+    };
-+    api.basic.close = [](RedisModuleCtx *, RedisSearchDisk *) {
-+      indexClosedBeforeContext = closeIndexCalls > 0;
-+      ++closeContextCalls;
-+    };
-+    api.metrics.stopMetrics = [](RedisSearchDisk *) {};
-+    disk = &api;
-+    disk_db = reinterpret_cast<RedisSearchDisk *>(&api);
-+    // Keeps SearchDisk_Close away from the slot-cleanup jobs, which are not started here.
-+    isFlex = false;
-+  }
-+
-+  void TearDown() override {
-+    disk = savedDisk;
-+    disk_db = savedDiskDb;
-+    isFlex = savedIsFlex;
-+    SearchDisk_CacheAsyncIOSupport();
-+  }
-+
-+  RedisSearchDiskIndexSpec *handle() {
-+    return reinterpret_cast<RedisSearchDiskIndexSpec *>(&index);
-+  }
++use criterion::{BatchSize, Criterion, Throughput, criterion_group, criterion_main};
++use index_result::RSIndexResult;
++use inverted_index::{
++    Decoder, Encoder, IdDelta,
++    numeric::{Numeric, NumericDelta},
 +};
 +
-+TEST_F(DiskCloseLifetimeTest, ClosesTheIndexWhileTheContextIsOpen) {
-+  EXPECT_TRUE(SearchDisk_CloseIndex(handle()));
-+  EXPECT_EQ(closeIndexCalls, 1);
++const BLOCK_ENTRIES: usize = Numeric::RECOMMENDED_BLOCK_ENTRIES as usize;
++
++/// A plain linear congruential generator, hand-rolled rather than taken from `rand` so every
++/// revision benchmarks identical inputs.
++struct Lcg(u64);
++
++impl Lcg {
++    const fn next(&mut self) -> u64 {
++        self.0 = self
++            .0
++            .wrapping_mul(6_364_136_223_846_793_005)
++            .wrapping_add(1_442_695_040_888_963_407);
++        self.0 >> 11
++    }
 +}
 +
-+TEST_F(DiskCloseLifetimeTest, SkipsTheIndexCloseOnceTheContextIsClosed) {
-+  SearchDisk_Close(nullptr);
-+  EXPECT_EQ(closeContextCalls, 1);
-+  EXPECT_EQ(disk_db, nullptr);
++fn datasets() -> Vec<(&'static str, Vec<f64>)> {
++    let mut rng = Lcg(42);
++    let mut block = |f: &mut dyn FnMut(u64) -> f64| -> Vec<f64> {
++        (0..BLOCK_ENTRIES).map(|_| f(rng.next())).collect()
++    };
 +
-+  EXPECT_FALSE(SearchDisk_CloseIndex(handle()));
-+  EXPECT_EQ(closeIndexCalls, 0);
++    vec![
++        // Prices in cents, some of them whole amounts.
++        ("money", block(&mut |r| (r % 10_000) as f64 / 100.0)),
++        // Six-decimal longitudes around New York.
++        (
++            "coordinates",
++            block(&mut |r| (-74_000_000 + (r % 300_000) as i64) as f64 / 1e6),
++        ),
++        // Values exactly representable in an f32.
++        ("eighths", block(&mut |r| (r % 800) as f64 / 8.0)),
++        // Full-precision doubles with no short decimal form.
++        (
++            "random_doubles",
++            block(&mut |r| r as f64 / (1u64 << 53) as f64 * 100.0),
++        ),
++        // Epoch-second timestamps.
++        (
++            "timestamps",
++            block(&mut |r| (1_420_070_400 + r % 30_000_000) as f64),
++        ),
++    ]
 +}
 +
-+// Workers building a query pipeline ask this while shutdown may be freeing the context, so the
-+// backend is asked once, when the context opens, and never through disk_db after that.
-+TEST_F(DiskCloseLifetimeTest, AsyncIOSupportIsReadFromTheBackendOnlyWhenCached) {
-+  EXPECT_FALSE(SearchDisk_IsAsyncIOSupported());
-+  EXPECT_EQ(asyncIOQueries, 0);
-+
-+  SearchDisk_CacheAsyncIOSupport();
-+  EXPECT_EQ(asyncIOQueries, 1);
-+  EXPECT_TRUE(SearchDisk_IsAsyncIOSupported());
-+  EXPECT_TRUE(SearchDisk_IsAsyncIOSupported());
-+  EXPECT_EQ(asyncIOQueries, 1);
++fn encode_block(values: &[f64]) -> Vec<u8> {
++    let mut buffer = Cursor::new(Vec::with_capacity(values.len() * 10));
++    for &value in values {
++        let record = RSIndexResult::build_numeric(value).build();
++        Numeric::encode(&mut buffer, NumericDelta::from_u64(1).unwrap(), &record).unwrap();
++    }
++    buffer.into_inner()
 +}
 +
-+TEST_F(DiskCloseLifetimeTest, AsyncIOSupportIsClearedWhenTheContextIsClosed) {
-+  SearchDisk_CacheAsyncIOSupport();
-+  ASSERT_TRUE(SearchDisk_IsAsyncIOSupported());
++fn benchmark_blocks(c: &mut Criterion) {
++    for (name, values) in datasets() {
++        let encoded = encode_block(&values);
++        println!(
++            "numeric block {name}: {} bytes for {} entries",
++            encoded.len(),
++            values.len()
++        );
 +
-+  SearchDisk_Close(nullptr);
-+  EXPECT_FALSE(SearchDisk_IsAsyncIOSupported());
-+  EXPECT_EQ(asyncIOQueries, 1);
++        let mut group = c.benchmark_group(format!("Numeric Block/{name}"));
++        group.throughput(Throughput::Elements(values.len() as u64));
++
++        group.bench_function("encode", |b| {
++            b.iter_batched_ref(
++                || Cursor::new(Vec::with_capacity(values.len() * 10)),
++                |buffer| {
++                    for &value in &values {
++                        let record = RSIndexResult::build_numeric(value).build();
++                        let written = Numeric::encode(
++                            &mut *buffer,
++                            NumericDelta::from_u64(1).unwrap(),
++                            &record,
++                        )
++                        .unwrap();
++                        black_box(written);
++                    }
++                },
++                BatchSize::SmallInput,
++            );
++        });
++
++        group.bench_function("decode", |b| {
++            b.iter(|| {
++                let mut cursor = Cursor::new(encoded.as_slice());
++                let mut result = RSIndexResult::build_numeric(0.0).build();
++                let mut base = 0;
++                let mut sum = 0.0;
++                for _ in 0..values.len() {
++                    Numeric::decode(&mut cursor, base, &mut result).unwrap();
++                    base = result.doc_id;
++                    sum += result.as_numeric().unwrap();
++                }
++                black_box(sum)
++            });
++        });
++
++        group.finish();
++    }
 +}
 +
-+TEST_F(DiskCloseLifetimeTest, ClosingTheContextWaitsForAnIndexThatIsMidClose) {
-+  insideClose = std::promise<void>();
-+  std::promise<void> release;
-+  releaseClose = release.get_future().share();
-+  api.basic.closeIndexSpec = [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) {
-+    ++closeIndexCalls;
-+    insideClose.set_value();
-+    releaseClose.wait();
-+  };
++criterion_group!(
++    name = benches;
++    config = Criterion::default().measurement_time(Duration::from_secs(3)).warm_up_time(Duration::from_secs(1));
++    targets = benchmark_blocks,
++);
 +
-+  auto closeIndex = std::async(std::launch::async, [&] { return SearchDisk_CloseIndex(handle()); });
-+  insideClose.get_future().wait();
-+
-+  std::atomic<bool> contextClosed{false};
-+  std::thread closeContext([&] {
-+    SearchDisk_Close(nullptr);
-+    contextClosed = true;
-+  });
-+
-+  // The context must stay open for as long as the index close is running.
-+  std::this_thread::sleep_for(std::chrono::milliseconds(100));
-+  EXPECT_FALSE(contextClosed);
-+  EXPECT_EQ(closeContextCalls, 0);
-+
-+  release.set_value();
-+  EXPECT_TRUE(closeIndex.get());
-+  closeContext.join();
-+  EXPECT_TRUE(contextClosed);
-+  EXPECT_EQ(closeContextCalls, 1);
-+  EXPECT_TRUE(indexClosedBeforeContext);
-+}
-+
-+}  // namespace
++criterion_main!(benches);
 ```
 
-**File**: `tests/cpptests/test_cpp_slot_cleanup.cpp` (modified, +3/-0)
+**File**: `src/redisearch_rs/inverted_index_bencher/src/benchers/numeric.rs` (modified, +44/-4)
 ```diff
-@@ -591,6 +591,7 @@ class DiskSlotAsyncVisibilityTest : public DiskSlotVisibilityTest {
-     RSGlobalConfig.diskAsyncReadPoolSize = 8;
-     RSGlobalConfig.diskAsyncReadQueueFactor = 1;
-     api.basic.isAsyncIOSupported = [](RedisSearchDisk *) { return true; };
-+    SearchDisk_CacheAsyncIOSupport();
-     api.docTable.isDocIdDeleted = [](RedisSearchDiskIndexSpec *, t_docId id) {
-       for (const auto deleted : bufferedAsyncPool->deletedIds) {
-         if (deleted == id) return true;
-@@ -666,6 +667,8 @@ class DiskSlotAsyncVisibilityTest : public DiskSlotVisibilityTest {
-     RSGlobalConfig.diskAsyncReadQueueFactor = savedQueueFactor;
-     bufferedAsyncPool = nullptr;
-     DiskSlotVisibilityTest::TearDown();
-+    // The fixture's backend is gone, so the cached answer must not outlive it.
-+    SearchDisk_CacheAsyncIOSupport();
-   }
+@@ -69,6 +69,9 @@ struct BenchGroup {
+     value_size: usize,
+ }
  
-   RedisSearchDiskQueryView *view() {
++/// Zero bytes after each encoded record, more than any decoder reads ahead.
++const PADDING: usize = 16;
++
+ fn generate_test_values() -> Vec<BenchGroup> {
+     let encoding_values = vec![
+         BenchEncodingInputs {
+@@ -126,24 +129,56 @@ fn generate_test_values() -> Vec<BenchGroup> {
+         },
+         BenchEncodingInputs {
+             name: "Float | Small Positive",
+-            values: vec![7.125, 15.75, 42.5],
++            // Exact in an f32 but with no short decimal form.
++            values: vec![0.0009765625, (1.0f32 / 3.0) as f64, 0.1f32 as f64],
+             value_size_fn: |_| 4,
+         },
+         BenchEncodingInputs {
+             name: "Float | Small Negative",
+-            values: vec![-7.125, -15.75, -42.5],
++            values: vec![-0.0009765625, -(1.0f32 / 3.0) as f64, -(0.1f32 as f64)],
+             value_size_fn: |_| 4,
+         },
+         BenchEncodingInputs {
+             name: "Float | Big Positive",
+-            values: vec![1.1, 0.3, 12.999999999999998],
++            values: vec![0.1 + 0.2, std::f64::consts::PI, 12.999999999999998],
+             value_size_fn: |_| 8,
+         },
+         BenchEncodingInputs {
+             name: "Float | Big Negative",
+-            values: vec![-1.1, -0.3, -12.999999999999998],
++            values: vec![-(0.1 + 0.2), -std::f64::consts::PI, -12.999999999999998],
+             value_size_fn: |_| 8,
+         },
++        // A decimal writes an info byte and its trimmed mantissa.
++        BenchEncodingInputs {
++            name: "Float | Decimal Positive",
++            values: vec![0.3, 1.7, 2.5],
++            value_size_fn: |_| 2,
++        },
++        BenchEncodingInputs {
++            name: "Float | Decimal Positive",
++            values: vec![17.05, 99.99, 12.34],
++            value_size_fn: |_| 3,
++        },
++        BenchEncodingInputs {
++            name: "Float | Decimal Positive",
++            values: vec![40.750111, 73.993896, 99.999999],
++            value_size_fn: |_| 5,
++        },
++        BenchEncodingInputs {
++            name: "Float | Decimal Negative",
++            values: vec![-0.3, -1.7, -2.5],
++            value_size_fn: |_| 2,
++        },
++        BenchEncodingInputs {
++            name: "Float | Decimal Negative",
++            values: vec![-17.05, -99.99, -12.34],
++            value_size_fn: |_| 3,
++        },
++        BenchEncodingInputs {
++            name: "Float | Decimal Negative",
++            values: vec![-40.750111, -73.993896, -99.999999],
++            value_size_fn: |_| 5,
++        },
+     ];
+ 
+     let deltas = vec![
+@@ -193,6 +228,11 @@ fn generate_test_values() -> Vec<BenchGroup> {
+                             1 + delta_size + value_size,
+                             "the wrong size calculation is used for group: {name}"
+                         );
++                        // Inside a block most records have bytes after them, which decoders
++                        // may read ahead into; a lone record would time only the path for
++                        // the end of a block.
++                        let mut buffer = buffer;
++                        buffer.resize(buffer.len() + PADDING, 0);
+                         (value, delta, buffer, value_size, delta_size)
+                     })
+                     .fold(
+```
+
+**File**: `src/redisearch_rs/numeric_range_tree/src/index.rs` (modified, +2/-2)
+```diff
+@@ -28,9 +28,9 @@ use rqe_core::DocId;
+ #[cheadergen::config(rename = "InvertedIndexNumeric")]
+ #[derive(Debug)]
+ pub enum NumericIndex {
+-    /// Uncompressed: stores f64 values at full precision (8 bytes).
++    /// Uncompressed: stores every value exactly.
+     Uncompressed(EntriesTrackingIndex<Numeric>),
+-    /// Compressed: attempts to compress f64 → f32 (4 bytes) when precision loss is deemed acceptable.
++    /// Compressed: may store a value as the nearest f32 when the precision loss is acceptable.
+     Compressed(EntriesTrackingIndex<NumericFloatCompression>),
+ }
+ 
+```
+
+**File**: `src/redisearch_rs/sparse_vector_index/src/lib.rs` (modified, +2/-2)
+```diff
+@@ -24,8 +24,8 @@
+ //! - Dimension IDs are integers with no prefix queries, so a hashmap replaces
+ //!   the trie text terms use, and memory grows with the dimensions in use, not
+ //!   with the field's [`dim`](SparseVectorIndex::dim).
+-//! - Weights are `f32`. [`NumericFloatCompression`] stores a value that fits an
+-//!   `f32` exactly in 4 bytes, so they round-trip losslessly.
++//! - Weights are `f32`. [`NumericFloatCompression`] stores any value that fits an
++//!   `f32` exactly, in at most 4 bytes, so they round-trip losslessly.
+ //! - The [`SparseMetric`] is fixed when the field is created. Under
+ //!   [`SparseMetric::Cosine`] every vector is L2-normalized before it is
+ //!   written, so scoring is always a plain dot product.
+```
+
+---
+
+### Incident Patch 3: `cfc81c75` (2026-11-30)
+**Commit Message**: [MOD-20992] Report Flex TAG dictionary memory in FT.INFO (#12656)
+
+* [MOD-20992] Report Flex TAG dictionary memory in FT.INFO
+
+* [MOD-20992] Cover Flex TAG memory in FT.INFO
+
+**File**: `src/info/info_command.c` (modified, +1/-1)
+```diff
+@@ -319,7 +319,7 @@ void fillReplyWithIndexInfo(RedisSearchCtx* sctx, RedisModule_Reply *reply, bool
+   size_t total_ii_blocks = IndexSpec_TotalBlockCount(sp);
+   size_t offset_vecs_size = isDisk ? 0 : sp->stats.offsetVecsSize;
+   size_t sortables_size = isDisk ? 0 : sp->docs.sortablesSize;
+-  size_t tags_overhead = isDisk ? 0 : IndexSpec_collect_tags_overhead(sp);
++  size_t tags_overhead = IndexSpec_collect_tags_overhead(sp);
+   size_t text_overhead = IndexSpec_collect_text_overhead(sp);
+   size_t total_memory = IndexSpec_TotalMemUsage(specForOpeningIndexes, tags_overhead, text_overhead,
+                                                 vector_indexes_size);
+```
+
+**File**: `tests/cpptests/test_cpp_disk_open_fields.cpp` (modified, +56/-0)
+```diff
+@@ -14,6 +14,7 @@
+ #include "query_eval_ffi.h"
+ 
+ extern "C" {
++#include "info/info_command.h"
+ #include "rules.h"
+ #include "search_disk.h"
+ #include "tag_index.h"
+@@ -24,6 +25,7 @@ extern RedisSearchDiskAPI *disk;
+ extern bool isFlex;
+ }
+ 
++#include <optional>
+ #include <string>
+ #include <tuple>
+ #include <vector>
+@@ -759,6 +761,60 @@ TEST_F(DiskSchemaOpenTest, TagValsEnumeratesDiskDictionary) {
+   reply.clear();
+ }
+ 
++TEST_F(DiskSchemaOpenTest, IndexInfoReportsTagDictionaryMemory) {
++  api.docTable.getMaxDocId = [](RedisSearchDiskIndexSpec *) -> t_docId { return 0; };
++  api.metrics.getNumRecords = [](RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
++  api.metrics.getInvertedIndexTotalBlocks = [](RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
++  api.metrics.getInvertedIndexTotalMemory =
++      [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
++  api.metrics.collectIndexMetrics =
++      [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
++  api.metrics.collectInfoIndexMetrics = [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) {
++    return CachedIndexMetrics{};
++  };
++  api.metrics.getCfFieldMetrics = [](const RedisSearchDiskIndexSpec *, t_fieldIndex) {
++    return PerFieldCfDiskMetrics{};
++  };
++
++  QueryError err = QueryError_Default();
++  IndexSpec *withTags = create("info_with_tags", {"tag", "TAG"}, &err);
++  ASSERT_NE(withTags, nullptr) << QueryError_GetUserError(&err);
++  ASSERT_NE(withTags->diskSpec, nullptr);
++  IndexSpec *withoutTags = create("info_without_tags", {"price", "NUMERIC"}, &err);
++  ASSERT_NE(withoutTags, nullptr) << QueryError_GetUserError(&err);
++  ASSERT_NE(withoutTags->diskSpec, nullptr);
++
++  const char *values[] = {"blue", "green"};
++  TagIndex *tag = TagIndex_Open(&withTags->fields[0]);
++  ASSERT_NE(tag, nullptr);
++  TagIndex_Commit(tag, values, std::size(values), &withTags->stats);
++
++  Restore stringHook{RedisModule_ReplyWithSimpleString};
++  Restore doubleHook{RedisModule_ReplyWithDouble};
++  static bool isTagOverheadKey;
++  static std::optional<double> tagOverhead;
++  RedisModule_ReplyWithSimpleString = [](RedisModuleCtx *, const char *value) {
++    isTagOverheadKey = strcmp(value, "tag_overhead_sz_mb") == 0;
++    return REDISMODULE_OK;
++  };
++  RedisModule_ReplyWithDouble = [](RedisModuleCtx *, double value) {
++    if (isTagOverheadKey) {
++      tagOverhead = value;
++    }
++    return REDISMODULE_OK;
++  };
++
++  const auto readTagOverhead = [](const char *index) {
++    isTagOverheadKey = false;
++    tagOverhead.reset();
++    RMCK::ArgvList args(RSDummyContext, "FT.INFO", index);
++    EXPECT_EQ(IndexInfoCommand(RSDummyContext, args.data(), args.size()), REDISMODULE_OK);
++    return tagOverhead;
++  };
++  EXPECT_GT(readTagOverhead("info_with_tags").value_or(-1.0), 0.0);
++  EXPECT_EQ(readTagOverhead("info_without_tags"), 0.0);
++}
++
+ class DiskTagPersistenceTest : public DiskSchemaOpenTest {
+  protected:
+   RedisModuleIO *io = nullptr;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12609** (2026-11-26): [MOD-19636] Remove the unreachable FT.ADD PARTIAL fast path (@eyalrund)
-- **PR #12606** (2026-11-27): [MOD-19852] Count a repeated TAG value once per document in disk index counts (@JoanFM)
-- **PR #12605** (2026-11-26): rust-port: let port plans retire header functions and list the C tests the swap replaces (@gdesmott)
-- **PR #12601** (2026-11-26): [MOD-19622] Reject vector indexes with an unknown SVS compression on load (@eyalrund)
-- **PR #12599** (2026-11-26): [8.8-rse] Fix nightly yield and HNSW checkpoint tests (@redisearch-backport-pull-request[bot])
-- **PR #12598** (2026-11-26): [MOD-21189] Find the heap union's score-skipping pivot without rescanning its children (@JoanFM)
+- **PR #12675** (closed): Restore PAT-backed Git authentication on orb activation (@JonasKruckenberg)
+- **PR #12673** (2026-11-30): rust-port: tighten review of finding dismissals, plans and Miri exclusions (@gdesmott)
+- **PR #12672** (2026-11-30): Share mean installation across VecSim quantizers (@dor-forer)
+- **PR #12670** (closed): [MOD-20175] Port APPLY math functions to Rust (@nonirosenfeldredis)
+- **PR #12660** (2026-11-30): rust-port: avoid false no-progress stops while replacement CI runs (@gdesmott)
+- **PR #12659** (2026-11-30): [MOD-19593] Admit FLOAT64 disk HNSW and add BruteForce stored-vector restore (@alexd-redis)
 
 ---
 
@@ -2368,13 +3196,13 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-21503] Fix a crash at shutdown with disk indexes when a worker still holds 
+## X. [MOD-20696] Stop result buffering, reply loops and FT.HYBRID on memory pressure
 
 **RULE**:
 When implementing operations in `src/aggregate/aggregate_exec.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b9566c47`: [MOD-21503] Fix a crash at shutdown with disk indexes when a worker still holds a dropped index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ad490d9c`: [MOD-20696] Stop result buffering, reply loops and FT.HYBRID on memory pressure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/aggregate/aggregate_exec.c`.
@@ -2382,22 +3210,54 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#ifdef ENABLE_ASSERT
-  // Sync point (debug): the worker is done with the query and about to release its reference to
-  // the spec, which is the last one if the index was dropped meanwhile. Worker-only: the request
-  // itself is freed on other threads too.
-  SyncPoint_Wait(SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE);
-#endif
+/**
+ * Serializes and frees the buffered `results`. Returns true when memory pressure cut the replay
+ * short; the caller must then end a cursor, which would otherwise resume past the rows left out.
+ */
+static bool populateReplyWithResults(RedisModule_Reply *reply, SearchResult **results, AREQ *req,
+                                     cachedVars *cv, RespSchema *schema) {
+  bool stopped = false;
+  array_foreach(results, res, {
+    stopped = stopped || StoredResults_ShouldStop(&req->base.limits, req->base.reqConfig.oomPolicy,
+                                                  AREQ_QueryProcessingCtx(req)->err);
+    if (!stopped) {
+    }
+    SearchResult_Destroy(res);
+    rm_free(res);
+  });
+  array_free(results);
+  return stopped;
+/**
+ * Under ON_OOM FAIL a memory stop before replaying buffered rows is the reply's error, so it is
+ * checked before the header. A timeout that stopped the pipeline or fired a blocked-client
+ * callback owns the reply, so it is not second-guessed here.
+ */
+static void stopBeforeReply(AREQ *req, QueryProcessingCtx *qctx, const ChunkSerializeState *state,
+                            int rc) {
+  if (state->results != NULL && !(AREQ_RequestFlags(req) & QEXEC
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+static int populateReplyWithResults(RedisModule_Reply *reply,
+  SearchResult **results, AREQ *req, cachedVars *cv, RespSchema *schema) {
+    // populate the reply with an array containing the serialized results
+    int len = array_len(results);
+    array_foreach(results, res, {
+      SearchResult_Destroy(res);
+      rm_free(res);
+    });
+    array_free(results);
+    return len;
+      populateReplyWithResults(reply, state->results, req, cv, &schema);
+    while (--rp->parent->resultLimit && (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
+      populateReplyWithResults(reply, state->results, req, cv, &schema);
+      while (--rp->parent->resultLimit && (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b9566c47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ad490d9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

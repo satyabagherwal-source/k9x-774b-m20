@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T18:47:16.393Z",
+  "last_updated": "2026-11-30T18:55:56.122Z",
   "directives": [
     {
       "id": "CD-001",
@@ -85221,6 +85221,57 @@
       "source_repo": "opentofu-opentofu",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BDADC1-test-symlib-fix-testcompile-argument-cou.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-P8CS",
+      "directive_title": "Dropping ClusteredInsert for phylacter::MRUIndexMap",
+      "source_repo": "medialab-xan-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P8CS-dropping-clusteredinsert-for-phylacter-mruindexmap.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-P9LM",
+      "directive_title": "Bump go.temporal.io/testx to 774527c2b",
+      "source_repo": "temporalio-temporal-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P9LM-bump-go-temporal-io-testx-to-774527c2b.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-P5GL",
+      "directive_title": "[MOD-20696] Stop result buffering, reply loops and FT.HYBRID on memory pressure",
+      "source_repo": "RediSearch/RediSearch",
+      "source_commit": "06e4a719",
+      "staged_file": "11_INBOX/candidate-directives/CD-P5GL-mod-20696-stop-result-buffering-reply-loops-and-ft-hybrid-on-memory-pressure.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-5DB466",
+      "directive_title": "Dropping ClusteredInsert for phylacter::MRUIndexMap",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "medialab-xan",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5DB466-dropping-clusteredinsert-for-phylacter-m.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-0B5B47",
+      "directive_title": "Bump go.temporal.io/testx to 774527c2b",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "temporalio-temporal",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0B5B47-bump-go-temporal-io-testx-to-774527c2b.md",
       "staged_date": "2026-11-30"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T18:47:10.315Z",
+  "last_updated": "2026-11-30T18:55:50.507Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1730,14 +1730,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
-      "content_hash": "0cfd6450a865607bc463c0850532545bf7b725c7fc32cc83a08814503154baa6",
-      "verified_at": "2026-11-27T02:26:56.547Z",
+      "content_hash": "3892e7c121ca86dbdd69388aa5906512115a9b2aa53df3a8a30537dd1474fd0d",
+      "verified_at": "2026-11-30T18:55:35.243Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T02:26:56.547Z"
+      "last_updated": "2026-11-30T18:55:35.243Z"
     },
     "mudler/locate-anything.cpp-gguf": {
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "dbe66d7ab4494d103b145db3f4ff32d21a528a9be27da0f807f2048e96b17fc4",
-      "verified_at": "2026-11-28T02:50:16.714Z",
+      "content_hash": "a5c168c539c1289c0325afb0f8a8f1f19875f5156205ee5bd3b0e15e1fa0cfb9",
+      "verified_at": "2026-11-30T18:55:50.506Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T02:50:16.714Z"
+      "last_updated": "2026-11-30T18:55:50.506Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "ccc1d7a7faffcba1a864e3ebb93752c942ff547384f36bdd2477fe16554f7e3e",
-      "verified_at": "2026-11-28T13:39:52.028Z",
+      "content_hash": "9ac0c5a139c393a136db776f623daa5b5eb5e84b728d40790821d6970b93b733",
+      "verified_at": "2026-11-30T18:55:45.630Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T13:39:52.028Z"
+      "last_updated": "2026-11-30T18:55:45.630Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -10431,14 +10431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-medialab-xan",
-      "content_hash": "25d5cb78c6d2e2e2cc1583c24da340b4b44c7934337964d09d78cdeae0266346",
-      "verified_at": "2026-11-28T05:24:45.244Z",
+      "content_hash": "5553bafb611f725303b50e1ebf3ceb2e607f99d68aa1b878b2ab1f3b3421f831",
+      "verified_at": "2026-11-30T18:55:37.745Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T05:24:45.244Z"
+      "last_updated": "2026-11-30T18:55:37.745Z"
     },
     "onejs/one": {
       "repository": "onejs/one",

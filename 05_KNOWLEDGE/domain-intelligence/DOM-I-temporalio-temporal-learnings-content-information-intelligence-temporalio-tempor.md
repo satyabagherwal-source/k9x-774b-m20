@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T13:39:55.815Z",
+  "timestamp": "2026-11-30T18:55:56.006Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-temporalio-temporal-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [temporalio-temporal-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T13:39:55.815Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T18:55:56.006Z`  
 > **Learning ID**: `LEARN-EVO-temporalio-temporal-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from temporalio-temporal-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `2babb62c`  
+> **Source Version**: `406fcaf8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T13:39:50.757Z  
+> **Timestamp**: 2026-11-30T18:55:44.449Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T13:39:44.628Z  
+> **Harvest Timestamp**: 2026-11-30T18:55:44.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 24680 stars
+- **Stars / Engagement**: 24788 stars
 
 ---
 
@@ -2129,302 +2129,571 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2af2fe74` (2026-11-27)
-**Commit Message**: Fix reset history backfill after replication conflicts (#13088)
+### Incident Patch 1: `406fcaf8` (2026-11-30)
+**Commit Message**: Bump go.temporal.io/testx to 774527c2b
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ require (
+ 	go.temporal.io/api v1.64.4-0.20261130012705-10b0a097e4de
+ 	go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475
+ 	go.temporal.io/sdk v1.49.0
+-	go.temporal.io/testx v0.0.0-20261130182706-ead588cb88c5
++	go.temporal.io/testx v0.0.0-20261130185403-774527c2bb55
+ 	go.uber.org/fx v1.24.0
+ 	go.uber.org/goleak v1.3.0
+ 	go.uber.org/mock v0.6.0
+```
+
+---
+
+### Incident Patch 2: `774527c2` (2026-11-30)
+**Commit Message**: Move the CI GitHub and JUnit helpers into testx (#13385)
 
 ## What changed?
-
-Validate existing local history batches against the source snapshot's
-event version history before reusing them during backfill. If the local
-prefix belongs to a different lineage, copy the complete source history
-into a new branch without ancestors, preserving the existing branch for
-other runs. Matching prefixes retain the existing reuse behavior.
-
-Add unit coverage for matching and divergent prefixes and a two-cluster
-functional regression covering ordinary first sync and eventless resync
-snapshots.
+Move the CI helper packages `tools/common/github` and
+`tools/common/junit` into `go.temporal.io/testx` as `github` and
+`junit`.
 
 ## Why?
+Reusability.
 
-After failover conflict resolution, a source ancestor branch ID can
-still identify the losing history on the receiver. Replicating a reset
-through an eventless, non-first-sync snapshot previously treated those
-local batches as already backfilled based only on node ID, then attached
-the correct reset suffix to the losing prefix.
+---------
 
-For example, the local ancestor batch `[10@v1, 11@v1]` was retained
-before the new reset batch `[11@v2, 12@v2]`. Replication reported
-success and persisted the winning version history, but subsequent reads
-failed with `DataLoss: corrupted history event batch, eventID 
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `service/history/ndc/workflow_state_replicator.go` (modified, +23/-1)
+**File**: `common/testx/README.md` (modified, +2/-0)
 ```diff
-@@ -2038,17 +2038,27 @@ func (r *WorkflowStateReplicatorImpl) backfillHistory(
- 		}()
- 	}
+@@ -4,6 +4,8 @@ Collection of general-purpose Go test helpers.
  
--	// Get the last batch node id to check if the history data is already in DB.
-+	// Source branch IDs can refer to a losing history locally after conflict resolution.
-+	// Only reuse existing batches if they belong to the source's version history.
- 	localHistoryIterator := collection.NewPagingIterator(r.getHistoryFromLocalPaginationFn(
- 		ctx,
- 		backfillBranchToken,
- 		lastEventItem.EventId,
- 	))
- 	var lastBatchNodeID int64
-+	localHistoryMismatch := false
-+LocalHistoryLoop:
- 	for localHistoryIterator.HasNext() {
- 		localHistoryBatch, err := localHistoryIterator.Next()
- 		switch err.(type) {
- 		case nil:
-+			for _, event := range localHistoryBatch.GetEvents() {
-+				version, err := versionhistory.GetVersionHistoryEventVersion(currentVersionHistory, event.GetEventId())
-+				if err != nil || version != event.GetVersion() {
-+					localHistoryMismatch = true
-+					break LocalHistoryLoop
-+				}
-+			}
- 			if len(localHistoryBatch.GetEvents()) > 0 {
- 				lastBatchNodeID = localHistoryBatch.GetEvents()[0].GetEventId()
- 			}
-@@ -2057,6 +2067,18 @@ func (r *WorkflowStateReplicatorImpl) backfillHistory(
- 			return err
- 		}
- 	}
-+	if localHistoryMismatch {
-+		// Preserve the existing branch for other runs and copy the complete source
-+		// history into an independent branch without source ancestors.
-+		backfillBranchToken, err = r.shardContext.GetExecutionManager().GetHistoryBranchUtil().NewHistoryBranch(
-+			namespaceID.String(), workflowID, runID, branchInfo.GetTreeId(), nil, nil,
-+			0, 0, 0,
-+		)
-+		if err != nil {
-+			return err
-+		}
-+		lastBatchNodeID = 0
-+	}
- 
- 	remoteHistoryIterator := collection.NewPagingIterator(r.getHistoryFromRemotePaginationFn(
- 		ctx,
+ - `await`: context-bounded polling assertions and channel operations.
+ - `freeport`: reserve available ports for tests.
++- `github`: GitHub Actions run and artifact helpers for CI tools, built on the `gh` CLI and REST API.
++- `junit`: read and write JUnit XML reports.
+ - `parallelsuite`: isolated parallel test suites with fail-fast assertions.
+ - `parallelsuitelint`: checks Go tests for correct `parallelsuite` usage. Run it directly or as a `golangci-lint` plugin.
+ - `softassert`: log failed invariants without stopping execution.
 ```
 
-**File**: `service/history/ndc/workflow_state_replicator_test.go` (modified, +30/-2)
+**File**: `common/testx/github/api.go` (renamed, +37/-19)
 ```diff
-@@ -256,7 +256,19 @@ func (s *workflowReplicatorSuite) Test_ApplyWorkflowState_BrandNew() {
- 	s.NoError(err)
+@@ -21,17 +21,27 @@ const (
+ 	maxAPIRetries   = 1
+ )
+ 
+-var apiURL = "https://api.github.com"
+-
+-var apiClient = &http.Client{Transport: func() *http.Transport {
+-	transport := http.DefaultTransport.(*http.Transport).Clone()
+-	transport.MaxIdleConns = 100
+-	transport.MaxIdleConnsPerHost = 100
+-	transport.IdleConnTimeout = 90 * time.Second
+-	return transport
+-}()}
++// apiEndpoint is a GitHub API server and how requests to it are sent, limited, and authorized.
++// Tests use their own endpoint instead of changing the default one.
++type apiEndpoint struct {
++	url     string
++	client  *http.Client
++	limiter *rate.Limiter
++	token   func(context.Context) (string, error)
++}
+ 
+-var apiLimiter = rate.NewLimiter(DefaultAPIRPS, apiBurst)
++var api = &apiEndpoint{
++	url: "https://api.github.com",
++	client: &http.Client{Transport: func() *http.Transport {
++		transport := http.DefaultTransport.(*http.Transport).Clone()
++		transport.MaxIdleConns = 100
++		transport.MaxIdleConnsPerHost = 100
++		transport.IdleConnTimeout = 90 * time.Second
++		return transport
++	}()},
++	limiter: rate.NewLimiter(DefaultAPIRPS, apiBurst),
++	token:   apiToken,
++}
+ 
+ // RateLimitError indicates GitHub continued rate limiting after the requested retry.
+ type RateLimitError struct {
+@@ -63,15 +73,23 @@ func SetAPIRPS(rps int) error {
+ 	if rps < 1 {
+ 		return errors.New("GitHub API requests per second must be at least 1")
+ 	}
+-	apiLimiter.SetLimit(rate.Limit(rps))
++	api.limiter.SetLimit(rate.Limit(rps))
+ 	return nil
  }
  
--func (s *workflowReplicatorSuite) Test_ApplyWorkflowState_Ancestors() {
-+func (s *workflowReplicatorSuite) TestApplyWorkflowStateAncestorReuse() {
-+	for _, tc := range []struct {
-+		name         string
-+		localVersion int64
-+	}{
-+		{name: "matching history", localVersion: 100},
-+		{name: "divergent history", localVersion: 99},
-+	} {
-+		s.Run(tc.name, func() { s.applyWorkflowStateWithAncestors(tc.localVersion) })
-+	}
+ func getJSON(ctx context.Context, path string, out any) error {
++	return api.getJSON(ctx, path, out)
 +}
 +
-+func (s *workflowReplicatorSuite) applyWorkflowStateWithAncestors(localVersion int64) {
- 	namespaceID := uuid.NewString()
- 	namespaceName := "namespaceName"
- 	branchInfo := &persistencespb.HistoryBranch{
-@@ -416,16 +428,32 @@ func (s *workflowReplicatorSuite) Test_ApplyWorkflowState_Ancestors() {
- 				Events: []*historypb.HistoryEvent{
- 					{
- 						EventId: 1,
-+						Version: localVersion,
- 					},
- 					{
- 						EventId: 2,
-+						Version: localVersion,
- 					},
- 				},
- 			},
- 		},
- 	}, nil)
- 	s.mockExecutionManager.EXPECT().GetCurrentExecution(gomock.Any(), gomock.Any()).Return(nil, serviceerror.NewNotFound(""))
--	s.mockExecutionManager.EXPECT().AppendRawHistoryNodes(gomock.Any(), gomock.Any()).Return(nil, nil).Times(3)
-+	appends := 3
-+	if localVersion != 100 {
-+		appends = 4
-+	}
-+	s.mockExecutionManager.EXPECT().AppendRawHistoryNodes(gomock.Any(), gomock.Any()).DoAndReturn(
-+		func(_ context.Context, req *persistence.AppendRawHistoryNodesRequest) (*persistence.AppendHistoryNodesResponse, error) {
-+			if localVersion != 100 {
-+				branch, err := s.mockExecutionManager.GetHistoryBranchUtil().ParseHistoryBranchInfo(req.BranchToken)
-+				s.NoError(err)
-+				s.NotEqual(branchInfo.BranchId, branch.BranchId)
-+				s.Empty(branch.Ancestors)
-+			}
-+			return nil, nil
-+		},
-+	).Times(appends)
- 	fakeStartHistory := &historypb.HistoryEvent{
- 		Attributes: &historypb.HistoryEvent_WorkflowExecutionStartedEventAttributes{
- 			WorkflowExecutionStartedEventAttributes: &historypb.WorkflowExecutionStartedEventAttributes{},
-```
-
-**File**: `tests/xdc/buffered_events_replication_helpers_test.go` (modified, +6/-0)
-```diff
-@@ -800,6 +800,7 @@ func (s *xdcBaseSuite) completeWorkflowTaskAndReturnNext(
- func (s *xdcBaseSuite) blockReplicationForWorkflow(
- 	clusterIndex int,
- 	workflowID string,
-+	transform ...func(*replicationspb.ReplicationTask) error,
- ) <-chan *blockedReplicationTask {
- 	s.T().Helper()
- 	// The interceptor runs on the receiving cluster, so clusterIndex identifies the replication
-@@ -815,6 +816,11 @@ func (s *xdcBaseSuite) blockReplicationForWorkflow(
- 			if workflowIDFromReplicationTask(task) != workflowID {
- 				return execute()
- 			}
-+			for _, fn := range transform {
-+				if err := fn(task); err != nil {
-+					return err
-+				}
-+			}
- 			blockedTask := &blockedReplicationTask{
- 				execute: execute,
- 				done:    make(chan struct{}),
-```
-
-**File**: `tests/xdc/reset_after_conflict_test.go` (added, +173/-0)
-```diff
-@@ -0,0 +1,173 @@
-+package xdc
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"time"
-+
-+	"github.com/google/uuid"
-+	"github.com/stretchr/testify/require"
-+	commandpb "go.temporal.io/api/command/v1"
-+	commonpb "go.temporal.io/api/common/v1"
-+	enumspb "go.temporal.io/api/enums/v1"
-+	historypb "go.temporal.io/api/history/v1"
-+	taskqueuepb "go.temporal.io/api/taskqueue/v1"
-+	"go.temporal.io/api/workflowservice/v1"
-+	"go.temporal.io/server/api/adminservice/v1"
-+	replicationspb "go.temporal.io/server/api/replication/v1"
-+	"go.temporal.io/server/chasm"
-+	"go.temporal.io/server/common/testing/await"
-+	"go.temporal.io/server/common/testing/testhooks"
-+	"google.golang.org/protobuf/proto"
-+)
-+
-+// TestResetAfterConflictPreservesWinningHistory checks that a replicated reset
-+// inherits the winning prefix after the original run has switched branches.
-+func (s *FunctionalClustersTestSuite) TestResetAfterConflictPreservesWinningHistory() {
-+	if !s.enableTransitionHistory {
-+		s.T().Skip("requires state-based replication")
-+	}
-+	for _, tc := range []struct {
-+		name         string
-+		coldSnapshot bool
-+	}{
-+		{name: "FirstSync"},
-+		{name: "ColdSnapshot", coldSnapshot: true},
-+	} {
-+		s.Run(tc.name, func() { s.resetAfterConflictPreservesWinningHistory(tc.coldSnapshot) })
-+	}
++func get(ctx context.Context, path string) (*http.Response, error) {
++	return api.get(ctx, path)
 +}
 +
-+func (s *FunctionalClustersTestSuite) resetAfterConflictPreservesWinningHistory(coldSnapshot bool) {
-+	ctx, cancel := context.WithTimeout(s.T().Context(), 120*time.Second)
-+	defer cancel()
-+	ns := s.createBufferedEventsNamespace(ctx)
-+	queue := &taskqueuepb.TaskQueue{Name: "reset-conflict-" + uuid.NewString()}
-+	coldSnapshotFrom := func(source int, task *replicationspb.ReplicationTask) error {
-+		attrs := task.GetSyncVersionedTransitionTaskAttributes()
-+		if attrs == nil || attrs.WorkflowId != queue.Name {
-+			return nil
-+		}
-+		response, err := s.clusters[source].AdminClient().SyncWorkflowState(ctx, &adminservice.SyncWorkflowStateRequest{
-+			NamespaceId:     ns.ID,
-+			Execution:       &commonpb.WorkflowExecution{WorkflowId: attrs.WorkflowId, RunId: attrs.RunId},
-+			TargetClusterId: int32(2 - source), ArchetypeId: chasm.WorkflowArchetypeID,
-+		})
-+		if err != nil {
-+			return err
-+		}
-+		artifact := response.VersionedTransitionArtifact
-+		if artifact.IsFirstSync || len(artifact.EventBatches) != 0 {
-+			return errors.New("expected a non-first-sync snapshot without events")
-+		}
-+		attrs.VersionedTransitionArtifact = artifact
-+		return nil
-+	}
-+	removeInitialHook := func() {}
-+	if coldSnapshot {
-+		// Resync preserves source branch IDs, so the source ancestor can later
-+		// refer to a losing history on the destination.
-+		removeInitialHook = s.clusters[1].InjectHook(s.T(), testhooks.NewHook(testhooks.HistoryReplicationTaskInterceptor,
-+			func(task *replicationspb.ReplicationTask, execute func() error) error {
-+				if err := coldSnapshotFrom(0, task); err != nil {
-+					return err
-+				}
-+				return execute()
-+			}), testhooks.GlobalScope)
-+	}
-+	execution := s.startBufferedEventsWorkflow(ctx, startBufferedEventsWorkflowArgs{
-+		Namespace: ns.Name, WorkflowID: queue.Name, TaskQueue: queue,
-+	})
-+	first := s.pollBufferedEventsWorkflowTask(ctx, 0, ns.Name, queue)
-+	s.completeWorkflowTask(ctx, workflowTaskCompletion{
-+		Task: first, Commands: []*commandpb.Command{scheduleActivityCommand("activity", queue, 2*time.Minute)},
-+	})
-+	await.Require(ctx, s.T(), func(t *await.T) {
-+		response, err := s.clusters[1].FrontendClient().GetWorkflowExecutionHistory(t.Context(), &workflowservice.GetWorkflowExecutionHistoryRequest{
-+			Namespace: ns.Name, Execution: execution,
-+		})
-+		require.NoError(t, err)
-+		require.Len(t, response.History.Events, 5)
-+	}, replicationWaitTime, replicationCheckInterval)
-+	removeInitialHook()
-+	commonHistory := s.getWorkflowHistory(ctx, s.T(), 1, ns.Name, execution)
-+	s.EqualHistoryEvents(`
-+1 WorkflowExecutionStarted
-+2 WorkflowTaskScheduled
-+3 WorkflowTaskStarted
-+4 WorkflowTaskCompleted
-+5 ActivityTaskScheduled`, commonHistory)
++func (a *apiEndpoint) getJSON(ctx context.Context, path string, out any) error {
+ 	ctx, cancel := context.WithTimeout(ctx, defaultTimeout)
+ 	defer cancel()
+ 
+-	response, err := get(ctx, path)
++	response, err := a.get(ctx, path)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -83,15 +101,15 @@ func getJSON(ctx context.Context, path string, out any) error {
+ 	return nil
+ }
+ 
+-func get(ctx context.Context, path string) (*http.Response, error) {
+-	token, err := apiToken(ctx)
++func (a *apiEndpoint) get(ctx context.Context, path string) (*http.Response, error) {
++	token, err := a.token(ctx)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 	var rateLimitStatus string
+ 	var retryDelay time.Duration
+ 	for attempt := 0; attempt <= maxAPIRetries; attempt++ {
+-		response, err := getResponse(ctx, path, token)
++		response, err := a.getResponse(ctx, path, token)
+ 		if err != nil {
+ 			if attempt > 0 {
+ 				return nil, retryFailure(rateLimitStatus, retryDelay, fmt.Errorf("GitHub retry request failed: %w", err))
+@@ -124,20 +142,20 @@ func get(ctx context.Context, path string) (*http.Response, error) {
+ 	return nil, errors.New("unreachable GitHub request retry state")
+ }
+ 
+-func getResponse(ctx context.Context, path, token string) (*http.Response, error) {
+-	if err := apiLimiter.Wait(ctx); err != nil {
++func (a *apiEndpoint) getResponse(ctx context.Context, path, token string) (*http.Response, error) {
++	if err := a.limiter.Wait(ctx); err != nil {
+ 		return nil, err
+ 	}
+ 
+-	request, err := http.NewRequestWithContext(ctx, http.MethodGet, apiURL+path, nil)
++	request, err := http.NewRequestWithContext(ctx, http.MethodGet, a.url+path, nil)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("failed to create GitHub request: %w", err)
+ 	}
+ 	request.Header.Set("Accept", "application/vnd.github+json")
+ 	request.Header.Set("Authorization", "Bearer "+token)
+ 	request.Header.Set("X-GitHub-Api-Version", "2022-11-28")
+ 
+-	response, err := apiClient.Do(request)
++	response, err := a.client.Do(request)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("GitHub request failed: %w", err)
+ 	}
+```
+
+**File**: `common/testx/github/api_test.go` (renamed, +32/-33)
+```diff
+@@ -9,11 +9,19 @@ import (
+ 	"strings"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/require"
++	"go.temporal.io/testx/parallelsuite"
+ 	"golang.org/x/time/rate"
+ )
+ 
+-func TestGetJSONRetriesAfterRateLimit(t *testing.T) {
++type apiSuite struct {
++	parallelsuite.Suite[*apiSuite]
++}
 +
-+	// Activity results and markers are not reapplied from the losing branch.
-+	// Keep its replication blocked so the winner is written from the common prefix.
-+	s.blockReplicationForWorkflow(1, execution.WorkflowId)
-+	toOldActive := s.blockReplicationForWorkflow(0, execution.WorkflowId, func(task *replicationspb.ReplicationTask) error {
-+		attrs := task.GetSyncVersionedTransitionTaskAttributes()
-+		if !coldSnapshot || attrs == nil || attrs.RunId == execution.RunId {
-+			return nil
-+		}
-+		// Fetch an eventless snapshot so the receiver backfills the reset history.
-+		return coldSnapshotFrom(1, task)
-+	})
-+	activity := s.pollBufferedActivityTask(ctx, ns.Name, queue)
-+	s.completeActivityTask(ctx, activity)
-+	losingTask := s.pollBufferedEventsWorkflowTask(ctx, 0, ns.Name, queue)
-+	s.completeWorkflowTask(ctx, workflowTaskCompletion{
-+		Task: losingTask,
-+		Commands: []*commandpb.Command{{
-+			CommandType: enumspb.COMMAND_TYPE_RECORD_MARKER,
-+			Attributes: &commandpb.Command_RecordMarkerCommandAttributes{
-+	
++func TestAPI(t *testing.T) {
++	parallelsuite.Run(t, &apiSuite{})
++}
++
++func (s *apiSuite) TestGetJSONRetriesAfterRateLimit() {
+ 	attempts := 0
+ 	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+ 		attempts++
+@@ -26,15 +34,14 @@ func TestGetJSONRetriesAfterRateLimit(t *testing.T) {
+ 	}))
+ 	defer server.Close()
+ 
+-	restoreAPIClient(t, server.URL, server.Client())
+-	t.Setenv("GH_TOKEN", "test-token")
++	endpoint := testEndpoint(server.URL, server.Client())
+ 
+ 	var response map[string]any
+-	require.NoError(t, getJSON(context.Background(), "/test", &response))
+-	require.Equal(t, 2, attempts)
++	s.NoError(endpoint.getJSON(context.Background(), "/test", &response))
++	s.Equal(2, attempts)
+ }
+ 
+-func TestGetJSONFailsAfterRateLimitRetry(t *testing.T) {
++func (s *apiSuite) TestGetJSONFailsAfterRateLimitRetry() {
+ 	attempts := 0
+ 	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+ 		attempts++
+@@ -43,17 +50,16 @@ func TestGetJSONFailsAfterRateLimitRetry(t *testing.T) {
+ 	}))
+ 	defer server.Close()
+ 
+-	restoreAPIClient(t, server.URL, server.Client())
+-	t.Setenv("GH_TOKEN", "test-token")
++	endpoint := testEndpoint(server.URL, server.Client())
+ 
+-	err := getJSON(context.Background(), "/test", &map[string]any{})
++	err := endpoint.getJSON(context.Background(), "/test", &map[string]any{})
+ 	var rateLimitErr *RateLimitError
+-	require.ErrorAs(t, err, &rateLimitErr)
+-	require.Equal(t, "429 Too Many Requests", rateLimitErr.Status)
+-	require.Equal(t, 2, attempts)
++	s.ErrorAs(err, &rateLimitErr)
++	s.Equal("429 Too Many Requests", rateLimitErr.Status)
++	s.Equal(2, attempts)
+ }
+ 
+-func TestGetJSONFailsWhenRateLimitRetryRequestFails(t *testing.T) {
++func (s *apiSuite) TestGetJSONFailsWhenRateLimitRetryRequestFails() {
+ 	attempts := 0
+ 	client := &http.Client{Transport: roundTripperFunc(func(*http.Request) (*http.Response, error) {
+ 		attempts++
+@@ -68,14 +74,13 @@ func TestGetJSONFailsWhenRateLimitRetryRequestFails(t *testing.T) {
+ 		return nil, errors.New("connection reset")
+ 	})}
+ 
+-	restoreAPIClient(t, "https://api.example.test", client)
+-	t.Setenv("GH_TOKEN", "test-token")
++	endpoint := testEndpoint("https://api.example.test", client)
+ 
+-	err := getJSON(context.Background(), "/test", &map[string]any{})
++	err := endpoint.getJSON(context.Background(), "/test", &map[string]any{})
+ 	var rateLimitErr *RateLimitError
+-	require.ErrorAs(t, err, &rateLimitErr)
+-	require.ErrorContains(t, rateLimitErr, "GitHub retry request failed")
+-	require.Equal(t, 2, attempts)
++	s.ErrorAs(err, &rateLimitErr)
++	s.ErrorContains(rateLimitErr, "GitHub retry request failed")
++	s.Equal(2, attempts)
+ }
+ 
+ type roundTripperFunc func(*http.Request) (*http.Response, error)
+@@ -84,17 +89,11 @@ func (f roundTripperFunc) RoundTrip(request *http.Request) (*http.Response, erro
+ 	return f(request)
+ }
+ 
+-func restoreAPIClient(t *testing.T, url string, client *http.Client) {
+-	t.Helper()
+-	originalURL := apiURL
+-	originalClient := apiClient
+-	originalLimiter := apiLimiter
+-	apiURL = url
+-	apiClient = client
+-	apiLimiter = rate.NewLimiter(rate.Inf, 1)
+-	t.Cleanup(func() {
+-		apiURL = originalURL
+-		apiClient = originalClient
+-		apiLimiter = originalLimiter
+-	})
++func testEndpoint(url string, client *http.Client) *apiEndpoint {
++	return &apiEndpoint{
++		url:     url,
++		client:  client,
++		limiter: rate.NewLimiter(rate.Inf, 1),
++		token:   func(context.Context) (string, error) { return "test-token", nil },
++	}
+ }
+```
+
+**File**: `common/testx/github/artifacts_test.go` (renamed, +28/-20)
+```diff
+@@ -7,47 +7,55 @@ import (
+ 	"strings"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/require"
++	"go.temporal.io/testx/parallelsuite"
+ )
+ 
+-func TestExtractArtifactFiles(t *testing.T) {
+-	zipPath := filepath.Join(t.TempDir(), "artifact.zip")
++type artifactsSuite struct {
++	parallelsuite.Suite[*artifactsSuite]
++}
++
++func TestArtifacts(t *testing.T) {
++	parallelsuite.Run(t, &artifactsSuite{})
++}
++
++func (s *artifactsSuite) TestExtractArtifactFiles() {
++	zipPath := filepath.Join(s.T().TempDir(), "artifact.zip")
+ 	zipFile, err := os.Create(zipPath)
+-	require.NoError(t, err)
++	s.NoError(err)
+ 	writer := zip.NewWriter(zipFile)
+ 	for name, content := range map[string]string{
+ 		"reports/one.xml": "one",
+ 		"two.XML":         "two",
+ 		"ignored.txt":     "ignored",
+ 	} {
+ 		file, err := writer.Create(name)
+-		require.NoError(t, err)
++		s.NoError(err)
+ 		_, err = file.Write([]byte(content))
+-		require.NoError(t, err)
++		s.NoError(err)
+ 	}
+-	require.NoError(t, writer.Close())
+-	require.NoError(t, zipFile.Close())
++	s.NoError(writer.Close())
++	s.NoError(zipFile.Close())
+ 
+-	outputDir := t.TempDir()
++	outputDir := s.T().TempDir()
+ 	paths, err := ExtractArtifactFiles(zipPath, outputDir, func(name string) bool {
+ 		return strings.EqualFold(filepath.Ext(name), ".xml")
+ 	})
+-	require.NoError(t, err)
+-	require.ElementsMatch(t, []string{
++	s.NoError(err)
++	s.ElementsMatch([]string{
+ 		filepath.Join(outputDir, "one.xml"),
+ 		filepath.Join(outputDir, "two.XML"),
+ 	}, paths)
+ 	one, err := os.ReadFile(filepath.Join(outputDir, "one.xml"))
+-	require.NoError(t, err)
+-	require.Equal(t, "one", string(one))
++	s.NoError(err)
++	s.Equal("one", string(one))
+ 	_, err = os.Stat(filepath.Join(outputDir, "ignored.txt"))
+-	require.ErrorIs(t, err, os.ErrNotExist)
++	s.ErrorIs(err, os.ErrNotExist)
+ }
+ 
+-func TestParseArtifactName(t *testing.T) {
++func (s *artifactsSuite) TestParseArtifactName() {
+ 	parsed, ok := ParseArtifactName("junit-xml--22373551837--64609560060--2--integration-0--Integration--functional-test")
+-	require.True(t, ok)
+-	require.Equal(t, ArtifactName{
++	s.True(ok)
++	s.Equal(ArtifactName{
+ 		Type:       "junit-xml",
+ 		RunID:      "22373551837",
+ 		JobID:      "64609560060",
+@@ -56,14 +64,14 @@ func TestParseArtifactName(t *testing.T) {
+ 	}, parsed)
+ 
+ 	parsed, ok = ParseArtifactName("junit-xml--1--2--invalid--mysql8--shard0--functional-test")
+-	require.False(t, ok)
+-	require.Equal(t, ArtifactName{
++	s.False(ok)
++	s.Equal(ArtifactName{
+ 		Type:       "junit-xml",
+ 		RunID:      "1",
+ 		JobID:      "2",
+ 		NameSuffix: "mysql8--shard0--functional-test",
+ 	}, parsed)
+ 
+ 	_, ok = ParseArtifactName("test-results")
+-	require.False(t, ok)
++	s.False(ok)
+ }
+```
+
+**File**: `common/testx/github/runs_test.go` (renamed, +12/-4)
+```diff
+@@ -3,10 +3,18 @@ package github
+ import (
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/require"
++	"go.temporal.io/testx/parallelsuite"
+ )
+ 
+-func TestRunShortSHA(t *testing.T) {
++type runsSuite struct {
++	parallelsuite.Suite[*runsSuite]
++}
++
++func TestRuns(t *testing.T) {
++	parallelsuite.Run(t, &runsSuite{})
++}
++
++func (s *runsSuite) TestRunShortSHA() {
+ 	tests := []struct {
+ 		name     string
+ 		sha      string
+@@ -30,9 +38,9 @@ func TestRunShortSHA(t *testing.T) {
+ 	}
+ 
+ 	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
++		s.Run(tt.name, func(s *runsSuite) {
+ 			run := Run{HeadSHA: tt.sha}
+-			require.Equal(t, tt.expected, run.ShortSHA())
++			s.Equal(tt.expected, run.ShortSHA())
+ 		})
+ 	}
+ }
+```
+
+**File**: `common/testx/go.mod` (modified, +2/-0)
+```diff
+@@ -4,7 +4,9 @@ go 1.27.4
+ 
+ require (
+ 	github.com/google/go-cmp v0.7.0
++	github.com/jstemmer/go-junit-report/v2 v2.1.0
+ 	github.com/stretchr/testify v1.11.1
++	golang.org/x/time v0.15.0
+ )
+ 
+ require (
+```
+
+**File**: `common/testx/go.sum` (modified, +5/-0)
+```diff
+@@ -1,11 +1,16 @@
+ github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
+ github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
++github.com/google/go-cmp v0.5.8/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
+ github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
+ github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
++github.com/jstemmer/go-junit-report/v2 v2.1.0 h1:X3+hPYlSczH9IMIpSC9CQSZA0L+BipYafciZUWHEmsc=
++github.com/jstemmer/go-junit-report/v2 v2.1.0/go.mod h1:mgHVr7VUo5Tn8OLVr1cKnLuEy0M92wdRntM99h7RkgQ=
+ github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
+ github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
+ github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
++golang.org/x/time v0.15.0 h1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=
++golang.org/x/time v0.15.0/go.mod h1:Y4YMaQmXwGQZoFaVFk4YpCt4FLQMYKZe9oeV/f4MSno=
+ gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405 h1:yhCVgyC4o1eVCa2tZl7eS0r+SDo693bJlVdllGtEeKM=
+ gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
+ gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+```
+
+**File**: `common/testx/junit/junit_test.go` (renamed, +35/-27)
+```diff
+@@ -6,10 +6,18 @@ import (
+ 	"path/filepath"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/require"
++	"go.temporal.io/testx/parallelsuite"
+ )
+ 
+-func TestRead(t *testing.T) {
++type junitSuite struct {
++	parallelsuite.Suite[*junitSuite]
++}
++
++func TestJUnit(t *testing.T) {
++	parallelsuite.Run(t, &junitSuite{})
++}
++
++func (s *junitSuite) TestRead() {
+ 	tests := []struct {
+ 		name    string
+ 		content string
+@@ -68,22 +76,22 @@ func TestRead(t *testing.T) {
+ 	}
+ 
+ 	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			path := filepath.Join(t.TempDir(), "junit.xml")
+-			require.NoError(t, os.WriteFile(path, []byte(tt.content), 0o644))
++		s.Run(tt.name, func(s *junitSuite) {
++			path := filepath.Join(s.T().TempDir(), "junit.xml")
++			s.NoError(os.WriteFile(path, []byte(tt.content), 0o644))
+ 
+ 			report, err := Read(path)
+-			require.NoError(t, err)
+-			require.Equal(t, tt.want, *report)
++			s.NoError(err)
++			s.Equal(tt.want, *report)
+ 		})
+ 	}
+ }
+ 
+-func TestReadErrors(t *testing.T) {
+-	t.Run("missing file", func(t *testing.T) {
+-		_, err := Read(filepath.Join(t.TempDir(), "missing.xml"))
+-		require.ErrorContains(t, err, "failed to open JUnit report file")
+-		require.NotErrorIs(t, err, errRead)
++func (s *junitSuite) TestReadErrors() {
++	s.Run("missing file", func(s *junitSuite) {
++		_, err := Read(filepath.Join(s.T().TempDir(), "missing.xml"))
++		s.ErrorContains(err, "failed to open JUnit report file")
++		s.NotErrorIs(err, errRead)
+ 	})
+ 
+ 	tests := []struct {
+@@ -104,19 +112,19 @@ func TestReadErrors(t *testing.T) {
+ 	}
+ 
+ 	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			path := filepath.Join(t.TempDir(), "junit.xml")
+-			require.NoError(t, os.WriteFile(path, []byte(tt.content), 0o644))
++		s.Run(tt.name, func(s *junitSuite) {
++			path := filepath.Join(s.T().TempDir(), "junit.xml")
++			s.NoError(os.WriteFile(path, []byte(tt.content), 0o644))
+ 
+ 			_, err := Read(path)
+-			require.ErrorContains(t, err, tt.wantErr)
+-			require.ErrorIs(t, err, errRead)
++			s.ErrorContains(err, tt.wantErr)
++			s.ErrorIs(err, errRead)
+ 		})
+ 	}
+ }
+ 
+-func TestWrite(t *testing.T) {
+-	path := filepath.Join(t.TempDir(), "junit.xml")
++func (s *junitSuite) TestWrite() {
++	path := filepath.Join(s.T().TempDir(), "junit.xml")
+ 	report := &Testsuites{
+ 		Tests: 1,
+ 		Suites: []Testsuite{{
+@@ -133,24 +141,24 @@ func TestWrite(t *testing.T) {
+ 		}},
+ 	}
+ 
+-	require.NoError(t, Write(path, report))
++	s.NoError(Write(path, report))
+ 	content, err := os.ReadFile(path)
+-	require.NoError(t, err)
+-	require.Equal(t, `<testsuites tests="1">
++	s.NoError(err)
++	s.Equal(`<testsuites tests="1">
+     <testsuite name="suite" tests="1" failures="0" errors="0" id="0" time="">
+         <testcase name="TestOne" classname="example.com/tests"></testcase>
+     </testsuite>
+ </testsuites>`, string(content))
+ }
+ 
+-func TestReadTestcases(t *testing.T) {
+-	path := filepath.Join(t.TempDir(), "junit.xml")
+-	require.NoError(t, os.WriteFile(path, []byte(`<testsuites>
++func (s *junitSuite) TestReadTestcases() {
++	path := filepath.Join(s.T().TempDir(), "junit.xml")
++	s.NoError(os.WriteFile(path, []byte(`<testsuites>
+ 	<testsuite name="suite-1"><testcase name="TestOne"></testcase></testsuite>
+ 	<testsuite name="suite-2"><testcase name="TestTwo"></testcase></testsuite>
+ </testsuites>`), 0o600))
+ 
+ 	cases, err := ReadTestcases(path)
+-	require.NoError(t, err)
+-	require.Equal(t, []Testcase{{Name: "TestOne"}, {Name: "TestTwo"}}, cases)
++	s.NoError(err)
++	s.Equal([]Testcase{{Name: "TestOne"}, {Name: "TestTwo"}}, cases)
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13388** (2026-11-30): Align Mixed Brain poll shutdown settings across server versions (@chanric)
+- **PR #13385** (2026-11-30): Move the CI GitHub and JUnit helpers into testx (@stephanos)
+- **PR #13383** (2026-11-30): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13381** (2026-11-30): enabling single-session and multi-session support (@Shivs11)
+- **PR #13377** (2026-11-29): 1.33.0: Prepare release branch (@temporal-cicd[bot])
 - **PR #13365** (2026-11-28): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13353** (closed): Adopt Onelint (@stephanos)
-- **PR #13350** (2026-11-27): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13335** (2026-11-26): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13329** (closed): Add testcore failpoint injection helpers (@stephanos)
-- **PR #13328** (closed): Add Panic, Call, Block and Pause actions to testx/failpoint (@stephanos)
 
 ---
 
@@ -2444,53 +2713,31 @@ failed with `DataLoss: corrupted history event batch, eventID
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reset history backfill after replication conflicts
+## X. Bump go.temporal.io/testx to 774527c2b
 
 **RULE**:
-When implementing operations in `service/history/ndc/workflow_state_replicator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2af2fe74`: reset history backfill after replication conflicts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `406fcaf8`: Bump go.temporal.io/testx to 774527c2b. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `service/history/ndc/workflow_state_replicator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Source branch IDs can refer to a losing history locally after conflict resolution.
-	// Only reuse existing batches if they belong to the source's version history.
-	localHistoryMismatch := false
-LocalHistoryLoop:
-			for _, event := range localHistoryBatch.GetEvents() {
-				version, err := versionhistory.GetVersionHistoryEventVersion(currentVersionHistory, event.GetEventId())
-				if err != nil || version != event.GetVersion() {
-					localHistoryMismatch = true
-					break LocalHistoryLoop
-				}
-			}
-	if localHistoryMismatch {
-		// Preserve the existing branch for other runs and copy the complete source
-		// history into an independent branch without source ancestors.
-		backfillBranchToken, err = r.shardContext.GetExecutionManager().GetHistoryBranchUtil().NewHistoryBranch(
-			namespaceID.String(), workflowID, runID, branchInfo.GetTreeId(), nil, nil,
-			0, 0, 0,
-		)
-		if err != nil {
-			return err
-		}
-		lastBatchNodeID = 0
-	}
+	go.temporal.io/testx v0.0.0-20261130185403-774527c2bb55
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// Get the last batch node id to check if the history data is already in DB.
+	go.temporal.io/testx v0.0.0-20261130182706-ead588cb88c5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2af2fe74` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `406fcaf8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

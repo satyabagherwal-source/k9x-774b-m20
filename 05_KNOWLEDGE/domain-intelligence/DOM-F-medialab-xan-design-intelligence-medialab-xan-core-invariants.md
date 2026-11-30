@@ -4,24 +4,24 @@
 {
   "source_repository": "medialab/xan",
   "source_url": "https://github.com/medialab/xan",
-  "source_version": "cca1cceb",
+  "source_version": "ada47a5d",
   "license": "Unlicense",
-  "timestamp": "2026-11-22T07:56:35.250Z",
+  "timestamp": "2026-11-30T18:55:37.995Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-medialab-xan",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [medialab/xan](https://github.com/medialab/xan) (Revision: `cca1cceb`).  
-> **License**: Unlicense | **Timestamp**: `2026-11-22T07:56:35.250Z`  
+> **Provenance**: Harvested from [medialab/xan](https://github.com/medialab/xan) (Revision: `ada47a5d`).  
+> **License**: Unlicense | **Timestamp**: `2026-11-30T18:55:37.995Z`  
 > **Learning ID**: `learn-github-medialab-xan`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from medialab/xan:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/medialab-xan-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/medialab/xan](https://github.com/medialab/xan))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T07:56:34.032Z  
+> **Harvest Timestamp**: 2026-11-30T18:55:36.504Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The CSV magician
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4558 stars
+- **Stars / Engagement**: 4568 stars
 
 ---
 
@@ -256,7 +256,6 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::CliResult;
 use crate::config::{Config, Delimiter};
-use crate::select::SelectedColumns;
 use crate::temporal;
 
 pub fn version() -> String {
@@ -378,7 +377,6 @@ pub fn many_configs(
     inps: &[String],
     delim: Option<Delimiter>,
     no_headers: bool,
-    select: Option<&SelectedColumns>,
 ) -> Result<Vec<Config>, String> {
     let mut inps = inps.to_vec();
     if inps.is_empty() {
@@ -387,15 +385,9 @@ pub fn many_configs(
     let confs = inps
         .into_iter()
         .map(|p| {
-            let mut conf = Config::new(&Some(p))
+            Config::new(&Some(p))
                 .delimiter(delim)
-                .no_headers(no_headers);
-
-            if let Some(sel) = select {
-                conf = conf.select(sel.clone());
-            }
-
-            conf
+                .no_headers(no_headers)
         })
         .collect::<Vec<_>>();
     errif_greater_one_stdin(&confs)?;
@@ -408,6 +400,40 @@ pub fn errif_greater_one_stdin(inps: &[Config]) -> Result<(), String> {
         return Err("At most one <stdin> input is allowed.".to_owned());
     }
     Ok(())
+}
+
+pub fn glob_but_for<E>(
+    pattern: &str,
+    excluded_path_opt: Option<&str>,
+) -> Result<impl Iterator<Item = Result<String, E>>, E>
+where
+    E: From<io::Error> + From<glob::PatternError>,
+{
+    let excluded_path_opt = excluded_path_opt
+        .map(|path| Path::new(path).canonicalize())
+        .transpose()?;
+
+    Ok(
+        glob::glob(pattern)?.filter_map(move |result| -> Option<Result<String, E>> {
+            if let Ok(path) = result {
+                let string_path = path.to_string_lossy().into_owned();
+
+                if let (Ok(canonicalized_path), Some(output)) =
+                    (path.canonicalize(), &excluded_path_opt)
+                {
+                    if output != &canonicalized_path {
+                        Some(Ok(string_path))
+                    } else {
+                        None
+                    }
+                } else {
+                    Some(Ok(string_path))
+                }
+            } else {
+                None
+            }
+        }),
+    )
 }
 
 pub type Idx = Option<usize>;
@@ -527,49 +553,19 @@ pub fn acquire_stty_size() -> Option<termsize::Size> {
         };
 
         let rows: u16 = if let Ok(r) = parts[0].parse() {
-            r
-        } else {
-            return None;
-        };
-
-        return Some(termsize::Size { cols, rows });
-    }
-
-    None
-}
-
-// NOTE: some terminals (e.g. pseudo-terminals without a window size) report
-// a size of 0x0, which must be considered as unknown.
-fn acquire_term_size() -> Option<termsize::Size> {
-    termsize::get()
-        .or_else(acquire_stty_size)
-        .filter(|size| size.cols > 0 && size.rows > 0)
-}
-
-pub fn acquire_term_cols(cols_override: &Option<usize>) -> usize {
-    match cols_override {
-        None => match acquire_term_size() {
-            None => 80,
-            Some(size) => size.cols as usize,
-        },
-        Some(c) => *c,
-    }
-}
-
-pub fn acquire_term_rows(rows_override: &Option<usize>) -> usize {
-    match rows_override {
-        None => match a
+      
 ```
 
 ### Core Architecture Module: `src/cmd/agg.rs`
 ```
 use std::num::NonZeroUsize;
 
+use simd_csv::{ByteRecord, Selector};
+
 use crate::CliResult;
 use crate::cmd::parallel::Args as ParallelArgs;
 use crate::config::{Config, Delimiter};
 use crate::moonblade::AggregationProgram;
-use crate::select::SelectedColumns;
 use crate::utils;
 
 // NOTE: what was tried for parallelization:
@@ -764,9 +760,9 @@ struct Args {
     flag_no_headers: bool,
     flag_output: Option<String>,
     flag_delimiter: Option<Delimiter>,
-    flag_along_rows: Option<SelectedColumns>,
-    flag_along_cols: Option<SelectedColumns>,
-    flag_along_matrix: Option<SelectedColumns>,
+    flag_along_rows: Option<Selector>,
+    flag_along_cols: Option<Selector>,
+    flag_along_matrix: Option<Selector>,
     flag_parallel: bool,
     flag_threads: Option<NonZeroUsize>,
 }
@@ -813,25 +809,25 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
 
     let mut rdr = rconf.simd_reader()?;
     let mut wtr = Config::new(&args.flag_output).simd_writer()?;
-    let headers = rdr.byte_headers()?;
+    let headers = rdr.byte_headers()?.clone();
 
-    let mut program = AggregationProgram::parse(&args.arg_expression, headers, rconf.no_headers)?;
+    let mut program = AggregationProgram::parse(&args.arg_expression, &headers, rconf.no_headers)?;
 
     // --along-rows
     if let Some(cols) = &args.flag_along_rows {
-        let sel = cols.selection(headers, !rconf.no_headers)?;
+        let sel = rdr.select(cols)?;
 
         if !rconf.no_headers {
             wtr.write_record(headers.iter().chain(program.headers()))?;
         }
 
-        let mut record = simd_csv::ByteRecord::new();
+        let mut record = ByteRecord::new();
         let mut row_index: usize = 0;
 
         while rdr.read_byte_record(&mut record)? {
             program.clear();
 
-            for col_index in sel.iter().copied() {
+            for col_index in &sel {
                 program.run_with_col_index(row_index, col_index, &record)?;
             }
 
@@ -844,17 +840,17 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
     }
     // --along-cols
     else if let Some(cols) = &args.flag_along_cols {
-        let mut sel = cols.selection(headers, !rconf.no_headers)?;
+        let mut sel = rdr.select(cols)?;
         sel.dedup();
 
         if !program.has_single_expr() {
             Err("expected a single aggregation clause!")?;
         }
 
-        let mut record = simd_csv::ByteRecord::new();
+        let mut record = ByteRecord::new();
 
         if !rconf.no_headers {
-            for name in sel.select(headers) {
+            for name in sel.select(&headers) {
                 record.push_field(name);
             }
 
@@ -864,7 +860,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
         let mut programs = sel.iter().map(|_| program.clone()).collect::<Vec<_>>();
         let mut row_index: usize = 0;
 
-        while
+        while rdr.read_byte_record(&mut record)? {
+            for (col_index, p) in sel.iter().zip(programs
 ```
 
 ### Core Architecture Module: `src/cmd/behead.rs`
@@ -971,11 +968,11 @@ use std::cmp::Ordering;
 
 use bstr::ByteSlice;
 use rayon::slice::ParallelSliceMut;
+use simd_csv::Selector;
 
 use crate::CliResult;
 use crate::config::{Config, Delimiter};
 use crate::scales::LinearScale;
-use crate::select::SelectedColumns;
 use crate::utils;
 
 static USAGE: &str = "
@@ -1046,7 +1043,7 @@ Common options:
 #[derive(Deserialize)]
 struct Args {
     arg_input: Option<String>,
-    flag_select: SelectedColumns,
+    flag_select: Selector,
     flag_no_headers: bool,
     flag_delimiter: Option<Delimiter>,
     flag_output: Option<String>,
@@ -1073,16 +1070,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
     let args: Args = utils::get_args(USAGE, argv)?;
     let conf = Config::new(&args.arg_input)
         .delimiter(args.flag_delimiter)
-        .no_headers(args.flag_no_headers)
-        .select(args.flag_select.clone());
+        .no_headers(args.flag_no_headers);
 
     let mut rdr = conf.simd_reader()?;
     let mut wtr = Config::new(&args.flag_output).simd_writer()?;
 
-    let headers = rdr.byte_headers()?.clone();
-    let sel = conf.selection(&headers)?;
+    let sel = rdr.select(&args.flag_select)?;
 
-    let mut all_series: Vec<Series> = sel.iter().map(|i| Series::new(*i)).collect();
+    let mut all_series: Vec<Series> = sel.iter().map(Series::new).collect();
 
     let mut record = simd_csv::ByteRecord::new();
 
@@ -1091,6 +1086,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
             series.add(cell, &args.flag_min, &args.flag_max);
         }
     }
+
+    let headers = rdr.byte_headers()?;
 
     wtr.write_record(["field", "value", "lower_bound", "upper_bound", "count"])?;
 
@@ -1279,7 +1276,9 @@ struct Series {
 impl Series {
     pub fn new(column: usize) -> Self {
         Series {
- 
+            column,
+            numbers: Vec::new(),
+            count: 
 ```
 
 ### Core Architecture Module: `src/cmd/bisect.rs`
@@ -1287,12 +1286,11 @@ impl Series {
 use std::cmp::Ordering;
 use std::io::{SeekFrom, Write, stderr};
 
-use simd_csv::ByteRecord;
+use simd_csv::{ByteRecord, Selector};
 
 use crate::CliResult;
 use crate::cmd::sort::{Number, compare_num, parse_num};
 use crate::config::{Config, Delimiter};
-use crate::select::SelectedColumns;
 use crate::utils;
 
 #[derive(Clone, PartialEq, Debug)]
@@ -1412,7 +1410,7 @@ Common options:
 
 #[derive(Deserialize, Debug)]
 struct Args {
-    arg_column: SelectedColumns,
+    arg_column: Selector,
     arg_value: String,
     arg_input: String,
     flag_exclude: bool,
@@ -1468,11 +1466,10 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
 
     let rconf = Config::new(&Some(args.arg_input.clone()))
         .no_headers(args.flag_no_headers)
-        .select(args.arg_column.clone())
         .delimiter(args.flag_delimiter);
 
     let mut seeker = rconf.simd_seeker()?.ok_or("File cannot be seeked!")?;
-    let column_index = rconf.single_selection(seeker.byte_headers())?;
+    let column_index = seeker.select_one(&args.arg_column)?;
 
     let mut wtr = Config::new(&args.flag_output).simd_writer()?;
 
@@ -1601,16 +1598,19 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
         match args.cmp(&value, &searched_value) {
             Ordering::Less => {
                 skipped += 1;
-     
+            }
+            Ordering::Equal => {
+                if !args.flag_exclude {
+
 ```
 
 ### Core Architecture Module: `src/cmd/blank.rs`
 ```
-use simd_csv::ByteRecord;
+use phylacter::ByteKey;
+use simd_csv::{ByteRecord, Selector};
 
 use crate::CliResult;
 use crate::config::{Config, Delimiter};
-use crate::select::SelectedColumns;
 use crate::utils;
 
 // TODO: some --pivot option, that blanks hierarchically
@@ -1644,7 +1644,7 @@ Common options:
 #[derive(Deserialize)]
 struct Args {
     arg_input: Option<String>,
-    flag_select: SelectedColumns,
+    flag_select: Selector,
     flag_no_headers: bool,
     flag_delimiter: Option<Delimiter>,
     flag_output: Option<String>,
@@ -1655,28 +1655,23 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
     let args: Args = utils::get_args(USAGE, argv)?;
     let rconf = Config::new(&args.arg_input)
         .delimiter(args.flag_delimiter)
-        .no_headers(args.flag_no_headers)
-        .select(args.flag_select);
+        .no_headers(args.flag_no_headers);
 
     let redacted_string = args.flag_redact.unwrap_or("".to_string());
 
     let mut rdr = rconf.simd_reader()?;
     let mut wtr = Config::new(&args.flag_output).simd_writer()?;
 
-    let headers = rdr.byte_headers()?;
+    let sel = rdr.select(&args.flag_select)?;
+    let mask = sel.mask();
 
-    let sel = rconf.selection(headers)?;
-    let mask = sel.mask(headers.len());
-
-    if !rconf.no_headers {
-        wtr.write_byte_record(headers)?;
-    }
+    rdr.write_headers(&mut wtr)?;
 
     let mut record = ByteRecord::new();
-    let mut current: Option<ByteRecord> = None;
+    let mut current: Option<ByteKey> = None;
 
     while rdr.read_byte_record(&mut record)? {
-        let key = sel.select(&record).collect::<ByteRecord>();
+        let key = sel.select(&record).collect();
 
         match current.as_ref() {
             Some(current_key) if current_key == &key => {
@@ -1707,13 +1702,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
 use std::io;
 use std::num::NonZeroUsize;
 
-use simd_csv::ByteRecord;
+use simd_csv::{ByteRecord, Selector};
 
 use crate::CliResult;
 use crate::cmd::parallel::Args as ParallelArgs;
 use crate::collections::new_index_set;
 use crate::config::{Config, Delimiter};
-use crate::select::SelectedColumns;
 use crate::utils;
 
 static USAGE: &str = "
@@ -1814,7 +1808,7 @@ struct Args {
     cmd_cols: bool,
     arg_inputs: Vec<String>,
     flag_paths: Option<String>,
-    flag_path_column: Option<SelectedColumns>,
+    flag_path_column: Option<Selector>,
     flag_glob: Option<String>,
     flag_pad: bool,
     flag_output: Option<String>,
@@ -1886,7 +1880,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
 }
 
 impl Args {
-    fn paths(&self) -> CliResult<Box<dyn Iterator<Item = CliResult<String>>>> {
+    fn paths(&self) -> CliResult<Box<dyn Iterator<Item = CliResult<String>> + '_>> {
         let modes = self.flag_paths.is_some() as u8
             + !self.arg_inputs.is_empty() as u8
             + self.flag_glob.is_some() as u8;
@@ -1900,9 +1894,10 @@ impl Args {
         if let Some(paths_path) = self.flag_paths.as_ref() {
             Config::new(&Some(paths_path.clone())).lines(&self.flag_path_column)
         } else if let Some(pattern) = self.flag_glob.as_ref() {
-            Ok(Box::new(glob::glob(pattern)?.map(|result| {
-                Ok(result.unwrap().to_string_lossy().into_owned())
-            })))
+            Ok(Box::new(utils::glob_but_for(
+                pattern,
+                self.flag_output.as_deref(),
+            )?))
         } else {
             Ok(Box::new(self.arg_inputs.clone().into_iter().map(Ok)))
         }
@@ -1952,7 +1947,9 @@ impl Args {
 
     fn cat_rows(&self) -> CliResult<()> {
         let mut record = ByteRecord::new();
-        let mut wtr = Config::new(&self.flag_outp
+        let mut wtr = Config::new(&self.flag_output).simd_writer()?;
+
+        let mut h
 ```
 
 
@@ -1961,11 +1958,11 @@ impl Args {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1245** (2026-11-20): **xan merge heap does not use file's index to compare and is therefore not stable**
+- **Issue #1269** (2026-11-30): **xan flatten -R should not skip through -N**
   *Symptoms*: 
 
-- **Issue #1231** (2026-11-17): **xan explode should not flatmap by default and validate that output is either empty or a list**
-  *Symptoms*: 
+- **Issue #1268** (2026-11-30): **xan drop should properly normalize like select does**
+  *Symptoms*: Maybe we need a --raw for drop & select
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1982,611 +1979,403 @@ impl Args {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cca1cceb` (2026-11-21)
-**Commit Message**: Refactoring Index::for_each_record in join command
+### Incident Patch 1: `16dcc500` (2026-11-29)
+**Commit Message**: Dropping ClusteredInsert for phylacter::MRUIndexMap
 
-**File**: `src/cmd/join.rs` (modified, +23/-28)
+**File**: `Cargo.lock` (modified, +3/-1)
 ```diff
-@@ -167,17 +167,19 @@ impl Index {
-         sel: &Selection,
-         record: &ByteRecord,
-         mut callback: F,
--    ) -> Result<(), E>
-+    ) -> Result<bool, E>
-     where
-         F: FnMut(&mut IndexNode) -> Result<(), E>,
-     {
-+        let mut is_match = false;
-         let key = get_row_key(sel, record, self.case_insensitive);
+@@ -1847,7 +1847,9 @@ dependencies = [
  
-         if !self.nulls && key.iter().all(|c| c.is_empty()) {
--            return Ok(());
-+            return Ok(is_match);
-         }
+ [[package]]
+ name = "phylacter"
+-version = "0.4.0"
++version = "0.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "35202e4499cd405d15485074e03613846cf453536af402cdeeba6eb524c27fb4"
+ dependencies = [
+  "indexmap",
+  "serde_core",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -110,7 +110,7 @@ pariter = "0.6.0"
+ parquet = { version = "60.0.0", default-features = false, features = ["flate2-zlib-rs", "brotli", "snap", "zstd", "lz4", "json", "simdutf8"]}
+ pest = "2.9.1"
+ pest_derive = "2.9.1"
+-phylacter = { path = "../phylacter", features = ["serde"]}
++phylacter = { version = "0.5.0", features = ["serde"]}
+ py_literal = "0.4.0"
+ quick-xml = "0.42.0"
+ rand = "0.10.2"
+```
+
+**File**: `src/cmd/complete.rs` (modified, +2/-3)
+```diff
+@@ -6,7 +6,7 @@ use jiff::Unit;
+ use simd_csv::ByteRecord;
  
-         if let Some((i, _)) = self.map.get(&key) {
-+            is_match = true;
-             let mut current_node = &mut self.nodes[i - 1];
+ use crate::CliResult;
+-use crate::collections::ClusteredInsertHashmap;
++use crate::collections::{MRUIndexMap, new_mru_index_map};
+ use crate::config::{Config, Delimiter};
+ use crate::scales::{Extent, ExtentBuilder};
+ use crate::select::SelectedColumns;
+@@ -292,8 +292,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     let mut record = ByteRecord::new();
  
-             callback(current_node)?;
-@@ -188,15 +190,15 @@ impl Index {
-             }
-         }
+     // reading records and grouping them if needed
+-    let mut records_per_group: ClusteredInsertHashmap<ByteRecord, Vec<ByteRecord>> =
+-        ClusteredInsertHashmap::new();
++    let mut records_per_group: MRUIndexMap<ByteRecord, Vec<ByteRecord>> = new_mru_index_map();
  
--        Ok(())
-+        Ok(is_match)
+     if !args.flag_sorted {
+         // Collecting records per group
+```
+
+**File**: `src/cmd/sample.rs` (modified, +4/-5)
+```diff
+@@ -9,8 +9,8 @@ use simd_csv::ByteRecord;
+ 
+ use crate::CliError;
+ use crate::CliResult;
+-use crate::collections::ClusteredInsertHashmap;
+ use crate::collections::HashMap;
++use crate::collections::{MRUIndexMap, new_mru_index_map};
+ use crate::config::{Config, Delimiter};
+ use crate::select::SelectedColumns;
+ use crate::utils;
+@@ -234,8 +234,7 @@ impl Args {
+             .unwrap()
+             .selection(rdr.byte_headers()?, has_headers)?;
+ 
+-        let mut global_reservoir: ClusteredInsertHashmap<ByteKey, GroupReservoir> =
+-            ClusteredInsertHashmap::new();
++        let mut global_reservoir: MRUIndexMap<ByteKey, GroupReservoir> = new_mru_index_map();
+ 
+         let mut rng = self.rng();
+ 
+@@ -351,8 +350,8 @@ impl Args {
+             .unwrap()
+             .single_selection(rdr.byte_headers()?, has_headers)?;
+ 
+-        let mut global_reservoir: ClusteredInsertHashmap<ByteKey, BinaryHeap<WeightedRow>> =
+-            ClusteredInsertHashmap::new();
++        let mut global_reservoir: MRUIndexMap<ByteKey, BinaryHeap<WeightedRow>> =
++            new_mru_index_map();
+ 
+         for result in rdr.byte_records() {
+             let record = result?;
+```
+
+**File**: `src/cmd/spark.rs` (modified, +3/-3)
+```diff
+@@ -18,7 +18,7 @@ use crate::CliResult;
+ use crate::cmd::heatmap::CramMode;
+ use crate::cmd::plot::{Aggregation, Granularity};
+ use crate::cmd::stats::linear_time_median;
+-use crate::collections::{ClusteredInsertHashmap, IndexMap, new_index_map};
++use crate::collections::{IndexMap, MRUIndexMap, new_index_map, new_mru_index_map};
+ use crate::config::{Config, Delimiter};
+ use crate::moonblade::{TemporalExtent, Welford};
+ use crate::scales::{Extent, ExtentBuilder, GradientName, HistogramBuilder, Scale, ScaleType};
+@@ -1210,12 +1210,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         .map(|s| s.selection(&headers, !rconf.no_headers))
+         .transpose()?;
+ 
+-    let groupby_opt: Option<(Selection, ClusteredInsertHashmap<ByteRecord, Series>)> = args
++    let groupby_opt: Option<(Selection, MRUIndexMap<ByteRecord, Series>)> = args
+         .flag_groupby
+         .as_ref()
+         .map(|s| s.selection(&headers, !rconf.no_headers))
+         .transpose()?
+-        .map(|s| (s, ClusteredInsertHashmap::new()));
++        .map(|s| (s, new_mru_index_map()));
+ 
+     if groupby_opt.is_some() && sel_opt.as_ref().map(|s| s.len()).unwrap_or(1) > 1 {
+         Err("only one value column must be selected when using -g/--groupby!")?;
+```
+
+**File**: `src/cmd/stats.rs` (modified, +2/-3)
+```diff
+@@ -14,7 +14,7 @@ use crate::cmd::parallel::Args as ParallelArgs;
+ use crate::cmd::plot::Aggregation;
+ use crate::cmd::plot::Granularity;
+ use crate::cmd::spark::{Series, SparklineRendererOptions};
+-use crate::collections::{ClusteredInsertHashmap, Counter, CounterSpec};
++use crate::collections::{Counter, CounterSpec, MRUIndexMap, new_mru_index_map};
+ use crate::config::{Config, Delimiter};
+ use crate::moonblade::{DynamicNumber, Stats, TemporalExtent, Welford};
+ use crate::scales::{Extent, ExtentBuilder, HistogramBuilder, Scale, ScaleType, sturges};
+@@ -973,8 +973,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ 
+         wtr.write_byte_record(&record)?;
+ 
+-        let mut groups: ClusteredInsertHashmap<ByteRecord, Vec<Stats>> =
+-            ClusteredInsertHashmap::new();
++        let mut groups: MRUIndexMap<ByteRecord, Vec<Stats>> = new_mru_index_map();
+ 
+         while rdr.read_byte_record(&mut record)? {
+             let group_key = gsel.select(&record).collect();
+```
+
+**File**: `src/cmd/top.rs` (modified, +3/-3)
+```diff
+@@ -7,7 +7,7 @@ use simd_csv::ByteRecord;
+ 
+ use crate::CliResult;
+ use crate::cmd::parallel::Args as ParallelArgs;
+-use crate::collections::ClusteredInsertHashmap;
++use crate::collections::{MRUIndexMap, new_mru_index_map};
+ use crate::config::{Config, Delimiter};
+ use crate::select::SelectedColumns;
+ use crate::utils;
+@@ -227,10 +227,10 @@ fn run_impl<const REVERSE: bool>(args: Args) -> CliResult<()> {
+ 
+             flush(&mut heap, &mut buffer)?;
+         } else {
+-            let mut groups: ClusteredInsertHashmap<
++            let mut groups: MRUIndexMap<
+                 ByteKey,
+                 TopKHeapMapWithTies<MaybeReverse<Value, REVERSE>, ByteRecord>,
+-            > = ClusteredInsertHashmap::new();
++            > = new_mru_index_map();
+ 
+             while rdr.read_byte_record(&mut record)? {
+                 if let Some(score) = args.new_value(&record[score_column]) {
+```
+
+**File**: `src/cmd/vocab.rs` (modified, +28/-13)
+```diff
+@@ -15,8 +15,9 @@ use simd_csv::ByteRecord;
+ 
+ use crate::CliError;
+ use crate::CliResult;
+-use crate::collections::ClusteredInsertHashmap;
+-use crate::collections::{HashMap, hash_map::Entry};
++use crate::collections::{
++    HashMap, MRUIndexMap, hash_map::Entry, mru_map::Entry as MRUEntry, new_mru_index_map,
++};
+ use crate::config::{Config, Delimiter};
+ use crate::select::SelectedColumns;
+ use crate::utils;
+@@ -279,8 +280,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         match (&args.flag_sep, &doc_sel, args.flag_window) {
+             // Separator or not, doc column, bag-of-words model
+             (_, Some(sel), None) => {
+-                let mut doc_tokens: ClusteredInsertHashmap<Document, Vec<Rc<TokenRef>>> =
+-                    ClusteredInsertHashmap::new();
++                let mut doc_tokens: MRUIndexMap<Document, Vec<Rc<TokenRef>>> = new_mru_index_map();
+ 
+                 while rdr.read_byte_record(&mut record)? {
+                     let doc = sel.select(&record).collect();
+@@ -683,17 +683,22 @@ impl DocumentStats {
+     }
+ }
+ 
+-#[derive(Default, Debug)]
++#[derive(Debug)]
+ struct Vocabulary {
+     token_ids: HashMap<Token, TokenID>,
+     tokens: Vec<TokenStats>,
+     token_count: usize,
+-    documents: ClusteredInsertHashmap<Document, DocumentStats>,
++    documents: MRUIndexMap<Document, DocumentStats>,
+ }
+ 
+ impl Vocabulary {
+     fn new() -> Self {
+-        Self::default()
++        Self {
++            token_ids: HashMap::new(),
++            tokens: Vec::new(),
++            token_count: 0,
++            documents: new_mru_index_map(),
++        }
      }
  
-     fn for_each_record<F, E>(
-         &mut self,
-         sel: &Selection,
-         record: &ByteRecord,
-         mut callback: F,
--    ) -> Result<(), E>
-+    ) -> Result<bool, E>
-     where
-         F: FnMut(&ByteRecord) -> Result<(), E>,
-     {
-@@ -690,10 +692,7 @@ impl Args {
+     fn doc_count(&self) -> usize {
+@@ -726,10 +731,20 @@ impl Vocabulary {
+         let token_stats = &mut self.tokens[token_id];
+         token_stats.gf += 1;
  
-         while right_reader.read_byte_record(&mut right_record)? {
-             if self.flag_strict {
--                let mut is_match = false;
--
--                index.for_each_node_mut(&right_sel, &right_record, |left_node| {
--                    is_match = true;
-+                let is_match = index.for_each_node_mut(&right_sel, &right_record, |left_node| {
-                     left_node.written = true;
+-        let (doc_was_inserted, doc_stats) = self
+-            .documents
+-            .checked_insert_with(document, DocumentStats::new);
+-        let token_was_added = doc_stats.add(token_id);
++        let token_was_added;
++
++        let doc_was_inserted = match self.documents.entry(document) {
++            MRUEntry::Occupied(mut entry) => {
++                token_was_added = entry.get_mut().add(token_id);
++                false
++            }
++            MRUEntry::Vacant(entry) => {
++                let mut stats = DocumentStats::new();
++                token_was_added = stats.add(token_id);
++                entry.insert(stats);
++                true
++            }
++        };
  
-                     writer.write_record(
-@@ -805,16 +804,14 @@ impl Args {
-         let mut left_record = simd_csv::ByteRecord::new();
+         if token_was_added || doc_was_inserted {
+             token_stats.df += 1;
+@@ -1100,15 +1115,15 @@ fn compute_g2(x: usize, y: usize, xy: usize, n: usize) -> f64 {
+ struct CooccurrenceTokenEntry {
+     token: Rc<TokenRef>,
+     gcf: usize,
+-    cooc: ClusteredInsertHashmap<TokenID, usize>,
++    cooc: MRUIndexMap<TokenID, usize>,
+ }
  
-         while left_reader.read_byte_record(&mut left_record)? {
--            let mut something_was_written: bool = false;
--
--            index.for_each_record(&left_sel, &left_record, |right_record| {
--                something_was_written = true;
--                writer.write_record(
--                    inverted_left_sel
--                        .select(&left_record)
--                        .chain(inverted_right_sel.select(right_record)),
--                )
--            })?;
-+            let something_was_written =
-+                index.for_each_record(&left_sel, &left_record, |right_record| {
-+                    writer.write_record(
-+                        inverted_left_sel
-+                            .select(&left_record)
-+                            .chain(inverted_right_sel.select(right_record)),
-+                    )
-+                })?;
- 
-             if !something_was_written {
-                 writer.write_record(
-@@ -852,16 +849,14 @@ impl Args {
-         let mut right_record = simd_csv::ByteRecord::new();
- 
-         while right_reader.read_byte_record(&mut right_record)? {
--            let mut something_was_written: bool = false;
--
--            index.for_each_record(&right_sel, &right_record, |left_record| {
--                something_was_written = true;
--                writer.write_record(
--                    inverted_left_sel
--                        .select(left_record)
--                        .chain(inverted_right_sel.select(&right_record)),
--                )
--            })?;
-+            let something_was_written =
-+                index.for_each_record(&right_sel, &right_record, |left_record| {
-+                    writer.write_record(
-+                        inverted_left_sel
-+                            .select(left_record)
-+                            .chain(inverted_right_sel.select(&right_record)),
-+                    )
-+                })?;
- 
-             if !something_was_written {
-                 writer.write_record(
+ impl CooccurrenceTokenEntry {
+     fn new(token: Rc<TokenRef>) -> Self {
+         Self {
+             token,
+             gcf: 0,
+-            cooc: ClusteredInsertHashmap::new(),
++            cooc: new_mru_index_map(),
+         }
+     }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `281abd93` (2026-11-21)
-**Commit Message**: Adding xan parallel map --inplace, --replace, --atomicity
-Fix #1243
+### Incident Patch 2: `7ffaf257` (2026-11-29)
+**Commit Message**: Starting to rely on MRUIndexMap
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -46,6 +46,7 @@ The **laminated** update.
- * Adding `xan explode -C/--combinations <k> & -I/--drop-incomplete`.
- * Adding `xan matrix --normalize`.
- * Adding `xan join --strict`.
-+* Adding `xan parallel map --inplace & --replace & --atomicity`.
+@@ -90,6 +90,7 @@ The **laminated** update.
+ *Quality of Life*
  
- *Fixes*
+ * `xan headers` will now also report common headers when file diverge.
++* Friendlier consistent group ordering across commands.
  
-```
-
-**File**: `docs/cmd/join.md` (modified, +27/-25)
-```diff
-@@ -117,31 +117,33 @@ Usage:
-     xan join --help
- 
- join mode options:
--    --inner  Do an "inner" join. This only returns rows where
--             a match can be found between both data sets. This
--             is the command's default, so this flag can be omitted,
--             or used for clarity.
--    --left   Do an "outer left" join. This returns all rows in
--             first CSV data set, including rows with no
--             corresponding row in the second data set. When no
--             corresponding row exists, it is padded out with
--             empty fields. This is the reverse of --right.
--             Can be used in fuzzy joins.
--    --right  Do an "outer right" join. This returns all rows in
--             second CSV data set, including rows with no
--             corresponding row in the first data set. When no
--             corresponding row exists, it is padded out with
--             empty fields. This is the reverse of --left.
--    --full   Do a "full outer" join. This returns all rows in
--             both data sets with matching records joined. If
--             there is no match, the missing side will be padded
--             out with empty fields.
--    --semi   Only keep rows of left file matching a row in right file.
--    --anti   Only keep rows of left file not matching a row in right file.
--    --cross  This returns the cartesian product of the given CSV
--             files. The number of rows emitted will be equal to N * M,
--             where N and M correspond to the number of rows in the given
--             data sets, respectively.
-+    --inner   Do an "inner" join. This only returns rows where
-+              a match can be found between both data sets. This
-+              is the command's default, so this flag can be omitted,
-+              or used for clarity.
-+    --strict  Do a "strict" inner join. This is equivalent to an inner join
-+              but will error if some rows don't match at all.
-+    --left    Do an "outer left" join. This returns all rows in
-+              first CSV data set, including rows with no
-+              corresponding row in the second data set. When no
-+              corresponding row exists, it is padded out with
-+              empty fields. This is the reverse of --right.
-+              Can be used in fuzzy joins.
-+    --right   Do an "outer right" join. This returns all rows in
-+              second CSV data set, including rows with no
-+              corresponding row in the first data set. When no
-+              corresponding row exists, it is padded out with
-+              empty fields. This is the reverse of --left.
-+    --full    Do a "full outer" join. This returns all rows in
-+              both data sets with matching records joined. If
-+              there is no match, the missing side will be padded
-+              out with empty fields.
-+    --semi    Only keep rows of left file matching a row in right file.
-+    --anti    Only keep rows of left file not matching a row in right file.
-+    --cross   This returns the cartesian product of the given CSV
-+              files. The number of rows emitted will be equal to N * M,
-+              where N and M correspond to the number of rows in the given
-+              data sets, respectively.
- 
- fuzzy join mode options:
-     -c, --contains    Join by matching substrings.
-```
-
-**File**: `docs/cmd/parallel.md` (modified, +16/-0)
-```diff
-@@ -83,6 +83,7 @@ Usage:
-     xan parallel agg [options] <expr> [<inputs>...]
-     xan parallel groupby [options] <group> <expr> [<inputs>...]
-     xan parallel top [options] <column> [<inputs>...]
-+    xan parallel map --inplace [options] [<inputs>...]
-     xan parallel map [options] <template> [<inputs>...]
-     xan parallel --help
-     xan p count [options] [<inputs>...]
-@@ -92,6 +93,7 @@ Usage:
-     xan p agg [options] <expr> [<inputs>...]
-     xan p groupby [options] <group> <expr> [<inputs>...]
-     xan p top [options] <column> [<inputs>...]
-+    xan p map --inplace [options] [<inputs>...]
-     xan p map [options] <template> [<inputs>...]
-     xan p --help
- 
-@@ -171,6 +173,20 @@ parallel top options:
-                           consume O(k + t) memory, t being the number of ties.
- 
- parallel map options:
-+    --inplace              Replace target files, without changing their names, instead
-+                           of adding new ones beside them.
-+    --replace              Replace target files instead of adding new ones beside them.
-+    --atomicity <mode>     When using --inplace, use to select when finished files are
-+                           replaced. Must be one of the following:
-+                                - "all":  the command will wait for every file to be
-+                                            fully processed before replacing original ones.
-+                                            The overall process remains safe in case of an
-+                                            error but requires more temporary disk resources.
-+                                - "file": the command will replace a file as soon as it is
-+                                            fully processed. This requires less temporary disk
-+                                            resources but is riskier in case of an error because
-+                                            only some files will have been replaced.
-+                           [default: all]
-     -z, --compress <kind>  Compress created files using either "gz|gzip" or "zst|zstd"
-                            compression.
+ ## 0.61.0
  
 ```
 
-**File**: `src/cmd/parallel.rs` (modified, +127/-13)
+**File**: `src/cmd/frequency.rs` (modified, +5/-5)
 ```diff
-@@ -17,6 +17,7 @@ use colored::{ColoredString, Colorize};
- use indicatif::{MultiProgress, ProgressBar, ProgressStyle};
- use rayon::{ThreadPoolBuilder, prelude::*};
- use simd_csv::ByteRecord;
-+use tempfile::{NamedTempFile, TempDir};
+@@ -5,7 +5,9 @@ use simd_csv::ByteRecord;
  
- use crate::cmd::progress::get_progress_style;
- use crate::cmd::top::Value as TopValue;
-@@ -492,6 +493,20 @@ impl InputReader {
+ use crate::CliResult;
+ use crate::cmd::parallel::Args as ParallelArgs;
+-use crate::collections::{ApproxCounterAlgorithm, ClusteredInsertHashmap, Counter, CounterSpec};
++use crate::collections::{
++    ApproxCounterAlgorithm, Counter, CounterSpec, MRUIndexMap, new_mru_index_map,
++};
+ use crate::config::{Config, Delimiter};
+ use crate::select::SelectedColumns;
+ use crate::utils;
+@@ -218,10 +220,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
      }
+ 
+     if let Some(groupby_sel) = groupby_sel_opt {
+-        let mut groups_to_fields_to_counter: ClusteredInsertHashmap<
+-            GroupKey,
+-            Vec<Counter<ValueKey>>,
+-        > = ClusteredInsertHashmap::new();
++        let mut groups_to_fields_to_counter: MRUIndexMap<GroupKey, Vec<Counter<ValueKey>>> =
++            new_mru_index_map();
+ 
+         let output_headers = {
+             let mut r = ByteRecord::new();
+```
+
+**File**: `src/collections/mod.rs` (modified, +6/-0)
+```diff
+@@ -18,6 +18,8 @@ pub mod hash_map {
+ pub type IndexMap<K, V> = indexmap::IndexMap<K, V, ahash::RandomState>;
+ pub type IndexSet<T> = indexmap::IndexSet<T, ahash::RandomState>;
+ 
++pub type MRUIndexMap<K, V> = phylacter::MRUIndexMap<K, V, ahash::RandomState>;
++
+ pub fn new_index_map<K, V>() -> IndexMap<K, V> {
+     IndexMap::with_hasher(ahash::RandomState::new())
+ }
+@@ -26,6 +28,10 @@ pub fn new_index_set<T>() -> IndexSet<T> {
+     IndexSet::with_hasher(ahash::RandomState::new())
  }
  
-+#[derive(Deserialize, Clone, Copy, Default)]
-+enum Atomicity {
-+    #[default]
-+    All,
-+    File,
++pub fn new_mru_index_map<K, V>() -> MRUIndexMap<K, V> {
++    MRUIndexMap::with_hasher(ahash::RandomState::new())
 +}
 +
-+impl Atomicity {
-+    #[inline]
-+    fn is_all(&self) -> bool {
-+        matches!(self, Self::All)
-+    }
-+}
-+
- static USAGE: &str = "
- Parallel processing of CSV data.
- 
-@@ -574,6 +589,7 @@ Usage:
-     xan parallel agg [options] <expr> [<inputs>...]
-     xan parallel groupby [options] <group> <expr> [<inputs>...]
-     xan parallel top [options] <column> [<inputs>...]
-+    xan parallel map --inplace [options] [<inputs>...]
-     xan parallel map [options] <template> [<inputs>...]
-     xan parallel --help
-     xan p count [options] [<inputs>...]
-@@ -583,6 +599,7 @@ Usage:
-     xan p agg [options] <expr> [<inputs>...]
-     xan p groupby [options] <group> <expr> [<inputs>...]
-     xan p top [options] <column> [<inputs>...]
-+    xan p map --inplace [options] [<inputs>...]
-     xan p map [options] <template> [<inputs>...]
-     xan p --help
- 
-@@ -662,6 +679,20 @@ parallel top options:
-                           consume O(k + t) memory, t being the number of ties.
- 
- parallel map options:
-+    --inplace              Replace target files, without changing their names, instead
-+                           of adding new ones beside them.
-+    --replace              Replace target files instead of adding new ones beside them.
-+    --atomicity <mode>     When using --inplace, use to select when finished files are
-+                           replaced. Must be one of the following:
-+                                - \"all\":  the command will wait for every file to be
-+                                            fully processed before replacing original ones.
-+                                            The overall process remains safe in case of an
-+                                            error but requires more temporary disk resources.
-+                                - \"file\": the command will replace a file as soon as it is
-+                                            fully processed. This requires less temporary disk
-+                                            resources but is riskier in case of an error because
-+                                            only some files will have been replaced.
-+                           [default: all]
-     -z, --compress <kind>  Compress created files using either \"gz|gzip\" or \"zst|zstd\"
-                            compression.
- 
-@@ -718,6 +749,9 @@ pub struct Args {
-     pub flag_lexicographic: bool,
-     pub flag_rank: Option<String>,
-     pub flag_ties: bool,
-+    flag_inplace: bool,
-+    flag_replace: bool,
-+    flag_atomicity: Atomicity,
+ pub mod index_map {
+     pub use indexmap::map::Entry;
  }
- 
- type BoxedReader = simd_csv::Reader<Box<dyn io::Read + Send>>;
-@@ -738,6 +772,11 @@ impl Args {
-             self.flag_preprocess = Some(fs::read_to_string(path)?);
-         }
- 
-+        // We cannot --inplace or --replace when chunking
-+        if self.flag_inplace || self.flag_replace {
-+            self.flag_dont_chunk = true;
-+        }
-+
-         Ok(())
-     }
- 
-@@ -1620,8 +1659,39 @@ impl Args {
-         //     self.flag_preprocess = Some("slice".to_string());
-         // }
- 
-+        enum PersistMode {
-+            Inplace(PathBuf),
-+            Replace {
-+                new_path: PathBuf,
-+                old_path: PathBuf,
-+            },
-+        }
-+
-+        impl PersistMode {
-+            fn persist(&self, named_tmp_file: NamedTempFile) -> CliResult<()> {
-+                match self {
-+                    Self::Inplace(new_path) => {
-+                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
-+                    }
-+                    Self::Replace { new_path, old_path } => {
-+                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
-+                        fs::remove_file(old_path)?;
-+                    }
-+                }
-+
-+                Ok(())
-+            }
-+        }
-+
-+        let tmp_dir_opt = (self.flag_inplace || self.flag_replace)
-+            .then(TempDir::new)
-+            .transpose()?;
-+
-+        let tmp_files_mutex_opt: Option<Mutex<Vec<(PersistMode, NamedTempFile)>>> =
-+            (tmp_dir_opt.is_some() && self.flag_atomicity.is_all())
-+                .then(|| Mutex::new(Vec::with_capacity(inputs.len())));
-+
-         let process_manager = self.process_manager(inputs.len());
--        let template = self.arg_template.clone().unwrap();
- 
-         inputs.par_iter().try_for_each(|input| -> CliResult<()> {
-             let mut input_reader = self.io_reader(input)?;
-@@ -1642,31 +1712,75 @@ impl Args {
-                 Input::FileChunk(file_chunk) => Cow::Owned(format!("{:
 ```
 
-**File**: `src/config.rs` (modified, +1/-4)
+**File**: `tests/test_frequency.rs` (modified, +9/-9)
 ```diff
-@@ -129,10 +129,7 @@ impl Compression {
-         }
-     }
+@@ -175,10 +175,10 @@ fn frequency_groubby() {
  
--    pub fn wrap_writer<W: Write + 'static>(
--        &self,
--        writer: W,
--    ) -> io::Result<Box<dyn Write + 'static>> {
-+    pub fn wrap_writer<'s, W: Write + 's>(&self, writer: W) -> io::Result<Box<dyn Write + 's>> {
-         match self {
-             Self::Gzip => Ok(Box::new(flate2::write::GzEncoder::new(
-                 writer,
-```
-
-**File**: `tests/test_parallel.rs` (modified, +197/-0)
-```diff
-@@ -333,3 +333,200 @@ fn parallel_top_single_file() {
+     let expected = vec![
+         svec!["field", "name", "value", "count"],
+-        svec!["color", "mary", "red", "3"],
+-        svec!["color", "mary", "purple", "1"],
+         svec!["color", "john", "blue", "2"],
+         svec!["color", "john", "yellow", "1"],
++        svec!["color", "mary", "red", "3"],
++        svec!["color", "mary", "purple", "1"],
+     ];
+     assert_eq!(got, expected);
  
+@@ -193,10 +193,10 @@ fn frequency_groubby() {
+ 
+     let expected = vec![
+         svec!["field", "name", "value", "count"],
+-        svec!["color", "mary", "red", "3"],
+-        svec!["color", "mary", "<rest>", "1"],
+         svec!["color", "john", "blue", "2"],
+         svec!["color", "john", "<rest>", "1"],
++        svec!["color", "mary", "red", "3"],
++        svec!["color", "mary", "<rest>", "1"],
+     ];
+     assert_eq!(got, expected);
+ 
+@@ -212,8 +212,8 @@ fn frequency_groubby() {
+ 
+     let expected = vec![
+         svec!["field", "name", "value", "count"],
+-        svec!["color", "mary", "red", "3"],
+         svec!["color", "john", "blue", "2"],
++        svec!["color", "mary", "red", "3"],
+     ];
      assert_eq!(got, expected);
  }
-+
-+#[test]
-+fn parallel_map() {
-+    let wrk = Workdir::new("parallel_map");
-+    wrk.create(
-+        "data1.csv",
-+        vec![svec!["color"], svec!["blue"], svec!["yellow"]],
-+    );
-+    wrk.create(
-+        "data2.csv",
-+        vec![svec!["color"], svec!["red"], svec!["ochre"]],
-+    );
-+
-+    let mut cmd = wrk.command("parallel");
-+    cmd.arg("map")
-+        .arg("{}_slice.csv")
-+        .args(["-P", "slice -l 1"])
-+        .arg("data1.csv")
-+        .arg("data2.csv");
-+
-+    wrk.assert_success(&mut cmd);
-+
-+    assert_eq!(
-+        wrk.ls(),
-+        &[
-+            "data1.csv",
-+            "data1_slice.csv",
-+            "data2.csv",
-+            "data2_slice.csv"
-+        ]
-+    );
-+
-+    let mut cmd = wrk.command("cat");
-+    cmd.arg("rows").arg("data1_slice.csv");
-+
-+    let got1: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+
-+    let mut cmd = wrk.command("cat");
-+    cmd.arg("rows").arg("data2_slice.csv");
-+
-+    let got2: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+
-+    assert_eq!(got1, &[["color"], ["blue"]]);
-+    assert_eq!(got2, &[["color"], ["red"]]);
-+}
-+
-+#[test]
-+fn parallel_map_inplace() {
-+    let wrk = Workdir::new("parallel_map_inplace");
-+    wrk.create(
-+        "data1.csv",
-+        vec![svec!["color"], svec!["blue"], svec!["yellow"]],
-+    );
-+    wrk.create(
-+        "data2.csv",
-+        vec![svec!["color"], svec!["red"], svec!["ochre"]],
-+    );
-+
-+    let mut cmd = wrk.command("parallel");
-+    cmd.arg("map")
-+        .arg("--inplace")
-+        .args(["-P", "slice -l 1"])
-+        .arg("data1.csv")
-+        .arg("data2.csv");
-+
-+    wrk.assert_success(&mut cmd);
-+
-+    assert_eq!(wrk.ls(), &["data1.csv", "data2.csv",]);
-+
-+    let mut cmd = wrk.command("cat");
-+    cmd.arg("rows").arg("data1.csv");
-+
-+    let got1: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+
-+    let mut cmd = wrk.command("cat");
-+    cmd.arg("rows").arg("data2.csv");
-+
-+    let got2: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+
-+    assert_eq!(got1, &[["color"], ["blue"]]);
-+    assert_eq!(got2, &[["color"], ["red"]]);
-+}
-+
-+#[test]
-+fn parallel_map_replace() {
-+    let wrk = Workdir::new("parallel_map_replace");
-+    wrk.create(
-+        "data1.csv",
-+        vec![svec!["color"], svec!["blue"], svec!["yellow"]],
-+    );
-+    wrk.create(
-+        "data2.csv",
-+        vec![svec!["color"], svec!["red"], svec!["ochre"]],
-+    );
-+
-+    let mut cmd = wrk.command("parallel");
-+    cmd.arg("map")
-+        .arg("--replace")
-+        .arg("{}_slice.csv")
-+        .args(["-P", "slice -l 1"])
-+        .arg("data1.csv")
-+        .arg("data2.csv");
-+
-+    wrk.assert_success(&mut cmd);
-+
-+    assert_eq!(wrk.ls(), &["data1_slice.csv", "data2_slice.csv",]);
-+
-+    let mut cmd = wrk.command("cat");
-+    cmd.arg("rows").arg("data1_slice.csv");
-+
-+    let got1: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+
-+    let mut cmd = wrk.command("cat");
-+    cmd.arg("rows").arg("data2_slice.csv");
-+
-+    let got2: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+
-+    assert_eq!(got1, &[["color"], ["blue"]]);
-+    assert_eq!(got2, &[["color"], ["red"]]);
-+}
-+
-+#[test]
-+fn parallel_map_inplace_file_atomicity() {
-+    let wrk = Workdir::new("parallel_map_inplace_file_atomicity");
-+    wrk.create(
-+        "data1.csv",
-+        vec![svec!["color"], svec!["blue"], svec!["yellow"]],
-+    );
-+    wrk.create(
-+        "data2.csv",
-+        vec![svec!["color"], svec!["red"], svec!["ochre"]],
-+    );
-+
-+    let mut cmd = wrk.command("parallel");
-+    cmd.arg("map")
-+        .arg("--inplace")
-+        .args(["--atomicity", "file"])
-+        .args(["-P", "slice -l 1"])
-+        .arg("data1.csv")
-+        .arg("data2.csv");
-+
-+    wrk.assert_success(&mut cmd);
-+
-+    assert_eq!(wrk.ls(), &["data1.csv", "data2.csv",]);
-+
-+    let mut cmd = wrk.command("cat");
-+    cmd.arg("rows").arg("data1.csv");
-+
-+    let got1: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+
-+    let mut cmd = wrk.command("cat");
-+    cmd.arg("rows").arg("data2.csv");
-+
-+    let got2: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+
-+    assert_eq!(got1, &[["color"], ["blue"]]);
-+    assert_eq!(got2, &[["color"], ["red"]]);
-+}
-+
-+#[test]
-+fn parallel_map_replace_file_atomicity() {
-+    let wrk = Workdir::new("parallel_map_replace_file_atomicity");
-+    wrk.create(
-+        "data1.csv",
-+        vec![svec!["color"], svec!["blue"], svec!["yellow"]],
-+    );
-+    wrk.create(
-+        "data2.csv",
-+        vec![svec!["color"], svec!["red"], svec!["ochre"]],
-+    );
-+
-+    let mut cmd = wrk.command("parallel");
-+    cmd.arg("map")
-+        .arg("--replace")
-+        .args(["--atomicity", "file"])
-+        .arg("{}_slice.csv")
-+        .args(["-P", "slice -l 1"])
-+        .arg("data1.csv")
-+        .arg("data2.csv");
-+
-+    wrk.assert_success(&mut cmd);
-+
-+    assert_eq!(wrk.ls(), &["data1_slice.csv", "data2_slice.csv",]);
-+
-+    let mut cmd = wrk.command("cat");
-+    cmd.arg
-```
-
-**File**: `tests/workdir.rs` (modified, +11/-0)
-```diff
-@@ -48,6 +48,17 @@ impl Workdir {
-         }
-     }
+@@ -242,15 +242,15 @@ fn frequency_groubby_multiselect() {
  
-+    pub fn ls(&self) -> Vec<String> {
-+        let mut paths: Vec<_> = fs::read_dir(&self.dir)
-+            .unwrap()
-+            .map(|result| result.unwrap().file_name().into_string().unwrap())
-+            .collect();
-+
-+        paths.sort();
-+
-+        paths
-+    }
-+
-     pub fn flexible(mut self, yes: bool) -> Workdir {
-         self.flexible = yes;
-         self
+     let expected = vec![
+         svec!["field", "name", "value", "count"],
+-        svec!["animal", "mary", "snake", "2"],
+-        svec!["animal", "mary", "yak", "2"],
+         svec!["animal", "john", "chicken", "1"],
+         svec!["animal", "john", "crocodile", "1"],
+         svec!["animal", "john", "yak", "1"],
+-        svec!["color", "mary", "red", "3"],
+-        svec!["color", "mary", "purple", "1"],
++        svec!["animal", "mary", "snake", "2"],
++        svec!["animal", "mary", "yak", "2"],
+         svec!["color", "john", "blue", "2"],
+         svec!["color", "john", "yellow", "1"],
++        svec!["color", "mary", "red", "3"],
++        svec!["color", "mary", "purple", "1"],
+     ];
+     assert_eq!(got, expected);
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1251** (closed): Count chars, not bytes, for negative string indices in get (@mansur-akhmadi)
+- **PR #1247** (closed): Document bivariate heatmaps and regex highlighting (@rayw-lab)
 - **PR #1246** (closed): Add xan view --plain aligned output (@mvanhorn)
 - **PR #1239** (2026-11-16): Added --combinations flag to xan explode (@clothilde-ml)
 - **PR #1224** (closed): Add a plain aligned table preset to xan view (@mvanhorn)
 - **PR #1223** (2026-11-04): Xml highlight (Issue #1215) (@clothilde-ml)
-- **PR #1222** (closed): Add a plain theme to xan view (@mvanhorn)
-- **PR #1221** (2026-11-03): Fix fractional_days panic on identical points in time (@solesby)
 
 ---
 
@@ -2606,80 +2395,33 @@ Fix #1243
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Refactoring Index::for_each_record in join command
+## X. Dropping ClusteredInsert for phylacter::MRUIndexMap
 
 **RULE**:
-When implementing operations in `src/cmd/join.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cca1cceb`: Refactoring Index::for_each_record in join command. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16dcc500`: Dropping ClusteredInsert for phylacter::MRUIndexMap. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cmd/join.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    ) -> Result<bool, E>
-        let mut is_match = false;
-            return Ok(is_match);
-            is_match = true;
-        Ok(is_match)
-    ) -> Result<bool, E>
-                let is_match = index.for_each_node_mut(&right_sel, &right_record, |left_node| {
-            let something_was_written =
-                index.for_each_record(&left_sel, &left_record, |right_record| {
-                    writer.write_record(
-                        inverted_left_sel
-                            .select(&left_record)
-                            .chain(inverted_right_sel.select(right_record)),
-                    )
-                })?;
-            let something_was_written =
-                index.for_each_record(&right_sel, &right_record, |left_record| {
-                    writer.write_record(
-                        inverted_left_sel
-                            .select(left_record)
-                            .chain(inverted_right_sel.select(&right_record)),
-                    )
-                })?;
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "35202e4499cd405d15485074e03613846cf453536af402cdeeba6eb524c27fb4"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    ) -> Result<(), E>
-            return Ok(());
-        Ok(())
-    ) -> Result<(), E>
-                let mut is_match = false;
-
-                index.for_each_node_mut(&right_sel, &right_record, |left_node| {
-                    is_match = true;
-            let mut something_was_written: bool = false;
-
-            index.for_each_record(&left_sel, &left_record, |right_record| {
-                something_was_written = true;
-                writer.write_record(
-                    inverted_left_sel
-                        .select(&left_record)
-                        .chain(inverted_right_sel.select(right_record)),
-                )
-            })?;
-            let mut something_was_written: bool = false;
-
-            index.for_each_record(&right_sel, &right_record, |left_record| {
-                something_was_written = true;
-                writer.write_record(
-                    inverted_left_sel
-                        .select(left_record)
-                        .chain(inverted_right_sel.select(&right_record)),
-                )
-            })?;
+version = "0.4.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cca1cceb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16dcc500` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

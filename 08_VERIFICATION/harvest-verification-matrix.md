@@ -14709,3 +14709,7 @@
 | `CYCLE-20261130-DUOH` | `2026-11-30T18:47:03.569Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11412` | Yes (`695a1189...`) |
 | `CYCLE-20261130-DZ5Z` | `2026-11-30T18:47:09.383Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11413` | Yes (`3e32b4a5...`) |
 | `CYCLE-20261130-DZUA` | `2026-11-30T18:47:10.258Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`43f54623...`) |
+| `CYCLE-20261130-OTHC` | `2026-11-30T18:55:35.232Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`3892e7c1...`) |
+| `CYCLE-20261130-OVEU` | `2026-11-30T18:55:37.734Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11414` | Yes (`5553bafb...`) |
+| `CYCLE-20261130-P1HV` | `2026-11-30T18:55:45.619Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11415` | Yes (`9ac0c5a1...`) |
+| `CYCLE-20261130-P59B` | `2026-11-30T18:55:50.495Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11416` | Yes (`a5c168c5...`) |
