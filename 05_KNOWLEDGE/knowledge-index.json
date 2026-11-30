@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T05:49:54.034Z",
+  "last_updated": "2026-11-30T06:00:20.476Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27792,
+  "total_items": 27795,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6803fc7c56dc3032a733c2efc13ed0d0fe21a6bfee5a20a3b4f234d693ff25b4",
+      "content_hash": "9dfc5709cc2c7a67f7285f55b8d8b2200e76ff5f8596c9f2516e75c461031db8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T05:14:52.943Z"
+      "persisted_at": "2026-11-30T06:00:20.135Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec8fa085a9e383eb572216cf7c064a1b4eb2276a18079fc24b1cbf0ee2c760eb",
+      "content_hash": "aaf218da90b7ac88237844cc8742ec1a9c2e9478dcc38df7469f90f43810615d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T05:14:53.146Z"
+      "persisted_at": "2026-11-30T06:00:20.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113914,9 +113914,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "e82cc396df484e5cc5ec1d38e95fc4fe16584bd80639144c3469e37ddb8d33ca",
+      "content_hash": "3e3d1454715d23494bb5f202d602760bb6f39abe5c02fe70c1f7c846a9f7aa6d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T14:33:35.485Z"
+      "persisted_at": "2026-11-30T06:00:04.612Z"
     },
     "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox": {
       "item_id": "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox",
@@ -114022,9 +114022,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
       "source_version": "HEAD",
-      "content_hash": "75d79e7265f3f6f62b5a491d58cb66339fdb8327d16432cda283cd2daa4ade27",
+      "content_hash": "dddba944b124df48bc6e61c20bc8a1d9fb43ee9b04f48fffd6be4cbf873dc5e0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T14:33:54.539Z"
+      "persisted_at": "2026-11-30T06:00:18.761Z"
     },
     "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones": {
       "item_id": "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones",
@@ -248460,8 +248460,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "f04e8d7f",
-      "content_hash": "f22cde6ccd159dc811d482a3739ccb58e1f88d9f83ccd1b47d6232adf8c0aac4",
+      "source_version": "169b8306",
+      "content_hash": "e649644fc35232c29c168cfbe6436773acb8ba9800af2b4c0271dcdc54195fa8",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -248514,6 +248514,11 @@
           "number": 11151,
           "title": "Avoid re-announcing overflow MCP tools after session restore",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11334,
+          "title": "drop MutexGuard before await and add jcode-serverless-dashboard.des",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248521,7 +248526,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:39:08.783Z",
+      "verified_at": "2026-11-30T06:00:06.898Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248575,10 +248580,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "f04e8d7f",
-      "content_hash": "e4a2806ce372fff78e35f53aad6f73cb1e3b24defbaa8d3e4cfb6f44556142a7",
+      "source_version": "169b8306",
+      "content_hash": "acd5fd6f70b3ce9934fc4cf266e4162afd62c2288a467885d84f8e4a1ccc49a5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:39:09.918Z"
+      "persisted_at": "2026-11-30T06:00:08.446Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -248587,10 +248592,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "f04e8d7f",
-      "content_hash": "eb9b8638809f783fbc94f7ad9859dbb4128e2f388b0153246f2d3fae9d6b522f",
+      "source_version": "169b8306",
+      "content_hash": "2938d6ca933d10e85748fef8ee689659f6fb530e246c4436c8a44c777edc86ca",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:39:10.138Z"
+      "persisted_at": "2026-11-30T06:00:08.734Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -248675,9 +248680,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc0d598d5a0348dc718ae7efa2649166a7d93b3fa2b9dd788f8f9097f3016e2b",
+      "content_hash": "28255f96075d7a834bc93b16d6132f640e0f51cc6ea9a5dfd0bdcd733e9c1def",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:39:26.069Z"
+      "persisted_at": "2026-11-30T06:00:17.790Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -248687,9 +248692,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "19e48e0b390c32ba8ec10e0872589e97ed79c0460b899dbdf65cf1893761483e",
+      "content_hash": "16989d54919f2b57b4ce64d2c744931f464ce53ea1ac2c4f2825b8efa9d02f1f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:39:26.282Z"
+      "persisted_at": "2026-11-30T06:00:18.070Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -291173,7 +291178,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "646a361117eae719fb9d1c58d8e8983bbb4e68ccd15e5cd5eb6111e7040f2e76",
+      "content_hash": "13b559d11e2e4bb4affd399aa240d8a41c742ef2cbaa82e61f7ce6110f639023",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "promoted_rules": [],
@@ -291182,7 +291187,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T14:33:34.762Z",
+      "verified_at": "2026-11-30T06:00:03.797Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292280,10 +292285,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "f04e8d7f",
-      "content_hash": "8196baf0b1622b2f09b6a2a49a0dc2cd8df774d1e5d15134dc1e2a29307c07e5",
+      "source_version": "169b8306",
+      "content_hash": "1830240b871c3ab46bede0162b507ed71ab9b1d762ba183653316a39c04db39b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:39:09.678Z"
+      "persisted_at": "2026-11-30T06:00:08.077Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode",
@@ -292305,9 +292310,9 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc5b7552fb7b96eaa09e0f5978afbc0d1ec00406292a39bcfeb9e021a2b74210",
+      "content_hash": "8a7886f0d9b8d3afbdde50ab6f827991eb280ef02b68d728ce8aa86fd536e011",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:39:25.834Z"
+      "persisted_at": "2026-11-30T06:00:17.457Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings",
@@ -382306,13 +382311,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DDPW-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZTWR-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ce92c06c0127bc3a9b81e2b8e353bf67fbb3408b61eb1832603e5f4c14ac7a5",
+      "content_hash": "039e387bc3ed93b929b85bf7251b22ba376e676c1cdd6b92613a9795c208a806",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T05:14:52.725Z"
+      "persisted_at": "2026-11-30T06:00:19.756Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",
@@ -382693,6 +382698,44 @@
       "content_hash": "c9b11935327d4ffd2015db4336ba39664877a09c4f6202bc5a07eb01a9e3986a",
       "domain_letter": "F",
       "persisted_at": "2026-11-30T05:49:51.391Z"
+    },
+    "rule-11334": {
+      "learning_id": "rule-11334",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11334,
+      "title": "drop MutexGuard before await and add jcode-serverless-dashboard.des",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "169b8306",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T06:00:06.898Z"
+    },
+    "candidate_directive-drop-mutexguard-before-await-and-add-jcode-serverless-dashboard-des": {
+      "item_id": "candidate_directive-drop-mutexguard-before-await-and-add-jcode-serverless-dashboard-des",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZKLO-drop-mutexguard-before-await-and-add-jcode-serverless-dashboard-des.md",
+      "title": "drop MutexGuard before await and add jcode-serverless-dashboard.des",
+      "repository": "1jehuang/jcode",
+      "source_version": "169b8306",
+      "content_hash": "4db3deb4bda86af75be380eaa74f3af86885d71262887f06a59a187e64e37103",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T06:00:07.697Z"
+    },
+    "candidate_directive-serverless-drop-mutexguard-before-await-and-add-jcode-serverless-dashboard-des": {
+      "item_id": "candidate_directive-serverless-drop-mutexguard-before-await-and-add-jcode-serverless-dashboard-des",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZRUS-serverless-drop-mutexguard-before-await-and-add-jcode-serverless-dashboard-des.md",
+      "title": "serverless): drop MutexGuard before await and add jcode-serverless-dashboard.des",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2655a54ac16043dbb9988fc5e8025cc77815fd1622aed851b509e9d17a129265",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T06:00:17.098Z"
     }
   },
   "ai-builder-brain": {
