@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T13:52:19.563Z",
+  "last_updated": "2026-11-30T14:04:41.154Z",
   "directives": [
     {
       "id": "CD-001",
@@ -49829,11 +49829,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-UTM2",
+      "id": "CD-APTU",
       "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UTM2-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-APTU-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
@@ -82548,11 +82548,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-USNR",
+      "id": "CD-AOHN",
       "directive_title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-USNR-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-AOHN-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
@@ -84199,6 +84199,24 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4B682A-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-9B0C2C",
+      "directive_title": "calls: Set timeout for all \"Failed to create video call\" errors.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9B0C2C-calls-set-timeout-for-all-failed-to-crea.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-0DCD4C",
+      "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0DCD4C-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
       "staged_date": "2026-11-30"
     }
   ]

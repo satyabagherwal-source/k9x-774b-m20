@@ -975,8 +975,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b",
     "sourceVersion": "hf-meta-llama-llama-2-7b",
     "license": "Open-Source",
-    "contentHash": "19a8a71ac71624061ed6d626e5fd2436d5de8d911bf89e91f323710542aa25f7",
-    "lastHarvestedAt": "2026-11-26T21:08:50.088Z",
+    "contentHash": "59e42eabeb417c78266a0cc2c9bb564361c04badf087df10b4fa2f2848c27e7e",
+    "lastHarvestedAt": "2026-11-30T14:04:26.311Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {

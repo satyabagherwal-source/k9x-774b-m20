@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T13:52:20.177Z",
+  "last_updated": "2026-11-30T14:04:42.010Z",
   "total_verified_learnings": 9163,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "11ba898fc0bb1c3d201eb652f180cb4b16a3480522c3f0416fb2f34ee1d52ac2",
+      "content_hash": "86f2dee1b0cc4fcaf3793d5ebd3e8e62420c6b4f9bc39794ca5ba04307b6f44d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T13:52:19.993Z"
+      "persisted_at": "2026-11-30T14:04:41.752Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e74aa30fb6b301661f703da7dfd0ba1d9fe7ee177014e3c9b06d06ff89f882f",
+      "content_hash": "4e5d6b4597077a1d48b78f47503da101d79bf9a64093c105c8b3ca129c3d86bd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T13:52:20.177Z"
+      "persisted_at": "2026-11-30T14:04:42.010Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "93c69efbd143bd7d00e2675fc74e5ec9bde0fca5d33bcd958e8333592e7fa9a3",
+      "content_hash": "6635ae1c63c5831f815509d8597a8fdbff2632dfc04bf1e1eaeca4700a03b086",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T13:52:18.608Z"
+      "persisted_at": "2026-11-30T14:04:39.736Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "90f8696d1763876f0429563117335d0eca6548a54d7afd9d4337949579894314",
+      "content_hash": "7508f1dac3de76043fbf4b56d4c28494fcefc3b43dd9b39a52980d9707e886f3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T13:52:18.809Z"
+      "persisted_at": "2026-11-30T14:04:40.032Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -226592,7 +226592,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-2-7b",
       "source_version": "hf-meta-llama-llama-2-7b",
-      "content_hash": "19a8a71ac71624061ed6d626e5fd2436d5de8d911bf89e91f323710542aa25f7",
+      "content_hash": "59e42eabeb417c78266a0cc2c9bb564361c04badf087df10b4fa2f2848c27e7e",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md",
       "promoted_rules": [
@@ -226617,7 +226617,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T21:08:49.749Z",
+      "verified_at": "2026-11-30T14:04:25.920Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299788,9 +299788,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "repository": "meta-llama/Llama-2-7b",
       "source_version": "hf-meta-llama-llama-2-7b",
-      "content_hash": "acf69abd5ea23228ab2c2d5412673fa7c9f7bbd0eaf4490cc40ef038dde0b7b6",
+      "content_hash": "8a0bdb887108d5035de70ef19bc7886fbc29f9af2b8fb9b9be0aa73e72367609",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T21:08:50.413Z"
+      "persisted_at": "2026-11-30T14:04:26.683Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-learnings-core-invarian",
@@ -299800,9 +299800,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb98178eb265ef04a278b2c2ca7251acca6f49a0940740f42a7ec35e11d118c1",
+      "content_hash": "7344a8b5bad74bd48a1b7e3451060aa1d3f4425fdd727f420b253cfc4b0d70ac",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T21:09:05.916Z"
+      "persisted_at": "2026-11-30T14:04:38.440Z"
     },
     "rule-9292": {
       "learning_id": "rule-9292",
@@ -303128,9 +303128,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "112282118cc38c6d64889a718abeb834f9a6480bd4c63d7af08a2555ec3fb059",
+      "content_hash": "d1a30d06e310f209e4e88cc7282292ac3b5c2e115a9750abd9ac44915d804ffe",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T13:52:19.773Z"
+      "persisted_at": "2026-11-30T14:04:41.450Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -365061,13 +365061,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UTM2-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-APTU-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "78a23903a2c46fc50e0fafae3c69e7a4ed1672057f2ab6caeeeb6d8b32a4bbca",
+      "content_hash": "3082f3e556cf3849a31a76d498f9e038ad9f605e11b364c9e96d0e55c4fe832b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T13:52:19.563Z"
+      "persisted_at": "2026-11-30T14:04:41.154Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -382501,13 +382501,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-USNR-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AOHN-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "45182b875cf5fe418a2b69ce683d8db540ade5892eac44159a43bc5333fe6e4a",
+      "content_hash": "5003e64645691d0f7b3aa4158130f10775097f04fe3de0338802e9b2ff3dc172",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T13:52:18.327Z"
+      "persisted_at": "2026-11-30T14:04:39.419Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",

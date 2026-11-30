@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T13:52:19.773Z",
+  "last_updated": "2026-11-30T14:04:41.450Z",
   "total_records": 3008,
   "domains": {
     "A": {
@@ -8823,8 +8823,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "93c69efbd143bd7d00e2675fc74e5ec9bde0fca5d33bcd958e8333592e7fa9a3",
-      "created_at": "2026-11-30T13:52:18.608Z"
+      "content_hash": "6635ae1c63c5831f815509d8597a8fdbff2632dfc04bf1e1eaeca4700a03b086",
+      "created_at": "2026-11-30T14:04:39.736Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -33127,8 +33127,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-research-knowledge-intelligence-meta-llama-llama-2-7b-c.md",
       "repository": "meta-llama/Llama-2-7b",
-      "content_hash": "acf69abd5ea23228ab2c2d5412673fa7c9f7bbd0eaf4490cc40ef038dde0b7b6",
-      "created_at": "2026-11-26T21:08:50.413Z"
+      "content_hash": "8a0bdb887108d5035de70ef19bc7886fbc29f9af2b8fb9b9be0aa73e72367609",
+      "created_at": "2026-11-30T14:04:26.683Z"
     },
     "DOM-J-3CA866B9": {
       "record_id": "DOM-J-3CA866B9",
@@ -33184,8 +33184,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-learnings-research-knowledge-intelligence-hf-meta-llama.md",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
-      "content_hash": "eb98178eb265ef04a278b2c2ca7251acca6f49a0940740f42a7ec35e11d118c1",
-      "created_at": "2026-11-26T21:09:05.916Z"
+      "content_hash": "7344a8b5bad74bd48a1b7e3451060aa1d3f4425fdd727f420b253cfc4b0d70ac",
+      "created_at": "2026-11-30T14:04:38.440Z"
     },
     "DOM-H-DAFF8DAE": {
       "record_id": "DOM-H-DAFF8DAE",
@@ -34138,8 +34138,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "112282118cc38c6d64889a718abeb834f9a6480bd4c63d7af08a2555ec3fb059",
-      "created_at": "2026-11-30T13:52:19.773Z"
+      "content_hash": "d1a30d06e310f209e4e88cc7282292ac3b5c2e115a9750abd9ac44915d804ffe",
+      "created_at": "2026-11-30T14:04:41.450Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

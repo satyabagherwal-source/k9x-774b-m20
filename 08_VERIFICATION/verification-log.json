@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-FQAK",
-    "timestamp": "2026-11-28T18:45:10.748Z",
-    "repository": "openai/clip-vit-large-patch14",
-    "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
-    "contentHash": "a1ad12fe0dfa4b9a9c7004f4bcf8d3ba023d06a5580376fe5647cfe0682d36cc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-G239",
     "timestamp": "2026-11-28T18:45:26.037Z",
     "repository": "MaterializeInc/materialize",
@@ -7490,6 +7475,21 @@
     "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
     "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
     "contentHash": "37e2463de75317091ce9663754efe8932f90a32a27469fc903cd75d300275bb6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-AEDB",
+    "timestamp": "2026-11-30T14:04:26.303Z",
+    "repository": "meta-llama/Llama-2-7b",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+    "contentHash": "59e42eabeb417c78266a0cc2c9bb564361c04badf087df10b4fa2f2848c27e7e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
