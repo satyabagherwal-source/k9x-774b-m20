@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T06:27:31.038Z",
-  "total_cycles_completed": 13789,
-  "total_learnings_persisted": 13789,
-  "total_rules_promoted": 12280,
+  "last_updated": "2026-11-30T06:37:57.321Z",
+  "total_cycles_completed": 13791,
+  "total_learnings_persisted": 13791,
+  "total_rules_promoted": 12281,
   "history": [
-    {
-      "timestamp": "2026-11-29T14:51:55.139Z",
-      "repository": "Cactus-Compute/mirage",
-      "learningId": "learn-huggingface-cactus-compute-mirage",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T14:51:56.545Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T14:52:03.728Z",
       "repository": "callstack/agent-device",
@@ -1403,6 +1389,20 @@
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
       "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T06:37:39.741Z",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T06:37:57.321Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

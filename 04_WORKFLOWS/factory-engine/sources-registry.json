@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T06:27:42.802Z",
-    "lastVerified": "2026-11-30T06:27:42.802Z",
+    "lastChecked": "2026-11-30T06:38:01.098Z",
+    "lastVerified": "2026-11-30T06:38:01.098Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -237,22 +237,21 @@
     "lastVerified": "2026-11-30T01:11:36.392Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T06:00:15.409Z",
-    "lastVerified": "2026-11-30T06:00:15.409Z",
+    "lastChecked": "2026-11-30T06:37:55.683Z",
+    "lastVerified": "2026-11-30T06:37:55.683Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ebc3e0109c6b924f5df6ec6a6bb7eadbe7631cf78561e07ae766bbf7def23f81",
+    "contentHash": "eda8c83fa1e9be0f3389f543ea0677609f3d7d1726bfb1d249a7ce400a500d29",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4bae172e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -563,9 +562,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-11-30T01:58:46.472Z",
+    "lastChecked": "2026-11-30T06:37:46.011Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-11-30T01:58:46.472Z"
+    "lastVerified": "2026-11-30T06:37:46.011Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -2106,5 +2105,50 @@
     "lastChecked": "2026-11-30T06:27:40.294Z",
     "revisionIdentifier": "d51e1c78",
     "lastVerified": "2026-11-30T06:27:40.294Z"
+  },
+  "xampprocky-tokei": {
+    "name": "tokei",
+    "officialUrl": "https://github.com/XAMPPRocky/tokei",
+    "lastChecked": "2026-11-30T06:37:36.018Z",
+    "revisionIdentifier": "c14f7447",
+    "lastVerified": "2026-11-30T06:37:36.018Z"
+  },
+  "hf-xiaomimimo-mimo-v2.6-pro-rl": {
+    "name": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "officialUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T06:37:38.741Z",
+    "lastVerified": "2026-11-30T06:37:38.741Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+    "contentHash": "4fd8d1fe7e9cfbd8e35fb88f1a8229b854f1a68c304ef16b2031ad5c4abee357",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gregberge-svgr": {
+    "name": "svgr",
+    "officialUrl": "https://github.com/gregberge/svgr",
+    "lastChecked": "2026-11-30T06:37:41.215Z",
+    "revisionIdentifier": "975215ef",
+    "lastVerified": "2026-11-30T06:37:41.215Z"
+  },
+  "litmuschaos-litmus": {
+    "name": "litmus",
+    "officialUrl": "https://github.com/litmuschaos/litmus",
+    "lastChecked": "2026-11-30T06:37:43.585Z",
+    "revisionIdentifier": "434832d4",
+    "lastVerified": "2026-11-30T06:37:43.585Z"
+  },
+  "pinecone-io-examples": {
+    "name": "examples",
+    "officialUrl": "https://github.com/pinecone-io/examples",
+    "lastChecked": "2026-11-30T06:37:48.599Z",
+    "revisionIdentifier": "db002421",
+    "lastVerified": "2026-11-30T06:37:48.599Z"
   }
 }

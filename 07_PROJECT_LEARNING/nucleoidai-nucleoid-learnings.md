@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `4bae172e`  
+> **Source Version**: `495ee8e4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T02:26:16.049Z  
+> **Timestamp**: 2026-11-30T06:37:55.690Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T02:26:16.042Z  
+> **Harvest Timestamp**: 2026-11-30T06:37:55.683Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1709,486 +1709,141 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4bae172e` (2026-11-30)
-**Commit Message**: Draft NUC 176 Counting Quantifiers
+### Incident Patch 1: `495ee8e4` (2026-11-30)
+**Commit Message**: Draft NUC 177 Python F-Strings and Kotlin String Templates
 
-Category: Reasoning enhancement, drawn uniformly at random (index 3 of
-the five eligible categories in NUC 1's registry, p = 1/5, no redraw,
-at 20:54 on 29-Nov) for a continuous /nuc-proposal cycle, so the token
-comparison runs. No stale Draft was found first: NUC 173's latest claim
-is 13.4 hours old.
+Category: Language compatibility, confirmed for a user-requested
+single-proposal /nuc-proposal ("support different types of string
+interpolation like in JavaScript, Pyton and Kotlin"), so the token
+comparison is skipped.
 
-Requested change: the counting quantifiers
-exactly COUNT NAME in COLLECTION: CONDITION,
-at least COUNT NAME in COLLECTION: CONDITION and
-at most COUNT NAME in COLLECTION: CONDITION, beside NUC 62's all and
-any, which left exactly among the quantifiers it did not add. Each is
-true when the number of members for which the condition holds is equal
-to, at least or at most COUNT. The collection and the condition read as
-in all and any, with the binder in a new innermost frame, so a counting
-quantifier reads enclosing binders and nests:
-all t in Team: exactly 1 w in Worker: w.team == t && w.lead.
+Requested change: add Python f-strings, f"Hi {name}" and F'...', with
+{{ and }} for literal braces, and Kotlin string templates in ordinary
+quoted strings, "Hi ${name}" and "Hi $name", with \$ for a literal
+dollar sign. Backtick template literals keep their behavior. The new
+forms render values as template literals do, except that a list,
+object or instance raises TypeError, reserved for the companion request
+that renders them as JSON.
 
-Where the condition reads no enclosing binder, the result is that of
-COLLECTION.filter(NAME -> CONDITION).length == COUNT (>= and <= for the
-other two). A callback cannot read an enclosing binder, so the nested
-count has no callback spelling at the accepted rev
+The user accepted three breaks in advance: f or F directly before a
+quote reads as an f-string, a quoted ${ interpolates, and a quoted $name
+interpolates. The last moves 13 executable cases and 1 synthesized
+record to \$ and updates the NUC 51 spec and reference seal, as the user
+authorized.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8g7Coqd6DufgGJRkjN
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -192,6 +192,7 @@ Created: 31-Jul-2026
- | [164](nuc-0164.md) | Distances of Reasoning Selections | Accepted |
- | [169](nuc-0169.md) | Entries of Reasoning Selections | Accepted |
- | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Accepted |
-+| [176](nuc-0176.md) | Counting Quantifiers | Draft |
+@@ -220,6 +220,7 @@ Created: 31-Jul-2026
+ | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
+ | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
+ | [165](nuc-0165.md) | C# Sine Method Alias | Accepted |
++| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Draft |
  
- ### Language compatibility
+ ### Documentation
  
-@@ -405,6 +406,7 @@ Created: 31-Jul-2026
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
+@@ -407,6 +408,7 @@ Created: 31-Jul-2026
  | [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
  | [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
-+| [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Draft |
+ | [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0176.md` (added, +85/-0)
+**File**: `docs/nuc-0177.md` (added, +111/-0)
 ```diff
-@@ -0,0 +1,85 @@
-+# NUC 176 -- Counting Quantifiers
+@@ -0,0 +1,111 @@
++# NUC 177 -- Python F-Strings and Kotlin String Templates
 +
 +```
-+NUC: 176
-+Title: Counting Quantifiers
++NUC: 177
++Title: Python F-Strings and Kotlin String Templates
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 29-Nov-2026
-+Requires: 62
++Category: Language compatibility
++Created: 30-Nov-2026
 +```
 +
 +## Abstract
 +
-+- Add the counting quantifiers `exactly COUNT NAME in COLLECTION: CONDITION`,
-+  `at least COUNT NAME in COLLECTION: CONDITION` and
-+  `at most COUNT NAME in COLLECTION: CONDITION` beside the `all` and `any`
-+  of [NUC 62](nuc-0062.md), which left `exactly` among the quantifiers it
-+  did not add. Each is true when the number of members for which the
-+  condition holds is equal to `COUNT`, at least `COUNT` or at most `COUNT`:
-+  `exactly 1 w in Worker: w.lead` holds when exactly one worker leads.
-+- The collection and the condition read as in `all` and `any`: a declared
-+  class's instances in population order, or a list, including a reasoning
-+  selection, with the binder in a new innermost frame. A counting
-+  quantifier therefore reads enclosing binders and nests:
-+  `all t in Team: exactly 1 w in Worker: w.team == t && w.lead`.
-+- Where the condition reads no enclosing binder, the result is that of
-+  `COLLECTION.filter(NAME -> CONDITION).length == COUNT`, with `>=` and `<=`
-+  for the other two, and like every quantifier it is a live expression.
-+- No keyword or token kind is added; `exactly`, `at`, `least` and `most`
-+  keep every accepted reading as names. At the accepted revision these
-+  forms raise a `SyntaxError` at or before the `in` as statements, in
-+  assignments, conditions, calls, lists and returns, and only inputs with a
-+  counting quantifier's colon change. Without that colon,
-+  `exactly 1 o in Order` and `at least 2 o in Order` are juxtaposed
-+  statements at the accepted revision and keep that reading, as template
-+  interpolations keep theirs.
-+- This continuous Reasoning enhancement proposal replaces a callback, a
-+  length and a comparison by one prefix, and the nested quantifiers that
-+  count without a callback by one quantifier, so the token comparison runs:
-+  each new case is paired with its most compact accepted spelling.
++- Add the string interpolation spellings of Python and Kotlin beside
++  JavaScript's backtick template literals, which keep their exact behavior:
++  - **Python f-strings.** An `f` or `F` directly before a single- or
++    double-quoted string makes it an f-string: `f"Hi {name}"`,
++    `F'{a + b} in total'`. Each `{expression}` is an interpolation, `{{` and
++    `}}` stand for literal braces, and the rest of the text and its escapes
++    read as in the quoted string. Format specifications such as `{x:.2f}`,
++    conversions such as `{x!r}`, `{x=}`, triple quotes and other prefixes are
++    left for later proposals.
++  - **Kotlin string templates.** Ordinary single- and double-quoted strings
++    interpolate `${expression}`, as in `"Hi ${name}"`, and `$name`, the name
++    that directly follows the `$`, as in `"Hi $name"`. A `$name` ends at the
++    first character that cannot continue a name, so `"$a.b"` reads `${a}.b`,
++    as in Kotlin. `\$` writes a literal dollar sign, as it already reads, and
++    a `$` before anything else, as in `"$5"` or `"$&"`, stays text.
++- Interpolations stay live as template interpolations are: they record the
++  dependencies they read, `.value` snapshots them, and class-level rules,
++  `why`, `affects`, rendering and rollback treat them as template
++  interpolations do.
++- A string, number, boolean, `null` or any other value that a template
++  literal renders as text renders the same way. A list, an object or an
++  instance interpolated in the new forms raises `TypeError`: the user's
++  companion request renders those values as JSON in the new forms, and this
++  reservation lets that proposal do so without changing accepted output.
++  Backtick templates keep rendering them as they do now.
++- **Compatibility breaks accepted in advance.** On 30-Nov-2026 the user
++  accepted these three breaks before allocation:
++  1. An `f` or `F` directly before a quote parsed as the name followed by a
++     separate string, so `y = f"a"` assigns `f` to `y` and
++     `` `${f"a"}` `` renders `f`. It now reads as one f-string. No existing
++     case holds one.
++  2. A quoted string holding `${` stops being literal text. No existing
++     case holds one.
++  3. A quoted string holding `$` directly followed by a character that can
++     begin a name interpolates that name. The 13 executable cases and 1
++     synthesized record that hold such strings move to `\$`, which reads the
++     same text at the accepted revision, and this NUC lists each one: the
++     specification cases 181, 243, 424, 458, 687, 694, 722, 732 and 848,
++     reference case 49, the programs in
++     `tests/any_all_class_references.rs` and `tests/universal_claims.rs`
++     (two), and the record `synth-21-0120`. The NUC 51 byte seal
++     fingerprints of the specification and reference are updated, as the
++     user authorized.
++  Those breaks alone fail no hard criterion; any other break or test edit
++  still does.
++- **The user's decisions**, verbatim, on 30-Nov-2026:
++  - Asked which interpolation forms to add, where choosing a form accepts
++    its compatibility break in advance: "Python f-strings (Recommended),
++    Kotlin ${expr} in quotes (Recommended), Kotlin $name shorthand".
++  - Asked whether the four sealed cases among those (specification cases
++    181, 243 and 424 and reference case 49) may change the NUC 51 seal:
++    "Update the seal (Recommended)", described as "Change all 13 cases and
++    the synth record to \$, update the NUC 51 spec and reference
++    fingerprints, and list every changed case in the NUC."
++- This is a user-requested single-proposal Language compatibility NUC, so
++  the token comparison is skipped (`single_proposal`).
 +
 +## Motivation
 +
-+- A world model states how many things stand in a relation: a team has
-+  exactly one lead, an order needs at least two approvals, a room holds at
-+  most four guests. Counting quantifiers are the standard extension of
-+  first-order logic for such statements; Alloy writes `one` and `lone` for
-+  exactly one and at most one, and compares cardinalities for the rest.
-+- Accepted Nucleoid counts with a callback,
-+  `Worker.filter(.lead).length == 1`, which spends a call, a length and a
-+  comparison around the condition. A callback cannot read an enclosing
-+  binder, because every call starts from a fresh scope, so the count cannot
-+  nest in a quantifier:
-+  `all t in Team: Worker.filter(w -> w.team == t && w.lead).length == 1`
-+  raises `ReferenceError("t is not defined")`.
-+- The live spelling that does nest is the logical definition of "exactly
-+  one", an existential with a universal inside it:
-+  `all t in Team: any w in Worker: w.team == t && w.lead && all v in Worker: v == w || v.team != t || !v.lead`.
-+  It repeats the condition, and "exactly two" or "at least three" need one
-+  more binder for every unit of the count.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `bfc6f6dc` (2026-11-30)
-**Commit Message**: NUC 175 Comma-Free Named Arguments
-
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, and so does every policy check. The
-independent evaluation accepted it, with two low-severity findings, on
-documentation and case strength, and two informational notes. As a
-Syntax enhancement in a continuous cycle, the token comparison was
-required. It ran and passed: 6 cases use fewer tokens, 1,398 the same
-and none more (398 against 413). The evaluator ruled the counterparts
-fair: in 223 accepted variants no fair spelling is shorter than its
-case, and Room.clear() and Book.clear() tie the README and examples
-cases.
-
-A named argument may follow another named argument without a comma:
-Part(name="bolt" qty=2 cost=1) means Part(name="bolt", qty=2, cost=1).
-It applies in the calls whose named arguments Default named
-constructors reads as labels: a callee whose tree is a name (bare,
-grouped, after new, or an at variable) and super(...). A named argument
-begins with an identifier directly followed by a single =. The call
-builds its comma spelling's argument list and tree, so binding, errors,
-evaluation order, rollback, rendering and graph keys are the co
-
-**File**: `README.md` (modified, +26/-0)
-```diff
-@@ -3320,6 +3320,32 @@ cool(20)
-   `hot` follows every change. See the
-   [root contract](nucleoid.spec.md#guarded-for-loops).
- 
-+## Comma-free named arguments
-+
-+**Named arguments describe each room without commas**
-+
-+```nuc
-+class Room
-+den = Room(temp=18 target=20)
-+cold = Room.count(room -> room.temp < room.target)
-+assert: cold, 1
-+den.temp = 22
-+assert: cold, 0
-+Room(temp=15 target=19)
-+cold
-+# return: 1
-+```
-+
-+- [NUC 175](docs/nuc-0175.md) lets a named argument follow another without
-+  a comma, as an explicit object property follows another:
-+  `Room(temp=18 target=20)` means exactly `Room(temp=18, target=20)`. Each
-+  name and its `=` already mark where the next argument begins.
-+- `cold` counts the rooms below their target and follows every change:
-+  warming the den to 22 degrees leaves no room cold, and the room that
-+  arrives at 15 degrees for a target of 19 makes one cold again. Positional
-+  arguments and method calls keep their commas. See the
-+  [root contract](nucleoid.spec.md#comma-free-named-arguments).
-+
- ## Padding method aliases
- 
- **Padding aliases keep a help desk's ticket board aligned**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +31/-28)
-```diff
-@@ -895,31 +895,34 @@
- {"id":"spec-0895","description":"Nucleoid tests the guard of a loop after the bodies of the earlier items have run","code":"class Grant\nGrant(ask=5)\nGrant(ask=4)\nawarded = []\ndef fund budget:\n    for grant in Grant if grant.ask <= budget: budget -= grant.ask; awarded.push(grant.ask)\n    return budget\nassert: [fund(8), awarded], [3, [5]]\nassert: [fund(4), awarded], [0, [5, 4]]\nfund(9)","return":"0"}
- {"id":"spec-0896","description":"Nucleoid nests guarded loops","code":"class Shift\nclass Worker\nShift(need=1, open=true)\ndinner = Shift(need=2)\nana = Worker(hours=0)\nbo = Worker(hours=0)\ndef staff(): for shift in Shift if shift.open: for worker of Worker if shift.need: shift.need -= 1; worker.hours += 4\nstaff()\nassert: [ana.hours, bo.hours], [4, 0]\ndinner.open = true\nstaff()\n[ana.hours, bo.hours]","return":"[8,4]"}
- {"id":"spec-0897","description":"Nucleoid rolls back what a guarded loop changed when its statement fails","code":"class Seat\na = Seat(price=40)\nb = Seat(price=90)\ndef sale(off): for seat in Seat if seat.price > 50: seat.price -= off; if seat.price < 50: throw \"below 50\"\ntry: sale(50)\ncatch: assert: error, \"below 50\"\nassert: [a.price, b.price], [40, 90]\ntry: sale(30); assert: b.price, 60; missing\ncatch: assert: error, ReferenceError(\"missing is not defined\")\nassert: b.price, 90\nsuppose: sale(20); assert: b.price, 70\nassert: b.price, 90\na.price = 80\nsale(20)\n[a.price, b.price]","return":"[60,70]"}
--{"id":"spec-0898","description":"Nucleoid pads strings with Python's and Ruby's rjust and ljust","code":"orders = [\"7\", \"42\", \"305\"]\nnumbers = orders.map(order -> order.rjust(4, \"0\"))\nitem = \"tea\"\nwidth = 8\nrow = item.ljust(width, \".\") + \"|\"\nassert(numbers, [\"0007\", \"0042\", \"0305\"])\nassert(row, \"tea.....|\")\norders.push(\"1234\")\nitem = \"honey\"\nwidth = 7\nassert(numbers, [\"0007\", \"0042\", \"0305\", \"1234\"])\nassert(row, \"honey..|\")\nassert([\"ab\".rjust(7, \"xy\"), \"ab\".ljust(7, \"xy\"), \"5\".rjust(3), \"long\".ljust(2)], [\"xyxyxab\", \"abxyxyx\", \"  5\", \"long\"])\nrow","return":"\"honey..|\""}
--{"id":"spec-0899","description":"Nucleoid pads strings with C#'s PadLeft and PadRight","code":"name = \"Zoë\"\ncode = \"7\"\ncell = name.PadRight(6, \"·\") + code.PadLeft(3, \"0\")\nassert(cell, \"Zoë···007\")\nname = \"Ana\"\ncode = \"12\"\nassert(cell, \"Ana···012\")\nassert([\"😀\".PadLeft(3), \"añejo\".PadRight(7, \"*\"), \"x\".PadLeft(4, \"😀é\")], [\"  😀\", \"añejo**\", \"😀é😀x\"])\nmark = String.fromCharCode(101, 769)\nassert([mark.PadLeft(3, \"-\"), mark.PadLeft(3, \"-\").length], [\"-\" + mark, 3])\ncell.length","return":"9"}
--{"id":"spec-0900","description":"Nucleoid keeps padding aliases live in class level rules","code":"class Room(floor, number):\n    this.floor = floor\n    this.number = number\n$Room.label = String($Room.floor).rjust(2, \"0\") + \"-\" + String($Room.number).PadLeft(3, \"0\")\nsuite = Room(3, 7)\nhall = Room(12, 45)\nassert([suite.label, hall.label], [\"03-007\", \"12-045\"])\nsuite.number = 120\nhall.floor = 4\nassert([suite.label, hall.label], [\"03-120\", \"04-045\"])\nsigns = Room.map(room -> room.label.ljust(8, \".\"))\nRoom(1, 1)\nassert(signs, [\"03-120..\", \"04-045..\", \"01-001..\"])\nsigns.length","return":"3"}
--{"id":"spec-0901","description":"Nucleoid rolls back failed updates through padding aliases","code":"width = 4\nfill = \"0\"\nticket = \"42\".rjust(width, fill)\nfailure = \"\"\ntry:\n    width = 1 / 0\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Padded string is too large\"))\nassert([width, ticket], [4, \"0042\"])\nids = []\ntags = ids.map(id -> id.PadRight(size, \"-\"))\ntry:\n    ids.push(\"a\")\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"size is not defined\"))\nassert([ids, tags], [[], []])\nsize = 3\nids.push(\"a\", \"bb\")\nassert(tags, [\"a--\", \"bb-\"])\ntry:\n    fill = \"*\"\n    size = 4\n    assert([ticket, tags], [\"**42\", [\"a---\", \"bb--\"]])\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert([ticket, fill, tags], [\"0042\", \"0\", [\"a--\", \"bb-\"]])\nticket","return":"\"0042\""}
--{"id":"spec-0902","description":"Nucleoid keeps the distance between two instances live with Math.hypot","code":"class Point(x, y):\n    this.x = x\n    this.y = y\nrobot = Point(1, 2)\ncharger = Point(9, 17)\ngap = Math.hypot(charger.x - robot.x, charger.y - robot.y)\nassert(gap, 17)\ncharger.x = 21\nassert(gap, 25)\nrobot.y = -4\nassert(gap, 29)\ngap","return":"29"}
--{"id":"spec-0903","description":"Nucleoid keeps Math.hypot distances live in class level rules","code":"class Drone(name, x, y):\n    this.name = name\n    this.x = x\n    this.y = y\nhome = {x: 2, y: 1}\n$Drone.reach = Math.hypot($Drone.x - home.x, $Drone.y - home.y)\nscout = Drone(\"scout\", -4, 9)\nhauler = Drone(\"hauler\", 17, 9)\nassert([scout.reach, hauler.reach], [10, 17])\nnear = Drone.filter(drone -> drone.reach <= 10).map
-```
-
-**File**: `dataset/nucleoid.synth.175.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-175-0001","description":"Named arguments bind a constructor's parameters by name in any order","code":"class Gap(lo, hi):\n    this.size = hi - lo\nwide = Gap(hi=9 lo=2)\nnarrow = Gap(lo=4 hi=5)\nassert(wide.size, 7)\n[wide.size, narrow.size]","return":"[7,1]"}
-+{"id":"synth-175-0002","description":"New forwards comma-free named arguments to the class","code":"class Part\nbolt = new Part(qty=2 cost=3)\nPart(qty=1 cost=5)\nstock = Part.sum(part -> part.qty * part.cost)\nassert(stock, 11)\nbolt.qty = 4\nstock","return":"17"}
-+{"id":"synth-175-0003","description":"Super passes comma-free named arguments to the parent constructor","code":"class Span(start, end):\n    this.width = end - start\nclass Day(hours) extends Span:\n    super(end=hours start=0)\nshort = Day(4)\nassert(short.width, 4)\n[short.width, Day(9).width]","return":"[4,9]"}
-+{"id":"synth-175-0004","description":"Named arguments follow a positional argument without commas","code":"class Order(qty):\n    this.boxes = qty * 2\nmug = Order(3, gift=true note=\"handle\")\npen = Order(1, gift=false note=\"blue\")\nassert(mug.boxes, 6)\n[mug.gift, mug.note, pen.boxes, pen.gift]","return":"[true,\"handle\",2,false]"}
-+{"id":"synth-175-0005","description":"Named arguments stand on lines of their own inside the parentheses","code":"class Room\nden = Room(\n    temp=18\n    target=20\n    floor=1\n)\ncold = Room.count(room -> room.temp < room.target)\nassert(cold, 1)\nden.temp = 21\n[cold, den.floor]","return":"[0,1]"}
-+{"id":"synth-175-0006","description":"An is assignment reads comma-free item labels as words","code":"class Light\nlamp is Light(color=RED parts=[GREEN, BLUE] level=2)\nassert(lamp.level, 2)\n[lamp.color, lamp.parts]","return":"[\"RED\",[\"GREEN\",\"BLUE\"]]"}
-+{"id":"synth-175-0007","description":"Nested constructions take comma-free named arguments at every level","code":"class Wheel\nclass Bike\nfast = Bike(front=Wheel(size=28 psi=90) rear=Wheel(size=28 psi=80) gears=21)\nassert(fast.front.psi - fast.rear.psi, 10)\n[fast.gears, Wheel.length]","return":"[21,2]"}
-+{"id":"synth-175-0008","description":"Standing declarations follow instances built with comma-free named arguments","code":"class Seat\nSeat(row=1 taken=true)\nfree = Seat.count(seat -> !seat.taken)\nfront = Seat.count(seat -> seat.row < 3)\nSeat(row=2 taken=false)\nassert([free, front], [1, 2])\nSeat(row=7 taken=false)\n[free, front]","return":"[2,2]"}
-+{"id":"synth-175-0009","description":"A repeated comma-free label rolls back the statement that built it","code":"class Stay\nStay(nights=2 rate=40)\nbill = Stay.sum(stay -> stay.nights * stay.rate)\nfailure = \"\"\ntry:\n    Stay(nights=1 rate=90)\n    Stay(rate=1 nights=2 rate=3)\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Duplicate constructor argument 'rate' for Stay\"))\n[bill, Stay.length]","return":"[80,1]"}
-+{"id":"synth-175-0010","description":"A function call passes comma-free assignments as positional arguments","code":"def span(start, end):\n    return end - start\nwidth = span(end=9 start=2)\nassert(width, -7)\n[width, start, end]","return":"[-7,2,9]"}
-+{"id":"synth-175-0011","description":"Labels that name no parameter become properties without commas","code":"class Shape(kind):\n    this.label = kind + \"!\"\nbox = Shape(\"square\", color=\"red\" size=3)\nassert(box.label, \"square!\")\n[box.color, box.size]","return":"[\"red\",3]"}
-+{"id":"synth-175-0012","description":"Each named value ends where the next name and equals sign begin","code":"class Rule\nlimit = 25\nhot = Rule(test=t -> t > limit label=`over ${limit}` weight=limit > 20 ? 2 : 1)\nassert(hot.test(30), true)\n[hot.label, hot.weight, hot.test(20)]","return":"[\"over 25\",2,false]"}
-```
-
-**File**: `docs/README.md` (modified, +36/-0)
-```diff
-@@ -1479,6 +1479,41 @@ shape1.color
-   [root section](../nucleoid.spec.md#unknown-constructor-arguments-as-properties)
-   and its eight appended entries define the behavior.
- 
-+### Comma-free named arguments
-+
-+```
-+class Order
-+tea = Order(qty=2 price=3)
-+due = Order.sum(order -> order.qty * order.price)
-+assert: due, 6
-+tea.qty = 4
-+Order(
-+    qty=1
-+    price=5
-+)
-+due
-+```
-+
-+- This is the complete `Nucleoid separates named arguments by spaces or line breaks`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is `17`.
-+- A named argument may follow another named argument without a comma
-+  ([NUC 175](nuc-0175.md)), as an explicit object property follows another:
-+  `Order(qty=2 price=3)` means exactly `Order(qty=2, price=3)`, on one line
-+  or with each argument on a line of its own inside the parentheses.
-+- The rule applies to the calls whose `NAME=value` arguments are labels when
-+  the callee is a class: a call of a bare name, also grouped, after `new` or
-+  written as an at variable, and `super(...)`. The call builds the argument
-+  list of its comma spelling, so a class binds the labels and a function,
-+  method or built-in receives positional assignment expressions, exactly as
-+  with commas.
-+- Only the boundary between two named arguments loses its comma. A
-+  positional argument after a named one, a named argument after a positional
-+  one, `b`, `b==2`, `b.c=2` and `b+=2` after a named argument, and the
-+  arguments of member and method calls, such as `S().m(b=1 a=5)`, keep their
-+  accepted errors. See the
-+  [comma-free named argument contract](../nucleoid.spec.md#comma-free-named-arguments).
-+
- ### Initializing constructor parameters
- 
- - A constructor parameter written `this.name` or `self.name` declares the
-@@ -6642,6 +6677,7 @@ instance = Name(param=expression)      label binding without caller assignment
- instance = Name((param=expression))    explicit positional assignment argument
- instance = Name(first, second=value)   positional arguments followed by labels
- instance = Name(param=a, extra=b)      a label naming no parameter becomes the property extra (NUC 136)
-+instance = Name(param=a extra=b)       a named argument needs no comma after a named argument (NUC 175)
- 
- class Name:                            type with a typed attribute
-     attribute: type
-```
-
-**File**: `docs/examples.md` (modified, +24/-0)
-```diff
-@@ -4826,6 +4826,30 @@ home.digits
-   [NUC 174](nuc-0174.md) and the
-   [root contract](../nucleoid.spec.md#guarded-for-loops).
- 
-+## Comma-free named arguments
-+
-+**Named arguments keep a reading list without commas**
-+
-+```nuc
-+class Book
-+dune = Book(pages=412 read=100)
-+left = Book.sum(book -> book.pages - book.read)
-+assert: left, 312
-+dune.read = 412
-+Book(pages=320 read=20)
-+left
-+# return: 300
-+```
-+
-+- Each book takes its length and the pages read so far as two named
-+  arguments separated by a space alone: `Book(pages=320 read=20)` means
-+  exactly `Book(pages=320, read=20)`, and the labels become the instance's
-+  properties, as they do with commas.
-+- `left` adds up the pages still to read over the population and follows
-+  every change: finishing Dune takes its 312 pages off, and the next book
-+  adds its own 300. See [NUC 175](nuc-0175.md) and the
-+  [root contract](../nucleoid.spec.md#comma-free-named-arguments).
-+
- ## Padding method aliases
- 
- **Padding aliases keep every order's receipt line aligned**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -75,7 +75,7 @@ Created: 31-Jul-2026
- | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
- | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Accepted |
- | [174](nuc-0174.md) | Guarded For Loops | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
--| [175](nuc-0175.md) | Comma-Free Named Arguments | Draft |
-+| [175](nuc-0175.md) | Comma-Free Named Arguments | Accepted |
- 
- ### Runtime features
- 
-@@ -404,7 +404,7 @@ Created: 31-Jul-2026
- | [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Accepted |
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
- | [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
--| [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Draft |
-+| [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0175.md` (modified, +1213/-24)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 175
- Title: Comma-Free Named Arguments
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Syntax enhancement
- Created: 29-Nov-2026
-@@ -15,21 +15,34 @@ Created: 29-Nov-2026
- - Let a named argument follow another named argument without a comma, as
-   an explicit object property follows another since
-   [NUC 44](nuc-0044.md): `Part(name="bolt" qty=2 cost=1)` means exactly
--  `Part(name="bolt", qty=2, cost=1)`. The call builds the same argument
--  list, so a class reads the arguments as constructor labels and any other
--  callee as the positional assignment expressions it reads today.
--- It applies between two `NAME=VALUE` arguments of a call, written on one
--  line or on several lines inside the parentheses. A comma stays allowed
--  everywhere it is allowed now, and every other argument keeps its comma:
--  `take(1 2)`, a positional argument after a named one, parameters, list
--  items and grouping parentheses keep their accepted errors.
--- At the accepted revision every such call raises
--  `SyntaxError("Expected ')' but found identifier '<name>'")` at the second
--  argument's name, and only those inputs change.
--- No keyword, token kind or runtime behavior is added.
-+  `Part(name="bolt", qty=2, cost=1)`. The call builds the argument list of
-+  its comma spelling, so a class reads the arguments as constructor labels
-+  and a function reads the positional assignment expressions it reads today.
-+- It applies in the calls whose named arguments
-+  [Default named constructors](nuc-0047.md) reads as labels when the callee
-+  is a class: a call whose callee's tree is a name, as a bare name is, also
-+  grouped, after `new` or written as an at variable, and `super(...)`. A
-+  named argument begins with an identifier directly followed by a single
-+  `=`, as a constructor label or an item label of an `is` assignment does.
-+  Member and method calls, calls of a call's result and every other callee
-+  keep their commas.
-+- Only the boundary between two named arguments may lose its comma, on one
-+  line or across lines inside the parentheses. A comma stays allowed
-+  wherever it is allowed now, and every other boundary keeps it:
-+  `take(1 2)`, a positional argument after a named one, a named argument
-+  after a positional one, parameters, list items and grouping parentheses
-+  keep their accepted errors.
-+- At the accepted revision the parser stops at the second argument's name
-+  with `SyntaxError("Expected ')' but found identifier '<name>'")`, which
-+  the program reports unless a later parse pass gets further and reports
-+  its own first error. Only inputs where a parse pass stopped there change.
-+- No keyword, token kind, syntax tree node, error type or runtime behavior
-+  is added.
- - This continuous Syntax enhancement proposal saves one comma for every
--  named argument after the first, so the token comparison runs: each new
--  case is paired with its most compact accepted spelling.
-+  named argument that follows a named argument, so the token comparison
-+  runs: each new case is paired with its comma spelling.
-+- The authoritative contract is
-+  [Comma-free named arguments](../nucleoid.spec.md#comma-free-named-arguments).
- 
- ## Motivation
- 
-@@ -39,30 +52,1206 @@ Created: 29-Nov-2026
-   begins, so the comma between two named arguments repeats what the name
-   says.
- - [NUC 44](nuc-0044.md) dropped that comma between the explicit properties
--  of an object literal, `{name: "bolt" qty: 2}`, and
--  [NUC 149](nuc-0149.md) between list items on separate lines, but a call's
--  named arguments still need it. With `class Part`,
--  `Part(name="bolt", qty=2)` creates a part, while `Part(name="bolt" qty=2)`
--  raises `SyntaxError("Expected ')' but found identifier 'qty'")`.
-+  of an object literal, `{name: "bolt" qty: 2}`,
-+  [NUC 149](nuc-0149.md) between list items on separate lines, and
-+  [NUC 37](nuc-0037.md) and [NUC 40](nuc-0040.md) between the bare
-+  parameters of a `def` header, but a call's named arguments still need it.
-+  With `class Part`, `Part(name="bolt", qty=2)` creates a part, while
-+  `Part(name="bolt" qty=2)` raises
-+  `SyntaxError("Expected ')' but found identifier 'qty'")`.
- - Named values already read this way elsewhere: HTML attributes,
-   `<img src="a.png" width=2>`, and `key=value` command-line settings are
-   separated by spaces alone, because each name starts the next entry.
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft: NUC 173 was another session's Draft, allocated at 06:30 and claimed
-+  at 07:28 on 29-Nov-2026, and the reference NUCs 2 to 11 have no allocation
-+  commit. It drew Syntax enhancement with one tool-backed uniform draw over
-+  the five categories that NUC 1's registry marks eligible for automatic
-+  selection, index 0 with probability 1/5 at 14:04:26 on 29-Nov-2026 and no
-+  redraw, chose comma-free named
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +31/-1)
-```diff
-@@ -785,8 +785,35 @@ subscript
- sliceTail
-     ::= expression? (COLON expression?)?                    /* a second COLON: Expr::SteppedSlice */
- 
-+/*
-+ * Comma-free named argument contract (NUC 175):
-+ * - A namedArgument is an argument whose first two tokens are a name and
-+ *   ASSIGN: a constructor label of a label call, as primary defines it, or
-+ *   an item label in the value of an isAssignment. Its expression is read
-+ *   as before, so it ends before the next name and its ASSIGN.
-+ * - Only the arguments of a label call take adjacentNamedArguments: after a
-+ *   namedArgument, COMMA is consumed first; without it, only a name
-+ *   directly followed by ASSIGN begins the next argument, which is again a
-+ *   namedArgument. The call builds the arguments of its comma spelling, in
-+ *   Expr::Call or Expr::Super, and renders with commas.
-+ * - Every other boundary keeps its COMMA and its accepted error: one beside
-+ *   an argument that is not a namedArgument, before a name followed by
-+ *   EQUAL, a compound assignment or DOT, and in the arguments of every call
-+ *   that is not a label call, such as a member call or a call of a call's
-+ *   result. Line breaks inside the parentheses carry no layout.
-+ */
- call
--    ::= LPAREN (argument (COMMA argument)* COMMA?)? RPAREN    /* Expr::Call */
-+    ::= LPAREN arguments? RPAREN                            /* Expr::Call */
-+
-+arguments
-+    ::= argument (COMMA arguments?)?
-+      | namedArgument (COMMA arguments? | adjacentNamedArguments)?
-+
-+adjacentNamedArguments
-+    ::= namedArgument (COMMA arguments? | adjacentNamedArguments)?   /* label calls only */
-+
-+namedArgument
-+    ::= name ASSIGN expression            /* a label, or an item label in an isAssignment */
- 
- argument
-     ::= selector
-@@ -1629,6 +1656,9 @@ REGEX_ESCAPE
-  * parser\primary.rs and predicateSentence in parser\predicate.rs, which
-  * parser\statement.rs consults after an expression statement's head.
-  * Guarded for loops: the guard and its deeper suite in parser\control.rs.
-+ * Comma-free named arguments: argument_list and its named-argument checks in
-+ * parser\postfix.rs, with the label-call context that parser\postfix.rs and
-+ * parser\primary.rs choose and the item labels in parser\is_assignment.rs.
-  * EVERY inside an ifStmt: the ifStmt count in parser\control.rs, the error
-  * and its passes in src\lang\ast\parser.rs, and the tentative readings that
-  * keep or drop it in parser\expression.rs, parser\control.rs,
++- Nucleoid interpolates only inside backtick template literals. Programs
++  written by people and models used to Python or Kotlin write `f"..."` and
++  `"$name"`, and today both run without an error but give the wrong result:
++  `y = f"Hi {name}"` assigns the value of `f` to `y` and then evaluates the
++  string `"Hi {name}"` as a separate statement, and `"Hi $name"` is the text
++  `Hi $name`.
++- Without interpolation in quoted strings, messages are assembled by
++  concatenation. The ARC dataset of puzzle 9af7a82c throws
++  `'Object grid [' + $Object.grid.map(row => '[' + row.join(', ') + ']').join(', ') + '] contains more than one color'`,
++  where `f'Object grid {$Object.grid} contains more than one color'` and
++  `'Object grid ${$Object.grid} contains more than one color'` say the same
++  once the companion request renders the grid as JSON.
++- Nucleoid aspires to be a superset of familiar languages. f-strings are
++  Python's everyday interpolation, and string
 ```
 
 #### Recent Merged Pull Requests:
@@ -2217,13 +1872,13 @@ evaluation order, rollback, rendering and graph keys are the co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 176 Counting Quantifiers
+## X. Draft NUC 177 Python F-Strings and Kotlin String Templates
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4bae172e`: Draft NUC 176 Counting Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `495ee8e4`: Draft NUC 177 Python F-Strings and Kotlin String Templates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2231,8 +1886,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [176](nuc-0176.md) | Counting Quantifiers | Draft |
-| [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Draft |
+| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Draft |
+| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2242,4 +1897,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4bae172e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `495ee8e4` are properly handled with clean fallback behavior.

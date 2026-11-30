@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T06:27:45.524Z",
+  "last_updated": "2026-11-30T06:38:04.791Z",
   "total_records": 2993,
   "domains": {
     "A": {
@@ -9726,8 +9726,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "acb2f5ab0cb42f28ac063fce781c68522e7d680d08069c061cf51939b2903467",
-      "created_at": "2026-11-30T05:49:53.733Z"
+      "content_hash": "1536cad038101b4332f154ebdc3f5ae67e945195aff92d97f56173fb238f9f85",
+      "created_at": "2026-11-30T06:38:04.791Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -10245,8 +10245,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Pro-RL Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-research-knowledge-intelligence-xiaomimimo-mimo-v.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-      "content_hash": "9f86d37fe4d4d379041ff32f6ef76856567d1630de81e019c2d65d65d7acc071",
-      "created_at": "2026-11-26T15:11:41.862Z"
+      "content_hash": "6a94f25dbc026a0924f2baafa021767557e6c534d23de095609d1d3ef762a3aa",
+      "created_at": "2026-11-30T06:37:40.071Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants",
@@ -10314,8 +10314,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-pro-rl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-research-knowledge-intelligence-hf-xiao.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-pro-rl-learnings",
-      "content_hash": "3ad0ec697e75ccaa5efe0cfa959a99cf387fe19dc879e35575561dd70a24ecc7",
-      "created_at": "2026-11-26T15:11:59.474Z"
+      "content_hash": "11b2f3349be9198bc50034946d15cba62044faaf594876bc200cd30fb268a4c8",
+      "created_at": "2026-11-30T06:38:01.712Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants",
@@ -16072,8 +16072,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "b690ab5655bf60a0b08d2196cb4e9acafc78ec3c28e9eafcc448063b6c0b0c5d",
-      "created_at": "2026-11-30T02:26:18.287Z"
+      "content_hash": "4d0e65f2f68871c167f0dddb99866b24a018d29d383b9315c9242613ed571d34",
+      "created_at": "2026-11-30T06:37:57.963Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16522,8 +16522,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "47d2c81b171016d2b28cede3a55dc0b0c75b8b477b4687d83b60feee87f6a208",
-      "created_at": "2026-11-30T02:26:25.146Z"
+      "content_hash": "cf4ecff15f6e07cde671054100e87c29803b71f86849f78eb7b0908ae8a3315b",
+      "created_at": "2026-11-30T06:38:03.416Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",

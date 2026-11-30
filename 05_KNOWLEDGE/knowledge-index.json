@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T06:27:45.729Z",
+  "last_updated": "2026-11-30T06:38:05.099Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27797,
+  "total_items": 27799,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "acb2f5ab0cb42f28ac063fce781c68522e7d680d08069c061cf51939b2903467",
+      "content_hash": "1536cad038101b4332f154ebdc3f5ae67e945195aff92d97f56173fb238f9f85",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T05:49:53.733Z"
+      "persisted_at": "2026-11-30T06:38:04.791Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd64cf5078625cfebbeec6ea294225b3173cc58b2d6eb4eb4f876ff925bbc77b",
+      "content_hash": "54fbda41f8f7b4003637f52b19879dd2769e79818cce5af1dd8f1a0778d2a63e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T05:49:54.034Z"
+      "persisted_at": "2026-11-30T06:38:05.099Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114478,9 +114478,9 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Pro-RL Core Invariants",
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
       "source_version": "hf-xiaomimimo-mimo-v2.6-pro-rl",
-      "content_hash": "9f86d37fe4d4d379041ff32f6ef76856567d1630de81e019c2d65d65d7acc071",
+      "content_hash": "6a94f25dbc026a0924f2baafa021767557e6c534d23de095609d1d3ef762a3aa",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T15:11:41.862Z"
+      "persisted_at": "2026-11-30T06:37:40.071Z"
     },
     "candidate_directive-dsn-look-up-getparam-keys-by-their-bytes": {
       "item_id": "candidate_directive-dsn-look-up-getparam-keys-by-their-bytes",
@@ -114562,9 +114562,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-pro-rl-learnings Core Invariants",
       "repository": "hf-xiaomimimo-mimo-v2.6-pro-rl-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ad0ec697e75ccaa5efe0cfa959a99cf387fe19dc879e35575561dd70a24ecc7",
+      "content_hash": "11b2f3349be9198bc50034946d15cba62044faaf594876bc200cd30fb268a4c8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T15:11:59.474Z"
+      "persisted_at": "2026-11-30T06:38:01.712Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants",
@@ -232006,8 +232006,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "4bae172e",
-      "content_hash": "ebc3e0109c6b924f5df6ec6a6bb7eadbe7631cf78561e07ae766bbf7def23f81",
+      "source_version": "495ee8e4",
+      "content_hash": "eda8c83fa1e9be0f3389f543ea0677609f3d7d1726bfb1d249a7ce400a500d29",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232435,6 +232435,11 @@
           "number": 11316,
           "title": "Draft NUC 176 Counting Quantifiers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11336,
+          "title": "Draft NUC 177 Python F-Strings and Kotlin String Templates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232442,7 +232447,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T02:26:17.308Z",
+      "verified_at": "2026-11-30T06:37:56.969Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232484,10 +232489,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4bae172e",
-      "content_hash": "b690ab5655bf60a0b08d2196cb4e9acafc78ec3c28e9eafcc448063b6c0b0c5d",
+      "source_version": "495ee8e4",
+      "content_hash": "4d0e65f2f68871c167f0dddb99866b24a018d29d383b9315c9242613ed571d34",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T02:26:18.287Z"
+      "persisted_at": "2026-11-30T06:37:57.963Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -232496,10 +232501,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4bae172e",
-      "content_hash": "168c13f838f2b65e938f98c846b65c64723127b08d24814a0e0c4d21cde540d6",
+      "source_version": "495ee8e4",
+      "content_hash": "19b6698bb2be850f30c864bf5f21fcf9a0ad447c16ad40a24747920f579c8153",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T02:26:18.570Z"
+      "persisted_at": "2026-11-30T06:37:58.257Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233702,9 +233707,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "47d2c81b171016d2b28cede3a55dc0b0c75b8b477b4687d83b60feee87f6a208",
+      "content_hash": "cf4ecff15f6e07cde671054100e87c29803b71f86849f78eb7b0908ae8a3315b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T02:26:25.146Z"
+      "persisted_at": "2026-11-30T06:38:03.416Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -233714,9 +233719,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "22829396343c05b169f1218adad185369660b37c51328661dc38309e5417954d",
+      "content_hash": "c6fc57c5955f87c9026f12b9c94cc8a916c8ce66e04e6621486252a0a6ef5302",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T02:26:25.430Z"
+      "persisted_at": "2026-11-30T06:38:03.705Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -291834,7 +291839,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
       "source_version": "hf-xiaomimimo-mimo-v2.6-pro-rl",
-      "content_hash": "50eb52913855cd82bb38556f61f16ff5c23e9e747a96121a3c611d6d89caf08e",
+      "content_hash": "4fd8d1fe7e9cfbd8e35fb88f1a8229b854f1a68c304ef16b2031ad5c4abee357",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md",
       "promoted_rules": [],
@@ -291843,7 +291848,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T15:11:41.121Z",
+      "verified_at": "2026-11-30T06:37:39.366Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -363307,13 +363312,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MEN5-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CDE3-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4cf7a7d442d7292fa81e9b0a574d4f3f1e14d7bf3069a480d03e1c8546d35a8e",
+      "content_hash": "2b75f9eb943c1d486572ae58204c52f71c9ebfd7c2bb12579eb00907a44d0ace",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T05:49:53.447Z"
+      "persisted_at": "2026-11-30T06:38:04.498Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -382772,6 +382777,32 @@
       "content_hash": "34d3fb42c17a75d030b63614f365379f69f8d59a5f151932b38d016bd7b931a8",
       "domain_letter": "K",
       "persisted_at": "2026-11-30T06:18:37.458Z"
+    },
+    "rule-11336": {
+      "learning_id": "rule-11336",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11336,
+      "title": "Draft NUC 177 Python F-Strings and Kotlin String Templates",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "495ee8e4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T06:37:56.969Z"
+    },
+    "candidate_directive-draft-nuc-177-python-f-strings-and-kotlin-string-templates": {
+      "item_id": "candidate_directive-draft-nuc-177-python-f-strings-and-kotlin-string-templates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CCBC-draft-nuc-177-python-f-strings-and-kotlin-string-templates.md",
+      "title": "Draft NUC 177 Python F-Strings and Kotlin String Templates",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ecaf471646870159496ab36614983d8f822e9759e78e5a9652b8f23db0036c90",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T06:38:03.102Z"
     }
   },
   "ai-builder-brain": {

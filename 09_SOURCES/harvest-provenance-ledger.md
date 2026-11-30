@@ -14579,3 +14579,5 @@ Every entry in this ledger must capture:
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `91ebea8f` | Multi-dimensional audit evidence | 2026-11-30T06:18:25.301Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `ad12135d` | Multi-dimensional audit evidence | 2026-11-30T06:18:32.736Z |
 | `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-30T06:27:31.033Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-11-30T06:37:39.734Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `495ee8e4` | Multi-dimensional audit evidence | 2026-11-30T06:37:57.314Z |

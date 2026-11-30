@@ -14546,3 +14546,5 @@
 | `CYCLE-20261130-N3IO` | `2026-11-30T06:18:25.296Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11335` | Yes (`480bf721...`) |
 | `CYCLE-20261130-N998` | `2026-11-30T06:18:32.732Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 1692` | Yes (`020188a4...`) |
 | `CYCLE-20261130-YSLW` | `2026-11-30T06:27:31.028Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`50385056...`) |
+| `CYCLE-20261130-BUA9` | `2026-11-30T06:37:39.729Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`4fd8d1fe...`) |
+| `CYCLE-20261130-C7UK` | `2026-11-30T06:37:57.308Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11336` | Yes (`eda8c83f...`) |
