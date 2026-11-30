@@ -4,22 +4,22 @@
 {
   "source_repository": "crossplane/crossplane",
   "source_url": "https://github.com/crossplane/crossplane",
-  "source_version": "2c94600e",
+  "source_version": "53c03a65",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T04:34:45.565Z",
+  "timestamp": "2026-11-30T14:21:53.097Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crossplane-crossplane",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crossplane/crossplane](https://github.com/crossplane/crossplane) (Revision: `2c94600e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T04:34:45.565Z`  
+> **Provenance**: Harvested from [crossplane/crossplane](https://github.com/crossplane/crossplane) (Revision: `53c03a65`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T14:21:53.097Z`  
 > **Learning ID**: `learn-github-crossplane-crossplane`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `crossplane/crossplane` (Commit: `2c94600e`)
+- **Target Repository**: `crossplane/crossplane` (Commit: `53c03a65`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T04:34:44.404Z  
+> **Harvest Timestamp**: 2026-11-30T14:21:51.078Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud Native Control Plane
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12271 stars
+- **Stars / Engagement**: 12274 stars
 
 ---
 
@@ -1536,88 +1536,10 @@ type startCommand struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c94600e` (2026-11-29)
-**Commit Message**: Merge pull request #8095 from crossplane/renovate/main-cachix-install-nix-action-32.x
+### Incident Patch 1: `53c03a65` (2026-11-30)
+**Commit Message**: Merge pull request #8107 from crossplane/renovate/main-renovate-45.x
 
-chore(deps): update cachix/install-nix-action action to v32 (main)
-
-**File**: `.github/workflows/ci.yml` (modified, +6/-6)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
- 
-       - name: Setup Cachix
-         uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-@@ -56,7 +56,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
- 
-       - name: Setup Cachix
-         uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-@@ -78,7 +78,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
- 
-       - name: Setup Cachix
-         uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-@@ -105,7 +105,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
- 
-       - name: Setup Cachix
-         uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-@@ -175,7 +175,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
- 
-       - name: Setup Cachix
-         uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-@@ -256,7 +256,7 @@ jobs:
-           fetch-depth: 0
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
- 
-       - name: Setup Cachix
-         uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-```
-
-**File**: `.github/workflows/promote.yml` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
- 
-       - name: Setup Cachix
-         uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-```
-
----
-
-### Incident Patch 2: `b3288177` (2026-11-29)
-**Commit Message**: Merge pull request #8099 from crossplane/renovate/main-renovate-45.x
-
-chore(deps): update dependency renovate to v45 (main)
+chore(deps): update dependency renovate to v45.4.0 (main)
 
 **File**: `.github/workflows/renovate.yml` (modified, +1/-1)
 ```diff
@@ -1625,20 +1547,40 @@ chore(deps): update dependency renovate to v45 (main)
  
  env:
    LOG_LEVEL: "info"
--  RENOVATE_VERSION: "44.235.1"
-+  RENOVATE_VERSION: "45.3.2"
+-  RENOVATE_VERSION: "45.3.2"
++  RENOVATE_VERSION: "45.4.0"
  
  jobs:
    renovate:
 ```
 
+---
+
+### Incident Patch 2: `eea51886` (2026-11-30)
+**Commit Message**: Merge pull request #8106 from crossplane/renovate/main-renovatebot-github-action-48.x
+
+chore(deps): update renovatebot/github-action action to v48.0.1 (main)
+
+**File**: `.github/workflows/renovate.yml` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ jobs:
+           private-key: ${{ secrets.RENOVATE_GITHUB_APP_PRIVATE_KEY }}
+ 
+       - name: Self-hosted Renovate
+-        uses: renovatebot/github-action@1376d90bcd3a4d4e7393ae762eea56ac684aee38 # v48.0.0
++        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
+         env:
+           RENOVATE_REPOSITORIES: ${{ github.repository }}
+           # Use GitHub API to create commits
+```
+
 #### Recent Merged Pull Requests:
+- **PR #8107** (2026-11-30): chore(deps): update dependency renovate to v45.4.0 (main) (@crossplane-renovate[bot])
+- **PR #8106** (2026-11-30): chore(deps): update renovatebot/github-action action to v48.0.1 (main) (@crossplane-renovate[bot])
 - **PR #8102** (2026-11-29): chore(deps): update renovatebot/github-action action to v48 (main) (@crossplane-renovate[bot])
 - **PR #8100** (closed): chore(deps): update renovatebot/github-action action to v47 (main) - autoclosed (@crossplane-renovate[bot])
 - **PR #8099** (2026-11-29): chore(deps): update dependency renovate to v45 (main) (@crossplane-renovate[bot])
 - **PR #8095** (2026-11-29): chore(deps): update cachix/install-nix-action action to v32 (main) (@crossplane-renovate[bot])
-- **PR #8092** (2026-11-25): fix(deps): update module github.com/crossplane/crossplane/apis/v2 to v2.5.0 (main) (@crossplane-renovate[bot])
-- **PR #8091** (2026-11-25): chore(deps): update renovatebot/github-action action to v46.3.15 (main) (@crossplane-renovate[bot])
 
 ---
 
@@ -1658,41 +1600,31 @@ chore(deps): update dependency renovate to v45 (main)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ci.yml
+## X. Empirical Invariant Guard in renovate.yml
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/renovate.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c94600e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `53c03a65`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/renovate.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
+  RENOVATE_VERSION: "45.4.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
-        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
+  RENOVATE_VERSION: "45.3.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c94600e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `53c03a65` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

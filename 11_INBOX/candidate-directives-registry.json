@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T14:04:41.154Z",
+  "last_updated": "2026-11-30T14:22:08.423Z",
   "directives": [
     {
       "id": "CD-001",
@@ -84218,6 +84218,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0DCD4C-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
       "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-X4CB",
+      "directive_title": "Empirical Invariant Guard in renovate.yml",
+      "source_repo": "crossplane-crossplane-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X4CB-empirical-invariant-guard-in-renovate-yml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-X0ER",
+      "directive_title": "add geoclient results to the 30.0.0 run",
+      "source_repo": "dathere/qsv",
+      "source_commit": "014e45d5",
+      "staged_file": "11_INBOX/candidate-directives/CD-X0ER-add-geoclient-results-to-the-30-0-0-run.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4BDF7C",
+      "directive_title": "Empirical Invariant Guard in renovate.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crossplane-crossplane",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4BDF7C-empirical-invariant-guard-in-renovate-ym.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-X5WH",
+      "directive_title": "benchmarks: add geoclient results to the 30.0.0 run",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X5WH-benchmarks-add-geoclient-results-to-the-30-0-0-run.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
     }
   ]
 }

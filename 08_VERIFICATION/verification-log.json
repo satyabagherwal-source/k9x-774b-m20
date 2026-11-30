@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-G239",
-    "timestamp": "2026-11-28T18:45:26.037Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "5b9f774db1d28eb802020456cf5cfc692d51f23d5cb7b1be6b6297ac82a23000",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-WQEG",
-    "timestamp": "2026-11-28T18:58:24.040Z",
-    "repository": "Comfy-Org/MOSS-Image",
-    "learningId": "learn-huggingface-comfy-org-moss-image",
-    "contentHash": "4f8cacb617693acea6951d8ad71051463e99da0ca33e2cca65d1fca161625703",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-WWK9",
-    "timestamp": "2026-11-28T18:58:32.025Z",
-    "repository": "makecindy/cindy",
-    "learningId": "learn-github-makecindy-cindy",
-    "contentHash": "1d7bf296ddf3c24174c45b5dc445e83fd9a607897e7dcfea860195ee41d4c7d6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-FUFG",
     "timestamp": "2026-11-28T19:13:15.724Z",
     "repository": "Comfy-Org/Z-Image-Turbo",
@@ -7492,6 +7447,51 @@
     "contentHash": "59e42eabeb417c78266a0cc2c9bb564361c04badf087df10b4fa2f2848c27e7e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-WLQE",
+    "timestamp": "2026-11-30T14:21:42.278Z",
+    "repository": "deepseek-ai/DeepSeek-V3",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
+    "contentHash": "86c321d8e4d4e353f65a4ca045aaefa8a9d298e0cd6c7941c875de2744b4e8db",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-WTT0",
+    "timestamp": "2026-11-30T14:21:52.740Z",
+    "repository": "crossplane/crossplane",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "33d82152fb4c910294cad699e134b45fac1f753d61b81ff33640eb855c6f2ee1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-X04P",
+    "timestamp": "2026-11-30T14:22:00.937Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "0182bf0fa4e425be05084f676dd997ab81796ac5d390169cfa743c88c04d950f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

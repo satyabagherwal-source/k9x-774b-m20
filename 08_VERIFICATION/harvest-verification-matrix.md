@@ -14630,3 +14630,6 @@
 | `CYCLE-20261130-JOM7` | `2026-11-30T13:43:39.871Z` | `meta-llama/Llama-2-7b-chat-hf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md` | Yes (`cacdfcf5...`) |
 | `CYCLE-20261130-UJ2S` | `2026-11-30T13:52:05.908Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`37e2463d...`) |
 | `CYCLE-20261130-AEDB` | `2026-11-30T14:04:26.303Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | Yes (`59e42eab...`) |
+| `CYCLE-20261130-WLQE` | `2026-11-30T14:21:42.278Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`86c321d8...`) |
+| `CYCLE-20261130-WTT0` | `2026-11-30T14:21:52.740Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`33d82152...`) |
+| `CYCLE-20261130-X04P` | `2026-11-30T14:22:00.937Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11375` | Yes (`0182bf0f...`) |

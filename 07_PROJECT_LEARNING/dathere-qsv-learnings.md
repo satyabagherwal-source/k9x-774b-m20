@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `e3c903fb`  
+> **Source Version**: `014e45d5`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T12:54:38.865Z  
+> **Timestamp**: 2026-11-30T14:21:59.319Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T12:54:38.859Z  
+> **Harvest Timestamp**: 2026-11-30T14:21:59.311Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3896 stars
+- **Stars / Engagement**: 3897 stars
 
 ---
 
@@ -2279,94 +2279,115 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4629565a` (2026-11-30)
-**Commit Message**: build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (#5146)
+### Incident Patch 1: `014e45d5` (2026-11-30)
+**Commit Message**: benchmarks: add geoclient results to the 30.0.0 run
 
-Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.39.4 to 4.39.5.
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/v4.39.4...v4.39.5)
+The 30.0.0 run skipped geocode_geoclient_nocache and geocode_geoclient_cache
+because QSV_GEOCLIENT_API_KEY was unset. Both were re-run on the same machine
+(2026-11-30-07, cache still valid) and merged into the 30.0.0 run of
+2026-11-30-02-43-37 with `benchmarks.sh accept`, so they carry that run's
+tstamp. total_count/wo_index_count bumped 317/250 -> 319/252 by hand, since
+accept only updates total_mean (now 1534.074).
 
----
-updated-dependencies:
-- dependency-name: github/codeql-action
-  dependency-version: 4.39.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01LXxeQMrtJufZR2eJT2YVqi
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/devskim.yml` (modified, +1/-1)
+**File**: `scripts/results/benchmark_results.csv` (modified, +5/-3)
 ```diff
-@@ -51,6 +51,6 @@ jobs:
-           ignore-globs: "**/.git/**,**/.claude/**,**/tests/resources/**,**/docs/describegpt/*.md,**/docs/describegpt/*.json,**/docs/describegpt/*.toon,**/src/cmd/assets/datatables.min.js,**/src/cmd/assets/datatables.min.css"
- 
-       - name: Upload DevSkim scan results to GitHub Security tab
--        uses: github/codeql-action/upload-sarif@v4.39.4
-+        uses: github/codeql-action/upload-sarif@v4.39.5
-         with:
-           sarif_file: devskim-results.sarif
+@@ -94,6 +94,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
+ 30.0.0,2026-11-30-02,frequency_sorted,1.3513633333333335,0.003286553990352306,1.3525104589999999,2.2660933333333335,0.293937,1.347656958,1.3539225830000001,740192,0.26,1,0.63,961.09375
+ 30.0.0,2026-11-30-02,frequency_sorted_index,1.392136458333333,0.013271701404661683,1.389967166,2.313123333333333,0.2800476666666667,1.380083042,1.406359167,718391,-2.89,4,2.89,960.6875
+ 30.0.0,2026-11-30-02,frequency_weighted,1.9616105556666668,0.0044265626215845635,1.9617499170000001,3.5511706666666663,0.37250433333333327,1.9571159580000002,1.965965792,509684,-0.81,1,0.81,928.375
++30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
++30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
+ 30.0.0,2026-11-30-02,geocode_reverse,1.645541430333333,0.006740319302984507,1.643120375,2.7953163333333335,0.18299933333333332,1.640346041,1.653157875,607533,2.0,1,1.26,284.71875
+ 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.3410336113333337,0.016020726680863115,2.3462095,3.185682666666666,1.225339,2.3230647920000003,2.353826542,427168,-0.46,7,114.01,2766.84375
+ 30.0.0,2026-11-30-02,geocode_suggest,3.9574571666666665,0.03954970109268627,3.96297575,29.135368,0.6438486666666666,3.915438,3.99395775,252717,1.06,16,15.71,300.390625
+@@ -411,8 +413,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
+ 29.0.0,2026-11-15-08,frequency_sorted,1.3548279306666666,0.0033495952009976117,1.354341125,2.2786226666666667,0.303189,1.3517483750000001,1.358394292,738007,-0.89,1,0.89,1026.5
+ 29.0.0,2026-11-15-08,frequency_sorted_index,1.3530801246666666,0.005385630534672728,1.350657916,2.27427,0.28146699999999997,1.349330917,1.359251541,739098,0.66,1,0.0,993.875
+ 29.0.0,2026-11-15-08,frequency_weighted,1.9458524446666665,0.007623392994259298,1.943312792,3.543212,0.36767299999999997,1.939823042,1.9544215,513875,3.64,1,0.0,960.640625
+-29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.0,1107.828125
+-29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,2,12.71,47.0625
++29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.31,1107.828125
++29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,3,12.71,47.0625
+ 29.0.0,2026-11-15-08,geocode_reverse,1.6791556806666668,0.02297731876106182,1.669383708,2.6427033333333334,0.168304,1.6626795840000002,1.7054037499999999,595593,-3.33,4,3.33,286.34375
+ 29.0.0,2026-11-15-08,geocode_reverse_batchall,2.330356542,0.014508688598883717,2.334059667,3.066594,1.384555,2.314355167,2.3426547920000003,429185,-1.65,5,113.03,2766.28125
+ 29.0.0,2026-11-15-08,geocode_suggest,3.999840902666667,0.06682211052477931,3.981914875,29.57654666666667,0.593769,3.943810166,4.073797667,250000,-1.44,19,16.95,306.390625
+@@ -716,7 +718,7 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
+ 28.0.0,2026-11-02-06,frequency_sorted,1.342844666666667,0.004719701269675091,1.344542375,2.2602793333333335,0.2945716666666667,1.337510958,1.346480667,744602,15.63,1,0.0,1023.84375
+ 28.0.0,2026-11-02-06,frequency_sorted_index,1.3620496666666668,0.004130867042260399,1.3607235,2.2802986666666665,0.275323,1.35874475,1.36668075,734214,0.18,1,0.66,960.9375
+ 28.0.0,2026-11-02-06,frequency_weighted,2.019388861,0.019897658333751518,2.0130355,3.609087666666667,0.37645766666666663,2.00344375,2.041687333,495295,8.82,3,3.78,960.625
+-28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,2,6.11,1107.375
++28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,3,6.44,1107.375
+ 28.0.0,2026-11-02-06,geocode_geoclient_nocache,318.24186833333334,4.871092249111366,315.9562385,5.441295333333333,4.476530333333334,314.933901083,323.835465417,31,,1,0.0,46.453125
+ 28.0.0,2026-11-02-06,geocode_reverse,1.6249930280000002,0.0013629765865475637,1.624743,2.6793503333333333,0.19053499999999998,1.6237723750000002,1.626463709,615385,2.23,1,0.0,275.625
+ 28.0.0,2026-11-02-06,geocode_reverse_batchall,2.2925886526666663,0.018287840205211504,2.293354416,3.020419,1.1829316666666667,2.273929959,2.310481583,436110,2.79,5,109.58,2756.640625
 ```
 
-**File**: `.github/workflows/rust-clippy.yml` (modified, +1/-1)
+**File**: `scripts/results/benchmark_results_display.csv` (modified, +5/-3)
 ```diff
-@@ -46,7 +46,7 @@ jobs:
-         continue-on-error: true
- 
-       - name: Upload analysis results to GitHub
--        uses: github/codeql-action/upload-sarif@v4.39.4
-+        uses: github/codeql-action/upload-sarif@v4.39.5
-         with:
-           sarif_file: rust-clippy-results.sarif
-           wait-for-processing: true
+@@ -94,6 +94,8 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
+ 30.0.0,2026-11-30-02,frequency_sorted,1.351,740192,0.26,1,0.63,0.003,1.353,2.266,0.294,1.348,1.354,961.094
+ 30.0.0,2026-11-30-02,frequency_sorted_index,1.392,718391,-2.89,4,2.89,0.013,1.39,2.313,0.28,1.38,1.406,960.688
+ 30.0.0,2026-11-30-02,frequency_weighted,1.962,509684,-0.81,1,0.81,0.004,1.962,3.551,0.373,1.957,1.966,928.375
++30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339,42753,0.31,1,0.0,0.012,2.342,2.092,0.216,2.326,2.349,1108.078
++30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.851,31,9.99,1,1.45,0.77,322.637,4.57,3.143,322.212,323.705,46.453
+ 30.0.0,2026-11-30-02,geocode_reverse,1.646,607533,2.0,1,1.26,0.007,1.643,2.795,0.183,1.64,1.653,284.719
+ 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.341,427168,-0.46,7,114.01,0.016,2.346,3.186,1.225,2.323,2.354,2766.844
+ 30.0.0,2026-11-30-02,geocode_suggest,3.957,252717,1.06,16,15.71,0.04,3.963,29.135,0.644,3.915,3.994,300.391
+@@ -411,8 +413,8 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
+ 29.0.0,2026-11-15-08,frequency_sorted,1.355,738007,-0.89,1,0.89,0.003,1.354,2.279,0.303,1.352,1.358,1026.5
+ 29.0.0,2026-11-15-08,frequency_sorted_index,1.353,739098,0.66,1,0.0,0.005,1.351,2.274,0.281,1.349,1.359,993.875
+ 29.0.0,2026-11-15-08,frequency_weighted,1.946,513875,3.64,1,0.0,0.008,1.943,3.543,0.368,1.94,1.954,960.641
+-29.0.0,2026-11-15-08,geocode_geoclient_cache,2.346,42626,5.76,1,0.0,0.03,2.34,2.095,0.226,2.319,2.379,1107.828
+-29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.686,28,-12.71,2,12.71,2.525,359.358,4.562,3.159,355.894,360.807,47.062
++29.0.0,2026-11-15-08,geocode_geoclient_cache,2.346,42626,5.76,1,0.31,0.03,2.34,2.095,0.226,2.319,2.379,1107.828
++29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.686,28,-12.71,3,12.71,2.525,359.358,4.562,3.159,355.894,360.807,47.062
+ 29.0.0,2026-11-15-08,geocode_reverse,1.679,595593,-3.33,4,3.33,0.023,1.669,2.643,0.168,1.663,1.705,286.344
+ 29.0.0,2026-11-15-08,geocode_reverse_batchall,2.33,429185,-1.65,5,113.03,0.015,2.334,3.067,1.385,2.314,2.343,2766.281
+ 29.0.0,2026-11-15-08,geocode_suggest,4,250000,-1.44,19,16.95,0.067,3.982,29.577,0.594,3.944,4.074,306.391
+@@ -716,7 +718,7 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
+ 28.0.0,2026-11-02-06,frequency_sorted,1.343,744602,15.63,1,0.0,0.005,1.345,2.26,0.295,1.338,1.346,1023.844
+ 28.0.0,2026-11-02-06,frequency_sorted_index,1.362,734214,0.18,1,0.66,0.004,1.361,2.28,0.275,1.359,1.367,960.938
+ 28.0.0,2026-11-02-06,frequency_weighted,2.019,495295,8.82,3,3.78,0.02,2.013,3.609,0.376,2.003,2.042,960.625
+-28.0.0,2026-11-02-06,geocode_geoclient_cache,2.49,40161,,2,6.11,0.127,2.452,2.208,0.244,2.386,2.631,1107.375
++28.0.0,2026-11-02-06,geocode_geoclient_cache,2.49,40161,,3,6.44,0.127,2.452,2.208,0.244,2.386,2.631,1107.375
+ 28.0.0,2026-11-02-06,geocode_geoclient_nocache,318.242,31,,1,0.0,4.871,315.956,5.441,4.477,314.934,323.835,46.453
+ 28.0.0,2026-11-02-06,geocode_reverse,1.625,615385,2.23,1,0.0,0.001,1.625,2.679,0.191,1.624,1.626,275.625
+ 28.0.0,2026-11-02-06,geocode_reverse_batchall,2.293,436110,2.79,5,109.58,0.018,2.293,3.02,1.183,2.274,2.31,2756.641
 ```
 
----
-
-### Incident Patch 2: `e3c903fb` (2026-11-30)
-**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (#5147)
-
-Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.289 to 1.0.290.
-- [Release notes](https://github.com/anthropics/claude-code-action/releases)
-- [Commits](https://github.com/anthropics/claude-code-action/compare/eb56b6666facdbd501035f4a0269d8caee2e7a8b...4411a9e9b0283becf4b924f7bce360fd7756c78c)
-
----
-updated-dependencies:
-- dependency-name: anthropics/claude-code-action
-  dependency-version: 1.0.290
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/claude-code-review.yml` (modified, +1/-1)
+**File**: `scripts/results/latest_results.csv` (modified, +2/-0)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
- 
-       - name: Run Claude Code Review
-         id: claude-review
--        uses: anthropics/claude-code-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
-+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
-         with:
-           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
+@@ -94,6 +94,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
+ 30.0.0,2026-11-30-02,frequency_sorted,1.3513633333333335,0.003286553990352306,1.3525104589999999,2.2660933333333335,0.293937,1.347656958,1.3539225830000001,740192,0.26,1,0.63,961.09375
+ 30.0.0,2026-11-30-02,frequency_sorted_index,1.392136458333333,0.013271701404661683,1.389967166,2.313123333333333,0.2800476666666667,1.380083042,1.406359167,718391,-2.89,4,2.89,960.6875
+ 30.0.0,2026-11-30-02,frequency_weighted,1.9616105556666668,0.0044265626215845635,1.9617499170000001,3.5511706666666663,0.37250433333333327,1.9571159580000002,1.965965792,509684,-0.81,1,0.81,928.375
++30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
++30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
+ 30.0.0,2026-11-30-02,geocode_reverse,1.645541430333333,0.006740319302984507,1.643120375,2.7953163333333335,0.18299933333333332,1.640346041,1.653157875,607533,2.0,1,1.26,284.71875
+ 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.3410336113333337,0.016020726680863115,2.3462095,3.185682666666666,1.225339,2.3230647920000003,2.353826542,427168,-0.46,7,114.01,2766.84375
+ 30.0.0,2026-11-30-02,geocode_suggest,3.9574571666666665,0.03954970109268627,3.96297575,29.135368,0.6438486666666666,3.915438,3.99395775,252717,1.06,16,15.71,300.390625
 ```
 
-**File**: `.github/workflows/claude.yml` (modified, +1/-1)
+**File**: `scripts/results/latest_run_info.tsv` (modified, +1/-1)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
- 
-       - name: Run Claude Code
-         id: claude
--        uses: anthropics/claude-code-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
-+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
-         with:
-           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
- 
+@@ -1,2 +1,2 @@
+ version	tstamp	logtime	bm_version	platform	cores	mem	binary	kind	argument	total_count	wo_index_count	with_index_count	warmup_runs	benchmark_runs	elapsed_secs	total_mean	qsv_env	version_info	hyperfine_version
+-30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		317	250	67	2	3	6614	1208.884	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
++30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		319	252	67	2	3	6614	1534.074	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
+```
+
+**File**: `scripts/results/run_info_history.tsv` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ version	tstamp	logtime	bm_version	platform	cores	mem	binary	kind	argument	total_count	wo_index_count	with_index_count	warmup_runs	benchmark_runs	elapsed_secs	total_mean	qsv_env	version_info	hyperfine_version
+-30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		317	250	67	2	3	6614	1208.884	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
++30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		319	252	67	2	3	6614	1534.074	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
+ 29.0.0	2026-11-15-08	2026-11-15-08-54-39	10.1.2	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		305	238	67	2	3	7993	1488.441	QSV_GEOCLIENT_API_KEY	qsv 29.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.745;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0:2d9938d;self_update-12-12;25.60 GiB-1023.44 MiB-27.28 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
+ 28.0.0	2026-11-02-06	2026-11-02-06-40-27	10.1.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		305	238	67	2	3	11290	1519.358	QSV_GEOCLIENT_API_KEY	qsv 28.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.740;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0;self_update-12-12;25.60 GiB-0 B-26.93 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.99;macOS 27.2-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
+ 27.0.1	2026-10-27-14	2026-10-27-14-33-19	9.13.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		303	236	67	2	3	6065	1188.233	No qsv-relevant environment variables set.	qsv 27.0.1-jemalloc-apply;fetch;foreach;geocode;Luau 0.740;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0;self_update-12-12;25.60 GiB-0 B-29.22 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.99;macOS 27.2-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	
 ```
 
 #### Recent Merged Pull Requests:
@@ -2395,28 +2416,34 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump github/codeql-action from 4.39.4 to 4.39.5
+## X. benchmarks: add geoclient results to the 30.0.0 run
 
 **RULE**:
-When implementing operations in `.github/workflows/devskim.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/results/benchmark_results.csv`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4629565a`: build(deps): bump github/codeql-action from 4.39.4 to 4.39.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `014e45d5`: benchmarks: add geoclient results to the 30.0.0 run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/devskim.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/results/benchmark_results.csv`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: github/codeql-action/upload-sarif@v4.39.5
+30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
+30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
+29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.31,1107.828125
+29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,3,12.71,47.0625
+28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,3,6.44,1107.375
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: github/codeql-action/upload-sarif@v4.39.4
+29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.0,1107.828125
+29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,2,12.71,47.0625
+28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,2,6.11,1107.375
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4629565a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `014e45d5` are properly handled with clean fallback behavior.

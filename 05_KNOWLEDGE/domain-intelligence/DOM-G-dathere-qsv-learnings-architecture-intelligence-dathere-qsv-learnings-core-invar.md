@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T04:56:42.831Z",
+  "timestamp": "2026-11-30T14:22:08.250Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T04:56:42.831Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T14:22:08.250Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `00998d00`  
+> **Source Version**: `014e45d5`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T04:56:36.441Z  
+> **Timestamp**: 2026-11-30T14:21:59.319Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T04:56:36.436Z  
+> **Harvest Timestamp**: 2026-11-30T14:21:59.311Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3893 stars
+- **Stars / Engagement**: 3897 stars
 
 ---
 
@@ -2307,260 +2307,124 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a5a597ed` (2026-11-30)
-**Commit Message**: fix(timebucketp): show the raw field in the index error; note Geonames label drift
+### Incident Patch 1: `014e45d5` (2026-11-30)
+**Commit Message**: benchmarks: add geoclient results to the 30.0.0 run
 
-roborev on cae0b226e:
-- the error now shows the field as it is in the file, Debug-quoted, so a
-  spaces-only value isn't shown as "" and a newline stays on one line; the
-  trimmed value is still what format detection uses (new test, mutation-checked)
-- mixed_index_expr's doc says it returns an error for an ineligible first value
-
-roborev on fe8040bd3: the gallery refresh did change data, not just metadata.
-The 30.0.0 geocode index is rebuilt from current Geonames data (`Wexford` now
-suggests Wexford, Allegheny County, PA, not County Wexford, Ireland; Toronto has
-no admin2 again), which moved Pittsburgh's extent caption and some hover labels.
-CHANGELOG notes it, as for 29.0.0; the 29.0.0 index still loads in 30.0.0.
+The 30.0.0 run skipped geocode_geoclient_nocache and geocode_geoclient_cache
+because QSV_GEOCLIENT_API_KEY was unset. Both were re-run on the same machine
+(2026-11-30-07, cache still valid) and merged into the 30.0.0 run of
+2026-11-30-02-43-37 with `benchmarks.sh accept`, so they carry that run's
+tstamp. total_count/wo_index_count bumped 317/250 -> 319/252 by hand, since
+accept only updates total_mean (now 1534.074).
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01LXxeQMrtJufZR2eJT2YVqi
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `scripts/results/benchmark_results.csv` (modified, +5/-3)
 ```diff
-@@ -151,6 +151,7 @@ Thanks to everyone who made 30.0.0 possible:
- - `sqlp`: the `--try-parsedates` help now warns that Polars reads slash, dash and dot dates as day-first, so `01/05/2024` becomes `2024-05-01`, and that `CAST(col AS DATE)` did the same (since [#5125](https://github.com/dathere/qsv/pull/5125), a cast of a string reads only year-first dates). For month-first (US) dates, leave `--try-parsedates` off and use `STRPTIME(col, '%m/%d/%Y')` ([#5062](https://github.com/dathere/qsv/pull/5062)).
- - deps: `datasketches` bumped from 0.6.0 to 0.7.0 for the approximate `stats` and `frequency` estimators ([#5099](https://github.com/dathere/qsv/pull/5099)). None of its API renames touch qsv's calls, and approximate `stats --everything` and `frequency --sketch-method frequent_items` output is byte-identical to 0.6.0.
- - deps: `flexi_logger` bumped from 0.31.10 to 0.32.0 ([#5098](https://github.com/dathere/qsv/pull/5098)).
-+- **`geocode`: the default index is rebuilt from current [Geonames](https://www.geonames.org) data, so some place labels differ from 29.0.0.** For example, `Wexford` now suggests Wexford, Allegheny County, Pennsylvania instead of Wexford, County Wexford, Ireland, and Toronto has no admin2 (county-level) name again, so `%city-admin2-admin1` gives "Toronto, , Ontario". `viz` maps that geocode their points pick up the same changes in hover labels and spatial-extent captions (the Pittsburgh 311 gallery map's extent now names Allegheny County). To keep 29.0.0's labels, load that release's index with `qsv geocode index-load`; it loads in 30.0.0.
- 
- ### CI/Actions
- - **The Polars-pinned nightly workflow builds again** ([#5058](https://github.com/dathere/qsv/pull/5058)). Its `nightly-2026-09-01` toolchain predates the stabilization of `str::trim_prefix`/`trim_suffix`, which qsv uses since the Rust 1.100 MSRV, so it had failed every night since 2026-11-13. The `nightly` cargo feature now enables `trim_prefix_suffix`; stable builds are unaffected.
+@@ -94,6 +94,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
+ 30.0.0,2026-11-30-02,frequency_sorted,1.3513633333333335,0.003286553990352306,1.3525104589999999,2.2660933333333335,0.293937,1.347656958,1.3539225830000001,740192,0.26,1,0.63,961.09375
+ 30.0.0,2026-11-30-02,frequency_sorted_index,1.392136458333333,0.013271701404661683,1.389967166,2.313123333333333,0.2800476666666667,1.380083042,1.406359167,718391,-2.89,4,2.89,960.6875
+ 30.0.0,2026-11-30-02,frequency_weighted,1.9616105556666668,0.0044265626215845635,1.9617499170000001,3.5511706666666663,0.37250433333333327,1.9571159580000002,1.965965792,509684,-0.81,1,0.81,928.375
++30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
++30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
+ 30.0.0,2026-11-30-02,geocode_reverse,1.645541430333333,0.006740319302984507,1.643120375,2.7953163333333335,0.18299933333333332,1.640346041,1.653157875,607533,2.0,1,1.26,284.71875
+ 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.3410336113333337,0.016020726680863115,2.3462095,3.185682666666666,1.225339,2.3230647920000003,2.353826542,427168,-0.46,7,114.01,2766.84375
+ 30.0.0,2026-11-30-02,geocode_suggest,3.9574571666666665,0.03954970109268627,3.96297575,29.135368,0.6438486666666666,3.915438,3.99395775,252717,1.06,16,15.71,300.390625
+@@ -411,8 +413,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
+ 29.0.0,2026-11-15-08,frequency_sorted,1.3548279306666666,0.0033495952009976117,1.354341125,2.2786226666666667,0.303189,1.3517483750000001,1.358394292,738007,-0.89,1,0.89,1026.5
+ 29.0.0,2026-11-15-08,frequency_sorted_index,1.3530801246666666,0.005385630534672728,1.350657916,2.27427,0.28146699999999997,1.349330917,1.359251541,739098,0.66,1,0.0,993.875
+ 29.0.0,2026-11-15-08,frequency_weighted,1.9458524446666665,0.007623392994259298,1.943312792,3.543212,0.36767299999999997,1.939823042,1.9544215,513875,3.64,1,0.0,960.640625
+-29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.0,1107.828125
+-29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,2,12.71,47.0625
++29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.31,1107.828125
++29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,3,12.71,47.0625
+ 29.0.0,2026-11-15-08,geocode_reverse,1.6791556806666668,0.02297731876106182,1.669383708,2.6427033333333334,0.168304,1.6626795840000002,1.7054037499999999,595593,-3.33,4,3.33,286.34375
+ 29.0.0,2026-11-15-08,geocode_reverse_batchall,2.330356542,0.014508688598883717,2.334059667,3.066594,1.384555,2.314355167,2.3426547920000003,429185,-1.65,5,113.03,2766.28125
+ 29.0.0,2026-11-15-08,geocode_suggest,3.999840902666667,0.06682211052477931,3.981914875,29.57654666666667,0.593769,3.943810166,4.073797667,250000,-1.44,19,16.95,306.390625
+@@ -716,7 +718,7 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
+ 28.0.0,2026-11-02-06,frequency_sorted,1.342844666666667,0.004719701269675091,1.344542375,2.2602793333333335,0.2945716666666667,1.337510958,1.346480667,744602,15.63,1,0.0,1023.84375
+ 28.0.0,2026-11-02-06,frequency_sorted_index,1.3620496666666668,0.004130867042260399,1.3607235,2.2802986666666665,0.275323,1.35874475,1.36668075,734214,0.18,1,0.66,960.9375
+ 28.0.0,2026-11-02-06,frequency_weighted,2.019388861,0.019897658333751518,2.0130355,3.609087666666667,0.37645766666666663,2.00344375,2.041687333,495295,8.82,3,3.78,960.625
+-28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,2,6.11,1107.375
++28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,3,6.44,1107.375
+ 28.0.0,2026-11-02-06,geocode_geoclient_nocache,318.24186833333334,4.871092249111366,315.9562385,5.441295333333333,4.476530333333334,314.933901083,323.835465417,31,,1,0.0,46.453125
+ 28.0.0,2026-11-02-06,geocode_reverse,1.6249930280000002,0.0013629765865475637,1.624743,2.6793503333333333,0.19053499999999998,1.6237723750000002,1.626463709,615385,2.23,1,0.0,275.625
+ 28.0.0,2026-11-02-06,geocode_reverse_batchall,2.2925886526666663,0.018287840205211504,2.293354416,3.020419,1.1829316666666667,2.273929959,2.310481583,436110,2.79,5,109.58,2756.640625
 ```
 
-**File**: `src/cmd/timebucketp.rs` (modified, +7/-11)
+**File**: `scripts/results/benchmark_results_display.csv` (modified, +5/-3)
 ```diff
-@@ -501,8 +501,8 @@ fn text_date_expr_of(
- /// A text index that mixes dates and datetimes, e.g. `qsv datefmt` output, which drops midnight
- /// times. Parses it as datetimes, its dates as midnight: values in the first value's `format`
- /// as such, the rest strictly in the format of the first value that does not match it. None when
--/// every value matches `format`, or the first that does not is no date or datetime of the other
--/// kind.
-+/// every value matches `format`. An error naming that first value when it is no date or datetime
-+/// of the other kind, since the strict parse would fail on it anyway.
- fn mixed_index_expr(
-     lf: &LazyFrame,
-     name: &str,
-@@ -524,14 +524,10 @@ fn mixed_index_expr(
-     if unmatched.height() == 0 {
-         return Ok(None);
-     }
--    let Some(value) = unmatched
--        .column(name)?
--        .str()?
--        .get(0)
--        .map(|v| v.trim().to_string())
--    else {
-+    let Some(raw) = unmatched.column(name)?.str()?.get(0).map(str::to_string) else {
-         return Ok(None);
-     };
-+    let value = raw.trim().to_string();
-     // a day/month first value settles the order for the rest too
-     // Some(true) for day-first, Some(false) for month-first, None for year-first or inferred
-     let day_first = |f: Option<&str>| match f.and_then(|f| f.get(..2)) {
-@@ -556,9 +552,9 @@ fn mixed_index_expr(
-         // whichever parallel chunk errors first, which can be a datetime that would parse fine
-         // here. Name the first value that doesn't match instead.
-         return Err(crate::clitypes::CliError::Other(format!(
--            "Some values do not match their date format: \"{value}\" doesn't match the format of \
--             the first value, \"{first}\". Day-first dates need QSV_PREFER_DMY, or set the index \
--             format with --date-format."
-+            "Some values do not match their date format: {raw:?} doesn't match the format of the \
-+             first value, {first:?}. Day-first dates need QSV_PREFER_DMY, or set the index format \
-+             with --date-format."
-         )));
-     }
-     // parse the rest on its own, so a format inferred by Polars comes from one of its values
+@@ -94,6 +94,8 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
+ 30.0.0,2026-11-30-02,frequency_sorted,1.351,740192,0.26,1,0.63,0.003,1.353,2.266,0.294,1.348,1.354,961.094
+ 30.0.0,2026-11-30-02,frequency_sorted_index,1.392,718391,-2.89,4,2.89,0.013,1.39,2.313,0.28,1.38,1.406,960.688
+ 30.0.0,2026-11-30-02,frequency_weighted,1.962,509684,-0.81,1,0.81,0.004,1.962,3.551,0.373,1.957,1.966,928.375
++30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339,42753,0.31,1,0.0,0.012,2.342,2.092,0.216,2.326,2.349,1108.078
++30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.851,31,9.99,1,1.45,0.77,322.637,4.57,3.143,322.212,323.705,46.453
+ 30.0.0,2026-11-30-02,geocode_reverse,1.646,607533,2.0,1,1.26,0.007,1.643,2.795,0.183,1.64,1.653,284.719
+ 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.341,427168,-0.46,7,114.01,0.016,2.346,3.186,1.225,2.323,2.354,2766.844
+ 30.0.0,2026-11-30-02,geocode_suggest,3.957,252717,1.06,16,15.71,0.04,3.963,29.135,0.644,3.915,3.994,300.391
+@@ -411,8 +413,8 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
+ 29.0.0,2026-11-15-08,frequency_sorted,1.355,738007,-0.89,1,0.89,0.003,1.354,2.279,0.303,1.352,1.358,1026.5
+ 29.0.0,2026-11-15-08,frequency_sorted_index,1.353,739098,0.66,1,0.0,0.005,1.351,2.274,0.281,1.349,1.359,993.875
+ 29.0.0,2026-11-15-08,frequency_weighted,1.946,513875,3.64,1,0.0,0.008,1.943,3.543,0.368,1.94,1.954,960.641
+-29.0.0,2026-11-15-08,geocode_geoclient_cache,2.346,42626,5.76,1,0.0,0.03,2.34,2.095,0.226,2.319,2.379,1107.828
+-29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.686,28,-12.71,2,12.71,2.525,359.358,4.562,3.159,355.894,360.807,47.062
++29.0.0,2026-11-15-08,geocode_geoclient_cache,2.346,42626,5.76,1,0.31,0.03,2.34,2.095,0.226,2.319,2.379,1107.828
++29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.686,28,-12.71,3,12.71,2.525,359.358,4.562,3.159,355.894,360.807,47.062
+ 29.0.0,2026-11-15-08,geocode_reverse,1.679,595593,-3.33,4,3.33,0.023,1.669,2.643,0.168,1.663,1.705,286.344
+ 29.0.0,2026-11-15-08,geocode_reverse_batchall,2.33,429185,-1.65,5,113.03,0.015,2.334,3.067,1.385,2.314,2.343,2766.281
+ 29.0.0,2026-11-15-08,geocode_suggest,4,250000,-1.44,19,16.95,0.067,3.982,29.577,0.594,3.944,4.074,306.391
+@@ -716,7 +718,7 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
+ 28.0.0,2026-11-02-06,frequency_sorted,1.343,744602,15.63,1,0.0,0.005,1.345,2.26,0.295,1.338,1.346,1023.844
+ 28.0.0,2026-11-02-06,frequency_sorted_index,1.362,734214,0.18,1,0.66,0.004,1.361,2.28,0.275,1.359,1.367,960.938
+ 28.0.0,2026-11-02-06,frequency_weighted,2.019,495295,8.82,3,3.78,0.02,2.013,3.609,0.376,2.003,2.042,960.625
+-28.0.0,2026-11-02-06,geocode_geoclient_cache,2.49,40161,,2,6.11,0.127,2.452,2.208,0.244,2.386,2.631,1107.375
++28.0.0,2026-11-02-06,geocode_geoclient_cache,2.49,40161,,3,6.44,0.127,2.452,2.208,0.244,2.386,2.631,1107.375
+ 28.0.0,2026-11-02-06,geocode_geoclient_nocache,318.242,31,,1,0.0,4.871,315.956,5.441,4.477,314.934,323.835,46.453
+ 28.0.0,2026-11-02-06,geocode_reverse,1.625,615385,2.23,1,0.0,0.001,1.625,2.679,0.191,1.624,1.626,275.625
+ 28.0.0,2026-11-02-06,geocode_reverse_batchall,2.293,436110,2.79,5,109.58,0.018,2.293,3.02,1.183,2.274,2.31,2756.641
 ```
 
-**File**: `tests/test_timebucketp.rs` (modified, +23/-0)
+**File**: `scripts/results/latest_results.csv` (modified, +2/-0)
 ```diff
-@@ -898,6 +898,29 @@ fn timebucketp_bad_value_before_a_datetime_is_an_error() {
-     );
- }
- 
-+// the error shows the field as it is in the file, quoted and escaped, not trimmed
-+#[test]
-+fn timebucketp_bad_value_error_shows_the_raw_field() {
-+    let wrk = Workdir::new("timebucketp_bad_value_error_shows_the_raw_field");
-+    wrk.create(
-+        "m.csv",
-+        vec![
-+            svec!["ts", "v"],
-+            svec!["2020-01-01", "1"],
-+            svec!["  bad\nvalue ", "2"],
-+            svec!["2020-01-02", "3"],
-+        ],
-+    );
-+    let mut cmd = tb(&wrk, &["-i", "ts", "--every", "1d", "m.csv"]);
-+    let stderr = wrk.stderr_on_error(&mut cmd);
-+    assert!(
-+        stderr.contains(
-+            r#""  bad\nvalue " doesn't match the format of the first value, "2020-01-01""#
-+        ),
-+        "stderr: {stderr}"
-+    );
-+}
-+
- #[test]
- fn timebucketp_sorted_rolling_over_mixed_index() {
-     let wrk = Workdir::new("timebucketp_sorted_rolling_over_mixed_index");
+@@ -94,6 +94,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
+ 30.0.0,2026-11-30-02,frequency_sorted,1.3513633333333335,0.003286553990352306,1.3525104589999999,2.2660933333333335,0.293937,1.347656958,1.3539225830000001,740192,0.26,1,0.63,961.09375
+ 30.0.0,2026-11-30-02,frequency_sorted_index,1.392136458333333,0.013271701404661683,1.389967166,2.313123333333333,0.2800476666666667,1.380083042,1.406359167,718391,-2.89,4,2.89,960.6875
+ 30.0.0,2026-11-30-02,frequency_weighted,1.9616105556666668,0.0044265626215845635,1.9617499170000001,3.5511706666666663,0.37250433333333327,1.9571159580000002,1.965965792,509684,-0.81,1,0.81,928.375
++30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
++30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
+ 30.0.0,2026-11-30-02,geocode_reverse,1.645541430333333,0.006740319302984507,1.643120375,2.7953163333333335,0.18299933333333332,1.640346041,1.653157875,607533,2.0,1,1.26,284.71875
+ 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.3410336113333337,0.016020726680863115,2.3462095,3.185682666666666,1.225339,2.3230647920000003,2.353826542,427168,-0.46,7,114.01,2766.84375
+ 30.0.0,2026-11-30-02,geocode_suggest,3.9574571666666665,0.03954970109268627,3.96297575,29.135368,0.6438486666666666,3.915438,3.99395775,252717,1.06,16,15.71,300.390625
 ```
 
----
-
-### Incident Patch 2: `6401cec4` (2026-11-30)
-**Commit Message**: fix(timebucketp): name the first value that doesn't match the index format
-
-With a guessed index format, a value that is neither a date nor a datetime
-(`hello` between `2020-01-01` and `2020-01-01T10:30:00`) made the mixed-index
-retry decline, and the strict parse's Polars error stood. Polars names the
-failed values of whichever parallel chunk errors first, so about 1 run in 8
-named the datetime, which would parse fine without `hello`. That also made
-`timebucketp_bad_value_before_a_datetime_is_an_error` flaky (it failed under
--F qsvmcp). mixed_index_expr already finds the first value that doesn't match,
-in row order; it now fails naming it. 40/40 runs name `hello`; the test fails
-with the fix reverted.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/cmd/timebucketp.rs` (modified, +8/-1)
+**File**: `scripts/results/latest_run_info.tsv` (modified, +1/-1)
 ```diff
-@@ -552,7 +552,14 @@ fn mixed_index_expr(
-         None => first_is_date && looks_like_datetime(&value),
-     };
-     if !other_is_kind {
--        return Ok(None);
-+        // The strict parse would fail on this value too, but Polars names the failed values of
-+        // whichever parallel chunk errors first, which can be a datetime that would parse fine
-+        // here. Name the first value that doesn't match instead.
-+        return Err(crate::clitypes::CliError::Other(format!(
-+            "Some values do not match their date format: \"{value}\" doesn't match the format of \
-+             the first value, \"{first}\". Day-first dates need QSV_PREFER_DMY, or set the index \
-+             format with --date-format."
-+        )));
-     }
-     // parse the rest on its own, so a format inferred by Polars comes from one of its values
-     let others = text_date_expr_of(
+@@ -1,2 +1,2 @@
+ version	tstamp	logtime	bm_version	platform	cores	mem	binary	kind	argument	total_count	wo_index_count	with_index_count	warmup_runs	benchmark_runs	elapsed_secs	total_mean	qsv_env	version_info	hyperfine_version
+-30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		317	250	67	2	3	6614	1208.884	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
++30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		319	252	67	2	3	6614	1534.074	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
 ```
 
-**File**: `tests/test_timebucketp.rs` (modified, +7/-2)
+**File**: `scripts/results/run_info_history.tsv` (modified, +1/-1)
 ```diff
-@@ -872,7 +872,8 @@ fn timebucketp_mixed_index_with_a_bad_value_is_an_error() {
-     );
- }
- 
--// the first value that is not a date is not a datetime either, so the strict parse's error stands
-+// the first value that is not a date is not a datetime either, so the mixed retry declines and
-+// names it
- #[test]
- fn timebucketp_bad_value_before_a_datetime_is_an_error() {
-     let wrk = Workdir::new("timebucketp_bad_value_before_a_datetime_is_an_error");
-@@ -887,8 +888,12 @@ fn timebucketp_bad_value_before_a_datetime_is_an_error() {
-     );
-     let mut cmd = tb(&wrk, &["-i", "ts", "--every", "1d", "m.csv"]);
-     let stderr = wrk.stderr_on_error(&mut cmd);
-+    // the error names the first value that doesn't match, never the datetime after it, which
-+    // would parse as midnight-padded if "hello" weren't there (Polars alone named whichever
-+    // parallel chunk failed first)
-     assert!(
--        stderr.contains("hello") && stderr.contains("do not match their date format"),
-+        stderr.contains("\"hello\" doesn't match the format of the first value")
-+            && !stderr.contains("2020-01-01T10:30:00"),
-         "stderr: {stderr}"
-     );
- }
-```
-
----
-
-### Incident Patch 3: `bbfe858a` (2026-11-30)
-**Commit Message**: chore(audit): ignore RUSTSEC-2026-0620; force serial dalek backend in nightly builds
-
-curve25519-dalek 4.1.3 (self_update -> zipsign-api 0.2.2 -> ed25519-dalek 2.2.0)
-has an AVX-512 backend scalar-multiplication bug. 4.1.x only selects that backend
-on a nightly compiler with an avx512ifma+avx512vl CPU, so stable-built releases are
-unaffected; the qsv-nightly x86_64 prebuilts now pass
-`--cfg curve25519_dalek_backend="serial"` so they never use it either. No fixed
-chain exists yet (zipsign-api 0.2.2 is the latest and pins ed25519-dalek 2).
-
-Also clarify that the chrono-tz suppression is independent of the chrono one.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.cargo/audit.toml` (modified, +16/-2)
-```diff
-@@ -43,8 +43,9 @@ ignore = [
- 
-     # RUSTSEC-2026-0555: chrono-tz is unmaintained.
-     #   qsv -> polars-arrow (and the rest of polars) -> chrono-tz
--    # Also used directly by qsv (clitypes, datefmt, sample). Clears with chrono above.
--    # See dathere/qsv#5071.
-+    # Also used directly by qsv (clitypes, datefmt, sample). Independent of the chrono
-+    # entry above: drop this one as soon as the advisory no longer matches a chrono-tz
-+    # version in Cargo.lock, even if chrono is still there. See dathere/qsv#5071.
-     "RUSTSEC-2026-0555",
- 
-     # RUSTSEC-2026-0542: humantime is unmaintained.
-@@ -65,6 +66,19 @@ ignore = [
-     # forks without exec. reqwest's cookie is already the patched 0.18.3. Clears when
-     # webdriver (0.54.0 is still the latest) moves to cookie >=0.18.3. See dathere/qsv#5109.
-     "RUSTSEC-2026-0594",
-+
-+    # RUSTSEC-2026-0620: curve25519-dalek AVX-512 backend scalar-multiplication bug.
-+    #   qsv (self_update) -> self_update 1.3.3 -> zipsign-api 0.2.2
-+    #       -> ed25519-dalek 2.2.0 -> curve25519-dalek 4.1.3
-+    # 4.1.x only selects the AVX-512 backend when built with a NIGHTLY compiler and run
-+    # on an avx512ifma+avx512vl CPU, so stable-built releases are unaffected. The
-+    # qsv-nightly x86_64 prebuilts force the serial backend
-+    # (`--cfg curve25519_dalek_backend="serial"` in publish-nightly.yml). Even on the
-+    # buggy backend, the advisory's worst case for ed25519 is a valid signature under
-+    # an attacker-chosen public key being rejected; self_update only verifies against
-+    # qsv's embedded key. Clears when zipsign-api moves to ed25519-dalek 3
-+    # (curve25519-dalek >= 5.1.0); zipsign-api 0.2.2 is still the latest.
-+    "RUSTSEC-2026-0620",
- ]
- 
- [yanked]
-```
-
-**File**: `.github/workflows/publish-nightly.yml` (modified, +2/-2)
-```diff
-@@ -43,7 +43,7 @@ jobs:
-             default-features:
-             addl-qsvlite-features:
-             addl-qsvdp-features:
--            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
-+            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort --cfg curve25519_dalek_backend="serial"
-           - os: windows-latest
-             os-name: windows
-             target: x86_64-pc-windows-msvc
-@@ -53,7 +53,7 @@ jobs:
-             default-features: --no-default-features
-             addl-qsvlite-features:
-             addl-qsvdp-features:
--            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
-+            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort --cfg curve25519_dalek_backend="serial"
- 
-     steps:
-     - name: Installing Rust toolchain
+@@ -1,5 +1,5 @@
+ version	tstamp	logtime	bm_version	platform	cores	mem	binary	kind	argument	total_count	wo_index_count	with_index_count	warmup_runs	benchmark_runs	elapsed_secs	total_mean	qsv_env	version_info	hyperfine_version
+-30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		317	250	67	2	3	6614	1208.884	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
++30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		319	252	67	2	3	6614	1534.074	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
+ 29.0.0	2026-11-15-08	2026-11-15-08-54-39	10.1.2	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		305	238	67	2	3	7993	1488.441	QSV_GEOCLIENT_API_KEY	qsv 29.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.745;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0:2d9938d;self_update-12-12;25.60 GiB-1023.44 MiB-27.28 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
+ 28.0.0	2026-11-02-06	2026-11-02-06-40-27	10.1.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		305	238	67	2	3	11290	1519.358	QSV_GEOCLIENT_API_KEY	qsv 28.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.740;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0;self_update-12-12;25.60 GiB-0 B-26.93 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.99;macOS 27.2-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
+ 27.0.1	2026-10-27-14	2026-10-27-14-33-19	9.13.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		303	236	67	2	3	6065	1188.233	No qsv-relevant environment variables set.	qsv 27.0.1-jemalloc-apply;fetch;foreach;geocode;Luau 0.740;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0;self_update-12-12;25.60 GiB-0 B-29.22 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.99;macOS 27.2-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
+- **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
 - **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
 - **PR #5144** (2026-11-30): deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (@jqnatividad)
 - **PR #5143** (2026-11-30): fix(excel): keep --output on error; --table formulas use the table's sheet (@jqnatividad)
 - **PR #5141** (2026-11-30): feat(excel): add --fill-merged to fill merged regions (@jqnatividad)
-- **PR #5140** (2026-11-30): deps: bump calamine to 0.39; fix(excel): --table dropped the first data row (@jqnatividad)
-- **PR #5139** (2026-11-29): deps: bump csv-nose from 1.4.0 to 2.0.1 (@jqnatividad)
 
 ---
 
@@ -2580,31 +2444,37 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. timebucketp): show the raw field in the index error; note Geonames label drift
+## X. benchmarks: add geoclient results to the 30.0.0 run
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/results/benchmark_results.csv`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a5a597ed`: timebucketp): show the raw field in the index error; note Geonames label drift. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `014e45d5`: benchmarks: add geoclient results to the 30.0.0 run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/results/benchmark_results.csv`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`geocode`: the default index is rebuilt from current [Geonames](https://www.geonames.org) data, so some place labels differ from 29.0.0.** For example, `Wexford` now suggests Wexford, Allegheny County, Pennsylvania instead of Wexford, County Wexford, Ireland, and Toronto has no admin2 (county-level) name again, so `%city-admin2-admin1` gives "Toronto, , Ontario". `viz` maps that geocode their points pick up the same changes in hover labels and spatial-extent captions (the Pittsburgh 311 gallery map's extent now names Allegheny County). To keep 29.0.0's labels, load that release's index with `qsv geocode index-load`; it loads in 30.0.0.
+30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
+30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
+29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.31,1107.828125
+29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,3,12.71,47.0625
+28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,3,6.44,1107.375
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.0,1107.828125
+29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,2,12.71,47.0625
+28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,2,6.11,1107.375
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a5a597ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `014e45d5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

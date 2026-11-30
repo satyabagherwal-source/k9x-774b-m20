@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T14:04:41.450Z",
+  "last_updated": "2026-11-30T14:22:08.734Z",
   "total_records": 3008,
   "domains": {
     "A": {
@@ -8991,8 +8991,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "8a7908f05cc193e26ab0eca9203ae3d8d0bb7c1c53f1de056cedd9ed0fc52254",
-      "created_at": "2026-11-29T04:34:45.783Z"
+      "content_hash": "036e633cc3d18844fffff9805b52df497e77b875053a292a8e3688f8a4981994",
+      "created_at": "2026-11-30T14:21:53.458Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -9069,8 +9069,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "6fbb36ff890418a8d91bbc97df5fe4ff83939498bfdee3f03dc7018eb5a26708",
-      "created_at": "2026-11-29T04:34:51.318Z"
+      "content_hash": "675a16b15a19bea7cfd8949c7aa7e3e2e3c725530b4d7fb5ff76577a83a139d0",
+      "created_at": "2026-11-30T14:22:06.708Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -13065,8 +13065,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "a2648e2ea0e94ea001894dc8ee5afd3b342f6c394d65e79e0caf540f90826377",
-      "created_at": "2026-11-30T12:54:40.600Z"
+      "content_hash": "254ae0d79f9161e6d8423dfecf0641dd425950713807bd97a8678607a91a0690",
+      "created_at": "2026-11-30T14:22:01.606Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13134,8 +13134,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "10e713c727f4cfd1d9c52d86d85197af6f06e4e18814d707dbb32862ffe5a7ac",
-      "created_at": "2026-11-30T04:56:43.198Z"
+      "content_hash": "4d4d5323a8afe8f14577efd670a8ef412b4b44b0868e3ce0c88200348853f4f8",
+      "created_at": "2026-11-30T14:22:08.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -14370,8 +14370,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-V3",
-      "content_hash": "2c4b81a99d350d1cba76aacdb8bc897b7b19c5a2e9a274f6605d97872b4c5c26",
-      "created_at": "2026-11-26T21:17:24.933Z"
+      "content_hash": "250b9081c06af92aff0ab98a4c7f236d5c8008e1873079c5dc152c0ee4aae430",
+      "created_at": "2026-11-30T14:21:42.631Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-core-invariants",
@@ -14430,8 +14430,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
-      "content_hash": "c8c337925546224b8f40fe9b211baefdb1407a8cc037847fc4f001916fec6da7",
-      "created_at": "2026-11-26T21:17:45.093Z"
+      "content_hash": "c31e3cb9dec78b737e965f03741f6394ea0edad3fc69d167fdb5297915708074",
+      "created_at": "2026-11-30T14:22:05.369Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",

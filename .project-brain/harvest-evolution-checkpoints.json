@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T14:04:42.269Z",
+  "last_updated": "2026-11-30T14:22:09.280Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-30T14:04:38.783Z",
@@ -748,7 +748,7 @@
       "staged_for_review": 0
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-11-30T04:56:41.838Z",
+      "processed_at": "2026-11-30T14:22:07.287Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1923,7 +1923,7 @@
       "staged_for_review": 0
     },
     "crossplane-crossplane-learnings.md": {
-      "processed_at": "2026-11-29T04:34:50.568Z",
+      "processed_at": "2026-11-30T14:22:05.708Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2408,7 +2408,7 @@
       "staged_for_review": 1
     },
     "hf-deepseek-ai-deepseek-v3-learnings.md": {
-      "processed_at": "2026-11-26T21:17:44.848Z",
+      "processed_at": "2026-11-30T14:22:04.991Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4128,7 +4128,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6081,
+  "total_dossiers_evaluated": 6084,
   "total_canonical_promoted": 633,
-  "total_staged_for_review": 4571
+  "total_staged_for_review": 4573
 }
