@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T14:50:43.638Z",
+  "last_updated": "2026-11-30T14:59:26.745Z",
   "total_records": 3009,
   "domains": {
     "A": {
@@ -9403,8 +9403,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "7f9a58dcc81983bb3c257579b66b92ae7aaa5f96b64d62258fbce111cecf81b5",
-      "created_at": "2026-11-29T05:10:48.412Z"
+      "content_hash": "ed823029464b8cac1722c6f86b808a2c5c075cf497c8aa7c1f658c73e8a4cdae",
+      "created_at": "2026-11-30T14:59:14.902Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -9481,8 +9481,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "4a2d2cc1e6a000b90edcc4243888cdbf0eb1bf3bda5745fb2b159c4367ed8d1d",
-      "created_at": "2026-11-29T05:10:52.957Z"
+      "content_hash": "9334c63bf2e01bf6ee74f0434ea5efd249c41cebfbb4f81eca045b6a1959ab4a",
+      "created_at": "2026-11-30T14:59:25.731Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -14909,8 +14909,8 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-research-knowledge-intelligence-infa.md",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-      "content_hash": "d9ed4b09a226fc427ee038178521674632a8118eea9f73eafbc4b9763b75b452",
-      "created_at": "2026-11-26T22:10:39.851Z"
+      "content_hash": "43b147d05c7aa7297a358c100dae7dc087e43e174412158edf1bd750acb9c2d3",
+      "created_at": "2026-11-30T14:59:02.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-edge0-145b-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-edge0-145b-nvfp4-core-invariants",
@@ -15029,8 +15029,8 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-learnings-research-knowledge-intelli.md",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
-      "content_hash": "00034cc033dcd44768d96bb3916f88fa948eab414b9c63aa4c94dc5da674ba0d",
-      "created_at": "2026-11-26T22:10:51.489Z"
+      "content_hash": "56dbbe530f75117f5b1d6a0835d812fb0c9c5033223b859f84f5960d9961f07e",
+      "created_at": "2026-11-30T14:59:24.639Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -19044,8 +19044,8 @@
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "7b1fa7db0fa2f831ca39c7ec741a7a03c59ba0671a904bc48644283d167ea3c7",
-      "created_at": "2026-11-23T14:12:56.483Z"
+      "content_hash": "104d0fadc6dda2bec7e7468bc10b798bf121de9401ffbb9316031c7db996d5ec",
+      "created_at": "2026-11-30T14:59:21.224Z"
     },
     "DOM-D-11540386": {
       "record_id": "DOM-D-11540386",
@@ -23772,8 +23772,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "afc5ab7bb992ddc7f1bb5147462fe69ffac1365b8f5d914093dc5ba648958dd7",
-      "created_at": "2026-11-29T21:59:44.059Z"
+      "content_hash": "db4f3171a3ef1dbaf192d193b7316be96646616a4742dc8dda41d136f7eb9d28",
+      "created_at": "2026-11-30T14:59:19.138Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -23799,8 +23799,8 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-learnings-research-knowledge-intelligence-apache-shardings.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "4ced07935ad7da4627bafe5cdf92b32fa4b9087a96618c2071c53535421da5d7",
-      "created_at": "2026-11-29T21:59:50.557Z"
+      "content_hash": "d80f6d59be4898bc3928350e3bdc37eb4c6a7ebb2f10dbb55444919b41493297",
+      "created_at": "2026-11-30T14:59:26.745Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants",

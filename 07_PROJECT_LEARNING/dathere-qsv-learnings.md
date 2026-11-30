@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `014e45d5`  
+> **Source Version**: `49155ae3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T14:21:59.319Z  
+> **Timestamp**: 2026-11-30T14:59:19.513Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:21:59.311Z  
+> **Harvest Timestamp**: 2026-11-30T14:59:19.506Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2279,124 +2279,213 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `014e45d5` (2026-11-30)
-**Commit Message**: benchmarks: add geoclient results to the 30.0.0 run
-
-The 30.0.0 run skipped geocode_geoclient_nocache and geocode_geoclient_cache
-because QSV_GEOCLIENT_API_KEY was unset. Both were re-run on the same machine
-(2026-11-30-07, cache still valid) and merged into the 30.0.0 run of
-2026-11-30-02-43-37 with `benchmarks.sh accept`, so they carry that run's
-tstamp. total_count/wo_index_count bumped 317/250 -> 319/252 by hand, since
-accept only updates total_mean (now 1534.074).
+### Incident Patch 1: `49155ae3` (2026-11-30)
+**Commit Message**: benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (#5150) [skip ci]
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01LXxeQMrtJufZR2eJT2YVqi
 
-**File**: `scripts/results/benchmark_results.csv` (modified, +5/-3)
+**File**: `scripts/benchmarks.sh` (modified, +10/-7)
 ```diff
-@@ -94,6 +94,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
- 30.0.0,2026-11-30-02,frequency_sorted,1.3513633333333335,0.003286553990352306,1.3525104589999999,2.2660933333333335,0.293937,1.347656958,1.3539225830000001,740192,0.26,1,0.63,961.09375
- 30.0.0,2026-11-30-02,frequency_sorted_index,1.392136458333333,0.013271701404661683,1.389967166,2.313123333333333,0.2800476666666667,1.380083042,1.406359167,718391,-2.89,4,2.89,960.6875
- 30.0.0,2026-11-30-02,frequency_weighted,1.9616105556666668,0.0044265626215845635,1.9617499170000001,3.5511706666666663,0.37250433333333327,1.9571159580000002,1.965965792,509684,-0.81,1,0.81,928.375
-+30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
-+30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
- 30.0.0,2026-11-30-02,geocode_reverse,1.645541430333333,0.006740319302984507,1.643120375,2.7953163333333335,0.18299933333333332,1.640346041,1.653157875,607533,2.0,1,1.26,284.71875
- 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.3410336113333337,0.016020726680863115,2.3462095,3.185682666666666,1.225339,2.3230647920000003,2.353826542,427168,-0.46,7,114.01,2766.84375
- 30.0.0,2026-11-30-02,geocode_suggest,3.9574571666666665,0.03954970109268627,3.96297575,29.135368,0.6438486666666666,3.915438,3.99395775,252717,1.06,16,15.71,300.390625
-@@ -411,8 +413,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
- 29.0.0,2026-11-15-08,frequency_sorted,1.3548279306666666,0.0033495952009976117,1.354341125,2.2786226666666667,0.303189,1.3517483750000001,1.358394292,738007,-0.89,1,0.89,1026.5
- 29.0.0,2026-11-15-08,frequency_sorted_index,1.3530801246666666,0.005385630534672728,1.350657916,2.27427,0.28146699999999997,1.349330917,1.359251541,739098,0.66,1,0.0,993.875
- 29.0.0,2026-11-15-08,frequency_weighted,1.9458524446666665,0.007623392994259298,1.943312792,3.543212,0.36767299999999997,1.939823042,1.9544215,513875,3.64,1,0.0,960.640625
--29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.0,1107.828125
--29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,2,12.71,47.0625
-+29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.31,1107.828125
-+29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,3,12.71,47.0625
- 29.0.0,2026-11-15-08,geocode_reverse,1.6791556806666668,0.02297731876106182,1.669383708,2.6427033333333334,0.168304,1.6626795840000002,1.7054037499999999,595593,-3.33,4,3.33,286.34375
- 29.0.0,2026-11-15-08,geocode_reverse_batchall,2.330356542,0.014508688598883717,2.334059667,3.066594,1.384555,2.314355167,2.3426547920000003,429185,-1.65,5,113.03,2766.28125
- 29.0.0,2026-11-15-08,geocode_suggest,3.999840902666667,0.06682211052477931,3.981914875,29.57654666666667,0.593769,3.943810166,4.073797667,250000,-1.44,19,16.95,306.390625
-@@ -716,7 +718,7 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
- 28.0.0,2026-11-02-06,frequency_sorted,1.342844666666667,0.004719701269675091,1.344542375,2.2602793333333335,0.2945716666666667,1.337510958,1.346480667,744602,15.63,1,0.0,1023.84375
- 28.0.0,2026-11-02-06,frequency_sorted_index,1.3620496666666668,0.004130867042260399,1.3607235,2.2802986666666665,0.275323,1.35874475,1.36668075,734214,0.18,1,0.66,960.9375
- 28.0.0,2026-11-02-06,frequency_weighted,2.019388861,0.019897658333751518,2.0130355,3.609087666666667,0.37645766666666663,2.00344375,2.041687333,495295,8.82,3,3.78,960.625
--28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,2,6.11,1107.375
-+28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,3,6.44,1107.375
- 28.0.0,2026-11-02-06,geocode_geoclient_nocache,318.24186833333334,4.871092249111366,315.9562385,5.441295333333333,4.476530333333334,314.933901083,323.835465417,31,,1,0.0,46.453125
- 28.0.0,2026-11-02-06,geocode_reverse,1.6249930280000002,0.0013629765865475637,1.624743,2.6793503333333333,0.19053499999999998,1.6237723750000002,1.626463709,615385,2.23,1,0.0,275.625
- 28.0.0,2026-11-02-06,geocode_reverse_batchall,2.2925886526666663,0.018287840205211504,2.293354416,3.020419,1.1829316666666667,2.273929959,2.310481583,436110,2.79,5,109.58,2756.640625
+@@ -44,7 +44,7 @@
+ arg_pat="$1"
+ 
+ # the version of this script
+-bm_version=10.3.0
++bm_version=10.4.0
+ 
+ # runs of a benchmark whose means are within this percentage of each other tie in the rank
+ # column (see the delta & rank comments near the end)
+@@ -1655,8 +1655,15 @@ run jsonl_batchall "$qsv_bin" jsonl benchmark_data.jsonl --batch 0
+ run jsonl_j1 "$qsv_bin" jsonl -j 1 benchmark_data.jsonl
+ run luau_filter "$qsv_bin" luau filter \"Location == \'\'\" "$data"
+ run luau_filter_colidx "$qsv_bin" luau filter --colindex \"Location == \'\'\" "$data"
+-run luau_filter_no_globals "$qsv_bin" luau filter --no-globals \"Location == \'\'\" "$data"
+-run luau_filter_no_globals_colidx "$qsv_bin" luau filter --no-globals --colindex \"Location == \'\'\" "$data"
++# exactly the rows with an empty Location, in order: byte-identical to an independent
++# search of $data (both are written by qsv's CSV writer)
++# shellcheck disable=SC2016
++verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
++# --no-globals leaves column names unbound, so these read Location through col. Through
++# 30.0.0 they ran as luau_filter_no_globals(_colidx) with "Location == ''", which is nil == ''
++# under --no-globals: they timed a filter that kept no rows.
++run --verify "$verify_filter_location" luau_filter_no_globals_col "$qsv_bin" luau filter --no-globals \"col[\'Location\'] == \'\'\" "$data"
++run --verify "$verify_filter_location" luau_filter_no_globals_col_colidx "$qsv_bin" luau filter --no-globals --colindex \"col[\'Location\'] == \'\'\" "$data"
+ run luau_multi "$qsv_bin" luau map dow,hourday,weekno "file:dt_format.luau" "$data"
+ run luau_multi_colidx "$qsv_bin" luau map dow,hourday,weekno "file:dt_format.luau" --colindex "$data"
+ run luau_multi_no_globals "$qsv_bin" luau map dow,hourday,weekno --no-globals "file:dt_format.luau" "$data"
+@@ -1698,10 +1705,6 @@ if [[ "$has_python" -eq 1 ]]; then
+     # shellcheck disable=SC2016
+     printf 'test "$("$QSVBM_QSV" count "$QSVBM_STDOUT")" = "$QSVBM_ROWCOUNT" && test "$("$QSVBM_QSV" headers --just-names "$QSVBM_STDOUT" | tail -n 1)" = %q && test "$("$QSVBM_QSV" search --select %q . "$QSVBM_STDOUT" | "$QSVBM_QSV" count)" = %s' "$1" "$1" "$nonempty_src"
+   }
+-  # exactly the rows with an empty Location, in order: byte-identical to an independent
+-  # search of $data (both are written by qsv's CSV writer)
+-  # shellcheck disable=SC2016
+-  verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
+   run --verify "$(verify_map_column x)" py_passthrough "$qsv_py_bin py map x 1 $data"
+   run --verify "$(verify_map_column descriptor_upper Descriptor)" py_upper "$qsv_py_bin py map descriptor_upper \"col['Descriptor'].upper()\" $data"
+   run --verify "$(verify_map_column distance Latitude)" py_distance "$qsv_py_bin py map distance --helper distance_py.py \"qsv_uh.distance(col['Latitude'], col['Longitude'])\" $data"
 ```
 
-**File**: `scripts/results/benchmark_results_display.csv` (modified, +5/-3)
+---
+
+### Incident Patch 2: `d9e5457d` (2026-11-30)
+**Commit Message**: docs(benchmarks): publish the 30.0.0 run (#5148)
+
+* docs(benchmarks): publish the 30.0.0 run
+
+Regenerated benchmarks/ (13 charts, index.html, hero.png and the wiki page)
+from the 30.0.0 bench-box run: 317 benchmarks, bm 10.3.0, prebuilt PGO.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(benchmarks): regenerate with the 30.0.0 geoclient results
+
+Picks up 014e45d54: geocode_geoclient_cache and _nocache are back in the
+30.0.0 run (319 benchmarks), so the treemap covers the whole suite again.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(benchmarks): fix stale captions; keep live Geoclient out of speedups
+
+- sqlp schema-cache caption: compute the multiplier from the run (~4.0x for
+  the same aggregation with --cache-schema) instead of "about a third".
+- Change-by-family caption: neutral wording instead of "most families
+  cluster just north of zero", which 30.0.0's -2% median contradicts.
+- Biggest-speedups chart: exclude geocode_geoclient_nocache, which mostly
+  times NYC's rate-limited API and the network, not qsv.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `benchmarks/Benchmarks.wiki.md` (modified, +2/-2)
 ```diff
-@@ -94,6 +94,8 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
- 30.0.0,2026-11-30-02,frequency_sorted,1.351,740192,0.26,1,0.63,0.003,1.353,2.266,0.294,1.348,1.354,961.094
- 30.0.0,2026-11-30-02,frequency_sorted_index,1.392,718391,-2.89,4,2.89,0.013,1.39,2.313,0.28,1.38,1.406,960.688
- 30.0.0,2026-11-30-02,frequency_weighted,1.962,509684,-0.81,1,0.81,0.004,1.962,3.551,0.373,1.957,1.966,928.375
-+30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339,42753,0.31,1,0.0,0.012,2.342,2.092,0.216,2.326,2.349,1108.078
-+30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.851,31,9.99,1,1.45,0.77,322.637,4.57,3.143,322.212,323.705,46.453
- 30.0.0,2026-11-30-02,geocode_reverse,1.646,607533,2.0,1,1.26,0.007,1.643,2.795,0.183,1.64,1.653,284.719
- 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.341,427168,-0.46,7,114.01,0.016,2.346,3.186,1.225,2.323,2.354,2766.844
- 30.0.0,2026-11-30-02,geocode_suggest,3.957,252717,1.06,16,15.71,0.04,3.963,29.135,0.644,3.915,3.994,300.391
-@@ -411,8 +413,8 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
- 29.0.0,2026-11-15-08,frequency_sorted,1.355,738007,-0.89,1,0.89,0.003,1.354,2.279,0.303,1.352,1.358,1026.5
- 29.0.0,2026-11-15-08,frequency_sorted_index,1.353,739098,0.66,1,0.0,0.005,1.351,2.274,0.281,1.349,1.359,993.875
- 29.0.0,2026-11-15-08,frequency_weighted,1.946,513875,3.64,1,0.0,0.008,1.943,3.543,0.368,1.94,1.954,960.641
--29.0.0,2026-11-15-08,geocode_geoclient_cache,2.346,42626,5.76,1,0.0,0.03,2.34,2.095,0.226,2.319,2.379,1107.828
--29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.686,28,-12.71,2,12.71,2.525,359.358,4.562,3.159,355.894,360.807,47.062
-+29.0.0,2026-11-15-08,geocode_geoclient_cache,2.346,42626,5.76,1,0.31,0.03,2.34,2.095,0.226,2.319,2.379,1107.828
-+29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.686,28,-12.71,3,12.71,2.525,359.358,4.562,3.159,355.894,360.807,47.062
- 29.0.0,2026-11-15-08,geocode_reverse,1.679,595593,-3.33,4,3.33,0.023,1.669,2.643,0.168,1.663,1.705,286.344
- 29.0.0,2026-11-15-08,geocode_reverse_batchall,2.33,429185,-1.65,5,113.03,0.015,2.334,3.067,1.385,2.314,2.343,2766.281
- 29.0.0,2026-11-15-08,geocode_suggest,4,250000,-1.44,19,16.95,0.067,3.982,29.577,0.594,3.944,4.074,306.391
-@@ -716,7 +718,7 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
- 28.0.0,2026-11-02-06,frequency_sorted,1.343,744602,15.63,1,0.0,0.005,1.345,2.26,0.295,1.338,1.346,1023.844
- 28.0.0,2026-11-02-06,frequency_sorted_index,1.362,734214,0.18,1,0.66,0.004,1.361,2.28,0.275,1.359,1.367,960.938
- 28.0.0,2026-11-02-06,frequency_weighted,2.019,495295,8.82,3,3.78,0.02,2.013,3.609,0.376,2.003,2.042,960.625
--28.0.0,2026-11-02-06,geocode_geoclient_cache,2.49,40161,,2,6.11,0.127,2.452,2.208,0.244,2.386,2.631,1107.375
-+28.0.0,2026-11-02-06,geocode_geoclient_cache,2.49,40161,,3,6.44,0.127,2.452,2.208,0.244,2.386,2.631,1107.375
- 28.0.0,2026-11-02-06,geocode_geoclient_nocache,318.242,31,,1,0.0,4.871,315.956,5.441,4.477,314.934,323.835,46.453
- 28.0.0,2026-11-02-06,geocode_reverse,1.625,615385,2.23,1,0.0,0.001,1.625,2.679,0.191,1.624,1.626,275.625
- 28.0.0,2026-11-02-06,geocode_reverse_batchall,2.293,436110,2.79,5,109.58,0.018,2.293,3.02,1.183,2.274,2.31,2756.641
+@@ -1,6 +1,6 @@
+ # Benchmarks
+ 
+-qsv's benchmark suite runs 305 benchmarks on a **1,000,000-row × 41-column, 520 MB**
++qsv's benchmark suite runs 319 benchmarks on a **1,000,000-row × 41-column, 520 MB**
+ sample of NYC's 311 data, timed with [hyperfine](https://github.com/sharkdp/hyperfine)
+ (2 warmups + 3 timed runs each). See
+ [`scripts/results/README.md`](https://github.com/dathere/qsv/blob/master/scripts/results/README.md)
+@@ -25,6 +25,6 @@ without losing speed, and this release's biggest speedups.
+ > **Note:** cross-version numbers are not strictly apples-to-apples — commands gain features
+ > over time. Treat the historical trend as a broad trajectory, not an exact speedup.
+ 
+-_Last generated for qsv 29.0.0 (aarch64-apple-darwin). Regenerate with
++_Last generated for qsv 30.0.0 (aarch64-apple-darwin). Regenerate with
+ `python3 scripts/gen_benchmark_viz.py` and copy this page's link — the Data Schematic itself
+ redeploys to GitHub Pages automatically on push to `master`._
 ```
 
-**File**: `scripts/results/latest_results.csv` (modified, +2/-0)
+**File**: `benchmarks/change_by_family.html` (modified, +1/-1)
 ```diff
-@@ -94,6 +94,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
- 30.0.0,2026-11-30-02,frequency_sorted,1.3513633333333335,0.003286553990352306,1.3525104589999999,2.2660933333333335,0.293937,1.347656958,1.3539225830000001,740192,0.26,1,0.63,961.09375
- 30.0.0,2026-11-30-02,frequency_sorted_index,1.392136458333333,0.013271701404661683,1.389967166,2.313123333333333,0.2800476666666667,1.380083042,1.406359167,718391,-2.89,4,2.89,960.6875
- 30.0.0,2026-11-30-02,frequency_weighted,1.9616105556666668,0.0044265626215845635,1.9617499170000001,3.5511706666666663,0.37250433333333327,1.9571159580000002,1.965965792,509684,-0.81,1,0.81,928.375
-+30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
-+30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
- 30.0.0,2026-11-30-02,geocode_reverse,1.645541430333333,0.006740319302984507,1.643120375,2.7953163333333335,0.18299933333333332,1.640346041,1.653157875,607533,2.0,1,1.26,284.71875
- 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.3410336113333337,0.016020726680863115,2.3462095,3.185682666666666,1.225339,2.3230647920000003,2.353826542,427168,-0.46,7,114.01,2766.84375
- 30.0.0,2026-11-30-02,geocode_suggest,3.9574571666666665,0.03954970109268627,3.96297575,29.135368,0.6438486666666666,3.915438,3.99395775,252717,1.06,16,15.71,300.390625
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"box","x":["apply","apply","apply","apply","apply","apply","apply","apply","exclude","exclude","exclude","exclude","exclude","exclude","exclude","exclude","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","search","search","search","search","search","search","search","search","search","search","slice","slice","slice","slice","slice","slice","split","split","split","split","split","split","split","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate"],"y":[-0.99,-3.38,-0.83,-0.35,-0.04,-0.73,-0.52,0.31,-0.96,-0.74,0.21,0.23,-0.43,0.72,1.09,0.51,4.34,5.91,0.32,-1.14,-1.65,-0.53,0.13,-1.38,2.34,2.42,-0.57,0.18,3.22,-6.03,-0.26,-0.03,3.09,-0.29,0.18,2.69,-0.07,0.48,-0.89,0.66,3.64,-0.43,0.47,-0.46,0.06,9.15,10.32,10.69,10.72,10.42,10.27,8.59,11.12,10.86,1.39,1.64,2.05,-1.74,1.49,2.47,0.56,0.65,0.23,2.13,6.61,1.21,-0.81,1.85,10.53,0.4,0.65,3.23,3.23,2.31,2.45,1.99,2.85,3.55,-1.25,-1.91,2.84,2.57,2.26,2.25,5.95,1.76,4.58,1.79,7.34,11.66,8.33,-14.45,11.03,-2.27,4.95,3.03,2.58,2.73,0.24,-1.28,-1.33,-1.68,0.28,1.03,1.49,0.43,2.49,3.23,5.75,0.86,0.47,-4.43,15.3,-1.76,-4.29,16.43,15.19,26.29,17.42,28.21,15.98,7.67,12.54,12.22,23.07,-4.94,16.2,3.32,16.77,14.33,7.16,7.38,-1.17,8.65,11.14,2.6,4.19,1.35,0.47,2.1,2.26,2.53,2.08,3.07,0.69,-0.41,2.25,0.83,-0.39,2.48,2.08,0.06,2.27,-1.02,-1.01,1.94,1.5],"boxpoints":"outliers","quartilemethod":"linear"}],"layout":{"title":{"text":"Release-over-release change by command family"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"family"},"type":"category"},"yaxis":{"title":{"text":"% faster vs previous version"},"range":[-18.0,32.0]}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"box","x":["apply","apply","apply","apply","apply","apply","apply","apply","exclude","exclude","exclude","exclude","exclude","exclude","exclude","exclude","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","search","search","search","search","search","search","search","search","search","search","slice","slice","slice","slice","slice","slice","split","split","split","split","split","split","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate"],"y":[-0.81,-0.07,-1.37,-4.71,-6.18,-5.65,-4.2,-5.97,-4.82,-2.73,-3.55,-3.42,-0.51,-0.48,-3.47,-3.68,-2.11,-0.56,-2.05,-2.18,-2.09,-3.39,-1.18,-2.2,-2.63,-0.85,0.06,-3.66,-1.89,-3.3,-0.03,-2.16,-3.77,-3.75,-0.49,-1.1,0.97,1.0,0.26,-2.89,-0.81,87.47,42.57,87.69,24.39,9.9,1.93,2.0,-4.72,-1.99,-11.04,8.71,-10.43,-17.28,-2.8,-3.73,-2.86,1.02,-2.48,-3.6,-0.91,-0.08,-0.23,-3.59,-3.68,-1.25,-0.16,-3.05,-7.4,0.25,-1.95,-2.63,-3.03,-0.55,-1.59,-1.74,-2.46,-1.97,1.1,1.54,-1.82,-4.88,0.93,-0.95,-7.46,-0.74,-7.05,-0.65,-9.35,-8.15,-13.42,10.42,-12.47,-7.3,-0.54,-1.17,-3.21,-0.36,0.24,0.66,1.09,0.84,0.9,-1.18,1.62,-1.3,-2.06,-5.83,-4.67,-4.23,-3.38,-6.76,-3.63,-3.05,-6.11,-3.73,0.46,-5.78,0.0
 ```
 
-**File**: `scripts/results/latest_run_info.tsv` (modified, +1/-1)
+**File**: `benchmarks/count_callout.html` (modified, +1/-1)
 ```diff
-@@ -1,2 +1,2 @@
- version	tstamp	logtime	bm_version	platform	cores	mem	binary	kind	argument	total_count	wo_index_count	with_index_count	warmup_runs	benchmark_runs	elapsed_secs	total_mean	qsv_env	version_info	hyperfine_version
--30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		317	250	67	2	3	6614	1208.884	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
-+30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		319	252	67	2	3	6614	1534.074	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["no index","with index"],"y":[5780347.0,90909091.0],"textposition":"outside","texttemplate":["5.78M","90.9M"],"textfont":{"size":10},"cliponaxis":false}],"layout":{"title":{"text":"count: the index-read superpower"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"index_status"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["no index","with index"],"y":[3984064.0,83333333.0],"textposition":"outside","texttemplate":["3.98M","83.3M"],"textfont":{"size":10},"cliponaxis":false}],"layout":{"title":{"text":"count: the index-read superpower"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"index_status"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
+         </script>
+     </div>
+ <style>
 ```
 
-**File**: `scripts/results/run_info_history.tsv` (modified, +1/-1)
+**File**: `benchmarks/freq_growth.html` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
- version	tstamp	logtime	bm_version	platform	cores	mem	binary	kind	argument	total_count	wo_index_count	with_index_count	warmup_runs	benchmark_runs	elapsed_secs	total_mean	qsv_env	version_info	hyperfine_version
--30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		317	250	67	2	3	6614	1208.884	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
-+30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		319	252	67	2	3	6614	1534.074	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
- 29.0.0	2026-11-15-08	2026-11-15-08-54-39	10.1.2	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		305	238	67	2	3	7993	1488.441	QSV_GEOCLIENT_API_KEY	qsv 29.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.745;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0:2d9938d;self_update-12-12;25.60 GiB-1023.44 MiB-27.28 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
- 28.0.0	2026-11-02-06	2026-11-02-06-40-27	10.1.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		305	238	67	2	3	11290	1519.358	QSV_GEOCLIENT_API_KEY	qsv 28.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.740;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0;self_update-12-12;25.60 GiB-0 B-26.93 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.99;macOS 27.2-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
- 27.0.1	2026-10-27-14	2026-10-27-14-33-19	9.13.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		303	236	67	2	3	6065	1188.233	No qsv-relevant environment variables set.	qsv 27.0.1-jemalloc-apply;fetch;foreach;geocode;Luau 0.740;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0;self_update-12-12;25.60 GiB-0 B-29.22 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.99;macOS 27.2-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"scatter","name":"frequency","mode":"lines","x":["0.113.0","0.114.0","0.115.0","0.116.0","0.117.0","0.118.0","0.119.0","0.120.0","0.121.0","0.122.0","0.123.0","0.124.1","0.125.0","0.126.0","0.127.0","0.128.0","0.129.1","0.130.0","0.131.1","0.132.0","0.133.1","0.134.0","0.135.0","0.136.0","0.137.0","0.138.0","1.0.0","2.0.0","2.1.0","2.2.1","3.0.0","3.1.1","3.2.0","3.3.0","4.0.0","5.0.3","5.1.0","6.0.1","7.0.1","7.1.0","8.0.0","8.1.1","9.1.0","10.0.0","11.0.2","12.0.0","14.0.0","15.0.0","15.0.1","16.0.0","16.1.0","17.0.0","18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":[1.0,0.9949144080264717,0.9391003680746984,0.9720571285924462,0.977424220696102,0.9508277697222709,0.9525327044726652,0.8492673029631872,0.8522655449152047,0.8555612209669795,0.9752704791344667,0.9835773886348306,0.9785050749693271,0.938064660048758,0.8359013581053448,0.9253174843448748,0.9305039914593923,0.9201867461240619,0.9138556488577999,0.9198680667314648,0.909163094801808,0.9393924908512458,0.8309326152424353,0.9341050685957393,0.8944640078182677,0.9256414750606818,0.9460847580957844,0.9314839305916283,0.9205054255166589,0.9176452779681002,1.0804160890602676,0.9535577898521859,0.947436489852717,0.8633502764543731,0.89748615072473,0.9057505696394142,0.9454128757097255,0.8265374952862007,0.9608050903721644,0.9350929747127902,0.9545881865549164,0.9688650233432655,0.9559611636046889,1.0883857295367996,1.0777843284097368,1.0734290433775766,1.017885880909511,1.0186666454213738,0.9894410894586169,1.0592982679775012,1.0289281218629998,1.090621796608189,1.0661020730094488,1.0648193884542456,1.0618397361334628,1.050914344290593,1.0451250019917462,1.3521699410974255,1.5253668796507274,1.6556483266676227,1.0937660999484802,1.887463683827552,1.875468060357877,1.9229990917637312,1.7716210689569092,1.8327543991034487,1.9160625036515346]},{"type":"scatter","name":"frequency_index","mode":"lines","x":["0.113.0","0.114.0","0.115.0","0.116.0","0.117.0","0.118.0","0.119.0","0.120.0","0.121.0","0.122.0","0.123.0","0.124.1","0.125.0","0.126.0","0.127.0","0.128.0","0.129.1","0.130.0","0.131.1","0.132.0","0.133.1","0.134.0","0.135.0","0.136.0","0.137.0","0.138.0","1.0.0","2.0.0","2.1.0","2.2.1","3.0.0","3.1.1","3.2.0","3.3.0","4.0.0","5.0.3","5.1.0","6.0.1","7.0.1","7.1.0","8.0.0","8.1.1","9.1.0","10.0.0","11.0.2","12.0.0","14.0.0","15.0.0","15.0.1","16.0.0","16.1.0","17.0.0","18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":[1.0,0.9509949603187892,0.8442397364631818,1.0464454341492817,1.0052311807253123,0.9956666694571878,0.986282146803737,0.852848843049928,0.8521540032816529,0.8605632387904765,1.0071660583330542,0.9716298178347789,0.9582834527676389,0.986282146803737,0.8691409520141982,0.9268785788433848,0.8921104292937749,0.9005552439473596,0.9044469745169608,1.0402044335800154,0.9947196363392827,1.048542510799317,0.9816558115393631,0.9985161403743763,1.0013834008639453,0.9881448196765228,0.36009861701771423,1.0613039128687674,1.0269334125841343,0.3503331882262331,1.1575727070287647,1.1240016910558215,1.0776985734855842,1.0866519606201654,1.0548850165756958,0.9928328952215115,1.0433155158557412,1.103845059103238,0.8845697434952952,0.8749539564008975,0.897466137025751,0.8875699025550011,0.9013306600140643,0.9219780748752637,0.9083732377858889,0.8898344104745002,0.8181748735893916,0.8055777634531025,0.8168971637142953,0.8018743930616482,0.7688799685229213,0.8324944329102903,0.8200982402973579,0.8391707547801628,0.8371563473194253,1.1003635351438235,1.0855238924421524,1.8230753775575126,1.9970333271941867,1.8686522619964505,2.084552791079262,3.095992532565382,3.353991561464019,3.3647762281083615,3.375629960151358,3.4309691340454744,3.3865548504838765]},{"type":"scatter","name":"frequency_no_limit","mode":"lines","x":["0.127.0","0.128.0","0.129.1","0.130.0","0.131.1","0.132.0","0.133.1","0.134.0","0.135.0","0.136.0","0.137.0","0.138.0","1.0.0","2.0.0","2.1.0","2.2.1","3.0.0","3.1.1","3.2.0","3.3.0","4.0.0","5.0.3","5.1.0","6.0.1","7.0.1","7.1.0","8.0.0","8.1.1","9.1.0","10.0.0","11.0.2","12.0.0","14.0.0","15.0.0","15.0.1","16.0.0","16.1.0","17.0.0","18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":[1.0,1.0716226519365288,1.0720729479549909,1.0759055811121288,1.01588316865121,1.046206511894467,0.923644122869409,1.093144754818935,1.0110629544535812,1.082506511382767,1.0364586264948037,1.1004313631176859,1.0877974895996971,1.0889539316471113,1.0820459813638852,1.0734238360103774,1.1930541839152216,1.1685335189098742,1.1706724249975695,1.1288307142820593,1.1226391440282049,1.1179826738372896,1.2003305582135528
+```
+
+**File**: `benchmarks/gainers.html` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"scatter","mode":"markers","x":["to_ods","writestat_dta","writestat_xpt","snappy_compress","stats_everything_index","stats_everything_approx_index","stats_everything_infer_dates_index","sortcheck_unsorted","extdedup","stats_everything_create_cache","stats_everything_sorted","stats_everything","stats_everything_j1","stats_everything_index_j1","stats_cardinality"],"y":[41.2,38.99,32.16,30.9,28.21,26.29,23.07,22.85,17.56,17.42,16.77,16.43,16.2,15.98,15.3],"hovertext":["name: to_ods\u003cbr\u003edelta (%): 41.2\u003cbr\u003edelta (%): 41.2\u003cbr\u003edelta (%): 41.2","name: writestat_dta\u003cbr\u003edelta (%): 38.99\u003cbr\u003edelta (%): 38.99\u003cbr\u003edelta (%): 38.99","name: writestat_xpt\u003cbr\u003edelta (%): 32.16\u003cbr\u003edelta (%): 32.16\u003cbr\u003edelta (%): 32.16","name: snappy_compress\u003cbr\u003edelta (%): 30.9\u003cbr\u003edelta (%): 30.9\u003cbr\u003edelta (%): 30.9","name: stats_everything_index\u003cbr\u003edelta (%): 28.21\u003cbr\u003edelta (%): 28.21\u003cbr\u003edelta (%): 28.21","name: stats_everything_approx_index\u003cbr\u003edelta (%): 26.29\u003cbr\u003edelta (%): 26.29\u003cbr\u003edelta (%): 26.29","name: stats_everything_infer_dates_index\u003cbr\u003edelta (%): 23.07\u003cbr\u003edelta (%): 23.07\u003cbr\u003edelta (%): 23.07","name: sortcheck_unsorted\u003cbr\u003edelta (%): 22.85\u003cbr\u003edelta (%): 22.85\u003cbr\u003edelta (%): 22.85","name: extdedup\u003cbr\u003edelta (%): 17.56\u003cbr\u003edelta (%): 17.56\u003cbr\u003edelta (%): 17.56","name: stats_everything_create_cache\u003cbr\u003edelta (%): 17.42\u003cbr\u003edelta (%): 17.42\u003cbr\u003edelta (%): 17.42","name: stats_everything_sorted\u003cbr\u003edelta (%): 16.77\u003cbr\u003edelta (%): 16.77\u003cbr\u003edelta (%): 16.77","name: stats_everything\u003cbr\u003edelta (%): 16.43\u003cbr\u003edelta (%): 16.43\u003cbr\u003edelta (%): 16.43","name: stats_everything_j1\u003cbr\u003edelta (%): 16.2\u003cbr\u003edelta (%): 16.2\u003cbr\u003edelta (%): 16.2","name: stats_everything_index_j1\u003cbr\u003edelta (%): 15.98\u003cbr\u003edelta (%): 15.98\u003cbr\u003edelta (%): 15.98","name: stats_cardinality\u003cbr\u003edelta (%): 15.3\u003cbr\u003edelta (%): 15.3\u003cbr\u003edelta (%): 15.3"],"hoverinfo":"text","marker":{"size":[40,37,28,26,23,20,16,16,9,9,8,7,7,7,6],"color":[41.2,38.99,32.16,30.9,28.21,26.29,23.07,22.85,17.56,17.42,16.77,16.43,16.2,15.98,15.3],"colorscale":"Viridis","showscale":true,"colorbar":{"title":{"text":"delta (%)"}}}}],"layout":{"title":{"text":"Biggest speedups this release"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"name"}},"yaxis":{"title":{"text":"% faster vs previous version"}}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"scatter","mode":"markers","x":["luau_filter_no_globals","luau_filter","luau_filter_colidx","luau_filter_no_globals_colidx","split_chunks_index","luau_multi","stats_everything_infer_dates_index_with_cache","luau_script_debug","joinp_left","readstat_dta_select","validate_dynenum_index","validate_dynenum_valid_output_index","extdedup_csv","geocode_reverse","luau_multi_no_globals"],"y":[87.69,87.47,42.57,24.39,10.42,9.9,9.31,8.71,5.46,4.1,2.81,2.62,2.27,2.0,2.0],"hovertext":["name: luau_filter_no_globals\u003cbr\u003edelta (%): 87.69\u003cbr\u003edelta (%): 87.69\u003cbr\u003edelta (%): 87.69","name: luau_filter\u003cbr\u003edelta (%): 87.47\u003cbr\u003edelta (%): 87.47\u003cbr\u003edelta (%): 87.47","name: luau_filter_colidx\u003cbr\u003edelta (%): 42.57\u003cbr\u003edelta (%): 42.57\u003cbr\u003edelta (%): 42.57","name: luau_filter_no_globals_colidx\u003cbr\u003edelta (%): 24.39\u003cbr\u003edelta (%): 24.39\u003cbr\u003edelta (%): 24.39","name: split_chunks_index\u003cbr\u003edelta (%): 10.42\u003cbr\u003edelta (%): 10.42\u003cbr\u003edelta (%): 10.42","name: luau_multi\u003cbr\u003edelta (%): 9.9\u003cbr\u003edelta (%): 9.9\u003cbr\u003edelta (%): 9.9","name: stats_everything_infer_dates_index_with_cache\u003cbr\u003edelta (%): 9.31\u003cbr\u003edelta (%): 9.31\u003cbr\u003edelta (%): 9.31","name: luau_script_debug\u003cbr\u003edelta (%): 8.71\u003cbr\u003edelta (%): 8.71\u003cbr\u003edelta (%): 8.71","name: joinp_left\u003cbr\u003edelta (%): 5.46\u003cbr\u003edelta (%): 5.46\u003cbr\u003edelta (%): 5.46","name: readstat_dta_select\u003cbr\u003edelta (%): 4.1\u003cbr\u003edelta (%): 4.1\u003cbr\u003edelta (%): 4.1","name: validate_dynenum_index\u003cbr\u003edelta (%): 2.81\u003cbr\u003edelta (%): 2.81\u003cbr\u003edelta (%): 2.81","name: validate_dynenum_valid_output_index\u003cbr\u003edelta (%): 2.62\u003cbr\u003edelta (%): 2.62\u003cbr\u003edelta (%): 2.62","name: extdedup_csv\u003cbr\u003edelta (%): 2.27\u003cbr\u003edelta (%): 2.27\u003cbr\u003edelta (%): 2.27","name: geocode_reverse\u003cbr\u00
+```
+
+**File**: `benchmarks/heatmap.html` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"heatmap","colorscale":"Viridis","x":["18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":["count","frequency","search","stats","searchset"],"z":[[1.0,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,1.0,0.90909091,1.0,0.90909091,1.0,0.83333333,0.90909091],[0.23902816034091676,0.24458708953487202,0.24399996462000512,0.32071507849631364,0.31638987412346825,0.5313587229529851,0.582061000601155,0.5446426910268098,0.6075696719023975,0.9023667691568185,0.9775638982532348,0.980707227797452,0.9838706873387504,1.0,0.9870548868770413],[0.5619834592727277,0.5284974727461113,0.5326370405639702,0.7846153814769232,0.7527675148782293,0.7906976412093037,0.9532709460560784,0.9902912324271858,0.9488372102511627,0.9400921386359459,0.9622640816603804,1.0,0.9807691248461585,0.9622640816603804,0.9902912324271858],[0.7283949393580352,0.7195121951219512,0.713709604620974,0.7729256575283935,0.7629309993879341,0.7468353287721617,0.9725273013626521,0.9943820204831463,0.9833333274333338,0.8428571125142883,0.9567566027189321,0.9888266989609039,0.9619565082717403,0.9267014743036732,1.0],[0.5994863934903948,0.5874214506138247,0.5979513647605598,0.6807579221866057,0.6991016789581045,0.6980565331420502,0.7140671583241801,0.9377507789558629,0.9550101619182115,0.9415320772903544,0.9688795924771917,0.989406573864443,0.9936170451234001,0.933999835616029,1.0]]}],"layout":{"title":{"text":"Relative throughput vs each command\u0027s recent peak"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"version"},"type":"category"},"yaxis":{"title":{"text":"name"},"type":"category"}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"heatmap","colorscale":"Viridis","x":["19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0","30.0.0"],"y":["stats","count","frequency","search","searchset"],"z":[[0.7195121951219512,0.713709604620974,0.7729256575283935,0.7629309993879341,0.7468353287721617,0.9725273013626521,0.9943820204831463,0.9833333274333338,0.8428571125142883,0.9567566027189321,0.9888266989609039,0.9619565082717403,0.9267014743036732,1.0,0.9672130538196774],[0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,1.0,0.90909091,1.0,0.90909091,1.0,0.83333333,0.90909091,0.83333333],[0.24458708953487202,0.24399996462000512,0.32071507849631364,0.31638987412346825,0.5313587229529851,0.582061000601155,0.5446426910268098,0.6075696719023975,0.9023667691568185,0.9775638982532348,0.980707227797452,0.9838706873387504,1.0,0.9870548868770413,0.9682537746032027],[0.5284974727461113,0.5326370405639702,0.7846153814769232,0.7527675148782293,0.7906976412093037,0.9532709460560784,0.9902912324271858,0.9488372102511627,0.9400921386359459,0.9622640816603804,1.0,0.9807691248461585,0.9622640816603804,0.9902912324271858,0.9444444784444429],[0.5874214506138247,0.5979513647605598,0.6807579221866057,0.6991016789581045,0.6980565331420502,0.7140671583241801,0.9377507789558629,0.9550101619182115,0.9415320772903544,0.9688795924771917,0.989406573864443,0.9936170451234001,0.933999835616029,1.0,0.7593493383545165]]}],"layout":{"title":{"text":"Relative throughput vs each command\u0027s recent peak"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"version"},"type":"category"},"yaxis":{"title":{"text":"name"},"type":"category"}},"config":{"responsive":true},"frames":null});
+         </script>
+     </div>
+ <style>
+```
+
+**File**: `benchmarks/index.html` (modified, +29/-28)
+```diff
+@@ -49,13 +49,13 @@
+ <header>
+ <h1 id=top>qsv benchmark Data Schematic<a class=anchor href='#top' aria-label='Permalink to “qsv benchmark Data Schematic”'>#</a></h1>
+ <p class=sub>Interactive charts of the qsv benchmark suite, rendered with <code>qsv viz</code> — a live showcase of the command charting its own performance.</p>
+-<div class=meta><span><b>qsv</b> 29.0.0</span><span><b>Platform</b> aarch64-apple-darwin</span><span><b>CPU</b> Apple M2 Pro (12 cores)</span><span><b>RAM</b> 32 GiB</span><span><b>Build</b> prebuilt-pgo</span><span><b>Dataset</b> NYC 311 — 1M rows × 41 cols (520 MB)</span></div>
++<div class=meta><span><b>qsv</b> 30.0.0</span><span><b>Platform</b> aarch64-apple-darwin</span><span><b>CPU</b> Apple M2 Pro (12 cores)</span><span><b>RAM</b> 32 GiB</span><span><b>Build</b> prebuilt-pgo</span><span><b>Dataset</b> NYC 311 — 1M rows × 41 cols (520 MB)</span></div>
+ </header>
+ <div class=caveat><b>Read me first.</b> Throughput is records/sec = the rows a benchmark reads ÷ the mean of 3 runs (2 warmups) via hyperfine. That is the full 1M rows for almost every benchmark; <code>geoconvert_csv2geojsonl</code> (745,305 rows), <code>to_ods</code> (500,000), the <code>pragmastat_50k*</code> series (50,000) and the geoclient benchmarks (NYC addresses: <code>geocode_geoclient_cache</code> 100,000, <code>geocode_geoclient_nocache</code> 10,000) read a smaller or different dataset. <code>geocode_geoclient_nocache</code> makes live calls to NYC's Geoclient API, which qsv deliberately paces at about 40 requests/sec to stay under the API's quota, so its throughput is set by that rate limit, not by qsv's speed; <code>geocode_geoclient_cache</code> is the measure of qsv's own geocoding speed. Cross-version numbers are <b>not strictly apples-to-apples</b> — commands gain features over time, so a command's benchmark in an old release may do less work than today's. Read the historical charts (the trend, the flagship deep-dives and the heatmap) as broad trajectory, not exact speedup. <code>count</code> gets its own panel below (not the shared-scale charts) because with an index it just reads a stored row count (tens of millions of records/sec) and would flatten every other bar.</div>
+ <main>
+ <section>
+ <h2 id=index_advantage>The index advantage<a class=anchor href='#index_advantage' aria-label='Permalink to “The index advantage”'>#</a></h2>
+-<p class=desc>Build an index once and qsv can skip the opening scan on every run after. The payoff is lopsided — 6.1x for stats down to 2.4x for tojsonl on this run, and next to nothing for streaming commands, so only the pairs where an index actually moves the needle are shown here.</p>
++<p class=desc>Build an index once and qsv can skip the opening scan on every run after. The payoff is lopsided — 6.1x for stats down to 1.9x for searchset on this run, and next to nothing for streaming commands, so only the pairs where an index actually moves the needle are shown here.</p>
+ <iframe class=chart loading=lazy scrolling=no src='index_advantage.html'></iframe>
+ <details class=vizsrc><summary>see the qsv viz command</summary><pre><code>figs.append(viz(&quot;bar&quot;, index_src,
+                 [&quot;--x&quot;, &quot;command&quot;, &quot;--y&quot;, &quot;recs_per_sec&quot;, &quot;--series&quot;, &quot;index_status&quot;,
+@@ -64,11 +64,11 @@ <h2 id=index_advantage>The index advantage<a class=anchor href='#index_advantage
+                 &quot;Build an index once and qsv can skip the opening scan on every run after. &quot;
+                 f&quot;The payoff is lopsided — {ip_span} on this run, and next to nothing for &quot;
+                 &quot;streaming commands, so only the pairs where an index actually moves the &quot;
+-                &quot;needle are shown here.&quot;))</code></pre><a class=srclink href='https://github.com/dathere/qsv/blob/master/scripts/gen_benchmark_viz.py#L810-L817' target=_blank rel=noopener>view on GitHub ↗ (gen_benchmark_viz.py, lines 810–817)</a></details>
++                &quot;needle are shown here.&quot;))</code></pre><a class=srclink href='https://github.com/dathere/qsv/blob/master/scripts/gen_benchmark_viz.py#L812-L819' target=_blank rel=noopener>view on GitHub ↗ (gen_benchmark_viz.py, lines 812–819)</a></details>
+ </section>
+ <section>
+ <h2 id=count_callout>count with an index is effectively instant<a class=anchor href='#count_callout' aria-label='Permalink to “count with an index is effectively instant”'>#</a></h2>
+-<p class=desc>The index advantage at its extreme. With an index, count doesn&#x27;t scan at all — it reads a row count qsv already stored, a ~16x jump from ~5.8M to ~91M rows/sec. It sits on its own axis precisely because that number would flatten every other bar on the page. The un-indexed bar scans the file to count it, so it tracks whatever the current scan path costs; the indexed bar reads the stored count and does not.</p>
++<p class=desc>The index advantage at its extreme. With an index, count doesn&#x27;t scan at all — it 
+```
+
+**File**: `benchmarks/index_advantage.html` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[721501.0,1779359.0,864304.0,923361.0,160953.0],"name":"no index"},{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[3236246.0,4854369.0,2141328.0,5649718.0,391543.0],"name":"with index"}],"layout":{"title":{"text":"The index advantage"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"command"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[706714.0,1769912.0,850340.0,893655.0,154967.0],"name":"no index"},{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[3174603.0,4629630.0,1626016.0,5464481.0,387747.0],"name":"with index"}],"layout":{"title":{"text":"The index advantage"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"command"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
+         </script>
+     </div>
+ <style>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
+- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
 - **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
 - **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
 - **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
 - **PR #5144** (2026-11-30): deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (@jqnatividad)
-- **PR #5143** (2026-11-30): fix(excel): keep --output on error; --table formulas use the table's sheet (@jqnatividad)
-- **PR #5141** (2026-11-30): feat(excel): add --fill-merged to fill merged regions (@jqnatividad)
 
 ---
 
@@ -2416,34 +2505,43 @@ Claude-Session: https://claude.ai/code/session_01LXxeQMrtJufZR2eJT2YVqi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. benchmarks: add geoclient results to the 30.0.0 run
+## X. benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) [ski
 
 **RULE**:
-When implementing operations in `scripts/results/benchmark_results.csv`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/benchmarks.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `014e45d5`: benchmarks: add geoclient results to the 30.0.0 run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `49155ae3`: benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/results/benchmark_results.csv`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/benchmarks.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
-30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
-29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.31,1107.828125
-29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,3,12.71,47.0625
-28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,3,6.44,1107.375
+bm_version=10.4.0
+# exactly the rows with an empty Location, in order: byte-identical to an independent
+# search of $data (both are written by qsv's CSV writer)
+# shellcheck disable=SC2016
+verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
+# --no-globals leaves column names unbound, so these read Location through col. Through
+# 30.0.0 they ran as luau_filter_no_globals(_colidx) with "Location == ''", which is nil == ''
+# under --no-globals: they timed a filter that kept no rows.
+run --verify "$verify_filter_location" luau_filter_no_globals_col "$qsv_bin" luau filter --no-globals \"col[\'Location\'] == \'\'\" "$data"
+run --verify "$verify_filter_location" luau_filter_no_globals_col_colidx "$qsv_bin" luau filter --no-globals --colindex \"col[\'Location\'] == \'\'\" "$data"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.0,1107.828125
-29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,2,12.71,47.0625
-28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,2,6.11,1107.375
+bm_version=10.3.0
+run luau_filter_no_globals "$qsv_bin" luau filter --no-globals \"Location == \'\'\" "$data"
+run luau_filter_no_globals_colidx "$qsv_bin" luau filter --no-globals --colindex \"Location == \'\'\" "$data"
+  # exactly the rows with an empty Location, in order: byte-identical to an independent
+  # search of $data (both are written by qsv's CSV writer)
+  # shellcheck disable=SC2016
+  verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `014e45d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `49155ae3` are properly handled with clean fallback behavior.

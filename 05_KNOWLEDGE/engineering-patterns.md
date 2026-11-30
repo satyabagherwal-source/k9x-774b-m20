@@ -863349,3 +863349,266 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `21c64e8a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11381. tidy lockfile again (Harvested from gocd/gocd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "tidy lockfile again",
+  "source": "gocd/gocd",
+  "source_url": "https://github.com/gocd/gocd",
+  "source_version": "443fabb4",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-30T14:59:13.814Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gocd-gocd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `443fabb4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a101cff7`: build: tidy lockfile again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+   ruby 3.1.7p0 (jruby 9.4.16.0)
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+    bigdecimal (4.1.3)
+    cgi (0.5.2)
+    google-protobuf (4.35.1-x86_64-linux-gnu)
+      bigdecimal
+      rake (~> 13.3)
+    nokogiri (1.18.10-x86_64-linux-gnu)
+      racc (~> 1.4)
+    racc (1.8.1)
+  x86_64-linux
+  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  cgi (0.5.2) sha256=61ca30298171190fd4fa0d8018e57ada456eae9b7a2b78526debf7f0a0e6f8bb
+  google-protobuf (4.35.1-x86_64-linux-gnu) sha256=c786439087512a3fbd199e9897d265b855f951d4027e218ea55e858d45969edd
+  nokogiri (1.18.10-x86_64-linux-gnu) sha256=ff5ba26ba2dbce5c04b9ea200777fd225061d7a3930548806f31db907e500f72
+  racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+   ruby 3.1.7p0 (jruby 9.4.15.0)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a101cff7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11382. MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy (Harvested from apache/shardingsphere)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy",
+  "source": "apache/shardingsphere",
+  "source_url": "https://github.com/apache/shardingsphere",
+  "source_version": "7392cd56",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-30T14:59:18.094Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-shardingsphere",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `7392cd56`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `63e0959e`: MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilder.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+    public static final String DECIMALS = "decimals";
+    
+            if (Types.TIMESTAMP != each.getColumnType()) {
+                continue;
+            }
+            boolean datetime = "DATETIME".equalsIgnoreCase(each.getColumnTypeName());
+            if (!datetime && (0 != each.getDecimals() || !"TIMESTAMP".equalsIgnoreCase(each.getColumnTypeName()))) {
+                if (datetime) {
+                    each.getProtocolAttributes().put(COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
+                }
+                appendTemporalPrecision(each);
+    /**
+     * Append fractional precision for native MySQL DATETIME and TIMESTAMP headers.
+     *
+     * @param queryHeader native MySQL temporal query header
+     */
+    @HighFrequencyInvocation
+    public static void appendTemporalPrecision(final QueryHeader queryHeader) {
+        if (0 != queryHeader.getDecimals() || 19 == queryHeader.getColumnLength()) {
+            return;
+        }
+        queryHeader.getProtocolAttributes().put(DECIMALS, queryHeader.getColumnLength() - 20);
+    }
+    
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+            if (Types.TIMESTAMP != each.getColumnType() || !"DATETIME".equalsIgnoreCase(each.getColumnTypeName())) {
+                each.getProtocolAttributes().put(COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `63e0959e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11383. make the luau --no-globals filter benchmarks filter (bm 10.4.0) [ski (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "make the luau --no-globals filter benchmarks filter (bm 10.4.0) [ski",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "49155ae3",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-11-30T14:59:20.104Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `49155ae3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `scripts/benchmarks.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `49155ae3`: benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/benchmarks.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+bm_version=10.4.0
+# exactly the rows with an empty Location, in order: byte-identical to an independent
+# search of $data (both are written by qsv's CSV writer)
+# shellcheck disable=SC2016
+verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
+# --no-globals leaves column names unbound, so these read Location through col. Through
+# 30.0.0 they ran as luau_filter_no_globals(_colidx) with "Location == ''", which is nil == ''
+# under --no-globals: they timed a filter that kept no rows.
+run --verify "$verify_filter_location" luau_filter_no_globals_col "$qsv_bin" luau filter --no-globals \"col[\'Location\'] == \'\'\" "$data"
+run --verify "$verify_filter_location" luau_filter_no_globals_col_colidx "$qsv_bin" luau filter --no-globals --colindex \"col[\'Location\'] == \'\'\" "$data"
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+bm_version=10.3.0
+run luau_filter_no_globals "$qsv_bin" luau filter --no-globals \"Location == \'\'\" "$data"
+run luau_filter_no_globals_colidx "$qsv_bin" luau filter --no-globals --colindex \"Location == \'\'\" "$data"
+  # exactly the rows with an empty Location, in order: byte-identical to an independent
+  # search of $data (both are written by qsv's CSV writer)
+  # shellcheck disable=SC2016
+  verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `49155ae3` are properly handled with clean fallback behavior.

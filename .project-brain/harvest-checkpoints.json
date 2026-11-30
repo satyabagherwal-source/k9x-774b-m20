@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T14:50:38.146Z",
+  "last_updated": "2026-11-30T14:59:20.709Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1385,14 +1385,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "content_hash": "cdb06c7061824590d9f9456fa889c439175bee79f822ba23af1e00e73dc9c171",
-      "verified_at": "2026-11-26T22:10:39.621Z",
+      "content_hash": "9bb3465e6b90149945d984e9e3100c314fc4a37ffc8fd2974c2230db34451f49",
+      "verified_at": "2026-11-30T14:59:02.728Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T22:10:39.621Z"
+      "last_updated": "2026-11-30T14:59:02.728Z"
     },
     "pablodawson/MiniMax-H3-360-Orbit-LoRA": {
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "0182bf0fa4e425be05084f676dd997ab81796ac5d390169cfa743c88c04d950f",
-      "verified_at": "2026-11-30T14:22:00.953Z",
+      "content_hash": "adef920c35fb715bab096f4c4bc0889f5fe7998a54c51c925f481b1a3a92c429",
+      "verified_at": "2026-11-30T14:59:20.709Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T14:22:00.953Z"
+      "last_updated": "2026-11-30T14:59:20.709Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "e034d49f1eabf0641f2a68f2d7f8f7d8244584941b8d119bb1be1d769661be40",
-      "verified_at": "2026-11-29T21:59:43.422Z",
+      "content_hash": "4e36d0e7f6d6105b197cc6d0f661a1bb9b7648bd5954623afff1ca9cf978c82c",
+      "verified_at": "2026-11-30T14:59:18.700Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:59:43.422Z"
+      "last_updated": "2026-11-30T14:59:18.700Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "d6db125796ee05b6a1a1bd9075ca333d77629c2c89c545814e9312ac54f72211",
-      "verified_at": "2026-11-29T05:10:47.999Z",
+      "content_hash": "85e4b5abb878a25abfbd48ac1e21e678e0336c282285320b0ca779a819cc5ace",
+      "verified_at": "2026-11-30T14:59:14.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T05:10:47.999Z"
+      "last_updated": "2026-11-30T14:59:14.434Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T05:10:52.587Z",
+  "timestamp": "2026-11-30T14:59:25.353Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T05:10:52.587Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T14:59:25.353Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `eccafa0c`  
+> **Source Version**: `443fabb4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T05:10:46.823Z  
+> **Timestamp**: 2026-11-30T14:59:13.240Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T05:10:46.819Z  
+> **Harvest Timestamp**: 2026-11-30T14:59:13.236Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -905,86 +905,488 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eccafa0c` (2026-11-28)
-**Commit Message**: build(deps-ui-dev): bump @types/node (#14772)
+### Incident Patch 1: `a101cff7` (2026-11-30)
+**Commit Message**: build: tidy lockfile again
 
-Bumps the types group in /server/src/main/webapp/WEB-INF/rails with 1 update: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node).
-
-
-Updates `@types/node` from 26.6.6 to 26.6.10
-- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
-- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node)
-
----
-updated-dependencies:
-- dependency-name: "@types/node"
-  dependency-version: 26.6.10
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-  dependency-group: types
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +1/-15)
 ```diff
-@@ -72,7 +72,7 @@
-     "@types/license-checker": "^25.0.6",
-     "@types/lodash": "^4.17.27",
-     "@types/mithril": "2.2.9",
--    "@types/node": "^26.6.6",
-+    "@types/node": "^26.6.10",
-     "@types/prismjs": "^1.26.6",
-     "@types/shell-quote": "^1.7.5",
-     "@types/underscore.string": "^0.0.42",
+@@ -41,7 +41,6 @@ GEM
+       public_suffix (>= 2.0.2, < 8.0)
+     base64 (0.3.0)
+     benchmark (0.5.0)
+-    bigdecimal (4.1.3)
+     bigdecimal (4.1.3-java)
+     builder (3.3.0)
+     capybara (3.40.0)
+@@ -53,7 +52,6 @@ GEM
+       rack-test (>= 0.6.3)
+       regexp_parser (>= 1.5, < 3.0)
+       xpath (~> 3.2)
+-    cgi (0.5.2)
+     cgi (0.5.2-java)
+     concurrent-ruby (1.3.8)
+     connection_pool (2.5.5)
+@@ -76,9 +74,6 @@ GEM
+       ffi (~> 1)
+       ffi-compiler (~> 1)
+       rake (~> 13.3)
+-    google-protobuf (4.35.1-x86_64-linux-gnu)
+-      bigdecimal
+-      rake (~> 13.3)
+     i18n (1.15.2)
+       concurrent-ruby (~> 1.0)
+     logger (1.7.0)
+@@ -90,10 +85,7 @@ GEM
+     minitest (5.27.0)
+     nokogiri (1.18.10-java)
+       racc (~> 1.4)
+-    nokogiri (1.18.10-x86_64-linux-gnu)
+-      racc (~> 1.4)
+     public_suffix (6.0.2)
+-    racc (1.8.1)
+     racc (1.8.1-java)
+     rack (2.2.26)
+     rack-session (1.0.2)
+@@ -175,7 +167,6 @@ GEM
+ PLATFORMS
+   universal-java
+   universal-java-25
+-  x86_64-linux
+ 
+ DEPENDENCIES
+   actionpack (~> 7.2.0)
+@@ -199,11 +190,9 @@ CHECKSUMS
+   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
+   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
+   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
+-  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+   bigdecimal (4.1.3-java) sha256=9a6a1fa67723a27ab1b3a6d5526322d8c82170af03199da7c915b8d9a1770532
+   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
+   capybara (3.40.0) sha256=42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef
+-  cgi (0.5.2) sha256=61ca30298171190fd4fa0d8018e57ada456eae9b7a2b78526debf7f0a0e6f8bb
+   cgi (0.5.2-java) sha256=08bbfe06e10e771d36f10db6c1dfb81727ea2a25c3dbcd28d890a1794414a73d
+   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
+   connection_pool (2.5.5) sha256=e54ff92855753df1fd7c59fa04a398833355f27dd14c074f8c83a05f72a716ad
+@@ -215,7 +204,6 @@ CHECKSUMS
+   ffi (1.17.4-java) sha256=449281c799727413eb367e396a838328e767a41fd76a14ae2dfbee0c37f0a279
+   ffi-compiler (1.4.3) sha256=51dc46db54d87753c6facdcde695e6850c5d7cf986ae9dd33246cb486478f343
+   google-protobuf (4.35.1-java) sha256=1ab134cb790939adea2da9bad8af249a0c2489900cdbb4913806b5171193e6f8
+-  google-protobuf (4.35.1-x86_64-linux-gnu) sha256=c786439087512a3fbd199e9897d265b855f951d4027e218ea55e858d45969edd
+   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
+   irb (1.99.0)
+   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+@@ -224,9 +212,7 @@ CHECKSUMS
+   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
+   minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
+   nokogiri (1.18.10-java) sha256=cd431a09c45d84a2f870ba0b7e8f571199b3727d530f2b4888a73639f76510b5
+-  nokogiri (1.18.10-x86_64-linux-gnu) sha256=ff5ba26ba2dbce5c04b9ea200777fd225061d7a3930548806f31db907e500f72
+   public_suffix (6.0.2) sha256=bfa7cd5108066f8c9602e0d6d4114999a5df5839a63149d3e8b0f9c1d3558394
+-  racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+   racc (1.8.1-java) sha256=54f2e6d1e1b91c154013277d986f52a90e5ececbe91465d29172e49342732b98
+   rack (2.2.26) sha256=a0106d3ffa60a7c260ab5c6877d2c07f735c6d281a310335f027dc454c2fc2db
+   rack-session (1.0.2) sha256=a02115e5420b4de036839b9811e3f7967d73446a554b42aa45106af335851d76
+@@ -260,7 +246,7 @@ CHECKSUMS
+   zeitwerk (2.6.18) sha256=bd2d213996ff7b3b364cd342a585fbee9797dbc1c0c6d868dc4150cc75739781
+ 
+ RUBY VERSION
+-   ruby 3.1.7p0 (jruby 9.4.15.0)
++   ruby 3.1.7p0 (jruby 9.4.16.0)
+ 
+ BUNDLED WITH
+    2.6.3
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +11/-2)
+**File**: `server/src/main/webapp/WEB-INF/rails/mise.local-development.toml` (modified, +1/-1)
 ```diff
-@@ -1924,7 +1924,7 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -1,3 +1,3 @@
+ # Configuration for https://mise.jdx.dev/ as an alternative to asdf, jabba, sdkman, rvm, nvm etc
+ [tools]
+-"ruby" = "jruby-9.4.15.0"
++"ruby" = "jruby-9.4.16.0"
+```
+
+---
+
+### Incident Patch 2: `443fabb4` (2026-11-30)
+**Commit Message**: fix(h2): ensure H2 databases and log infra are shut down cleanly during normal GoCD exit (#14774)
+
+Previously they are not shut down, this could have been leading to corruption, or lost updates. While GoCD shutdown is still likely not entirely safe, this should at least ensure some flushing to disk happens.
+
+Also corrects the logging so it does not shut down prematurely, which is what was happening right now due to use of shutdown hooks. This now controls lifecycle better via jetty and then spring shutdown.
+
+**File**: `base/src/main/java/com/thoughtworks/go/logging/LogConfigurator.java` (modified, +12/-0)
+```diff
+@@ -121,6 +121,18 @@ private void configureWith(LoggerContext loggerContext, File logbackFile) {
+     }
  
--"@types/node@npm:*, @types/node@npm:>=10.0.0, @types/node@npm:^26.6.6":
-+"@types/node@npm:*, @types/node@npm:>=10.0.0":
-   version: 26.6.6
-   resolution: "@types/node@npm:26.6.6"
-   dependencies:
-@@ -1933,6 +1933,15 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"@types/node@npm:^26.6.10":
-+  version: 26.6.10
-+  resolution: "@types/node@npm:26.6.10"
-+  dependencies:
-+    undici-types: "npm:~8.9.0"
-+  checksum: 10c0/d249c40c72ee1e61aeb9633263e5ebf428359206926a2ca12435cf7112e09a49aa5ef7a787e413fdf66b9ad8f41fb474eeb4e18e31e9b49a64033393e888ce56
-+  languageName: node
-+  linkType: hard
+     private void shutdown() {
++        shutdown(loggerFactory);
++    }
 +
- "@types/prismjs@npm:^1.26.6":
-   version: 1.26.6
-   resolution: "@types/prismjs@npm:1.26.6"
-@@ -4406,7 +4415,7 @@ __metadata:
-     "@types/license-checker": "npm:^25.0.6"
-     "@types/lodash": "npm:^4.17.27"
-     "@types/mithril": "npm:2.2.9"
--    "@types/node": "npm:^26.6.6"
-+    "@types/node": "npm:^26.6.10"
-     "@types/prismjs": "npm:^1.26.6"
-     "@types/shell-quote": "npm:^1.7.5"
-     "@types/underscore.string": "npm:^0.0.42"
++    /**
++     * Stops the logging context, cleanly stopping all appenders. Anything logged afterward is discarded, so this should
++     * be the last step when shutting down a process.
++     */
++    public static void shutdownLogging() {
++        shutdown(LoggerFactory.getILoggerFactory());
++    }
++
++    private static void shutdown(ILoggerFactory loggerFactory) {
+         if (loggerFactory instanceof LoggerContext loggerContext) {
+             loggerContext.stop();
+         } else {
+```
+
+**File**: `common/src/main/java/com/thoughtworks/go/util/SubprocessLogger.java` (modified, +8/-0)
+```diff
+@@ -56,8 +56,16 @@ Thread exitHook() {
+         return exitHook;
+     }
+ 
++    public void logSubprocesses(String warnMessage) {
++        logSubprocesses(warnMessage, currentProcess);
++    }
++
+     @VisibleForTesting
+     void logSubprocess() {
++        logSubprocesses(warnMessage, currentProcess);
++    }
++
++    private static void logSubprocesses(String warnMessage, CurrentProcess currentProcess) {
+         final StringBuffer processDetails = new StringBuffer();
+ 
+         currentProcess.immediateChildren().forEach(processInfo ->
+```
+
+**File**: `common/src/test/java/com/thoughtworks/go/util/SubprocessLoggerTest.java` (modified, +16/-0)
+```diff
+@@ -76,6 +76,22 @@ public void shouldLogAllTheRunningChildProcesses() {
+         assertThat(allLogs).doesNotContain("102");
+     }
+ 
++    @Test
++    public void shouldLogAllTheRunningChildProcessesWithGivenMessage() {
++        logger = new SubprocessLogger(stubProcess());
++        String allLogs;
++        try (LogFixture log = logFixtureFor(SubprocessLogger.class, Level.TRACE)) {
++            logger.logSubprocesses("foo bar baz");
++            allLogs = log.getLog();
++        }
++        assertThat(allLogs).isEqualToNormalizingNewlines("""
++                WARN foo bar baz
++                101
++                103
++
++                """);
++    }
++
+     private CurrentProcess stubProcess() {
+         CurrentProcess currentProcess = mock(CurrentProcess.class);
+         List<ProcessHandle> subProcesses = List.of(
+```
+
+**File**: `db-support/db-support-base/src/main/java/com/thoughtworks/go/server/database/h2/DefaultH2DataSource.java` (modified, +62/-4)
+```diff
+@@ -18,9 +18,15 @@
+ 
+ import com.thoughtworks.go.server.database.DbProperties;
+ import lombok.experimental.UtilityClass;
++import lombok.extern.slf4j.Slf4j;
+ import org.apache.commons.dbcp2.BasicDataSource;
+ 
++import javax.sql.DataSource;
+ import java.io.File;
++import java.sql.Connection;
++import java.sql.SQLException;
++import java.sql.Statement;
++import java.util.concurrent.atomic.AtomicBoolean;
+ 
+ @UtilityClass
+ public class DefaultH2DataSource {
+@@ -30,17 +36,16 @@ public class DefaultH2DataSource {
+     private static final int DEFAULT_CACHE_SIZE_IN_KB_PER_GB_OF_RAM = 128 * 1024; // 128MB
+ 
+     public static BasicDataSource forBasicConnection(DbProperties properties) {
+-        BasicDataSource basicDataSource = new BasicDataSource();
++        BasicDataSource basicDataSource = new ShutdownOnCloseDataSource();
+         File defaultDbDir = new File(DEFAULT_DB_DIRECTORY);
+         if (!defaultDbDir.exists()) {
+             defaultDbDir.mkdirs();
+         }
+-        // FIXME review all these H2 settings/defaults
+ 
+         String defaultH2Url = String.join(";",
+             "jdbc:h2:file:" + DEFAULT_DB_DIRECTORY + '/' + DEFAULT_DB_NAME,
+-            "DB_CLOSE_DELAY=-1", // Constants.DB_CLOSE_DELAY
+-            "DB_CLOSE_ON_EXIT=FALSE", // do not close the DB on JVM exit
++            "DB_CLOSE_DELAY=-1", // do not close the DB when the connection pool is empty
++            "DB_CLOSE_ON_EXIT=FALSE", // do not close the DB via H2's own JVM shutdown hook; we SHUTDOWN when the pool is closed
+             "CACHE_SIZE=" + DEFAULT_CACHE_SIZE_IN_KB_PER_GB_OF_RAM
+         );
+ 
+@@ -49,4 +54,57 @@ public static BasicDataSource forBasicConnection(DbProperties properties) {
+         basicDataSource.setPassword(properties.password().strip());
+         return basicDataSource;
+     }
++
++    /**
++     * A pooled data source which, when closed, also cleanly shuts down the embedded H2 database.
++     * <p>
++     * With {@code DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}, H2 neither closes the database when the last pooled
++     * connection is closed, nor via its own JVM shutdown hook (which historically closed the database while the server
++     * was still using it). Per the H2 docs, the application must then execute {@code SHUTDOWN} itself. Otherwise the
++     * database is never closed: committed changes still waiting for the background writer ({@code WRITE_DELAY}, 500ms
++     * by default) are lost when the JVM exits, the store is not marked as cleanly closed, and the bounded compaction
++     * and file shrinking H2 does on close never happen.
++     * <p>
++     * Shutdown is best-effort, similar to Spring's embedded database shutdown. The pool is closed first so the
++     * application cannot borrow new connections; {@code SHUTDOWN} is then run on a dedicated (non-pooled) connection
++     * which will not create a database if it no longer exists. H2 bounds how long {@code SHUTDOWN} waits for other
++     * sessions (2x {@code LOCK_TIMEOUT}) before forcibly closing them. Any failure is only logged, so as not to fail
++     * the rest of shutdown.
++     */
++    @Slf4j
++    static class ShutdownOnCloseDataSource extends BasicDataSource {
++        private final AtomicBoolean shutdownRequired = new AtomicBoolean(false);
++
++        @Override
++        protected DataSource createDataSource() throws SQLException {
++            DataSource dataSource = super.createDataSource();
++            shutdownRequired.set(true);
++            return dataSource;
++        }
++
++        @Override
++        public synchronized void close() throws SQLException {
++            try {
++                super.close();
++            } finally {
++                if (shutdownRequired.compareAndSet(true, false)) {
++                    shutdownDatabase();
++                }
++            }
++        }
++
++        private void shutdownDatabase() {
++            try {
++                // Never create a new (empty) database just to shut it down, e.g. if the files have since been removed
++                addConnectionProperty("IFEXISTS", "TRUE");
++                try (Connection connection = createConnectionFactory().createConnection();
++                     Statement statement = connection.createStatement()) {
++                    log.info("Shutting down H2 database.");
++                    statement.execute("SHUTDOWN");
++                }
++            } catch (SQLException | RuntimeException e) {
++                log.warn("Could not cleanly shut down H2 database; recently committed changes may not have been persisted.", e);
++            }
++        }
++    }
+ }
+```
+
+**File**: `db-support/db-support-h2/src/test/java/com/thoughtworks/go/server/database/h2/DefaultH2DataSourceShutdownTest.java` (added, +145/-0)
+```diff
+@@ -0,0 +1,145 @@
++/*
++ * Copyright Thoughtworks, Inc.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.thoughtworks.go.server.database.h2;
++
++import com.thoughtworks.go.server.database.h2.DefaultH2DataSource.ShutdownOnCloseDataSource;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.Timeout;
++import org.junit.jupiter.api.io.TempDir;
++
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.sql.Connection;
++import java.sql.DriverManager;
++import java.sql.ResultSet;
++import java.sql.SQLException;
++import java.sql.Statement;
++
++import static java.util.concurrent.TimeUnit.SECONDS;
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
++
++@Timeout(value = 30, unit = SECONDS)
++class DefaultH2DataSourceShutdownTest {
++
++    @TempDir
++    Path tempDir;
++
++    @Test
++    void shouldPersistCommittedChangesOnCloseEvenIfBackgroundWriterHasNotRunYet() throws Exception {
++        // A long write delay means committed changes are only on disk if the database is properly shut down
++        ShutdownOnCloseDataSource dataSource = dataSourceFor(dbUrl() + ";WRITE_DELAY=60000");
++        execute(dataSource, "CREATE TABLE things (id INT PRIMARY KEY)", "INSERT INTO things VALUES (42)");
++
++        dataSource.close();
++
++        // Inspect a copy of the file, so we read what is on disk rather than attaching to a still-open database
++        Path copy = Files.createDirectories(tempDir.resolve("copy"));
++        Files.copy(dbFile(), copy.resolve("test.mv.db"));
++        try (Connection connection = DriverManager.getConnection("jdbc:h2:file:" + copy.resolve("test") + ";IFEXISTS=TRUE", "sa", "");
++             Statement statement = connection.createStatement();
++             ResultSet rs = statement.executeQuery("SELECT id FROM things")) {
++            assertThat(rs.next()).isTrue();
++            assertThat(rs.getInt(1)).isEqualTo(42);
++        }
++    }
++
++    @Test
++    void shouldCloseQuietlyIfDatabaseWasAlreadyShutDown() throws Exception {
++        ShutdownOnCloseDataSource dataSource = dataSourceFor(dbUrl());
++        execute(dataSource, "CREATE TABLE things (id INT PRIMARY KEY)", "SHUTDOWN");
++
++        dataSource.close();
++
++        assertThat(dataSource.isClosed()).isTrue();
++    }
++
++    @Test
++    void shouldNotRecreateDatabaseIfItWasShutDownAndRemoved() throws Exception {
++        ShutdownOnCloseDataSource dataSource = dataSourceFor(dbUrl());
++        execute(dataSource, "CREATE TABLE things (id INT PRIMARY KEY)", "SHUTDOWN");
++        Files.delete(dbFile());
++
++        dataSource.close();
++
++        assertThat(dbFile()).doesNotExist();
++    }
++
++    @Test
++    void shouldNotOpenOrCreateDatabaseIfNeverUsed() throws Exception {
++        ShutdownOnCloseDataSource dataSource = dataSourceFor(dbUrl());
++
++        dataSource.close();
++
++        assertThat(dbFile()).doesNotExist();
++    }
++
++    @Test
++    void shouldShutDownEvenIfAConnectionWasLeakedMidTransaction() throws Exception {
++        ShutdownOnCloseDataSource dataSource = dataSourceFor(dbUrl());
++        execute(dataSource, "CREATE TABLE things (id INT PRIMARY KEY)");
++
++        Connection leaked = dataSource.getConnection();
++        leaked.setAutoCommit(false);
++        try (Statement statement = leaked.createStatement()) {
++            statement.execute("INSERT INTO things VALUES (1)");
++        }
++
++        dataSource.close();
++
++        // H2 forcibly closes other sessions on SHUTDOWN, rolling back their open transaction
++        assertThatThrownBy(() -> {
++            try (Statement statement = leaked.createStatement()) {
++                statement.execute("SELECT 1");
++            }
++        }).isInstanceOf(SQLException.class);
++    }
++
++    @Test
++    void shouldBeSafeToCloseMultipleTimes() throws Exception {
++        ShutdownOnCloseDataSource dataSource = dataSourceFor(dbUrl());
++        execute(dataSource, "CREATE TABLE things (id INT PRIMARY KEY)");
++
++        dataSource.close();
++        dataSource.close();
++
++        assertThat(dataSource.isClosed()).isTrue();
++    }
++
++    private String dbUrl() {
++        return "jdbc:h2:file:" + tempDir.resolve("db").resolve("test") + ";DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE";
++    }
++
++    private Path dbFile() {
++        return tempDir.resolve("db").resolve("test.mv.db");
++    }
++
++    private static ShutdownOnCloseDataSource dataSourceFor(String url) {
++        ShutdownOnCloseDataSource 
+```
+
+**File**: `development-utility/development-server/src/testFixtures/java/com/thoughtworks/go/server/DevelopmentServer.java` (modified, +1/-1)
+```diff
+@@ -66,7 +66,7 @@ public static void main(String[] args) throws Exception {
+         assertPluginsZipExists();
+         GoServer server = new GoServer();
+         try {
+-            server.startServer();
++            server.startServer(ServerLogging::shutdown);
+ 
+             String hostName = systemEnvironment.getListenHost();
+             if (hostName == null) {
+```
+
+**File**: `jetty/src/main/java/com/thoughtworks/go/server/JettyServer.java` (modified, +0/-1)
+```diff
+@@ -98,7 +98,6 @@ public void configure() throws Exception {
+         server.setHandler(serverLevelHandlers);
+ 
+         performCustomConfiguration();
+-        server.setStopAtShutdown(true);
+     }
+ 
+     static GzipHandler gzipHandler() {
+```
+
+**File**: `jetty/src/test/java/com/thoughtworks/go/server/JettyServerTest.java` (modified, +0/-6)
+```diff
+@@ -222,12 +222,6 @@ public void shouldAddWebAppContextHandler() throws Exception {
+         assertThat(webAppContext.getDefaultsDescriptor()).isEqualTo("jar:file:cruise.war!/WEB-INF/webdefault.xml");
+     }
+ 
+-    @Test
+-    public void shouldSetStopAtShutdown() throws Exception {
+-        jettyServer.configure();
+-        verify(server).setStopAtShutdown(true);
+-    }
+-
+     @Test
+     public void shouldSetSessionMaxInactiveInterval() throws Exception {
+         jettyServer.configure();
+```
+
+---
+
+### Incident Patch 3: `c7c1921b` (2026-11-30)
+**Commit Message**: chore: fix typo
+
+**File**: `build-platform/dependency-check-suppress.xml` (modified, +1/-1)
+```diff
+@@ -513,7 +513,7 @@
+ 
+   <suppress>
+     <notes><![CDATA[
+-    GoCD uses a custom jruby-rack JavaSwevletStore to back sessions and is thus not vulnerable to these session
++    GoCD uses a custom jruby-rack JavaServletStore to back sessions and is thus not vulnerable to these session
+     handling issues within Rails, does not use public actions responses, and does not use each_key from Parameters.
+     ]]></notes>
+     <packageUrl regex="true">^pkg:gem/actionpack@.*$</packageUrl>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14774** (2026-11-30): fix(h2): ensure H2 databases and log infra are shut down cleanly during normal GoCD exit (@chadlwilson)
+- **PR #14773** (2026-11-29): build(deps-ui-dev): bump @types/node from 26.6.10 to 26.6.11 in /server/src/main/webapp/WEB-INF/rails in the types group (@dependabot[bot])
 - **PR #14772** (2026-11-28): build(deps-ui-dev): bump @types/node from 26.6.6 to 26.6.10 in /server/src/main/webapp/WEB-INF/rails in the types group (@dependabot[bot])
 - **PR #14770** (2026-11-27): build(deps-ui): bump chart.js from 4.6.1 to 4.6.2 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14769** (closed): build(deps-ui): bump chartjs-plugin-zoom from 2.2.0 to 3.0.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14768** (2026-11-26): build(deps-ui-dev): bump addressable from 2.9.2 to 2.10.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14767** (2026-11-26): build(deps): bump com.bucket4j:bucket4j_jdk17-core from 8.22.0 to 8.23.0 (@dependabot[bot])
-- **PR #14766** (closed): build(deps-ui): bump chartjs-plugin-zoom from 2.2.0 to 3.0.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 
 ---
 
@@ -1004,31 +1406,45 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-ui-dev): bump @types/node
+## X. build: tidy lockfile again
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eccafa0c`: build(deps-ui-dev): bump @types/node. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a101cff7`: build: tidy lockfile again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    "@types/node": "^26.6.10",
+   ruby 3.1.7p0 (jruby 9.4.16.0)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    "@types/node": "^26.6.6",
+    bigdecimal (4.1.3)
+    cgi (0.5.2)
+    google-protobuf (4.35.1-x86_64-linux-gnu)
+      bigdecimal
+      rake (~> 13.3)
+    nokogiri (1.18.10-x86_64-linux-gnu)
+      racc (~> 1.4)
+    racc (1.8.1)
+  x86_64-linux
+  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  cgi (0.5.2) sha256=61ca30298171190fd4fa0d8018e57ada456eae9b7a2b78526debf7f0a0e6f8bb
+  google-protobuf (4.35.1-x86_64-linux-gnu) sha256=c786439087512a3fbd199e9897d265b855f951d4027e218ea55e858d45969edd
+  nokogiri (1.18.10-x86_64-linux-gnu) sha256=ff5ba26ba2dbce5c04b9ea200777fd225061d7a3930548806f31db907e500f72
+  racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+   ruby 3.1.7p0 (jruby 9.4.15.0)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eccafa0c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a101cff7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

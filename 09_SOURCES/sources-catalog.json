@@ -1055,8 +1055,8 @@
     "sourceUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
     "sourceVersion": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
     "license": "Open-Source",
-    "contentHash": "cdb06c7061824590d9f9456fa889c439175bee79f822ba23af1e00e73dc9c171",
-    "lastHarvestedAt": "2026-11-26T22:10:39.606Z",
+    "contentHash": "9bb3465e6b90149945d984e9e3100c314fc4a37ffc8fd2974c2230db34451f49",
+    "lastHarvestedAt": "2026-11-30T14:59:02.720Z",
     "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "014e45d5",
+    "sourceVersion": "49155ae3",
     "license": "NOASSERTION",
-    "contentHash": "0182bf0fa4e425be05084f676dd997ab81796ac5d390169cfa743c88c04d950f",
-    "lastHarvestedAt": "2026-11-30T14:22:00.942Z",
+    "contentHash": "adef920c35fb715bab096f4c4bc0889f5fe7998a54c51c925f481b1a3a92c429",
+    "lastHarvestedAt": "2026-11-30T14:59:20.667Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "ed912d80",
+    "sourceVersion": "7392cd56",
     "license": "Apache-2.0",
-    "contentHash": "e034d49f1eabf0641f2a68f2d7f8f7d8244584941b8d119bb1be1d769661be40",
-    "lastHarvestedAt": "2026-11-29T21:59:43.412Z",
+    "contentHash": "4e36d0e7f6d6105b197cc6d0f661a1bb9b7648bd5954623afff1ca9cf978c82c",
+    "lastHarvestedAt": "2026-11-30T14:59:18.693Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "eccafa0c",
+    "sourceVersion": "443fabb4",
     "license": "Apache-2.0",
-    "contentHash": "d6db125796ee05b6a1a1bd9075ca333d77629c2c89c545814e9312ac54f72211",
-    "lastHarvestedAt": "2026-11-29T05:10:47.988Z",
+    "contentHash": "85e4b5abb878a25abfbd48ac1e21e678e0336c282285320b0ca779a819cc5ace",
+    "lastHarvestedAt": "2026-11-30T14:59:14.424Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {

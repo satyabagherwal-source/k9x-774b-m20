@@ -14643,3 +14643,7 @@
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T14:41:21.524Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D07C6E5F` [Domain D] | Yes (`2453c8bb...`) |
 | `CYCLE-20261130-XH0C` | `2026-11-30T14:50:22.428Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`1b85cffc...`) |
 | `CYCLE-20261130-XT4L` | `2026-11-30T14:50:38.133Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11380` | Yes (`0ea2b84d...`) |
+| `CYCLE-20261130-8MGS` | `2026-11-30T14:59:02.716Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`9bb3465e...`) |
+| `CYCLE-20261130-8VHW` | `2026-11-30T14:59:14.420Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11381` | Yes (`85e4b5ab...`) |
+| `CYCLE-20261130-8YSH` | `2026-11-30T14:59:18.689Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11382` | Yes (`4e36d0e7...`) |
+| `CYCLE-20261130-90BB` | `2026-11-30T14:59:20.663Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11383` | Yes (`adef920c...`) |

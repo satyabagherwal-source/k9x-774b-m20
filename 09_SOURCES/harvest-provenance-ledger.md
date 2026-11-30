@@ -14676,3 +14676,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-d07c6e5f` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-11-30T14:41:21.524Z |
 | `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-11-30T14:50:22.433Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `e3c198ad` | Multi-dimensional audit evidence | 2026-11-30T14:50:38.138Z |
+| `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-11-30T14:59:02.720Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `443fabb4` | Multi-dimensional audit evidence | 2026-11-30T14:59:14.424Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `7392cd56` | Multi-dimensional audit evidence | 2026-11-30T14:59:18.693Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `49155ae3` | Multi-dimensional audit evidence | 2026-11-30T14:59:20.667Z |

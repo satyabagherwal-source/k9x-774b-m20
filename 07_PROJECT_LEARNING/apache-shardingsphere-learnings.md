@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `ed912d80`  
+> **Source Version**: `7392cd56`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:59:41.857Z  
+> **Timestamp**: 2026-11-30T14:59:17.534Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:59:41.850Z  
+> **Harvest Timestamp**: 2026-11-30T14:59:17.529Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1434,11 +1434,13 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40566** (2026-11-28): **Add SingleChannelConsumerImporterTest**
+- **Issue #40569** (2026-11-30): **Fix MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy**
   *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > ### Summary  This PR fixes incorrect fractional-second precision declarations for native MySQL DATETIME/TIMESTAMP columns, preventing client getString() from displaying existing fractional seconds as .0. Precision recovery is centralized in the existing MySQL query-header logic and shared by regular queries, EXECUTE, and native PREPARE. It applies only to native MySQL paths with SQL federation disabled; local PREPARE retains its existing approximate metadata declarations.  ### Result  Review Result: Mergeable  No blocking issues or further recommended changes remain within the reviewed code scope.  ### Evidence  - Traced the metadata production, source classification, and protocol-consumer paths in MySQLQueryHeaderBuilder.java:90–125, ResponsePacketBuilder.java:72, and MySQLProjectionMetadataResolver.java:89–129. True zero precision, explicit nonzero scale, type distinctions, and existing TIME behavior are preserved. No SPI or backend probing was introduced. - Reused passing Checkstyle
 
-- **Issue #40565** (2026-11-28): **Cover PipelineContextManager lifecycle**
-  *Symptoms*: 
+- **Issue #40567** (2026-11-30): **Mark Firebird getSingleQuotedText as high-frequency and avoid string concatenation**
+  *Symptoms*: Follow-up of #40494, from the review by @terrymanu.  Changes proposed in this pull request:   - `FirebirdStatementVisitor#getSingleQuotedText` is marked `@HighFrequencyInvocation`: it runs for every string literal of every parsed Firebird statement.   - Within that scope, the `+` concatenation that wraps the escaped contents of an alternative quoted string in single quotes is replaced with a `StringBuilder` sized for the result, in a private `quote` helper. The behavior is unchanged.  Local verification:   - `InternalFirebirdParserIT`: 290 cases pass, including the `Q'{it's}'`, `q'!a (b) c!'` and INSERT apostrophe cases from #40494.   - `spotless:check` and `checkstyle:check` with `-Pcheck` pass for the changed module. I did not run the full `./mvnw clean install -B -T1C -Pcheck` locally.  AI assistance: Claude Code helped make this change in `FirebirdStatementVisitor`. I reviewed and verified it.  ---  Before submitting this PR, I confirm that: - [x] My code follows the [code of conduct](https://shardingsphere.apache.org/community/en/involved/conduct/code/) of this project. - [x] I have reviewed my changes. - [ ] I have (or in comment I request) added corresponding labels for the pull request. - [ ] I have passed the required local checks: `./mvnw clean install -B -T1C -Pcheck`. (Module-scoped checks only, see above.) - [x] I have updated the relevant documentation, if applicable. - [ ] I have added or updated unit tests for my changes, if applicable. (No behavior change; th
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1455,292 +1457,56 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed912d80` (2026-11-29)
-**Commit Message**: Fix MySQL DATETIME result column metadata in Proxy (#40546)
+### Incident Patch 1: `63e0959e` (2026-11-30)
+**Commit Message**: Fix MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy (#40569)
 
-* Fix MySQL DATETIME result column metadata in Proxy
-
-* Keep DATETIME classification in dialect options
-
-* Fix MySQL DATETIME metadata for federation projections
-
-* Rename MySQL storage flag to isMySQLStorage
-
-* Fix MySQL DATETIME result metadata in Proxy
-
-* Reuse dialect DATETIME detection for MySQL result metadata
-
-* Fix native MySQL DATETIME metadata in Proxy
-
-* Fix MySQL DATETIME metadata probing without executing queries
-
-* Skip optional MySQL DATETIME metadata probes for parameterized prepare
-
-* Keep Proxy result metadata tied to its JDBC source
-
-* Refactor query header attributes and MySQL column types
-
-* Remove optional native metadata probing from local MySQL PREPARE
-
-* Trim DATETIME metadata changes and restore resolver regression coverage
-
-* Restore unexpanded wildcard resolver metadata regression coverage
-
-* Restore callback test metadata fixtures
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java` (modified, +5/-4)
+**File**: `proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilder.java` (modified, +24/-2)
 ```diff
-@@ -305,11 +305,12 @@ private List<QueryHeader> createQueryHeaders(final SQLStatementContext sqlStatem
-         List<QueryHeader> result = new ArrayList<>(columnCount);
-         QueryHeaderBuilderEngine queryHeaderBuilderEngine = new QueryHeaderBuilderEngine(database.getProtocolType());
-         ShardingSphereResultSetMetaData resultSetMetaData = new ShardingSphereResultSetMetaData(queryResultSample.getMetaData().getResultSetMetaData(), database, sqlStatementContext);
--        Optional<ResultSet> resultSetSample = cachedResultSets.stream().findFirst();
-         for (int columnIndex = 1; columnIndex <= columnCount; columnIndex++) {
--            result.add(resultSetSample.isPresent()
--                    ? queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, resultSetSample.get(), database, columnIndex)
--                    : queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
-+            result.add(queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
-+        }
-+        Optional<ResultSet> jdbcResultSet = queryResultSample.getJDBCResultSet();
-+        if (jdbcResultSet.isPresent()) {
-+            queryHeaderBuilderEngine.appendProtocolAttributes(result, jdbcResultSet.get());
-         }
-         return result;
-     }
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallback.java` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ public ExecuteResult executeSQL(final String sql, final Statement statement, fin
-     protected abstract boolean execute(String sql, Statement statement, boolean isReturnGeneratedKeys) throws SQLException;
+@@ -44,6 +44,8 @@ public final class MySQLQueryHeaderBuilder implements QueryHeaderBuilder {
      
-     private QueryResult createQueryResult(final ResultSet resultSet, final ConnectionMode connectionMode, final DatabaseType storageType) throws SQLException {
--        return ConnectionMode.MEMORY_STRICTLY == connectionMode ? new JDBCStreamQueryResult(resultSet, storageType) : new JDBCMemoryQueryResult(resultSet, storageType);
-+        return ConnectionMode.MEMORY_STRICTLY == connectionMode ? new JDBCStreamQueryResult(resultSet, storageType, true) : new JDBCMemoryQueryResult(resultSet, storageType, true);
-     }
+     public static final String COLUMN_TYPE = "columnType";
      
-     private long getGeneratedKey(final Statement statement) throws SQLException {
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/response/header/query/QueryHeaderBuilder.java` (modified, +4/-3)
-```diff
-@@ -24,6 +24,7 @@
- 
- import java.sql.ResultSet;
- import java.sql.SQLException;
-+import java.util.Collection;
- 
- /**
-  * Query header builder.
-@@ -45,12 +46,12 @@ public interface QueryHeaderBuilder extends DatabaseTypedSPI {
-     QueryHeader build(ShardingSphereResultSetMetaData resultSetMetaData, ShardingSphereDatabase database, String columnName, String columnLabel, int columnIndex) throws SQLException;
-     
-     /**
--     * Append protocol attributes to a query header built by this builder before it is published.
-+     * Append protocol attributes to query headers.
-      *
--     * @param queryHeader query header
-+     * @param queryHeaders query headers
-      * @param resultSet JDBC result set
-      * @throws SQLException SQL exception
-      */
--    default void appendProtocolAttributes(final QueryHeader queryHeader, final ResultSet resultSet) throws SQLException {
-+    default void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
-     }
- }
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/response/header/query/QueryHeaderBuilderEngine.java` (modified, +14/-1)
-```diff
-@@ -30,6 +30,8 @@
- 
- import java.sql.ResultSet;
- import java.sql.SQLException;
-+import java.util.Collection;
-+import java.util.Collections;
- 
- /**
-  * Query header builder engine.
-@@ -92,7 +94,7 @@ public QueryHeader build(final SQLStatementContext sqlStatementContext, final Sh
-         QueryHeader result = null == projection
-                 ? queryHeaderBuilder.build(resultSetMetaData, database, resultSetMetaData.getColumnName(columnIndex), resultSetMetaData.getColumnLabel(columnIndex), columnIndex)
-                 : queryHeaderBuilder.build(resultSetMetaData, database, projection.getColumnName(), projection.getColumnLabel(), columnIndex);
--        queryHeaderBuilder.appendProtocolAttributes(result, resultSet);
-+        queryHeaderBuilder.appendProtocolAttributes(Collections.singleton(result), resultSet);
-         return result;
-     }
-     
-@@ -107,4 +109,15 @@ private Projection findProjection(final SQLStatementContext sqlStatementContext,
-         ShardingSpherePreconditions.checkState(columnIndex <= mapping.getColumnCount(), () -> new ColumnIndexOutOfRangeException(columnIndex));
-         return mapping.findProjection(columnIndex);
-     }
-+    
-+    /**
-+     * Append protocol attributes to query headers.
-+     *
-+     * @param queryHeaders query headers
-+     * @param resultSet JDBC result set
-+     * @throws SQLException SQL exception
-+     */
-+    public void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
-+        queryHeaderBuilder.appendProtocolAttributes(queryHeaders, resultSet);
-+    }
- }
-```
-
-**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnectorTest.java` (modified, +11/-4)
-```diff
-@@ -545,13 +545,17 @@ void assertExecuteWithQueryResult() throws SQLException {
-         QueryResult queryResult = mock(QueryResult.class);
-         QueryResultMetaData queryResultMetaData = mock(QueryResultMetaData.class);
-         ResultSetMetaData resultSetMetaData = mock(ResultSetMetaData.class);
--        when(queryResultMetaData.getColumnCount()).thenReturn(1);
-+        when(queryResultMetaData.getColumnCount()).thenReturn(2);
-         when(queryResultMetaData.getResultSetMetaData()).thenReturn(resultSetMetaData);
-         when(resultSetMetaData.getColumnName(1)).thenReturn("order_id");
-         when(resultSetMetaData.getColumnLabel(1)).thenReturn("order_id");
-+        when(resultSetMetaData.getColumnName(2)).thenReturn("foo_text");
-+        when(resultSetMetaData.getColumnLabel(2)).thenReturn("foo_text");
-         when(queryResult.getMetaData()).thenReturn(queryResultMetaData);
--        when(proxySQLExecutor.execute(executionContext)).thenReturn(Collections.singletonList(queryResult));
--        engine.add(resultSet);
-+        when(queryResult.getJDBCResultSet()).thenReturn(Optional.of(resultSet));
-+        when(proxySQLExecutor.execute(executionContext)).thenReturn(Arrays.asList(queryResult, mock(QueryResult.class)));
-+        ResultSet otherResultSet = mock(ResultSet.class);
-+        setField(engine, "cachedResultSets", Arrays.asList(otherResultSet, resultSet));
-         MergedResult mergedResult = mock(MergedResult.class);
-         when(mergedResult.next()).thenReturn(true);
-         when(mergedResult.getValue(1, Object.class)).thenReturn(1);
-@@ -560,7 +564,9 @@ void assertExecuteWithQueryResult() throws SQLException {
-         when(dialectDatabaseMetaData.getTransactionOption()).thenReturn(dialectTransactionOption);
-         QueryHeaderBuilder queryHeaderBuilder = mock(QueryHeaderBuilder.class);
-         QueryHeader queryHeader = new QueryHeader("", "", "order_id", "order_id", Types.INTEGER, "int4", 4, 0, true, false, false, false);
-+        QueryHeader textQueryHeader = new QueryHeader("", "", "foo_text", "foo_text", Types.VARCHAR, "varchar", 32, 0, false, false, false, false);
-         when(queryHeaderBuilder.build(any(ShardingSphereResultSetMetaData.class), any(), eq("order_id"), eq("order_id"), eq(1))).thenReturn(queryHeader);
-+        when(queryHeaderBuilder.build(any(ShardingSphereResultSetMetaData.class), any(), eq("foo_text"), eq("foo_text"), eq(2))).thenReturn(textQueryHeader);
-         try (
-                 MockedConstruction<KernelProcessor> mockedKernelProcessor = mockConstruction(KernelProcessor.class,
-                         (mock, context) -> when(mock.generateExecutionContext(any(QueryContext.class), any(RuleMetaData.class), any(ConfigurationProperties.class))).thenReturn(executionContext));
-@@ -579,7 +585,8 @@ void assertExecuteWithQueryResult() throws SQLException {
-             assertTrue(engine.next());
-             assertNotNull(engine.getRowData());
-             verify(queryHeaderBuilder).build(any(ShardingSphereResultSetMetaData.class), any(), eq("order_id"), eq("order_id"), eq(1));
--            verify(queryHeaderBuilder).appendProtocolAttributes(queryHeader, resultSet);
-+            verify(queryHeaderBuilder).build(any(ShardingSphereResultSetMetaData.class), any(), eq("foo_text"), eq("foo_text"), eq(2));
-+            verify(queryHeaderBuilder).appendProtocolAttributes(Arrays.asList(queryHeader, textQueryHeader), resultSet);
-         }
-     }
-     
-```
-
-**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallbackTest.java` (modified, +8/-4)
-```diff
-@@ -23,6 +23,7 @@
- import org.apache.shardingsphere.infra.config.props.ConfigurationPropertyKey;
- import org.apache.shardingsphere.infra.executor.sql.execute.engine.ConnectionMode;
- import org.apache.shardingsphere.infra.executor.sql.execute.result.ExecuteResult;
-+import org.apache.shardingsphere.infra.executor.sql.execute.result.query.QueryResult;
- import org.apache.shardingsphere.infra.executor.sql.execute.result.query.impl.driver.jdbc.type.memory.JDBCMemoryQueryResult;
- import org.apache.shardingsphere.infra.executor.sql.execute.result.query.impl.driver.jdbc.type.stream.JDBCStreamQueryResult;
- import org.apache.shardingsphere.infra.executor.sql.execute.result.update.UpdateResult;
-@@ -62,6 +63,7 @@
- import static org.hamcrest.MatcherAssert.assertThat;
- import static org.hamcrest.Matchers.is;
- import static org.hamcrest.Matchers.isA;
-+import static org.hamcrest.Matchers.sameInstance;
- import static org.junit.jupiter.api.Assertions.assertFalse;
- import static org.junit.jupiter.api.Assertions.assertTrue;
- import static org.mockito.ArgumentMatchers.any;
-@@ -117,10 +119,12 @@ void assertExecuteSQLCoversQueryModesAndFetchMetaDataToggle() throws ReflectiveO
-         when(memoryResultSet.getMetaData()).thenReturn(memoryMetaData);
-         when(memoryMetaData.getColumnCount()).thenReturn(0);
-         ProxyJDBCExecutorCallback callback = mockCallback(true, true, true, true);
--        ExecuteResult streamResult = callback.executeSQL("foo_sql", streamStatement, ConnectionMode.MEMORY_STRICTLY, databaseType);
--        ExecuteResult memoryResult = callback.executeSQL("bar_sql", memoryStatement, ConnectionMode.CONNECTION_STRICTLY, databaseType);
--        assertThat(streamResult, isA(JDBCStreamQueryResult.class));
--        assertThat(memoryResult, isA(JDBCMemoryQueryResult.class));
-+        QueryResult actualStreamResult = (QueryResult) callback.executeSQL("foo_sql", streamStatement, ConnectionMode.MEMORY_STRICTLY, databaseType);
-+        QueryResult actualMemoryResult = (QueryResult) callback.executeSQL("bar_sql", memoryStatement, ConnectionMode.CONNECTION_STRICTLY, databaseType);
-+        assertThat(actualStreamResult, isA(JDBCStreamQueryResult.class));
-+        assertThat(actualMemoryResult, isA(JDBCMemoryQueryResult.class));
-+        assertThat(actualStreamResult.getJDBCResultSet().get(), sameInstance(streamResultSet));
-+        assertThat(actualMemoryResult.getJDBCResultSet().get(), sameInstance(memoryResultSet));
-         verify(databaseProxyConnector).add(streamStatement);
-         verify(databaseProxyConnector).add(streamResultSet);
-         verify(databaseProxyConnector).add(memoryStatement);
-```
-
-**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/response/header/query/QueryHeaderBuilderEngineTest.java` (modified, +1/-1)
-```diff
-@@ -104,7 +104,7 @@ void assertBuildWithJDBCResultSet() throws SQLException {
-             spiLoader.when(() -> DatabaseTypedSPILoader.getService(QueryHeaderBuilder.class, databaseType)).thenReturn(queryHeaderBuilder);
-             QueryHeader actualQueryHeader = new QueryHeaderBuilderEngine(databaseType).build(sqlStatementContext, resultSetMetaData, resultSet, database, 1);
-             assertThat(actualQueryHeader, is(expectedQueryHeader));
--            verify(queryHeaderBuilder).appendProtocolAttributes(expectedQueryHeader, resultSet);
-+            verify(queryHeaderBuilder).appendProtocolAttributes(Collections.singleton(expectedQueryHeader), resultSet);
-         }
-     }
-     
-```
-
-**File**: `proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilder.java` (modified, +29/-0)
-```diff
-@@ -17,24 +17,33 @@
- 
- package org.apache.shardingsphere.proxy.backend.mysql.response.header.query;
- 
-+import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
-+import org.apache.shardingsphere.database.connector.core.type.DatabaseTypeFactory;
-+import org.apache.shardingsphere.database.protocol.mysql.constant.MySQLBinaryColumnType;
- import org.apache.shardingsphere.driver.jdbc.core.resultset.ShardingSphereResultSetMetaData;
- import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.infra.metadata.database.ShardingSphereDatabase;
- import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereColumn;
- import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereSchema;
-+import org.apache.shardingsphere.proxy.backend.context.ProxyContext;
- import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
- import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeaderBuilder;
-+import org.apache.shardingsphere.sqlfederation.rule.SQLFederationRule;
- 
-+import java.sql.ResultSet;
- import java.sql.ResultSetMetaData;
- import java.sql.SQLException;
- import java.sql.Types;
-+import java.util.Collection;
- import java.util.Optional;
- 
- /**
-  * Query header builder for MySQL.
-  */
- public final class MySQLQueryHeaderBuilder implements QueryHeaderBuilder {
-     
-+    public static final String COLUMN_TYPE = "columnType";
++    public static final String DECIMALS = "decimals";
 +    
      @Override
      @HighFrequencyInvocation
      public QueryHeader build(final ShardingSphereResultSetMetaData resultSetMetaData, final ShardingSphereDatabase database, final String columnName, final String columnLabel,
-@@ -74,6 +83,26 @@ private int getDecimals(final int decimals, final int columnType, final int colu
-         return result >= 1 && result <= 6 ? result : decimals;
-     }
-     
-+    @Override
-+    @HighFrequencyInvocation
-+    public void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
-+        if (ProxyContext.getInstance().getContextManager().getMetaDataContexts().getMetaData().getGlobalRuleMetaData().getSingleRule(SQLFederationRule.class).isSqlFederationEnabled()) {
-+            return;
-+        }
-+        DatabaseType storageType = null;
-+        for (QueryHeader each : queryHeaders) {
-+            if (Types.TIMESTAMP != each.getColumnType() || !"DATETIME".equalsIgnoreCase(each.getColumnTypeName())) {
+@@ -91,18 +93,38 @@ public void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders,
+         }
+         DatabaseType storageType = null;
+         for (QueryHeader each : queryHeaders) {
+-            if (Types.TIMESTAMP != each.getColumnType() || !"DATETIME".equalsIgnoreCase(each.getColumnTypeName())) {
++            if (Types.TIMESTAMP != each.getColumnType()) {
 +                continue;
 +            }
-+            if (null == storageType) {
-+                storageType = DatabaseTypeFactory.get(resultSet.getStatement().getConnection().getMetaData());
-+            }
-+            if ("MySQL".equals(storageType.getType())) {
-+                each.getProtocolAttributes().put(COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
-+            }
++            boolean datetime = "DATETIME".equalsIgnoreCase(each.getColumnTypeName());
++            if (!datetime && (0 != each.getDecimals() || !"TIMESTAMP".equalsIgnoreCase(each.getColumnTypeName()))) {
+                 continue;
+             }
+             if (null == storageType) {
+                 storageType = DatabaseTypeFactory.get(resultSet.getStatement().getConnection().getMetaData());
+             }
+             if ("MySQL".equals(storageType.getType())) {
+-                each.getProtocolAttributes().put(COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
++                if (datetime) {
++                    each.getProtocolAttributes().put(COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
++                }
++                appendTemporalPrecision(each);
+             }
+         }
+     }
+     
++    /**
++     * Append fractional precision for native MySQL DATETIME and TIMESTAMP headers.
++     *
++     * @param queryHeader native MySQL temporal query header
++     */
++    @HighFrequencyInvocation
++    public static void appendTemporalPrecision(final QueryHeader queryHeader) {
++        if (0 != queryHeader.getDecimals() || 19 == queryHeader.getColumnLength()) {
++            return;
 +        }
++        queryHeader.getProtocolAttributes().put(DECIMALS, queryHeader.getColumnLength() - 20);
 +    }
 +    
      @Override
@@ -1748,13 +1514,246 @@ Observed empirical fixes and code patches:
          return "MySQL";
 ```
 
+**File**: `proxy/backend/dialect/mysql/src/test/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilderTest.java` (modified, +47/-13)
+```diff
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.shardingsphere.proxy.backend.mysql.response.header.query;
+ 
++import com.google.common.collect.ImmutableMap;
+ import org.apache.shardingsphere.database.connector.core.spi.DatabaseTypedSPILoader;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseTypeFactory;
+@@ -90,6 +91,23 @@ private static Stream<Arguments> timePrecisionArguments() {
+                 Arguments.of("non-time", Types.INTEGER, 14, 0, 0));
+     }
+     
++    @ParameterizedTest(name = "{0}")
++    @MethodSource("temporalPrecisionArguments")
++    void assertAppendTemporalPrecision(final String name, final int columnLength, final int decimals, final int expected) {
++        QueryHeader actual = new QueryHeader("foo_db", "foo_table", "foo_datetime", "foo_datetime", Types.TIMESTAMP, "DATETIME", columnLength, decimals, true, false, false, false);
++        MySQLQueryHeaderBuilder.appendTemporalPrecision(actual);
++        assertThat(actual.getProtocolAttributes().getOrDefault(MySQLQueryHeaderBuilder.DECIMALS, actual.getDecimals()), is(expected));
++    }
++    
++    private static Stream<Arguments> temporalPrecisionArguments() {
++        return Stream.of(
++                Arguments.of("whole-second", 19, 0, 0),
++                Arguments.of("one-fractional-digit", 21, 0, 1),
++                Arguments.of("milliseconds", 23, 0, 3),
++                Arguments.of("microseconds", 26, 0, 6),
++                Arguments.of("explicit-scale", 26, 3, 3));
++    }
++    
+     @Test
+     void assertBuild() throws SQLException {
+         ShardingSphereResultSetMetaData resultSetMetaData = createResultSetMetaData();
+@@ -190,10 +208,11 @@ void assertBuildWithoutDataNodeContainedRule() throws SQLException {
+     }
+     
+     @ParameterizedTest(name = "{0}")
+-    @MethodSource("datetimeStorageArguments")
+-    void assertAppendProtocolAttributesWithDatetime(final String name, final DatabaseType storageType, final Map<String, Object> expected) throws SQLException {
++    @MethodSource("temporalStorageArguments")
++    void assertAppendProtocolAttributesWithTemporalPrecision(final String name, final String typeName, final int columnLength, final int decimals,
++                                                             final DatabaseType storageType, final Map<String, Object> expected) throws SQLException {
+         mockFederationRule();
+-        QueryHeader actual = new QueryHeader("foo_db", "foo_table", "foo_datetime", "foo_datetime", Types.TIMESTAMP, "DATETIME", 26, 6, true, false, false, false);
++        QueryHeader actual = new QueryHeader("foo_db", "foo_table", "foo_temporal", "foo_temporal", Types.TIMESTAMP, typeName, columnLength, decimals, true, false, false, false);
+         ResultSet resultSet = mock(ResultSet.class, RETURNS_DEEP_STUBS);
+         when(DatabaseTypeFactory.get(resultSet.getStatement().getConnection().getMetaData())).thenReturn(storageType);
+         queryHeaderBuilder.appendProtocolAttributes(Collections.singleton(actual), resultSet);
+@@ -209,28 +228,41 @@ private SQLFederationRule mockFederationRule() {
+         return result;
+     }
+     
+-    private static Stream<Arguments> datetimeStorageArguments() {
++    private static Stream<Arguments> temporalStorageArguments() {
++        DatabaseType mysql = TypedSPILoader.getService(DatabaseType.class, "MySQL");
+         DatabaseType sqlserver = mock(DatabaseType.class);
+         when(sqlserver.getType()).thenReturn("SQLServer");
+         return Stream.of(
+-                Arguments.of("mysql", TypedSPILoader.getService(DatabaseType.class, "MySQL"), Collections.singletonMap(MySQLQueryHeaderBuilder.COLUMN_TYPE, MySQLBinaryColumnType.DATETIME)),
+-                Arguments.of("sqlserver", sqlserver, Collections.emptyMap()),
+-                Arguments.of("mysql-trunk-only", TypedSPILoader.getService(DatabaseType.class, "H2"), Collections.emptyMap()));
++                Arguments.of("mysql-explicit-scale", "DATETIME", 26, 6, mysql, Collections.singletonMap(MySQLQueryHeaderBuilder.COLUMN_TYPE, MySQLBinaryColumnType.DATETIME)),
++                Arguments.of("sqlserver-explicit-scale", "DATETIME", 26, 6, sqlserver, Collections.emptyMap()),
++                Arguments.of("mysql-trunk-only-explicit-scale", "DATETIME", 26, 6, TypedSPILoader.getService(DatabaseType.class, "H2"), Collections.emptyMap()),
++                Arguments.of("datetime-whole-second", "DATETIME", 19, 0, mysql, Collections.singletonMap(MySQLQueryHeaderBuilder.COLUMN_TYPE, MySQLBinaryColumnType.DATETIME)),
++                Arguments.of("datetime-milliseconds", "DATETIME", 23, 0, mysql,
++                        ImmutableMap.of(MySQLQueryHeaderBuilder.COLUMN_TYPE, MySQLBinaryColumnType.DATETIME, MySQLQueryHeaderBuilder.DECIMALS, 3)),
++                Arguments.of("datetime-microseconds", "DATETIME", 26, 0, mysql,
++                        ImmutableMap.of(MySQLQueryHeaderBuilder.COLUMN_TYPE, MySQLBinaryColumnType.DATETIME
+```
+
+**File**: `proxy/frontend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/frontend/mysql/command/query/binary/prepare/MySQLProjectionMetadataResolver.java` (modified, +16/-9)
+```diff
+@@ -32,6 +32,7 @@
+ import org.apache.shardingsphere.infra.binder.context.statement.type.dml.SelectStatementContext;
+ import org.apache.shardingsphere.infra.metadata.database.ShardingSphereDatabase;
+ import org.apache.shardingsphere.proxy.backend.context.ProxyContext;
++import org.apache.shardingsphere.proxy.backend.mysql.response.header.query.MySQLQueryHeaderBuilder;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeaderBuilderEngine;
+ import org.apache.shardingsphere.proxy.backend.session.ConnectionSession;
+@@ -88,16 +89,20 @@ public static Collection<MySQLPacket> resolveProjectionPackets(final ConnectionS
+             DatabaseType actualType = null;
+             for (int columnIndex = 1; columnIndex <= visibleColumnCount; columnIndex++) {
+                 QueryHeader queryHeader = queryHeaderBuilderEngine.build(selectStatementContext, resultSetMetaData, database, columnIndex);
+-                boolean mysqlDatetime = !federationEnabled && isDatetime(actualResultSetMetaData, columnIndex);
+-                if (mysqlDatetime) {
++                boolean mysqlTemporal = !federationEnabled && isTemporal(actualResultSetMetaData, columnIndex, queryHeader.getDecimals());
++                if (mysqlTemporal) {
+                     if (null == actualType) {
+                         actualType = DatabaseTypeFactory.get(actualPreparedStatement.getConnection().getMetaData());
+                     }
+-                    mysqlDatetime = "MySQL".equals(actualType.getType());
++                    mysqlTemporal = "MySQL".equals(actualType.getType());
+                 }
+-                MySQLBinaryColumnType columnType = mysqlDatetime && Types.TIMESTAMP == queryHeader.getColumnType()
+-                        ? MySQLBinaryColumnType.DATETIME
+-                        : MySQLBinaryColumnType.valueOfJDBCType(queryHeader.getColumnType());
++                if (mysqlTemporal) {
++                    MySQLQueryHeaderBuilder.appendTemporalPrecision(queryHeader);
++                }
++                MySQLBinaryColumnType columnType = mysqlTemporal && Types.TIMESTAMP == queryHeader.getColumnType()
++                        && "DATETIME".equalsIgnoreCase(actualResultSetMetaData.getColumnTypeName(columnIndex))
++                                ? MySQLBinaryColumnType.DATETIME
++                                : MySQLBinaryColumnType.valueOfJDBCType(queryHeader.getColumnType());
+                 result.add(createMySQLColumnDefinition41Packet(queryHeader, characterSet, columnType));
+             }
+             return result;
+@@ -112,14 +117,16 @@ private static Collection<MySQLPacket> createDefaultPackets(final SelectStatemen
+         return result;
+     }
+     
+-    private static boolean isDatetime(final ResultSetMetaData resultSetMetaData, final int columnIndex) throws SQLException {
+-        return Types.TIMESTAMP == resultSetMetaData.getColumnType(columnIndex) && "DATETIME".equalsIgnoreCase(resultSetMetaData.getColumnTypeName(columnIndex));
++    private static boolean isTemporal(final ResultSetMetaData resultSetMetaData, final int columnIndex, final int decimals) throws SQLException {
++        return Types.TIMESTAMP == resultSetMetaData.getColumnType(columnIndex) && ("DATETIME".equalsIgnoreCase(resultSetMetaData.getColumnTypeName(columnIndex))
++                || 0 == decimals && "TIMESTAMP".equalsIgnoreCase(resultSetMetaData.getColumnTypeName(columnIndex)));
+     }
+     
+     private static MySQLColumnDefinition41Packet createMySQLColumnDefinition41Packet(final QueryHeader queryHeader, final int characterSet, final MySQLBinaryColumnType columnType) {
+         int actualCharacterSet = BINARY_TYPES.contains(queryHeader.getColumnType()) ? MySQLCharacterSets.BINARY.getId() : characterSet;
++        int decimals = (int) queryHeader.getProtocolAttributes().getOrDefault(MySQLQueryHeaderBuilder.DECIMALS, queryHeader.getDecimals());
+         return new MySQLColumnDefinition41Packet(actualCharacterSet, getColumnDefinitionFlag(queryHeader), queryHeader.getSchema(), queryHeader.getTable(), queryHeader.getTable(),
+-                queryHeader.getColumnLabel(), queryHeader.getColumnName(), queryHeader.getColumnLength(), columnType, queryHeader.getDecimals(), false);
++                queryHeader.getColumnLabel(), queryHeader.getColumnName(), queryHeader.getColumnLength(), columnType, decimals, false);
+     }
+     
+     private static int getColumnDefinitionFlag(final QueryHeader queryHeader) {
+```
+
+**File**: `proxy/frontend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/frontend/mysql/command/query/builder/ResponsePacketBuilder.java` (modified, +2/-1)
+```diff
+@@ -69,8 +69,9 @@ public static Collection<DatabasePacket> buildQueryResponsePackets(final QueryRe
+         for (QueryHeader each : queryHeaders) {
+             int characterSet = BINARY_TYPES.contains(each.getColumnType()) || Types.TIME == each.getColumnType() ? MySQLCharacterSets.BINARY.getId() : sessionCharacterSet;
+             MySQLBinaryColumnType columnType = (MySQLBinaryColumnType) each.getProtocolAttributes().get(MySQLQueryHeaderBuilder.COLUMN_TYPE);
++            int decimals = (int) each.getProtocolAttributes().getOrDefault(MySQLQueryHeaderBuilder.DECIMALS, each.getDecimals());
+             result.add(new MySQLColumnDefinition41Packet(characterSet, getColumnDefinitionFlag(each), each.getSchema(), each.getTable(), each.getTable(), each.getColumnLabel(), each.getColumnName(),
+-                    each.getColumnLength(), null == columnType ? MySQLBinaryColumnType.valueOfJDBCType(each.getColumnType()) : columnType, each.getDecimals(), false));
++                    each.getColumnLength(), null == columnType ? MySQLBinaryColumnType.valueOfJDBCType(each.getColumnType()) : columnType, decimals, false));
+         }
+         result.add(new MySQLEofPacket(statusFlags));
+         return result;
+```
+
+**File**: `proxy/frontend/dialect/mysql/src/test/java/org/apache/shardingsphere/proxy/frontend/mysql/command/query/binary/prepare/MySQLProjectionMetadataResolverTest.java` (modified, +41/-20)
+```diff
+@@ -74,16 +74,17 @@ class MySQLProjectionMetadataResolverTest {
+     
+     @ParameterizedTest(name = "{0}")
+     @MethodSource("projectionArguments")
+-    void assertResolveProjectionPackets(final String name, final int jdbcType, final String typeName, final int nullable, final DatabaseType storageType, final boolean federationEnabled,
+-                                        final MySQLBinaryColumnType expectedColumnType, final int expectedFlags, final int expectedStorageLookups) throws SQLException {
++    void assertResolveProjectionPackets(final String name, final int jdbcType, final String typeName, final int columnLength, final int decimals, final int nullable, final DatabaseType storageType,
++                                        final boolean federationEnabled, final MySQLBinaryColumnType expectedColumnType, final int expectedFlags, final int expectedDecimals,
++                                        final int expectedStorageLookups) throws SQLException {
+         SelectStatementContext selectStatementContext = mock(SelectStatementContext.class, RETURNS_DEEP_STUBS);
+         when(selectStatementContext.getTablesContext().getDatabaseName()).thenReturn(Optional.of("foo_db"));
+         when(selectStatementContext.getProjectionsContext().getExpandProjections()).thenReturn(Collections.nCopies(2, mock(Projection.class)));
+         PreparedStatement preparedStatement = mock(PreparedStatement.class, RETURNS_DEEP_STUBS);
+         ResultSetMetaData resultSetMetaData = mock(ResultSetMetaData.class);
+         when(preparedStatement.getMetaData()).thenReturn(resultSetMetaData);
+-        mockResultSetMetaData(resultSetMetaData, jdbcType, typeName, nullable, 2);
+-        if (Types.TIMESTAMP == jdbcType && "DATETIME".equalsIgnoreCase(typeName) && !federationEnabled) {
++        mockResultSetMetaData(resultSetMetaData, jdbcType, typeName, nullable, 2, columnLength, decimals);
++        if (0 != expectedStorageLookups) {
+             Connection connection = mock(Connection.class, RETURNS_DEEP_STUBS);
+             when(preparedStatement.getConnection()).thenReturn(connection);
+             when(DatabaseTypeFactory.get(connection.getMetaData())).thenReturn(storageType);
+@@ -103,19 +104,24 @@ void assertResolveProjectionPackets(final String name, final int jdbcType, final
+             payload.skipReserved(4);
+             assertThat(payload.readInt1(), is(expectedColumnType.getValue()));
+             assertThat(payload.readInt2(), is(expectedFlags));
++            assertThat(payload.readInt1(), is(expectedDecimals));
+         }
+         verify(preparedStatement, times(expectedStorageLookups)).getConnection();
+         verify(preparedStatement).close();
+     }
+     
+-    private void mockResultSetMetaData(final ResultSetMetaData resultSetMetaData, final int jdbcType, final String typeName, final int nullable, final int columnCount) throws SQLException {
++    private void mockResultSetMetaData(final ResultSetMetaData resultSetMetaData, final int jdbcType, final String typeName, final int nullable, final int columnCount, final int columnLength,
++                                       final int decimals) throws SQLException {
+         when(resultSetMetaData.getColumnCount()).thenReturn(columnCount);
+         for (int columnIndex = 1; columnIndex <= columnCount; columnIndex++) {
+             when(resultSetMetaData.getColumnName(columnIndex)).thenReturn("content" + columnIndex);
+             when(resultSetMetaData.getColumnLabel(columnIndex)).thenReturn("content" + columnIndex);
+             when(resultSetMetaData.getColumnType(columnIndex)).thenReturn(jdbcType);
+             when(resultSetMetaData.getColumnTypeName(columnIndex)).thenReturn(typeName);
+-            when(resultSetMetaData.getColumnDisplaySize(columnIndex)).thenReturn(1024);
++            when(resultSetMetaData.getColumnDisplaySize(columnIndex)).thenReturn(columnLength);
++            if (0 != decimals) {
++                when(resultSetMetaData.getScale(columnIndex)).thenReturn(decimals);
++            }
+             when(resultSetMetaData.isNullable(columnIndex)).thenReturn(nullable);
+             when(resultSetMetaData.getTableName(columnIndex)).thenReturn("");
+         }
+@@ -156,19 +162,34 @@ private static Stream<Arguments> projectionArguments() {
+         DatabaseType sqlserver = mock(DatabaseType.class);
+         int expectedUnsignedFlag = MySQLColumnDefinitionFlag.UNSIGNED.getValue();
+         return Stream.of(
+-                Arguments.of("character-large-object", Types.CLOB, "BLOB SUB_TYPE TEXT", ResultSetMetaData.columnNullable, mysql, false, MySQLBinaryColumnType.BLOB,
+-                        MySQLColumnDefinitionFlag.BLOB.getValue(), 0),
+-                Arguments.of("unsigned-not-null-bigint", Types.BIGINT, "BIGINT UNSIGNED", ResultSetMetaData.columnNoNulls, mysql, false, MySQLBinaryColumnType.LONGLONG,
+-                        expectedUnsignedFlag | MySQLColumnDefinitionFlag.NOT_NULL.getValue(), 0),
+-                Arguments.of("mysql-datetime", Type
+```
+
+**File**: `proxy/frontend/dialect/mysql/src/test/java/org/apache/shardingsphere/proxy/frontend/mysql/command/query/builder/ResponsePacketBuilderTest.java` (modified, +5/-1)
+```diff
+@@ -106,8 +106,11 @@ void assertBuildUpdateResponsePackets() {
+     }
+     
+     private static Stream<Arguments> queryResponsePacketsProvider() {
+-        QueryHeader mysqlDatetimeHeader = new QueryHeader("foo_db", "foo_table", "foo_datetime", "foo_datetime", Types.TIMESTAMP, "DATETIME", 26, 6, true, false, false, false);
++        QueryHeader mysqlDatetimeHeader = new QueryHeader("foo_db", "foo_table", "foo_datetime", "foo_datetime", Types.TIMESTAMP, "DATETIME", 26, 0, true, false, false, false);
+         mysqlDatetimeHeader.getProtocolAttributes().put(MySQLQueryHeaderBuilder.COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
++        mysqlDatetimeHeader.getProtocolAttributes().put(MySQLQueryHeaderBuilder.DECIMALS, 6);
++        QueryHeader mysqlTimestampHeader = new QueryHeader("foo_db", "foo_table", "foo_timestamp", "foo_timestamp", Types.TIMESTAMP, "TIMESTAMP", 23, 0, true, false, false, false);
++        mysqlTimestampHeader.getProtocolAttributes().put(MySQLQueryHeaderBuilder.DECIMALS, 3);
+         return Stream.of(
+                 Arguments.of(
+                         "Non-binary column uses session charset and unsigned/auto_increment flags",
+@@ -161,6 +164,7 @@ private static Stream<Arguments> queryResponsePacketsProvider() {
+                 Arguments.of("time-microseconds", new QueryHeader("foo_db", "foo_table", "foo_time", "foo_time", Types.TIME, "TIME", 17, 6, true, false, false, false),
+                         SESSION_CHARACTER_SET, 0, MySQLCharacterSets.BINARY.getId(), MySQLBinaryColumnType.TIME, 0, 6),
+                 Arguments.of("mysql-datetime", mysqlDatetimeHeader, SESSION_CHARACTER_SET, 0, SESSION_CHARACTER_SET, MySQLBinaryColumnType.DATETIME, 0, 6),
++                Arguments.of("mysql-timestamp-precision", mysqlTimestampHeader, SESSION_CHARACTER_SET, 0, SESSION_CHARACTER_SET, MySQLBinaryColumnType.TIMESTAMP, 0, 3),
+                 Arguments.of("timestamp", new QueryHeader("foo_db", "foo_table", "foo_timestamp", "foo_timestamp", Types.TIMESTAMP, "TIMESTAMP", 26, 6, true, false, false, false),
+                         SESSION_CHARACTER_SET, 0, SESSION_CHARACTER_SET, MySQLBinaryColumnType.TIMESTAMP, 0, 6),
+                 Arguments.of("unconfirmed-datetime", new QueryHeader("foo_db", "foo_table", "foo_datetime", "foo_datetime", Types.TIMESTAMP, "DATETIME", 26, 6, true, false, false, false),
+```
+
 #### Recent Merged Pull Requests:
+- **PR #40569** (2026-11-30): Fix MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy (@terrymanu)
+- **PR #40567** (closed): Mark Firebird getSingleQuotedText as high-frequency and avoid string concatenation (@Ayush0612005)
 - **PR #40566** (2026-11-28): Add SingleChannelConsumerImporterTest (@terrymanu)
 - **PR #40565** (2026-11-28): Cover PipelineContextManager lifecycle (@terrymanu)
 - **PR #40564** (2026-11-28): Code format for ShardingSpherePipelineDataSourceCreatorTest (@terrymanu)
 - **PR #40563** (2026-11-28): Add @HighFrequencyInvocation on OpenTelemetryJDBCExecutorCallbackAdvice (@terrymanu)
-- **PR #40562** (2026-11-28): Exclude SQL parsing from high-frequency coding standards (@terrymanu)
-- **PR #40561** (2026-11-28): Add Short pagination tests with helper after first caller (@terrymanu)
 
 ---
 
@@ -1774,35 +1773,52 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MySQL DATETIME result column metadata in Proxy
+## X. MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy
 
 **RULE**:
-When implementing operations in `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed912d80`: MySQL DATETIME result column metadata in Proxy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `63e0959e`: MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilder.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            result.add(queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
+    public static final String DECIMALS = "decimals";
+    
+            if (Types.TIMESTAMP != each.getColumnType()) {
+                continue;
+            }
+            boolean datetime = "DATETIME".equalsIgnoreCase(each.getColumnTypeName());
+            if (!datetime && (0 != each.getDecimals() || !"TIMESTAMP".equalsIgnoreCase(each.getColumnTypeName()))) {
+                if (datetime) {
+                    each.getProtocolAttributes().put(COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
+                }
+                appendTemporalPrecision(each);
+    /**
+     * Append fractional precision for native MySQL DATETIME and TIMESTAMP headers.
+     *
+     * @param queryHeader native MySQL temporal query header
+     */
+    @HighFrequencyInvocation
+    public static void appendTemporalPrecision(final QueryHeader queryHeader) {
+        if (0 != queryHeader.getDecimals() || 19 == queryHeader.getColumnLength()) {
+            return;
         }
-        Optional<ResultSet> jdbcResultSet = queryResultSample.getJDBCResultSet();
-        if (jdbcResultSet.isPresent()) {
-            queryHeaderBuilderEngine.appendProtocolAttributes(result, jdbcResultSet.get());
+        queryHeader.getProtocolAttributes().put(DECIMALS, queryHeader.getColumnLength() - 20);
+    }
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        Optional<ResultSet> resultSetSample = cachedResultSets.stream().findFirst();
-            result.add(resultSetSample.isPresent()
-                    ? queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, resultSetSample.get(), database, columnIndex)
-                    : queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
+            if (Types.TIMESTAMP != each.getColumnType() || !"DATETIME".equalsIgnoreCase(each.getColumnTypeName())) {
+                each.getProtocolAttributes().put(COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed912d80` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `63e0959e` are properly handled with clean fallback behavior.

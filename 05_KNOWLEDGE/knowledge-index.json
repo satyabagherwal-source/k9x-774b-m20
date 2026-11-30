@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T14:50:43.850Z",
+  "last_updated": "2026-11-30T14:59:26.941Z",
   "total_verified_learnings": 9163,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27936,
+  "total_items": 27943,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "014e45d5",
-      "content_hash": "efd84cc60d21378e300f16f1f50453751a2228fa0b3024c672d9f8a9e9c1a932",
+      "source_version": "49155ae3",
+      "content_hash": "a6e6cfea23d4999b22f0d360df817c1508299b74e7884b4e97bfb17b1c4a0472",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:22:01.905Z"
+      "persisted_at": "2026-11-30T14:59:21.468Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -113289,10 +113289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "eccafa0c",
-      "content_hash": "7f9a58dcc81983bb3c257579b66b92ae7aaa5f96b64d62258fbce111cecf81b5",
+      "source_version": "443fabb4",
+      "content_hash": "ed823029464b8cac1722c6f86b808a2c5c075cf497c8aa7c1f658c73e8a4cdae",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T05:10:48.412Z"
+      "persisted_at": "2026-11-30T14:59:14.902Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113301,10 +113301,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "eccafa0c",
-      "content_hash": "6c23b7060be1acb0be6dd2b31c9b84e015b51be15ad9ea3493eb5292eaea5559",
+      "source_version": "443fabb4",
+      "content_hash": "25e6fb183fa3afbde40142a979312b5f0edc3a959ffaec5788cd60f1d477c713",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:10:48.609Z"
+      "persisted_at": "2026-11-30T14:59:15.105Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113362,9 +113362,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a2d2cc1e6a000b90edcc4243888cdbf0eb1bf3bda5745fb2b159c4367ed8d1d",
+      "content_hash": "9334c63bf2e01bf6ee74f0434ea5efd249c41cebfbb4f81eca045b6a1959ab4a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T05:10:52.957Z"
+      "persisted_at": "2026-11-30T14:59:25.731Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113374,9 +113374,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fb858b07862124b27f0cc9c03555d444a8066c96fb5687e9c86ba0fe3261f7b",
+      "content_hash": "b587dcfe6cb2dffaae040934501db7f47857d87cb0250cedcea6cc699d07f06f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:10:53.165Z"
+      "persisted_at": "2026-11-30T14:59:25.947Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -221069,8 +221069,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "014e45d5",
-      "content_hash": "0182bf0fa4e425be05084f676dd997ab81796ac5d390169cfa743c88c04d950f",
+      "source_version": "49155ae3",
+      "content_hash": "adef920c35fb715bab096f4c4bc0889f5fe7998a54c51c925f481b1a3a92c429",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221403,6 +221403,11 @@
           "number": 11375,
           "title": "add geoclient results to the 30.0.0 run",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11383,
+          "title": "make the luau --no-globals filter benchmarks filter (bm 10.4.0) [ski",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221410,7 +221415,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T14:22:00.593Z",
+      "verified_at": "2026-11-30T14:59:20.412Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228719,7 +228724,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "cdb06c7061824590d9f9456fa889c439175bee79f822ba23af1e00e73dc9c171",
+      "content_hash": "9bb3465e6b90149945d984e9e3100c314fc4a37ffc8fd2974c2230db34451f49",
       "dossier_path": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "promoted_rules": [],
@@ -228728,7 +228733,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T22:10:39.311Z",
+      "verified_at": "2026-11-30T14:59:02.444Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228745,9 +228750,9 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "d9ed4b09a226fc427ee038178521674632a8118eea9f73eafbc4b9763b75b452",
+      "content_hash": "43b147d05c7aa7297a358c100dae7dc087e43e174412158edf1bd750acb9c2d3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T22:10:39.851Z"
+      "persisted_at": "2026-11-30T14:59:02.962Z"
     },
     "learn-huggingface-edge0-edge0-145b-nvfp4": {
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -228911,9 +228916,9 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
       "source_version": "HEAD",
-      "content_hash": "00034cc033dcd44768d96bb3916f88fa948eab414b9c63aa4c94dc5da674ba0d",
+      "content_hash": "56dbbe530f75117f5b1d6a0835d812fb0c9c5033223b859f84f5960d9961f07e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T22:10:51.489Z"
+      "persisted_at": "2026-11-30T14:59:24.639Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -242710,8 +242715,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "eccafa0c",
-      "content_hash": "d6db125796ee05b6a1a1bd9075ca333d77629c2c89c545814e9312ac54f72211",
+      "source_version": "443fabb4",
+      "content_hash": "85e4b5abb878a25abfbd48ac1e21e678e0336c282285320b0ca779a819cc5ace",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -242789,6 +242794,11 @@
           "number": 11206,
           "title": "build(deps-ui-dev): bump @types/node",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11381,
+          "title": "tidy lockfile again",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242796,7 +242806,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T05:10:47.687Z",
+      "verified_at": "2026-11-30T14:59:14.132Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242978,10 +242988,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "0311b3bf",
-      "content_hash": "7b1fa7db0fa2f831ca39c7ec741a7a03c59ba0671a904bc48644283d167ea3c7",
+      "source_version": "49155ae3",
+      "content_hash": "104d0fadc6dda2bec7e7468bc10b798bf121de9401ffbb9316031c7db996d5ec",
       "domain_letter": "H",
-      "persisted_at": "2026-11-23T14:12:56.483Z"
+      "persisted_at": "2026-11-30T14:59:21.224Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants",
@@ -257998,8 +258008,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "ed912d80",
-      "content_hash": "e034d49f1eabf0641f2a68f2d7f8f7d8244584941b8d119bb1be1d769661be40",
+      "source_version": "7392cd56",
+      "content_hash": "4e36d0e7f6d6105b197cc6d0f661a1bb9b7648bd5954623afff1ca9cf978c82c",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -258067,6 +258077,11 @@
           "number": 11285,
           "title": "MySQL DATETIME result column metadata in Proxy",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11382,
+          "title": "MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258074,7 +258089,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T21:59:43.077Z",
+      "verified_at": "2026-11-30T14:59:18.396Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258116,10 +258131,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "ed912d80",
-      "content_hash": "afc5ab7bb992ddc7f1bb5147462fe69ffac1365b8f5d914093dc5ba648958dd7",
+      "source_version": "7392cd56",
+      "content_hash": "db4f3171a3ef1dbaf192d193b7316be96646616a4742dc8dda41d136f7eb9d28",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T21:59:44.059Z"
+      "persisted_at": "2026-11-30T14:59:19.138Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere",
@@ -258128,10 +258143,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "ed912d80",
-      "content_hash": "d0396ad6c2c1f5d786f2aad5b52019456b5d72e788cf7a6266fa0a0115b579de",
+      "source_version": "7392cd56",
+      "content_hash": "0289e1a0d390b7a87b36dc683becfd11ec901316f4eca6f0f539a66a47a13c45",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T21:59:44.344Z"
+      "persisted_at": "2026-11-30T14:59:19.339Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -258201,9 +258216,9 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ced07935ad7da4627bafe5cdf92b32fa4b9087a96618c2071c53535421da5d7",
+      "content_hash": "d80f6d59be4898bc3928350e3bdc37eb4c6a7ebb2f10dbb55444919b41493297",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T21:59:50.557Z"
+      "persisted_at": "2026-11-30T14:59:26.745Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning",
@@ -258213,9 +258228,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-shardingsphere-learnings",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b4e4e1b1c90216ad4d2e22f0b861816b8564623806a9f0ea4906daa720bd164",
+      "content_hash": "061341e84e165cc3d8b124a2917777f6a9fd76b0e7944a3a59ffc9c7f37cb0e0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T21:59:50.840Z"
+      "persisted_at": "2026-11-30T14:59:26.941Z"
     },
     "learn-huggingface-liconstudio-minimax-h3-vbvr": {
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
@@ -384823,6 +384838,96 @@
       "content_hash": "f662b8dd256b3f6429c5015bee7e4ed79953d6f88c84e4ab5c29624242bded77",
       "domain_letter": "B",
       "persisted_at": "2026-11-30T14:50:42.451Z"
+    },
+    "rule-11381": {
+      "learning_id": "rule-11381",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11381,
+      "title": "tidy lockfile again",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "443fabb4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T14:59:14.132Z"
+    },
+    "candidate_directive-tidy-lockfile-again": {
+      "item_id": "candidate_directive-tidy-lockfile-again",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8VPD-tidy-lockfile-again.md",
+      "title": "tidy lockfile again",
+      "repository": "gocd/gocd",
+      "source_version": "443fabb4",
+      "content_hash": "29e39004a499bdf5fce6ba376ec28304dba975aef387470467d870d95dac3ae4",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T14:59:14.690Z"
+    },
+    "rule-11382": {
+      "learning_id": "rule-11382",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11382,
+      "title": "MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "7392cd56",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T14:59:18.396Z"
+    },
+    "candidate_directive-mysql-datetime-timestamp-fractional-precision-metadata-in-proxy": {
+      "item_id": "candidate_directive-mysql-datetime-timestamp-fractional-precision-metadata-in-proxy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-94SP-mysql-datetime-timestamp-fractional-precision-metadata-in-proxy.md",
+      "title": "MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy",
+      "repository": "apache-shardingsphere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "beb49e5329be79d33c5aed55f10908097137ae399e4372562510d792b7ca39c3",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T14:59:26.479Z"
+    },
+    "rule-11383": {
+      "learning_id": "rule-11383",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11383,
+      "title": "make the luau --no-globals filter benchmarks filter (bm 10.4.0) [ski",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "49155ae3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T14:59:20.412Z"
+    },
+    "candidate_directive-make-the-luau-no-globals-filter-benchmarks-filter-bm-10-4-0-ski": {
+      "item_id": "candidate_directive-make-the-luau-no-globals-filter-benchmarks-filter-bm-10-4-0-ski",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-90JN-make-the-luau-no-globals-filter-benchmarks-filter-bm-10-4-0-ski.md",
+      "title": "make the luau --no-globals filter benchmarks filter (bm 10.4.0) [ski",
+      "repository": "dathere/qsv",
+      "source_version": "49155ae3",
+      "content_hash": "be0d3fceaf9c18b427d8f32c4d41367dc6643b93dd7dba8974ab5cd7b46c0418",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T14:59:20.970Z"
+    },
+    "candidate_directive-build-tidy-lockfile-again": {
+      "item_id": "candidate_directive-build-tidy-lockfile-again",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-940Q-build-tidy-lockfile-again.md",
+      "title": "build: tidy lockfile again",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7cbf6f3a5fe48324cd5af03c48b6a80fd3e2d4397c822d7673883f10f8e9fc89",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T14:59:25.467Z"
     }
   },
   "ai-builder-brain": {

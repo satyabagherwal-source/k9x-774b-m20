@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "0311b3bf",
+  "source_version": "49155ae3",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-23T14:12:56.314Z",
+  "timestamp": "2026-11-30T14:59:20.964Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `0311b3bf`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-23T14:12:56.314Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `49155ae3`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T14:59:20.964Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T14:12:55.562Z  
+> **Harvest Timestamp**: 2026-11-30T14:59:19.506Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3846 stars
+- **Stars / Engagement**: 3897 stars
 
 ---
 
@@ -2272,11 +2272,11 @@ mod tests;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4829** (2026-10-16): **schema: --enum-threshold ignored when no column is under it (every column gets a full enum)**
-  *Symptoms*: ## Summary  `qsv schema --enum-threshold N` is supposed to limit `enum` constraints to columns with at most N distinct values. But when **no** column has between 2 and N distinct values, **every** column gets a complete `enum`, however many distinct values it has. When at least one column does qualify, the threshold works as documented. So whether a column gets an `enum` depends on the *other* columns in the file.  Found while reviewing #4827.  ## Repro (qsv 25.0.0 / master)  ```sh # every column is above the threshold -> every column gets a full enum { echo id,txt; for i in $(seq 1 80); do echo "$i,v$i"; done; } > hc.csv qsv schema hc.csv --enum-threshold 50 jq -c '.properties|map_values(.enum|length)' hc.csv.schema.json # {"id":80,"txt":80}  # add one column with 3 distinct values -> the threshold suddenly applies { echo id,txt,cat; for i in $(seq 1 80); do echo "$i,v$i,c$((i%3))"; done; } > mx.csv qsv schema mx.csv jq -c '.properties|map_values(.enum|length)' mx.csv.schema.json # {"id":0,"txt":0,"cat":3} ```  Similarly, `--enum-threshold 1` (where no column with more than one value can qualify) enumerates every column instead of none.  ## Cause  `build_low_cardinality_column_selector_arg` returns `""` when no column qualifies. `get_unique_values` then calls `SelectColumns::parse("")`, which means "select all columns", so `frequency` gathers values for every column, and an `enum` is emitted for each one (80 values each in the first repro, even though the threshold is 50).  
+- **Issue #5126** (2026-11-28): **sqlp/joinp read a positional .jsonl input as CSV (first line becomes the header)**
+  *Symptoms*: Since the `polars` feature, qsv can read `.jsonl`/`.ndjson` inputs, and `count`, `slice` and other commands convert them correctly. `sqlp` and `joinp`, though, give a positional `.jsonl` input straight to Polars' **CSV** reader. Nothing warns that the result is garbage: line 1 becomes the header, and each comma inside a JSON object splits it into fields.  Seen on 29.0.0 (polars `2d9938d`) and on the #5125 pin (`4ba28fb`); this isn't caused by #5125.  ``` $ printf '{"id": 1, "v": "a"}\n{"id": 2, "v": "b"}\n{"id": 3, "v": "c"}\n' > s.jsonl $ qsv count s.jsonl 3 $ qsv sqlp s.jsonl "SELECT COUNT(*) AS n FROM s" n 2                                   # one record short: line 1 was taken as the header $ qsv sqlp s.jsonl "SELECT * FROM s LIMIT 1" "{""id"": 1"," ""v"": ""a""}"       # the header row: JSON split at the comma $ printf 'id,w\n1,x\n2,y\n3,z\n' > k.csv $ qsv joinp id s.jsonl id k.csv Polars error: ... ColumnNotFound("unable to find column \"id\"; valid columns: [\"{\\\"id\\\": 1\", \" \\\"v\\\": \\\"a\\\"}\"]") ... ```  The plans show `Csv SCAN [s.jsonl]`. The sqlp USAGE only documents `read_ndjson('file.jsonl')` for JSONL, but a positional `.jsonl` doesn't fail; it silently produces wrong counts and results.  Possible fixes: 1. Register positional `.jsonl`/`.ndjson` inputs with Polars' NDJSON scan, like `read_ndjson()` does. Infer from the whole file: since pola-rs/polars#31139, a key that first appears after the inferred rows fails the read. 2. Or refuse them with an err
 
-- **Issue #4783** (2026-10-10): **validate --split-ragged: compressed inputs write split files to the current dir, and can overwrite another input's**
-  *Symptoms*: `validate --split-ragged` writes `<input>.valid`, `<input>.invalid` and `<input>.validation-errors.tsv` next to a plain input. For `.sz` and `.zip` inputs, which `process_input` unpacks into a temp dir, it writes them into the **current directory** instead, under the input's path relative to that temp dir. So where the files land depends on the input's format, and they can collide.  ### Reproduce (qsv at `257ae7b38`) Split files land in three different places: ```sh mkdir jan feb mar run printf 'x,y\n1,2\n3\n' > jan/data.csv; cp jan/data.csv feb/data.csv; cp jan/data.csv mar/data.csv qsv snappy compress feb/data.csv -o feb/data.csv.sz; rm feb/data.csv (cd mar && zip -q data.zip data.csv && rm data.csv) cd run && qsv validate --split-ragged ../jan/data.csv ../feb/data.csv.sz ../mar/data.zip ``` ``` jan/data.csv.valid, .invalid, .validation-errors.tsv        # plain: next to the input run/data.csv.valid, .invalid, .validation-errors.tsv        # .sz: cwd run/data/data.csv.valid, .invalid, .validation-errors.tsv   # zip: cwd/<archive name>/ ``` A plain file and a `.sz` file in the same folder **overwrite each other's split files, silently**: ```sh printf 'x,y\n1,2\n3\n' > data.csv printf 'x,y\n5,6\n7,8,9\n' > other.csv qsv snappy compress other.csv -o data.csv.sz qsv validate --split-ragged data.csv data.csv.sz cat data.csv.valid      # x,y / 5,6        ← data.csv's 1,2 is gone cat data.csv.invalid    # x,y / 7,8,9      ← data.csv's 3 is gone ``` Both runs print `Wrote data.csv.
+- **Issue #5123** (2026-11-27): **pivotp: default --values can produce an output name that collides with an --index column ("Duplicate: column with name ... has more than one occurrence")**
+  *Symptoms*: ## Problem  Without `--values`, every remaining column is a value column, and Polars names the outputs `<value col>_<pivot value>`. If one of those names equals an `--index` column name, the pivot fails:  ```console $ qsv readstat --sentinels-as value resources/test/readstat_sentinels.sav -o survey.csv $ cat survey.csv id,income,income_null,rating,rating_null,name,name_null,plain 1.0,1500.5,,3.0,,Ana,,1.0 2.0,,99,,8,,NA,2.0 3.0,,950,4.0,,Cy,,3.0 4.0,,,,9,,,4.0 $ qsv pivotp rating_null --index name_null survey.csv Polars error: Duplicate(ErrString("column with name 'name_null' has more than one occurrence")) ```  The value column `name` with the pivot value `null` (the empty `rating_null` cells) produces `name_null`, the name of the `--index` column. `readstat --sentinels-as` creates `<col>_null` columns next to `<col>`, so this layout is common for files converted from SPSS/Stata/SAS.  With explicit `--values`, it works:  ```console $ qsv pivotp rating_null --index name_null --values income survey.csv name_null,null,8,9 ... ```  ## Expected  The output column names never collide with the index columns. For example, qsv could detect the collision and add a suffix to the generated names, or stop with a qsv error that names the colliding column and suggests `--values`.  Found while writing the wiki page "qsv for SAS / Stata / SPSS Users". qsv 29.0.0, master `5feb8f1ec`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2293,629 +2293,213 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0311b3bf` (2026-11-23)
-**Commit Message**: fix(mcp): protect credential/autostart paths on every input/output path; explicit QSV_MCP_ALLOWED_DIRS confines plugin mode (#5102)
+### Incident Patch 1: `49155ae3` (2026-11-30)
+**Commit Message**: benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (#5150) [skip ci]
 
-* fix(mcp): protect credential and autostart paths on every input/output path
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-The protected home directories (~/.ssh, ~/.aws, ...) were enforced only by
-qsv_set_working_dir and directory browsing. resolvePath, which every tool
-call's input_file / output_file / path option goes through, checked only the
-allowed directories, which include the home directory by default and grow on
-demand in plugin mode. So an output_file could overwrite
-~/.ssh/authorized_keys.
-
-- one findSensitiveHomeEntry helper (utils.ts) now backs all three call sites
-- resolvePath runs it before isPathAllowed, so plugin mode can't auto-add a
-  protected dir
-- resolveDir (output dirs a command creates) checks the full path: segments
-  re-appended to the nearest existing ancestor were never validated, so with
-  no ~/.config, ~/.config/gh/x got through
-- newly protected: ~/.config/gh, LaunchAgents, systemd user units, XDG
-  autostart, fish config, the Windows Startup folder, ~/.claude, and shell
-  startup / credential dotfiles (.bashrc, .zshrc, .netrc, .git-credentials, ...)
-
-Co-Author
-
-**File**: `.claude/skills/CHANGELOG.md` (modified, +5/-0)
+**File**: `scripts/benchmarks.sh` (modified, +10/-7)
 ```diff
-@@ -28,6 +28,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **`output_file` no longer loses the result of commands that can't write one.** Passing it to `count`, `headers`, `split` or another skill without an output option reported "Successfully wrote output to" a file qsv never wrote, and dropped what qsv printed. The server now ignores `output_file` for these commands, returns the result and adds a note saying so in a separate content block (#5089, #5092).
- - **A qsv binary that fails to start is reported as an error.** If the configured binary was removed or lost its execute permission after the server started, the spawn error was treated as exit code 0 (#5089).
+@@ -44,7 +44,7 @@
+ arg_pat="$1"
  
-+### Security
-+- **Input and output paths can no longer reach credential directories or shell startup files.** The protected home directories (`~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube`, ...) were enforced only for `qsv_set_working_dir` and directory browsing, not for the paths a tool call names (`input_file`, `output_file`, path options). With the home directory allowed (the default when `QSV_MCP_ALLOWED_DIRS` is unset) or in plugin mode, a tool call could write to `~/.ssh/authorized_keys`. Every path now gets the same check, applied before plugin mode adds a directory to the allowed list, including output directories a command creates. Also newly protected: `~/.config/gh`; places where a written file runs code at login or in the next agent session (`~/Library/LaunchAgents`, `~/.config/systemd`, `~/.config/autostart`, `~/.config/fish`, the Windows Startup folder, `~/.claude`); and home dotfiles that run code or hold credentials (`.bashrc`, `.zshrc`, `.profile` and the other bash/zsh startup files, `.gitconfig`, `.git-credentials`, `.netrc`, `.npmrc`, `.pypirc`). This is a denylist, not a sandbox: other locations under the home directory (for example `~/bin`) stay writable. To confine the server, set `QSV_MCP_ALLOWED_DIRS` (and `QSV_MCP_WORKING_DIR`, which is always allowed). (#5102)
-+- **`QSV_MCP_ALLOWED_DIRS` now confines plugin mode too.** In plugin mode (Claude Code, Cowork) the server added the directory of any path outside its allowed list to that list, so setting `QSV_MCP_ALLOWED_DIRS` had no effect there. When it is set, paths outside it are now refused, as in other modes. With it unset (the default), plugin mode still adds directories as before. `qsv_config` reports which applies. (#5102)
-+- **On Linux, a directory whose name starts with `..` (e.g. `..archive`) inside an allowed directory is no longer refused** as a parent-directory escape. (#5102)
-+
- ## [29.0.1] - 2026-11-21
- Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-vm54-v922-fpq5](https://github.com/dathere/qsv/security/advisories/GHSA-vm54-v922-fpq5); update now. The bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
+ # the version of this script
+-bm_version=10.3.0
++bm_version=10.4.0
  
-```
-
-**File**: `.claude/skills/src/config.ts` (modified, +21/-5)
-```diff
-@@ -666,6 +666,20 @@ export function isPluginMode(): boolean {
-   return hasPluginRoot && !inExtensionMode;
- }
- 
-+/**
-+ * Whether QSV_MCP_ALLOWED_DIRS was actually set (not unset, blank, or an
-+ * unexpanded `${user_config...}` template). An explicit list confines plugin
-+ * mode too: the provider then refuses paths outside it instead of auto-adding.
-+ */
-+export function hasExplicitAllowedDirs(): boolean {
-+  const envValue = process.env["QSV_MCP_ALLOWED_DIRS"];
-+  return !!envValue && envValue.trim() !== "" && !UNEXPANDED_TEMPLATE_REGEX.test(envValue);
-+}
-+
-+export function isPluginAutoAddDirs(): boolean {
-+  return isPluginMode() && !hasExplicitAllowedDirs();
-+}
-+
- /**
-  * Pass the SQL file-write policy on to qsv child processes, which inherit process.env.
-  * qsv's Polars SQL contexts (sqlp, joinp --sql-filter, profile, scoresql) honor
-@@ -719,11 +733,7 @@ export const config = {
-   allowedDirs: (() => {
-     const envValue = process.env["QSV_MCP_ALLOWED_DIRS"];
-     // When unset/empty, default to well-known user directories
--    if (
--      !envValue ||
--      envValue.trim() === "" ||
--      UNEXPANDED_TEMPLATE_REGEX.test(envValue)
--    ) {
-+    if (!envValue || !hasExplicitAllowedDirs()) {
-       const home = homedir();
-       const defaults = [
-         join(home, "Downloads"),
-@@ -895,6 +905,12 @@ export const config = {
-    */
-   isPluginMode: isPluginMode(),
- 
-+  /**
-+   * Whether a path outside allowedDirs gets its directory auto-added instead
-+   * of being refused: plugin mode, unless QSV_MCP_ALLOWED_DIRS is explicit.
-+   */
-+  pluginAutoAddDirs: isPluginAutoAddDirs(),
-+
-   /**
-    * Whether SQL may write files itself (`COPY ... TO '<file>'`, DuckDB `EXPORT DATABASE`).
-    * The query, not output_file, picks the target, so this is off in plugin mode
-```
-
-**File**: `.claude/skills/src/file-operations.ts` (modified, +16/-5)
-```diff
-@@ -35,7 +35,7 @@ import {
- import { isShuttingDown, activeProcesses } from "./concurrency.js";
- import { runQsvSimple } from "./executor.js";
- import { config } from "./config.js";
--import { expandTilde, formatBytes, getErrorMessage, findSimilarFiles, errorResult, successResult, isNodeError } from "./utils.js";
-+import { expandTilde, findSensitiveHomeEntry, formatBytes, getErrorMessage, findSimilarFiles, errorResult, successResult, isNodeError } from "./utils.js";
- 
- /**
-  * Stat a path, returning null for ENOENT (file not found) and rethrowing
-@@ -533,6 +533,10 @@ export function looksLikeFilePath(value: string): boolean {
-   );
- }
- 
-+// Anchored: provider errors echo the requested path, so an unanchored match
-+// would treat a refused path whose name contains "does not exist" as missing.
-+const MISSING_PATH = /^Path does not exist\b/;
-+
- /**
-  * Resolve file-path parameters (positional args and options) to absolute paths.
-  * This handles all file-type args beyond input/output which are already resolved.
-@@ -570,7 +574,7 @@ export async function resolveFilePathParams(
-     try {
-       return await filesystemProvider.resolvePath(value);
-     } catch (error: unknown) {
--      if (!/does not exist/i.test(getErrorMessage(error))) throw invalid(label, error);
-+      if (!MISSING_PATH.test(getErrorMessage(error))) throw invalid(label, error);
-     }
-     // expand ~ as the provider does; each ancestor is still checked by the provider
-     const expanded = expandTilde(value);
-@@ -580,9 +584,16 @@ export async function resolveFilePathParams(
-       missing.unshift(basename(ancestor));
-       ancestor = dirname(ancestor);
-       try {
--        return join(await filesystemProvider.resolvePath(ancestor), ...missing);
-+        const dir = join(await filesystemProvider.resolvePath(ancestor), ...missing);
-+        // the re-appended segments were never seen by the provider, so with no
-+        // ~/.config, ~/.config/gh/x would otherwise pass via ancestor ~/.config
-+        const sensitive = findSensitiveHomeEntry(dir);
-+        if (sensitive !== undefined) {
-+          throw invalid(label, new Error(`${value} is under "${sensitive}", which is protected.`));
-+        }
-+        return dir;
-       } catch (error: unknown) {
--        if (!/does not exist/i.test(getErrorMessage(error))) throw invalid(label, error);
-+        if (!MISSING_PATH.test(getErrorMessage(error))) throw invalid(label, error);
-       }
-     }
-     throw invalid(label, new Error("no existing parent directory"));
-@@ -612,7 +623,7 @@ export async function resolveFilePathParams(
-     try {
-       resolved = await filesystemProvider.resolvePath(value);
-     } catch (error: unknown) {
--      if (/does not exist/i.test(getErrorMessage(error))) return value;
-+      if (MISSING_PATH.test(getErrorMessage(error))) return value;
-       throw invalid(label, error);
-     }
-     return (await stat(resolved).then(() => true, () => false)) ? resolved : value;
-```
-
-**File**: `.claude/skills/src/mcp-filesystem.ts` (modified, +22/-46)
-```diff
-@@ -7,17 +7,15 @@
- 
- import { readdir, stat, lstat, realpath, access } from "node:fs/promises";
- import { realpathSync } from "node:fs";
--import { join, resolve, relative, basename, dirname, extname, isAbsolute } from "node:path";
--import { homedir } from "node:os";
-+import { join, resolve, relative, basename, dirname, extname, isAbsolute, sep } from "node:path";
- import type {
-   McpResource,
-   FileMetadata,
- } from "./types.js";
--import { expandTilde, formatBytes, getErrorMessage } from "./utils.js";
-+import { expandTilde, findSensitiveHomeEntry, formatBytes, getErrorMessage } from "./utils.js";
- import { config as appConfig } from "./config.js";
- import { runQsvSimple } from "./executor.js";
- import { statsFilePath } from "./parquet-bridge.js";
--import { SENSITIVE_HOME_DIRS, normalizeForCaseFs } from "./tool-constants.js";
- 
- /**
-  * Cache expiration time in milliseconds (1 minute)
-@@ -194,7 +192,8 @@ export class FilesystemResourceProvider {
-       // 3. Belt-and-suspenders: reject leading separators (already caught by isAbsolute)
-       const isContainedSubpath =
-         !isAbsolute(rel) &&
--        !rel.startsWith("..") &&
-+        rel !== ".." &&
-+        !rel.startsWith(".." + sep) &&
-         !rel.startsWith("/") &&
-         !rel.startsWith("\\");
- 
-@@ -246,47 +245,13 @@ export class FilesystemResourceProvider {
-     }
- 
-     // Defense-in-depth: refuse to point the working dir at well-known
--    // credential / secrets directories. Mirrors the SENSITIVE_HOME_DIRS check
--    // in mcp-server.handleBrowseDirectory so both entry points are symmetric.
--    // Without this, plugin mode could auto-add (e.g.) ~/.ssh to allowedDirs.
--    // Extension-based file listing still blocks reading non-tabular files,
--    // but pointing the working dir at a secrets dir is itself a smell.
--    //
--    // Symlink hardening: `newDir` was realpath'd above, so we must compare
--    // against BOTH the logical home-relative path AND its realpath'd target.
--    // Otherwise a symlinked `~/.ssh -> /private/secret` is bypassable:
--    // target resolves to /private/secret while the unresolved blocked path
--    // remains ~/.ssh, and the equality/prefix check misses. (roborev
--    // commit 49361f5 review)
--    const home = homedir();
--    let canonHome: string;
--    try {
--      canonHome = realpathSync(home);
--    } catch {
--      canonHome = home;
--    }
--    const target = normalizeForCaseFs(newDir);
--    const sep = process.platform === "win32" ? "\\" : "/";
--    for (const sensitive of SENSITIVE_HOME_DIRS) {
--      const blockedLogical = resolve(canonHome, sensitive);
--      let blockedCanonical = blockedLogical;
--      try {
--        blockedCanonical = realpathSync(blockedLogical);
--      } catch {
--        // Sensitive dir doesn't exist on this host — only the logical
--        // form is meaningful (no symlink to resolve through).
--      }
--      // De-dupe so we don't recheck the same path when there's no symlink.
--      for (const blocked of new Set([
--        normalizeForCaseFs(blockedLogical),
--        normalizeForCaseFs(blockedCanonical),
--      ])) {
--        if (target === blocked || target.startsWith(blocked + sep)) {
--          throw new Error(
--            `Cannot set working directory to ${dir}: "${sensitive}" is a protected directory.`,
--          );
--        }
--      }
-+    // credential / secrets directories. Without this, plugin mode could
-+    // auto-add (e.g.) ~/.ssh to allowedDirs.
-+    const sensitive = findSensitiveHomeEntry(newDir);
-+    if (sensitive !== undefined) {
-+      throw new Error(
-+        `Cannot set working directory to ${dir}: "${sensitive}" is a protected directory.`,
-+      );
-     }
- 
-     if (!this.isPathAllowed(newDir, true)) {
-@@ -341,6 +306,17 @@ export class FilesystemResourceProvider {
-       }
-     }
- 
-+    // Must run BEFORE isPathAllowed: in plugin mode that call auto-adds the
-+    // parent dir to allowedDirs, so a home-wide allow (the default when
-+    // QSV_MCP_ALLOWED_DIRS is unset) or plugin mode would otherwise let an
-+    // output_file overwrite ~/.ssh/authorized_keys.
-+    const sensitive = findSensitiveHomeEntry(canonical);
-+    if (sensitive !== undefined) {
-+      throw new Error(
-+        `Access denied: ${path} is under "${sensitive}", which is protected.`,
-+      );
-+    }
-+
-     // Security check: ensure canonical path is within allowed directories
-     if (!this.isPathAllowed(canonical)) {
-       throw new Error(`Access denied: ${path} is outside allowed directories`);
-```
-
-**File**: `.claude/skills/src/mcp-server.ts` (modified, +6/-38)
-```diff
-@@ -58,14 +58,12 @@ import { getUiCapability, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-a
- import { getDirectoryPickerHtml } from "./ui/directory-picker-html.js";
- import { scanDirectory } from "./browse-directory.js";
- import { VERSION } from "./version.js";
--import { getErrorMessage, errorResult, successResult, completedDirResult } from "./utils.js";
-+import { getErrorMessage, errorResult, successResult, completedDirResult, findSensitiveHomeEntry } from "./utils.js";
- import { UpdateChecker, getUpdateConfigFromEnv } from "./update-checker.js";
- import { PipelineManifest } from "./pipeline-manifest.js";
- import { WorkingDirManager } from "./working-dir-manager.js";
- import { PIPELINE_METADATA, type PipelineMetadata } from "./mcp-tools.js";
- import {
--  SENSITIVE_HOME_DIRS,
--  normalizeForCaseFs,
-   CORE_TOOLS,
-   coreToolCount,
-   ELICITATION_EXEMPT_TOOLS,
-@@ -189,7 +187,8 @@ class QsvMcpServer {
-       workingDirectory: config.workingDir,
-       allowedDirectories: config.allowedDirs,
-       qsvBinPath: config.qsvBinPath,
--      pluginMode: config.isPluginMode,
-+      // the provider's pluginMode only means "auto-add requested dirs"
-+      pluginMode: config.pluginAutoAddDirs,
-     });
- 
-     // Initialize working directory manager (elicitation, roots sync)
-@@ -1079,40 +1078,9 @@ class QsvMcpServer {
-       }
- 
-       // Defense-in-depth: block browsing sensitive directories.
--      // Canonicalize home via realpath to match targetDir (e.g. macOS
--      // /Users/… vs /System/Volumes/Data/Users/…).
--      const home = homedir();
--      let canonHome: string;
--      try {
--        canonHome = await realpath(home);
--      } catch {
--        canonHome = home;
--      }
--      const target = normalizeForCaseFs(targetDir);
--      // Symlink hardening: compare against BOTH the logical home-relative
--      // path AND its realpath'd target. Without this, a symlinked
--      // ~/.ssh → /private/secret is bypassable: targetDir is realpath'd
--      // above (so it resolves to /private/secret) while the unresolved
--      // blocked path stays ~/.ssh, and the equality/prefix check misses.
--      // (roborev commit 49361f5 review)
--      for (const sensitive of SENSITIVE_HOME_DIRS) {
--        const blockedLogical = resolve(canonHome, sensitive);
--        let blockedCanonical = blockedLogical;
--        try {
--          blockedCanonical = await realpath(blockedLogical);
--        } catch {
--          // Sensitive dir doesn't exist on this host — only the logical
--          // form is meaningful (no symlink to resolve through).
--        }
--        // De-dupe so we don't recheck the same path when there's no symlink.
--        for (const blocked of new Set([
--          normalizeForCaseFs(blockedLogical),
--          normalizeForCaseFs(blockedCanonical),
--        ])) {
--          if (target === blocked || target.startsWith(blocked + sep)) {
--            return errorResult(`Access to "${sensitive}" is not allowed for security reasons.`);
--          }
--        }
-+      const sensitive = findSensitiveHomeEntry(targetDir);
-+      if (sensitive !== undefined) {
-+        return errorResult(`Access to "${sensitive}" is not allowed for security reasons.`);
-       }
- 
-       const result = await scanDirectory(targetDir);
-```
-
-**File**: `.claude/skills/src/tool-constants.ts` (modified, +40/-4)
-```diff
-@@ -361,11 +361,14 @@ export const BINARY_VALIDATION_TIMEOUT_MS = 5000;
- /**
-  * Home-relative directories that should never be browsed or used as the
-  * working directory. Covers SSH/GPG/cloud-CLI credential stores, K8s configs,
-- * password managers, and the Docker daemon socket directory.
-+ * password managers, the Docker daemon socket directory, and login/agent
-+ * autostart locations (LaunchAgents, systemd user units, XDG autostart, the
-+ * Windows Startup folder, fish config, Claude Code's ~/.claude).
-  *
-- * Shared by `mcp-server.handleBrowseDirectory` and
-- * `FilesystemResourceProvider.setWorkingDirectory` so both entry points
-- * enforce the same denylist symmetrically.
-+ * Enforced by `mcp-server.handleBrowseDirectory`,
-+ * `FilesystemResourceProvider.setWorkingDirectory` and
-+ * `FilesystemResourceProvider.resolvePath` (every input/output path), all via
-+ * `findSensitiveHomeEntry` so the entry points can't drift apart.
-  */
- export const SENSITIVE_HOME_DIRS = [
-   ".ssh",
-@@ -379,6 +382,39 @@ export const SENSITIVE_HOME_DIRS = [
-   ".password-store",
-   ".local/share/keyrings",
-   ".docker",
-+  ".config/gh",
-+  // writing here runs code at login / on the next agent session
-+  "Library/LaunchAgents",
-+  ".config/systemd",
-+  ".config/autostart",
-+  ".config/fish",
-+  "AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup",
-+  ".claude",
-+];
-+
-+/**
-+ * Home-relative files that must never be read or written through an MCP path
-+ * argument (`input_file`, `output_file`, ...). Shell startup files are code
-+ * execution if overwritten; the rest hold credentials that a read would leak.
-+ * Enforced by `FilesystemResourceProvider.resolvePath` alongside
-+ * SENSITIVE_HOME_DIRS.
-+ */
-+export const SENSITIVE_HOME_FILES = [
-+  ".bashrc",
-+  ".bash_profile",
-+  ".bash_login",
-+  ".bash_logout",
-+  ".profile",
-+  ".zshrc",
-+  ".zshenv",
-+  ".zprofile",
-+  ".zlogin",
-+  ".zlogout",
-+  ".gitconfig",
-+  ".git-credentials",
-+  ".netrc",
-+  ".npmrc",
-+  ".pypirc",
- ];
- 
- 
-```
-
-**File**: `.claude/skills/src/tool-handlers.ts` (modified, +4/-2)
-```diff
-@@ -1244,8 +1244,10 @@ export async function handleConfigTool(
-   } else {
-     configText += `ℹ️ Only working directory is accessible\n`;
+ # runs of a benchmark whose means are within this percentage of each other tie in the rank
+ # column (see the delta & rank comments near the end)
+@@ -1655,8 +1655,15 @@ run jsonl_batchall "$qsv_bin" jsonl benchmark_data.jsonl --batch 0
+ run jsonl_j1 "$qsv_bin" jsonl -j 1 benchmark_data.jsonl
+ run luau_filter "$qsv_bin" luau filter \"Location == \'\'\" "$data"
+ run luau_filter_colidx "$qsv_bin" luau filter --colindex \"Location == \'\'\" "$data"
+-run luau_filter_no_globals "$qsv_bin" luau filter --no-globals \"Location == \'\'\" "$data"
+-run luau_filter_no_globals_colidx "$qsv_bin" luau filter --no-globals --colindex \"Location == \'\'\" "$data"
++# exactly the rows with an empty Location, in order: byte-identical to an independent
++# search of $data (both are written by qsv's CSV writer)
++# shellcheck disable=SC2016
++verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
++# --no-globals leaves column names unbound, so these read Location through col. Through
++# 30.0.0 they ran as luau_filter_no_globals(_colidx) with "Location == ''", which is nil == ''
++# under --no-globals: they timed a filter that kept no rows.
++run --verify "$verify_filter_location" luau_filter_no_globals_col "$qsv_bin" luau filter --no-globals \"col[\'Location\'] == \'\'\" "$data"
++run --verify "$verify_filter_location" luau_filter_no_globals_col_colidx "$qsv_bin" luau filter --no-globals --colindex \"col[\'Location\'] == \'\'\" "$data"
+ run luau_multi "$qsv_bin" luau map dow,hourday,weekno "file:dt_format.luau" "$data"
+ run luau_multi_colidx "$qsv_bin" luau map dow,hourday,weekno "file:dt_format.luau" --colindex "$data"
+ run luau_multi_no_globals "$qsv_bin" luau map dow,hourday,weekno --no-globals "file:dt_format.luau" "$data"
+@@ -1698,10 +1705,6 @@ if [[ "$has_python" -eq 1 ]]; then
+     # shellcheck disable=SC2016
+     printf 'test "$("$QSVBM_QSV" count "$QSVBM_STDOUT")" = "$QSVBM_ROWCOUNT" && test "$("$QSVBM_QSV" headers --just-names "$QSVBM_STDOUT" | tail -n 1)" = %q && test "$("$QSVBM_QSV" search --select %q . "$QSVBM_STDOUT" | "$QSVBM_QSV" count)" = %s' "$1" "$1" "$nonempty_src"
    }
--  if (config.isPluginMode) {
-+  if (config.pluginAutoAddDirs) {
-     configText += `\n📌 _Plugin mode: additional directories are auto-added as needed at runtime._\n`;
-+  } else if (config.isPluginMode) {
-+    configText += `\n📌 _Plugin mode: QSV_MCP_ALLOWED_DIRS is set, so paths outside these directories and the working directory are refused._\n`;
-   }
- 
-   // Performance Settings
-@@ -1263,7 +1265,7 @@ export async function handleConfigTool(
-   // Mode
-   configText += `\n## Deployment Mode\n\n`;
-   if (config.isPluginMode) {
--    configText += `🔌 **Claude Plugin Mode** (relaxed directory security)\n`;
-+    configText += `🔌 **Claude Plugin Mode**${config.pluginAutoAddDirs ? " (relaxed directory security)" : ""}\n`;
-   } else if (extensionMode) {
-     configText += `🧩 **Desktop Extension Mode**\n`;
-   } else {
-```
-
-**File**: `.claude/skills/src/utils.ts` (modified, +63/-1)
-```diff
-@@ -2,8 +2,14 @@
-  * Shared utility functions for QSV MCP Server
-  */
- 
-+import { realpathSync } from "node:fs";
- import { homedir } from "node:os";
--import { join } from "node:path";
-+import { basename, dirname, join, resolve } from "node:path";
-+import {
-+  SENSITIVE_HOME_DIRS,
-+  SENSITIVE_HOME_FILES,
-+  normalizeForCaseFs,
-+} from "./tool-constants.js";
- 
- /**
-  * Expand tilde (~) in paths to the user's home directory
-@@ -256,3 +262,59 @@ export function reservedCachePathError(outputPath: string): string {
-     `Files ending in ${suffixList} are auto-managed by qsv. Use a different output path.`
-   );
- }
-+
-+/**
-+ * Return the SENSITIVE_HOME_DIRS / SENSITIVE_HOME_FILES entry that `target`
-+ * falls under, or undefined if it is not protected. `target` must already be
-+ * realpath'd.
-+ *
-+ * Each protected path is compared in BOTH its logical home-relative form and
-+ * its realpath'd form: a symlinked `~/.ssh -> /private/secret` would otherwise
-+ * slip through, since `target` resolves to /private/secret while the
-+ * unresolved blocked path stays ~/.ssh. (roborev commit 49361f5 review)
-+ */
-+export function findSensitiveHomeEntry(target: string): string | undefined {
-+  const home = homedir();
-+  let canonHome: string;
-+  try {
-+    canonHome = realpathSync.native(home);
-+  } catch {
-+    canonHome = home;
-+  }
-+  const normTarget = normalizeForCaseFs(target);
-+  const sep = process.platform === "win32" ? "\\" : "/";
-+  const blockedForms = (entry: string): Set<string> => {
-+    const logical = resolve(canonHome, entry);
-+    // A missing entry still has a canonical form via its nearest existing
-+    // ancestor: with ~/.config -> /dotfiles/config and no ~/.config/autostart
-+    // yet, a write lands in /dotfiles/config/autostart.
-+    let ancestor = logical;
-+    const missing: string[] = [];
-+    let canonical = logical;
-+    for (;;) {
-+      try {
-+        canonical = join(realpathSync.native(ancestor), ...missing);
-+        break;
-+      } catch {
-+        const parent = dirname(ancestor);
-+        if (parent === ancestor) break;
-+        missing.unshift(basename(ancestor));
-+        ancestor = parent;
-+      }
-+    }
-+    return new Set([normalizeForCaseFs(logical), normalizeForCaseFs(canonical)]);
-+  };
-+  for (const dir of SENSITIVE_HOME_DIRS) {
-+    for (const blocked of blockedForms(dir)) {
-+      if (normTarget === blocked || normTarget.startsWith(blocked + sep)) {
-+        return dir;
-+      }
-+    }
-+  }
-+  for (const file of SENSITIVE_HOME_FILES) {
-+    if (blockedForms(file).has(normTarget)) {
-+      return file;
-+    }
-+  }
-+  return undefined;
-+}
+-  # exactly the rows with an empty Location, in order: byte-identical to an independent
+-  # search of $data (both are written by qsv's CSV writer)
+-  # shellcheck disable=SC2016
+-  verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
+   run --verify "$(verify_map_column x)" py_passthrough "$qsv_py_bin py map x 1 $data"
+   run --verify "$(verify_map_column descriptor_upper Descriptor)" py_upper "$qsv_py_bin py map descriptor_upper \"col['Descriptor'].upper()\" $data"
+   run --verify "$(verify_map_column distance Latitude)" py_distance "$qsv_py_bin py map distance --helper distance_py.py \"qsv_uh.distance(col['Latitude'], col['Longitude'])\" $data"
 ```
 
 ---
 
-### Incident Patch 2: `22ae4398` (2026-11-23)
-**Commit Message**: build(deps): bump flexi_logger from 0.31.10 to 0.32.0 (#5098)
+### Incident Patch 2: `d9e5457d` (2026-11-30)
+**Commit Message**: docs(benchmarks): publish the 30.0.0 run (#5148)
 
-Bumps [flexi_logger](https://github.com/emabee/flexi_logger) from 0.31.10 to 0.32.0.
-- [Release notes](https://github.com/emabee/flexi_logger/releases)
-- [Changelog](https://github.com/emabee/flexi_logger/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/emabee/flexi_logger/commits)
+* docs(benchmarks): publish the 30.0.0 run
 
----
-updated-dependencies:
-- dependency-name: flexi_logger
-  dependency-version: 0.32.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+Regenerated benchmarks/ (13 charts, index.html, hero.png and the wiki page)
+from the 30.0.0 bench-box run: 317 benchmarks, bm 10.3.0, prebuilt PGO.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +3/-3)
+* docs(benchmarks): regenerate with the 30.0.0 geoclient results
+
+Picks up 014e45d54: geocode_geoclient_cache and _nocache are back in the
+30.0.0 run (319 benchmarks), so the treemap covers the whole suite again.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(benchmarks): fix stale captions; keep live Geoclient out of speedups
+
+- sqlp schema-cache caption: compute the multiplier from the run (~4.0x for
+  the same aggregation with --cache-schema) instead of "about a third".
+- Change-by-family caption: neutral wording instead of "most families
+  cluster just north of zero", which 30.0.0's -2% median contradicts.
+- Biggest-speedups chart: exclude geocode_geoclient_nocache, which mostly
+  times NYC's rate-limited API and the network, not qsv.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `benchmarks/Benchmarks.wiki.md` (modified, +2/-2)
 ```diff
-@@ -2789,15 +2789,15 @@ dependencies = [
+@@ -1,6 +1,6 @@
+ # Benchmarks
  
- [[package]]
- name = "flexi_logger"
--version = "0.31.10"
-+version = "0.32.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a4945fa9cdfd7571192cf559c186d45ab36c8034482a2d217a19bdc566f190cc"
-+checksum = "5e87b74024da93123949cca26cb6e366744234fdd4d7914eb3dfeab0baa82d51"
- dependencies = [
-- "chrono",
-  "core_affinity",
-  "crossbeam-channel",
-  "crossbeam-queue",
-  "flate2",
-+ "jiff 1.0.2",
-  "log",
-  "thiserror 2.0.21",
- ]
+-qsv's benchmark suite runs 305 benchmarks on a **1,000,000-row × 41-column, 520 MB**
++qsv's benchmark suite runs 319 benchmarks on a **1,000,000-row × 41-column, 520 MB**
+ sample of NYC's 311 data, timed with [hyperfine](https://github.com/sharkdp/hyperfine)
+ (2 warmups + 3 timed runs each). See
+ [`scripts/results/README.md`](https://github.com/dathere/qsv/blob/master/scripts/results/README.md)
+@@ -25,6 +25,6 @@ without losing speed, and this release's biggest speedups.
+ > **Note:** cross-version numbers are not strictly apples-to-apples — commands gain features
+ > over time. Treat the historical trend as a broad trajectory, not an exact speedup.
+ 
+-_Last generated for qsv 29.0.0 (aarch64-apple-darwin). Regenerate with
++_Last generated for qsv 30.0.0 (aarch64-apple-darwin). Regenerate with
+ `python3 scripts/gen_benchmark_viz.py` and copy this page's link — the Data Schematic itself
+ redeploys to GitHub Pages automatically on push to `master`._
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `benchmarks/change_by_family.html` (modified, +1/-1)
 ```diff
-@@ -237,7 +237,7 @@ foldhash = "0.2"
- glob = { version = "0.3", optional = true }
- file-format = { version = "0.29", features = ["reader"] }
- filetime = "0.2"
--flexi_logger = { version = "0.31", features = [
-+flexi_logger = { version = "0.32", features = [
-     "async",
-     "compress",
-     "dont_minimize_extra_stacks",
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"box","x":["apply","apply","apply","apply","apply","apply","apply","apply","exclude","exclude","exclude","exclude","exclude","exclude","exclude","exclude","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","search","search","search","search","search","search","search","search","search","search","slice","slice","slice","slice","slice","slice","split","split","split","split","split","split","split","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate"],"y":[-0.99,-3.38,-0.83,-0.35,-0.04,-0.73,-0.52,0.31,-0.96,-0.74,0.21,0.23,-0.43,0.72,1.09,0.51,4.34,5.91,0.32,-1.14,-1.65,-0.53,0.13,-1.38,2.34,2.42,-0.57,0.18,3.22,-6.03,-0.26,-0.03,3.09,-0.29,0.18,2.69,-0.07,0.48,-0.89,0.66,3.64,-0.43,0.47,-0.46,0.06,9.15,10.32,10.69,10.72,10.42,10.27,8.59,11.12,10.86,1.39,1.64,2.05,-1.74,1.49,2.47,0.56,0.65,0.23,2.13,6.61,1.21,-0.81,1.85,10.53,0.4,0.65,3.23,3.23,2.31,2.45,1.99,2.85,3.55,-1.25,-1.91,2.84,2.57,2.26,2.25,5.95,1.76,4.58,1.79,7.34,11.66,8.33,-14.45,11.03,-2.27,4.95,3.03,2.58,2.73,0.24,-1.28,-1.33,-1.68,0.28,1.03,1.49,0.43,2.49,3.23,5.75,0.86,0.47,-4.43,15.3,-1.76,-4.29,16.43,15.19,26.29,17.42,28.21,15.98,7.67,12.54,12.22,23.07,-4.94,16.2,3.32,16.77,14.33,7.16,7.38,-1.17,8.65,11.14,2.6,4.19,1.35,0.47,2.1,2.26,2.53,2.08,3.07,0.69,-0.41,2.25,0.83,-0.39,2.48,2.08,0.06,2.27,-1.02,-1.01,1.94,1.5],"boxpoints":"outliers","quartilemethod":"linear"}],"layout":{"title":{"text":"Release-over-release change by command family"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"family"},"type":"category"},"yaxis":{"title":{"text":"% faster vs previous version"},"range":[-18.0,32.0]}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"box","x":["apply","apply","apply","apply","apply","apply","apply","apply","exclude","exclude","exclude","exclude","exclude","exclude","exclude","exclude","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","frequency","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","luau","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","sample","search","search","search","search","search","search","search","search","search","search","slice","slice","slice","slice","slice","slice","split","split","split","split","split","split","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","sqlp","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","stats","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","tojsonl","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate","validate"],"y":[-0.81,-0.07,-1.37,-4.71,-6.18,-5.65,-4.2,-5.97,-4.82,-2.73,-3.55,-3.42,-0.51,-0.48,-3.47,-3.68,-2.11,-0.56,-2.05,-2.18,-2.09,-3.39,-1.18,-2.2,-2.63,-0.85,0.06,-3.66,-1.89,-3.3,-0.03,-2.16,-3.77,-3.75,-0.49,-1.1,0.97,1.0,0.26,-2.89,-0.81,87.47,42.57,87.69,24.39,9.9,1.93,2.0,-4.72,-1.99,-11.04,8.71,-10.43,-17.28,-2.8,-3.73,-2.86,1.02,-2.48,-3.6,-0.91,-0.08,-0.23,-3.59,-3.68,-1.25,-0.16,-3.05,-7.4,0.25,-1.95,-2.63,-3.03,-0.55,-1.59,-1.74,-2.46,-1.97,1.1,1.54,-1.82,-4.88,0.93,-0.95,-7.46,-0.74,-7.05,-0.65,-9.35,-8.15,-13.42,10.42,-12.47,-7.3,-0.54,-1.17,-3.21,-0.36,0.24,0.66,1.09,0.84,0.9,-1.18,1.62,-1.3,-2.06,-5.83,-4.67,-4.23,-3.38,-6.76,-3.63,-3.05,-6.11,-3.73,0.46,-5.78,0.0
 ```
 
----
-
-### Incident Patch 3: `07af1518` (2026-11-23)
-**Commit Message**: build(deps): bump datasketches from 0.6.0 to 0.7.0 (#5099)
-
-Bumps [datasketches](https://github.com/apache/datasketches-rust) from 0.6.0 to 0.7.0.
-- [Changelog](https://github.com/apache/datasketches-rust/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/apache/datasketches-rust/compare/0.6.0...0.7.0)
-
----
-updated-dependencies:
-- dependency-name: datasketches
-  dependency-version: 0.7.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +3/-3)
+**File**: `benchmarks/count_callout.html` (modified, +1/-1)
 ```diff
-@@ -2165,9 +2165,9 @@ checksum = "4583a4551df46e2792f82ceeac45e850d2e2d5debba0b91f102385cda5b11f06"
+@@ -17,7 +17,7 @@
  
- [[package]]
- name = "datasketches"
--version = "0.6.0"
-+version = "0.7.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "17518a0e88b8a18c546a855d9db6455caaea7865774364bff759edf6a4731aca"
-+checksum = "aecf54f9bc061790ad1a73c9f5b39bdcd0abf3f576abad113f822a9d94ea9ff0"
- 
- [[package]]
- name = "dbase"
-@@ -9093,7 +9093,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix",
-  "windows-sys 0.61.2",
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["no index","with index"],"y":[5780347.0,90909091.0],"textposition":"outside","texttemplate":["5.78M","90.9M"],"textfont":{"size":10},"cliponaxis":false}],"layout":{"title":{"text":"count: the index-read superpower"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"index_status"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["no index","with index"],"y":[3984064.0,83333333.0],"textposition":"outside","texttemplate":["3.98M","83.3M"],"textfont":{"size":10},"cliponaxis":false}],"layout":{"title":{"text":"count: the index-read superpower"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"index_status"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
+         </script>
+     </div>
+ <style>
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `benchmarks/freq_growth.html` (modified, +1/-1)
 ```diff
-@@ -640,7 +640,7 @@ polars = { git = "https://github.com/pola-rs/polars", rev = "93d31f095fe32476778
- # support big-endian targets, so we exclude the crate on big-endian builds.
- # Code paths that use it are guarded by #[cfg(not(target_endian = "big"))].
- [target.'cfg(not(target_endian = "big"))'.dependencies]
--datasketches = { version = "0.6", features = ["frequencies", "hll", "tdigest"] }
-+datasketches = { version = "0.7", features = ["frequencies", "hll", "tdigest"] }
+@@ -17,7 +17,7 @@
  
- # AVX-512 is an x86_64-only ISA extension; Polars' avx512 kernels are inert on
- # other targets, so gate the feature to x86_64. Cargo unions these features with
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"scatter","name":"frequency","mode":"lines","x":["0.113.0","0.114.0","0.115.0","0.116.0","0.117.0","0.118.0","0.119.0","0.120.0","0.121.0","0.122.0","0.123.0","0.124.1","0.125.0","0.126.0","0.127.0","0.128.0","0.129.1","0.130.0","0.131.1","0.132.0","0.133.1","0.134.0","0.135.0","0.136.0","0.137.0","0.138.0","1.0.0","2.0.0","2.1.0","2.2.1","3.0.0","3.1.1","3.2.0","3.3.0","4.0.0","5.0.3","5.1.0","6.0.1","7.0.1","7.1.0","8.0.0","8.1.1","9.1.0","10.0.0","11.0.2","12.0.0","14.0.0","15.0.0","15.0.1","16.0.0","16.1.0","17.0.0","18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":[1.0,0.9949144080264717,0.9391003680746984,0.9720571285924462,0.977424220696102,0.9508277697222709,0.9525327044726652,0.8492673029631872,0.8522655449152047,0.8555612209669795,0.9752704791344667,0.9835773886348306,0.9785050749693271,0.938064660048758,0.8359013581053448,0.9253174843448748,0.9305039914593923,0.9201867461240619,0.9138556488577999,0.9198680667314648,0.909163094801808,0.9393924908512458,0.8309326152424353,0.9341050685957393,0.8944640078182677,0.9256414750606818,0.9460847580957844,0.9314839305916283,0.9205054255166589,0.9176452779681002,1.0804160890602676,0.9535577898521859,0.947436489852717,0.8633502764543731,0.89748615072473,0.9057505696394142,0.9454128757097255,0.8265374952862007,0.9608050903721644,0.9350929747127902,0.9545881865549164,0.9688650233432655,0.9559611636046889,1.0883857295367996,1.0777843284097368,1.0734290433775766,1.017885880909511,1.0186666454213738,0.9894410894586169,1.0592982679775012,1.0289281218629998,1.090621796608189,1.0661020730094488,1.0648193884542456,1.0618397361334628,1.050914344290593,1.0451250019917462,1.3521699410974255,1.5253668796507274,1.6556483266676227,1.0937660999484802,1.887463683827552,1.875468060357877,1.9229990917637312,1.7716210689569092,1.8327543991034487,1.9160625036515346]},{"type":"scatter","name":"frequency_index","mode":"lines","x":["0.113.0","0.114.0","0.115.0","0.116.0","0.117.0","0.118.0","0.119.0","0.120.0","0.121.0","0.122.0","0.123.0","0.124.1","0.125.0","0.126.0","0.127.0","0.128.0","0.129.1","0.130.0","0.131.1","0.132.0","0.133.1","0.134.0","0.135.0","0.136.0","0.137.0","0.138.0","1.0.0","2.0.0","2.1.0","2.2.1","3.0.0","3.1.1","3.2.0","3.3.0","4.0.0","5.0.3","5.1.0","6.0.1","7.0.1","7.1.0","8.0.0","8.1.1","9.1.0","10.0.0","11.0.2","12.0.0","14.0.0","15.0.0","15.0.1","16.0.0","16.1.0","17.0.0","18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":[1.0,0.9509949603187892,0.8442397364631818,1.0464454341492817,1.0052311807253123,0.9956666694571878,0.986282146803737,0.852848843049928,0.8521540032816529,0.8605632387904765,1.0071660583330542,0.9716298178347789,0.9582834527676389,0.986282146803737,0.8691409520141982,0.9268785788433848,0.8921104292937749,0.9005552439473596,0.9044469745169608,1.0402044335800154,0.9947196363392827,1.048542510799317,0.9816558115393631,0.9985161403743763,1.0013834008639453,0.9881448196765228,0.36009861701771423,1.0613039128687674,1.0269334125841343,0.3503331882262331,1.1575727070287647,1.1240016910558215,1.0776985734855842,1.0866519606201654,1.0548850165756958,0.9928328952215115,1.0433155158557412,1.103845059103238,0.8845697434952952,0.8749539564008975,0.897466137025751,0.8875699025550011,0.9013306600140643,0.9219780748752637,0.9083732377858889,0.8898344104745002,0.8181748735893916,0.8055777634531025,0.8168971637142953,0.8018743930616482,0.7688799685229213,0.8324944329102903,0.8200982402973579,0.8391707547801628,0.8371563473194253,1.1003635351438235,1.0855238924421524,1.8230753775575126,1.9970333271941867,1.8686522619964505,2.084552791079262,3.095992532565382,3.353991561464019,3.3647762281083615,3.375629960151358,3.4309691340454744,3.3865548504838765]},{"type":"scatter","name":"frequency_no_limit","mode":"lines","x":["0.127.0","0.128.0","0.129.1","0.130.0","0.131.1","0.132.0","0.133.1","0.134.0","0.135.0","0.136.0","0.137.0","0.138.0","1.0.0","2.0.0","2.1.0","2.2.1","3.0.0","3.1.1","3.2.0","3.3.0","4.0.0","5.0.3","5.1.0","6.0.1","7.0.1","7.1.0","8.0.0","8.1.1","9.1.0","10.0.0","11.0.2","12.0.0","14.0.0","15.0.0","15.0.1","16.0.0","16.1.0","17.0.0","18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":[1.0,1.0716226519365288,1.0720729479549909,1.0759055811121288,1.01588316865121,1.046206511894467,0.923644122869409,1.093144754818935,1.0110629544535812,1.082506511382767,1.0364586264948037,1.1004313631176859,1.0877974895996971,1.0889539316471113,1.0820459813638852,1.0734238360103774,1.1930541839152216,1.1685335189098742,1.1706724249975695,1.1288307142820593,1.1226391440282049,1.1179826738372896,1.2003305582135528
+```
+
+**File**: `benchmarks/gainers.html` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"scatter","mode":"markers","x":["to_ods","writestat_dta","writestat_xpt","snappy_compress","stats_everything_index","stats_everything_approx_index","stats_everything_infer_dates_index","sortcheck_unsorted","extdedup","stats_everything_create_cache","stats_everything_sorted","stats_everything","stats_everything_j1","stats_everything_index_j1","stats_cardinality"],"y":[41.2,38.99,32.16,30.9,28.21,26.29,23.07,22.85,17.56,17.42,16.77,16.43,16.2,15.98,15.3],"hovertext":["name: to_ods\u003cbr\u003edelta (%): 41.2\u003cbr\u003edelta (%): 41.2\u003cbr\u003edelta (%): 41.2","name: writestat_dta\u003cbr\u003edelta (%): 38.99\u003cbr\u003edelta (%): 38.99\u003cbr\u003edelta (%): 38.99","name: writestat_xpt\u003cbr\u003edelta (%): 32.16\u003cbr\u003edelta (%): 32.16\u003cbr\u003edelta (%): 32.16","name: snappy_compress\u003cbr\u003edelta (%): 30.9\u003cbr\u003edelta (%): 30.9\u003cbr\u003edelta (%): 30.9","name: stats_everything_index\u003cbr\u003edelta (%): 28.21\u003cbr\u003edelta (%): 28.21\u003cbr\u003edelta (%): 28.21","name: stats_everything_approx_index\u003cbr\u003edelta (%): 26.29\u003cbr\u003edelta (%): 26.29\u003cbr\u003edelta (%): 26.29","name: stats_everything_infer_dates_index\u003cbr\u003edelta (%): 23.07\u003cbr\u003edelta (%): 23.07\u003cbr\u003edelta (%): 23.07","name: sortcheck_unsorted\u003cbr\u003edelta (%): 22.85\u003cbr\u003edelta (%): 22.85\u003cbr\u003edelta (%): 22.85","name: extdedup\u003cbr\u003edelta (%): 17.56\u003cbr\u003edelta (%): 17.56\u003cbr\u003edelta (%): 17.56","name: stats_everything_create_cache\u003cbr\u003edelta (%): 17.42\u003cbr\u003edelta (%): 17.42\u003cbr\u003edelta (%): 17.42","name: stats_everything_sorted\u003cbr\u003edelta (%): 16.77\u003cbr\u003edelta (%): 16.77\u003cbr\u003edelta (%): 16.77","name: stats_everything\u003cbr\u003edelta (%): 16.43\u003cbr\u003edelta (%): 16.43\u003cbr\u003edelta (%): 16.43","name: stats_everything_j1\u003cbr\u003edelta (%): 16.2\u003cbr\u003edelta (%): 16.2\u003cbr\u003edelta (%): 16.2","name: stats_everything_index_j1\u003cbr\u003edelta (%): 15.98\u003cbr\u003edelta (%): 15.98\u003cbr\u003edelta (%): 15.98","name: stats_cardinality\u003cbr\u003edelta (%): 15.3\u003cbr\u003edelta (%): 15.3\u003cbr\u003edelta (%): 15.3"],"hoverinfo":"text","marker":{"size":[40,37,28,26,23,20,16,16,9,9,8,7,7,7,6],"color":[41.2,38.99,32.16,30.9,28.21,26.29,23.07,22.85,17.56,17.42,16.77,16.43,16.2,15.98,15.3],"colorscale":"Viridis","showscale":true,"colorbar":{"title":{"text":"delta (%)"}}}}],"layout":{"title":{"text":"Biggest speedups this release"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"name"}},"yaxis":{"title":{"text":"% faster vs previous version"}}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"scatter","mode":"markers","x":["luau_filter_no_globals","luau_filter","luau_filter_colidx","luau_filter_no_globals_colidx","split_chunks_index","luau_multi","stats_everything_infer_dates_index_with_cache","luau_script_debug","joinp_left","readstat_dta_select","validate_dynenum_index","validate_dynenum_valid_output_index","extdedup_csv","geocode_reverse","luau_multi_no_globals"],"y":[87.69,87.47,42.57,24.39,10.42,9.9,9.31,8.71,5.46,4.1,2.81,2.62,2.27,2.0,2.0],"hovertext":["name: luau_filter_no_globals\u003cbr\u003edelta (%): 87.69\u003cbr\u003edelta (%): 87.69\u003cbr\u003edelta (%): 87.69","name: luau_filter\u003cbr\u003edelta (%): 87.47\u003cbr\u003edelta (%): 87.47\u003cbr\u003edelta (%): 87.47","name: luau_filter_colidx\u003cbr\u003edelta (%): 42.57\u003cbr\u003edelta (%): 42.57\u003cbr\u003edelta (%): 42.57","name: luau_filter_no_globals_colidx\u003cbr\u003edelta (%): 24.39\u003cbr\u003edelta (%): 24.39\u003cbr\u003edelta (%): 24.39","name: split_chunks_index\u003cbr\u003edelta (%): 10.42\u003cbr\u003edelta (%): 10.42\u003cbr\u003edelta (%): 10.42","name: luau_multi\u003cbr\u003edelta (%): 9.9\u003cbr\u003edelta (%): 9.9\u003cbr\u003edelta (%): 9.9","name: stats_everything_infer_dates_index_with_cache\u003cbr\u003edelta (%): 9.31\u003cbr\u003edelta (%): 9.31\u003cbr\u003edelta (%): 9.31","name: luau_script_debug\u003cbr\u003edelta (%): 8.71\u003cbr\u003edelta (%): 8.71\u003cbr\u003edelta (%): 8.71","name: joinp_left\u003cbr\u003edelta (%): 5.46\u003cbr\u003edelta (%): 5.46\u003cbr\u003edelta (%): 5.46","name: readstat_dta_select\u003cbr\u003edelta (%): 4.1\u003cbr\u003edelta (%): 4.1\u003cbr\u003edelta (%): 4.1","name: validate_dynenum_index\u003cbr\u003edelta (%): 2.81\u003cbr\u003edelta (%): 2.81\u003cbr\u003edelta (%): 2.81","name: validate_dynenum_valid_output_index\u003cbr\u003edelta (%): 2.62\u003cbr\u003edelta (%): 2.62\u003cbr\u003edelta (%): 2.62","name: extdedup_csv\u003cbr\u003edelta (%): 2.27\u003cbr\u003edelta (%): 2.27\u003cbr\u003edelta (%): 2.27","name: geocode_reverse\u003cbr\u00
+```
+
+**File**: `benchmarks/heatmap.html` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"heatmap","colorscale":"Viridis","x":["18.0.0","19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0"],"y":["count","frequency","search","stats","searchset"],"z":[[1.0,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,1.0,0.90909091,1.0,0.90909091,1.0,0.83333333,0.90909091],[0.23902816034091676,0.24458708953487202,0.24399996462000512,0.32071507849631364,0.31638987412346825,0.5313587229529851,0.582061000601155,0.5446426910268098,0.6075696719023975,0.9023667691568185,0.9775638982532348,0.980707227797452,0.9838706873387504,1.0,0.9870548868770413],[0.5619834592727277,0.5284974727461113,0.5326370405639702,0.7846153814769232,0.7527675148782293,0.7906976412093037,0.9532709460560784,0.9902912324271858,0.9488372102511627,0.9400921386359459,0.9622640816603804,1.0,0.9807691248461585,0.9622640816603804,0.9902912324271858],[0.7283949393580352,0.7195121951219512,0.713709604620974,0.7729256575283935,0.7629309993879341,0.7468353287721617,0.9725273013626521,0.9943820204831463,0.9833333274333338,0.8428571125142883,0.9567566027189321,0.9888266989609039,0.9619565082717403,0.9267014743036732,1.0],[0.5994863934903948,0.5874214506138247,0.5979513647605598,0.6807579221866057,0.6991016789581045,0.6980565331420502,0.7140671583241801,0.9377507789558629,0.9550101619182115,0.9415320772903544,0.9688795924771917,0.989406573864443,0.9936170451234001,0.933999835616029,1.0]]}],"layout":{"title":{"text":"Relative throughput vs each command\u0027s recent peak"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"version"},"type":"category"},"yaxis":{"title":{"text":"name"},"type":"category"}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"heatmap","colorscale":"Viridis","x":["19.0.0","19.1.0","20.0.0","20.1.0","21.0.0","21.1.0","22.0.1","23.0.1","24.0.0","25.0.0","26.0.0","27.0.1","28.0.0","29.0.0","30.0.0"],"y":["stats","count","frequency","search","searchset"],"z":[[0.7195121951219512,0.713709604620974,0.7729256575283935,0.7629309993879341,0.7468353287721617,0.9725273013626521,0.9943820204831463,0.9833333274333338,0.8428571125142883,0.9567566027189321,0.9888266989609039,0.9619565082717403,0.9267014743036732,1.0,0.9672130538196774],[0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,0.90909091,1.0,0.90909091,1.0,0.90909091,1.0,0.83333333,0.90909091,0.83333333],[0.24458708953487202,0.24399996462000512,0.32071507849631364,0.31638987412346825,0.5313587229529851,0.582061000601155,0.5446426910268098,0.6075696719023975,0.9023667691568185,0.9775638982532348,0.980707227797452,0.9838706873387504,1.0,0.9870548868770413,0.9682537746032027],[0.5284974727461113,0.5326370405639702,0.7846153814769232,0.7527675148782293,0.7906976412093037,0.9532709460560784,0.9902912324271858,0.9488372102511627,0.9400921386359459,0.9622640816603804,1.0,0.9807691248461585,0.9622640816603804,0.9902912324271858,0.9444444784444429],[0.5874214506138247,0.5979513647605598,0.6807579221866057,0.6991016789581045,0.6980565331420502,0.7140671583241801,0.9377507789558629,0.9550101619182115,0.9415320772903544,0.9688795924771917,0.989406573864443,0.9936170451234001,0.933999835616029,1.0,0.7593493383545165]]}],"layout":{"title":{"text":"Relative throughput vs each command\u0027s recent peak"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"version"},"type":"category"},"yaxis":{"title":{"text":"name"},"type":"category"}},"config":{"responsive":true},"frames":null});
+         </script>
+     </div>
+ <style>
+```
+
+**File**: `benchmarks/index.html` (modified, +29/-28)
+```diff
+@@ -49,13 +49,13 @@
+ <header>
+ <h1 id=top>qsv benchmark Data Schematic<a class=anchor href='#top' aria-label='Permalink to “qsv benchmark Data Schematic”'>#</a></h1>
+ <p class=sub>Interactive charts of the qsv benchmark suite, rendered with <code>qsv viz</code> — a live showcase of the command charting its own performance.</p>
+-<div class=meta><span><b>qsv</b> 29.0.0</span><span><b>Platform</b> aarch64-apple-darwin</span><span><b>CPU</b> Apple M2 Pro (12 cores)</span><span><b>RAM</b> 32 GiB</span><span><b>Build</b> prebuilt-pgo</span><span><b>Dataset</b> NYC 311 — 1M rows × 41 cols (520 MB)</span></div>
++<div class=meta><span><b>qsv</b> 30.0.0</span><span><b>Platform</b> aarch64-apple-darwin</span><span><b>CPU</b> Apple M2 Pro (12 cores)</span><span><b>RAM</b> 32 GiB</span><span><b>Build</b> prebuilt-pgo</span><span><b>Dataset</b> NYC 311 — 1M rows × 41 cols (520 MB)</span></div>
+ </header>
+ <div class=caveat><b>Read me first.</b> Throughput is records/sec = the rows a benchmark reads ÷ the mean of 3 runs (2 warmups) via hyperfine. That is the full 1M rows for almost every benchmark; <code>geoconvert_csv2geojsonl</code> (745,305 rows), <code>to_ods</code> (500,000), the <code>pragmastat_50k*</code> series (50,000) and the geoclient benchmarks (NYC addresses: <code>geocode_geoclient_cache</code> 100,000, <code>geocode_geoclient_nocache</code> 10,000) read a smaller or different dataset. <code>geocode_geoclient_nocache</code> makes live calls to NYC's Geoclient API, which qsv deliberately paces at about 40 requests/sec to stay under the API's quota, so its throughput is set by that rate limit, not by qsv's speed; <code>geocode_geoclient_cache</code> is the measure of qsv's own geocoding speed. Cross-version numbers are <b>not strictly apples-to-apples</b> — commands gain features over time, so a command's benchmark in an old release may do less work than today's. Read the historical charts (the trend, the flagship deep-dives and the heatmap) as broad trajectory, not exact speedup. <code>count</code> gets its own panel below (not the shared-scale charts) because with an index it just reads a stored row count (tens of millions of records/sec) and would flatten every other bar.</div>
+ <main>
+ <section>
+ <h2 id=index_advantage>The index advantage<a class=anchor href='#index_advantage' aria-label='Permalink to “The index advantage”'>#</a></h2>
+-<p class=desc>Build an index once and qsv can skip the opening scan on every run after. The payoff is lopsided — 6.1x for stats down to 2.4x for tojsonl on this run, and next to nothing for streaming commands, so only the pairs where an index actually moves the needle are shown here.</p>
++<p class=desc>Build an index once and qsv can skip the opening scan on every run after. The payoff is lopsided — 6.1x for stats down to 1.9x for searchset on this run, and next to nothing for streaming commands, so only the pairs where an index actually moves the needle are shown here.</p>
+ <iframe class=chart loading=lazy scrolling=no src='index_advantage.html'></iframe>
+ <details class=vizsrc><summary>see the qsv viz command</summary><pre><code>figs.append(viz(&quot;bar&quot;, index_src,
+                 [&quot;--x&quot;, &quot;command&quot;, &quot;--y&quot;, &quot;recs_per_sec&quot;, &quot;--series&quot;, &quot;index_status&quot;,
+@@ -64,11 +64,11 @@ <h2 id=index_advantage>The index advantage<a class=anchor href='#index_advantage
+                 &quot;Build an index once and qsv can skip the opening scan on every run after. &quot;
+                 f&quot;The payoff is lopsided — {ip_span} on this run, and next to nothing for &quot;
+                 &quot;streaming commands, so only the pairs where an index actually moves the &quot;
+-                &quot;needle are shown here.&quot;))</code></pre><a class=srclink href='https://github.com/dathere/qsv/blob/master/scripts/gen_benchmark_viz.py#L810-L817' target=_blank rel=noopener>view on GitHub ↗ (gen_benchmark_viz.py, lines 810–817)</a></details>
++                &quot;needle are shown here.&quot;))</code></pre><a class=srclink href='https://github.com/dathere/qsv/blob/master/scripts/gen_benchmark_viz.py#L812-L819' target=_blank rel=noopener>view on GitHub ↗ (gen_benchmark_viz.py, lines 812–819)</a></details>
+ </section>
+ <section>
+ <h2 id=count_callout>count with an index is effectively instant<a class=anchor href='#count_callout' aria-label='Permalink to “count with an index is effectively instant”'>#</a></h2>
+-<p class=desc>The index advantage at its extreme. With an index, count doesn&#x27;t scan at all — it reads a row count qsv already stored, a ~16x jump from ~5.8M to ~91M rows/sec. It sits on its own axis precisely because that number would flatten every other bar on the page. The un-indexed bar scans the file to count it, so it tracks whatever the current scan path costs; the indexed bar reads the stored count and does not.</p>
++<p class=desc>The index advantage at its extreme. With an index, count doesn&#x27;t scan at all — it 
+```
+
+**File**: `benchmarks/index_advantage.html` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+ 
+         <script type="module">
+             const graph_div = document.getElementById("plotly-html-element");
+-            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[721501.0,1779359.0,864304.0,923361.0,160953.0],"name":"no index"},{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[3236246.0,4854369.0,2141328.0,5649718.0,391543.0],"name":"with index"}],"layout":{"title":{"text":"The index advantage"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"command"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
++            await Plotly.newPlot(graph_div, {"data":[{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[706714.0,1769912.0,850340.0,893655.0,154967.0],"name":"no index"},{"type":"bar","x":["frequency","search","searchset","stats","tojsonl"],"y":[3174603.0,4629630.0,1626016.0,5464481.0,387747.0],"name":"with index"}],"layout":{"title":{"text":"The index advantage"},"uirevision":"qsv-viz","xaxis":{"title":{"text":"command"}},"yaxis":{"title":{"text":"records/sec"}}},"config":{"responsive":true},"frames":null});
+         </script>
+     </div>
+ <style>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5102** (2026-11-23): fix(mcp): protect credential/autostart paths on every input/output path; explicit QSV_MCP_ALLOWED_DIRS confines plugin mode (@jqnatividad)
-- **PR #5101** (2026-11-23): deps: bump mlua to 0.12.3 (Luau 0.748); drop the mlua git pin (@jqnatividad)
-- **PR #5100** (2026-11-23): deps: bump jsonschema to 0.63.1; validate suggests a known format for a typo'd one (@jqnatividad)
-- **PR #5099** (2026-11-23): build(deps): bump datasketches from 0.6.0 to 0.7.0 (@dependabot[bot])
-- **PR #5098** (2026-11-23): build(deps): bump flexi_logger from 0.31.10 to 0.32.0 (@dependabot[bot])
-- **PR #5097** (2026-11-23): build(deps): bump anthropics/claude-code-action from 1.0.278 to 1.0.284 (@dependabot[bot])
+- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
+- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
+- **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
+- **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
+- **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
+- **PR #5144** (2026-11-30): deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (@jqnatividad)
 
 ---
 
@@ -2935,32 +2519,46 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): protect credential/autostart paths on every input/output path; explicit QS
+## X. benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) [ski
 
 **RULE**:
-When implementing operations in `.claude/skills/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/benchmarks.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0311b3bf`: mcp): protect credential/autostart paths on every input/output path; explicit QSV_MCP_ALLOWED_DIRS confines plugin mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `49155ae3`: benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/benchmarks.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Security
-- **Input and output paths can no longer reach credential directories or shell startup files.** The protected home directories (`~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube`, ...) were enforced only for `qsv_set_working_dir` and directory browsing, not for the paths a tool call names (`input_file`, `output_file`, path options). With the home directory allowed (the default when `QSV_MCP_ALLOWED_DIRS` is unset) or in plugin mode, a tool call could write to `~/.ssh/authorized_keys`. Every path now gets the same check, applied before plugin mode adds a directory to the allowed list, including output directories a command creates. Also newly protected: `~/.config/gh`; places where a written file runs code at login or in the next agent session (`~/Library/LaunchAgents`, `~/.config/systemd`, `~/.config/autostart`, `~/.config/fish`, the Windows Startup folder, `~/.claude`); and home dotfiles that run code or hold credentials (`.bashrc`, `.zshrc`, `.profile` and the other bash/zsh startup files, `.gitconfig`, `.git-credentials`, `.netrc`, `.npmrc`, `.pypirc`). This is a denylist, not a sandbox: other locations under the home directory (for example `~/bin`) stay writable. To confine
+bm_version=10.4.0
+# exactly the rows with an empty Location, in order: byte-identical to an independent
+# search of $data (both are written by qsv's CSV writer)
+# shellcheck disable=SC2016
+verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
+# --no-globals leaves column names unbound, so these read Location through col. Through
+# 30.0.0 they ran as luau_filter_no_globals(_colidx) with "Location == ''", which is nil == ''
+# under --no-globals: they timed a filter that kept no rows.
+run --verify "$verify_filter_location" luau_filter_no_globals_col "$qsv_bin" luau filter --no-globals \"col[\'Location\'] == \'\'\" "$data"
+run --verify "$verify_filter_location" luau_filter_no_globals_col_colidx "$qsv_bin" luau filter --no-globals --colindex \"col[\'Location\'] == \'\'\" "$data"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+bm_version=10.3.0
+run luau_filter_no_globals "$qsv_bin" luau filter --no-globals \"Location == \'\'\" "$data"
+run luau_filter_no_globals_colidx "$qsv_bin" luau filter --no-globals --colindex \"Location == \'\'\" "$data"
+  # exactly the rows with an empty Location, in order: byte-identical to an independent
+  # search of $data (both are written by qsv's CSV writer)
+  # shellcheck disable=SC2016
+  verify_filter_location=$(printf 'set -o pipefail; "$QSVBM_QSV" search --select Location %q %q | cmp -s - "$QSVBM_STDOUT"' '^$' "$data")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0311b3bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `49155ae3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
