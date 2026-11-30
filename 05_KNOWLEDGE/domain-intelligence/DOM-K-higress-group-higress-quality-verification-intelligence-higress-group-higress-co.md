@@ -4,24 +4,24 @@
 {
   "source_repository": "higress-group/higress",
   "source_url": "https://github.com/higress-group/higress",
-  "source_version": "c4c537f3",
+  "source_version": "1fda0ef6",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T17:03:12.922Z",
+  "timestamp": "2026-11-30T23:54:25.117Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-higress-group-higress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `c4c537f3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T17:03:12.922Z`  
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `1fda0ef6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T23:54:25.117Z`  
 > **Learning ID**: `learn-github-higress-group-higress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from higress-group/higress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T17:03:11.580Z  
+> **Harvest Timestamp**: 2026-11-30T23:54:24.223Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9836 stars
+- **Stars / Engagement**: 9888 stars
 
 ---
 
@@ -1750,11 +1750,13 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5420** (2026-11-24): **fix(release): run C++ candidate native tests in pinned builder**
-  *Symptoms*: ## I. Summary  Run the native C++ tests in both release-preparation workflows inside the digest-pinned builder read from `plugins/wasm-cpp/Dockerfile`, rather than the GitHub runner's host Bazel/compiler. This follows the existing `wasm-cpp-2.0.1-verification.yaml` pattern and addresses the observed `std::optional`/C++17 failure for `basic_auth`.  Both C++ branches reject an unpinned builder, bind-mount the source at `/workspace`, pass the plugin name as a positional argument, and retain the existing `make -C plugins/wasm-cpp PLUGIN_NAME="$build_name" build` Wasm path. The shared contract test checks both workflows and rejects the old `(cd plugins/wasm-cpp && bazel test` invocation.  Only the two release workflows and `tools/plugin-release/hotfix_workflow_contract_test.go` change. No C++ source, versions, catalog, plans, snapshots, promotion logic, production pins, public tags, or `latest` change.  ## II. Related issue  N/A: no issue is closed or edited. This is the bounded follow-up to #5399, #5400, and higress-group/plugin-server#15, under maintainer authorization in Discord message `1574604348468633711` for **non-public candidates + non-production 18/18**, not public release or promotion.  Observed failure: https://github.com/higress-group/higress/actions/runs/45314468250/job/138177918921  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [x] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-s
+- **Issue #5467** (2026-11-30): **chore: release v2.2.8**
+  *Symptoms*: Metadata-only release for v2.2.8.  - `VERSION`, `helm/core/Chart.yaml`, `helm/higress/Chart.yaml` → `2.2.8` - `higress-console` dependency → `2.2.8` (`Chart.lock` regenerated) - Plugin snapshot `2.2.8`: only `hmac-auth` moves to `2.0.2`, restoring the gateway-asserted consumer identity after the 2.0.1 ordering regression; other defaults are unchanged.  Console v2.2.8, plugin-server 2.2.8 and the public plugin tags are already published. 
 
-- **Issue #5419** (2026-11-24): **Provide a trusted client IP capability to prevent IP spoofing**
-  *Symptoms*: ## Why do you need it?  Higress 的多个插件需要获取客户端 IP，但目前分别实现了来源选择和解析：  | 插件 | 当前获取方式 | 请求头模式 | | --- | --- | --- | | `ip-restriction` | 默认读取连接对端 `source.address`；也可配置请求头来源 | 默认请求头为 `X-Forwarded-For`，取逗号分隔的第一个值 | | `geo-ip` | 默认读取 `source.address`；也可配置请求头来源 | 默认请求头为 `X-Forwarded-For`，取第一个值 | | `cluster-key-rate-limit` | 按 IP 限流时可选择 `from-remote-addr` 或 `from-header-<header>` | 取指定请求头中第一个值 | | `ai-token-ratelimit` | 按 IP 限流时可选择 `from-remote-addr` 或 `from-header-<header>` | 取指定请求头中第一个值 |  当 Higress 前面存在代理时，连接对端可能是代理地址。请求头模式下，如果前置代理保留客户端传入的 XFF 并追加来源地址，客户端可能在最左侧伪造 IP。例如攻击者传入白名单 IP，插件选择该值后可能错误放行；基于 IP 的限流和地域识别也可能使用错误地址。能否利用取决于实际网络链路和代理的请求头处理方式。  目前上述插件各自处理 IP，未提供按右侧深度或可信代理链统一选择来源 IP 的能力；使用其他自定义 IP 请求头同样需要信任其设置方。  希望提供统一的客户端 IP 获取能力，供 IP 限制、地域识别和限流等插件复用。  ## How could it be?  建议参考 APISIX 的 `real-ip` 插件，讨论在 Higress 中提供统一的 `real-ip` 能力，例如：  - 支持从连接对端或配置的请求头获取 IP。 - 对包含多个地址的请求头，支持按右侧深度选取，或配置可信代理 IP/CIDR，从右向左跳过可信代理并选取第一个不可信地址。 - 使用可信代理链时先验证连接对端；对端不可信时不信任其转发头。明确缺失、无效地址和无法确定来源时的处理方式。 - 让 IP 限制、地域识别和按 IP 限流等插件能够复用计算结果；已有插件配置和默认行为保持兼容，新策略显式启用。  希望社区讨论独立插件是否适合，以及应如何在 Envoy/Proxy-Wasm 中安全地共享结果、保证执行顺序和防止请求头伪造。具体实现方式需要先验证，不预设一定可以修改 Envoy 的来源地址。  插件执行顺序也需要纳入设计：现有文档中 `geo-ip` 为 `AUTHN` / 440，`ip-restriction` 为 `AUTHN` / 210，`ai-token-ratelimit` 和 `cluster-key-rate-limit` 分别为默认阶段 / 600 和 20。建议初步考虑将 `real-ip` 放在 `AUTHN` 阶段、优先级设为 500，使其在这些默认配置下先于上述消费者执行；具体值需结合其他插件、用户自定义排序及真实 Envoy 过滤器链验证。同一阶段优先级越大越靠前，跨阶段先按阶段排序。  右侧深度依赖固定且正确配置的代理层数；可信代理链依赖对端识别准确、可信代理正确维护转发头，且需要防止绕过这些代理。选出的地址是可信链能够确定的来源，未必是最终用户设备。  ## Oth
+- **Issue #5466** (2026-11-30): **chore: prepare plugin snapshot 2.2.8**
+  *Symptoms*: Immutable candidate snapshot; review VERSION edits and digest provenance.
+  **Post-Mortem & Fix Analysis**:
+  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/higress-group/higress?pullRequest=5466) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/higress-group/higress?pullRequest=5466) before we can accept your contribution.<br/><hr/>**higress-release-bot** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/higress-group/higress?pullRequest=5466) it.</sub>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,1084 +1773,687 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c4c537f3` (2026-11-24)
-**Commit Message**: fix(release): run C++ candidate native tests in pinned builder
+### Incident Patch 1: `d3e88b54` (2026-11-30)
+**Commit Message**: chore: retire cpp-hotfix release write path (#5464)
 
-Squash merge authorized for the non-public candidate acceptance path. C++ native tests now run in the digest-pinned builder from plugins/wasm-cpp/Dockerfile in both prepare and preparation-PR validation; host Bazel is rejected by contract tests. Public promotion, tags, and production pins remain unchanged and unauthorized.
+Signed-off-by: johnlanni <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/prepare-plugin-release.yaml` (modified, +11/-1)
+**File**: `.github/workflows/cpp-hotfix-release-contract.yaml` (removed, +0/-129)
 ```diff
-@@ -277,7 +277,17 @@ jobs:
-                 make -C plugins/wasm-rust PLUGIN_NAME="$build_name" test build
-                 ;;
-               cpp)
--                (cd plugins/wasm-cpp && bazel test --test_output=errors "//extensions/$build_name:${build_name}_test")
-+                local builder
-+                builder="$(sed -n 's/^ARG BUILDER=//p' plugins/wasm-cpp/Dockerfile)"
-+                case "$builder" in
-+                  *@sha256:*) ;;
-+                  *) echo 'Builder must be pinned by digest' >&2; return 1 ;;
-+                esac
-+                docker run --rm \
-+                  -v "$GITHUB_WORKSPACE/plugins/wasm-cpp:/workspace" \
-+                  -w /workspace \
-+                  "$builder" \
-+                  bash -euo pipefail -c 'bazel test --test_output=errors "//extensions/$1:$1_test"' -- "$build_name"
-                 make -C plugins/wasm-cpp PLUGIN_NAME="$build_name" build
-                 ;;
-               *) echo "unsupported planned implementation: $implementation" >&2; return 1 ;;
+@@ -1,129 +0,0 @@
+-# Copyright 2026 Higress Authors
+-#
+-# Licensed under the Apache License, Version 2.0 (the "License");
+-# you may not use this file except in compliance with the License.
+-# You may obtain a copy of the License at
+-#
+-#     http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing, software
+-# distributed under the License is distributed on an "AS IS" BASIS,
+-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-# See the License for the specific language governing permissions and
+-# limitations under the License.
+-
+-name: C++ Hotfix Release Contract
+-
+-on:
+-  pull_request:
+-    paths:
+-      - .github/workflows/cpp-hotfix-release-contract.yaml
+-      - .github/workflows/prepare-plugin-release.yaml
+-      - .github/workflows/promote-plugin-release.yaml
+-      - .github/workflows/validate-plugin-preparation-pr.yaml
+-      - plugins/release/catalog.json
+-      - tools/plugin-release/**
+-  workflow_dispatch:
+-    inputs:
+-      target_ref:
+-        description: "Exact full 40-hex Higress commit to verify"
+-        required: true
+-        type: string
+-      plugin_server_ref:
+-        description: "Exact full 40-hex plugin-server commit for the history contract"
+-        required: true
+-        type: string
+-
+-permissions:
+-  contents: read
+-
+-concurrency:
+-  group: cpp-hotfix-release-contract-${{ github.event.pull_request.head.sha || inputs.target_ref || github.sha }}
+-  cancel-in-progress: false
+-
+-jobs:
+-  contract:
+-    name: ${{ github.event_name == 'workflow_dispatch' && 'Two-SHA release and history contract' || 'Higress release contract only' }}
+-    runs-on: ubuntu-22.04
+-    steps:
+-      - name: Validate immutable source inputs
+-        env:
+-          EXPECTED_HEAD: ${{ inputs.target_ref || github.event.pull_request.head.sha }}
+-          PLUGIN_SERVER_REF: ${{ inputs.plugin_server_ref }}
+-          EVENT_NAME: ${{ github.event_name }}
+-        run: |
+-          set -euo pipefail
+-          [[ "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]]
+-          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+-            [[ "$PLUGIN_SERVER_REF" =~ ^[0-9a-f]{40}$ ]]
+-          fi
+-      - name: Check out exact Higress source
+-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+-        with:
+-          ref: ${{ inputs.target_ref || github.event.pull_request.head.sha }}
+-          fetch-depth: 0
+-          persist-credentials: false
+-      - name: Record exact source identities
+-        env:
+-          EXPECTED_HEAD: ${{ inputs.target_ref || github.event.pull_request.head.sha }}
+-        run: |
+-          set -euo pipefail
+-          mkdir -p /tmp/cpp-hotfix-contract
+-          [[ "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]]
+-          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+-          printf 'higress=%s\n' "$EXPECTED_HEAD" | tee /tmp/cpp-hotfix-contract/source-commits.txt
+-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+-        with:
+-          go-version: "1.24.0"
+-      - name: Verify formatting and release contracts
+-        env:
+-          CPP_HOTFIX_CONTRACT_EVIDENCE: /tmp/cpp-hotfix-contract/step-body-spy
+-        run: |
+-          set -euo pipefail
+-          cd tools/plugin-release
+-          unformatted=$(gofmt -l .)
+-          test -z "$unformatted" || { printf 'gofmt required:\n%s\n' "$unformatted"; exit 1; }
+-          GOMAXPROCS=1 go test -v -p 1 -count=1 ./... 2>&1 | tee /tmp/cpp-hotfix-contract/go-test.log
+-          go run . validate-catalog --root ../.. --catalog ../../plugins/release/catalog.json 2>&1 | tee /tmp/cpp-hotfix-contract/validate-catalog.log
+-      - name: Check out requested plugin-server source
+-        if: ${{ github.event_name == 'workflow_dispatch' }}
+-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+-        with:
+-          repository: higress-group/plugin-server
+-          ref: ${{ inputs.plugin_server_ref }}
+-          path: plugin-server
+-          fetch-depth: 0
+-          persist-credentials: false
+-      - name: Verify plugin-server history contract
+-        if: ${{ github.event_name == 'workflow_dispatch' }}
+-        env:
+-          PLUGIN_SERVER_REF: ${{ inputs.plugin_server_ref }}
+-        run: |
+-          set -euo pipefail
+-          cd plugin-server
+-          [[ "$PLUGIN_SERVER_REF" =~ ^[0-9a-f]{40}$ ]]
+-          test "$(git rev-parse HEAD)" = "$PLUGIN_SERVER_REF"
+-          printf 'plugin-server=%s\n' "$(git rev-parse HEAD)" | tee -a /tmp/cpp-hotfix-contract/source-commits.txt
+-          python3 -m unittest -v test_pull_plugins.py 2>&1 | tee /tmp/cpp-hotfix-contract/plugin-server-test.log
+-      - name: Record non-production boundaries
+-        env:
+-          EVENT_NAME: ${{ github.event_name }}
+-        run: |
+-          set -euo pipefail
+-          {
+-            if [ "$EVENT_NAME" = workflow_dispatch ]; then
+-              echo "Two exact SHA contract: source-commits.txt binds both verified check
 ```
 
-**File**: `.github/workflows/validate-plugin-preparation-pr.yaml` (modified, +11/-1)
+**File**: `.github/workflows/plugin-release-contracts.yaml` (modified, +14/-3)
 ```diff
-@@ -107,7 +107,17 @@ jobs:
-                 make -C plugins/wasm-rust PLUGIN_NAME="$build_name" test build
-                 ;;
-               cpp)
--                (cd plugins/wasm-cpp && bazel test --test_output=errors "//extensions/$build_name:${build_name}_test")
-+                local builder
-+                builder="$(sed -n 's/^ARG BUILDER=//p' plugins/wasm-cpp/Dockerfile)"
-+                case "$builder" in
-+                  *@sha256:*) ;;
-+                  *) echo 'Builder must be pinned by digest' >&2; return 1 ;;
-+                esac
-+                docker run --rm \
-+                  -v "$GITHUB_WORKSPACE/plugins/wasm-cpp:/workspace" \
-+                  -w /workspace \
-+                  "$builder" \
-+                  bash -euo pipefail -c 'bazel test --test_output=errors "//extensions/$1:$1_test"' -- "$build_name"
-                 make -C plugins/wasm-cpp PLUGIN_NAME="$build_name" build
-                 ;;
-               *) echo "unsupported planned implementation: $implementation" >&2; return 1 ;;
+@@ -74,10 +74,15 @@ jobs:
+         run: |
+           set -euo pipefail
+           baseline=bfdb58a428eed22ccbcb32634841a0fb7264de90
+-          path=tools/plugin-release/managed_bindings.go
++          path="$GITHUB_WORKSPACE/tools/plugin-release/managed_bindings.go"
+           cp "$path" /tmp/managed-bindings-fixed.go
+           trap 'cp /tmp/managed-bindings-fixed.go "$path"; rm -f /tmp/managed-bindings-fixed.go' EXIT
+-          git show "$baseline:$path" > "$path"
++          git show "$baseline:tools/plugin-release/managed_bindings.go" > "$path"
++          # Adapt only the pinned source to the current import API and equivalent version constant.
++          sed -i \
++            -e 's/original, err := loadCandidateImport/_, original, err := loadCandidateImport/g' \
++            -e 's/cpp[A-Za-z]*Version/legacyCPPImportVersion/g' \
++            "$path"
+           printf 'baseline=%s\nfixed=%s\n' "$baseline" "$EXPECTED_HEAD" > out/release-contracts/history-strip-baseline.txt
+           cd tools/plugin-release
+           if timeout 5m go test -p 1 -parallel 1 -count=1 -run '^TestManagedHistoryCannotDowngradeToLegacyByDeletingAllNewFields$' ./... > ../../out/release-contracts/history-strip-baseline.log 2>&1; then
+@@ -97,6 +102,11 @@ jobs:
+           cp "$path" /tmp/managed-bindings-adoption-fixed.go
+           trap 'cp /tmp/managed-bindings-adoption-fixed.go "$path"; rm -f /tmp/managed-bindings-adoption-fixed.go' EXIT
+           git show "$baseline:tools/plugin-release/managed_bindings.go" > "$path"
++          # Adapt only the pinned source to the current import API and equivalent version constant.
++          sed -i \
++            -e 's/original, err := loadCandidateImport/_, original, err := loadCandidateImport/g' \
++            -e 's/cpp[A-Za-z]*Version/legacyCPPImportVersion/g' \
++            "$path"
+           printf 'baseline=%s\nfixed=%s\n' "$baseline" "$EXPECTED_HEAD" > out/release-contracts/first-adoption-baseline.txt
+           cd tools/plugin-release
+           for mutation in structured-evidence active-cpp-catalog; do
+@@ -106,9 +116,10 @@ jobs:
+           done
+           grep -F 'stripped first structured evidence entered legacy compatibility' ../../out/release-contracts/first-adoption-structured-evidence-baseline.log
+           grep -F 'active C++ catalog entered legacy compatibility without import bindings' ../../out/release-contracts/first-adoption-active-cpp-catalog-baseline.log
++          cd ../..
+           cp /tmp/managed-bindings-adoption-fixed.go "$path"
+           git diff --exit-code -- "$path"
+-          printf 'structured-evidence=red/green; active-cpp-catalog=red/green\n' > ../../out/release-contracts/first-adoption-red-green.txt
++          printf 'structured-evidence=red/green; active-cpp-catalog=red/green\n' > out/release-contracts/first-adoption-red-green.txt
+       - name: Hash evidence
+         if: always()
+         run: cd out/release-contracts && sha256sum * > SHA256SUMS
 ```
 
-**File**: `tools/plugin-release/hotfix_workflow_contract_test.go` (modified, +30/-2)
+**File**: `.github/workflows/prepare-plugin-release.yaml` (modified, +10/-54)
 ```diff
-@@ -30,7 +30,6 @@ func TestCPPHotfixPrepareUsesStableInterfaceAndSeparateReleaseID(t *testing.T) {
- 		"render-snapshot --catalog",
- 		"args+=(--mode=cpp-hotfix)",
- 		"release_id=cpp-hotfix-2.0.1",
--		`bazel test --test_output=errors "//extensions/$build_name:${build_name}_test"`,
- 		`make -C plugins/wasm-cpp PLUGIN_NAME="$build_name" build`,
- 		`test "$(git rev-parse refs/remotes/origin/main)" = "$TARGET_REF"`,
- 	} {
-@@ -42,13 +41,42 @@ func TestCPPHotfixPrepareUsesStableInterfaceAndSeparateReleaseID(t *testing.T) {
- 		t.Fatal("prepare workflow contains an out-of-scope C++ plugin")
- 	}
- 	validate := mustWorkflow(t, "validate-plugin-preparation-pr.yaml")
--	for _, required := range []string{"cpp-hotfix-2.0.1", "args+=(--mode=cpp-hotfix)", `bazel test --test_output=errors "//extensions/$build_name:${build_name}_test"`} {
-+	for _, required := range []string{"cpp-hotfix-2.0.1", "args+=(--mode=cpp-hotfix)"} {
- 		if !strings.Contains(validate, required) {
- 			t.Fatalf("preparation validation workflow lacks %q", required)
- 		}
- 	}
- }
- 
-+func TestCPPReleaseNativeTestsUsePinnedBuilder(t *testing.T) {
-+	for _, name := range []string{"prepare-plugin-release.yaml", "validate-plugin-preparation-pr.yaml"} {
-+		t.Run(name, func(t *testing.T) {
-+			workflow := mustWorkflow(t, name)
-+			build := workflowShellContract(t, name, "plugin-build-contract")
-+			for _, required := range []string{
-+				`builder="$(sed -n 's/^ARG BUILDER=//p' plugins/wasm-cpp/Dockerfile)"`,
-+				`case "$builder" in
-+                  *@sha256:*) ;;
-+                  *) echo 'Builder must be pinned by digest' >&2; return 1 ;;
-+                esac`,
-+				`docker run --rm \
-+                  -v "$GITHUB_WORKSPACE/plugins/wasm-cpp:/workspace" \
-+                  -w /workspace \
-+                  "$builder" \
-+                  bash -euo pipefail -c 'bazel test --test_output=errors "//extensions/$1:$1_test"' -- "$build_name"`,
-+				`make -C plugins/wasm-cpp PLUGIN_NAME="$build_name" build`,
-+			} {
-+				if !strings.Contains(build, required) {
-+					t.Fatalf("%s build contract lacks %q", name, required)
-+				}
-+			}
-+			if strings.Contains(workflow, "(cd plugins/wasm-cpp && bazel test") {
-+				t.Fatalf("%s still runs native C++ tests with host bazel", name)
-+			}
-+		})
-+	}
-+}
-+
- func TestCPPHotfixPromotionIsDryRunOnlyAndHashesRawBytes(t *testing.T) {
- 	promote := mustWorkflow(t, "promote-plugin-release.yaml")
- 	for _, required := range []string{
-```
-
----
-
-### Incident Patch 2: `0036e349` (2026-11-24)
-**Commit Message**: feat: add restricted C++ 2.0.1 hotfix release adapter
-
-Squash merge authorized by maintainer for non-public release acceptance. Exact head 3ff6e7d772a22a7b3d067a8e873de70fe5660224; required checks and C++ Hotfix Release Contract passed after freezing the pre-rebase regression baseline as testdata. Public 2.0.1/latest promotion remains disabled and separately unauthorized.
-
-**File**: `.github/workflows/cpp-hotfix-release-contract.yaml` (added, +129/-0)
-```diff
-@@ -0,0 +1,129 @@
-+# Copyright 2026 Higress Authors
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#     http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+
-+name: C++ Hotfix Release Contract
-+
-+on:
-+  pull_request:
-+    paths:
-+      - .github/workflows/cpp-hotfix-release-contract.yaml
-+      - .github/workflows/prepare-plugin-release.yaml
-+      - .github/workflows/promote-plugin-release.yaml
-+      - .github/workflows/validate-plugin-preparation-pr.yaml
-+      - plugins/release/catalog.json
-+      - tools/plugin-release/**
-+  workflow_dispatch:
-+    inputs:
-+      target_ref:
-+        description: "Exact full 40-hex Higress commit to verify"
-+        required: true
-+        type: string
-+      plugin_server_ref:
-+        description: "Exact full 40-hex plugin-server commit for the history contract"
-+        required: true
-+        type: string
-+
-+permissions:
-+  contents: read
-+
-+concurrency:
-+  group: cpp-hotfix-release-contract-${{ github.event.pull_request.head.sha || inputs.target_ref || github.sha }}
-+  cancel-in-progress: false
-+
-+jobs:
-+  contract:
-+    name: ${{ github.event_name == 'workflow_dispatch' && 'Two-SHA release and history contract' || 'Higress release contract only' }}
-+    runs-on: ubuntu-22.04
-+    steps:
-+      - name: Validate immutable source inputs
-+        env:
-+          EXPECTED_HEAD: ${{ inputs.target_ref || github.event.pull_request.head.sha }}
-+          PLUGIN_SERVER_REF: ${{ inputs.plugin_server_ref }}
-+          EVENT_NAME: ${{ github.event_name }}
-+        run: |
-+          set -euo pipefail
-+          [[ "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]]
-+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
-+            [[ "$PLUGIN_SERVER_REF" =~ ^[0-9a-f]{40}$ ]]
-+          fi
-+      - name: Check out exact Higress source
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+        with:
-+          ref: ${{ inputs.target_ref || github.event.pull_request.head.sha }}
-+          fetch-depth: 0
-+          persist-credentials: false
-+      - name: Record exact source identities
-+        env:
-+          EXPECTED_HEAD: ${{ inputs.target_ref || github.event.pull_request.head.sha }}
-+        run: |
-+          set -euo pipefail
-+          mkdir -p /tmp/cpp-hotfix-contract
-+          [[ "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]]
-+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
-+          printf 'higress=%s\n' "$EXPECTED_HEAD" | tee /tmp/cpp-hotfix-contract/source-commits.txt
-+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
-+        with:
-+          go-version: "1.24.0"
-+      - name: Verify formatting and release contracts
-+        env:
-+          CPP_HOTFIX_CONTRACT_EVIDENCE: /tmp/cpp-hotfix-contract/step-body-spy
-+        run: |
-+          set -euo pipefail
-+          cd tools/plugin-release
-+          unformatted=$(gofmt -l .)
-+          test -z "$unformatted" || { printf 'gofmt required:\n%s\n' "$unformatted"; exit 1; }
-+          GOMAXPROCS=1 go test -v -p 1 -count=1 ./... 2>&1 | tee /tmp/cpp-hotfix-contract/go-test.log
-+          go run . validate-catalog --root ../.. --catalog ../../plugins/release/catalog.json 2>&1 | tee /tmp/cpp-hotfix-contract/validate-catalog.log
-+      - name: Check out requested plugin-server source
-+        if: ${{ github.event_name == 'workflow_dispatch' }}
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+        with:
-+          repository: higress-group/plugin-server
-+          ref: ${{ inputs.plugin_server_ref }}
-+          path: plugin-server
-+          fetch-depth: 0
-+          persist-credentials: false
-+      - name: Verify plugin-server history contract
-+        if: ${{ github.event_name == 'workflow_dispatch' }}
-+        env:
-+          PLUGIN_SERVER_REF: ${{ inputs.plugin_server_ref }}
-+        run: |
-+          set -euo pipefail
-+          cd plugin-server
-+          [[ "$PLUGIN_SERVER_REF" =~ ^[0-9a-f]{40}$ ]]
-+          test "$(git rev-parse HEAD)" = "$PLUGIN_SERVER_REF"
-+          printf 'plugin-server=%s\n' "$(git rev-parse HEAD)" | tee -a /tmp/cpp-hotfix-contract/source-commits.txt
-+          python3 -m unittest -v test_pull_plugins.py 2>&1 | tee /tmp/cpp-hotfix-contract/plugin-server-test.log
-+      - name: Record non-production boundaries
-+        env:
-+          EVENT_NAME: ${{ github.event_name }}
-+        run: |
-+          set -euo pipefail
-+          {
-+            if [ "$EVENT_NAME" = workflow_dispatch ]; then
-+              echo "Two exact SHA contract: source-commits.txt binds both verified check
-```
-
-**File**: `.github/workflows/prepare-plugin-release.yaml` (modified, +74/-11)
-```diff
-@@ -3,6 +3,14 @@ name: Prepare Immutable Plugin Release
+@@ -3,14 +3,6 @@ name: Prepare Immutable Plugin Release
  on:
    workflow_dispatch:
      inputs:
-+      release_mode:
-+        description: "Ordinary managed release or the restricted nine-plugin C++ hotfix"
-+        required: true
-+        default: "standard"
-+        type: choice
-+        options:
-+          - standard
-+          - cpp-hotfix
+-      release_mode:
+-        description: "Ordinary managed release or the restricted nine-plugin C++ hotfix"
+-        required: true
+-        default: "standard"
+-        type: choice
+-        options:
+-          - standard
+-          - cpp-hotfix
        gateway_version:
          description: "Stable Higress version for the reviewed preparation PR"
          required: true
-@@ -38,7 +46,22 @@ concurrency:
-   cancel-in-progress: false
- 
- jobs:
-+  input-guard:
-+    runs-on: ubuntu-22.04
-+    steps:
-+      - name: Reject disabled hotfix candidate preparation
-+        env:
-+          RELEASE_MODE: ${{ inputs.release_mode }}
-+          DRY_RUN: ${{ inputs.dry_run }}
-+        run: |
-+          set -euo pipefail
-+          if [ "$RELEASE_MODE" = cpp-hotfix ] && [ "$DRY_RUN" != true ]; then
-+            echo "cpp-hotfix is dry-run-only; candidate preparation is pending separate authorization" >&2
-+            exit 1
-+          fi
-+
-   preflight:
-+    needs: input-guard
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-@@ -49,6 +72,7 @@ jobs:
+@@ -65,7 +57,6 @@ jobs:
          with:
            version: 1.2.3
        - name: Preflight ORAS public manifest resolution
-+        if: ${{ inputs.release_mode != 'cpp-hotfix' }}
+-        if: ${{ inputs.release_mode != 'cpp-hotfix' }}
          env:
            TARGET_REF: ${{ inputs.target_ref }}
          run: |
-@@ -148,6 +172,7 @@ jobs:
+@@ -165,7 +156,6 @@ jobs:
            version: 1.2.3
        - name: Validate immutable inputs
          env:
-+          RELEASE_MODE: ${{ inputs.release_mode }}
+-          RELEASE_MODE: ${{ inputs.release_mode }}
            GATEWAY_VERSION: ${{ inputs.gateway_version }}
            TARGET_REF: ${{ inputs.target_ref }}
            PREVIOUS: ${{ inputs.previous_snapshot }}
-@@ -160,7 +185,12 @@ jobs:
-           test "$(git rev-parse HEAD)" = "$TARGET_REF"
-           git fetch --no-tags origin main
-           test "$(git rev-parse refs/remotes/origin/main)" = "$TARGET_REF"
--          if [ -n "$PREVIOUS" ]; then
-+          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
-+            test -z "$PREVIOUS"
-+            test -z "$BOOTSTRAP_BASE"
-+            test "$OVERRIDES" = '{}'
-+            git merge-base --is-ancestor 392b64e8cce43e63d3207f00ba5c8fe2ff8921d9 "$TARGET_REF"
-+          elif [ -n "$PREVIOUS" ]; then
+@@ -189,13 +179,7 @@ jobs:
+             git ls-files --error-unmatch -- "$manifest" >/dev/null
+             test -f "$manifest"; test ! -L "$manifest"
+           done
+-          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
+-            test -z "$CANDIDATE_IMPORT"; test -z "$HISTORY_IMPORT"
+-            test -z "$PREVIOUS"
+-            test -z "$BOOTSTRAP_BASE"
+-            test "$OVERRIDES" = '{}'
+-            git merge-base --is-ancestor 392b64e8cce43e63d3207f00ba5c8fe2ff8921d9 "$TARGET_REF"
+-          elif [ -n "$PREVIOUS" ]; then
++          if [ -n "$PREVIOUS" ]; then
              [[ "$PREVIOUS" =~ ^plugins/release/snapshots/[0-9]+\.[0-9]+\.[0-9]+\.json$ ]]
              test -f "$PREVIOUS"
              test -z "$BOOTSTRAP_BASE"
-@@ -174,6 +204,7 @@ jobs:
+@@ -209,7 +193,6 @@ jobs:
            printf '%s' "$OVERRIDES" | jq -Rse -cS 'fromjson | if type == "object" and all(to_entries[]; (.key | test("^[a-z0-9][a-z0-9._-]*$")) and (.value | type == "string" and test("^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"))) then . else error("version_overrides must map safe logical plugin IDs to stable SemVer strings") end' > /tmp/overrides.json
        - name: Validate catalog and deterministically plan
          env:
-+          RELEASE_MODE: ${{ inputs.release_mode }}
+-          RELEASE_MODE: ${{ inputs.release_mode }}
            GATEWAY_VERSION: ${{ inputs.gateway_version }}
            TARGET_REF: ${{ inputs.target_ref }}
            PREVIOUS: ${{ inputs.previous_snapshot }}
-@@ -186,7 +217,11 @@ jobs:
+@@ -226,11 +209,8 @@ jobs:
            source tools/hack/oras-retry.sh
            (cd tools/plugin-release && go run . validate-catalog --root ../.. --catalog ../../plugins/release/catalog.json)
-           mkdir -p plugins/release/snapshots plugins/release/plans plugins/release/evidence plugins/release/bootstrap-evidence
--          if [ -z "$PREVIOUS" ]; then
-+          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
-+            release_id=cpp-hotfix-2.0.1
-+            (cd tools/plugin-release && go run . plan --mode=cpp-hotfix --root ../.. --catalog ../../plugins/release/catalog.json --gateway-version "$GATEWAY_VERSION" --target "$TARGET_REF" --base 392b64e8cce43e63d3207f00ba5c8fe2ff8921d9 --output /tmp/plan.json)
-+          elif [ -z "$PREVIOUS" ]; then
-+            release_id="$GATEWAY_VERSION"
+           mkdir -p plugins/release/snapshots plugins/release/plans plugins/release/evidence plugins/release/bootstrap-evidence plugins/release/imports
+-          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
+-            release_id=cpp-hotfix-2.0.1
+-            (cd tools/plugin-release && go run . plan --mode=cpp-hotfix --root ../.. --catalog ../../plugins/release/catalog.json --gateway-version "$GATEWAY_VERSION" --target "$TARGET_REF" --base 392b64e8cce43e63d3207f00ba5c8fe2ff8921d9 --output /tmp/plan.json)
+-          elif [ -z "$PREVIOUS" ]; then
+-            release_id="$GATEWAY_VERSION"
++          release_id="$GATEWAY_VERSION"
++          if [ -z "$PREVIOUS" ]; then
              # The bootstrap capture resolves the complete public catalog
              # read-only. A 401/403 there is an authorization/configuration
              # error, never an absent artifact. Reuse the existing protected
-@@ -203,10 +238,11 @@ jobs:
+@@ -248,7 +228,6 @@ jobs:
              (cd tools/plugin-release && go run . "${args[@]}")
              cp /tmp/bootstrap-evidence.json "plugins/release/bootstrap-evidence/$GATEWAY_VERSION.json"
            else
-+            release_id="$GATEWAY_VERSION"
+-            release_id="$GATEWAY_VERSION"
              args=(plan --root ../.. --catalog ../../plugins/release/catalog.json --gateway-version "$GATEWAY_VERSION" --target "$TARGET_REF" --overrides /tmp/overrides.json --output /tmp/plan.json --previous "../../$PREVIOUS")
+             if [ -n "$CANDIDATE_IMPORT" ]; then args+=(--candidate-import "$CANDIDATE_IMPORT" --history-import "$HISTORY_IMPORT"); fi
              (cd tools/plugin-release && go run . "${args[@]}")
-           fi
--          cp /tmp/plan.json "plugins/release/plans/$GATEWAY_VERSION.json"
-+          cp /tmp/plan.json "plugins/release/plans/$release_id.json"
-           sha256sum /tmp/plan.json | tee -a "$GITHUB_STEP_SUMMARY"
-       - name: Confirm dry-run boundary
-         i
+@@ -283,7 +262,6 @@ jobs:
+           REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+           REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+           GATEWAY_VERSION: ${{ inputs.gateway_version }}
+-          RELEASE_MODE: ${{ inputs.release_mode }}
+         run: |
+           set -euo pipefail
+           source tools/hack/oras-retry.sh
+@@ -539,11 +517,9 @@ jobs:
+             digest=$(resolve_or_build_candidate "$candidate" "$implementation" "$source" "$build_name" "$source_commit" "$version" "$input_hash" /tmp/plugin-release-prepare)
+             jq --arg id "$id" --arg ref "${candidate%@*}@$digest" --arg digest "$digest" --arg commit "$source_commit" --arg hash "$input_hash" '.plugins[$id]={candidateRef:$ref,digest:$digest,sourceCommit:$com
 ```
 
-**File**: `.github/workflows/promote-plugin-release.yaml` (modified, +58/-26)
+**File**: `.github/workflows/promote-plugin-release.yaml` (modified, +5/-47)
 ```diff
-@@ -3,6 +3,14 @@ name: Promote Immutable Plugin Release
+@@ -3,14 +3,6 @@ name: Promote Immutable Plugin Release
  on:
    workflow_dispatch:
      inputs:
-+      release_mode:
-+        description: "Ordinary managed release or restricted C++ version-only hotfix"
-+        required: true
-+        default: "standard"
-+        type: choice
-+        options:
-+          - standard
-+          - cpp-hotfix
+-      release_mode:
+-        description: "Ordinary managed release or restricted C++ version-only hotfix"
+-        required: true
+-        default: "standard"
+-        type: choice
+-        options:
+-          - standard
+-          - cpp-hotfix
        source_commit:
          description: "Exact merged preparation commit"
          required: true
-@@ -37,7 +45,22 @@ concurrency:
-   cancel-in-progress: false
- 
- jobs:
-+  input-guard:
-+    runs-on: ubuntu-22.04
-+    steps:
-+      - name: Reject disabled hotfix public promotion
-+        env:
-+          RELEASE_MODE: ${{ inputs.release_mode }}
-+          DRY_RUN: ${{ inputs.dry_run }}
-+        run: |
-+          set -euo pipefail
-+          if [ "$RELEASE_MODE" = cpp-hotfix ] && [ "$DRY_RUN" != true ]; then
-+            echo "cpp-hotfix is dry-run-only; public promotion is pending separate authorization" >&2
-+            exit 1
-+          fi
-+
-   verify-and-promote:
-+    needs: input-guard
-     runs-on: ubuntu-latest
-     # No environment gate: the human approval for this phase is the merged
-     # preparation PR labeled release/<gateway_version>, verified by the first
-@@ -55,14 +78,25 @@ jobs:
-           GH_TOKEN: ${{ github.token }}
-           SOURCE_COMMIT: ${{ inputs.source_commit }}
-           SNAPSHOT_PATH: ${{ inputs.snapshot_path }}
-+          RELEASE_MODE: ${{ inputs.release_mode }}
-+          ADOPT_UNANNOTATED_LATEST: ${{ inputs.adopt_unannotated_latest }}
-         run: |
-           set -euo pipefail
-           # BEGIN promotion-authorization-contract
-+          RELEASE_MODE="${RELEASE_MODE:-standard}"
-+          ADOPT_UNANNOTATED_LATEST="${ADOPT_UNANNOTATED_LATEST:-false}"
-           [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
--          [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/([0-9]+\.[0-9]+\.[0-9]+)\.json$ ]]
--          gateway_version="${BASH_REMATCH[1]}"
-+          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
-+            test "$SNAPSHOT_PATH" = plugins/release/snapshots/cpp-hotfix-2.0.1.json
-+            test "$ADOPT_UNANNOTATED_LATEST" = false
-+            release_id=cpp-hotfix-2.0.1
-+          else
-+            [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/([0-9]+\.[0-9]+\.[0-9]+)\.json$ ]]
-+            release_id="${BASH_REMATCH[1]}"
-+            test "$(jq -er .gatewayVersion "$SNAPSHOT_PATH")" = "$release_id"
-+          fi
-+          gateway_version=$(jq -er .gatewayVersion "$SNAPSHOT_PATH")
-           test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
--          test "$(jq -er .gatewayVersion "$SNAPSHOT_PATH")" = "$gateway_version"
-           # snapshot.sourceCommit is the exact main/code-freeze commit the
-           # preparation PR was generated from, so the merged commit promote was
-           # given must descend from it.
-@@ -77,7 +111,7 @@ jobs:
-             echo "promotion is not authorized: $SOURCE_COMMIT is not reachable from main, so no preparation PR was merged at it" >&2
-             exit 1
-           fi
--          label="release/$gateway_version"
-+          label="release/$release_id"
-           # Authorization rests on immutable merge evidence: exactly one PR
-           # merged into main at source_commit carrying the release label a
-           # maintainer set. PR authorship metadata (author login, branch name,
-@@ -92,7 +126,7 @@ jobs:
-           ' <<<"$pulls")
-           candidate_count=$(jq -r 'length' <<<"$candidates")
-           if [ "$candidate_count" != 1 ]; then
--            echo "promotion is not authorized: expected exactly one PR merged into main at $SOURCE_COMMIT, found $candidate_count; review and merge the preparation PR for $gateway_version, then re-run promote" >&2
-+            echo "promotion is not authorized: expected exactly one PR merged into main at $SOURCE_COMMIT, found $candidate_count; review and merge the preparation PR for $release_id, then re-run promote" >&2
-             exit 1
-           fi
-           pr_number=$(jq -r '.[0].number // ""' <<<"$candidates")
-@@ -104,7 +138,7 @@ jobs:
-             echo "promotion is not authorized: preparation PR #$pr_number does not carry the label $label that authorizes this release" >&2
-             exit 1
-           fi
--          echo "Promotion of $gateway_version authorized by merged preparation PR #$pr_number (label $label) at $SOURCE_COMMIT." >> "$GITHUB_STEP_SUMMARY"
-+          echo "Promotion of $release_id authorized by merged preparation PR #$pr_number (label $label) at $SOURCE_COMMIT." >> "$GITHUB_STEP_SUMMARY"
-           # END promotion-authorization-contract
-       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
-         with:
-@@ -117,25 +151,23 @@ jobs:
-           SOURCE_COMMIT: ${{ inputs.source_commit }}
-           SNAPSHOT_PATH: ${{ inputs.snapshot_path }}
-           SNAPSHOT_SHA256: ${{ inputs.snapshot_sha256 }}
-+          RELEASE_MODE: ${{ inputs.release_mode }}
-         run: |
-           set -euo pipefail
-+          RELEASE_MO
-```
-
-**File**: `.github/workflows/validate-plugin-preparation-pr.yaml` (modified, +13/-4)
-```diff
-@@ -6,6 +6,7 @@ on:
-       - 'plugins/release/**'
-       - 'plugins/wasm-go/extensions/**'
-       - 'plugins/wasm-rust/extensions/**'
-+      - 'plugins/wasm-cpp/extensions/**'
- 
- permissions:
-   contents: read
-@@ -32,16 +33,18 @@ jobs:
-         run: |
-           set -euo pipefail
-           (cd tools/plugin-release && go test ./... && go run . validate-catalog --root ../.. --catalog ../../plugins/release/catalog.json)
--          git diff --name-only "$BASE_SHA" "$GITHUB_SHA" | grep -E '^plugins/release/snapshots/[0-9]+\.[0-9]+\.[0-9]+\.json$' > /tmp/changed-snapshots || true
-+          git diff --name-only "$BASE_SHA" "$GITHUB_SHA" | grep -E '^plugins/release/snapshots/([0-9]+\.[0-9]+\.[0-9]+|cpp-hotfix-2\.0\.1)\.json$' > /tmp/changed-snapshots || true
-           test -s /tmp/changed-snapshots || { echo "No snapshot changed; catalog-only validation complete."; exit 0; }
-           while read -r snapshot; do
-             mode=$(jq -r .provenanceMode "$snapshot")
-             source=$(jq -r .sourceCommit "$snapshot")
-             gateway=$(jq -r .gatewayVersion "$snapshot")
-             case "$mode" in
-               candidate | mixed)
--                plan="plugins/release/plans/$gateway.json"
--                evidence="plugins/release/evidence/$gateway.json"
-+                release_id="$gateway"
-+                if [ "$snapshot" = plugins/release/snapshots/cpp-hotfix-2.0.1.json ]; then release_id=cpp-hotfix-2.0.1; fi
-+                plan="plugins/release/plans/$release_id.json"
-+                evidence="plugins/release/evidence/$release_id.json"
-                 test -f "$plan"; test -f "$evidence"
-                 test "$(jq -r .sourceCommit "$plan")" = "$source"
-                 test "$(jq -r .planId "$plan")" = "$(jq -r .planId "$snapshot")"
-@@ -60,7 +63,9 @@ jobs:
-                   )' "$snapshot" >/dev/null
-                 args=(verify-snapshot --root ../.. --catalog ../../plugins/release/catalog.json --snapshot "../../$snapshot" --plan "../../$plan" --expected-source "$source" --committed-source "$GITHUB_SHA" --resolve --oci-source candidate)
-                 marker=$(jq -r '.bootstrapEvidence.path // empty' "$snapshot")
--                if [ -n "$marker" ]; then
-+                if [ "$release_id" = cpp-hotfix-2.0.1 ]; then
-+                  args+=(--mode=cpp-hotfix)
-+                elif [ -n "$marker" ]; then
-                   # First managed release: bootstrap mode is explicit snapshot
-                   # provenance, never inferred from a missing previous-snapshot
-                   # file. The release tool recomputes the committed evidence
-@@ -101,6 +106,10 @@ jobs:
-               rust)
-                 make -C plugins/wasm-rust PLUGIN_NAME="$build_name" test build
-                 ;;
-+              cpp)
-+                (cd plugins/wasm-cpp && bazel test --test_output=errors "//extensions/$build_name:${build_name}_test")
-+                make -C plugins/wasm-cpp PLUGIN_NAME="$build_name" build
-+                ;;
-               *) echo "unsupported planned implementation: $implementation" >&2; return 1 ;;
-             esac
-           }
-```
-
-**File**: `plugins/release/catalog.json` (modified, +20/-1)
-```diff
-@@ -50,6 +50,16 @@
-     }
-   },
-   "sharedInputGroups": {
-+    "cpp-workspace": [
-+      "plugins/wasm-cpp/.bazelrc",
-+      "plugins/wasm-cpp/.bazelversion",
-+      "plugins/wasm-cpp/BUILD",
-+      "plugins/wasm-cpp/Dockerfile",
-+      "plugins/wasm-cpp/Makefile",
-+      "plugins/wasm-cpp/WORKSPACE",
-+      "plugins/wasm-cpp/bazel/**",
-+      "plugins/wasm-cpp/common/**"
-+    ],
-     "go-builder": [
-       "plugins/wasm-go/Dockerfile",
-       "plugins/wasm-go/DockerfileBuilder",
-@@ -222,6 +232,15 @@
-     { "logicalId": "traffic-editor", "implementation": "go", "sourceDir": "plugins/wasm-go/extensions/traffic-editor", "image": "plugins/traffic-editor", "releaseEligible": false, "unmanagedReason": "Experimental extension is not in either reviewed production inventory", "artifactInputs": ["plugins/wasm-go/extensions/traffic-editor/**"] },
-     { "logicalId": "traffic-tag", "implementation": "go", "sourceDir": "plugins/wasm-go/extensions/traffic-tag", "image": "plugins/traffic-tag", "releaseEligible": true, "artifactInputs": ["plugins/wasm-go/extensions/traffic-tag/**"], "sharedInputGroups": ["go-builder"], "consumers": { "console": { "propertyKey": "traffic-tag", "resourceDir": "traffic-tag", "urlForm": "oci" }, "pluginServer": { "inventoryKey": "traffic-tag", "httpPath": "traffic-tag" } } },
-     { "logicalId": "transformer", "implementation": "go", "sourceDir": "plugins/wasm-go/extensions/transformer", "image": "plugins/transformer", "releaseEligible": true, "artifactInputs": ["plugins/wasm-go/extensions/transformer/**"], "sharedInputGroups": ["go-builder"], "consumers": { "console": { "propertyKey": "transformer", "resourceDir": "transformer", "urlForm": "oci" }, "pluginServer": { "inventoryKey": "transformer", "httpPath": "transformer" } } },
--    { "logicalId": "waf", "implementation": "go", "sourceDir": "plugins/wasm-go/extensions/waf", "image": "plugins/waf", "releaseEligible": true, "artifactInputs": ["plugins/wasm-go/extensions/waf/**"], "sharedInputGroups": ["go-builder"], "consumers": { "console": { "propertyKey": "waf", "resourceDir": "waf", "urlForm": "oci" }, "pluginServer": { "inventoryKey": "waf", "httpPath": "waf" } } }
-+    { "logicalId": "waf", "implementation": "go", "sourceDir": "plugins/wasm-go/extensions/waf", "image": "plugins/waf", "releaseEligible": true, "artifactInputs": ["plugins/wasm-go/extensions/waf/**"], "sharedInputGroups": ["go-builder"], "consumers": { "console": { "propertyKey": "waf", "resourceDir": "waf", "urlForm": "oci" }, "pluginServer": { "inventoryKey": "waf", "httpPath": "waf" } } },
-+    { "logicalId": "basic-auth", "implementation": "cpp", "sourceDir": "plugins/wasm-cpp/extensions/basic_auth", "image": "plugins/basic-auth", "releaseEligible": false, "unmanagedReason": "C++ hotfix-only artifact; excluded from ordinary Go/Rust planning", "artifactInputs": ["plugins/wasm-cpp/extensions/basic_auth/**"], "sharedInputGroups": ["cpp-workspace"] },
-+    { "logicalId": "bot-detect", "implementation": "cpp", "sourceDir": "plugins/wasm-cpp/extensions/bot_detect", "image": "plugins/bot-detect", "releaseEligible": false, "unmanagedReason": "C++ hotfix-only artifact; excluded from ordinary Go/Rust planning", "artifactInputs": ["plugins/wasm-cpp/extensions/bot_detect/**"], "sharedInputGroups": ["cpp-workspace"] },
-+    { "logicalId": "custom-response", "implementation": "cpp", "sourceDir": "plugins/wasm-cpp/extensions/custom_response", "image": "plugins/custom-response", "releaseEligible": false, "unmanagedReason": "C++ hotfix-only artifact; excluded from ordinary Go/Rust planning", "artifactInputs": ["plugins/wasm-cpp/extensions/custom_response/**"], "sharedInputGroups": ["cpp-workspace"] },
-+    { "logicalId": "hmac-auth", "implementation": "cpp", "sourceDir": "plugins/wasm-cpp/extensions/hmac_auth", "image": "plugins/hmac-auth", "releaseEligible": false, "unmanagedReason": "C++ hotfix-only artifact; excluded from ordinary Go/Rust planning", "artifactInputs": ["plugins/wasm-cpp/extensions/hmac_auth/**"], "sharedInputGroups": ["cpp-workspace"] },
-+    { "logicalId": "jwt-auth", "implementation": "cpp", "sourceDir": "plugins/wasm-cpp/extensions/jwt_auth", "image": "plugins/jwt-auth", "releaseEligible": false, "unmanagedReason": "C++ hotfix-only artifact; excluded from ordinary Go/Rust planning", "artifactInputs": ["plugins/wasm-cpp/extensions/jwt_auth/**"], "sharedInputGroups": ["cpp-workspace"] },
-+    { "logicalId": "key-auth", "implementation": "cpp", "sourceDir": "plugins/wasm-cpp/extensions/key_auth", "image": "plugins/key-auth", "releaseEligible": false, "unmanagedReason": "C++ hotfix-only artifact; excluded from ordinary Go/Rust planning", "artifactInputs": ["plugins/wasm-cpp/extensions/key_auth/**"], "sharedInputGroups": ["cpp-workspace"] },
-+    { "logicalId": "key-rate-limit", "implementation": "cpp", "sourceDir": "plugins/wasm-cpp/extensions/key_rate_limit", "image": "plugins/key-rate-limit", "releaseEligible": false, "unmanagedReason": "C++ hotfix-only artifact; exc
-```
-
-**File**: `tools/plugin-release/commands.go` (modified, +105/-16)
-```diff
-@@ -133,12 +133,17 @@ func validateCatalog(root, path string) error {
- 		}
- 		seenImage[p.Image] = true
- 		expectedPrefix := "plugins/wasm-" + p.Implementation + "/extensions/"
--		if p.Implementation != "go" && p.Implementation != "rust" {
--			return fmt.Errorf("%s: implementation must be go or rust", p.LogicalID)
-+		if p.Implementation != "go" && p.Implementation != "rust" && p.Implementation != "cpp" {
-+			return fmt.Errorf("%s: implementation must be go, rust, or cpp", p.LogicalID)
- 		}
- 		if !strings.HasPrefix(p.SourceDir, expectedPrefix) || strings.Contains(p.SourceDir, "/examples/") || strings.Contains(p.SourceDir, "/example/") {
- 			return fmt.Errorf("%s: sourceDir %q is outside the official %s extension root", p.LogicalID, p.SourceDir, p.Implementation)
- 		}
-+		if p.Implementation == "cpp" {
-+			if _, ok := cppHotfixSources[p.LogicalID]; !ok {
-+				return fmt.Errorf("%s: C++ catalog entries are restricted to the approved cpp-hotfix set", p.LogicalID)
-+			}
-+		}
- 		if _, err := os.Stat(filepath.Join(root, p.SourceDir)); err != nil {
- 			return fmt.Errorf("%s: sourceDir: %w", p.LogicalID, err)
- 		}
-@@ -285,6 +290,17 @@ func validateCatalog(root, path string) error {
- 			}
- 		}
- 	}
-+	cppEntries := 0
-+	for _, p := range c.Plugins {
-+		if p.Implementation == "cpp" {
-+			cppEntries++
-+		}
-+	}
-+	if cppEntries > 0 {
-+		if err := validateCPPHotfixCatalog(c); err != nil {
-+			return err
-+		}
-+	}
- 	return nil
- }
- 
-@@ -415,13 +431,24 @@ func safeRepositoryPath(path string) bool {
- }
- 
- func buildPlan(root, catalogPath, previousPath, baseRef, targetRef, gatewayVersion, overridesPath string) (Plan, error) {
-+	return buildPlanWithMode(root, catalogPath, previousPath, baseRef, targetRef, gatewayVersion, overridesPath, releaseModeDefault)
-+}
-+
-+func buildPlanWithMode(root, catalogPath, previousPath, baseRef, targetRef, gatewayVersion, overridesPath, mode string) (Plan, error) {
-+	if err := validateReleaseMode(mode); err != nil {
-+		return Plan{}, err
-+	}
- 	if _, err := parseSemver(gatewayVersion); err != nil {
- 		return Plan{}, fmt.Errorf("gateway version: %w", err)
- 	}
- 	if err := validateCatalog(root, catalogPath); err != nil {
- 		return Plan{}, err
- 	}
--	if previousPath == "" {
-+	if isCPPHotfix(mode) {
-+		if previousPath != "" || overridesPath != "" || !commitPattern.MatchString(baseRef) {
-+			return Plan{}, errors.New("cpp-hotfix requires one exact --base and forbids --previous and --overrides")
-+		}
-+	} else if previousPath == "" {
- 		return Plan{}, errors.New("no previous snapshot: import a reviewed digest baseline with bootstrap-snapshot before planning; bootstrap never rebuilds existing public tags")
- 	}
- 	c, catalogData, err := loadCatalog(catalogPath)
-@@ -486,7 +513,7 @@ func buildPlan(root, catalogPath, previousPath, baseRef, targetRef, gatewayVersi
- 		// iteration over .plugins[] fails on null.
- 		Plugins: []PlanEntry{}, Deferred: []DeferredPlugin{}}
- 	for _, p := range plugins {
--		if !p.ReleaseEligible {
-+		if !pluginSelectedForMode(p, mode) {
- 			continue
- 		}
- 		currentRaw, err := fileAtCommit(root, target, p.SourceDir+"/VERSION")
-@@ -498,10 +525,13 @@ func buildPlan(root, catalogPath, previousPath, baseRef, targetRef, gatewayVersi
- 		if err != nil {
- 			return Plan{}, fmt.Errorf("%s: %w", p.LogicalID, err)
- 		}
-+		if isCPPHotfix(mode) && current != cppHotfixVersion {
-+			return Plan{}, fmt.Errorf("%s: cpp-hotfix VERSION must be %s at the prepared source, got %q", p.LogicalID, cppHotfixVersion, current)
-+		}
- 		// An alpha VERSION is a development build: it is deferred from release
- 		// selection and never creates candidates, public tags, latest movement,
- 		// or a new snapshot entry.
--		if isAlphaPrerelease(currentVersion.prerelease) {
-+		if !isCPPHotfix(mode) && isAlphaPrerelease(currentVersion.prerelease) {
- 			plan.Deferred = append(plan.Deferred, DeferredPlugin{LogicalID: p.LogicalID, Version: current, Reason: "alpha-prerelease"})
- 			continue
- 		}
-@@ -522,7 +552,7 @@ func buildPlan(root, catalogPath, previousPath, baseRef, targetRef, gatewayVersi
- 		// A hand-edited VERSION (differing from the recorded version) and
- 		// bootstrap-public baselines keep the historical behavior.
- 		restatePrevious := hasPrevious && previous.ProvenanceMode != "bootstrap-public" && current == prev.Version
--		affected := base == "" || hasOverride
-+		affected := isCPPHotfix(mode) || base == "" || hasOverride
- 		for _, path := range changed {
- 			if restatePrevious && path == p.SourceDir+"/VERSION" {
- 				continue
-@@ -598,6 +628,14 @@ func buildPlan(root, catalogPath, previousPath, baseRef, targetRef, gatewayVersi
- 			return Plan{}, fmt.Errorf("override references unknown or release-ineligible plugin %q", id)
- 		}
- 	}
-+	if isCPPHotfix(mode) {
-+		if err := validateCPPHotfixCatalog(c); err != nil {
-+			return Plan{}, err
-+		}
-+		if err := validateCPPHotfixPlan(plan); err != nil {
-+			return Plan{}, err
-+		}
-+	}
- 	plan.PlanID = "sha256:" + canonicalObjectHash(plan, true)
- 	return plan, nil
- }
-@@ -624,6 +662,16 @@ func 
-```
-
-**File**: `tools/plugin-release/hotfix.go` (added, +129/-0)
-```diff
-@@ -0,0 +1,129 @@
-+// Copyright 2026 Higress Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package main
-+
-+import (
-+	"errors"
-+	"fmt"
-+	"reflect"
-+	"sort"
-+)
-+
-+const (
-+	releaseModeDefault   = ""
-+	releaseModeCPPHotfix = "cpp-hotfix"
-+	cppHotfixVersion     = "2.0.1"
-+)
-+
-+var cppHotfixSources = map[string]string{
-+	"basic-auth":      "basic_auth",
-+	"bot-detect":      "bot_detect",
-+	"custom-response": "custom_response",
-+	"hmac-auth":       "hmac_auth",
-+	"jwt-auth":        "jwt_auth",
-+	"key-auth":        "key_auth",
-+	"key-rate-limit":  "key_rate_limit",
-+	"oauth":           "oauth",
-+	"request-block":   "request_block",
-+}
-+
-+func validateReleaseMode(mode string) error {
-+	if mode != releaseModeDefault && mode != releaseModeCPPHotfix {
-+		return fmt.Errorf("unsupported release mode %q", mode)
-+	}
-+	return nil
-+}
-+
-+func isCPPHotfix(mode string) bool {
-+	return mode == releaseModeCPPHotfix
-+}
-+
-+func pluginSelectedForMode(p Plugin, mode string) bool {
-+	if isCPPHotfix(mode) {
-+		_, ok := cppHotfixSources[p.LogicalID]
-+		return ok && p.Implementation == "cpp"
-+	}
-+	return p.ReleaseEligible
-+}
-+
-+func consumersForMode(c Catalog, p Plugin, mode string) PluginConsumers {
-+	if isCPPHotfix(mode) {
-+		return PluginConsumers{}
-+	}
-+	return catalogConsumers(c, p)
-+}
-+
-+func validateCPPHotfixCatalog(c Catalog) error {
-+	seen := map[string]bool{}
-+	for _, p := range c.Plugins {
-+		source, ok := cppHotfixSources[p.LogicalID]
-+		if !ok {
-+			continue
-+		}
-+		expectedSource := "plugins/wasm-cpp/extensions/" + source
-+		if p.Implementation != "cpp" || p.SourceDir != expectedSource || p.Image != "plugins/"+p.LogicalID || p.ReleaseEligible {
-+			return fmt.Errorf("%s: invalid cpp-hotfix catalog identity or ordinary release eligibility", p.LogicalID)
-+		}
-+		if !reflect.DeepEqual(p.ArtifactInputs, []string{expectedSource + "/**"}) || !reflect.DeepEqual(p.SharedInputGroups, []string{"cpp-workspace"}) {
-+			return fmt.Errorf("%s: cpp-hotfix must hash its complete extension and cpp-workspace inputs", p.LogicalID)
-+		}
-+		seen[p.LogicalID] = true
-+	}
-+	if len(seen) != len(cppHotfixSources) {
-+		missing := []string{}
-+		for id := range cppHotfixSources {
-+			if !seen[id] {
-+				missing = append(missing, id)
-+			}
-+		}
-+		sort.Strings(missing)
-+		return fmt.Errorf("cpp-hotfix catalog is incomplete: missing %v", missing)
-+	}
-+	return nil
-+}
-+
-+func validateCPPHotfixPlan(plan Plan) error {
-+	if plan.PreviousRelease != "" || len(plan.Deferred) != 0 || len(plan.Plugins) != len(cppHotfixSources) {
-+		return errors.New("cpp-hotfix plan must contain exactly nine new 2.0.1 entries without previous or deferred entries")
-+	}
-+	seen := map[string]bool{}
-+	for _, entry := range plan.Plugins {
-+		source, ok := cppHotfixSources[entry.LogicalID]
-+		if !ok || seen[entry.LogicalID] || entry.Version != cppHotfixVersion || entry.Implementation != "cpp" ||
-+			entry.SourceDir != "plugins/wasm-cpp/extensions/"+source || entry.Image != "plugins/"+entry.LogicalID ||
-+			entry.PreviousVersion != "" || entry.Backfill || !digestPattern.MatchString(entry.InputHash) {
-+			return fmt.Errorf("invalid cpp-hotfix plan entry %q", entry.LogicalID)
-+		}
-+		seen[entry.LogicalID] = true
-+	}
-+	return nil
-+}
-+
-+func validateCPPHotfixSnapshot(snapshot Snapshot) error {
-+	if snapshot.ProvenanceMode != "candidate" || snapshot.PreviousRelease != "" || snapshot.BootstrapEvidence != nil ||
-+		snapshot.MigrationPreflight != nil || len(snapshot.Plugins) != len(cppHotfixSources) {
-+		return errors.New("cpp-hotfix snapshot must contain exactly nine candidate entries without ordinary release state")
-+	}
-+	seen := map[string]bool{}
-+	for _, entry := range snapshot.Plugins {
-+		if !pluginSelectedForMode(Plugin{LogicalID: entry.LogicalID, Implementation: entry.Implementation}, releaseModeCPPHotfix) ||
-+			seen[entry.LogicalID] || entry.Version != cppHotfixVersion || entry.ProvenanceMode != "candidate" ||
-+			entry.Backfill || entry.Migration != nil || !reflect.DeepEqual(entry.Consumers, PluginConsumers{}) {
-+			return fmt.Errorf("invalid cpp-hotfix snapshot entry %q", entry.LogicalID)
-+		}
-+		seen[entry.LogicalID] = true
-+	}
-+	return nil
-+}
-```
-
-**File**: `tools/plugin-release/hotfix_promotion_step_test.go` (added, +348/-0)
-```diff
-@@ -0,0 +1,348 @@
-+// Copyright 2026 Higress Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package main
-+
-+import (
-+	"encoding/json"
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"reflect"
-+	"sort"
-+	"strings"
-+	"testing"
-+)
-+
-+const (
-+	hotfixReworkBaseline       = "cbe73567ab2e2092761d169c3c9418e9a5d7165e"
-+	hotfixReworkPromoteSHA256  = "25641862a33c4e09c74404c7a2f1a1739d55f3edc36ee672d29a5f5437e1b518"
-+	hotfixReworkContractSHA256 = "9c29a4245862eaa87f5832966c538f5bdccdba0a68c4095bd250302bd278a8cd"
-+	hotfixReworkDeliverySHA256 = "17282997eec2bb8d52ff33a398612b543977f5afbb570869385666aba8838e53"
-+	hotfixReworkSourceSHA256   = "e92381fb9f6ca37fe52840c97738a299058a717fbf2f3d771353d3945bc058b3"
-+)
-+
-+func mustHotfixReworkBaseline(t *testing.T, name string) string {
-+	t.Helper()
-+	hashes := map[string]string{
-+		"promote-plugin-release.yaml":      hotfixReworkPromoteSHA256,
-+		"cpp-hotfix-release-contract.yaml": hotfixReworkContractSHA256,
-+		"delivery-files.txt":               hotfixReworkDeliverySHA256,
-+		"SOURCE.md":                        hotfixReworkSourceSHA256,
-+	}
-+	want, ok := hashes[name]
-+	if !ok {
-+		t.Fatalf("unknown hotfix rework baseline fixture %q", name)
-+	}
-+	data := mustRead(t, filepath.Join("testdata", "hotfix-rework-baseline", name))
-+	if got := sha256Hex(data); got != want {
-+		t.Fatalf("baseline %s from %s: SHA-256 got %s, want %s", name, hotfixReworkBaseline, got, want)
-+	}
-+	return string(data)
-+}
-+
-+type hotfixSpyCall struct {
-+	Tool string   `json:"tool"`
-+	Args []string `json:"args"`
-+}
-+
-+type hotfixStepResult struct {
-+	Err      error
-+	Output   string
-+	Calls    []hotfixSpyCall
-+	Journal  map[string]any
-+	ExitCode int
-+}
-+
-+func workflowRunBody(t *testing.T, workflow, stepName string) string {
-+	t.Helper()
-+	marker := "      - name: " + stepName + "\n"
-+	start := strings.Index(workflow, marker)
-+	if start < 0 {
-+		t.Fatalf("workflow lacks step %s", stepName)
-+	}
-+	remaining := workflow[start+len(marker):]
-+	if next := strings.Index(remaining, "\n      - "); next >= 0 {
-+		remaining = remaining[:next]
-+	}
-+	runStart := strings.Index(remaining, "        run: |\n")
-+	if runStart < 0 {
-+		t.Fatalf("step %s has no literal run body", stepName)
-+	}
-+	lines := strings.Split(remaining[runStart+len("        run: |\n"):], "\n")
-+	body := []string{}
-+	for _, line := range lines {
-+		if line == "" {
-+			body = append(body, "")
-+			continue
-+		}
-+		if !strings.HasPrefix(line, "          ") {
-+			break
-+		}
-+		body = append(body, strings.TrimPrefix(line, "          "))
-+	}
-+	return strings.Join(body, "\n") + "\n"
-+}
-+
-+func TestCPPHotfixStepBodyReworkRedGreen(t *testing.T) {
-+	previous := mustHotfixReworkBaseline(t, "promote-plugin-release.yaml")
-+	for _, fixture := range []struct {
-+		name     string
-+		workflow string
-+		wantPass bool
-+	}{
-+		{name: "before-H02-red", workflow: previous},
-+		{name: "after-H02-green", workflow: mustWorkflow(t, "promote-plugin-release.yaml"), wantPass: true},
-+	} {
-+		t.Run(fixture.name, func(t *testing.T) {
-+			result := runHotfixStepBodies(t, fixture.workflow, "success", []string{"Verify exact snapshot provenance", "Promote candidate manifests by digest"})
-+			verifies := [][]string{}
-+			for _, call := range result.Calls {
-+				if call.Tool == "go" {
-+					verifies = append(verifies, call.Args)
-+				}
-+			}
-+			if len(verifies) != 2 {
-+				t.Fatalf("want two real step-body verify invocations, got %+v", result.Calls)
-+			}
-+			if !fixture.wantPass {
-+				if result.Err == nil || reflect.DeepEqual(verifies[0], verifies[1]) {
-+					t.Fatalf("old second verify did not reproduce H02: %+v", result)
-+				}
-+				t.Logf("H02 RED reproduced: exit=%d; first/second verification differ", result.ExitCode)
-+				return
-+			}
-+			if result.Err != nil || !reflect.DeepEqual(verifies[0], verifies[1]) {
-+				t.Fatalf("real write-step verification differs or failed: %+v\n%s", result, result.Output)
-+			}
-+			if result.Journal["phase"] != "version-complete" || len(versionJournalEntries(t, result.Journal)) != 9 {
-+				t.Fatalf("write-step did not complete the synthetic nine-version journal: %+v", result.Journal)
-+			}
-+			for _, call := range result.Calls {
-+				if strings.Contains(strings.Join(call.Args, " "), ":latest") || strings.Contains(strings.Join(call.Args, " "), "plugin-release-batches") {
-+					t.Fatalf("hotfix entered a latest phase: %+v", call)
-+				}
-+			}
-+			t.Log("H02 GREEN: both actual step bodies share exact cpp-hotfix plan/mode; version-complete
-```
-
----
-
-### Incident Patch 3: `22915ae3` (2026-11-24)
-**Commit Message**: ci: allow non-public C++ hotfix candidate preparation
-
-Squash merge authorized by maintainer for non-public release acceptance. Removes only prepare's cpp-hotfix non-dry-run guard and preserves the unconditional public promotion rejection in promote. Required checks and C++ Hotfix Release Contract passed. Public 2.0.1/latest promotion remains unauthorized.
-
-**File**: `.github/workflows/prepare-plugin-release.yaml` (modified, +0/-15)
-```diff
-@@ -46,22 +46,7 @@ concurrency:
+@@ -45,22 +37,7 @@ concurrency:
    cancel-in-progress: false
  
  jobs:
 -  input-guard:
 -    runs-on: ubuntu-22.04
 -    steps:
--      - name: Reject disabled hotfix candidate preparation
+-      - name: Reject disabled hotfix public promotion
 -        env:
 -          RELEASE_MODE: ${{ inputs.release_mode }}
 -          DRY_RUN: ${{ inputs.dry_run }}
 -        run: |
 -          set -euo pipefail
 -          if [ "$RELEASE_MODE" = cpp-hotfix ] && [ "$DRY_RUN" != true ]; then
--            echo "cpp-hotfix is dry-run-only; candidate preparation is pending separate authorization" >&2
+-            echo "cpp-hotfix is dry-run-only; public promotion is pending separate authorization" >&2
 -            exit 1
 -          fi
 -
-   preflight:
+   verify-and-promote:
 -    needs: input-guard
      runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+     # No environment gate: the human approval for this phase is the merged
+     # preparation PR labeled release/<gateway_version>, verified by the first
+@@ -78,23 +55,13 @@ jobs:
+           GH_TOKEN: ${{ github.token }}
+           SOURCE_COMMIT: ${{ inputs.source_commit }}
+           SNAPSHOT_PATH: ${{ inputs.snapshot_path }}
+-          RELEASE_MODE: ${{ inputs.release_mode }}
+-          ADOPT_UNANNOTATED_LATEST: ${{ inputs.adopt_unannotated_latest }}
+         run: |
+           set -euo pipefail
+           # BEGIN promotion-authorization-contract
+-          RELEASE_MODE="${RELEASE_MODE:-standard}"
+-          ADOPT_UNANNOTATED_LATEST="${ADOPT_UNANNOTATED_LATEST:-false}"
+           [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+-          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
+-            test "$SNAPSHOT_PATH" = plugins/release/snapshots/cpp-hotfix-2.0.1.json
+-            test "$ADOPT_UNANNOTATED_LATEST" = false
+-            release_id=cpp-hotfix-2.0.1
+-          else
+-            [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/([0-9]+\.[0-9]+\.[0-9]+)\.json$ ]]
+-            release_id="${BASH_REMATCH[1]}"
+-            test "$(jq -er .gatewayVersion "$SNAPSHOT_PATH")" = "$release_id"
+-          fi
++          [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/([0-9]+\.[0-9]+\.[0-9]+)\.json$ ]]
++          release_id="${BASH_REMATCH[1]}"
++          test "$(jq -er .gatewayVersion "$SNAPSHOT_PATH")" = "$release_id"
+           gateway_version=$(jq -er .gatewayVersion "$SNAPSHOT_PATH")
+           test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+           # snapshot.sourceCommit is the exact main/code-freeze commit the
+@@ -151,17 +118,11 @@ jobs:
+           SOURCE_COMMIT: ${{ inputs.source_commit }}
+           SNAPSHOT_PATH: ${{ inputs.snapshot_path }}
+           SNAPSHOT_SHA256: ${{ inputs.snapshot_sha256 }}
+-          RELEASE_MODE: ${{ inputs.release_mode }}
+         run: |
+           set -euo pipefail
+-          RELEASE_MODE="${RELEASE_MODE:-standard}"
+           source tools/hack/oras-retry.sh
+           [[ "$SOURCE_COMMIT" =~ ^[0-9a-fA-F]{40}$ ]]
+-          if [ "$RELEASE_MODE" = cpp-hotfix ]; then
+-            test "$SNAPSHOT_PATH" = plugins/release/snapshots/cpp-hotfix-2.0.1.json
+-          else
+-            [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/[0-9]+\.[0-9]+\.[0-9]+\.json$ ]]
+-          fi
++          [[ "$SNAPSHOT_PATH" =~ ^plugins/release/snapshots/[0-9]+\.[0-9]+\.[0-9]+\.json$ ]]
+           [[ "$SNAPSHOT_SHA256" =~ ^[0-9a-f]{64}$ ]]
+           test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+           test "$(sha256sum "$SNAPSHOT_PATH" | awk '{print $1}')" = "$SNAPSHOT_SHA256"
+@@ -185,7 +146,6 @@ jobs:
+           SNAPSHOT_PATH: ${{ inputs.snapshot_path }}
+           SNAPSHOT_SHA256: ${{ inputs.snapshot_sha256 }}
+           SOURCE_COMMIT: ${{ inputs.source_commit }}
+-          RELEASE_MODE: ${{ inputs.release_mode }}
+         run: |
+           set -euo pipefail
+           source tools/hack/oras-retry.sh
+@@ -220,7 +180,6 @@ jobs:
+           }
+           # END promotion-descriptor-contract
+           # BEGIN promotion-version-contract
+-          if [ "${RELEASE_MODE:-standard}" != cpp-hotfix ]; then
+           marker="$REGISTRY/candidates/plugin-release-batches:$SNAPSHOT_SHA256"
+           # A completion marker makes a retry read-only. Its layer is the
+           # authoritative journal, and every mutable latest tag is rechecked
+@@ -240,7 +199,6 @@ jobs:
+             status=$?
+             test "$status" = 1 || exit "$status"
+           fi
+-          fi
+           jq -n --arg sha "$SNAPSHOT_SHA256" '{snapshotSha256:$sha,phase:"version-preflight",entries:[]}' > "/tmp/plugin-release-version-$SNAPSHOT_SHA256.json"
+           # A prepare-time migration exclusion keeps its plugin out of this
+           # batch: the planned public tag is occupied by a different artifact,
+@@ -292,7 +250,7 @@ jobs:
+ 
+   latest:
+     needs: verify-and-promote
+-    if: ${{
 ```
 
-**File**: `tools/plugin-release/hotfix_promotion_step_test.go` (modified, +77/-31)
+**File**: `.github/workflows/validate-plugin-preparation-pr.yaml` (modified, +2/-5)
 ```diff
-@@ -161,43 +161,89 @@ func TestCPPHotfixActualWriteStepFailsBeforeLoginOrCopy(t *testing.T) {
+@@ -41,7 +41,7 @@ jobs:
+           set -euo pipefail
+           (cd tools/plugin-release && go test ./... && go run . validate-catalog --root ../.. --catalog ../../plugins/release/catalog.json)
+           test "$(git rev-parse HEAD)" = "$PREPARATION_HEAD"
+-          git diff --name-only "$BASE_SHA" "$PREPARATION_HEAD" | grep -E '^plugins/release/snapshots/([0-9]+\.[0-9]+\.[0-9]+|cpp-hotfix-2\.0\.1)\.json$' > /tmp/changed-snapshots || true
++          git diff --name-only "$BASE_SHA" "$PREPARATION_HEAD" | grep -E '^plugins/release/snapshots/[0-9]+\.[0-9]+\.[0-9]+\.json$' > /tmp/changed-snapshots || true
+           test -s /tmp/changed-snapshots || { echo "No snapshot changed; catalog-only validation complete."; exit 0; }
+           while read -r snapshot; do
+             mode=$(jq -r .provenanceMode "$snapshot")
+@@ -50,7 +50,6 @@ jobs:
+             case "$mode" in
+               candidate | mixed)
+                 release_id="$gateway"
+-                if [ "$snapshot" = plugins/release/snapshots/cpp-hotfix-2.0.1.json ]; then release_id=cpp-hotfix-2.0.1; fi
+                 plan="plugins/release/plans/$release_id.json"
+                 evidence="plugins/release/evidence/$release_id.json"
+                 test -f "$plan"; test -f "$evidence"
+@@ -74,9 +73,7 @@ jobs:
+                   )' "$snapshot" >/dev/null
+                 args=(verify-snapshot --root ../.. --catalog ../../plugins/release/catalog.json --snapshot "../../$snapshot" --plan "../../$plan" --expected-source "$source" --committed-source "$PREPARATION_HEAD" --resolve --oci-source candidate)
+                 marker=$(jq -r '.bootstrapEvidence.path // empty' "$snapshot")
+-                if [ "$release_id" = cpp-hotfix-2.0.1 ]; then
+-                  args+=(--mode=cpp-hotfix)
+-                elif [ -n "$marker" ]; then
++                if [ -n "$marker" ]; then
+                   # First managed release: bootstrap mode is explicit snapshot
+                   # provenance, never inferred from a missing previous-snapshot
+                   # file. The release tool recomputes the committed evidence
+```
+
+**File**: `RELEASE.md` (modified, +11/-2)
+```diff
+@@ -50,14 +50,23 @@ disclosure is safe.
+ 
+ ## 2. Prepare the release pull request
+ 
+-For a release carrying managed Go/Rust plugin defaults, complete the code
++For a release carrying managed Go/Rust/default C++ plugin defaults, complete the code
+ freeze, plugin snapshot/plugin-server, and Console release prerequisites below
+ before creating the release pull request. Then create that pull request against
+ `main`, keeping the version in `VERSION`, `helm/core/Chart.yaml`,
+ `helm/higress/Chart.yaml`, dependency metadata, and release notes consistent.
+ Update documentation, migration or deprecation guidance, and
+ supported-version information when they change.
+ 
++The nine default C++ plugins (`basic-auth`, `bot-detect`, `custom-response`,
++`hmac-auth`, `jwt-auth`, `key-auth`, `key-rate-limit`, `oauth`, and
++`request-block`) use the same managed prepare → validate → promote → snapshot
++chain as Go/Rust. Later history comes from snapshot `history[]`. The first
++managed C++ 2.0.1 snapshot imported reviewed candidate identity and legacy
++history through hash-bound, read-only proofs. The `cpp-hotfix` dispatch and its
++fixed 2.0.1 base are retired. No later C++ version is claimed as proven by that
++first import.
++
+ First freeze an exact main/code-freeze commit at the current `main` head and use it to
+ prepare and merge the generated plugin snapshot PR. Promote that snapshot,
+ build plugin-server, then merge/release the generated Console dependency. Only
+@@ -88,7 +97,7 @@ release notes accurately describe user-visible changes.
+ After the release pull request is merged, the release manager creates the
+ corresponding immutable `vMAJOR.MINOR.PATCH` or release-candidate tag from the
+ reviewed commit. Published tags are not moved or reused. For releases carrying
+-managed Go/Rust Wasm defaults, the manager must first complete the exact-commit
++managed Go/Rust/default C++ Wasm defaults, the manager must first complete the exact-commit
+ readiness gate described in
+ [`docs/developers/immutable-plugin-releases.md`](docs/developers/immutable-plugin-releases.md):
+ the committed snapshot, promoted plugin digests, pinned plugin-server image,
+```
+
+**File**: `docs/developers/immutable-plugin-releases.md` (modified, +18/-6)
+```diff
+@@ -1,10 +1,22 @@
+-# Immutable Go/Rust plugin release operation
++# Immutable managed plugin release operation
+ 
+-This procedure applies only to official Go extensions in
+-`plugins/wasm-go/extensions/` and official Rust extensions in
+-`plugins/wasm-rust/extensions/`. C++, AssemblyScript, Go examples, Rust
+-examples, and explicitly unmanaged downstream defaults are not republished or
+-rewritten by this path.
++This procedure applies to official Go extensions in
++`plugins/wasm-go/extensions/`, official Rust extensions in
++`plugins/wasm-rust/extensions/`, and the nine default C++ plugins: `basic-auth`,
++`bot-detect`, `custom-response`, `hmac-auth`, `jwt-auth`, `key-auth`,
++`key-rate-limit`, `oauth`, and `request-block`. These C++ plugins use the same
++managed prepare → validate → promote → snapshot chain as Go/Rust. AssemblyScript,
++Go examples, Rust examples, and explicitly unmanaged downstream defaults are not
++republished or rewritten by this path.
++
++Managed history comes from the preceding snapshot's `history[]`. The first
++managed C++ 2.0.1 snapshot imported reviewed candidate identity—version, digest,
++candidate reference, artifact source commit, and input hash—together with the
++reviewed legacy history. Those archived manifests and their hash-bound proof
++files remain available for generic read-only import validation; they are not an
++executable release mode. The temporary `cpp-hotfix` dispatch and its fixed 2.0.1
++comparison base are retired. This documents only the generic mechanism and that
++reviewed first import, not proof of any later C++ version.
+ 
+ ## Required administrative cutover
+ 
+```
+
+**File**: `plugins/README.md` (modified, +4/-0)
+```diff
+@@ -13,6 +13,8 @@
+ 
+ [jwt-auth](./wasm-cpp/extensions/jwt_auth)： JWT 认证鉴权
+ 
++[oauth](./wasm-cpp/extensions/oauth)：OAuth 认证鉴权
++
+ [bot-detect](./wasm-cpp/extensions/bot_detect)：防互联网爬虫
+ 
+ [custom-response](./wasm-cpp/extensions/custom_response)：自定义应答
+@@ -21,6 +23,8 @@
+ 
+ [request-block](./wasm-cpp/extensions/request_block)：自定义请求屏蔽
+ 
++上述九个默认 C++ 插件与 Go/Rust 插件一样，使用 prepare → validate → promote → snapshot 的托管发布链。后续发布历史来自快照的 `history[]`；首个托管 2.0.1 快照通过哈希绑定的只读证明，导入了经过审阅的候选身份（版本、摘要、候选引用、产物源提交和输入哈希）及既有历史。临时 `cpp-hotfix` 分发及其固定 2.0.1 基线已退役。这里只说明通用机制和首次经过审阅的导入，不表示任何后续 C++ 版本均已验证。
++
+ 使用方式具体可以参考此 [wasm-cpp Plugin文档](./wasm-cpp/README.md) ，或 [wasm-go Plugin文档](./wasm-go/README.md) 中相关说明。
+ 
+ 所有内置插件都已上传至 Higress 的官方镜像仓库：higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins
+```
+
+---
+
+### Incident Patch 2: `43cc071e` (2026-11-30)
+**Commit Message**: fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (#5465)
+
+Signed-off-by: johnlanni <[REDACTED_EMAIL]>
+
+**File**: `plugins/wasm-cpp/extensions/hmac_auth/VERSION` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-2.0.1
++2.0.2
+```
+
+**File**: `plugins/wasm-cpp/extensions/hmac_auth/plugin.cc` (modified, +4/-2)
+```diff
+@@ -320,8 +320,6 @@ bool PluginRootContext::checkPlugin(
+     const HmacAuthConfigRule& rule,
+     std::optional<std::reference_wrapper<Wasm::Common::Http::QueryParams>>
+         body_params) {
+-  // Drop any client-supplied value so only this gateway's assertion survives.
+-  removeRequestHeader("X-Mse-Consumer");
+   if (ca_key.empty()) {
+     LOG_DEBUG("empty key");
+     deniedInvalidCaKey();
+@@ -446,6 +444,10 @@ FilterHeadersStatus PluginContext::onRequestHeaders(uint32_t, bool) {
+     return FilterHeadersStatus::Continue;
+   }
+   allow_set_ = config.second;
++  // Drop any client-supplied value before checkConsumer asserts this gateway's
++  // identity. Removing it later would also delete that asserted value, and on
++  // the form-body path it would happen only after the headers are processed.
++  removeRequestHeader("X-Mse-Consumer");
+   // check if ca_key present in config and it's consumer_name is allowed
+   if (!rootCtx->checkConsumer(ca_key_, config_.value(), allow_set_)) {
+     return FilterHeadersStatus::StopIteration;
+```
+
+**File**: `plugins/wasm-cpp/extensions/hmac_auth/plugin_test.cc` (modified, +107/-0)
+```diff
+@@ -16,6 +16,8 @@
+ 
+ #include <cstdint>
+ #include <optional>
++#include <string>
++#include <vector>
+ 
+ #include "common/base64.h"
+ #include "gmock/gmock.h"
+@@ -262,6 +264,57 @@ TEST_F(HmacAuthTest, SignWithConsumer) {
+             FilterHeadersStatus::Continue);
  }
  
- func TestCPPHotfixActualInputGuardRejectsNonDryRun(t *testing.T) {
--	for _, workflowName := range []string{"prepare-plugin-release.yaml", "promote-plugin-release.yaml"} {
--		workflow := mustWorkflow(t, workflowName)
--		step := "Reject disabled hotfix public promotion"
--		if workflowName == "prepare-plugin-release.yaml" {
--			step = "Reject disabled hotfix candidate preparation"
--		}
--		guardStart := strings.Index(workflow, "  input-guard:\n")
--		if guardStart < 0 {
--			t.Fatal("workflow lacks an independent first input guard")
--		}
--		guardEnd := strings.Index(workflow[guardStart:], "\n  "+map[string]string{"prepare-plugin-release.yaml": "preflight", "promote-plugin-release.yaml": "verify-and-promote"}[workflowName]+":\n")
--		if guardEnd < 0 {
--			t.Fatal("workflow lacks an independent first input guard")
-+	workflow := mustWorkflow(t, "promote-plugin-release.yaml")
-+	guardStart := strings.Index(workflow, "  input-guard:\n")
-+	if guardStart < 0 {
-+		t.Fatal("workflow lacks an independent first input guard")
-+	}
-+	guardEnd := strings.Index(workflow[guardStart:], "\n  verify-and-promote:\n")
-+	if guardEnd < 0 {
-+		t.Fatal("workflow lacks an independent first input guard")
-+	}
-+	guard := workflow[guardStart : guardStart+guardEnd]
-+	for _, forbidden := range []string{"environment:", "secrets.", "oras ", "always()"} {
-+		if strings.Contains(guard, forbidden) {
-+			t.Fatalf("input guard contains %s", forbidden)
- 		}
--		guard := workflow[guardStart : guardStart+guardEnd]
--		for _, forbidden := range []string{"environment:", "secrets.", "oras ", "always()"} {
--			if strings.Contains(guard, forbidden) {
--				t.Fatalf("input guard contains %s", forbidden)
-+	}
-+	if !strings.Contains(workflow, "    needs: input-guard\n") {
-+		t.Fatal("credential job lacks the success dependency")
-+	}
-+	for _, scenario := range []struct {
-+		mode string
-+		dry  string
-+		pass bool
-+	}{{"cpp-hotfix", "false", false}, {"cpp-hotfix", "true", true}, {"standard", "false", true}, {"standard", "true", true}} {
-+		t.Run(scenario.mode+"/"+scenario.dry, func(t *testing.T) {
-+			result := runHotfixStepBodiesWithEnv(t, workflow, "guard", []string{"Reject disabled hotfix public promotion"}, []string{"RELEASE_MODE=" + scenario.mode, "DRY_RUN=" + scenario.dry})
-+			if (result.Err == nil) != scenario.pass {
-+				t.Fatalf("guard mode=%s dry=%s: %+v", scenario.mode, scenario.dry, result)
- 			}
-+			assertNoHotfixLoginOrWrite(t, result.Calls)
-+		})
-+	}
++// The gateway replaces the consumer identity instead of appending to it: a
++// client-supplied X-Mse-Consumer is removed before its own value is written,
++// and that asserted value is never removed again during the same request.
++TEST_F(HmacAuthTest, SignWithConsumerReplacesClientIdentity) {
++  headers_ = {
++      {":path", "/Third/Tools/checkSign"},
++      {":method", "GET"},
++      {"accept", "application/json"},
++      {"content-type", "application/json"},
++      {"x-ca-timestamp", "1646365291734"},
++      {"x-ca-nonce", "787dd0c2-7bd8-41cd-9c19-62c05ea524a2"},
++      {"x-ca-key", "appKey"},
++      {"x-ca-signature-headers", "x-ca-key,x-ca-nonce,x-ca-timestamp"},
++      {"x-ca-signature", "EdJSFAMOWyXZOpXhevZnjuS0ZafnwnCqaSk5hz+tXo8="},
++  };
++  std::string configuration = R"(
++{
++  "consumers": [{"key": "appKey", "secret": "appSecret", "name": "consumer"}],
++  "_rules_": [
++    {
++      "_match_route_":["test"],
++      "allow":["consumer"]
++    }
++  ]
++})";
++  route_name_ = "test";
++  config_.set(configuration);
++  EXPECT_TRUE(root_context_->configure(configuration.size()));
++  std::vector<std::string> identity_ops;
++  EXPECT_CALL(*mock_context_,
++              removeHeaderMapValue(WasmHeaderMapType::RequestHeaders,
++                                   std::string_view("X-Mse-Consumer")))
++      .WillRepeatedly([&](WasmHeaderMapType, std::string_view) {
++        identity_ops.push_back("remove");
++        return WasmResult::Ok;
++      });
++  EXPECT_CALL(*mock_context_,
++              addHeaderMapValue(WasmHeaderMapType::RequestHeaders,
++                                std::string_view("X-Mse-Consumer"), testing::_))
++      .WillRepeatedly([&](WasmHeaderMapType, std::string_view,
++                          std::string_view value) {
++        identity_ops.push_back("add:" + std::string(value));
++        return WasmResult::Ok;
++      });
++  EXPECT_EQ(context_->onRequestHeaders(0, false),
++            FilterHeadersStatus::Continue);
++  ASSERT_EQ(identity_ops.size(), 2u);
++  EXPECT_EQ(identity_ops[0], "remove");
++  EXPECT_EQ(identity_ops[1], "add:consumer");
 +}
 +
-+func TestCPPHotfixPrepareAllowsNonDryRunCandidatesOnly(t *testing.T) {
-+	prepare := mustWorkflow(t, "prepare-plugin-release.yaml")
-+	for _, forbidden := range []string{
-+		"  input-guard:\n", "needs: input-guard", "cpp-hotfix is dry-run-only",
-+		":latest", "PLUGIN_PUBLIC_REGISTRY", "oras cp ", "oras tag ", "go run . promote",
-+	} {
-+		if strings.Contains(prepare, forbidden) {
-+			t.Fatalf("candidate-only preparation contains %q", forbidden)
- 		}
--		if !strings.Contains(workflow, "    needs: input-guard\n") {
--			t.Fatal("credential job lacks the success dependency")
-+	}
-+	for _, required := range []string{
-+		"jobs:\n  preflight:\n    runs-on: ubuntu-latest\n",
-+		"  prepare:\n    needs: preflight\n",
-+		"CANDIDATE_REGISTRY: ${{ vars.PLUGIN_CANDIDATE_REGISTRY }}",
-+		`candidate="$CANDIDATE_REGISTRY/candidates/$id:${plan_id}${input_hash#sha256:}"`,
-+		`publish_plugin_manifest "$candidate"`,
-+		"release_id=cpp-hotfix-2.0.1",
-+		`branch="release/plugin-snapshot-$release_id"`,
-+	} {
-+		if !strings.Contains(prepare, required) {
-+			t.Fatalf("candidate-only preparation lacks %q", required)
- 		}
--		for _, scenario := range []struct {
--			mode string
--			dry  string
--			pass bool
--		}{{"cpp-hotfix", "false", false}, {"cpp-hotfix", "true", true}, {"standard", "false", true}, {"standard", "true", true}} {
--			t.Run(workflowName+"/"+scenario.mode+"/"+scenario.dry, func(t *testing.T) {
--				result := runHotfixStepBodiesWithEnv(t, workflow, "guard", []string{step}, []string{"RELEASE_MODE=" + scenario.mode, "DRY_RUN=" + scenario.dry})
--				if (result.Err == nil) != scenario.pass {
--					t.Fatalf("guard mode=%s dry=%s: %+v", scenario.mode, scenario.dry, result)
--				}
--				assertNoHotfixLoginOrWrite(t, result.Calls)
--			})
-+	}
-+	for _, step := range []string{
-+		"Build and publish content-addressed candidates",
-+		"Render canonical snapshot",
-+		"Create or update deterministic preparation PR",
-+	} {
-+		if !strings.Contains(prepare, "      - name: "+step+"\n        if: ${{ !inputs.dry_run }}\n") {
-+			t.Fatalf("candidate-only step %q must allow non-dry-run cpp-hotfix", step)
- 		}
- 	}
-+	t.Cleanup(func() { _ = os.Remove("/tmp/overrides.json") })
-+	result := runHotfixStepBodiesWithEnv(t, prepare, "candidate-only", []string{"Validate immutable inputs"}, []string{
-+		"RELEASE_MODE=cpp-hotfix", "DRY_RUN=false", "GATEWAY_VERSION=2.2.7",
-+		"TARGET_REF=" + strings.Repeat("a", 40), "PREVIOUS=", "BOOTSTRAP_BASE=", "OVERRIDES={}",
+ TEST_F(HmacAuthTest, ParamInBody) {
+   headers_ = {
+       {":path", "/http2test/test?param1=test"},
+@@ -377,6 +430,60 @@ TEST_F(HmacAuthTest, ParamInBodyWithConsumer) {
+             FilterDataStatus::Continue);
+ }
+ 
++// Same identity contract on the form-body path: the client value is dropped in
++// the header phase, and verifying the body must not remove the asserted value.
++TEST_F(HmacAuthTest, ParamInBodyWithConsumerReplacesClientIdentity) {
++  headers_ = {
++      {":path", "/Third/User/getNyAccessToken"},
++      {":method", "POST"},
++      {"accept", "application/json"},
++      {"content-type", "application/x-www-form-urlencoded"},
++      {"x-ca-timestamp", "1646646682418"},
++      {"x-ca-nonce", "ca5a6753-b76c-4fff-a9d9-e5bb643e8cdf"},
++      {"x-ca-key", "appKey"},
++      {"x-ca-signature-headers", "x-ca-key,x-ca-nonce,x-ca-timestamp"},
++      {"x-ca-signature", "gmf9xq0hc95Hmt+7G+OocS009ka3v1v0rvfshKzYc3w="},
++  };
++  std::string configuration = R"(
++{
++  "consumers": [{"key": "appKey", "secret": "appSecret", "name": "consumer"}],
++  "_rules_": [
++    {
++      "_match_route_":["test"],
++      "allow":["consumer"]
++    }
++  ]
++})";
++  route_name_ = "test";
++  config_.set(configuration);
++  EXPECT_TRUE(root_context_->configure(configuration.size()));
++  std::string body("nickname=nickname&room_id=6893&uuid=uuid&photo=photo");
++  body_.set(body);
++  std::vector<std::string> identity_ops;
++  EXPECT_CALL(*mock_context_,
++              removeHeaderMapValue(WasmHeaderMapType::RequestHeaders,
++                                   std::string_view("X-Mse-Consumer")))
++      .WillRepeatedly([&](WasmHeaderMapType, std::string_view) {
++        identity_ops.push_back("remove");
++        return WasmResult::Ok;
++      });
++  EXPECT_CALL(*mock_context_,
++              addHeaderMapValue(WasmHeaderMapType::RequestHeaders,
++                                std::string_view("X-Mse-Consumer"), testing::_))
++      .WillRepeatedly([&](WasmHeaderMapType, std::string_view,
++                          std::string_view value) {
++        identity_ops.push_back("add:" + std::string(value));
++        return WasmResult::Ok;
++      });
++  EXPECT_EQ(context_->onRequestHeaders(0, false),
++            FilterHeadersStatus::Continue);
++  EXPECT_EQ(context_->onRequestBody(body.size(), true),
++            FilterDataStatus::Continue);
++  ASSERT_EQ(identity_ops.size(), 2u);
++  EXPECT_EQ(identity_ops[0], "remove");
++  EXPECT_EQ(identity_ops[1], "add:consumer");
++}
++
+ TEST_F(HmacAuthTest, ParamInBodyWrongSignature) {
+   headers_ = {
+       {":path", "/Third/User/getNyAccessToken"},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5420** (2026-11-24): fix(release): run C++ candidate native tests in pinned builder (@johnlanni)
-- **PR #5417** (2026-11-24): ci: allow non-public C++ hotfix candidate preparation (@johnlanni)
-- **PR #5400** (2026-11-24): feat: add restricted C++ 2.0.1 hotfix release adapter (@johnlanni)
-- **PR #5399** (2026-11-24): fix(wasm-cpp): prepare 2.0.1 hotfix verification (@johnlanni)
-- **PR #5374** (2026-11-18): fix(wasm-cpp): align domain matching for ASCII case (@johnlanni)
-- **PR #5373** (2026-11-18): chore(plugins): bump wasm-go to v1.2.1 (@johnlanni)
+- **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
+- **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
+- **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
+- **PR #5464** (2026-11-30): chore: retire cpp-hotfix release write path (@johnlanni)
+- **PR #5463** (2026-11-30): docs(rag): clarify experimental status and deployment isolation (@johnlanni)
+- **PR #5461** (2026-11-29): chore: release v2.2.7 (@johnlanni)
 
 ---
 
@@ -2862,47 +2467,6 @@ Squash merge authorized by maintainer for non-public release acceptance. Removes
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. release): run C++ candidate native tests in pinned builder
-
-**RULE**:
-When implementing operations in `.github/workflows/prepare-plugin-release.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `c4c537f3`: release): run C++ candidate native tests in pinned builder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/prepare-plugin-release.yaml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-                local builder
-                builder="$(sed -n 's/^ARG BUILDER=//p' plugins/wasm-cpp/Dockerfile)"
-                case "$builder" in
-                  *@sha256:*) ;;
-                  *) echo 'Builder must be pinned by digest' >&2; return 1 ;;
-                esac
-                docker run --rm \
-                  -v "$GITHUB_WORKSPACE/plugins/wasm-cpp:/workspace" \
-                  -w /workspace \
-                  "$builder" \
-                  bash -euo pipefail -c 'bazel test --test_output=errors "//extensions/$1:$1_test"' -- "$build_name"
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-                (cd plugins/wasm-cpp && bazel test --test_output=errors "//extensions/$build_name:${build_name}_test")
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c4c537f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

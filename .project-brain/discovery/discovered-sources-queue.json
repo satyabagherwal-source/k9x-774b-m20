@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T23:35:29.927Z",
+  "updated_at": "2026-11-30T23:54:33.592Z",
   "stats": {
-    "total_discovered": 11944,
-    "approved_pending_harvest": 11343,
+    "total_discovered": 11955,
+    "approved_pending_harvest": 11353,
     "harvested_count": 0,
-    "rejected_count": 601,
+    "rejected_count": 602,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11366,
+      "COMMUNITY_AND_EXPERT": 11377,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 171,
       "ENGINEERING_BLOGS": 7,
@@ -258590,6 +258590,241 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
         "fileName": "siderolabs-talos-learnings.md"
+      }
+    },
+    "SRC-18CF5D1B85C6": {
+      "id": "SRC-18CF5D1B85C6",
+      "url": "https://github.com/astral-sh/uv/pull/23447",
+      "title": "https://github.com/astral-sh/uv/pull/23447",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:31.011Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-75E090D280AD": {
+      "id": "SRC-75E090D280AD",
+      "url": "https://example.com/team",
+      "title": "https://example.com/team",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:31.113Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-130B84130E0C": {
+      "id": "SRC-130B84130E0C",
+      "url": "https://example.com/team/private/simple",
+      "title": "https://example.com/team/private/simple",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:31.221Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-72981DBD1163": {
+      "id": "SRC-72981DBD1163",
+      "url": "https://example.com/team/private/simple/anyio",
+      "title": "https://example.com/team/private/simple/anyio",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:31.308Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-D4F7757401D8": {
+      "id": "SRC-D4F7757401D8",
+      "url": "https://example.com/team/private/files",
+      "title": "https://example.com/team/private/files",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:31.425Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-51B10F045DD2": {
+      "id": "SRC-51B10F045DD2",
+      "url": "https://host:port`",
+      "title": "https://host:port`",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:33.191Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
+        "fileName": "meshtastic-meshtastic-android-learnings.md"
+      }
+    },
+    "SRC-5D836E4DCCDF": {
+      "id": "SRC-5D836E4DCCDF",
+      "url": "https://$host${port/?.let=",
+      "title": "https://$host${port/?.let=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:33.283Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
+        "fileName": "meshtastic-meshtastic-android-learnings.md"
+      }
+    },
+    "SRC-EAB2F0250864": {
+      "id": "SRC-EAB2F0250864",
+      "url": "http://host/api/v1/ws",
+      "title": "http://host/api/v1/ws",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-30T23:54:33.360Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
+        "fileName": "meshtastic-meshtastic-android-learnings.md"
+      }
+    },
+    "SRC-B94A30BEA414": {
+      "id": "SRC-B94A30BEA414",
+      "url": "https://192.168.178.40:9443/",
+      "title": "https://192.168.178.40:9443/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:33.437Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
+        "fileName": "meshtastic-meshtastic-android-learnings.md"
+      }
+    },
+    "SRC-D1138FA7CB63": {
+      "id": "SRC-D1138FA7CB63",
+      "url": "https://[fd00::1",
+      "title": "https://[fd00::1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:33.514Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
+        "fileName": "meshtastic-meshtastic-android-learnings.md"
+      }
+    },
+    "SRC-B22246E3B5F8": {
+      "id": "SRC-B22246E3B5F8",
+      "url": "https://[fe80::1",
+      "title": "https://[fe80::1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:54:33.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
+        "fileName": "meshtastic-meshtastic-android-learnings.md"
       }
     }
   }

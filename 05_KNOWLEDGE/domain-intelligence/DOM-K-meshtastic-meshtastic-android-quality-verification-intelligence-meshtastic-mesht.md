@@ -4,24 +4,24 @@
 {
   "source_repository": "meshtastic/Meshtastic-Android",
   "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-  "source_version": "3909be99",
+  "source_version": "bed430ec",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-30T00:18:27.850Z",
+  "timestamp": "2026-11-30T23:54:22.954Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshtastic-meshtastic-android",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `3909be99`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-30T00:18:27.850Z`  
+> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `bed430ec`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-11-30T23:54:22.954Z`  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshtastic/Meshtastic-Android:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T00:18:25.812Z  
+> **Harvest Timestamp**: 2026-11-30T23:54:21.485Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1956 stars
+- **Stars / Engagement**: 1958 stars
 
 ---
 
@@ -1122,7 +1122,7 @@ class SingleScanResultGate {
 
 ```
 
-### Core Architecture Module: `core/ble/src/androidMain/kotlin/org/meshtastic/core/ble/AndroidBleScanStartLimiter.kt`
+### Core Architecture Module: `core/ble/src/androidMain/kotlin/org/meshtastic/core/ble/AndroidBluetoothRepository.kt`
 ```
 /*
  * Copyright (c) 2026 Meshtastic LLC
@@ -1142,62 +1142,210 @@ class SingleScanResultGate {
  */
 package org.meshtastic.core.ble
 
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
+import android.Manifest
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.coroutineScope
+import co.touchlab.kermit.Logger
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
+import kotlinx.coroutines.withTimeoutOrNull
+import org.koin.core.annotation.Named
+import org.koin.core.annotation.Single
+import org.meshtastic.core.common.di.PROCESS_LIFECYCLE
+import org.meshtastic.core.common.hasBluetoothLe
+import org.meshtastic.core.di.CoroutineDispatchers
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.TimeMark
-import kotlin.time.TimeSource
 
-internal const val ANDROID_BLE_SCAN_START_LIMIT = 5
-internal val ANDROID_BLE_SCAN_START_WINDOW: Duration = 30.seconds
+private val BOND_TIMEOUT = 30.seconds
+private val BOND_STATE_POLL_INTERVAL = 500.milliseconds
 
-/**
- * Reserves Android BLE scan starts before Kable reaches BluetoothLeScanner.
- *
- * Android rejects the sixth scan start inside its rolling quota window. Some framework versions intentionally suppress
- * the corresponding app callback, which leaves a scanner flow waiting without advertisements or a useful exception.
- * Keeping the same rolling window in-process makes that condition deterministic and recoverable by callers.
- */
-internal class AndroidBleScanStartLimiter(
-    private val timeSource: TimeSource = TimeSource.Monotonic,
-    private val maxStarts: Int = ANDROID_BLE_SCAN_START_LIMIT,
-    private val window: Duration = ANDROID_BLE_SCAN_START_WINDOW,
-) : BleScanStartLimiter {
-    private val mutex = Mutex()
-    private val scanStarts = ArrayDeque<TimeMark>()
+// Fixed two-poll grace for slow BOND_NONE -> BOND_BONDING transitions after createBond() returns true.
+// Tune this or track observed transition latency if a specific OEM needs a longer window.
+private val CREATED_BOND_NONE_GRACE = BOND_STATE_POLL_INTERVAL + BOND_STATE_POLL_INTERVAL
+internal const val BOND_FAILED_OR_REJECTED_MESSAGE = "Bonding failed or rejected"
+
+/** Android implementation of [BluetoothRepository]. */
+@Suppress("TooManyFunctions")
+@Single
+class AndroidBluetoothRepository(
+    private val context: Context,
+    private val dispatchers: CoroutineDispatchers,
+    @Named(PROCESS_LIFECYCLE) private val processLifecycle: Lifecycle,
+) : BluetoothRepository {
+    private val bluetoothAdapter: BluetoothAdapter? =
+        (context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter
+
+    override val isSupported: Boolean = context.hasBluetoothLe()
+
+    private val _state = MutableStateFlow(BluetoothState(hasPermissions = hasBluetoothPermissions()))
+    override val state: StateFlow<BluetoothState> = _state.asStateFlow()
+
+    private val deviceCache = mutableMapOf<String, MeshtasticBleDevice>()
+
+    private val bondEvents = BondEventReceiver(context, processLifecycle.coroutineScope + dispatchers.default)
 
     init {
-        require(maxStarts > 0) { "maxStarts must be positive" }
-        require(window.isPositive()) { "window must be positive" }
+        processLifecycle.coroutineScope.launch(dispatchers.default) { updateBluetoothState() }
     }
 
-    override suspend fun reserveStart() {
-        mutex.withLock {
-            discardExpiredStarts()
-            if (scanStarts.size >= maxStarts) {
-                val retryAfter = (window - scanStarts.first().elapsedNow()).coerceAtLeast(Duration.ZERO)
-                throw BleScanStartException(
-                    reason = BleScanStartFailureReason.ScanningTooFrequently,
-                    cause = IllegalStateException("Android BLE scan-start quota exhausted"),
-                    retryAfter = retryAfter,
-                )
+    private fun hasBluetoothPermissions(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val hasConnect =
+            ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) ==
+                PackageManager.PERMISSION_GRANTED
+        val hasScan =
+            ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_SCAN) ==
+                PackageManager.PERMISSION_GRANTED
+        hasConnect && hasScan
+    } else {
+        // Pre-Android 12: classic Bluetooth permissions are install-time.
+        true
+    }
+
+    override fun refreshState() {
+        processLifecycle.coroutineScope.launch(dispatchers.default) { updateBluetoothState() }
+    }
+
+    override fun isValid(bleAddress: String): Boolean = BluetoothAdapter.checkBluetoothAddress(bleAddress)
+
+    @Suppress("TooGenericExceptionThrown", "TooGenericExceptionCaught", "SwallowedException")
+    @SuppressLint("MissingPermission")
+    override suspend fun bond(device: BleDevice, pin: String?) {
+        val macAddress = device.address
+        bondEvents.watch(macAddress)
+        val remoteDevice =
+            bluetoothAdapter?.getRemoteDevice(macAddress) ?: throw Exception("Bluetooth adapter unavailable")
+
+        if (remoteDevice.bondState == android.bluetooth.BluetoothDevice.BOND_BONDED) {
+            updateBluetoothState()
+            return
+        }
+
+        try {
+            val bonded =
+                withTimeoutOrNull(BOND_TIMEOUT) {
+                    val result = CompletableDeferred<Unit>()
+                    val receiver = createBondReceiver(macAddress, result)
+
+                    val filter =
+                        android.content.IntentFilter(android.bluetooth.BluetoothDevice.ACTION_BOND_STATE_CHANGED)
+                    // The Bluetooth app sends this under its own uid, which a NOT_EXPORTED receiver refuses. It is a
+                    // protected broadcast, so exporting admits no other sender.
+                    ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
+
+                    var pinReceiver: android.content.BroadcastReceiver? = null
+                    try {
+                        // Registered before createBond() so the pairing request it triggers cannot slip past, and
+                        // inside the try so the PIN never outlives this bond attempt.
+                        pinReceiver = pin?.let { registerPairingPinReceiver(macAddress, it) }
+                        val start = startOrObserveBond(remoteDevice, result)
+                        awaitBondResult(remoteDevice, result, start)
+                    } finally {
+                        unregisterBondReceiver(receiver)
+                        pinReceiver?.let(::unregisterBondReceiver)
+                    }
+                    // Reaching here means the suspended bond wait completed before BOND_TIMEOUT.
+                    true
+                } ?: (remoteDevice.bondState == android.bluetooth.BluetoothDevice.BOND_BONDED)
+
+            if (!bonded) {
+                throw Exception("Timed out waiting for bonding to complete")
             }
-            scanStarts.add(timeSource.markNow())
+        } finally {
+            updateBluetoothState()
         }
     }
 
-    private fun discardExpiredStarts() {
-        while (scanStarts.firstOrNull()?.elapsedNow()?.let { it >= window } == true) {
-            scanStarts.removeFirst()
+    @Suppress("TooGenericExceptionCaught")
+    @SuppressLint("MissingPermission")
+    private fun startOrObserveBond(
+        remoteDevice: android.bluetooth.BluetoothDevice,
+        result: CompletableDeferred<Unit>,
+    ): BondWaitStart {
+        var start = BondWaitStart()
+        try {
+            if (!result.isCompleted) {
+                if (remoteDevice.bondState == android.bluetooth.BluetoothDevice.BOND_BONDED) {
+                    result.complete(Unit)
+                } else if (remoteDevice.createBond()) {
+                    start = BondWaitStart(createdBond = true)
+                } else {
+                    // createBond() returns false when a bond is already in flight (a GATT operation on a
+                    // secured characteristic starts one) or already established, so bondState decides.
+                    when (remoteDevice.bondState) {
+                        android.bluetooth.BluetoothDevice.BOND_BONDED -> {
+                            result.complete(Unit)
+                        }
+
+                        android.bluetooth.BluetoothDevice.BOND_BONDING -> {
+                            // Bond already in progress; leave the receiver registered to resolve it on
+                            // the terminal BOND_BONDED / BOND_NONE transition instead of treating this
+                            // as a failure.
+                            Logger.d { "createBond() returned false but bonding is already in progress" }
+                            start = BondWaitStart(bondingObserved = true)
+                        }
+
+                        else -> {
+                            result.completeExceptionally(Exception("Failed to initiate bonding"))
+                        }
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            result.completeExceptionally(e)
         }
+        return start
     }
-}
 
-private val processBleScanStartLimiter: BleScanStartLimiter = AndroidBleScanStartLimiter()
+    private data class BondWaitStart(val bondingObserved: Boolean = false, val createdBond: Boolean = false)
 
-internal actual fun createBleScanStartLimiter(): BleScanStartLimiter = processBleScanStartLimiter
+    @SuppressLint("MissingPermission")
+    private suspend fun awaitBondResult(
+        remoteDevice: android.bluetooth.BluetoothDevice,
+        result: CompletableDeferred<Unit>,
+        start: BondWaitStart,
+    ) {
+        var bondingWasInFlight = start.bondingObserved
+        // createBond() returning true only queues the request: BOND_BONDING can lag it, and a request the
+        // stack then fails stays BOND_NONE with no broadcast. Tolerate two polled BOND_NONE samples
+        // (polls 1-2), then fail on the third persistent BOND_NONE.
+        var createdBondNoneGraceRemaining =
+            if (start.createdBond) {
+                CREATED_BOND_NONE_GRACE
+            } else {
+                Duration.ZERO
+            }
 
+        while (!result.isCompleted) {
+            val completedFromReceiver =
+                withTimeoutOrNull(BOND_STATE_POLL_INTERVAL) {
+                    result.await()
+                    true
+                } == true
+
+            if (!completedFromReceiver) {
+                when (remoteDevice.bondState) {
+                    android.bluetooth.BluetoothDevice.BOND_BONDED -> {
+                        result.complete(Unit)
+                    }
+
+                    android.bluetooth.BluetoothDevice.BOND_BONDING -> {
+                        // Once polling observes BOND_BONDING, a later BOND_NONE is terminal. Keep this
+                        // defensive for any path that observes in-flight bonding outside the start state.
+                        bondingWasInFlight = true
+                        createdBondNon
 ```
 
 
@@ -1227,900 +1375,831 @@ internal actual fun createBleScanStartLimiter(): BleScanStartLimiter = processBl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3909be99` (2026-11-29)
-**Commit Message**: fix(service): blink the send light for every outbound packet (#8314)
+### Incident Patch 1: `c87a6eb1` (2026-11-30)
+**Commit Message**: fix(settings): report admin outcomes the radio actually returned (#8332)
 
-**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/manager/RadioSessionProjection.kt` (modified, +1/-0)
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModel.kt` (modified, +100/-36)
 ```diff
-@@ -168,6 +168,7 @@ class RadioSessionProjection(
-      * rows.
-      */
-     fun onOutboundPacket(packet: MeshPacket, session: RadioSessionContext) {
-+        if (radioInterfaceService.isSessionActive(session)) radioInterfaceService.reportSendActivity()
-         val decoded = packet.decoded ?: return
-         val loggedPacket = packet.redacted()
-         insertMeshLog(
-```
-
-**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/radio/SdkRadioLink.kt` (modified, +7/-13)
-```diff
-@@ -38,7 +38,6 @@ import org.meshtastic.core.repository.RadioLink
- import org.meshtastic.core.repository.RadioSessionContext
- import org.meshtastic.core.repository.RadioSessionHost
- import org.meshtastic.core.repository.TransportDisconnectReason
--import org.meshtastic.proto.LogRecord
- import org.meshtastic.sdk.AutoReconnectConfig
- import org.meshtastic.sdk.InMemoryStorageProvider
- import org.meshtastic.sdk.MeshEvent
-@@ -223,12 +222,9 @@ internal class SdkRadioLink(
-         }
+@@ -126,6 +126,7 @@ import kotlin.time.Duration.Companion.seconds
+ 
+ internal val MANUAL_CHANNEL_WRITE_DELAY: Duration = 1.seconds
+ private val REQUEST_TIMEOUT: Duration = 30.seconds
++private val TIMEOUT_TEXT = UiText.Resource(Res.string.timeout)
+ 
+ /** One stored key backup offered for restore; [longName] is null when the node DB no longer knows [nodeNum]. */
+ data class SecurityKeyBackupOption(
+@@ -303,11 +304,22 @@ open class RadioConfigViewModel(
      }
  
--    internal fun routeDeviceLog(item: SessionScoped<LogRecord>) {
--        current.value
--            ?.takeIf { it.sdkId == item.sessionId }
--            ?.let {
--                pipeline.sessionProjection.onDeviceLog(item.value, it.context)
--            }
-+    /** Hands [item] to [deliver] with the open session when the item's SDK session ID matches it; else drops it. */
-+    internal fun <T> routeTagged(item: SessionScoped<T>, deliver: (T, RadioSessionContext) -> Unit) {
-+        current.value?.takeIf { it.sdkId == item.sessionId }?.let { deliver(item.value, it.context) }
+     /** One radio request the visible flow waits on. [route] is the route a read was issued for; writes carry none. */
+-    private class PendingRequest(val tag: String, val kind: RequestKind, val route: String) {
++    private class PendingRequest(
++        val tag: String,
++        val kind: RequestKind,
++        val route: String,
++        /** Whether the link was up when the request was issued; with it down the app sends nothing. */
++        val linkUpAtIssue: Boolean,
++    ) {
+         var job: Job? = null
+ 
+         /** The 30 s deadline passed on a single-response remote read whose call is still waiting for its answer. */
+         var late = false
++
++        /**
++         * Answered with a lost link inside a restart window after being issued with the link already down: never sent.
++         */
++        var unreachable = false
      }
  
-     /** Hands the open session, if any, to [deliver]: the route for streams that carry no session ID. */
-@@ -242,14 +238,12 @@ internal class SdkRadioLink(
-      */
-     private suspend fun collectSideFlows() = coroutineScope {
-         val projection = pipeline.sessionProjection
--        launch { client.deviceLogs.collectGuarded("device log") { routeDeviceLog(it) } }
-+        launch {
-+            client.deviceLogs.collectGuarded("device log") { item -> routeTagged(item, projection::onDeviceLog) }
-+        }
-         launch {
-             client.outboundPackets.collectGuarded("outbound packet") { item ->
--                current.value
--                    ?.takeIf { it.sdkId == item.sessionId }
--                    ?.let {
--                        projection.onOutboundPacket(item.value, it.context)
--                    }
-+                routeTagged(item, projection::onOutboundPacket)
-             }
-         }
-         launch {
+     // Main-dispatcher confined, like the rest of the request state.
+@@ -546,9 +558,10 @@ open class RadioConfigViewModel(
+             val batchJob = checkNotNull(currentCoroutineContext()[Job])
+             synchronized(manualChannelBatchJobsLock) { manualChannelBatchJobs += batchJob }
+             try {
+-                // Manual channel saves are an ordered batch: only update canonical local state after every write
+-                // request is enqueued. Serialize batches so two ordered write plans cannot interleave on the radio
+-                // link, and diff each queued save against the canonical list at the moment it starts.
++                // Manual channel saves are an ordered batch: each write waits for its acknowledgement, and canonical
++                // local state updates only once every write is acknowledged. Serialize batches so two ordered write
++                // plans cannot interleave on the radio link, and diff each queued save against the canonical list at
++                // the moment it starts.
+                 channelUpdateMutex.withLock {
+                     val current = radioConfigState.value.channelList.ifEmpty { old }
+                     val updatePlan = getManualChannelUpdatePlan(new, current)
+@@ -557,25 +570,35 @@ open class RadioConfigViewModel(
+                     val batch = mutableListOf<PendingRequest>()
+ 
+                     try {
+-                        applyManualChannelUpdatePlan(
+-                            updatePlan = updatePlan,
+-                            currentSettings = current,
+-                            writeChannel = { channel ->
+-                                currentCoroutineContext().ensureActive()
+-                                batch +=
+-                                    launchRequest(
+-                                        "setRemoteChannel",
+-                                        RequestKind.BATCH_WRITE,
+-                                        { adminController.setRemoteChannel(destNum, channel) },
++                        val applied =
++                            applyManualChannelUpdatePlan(
++                                updatePlan = updatePlan,
++                                currentSettings = current,
++                                writeChannel = { channel, acknowledge ->
++                                    currentCoroutineContext().ensureActive()
++                                    val request =
++                                        launchRequest(
++                                            "setRemoteChannel",
++                                            RequestKind.BATCH_WRITE,
++                                            { adminController.setRemoteChannel(destNum, channel) },
++                                            apply = { _, _ -> acknowledge() },
++                                        )
++                                    batch += request
++                                    // A refusal, dismissal or the deadline cancels this batch; otherwise it has
++                                    // settled.
++                                    request.job?.join()
++                                },
++                                onInterrupted = { result ->
++                                    reconcileInterruptedManualChannelUpdate(
++                                        destNum = destNum,
++                                        appliedSettings = result.appliedSettings,
+                                     )
+-                            },
+-                            onInterrupted = { result ->
+-                                reconcileInterruptedManualChannelUpdate(
+-                                   
 ```
 
-**File**: `core/data/src/commonTest/kotlin/org/meshtastic/core/data/manager/RadioSessionProjectionTest.kt` (modified, +15/-0)
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModelChannelWriteTest.kt` (modified, +239/-6)
 ```diff
-@@ -561,6 +561,21 @@ class RadioSessionProjectionTest {
-         assertFalse(row.raw_message.contains(secret.hex()))
-     }
+@@ -17,21 +17,28 @@
+ package org.meshtastic.feature.settings.radio
  
-+    @Test
-+    fun `an outbound packet pulses send only while its session is admitted`() = runTest {
-+        val harness = Harness(backgroundScope)
-+        val packet = MeshPacket.Builder().also { it.id = 7 }.build()
-+
-+        harness.projection.onOutboundPacket(packet, harness.session)
-+        assertEquals(1, harness.radio.sendActivityReports, "an admitted session pulses even without a decoded payload")
-+        runCurrent()
-+        assertTrue(harness.logs.currentLogs.isEmpty(), "a packet without a decoded payload writes no log row")
-+
-+        harness.radio.disconnect()
-+        harness.projection.onOutboundPacket(packet, harness.session)
-+        assertEquals(1, harness.radio.sendActivityReports, "a session whose admission closed must not pulse")
-+    }
-+
-     private fun lora(preset: Config.LoRaConfig.ModemPreset) = Config.Builder()
-         .also { c ->
-             c.lora =
-```
-
-**File**: `core/data/src/commonTest/kotlin/org/meshtastic/core/data/radio/SdkRadioLinkSessionRoutingTest.kt` (modified, +78/-2)
-```diff
-@@ -31,6 +31,7 @@ import kotlinx.coroutines.launch
- import kotlinx.coroutines.test.TestScope
- import kotlinx.coroutines.test.runCurrent
- import kotlinx.coroutines.test.runTest
-+import kotlinx.coroutines.yield
- import okio.ByteString.Companion.toByteString
- import org.meshtastic.core.common.di.asServiceScope
- import org.meshtastic.core.data.manager.MeshConfigFlowManagerImpl
-@@ -47,13 +48,17 @@ import org.meshtastic.core.testing.FakeNodeRepository
- import org.meshtastic.core.testing.FakeNotificationPrefs
- import org.meshtastic.core.testing.FakeRadioConfigRepository
- import org.meshtastic.core.testing.FakeRadioInterfaceService
-+import org.meshtastic.proto.Data
- import org.meshtastic.proto.DisplayFrame
- import org.meshtastic.proto.DisplayPalette
- import org.meshtastic.proto.LockdownStatus
- import org.meshtastic.proto.LogRecord
-+import org.meshtastic.proto.MeshPacket
- import org.meshtastic.proto.MyNodeInfo
-+import org.meshtastic.proto.PortNum
- import org.meshtastic.sdk.DisplayImage
- import org.meshtastic.sdk.InMemoryStorageProvider
-+import org.meshtastic.sdk.NodeId
- import org.meshtastic.sdk.RadioClient
- import org.meshtastic.sdk.RadioSessionEvent
- import org.meshtastic.sdk.SessionScoped
-@@ -228,15 +233,86 @@ class SdkRadioLinkSessionRoutingTest {
-         pump(rig, link, events)
- 
-         send(events, lockdown(1), RadioSessionEvent.Ended(1), lockdown(2))
--        link.routeDeviceLog(SessionScoped(1L, LogRecord.Builder().build()))
-+        val projection = rig.pipeline.sessionProjection
-+        link.routeTagged(SessionScoped(1L, LogRecord.Builder().build()), projection::onDeviceLog)
-         runCurrent()
-         assertTrue(rig.logs.currentLogs.isEmpty(), "an item tagged with closed session 1 must not reach session 2")
- 
--        link.routeDeviceLog(SessionScoped(2L, LogRecord.Builder().build()))
-+        link.routeTagged(SessionScoped(2L, LogRecord.Builder().build()), projection::onDeviceLog)
-         runCurrent()
-         assertEquals(1, rig.logs.currentLogs.size, "an item tagged with the open session is written")
-     }
- 
-+    // Regression: admin and request packets never blinked the send light; a closed session's packet blinked it.
-+    @Test
-+    fun `an outbound packet pulses send for the open session and a closed session's packet does not`() = runTest {
-+        val rig = Rig(this)
-+        val events = MutableSharedFlow<RadioSessionEvent>()
-+        val link = rig.link()
-+        pump(rig, link, events)
-+        val admin =
-+            MeshPacket.Builder()
-+                .also { it.decoded = Data.Builder().also { d -> d.portnum = PortNum.ADMIN_APP }.build() }
-+                .build()
-+
-+        send(events, lockdown(1), RadioSessionEvent.Ended(1), lockdown(2))
-+        val projection = rig.pipeline.sessionProjection
-+        link.routeTagged(SessionScoped(1L, admin), projection::onOutboundPacket)
-+        assertEquals(0, rig.radio.sendActivityReports, "a packet tagged with closed session 1 must not pulse")
-+
-+        link.routeTagged(SessionScoped(2L, admin), projection::onOutboundPacket)
-+        assertEquals(1, rig.radio.sendActivityReports, "an admin packet of the open session pulses once")
-+    }
-+
-+    // Regression: the outbound collector was never wired into the running link, so no request ever blinked send.
-+    @Test
-+    fun `a request sent through the running link pulses send once and none after the session closes`() = runTest {
-+        val rig = Rig(this)
-+        val link = rig.link { sessionReceive() }
-+        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { link.run(rig.host) }
-+        link.client.connect()
-+        runCurrent()
-+        assertNotNull(rig.host.open, "the SDK session must have opened an app session")
-+        val before = rig.radio.sendActivityReports
-+
-+        backgroundScope.launch { link.client.telemetry.requestDevice(NodeId(2)) }
-+        runCurrent()
-+        yield()
-+        assertEquals(before + 1, rig.radio.sendActivityReports, "one request pulses exactly once")
-+
-+        rig.radio.disconnect()
-+        backgroundScope.launch { link.client.telemetry.requestDevice(NodeId(2)) }
-+        runCurrent()
-+        yield()
-+        assertEquals(before + 1, rig.radio.sendActivityReports, "a request after the session closed does not pulse")
-+    }
-+
-+    // Regression: a paced send pulsed twice, once from the service and once from the outbound tap.
-+    @Test
-+    fun `a paced text message pulses send once through the real outbound collector`() = runTest {
-+        val rig = Rig(this)
-+        val link = rig.link { sessionReceive() }
-+        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { link.run(rig.host) }
-+        link.client.connect()
-+        runCurrent()
-+        val session = assertNotNull(rig.host.open)
-+        rig.radio.client = link.client
-+        val before = rig.radio.sendActivityReports
-+        val text =
-+            MeshPacket.Builder()
-+                .also {
-+                    it.to = 2
-+                    it.dec
-```
-
-**File**: `core/repository/src/commonMain/kotlin/org/meshtastic/core/repository/RadioInterfaceService.kt` (modified, +3/-0)
-```diff
-@@ -144,6 +144,9 @@ interface RadioInterfaceService : RadioSessionAuthority {
-     /** Reports one frame received from the radio on [meshActivity]. */
-     fun reportReceiveActivity() = Unit
- 
-+    /** Reports one packet the app queued for the radio on [meshActivity]. */
-+    fun reportSendActivity() = Unit
-+
-     /** Hands a broker message to the active session's MQTT client proxy; false when no session can take it. */
-     suspend fun deliverMqttProxy(message: MqttClientProxyMessage): Boolean = false
- 
-```
-
-**File**: `core/service/src/commonMain/kotlin/org/meshtastic/core/service/SharedRadioInterfaceService.kt` (modified, +6/-8)
-```diff
-@@ -495,14 +495,8 @@ class SharedRadioInterfaceService(
-         return safeCatching { send(link) }.onFailure { Logger.w(it) { "Active session handoff failed" } }.getOrNull()
-     }
- 
--    override fun sendPaced(session: RadioSessionContext, packet: MeshPacket): PacedMessageHandle? {
--        val (handle, linkScope) =
--            withAdmittedClient(session) { it.link.client.sendPaced(packet) to it.scope } ?: return null
--        linkScope.launch {
--            if (handle.awaitDispatch() && isSessionActive(session)) meshActivity.tryEmit(MeshActivity.Send)
--        }
--        return handle
--    }
-+    override fun sendPaced(session: RadioSessionContext, packet: MeshPacket): PacedMessageHandle? =
-+        withAdmittedClient(session) { it.link.client.sendPaced(packet) }
- 
-     override fun tryLockdown(session: RadioSessionContext, auth: LockdownAuth): Boolean {
-         val sent = withAdmittedClient(session) { it.link.client.tryLockdown(auth) } == true
-@@ -519,4 +513,8 @@ class SharedRadioInterfaceService(
-     override fun reportReceiveActivity() {
-         meshActivity.tryEmit(MeshActivity.Receive)
-     }
-+
-+    override fun reportSendActivity() {
-+        meshActivity.tryEmit(MeshActivity.Send)
-+    }
- }
-```
-
-**File**: `core/service/src/commonTest/kotlin/org/meshtastic/core/service/FakeRadioLinks.kt` (modified, +16/-4)
-```diff
-@@ -32,12 +32,21 @@ import org.meshtastic.sdk.RadioClient
- import org.meshtastic.sdk.TransportIdentity
- import org.meshtastic.sdk.testing.FakeRadioTransport
- 
--/** A link whose client state each test sets, with a client that is never connected. */
--internal class FakeLink(val address: String) : RadioLink {
-+/** A link whose client state each test sets; its client is never connected unless [clientScope] runs a handshake. */
-+internal class FakeLink(val address: String, clientScope: CoroutineScope? = null) : RadioLink {
-     override val client: RadioClient =
-         RadioClient.Builder()
--            .transport(FakeRadioTransport(TransportIdentity("fake:$address")))
-+            .transport(
-+                FakeRadioTransport(
-+                    TransportIdentity("fake:$address"),
-+                    autoHandshake = clientScope != null,
-+                    autoQueueStatus = clientScope != null,
-+                    nodeNum = 1,
-+                ),
-+            )
-             .storage(InMemoryStorageProvider())
-+            .autoSyncTimeOnConnect(false)
-+            .apply { clientScope?.let { coroutineContext(it.coroutineContext) } }
-             .build()
- 
-     override val connection = MutableStateFlow<ConnectionState>(ConnectionState.Disconnected)
-@@ -97,8 +106,11 @@ internal class FakeLinks : RadioLinks {
-     /** Addresses that pass [isAddressValid] but whose link cannot be built. */
-     val unopenable = mutableSetOf<String>()
- 
-+    /** When set, opened links carry a client that completes the handshake on this scope. */
-+    var handshakeScope: CoroutineScope? = null
-+
-     override fun open(address: String, scope: CoroutineScope): RadioLink {
-         check(address !in unopenable) { "No link can be built for this address" }
--        return FakeLink(address).also(opened::add)
-+        return FakeLink(address, handshakeScope).also(opened::add)
-     }
- }
-```
-
-**File**: `core/service/src/commonTest/kotlin/org/meshtastic/core/service/SharedRadioInterfaceServiceTest.kt` (modified, +52/-0)
-```diff
-@@ -33,15 +33,20 @@ import kotlinx.coroutines.NonCancellable
- import kotlinx.coroutines.flow.MutableSharedFlow
- import kotlinx.coroutines.flow.MutableStateFlow
- import kotlinx.coroutines.flow.StateFlow
+ import dev.mokkery.answering.calls
++import dev.mokkery.answering.returns
+ import dev.mokkery.everySuspend
+ import dev.mokkery.matcher.any
+ import dev.mokkery.verify.VerifyMode.Companion.exactly
+ import dev.mokkery.verifySuspend
+ import kotlinx.coroutines.CompletableDeferred
+ import kotlinx.coroutines.ExperimentalCoroutinesApi
+ import kotlinx.coroutines.delay
 +import kotlinx.coroutines.flow.first
- import kotlinx.coroutines.launch
-+import kotlinx.coroutines.test.TestScope
- import kotlinx.coroutines.test.UnconfinedTestDispatcher
- import kotlinx.coroutines.test.resetMain
-+import kotlinx.coroutines.test.runCurrent
- import kotlinx.coroutines.test.runTest
- import kotlinx.coroutines.test.setMain
- import kotlinx.coroutines.withContext
-+import kotlinx.coroutines.yield
- import org.meshtastic.core.common.state.RadioOperation
- import org.meshtastic.core.common.state.RadioOperationLock
- import org.meshtastic.core.di.CoroutineDispatchers
-+import org.meshtastic.core.model.MeshActivity
- import org.meshtastic.core.network.repository.NetworkRepository
- import org.meshtastic.core.network.repository.SerialDevicePresence
- import org.meshtastic.core.repository.PlatformAnalytics
-@@ -52,6 +57,10 @@ import org.meshtastic.core.repository.runInSession
- import org.meshtastic.core.testing.FakeBluetoothRepository
- import org.meshtastic.core.testing.FakeRadioPrefs
- import org.meshtastic.core.testing.FakeServiceRepository
-+import org.meshtastic.proto.Data
-+import org.meshtastic.proto.LockdownAuth
-+import org.meshtastic.proto.MeshPacket
-+import org.meshtastic.proto.PortNum
- import org.meshtastic.sdk.ConfigPhase
- import org.meshtastic.sdk.ConnectionState
- import org.meshtastic.sdk.MeshtasticException
-@@ -263,6 +272,49 @@ class SharedRadioInterfaceServiceTest {
-         assertEquals(ConnectionState.Connected, serviceRepository.connectionState.value)
++import kotlinx.coroutines.launch
+ import kotlinx.coroutines.test.advanceTimeBy
+ import kotlinx.coroutines.test.advanceUntilIdle
+ import kotlinx.coroutines.test.runCurrent
+ import org.meshtastic.core.model.Node
++import org.meshtastic.core.resources.Res
++import org.meshtastic.core.resources.UiText
++import org.meshtastic.core.resources.not_connected
+ import org.meshtastic.feature.settings.navigation.ConfigRoute
+ import org.meshtastic.proto.Channel
+ import org.meshtastic.proto.ChannelSet
+ import org.meshtastic.proto.ChannelSettings
++import org.meshtastic.proto.Config
+ import org.meshtastic.proto.Routing
+ import org.meshtastic.proto.User
+ import org.meshtastic.sdk.AdminResult
+@@ -54,6 +61,7 @@ class RadioConfigViewModelChannelWriteTest : RadioConfigViewModelTestBase() {
+ 
+         val old = listOf(ChannelSettings.Builder().also { wb -> wb.name = "Old" }.build())
+         val new = listOf(ChannelSettings.Builder().also { wb -> wb.name = "New" }.build())
++        everySuspend { adminController.setRemoteChannel(any(), any()) } returns AdminResult.Success(Unit)
+ 
+         viewModel.updateChannels(new, old)
+ 
+@@ -84,7 +92,7 @@ class RadioConfigViewModelChannelWriteTest : RadioConfigViewModelTestBase() {
+                 writtenIndexes.add(channel.index)
+                 delay(1)
+                 activeWrites--
+-                AdminResult.Timeout
++                AdminResult.Success(Unit)
+             }
+ 
+         viewModel.updateChannels(new, old)
+@@ -228,19 +236,239 @@ class RadioConfigViewModelChannelWriteTest : RadioConfigViewModelTestBase() {
+             {
+                 val channel = it.args[1] as Channel
+                 writtenIndexes.add(channel.index)
+-                AdminResult.Failed(Routing.Error.NO_CHANNEL)
++                if (channel.index == 1) AdminResult.Success(Unit) else AdminResult.Failed(Routing.Error.NO_CHANNEL)
+             }
+ 
+         viewModel.updateChannels(new, old)
+         advanceUntilIdle()
+ 
+-        assertEquals(listOf(1), writtenIndexes)
++        assertEquals(listOf(1, 2), writtenIndexes)
+         assertEquals(partiallyApplied, viewModel.radioConfigState.value.channelList)
+         assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Error)
+         // replaceAllSettings re-keys the conversations itself, so the partial set must still reach it.
+         verifySuspend { repository.replaceAllSettings(partiallyApplied) }
      }
  
-+    private suspend fun TestScope.handshakenService(): Pair<SharedRadioInterfaceService, RadioSessionContext> {
-+        links.handshakeScope = backgroundScope
-+        val (service, link) = connectedService()
-+        link.client.connect()
++    // Regression: a write counted as applied once it was launched, so a refused write reached the channel list and
++    // replaceAllSettings as if the node had taken it.
++    @Test
++    fun `a refused channel write is not counted as applied`() = runTest {
++        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
++        val old = fourChannelFixture()
++        val (channelA, _, _, channelD) = old
++        val writeReply = CompletableDeferred<AdminResult<Unit>>()
++
++        val repository =
++            autofillRadioConfigRepository(channelSet = ChannelSet.Builder().also { wb -> wb.settings = old }.build())
++        nodeRepository.setNodes(listOf(node))
++        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 123))
++        viewModel = createViewModel(radioConfigRepository = repository)
 +        runCurrent()
-+        link.client.connection.first { it is ConnectionState.Connected }
-+        return service to assertNotNull(service.activeSession.value)
++
++        everySuspend { adminController.setRemoteChannel(any(), any()) } calls { writeReply.await() }
++
++        viewModel.updateChannels(listOf(channelA, channelD), old)
++        runCurrent()
++        writeReply.complete(AdminResult.Failed(Routing.Error.NO_CHANNEL))
++        advanceUntilIdle()
++
++        assertEquals(old, viewModel.radioConfigState.value.channelList)
++        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Error)
++        verifySuspend(exactly(0)) { repository.replaceAllSettings(any()) }
 +    }
 +
-+    // The outbound-packet tap pulses Send for the queued packets; the service pulses only what the tap never sees.
 +    @Test
-+    fun `lockdown pulses send exactly once`() = runTest(testDispatcher) {
-+        val (service, session) = handshakenService()
-+        val seen = mutableListOf<MeshActivity>()
-+        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { service.meshActivity.collect { seen += it } }
++    fun `a manual channel write waits for its answer before the next is sent`() = runTest {
++        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
++        nodeRepository.setNodes(listOf(node))
++        viewModel = createViewModel()
++        val (channelA, channelB, channelC) = fourChannelFixture()
++        val writeReplies = mutableListOf<CompletableDeferred<AdminResult<Unit>>>()
 +
-+        assertTrue(service.tryLockdown(session, LockdownAuth.Builder().build()))
++        everySuspend { adminController.setRemoteChannel(any(), any()) } calls
++            {
++                CompletableDeferred<AdminResult<Unit>>().also { reply -> writeReplies += reply }.await()
++            }
++
++        viewModel.updateChannels(listO
+```
+
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModelRequestLifecycleTest.kt` (modified, +86/-0)
+```diff
+@@ -246,6 +246,92 @@ class RadioConfigViewModelRequestLifecycleTest : RadioConfigViewModelTestBase()
+         assertEquals(ResponseState.Empty, viewModel.radioConfigState.value.responseState)
+     }
+ 
++    // Regression: the SDK reports a remote read's retransmit failure at its 150 s deadline; after the app's 30 s
++    // deadline it was dropped and the screen kept showing a timeout.
++    @Test
++    fun `late max retransmit on a remote read replaces its deadline timeout`() = runTest {
++        val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
++        val remoteNode = Node(num = 456, user = User.Builder().also { wb -> wb.id = "!456" }.build())
++        val maxRetransmit = UiText.Resource(getStringResFrom(Routing.Error.MAX_RETRANSMIT.value))
++        val readReply = CompletableDeferred<AdminResult<Config>>()
++
++        everySuspend { adminController.getConfig(any(), any()) } calls { readReply.await() }
++        nodeRepository.setNodes(listOf(localNode, remoteNode))
++        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 100))
++        viewModel = createViewModel(destNum = 456)
++
++        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
 +        runCurrent()
-+        yield() // the unconfined collector resumes only once this test body suspends
++        advanceTimeBy(30_001)
++        runCurrent()
++        assertEquals(timeoutError, viewModel.radioConfigState.value.responseState)
 +
-+        assertEquals(listOf<MeshActivity>(MeshActivity.Send), seen)
++        readReply.complete(AdminResult.Failed(Routing.Error.MAX_RETRANSMIT))
++        runCurrent()
++
++        assertEquals(ResponseState.Error(maxRetransmit), viewModel.radioConfigState.value.responseState)
 +    }
 +
++    // Guards that a late refusal replaces only its own deadline timeout, never a retry in flight.
 +    @Test
-+    fun `a paced send leaves the pulse to the outbound packet tap`() = runTest(testDispatcher) {
-+        val (service, session) = handshakenService()
-+        val seen = mutableListOf<MeshActivity>()
-+        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { service.meshActivity.collect { seen += it } }
-+        val text =
-+            MeshPacket.Builder()
-+                .also {
-+                    it.to = 2
-+                    it.decoded = Data.Builder().also { d -> d.portnum = PortNum.TEXT_MESSAGE_APP }.build()
-+                }
-+                .build()
++    fun `a late refusal leaves a retry of its route loading`() = runTest {
++        val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
++        val remoteNode = Node(num = 456, user = User.Builder().also { wb -> wb.id = "!456" }.build())
++        val readReplies = mutableListOf<CompletableDeferred<AdminResult<Config>>>()
 +
-+        assertNotNull(service.sendPaced(session, text))
++        everySuspend { adminController.getConfig(any(), any()) } calls
++            {
++                CompletableDeferred<AdminResult<Config>>().also { reply -> readReplies += reply }.await()
++            }
++        nodeRepository.setNodes(listOf(localNode, remoteNode))
++        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 100))
++        viewModel = createViewModel(destNum = 456)
++
++        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
 +        runCurrent()
-+        yield()
++        advanceTimeBy(30_001)
++        runCurrent()
++        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
++        runCurrent()
 +
-+        assertEquals(emptyList(), seen)
++        readReplies[0].complete(AdminResult.Failed(Routing.Error.MAX_RETRANSMIT))
++        runCurrent()
++
++        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
++    }
++
++    // Guards that a late refusal replaces only the timeout of its own route.
++    @Test
++    fun `a late refusal leaves the timeout of another route alone`() = runTest {
++        val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
++        val remoteNode = Node(num = 456, user = User.Builder().also { wb -> wb.id = "!456" }.build())
++        val readReplies = mutableListOf<CompletableDeferred<AdminResult<Config>>>()
++
++        everySuspend { adminController.getConfig(any(), any()) } calls
++            {
++                CompletableDeferred<AdminResult<Config>>().also { reply -> readReplies += reply }.await()
++            }
++        nodeRepository.setNodes(listOf(localNode, remoteNode))
++        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 100))
++        viewModel = createViewModel(destNum = 456)
++
++        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
++        runCurrent()
++        advanceTimeBy(30_001)
++        runCurrent()
++        viewModel.loadConfigRoute(ConfigRoute.DISPLAY)
++        runCurrent()
++        advanceTimeBy(30_001)
++        runCurrent()
++        assertEquals(ConfigRoute.DISPLAY.name, viewModel.radioConfigState.value.route)
++        assertEquals(timeoutError, viewModel.radioConfigState.value.responseState)
++
++        readReplies[0].complete(AdminResult.Failed(Routing.Error.MAX_RETRANSMIT))
++        runCurrent()
++
++        assertEquals(timeoutError, viewModel.radioConfigState.value.responseState)
 +    }
 +
      @Test
-     fun `disconnect drains the session then disconnects and releases the link`() = runTest(testDispatcher) {
-         val (service, link) = connectedService()
+     fun `late owner read is retained when the user route reads only the owner`() = runTest {
+         val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
 ```
 
----
-
-### Incident Patch 2: `9c051e8c` (2026-11-27)
-**Commit Message**: fix(docs): unbreak production Dokka and mark production releases latest (#8293)
-
-**File**: `.github/workflows/docs-release.yml` (modified, +24/-7)
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModelRestartTest.kt` (modified, +128/-0)
 ```diff
-@@ -15,6 +15,9 @@ name: Docs Release
- # root or /api/: the root belongs to production releases, and /api/ is an
- # unversioned channel that docs-deploy.yml rebuilds from main every day.
- #
-+# A manual run from a branch with the `tag` input publishes that branch's docs under
-+# the tag's version, for republishing after a docs build fix lands on main.
-+#
- # These per-tag prerelease directories accumulate during a version cycle and are
- # reaped by post-release-cleanup.yml, which a production publish dispatches. That
- # cleanup also removes every production copy older than the newest one below /vX.Y.Z/.
-@@ -31,6 +34,11 @@ on:
-       - '!v*-internal.*'
- 
-   workflow_dispatch:
-+    inputs:
-+      tag:
-+        description: 'Release tag to publish (vX.Y.Z, vX.Y.Z-open.N or vX.Y.Z-closed.N). Set it when running from a branch, which builds that branch''s docs under the tag''s version; leave empty when running against the tag ref.'
-+        required: false
-+        default: ''
- 
- permissions:
-   contents: write
-@@ -57,16 +65,25 @@ jobs:
-       # published directory name) and whether this is a production release.
-       - name: Resolve Release Channel
-         id: version
-+        env:
-+          INPUT_TAG: ${{ inputs.tag }}
-         run: |
-           set -euo pipefail
--          case "$GITHUB_REF" in
--            refs/tags/*) TAG="${GITHUB_REF#refs/tags/}" ;;
--            *)
--              echo "This workflow must run against a release tag ref (got $GITHUB_REF)." >&2
--              echo "For workflow_dispatch, select the tag under 'Use workflow from'." >&2
-+          if [[ -n "${INPUT_TAG:-}" ]]; then
-+            TAG="$INPUT_TAG"
-+            if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
-+              echo "Tag '$TAG' does not exist." >&2
-               exit 1
--              ;;
--          esac
-+            fi
-+          else
-+            case "$GITHUB_REF" in
-+              refs/tags/*) TAG="${GITHUB_REF#refs/tags/}" ;;
-+              *)
-+                echo "Running from a branch ($GITHUB_REF) needs the 'tag' input." >&2
-+                exit 1
-+                ;;
-+            esac
-+          fi
- 
-           if [[ "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
-             echo "docs_version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
-```
-
-**File**: `.github/workflows/promote.yml` (modified, +7/-1)
-```diff
-@@ -231,11 +231,17 @@ jobs:
-           PRERELEASE: ${{ inputs.channel != 'production' }}
-         run: |
-           CURRENT=$(gh release view "$FINAL_TAG" --json tagName --jq .tagName 2>/dev/null || echo "$TAG")
-+          # Leaving prerelease does not move Latest, and desktop auto-update reads Latest.
-+          LATEST=()
-+          if [[ "$PRERELEASE" == "false" ]]; then
-+            LATEST=(--latest)
-+          fi
-           gh release edit "$CURRENT" \
-             --tag "$FINAL_TAG" \
-             --title "$FINAL_TAG ($VERSION_CODE)" \
-             --draft=false \
--            --prerelease="$PRERELEASE"
-+            --prerelease="$PRERELEASE" \
-+            "${LATEST[@]}"
- 
-       # The draft's notes were generated at the internal cut and cover only the
-       # PRs since the previous published pre-release. A production release is
-```
-
-**File**: `build-logic/convention/src/main/kotlin/org/meshtastic/buildlogic/Dokka.kt` (modified, +14/-2)
-```diff
-@@ -37,9 +37,21 @@ fun Project.configureDokka() {
-                 suppress.set(true)
-             }
- 
--            // Dokka 2.x requires each source file to belong to exactly one source set.
-+            // Dokka 2.x requires each source file to belong to exactly one source set. A kept source set's
-+            // dependsOn parents must be kept too, or analysis fails with "no source module".
-             val baseSourceSets =
--                listOf("main", "commonMain", "androidMain", "jvmMain", "jvmAndroidMain", "fdroid", "google", "release")
-+                listOf(
-+                    "main",
-+                    "commonMain",
-+                    "nonWebMain",
-+                    "nonAndroidMain",
-+                    "androidMain",
-+                    "jvmMain",
-+                    "jvmAndroidMain",
-+                    "fdroid",
-+                    "google",
-+                    "release",
-+                )
- 
-             val isCoreSourceSet = name in baseSourceSets
-             suppress.set(!isCoreSourceSet)
-```
-
-**File**: `build-logic/convention/src/test/kotlin/org/meshtastic/buildlogic/DokkaConventionTest.kt` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.buildlogic
-+
-+import org.junit.jupiter.api.io.TempDir
-+import java.io.File
-+import kotlin.test.Test
+@@ -29,6 +29,9 @@ import kotlinx.coroutines.test.advanceUntilIdle
+ import kotlinx.coroutines.test.runCurrent
+ import org.meshtastic.core.model.DeviceHardware
+ import org.meshtastic.core.model.Node
++import org.meshtastic.core.resources.Res
++import org.meshtastic.core.resources.UiText
++import org.meshtastic.core.resources.not_connected
+ import org.meshtastic.proto.Config
+ import org.meshtastic.proto.DeviceMetadata
+ import org.meshtastic.proto.HardwareModel
+@@ -38,6 +41,7 @@ import org.meshtastic.proto.User
+ import org.meshtastic.sdk.AdminResult
+ import org.meshtastic.sdk.ConnectionState
+ import kotlin.test.Test
 +import kotlin.test.assertEquals
-+import kotlin.test.assertTrue
-+
-+/** `meshtastic.dokka` source set suppression on a KMP library, through TestKit. */
-+class DokkaConventionTest {
+ import kotlin.test.assertFalse
+ import kotlin.test.assertTrue
+ 
+@@ -100,6 +104,29 @@ class RadioConfigViewModelRestartTest : RadioConfigViewModelTestBase() {
+         assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Success)
+     }
+ 
++    // Guards that the unsent-save check does not outrank the DFU rule at the deadline.
 +    @Test
-+    fun `every kept source set keeps the source sets it depends on`(@TempDir projectDir: File) {
-+        val values = fixture(projectDir).values()
++    fun `a local DFU request answered with a lost link settles as success at the deadline`() = runTest {
++        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
++        nodeRepository.setNodes(listOf(node))
++        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 123))
++        everySuspend { adminController.getDeviceMetadata(any()) } returns
++            AdminResult.Success(DeviceMetadata.Builder().build())
++        everySuspend { adminActionsUseCase.rebootToDfu(any()) } returns AdminResult.NodeUnreachable
++        viewModel = createViewModel()
++        runCurrent()
 +
-+        assertTrue("jvmMain" in values.getValue("kept").split(','), "values=$values")
-+        assertEquals("", values["orphans"], "values=$values")
++        viewModel.setResponseStateLoading(AdminRoute.REBOOT_DFU)
++        runCurrent()
++        assertTrue(nodeRestartTracker.restartExpected.value)
++        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
++
++        advanceTimeBy(31_000)
++        runCurrent()
++
++        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Success)
 +    }
 +
-+    private fun fixture(projectDir: File) = ConventionFixture(
-+        projectDir,
-+        """
-+            import org.jetbrains.dokka.gradle.DokkaExtension
-+            import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+     @Test
+     fun `canRebootToDfu is true only for nRF52 hardware`() = runTest {
+         val node =
+@@ -263,6 +290,107 @@ class RadioConfigViewModelRestartTest : RadioConfigViewModelTestBase() {
+         assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Success)
+     }
+ 
++    // Regression: a save the app never sent, because the link was already down, settled as restarting at the deadline
++    // just because a restart window was open.
++    @Test
++    fun `a save never sent while the node is restarting ends in not connected at the deadline`() = runTest {
++        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
++        nodeRepository.setNodes(listOf(node))
++        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 123))
++        everySuspend { adminController.setConfig(any(), any()) } returns AdminResult.NodeUnreachable
++        viewModel = createViewModel()
++        runCurrent()
 +
-+            plugins {
-+                id("meshtastic.kmp.library")
-+                id("meshtastic.kmp.web")
-+                id("meshtastic.kmp.jvm.android")
-+            }
++        // An earlier reboot-applying save opened the window and the node has dropped the link to restart.
++        nodeRestartTracker.expectRestart()
++        serviceRepository.setConnectionState(ConnectionState.Disconnected)
++        runCurrent()
 +
-+            tasks.register("printFixture") {
-+                doLast {
-+                    val kotlinSets = project.extensions.getByType(KotlinMultiplatformExtension::class.java).sourceSets
-+                    val kept = project.extensions.getByType(DokkaExtension::class.java).dokkaSourceSets
-+                        .filter { !it.suppress.get() }
-+                        .map { it.name }
-+                        .toSet()
-+                    // A kept source set whose dependsOn parent is suppressed fails Dokka with "no source module".
-+                    val orphans = kept.flatMap { name ->
-+                        kotlinSets.findByName(name)?.dependsOn.orEmpty()
-+                            .map { it.name }
-+                            .filter { it !in kept }
-+                            .map { name + "->" + it }
-+                    }
-+                    println("fixture:kept=" + kept.sorted().joinToString(","))
-+                    println("fixture:orphans=" + orphans.sorted().joinToString(","))
++        viewModel.setConfig(
++            Config.Builder()
++                .also { wb ->
++                    wb.network = Config.NetworkConfig.Builder().also { wb -> wb.wifi_enabled = true }.build()
 +                }
-+            }
-+            """
-+            .trimIndent(),
-+    )
-+}
-```
-
-**File**: `docs/README.md` (modified, +3/-1)
-```diff
-@@ -98,4 +98,6 @@ Each deploy overlays only its own channels via `scripts/docs/publish-to-gh-pages
- so every other channel survives the next deploy. The header
- version dropdown (`_includes/version_switcher.html`) reads `/versions.json` at runtime;
- a separate header link points to the upstream docs at meshtastic.org. To backfill a
--release, run the "Docs Release" workflow manually against the release tag.
-+release, run the "Docs Release" workflow manually against the release tag. To
-+republish a tag with a docs build fix that landed later, run it from `main` with
-+the `tag` input set; that publishes `main`'s docs under the tag's version.
++                .build(),
++        )
++        runCurrent()
++        assertTrue(nodeRestartTracker.restartExpected.value)
++        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
++
++        advanceTimeBy(31_000)
++        runCurrent()
++
++        assertEquals(
++            ResponseState.Error(UiText.Resource(Res.string.not_connected)),
++            viewModel.radioConfigState.value.responseState,
++        )
++    }
++
++    @Test
++    fun `an unsent save stays not connected when the link drops during the restart window`() = runTest {
++        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
++        nodeRepository.setNodes(listOf(node))
++        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 123))
++        everySuspend { adminController.setConfig(any(), any()) } returns AdminResult.NodeUnreachable
++        viewModel = createViewModel()
++        runCurrent()
++
++        nodeRestartTracker.expectRestart()
++        serviceRepository.setConnectionState(ConnectionState.Disconnected)
++        runCurrent()
++        viewModel.setConfig(
++            Config.Builder()
++                .also { wb ->
++                    wb.network = Config.NetworkConfig.Builder().also { wb -> wb.wifi_enabled = true }.build()
++                }
++                .build(),
++        )
++        runCurrent()
++
++        // The link comes back briefly and drops again before the save's deadline.
++        serviceRepository.setConnectionState(ConnectionState.Connected
 ```
 
 ---
 
-### Incident Patch 3: `44828d15` (2026-11-27)
-**Commit Message**: fix(messaging): put channel-encrypted replies in same dm as pki (#8241)
+### Incident Patch 2: `655eadbd` (2026-11-30)
+**Commit Message**: fix(connections): steer web WebSocket entries to a port that can work (#8326)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.skills/compose-ui/strings-index.txt` (modified, +2/-0)
+**File**: `.skills/compose-ui/strings-index.txt` (modified, +6/-0)
 ```diff
-@@ -2020,6 +2020,8 @@ security_ack_proof_no_key
- security_ack_proof_no_key_info
- security_ack_proof_verified
- security_ack_proof_verified_info
-+security_channel_key_message
-+security_channel_key_message_info
- security_icon_badge_warning_description
- security_icon_description
- security_icon_help_dismiss
+@@ -2434,11 +2434,17 @@ web_serial_unsupported
+ web_transports_unsupported
+ website
+ ### WEBSOCKET ###
++websocket_browser_insecure_blocked
++websocket_browser_tls_failed
+ websocket_connect_failed
+ websocket_handshake_rejected
+ websocket_message_too_big
++websocket_needs_tls_browser
++websocket_needs_tls_native
+ websocket_not_supported
+ websocket_port_in_url
++websocket_raw_tcp_port_browser
++websocket_raw_tcp_port_native
+ websocket_replaced_by_another_client
+ websocket_slot_contested
+ websocket_tls_failed
 ```
 
-**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/manager/MeshDataHandlerImpl.kt` (modified, +15/-1)
+**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/radio/BaseRadioLinks.kt` (modified, +4/-1)
 ```diff
-@@ -722,7 +722,21 @@ class MeshDataHandlerImpl(
+@@ -98,6 +98,9 @@ abstract class BaseRadioLinks(
+     /** Opens a Bluetooth link for a saved address with its interface prefix removed. */
+     protected abstract fun openBle(address: String, scope: CoroutineScope): RadioLink?
  
-     private fun DataPacket.contactKey(myNodeNum: Int): String {
-         val contactId = if (isFromLocal(myNodeNum) || isBroadcast) to else from
--        return "$channel$contactId"
-+        return "${conversationChannel(myNodeNum)}$contactId"
-+    }
++    /** The page a browser build runs in, which shapes WebSocket failure messages; null off the web. */
++    internal open val browserPage: BrowserPage? = null
 +
-+    /**
-+     * The channel slot of the conversation this packet belongs to. A direct message from a node that both ends hold a
-+     * key for goes in the PKI conversation, the one the node list opens, even when it arrived channel-encrypted, so a
-+     * peer's DMs stay in one chat. The packet keeps its own [DataPacket.channel], which marks it in that chat.
-+     */
-+    private fun DataPacket.conversationChannel(myNodeNum: Int): Int {
-+        val inboundDirect = !isFromLocal(myNodeNum) && !isBroadcast
-+        val bothKeyed =
-+            inboundDirect &&
-+                from?.let(nodeManager::getNodeById)?.hasPKC == true &&
-+                nodeManager.nodeDBbyNodeNum[myNodeNum]?.hasPKC == true
-+        return if (bothKeyed) NodeAddress.PKC_CHANNEL_INDEX else channel
+     /** Opens a WebSocket link for a normalized radio URL; one transport keeps the SDK's state across attempts. */
+     protected open fun openWebSocket(url: String, scope: CoroutineScope): RadioLink? {
+         val transport = WebSocketTransport(url)
+@@ -106,7 +109,7 @@ abstract class BaseRadioLinks(
+             ble = false,
+             scope = scope,
+             provider = { _, _ -> transport },
+-            failureReason = { webSocketFailureReason(it, url) },
++            failureReason = { webSocketFailureReason(it, url, browserPage) },
+         )
      }
  
-     private fun DataPacket.hasSameSenderAs(other: DataPacket, myNodeNum: Int): Boolean =
 ```
 
-**File**: `core/data/src/commonTest/kotlin/org/meshtastic/core/data/manager/MeshDataHandlerTest.kt` (modified, +170/-0)
+**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/radio/WebSocketFailureReason.kt` (modified, +50/-6)
 ```diff
-@@ -1497,6 +1497,176 @@ class MeshDataHandlerTest {
-         assertEquals(0x5A, assertNotNull(persistedReaction).relayNode)
-     }
+@@ -17,6 +17,9 @@
+ package org.meshtastic.core.data.radio
  
-+    private fun keyedNode(num: Int, id: String, withKey: Boolean = true) = Node(
-+        num = num,
-+        user =
-+        User.Builder()
-+            .also { wb ->
-+                wb.id = id
-+                wb.long_name = "Node $id"
-+                if (withKey) wb.public_key = ByteArray(32) { 1 }.toByteString()
-+            }
-+            .build(),
-+    )
-+
-+    /**
-+     * Delivers a channel-encrypted text DM from 456 to us (123) and returns the packet and contact key it was stored
-+     * as.
-+     */
-+    private fun TestScope.storeChannelDm(
-+        senderHasKey: Boolean,
-+        localHasKey: Boolean = true,
-+        broadcast: Boolean = false,
-+    ): Pair<DataPacket, String>? {
-+        val packet =
-+            MeshPacket.Builder()
-+                .also { wb ->
-+                    wb.id = 77
-+                    wb.from = 456
-+                    wb.to = if (broadcast) NodeAddress.NODENUM_BROADCAST else 123
-+                    wb.channel = 0
-+                    wb.decoded =
-+                        Data.Builder()
-+                            .also { wb ->
-+                                wb.portnum = PortNum.TEXT_MESSAGE_APP
-+                                wb.payload = "reply".encodeToByteArray().toByteString()
-+                            }
-+                            .build()
-+                }
-+                .build()
-+        val dataPacket =
-+            DataPacket(
-+                id = 77,
-+                from = "!remote",
-+                to = if (broadcast) NodeAddress.ID_BROADCAST else NodeAddress.ID_LOCAL,
-+                bytes = "reply".encodeToByteArray().toByteString(),
-+                dataType = PortNum.TEXT_MESSAGE_APP.value,
-+                channel = 0,
-+            )
-+        var stored: Pair<DataPacket, String>? = null
-+        every { dataMapper.toDataPacket(packet) } returns dataPacket
-+        every { nodeManager.nodeDBbyNodeNum } returns
-+            mapOf(
-+                123 to keyedNode(123, NodeAddress.ID_LOCAL, localHasKey),
-+                456 to keyedNode(456, "!remote", senderHasKey),
-+            )
-+        every { nodeManager.getNodeById("!remote") } returns keyedNode(456, "!remote", senderHasKey)
-+        everySuspend { packetRepository.findPacketsWithId(77) } returns emptyList()
-+        everySuspend { packetRepository.getContactSettings(any()) } returns ContactSettings(contactKey = "test")
-+        every { messageFilter.shouldFilter(any(), any()) } returns false
-+        everySuspend { packetRepository.insert(any(), any(), any(), any(), any(), any()) } calls
-+            {
-+                stored = it.args[0] as DataPacket to it.args[2] as String
-+            }
-+
-+        handler.handleReceivedData(packet, 123)
-+        advanceUntilIdle()
-+        return stored
-+    }
-+
-+    // Meshtastic-Android#8069: filing a channel-encrypted reply by its channel opened a second chat beside the PKI one
-+    // the node list opens.
-+    @Test
-+    fun `channel-encrypted DM from a keyed node is filed in the PKI conversation`() = testScope.runTest {
-+        assertEquals("${NodeAddress.PKC_CHANNEL_INDEX}!remote", storeChannelDm(senderHasKey = true)?.second)
-+    }
-+
-+    @Test
-+    fun `channel-encrypted DM from a keyless node stays in its channel conversation`() = testScope.runTest {
-+        assertEquals("0!remote", storeChannelDm(senderHasKey = false)?.second)
-+    }
-+
-+    @Test
-+    fun `channel-encrypted DM stays in its channel conversation when our node has no key`() = testScope.runTest {
-+        assertEquals("0!remote", storeChannelDm(senderHasKey = true, localHasKey = false)?.second)
-+    }
-+
-+    @Test
-+    fun `channel-encrypted DM filed in the PKI conversation keeps its own channel`() = testScope.runTest {
-+        assertEquals(0, assertNotNull(storeChannelDm(senderHasKey = true)).first.channel)
-+    }
-+
-+    @Test
-+    fun `channel-encrypted DM from a keyed node notifies for the PKI conversation`() = testScope.runTest {
-+        storeChannelDm(senderHasKey = true)
-+
-+        verifySuspend {
-+            serviceNotifications.updateMessageNotification("8!remote", any(), any(), any(), any(), any())
-+        }
-+    }
-+
-+    @Test
-+    fun `broadcast from a keyed node stays in its channel`() = testScope.runTest {
-+        assertEquals("0${NodeAddress.ID_BROADCAST}", storeChannelDm(senderHasKey = true, broadcast = true)?.second)
-+    }
-+
-+    @Test
-+    fun `channel-encrypted reaction to our PKI DM finds its parent in the PKI conversation`() = testScope.runTest {
-+        val emoji = "+1"
-+        val packet =
-+            MeshPacket.Builder()
-+                .also { wb ->
-+                    wb.id = 98
-+                    wb.from = 456
-+                    wb.to = 123
-+                    wb.channel = 0
-+                    wb.decoded =
-+                        Data.Builder()
-+                            .also { wb -
-```
-
-**File**: `core/database/src/commonMain/kotlin/org/meshtastic/core/database/entity/Packet.kt` (modified, +4/-0)
-```diff
-@@ -74,6 +74,10 @@ data class PacketEntity(
-             filtered = filtered,
-             transportMechanism = data.transportMechanism,
-             xeddsaSigned = data.xeddsaSigned,
-+            channelKeyEncrypted =
-+            !isFromLocal &&
-+                ContactKey(contact_key).channelOrNull == NodeAddress.PKC_CHANNEL_INDEX &&
-+                data.channel != NodeAddress.PKC_CHANNEL_INDEX,
-             ackProofStatus = data.ackProofStatus,
-             translatedText = translatedText,
-             showTranslated = showTranslated,
-```
-
-**File**: `core/database/src/commonTest/kotlin/org/meshtastic/core/database/entity/ChannelKeyMarkerTest.kt` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ import org.meshtastic.core.model.util.WEBSOCKET_API_PATH
++import org.meshtastic.core.model.util.WebSocketPortProblem
++import org.meshtastic.core.model.util.isLoopbackWebSocketUrl
++import org.meshtastic.core.model.util.webSocketPortProblem
+ import org.meshtastic.core.repository.TransportDisconnectReason
+ import org.meshtastic.sdk.MeshtasticException
+ import org.meshtastic.sdk.transport.websocket.WebSocketTransportException
+@@ -28,8 +31,15 @@ private const val HTTP_NOT_FOUND = 404
+ // The exception has no field for an untrusted certificate; its message is the only sign.
+ private const val TLS_UNTRUSTED = "TLS certificate for"
+ 
+-/** What a WebSocket failure to reach [url] means to the user, from the close or upgrade the SDK recorded. */
+-internal fun webSocketFailureReason(cause: MeshtasticException, url: String): TransportDisconnectReason? {
++/**
++ * What a WebSocket failure to reach [url] means to the user, from the close or upgrade the SDK recorded. [browserPage]
++ * is null off the web and otherwise says whether the page was served over https.
 + */
-+package org.meshtastic.core.database.entity
-+
-+import kotlinx.coroutines.test.runTest
-+import org.meshtastic.core.model.DataPacket
-+import org.meshtastic.core.model.Node
-+import org.meshtastic.core.model.NodeAddress
-+import org.meshtastic.proto.User
-+import kotlin.test.Test
-+import kotlin.test.assertFalse
-+import kotlin.test.assertTrue
++internal fun webSocketFailureReason(
++    cause: MeshtasticException,
++    url: String,
++    browserPage: BrowserPage? = null,
++): TransportDisconnectReason? {
+     val failure = cause as? WebSocketTransportException ?: return null
+     return when {
+         failure.slotContested -> TransportDisconnectReason.WebSocketSlotContested
+@@ -43,16 +53,50 @@ internal fun webSocketFailureReason(cause: MeshtasticException, url: String): Tr
+ 
+         failure.httpStatus != null -> TransportDisconnectReason.WebSocketHandshakeRejected
+ 
+-        failure.cause?.message.orEmpty().startsWith(TLS_UNTRUSTED) ||
+-            failure.message.orEmpty().startsWith(TLS_UNTRUSTED) -> TransportDisconnectReason.WebSocketTlsFailed
+-
+         // A failed connect carries no close code; a drop without a close frame is an ordinary reconnect.
+-        failure.closeCode == null && failure.closeReason == null -> TransportDisconnectReason.WebSocketConnectFailed
++        failure.closeCode == null && failure.closeReason == null ->
++            connectFailureReason(
++                url,
++                browserPage,
++                tlsUntrusted =
++                failure.cause?.message.orEmpty().startsWith(TLS_UNTRUSTED) ||
++                    failure.message.orEmpty().startsWith(TLS_UNTRUSTED),
++            )
+ 
+         else -> null
+     }
+ }
+ 
++/** The scheme of the page a browser build runs in. */
++internal enum class BrowserPage {
++    Http,
++    Https,
++}
 +
 +/**
-+ * A received DM filed in the public-key conversation keeps the channel it arrived on (Meshtastic-Android#8069). The
-+ * conversation's lock claims public-key encryption, so a reply that arrived under a channel key is marked per message.
++ * Why a connect to [url] failed, when the transport recorded no close or status. [tlsUntrusted] is the SDK's reading of
++ * the error text as an untrusted certificate. A browser reports every failure as close code 1006 and hides the cause
++ * from the page, so there the reason comes from the URL and [browserPage] alone and [tlsUntrusted] means nothing.
 + */
-+class ChannelKeyMarkerTest {
++internal fun connectFailureReason(
++    url: String,
++    browserPage: BrowserPage?,
++    tlsUntrusted: Boolean = false,
++): TransportDisconnectReason = when {
++    browserPage != null && webSocketPortProblem(url) == WebSocketPortProblem.RawTcpApi ->
++        TransportDisconnectReason.WebSocketRawTcpPort
++
++    browserPage != null && url.startsWith("wss://", ignoreCase = true) ->
++        TransportDisconnectReason.WebSocketBrowserTlsFailed
++
++    browserPage == BrowserPage.Https && !isLoopbackWebSocketUrl(url) ->
++        TransportDisconnectReason.WebSocketBrowserInsecureBlocked
++
++    browserPage == null && tlsUntrusted -> TransportDisconnectReason.WebSocketTlsFailed
++
++    else -> TransportDisconnectReason.WebSocketConnectFailed
++}
++
+ private fun String.isFirmwareEndpoint(): Boolean {
+     val path = substringAfter("://").substringBefore('?').substringAfter('/', "")
+     return path.isEmpty() || "/$path" == WEBSOCKET_API_PATH
+```
+
+**File**: `core/data/src/commonTest/kotlin/org/meshtastic/core/data/radio/ConnectFailureReasonTest.kt` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++/*
++ * Copyright (c) 2026 Meshtastic LLC
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++package org.meshtastic.core.data.radio
++
++import org.meshtastic.core.repository.TransportDisconnectReason
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++// A browser closes every failed WebSocket connect with 1006 and no reason (Chrome 158, measured against an untrusted
++// certificate, a plain listener, a raw TCP port and a blocked ws://), and the SDK records it with no close code, so
++// the URL picks the advice.
++class ConnectFailureReasonTest {
 +
 +    @Test
-+    fun `channel-encrypted reply in the PKI conversation is marked`() = runTest {
-+        assertTrue(received(contactKey = "8!abcd1234", channel = 0).channelKeyEncrypted)
++    fun `a browser's connect to port 4403 names the raw TCP API`() {
++        assertEquals(
++            TransportDisconnectReason.WebSocketRawTcpPort,
++            connectFailureReason("wss://192.168.178.40:4403/api/v1/ws", BrowserPage.Https),
++        )
++        assertEquals(
++            TransportDisconnectReason.WebSocketConnectFailed,
++            connectFailureReason("ws://192.168.178.40:4403/api/v1/ws", null),
++        )
 +    }
 +
 +    @Test
-+    fun `PKI reply in the PKI conversation is not marked`() = runTest {
-+        assertFalse(received(contactKey = "8!abcd1234", channel = NodeAddress.PKC_CHANNEL_INDEX).channelKeyEncrypted)
++    fun `a browser's failed wss connect points at the certificate`() {
++        assertEquals(
++            TransportDisconnectReason.WebSocketBrowserTlsFailed,
++            connectFailureReason("wss://192.168.178.40:9443/api/v1/ws", BrowserPage.Https),
++        )
++        assertEquals(
++            TransportDisconnectReason.WebSocketConnectFailed,
++            connectFailureReason("wss://192.168.178.40:9443/api/v1/ws", null),
++        )
++    }
++
++    // The SDK reads a browser's wss failure as an untrusted certificate too, and the app's ws:// advice is wrong there.
++    @Test
++    fun `the SDK's untrusted certificate reading keeps the ws advice off the web`() {
++        assertEquals(
++            TransportDisconnectReason.WebSocketBrowserTlsFailed,
++            connectFailureReason("wss://192.168.178.40:9443/api/v1/ws", BrowserPage.Https, tlsUntrusted = true),
++        )
++        assertEquals(
++            TransportDisconnectReason.WebSocketTlsFailed,
++            connectFailureReason("wss://192.168.178.40:9443/api/v1/ws", null, tlsUntrusted = true),
++        )
 +    }
 +
 +    @Test
-+    fun `reply in a channel conversation is not marked`() = runTest {
-+        assertFalse(received(contactKey = "0!abcd1234", channel = 0).channelKeyEncrypted)
-+    }
-+
-+    @Test
-+    fun `our own message in the PKI conversation is not marked`() = runTest {
-+        assertFalse(received(contactKey = "8!abcd1234", channel = 0, from = NodeAddress.ID_LOCAL).channelKeyEncrypted)
-+    }
-+
-+    private suspend fun received(contactKey: String, channel: Int, from: String = "!abcd1234") = PacketEntity(
-+        packet =
-+        Packet(
-+            uuid = 1L,
-+            myNodeNum = MY_NODE_NUM,
-+            port_num = 1,
-+            contact_key = contactKey,
-+            received_time = 1_000L,
-+            read = true,
-+            data =
-+            DataPacket(
-+                bytes = null,
-+                dataType = 1,
-+                from = from,
-+                to = if (from == NodeAddress.ID_LOCAL) "!abcd1234" else NodeAddress.ID_LOCAL,
-+                time = 1_000L,
-+                channel = channel,
-+            ),
-+        ),
-+        reactions = emptyList(),
-+    )
-+        .toMessage { userId ->
-+            Node(num = 1, user = User.Builder().also { wb -> wb.id = userId.orEmpty() }.build())
++    fun `a browser's failed ws connect from a secure page to another host names the block`() {
++        assertEquals(
++            TransportDisconnectReason.WebSocketBrowserInsecureBlocked,
++            connectFailureReason("ws://192.168.178.40:9080/api/v1/ws", BrowserPage.Https),
++        )
++        assertEquals(
++            TransportDisconnectReason.WebSocketConnectFailed,
++            connectFailureReason("ws://127.0.0.1:9080/api/v1/ws", BrowserPage.Https),
++        )
++        assertEquals(
++            TransportDisconnectReason.WebSocketBrowserInsecureBlocked,
++            connectFailureReason("ws://127.example.com/api/v1/ws", BrowserPage.Https),
++        )
++        listOf("ws://localhost:9080", "ws://node.localhost:9080", "ws://[::1]:9080").forEach { url ->
++            assertEquals(TransportDisconnectReason.WebSocketConnectFailed, connectFailureReason(url, BrowserPage.Https))
 +        }
-+
-+    private companion object {
-+        const val MY_NODE_NUM = 42
++        assertEquals(
++            TransportDisconnectReason.WebSocketConnectFailed,
++            connectFailureReason("ws://192.168.178.40:9080/api/v1/ws", BrowserPage.Http),
++        )
 +    }
 +}
 ```
 
-**File**: `core/model/src/commonMain/kotlin/org/meshtastic/core/model/Message.kt` (modified, +2/-0)
+**File**: `core/data/src/wasmJsMain/kotlin/org/meshtastic/core/data/radio/WebRadioLinks.kt` (modified, +4/-0)
 ```diff
-@@ -311,6 +311,8 @@ data class Message(
-     val transportMechanism: Int = 0,
-     /** True when the radio verified this broadcast's XEdDSA signature ([MeshPacket.xeddsa_signed]). */
-     val xeddsaSigned: Boolean = false,
-+    /** A received message in a public-key conversation that arrived encrypted with a channel key instead. */
-+    val channelKeyEncrypted: Boolean = false,
-     /** The radio's verdict on the ack that delivered this message (see [MeshPacket.AckProofStatus]). */
-     val ackProofStatus: Int = 0,
-     /** On-device translation of [text], persisted so the user can toggle back to it without re-translating. */
+@@ -17,6 +17,7 @@
+ package org.meshtastic.core.data.radio
+ 
+ import kotlinx.atomicfu.atomic
++import kotlinx.browser.window
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.StateFlow
+@@ -46,6 +47,9 @@ class WebRadioLinks(
+ 
+     override val isRawTcpSupported: Boolean = false
+ 
++    override val browserPage: BrowserPage
++        get() = if (window.location.protocol == "https:") BrowserPage.Https else BrowserPage.Http
++
+     // No unlock gesture and no demo entry exist on web yet (mirrors desktop): `connections?address=m` is reachable
+     // from any page via the verified app link, so the virtual transports stay inadmissible.
+     override val mockTransportEnabled: StateFlow<Boolean> = MutableStateFlow(false)
 ```
 
-**File**: `core/resources/src/commonMain/composeResources/values/strings.xml` (modified, +2/-0)
+**File**: `core/model/src/commonMain/kotlin/org/meshtastic/core/model/util/WebSocketUrl.kt` (modified, +57/-0)
 ```diff
-@@ -2101,6 +2101,8 @@
-     <string name="security_ack_proof_no_key_info">A delivery proof arrived, but there was no key to check it against.</string>
-     <string name="security_ack_proof_verified">Delivery proven</string>
-     <string name="security_ack_proof_verified_info">The node you addressed proved it received this message.</string>
-+    <string name="security_channel_key_message">Channel key encryption</string>
-+    <string name="security_channel_key_message_info">This message arrived encrypted with the shared channel key, not public key encryption. Anyone with that channel key can read it.</string>
-     <string name="security_icon_badge_warning_description">Warning Badge</string>
-     <string name="security_icon_description">Security Status</string>
-     <string name="security_icon_help_dismiss">Dismiss</string>
+@@ -59,3 +59,60 @@ fun normalizeWebSocketUrl(url: String): String? {
+         else -> null
+     }
+ }
++
++/** Firmware's raw framed TCP API port, which never answers a WebSocket. */
++const val RAW_TCP_API_PORT = 4403
++
++/** Firmware's TLS web server ports: an ESP32's 443 and meshtasticd's default 9443. */
++val FIRMWARE_TLS_PORTS = setOf(443, 9443)
++
++/** An ESP32's plain HTTP web server port. */
++const val FIRMWARE_PLAIN_PORT = 80
++
++private val LOOPBACK_IPV4 = Regex("""127\.\d{1,3}\.\d{1,3}\.\d{1,3}""")
++
++/** Why a WebSocket URL's port and scheme can't reach firmware's phone API. */
++enum class WebSocketPortProblem {
++    /** The port is [RAW_TCP_API_PORT], which speaks framed protobufs, not HTTP. */
++    RawTcpApi,
++
++    /** `ws://` to a TLS port, whose listener expects a TLS handshake. */
++    NeedsTls,
++}
++
++/**
++ * The reason [url] can never reach firmware's WebSocket phone API, or null when its port and scheme fit a firmware
++ * listener or name one firmware does not know (meshtasticd's plain `HTTPPort` has no default).
++ */
++fun webSocketPortProblem(url: String): WebSocketPortProblem? {
++    val groups = WEBSOCKET_URL.matchEntire(url.trim())?.groupValues ?: return null
++    val scheme = groups[SCHEME_GROUP].lowercase()
++    val port = groups[PORT_GROUP].toIntOrNull() ?: DEFAULT_PORTS.getValue(scheme)
++    return when {
++        port == RAW_TCP_API_PORT -> WebSocketPortProblem.RawTcpApi
++        scheme == "ws" && port in FIRMWARE_TLS_PORTS -> WebSocketPortProblem.NeedsTls
++        else -> null
++    }
++}
++
++/**
++ * The `https://host:port` page a browser user opens to accept the radio's self-signed certificate for the `wss://` URL
++ * [url], or null when [url] is not a `wss://` URL. Chrome then opens WebSockets to that host. An IPv6 zone identifier
++ * is left off: browsers reject one in a URL.
++ */
++fun webSocketCertificatePage(url: String): String? {
++    val groups =
++        WEBSOCKET_URL.matchEntire(url.trim())?.groupValues?.takeIf {
++            it[SCHEME_GROUP].equals("wss", ignoreCase = true)
++        } ?: return null
++    val port = groups[PORT_GROUP].takeUnless { it.isEmpty() || it.toInt() == DEFAULT_PORTS.getValue("wss") }
++    val host =
++        groups[HOST_GROUP].let { if (it.startsWith("[")) it.substringBefore('%').removeSuffix("]") + "]" else it }
++    return "https://$host${port?.let { ":$it" }.orEmpty()}"
++}
++
++/** Whether [url]'s host is this machine, which browsers let a secure page reach over `ws://`. */
++fun isLoopbackWebSocketUrl(url: String): Boolean {
++    val host = WEBSOCKET_URL.matchEntire(url.trim())?.groupValues?.get(HOST_GROUP)?.lowercase() ?: return false
++    return host == "localhost" || host.endsWith(".localhost") || LOOPBACK_IPV4.matches(host) || host == "[::1]"
++}
 ```
 
-**File**: `docs/en/user/messages-and-channels.md` (modified, +2/-2)
+**File**: `core/model/src/commonTest/kotlin/org/meshtastic/core/model/util/WebSocketUrlTest.kt` (modified, +31/-0)
 ```diff
-@@ -2,7 +2,7 @@
- title: Messages & Channels
- parent: User Guide
- nav_order: 3
--last_updated: 2026-11-23
-+last_updated: 2026-11-25
- description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
- aliases:
-   - channels
-@@ -87,7 +87,7 @@ Direct messages (DMs) go to one specific node. When both nodes hold each other's
+@@ -102,4 +102,35 @@ class WebSocketUrlTest {
+         listOf("", "ws://", "ws://:80/api/v1/ws", "ws://a b/", "http://host/api/v1/ws", "ws://host/#frag", "host")
+             .forEach { assertNull(normalizeWebSocketUrl(it), "'$it' should be rejected") }
+     }
++
++    // Ports from firmware: the API server listens on 4403, meshtasticd's TLS web server on 9443 (bin/config-dist.yaml),
++    // an ESP32's on 443 with plain HTTP on 80 (src/mesh/http/WebServer.cpp).
++    @Test
++    fun `port 4403 is the raw TCP API under either scheme`() {
++        assertEquals(WebSocketPortProblem.RawTcpApi, webSocketPortProblem("wss://192.168.178.40:4403/api/v1/ws"))
++        assertEquals(WebSocketPortProblem.RawTcpApi, webSocketPortProblem("ws://192.168.178.40:4403"))
++    }
++
++    @Test
++    fun `the scheme must match the listener on firmware's fixed ports`() {
++        assertEquals(WebSocketPortProblem.NeedsTls, webSocketPortProblem("ws://192.168.178.40:9443/api/v1/ws"))
++        assertEquals(WebSocketPortProblem.NeedsTls, webSocketPortProblem("ws://node.local:443"))
++        // meshtasticd may put its TLS Webserver.Port on 80.
++        assertNull(webSocketPortProblem("wss://node.local:80"))
++        assertNull(webSocketPortProblem("wss://192.168.178.40:9443/api/v1/ws"))
++        assertNull(webSocketPortProblem("ws://node.local"))
++        assertNull(webSocketPortProblem("wss://node.local"))
++        // meshtasticd's plain HTTPPort has no default, so any other port may be either listener.
++        assertNull(webSocketPortProblem("wss://192.168.178.40:9080/api/v1/ws"))
++        assertNull(webSocketPortProblem("ws://192.168.178.40:9080/api/v1/ws"))
++    }
++
++    @Test
++    fun `the certificate page is the wss endpoint's https origin`() {
++        assertEquals("https://192.168.178.40:9443", webSocketCertificatePage("wss://192.168.178.40:9443/api/v1/ws"))
++        assertEquals("https://[fd00::1]", webSocketCertificatePage("wss://[fd00::1]:443/api/v1/ws"))
++        // Browsers reject an IPv6 zone identifier in a page URL.
++        assertEquals("https://[fe80::1]:9443", webSocketCertificatePage("wss://[fe80::1%en0]:9443/api/v1/ws"))
++        assertNull(webSocketCertificatePage("ws://192.168.178.40:9080/api/v1/ws"))
++    }
+ }
+```
+
+**File**: `core/repository/src/commonMain/kotlin/org/meshtastic/core/repository/TransportDisconnectReason.kt` (modified, +15/-0)
+```diff
+@@ -24,6 +24,21 @@ enum class TransportDisconnectReason {
+     /** A WebSocket could not be opened: the host refused, timed out or did not resolve. */
+     WebSocketConnectFailed,
  
- Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
++    /** A browser's WebSocket to port 4403 failed: that is firmware's raw TCP API, which never answers a WebSocket. */
++    WebSocketRawTcpPort,
++
++    /**
++     * A browser could not open a `wss://` WebSocket. The page can't see why; the radio's untrusted self-signed
++     * certificate is the usual cause.
++     */
++    WebSocketBrowserTlsFailed,
++
++    /**
++     * A browser could not open a `ws://` WebSocket from a secure page to another host, which the browser may block as
++     * mixed content or hold behind its local network access permission.
++     */
++    WebSocketBrowserInsecureBlocked,
++
+     /** The server answered a WebSocket upgrade with something other than 101, such as a 403 or a 401. */
+     WebSocketHandshakeRejected,
  
--A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list.
-+A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
- 
- ### Sending a Direct Message
- 
+```
+
+---
+
+### Incident Patch 3: `7a7b6cdc` (2026-11-30)
+**Commit Message**: fix(app): close the gap between the keyboard and the message composer (#8320)
+
+**File**: `appShell/src/commonMain/kotlin/org/meshtastic/appshell/MeshtasticMainScreen.kt` (modified, +2/-1)
+```diff
+@@ -86,7 +86,8 @@ fun MeshtasticMainScreen(
+             MeshtasticNavDisplay(
+                 multiBackstack = multiBackstack,
+                 entryProvider = provider,
+-                modifier = displayModifier.fillMaxSize(),
++                // Size first: recalculateWindowInsets in displayModifier needs fixed constraints to see the nav bar.
++                modifier = Modifier.fillMaxSize().then(displayModifier),
+                 analytics = analytics,
+             )
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8316** (2026-11-29): test(settings): use in-repo fakes for the config and service repositories (@jamesarich)
-- **PR #8314** (2026-11-29): fix(service): blink the send light for every outbound packet (@jamesarich)
-- **PR #8313** (2026-11-29): refactor: drop the config handler, session status and TXT byte copies (@jamesarich)
-- **PR #8312** (2026-11-29): refactor(display): use the SDK display image in the mirror (@jamesarich)
-- **PR #8311** (2026-11-29): test(settings): split RadioConfigViewModelTest by concern (@jamesarich)
-- **PR #8310** (2026-11-29): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8342** (2026-11-30): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
+- **PR #8341** (2026-11-30): chore(deps): update sceneview to v4.78.0 (@renovate[bot])
+- **PR #8337** (2026-11-30): refactor: adopt SDK 0.6.0 profile sections and BLE scan quota (@jamesarich)
+- **PR #8334** (2026-11-30): chore(deps): update io.github.sceneview:arsceneview to v4.77.0 (@renovate[bot])
+- **PR #8333** (2026-11-30): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
+- **PR #8332** (2026-11-30): fix(settings): report admin outcomes the radio actually returned (@jamesarich)
 
 ---
 
@@ -2140,31 +2219,70 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. service): blink the send light for every outbound packet
+## X. settings): report admin outcomes the radio actually returned
 
 **RULE**:
-When implementing operations in `core/data/src/commonMain/kotlin/org/meshtastic/core/data/manager/RadioSessionProjection.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModel.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3909be99`: service): blink the send light for every outbound packet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c87a6eb1`: settings): report admin outcomes the radio actually returned. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/data/src/commonMain/kotlin/org/meshtastic/core/data/manager/RadioSessionProjection.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModel.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        if (radioInterfaceService.isSessionActive(session)) radioInterfaceService.reportSendActivity()
+private val TIMEOUT_TEXT = UiText.Resource(Res.string.timeout)
+    private class PendingRequest(
+        val tag: String,
+        val kind: RequestKind,
+        val route: String,
+        /** Whether the link was up when the request was issued; with it down the app sends nothing. */
+        val linkUpAtIssue: Boolean,
+    ) {
+
+        /**
+         * Answered with a lost link inside a restart window after being issued with the link already down: never sent.
+         */
+        var unreachable = false
+                // Manual channel saves are an ordered batch: each write waits for its acknowledgement, and canonical
+                // local state updates only once every write is acknowledged. Serialize batches so two ordered write
+                // plans cannot interleave on the radio link, and diff each queued save against the canonical list at
+                // the moment it starts.
+                        val applied =
+                            applyManualChannelUpdatePlan(
+                                updatePlan = updatePlan,
+                                currentSettings = current,
+                                writeChannel = { channel, acknowledge ->
+                
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    private class PendingRequest(val tag: String, val kind: RequestKind, val route: String) {
+                // Manual channel saves are an ordered batch: only update canonical local state after every write
+                // request is enqueued. Serialize batches so two ordered write plans cannot interleave on the radio
+                // link, and diff each queued save against the canonical list at the moment it starts.
+                        applyManualChannelUpdatePlan(
+                            updatePlan = updatePlan,
+                            currentSettings = current,
+                            writeChannel = { channel ->
+                                currentCoroutineContext().ensureActive()
+                                batch +=
+                                    launchRequest(
+                                        "setRemoteChannel",
+                                        RequestKind.BATCH_WRITE,
+                                        { adminController.setRemoteChannel(destNum, channel) },
+                            },
+                            onInterrupted = { result ->
+                                reconcileInterruptedManualChannelUpdate(
+         
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3909be99` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c87a6eb1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

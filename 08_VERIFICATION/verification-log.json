@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-CGEI",
-    "timestamp": "2026-11-29T06:22:28.362Z",
-    "repository": "microsoft/Mage-VL-Cowork",
-    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
-    "contentHash": "41a109a8fa965996a22339f35cac02b65c9ce8451320d630e20526687933e78b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-CR4J",
-    "timestamp": "2026-11-29T06:22:42.259Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "20f41c303c38252008d005cb2ce135699cf4ef30c47ed24f58e631c6424e1b1b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-P6PL",
-    "timestamp": "2026-11-29T06:32:22.329Z",
-    "repository": "Qwen/Qwen3-Embedding-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-    "contentHash": "614c56f8f5504fd38e11cbf4c8145551ca741954fa7e045f84caaae41911db21",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-0SEC",
-    "timestamp": "2026-11-29T06:41:23.652Z",
-    "repository": "moonshotai/Kimi-K3.1-Pro",
-    "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
-    "contentHash": "e6f397d4f84db70993a5e6c3f8e47aff98822ac4a9cb5e28c2f181cb7e8e5db7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-151O",
-    "timestamp": "2026-11-29T06:41:40.044Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "d3eba0950886933877600dda53534340505e3162860f7af3256d3e968eaf978e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-C9YO",
     "timestamp": "2026-11-29T06:50:19.632Z",
     "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
@@ -7490,6 +7415,81 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "c40c2d29adbb34e5fbd35fd4dc03ce4b28f4240cd49204429e4fc6fdc3154c53",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-CWHX",
+    "timestamp": "2026-11-30T23:54:15.045Z",
+    "repository": "LiquidAI/LFM2.5-24B-A2B",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+    "contentHash": "73d4cd802c833ab4cd0565ead757e5766a39bd4e297f8aa0db6fb2bcf4c50c11",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-CXQE",
+    "timestamp": "2026-11-30T23:54:16.646Z",
+    "repository": "astral-sh/uv",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "b36176a80691b9c84facc754c8ae5597769af2411f50339b80af4476e2526476",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-D2E9",
+    "timestamp": "2026-11-30T23:54:22.689Z",
+    "repository": "meshtastic/Meshtastic-Android",
+    "learningId": "learn-github-meshtastic-meshtastic-android",
+    "contentHash": "d887a9a80142e8493522c4c256455634bbd32c09047d23fb6f81545c181d6441",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-D423",
+    "timestamp": "2026-11-30T23:54:24.843Z",
+    "repository": "higress-group/higress",
+    "learningId": "learn-github-higress-group-higress",
+    "contentHash": "f0ebdf720a8448bbf36ab3ab5680260444db4488db4e2d7c564730d2c4c37ee6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-D5WQ",
+    "timestamp": "2026-11-30T23:54:27.242Z",
+    "repository": "sigstore/cosign",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "f118a2eea557693ec13845320be9773a1a12f133eab596033caad07a1d35eb52",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

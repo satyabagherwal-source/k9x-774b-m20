@@ -1445,8 +1445,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b",
     "license": "Open-Source",
-    "contentHash": "b905944fcfbb3865fbb9002b3c405caa9da72a8e8a284b8ff6bb7fd2f695b6bc",
-    "lastHarvestedAt": "2026-11-27T07:30:29.693Z",
+    "contentHash": "73d4cd802c833ab4cd0565ead757e5766a39bd4e297f8aa0db6fb2bcf4c50c11",
+    "lastHarvestedAt": "2026-11-30T23:54:15.049Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b"
   },
   "hf-fishaudio-drama-3": {
@@ -2203,10 +2203,10 @@
     "repository": "higress-group/higress",
     "platform": "github",
     "sourceUrl": "https://github.com/higress-group/higress",
-    "sourceVersion": "674d59a4",
+    "sourceVersion": "1fda0ef6",
     "license": "Apache-2.0",
-    "contentHash": "36237b0c23903e754aa4f17fa3330356d45ed5f08197177f18f1e30b5d566108",
-    "lastHarvestedAt": "2026-11-30T04:36:21.500Z",
+    "contentHash": "f0ebdf720a8448bbf36ab3ab5680260444db4488db4e2d7c564730d2c4c37ee6",
+    "lastHarvestedAt": "2026-11-30T23:54:24.847Z",
     "learningId": "learn-github-higress-group-higress"
   },
   "openziti-zrok": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "fd42a8ca",
+    "sourceVersion": "b79acdc6",
     "license": "Apache-2.0",
-    "contentHash": "a8640c3f42bb8b18e54abe332be6feebd2e48cdbf52c10d2d7633d671e83dee7",
-    "lastHarvestedAt": "2026-11-26T00:09:31.093Z",
+    "contentHash": "f118a2eea557693ec13845320be9773a1a12f133eab596033caad07a1d35eb52",
+    "lastHarvestedAt": "2026-11-30T23:54:27.246Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -7813,20 +7813,20 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "3909be99",
+    "sourceVersion": "bed430ec",
     "license": "GPL-3.0",
-    "contentHash": "4a337dd5b91366869a8dd0de9c5743b51253ef4e21db000ed0ada4e826ea77dc",
-    "lastHarvestedAt": "2026-11-30T00:18:27.448Z",
+    "contentHash": "d887a9a80142e8493522c4c256455634bbd32c09047d23fb6f81545c181d6441",
+    "lastHarvestedAt": "2026-11-30T23:54:22.693Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "9bf01bef",
+    "sourceVersion": "c2f08ef0",
     "license": "Apache-2.0",
-    "contentHash": "f4ba7dc2d6ff34b2bcf68b214dd131d75e6f51efaf071ade1b729ab20fda466c",
-    "lastHarvestedAt": "2026-11-26T10:08:16.852Z",
+    "contentHash": "b36176a80691b9c84facc754c8ae5597769af2411f50339b80af4476e2526476",
+    "lastHarvestedAt": "2026-11-30T23:54:16.650Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {

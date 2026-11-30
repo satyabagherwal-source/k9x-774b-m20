@@ -14841,3 +14841,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-30T23:44:40.248Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `33da2f33` | Multi-dimensional audit evidence | 2026-11-30T23:44:43.152Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `4398f639` | Multi-dimensional audit evidence | 2026-11-30T23:44:53.971Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-30T23:54:15.049Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `c2f08ef0` | Multi-dimensional audit evidence | 2026-11-30T23:54:16.650Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `bed430ec` | Multi-dimensional audit evidence | 2026-11-30T23:54:22.693Z |
+| `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `1fda0ef6` | Multi-dimensional audit evidence | 2026-11-30T23:54:24.847Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `b79acdc6` | Multi-dimensional audit evidence | 2026-11-30T23:54:27.246Z |

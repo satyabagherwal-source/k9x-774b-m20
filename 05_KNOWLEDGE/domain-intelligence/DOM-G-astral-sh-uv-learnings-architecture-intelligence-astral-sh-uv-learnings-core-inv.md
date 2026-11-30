@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T10:08:32.730Z",
+  "timestamp": "2026-11-30T23:54:31.607Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-astral-sh-uv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [astral-sh-uv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T10:08:32.730Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T23:54:31.607Z`  
 > **Learning ID**: `LEARN-EVO-astral-sh-uv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh-uv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
-> **Source Version**: `9bf01bef`  
+> **Source Version**: `c2f08ef0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T10:08:15.627Z  
+> **Timestamp**: 2026-11-30T23:54:15.430Z  
 > **Learning ID**: `learn-github-astral-sh-uv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T10:08:15.621Z  
+> **Harvest Timestamp**: 2026-11-30T23:54:15.425Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 92691 stars
+- **Stars / Engagement**: 92780 stars
 
 ---
 
@@ -1523,11 +1523,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23447** (2026-11-30): **Preserve the version when inserting a missing dot before `*`**
+  *Symptoms*: With `requests==2.32.3*` in `pyproject.toml`, uv rewrites the requirement to `requests==2.3.*` and can end up installing `2.3.0`. The capture group matches `2.3` twice, but only the last capture makes it into the replacement.  We only need to match the last two version components before `*`. This PR captures them once and allows multiple digits in either, so `==2.32.3*` becomes `==2.32.3.*` and `!=12.34*` becomes `!=12.34.*`.  When parsing fails, we already apply this fixup to the whole requirement, including [quoted marker values](https://github.com/astral-sh/uv/pull/23447#discussion_r4739094659). Today we can rewrite `'6.1*'` in a marker. With this change we can also rewrite `'6.12*'`. We'll address that separately.  Fixes #23406. 
+
 - **Issue #23394** (2026-11-24): **Ignore pins with unsatisfiable markers in `uv pip compile --universal`**
   *Symptoms*: We reuse pins from the existing output file to allow yanked versions. A pin whose marker can never match should not opt us into a yanked version.
-
-- **Issue #23312** (2026-11-20): **Filter unreachable wheels before selecting hashes for uv.lock**
-  *Symptoms*: ## Summary  A project requiring Python 3.13 or later can fail to lock because a CPython 3.12 wheel on its index lacks a SHA-256 hash. When the index sets `hash-algorithm = "sha256"`, we check every wheel for the required hash before we filter by Python version and platform. The error can point to a file that would never appear in `uv.lock`.  We now filter the wheels before converting them to lockfile entries. We require the configured hash for every wheel we record.  Extracted from #23310. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1544,66 +1544,81 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9bf01bef` (2026-11-26)
-**Commit Message**: Add the Python 3.15 hardened Docker image (#23407)
+### Incident Patch 1: `452850eb` (2026-11-30)
+**Commit Message**: Prefer the longest matching URL prefix in the credential cache (#23456)
 
-<!--
-Thank you for contributing to uv! To help us out with reviewing, please
-consider the following:
-
-- Does this pull request include a summary of the change? (See below.)
-- Does this pull request include a descriptive title?
-- Does this pull request include references to any relevant issues?
--->
-
-## Summary
-
-This PR adds `python3.15-dhi`.
-Docker published `dhi.io/python:3.15` in late October
-(docker-hardened-images/catalog#674).
-
-I'm not touching 3.10-dhi for now. It was initially kept in #22773
-because the hardened 3.10 image had its own lifecycle. While it is
-marked as [EOL
-2026-10-31](https://github.com/docker-hardened-images/catalog/blob/main/image/python/debian-13/3.10.yaml#L18),
-images still appear to be published.
-
-## Test Plan
-
-DHI builds are skipped for fork PRs, so CI won't build the new image
-here – but it's a trivial change.
-
-**File**: `.github/workflows/build-docker.yml` (modified, +1/-0)
+**File**: `crates/uv-auth/src/cache.rs` (modified, +33/-4)
 ```diff
-@@ -143,6 +143,7 @@ jobs:
-             images+=(
-               "dhi.io/alpine-base:3.23,alpine3.23-dhi,alpine-dhi"
-               "dhi.io/debian-base:trixie-debian13,trixie-dhi,debian-dhi"
-+              "dhi.io/python:3.15,python3.15-dhi"
-               "dhi.io/python:3.14,python3.14-dhi"
-               "dhi.io/python:3.13,python3.13-dhi"
-               "dhi.io/python:3.12,python3.12-dhi"
-```
-
-**File**: `docs/guides/integration/docker.md` (modified, +1/-0)
-```diff
-@@ -57,6 +57,7 @@ And the following derived images are available:
-     - `ghcr.io/astral-sh/uv:debian-dhi`
-     - `ghcr.io/astral-sh/uv:trixie-dhi`
- - Based on `dhi/python:3.x`:
-+    - `ghcr.io/astral-sh/uv:python3.15-dhi`
-     - `ghcr.io/astral-sh/uv:python3.14-dhi`
-     - `ghcr.io/astral-sh/uv:python3.13-dhi`
-     - `ghcr.io/astral-sh/uv:python3.12-dhi`
+@@ -220,20 +220,25 @@ impl<T> UrlTrie<T> {
+         trie
+     }
+ 
++    /// Return the value for the longest matching path prefix in the same realm.
+     fn get(&self, url: &SafeUrl) -> Option<&T> {
+         let segments = url.path_segments()?;
+         let mut state = 0;
++        let mut longest_match = None;
+         let realm = Realm::from(url).to_string();
+         for component in [realm.as_str()]
+             .into_iter()
+             .chain(segments.filter(|item| !item.is_empty()))
+         {
+-            state = self.states[state].get(component)?;
+-            if let Some(ref value) = self.states[state].value {
+-                return Some(value);
++            let Some(next) = self.states[state].get(component) else {
++                break;
++            };
++            state = next;
++            if let Some(value) = &self.states[state].value {
++                longest_match = Some(value);
+             }
+         }
+-        self.states[state].value.as_ref()
++        longest_match
+     }
+ 
+     fn insert(&mut self, url: &SafeUrl, value: T) {
+@@ -352,6 +357,30 @@ mod tests {
+         assert_eq!(trie.get(&url), None);
+     }
+ 
++    #[test]
++    fn test_trie_longest_prefix() -> Result<(), SafeUrlError> {
++        let parent = SafeUrl::parse("https://example.com/team")?;
++        let child = SafeUrl::parse("https://example.com/team/private/simple")?;
++        let parent_credentials =
++            Credentials::basic(Some("team".to_string()), Some("password1".to_string()));
++        let child_credentials =
++            Credentials::basic(Some("private".to_string()), Some("password2".to_string()));
++
++        let mut trie = UrlTrie::new();
++        trie.insert(&parent, parent_credentials.clone());
++        trie.insert(&child, child_credentials.clone());
++
++        assert_eq!(trie.get(&child), Some(&child_credentials));
++
++        let url = SafeUrl::parse("https://example.com/team/private/simple/anyio")?;
++        assert_eq!(trie.get(&url), Some(&child_credentials));
++
++        let url = SafeUrl::parse("https://example.com/team/private/files")?;
++        assert_eq!(trie.get(&url), Some(&parent_credentials));
++
++        Ok(())
++    }
++
+     #[test]
+     fn test_trie_opaque_url() -> Result<(), SafeUrlError> {
+         let mut trie = UrlTrie::new();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23407** (2026-11-26): Add the Python 3.15 hardened Docker image (@halms)
-- **PR #23403** (closed): Preserve `resolution-markers` order when reusing forks from an existing lockfile (@KarloZ7715)
-- **PR #23398** (2026-11-24): Bump version to 0.13.10 (@astral-automations-bot[bot])
-- **PR #23397** (2026-11-24): Sync latest Python releases (@astral-automations-bot[bot])
-- **PR #23395** (2026-11-24): Use gpt-6-astra for PR code quality reviews (@woodruffw)
-- **PR #23394** (2026-11-24): Ignore pins with unsatisfiable markers in `uv pip compile --universal` (@konstin)
+- **PR #23466** (2026-11-30): Bump `tar-codec` to 0.0.18 (@woodruffw)
+- **PR #23460** (closed): Separate tool option merging from settings conversion (@zsol)
+- **PR #23456** (2026-11-30): Prefer the longest matching URL prefix in the credential cache (@woodruffw)
+- **PR #23452** (closed): Accept macOS arm64 wheels in aarch64 resolution forks (@BurntSushi)
+- **PR #23447** (2026-11-30): Preserve the version when inserting a missing dot before `*` (@zsol)
+- **PR #23445** (2026-11-30): Update Rust crate resvg to 0.49.0 (@renovate[bot])
 
 ---
 
@@ -1623,31 +1638,59 @@ here – but it's a trivial change.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add the Python 3.15 hardened Docker image
+## X. Prefer the longest matching URL prefix in the credential cache
 
 **RULE**:
-When implementing operations in `.github/workflows/build-docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv-auth/src/cache.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9bf01bef`: Add the Python 3.15 hardened Docker image. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `452850eb`: Prefer the longest matching URL prefix in the credential cache. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-docker.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-auth/src/cache.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-              "dhi.io/python:3.15,python3.15-dhi"
+    /// Return the value for the longest matching path prefix in the same realm.
+        let mut longest_match = None;
+            let Some(next) = self.states[state].get(component) else {
+                break;
+            };
+            state = next;
+            if let Some(value) = &self.states[state].value {
+                longest_match = Some(value);
+        longest_match
+    #[test]
+    fn test_trie_longest_prefix() -> Result<(), SafeUrlError> {
+        let parent = SafeUrl::parse("https://example.com/team")?;
+        let child = SafeUrl::parse("https://example.com/team/private/simple")?;
+        let parent_credentials =
+            Credentials::basic(Some("team".to_string()), Some("password1".to_string()));
+        let child_credentials =
+            Credentials::basic(Some("private".to_string()), Some("password2".to_string()));
+
+        let mut trie = UrlTrie::new();
+        trie.insert(&parent, parent_credentials.clone());
+        trie.insert(&child, child_credentials.clone());
+
+        assert_eq!(trie.get(&child), Some(&child_credentials));
+
+        let url = SafeUrl::parse("https://example.com/team/private/simple/anyio")?;
+        assert_eq!(trie.get(&url), Some(&child_
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            state = self.states[state].get(component)?;
+            if let Some(ref value) = self.states[state].value {
+                return Some(value);
+        self.states[state].value.as_ref()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9bf01bef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `452850eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

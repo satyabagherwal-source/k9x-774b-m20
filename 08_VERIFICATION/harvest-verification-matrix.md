@@ -14808,3 +14808,8 @@
 | `CYCLE-20261130-0KZ7` | `2026-11-30T23:44:40.243Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`08803675...`) |
 | `CYCLE-20261130-0N7U` | `2026-11-30T23:44:43.146Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11462` | Yes (`0fd7602d...`) |
 | `CYCLE-20261130-0VKE` | `2026-11-30T23:44:53.966Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11428` | Yes (`c40c2d29...`) |
+| `CYCLE-20261130-CWHX` | `2026-11-30T23:54:15.045Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | Yes (`73d4cd80...`) |
+| `CYCLE-20261130-CXQE` | `2026-11-30T23:54:16.646Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11463` | Yes (`b36176a8...`) |
+| `CYCLE-20261130-D2E9` | `2026-11-30T23:54:22.689Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11464` | Yes (`d887a9a8...`) |
+| `CYCLE-20261130-D423` | `2026-11-30T23:54:24.843Z` | `higress-group/higress` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/higress-group-higress-learnings.md` | Yes (`f0ebdf72...`) |
+| `CYCLE-20261130-D5WQ` | `2026-11-30T23:54:27.242Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11465` | Yes (`f118a2ee...`) |

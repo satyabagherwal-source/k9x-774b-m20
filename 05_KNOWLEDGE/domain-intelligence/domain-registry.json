@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T23:45:00.107Z",
+  "last_updated": "2026-11-30T23:54:34.079Z",
   "total_records": 3042,
   "domains": {
     "A": {
@@ -17819,8 +17819,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "27fa3554e07be15569e8fd851cb2efef7d64ed79f5c9bb5da5960f43b1c8252e",
-      "created_at": "2026-11-26T10:08:17.298Z"
+      "content_hash": "72f703e3519aa4b1e27430410d9f9ebcdb7b7a437b095220ec3bbd8a990b42d6",
+      "created_at": "2026-11-30T23:54:17.150Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -17846,8 +17846,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "70ee19f1652d746bddeefc255a11419f71b8d15d19ce24573e48396d3e4e0caa",
-      "created_at": "2026-11-26T10:08:33.060Z"
+      "content_hash": "6f3e406e5e65802204c765fac0e2e4106b294e13b7c7e9e3e441990dc653acd9",
+      "created_at": "2026-11-30T23:54:31.942Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -19857,8 +19857,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-research-knowledge-intelligence-liquidai-lfm2-5-24b-a.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
-      "content_hash": "ba74a9a6cbf5779f20fa6a08bd5a400ed3189a1bcd6a2a3601fa620214cdd117",
-      "created_at": "2026-11-27T07:30:29.925Z"
+      "content_hash": "cf3ac690c041617e8735eab08aac3b4397863a929a910949b3c456a9f9dfebe7",
+      "created_at": "2026-11-30T23:54:15.303Z"
     },
     "domain_intelligence-technical-construction-intelligence-falkordb-falkordb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-falkordb-falkordb-core-invariants",
@@ -19935,8 +19935,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-learnings-research-knowledge-intelligence-hf-liquidai.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
-      "content_hash": "193b6651c531730898e149e45c24ebfcb7c9862e5c13e106610e88a6e92c512b",
-      "created_at": "2026-11-27T07:30:48.838Z"
+      "content_hash": "db5f42d630ff600c61bace3c6f0ecab78fd4f10331610e8bb2e4c93361999876",
+      "created_at": "2026-11-30T23:54:32.673Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -25828,8 +25828,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "e3910f6fe72d100d2964d1775c9b96658c43c930db4911e9be8417a0534d2be0",
-      "created_at": "2026-11-26T00:09:31.720Z"
+      "content_hash": "d5fd093ed2d8a8f593d9135ce623075ccf182fe3b6c2912fffe821702d9e18e5",
+      "created_at": "2026-11-30T23:54:27.748Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -34376,8 +34376,8 @@
       "title": "Quality & Verification Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshtastic-meshtastic-android-quality-verification-intelligence-meshtastic-mesht.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "4fb0e846cb269b4f55e5656bda84a3ef43bf58a5ad9c0b139a67989a59530943",
-      "created_at": "2026-11-30T00:18:28.184Z"
+      "content_hash": "b633be8430734ff236a0ae51a18b5016259aa71392141646733d899ce5d8b61b",
+      "created_at": "2026-11-30T23:54:23.173Z"
     },
     "DOM-H-D41DA63C": {
       "record_id": "DOM-H-D41DA63C",
@@ -34427,8 +34427,8 @@
       "title": "Quality & Verification Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshtastic-meshtastic-android-learnings-quality-verification-intelligence-meshta.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "f4c7d516230bcc833c508483235e8171c455c4601c25aca8abf5c49a61a9cc88",
-      "created_at": "2026-11-30T00:19:10.680Z"
+      "content_hash": "52ae0212deb4dbc742ff772e1e7c3798026970d7b7575db229b37c8b2c717829",
+      "created_at": "2026-11-30T23:54:34.079Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor",
@@ -43277,8 +43277,8 @@
       "title": "Quality & Verification Intelligence: higress-group/higress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-higress-group-higress-quality-verification-intelligence-higress-group-higress-co.md",
       "repository": "higress-group/higress",
-      "content_hash": "c81c9143d2bfaf4294e47b4760e25a898869efadb6cfa3cad9d94548f682f789",
-      "created_at": "2026-11-24T17:03:13.097Z"
+      "content_hash": "e18bf4ef798851b49e48d20d3fb949e74a182ad767c471d4cdee7fffb0f03cea",
+      "created_at": "2026-11-30T23:54:25.124Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-learnings-core-invariant": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-learnings-core-invariant",

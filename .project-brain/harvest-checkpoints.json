@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T23:44:53.980Z",
+  "last_updated": "2026-11-30T23:54:27.255Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2242,14 +2242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "content_hash": "b905944fcfbb3865fbb9002b3c405caa9da72a8e8a284b8ff6bb7fd2f695b6bc",
-      "verified_at": "2026-11-27T07:30:29.706Z",
+      "content_hash": "73d4cd802c833ab4cd0565ead757e5766a39bd4e297f8aa0db6fb2bcf4c50c11",
+      "verified_at": "2026-11-30T23:54:15.059Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T07:30:29.706Z"
+      "last_updated": "2026-11-30T23:54:15.059Z"
     },
     "fishaudio/drama-3": {
       "repository": "fishaudio/drama-3",
@@ -3441,14 +3441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-higress-group-higress",
-      "content_hash": "36237b0c23903e754aa4f17fa3330356d45ed5f08197177f18f1e30b5d566108",
-      "verified_at": "2026-11-30T04:36:21.511Z",
+      "content_hash": "f0ebdf720a8448bbf36ab3ab5680260444db4488db4e2d7c564730d2c4c37ee6",
+      "verified_at": "2026-11-30T23:54:24.855Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T04:36:21.511Z"
+      "last_updated": "2026-11-30T23:54:24.855Z"
     },
     "openziti/zrok": {
       "repository": "openziti/zrok",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "a8640c3f42bb8b18e54abe332be6feebd2e48cdbf52c10d2d7633d671e83dee7",
-      "verified_at": "2026-11-26T00:09:31.116Z",
+      "content_hash": "f118a2eea557693ec13845320be9773a1a12f133eab596033caad07a1d35eb52",
+      "verified_at": "2026-11-30T23:54:27.254Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T00:09:31.116Z"
+      "last_updated": "2026-11-30T23:54:27.254Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "4a337dd5b91366869a8dd0de9c5743b51253ef4e21db000ed0ada4e826ea77dc",
-      "verified_at": "2026-11-30T00:18:27.458Z",
+      "content_hash": "d887a9a80142e8493522c4c256455634bbd32c09047d23fb6f81545c181d6441",
+      "verified_at": "2026-11-30T23:54:22.701Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T00:18:27.458Z"
+      "last_updated": "2026-11-30T23:54:22.701Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",
@@ -11766,14 +11766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-uv",
-      "content_hash": "f4ba7dc2d6ff34b2bcf68b214dd131d75e6f51efaf071ade1b729ab20fda466c",
-      "verified_at": "2026-11-26T10:08:16.868Z",
+      "content_hash": "b36176a80691b9c84facc754c8ae5597769af2411f50339b80af4476e2526476",
+      "verified_at": "2026-11-30T23:54:16.657Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T10:08:16.868Z"
+      "last_updated": "2026-11-30T23:54:16.657Z"
     },
     "thaw-app/Thaw": {
       "repository": "thaw-app/Thaw",
