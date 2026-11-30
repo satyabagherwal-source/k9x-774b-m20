@@ -14799,3 +14799,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-11-30T21:36:16.081Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `71fe0a45` | Multi-dimensional audit evidence | 2026-11-30T21:36:25.101Z |
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `d90220d8` | Multi-dimensional audit evidence | 2026-11-30T21:36:30.403Z |
+| `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T21:45:24.874Z |

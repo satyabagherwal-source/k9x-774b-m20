@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T21:36:37.977Z",
+  "last_updated": "2026-11-30T21:45:39.535Z",
   "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "09f2745db8c10bddc8be483e42d8ebdd5da5162e425e62a9907e5ddf2d7bdec9",
+      "content_hash": "a14f56501afa1fc5d82b155dc8804d2e685190b1dedce97981651c8475e3ec85",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T19:36:11.428Z"
+      "persisted_at": "2026-11-30T21:45:39.265Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d3fbc83064fbd3ff09730358ec8c89630e8d424023f533a55d784a01bb76362",
+      "content_hash": "f2214189380e023c9413db09b5d18cb25dbefe2feefa4bdb9938c1b2023fa418",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T19:36:11.772Z"
+      "persisted_at": "2026-11-30T21:45:39.535Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6d092e51de1bdbe3b9a05c12d7107139c3e4c312808b68781ee22026d8d4746",
+      "content_hash": "7641382a96e09f30b35d9de0369a20997a6c9ff646ecd2932335a9e5d62cd950",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:17:16.760Z"
+      "persisted_at": "2026-11-30T21:45:37.893Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae496496e7df5927a949ee2d33254a862b67776756fb4c4dbc3a467207463d67",
+      "content_hash": "d9133460d335153459da43dd6c18bebc0c9cfb96beec6fee47a914795db57c75",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:17:17.070Z"
+      "persisted_at": "2026-11-30T21:45:38.167Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -241495,7 +241495,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
       "source_version": "hf-qwen-qwen-image-2.1-turbo",
-      "content_hash": "161853850f54938c410bac72d99b8a9d5a144eda5af70ef086c1841a1558d374",
+      "content_hash": "e00acf3269a80975550e801c3bd991dd37440f8521a38ba7a263fb8f0bc9c80d",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md",
       "promoted_rules": [
@@ -241515,7 +241515,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T05:21:23.519Z",
+      "verified_at": "2026-11-30T21:45:24.527Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303616,9 +303616,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1-Turbo Core Invariants",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
       "source_version": "hf-qwen-qwen-image-2.1-turbo",
-      "content_hash": "31069096e5d73fd14d1f5c73d910cfdad2e67e2e7eeff421fed3c50135c5b970",
+      "content_hash": "d88e62395b3d7882050b32478c8d5e8f4f4bf1df4e76d247150389ea105ac38b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T05:21:24.028Z"
+      "persisted_at": "2026-11-30T21:45:25.159Z"
     },
     "rule-9373": {
       "learning_id": "rule-9373",
@@ -303680,9 +303680,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-turbo-learnings Core Invariants",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6023c8344b2103efac67f7d5b7c30f713275252bc52eba4fe568e69fdce87bb",
+      "content_hash": "287a6d16572fd9983b74a9df0a9ae28565bf0cffb3b846176ca64fcbd43ab61e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T05:21:44.603Z"
+      "persisted_at": "2026-11-30T21:45:36.829Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant",
@@ -363832,13 +363832,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-R10K-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RHN4-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a84526e78b1055e439018870be70ce3d3ddbbb8bd2bd7f04d149f94366f4c9b",
+      "content_hash": "d893ffabb9ffa24392818c20494c42adbf2c5ee631594908f0fe18a7d90a6f3d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:17:16.392Z"
+      "persisted_at": "2026-11-30T21:45:37.556Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -382856,13 +382856,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-510P-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RIRB-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "723e2a0dbe334d5691f39c3b0a4c6498564fb051dd14968fe870d617bdefb004",
+      "content_hash": "a8d663ceb4e67c2550e45101fa1e54413a7b3eedf61e6fb49dc7fd34f72b3670",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T19:36:11.113Z"
+      "persisted_at": "2026-11-30T21:45:38.999Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",

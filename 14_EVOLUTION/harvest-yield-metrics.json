@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T21:36:30.409Z",
-  "total_cycles_completed": 13999,
-  "total_learnings_persisted": 13999,
+  "last_updated": "2026-11-30T21:45:24.880Z",
+  "total_cycles_completed": 14000,
+  "total_learnings_persisted": 14000,
   "total_rules_promoted": 12396,
   "history": [
-    {
-      "timestamp": "2026-11-30T07:16:27.565Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T07:26:23.070Z",
       "repository": "atuinsh/atuin",
@@ -1403,6 +1396,13 @@
       "repository": "meilisearch/meilisearch",
       "learningId": "learn-github-meilisearch-meilisearch",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T21:45:24.880Z",
+      "repository": "Qwen/Qwen-Image-2.1-Turbo",
+      "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
