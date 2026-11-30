@@ -5518,3 +5518,7 @@ https://github.com/spree/spree
 # --- Automatically Discovered by AI Scout Engine [2026-11-30T19:24:39.135Z] ---
 # [HUGGINGFACE-AI-MODELS] ccore/Inkling-2-Mini-3D-Coder (3020 score) - Verified Hugging Face Model: ccore/Inkling-2-Mini-3D-Coder (102 likes, 23424 dow
 https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder
+
+# --- Automatically Discovered by AI Scout Engine [2026-11-30T22:04:44.534Z] ---
+# [HUGGINGFACE-AI-MODELS] sliderforthewin/Looped-Qwen3.8-27B (890 score) - Verified Hugging Face Model: sliderforthewin/Looped-Qwen3.8-27B (89 likes, 0 dow
+https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B

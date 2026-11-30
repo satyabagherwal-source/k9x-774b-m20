@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T21:54:54.551Z",
+  "updated_at": "2026-11-30T22:05:50.222Z",
   "stats": {
-    "total_discovered": 11897,
-    "approved_pending_harvest": 11296,
+    "total_discovered": 11898,
+    "approved_pending_harvest": 11297,
     "harvested_count": 0,
     "rejected_count": 601,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11326,
+      "COMMUNITY_AND_EXPERT": 11327,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -257556,6 +257556,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
         "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-25D5C884D31D": {
+      "id": "SRC-25D5C884D31D",
+      "url": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+      "title": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T22:05:50.221Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
+        "fileName": "hf-sliderforthewin-looped-qwen3.8-27b-learnings.md"
       }
     }
   }

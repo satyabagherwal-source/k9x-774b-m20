@@ -14802,3 +14802,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T21:45:24.874Z |
 | `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-11-30T21:54:40.975Z |
 | `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `09cae24a` | Multi-dimensional audit evidence | 2026-11-30T21:54:47.804Z |
+| `learn-huggingface-sliderforthewin-looped-qwen3-8-27b` | `https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-11-30T22:04:51.328Z |
+| `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-11-30T22:04:53.966Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `69bdec83` | Multi-dimensional audit evidence | 2026-11-30T22:05:01.028Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6a49fe96` | Multi-dimensional audit evidence | 2026-11-30T22:05:10.461Z |
+| `learn-dom-d-3680545f` | `project://hf-sliderforthewin-looped-qwen3.8-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | 2026-11-30T22:05:50.156Z |
+| `learn-dom-d-cf919b8a` | `project://crosspaste-crosspaste-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md` | 2026-11-30T22:06:33.538Z |

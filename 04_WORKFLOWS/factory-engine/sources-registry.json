@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T21:54:52.557Z",
-    "lastVerified": "2026-11-30T21:54:52.557Z",
+    "lastChecked": "2026-11-30T22:05:14.238Z",
+    "lastVerified": "2026-11-30T22:05:14.238Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -181,9 +181,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-30T21:26:22.270Z",
+    "lastChecked": "2026-11-30T22:05:05.294Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-30T21:26:22.270Z"
+    "lastVerified": "2026-11-30T22:05:05.294Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -417,14 +417,14 @@
     "officialUrl": "https://github.com/milvus-io/milvus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-30T01:30:28.780Z",
-    "lastVerified": "2026-11-30T01:30:28.780Z",
+    "lastChecked": "2026-11-30T22:05:08.895Z",
+    "lastVerified": "2026-11-30T22:05:08.895Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "b1e1068ecf724d143e64fd86f035be5e0c920c48a2b6f3042c50ab5aa0a5a3de",
+    "contentHash": "b0946c0cc7df0313cf297743a1c726d8ed93a90cf089b5fd78885dd492831800",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -758,9 +758,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-11-30T17:27:08.467Z",
+    "lastChecked": "2026-11-30T22:05:00.369Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-11-30T17:27:08.467Z"
+    "lastVerified": "2026-11-30T22:05:00.369Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -886,9 +886,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-11-30T02:35:15.104Z",
+    "lastChecked": "2026-11-30T22:04:57.850Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-11-30T02:35:15.104Z"
+    "lastVerified": "2026-11-30T22:04:57.850Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -6759,6 +6759,57 @@
     "learningId": "learn-github-microsoft-react-native-windows",
     "contentHash": "29bcb9f7dfc0c836ef696e2aff2af92d501e147c18a22c9147add220ba90b962",
     "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sliderforthewin-looped-qwen3.8-27b": {
+    "name": "sliderforthewin/Looped-Qwen3.8-27B",
+    "officialUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T22:04:50.417Z",
+    "lastVerified": "2026-11-30T22:04:50.417Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+    "contentHash": "fbb470f7959f96db0345d883283b86b23381eac13cdc438a5b11e4feaa49ef82",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-microsoft-frognano-4b-2609": {
+    "name": "microsoft/FrogNano-4B-2609",
+    "officialUrl": "https://huggingface.co/microsoft/FrogNano-4B-2609",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T22:04:53.159Z",
+    "lastVerified": "2026-11-30T22:04:53.159Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+    "contentHash": "914e6cfad199a7b8e2bab3660bf6a81885a786b8a7ae875c5346c4b76c870a09",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crosspaste-crosspaste-desktop": {
+    "name": "CrossPaste/crosspaste-desktop",
+    "officialUrl": "https://github.com/CrossPaste/crosspaste-desktop",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-11-30T22:05:00.221Z",
+    "lastVerified": "2026-11-30T22:05:00.221Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "90ffdcf99bd327c6fda3ec7db97835ccc7c291ce0984f7034d321d90e9b721d9",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",

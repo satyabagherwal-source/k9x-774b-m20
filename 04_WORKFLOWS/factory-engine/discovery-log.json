@@ -22654,5 +22654,17 @@
     "downloads": 23424,
     "qualityScore": 3020,
     "discoveredAt": "2026-11-30T19:22:30.782Z"
+  },
+  {
+    "name": "sliderforthewin/Looped-Qwen3.8-27B",
+    "fullName": "sliderforthewin/Looped-Qwen3.8-27B",
+    "url": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: sliderforthewin/Looped-Qwen3.8-27B (89 likes, 0 downloads)",
+    "likes": 89,
+    "downloads": 0,
+    "qualityScore": 890,
+    "discoveredAt": "2026-11-30T22:02:36.422Z"
   }
 ]

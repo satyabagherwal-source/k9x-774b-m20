@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T21:54:47.813Z",
+  "last_updated": "2026-11-30T22:05:10.472Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1850,14 +1850,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
-      "content_hash": "0c5e699c9e4db0847a1033f3737ec04e07dda7380331b74e438cbe3589e8026a",
-      "verified_at": "2026-11-27T05:39:35.883Z",
+      "content_hash": "914e6cfad199a7b8e2bab3660bf6a81885a786b8a7ae875c5346c4b76c870a09",
+      "verified_at": "2026-11-30T22:04:53.976Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T05:39:35.883Z"
+      "last_updated": "2026-11-30T22:04:53.976Z"
     },
     "FrancisRing/Prism": {
       "repository": "FrancisRing/Prism",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "b1e1068ecf724d143e64fd86f035be5e0c920c48a2b6f3042c50ab5aa0a5a3de",
-      "verified_at": "2026-11-30T01:30:30.409Z",
+      "content_hash": "b0946c0cc7df0313cf297743a1c726d8ed93a90cf089b5fd78885dd492831800",
+      "verified_at": "2026-11-30T22:05:10.471Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T01:30:30.409Z"
+      "last_updated": "2026-11-30T22:05:10.471Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -11451,14 +11451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
-      "content_hash": "d97aec5a3ba20a0ce5d798c296a2daec6f8c607befbd07fcf308dea2e4487e87",
-      "verified_at": "2026-11-29T22:27:30.439Z",
+      "content_hash": "90ffdcf99bd327c6fda3ec7db97835ccc7c291ce0984f7034d321d90e9b721d9",
+      "verified_at": "2026-11-30T22:05:01.039Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T22:27:30.439Z"
+      "last_updated": "2026-11-30T22:05:01.039Z"
     },
     "infiniflow/infinity": {
       "repository": "infiniflow/infinity",
@@ -20759,6 +20759,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-11-30T19:24:45.470Z"
+    },
+    "sliderforthewin/Looped-Qwen3.8-27B": {
+      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+      "content_hash": "fbb470f7959f96db0345d883283b86b23381eac13cdc438a5b11e4feaa49ef82",
+      "verified_at": "2026-11-30T22:04:51.339Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-11-30T22:04:51.339Z"
     }
   },
   "repos": {

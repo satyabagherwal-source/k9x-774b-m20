@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T21:54:56.435Z",
-  "total_records": 3028,
+  "last_updated": "2026-11-30T22:06:33.982Z",
+  "total_records": 3034,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1097,
+      "total": 1101,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1179,7 +1179,11 @@
         "domain_intelligence-research-knowledge-intelligence-ccore-inkling-2-mini-3d-coder-core-invariants",
         "DOM-D-B65D5B75",
         "domain_intelligence-research-knowledge-intelligence-hf-ccore-inkling-2-mini-3d-coder-learnings-core-",
-        "DOM-D-D8EA86C8"
+        "DOM-D-D8EA86C8",
+        "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen3-8-27b-core-invarian",
+        "DOM-D-3680545F",
+        "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learnings-",
+        "DOM-D-CF919B8A"
       ]
     },
     "E": {
@@ -2596,7 +2600,7 @@
       ]
     },
     "I": {
-      "total": 176,
+      "total": 178,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2773,7 +2777,9 @@
         "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva",
         "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants",
         "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-core-invariants",
-        "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian"
+        "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian",
+        "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants",
+        "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in"
       ]
     },
     "J": {
@@ -10055,8 +10061,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "d26c7ae50dd5c96e267b93a96d3682f34fd8a8926d7e3cc4736faaf0168a6bab",
-      "created_at": "2026-11-30T01:30:31.138Z"
+      "content_hash": "5675c3f0e6472124696d8c9ea872a9a5ae1e181c397e4b00c8481a1fa298a481",
+      "created_at": "2026-11-30T22:05:11.114Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -18976,8 +18982,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-research-knowledge-intelligence-microsoft-frognano.md",
       "repository": "microsoft/FrogNano-4B-2609",
-      "content_hash": "72ae27fa51653ee384ffa3064987eccc315d6afb860f5a446f6bb455b3ec1fad",
-      "created_at": "2026-11-27T05:39:36.199Z"
+      "content_hash": "7701bc29426d986a153b3301da33d2c5a381e163882dfd004fec39db67455338",
+      "created_at": "2026-11-30T22:04:54.320Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants",
@@ -19045,8 +19051,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-learnings-research-knowledge-intelligence-hf-micro.md",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
-      "content_hash": "d1f6b73c797c6b2255ad82f39981a21b5afcc13f3df548de231dd09a111ac004",
-      "created_at": "2026-11-27T05:39:55.614Z"
+      "content_hash": "03e95abfbd1e32b7fd6215475c971976f4c6172f6026fdd57a3242fbbc41bd1f",
+      "created_at": "2026-11-30T22:05:51.383Z"
     },
     "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants",
@@ -51834,6 +51840,126 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-30T21:27:01.039Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen3-8-27b-core-invarian": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen3-8-27b-core-invarian",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen3.8-27B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen3-8-27b-research-knowledge-intelligence-sliderfort.md",
+      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+      "content_hash": "9c490333b1bf12b6a2170113b30ae28bba646c09a6b8d9336caf65495a466a1a",
+      "created_at": "2026-11-30T22:04:51.671Z"
+    },
+    "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crosspaste-crosspaste-desktop-content-information-intelligence-crosspaste-crossp.md",
+      "repository": "CrossPaste/crosspaste-desktop",
+      "content_hash": "e6b97497ea1d0fc2c9af05d2198c298803f0c0ce6f77532d365a47d367843c1f",
+      "created_at": "2026-11-30T22:05:01.384Z"
+    },
+    "DOM-D-3680545F": {
+      "record_id": "DOM-D-3680545F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): sliderforthewin/Looped-Qwen3.8-27B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B](https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B))  \n> **Source Version**: `hf-sliderfor`  \n>",
+      "content_hash": "5ddb7ee96e8b56a85b11cbd17ed14cbec5b8d8afb8d3a2bdbb11c724c2d17298",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md`  \n> **Source**: huggingface ([ht -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md`  \n> **Source**: huggingface ([ht",
+      "provenance": {
+        "source_uri": "project://hf-sliderforthewin-looped-qwen3.8-27b/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T22:05:14.437Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sliderforthewin-looped-qwen3.8-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-sliderforthewin-looped-qwen3.8-27b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T22:05:50.113Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learnings-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learnings-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen3.8-27b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen3-8-27b-learnings-research-knowledge-intelligence-.md",
+      "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
+      "content_hash": "3543466ba6d84118d17f022276e1bdcda0e44169d92760e83870738a8ba3a984",
+      "created_at": "2026-11-30T22:05:50.637Z"
+    },
+    "DOM-D-CF919B8A": {
+      "record_id": "DOM-D-CF919B8A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): CrossPaste/crosspaste-desktop",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  \n> **Source**: github ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  \n> **Source Version**: `69bdec83`  \n> **License**: AGPL-3.0  \n> **Synthes",
+      "content_hash": "530ee83679cdca5ac71995c231a7ff26f7cb8a87fd4762fa69194997261936dd",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  \n> **Source**: github ([https://github. -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  \n> **Source**: github ([https://github.",
+      "provenance": {
+        "source_uri": "project://crosspaste-crosspaste-desktop/crosspaste-crosspaste-desktop-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T22:05:51.702Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (crosspaste-crosspaste-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of crosspaste-crosspaste-desktop"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T22:06:33.482Z"
+    },
+    "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in": {
+      "record_id": "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crosspaste-crosspaste-desktop-learnings-content-information-intelligence-crosspa.md",
+      "repository": "crosspaste-crosspaste-desktop-learnings",
+      "content_hash": "5b269189888eacf360d6e651a09d6898652bf4d633f0de8b14ef50b029b99370",
+      "created_at": "2026-11-30T22:06:33.982Z"
     }
   }
 }

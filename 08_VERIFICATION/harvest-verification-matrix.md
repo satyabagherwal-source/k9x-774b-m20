@@ -14769,3 +14769,9 @@
 | `CYCLE-20261130-R7UR` | `2026-11-30T21:45:24.867Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`e00acf32...`) |
 | `CYCLE-20261130-34Y2` | `2026-11-30T21:54:40.970Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`4df8ff81...`) |
 | `CYCLE-20261130-3A63` | `2026-11-30T21:54:47.739Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11445` | Yes (`29bcb9f7...`) |
+| `CYCLE-20261130-G7WB` | `2026-11-30T22:04:51.323Z` | `sliderforthewin/Looped-Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | Yes (`fbb470f7...`) |
+| `CYCLE-20261130-G9XL` | `2026-11-30T22:04:53.961Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`914e6cfa...`) |
+| `CYCLE-20261130-GFDQ` | `2026-11-30T22:05:01.022Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md` | Yes (`90ffdcf9...`) |
+| `CYCLE-20261130-GMNS` | `2026-11-30T22:05:10.456Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11446` | Yes (`b0946c0c...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T22:05:50.156Z` | `hf-sliderforthewin-looped-qwen3.8-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3680545F` [Domain D] | Yes (`5ddb7ee9...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T22:06:33.538Z` | `crosspaste-crosspaste-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CF919B8A` [Domain D] | Yes (`530ee836...`) |
