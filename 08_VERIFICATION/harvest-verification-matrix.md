@@ -14466,3 +14466,7 @@
 | `CYCLE-20261130-S03Y` | `2026-11-30T00:18:19.150Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`928bc9b1...`) |
 | `CYCLE-20261130-S6IA` | `2026-11-30T00:18:27.442Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11300` | Yes (`4a337dd5...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T00:19:08.130Z` | `hf-ai-sage-gigaam-v4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CE27DBB4` [Domain D] | Yes (`ae1f9d85...`) |
+| `CYCLE-20261130-4NW0` | `2026-11-30T00:28:09.840Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`c895efe7...`) |
+| `CYCLE-20261130-4P8I` | `2026-11-30T00:28:11.586Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`e750afbf...`) |
+| `CYCLE-20261130-4TSR` | `2026-11-30T00:28:17.499Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11301` | Yes (`6c7ed06d...`) |
+| `CYCLE-20261130-4X4M` | `2026-11-30T00:28:21.814Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11302` | Yes (`6c838c2d...`) |

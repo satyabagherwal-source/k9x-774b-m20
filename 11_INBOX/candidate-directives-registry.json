@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T00:19:10.367Z",
+  "last_updated": "2026-11-30T00:28:28.185Z",
   "directives": [
     {
       "id": "CD-001",
@@ -81963,6 +81963,59 @@
       "source_repo": "meshtastic-meshtastic-android-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-T3MB-service-blink-the-send-light-for-every-outbound-packet.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-50MD",
+      "directive_title": "close crash, signal and race gaps in caches, watch, MCP and fix",
+      "source_repo": "fallow-rs-fallow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-50MD-close-crash-signal-and-race-gaps-in-caches-watch-mcp-and-fix.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-4U0J",
+      "directive_title": "show pictures of narrow menu bar items",
+      "source_repo": "thaw-app/Thaw",
+      "source_commit": "cb647dff",
+      "staged_file": "11_INBOX/candidate-directives/CD-4U0J-show-pictures-of-narrow-menu-bar-items.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-4XCB",
+      "directive_title": "preserve explicit empty bodies during TLS interception",
+      "source_repo": "nolabs-ai/nono",
+      "source_commit": "a691745e",
+      "staged_file": "11_INBOX/candidate-directives/CD-4XCB-preserve-explicit-empty-bodies-during-tls-interception.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4099F4",
+      "directive_title": "close crash, signal and race gaps in caches, watch, MCP and fix",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "fallow-rs-fallow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4099F4-close-crash-signal-and-race-gaps-in-cach.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-521L",
+      "directive_title": "capture): show pictures of narrow menu bar items",
+      "source_repo": "thaw-app-thaw-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-521L-capture-show-pictures-of-narrow-menu-bar-items.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",

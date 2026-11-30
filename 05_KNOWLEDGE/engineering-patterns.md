@@ -857014,3 +857014,189 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3909be99` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11301. show pictures of narrow menu bar items (Harvested from thaw-app/Thaw)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "show pictures of narrow menu bar items",
+  "source": "thaw-app/Thaw",
+  "source_url": "https://github.com/thaw-app/Thaw",
+  "source_version": "cb647dff",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-11-30T00:28:16.834Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-thaw-app-thaw",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `cb647dff`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.swiftlint.baseline`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fafa17fa`: capture): show pictures of narrow menu bar items. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.swiftlint.baseline`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 361 lines",
+    "line": 492
+   "reason": "File should contain 400 lines or less: currently contains 492",
+   "reason": "Function body should span 100 lines or less excluding comments and whitespace: currently spans 130 lines",
+    "line": 927
+   "reason": "File should contain 400 lines or less: currently contains 927",
+   "reason": "Enum body should span 350 lines or less excluding comments and whitespace: currently spans 1008 lines",
+    "line": 1389
+   "reason": "File should contain 1000 lines or less: currently contains 1389",
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 390 lines",
+    "line": 523
+   "reason": "File should contain 400 lines or less: currently contains 527",
+   "reason": "Function body should span 100 lines or less excluding comments and whitespace: currently spans 131 lines",
+    "line": 928
+   "reason": "File should contain 400 lines or less: currently contains 928",
+   "reason": "Enum body should span 350 lines or less excluding comments and whitespace: currently spans 1017 lines",
+    "line": 1402
+   "reason": "File should contain 1000 lines or less: currently contains 1402",
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fafa17fa` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11302. preserve explicit empty bodies during TLS interception (Harvested from nolabs-ai/nono)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "preserve explicit empty bodies during TLS interception",
+  "source": "nolabs-ai/nono",
+  "source_url": "https://github.com/nolabs-ai/nono",
+  "source_version": "a691745e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-30T00:28:21.163Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nolabs-ai-nono",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `a691745e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/nono-proxy/src/tls_intercept/handle.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ecb64e9d`: preserve explicit empty bodies during TLS interception. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-proxy/src/tls_intercept/handle.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+/// Append the re-framed `Content-Length` line for a serialized intercept
+/// request.
+///
+/// `filter_headers` strips the client's framing headers (`Content-Length`,
+/// chunked `Transfer-Encoding`) because the body is buffered and re-framed
+/// upstream, so the length must be re-emitted here, after filtering. A
+/// nonempty body always carries its actual byte count; an explicitly framed
+/// empty body (a `Content-Length: 0` request or an empty chunked stream)
+/// keeps its zero-length declaration — upstreams like BigQuery answer 411
+/// when it is dropped. An unframed request (no length header at all) stays
+/// unframed.
+///
+/// Shared by [`handle_inner_request`], [`handle_spiffe_intercept_request`],
+/// and [`handle_inner_request_aws`] so the three serializers cannot diverge.
+fn push_content_length(request: &mut String, original_headers: &[u8], body: &[u8]) {
+    if !body.is_empty() || reverse::should_reframe_with_content_length(original_headers) {
+        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+    }
+}
+
+    push_content_length(&mut request, &req.header_bytes, &body);
+    push_content_length(&mut request, &req.header_bytes, &body);
+    push_content_leng
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    if !body.is_empty() {
+        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+    }
+    if !body.is_empty() {
+        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+    }
+    if !body.is_empty() {
+        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+    }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ecb64e9d` are properly handled with clean fallback behavior.

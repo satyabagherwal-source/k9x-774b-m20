@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T00:19:10.996Z",
+  "last_updated": "2026-11-30T00:28:28.635Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27700,
+  "total_items": 27706,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113769,10 +113769,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "ec255726",
-      "content_hash": "be56096c9b52dfbf92e9805248875903e7ca5b14f9301bfffe7a025156685a5a",
+      "source_version": "a691745e",
+      "content_hash": "78c44bd16e9da3bd98e9802c3e5e78eff142165875a3658ba48127fb4ea0f18a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:35:05.384Z"
+      "persisted_at": "2026-11-30T00:28:22.318Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113781,10 +113781,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "ec255726",
-      "content_hash": "f465e6e745f5dff90d816c267689d2c7f6c1baae93303a2569aaf4e7c9672738",
+      "source_version": "a691745e",
+      "content_hash": "99f4bb433475d689515115a22f66bc05be725482e6361e030defc56848dedd43",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:35:05.584Z"
+      "persisted_at": "2026-11-30T00:28:22.543Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113793,10 +113793,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "ec255726",
-      "content_hash": "ff908dd70f2cb17624b1a179a0f52b7c6867d3845b169599402409778d86c5ad",
+      "source_version": "a691745e",
+      "content_hash": "d9e63abfdf17da5aaa8ce785f1db57988cd6a97e861da66b0f04cf3c80b6327c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:35:05.760Z"
+      "persisted_at": "2026-11-30T00:28:22.740Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -244295,8 +244295,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "ec255726",
-      "content_hash": "c2bb2477934e7f1d48d530b6aea225e989dc81c9a34403cbc003090b5cec45d0",
+      "source_version": "a691745e",
+      "content_hash": "6c838c2d7457ee26bec51b786afab094b79c92dc498d86cb4ad9b1a88ba6e5db",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -244364,6 +244364,11 @@
           "number": 10949,
           "title": "add operations docs and kubernetes manifests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11302,
+          "title": "preserve explicit empty bodies during TLS interception",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244371,7 +244376,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T18:35:04.653Z",
+      "verified_at": "2026-11-30T00:28:21.545Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246246,8 +246251,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "4258eab3",
-      "content_hash": "579aef716e72529a2536cb7925de40b0cf594aac324c18f0b61c307a489fa0bf",
+      "source_version": "0c0dee79",
+      "content_hash": "e750afbf36ddb2f267cd1cf9f5107cb75421b9fca49d66689e5b107d27e25065",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -246307,7 +246312,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:14:27.930Z",
+      "verified_at": "2026-11-30T00:28:11.273Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246347,10 +246352,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "4258eab3",
-      "content_hash": "f697bbba92c8de0cbe54b897f2641d3ffbfd84fb912aa3ff98b8a03985a80b95",
+      "source_version": "0c0dee79",
+      "content_hash": "e2016e74b3ec6252f60009c52319557326b7a6f6053da317119082a27f52b607",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:14:28.874Z"
+      "persisted_at": "2026-11-30T00:28:12.363Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -246474,9 +246479,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea56f0fe2e19d30f5a2be8deb845eccad68adf15461f372b3a506d16aa46eb84",
+      "content_hash": "38d3249663b4351db18c423a7695c1613bae825835eddd0ea7d9623e08f5dd31",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:14:37.996Z"
+      "persisted_at": "2026-11-30T00:28:26.796Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -250939,8 +250944,8 @@
       "slug": "thaw-app-thaw",
       "platform": "github",
       "source_url": "https://github.com/thaw-app/Thaw",
-      "source_version": "c74830ff",
-      "content_hash": "11c569e1e6e7f01a5ad2f8013ef6a2860efe0c17a7688c93786c6f03a18a32e8",
+      "source_version": "cb647dff",
+      "content_hash": "6c7ed06de54164877cdc0b421cd5aac587e86fd36285ed01ad7c11ce3dc12c0c",
       "dossier_path": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "promoted_rules": [
@@ -250968,6 +250973,11 @@
           "number": 10906,
           "title": "match the Mac App Store iStat Menus helper despite its team prefix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11301,
+          "title": "show pictures of narrow menu bar items",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250975,7 +250985,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T12:59:18.974Z",
+      "verified_at": "2026-11-30T00:28:17.224Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251017,10 +251027,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-thaw-app-thaw-quality-verification-intelligence-thaw-app-thaw-core-invariants.md",
       "title": "Quality & Verification Intelligence: thaw-app/Thaw Core Invariants",
       "repository": "thaw-app/Thaw",
-      "source_version": "e29a4376",
-      "content_hash": "87692ae2edc89b6209872e0b82035630c01beddc185b3b8c2d05788ec6f68740",
+      "source_version": "cb647dff",
+      "content_hash": "823464e1a8de8da7a775f65223f0761e09c90cdfb78ddee6280ea4c7f7eaed1e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T09:49:56.638Z"
+      "persisted_at": "2026-11-30T00:28:18.020Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-thaw-app-thaw": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-thaw-app-thaw",
@@ -251029,10 +251039,10 @@
       "relative_path": "08_VERIFICATION/thaw-app-thaw-verification-protocol-empirical-defect-shield-for-thaw-app-thaw.md",
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app/Thaw",
       "repository": "thaw-app/Thaw",
-      "source_version": "c74830ff",
-      "content_hash": "88300a9d351229b31fae4650d63c36b5842f526503e97bdf15498163eb927687",
+      "source_version": "cb647dff",
+      "content_hash": "c5a3e9e3d759d605c0831dd63734dac527d3e821ee95001c998899f903f32664",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T12:59:20.227Z"
+      "persisted_at": "2026-11-30T00:28:18.237Z"
     },
     "learn-github-open-policy-agent-gatekeeper": {
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
@@ -251218,9 +251228,9 @@
       "title": "Quality & Verification Intelligence: thaw-app-thaw-learnings Core Invariants",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "8195d3d41784b39c23a9779acfb832cf58b93977dd8842d274a9bfbd9d8b25dc",
+      "content_hash": "593e809a2a8b944f7262120414f6044b13c37f4db803776053ba17f2d07c1703",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T09:55:28.514Z"
+      "persisted_at": "2026-11-30T00:28:28.418Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-thaw-app-thaw-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-thaw-app-thaw-learnings",
@@ -251230,9 +251240,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app-thaw-learnings",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f715c3b9cba6b7522994b3b672f9b7a580e3fa0bc0392337f91716598d07165",
+      "content_hash": "904da7338e7578c6a58c4b6c48c0be87b5f7d28b349634a26167230982ad8731",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T12:59:26.749Z"
+      "persisted_at": "2026-11-30T00:28:28.635Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "item_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -268548,10 +268558,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "2e31fc94",
-      "content_hash": "2d5b767a17fd417dafc4d36725491c76566797cc55a20f1d7ab2a694ddd10bbc",
+      "source_version": "0c0dee79",
+      "content_hash": "fe1a9dadcbb306262ef84c821775fde46a560f8c081d387dab622793eeb7abd1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T16:41:33.989Z"
+      "persisted_at": "2026-11-30T00:28:12.137Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -268697,9 +268707,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7d1761bb7ebef39cb583bff33ad681a4be1ccbeab4662eb864c1dfc31c7aaf5",
+      "content_hash": "c2c811c49dde2286c7d0b4d900fb1eb4e23638f6f849f3ae15438ce6488db1c1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T16:41:43.647Z"
+      "persisted_at": "2026-11-30T00:28:26.579Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -289164,7 +289174,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "80455e28bc434a076ec63b671cd59cb21d310eba3778076f44d45e45ceaaef93",
+      "content_hash": "c895efe76f34b69f1771f66048e3e4b850b3a4fea9e10f1392395dceeb6634bc",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "promoted_rules": [],
@@ -289173,7 +289183,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T12:11:31.479Z",
+      "verified_at": "2026-11-30T00:28:09.545Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289190,9 +289200,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "repository": "nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "0d9c3d0db94624fbf002f4cc68791bc31b8dce9b55a45dabf4414cb1fd84ef83",
+      "content_hash": "299ee5c84942e7201654cb5a7b9f22f8bb90c88a12367a3158fdff4807fa4535",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T12:11:32.150Z"
+      "persisted_at": "2026-11-30T00:28:10.098Z"
     },
     "rule-9100": {
       "learning_id": "rule-9100",
@@ -289228,9 +289238,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf17017383bbd0eeead26377c639cc3b208202d917fcb7b236eb7480ac2e5a9b",
+      "content_hash": "c18074d2adb2b198adc7ce8c0106367571f430e68f0cb777fce0fd4c1279e350",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T12:11:39.989Z"
+      "persisted_at": "2026-11-30T00:28:27.273Z"
     },
     "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait": {
       "item_id": "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait",
@@ -381358,6 +381368,82 @@
       "content_hash": "67635cf9414e571788464302fbe6c54cecfd655de7bbb3cdce19d4c65886fe99",
       "domain_letter": "K",
       "persisted_at": "2026-11-30T00:19:10.367Z"
+    },
+    "candidate_directive-close-crash-signal-and-race-gaps-in-caches-watch-mcp-and-fix": {
+      "item_id": "candidate_directive-close-crash-signal-and-race-gaps-in-caches-watch-mcp-and-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-50MD-close-crash-signal-and-race-gaps-in-caches-watch-mcp-and-fix.md",
+      "title": "close crash, signal and race gaps in caches, watch, MCP and fix",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e3fccb8948e2378dc9867611d8273c0a91da2ee7f0c4862e611e405390d15c96",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T00:28:26.345Z"
+    },
+    "rule-11301": {
+      "learning_id": "rule-11301",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11301,
+      "title": "show pictures of narrow menu bar items",
+      "source_url": "https://github.com/thaw-app/Thaw",
+      "source_version": "cb647dff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T00:28:17.224Z"
+    },
+    "candidate_directive-show-pictures-of-narrow-menu-bar-items": {
+      "item_id": "candidate_directive-show-pictures-of-narrow-menu-bar-items",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4U0J-show-pictures-of-narrow-menu-bar-items.md",
+      "title": "show pictures of narrow menu bar items",
+      "repository": "thaw-app/Thaw",
+      "source_version": "cb647dff",
+      "content_hash": "87ab572107503cadbcc901f02b3faa9543a638bb7465fe4b3d6e40d01e673907",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T00:28:17.783Z"
+    },
+    "rule-11302": {
+      "learning_id": "rule-11302",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11302,
+      "title": "preserve explicit empty bodies during TLS interception",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "a691745e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T00:28:21.545Z"
+    },
+    "candidate_directive-preserve-explicit-empty-bodies-during-tls-interception": {
+      "item_id": "candidate_directive-preserve-explicit-empty-bodies-during-tls-interception",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4XCB-preserve-explicit-empty-bodies-during-tls-interception.md",
+      "title": "preserve explicit empty bodies during TLS interception",
+      "repository": "nolabs-ai/nono",
+      "source_version": "a691745e",
+      "content_hash": "3fb3a474216b565484b3b69442af0a33365f636c086fa74c5610a21ee5d62dfc",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T00:28:22.095Z"
+    },
+    "candidate_directive-capture-show-pictures-of-narrow-menu-bar-items": {
+      "item_id": "candidate_directive-capture-show-pictures-of-narrow-menu-bar-items",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-521L-capture-show-pictures-of-narrow-menu-bar-items.md",
+      "title": "capture): show pictures of narrow menu bar items",
+      "repository": "thaw-app-thaw-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6fbcdda0f3c2083fe5b842017165082ed494b8cbd81a9de41c95895ec212a891",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T00:28:28.185Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T20:14:37.408Z",
+  "timestamp": "2026-11-30T00:28:26.185Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fallow-rs-fallow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fallow-rs-fallow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T20:14:37.408Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T00:28:26.185Z`  
 > **Learning ID**: `LEARN-EVO-fallow-rs-fallow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `4258eab3`  
+> **Source Version**: `0c0dee79`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T20:14:26.917Z  
+> **Timestamp**: 2026-11-30T00:28:10.916Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:14:26.911Z  
+> **Harvest Timestamp**: 2026-11-30T00:28:10.910Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Codebase intelligence for TypeScript and JavaScript. Health, complexity hotspots, duplication, architecture boundaries, circular dependencies, design-system drift, and unused code, from one graph. CLI, GitHub Action, LSP, MCP, and VS Code. Rust, MIT licensed.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5422 stars
+- **Stars / Engagement**: 5430 stars
 
 ---
 
@@ -436,11 +436,11 @@ export { default as Orphan } from "./Orphan.vue";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5482** (2026-11-28): **mutation: one test file with a failing baseline test turns the dry-run cache off for the run**
-  *Symptoms*: ## Problem  One test file with a failing baseline test turns the dry-run cache off for the whole run. Each later `fallow mutation` run does the full dry run again, although the result cache gives every mutant verdict.  A test file with a failed test gets no entry in the dry-run store (`new_entries` in `crates/api/src/mutation/scheduler/dry_store.rs`). Each stored entry is bound to other test files (`bound`), and `reuse` drops an entry when one of its bound files has no valid entry, and repeats that until nothing changes. So the file that never gets an entry removes the entries that are bound to it, and those remove the next ones. In both cases below, every entry is dropped.  A failing or flaky baseline test is common in a large suite. The run reports it in `baseline_failures` and continues, so the user sees no reason for the slow repeat run.  ## Measurements  fallow built from `main` at `2ec5f77e4b9` (release profile), Vitest 4.1.0, Node 26.13.0, Apple M5.  Minimal project (see "Reproduction"): 240 mutants, 7 passing test files, and one test file that fails.  | Project | Run | `dry_run_ms` | `cache.dry_run_hits` | `cache.dry_run_misses` | `cache.dry_run_stored` | |---|---|---|---|---|---| | with the failing file | first | 21,412 | 0 | 8 | 7 | | with the failing file | second | 21,784 | 0 | 8 | 7 | | without it | first | 20,809 | 0 | 7 | 7 | | without it | second | 8 | 7 | 0 | 0 |  Both second runs take each of the 210 mutant results from the result cache (`cache.hits` 210).  
+- **Issue #5515** (2026-11-29): **Mutation journal: a run can append to the journal of another run**
+  *Symptoms*: `write_start` (`crates/api/src/mutation/journal/mod.rs`) writes the header to a temp file, renames it to `journal.jsonl`, and then opens `journal.jsonl` again to append. When a second run renames its own temp file over the same name between these two steps, the first run appends its results to the journal of the second run. The journal of the first run is then gone.  No wrong result follows: `resumed()` compares the key of each line. But `--resume` of the first run finds a header of another run and refuses or starts over, and the second run's `remove_owned` later deletes the lines of the first run.  Possible fix: keep the handle of the temp file and append through it after the rename, so the run always writes to the file that holds its own header.
 
-- **Issue #5453** (2026-11-28): **upload-inventory: send a compact (or gzipped) body; pretty JSON exceeds the 25 MiB API cap**
-  *Symptoms*: `fallow coverage upload-inventory` serialises the inventory request body as pretty-printed JSON. On a large repository (~47k functions) that body is 26.4 MB, above api.fallow.cloud's request cap of 25 MiB (26,214,400 bytes, measured: 26,214,400 → 400, 26,214,401 → 413), so the upload fails.  The same payload re-serialised without whitespace is ~19 MB, so whitespace alone pushes it over the cap. The API does not accept `Content-Encoding: gzip`, so a client-side workaround today is a loopback proxy that re-parses and compacts the JSON before forwarding it.  **Request** - Serialise the inventory body compactly (`serde_json::to_vec` instead of `to_vec_pretty`, or equivalent), and/or - accept `Content-Encoding: gzip` on the upload endpoints and send gzip from the CLI.  Thanks for v3.47.0 mapping a 413 to the payload-too-large exit code; before that, it surfaced as `network error: Broken pipe` (exit 7). This issue is only about the body size.  **Environment:** fallow 3.42 (verified the release notes up to 3.50.0 mention no change to the body encoding), CI on Linux. 
+- **Issue #5514** (2026-11-29): **Telemetry: PromptLock stale takeover can give two holders, and the spool drain can send an event twice**
+  *Symptoms*: Two low-severity races in the telemetry files.  **PromptLock** (`crates/cli/src/telemetry_prompt.rs`, `take_over_stale`). A claim moves the stale lock away and only then compares the content. With three claims at once: 1. c1 and c2 both see the stale lock. 2. c1 moves it away, removes it, and creates its own lock. 3. c2 moves c1's live lock away, sees other content, and is about to move it back. 4. c3 finds no lock and creates its own. 5. c2 renames c1's lock back over c3's lock. Now c1 and c3 both think they hold the lock.  Harm: two processes can ask for consent at the same time, and the ask count can be lost. Possible fix: use an `flock` lock, as `SpoolLock` does.  **Spool drain** (`crates/cli/src/telemetry_spool_drain.rs`). The drain runs on a detached thread and removes the delivered lines only in the rewrite after all uploads. When the process exits after a successful upload and before the rewrite, the next run sends the same event again. Events carry no id, so the server cannot remove the copy. Possible fix: rewrite the spool after each successful upload, or add an event id.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -457,1306 +457,1505 @@ export { default as Orphan } from "./Orphan.vue";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4258eab3` (2026-11-28)
-**Commit Message**: fix(mcp): end a code mode snippet near its time limit in every case (#5496)
+### Incident Patch 1: `ffdec188` (2026-11-29)
+**Commit Message**: fix: close crash, signal and race gaps in caches, watch, MCP and fix (#5516)
 
-* fix(mcp): stop a code mode snippet at its deadline in every case
+* fix(audit): check out the keyed base SHA in the fallback snapshot
 
-The JS engine calls its interrupt handler between bytecode steps, not
-inside a native builtin. A snippet inside one long builtin call, for
-example `reverse` on an array-like object with a very large `length`,
-did not see `timeout_ms` or a client cancel. The call got no answer,
-used a full CPU core, and kept the server running after the client
-closed stdin.
+When another process holds the reusable base snapshot, the audit makes a
+one-time snapshot. That snapshot checked out the base ref again, not the
+SHA that the cache key holds. A fetch between the two steps moved the
+ref, so the audit compared against another commit and saved that result
+under the key of the old SHA. Later audits at that SHA then loaded the
+wrong base from the cache.
 
-The server now runs each snippet in a snippet process: the server
-binary, started again with an internal flag. The server kills that
-process tree when `timeout_ms` plus 2 seconds passes, or on a cancel.
-The snippet process sends each host call and each batch to the server
-as one line of JSON, so host calls still run in the server process with
-the warm parse store, the abandoned-call count and the existing limits.
-The server also keeps its own host-call budget for the snippet process.
+The fallback snapshot now checks out the SHA when the caller has one.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(mcp): keep one idle code mode snippet process and check its build
+* fix(audit): clear the snapshot readiness mark before a cache removal
 
-A normal snippet paid a process start and a process cleanup. The server
-now keep
+The `.sha` sidecar marks a reusable base snapshot as complete. The cache
+removal deleted the snapshot directory first and the sidecar after it.
+When the directory delete stopped part way (an I/O error, or Ctrl-C
+during `fallow audit-cache remove`), the sidecar stayed. The next audit
+at the same SHA then reused the partial snapshot, so base files were
+missing and inherited findings showed as new.
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-0)
-```diff
-@@ -249,6 +249,7 @@ jobs:
-               - 'crates/cli/tests/integration/trace_error_tests.rs'
-               - 'crates/lsp/**'
-               - 'crates/mcp/src/tools/code_mode_subprocess.rs'
-+              - 'crates/mcp/src/tools/code_mode_worker.rs'
-               - 'crates/mcp/src/tools/mod.rs'
-               - 'crates/mcp/src/tools/rust.rs'
-               - 'crates/mcp/Cargo.toml'
-```
+The removal now deletes the sidecar first, as a rebuild already does.
 
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -1424,6 +1424,7 @@ dependencies = [
-  "fallow-output",
-  "fallow-process",
-  "fallow-types",
-+ "libc",
-  "mimalloc",
-  "regex",
-  "rmcp",
-```
 
-**File**: `changelog.d/fix-code-mode-stop.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+### Fixed
-+
-+- **A `code_execute` snippet now always ends near its `timeout_ms`.** The MCP server runs each Code Mode snippet in a separate process and kills that process at most 4 seconds after `timeout_ms`, or when the client cancels the call. The limit is 2 seconds after `timeout_ms` for a running snippet process, and up to 2 seconds more when the process must start first. Before, a snippet inside one long native builtin call (for example `Array.prototype.reverse` on an array-like object with a very large `length`) did not see the deadline or the cancel. The call then got no answer, used a full CPU core, and kept `fallow-mcp` running after the client disconnected. Host calls still run in the server process, so the shared parse store and the existing limits do not change.
-```
 
-**File**: `crates/mcp/Cargo.toml` (modified, +4/-1)
-```diff
-@@ -22,7 +22,7 @@ path = "src/main.rs"
- 
- [dependencies]
- rmcp = { version = "3.10", features = ["transport-io", "elicitation"] }
--rquickjs = "0.14"
-+rquickjs = { version = "0.14", features = ["allocator"] }
- fallow-api.workspace = true
- fallow-output.workspace = true
- fallow-process = { workspace = true, features = ["tokio"] }
-@@ -39,6 +39,9 @@ tracing-subscriber.workspace = true
- xxhash-rust.workspace = true
- mimalloc = { workspace = true }
- 
-+[target.'cfg(target_os = "linux")'.dependencies]
-+libc = { workspace = true }
-+
- [dev-dependencies]
- fallow-api = { workspace = true, features = ["testing"] }
- regex.workspace = true
-```
-
-**File**: `crates/mcp/src/lib.rs` (modified, +9/-0)
-```diff
-@@ -51,6 +51,15 @@ mod test_support {
- /// `#[tokio::main]`) so the synchronous CLI can call this without an ambient
- /// async context.
- pub fn run_stdio_server() -> ExitCode {
-+    // The server starts itself again with this flag to run one Code Mode
-+    // snippet in a process that it can kill.
-+    if std::env::args()
-+        .skip(1)
-+        .any(|arg| arg == tools::CODE_MODE_WORKER_FLAG)
-+    {
-+        return tools::run_code_mode_worker();
-+    }
-+
-     // Honor `--version` / `-V` / `-v` before starting the stdio server, so a
-     // version probe gets a parseable `<bin> <version>` line instead of the
-     // server hanging on an absent MCP handshake. Matches the CLI's clap shape.
-```
-
-**File**: `crates/mcp/src/server/mod.rs` (modified, +22/-15)
-```diff
-@@ -23,14 +23,15 @@ use crate::params::{
-     TraceImportPathParams,
- };
- use crate::tools::{
--    analyze_call, architecture_call, dupes_call, execute_code_mode, health_call, inspect_target,
--    mutation_inspect_call, mutation_plan_call, request_cancellation, resolve_cargo_fallow,
--    run_analyze, run_architecture, run_audit, run_check_changed, run_check_runtime_coverage,
--    run_decision_surface, run_explain, run_feature_flags, run_find_dupes, run_find_similar_code,
--    run_fix_apply_confirmed, run_fix_preview, run_get_blast_radius, run_get_cleanup_candidates,
--    run_get_cloud_deployment_changes, run_get_cloud_review_packet, run_get_cloud_runtime_context,
--    run_get_hot_paths, run_get_importance, run_get_token_blast_radius, run_guard, run_health,
--    run_impact, run_impact_all, run_impact_closure, run_inspect_similar_code, run_list_boundaries,
-+    analyze_call, architecture_call, dupes_call, execute_code_mode_isolated, health_call,
-+    inspect_target, mutation_inspect_call, mutation_plan_call, request_cancellation,
-+    resolve_cargo_fallow, run_analyze, run_architecture, run_audit, run_check_changed,
-+    run_check_runtime_coverage, run_decision_surface, run_explain, run_feature_flags,
-+    run_find_dupes, run_find_similar_code, run_fix_apply_confirmed, run_fix_preview,
-+    run_get_blast_radius, run_get_cleanup_candidates, run_get_cloud_deployment_changes,
-+    run_get_cloud_review_packet, run_get_cloud_runtime_context, run_get_hot_paths,
-+    run_get_importance, run_get_token_blast_radius, run_guard, run_health, run_impact,
-+    run_impact_all, run_impact_closure, run_inspect_similar_code, run_list_boundaries,
-     run_list_suppressions, run_mutation_inspect, run_mutation_plan, run_mutation_tasks,
-     run_project_info, run_recommend, run_rust_call, run_security_candidates, run_submit_feedback,
-     run_symbol_impact, run_symbol_trace, run_trace_clone_tool, run_trace_dependency_tool,
-@@ -80,6 +81,8 @@ pub struct FallowMcp {
-     confirm_timeout: std::time::Duration,
-     /// The MCP tasks of this server. All clones share one store.
-     tasks: crate::tasks::TaskStore,
-+    /// The process that runs each Code Mode snippet: this server binary.
-+    code_mode_worker: Option<crate::tools::CodeModeWorker>,
- }
- 
- impl FallowMcp {
-@@ -91,6 +94,7 @@ impl FallowMcp {
-             tool_router: Self::tool_router(),
-             confirm_timeout: crate::tools::CONFIRM_TIMEOUT,
-             tasks: crate::tasks::TaskStore::new(),
-+            code_mode_worker: crate::tools::CodeModeWorker::current(),
-         }
-     }
- 
-@@ -168,13 +172,16 @@ impl FallowMcp {
-         // The blocking thread is outside the task-local request scope, so the
-         // token goes to the snippet as an argument.
-         let request = request_cancellation();
--        tokio::task::spawn_blocking(move || execute_code_mode(binary, params, request))
--            .await
--            .map_err(|err| McpError::internal_error(format!("code mode task failed: {err}"), None))
--            .map(|result| match result {
--                Ok(output) => CallToolResult::success(vec![ContentBlock::text(output)]),
--                Err(output) => CallToolResult::error(vec![ContentBlock::text(output)]),
--            })
-+        let worker = self.code_mode_worker.clone();
-+        tokio::task::spawn_blocking(move || {
-+            execute_code_mode_isolated(worker.as_ref(), binary, params, request.as_ref())
-+        })
-+        .await
-+        .map_err(|err| McpError::internal_error(format!("code mode task failed: {err}"), None))
-+        .map(|result| match result {
-+            Ok(output) => CallToolResult::success(vec![ContentBlock::text(output)]),
-+            Err(output) => CallToolResult::error(vec![ContentBlock::text(output)]),
-+        })
-     }
- 
-     /// Analyze a TypeScript/JavaScript project for unused code and dependency cycles. On a Rust root, it runs `cargo fallow check` (deps, visibility; no score) and takes only root. Detects unused files, exports, types, dependencies, enum/class members, unresolved imports, unlisted dependencies, duplicate exports, circular dependencies, re-export cycles (barrel files that form a structural loop, silently breaking re-exports), package cycles (workspace packages that import each other in a loop), boundary violations, rule-pack policy violations (banned calls, imports, and catalogue-derived effects declared via the rulePacks config key), stale suppression comments, missing suppression reasons when rules.require-suppression-reason is enabled, unused pnpm catalog entries (entries in pnpm-workspace.yaml `catalog:` / `catalogs:` not referenced by any workspace package), empty pnpm catalog groups, unresolved catalog references (workspace package.json declares `catalog:` but the catalog has no entry), unused dependency overrides (entries in `pnpm-workspace.yaml#overrides`, `package.json#pnpm.overrides`, top-level `package.json#overrides`, or Bun `package.json#resolutions` whose target package no workspace pac
-```
-
-**File**: `crates/mcp/src/server/tests/cancellation.rs` (modified, +15/-2)
-```diff
-@@ -90,6 +90,17 @@ fn fake_cli(dir: &std::path::Path, pid_path: &std::path::Path) -> std::path::Pat
-     binary
- }
- 
-+/// The built `fallow-mcp` binary, which runs each Code Mode snippet in its own
-+/// process. `cargo test -p fallow-mcp` builds it for the integration tests.
-+fn code_mode_worker() -> crate::tools::CodeModeWorker {
-+    let path = super::e2e::cargo_profile_dir().join("fallow-mcp");
-+    assert!(
-+        path.is_file(),
-+        "fallow-mcp binary not found at {path:?}. Build it first: cargo build -p fallow-mcp"
-+    );
-+    crate::tools::CodeModeWorker::server_binary(path)
-+}
-+
- /// Start a server on the fake CLI, send `tools/call` request 2 with `name`
- /// and `arguments`, cancel it once the CLI runs, and report whether the CLI
- /// process exited in time.
-@@ -104,6 +115,7 @@ async fn cancel_tool_call(name: &str, arguments: serde_json::Value) -> (u32, boo
-         tool_router: FallowMcp::tool_router(),
-         confirm_timeout: crate::tools::CONFIRM_TIMEOUT,
-         tasks: crate::tasks::TaskStore::new(),
-+        code_mode_worker: Some(code_mode_worker()),
-     };
-     let (client, server_io) = tokio::io::duplex(64 * 1024);
-     let (server_read, server_write) = tokio::io::split(server_io);
-@@ -177,8 +189,9 @@ async fn a_client_cancel_kills_the_subprocess_of_a_direct_tool_call() {
-     );
- }
- 
--/// Code Mode runs its snippet on a blocking thread, outside the request
--/// scope. The cancel must still reach the subprocess of a host call.
-+/// Code Mode waits for its snippet process on a blocking thread, outside the
-+/// request scope. The cancel must still reach the subprocess of a host call,
-+/// which runs in the server process.
- #[tokio::test]
- async fn a_client_cancel_kills_the_subprocess_of_a_code_mode_host_call() {
-     // The test process runs in `crates/mcp`, a Rust root, where Code Mode
-```
-
-**File**: `crates/mcp/src/server/tests/e2e.rs` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ use crate::tools::{
- /// `<target>/<profile>/build/<pkg>/<hash>/out`. The `fallow` binary is in
- /// `<target>/<profile>` for both, so this follows `CARGO_TARGET_DIR` and
- /// `build.target-dir`.
--fn cargo_profile_dir() -> PathBuf {
-+pub(super) fn cargo_profile_dir() -> PathBuf {
-     let exe = std::env::current_exe().expect("test binary path");
-     let dir = exe.parent().expect("test binary directory");
-     dir.ancestors()
-```
-
----
-
-### Incident Patch 2: `542f1c8d` (2026-11-28)
-**Commit Message**: fix(fix): apply scope flags and keep the edits of a fix valid (#5489)
-
-* fix(fix): skip a file with a bare CR line ending
-
-The fixers split lines on LF only, but the parser also ends a line at a
-bare CR. An edit in such a file used the offsets of the wrong line. The
-file now gets the mixed line endings skip.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(fix): keep the end of a class field when a removed method follows it
-
-A class field with no semicolon ends at a line break only when the next
-token cannot continue it. When the removed method was that token, a
-following member that starts with a bracket, a star or a parenthesis
-joined the field. The fixer now puts an empty semicolon element in front
-of that member.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(fix): skip a catalog entry of a map with an anchor or a merge key
-
-Another key can use an anchored catalog map through an alias, and a map
-with a merge key takes keys from another map. A line edit of one entry
-can then change more than that entry. The delta check already refused
-such an edit as unsafe_edit. The planner now refuses the entry first,
-with the unsupported_yaml_style reason and a descripti
-
-**File**: `.agents/skills/fallow/references/cli/fix.md` (modified, +3/-1)
-```diff
-@@ -16,6 +16,8 @@ Common global flags for this command: [`--format`](global-flags.md), [`--quiet`]
- 
- `--force` is an alias for `--yes`.
- 
-+`fix` plans only the findings that `dead-code` reports with the same scope: the positional path, `--workspace`, `--changed-workspaces`, `--changed-since`, the package baselines of `workspaces.changedSince`, and a diff from `--diff-file`, `--diff-stdin` or `FALLOW_DIFF_FILE`. An unknown workspace or a `--changed-workspaces` ref that does not resolve exits with code 2.
-+
- ## What gets fixed
- 
- - Unused exports (removes the `export` keyword; whole-enum block when every member is unused). In an `export { ... }` list, on one line or over several lines, it removes the unused names and keeps the layout and comments of the names that stay. It deletes the full statement when no name is left.
-@@ -76,7 +78,7 @@ Before `fallow fix` writes a file, it applies the planned edits to the text and
- 
- - **UTF-8 BOM round-trip.** Files with a leading UTF-8 byte-order mark (`EF BB BF`, common on Windows-authored TypeScript) are read with the BOM stripped before line-offset computation and parsing, so reported line numbers do not shift by the BOM codepoint, and the BOM is re-prepended on write so the file's encoding is preserved on round-trip. fallow neither adds nor removes a BOM; if your input has one, the output has one.
- 
--- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`) are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings. Normalize with dos2unix or set git config core.autocrlf input, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
-+- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`), or a bare `\r` line ending, are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings or a bare CR line ending. Normalize it, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
- 
-   **The skip is NOT self-healing**. Re-running `fallow fix` produces the same skip; the AI agent or user must run `dos2unix <path>` (or set `git config core.autocrlf input` and re-checkout) before fallow can act on the file. When the same file carries findings for multiple fixers (e.g. an unused export AND an unused enum member), the skip is reported once per file, not once per fixer.
- 
-```
-
-**File**: `.claude/skills/fallow/references/cli/fix.md` (modified, +3/-1)
-```diff
-@@ -16,6 +16,8 @@ Common global flags for this command: [`--format`](global-flags.md), [`--quiet`]
- 
- `--force` is an alias for `--yes`.
- 
-+`fix` plans only the findings that `dead-code` reports with the same scope: the positional path, `--workspace`, `--changed-workspaces`, `--changed-since`, the package baselines of `workspaces.changedSince`, and a diff from `--diff-file`, `--diff-stdin` or `FALLOW_DIFF_FILE`. An unknown workspace or a `--changed-workspaces` ref that does not resolve exits with code 2.
-+
- ## What gets fixed
- 
- - Unused exports (removes the `export` keyword; whole-enum block when every member is unused). In an `export { ... }` list, on one line or over several lines, it removes the unused names and keeps the layout and comments of the names that stay. It deletes the full statement when no name is left.
-@@ -76,7 +78,7 @@ Before `fallow fix` writes a file, it applies the planned edits to the text and
- 
- - **UTF-8 BOM round-trip.** Files with a leading UTF-8 byte-order mark (`EF BB BF`, common on Windows-authored TypeScript) are read with the BOM stripped before line-offset computation and parsing, so reported line numbers do not shift by the BOM codepoint, and the BOM is re-prepended on write so the file's encoding is preserved on round-trip. fallow neither adds nor removes a BOM; if your input has one, the output has one.
- 
--- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`) are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings. Normalize with dos2unix or set git config core.autocrlf input, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
-+- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`), or a bare `\r` line ending, are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings or a bare CR line ending. Normalize it, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
- 
-   **The skip is NOT self-healing**. Re-running `fallow fix` produces the same skip; the AI agent or user must run `dos2unix <path>` (or set `git config core.autocrlf input` and re-checkout) before fallow can act on the file. When the same file carries findings for multiple fixers (e.g. an unused export AND an unused enum member), the skip is reported once per file, not once per fixer.
- 
-```
-
-**File**: `changelog.d/fix-fix-command-edit-safety.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+### Fixed
-+
-+- **`fallow fix` skips a file with a bare CR line ending.** The fixers split lines on LF, but the parser also ends a line at a bare CR. An edit in such a file used offsets from the wrong line. The file is now skipped with `skip_reason: "mixed_line_endings"`, as a file with mixed CRLF and LF line endings is, and the run exits with code 2.
-+- **`fallow fix --type-aware` removes more unused class methods.** A class field with no `;`, such as `value = 1`, ends at a line break only when the next member cannot continue it. When the next kept member starts with `[` or `*`, the fixer refused the removal of the method between them, because the result did not parse. The fixer now writes a `;` in front of that kept member (`;[key]() {}`), so the removal applies and the class still parses.
-+- **`fallow fix` applies the scope flags.** `--workspace`, `--changed-workspaces`, `--changed-since`, the package baselines and a diff from `--diff-file`, `--diff-stdin` or `FALLOW_DIFF_FILE` narrowed the `dead-code` report but not the fixes, so a scoped `fix` run edited the whole project. `fix` now plans only the findings that `dead-code` reports with the same flags. An unknown workspace exits with code 2. This also applies to the `workspace` parameter of the MCP `fix_preview` and `fix_apply` tools and to the GitHub Action with `command: fix`.
-```
-
-**File**: `crates/cli/src/dispatch.rs` (modified, +1/-1)
-```diff
-@@ -1414,7 +1414,7 @@ fn dispatch_fix(dispatch: &DispatchContext<'_>, args: &FixDispatchArgs) -> ExitC
-         type_aware: cli.type_aware_override(),
-         type_aware_projects: &cli.type_aware_project,
-         type_aware_require: cli.type_aware_require.map(Into::into),
--        scope: args.scope.clone(),
-+        scope: fix::FixScope::of_cli(cli, args.scope.clone()),
-         show_cascade: cli.show_cascade,
-     })
- }
-```
-
-**File**: `crates/cli/src/fix/class_member_boundary.rs` (added, +237/-0)
-```diff
-@@ -0,0 +1,237 @@
-+//! Statement boundaries around a removed class member.
-+//!
-+//! A class field with no `;` ends at a line break only when the next token
-+//! cannot continue its initializer or type (automatic semicolon insertion).
-+//! When the removed member was that next token, the following kept member can
-+//! join the field: `value = 1` followed by `[key]() {}` reads as
-+//! `value = 1[key]() {}`. An empty `;` class element is always valid, so the
-+//! fixer puts one in front of such a member.
-+
-+use std::ops::Range;
-+
-+/// Replacement for one removed member range.
-+pub(super) struct BoundaryEdit {
-+    pub(super) range: Range<usize>,
-+    pub(super) replacement: String,
-+}
-+
-+/// Compute the edit for each removed range. `ranges` must be sorted by start
-+/// and must not overlap. The result has the same order and length.
-+pub(super) fn boundary_edits(content: &str, ranges: &[Range<usize>]) -> Vec<BoundaryEdit> {
-+    let bytes = content.as_bytes();
-+    let mut edits = Vec::with_capacity(ranges.len());
-+    let mut run_start: Option<usize> = None;
-+    for (index, range) in ranges.iter().enumerate() {
-+        let boundary_start = *run_start.get_or_insert(range.start);
-+        let next_token = next_token_start(bytes, range.end);
-+        let followed_by_removed = ranges
-+            .get(index + 1)
-+            .is_some_and(|next| next_token.is_none_or(|token| next.start <= token));
-+        if followed_by_removed {
-+            edits.push(plain_removal(range));
-+            continue;
-+        }
-+        run_start = None;
-+        let needs_semicolon = next_token.is_some_and(|token| {
-+            starts_a_continuation(&content[token..])
-+                && !previous_token_ends_element(bytes, boundary_start)
-+        });
-+        if !needs_semicolon {
-+            edits.push(plain_removal(range));
-+            continue;
-+        }
-+        let token = next_token.unwrap_or(range.end);
-+        edits.push(semicolon_edit(content, range, token));
-+    }
-+    edits
-+}
-+
-+fn plain_removal(range: &Range<usize>) -> BoundaryEdit {
-+    BoundaryEdit {
-+        range: range.clone(),
-+        replacement: String::new(),
-+    }
-+}
-+
-+fn semicolon_edit(content: &str, range: &Range<usize>, token: usize) -> BoundaryEdit {
-+    let bytes = content.as_bytes();
-+    let whole_lines = range.start == 0 || bytes[range.start - 1] == b'\n';
-+    if !whole_lines {
-+        return BoundaryEdit {
-+            range: range.clone(),
-+            replacement: ";".to_string(),
-+        };
-+    }
-+    let indent_len = bytes[range.start..range.end]
-+        .iter()
-+        .take_while(|byte| matches!(byte, b' ' | b'\t'))
-+        .count();
-+    let indent = &content[range.start..range.start + indent_len];
-+    if bytes[range.end..token].iter().all(u8::is_ascii_whitespace) {
-+        // `;` goes directly in front of the kept member, in the place of its
-+        // own indentation.
-+        return BoundaryEdit {
-+            range: range.start..token,
-+            replacement: format!("{indent};"),
-+        };
-+    }
-+    let line_ending = if content[..range.end].ends_with("\r\n") {
-+        "\r\n"
-+    } else {
-+        "\n"
-+    };
-+    BoundaryEdit {
-+        range: range.clone(),
-+        replacement: format!("{indent};{line_ending}"),
-+    }
-+}
-+
-+/// Offset of the first byte after `from` that is not whitespace or a comment.
-+fn next_token_start(bytes: &[u8], from: usize) -> Option<usize> {
-+    let mut index = from;
-+    while index < bytes.len() {
-+        match bytes[index] {
-+            byte if byte.is_ascii_whitespace() => index += 1,
-+            b'/' if bytes.get(index + 1) == Some(&b'/') => {
-+                index = bytes[index..]
-+                    .iter()
-+                    .position(|byte| *byte == b'\n')
-+                    .map_or(bytes.len(), |offset| index + offset + 1);
-+            }
-+            b'/' if bytes.get(index + 1) == Some(&b'*') => {
-+                let close = bytes[index + 2..]
-+                    .windows(2)
-+                    .position(|pair| pair == b"*/")?;
-+                index += 2 + close + 2;
-+            }
-+            _ => return Some(index),
-+        }
-+    }
-+    None
-+}
-+
-+/// True when the text at the next kept token can continue an expression or a
-+/// type on the line before it. Other tokens (an identifier other than `in`
-+/// and `instanceof`, `#`, a quote, a digit, `@`, `}`, `;`) cannot, so the
-+/// line break still ends the field.
-+fn starts_a_continuation(rest: &str) -> bool {
-+    let Some(first) = rest.bytes().next() else {
-+        return false;
-+    };
-+    if matches!(
-+        first,
-+        b'[' | b'(' | b'`' | b'*' | b'+' | b'-' | b'.' | b'<' | b'?' | b'!' | b'=' | b',' | b'/'
-+    ) {
-+        return true;
-+    }
-+    let word_len = rest
-+        .bytes()
-+        .take_while(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'$'))
-+        .count();
-+    // TypeScript does not continue an expression with `as` or `satisfies`
-+    // after a lin
-```
-
-**File**: `crates/cli/src/fix/class_members.rs` (modified, +88/-5)
-```diff
-@@ -11,6 +11,7 @@ use fallow_types::semantic::{
- use rustc_hash::FxHashMap;
- use sha2::{Digest, Sha256};
- 
-+use super::class_member_boundary::boundary_edits;
- use super::plan::{CapturedHashes, FixPlan, SkipReason, skip_generated_source};
- use super::source_edits::{QueueOutcome, SourceEdit, read_source_snapshot};
- 
-@@ -155,14 +156,16 @@ fn apply_file(input: ClassMemberFileInput<'_>) {
-         plan.skip(path.to_path_buf(), SkipReason::ContentChanged);
-         return;
-     };
--    planned.sort_by_key(|member| std::cmp::Reverse(member.range.start));
-+    planned.sort_by_key(|member| member.range.start);
-+    let ranges: Vec<Range<usize>> = planned.iter().map(|member| member.range.clone()).collect();
-+    let boundary_edits = boundary_edits(&content, &ranges);
- 
-     let relative = path.strip_prefix(root).unwrap_or(path);
--    for member in &planned {
-+    for (member, boundary) in planned.iter().zip(boundary_edits).rev() {
-         let edit = SourceEdit {
--            start: member.range.start,
--            end: member.range.end,
--            replacement: String::new(),
-+            start: boundary.range.start,
-+            end: boundary.range.end,
-+            replacement: boundary.replacement,
-         };
-         if plan.sources_mut().queue(path, vec![edit]) != QueueOutcome::Queued {
-             continue;
-@@ -431,6 +434,86 @@ mod tests {
-         assert_eq!(fixes[0]["applied"], true);
-     }
- 
-+    fn apply_one_member_fix(source: &str) -> String {
-+        let directory = tempfile::tempdir().unwrap();
-+        let path = directory.path().join("src/worker.ts");
-+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-+        std::fs::write(&path, source).unwrap();
-+        let finding = eligible_finding(path.clone(), source);
-+        let mut hashes = CapturedHashes::default();
-+        hashes.insert(path.clone(), xxhash_rust::xxh3::xxh3_64(source.as_bytes()));
-+        let mut plan = FixPlan::for_root(directory.path()).unwrap();
-+        let mut fixes = Vec::new();
-+        apply_class_member_fixes(ClassMemberFixInput {
-+            root: directory.path(),
-+            findings: &[finding],
-+            hashes: &hashes,
-+            plan: &mut plan,
-+            output: OutputFormat::Json,
-+            dry_run: false,
-+            fixes: &mut fixes,
-+        });
-+        assert!(plan.commit().failed.is_empty());
-+        std::fs::read_to_string(path).unwrap()
-+    }
-+
-+    fn parses_as_typescript(text: &str) -> bool {
-+        let allocator = oxc_allocator::Allocator::default();
-+        let parsed = oxc_parser::Parser::new(&allocator, text, oxc_span::SourceType::ts()).parse();
-+        !parsed.fatal_error && !parsed.diagnostics.has_errors()
-+    }
-+
-+    /// A field with no `;` ends at the next line only because the next token
-+    /// cannot continue its expression. When the removed method was that next
-+    /// token, a following member that starts with `[`, `*` or `(` joins the
-+    /// field and changes or breaks the class.
-+    #[test]
-+    fn keeps_a_statement_boundary_after_a_field_without_a_semicolon() {
-+        for (source, expected) in [
-+            (
-+                "class Worker {\n  value = 1\n  execute(): void {}\n  [Symbol.iterator](): void {}\n}\n",
-+                "class Worker {\n  value = 1\n  ;[Symbol.iterator](): void {}\n}\n",
-+            ),
-+            (
-+                "class Worker {\n  value = 1\n  execute(): void {}\n\n  *items(): Generator<number> {}\n}\n",
-+                "class Worker {\n  value = 1\n  ;*items(): Generator<number> {}\n}\n",
-+            ),
-+            (
-+                "class Worker {\n  value: number\n  execute(): void {}\n  ['key']: string\n}\n",
-+                "class Worker {\n  value: number\n  ;['key']: string\n}\n",
-+            ),
-+            (
-+                "class Worker { value = 1\n  execute(): void {} ['key'] = 2 }\n",
-+                "class Worker { value = 1\n  ; ['key'] = 2 }\n",
-+            ),
-+        ] {
-+            assert!(parses_as_typescript(source), "{source:?}");
-+            let fixed = apply_one_member_fix(source);
-+            assert_eq!(fixed, expected);
-+            assert!(parses_as_typescript(&fixed), "{fixed:?}");
-+        }
-+    }
-+
-+    #[test]
-+    fn adds_no_semicolon_when_the_boundary_is_already_explicit() {
-+        for (source, expected) in [
-+            (
-+                "class Worker {\n  value = 1;\n  execute(): void {}\n  [Symbol.iterator](): void {}\n}\n",
-+                "class Worker {\n  value = 1;\n  [Symbol.iterator](): void {}\n}\n",
-+            ),
-+            (
-+                "class Worker {\n  execute(): void {}\n  [Symbol.iterator](): void {}\n}\n",
-+                "class Worker {\n  [Symbol.iterator](): void {}\n}\n",
-+            ),
-+            (
-+                "class Worker {\n  value = 1\n  execute(): void {}\n  keep(): void {}\n}\n",
-+                "class Worker {\n  value = 1\n  keep(): void {}\n}\n",
-+            ),
-+        ] {
-+            assert_eq!(apply_
-```
-
-**File**: `crates/cli/src/fix/io.rs` (modified, +40/-8)
-```diff
-@@ -18,16 +18,19 @@ pub(super) struct EncodingMetadata {
- 
- /// Errors that block a file from being fixed safely. Today there is one
- /// variant; we keep the enum shape so future encoding checks (e.g. invalid
--/// UTF-8 bytes, lone-CR Mac-classic files) can land additively.
-+/// UTF-8 bytes) can land additively.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(super) enum EncodingError {
--    /// The file contains both CRLF and bare-LF line endings. The fix
--    /// pipeline detects line endings by presence check then splits / joins
--    /// on the detected style; on a mixed file that would silently rewrite
--    /// to the wrong offsets. Skipping is safer than a destructive guess.
-+    /// The file contains both CRLF and bare-LF line endings, or a bare CR
-+    /// line ending. The fix pipeline detects line endings by presence check
-+    /// then splits / joins on the detected style; on a mixed file that would
-+    /// silently rewrite to the wrong offsets. A bare CR ends a line for the
-+    /// parser but not for the `\n` line split of the fixers, so its file has
-+    /// the same offset problem. Skipping is safer than a destructive guess.
-     MixedLineEndings {
-         crlf_count: usize,
-         lf_only_count: usize,
-+        lone_cr_count: usize,
-     },
- }
- 
-@@ -41,7 +44,7 @@ pub(super) enum EncodingError {
- ///   `.git` or `node_modules` directory below it, or is unreadable
- ///   (existing skip-with-warn semantics preserved).
- /// - `Err(EncodingError::MixedLineEndings { .. })` when the file mixes CRLF
--///   and bare-LF line endings; the caller translates this into a per-file
-+///   and bare-LF line endings or has a bare CR line ending; the caller translates this into a per-file
- ///   skip with a clear remediation message.
- pub(super) fn read_source(
-     root: &Path,
-@@ -71,7 +74,8 @@ pub(super) fn read_source(
-     classify_source(&raw).map(|(content, metadata)| Some((content, metadata)))
- }
- 
--/// Pure shape-classification helper: strip BOM, detect mixed CRLF/LF, and
-+/// Pure shape-classification helper: strip BOM, detect mixed CRLF/LF and
-+/// bare CR line endings, and
- /// pick the line-ending style. Factored out of `read_source` so the staged
- /// fast path in `plan.rs` (cross-fixer composition) can reuse the same
- /// classifier on in-memory bytes without a disk round-trip.
-@@ -82,10 +86,12 @@ pub(super) fn classify_source(raw: &str) -> Result<(String, EncodingMetadata), E
-     let crlf_count = content.matches("\r\n").count();
-     let lf_total = content.matches('\n').count();
-     let lf_only_count = lf_total.saturating_sub(crlf_count);
--    if crlf_count > 0 && lf_only_count > 0 {
-+    let lone_cr_count = content.matches('\r').count().saturating_sub(crlf_count);
-+    if (crlf_count > 0 && lf_only_count > 0) || lone_cr_count > 0 {
-         return Err(EncodingError::MixedLineEndings {
-             crlf_count,
-             lf_only_count,
-+            lone_cr_count,
-         });
-     }
- 
-@@ -341,9 +347,11 @@ mod tests {
-             EncodingError::MixedLineEndings {
-                 crlf_count,
-                 lf_only_count,
-+                lone_cr_count,
-             } => {
-                 assert_eq!(crlf_count, 2, "two CRLF lines");
-                 assert_eq!(lf_only_count, 1, "one bare-LF line");
-+                assert_eq!(lone_cr_count, 0, "no bare CR");
-             }
-         }
-     }
-@@ -359,6 +367,30 @@ mod tests {
-         assert!(matches!(err, EncodingError::MixedLineEndings { .. }));
-     }
- 
-+    /// The fixers split lines on `\n` only. A bare CR does not end a line for
-+    /// them, but it ends a line for the parser, so the edit offsets would be
-+    /// wrong. The file is refused like a mixed CRLF and LF file.
-+    #[test]
-+    fn classify_source_refuses_a_bare_carriage_return_line_ending() {
-+        for raw in [
-+            "export const a = 1;\rexport const b = 2;\r",
-+            "export const a = 1;\nexport const b = 2;\rexport const c = 3;\n",
-+            "export const a = 1;\r\nexport const b = 2;\rexport const c = 3;\r\n",
-+        ] {
-+            let err = classify_source(raw).unwrap_err();
-+            assert!(
-+                matches!(
-+                    err,
-+                    EncodingError::MixedLineEndings {
-+                        lone_cr_count: 1..,
-+                        ..
-+                    }
-+                ),
-+                "{raw:?} must be refused, got {err:?}",
-+            );
-+        }
-+    }
-+
-     #[test]
-     fn classify_source_pure_lf_no_bom_round_trips() {
-         let (content, meta) = classify_source("a\nb\nc\n").unwrap();
-```
-
-**File**: `crates/cli/src/fix/mod.rs` (modified, +14/-12)
-```diff
-@@ -7,6 +7,7 @@ use fallow_config::{CatalogPrecedingCommentPolicy, OutputFormat};
- use fallow_types::output_dead_code::{MutationEvidence, ReachabilityCaveat};
- 
- mod catalog;
-+mod class_member_boundary;
- mod class_members;
- mod config;
- mod deps;
-@@ -18,9 +19,11 @@ mod incomplete_analysis;
- mod io;
- mod list_imports;
- mod plan;
-+mod scope;
- mod source_edits;
- 
- pub use fallow_config::is_config_fixable;
-+pub use scope::FixScope;
- 
- use crate::exit_codes::exit_invalid_input;
- use plan::{CapturedHashes, CommitOutcome, FixPlan, SkippedFile};
-@@ -131,6 +134,7 @@ fn run_analyze(
-         file_hashes: output_struct.file_hashes,
-         re_exports,
-         diagnostics,
-+        workspaces: session.workspaces().to_vec(),
-     })
- }
- 
-@@ -144,6 +148,8 @@ struct AnalyzedProject {
-     /// The workspace and source-discovery diagnostics of the analysis, read
-     /// after the parse so that read and parse failures are in the list.
-     diagnostics: Vec<fallow_config::WorkspaceDiagnostic>,
-+    /// The workspace packages, for the package baselines of the change scope.
-+    workspaces: Vec<fallow_config::WorkspaceInfo>,
- }
- 
- pub struct FixOptions<'a> {
-@@ -169,11 +175,10 @@ pub struct FixOptions<'a> {
-     pub type_aware: Option<bool>,
-     pub type_aware_projects: &'a [PathBuf],
-     pub type_aware_require: Option<fallow_config::TypeAwareRequire>,
--    /// Positional `[PATH]` scope: root-joined absolute file or directory inside
--    /// the root. Only fixes touching scoped files are planned and applied;
--    /// the analysis itself still runs whole-project so fixability stays sound.
--    /// `None` means whole-project scope.
--    pub scope: Option<PathBuf>,
-+    /// The positional path and the global scope flags. `fix` plans only the
-+    /// findings that `dead-code` reports with the same scope; the analysis
-+    /// itself still runs whole-project so fixability stays sound.
-+    pub scope: FixScope<'a>,
-     /// `--show-cascade`: also fix the export and member findings of unused
-     /// files. By default `fix` skips them, as the report hides them.
-     pub show_cascade: bool,
-@@ -249,17 +254,14 @@ fn run_fix_impl(opts: &FixOptions<'_>, fix_count: &mut usize) -> ExitCode {
-         file_hashes,
-         re_exports,
-         diagnostics,
-+        workspaces,
-     } = match run_analyze(run, &config, opts.output, opts.quiet) {
-         Ok(r) => r,
-         Err(code) => return code,
-     };
- 
--    // `fix` changes only what the report shows: the rule pass removes each
--    // finding whose rule an `overrides` entry turns `off` for its file, and
--    // hides the findings of unused files.
--    fallow_engine::dead_code::apply_rule_severities(&mut results, &config);
--    if let Some(scope) = opts.scope.as_ref() {
--        fallow_engine::dead_code::filter_to_workspaces(&mut results, &vec![scope.clone()].into());
-+    if let Err(code) = scope::narrow_to_report(opts, &config, &workspaces, &mut results) {
-+        return code;
-     }
- 
-     if results.total_issues() == 0 {
-@@ -1181,7 +1183,7 @@ fn residual_skip_warnings(input: &HumanSummaryInput<'_>) -> [SkipWarning; 9] {
-             prefix: "Skipped ",
-             singular: "file",
-             plural: "files",
--            suffix: " with mixed CRLF/LF line endings. Normalize each file (`dos2unix <path>` or `git config core.autocrlf input` + re-checkout) before re-running.",
-+            suffix: " with mixed CRLF/LF line endings or a bare CR line ending. Normalize each file (`dos2unix <path>` or `git config core.autocrlf input` + re-checkout) before re-running.",
-         },
-         SkipWarning {
-             count: input.low_confidence_count,
-```
-
----
-
-### Incident Patch 3: `51821236` (2026-11-28)
-**Commit Message**: fix: memoize and bound recursion in extraction and dupes tokenizing (#5478)
-
-* fix(extract): resolve each spread object once in component contracts
-
-The key resolution of a module-scope `const` object followed every spread
-again. A chain of objects that each spread the previous object several
-times made the work and the key list grow exponentially.
-
-Resolution now keeps the keys of each object in a memo, walks the objects
-in declaration order, and sorts and dedupes the keys of each object. It
-stops at a fixed spread depth and at 512 keys. An object above a limit
-gets no spread binding, the same result as a spread of an unknown value.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(config): limit the exclude globs of negated extglob groups
-
-An include pattern gets one exclude glob per top-level negated group, and
-each exclude glob repeats the whole pattern. A pattern with thousands of
-`!(...)` groups, for example in `import.meta.glob`, made the exclude size
-and the matcher build grow with the square of the group count.
-
-A pattern with more than 32 negated groups now gets no exclude glob. The
-include glob then matches more paths, which is the safe direction for an
-include 
-
-**File**: `changelog.d/fix-extract-recursion-memo.md` (added, +10/-0)
+**File**: `changelog.d/fix-model-checked-state-machines.md` (added, +10/-0)
 ```diff
 @@ -0,0 +1,10 @@
 +### Fixed
 +
-+- **A small source file with repeated or nested references no longer makes a run use all memory or run without end.** Five places did the same work again for each reference, so a short file could make the work grow exponentially or with the square of its size. Each place now keeps a memo or has a limit, and a value above a limit gets the result of an unknown value:
-+  - The component contract pass resolves the keys of each spread `const` object once. An object with more than 512 keys, or a spread chain deeper than the limit, gets no spread binding.
-+  - The StyleX consumer scan checks each constant once per resolution, with a step budget and a depth limit. A value above a limit is not static.
-+  - The duplication tokenizer tokenizes the parameter patterns of a function nested 4 or more parameter lists deep once instead of twice.
-+  - The MDX scan checks an open `import` or `export` statement after at most 256 of its lines. After that it checks the statement only at a blank line, at most 64 more times, so a long statement still ends at the blank line after it. A statement that is still open after these checks is read as prose: Fallow does not see its imports and exports.
-+  - An extglob include pattern with more than 32 negated groups, for example in `import.meta.glob`, gets no exclude glob and matches more paths.
-+
-+  The extraction and duplication cache versions change, so the first run after an upgrade parses all files again.
++- **`fallow audit` no longer compares against a wrong base commit when another audit holds the base snapshot.** The one-time snapshot of that case checked out the base ref again, not the SHA of the cache key. A fetch between the two steps gave a snapshot of another commit, and the cache then kept that result under the old SHA. The snapshot now checks out the SHA.
++- **`fallow audit` no longer reuses a base snapshot that a cache removal left half deleted.** The removal now deletes the readiness mark of the snapshot first, so a removal that stops part way leaves an entry that the next audit builds again.
++- **`fallow watch` runs again after the kernel drops file events.** An event queue overflow, for example during a large `git checkout` or `npm install`, gave one rescan event without paths, and the watch kept the old results. A rescan event now starts an analysis.
++- **`fallow watch` runs again when a nested `.gitignore` or `.git/info/exclude` changes.** Discovery reads these files, but the watch reacted only to the root `.gitignore`.
++- **The MCP server no longer leaves a CLI process running after the client disconnects.** The server now ends the process tree of each call that it drops before the call ends.
++- **`fallow mutation --resume` no longer runs a mutant again that no target killed in the target-first mode.** The journal stores that result as final, and the resume now reads it.
++- **A baseline save no longer leaves a cut file for a reader or after Ctrl-C.** Each `--save-baseline` write and the `regression.baseline` update of the config file now write a complete temp file and rename it into place. Before, a run that read the file during the save could stop with a parse error, and Ctrl-C could leave a cut baseline or a cut config file.
++- **Ctrl-C during `fallow fix` no longer leaves temp files in the project.** The signal cleanup now deletes the staged temp files that the fix did not rename into place yet.
 ```
 
-**File**: `crates/config/src/extglob.rs` (modified, +40/-2)
+**File**: `crates/api/src/mutation/journal/mod.rs` (modified, +6/-3)
 ```diff
-@@ -27,7 +27,8 @@
- //! glob with `literal_separator(true)`, so that its `*` stays in one path
- //! segment. Then an exclude glob never removes a path that the tool matches
- //! through a different path segment. A negated group inside another group
--//! becomes `*` and excludes nothing.
-+//! becomes `*` and excludes nothing. A pattern with more than
-+//! 32 negated groups gets no exclude glob.
+@@ -10,8 +10,8 @@
+ //! each line with one write call and flushes it to disk. A read ignores a
+ //! line that does not parse, for example a last line that an interrupt cut.
  //!
- //! Compile every rewritten glob with `empty_alternates(true)`, because the
- //! rewrite of `?(a|b)` has an empty alternative.
-@@ -38,12 +39,19 @@ use globset::{Candidate, GlobBuilder, GlobSet, GlobSetBuilder};
+-//! Only a `killed` result and a `survived` result that a retry confirmed are
+-//! final. A run without `--resume` starts a new journal. A run with
++//! Only a `killed` result, a `survived` result that a retry confirmed, and a
++//! `not_killed_by_target` result of the target-first mode are final. A run without `--resume` starts a new journal. A run with
+ //! `--resume` keeps the valid lines of a matching journal and appends to
+ //! them. The journal does not depend on `--no-cache`.
  
- use crate::PathMatcher;
+@@ -196,7 +196,10 @@ struct Line {
  
-+/// Most top-level negated groups that get an exclude glob. Each exclude glob
-+/// repeats the whole pattern, so the exclude size grows with the square of
-+/// the group count. A pattern with more groups gets no exclude glob and
-+/// matches more paths, which is safe for an include pattern.
-+const MAX_NEGATED_GROUPS: usize = 32;
-+
- /// The `globset` form of an include pattern with extglob groups.
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub struct ExtglobInclude {
-     /// The include glob. It matches each path that the pattern matches.
-     pub include: String,
--    /// One exclude glob per negated group. A path that an exclude glob
-+    /// One exclude glob per negated group, or none for a pattern with more
-+    /// than 32 negated groups. A path that an exclude glob
-     /// matches does not match the pattern.
-     pub excludes: Vec<String>,
- }
-@@ -54,6 +62,12 @@ pub struct ExtglobInclude {
- pub fn rewrite_include(pattern: &str) -> ExtglobInclude {
-     let (include, negated_groups) =
-         rewrite(pattern, Mode::Include { focus: None }).unwrap_or_else(|| (pattern.to_string(), 0));
-+    if negated_groups > MAX_NEGATED_GROUPS {
-+        return ExtglobInclude {
-+            include,
-+            excludes: Vec::new(),
-+        };
-+    }
-     let excludes = (0..negated_groups)
-         .filter_map(|group| rewrite(pattern, Mode::Include { focus: Some(group) }))
-         .map(|(exclude, _)| exclude)
-@@ -519,4 +533,28 @@ mod tests {
-         assert!(matches("[{]group[}]/[*][?]/*.js", "{group}/*?/a.js"));
-         assert!(matches("x[(]a)/*.js", "x(a)/b.js"));
-     }
-+
-+    #[test]
-+    fn many_negated_groups_keep_the_exclude_size_linear() {
-+        let groups = 2_000;
-+        let pattern = format!("./pages/{}", "!(a)".repeat(groups));
-+
-+        let rewritten = rewrite_include(&pattern);
-+
-+        let exclude_bytes: usize = rewritten.excludes.iter().map(String::len).sum();
-+        assert!(
-+            exclude_bytes <= MAX_NEGATED_GROUPS * pattern.len(),
-+            "exclude bytes: {exclude_bytes}"
-+        );
-+        assert!(rewritten.excludes.is_empty());
-+        let matcher = ExtglobMatcher::new(pattern.trim_start_matches("./"), &[])
-+            .expect("include glob compiles");
-+        assert!(matcher.is_match(Path::new("pages/a")));
-+    }
-+
-+    #[test]
-+    fn negated_groups_up_to_the_limit_keep_their_excludes() {
-+        let pattern = format!("./pages/{}.js", "!(a)".repeat(MAX_NEGATED_GROUPS));
-+        assert_eq!(rewrite_include(&pattern).excludes.len(), MAX_NEGATED_GROUPS);
-+    }
- }
-```
-
-**File**: `crates/engine/src/duplication_detector/token_visitor.rs` (modified, +50/-0)
-```diff
-@@ -15,6 +15,14 @@ use super::token_types::{
-     KeywordType, OperatorType, PunctuationType, SourceToken, TokenKind, point_span,
- };
- 
-+/// Nesting of parameter lists below which the function walk tokenizes the
-+/// parameter patterns a second time. The function visitors tokenize each
-+/// parameter pattern before the walk, and the walk tokenizes it again. A
-+/// default value in a pattern can hold another function, so each nested level
-+/// doubles the tokens of the functions inside it. A function nested this deep
-+/// in parameter lists tokenizes its patterns once.
-+const MAX_PARAM_REPLAY_DEPTH: u32 = 4;
-+
- /// AST visitor that extracts a flat sequence of normalized tokens.
- pub(super) struct TokenExtractor<'s> {
-     /// The text that the parser read. Token spans index into it.
-@@ -29,6 +37,11 @@ pub(super) struct TokenExtractor<'s> {
-     /// When true, skip all `import` declarations from the token stream to reduce
-     /// noise from sorted import blocks that naturally look similar across files.
-     skip_imports: bool,
-+    /// The parameters of the function whose walk starts next, and whether the
-+    /// walk tokenizes their patterns again.
-+    replayed_params: Option<(Span, bool)>,
-+    /// Nesting of the parameter lists that the visitor is inside.
-+    param_depth: u32,
- }
- 
- impl<'s> TokenExtractor<'s> {
-@@ -41,6 +54,8 @@ impl<'s> TokenExtractor<'s> {
-             literal_argument_spans: Vec::new(),
-             strip_types,
-             skip_imports,
-+            replayed_params: None,
-+            param_depth: 0,
-         }
-     }
- 
-@@ -757,20 +772,52 @@ impl<'a> Visit<'a> for TokenExtractor<'_> {
-         }
-         let params_span = expr.params.span;
-         self.push_punc(PunctuationType::OpenParen, point_span(params_span.start));
-+        self.param_depth += 1;
-         for param in &expr.params.items {
-             self.visit_binding_pattern(&param.pattern);
-             self.push_op(OperatorType::Comma, point_span(param.span.end));
-         }
-+        self.param_depth -= 1;
-         self.push_punc(
-             PunctuationType::CloseParen,
-             point_span(params_span.end.saturating_sub(1)),
-         );
-         // The return type tokens come after the arrow token, so with a return
-         // type the arrow keeps an empty span at the end of the parameters.
-         self.push_op(OperatorType::Arrow, self.next_text(params_span.end, "=>"));
-+        self.replayed_params = Some((params_span, self.param_depth < MAX_PARAM_REPLAY_DEPTH));
-         walk::walk_arrow_function_expression(self, expr);
-     }
- 
-+    fn visit_formal_parameters(&mut self, params: &FormalParameters<'a>) {
-+        let Some((_, replay)) = self
-+            .replayed_params
-+            .filter(|&(span, _)| span == params.span)
-+        else {
-+            walk::walk_formal_parameters(self, params);
-+            return;
-+        };
-+        self.replayed_params = None;
-+        self.param_depth += 1;
-+        if replay {
-+            walk::walk_formal_parameters(self, params);
-+        } else {
-+            for param in &params.items {
-+                self.visit_decorators(&param.decorators);
-+                if let Some(annotation) = &param.type_annotation {
-+                    self.visit_ts_type_annotation(annotation);
-+                }
-+                if let Some(initializer) = &param.initializer {
-+                    self.visit_expression(initializer);
-+                }
-+            }
-+            if let Some(rest) = &params.rest {
-+                self.visit_formal_parameter_rest(rest);
-+            }
-+        }
-+        self.param_depth -= 1;
-+    }
-+
-     fn visit_yield_expression(&mut self, expr: &YieldExpression<'a>) {
-         self.push_keyword(KeywordType::Yield, self.word(expr.span.start));
-         walk::walk_yield_expression(self, expr);
-@@ -818,14 +865,17 @@ impl<'a> Visit<'a> for TokenExtractor<'_> {
-         }
-         let params_span = func.params.span;
-         self.push_punc(PunctuationType::OpenParen, point_span(params_span.start));
-+        self.param_depth += 1;
-         for param in &func.params.items {
-             self.visit_binding_pattern(&param.pattern);
-             self.push_op(OperatorType::Comma, point_span(param.span.end));
-         }
-+        self.param_depth -= 1;
-         self.push_punc(
-             PunctuationType::CloseParen,
-             point_span(params_span.end.saturating_sub(1)),
-         );
-+        self.replayed_params = Some((params_span, self.param_depth < MAX_PARAM_REPLAY_DEPTH));
-         walk::walk_function(self, func, flags);
-     }
- 
-```
-
-**File**: `crates/engine/src/duplication_detector/tokenize/tests/mod.rs` (modified, +1/-0)
-```diff
-@@ -6,6 +6,7 @@ mod es_modules;
- mod expressions;
- mod ignore_imports;
- mod jsx;
-+mod nested_param_defaults;
- mod operators;
- mod proptests;
- mod statements;
-```
-
-**File**: `crates/engine/src/duplication_detector/tokenize/tests/nested_param_defaults.rs` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+use super::*;
-+
-+/// `({a=({a=...})=>1})=>1` with `levels` functions.
-+fn nested_destructured_defaults(levels: usize) -> String {
-+    format!(
-+        "export const f = {}1{};",
-+        "({a=".repeat(levels),
-+        "})=>1".repeat(levels)
+ /// True for a status that the journal keeps as final.
+ const fn is_final(status: MutantStatus) -> bool {
+-    matches!(status, MutantStatus::Killed | MutantStatus::Survived)
++    matches!(
++        status,
++        MutantStatus::Killed | MutantStatus::Survived | MutantStatus::NotKilledByTarget
 +    )
+ }
+ 
+ /// A journal whose header does not match the current run.
+```
+
+**File**: `crates/api/src/mutation/journal/tests.rs` (modified, +24/-0)
+```diff
+@@ -398,3 +398,27 @@ fn the_default_retry_scope_keeps_the_header_line() {
+     .unwrap();
+     assert!(narrow.contains(r#""retry_scope":"covering""#), "{narrow}");
+ }
++
++/// In the target-first mode, a mutant that no target kills is final: the
++/// scheduler journals it and the result cache stores it. A resume must not
++/// run it again.
++#[test]
++fn a_resume_keeps_a_mutant_that_no_target_kills() {
++    let dir = tempfile::tempdir().unwrap();
++    let first = open(dir.path(), &header(), false).unwrap();
++    let not_killed = CachedResult {
++        status: MutantStatus::NotKilledByTarget,
++        killing_tests: Vec::new(),
++        kill_matrix_complete: false,
++        killed_by: None,
++        duration_ms: Some(7),
++    };
++    first.journal.append("m1", "targets-first:k1", &not_killed);
++    drop(first);
++
++    let resumed = open(dir.path(), &header(), true).unwrap();
++    assert_eq!(
++        resumed.journal.resumed("m1", "targets-first:k1"),
++        Some(not_killed)
++    );
++}
+```
+
+**File**: `crates/cli/src/base_worktree.rs` (modified, +7/-2)
+```diff
+@@ -68,10 +68,12 @@ impl BaseWorktree {
+         }
+         let path = non_reusable_worktree_path()?;
+         let mut guard = WorktreeCleanupGuard::new(repo_root, &path);
++        // The caller keys its cache on `base_sha`. The ref can move after the
++        // SHA was resolved, so check out the SHA when there is one.
+         if let Err(error) = fallow_engine::repo_refs::create_detached_base_worktree(
+             repo_root,
+             guard.path(),
+-            base_ref,
++            base_sha.unwrap_or(base_ref),
+         ) {
+             tracing::debug!(
+                 base_ref,
+@@ -1700,11 +1702,14 @@ fn path_entry_exists(path: &Path) -> bool {
+ fn remove_reusable_cache_entry_locked(repo_root: &Path, path: &Path) -> std::io::Result<bool> {
+     let existed = reusable_cache_entry_exists(path);
+     ensure_cache_entry_is_owned(path)?;
++    // The `.sha` sidecar marks the directory as a complete snapshot. Remove
++    // it first, so a removal that stops part way through the directory
++    // leaves an entry that the next audit rebuilds instead of reusing.
++    remove_file_if_exists(&reusable_worktree_sha_path(path))?;
+     if trusted_base_worktree_admin_dir(repo_root, path).is_some() {
+         deregister_base_worktree(repo_root, path)?;
+     }
+     remove_dir_if_exists(path)?;
+-    remove_file_if_exists(&reusable_worktree_sha_path(path))?;
+     remove_file_if_exists(&reusable_worktree_last_used_path(path))?;
+     Ok(existed)
+ }
+```
+
+**File**: `crates/cli/src/base_worktree_cleanup_tests.rs` (modified, +100/-0)
+```diff
+@@ -329,3 +329,103 @@ fn remove_lock_file_keeps_a_lock_file_that_replaced_the_held_one() {
+         "only the held inode may be unlinked, never a newer lock file",
+     );
+ }
++
++fn commit_file(repo: &Path, name: &str, body: &str) -> String {
++    let file = repo.join(name);
++    std::fs::create_dir_all(file.parent().unwrap()).unwrap();
++    std::fs::write(&file, body).unwrap();
++    git(repo, &["add", "."]);
++    git(
++        repo,
++        &[
++            "-c",
++            "user.name=Test",
++            "-c",
++            "user.email=test@example.com",
++            "-c",
++            "commit.gpgsign=false",
++            "commit",
++            "--quiet",
++            "-m",
++            name,
++        ],
++    );
++    fallow_engine::repo_refs::head_sha(repo)
++        .unwrap()
++        .expect("the commit is HEAD")
 +}
 +
++/// The audit cache key holds the SHA that the base ref named when the key
++/// was computed. When another process holds the reusable snapshot, the
++/// fallback snapshot must check out that SHA, not the ref again, because the
++/// ref can move in between and the result is cached under the key.
 +#[test]
-+fn nested_destructured_parameter_defaults_keep_the_token_count_linear() {
-+    let levels = 16;
-+    let tokens = tokenize(&nested_destructured_defaults(levels));
-+    // Each parameter pattern is tokenized twice. Without a limit the copy of
-+    // a pattern also copies the functions in its defaults, so the count
-+    // doubles per level.
-+    assert!(tokens.len() <= 64 * 11 * levels, "tokens: {}", tokens.len());
++fn fallback_snapshot_checks_out_the_requested_sha_when_the_ref_moved() {
++    let tmp = tempfile::TempDir::new().unwrap();
++    let repo = init_repo(tmp.path());
++    let base_sha = commit_file(&repo, "src/old.ts", "export const old = 1;\n");
++    let moved_sha = commit_file(&repo, "src/new.ts", "export const moved = 2;\n");
++    assert_ne!(base_sha, moved_sha);
++
++    let reusable = reusable_audit_worktree_path(&repo);
++    ensure_snapshot_dir().unwrap();
++    let held = ReusableWorktreeLock::try_acquire(&reusable, "test")
++        .expect("the test holds the reusable snapshot lock");
++
++    let worktree = BaseWorktree::create(&repo, "HEAD", Some(&base_sha), &[])
++        .expect("the fallback snapshot is created");
++    assert_ne!(worktree.path(), reusable.as_path());
++    assert!(
++        worktree.path().join("src/old.ts").is_file(),
++        "the snapshot holds the files of the requested SHA",
++    );
++    assert!(
++        !worktree.path().join("src/new.ts").exists(),
++        "the snapshot must not hold files of the commit that the ref moved to",
++    );
++    drop(worktree);
++    drop(held);
 +}
 +
-+/// Code with a few nested defaults keeps the tokens it had before the limit.
++/// A removal that stops inside the directory delete (an I/O error, or an
++/// interrupt) must not leave a readiness sidecar that names the partial
++/// directory as a complete snapshot.
++#[cfg(unix)]
 +#[test]
-+fn shallow_destructured_parameter_defaults_keep_their_tokens() {
-+    for (levels, expected) in [(1, 17), (2, 39), (3, 83), (4, 171)] {
-+        let tokens = tokenize(&nested_destructured_defaults(levels));
-+        assert_eq!(tokens.len(), expected, "levels: {levels}");
++fn failed_cache_removal_does_not_leave_the_snapshot_ready() {
++    use std::os::unix::fs::PermissionsExt as _;
++
++    let tmp = tempfile::TempDir::new().unwrap();
++    let repo = init_repo(tmp.path());
++    let base_sha = commit_file(&repo, "pkg/index.ts", "export const a = 1;\n");
++
++    let worktree = BaseWorktree::create(&repo, "HEAD", Some(&base_sha), &[])
++        .expect("the reusable snapshot is created");
++    let path = worktree.path().to_path_buf();
++    drop(worktree);
++    let identity = reusable_snapshot_identity(&repo, &base_sha);
++    assert!(reusable_audit_worktree_is_ready(&path, &identity));
++
++    let locked_dir = path.join("pkg");
++    std::fs::set_permissions(&locked_dir, std::fs::Permissions::from_mode(0o555)).unwrap();
++    let probe = locked_dir.join(".probe");
++    if std::fs::write(&probe, "").is_ok() {
++        // The test runs with rights that ignore directory modes.
++        let _ = std::fs::remove_file(&probe);
++        std::fs::set_permissions(&locked_dir, std::fs::Permissions::from_mode(0o755)).unwrap();
++        let _ = remove_reusable_cache_entry_locked(&repo, &path);
++        return;
++    }
++
++    let held = ReusableWorktreeLock::try_acquire(&path, "test").unwrap();
++    let removal = remove_reusable_cache_entry_locked(&repo, &path);
++    drop(held);
++    std::fs::set_permissions(&locked_dir, std::fs::Permissions::from_mode(0o755)).unwrap();
++
++    assert!(removal.is_err(), "the directory delete fails in this test");
++    assert!(
++        !reusable_audit_worktree_is_ready(&path, &identity),
++        "a partly removed snapshot must not count as ready",
++    );
++    remove_reusable_cache_entry_locked(&repo, &path).unwrap();
++}
+```
+
+**File**: `crates/cli/src/check/baseline_save.rs` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ pub(super) fn save_baseline_file(
+     let mut json = serde_json::to_string_pretty(&baseline_data)
+         .map_err(|e| emit_input_error(&format!("failed to serialize baseline: {e}"), io.output))?;
+     json.push('\n');
+-    match fallow_engine::write_guard::write_file(
++    match fallow_engine::write_guard::replace_file(
+         baseline_path,
+         json.as_bytes(),
+         fallow_engine::write_guard::WriteTarget::Path,
+```
+
+**File**: `crates/cli/src/dupes.rs` (modified, +1/-1)
+```diff
+@@ -608,7 +608,7 @@ fn save_duplication_baseline(
+         return Err(emit_input_error(&refusal, opts.output));
+     }
+     let json = serialize_duplication_baseline(report, config, opts.output)?;
+-    match fallow_engine::write_guard::write_file(
++    match fallow_engine::write_guard::replace_file(
+         path,
+         json.as_bytes(),
+         fallow_engine::write_guard::WriteTarget::Path,
+```
+
+**File**: `crates/cli/src/fix/plan.rs` (modified, +94/-1)
+```diff
+@@ -434,6 +434,46 @@ struct StagedEntry {
+     resolved: PathBuf,
+     expected: ExpectedTargetState,
+     base: Option<PathBuf>,
++    #[cfg_attr(
++        not(test),
++        expect(dead_code, reason = "held for its Drop; only tests read the id")
++    )]
++    cleanup: SignalCleanup,
++}
++
++/// The registration of a staged temp file with the signal cleanup. A signal
++/// ends fallow with `exit`, so the `NamedTempFile` destructor does not run,
++/// and the temp file would stay in the project. The registration ends when
++/// the entry drops: after the rename, or after the temp file was removed.
++struct SignalCleanup(u64);
++
++impl Drop for SignalCleanup {
++    fn drop(&mut self) {
++        fallow_process::deregister_cleanup_paths(self.0);
 +    }
 +}
-```
-
-**File**: `crates/extract/src/cache/types.rs` (modified, +2/-2)
-```diff
-@@ -10,12 +10,12 @@ use crate::MemberKind;
- /// extraction semantics change, and give the reason in the commit message and
- /// the CHANGELOG. A stale version serves old extraction results from a warm
- /// cache. The `assert_cached_type_size!` guards below catch shape changes.
--pub(super) const CACHE_VERSION: u32 = 506;
-+pub(super) const CACHE_VERSION: u32 = 507;
- 
- /// Duplication token cache version. Bump it when duplicate tokenization,
- /// normalization, or the on-disk token cache schema changes, and give the
- /// reason in the commit message and the CHANGELOG.
--pub const DUPES_CACHE_VERSION: u32 = 27;
-+pub const DUPES_CACHE_VERSION: u32 = 28;
- 
- /// Default maximum cache size (256 MB). Overridable per-project via
- /// `cache.maxSizeMb` in the config file or `FALLOW_CACHE_MAX_SIZE` env var.
-```
-
-**File**: `crates/extract/src/component_contracts/mod.rs` (modified, +111/-22)
-```diff
-@@ -4,6 +4,11 @@
- //! explicit so analysis never interprets an uninspected consumer as an empty call.
- 
- mod classes;
-+#[cfg(test)]
-+mod spread_tests;
 +
-+use std::cell::RefCell;
-+use std::rc::Rc;
- 
- use oxc_ast::{AstKind, ast::*};
- use oxc_semantic::Semantic;
-@@ -17,6 +22,35 @@ use fallow_types::extract::{
- 
- use crate::js_text::JsText;
- 
-+/// Most keys that a spread binding records. A larger object is not recorded.
-+const MAX_SPREAD_KEYS: usize = 512;
-+
-+/// Deepest nesting of spreads and object literals that key resolution
-+/// follows. Bindings declared before their use resolve one level deep,
-+/// because resolution walks the objects in declaration order.
-+const MAX_SPREAD_DEPTH: usize = 64;
-+
-+/// Why the keys of an object are not known.
-+#[derive(Clone, Copy)]
-+enum KeysUnknown {
-+    /// The object has a key that is not static, or a spread of an unknown
-+    /// value. This does not depend on where resolution started.
-+    Opaque,
-+    /// Resolution reached [`MAX_SPREAD_DEPTH`]. A start nearer to the object
-+    /// can still resolve it, so this result is not memoized.
-+    TooDeep,
-+}
-+
-+enum KeysMemo {
-+    InProgress,
-+    Done(Result<Rc<[String]>, KeysUnknown>),
-+}
-+
-+#[cfg(test)]
-+thread_local! {
-+    static OBJECT_KEY_CALLS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
-+}
-+
- #[derive(Clone)]
- struct PropShape {
-     name: String,
-@@ -39,6 +73,7 @@ pub fn collect(
-         types: FxHashMap::default(),
-         aliases: FxHashMap::default(),
-         objects: FxHashMap::default(),
-+        object_keys_memo: RefCell::default(),
-         inspected_references: FxHashSet::default(),
-         components: FxHashSet::default(),
-     };
-@@ -76,6 +111,9 @@ struct ContractCollector<'s, 'a> {
-     types: FxHashMap<u32, Option<Vec<PropShape>>>,
-     aliases: FxHashMap<u32, &'s IdentifierReference<'a>>,
-     objects: FxHashMap<u32, &'s ObjectExpression<'a>>,
-+    /// Keys of each `objects` entry, so that an object that many spreads
-+    /// name resolves once.
-+    object_keys_memo: RefCell<FxHashMap<u32, KeysMemo>>,
-     inspected_references: FxHashSet<u32>,
-     components: FxHashSet<u32>,
- }
-@@ -205,7 +243,12 @@ impl ContractCollector<'_, '_> {
-     }
- 
-     fn collect_spread_bindings(&mut self) {
--        for (&span, object) in &self.objects {
-+        let mut declaration_order: Vec<u32> = self.objects.keys().copied().collect();
-+        declaration_order.sort_unstable();
-+        for span in declaration_order {
-+            let _ = self.binding_keys(span, 0);
++/// Create a private temp file in `dir`, registered with the signal cleanup.
++/// The short fixed name works for a target with the longest file name.
++fn create_staging_file(dir: &Path) -> std::io::Result<(NamedTempFile, SignalCleanup)> {
++    static SEQUENCE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++    let sequence = SEQUENCE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++    let path = dir.join(format!(".fallow-fix-{}-{sequence}.tmp", std::process::id()));
++    let (file, id) = fallow_process::create_cleanup_paths(vec![path.clone()], || {
++        let mut options = std::fs::OpenOptions::new();
++        options.write(true).create_new(true);
++        // The new content is readable by the owner only until the rename,
++        // as with `NamedTempFile`. `preserve_target_mode` then copies the
++        // mode of an existing target.
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::OpenOptionsExt as _;
++            options.mode(0o600);
 +        }
-+        for &span in self.objects.keys() {
-             let Some(symbol) = self
-                 .semantic
-                 .scoping()
-@@ -220,11 +263,10 @@ impl ContractCollector<'_, '_> {
-             {
-                 continue;
-             }
--            let Some(mut keys) = self.object_keys(object, 0) else {
-+            let Ok(keys) = self.binding_keys(span, 0) else {
-                 continue;
-             };
--            keys.sort_unstable();
--            keys.dedup();
-+            let keys = keys.to_vec();
-             self.facts
-                 .spread_bindings
-                 .push(fallow_types::extract::ComponentSpreadBinding {
-@@ -653,7 +695,7 @@ impl ContractCollector<'_, '_> {
-                     if let Some(Expression::ObjectExpression(defaults)) =
-                         call.arguments.get(1).and_then(Argument::as_expression)
-                     {
--                        let keys = self.object_keys(defaults, 0);
-+                        let keys = self.object_keys(defaults, 0).ok();
-                         for prop in &mut self.facts.declarations[start..] {
-                             if keys.as_ref().is_some_and(|keys| keys.contains(&prop.name)) {
-                                 prop.has_default = true;
-@@ -830,8 +872,8 @@ impl ContractCollector<'_, '_> {
-                         JSXAttributeName::NamespacedName(_) => unknown_props = true,
-                     },
-                     JSXAttributeItem::SpreadAttribute(spread) => {
--                        if let Some(keys) = self.expression_keys(&spread.argument, 0) {
--                            supplied.extend(keys);
-+                        if let Ok(keys) = self.expression_keys(&spread.argument, 0) {
-+                            supplied.extend(keys.iter().cloned());
-                         } else {
-                             unknown_props = true;
-                         }
-@@ -860,44 +902,91 @@ impl ContractCollector<'_, '_> {
-         }
-     }
++        options.open(&path)
++    })?;
++    let handle = NamedTempFile::from_parts(file, tempfile::TempPath::try_from_path(path)?);
++    Ok((handle, SignalCleanup(id)))
+ }
  
--    fn expression_keys(&self, expression: &Expression<'_>, depth: usize) -> Option<Vec<String>> {
--        if depth > self.objects.len() + 16 {
--            return None;
-+    /// The sorted, unique keys of the `objects` entry declared at `span`.
-+    fn binding_keys(&self, span: u32, depth: usize) -> Result<Rc<[String]>, KeysUnknown> {
-+        match self.object_keys_memo.borrow().get(&span) {
-+            Some(KeysMemo::Done(keys)) => return keys.clone(),
-+            // A spread cycle has no 
-```
-
-**File**: `crates/extract/src/component_contracts/spread_tests.rs` (added, +93/-0)
-```diff
-@@ -0,0 +1,93 @@
-+//! Work bounds for the spread key resolution of module-scope `const` objects.
-+
-+use std::fmt::Write as _;
-+
-+use oxc_allocator::Allocator;
-+use oxc_parser::Parser;
-+use oxc_semantic::SemanticBuilder;
-+use oxc_span::SourceType;
-+
-+use super::OBJECT_KEY_CALLS;
-+
-+/// Stack size of a normal spawned thread.
-+const NORMAL_STACK: usize = 2 * 1024 * 1024;
-+
-+fn collect_counting(source: &str) -> (fallow_types::extract::ComponentContractFacts, usize) {
-+    let allocator = Allocator::default();
-+    let parsed = Parser::new(&allocator, source, SourceType::mjs()).parse();
-+    assert!(parsed.diagnostics.is_empty(), "test source must parse");
-+    let semantic = SemanticBuilder::new()
-+        .with_build_nodes(true)
-+        .build(&parsed.program)
-+        .semantic;
-+    OBJECT_KEY_CALLS.with(|calls| calls.set(0));
-+    let facts = super::collect(&semantic, &[], &[]);
-+    (facts, OBJECT_KEY_CALLS.with(std::cell::Cell::get))
-+}
-+
-+fn keys_of<'f>(
-+    facts: &'f fallow_types::extract::ComponentContractFacts,
-+    local: &str,
-+) -> Option<&'f [String]> {
-+    facts
-+        .spread_bindings
-+        .iter()
-+        .find(|binding| binding.local == local)
-+        .map(|binding| binding.keys.as_slice())
-+}
-+
-+#[test]
-+fn repeated_spreads_of_one_object_resolve_each_object_once() {
-+    let levels = 9;
-+    let mut source = String::from("const a0 = { id: 'x' };\n");
-+    for level in 1..=levels {
-+        let previous = level - 1;
-+        writeln!(
-+            source,
-+            "const a{level} = {{ ...a{previous}, ...a{previous}, ...a{previous}, ...a{previous} }};"
+ fn stage_one(
+@@ -453,7 +493,8 @@ fn stage_one(
+             ),
+         )
+     })?;
+-    let mut handle = NamedTempFile::new_in(dir).map_err(|error| (target.clone(), error))?;
++    let (mut handle, cleanup) =
++        create_staging_file(dir).map_err(|error| (target.clone(), error))?;
+     use std::io::Write;
+     handle
+         .write_all(&entry.content)
+@@ -469,6 +510,7 @@ fn stage_one(
+         resolved,
+         expected: entry.expected,
+         base: entry.base,
++        cleanup,
+     })
+ }
+ 
+@@ -709,6 +751,57 @@ mod tests {
+ 
+     use super::*;
+ 
++    /// A signal ends fallow without destructors, so each staged temp file
++    /// must be known to the signal cleanup until the rename moves it into
++    /// place. Else Ctrl-C during a fix leaves temp files in the project.
++    #[test]
++    fn a_staged_temp_file_is_registered_for_the_signal_cleanup_until_it_drops() {
++        let dir = tempfile::tempdir().unwrap();
++        let root = std::fs::canonicalize(dir.path()).unwrap();
++        let target = root.join("a.txt");
++        let stage = stage_one(
++            &root,
++            PlannedWrite {
++                path: target,
++                content: b"new".to_vec(),
++                expected: ExpectedTargetState::Missing,
++                base: None,
++            },
 +        )
 +        .unwrap();
++        let id = stage.cleanup.0;
++        let temp = stage.handle.path().to_path_buf();
++        assert!(temp.is_file());
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::PermissionsExt as _;
++            let mode = std::fs::metadata(&temp).unwrap().permissions().mode() & 0o777;
++            assert_eq!(
++                mode, 0o600,
++                "the staged content is private until the rename"
++            );
++        }
++        assert!(fallow_process::is_cleanup_registered(id));
++        drop(stage);
++        assert!(!temp.exists());
++        assert!(!fallow_process::is_cleanup_registered(id));
 +    }
-+    writeln!(source, "const sink = {{ ...a{levels} }};").unwrap();
 +
-+    let (facts, calls) = collect_counting(&source);
++    /// A file system limits a name to 255 bytes. The temp name must not
++    /// grow with the name of the target.
++    #[cfg(unix)]
++    #[test]
++    fn commit_writes_a_target_with_a_name_at_the_length_limit() {
++        let dir = tempfile::tempdir().unwrap();
++        let target = dir.path().join(format!("{}.ts", "a".repeat(250)));
++        std::fs::write(&target, "old").unwrap();
++        let mut plan = FixPlan::for_root(dir.path()).unwrap();
++        plan.stage(target.clone(), b"new".to_vec());
++        let outcome = plan.commit();
++        assert!(outcome.failed.is_empty(), "{:?}", outcome.failed);
++        assert_eq!(std::fs::read_to_string(&target).unwrap(), "new");
++    }
 +
-+    assert_eq!(keys_of(&facts, "sink"), Some(&["id".to_string()][..]));
-+    // One resolution per object, plus the object literals themselves. Without
-+    // a memo the count grows as 4 to the power of the chain length.
-+    assert!(calls <= 4 * (levels + 1), "object key resolutions: {calls}");
+     #[test]
+     fn commit_writes_every_staged_entry() {
+         let dir = tempfile::tempdir().unwrap();
+```
+
+---
+
+### Incident Patch 2: `798adf7e` (2026-11-29)
+**Commit Message**: fix: close LSP, telemetry and mutation journal races (#5521)
+
+* fix(lsp): keep one debounce task behind a long analysis
+
+The debounce task cleared its armed flag before it waited for the
+analysis slot. While a run held the slot, each save saw the flag off and
+started one more task. Under steady autosave, these tasks grew by about
+one per save. When the slot came free, each task started a run at once,
+so the debounce had no effect between those runs.
+
+The debounce task now clears the flag only after it holds the slot. An
+event before that point is covered by the run of the task. An event after
+it arms one new task, which waits for that run. The task also checks the
+deadline again when it holds the slot, so an event during the wait still
+gets its quiet time.
+
+Closes #5512
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(lsp): compare the open generation in document staleness checks
+
+A client starts the version of a document again on each open. When a
+user closed, opened and edited a file during a run, the new buffer could
+reach the version that the run captured. The staleness check then let the
+diagnostics of the disk text reach the edited buffer. The disk-match
+record coul
+
+**File**: `changelog.d/fix-state-machine-follow-ups.md` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++### Fixed
++
++- **The LSP server no longer queues one analysis per save behind a long run.** Under steady autosave, each save during a run started one more waiting task, and these tasks then ran back to back without the debounce. At most one task now waits, and the debounce applies to it. (Closes [#5512](https://github.com/fallow-rs/fallow/issues/5512))
++- **The LSP server no longer shows old diagnostics on a file that was closed, opened again and edited during a run.** A reopened buffer can reach the version number of the buffer that the run read. The server now counts each open and compares the open count and the version. (Closes [#5513](https://github.com/fallow-rs/fallow/issues/5513))
++- **Two MCP servers no longer ask for telemetry consent at the same time, and a telemetry event is no longer sent twice after an early exit.** The consent claim now uses an OS file lock, and the spool drain removes each event from the spool right after its upload. (Closes [#5514](https://github.com/fallow-rs/fallow/issues/5514))
++- **`fallow mutation` no longer writes its results into the journal of another run.** A run now appends to the file that holds its own header, also when a second run starts at the same moment. (Closes [#5515](https://github.com/fallow-rs/fallow/issues/5515))
+```
+
+**File**: `crates/api/src/mutation/journal/mod.rs` (modified, +24/-16)
+```diff
+@@ -15,7 +15,7 @@
+ //! `--resume` keeps the valid lines of a matching journal and appends to
+ //! them. The journal does not depend on `--no-cache`.
+ 
+-use std::fs::{File, OpenOptions};
++use std::fs::File;
+ use std::io::Write as _;
+ use std::path::{Path, PathBuf};
+ use std::sync::{Arc, Mutex};
+@@ -300,8 +300,13 @@ fn remove_stale_temporaries(dir: &Path) {
+ }
+ 
+ /// Writes the header and `entries` to a temporary file, renames it to
+-/// `path`, and opens `path` to append. The rename drops a cut last line, so
+-/// each appended line starts on a new line.
++/// `path`, and returns the handle of that file to append. The rename drops a
++/// cut last line, so each appended line starts on a new line.
++///
++/// The handle stays on the file that holds the header of this run. A second
++/// run can rename its own file over `path` after this rename, and a new open
++/// of `path` then appends to the journal of that run. The std `File` on
++/// Windows opens with delete sharing, so the rename of an open file works.
+ fn write_start(path: &Path, header: &JournalHeader, entries: &[Line]) -> Result<File, String> {
+     let fail = |error: &dyn std::fmt::Display| format!("cannot write {}: {error}", path.display());
+     if let Some(parent) = path.parent() {
+@@ -315,20 +320,23 @@ fn write_start(path: &Path, header: &JournalHeader, entries: &[Line]) -> Result<
+         text.push('\n');
+     }
+     let temporary = path.with_extension(format!("jsonl.{}.tmp", std::process::id()));
+-    let written = File::create(&temporary)
+-        .and_then(|mut file| {
+-            file.write_all(text.as_bytes())?;
+-            file.sync_data()
+-        })
+-        .and_then(|()| std::fs::rename(&temporary, path));
+-    if let Err(error) = written {
+-        let _ = std::fs::remove_file(&temporary);
+-        return Err(fail(&error));
++    let written = File::create(&temporary).and_then(|mut file| {
++        file.write_all(text.as_bytes())?;
++        file.sync_data()?;
++        std::fs::rename(&temporary, path)?;
++        Ok(file)
++    });
++    match written {
++        Ok(file) => {
++            #[cfg(test)]
++            tests::after_rename(path);
++            Ok(file)
++        }
++        Err(error) => {
++            let _ = std::fs::remove_file(&temporary);
++            Err(fail(&error))
++        }
+     }
+-    OpenOptions::new()
+-        .append(true)
+-        .open(path)
+-        .map_err(|error| fail(&error))
+ }
+ 
+ /// A new id for the journal header of a run: the process id, the time and a
+```
+
+**File**: `crates/api/src/mutation/journal/tests.rs` (modified, +34/-0)
+```diff
+@@ -1,5 +1,6 @@
+ use super::*;
+ use crate::mutation::result_cache::KeyFiles;
++use std::fs::OpenOptions;
+ 
+ fn header() -> JournalHeader {
+     JournalHeader {
+@@ -422,3 +423,36 @@ fn a_resume_keeps_a_mutant_that_no_target_kills() {
+         Some(not_killed)
+     );
+ }
++
++thread_local! {
++    static AFTER_RENAME: std::cell::Cell<Option<fn(&Path)>> = const { std::cell::Cell::new(None) };
++}
++
++/// Runs the hook that a test set, at the point where `write_start` has
++/// renamed its temporary file to the journal path.
++pub(super) fn after_rename(path: &Path) {
++    if let Some(hook) = AFTER_RENAME.with(std::cell::Cell::take) {
++        hook(path);
++    }
++}
++
++/// Renames the journal of another run over `path`, as a second run does.
++fn rename_other_run_over(path: &Path) {
++    let other = path.with_extension("other");
++    std::fs::write(&other, format!("{}\n", header_line("other-run"))).unwrap();
++    std::fs::rename(&other, path).unwrap();
 +}
 +
 +#[test]
-+fn long_spread_chain_stays_inside_a_normal_stack() {
-+    let objects = 3_000;
-+    let mut source = String::new();
-+    for index in 0..objects {
-+        let next = index + 1;
-+        writeln!(source, "const a{index} = {{ ...a{next} }};").unwrap();
++fn a_run_appends_to_its_own_journal_when_another_run_replaces_the_path() {
++    let dir = tempfile::tempdir().unwrap();
++    AFTER_RENAME.with(|hook| hook.set(Some(rename_other_run_over)));
++    let opened = open(dir.path(), &header(), false).unwrap();
++    opened.journal.append("m1", "k1", &killed("t1"));
++    assert_eq!(
++        lines(dir.path()),
++        vec![header_line("other-run")],
++        "a run must not append to the journal of another run"
++    );
++    assert!(opened.journal.write_error().is_none());
++}
+```
+
+**File**: `crates/cli/src/telemetry.rs` (modified, +14/-14)
+```diff
+@@ -1932,36 +1932,36 @@ fn trim_spool_if_oversized(path: &Path) {
+         return;
+     }
+     let keep_from = lines.len() - SPOOL_MAX_EVENTS;
+-    rewrite_spool(path, &lines[keep_from..]);
++    let _ = rewrite_spool(path, &lines[keep_from..]);
+ }
+ 
+ /// Atomically replace the spool with `lines`, or remove it when `lines` is empty.
+ ///
+ /// The temp file is named per-process so a trim and a drain in different
+ /// processes cannot clobber each other's staging file; the final `rename` is
+ /// atomic, so a reader (or a process killed mid-write) sees either the old spool
+-/// or the new one, never a torn file.
+-fn rewrite_spool(path: &Path, lines: &[&str]) {
++/// or the new one, never a torn file. Returns the new content of the spool (an
++/// empty string when the spool is removed), or `None` when the spool did not
++/// change.
++fn rewrite_spool(path: &Path, lines: &[&str]) -> Option<String> {
+     if lines.is_empty() {
+-        let _ = std::fs::remove_file(path);
+-        return;
++        let removed = std::fs::remove_file(path);
++        return removed
++            .map_or_else(|err| err.kind() == std::io::ErrorKind::NotFound, |()| true)
++            .then(String::new);
+     }
+-    let Some(parent) = path.parent() else {
+-        return;
+-    };
++    let parent = path.parent()?;
+     let mut body = String::with_capacity(lines.iter().map(|line| line.len() + 1).sum());
+     for line in lines {
+         body.push_str(line);
+         body.push('\n');
+     }
+     let tmp = parent.join(format!("telemetry-spool.{}.tmp", std::process::id()));
+-    if std::fs::write(&tmp, body).is_ok() {
+-        if std::fs::rename(&tmp, path).is_err() {
+-            let _ = std::fs::remove_file(&tmp);
+-        }
+-    } else {
+-        let _ = std::fs::remove_file(&tmp);
++    if std::fs::write(&tmp, &body).is_ok() && std::fs::rename(&tmp, path).is_ok() {
++        return Some(body);
+     }
++    let _ = std::fs::remove_file(&tmp);
++    None
+ }
+ 
+ /// Drain any spooled telemetry events on a detached background thread.
+```
+
+**File**: `crates/cli/src/telemetry_prompt.rs` (modified, +21/-94)
+```diff
+@@ -7,7 +7,7 @@
+ //! records the ask when it may. The count and the time stay on this
+ //! machine and are never uploaded.
+ 
+-use std::path::{Path, PathBuf};
++use std::path::Path;
+ use std::process::ExitCode;
+ use std::time::{Duration, SystemTime, UNIX_EPOCH};
+ 
+@@ -24,10 +24,6 @@ const MAX_PROMPTS: u8 = 2;
+ /// The least time between two forms.
+ const MIN_PROMPT_GAP: Duration = Duration::from_hours(14 * 24);
+ 
+-/// A lock file older than this belongs to a process that died, so a new
+-/// claim may remove it.
+-const STALE_LOCK: Duration = Duration::from_mins(1);
+-
+ const PROMPT_FILE_NAME: &str = "telemetry-prompt.json";
+ const PROMPT_LOCK_NAME: &str = "telemetry-prompt.lock";
+ 
+@@ -141,82 +137,26 @@ fn now_secs() -> u64 {
+         .map_or(0, |elapsed| elapsed.as_secs())
+ }
+ 
+-/// A create-new lock file, so that two servers that claim at the same time
+-/// cannot both ask. The file holds a token that is unique to this claim, so
+-/// a claim removes only its own lock.
++/// An advisory OS lock on `telemetry-prompt.lock`, so that two servers that
++/// claim at the same time cannot both ask. The claim does not wait for the
++/// lock. The kernel releases the lock when the file handle closes, also when
++/// the process dies, so a lock file that a dead process left never blocks a
++/// claim. The lock file is never removed: a racer that opens the path after
++/// a removal would lock a different inode.
+ struct PromptLock {
+-    path: PathBuf,
+-    token: String,
++    _file: std::fs::File,
+ }
+ 
+ impl PromptLock {
+     fn acquire(path: &Path) -> Option<Self> {
+-        let token = format!(
+-            "{}-{}",
+-            std::process::id(),
+-            SystemTime::now()
+-                .duration_since(UNIX_EPOCH)
+-                .map_or(0, |elapsed| elapsed.as_nanos())
+-        );
+-        if Self::create(path, &token) {
+-            return Some(Self {
+-                path: path.to_path_buf(),
+-                token,
+-            });
+-        }
+-        if !Self::take_over_stale(path, &token) {
+-            return None;
+-        }
+-        Self::create(path, &token).then(|| Self {
+-            path: path.to_path_buf(),
+-            token,
+-        })
+-    }
+-
+-    fn create(path: &Path, token: &str) -> bool {
+-        let Ok(mut file) = std::fs::OpenOptions::new()
++        let file = std::fs::OpenOptions::new()
++            .create(true)
++            .truncate(false)
+             .write(true)
+-            .create_new(true)
+             .open(path)
+-        else {
+-            return false;
+-        };
+-        std::io::Write::write_all(&mut file, token.as_bytes()).is_ok()
+-    }
+-
+-    /// Remove a lock that a dead process left. The rename is atomic, so of
+-    /// two claims that see the same stale lock, only one moves it. A claim
+-    /// that moved a lock with other content (a fresh lock of another claim)
+-    /// puts it back and gives up.
+-    fn take_over_stale(path: &Path, token: &str) -> bool {
+-        let Ok(seen) = std::fs::read_to_string(path) else {
+-            return false;
+-        };
+-        // A modification time in the future (after a clock change) also
+-        // counts as stale, so the lock cannot stop every later claim.
+-        let stale = std::fs::metadata(path)
+-            .and_then(|meta| meta.modified())
+-            .is_ok_and(|modified| modified.elapsed().map_or(true, |age| age >= STALE_LOCK));
+-        if !stale {
+-            return false;
+-        }
+-        let moved = path.with_extension(format!("stale.{token}"));
+-        if std::fs::rename(path, &moved).is_err() {
+-            return false;
+-        }
+-        if std::fs::read_to_string(&moved).ok().as_deref() != Some(seen.as_str()) {
+-            let _ = std::fs::rename(&moved, path);
+-            return false;
+-        }
+-        std::fs::remove_file(&moved).is_ok()
+-    }
+-}
+-
+-impl Drop for PromptLock {
+-    fn drop(&mut self) {
+-        if std::fs::read_to_string(&self.path).ok().as_deref() == Some(self.token.as_str()) {
+-            let _ = std::fs::remove_file(&self.path);
+-        }
++            .ok()?;
++        file.try_lock().ok()?;
++        Some(Self { _file: file })
+     }
+ }
+ 
+@@ -288,29 +228,16 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn a_stale_lock_is_taken_over_and_a_fresh_lock_is_kept() {
++    fn a_lock_file_of_a_dead_process_does_not_block_a_claim() {
+         let dir = tempfile::tempdir().expect("temp dir");
+         let lock = dir.path().join(PROMPT_LOCK_NAME);
+         std::fs::write(&lock, "dead-claim").expect("write lock");
+-        let old = SystemTime::now() - STALE_LOCK - Duration::from_secs(1);
+-        std::fs::File::options()
+-            .write(true)
+-            .open(&lock)
+-            .and_then(|file| file.set_modified(old))
+-            .expect("age the lock");
+-        let held = PromptLock::acquire(&lock).expect("a stale lock is taken over");
+-        assert!(PromptLock::acquire(&lock).is_none(), "a fresh lock is kept");
+-        drop(held);
+-        assert!(!lock.exists(), "the claim 
+```
+
+**File**: `crates/cli/src/telemetry_spool_drain.rs` (modified, +72/-48)
+```diff
+@@ -5,19 +5,22 @@ use std::path::Path;
+ 
+ use super::{SPOOL_LOCK_NAME, SPOOL_MAX_EVENTS, SpoolLock, parse_spool_line, rewrite_spool};
+ 
+-/// POST spooled events oldest-first and drop the delivered ones in place.
++/// POST spooled events oldest-first and drop each delivered one in place.
+ ///
+ /// Generic over the uploader so tests can inject a fake without touching the
+ /// network, and parameterized on the resolved install grouping token so tests
+ /// never read the real env/config dir (the live resolution happens at the
+-/// [`flush_spool_in_background`](super::flush_spool_in_background) spawn site). The flock is held for the whole drain so a concurrent drain or trim
+-/// cannot rewrite the spool underneath it. Events are delivered oldest-first and
+-/// the drain stops at the first POST failure (a likely-unreachable endpoint), so
+-/// the removed set is always a prefix; the file is rewritten to the undelivered
+-/// tail (capped, in case it grew while the endpoint was down). Crucially, if the
+-/// thread is abandoned at process exit mid-upload, no rewrite runs and the spool
+-/// is simply retried next run, bounded meanwhile by [`trim_spool_if_oversized`](super::trim_spool_if_oversized)
+-/// rather than by this function completing.
++/// [`flush_spool_in_background`](super::flush_spool_in_background) spawn site).
++/// The flock is held for the whole drain so a concurrent drain or trim cannot
++/// rewrite the spool underneath it. The drain stops at the first POST failure
++/// (a likely-unreachable endpoint) and keeps the rest.
++///
++/// The spool is rewritten after each delivered event. Events carry no id, so
++/// the server cannot remove a copy: an event that stays in the spool after its
++/// upload is sent again by the next run. The thread is abandoned at process
++/// exit, so this rewrite cannot wait for the end of the drain. A drain that
++/// never completes is bounded by
++/// [`trim_spool_if_oversized`](super::trim_spool_if_oversized).
+ pub(super) fn drain_spool_file<P>(spool: &Path, install_id: Option<&str>, mut post: P)
+ where
+     P: FnMut(&serde_json::Value, Option<&str>, Option<&str>) -> Result<(), String>,
+@@ -26,54 +29,53 @@ where
+     let Some(_lock) = SpoolLock::try_acquire(&lock_path) else {
+         return;
+     };
+-    let Ok(contents) = std::fs::read_to_string(spool) else {
++    let Ok(mut known) = std::fs::read_to_string(spool) else {
+         return;
+     };
+-    let lines: Vec<&str> = contents
+-        .lines()
+-        .map(str::trim)
+-        .filter(|line| !line.is_empty())
+-        .collect();
+-    if lines.is_empty() {
++    let mut queue = spool_lines(&known);
++    if queue.is_empty() {
+         let _ = std::fs::remove_file(spool);
+         return;
+     }
+ 
+-    let mut removed = 0usize;
+-    for line in &lines {
+-        match parse_spool_line(line) {
+-            // A corrupt (non-JSON) line cannot be delivered, so it is dropped.
+-            Err(_) => removed += 1,
+-            Ok((payload, parent_run)) => {
+-                if post(&payload, parent_run.as_deref(), install_id).is_ok() {
+-                    removed += 1;
+-                } else {
+-                    // The endpoint is likely unreachable; stop and keep the rest.
+-                    break;
+-                }
+-            }
++    for _ in 0..queue.len() {
++        let Some(line) = queue.first() else {
++            return;
++        };
++        // A corrupt (non-JSON) line cannot be delivered, so it is dropped.
++        if let Ok((payload, parent_run)) = parse_spool_line(line)
++            && post(&payload, parent_run.as_deref(), install_id).is_err()
++        {
++            return;
+         }
++        // Appends take no lock, so another process can add events during an
++        // upload. The file only grows while this lock is held, so every byte
++        // past the known content is a new event that the rewrite must keep.
++        let appended = std::fs::read_to_string(spool)
++            .ok()
++            .and_then(|now| now.get(known.len()..).map(spool_lines))
++            .unwrap_or_default();
++        queue.remove(0);
++        queue.extend(appended);
++        let keep_from = queue.len().saturating_sub(SPOOL_MAX_EVENTS);
++        queue.drain(..keep_from);
++        let lines: Vec<&str> = queue.iter().map(String::as_str).collect();
++        // A failed rewrite leaves the delivered event in the spool. More
++        // uploads would only add more events that the next run sends again.
++        let Some(written) = rewrite_spool(spool, &lines) else {
++            return;
++        };
++        known = written;
+     }
++}
+ 
+-    if removed == 0 {
+-        return;
+-    }
+-    // Appends take no lock, so another process can add events during the
+-    // uploads. The file only grows while this lock is held, so every byte
+-    // past the first read is a new event that the rewrite must keep.
+-    let appended = std::fs::read_to_string(spool)
+-        .ok()
+-        .and_then(|now| now.get(contents.len()..).map(str::to_owned))
+-
+```
+
+**File**: `crates/lsp/src/document_state.rs` (modified, +18/-5)
+```diff
+@@ -8,6 +8,10 @@ use rustc_hash::FxHashMap;
+ /// "diagnostic publish staleness" invariant.
+ #[derive(Debug, Clone)]
+ pub struct DocumentState {
++    /// The `did_open` that started this buffer. The server counts opens over
++    /// all documents, because a client starts the version of each open
++    /// again, so a reopened buffer can reach the version of an older one.
++    pub open_generation: u64,
+     pub version: i32,
+     pub text: String,
+     /// The buffer is known to equal the file on disk: the client saved this
+@@ -19,8 +23,9 @@ pub struct DocumentState {
+ 
+ impl DocumentState {
+     /// A buffer that is not known to equal the file on disk.
+-    pub const fn new(version: i32, text: String) -> Self {
++    pub const fn new(open_generation: u64, version: i32, text: String) -> Self {
+         Self {
++            open_generation,
+             version,
+             text,
+             known_clean: false,
+@@ -33,6 +38,7 @@ impl DocumentState {
+ /// differs from what the disk-based analyzer saw.
+ #[derive(Debug, Clone, Copy)]
+ pub struct DocumentSnapshot {
++    pub open_generation: u64,
+     pub version: i32,
+     pub matches_disk: bool,
+ }
+@@ -52,6 +58,7 @@ pub fn document_matches_disk(uri: &Uri, text: &str) -> bool {
+ /// An open document whose disk match a run must read the file to decide.
+ pub struct PendingDiskCheck {
+     uri: Uri,
++    open_generation: u64,
+     version: i32,
+     text: String,
+ }
+@@ -69,13 +76,15 @@ pub fn partition_document_snapshot(
+             snapshot.insert(
+                 uri.clone(),
+                 DocumentSnapshot {
++                    open_generation: state.open_generation,
+                     version: state.version,
+                     matches_disk: true,
+                 },
+             );
+         } else {
+             checks.push(PendingDiskCheck {
+                 uri: uri.clone(),
++                open_generation: state.open_generation,
+                 version: state.version,
+                 text: state.text.clone(),
+             });
+@@ -94,6 +103,7 @@ pub fn check_disk(checks: Vec<PendingDiskCheck>) -> Vec<(Uri, DocumentSnapshot)>
+             (
+                 check.uri,
+                 DocumentSnapshot {
++                    open_generation: check.open_generation,
+                     version: check.version,
+                     matches_disk,
+                 },
+@@ -106,9 +116,10 @@ pub fn check_disk(checks: Vec<PendingDiskCheck>) -> Vec<(Uri, DocumentSnapshot)>
+ ///
+ /// A URI is stale when we cannot prove that the analysis ran against the same
+ /// document state the LSP currently holds for that URI. Three conditions count:
+-///   1. The URI was in the snapshot and the live version advanced past it
+-///      (strict `>`; equal versions mean the same document state). The user
+-///      edited the file during the analysis run.
++///   1. The URI was in the snapshot and the live buffer comes from a later
++///      `did_open`, or its version advanced past the snapshot (strict `>`;
++///      the same open and version mean the same document state). The user
++///      edited, or closed and reopened, the file during the analysis run.
+ ///   2. The URI was in the snapshot and the live document is now absent
+ ///      (closed via `did_close` between snapshot and publish; we cannot prove
+ ///      the client still owns the document).
+@@ -130,7 +141,9 @@ pub fn uri_is_stale(
+ ) -> bool {
+     match (snapshot.get(uri), live_documents.get(uri)) {
+         (Some(snapshot_state), Some(live_state)) => {
+-            !snapshot_state.matches_disk || live_state.version > snapshot_state.version
++            !snapshot_state.matches_disk
++                || live_state.open_generation != snapshot_state.open_generation
++                || live_state.version > snapshot_state.version
+         }
+         (Some(_), None) => true,
+         (None, Some(live_state)) => {
+```
+
+**File**: `crates/lsp/src/lib.rs` (modified, +81/-14)
+```diff
+@@ -418,6 +418,11 @@ struct FallowLspServer {
+     scheduler: Arc<StdMutex<RunScheduler>>,
+     /// A debounce task waits for the scheduler deadline. One at a time.
+     debounce_armed: Arc<AtomicBool>,
++    /// The number of `did_open` notifications so far. See
++    /// `DocumentState::open_generation`.
++    open_generation: Arc<AtomicU64>,
++    #[cfg(test)]
++    debounce_tasks: Arc<DebounceTaskCount>,
+     /// The log lines of the last run for config patterns without a location
+     /// in a config file. A run logs them only when they changed, so an
+     /// unchanged config does not repeat them on every analysis.
+@@ -670,10 +675,12 @@ impl LanguageServer for FallowLspServer {
+         let TextDocumentItem {
+             uri, version, text, ..
+         } = params.text_document;
+-        self.documents
+-            .write()
+-            .await
+-            .insert(uri.clone(), DocumentState::new(version, text));
++        // Take the generation under the write lock, so two opens of one URI
++        // insert in the order of their generations.
++        let mut documents = self.documents.write().await;
++        let generation = self.next_open_generation();
++        documents.insert(uri.clone(), DocumentState::new(generation, version, text));
++        drop(documents);
+ 
+         if self.client_pulls.load(Ordering::SeqCst) {
+             self.client
+@@ -689,10 +696,17 @@ impl LanguageServer for FallowLspServer {
+ 
+     async fn did_change(&self, params: DidChangeTextDocumentParams) {
+         if let Some(change) = params.content_changes.into_iter().last() {
+-            self.documents.write().await.insert(
+-                params.text_document.uri,
+-                DocumentState::new(params.text_document.version, change.text),
++            let uri = params.text_document.uri;
++            let mut documents = self.documents.write().await;
++            let generation = documents.get(&uri).map_or_else(
++                || self.next_open_generation(),
++                |state| state.open_generation,
+             );
++            documents.insert(
++                uri,
++                DocumentState::new(generation, params.text_document.version, change.text),
++            );
++            drop(documents);
+         }
+     }
+ 
+@@ -737,10 +751,10 @@ impl LanguageServer for FallowLspServer {
+             .get(uri)
+             .is_some_and(|snapshot| snapshot.matches_disk)
+             && self.documents.read().await.get(uri).is_some_and(|live| {
+-                analysis
+-                    .document_versions
+-                    .get(uri)
+-                    .is_some_and(|snapshot| snapshot.version == live.version)
++                analysis.document_versions.get(uri).is_some_and(|snapshot| {
++                    snapshot.open_generation == live.open_generation
++                        && snapshot.version == live.version
++                })
+             })
+         {
+             input = input.with_current_absent_prop_source(&file_content);
+@@ -838,6 +852,9 @@ impl FallowLspServer {
+             cancellation: Arc::new(AtomicBool::new(false)),
+             scheduler: Arc::new(StdMutex::new(RunScheduler::default())),
+             debounce_armed: Arc::new(AtomicBool::new(false)),
++            open_generation: Arc::new(AtomicU64::new(0)),
++            #[cfg(test)]
++            debounce_tasks: Arc::default(),
+             logged_config_patterns: Arc::default(),
+             analysis_runner: Arc::new(run_blocking_analysis),
+         }
+@@ -942,6 +959,10 @@ impl FallowLspServer {
+         });
+     }
+ 
++    fn next_open_generation(&self) -> u64 {
++        self.open_generation.fetch_add(1, Ordering::SeqCst)
 +    }
-+    writeln!(source, "const a{objects} = {{ id: 'x' }};").unwrap();
 +
-+    let calls = std::thread::Builder::new()
-+        .stack_size(NORMAL_STACK)
-+        .spawn(move || collect_counting(&source).1)
-+        .expect("spawn test thread")
-+        .join()
-+        .expect("spread resolution must not overflow the stack");
+     fn lock_sessions(&self) -> std::sync::MutexGuard<'_, session_store::EditorSessionStore> {
+         self.editor_sessions
+             .lock()
+@@ -974,12 +995,20 @@ impl FallowLspServer {
+         if self.debounce_armed.swap(true, Ordering::SeqCst) {
+             return;
+         }
++        #[cfg(test)]
++        self.debounce_tasks.enter();
+         let server = self.clone();
+         tokio::spawn(async move {
+             server.debounce_then_run().await;
++            #[cfg(test)]
++            server.debounce_tasks.leave();
+         });
+     }
+ 
++    #[expect(
++        clippy::significant_drop_tightening,
++        reason = "the guard moves into the run, which holds it until the run ends"
++    )]
+     async fn debounce_then_run(&self) {
+         loop {
+             let deadline = self.lock_scheduler().run_deadline();
+@@ -988,9 +1017,22 @@ impl FallowLspServer {
+                     tokio::time::sleep_until(deadline).await;
+                 }
+                 Some(_) => {
+-                    // Disarm first: an event during the run arms the next task.
++                    let guard = self.analysis_guard.lock().await;
++                    // An event while this task waited for the guard moved the
++                    // deadline, so the debounce applies again.
++                    if self
++                        .loc
+```
+
+---
+
+### Incident Patch 3: `a2bc4534` (2026-11-28)
+**Commit Message**: fix(audit): private snapshot directory and no ignore files from above the top level (#5495)
+
+* fix(audit): read audit cache sidecars only when this user owns them
+
+The .sha and .last-used sidecars of a reusable audit snapshot sit in the
+temp dir. Their readers checked the file type and size, but not the owner.
+Both readers now use the owner check that the sidecar writers already use,
+so a sidecar of another user reads as absent.
+
+The unit tests of base_worktree.rs move to base_worktree_tests.rs, so the
+file stays below the size limit.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(discover): apply no .ignore rules from above a repository top level
+
+A walk applied the .ignore file of each directory above its root, also
+above the top level of a Git repository. Git applies no ignore file from
+above a repository. An audit walks its base snapshot from a top level in
+the temp dir, so a .ignore file in the temp dir changed which base files
+the analysis saw.
+
+A walk from a repository top level now sets parents(false). The walk
+still checks the parent files, because the ignore crate opens them. A
+root below the top level keeps the rules of the repository.
+
+Signed-off-by: Bart Wa
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-0)
+```diff
+@@ -195,6 +195,7 @@ jobs:
+               - 'crates/engine/src/repo_refs.rs'
+               - 'crates/engine/src/repo_refs_linked_worktree.rs'
+               - 'crates/engine/src/base_worktree_orphans.rs'
++              - 'crates/engine/src/audit_snapshot_dir.rs'
+               - 'crates/engine/src/shell_quote.rs'
+               - 'crates/engine/src/validate.rs'
+               - 'crates/engine/src/write_guard.rs'
+```
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -1313,6 +1313,7 @@ dependencies = [
+  "proptest",
+  "rayon",
+  "rustc-hash",
++ "rustix",
+  "serde",
+  "serde_json",
+  "sha2",
+```
+
+**File**: `changelog.d/fix-private-audit-snapshot-dir.md` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++### Changed
 +
-+    assert!(calls <= 200 * objects, "object key resolutions: {calls}");
++- **`fallow audit` keeps its base snapshots in a directory of the user on Unix.** The base snapshot of `--base` and the staged tree of `--staged` were directories directly in the temp dir. They are now in `fallow-audit-snapshots-<uid>` inside the temp dir, with mode 0700. Fallow does not use that path when it is a link, is not a directory, belongs to another user, or gives access to other users: the audit then prints a warning and stops with exit code 2. The cache sweep and `fallow audit-cache prune` and `remove` also visit the snapshots that earlier versions left in the temp dir. Windows keeps the snapshots in the temp dir, which is already private to the user.
++- **A walk inside a repository applies no `.ignore` file from a directory above the repository top level.** Git already applies no `.gitignore` from above a repository. Before, a `.ignore` file above the top level, for example in the temp dir above an audit base snapshot, could hide files from the analysis. The ignore files between the root and the top level, the global excludes file of Git and their order of precedence do not change. A root inside a nested repository no longer gets the `.ignore` files of the outer repository, because they are above its top level. A walk outside a repository is unchanged.
++- **Module resolution and project discovery in an audit base snapshot stop at the snapshot root.** The lookups of `node_modules`, `package.json`, `tsconfig.json`, Yarn PnP files, lockfiles and workspace roots no longer read the directories above the snapshot, so files there cannot change the base result of `fallow audit`.
++
++### Fixed
++
++- **The audit cache reads its `.sha` and `.last-used` files only when the user owns them.** A file of another user at one of these paths now reads as absent, so the audit rebuilds the snapshot.
+```
+
+**File**: `crates/cli/src/audit_cache_prune.rs` (modified, +17/-9)
+```diff
+@@ -10,7 +10,7 @@ use std::process::ExitCode;
+ 
+ use crate::base_worktree::{
+     CacheMaxAgeSource, ResolvedCacheMaxAge, SweepDecision, SweepEntry, SweepMode, SweepPass,
+-    SweepScope, SweepSizes, log_sweep_entries, resolve_cache_max_age_with_source,
++    SweepReport, SweepScope, SweepSizes, log_sweep_entries, resolve_cache_max_age_with_source,
+     sweep_reusable_caches_with_report,
+ };
+ use crate::report::{format_bytes, plural};
+@@ -50,14 +50,18 @@ pub fn run_audit_cache_prune(opts: &AuditCachePruneOptions<'_>) -> ExitCode {
+         SweepMode::Apply
+     };
+     let cache_dir = project_cache_dir(opts);
+-    let mut report = sweep_reusable_caches_with_report(
+-        opts.root,
+-        resolved.max_age,
+-        &scan_root,
+-        mode,
+-        SweepSizes::Measure,
+-        SweepScope::All,
+-    );
++    let mut report = SweepReport::default();
++    for dir in fallow_engine::audit_snapshot_dir::audit_snapshot_scan_dirs() {
++        let part = sweep_reusable_caches_with_report(
++            opts.root,
++            resolved.max_age,
++            &dir,
++            mode,
++            SweepSizes::Measure,
++            SweepScope::All,
++        );
++        report.entries.extend(part.entries);
++    }
+     report
+         .entries
+         .extend(crate::audit::sweep_base_snapshot_cache(
+@@ -69,6 +73,10 @@ pub fn run_audit_cache_prune(opts: &AuditCachePruneOptions<'_>) -> ExitCode {
+     report
+         .entries
+         .sort_by(|left, right| left.path.cmp(&right.path));
++    // Each scan also visits the Git-registered entries of the repository.
++    report
++        .entries
++        .dedup_by(|left, right| left.path == right.path);
+     log_sweep_entries(&report, mode, resolved.max_age);
+ 
+     let counts = PruneCounts::tally(&report.entries);
+```
+
+**File**: `crates/cli/src/audit_staged.rs` (modified, +1/-1)
+```diff
+@@ -154,7 +154,7 @@ fn staged_worktree_path() -> Option<PathBuf> {
+         .duration_since(SystemTime::UNIX_EPOCH)
+         .ok()?
+         .as_nanos();
+-    Some(std::env::temp_dir().join(format!(
++    Some(crate::base_worktree::ensure_snapshot_dir()?.join(format!(
+         "fallow-audit-base-{}-staged-{nanos}-{seq}",
+         std::process::id()
+     )))
+```
+
+**File**: `crates/cli/src/base_worktree.rs` (modified, +93/-166)
+```diff
+@@ -108,6 +108,7 @@ impl BaseWorktree {
+         base_sha: &str,
+         workspace_patterns: &[String],
+     ) -> Option<Self> {
++        ensure_snapshot_dir()?;
+         let path = reusable_audit_worktree_path(repo_root);
+         let reusable_lock =
+             ReusableWorktreeLock::try_acquire(&path, "falling back to non-reusable worktree")?;
+@@ -204,12 +205,21 @@ fn non_reusable_worktree_path() -> Option<PathBuf> {
+         .duration_since(SystemTime::UNIX_EPOCH)
+         .ok()?
+         .as_nanos();
+-    Some(std::env::temp_dir().join(format!(
++    Some(ensure_snapshot_dir()?.join(format!(
+         "fallow-audit-base-{}-{nanos}-{seq}",
+         std::process::id()
+     )))
+ }
+ 
++/// Create and check the snapshot directory of this user. A refusal gets a
++/// warning that names the directory, because the audit then cannot build its
++/// base snapshot.
++pub fn ensure_snapshot_dir() -> Option<PathBuf> {
++    fallow_engine::audit_snapshot_dir::ensure_audit_snapshot_dir()
++        .map_err(|error| tracing::warn!("{error}"))
++        .ok()
++}
++
+ /// RAII cleanup guard for a freshly-created git worktree directory.
+ ///
+ /// Armed before the `git worktree add` subprocess runs. If the holder returns
+@@ -345,22 +355,32 @@ fn stamp_last_used(reusable_path: &Path, owner_root: Option<&Path>) {
+ fn read_last_used_owner(reusable_path: &Path) -> Option<PathBuf> {
+     const MAX_OWNER_SIDECAR_BYTES: u64 = 4096;
+ 
+-    let sidecar = reusable_worktree_last_used_path(reusable_path);
+-    let metadata = std::fs::symlink_metadata(&sidecar).ok()?;
+-    if !metadata_is_regular_file(&metadata) || metadata.len() > MAX_OWNER_SIDECAR_BYTES {
++    let contents = read_trusted_sidecar(
++        &reusable_worktree_last_used_path(reusable_path),
++        MAX_OWNER_SIDECAR_BYTES,
++    )?;
++    let owner = contents.trim();
++    if owner.is_empty() {
++        return None;
++    }
++    Some(PathBuf::from(owner))
++}
++
++/// Read a sidecar of at most `max_bytes`. A sidecar that is not a regular
++/// file of this user (see [`sidecar_metadata_is_trusted`]) reads as absent:
++/// in a shared temp dir another user can create a file at a sidecar path.
++fn read_trusted_sidecar(sidecar: &Path, max_bytes: u64) -> Option<String> {
++    let metadata = std::fs::symlink_metadata(sidecar).ok()?;
++    if !sidecar_metadata_is_trusted(&metadata) || metadata.len() > max_bytes {
+         return None;
+     }
+     let mut contents = String::new();
+     std::fs::File::open(sidecar)
+         .ok()?
+-        .take(MAX_OWNER_SIDECAR_BYTES)
++        .take(max_bytes)
+         .read_to_string(&mut contents)
+         .ok()?;
+-    let owner = contents.trim();
+-    if owner.is_empty() {
+-        return None;
+-    }
+-    Some(PathBuf::from(owner))
++    Some(contents)
+ }
+ 
+ fn open_or_create_owned_sidecar(path: &Path) -> std::io::Result<std::fs::File> {
+@@ -390,7 +410,24 @@ fn open_or_create_owned_sidecar(path: &Path) -> std::io::Result<std::fs::File> {
+ fn sidecar_metadata_is_trusted(metadata: &std::fs::Metadata) -> bool {
+     use std::os::unix::fs::MetadataExt as _;
+ 
+-    metadata_is_regular_file(metadata) && metadata.uid() == rustix::process::geteuid().as_raw()
++    metadata_is_regular_file(metadata) && metadata.uid() == sidecar_owner_uid()
++}
++
++/// The user that must own a sidecar before fallow trusts it: the effective
++/// user. A test can name another user, because a test cannot create a file
++/// that another user owns.
++#[cfg(unix)]
++fn sidecar_owner_uid() -> u32 {
++    #[cfg(test)]
++    if let Some(uid) = SIDECAR_OWNER_OVERRIDE.with(std::cell::Cell::get) {
++        return uid;
++    }
++    rustix::process::geteuid().as_raw()
++}
++
++#[cfg(all(test, unix))]
++thread_local! {
++    static SIDECAR_OWNER_OVERRIDE: std::cell::Cell<Option<u32>> = const { std::cell::Cell::new(None) };
+ }
+ 
+ #[cfg(not(unix))]
+@@ -550,20 +587,29 @@ fn load_audit_config(
+ /// On Unix the `.lock` sidecar goes with the entry, unlinked under the lock;
+ /// see [`ReusableWorktreeLock`] for why that is race-safe. Windows keeps it.
+ pub fn sweep_old_reusable_caches(repo_root: &Path, max_age: Option<Duration>, quiet: bool) {
+-    sweep_old_reusable_caches_in(repo_root, max_age, quiet, &std::env::temp_dir());
++    let removed = fallow_engine::audit_snapshot_dir::audit_snapshot_scan_dirs()
++        .iter()
++        .map(|scan_root| sweep_scan_root(repo_root, max_age, scan_root))
++        .sum();
++    report_reclaimed_caches(removed, quiet);
+ }
+ 
+ /// Scan-root-injectable body of [`sweep_old_reusable_caches`]. Production
+-/// always passes `std::env::temp_dir()`; tests pass a private per-test
+-/// directory so one test's cross-repo pass never scans (and reclaims)
+-/// another test's fixtures or a developer's real ownerless caches in the
+-/// shared temp dir.
++/// passes each directory of `audit_snapshot_scan_dirs`; tests pass a private
++/// per-test directory so one test's cross-repo pass never scans (and
++/// reclaims) another test's fixtures or a developer's real ownerless caches
++/// in the shared tem
+```
+
+**File**: `crates/cli/src/base_worktree_sha_sidecar.rs` (modified, +4/-14)
+```diff
+@@ -1,11 +1,11 @@
+ //! The `.sha` sidecar of a reusable audit snapshot: the identity of the
+ //! snapshot that readiness compares before a reuse.
+ 
+-use std::io::{Read, Write};
++use std::io::Write;
+ use std::path::{Path, PathBuf};
+ use std::sync::atomic::{AtomicU64, Ordering};
+ 
+-use super::{REUSABLE_SHA_SUFFIX, metadata_is_regular_file, sidecar_path};
++use super::{REUSABLE_SHA_SUFFIX, read_trusted_sidecar, sidecar_path};
+ 
+ /// Sidecar path recording the base SHA a reusable cache entry was
+ /// materialized at. Lives next to the cache directory like the `.last-used` /
+@@ -76,16 +76,6 @@ pub(super) fn read_reusable_sha(path: &Path) -> Option<String> {
+     // newlines take 88 bytes.
+     const MAX_SHA_SIDECAR_BYTES: u64 = 129;
+ 
+-    let sidecar = reusable_worktree_sha_path(path);
+-    let metadata = std::fs::symlink_metadata(&sidecar).ok()?;
+-    if !metadata_is_regular_file(&metadata) || metadata.len() > MAX_SHA_SIDECAR_BYTES {
+-        return None;
+-    }
+-    let mut contents = String::new();
+-    std::fs::File::open(sidecar)
+-        .ok()?
+-        .take(MAX_SHA_SIDECAR_BYTES)
+-        .read_to_string(&mut contents)
+-        .ok()?;
+-    Some(contents.trim().to_owned())
++    read_trusted_sidecar(&reusable_worktree_sha_path(path), MAX_SHA_SIDECAR_BYTES)
++        .map(|contents| contents.trim().to_owned())
+ }
+```
+
+**File**: `crates/cli/src/base_worktree_tests.rs` (added, +177/-0)
+```diff
+@@ -0,0 +1,177 @@
++use super::*;
++
++/// A sidecar that another user owns says nothing about this user's
++/// snapshot, so neither reader returns its text.
++#[cfg(unix)]
++#[test]
++fn sidecar_readers_ignore_a_sidecar_of_another_user() {
++    let tmp = tempfile::tempdir().unwrap();
++    let cache = tmp
++        .path()
++        .join("fallow-audit-base-cache-0000000000000000-root-0000000000000000");
++    std::fs::write(reusable_worktree_sha_path(&cache), "abc\n").unwrap();
++    std::fs::write(reusable_worktree_last_used_path(&cache), "/owner/root\n").unwrap();
++    assert_eq!(read_reusable_sha(&cache).as_deref(), Some("abc"));
++    assert_eq!(
++        read_last_used_owner(&cache),
++        Some(PathBuf::from("/owner/root"))
++    );
++
++    let other_user = rustix::process::geteuid().as_raw().wrapping_add(1);
++    SIDECAR_OWNER_OVERRIDE.with(|owner| owner.set(Some(other_user)));
++    let sha = read_reusable_sha(&cache);
++    let owner = read_last_used_owner(&cache);
++    SIDECAR_OWNER_OVERRIDE.with(|owner| owner.set(None));
++
++    assert_eq!(sha, None);
++    assert_eq!(owner, None);
++}
++
++/// Git prints a top level that ends in a space as it is. Trimming the
++/// space would name the sibling `web`, here a link to another project,
++/// and canonicalizing would follow that link.
++#[cfg(unix)]
++#[test]
++fn git_toplevel_keeps_trailing_blanks_of_the_path() {
++    let tmp = tempfile::tempdir().unwrap();
++    let base = dunce::canonicalize(tmp.path()).unwrap();
++    let repo = base.join("web ");
++    let other = base.join("other-project");
++    std::fs::create_dir_all(&repo).unwrap();
++    std::fs::create_dir_all(&other).unwrap();
++    std::os::unix::fs::symlink("other-project", base.join("web")).unwrap();
++    let init = std::process::Command::new("git")
++        .args(["init", "-q"])
++        .current_dir(&repo)
++        .env("GIT_CONFIG_NOSYSTEM", "1")
++        .env("GIT_CONFIG_GLOBAL", "/dev/null")
++        .env_remove("GIT_DIR")
++        .env_remove("GIT_WORK_TREE")
++        .status()
++        .unwrap();
++    assert!(init.success());
++
++    assert_eq!(git_toplevel(&repo), Some(repo.clone()));
++    assert_eq!(
++        crate::agent_install::resolve_root(&repo.join("."), false),
++        repo
++    );
++}
++
++/// Many threads minting a non-reusable worktree path at the same instant
++/// must each get a distinct path. Before the monotonic counter, concurrent
++/// callers read the same non-monotonic `nanos` and collided, so two parallel
++/// `audit` runs in one process raced on `git worktree add` and one aborted
++/// with a generic error (a flaky exit 2 under parallel unit tests).
++#[test]
++fn non_reusable_worktree_paths_are_unique_under_concurrency() {
++    const N: usize = 64;
++    let barrier = std::sync::Barrier::new(N);
++    let paths = std::sync::Mutex::new(Vec::with_capacity(N));
++    std::thread::scope(|s| {
++        for _ in 0..N {
++            let barrier = &barrier;
++            let paths = &paths;
++            s.spawn(move || {
++                barrier.wait();
++                let path = non_reusable_worktree_path().expect("path should build");
++                paths.lock().unwrap().push(path);
++            });
++        }
++    });
++    let mut paths = paths.into_inner().unwrap();
++    assert_eq!(paths.len(), N);
++    paths.sort();
++    paths.dedup();
++    assert_eq!(paths.len(), N, "non-reusable worktree paths collided");
++}
++
++/// The pid stays the first segment so orphan-sweep parsing keeps working.
++#[test]
++fn non_reusable_worktree_path_pid_is_parseable() {
++    let path = non_reusable_worktree_path().expect("path should build");
++    let name = path.file_name().unwrap().to_str().unwrap();
++    assert!(is_fallow_audit_worktree_path(&path));
++    assert!(!is_reusable_audit_worktree_path(&path));
++    assert_eq!(audit_worktree_pid(name), Some(std::process::id()));
 +}
 +
 +#[test]
-+fn spread_object_with_too_many_keys_is_not_recorded() {
-+    let mut source = String::from("const base = {");
-+    for key in 0..=super::MAX_SPREAD_KEYS {
-+        write!(source, " k{key}: 1,").unwrap();
-+    }
-+    source.push_str(" };\nconst wide = { ...base };\n");
++fn directory_size_bytes_sums_regular_files_recursively() {
++    let temp = tempfile::TempDir::new().expect("temp dir should be created");
++    let root = temp.path().join("cache");
++    std::fs::create_dir_all(root.join("node_modules/dep")).expect("tree should be created");
++    std::fs::write(root.join("a.txt"), vec![0u8; 10]).expect("file should be written");
++    std::fs::write(root.join("node_modules/dep/b.js"), vec![0u8; 32])
++        .expect("nested file should be written");
++    // A gitignore inside the snapshot must NOT hide the mass being
++    // measured (the walk is deliberately ignore-crate-free).
++    std::fs::write(root.join(".gitignore"), "node_modules\n").expect("gitignore should be written");
 +
-+    let (facts, _) = collect_counting(&source);
-+
-+    assert!(keys_of(&facts, "base").is_none());
-+    assert!(keys_of(&facts, "wide").is_none());
++    let size = directory_size_bytes(&root).expect("size walk should succeed");
++    assert_eq!(size, 10 + 32 + "node_modules\n".len() as u64);
++    assert_eq!(
++        directory_size_bytes(&temp.path().join("missing")),
++        None,
++        "an absent directory reports no size",
++    );
 +}
++
++#[cfg(unix)]
++#[test]
++fn directory_size_bytes_never_follows_symlinks() {
++    let temp = tempfile::TempDir::new().expect("temp 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5496** (2026-11-28): fix(mcp): end a code mode snippet near its time limit in every case (@BartWaardenburg)
-- **PR #5494** (2026-11-28): perf(config): compile a config glob in validation only when it can fail (@BartWaardenburg)
-- **PR #5492** (2026-11-28): fix: bound cycle listing, config hash, source map and cloud answer work (@BartWaardenburg)
-- **PR #5491** (2026-11-28): feat(mutation): report the cost of wide survivor retries and order retries under a budget (@BartWaardenburg)
-- **PR #5490** (2026-11-28): perf(discover): check the probe scope once per root and directory (@BartWaardenburg)
-- **PR #5489** (2026-11-28): fix(fix): apply scope flags and keep the edits of a fix valid (@BartWaardenburg)
+- **PR #5539** (2026-11-29): perf(mutation): use each core of a small machine by default (@BartWaardenburg)
+- **PR #5536** (2026-11-29): fix(mutation): keep a test file that reads a changed export through this (@BartWaardenburg)
+- **PR #5531** (2026-11-29): perf(mutation): settle a timeout with a fast control run and no retry (@BartWaardenburg)
+- **PR #5525** (2026-11-29): chore(deps): update curve25519-dalek to 5.1.0 (@BartWaardenburg)
+- **PR #5523** (2026-11-29): perf(core): classify the arguments of a script command once (@BartWaardenburg)
+- **PR #5521** (2026-11-29): fix: close LSP, telemetry and mutation journal races (@BartWaardenburg)
 
 ---
 
@@ -1776,21 +1975,27 @@ include
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): end a code mode snippet near its time limit in every case
+## X. close crash, signal and race gaps in caches, watch, MCP and fix
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/fix-model-checked-state-machines.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4258eab3`: mcp): end a code mode snippet near its time limit in every case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ffdec188`: close crash, signal and race gaps in caches, watch, MCP and fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-model-checked-state-machines.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-              - 'crates/mcp/src/tools/code_mode_worker.rs'
+### Fixed
+
+- **`fallow audit` no longer compares against a wrong base commit when another audit holds the base snapshot.** The one-time snapshot of that case checked out the base ref again, not the SHA of the cache key. A fetch between the two steps gave a snapshot of another commit, and the cache then kept that result under the old SHA. The snapshot now checks out the SHA.
+- **`fallow audit` no longer reuses a base snapshot that a cache removal left half deleted.** The removal now deletes the readiness mark of the snapshot first, so a removal that stops part way leaves an entry that the next audit builds again.
+- **`fallow watch` runs again after the kernel drops file events.** An event queue overflow, for example during a large `git checkout` or `npm install`, gave one rescan event without paths, and the watch kept the old results. A rescan event now starts an analysis.
+- **`fallow watch` runs again when a nested `.gitignore` or `.git/info/exclude` changes.** Discovery reads these files, but the watch reacted only to the root `.gitignore`.
+- **The MCP server no longer leaves a CLI process running after the client disconnects.** The server now ends the process tree of each call th
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1800,7 +2005,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4258eab3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ffdec188` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -14499,3 +14499,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-11-30T00:18:19.155Z |
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `3909be99` | Multi-dimensional audit evidence | 2026-11-30T00:18:27.448Z |
 | `learn-dom-d-ce27dbb4` | `project://hf-ai-sage-gigaam-v4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | 2026-11-30T00:19:08.130Z |
+| `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-11-30T00:28:09.845Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `0c0dee79` | Multi-dimensional audit evidence | 2026-11-30T00:28:11.591Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `cb647dff` | Multi-dimensional audit evidence | 2026-11-30T00:28:17.504Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `a691745e` | Multi-dimensional audit evidence | 2026-11-30T00:28:21.819Z |

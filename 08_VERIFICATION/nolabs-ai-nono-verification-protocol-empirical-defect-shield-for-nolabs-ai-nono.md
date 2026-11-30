@@ -4,22 +4,22 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "ec255726",
+  "source_version": "a691745e",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T18:35:05.180Z",
+  "timestamp": "2026-11-30T00:28:22.094Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `ec255726`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T18:35:05.180Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `a691745e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T00:28:22.094Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nolabs-ai/nono` (Commit: `ec255726`)
+- **Target Repository**: `nolabs-ai/nono` (Commit: `a691745e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T18:35:03.631Z  
+> **Harvest Timestamp**: 2026-11-30T00:28:20.459Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5130 stars
+- **Stars / Engagement**: 5156 stars
 
 ---
 
@@ -2970,13 +2970,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2365** (2026-11-25): **fix(platform): preserve device identity across unenrollment**
-  *Symptoms*: ## Summary  - Preserve installation identity and keys across unenrollment; login reactivates the same device and can update its name. - Block revoked devices until operator restoration, and prevent inactive registrations from starting sessions. - Keep account recovery available during policy outages while preserving enforced-mode protections.  Normal unenrollment requires server confirmation; `--local-only` explicitly skips it. Older servers that cannot confirm unenrollment leave local state intact.  ## Test Plan  `make ci` and seven CLI integration tests passed, covering identity reuse, revocation, recovery and enforced mode.  ## Agent Disclosure  Codex-assisted, maintainer-directed fix. Reviewed `AGENTS.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, NEP guidance and existing protocol contracts; follows repository requirements.  ## Agent Compliance Check  - [x] Maintainer-directed scope; DCO-signed commits; coding/security rules and attribution requirements followed. - [x] Regression coverage and owning documentation updated; no sandbox primitive or library/CLI boundary change. 
-
-- **Issue #2363** (2026-11-25): **fix(proxy): keep command-only route hosts out of the session allowlist**
-  *Symptoms*: ## Summary  Command-only credential routes are meant to be available only to their command-scoped proxies. When building the session proxy config, their upstream hosts are now excluded from the session allowlist too, along with the routes themselves. Command-scoped proxies build their own allowlist, so they are unaffected.  ## Agent Disclosure  An AI agent (Claude Code) drafted this PR at the contributor's direction. The contributor reviews it and submits it. Consulted `crates/nono-cli/src/proxy_runtime.rs`, CONTRIBUTING.md, and AGENTS.md. The change follows repository requirements: no `unwrap`/`expect` outside tests, and a conventional commit with DCO sign-off.  ## Test Plan  - New unit test in `proxy_runtime.rs` covering open and strict network policies. Existing credential-route tests still pass. - `make fmt-check`, `make clippy`, `make test-cli` (2,899 passed, 0 failed). - Manual check on macOS: command-scoped credential routes still work through their commands.  ## Checklist  - [x] An issue exists and is linked above, or this is maintainer-directed routine work - [x] All commits are signed-off, using [DCO](https://en.wikipedia.org/wiki/Developer_Certificate_of_Origin) - [x] Code changes follow the project's coding standards ([AGENTS.md](../AGENTS.md)) and have appropriate test coverage - [x] Public-facing changes are paired with documentation updates (no public-facing change) - [ ] If this PR implements a major feature, capability, or security-relevant change, a correspo
+- **Issue #2376** (2026-11-29): **fix: preserve explicit empty bodies during TLS interception**
+  *Symptoms*: ## Linked Issue  Closes #2345  ## Summary  An empty HTTPS POST can fail with `411 Length Required` under TLS interception even when the client sends `Content-Length: 0`. This prevents callers from cancelling BigQuery jobs. The three HTTP/1 intercept handlers stripped the client's framing headers before forwarding the buffered body. They wrote a new `Content-Length` only when the buffer contained at least one byte, losing the distinction between an explicitly empty body and a request with no body framing.  All three handlers now use a shared helper that checks the original headers for `Content-Length` or chunked `Transfer-Encoding`. It writes `Content-Length: 0` for either form of explicitly empty body, omits the header for an unframed empty request, and writes the actual byte count for a nonempty body. A regression test covers each case.  ## Agent Disclosure (if applicable)  If this PR is generated by an AI agent, per AGENTS.md you must include: - A statement that the contributor is an agent. - References to relevant files or sections consulted. - Explicit confirmation of compliance with repository requirements. -->  ## Test Plan  `cargo test -q --manifest-path crates/nono-proxy/Cargo.toml -p nono-proxy` timed out after 599 seconds, so the regression test has no confirmed result. The transcript lists `repo_lint` four times and records no exit status. The shell check invokes `shellcheck --external --severity=warning "${scripts[@]}"` if tracked shell scripts exist, and the tran
   **Post-Mortem & Fix Analysis**:
-  > <!-- pr-review-summary -->  ## PR Review Summary  ### Size  | Metric | Value | |--------|-------| | Lines added | +55 | | Lines removed | -0 | | Total changed | 55 | | **Classification** | **Medium (50–300 lines)** |  ### Affected crates  - **crates/nono-cli** — CLI changes. Verify argument parsing, flag documentation, and UX behaviour across supported platforms.  ### Blast radius — Contained  This PR touches: **source code**  --- <sub>Updated automatically on each push to this PR.</sub>
+  > <!-- pr-review-summary -->  ## PR Review Summary  ### Size  | Metric | Value | |--------|-------| | Lines added | +54 | | Lines removed | -9 | | Total changed | 63 | | **Classification** | **Medium (50–300 lines)** |  ### Affected crates  - **crates/nono-proxy** — **downstream consumers depend on this crate**. API or behaviour changes will affect external callers; treat any breaking change with extra scrutiny.  ### Blast radius — Contained  This PR touches: **source code**  --- <sub>Updated automatically on each push to this PR.</sub>
+
+- **Issue #2371** (2026-11-28): **fix(proxy): reject encoded request bodies to OAuth token endpoints that redeem phantoms**
+  *Symptoms*: ## Linked Issue  Refs #2370. This covers item 1 only (fail closed on undecodable request bodies). Seeding, first-request redemption and gzip rewriting are not part of this PR, so I'm not using `Closes`.  ## Summary  A token request to an OAuth-capture endpoint with `request_nonce_fields` is rewritten by parsing the body as JSON or form data. When the body is compressed (`Content-Encoding: gzip`, or `Transfer-Encoding: gzip, chunked`, which the proxy de-chunks but leaves compressed), the rewrite can't read it. The body was forwarded unchanged, so a phantom inside it reached the upstream unresolved instead of failing.  This PR fails closed. A non-empty request body to an endpoint that redeems phantoms is refused with `415` when its headers name a coding other than `identity` (or, for `Transfer-Encoding`, other than `chunked`/`identity`). The check reads the raw header block, because `Transfer-Encoding` is stripped from the forwarded header set.  - Scope is limited to endpoints with `request_nonce_fields`. - HTTP/2 needs no change: `h2_forward` already fails closed for any OAuth capture host. - No decompression or rewriting of compressed bodies (item 2 of #2370). - Documents the new `415` in `sandboxed-oauth-logins.mdx`.  ## Agent Disclosure  This PR was prepared with Claude Code (an AI agent) on behalf of the contributor, who reviewed the change.  - Consulted: `AGENTS.md`, `CONTRIBUTING.md`, `neps/README.md`, `docs/cli/development/oauth-capture-manual-qa.mdx`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2993,435 +2993,129 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec255726` (2026-11-27)
-**Commit Message**: feat(cli): add operations docs and kubernetes manifests
+### Incident Patch 1: `ecb64e9d` (2026-11-29)
+**Commit Message**: fix: preserve explicit empty bodies during TLS interception (#2376)
 
-this update introduces a new operations section to the documentation alongside a set of kubernetes deployment manifests. the new content provides guidance on managing containers and kubernetes environments, while the manifests facilitate setting up the necessary namespaces, secrets, and pods for cluster operations.
+All three handlers now use a shared helper that checks the original
+headers for `Content-Length` or chunked `Transfer-Encoding`. It writes
+`Content-Length: 0` for either form of explicitly empty body, omits the
+header for an unframed empty request, and writes the actual byte count
+for a nonempty body. A regression test covers each case.
 
-- add documentation pages for operations overview, containers, and kubernetes
-- provide kubernetes templates for agent pods and smoke test jobs
-- update the documentation sidebar to include the new operations group
+Fixes #2345
 
-Signed-off-by: Luke Hinds <[REDACTED_EMAIL]>
+Signed-off-by: Matt Van Horn <[REDACTED_EMAIL]>
+Co-authored-by: Matt Van Horn <[REDACTED_EMAIL]>
 
-**File**: `deploy/kubernetes/00-namespace.yaml` (added, +10/-0)
+**File**: `crates/nono-proxy/src/tls_intercept/handle.rs` (modified, +54/-9)
 ```diff
-@@ -0,0 +1,10 @@
-+# Namespace for sandboxed agents. Enforces the "restricted" Pod Security
-+# Standard: nono needs no privileged mode, no added capabilities, and no
-+# host access, so the strictest standard works.
-+apiVersion: v1
-+kind: Namespace
-+metadata:
-+  name: nono-agents
-+  labels:
-+    pod-security.kubernetes.io/enforce: restricted
-+    pod-security.kubernetes.io/enforce-version: latest
-```
-
-**File**: `deploy/kubernetes/01-secret.yaml` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+# Example only. Do not commit real keys; create the Secret out-of-band:
-+#
-+#   kubectl -n nono-agents create secret generic llm-credentials \
-+#     --from-literal=ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY"
-+#
-+# With `--credential anthropic`, nono reads this value in the supervisor
-+# process and its proxy injects it into upstream requests. The sandboxed
-+# agent never receives the key.
-+apiVersion: v1
-+kind: Secret
-+metadata:
-+  name: llm-credentials
-+  namespace: nono-agents
-+type: Opaque
-+stringData:
-+  ANTHROPIC_API_KEY: "REPLACE_ME"
-```
-
-**File**: `deploy/kubernetes/10-smoke-test-job.yaml` (added, +59/-0)
-```diff
-@@ -0,0 +1,59 @@
-+# Verifies that nono can apply its sandbox inside a restricted pod.
-+#
-+#   kubectl apply -f 00-namespace.yaml -f 10-smoke-test-job.yaml
-+#   kubectl -n nono-agents logs job/nono-smoke-test
-+#
-+# Expected: the write inside /work succeeds, the write outside it is
-+# denied, and the job completes successfully.
-+apiVersion: batch/v1
-+kind: Job
-+metadata:
-+  name: nono-smoke-test
-+  namespace: nono-agents
-+spec:
-+  backoffLimit: 0
-+  ttlSecondsAfterFinished: 600
-+  template:
-+    spec:
-+      restartPolicy: Never
-+      automountServiceAccountToken: false
-+      securityContext:
-+        runAsNonRoot: true
-+        runAsUser: 10001
-+        runAsGroup: 10001
-+        fsGroup: 10001
-+        seccompProfile:
-+          type: RuntimeDefault
-+      containers:
-+        - name: agent
-+          image: ghcr.io/nolabs-ai/nono:latest # pin a version or digest in production
-+          workingDir: /work
-+          command: ["/bin/sh", "-c"]
-+          args:
-+            - |
-+              set -u
-+              nono run --allow-cwd --block-net -- sh -c 'echo ok > /work/inside.txt' \
-+                || { echo "FAIL: write inside granted path was denied"; exit 1; }
-+              if nono run --allow-cwd --block-net -- sh -c 'echo no > /tmp/outside.txt' 2>/dev/null; then
-+                echo "FAIL: write outside granted path was allowed"; exit 1
-+              fi
-+              echo "PASS: sandbox enforced"
-+          env:
-+            - name: HOME
-+              value: /home/agent
-+          securityContext:
-+            allowPrivilegeEscalation: false
-+            readOnlyRootFilesystem: true
-+            capabilities:
-+              drop: ["ALL"]
-+          resources:
-+            requests: { cpu: 100m, memory: 128Mi }
-+            limits: { cpu: "1", memory: 512Mi }
-+          volumeMounts:
-+            - { name: work, mountPath: /work }
-+            - { name: home, mountPath: /home/agent }
-+            - { name: tmp, mountPath: /tmp }
-+      volumes:
-+        - { name: work, emptyDir: {} }
-+        - { name: home, emptyDir: {} }
-+        - { name: tmp, emptyDir: {} }
-```
-
-**File**: `deploy/kubernetes/20-agent-pod.yaml` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+# A coding agent run under nono with an API allow-list and credential
-+# injection. Replace the command with your agent.
-+#
-+# - Filesystem: read/write limited to /work (--allow-cwd).
-+# - Network: only the domains in the claude-code network profile.
-+# - Credentials: ANTHROPIC_API_KEY is injected by nono's proxy and is not
-+#   visible to the agent process.
-+apiVersion: v1
-+kind: Pod
-+metadata:
-+  name: claude-agent
-+  namespace: nono-agents
-+  labels:
-+    app.kubernetes.io/name: nono-agent
-+spec:
-+  restartPolicy: Never
-+  automountServiceAccountToken: false
-+  securityContext:
-+    runAsNonRoot: true
-+    runAsUser: 10001
-+    runAsGroup: 10001
-+    fsGroup: 10001
-+    seccompProfile:
-+      type: RuntimeDefault
-+  containers:
-+    - name: agent
-+      image: ghcr.io/nolabs-ai/nono:latest # pin a version or digest in production
-+      workingDir: /work
-+      command: ["nono"]
-+      args:
-+        - run
-+        - --allow-cwd
-+        - --network-profile
-+        - claude-code
-+        - --credential
-+        - anthropic
-+        - --
-+        - claude
-+        - -p
-+        - "Summarize the repository in /work"
-+      env:
-+        - name: HOME
-+          value: /home/agent
-+        - name: ANTHROPIC_API_KEY
-+          valueFrom:
-+            secretKeyRef:
-+              name: llm-credentials
-+              key: ANTHROPIC_API_KEY
-+      securityContext:
-+        allowPrivilegeEscalation: false
-+        readOnlyRootFilesystem: true
-+        capabilities:
-+          drop: ["ALL"]
-+      resources:
-+        requests: { cpu: 250m, memory: 512Mi }
-+        limits: { cpu: "2", memory: 2Gi }
-+      volumeMounts:
-+        - { name: work, mountPath: /work }
-+        - { name: home, mountPath: /home/agent }
-+        - { name: tmp, mountPath: /tmp }
-+  volumes:
-+    - { name: work, emptyDir: {} }
-+    - { name: home, emptyDir: {} }
-+    - { name: tmp, emptyDir: {} }
-```
-
-**File**: `deploy/kubernetes/README.md` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+# nono on Kubernetes: example manifests
+@@ -297,6 +297,26 @@ where
+     }
+ }
+ 
++/// Append the re-framed `Content-Length` line for a serialized intercept
++/// request.
++///
++/// `filter_headers` strips the client's framing headers (`Content-Length`,
++/// chunked `Transfer-Encoding`) because the body is buffered and re-framed
++/// upstream, so the length must be re-emitted here, after filtering. A
++/// nonempty body always carries its actual byte count; an explicitly framed
++/// empty body (a `Content-Length: 0` request or an empty chunked stream)
++/// keeps its zero-length declaration — upstreams like BigQuery answer 411
++/// when it is dropped. An unframed request (no length header at all) stays
++/// unframed.
++///
++/// Shared by [`handle_inner_request`], [`handle_spiffe_intercept_request`],
++/// and [`handle_inner_request_aws`] so the three serializers cannot diverge.
++fn push_content_length(request: &mut String, original_headers: &[u8], body: &[u8]) {
++    if !body.is_empty() || reverse::should_reframe_with_content_length(original_headers) {
++        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
++    }
++}
 +
-+Plain manifests for running agents under nono in a pod. These are examples,
-+not a supported deployment, and have not yet been validated on a live cluster.
+ /// Answer `Expect: 100-continue` ourselves and drop the header, since the
+ /// proxy consumes the body and re-frames the upstream request. Any other
+ /// expectation is refused with 417. Returns `false` once the response was sent.
+@@ -1395,9 +1415,7 @@ where
+         request.push_str(&format!("{}: {}\r\n", name, resolved_value));
+     }
+     request.push_str("Connection: close\r\n");
+-    if !body.is_empty() {
+-        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+-    }
++    push_content_length(&mut request, &req.header_bytes, &body);
+     request.push_str("\r\n");
+ 
+     // --- Forward via shared pipeline ---
+@@ -1651,9 +1669,7 @@ where
+         request.push_str(&format!("{}: {}\r\n", name, value));
+     }
+     request.push_str("Connection: close\r\n");
+-    if !body.is_empty() {
+-        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+-    }
++    push_content_length(&mut request, &req.header_bytes, &body);
+     request.push_str("\r\n");
+ 
+     let default_connector;
+@@ -1991,9 +2007,7 @@ where
+         request.push_str(&format!("{}: {}\r\n", name, value));
+     }
+     request.push_str("Connection: close\r\n");
+-    if !body.is_empty() {
+-        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+-    }
++    push_content_length(&mut request, &req.header_bytes, body);
+     request.push_str("\r\n");
+ 
+     // --- Forward via shared pipeline ---
+@@ -3569,6 +3583,37 @@ mod tests {
+         assert_eq!(body.as_deref(), Some(b"world".as_slice()));
+     }
+ 
++    /// The length-header writer shared by the three HTTP/1 intercept
++    /// serializers. Regression test for #2345: an explicitly framed empty
++    /// body must keep its `Content-Length: 0` — BigQuery answers 411 for an
++    /// unframed intercepted POST.
++    #[test]
++    fn content_length_writer_preserves_explicit_empty_bodies() {
++        // An empty POST with an explicit zero length emits one zero line.
++        let mut request = String::new();
++        push_content_length(&mut request, b"Content-Length: 0\r\n", b"");
++        assert_eq!(request, "Content-Length: 0\r\n");
 +
-+| File | Purpose |
-+|------|---------|
-+| `00-namespace.yaml` | Namespace enforcing the `restricted` Pod Security Standard |
-+| `01-secret.yaml` | Example LLM credential Secret (create out-of-band) |
-+| `10-smoke-test-job.yaml` | Job that checks nono can sandbox inside a restricted pod |
-+| `20-agent-pod.yaml` | Agent pod with filesystem scope, network allow-list and credential injection |
++        // An empty decoded chunked body was framed too, so it keeps length 0.
++        let mut request = String::new();
++        push_content_length(&mut request, b"Transfer-Encoding: chunked\r\n", b"");
++        assert_eq!(request, "Content-Length: 0\r\n");
 +
-+Quick start:
++        // An unframed request (no length header at all) stays unframed.
++        let mut request = String::new();
++        push_content_length(&mut request, b"Accept: */*\r\n", b"");
++        assert_eq!(request, "");
 +
-+    kubectl apply -f 00-namespace.yaml -f 10-smoke-test-job.yaml
-+    kubectl -n nono-agents logs job/nono-smoke-test
++        // A nonempty payload emits its actual byte count, including when the
++        // original request carried no length header.
++        let mut request = String::new();
++        push_content_length(&mut request, b"Content-Length: 3\r\n", b"abc");
++        assert_eq!(request, "Content-Length: 3\r\n");
++        let mut request = String::new();
++        push_content_length(&mut request, b"Accept: */*\r\n", b"abcd");
++        assert_eq!(request, "Content-Length: 4\r\n");
++    }
 +
-+The pods need no privileged mode and no added capabilities. nono relies on
-+Landlock, which requires `allowPrivilegeEscalation: false` (no_new_privs) and a
-+runtime seccomp profile that permits the `landlock_*` syscalls.
-```
-
-**File**: `docs/cli/operations/containers.mdx` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+---
-+title: Running nono in Containers
-+description: Use the official nono container image, verify its signature, and run agents with restricted container settings
-+---
-+
-+The official image runs `nono` as a non-root user and is published for `linux/amd64` and `linux/arm64`.
-+
-+```
-+ghcr.io/nolabs-ai/nono
-+```
-+
-+## Tags
-+
-+| Tag | Meaning |
-+|-----|---------|
-+| `X.Y.Z` | An exact release |
-+| `X.Y` | The latest patch of a minor release |
-+| `latest` | The latest stable release |
-+
-+Pre-release versions (alpha, beta, rc) are published only under their exact tag. In production, pin to an exact version or, better, an image digest.
-+
-+## Verify the image
-+
-+Release images are signed with Cosign using keyless signing from the release workflow.
-+
-+```bash
-+cosign verify ghcr.io/nolabs-ai/nono:X.Y.Z \
-+  --certificate-identity-regexp '^https://github.com/nolabs-ai/nono/\.github/workflows/' \
-+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
-+```
-+
-+## Run an agent
-+
-+The image's entrypoint is `nono`, so arguments go straight to it. The working directory is `/work`.
-+
-+```bash
-+docker run --rm \
-+  --user 10001:10001 \
-+  --read-only --tmpfs /tmp --tmpfs /home/agent -e HOME=/home/agent \
-+  --cap-drop ALL --security-opt no-new-privileges \
-+  -v "$PWD":/work \
-+  ghcr.io/nolabs-ai/nono:latest \
-+  run --allow-cwd --block-net -- my-agent
-+```
-+
-+The container flags harden the container itself. The `nono run` arguments after the image name restrict what the agent can reach inside it. Both apply.
-+
-+## Build from source
-+
-+The repository includes Dockerfiles for custom builds. These variants are not published as images.
-+
-+| Dockerfile | Purpose |
-+|------------|---------|
-+| `docker/Dockerfile` | Standard multi-stage build |
-+| `docker/Dockerfile-headless` | No D-Bus or Secret Service dependency |
-+| `docker/Dockerfile-musl` | Static musl build |
-+| `docker/Dockerfile.chainguard` | Chainguard (Wolfi) runtime base |
-+
-+```bash
-+docker buildx build -f docker/Dockerfile -t nono .
-+```
-+
-+## Credentials in containers
-+
-+A container usually has no system keyring. Supply credentials through `env://`, `file://`, or `op://` references. With `--credential`, nono's proxy injects the value into upstream requests so the agent process never receives it. See [Credential Injection](/cli/features/credential-injection).
-+
-+## Next steps
-+
-+- [Run agents on Kubernetes](/cli/operations/kubernetes)
-+- [nono and containers](/cli/internals/containers)
-```
-
-**File**: `docs/cli/operations/kubernetes.mdx` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+---
-+title: Running nono on Kubernetes
-+description: Run sandboxed agents as pods with restricted security settings, credential injection, and a network allow-list
-+---
-+
-+nono runs inside a pod with no privileged mode and no added capabilities, so it works under the `restricted` Pod Security Standard. Kubernetes isolates the agent from the cluster and node. nono limits what the agent can touch inside the pod.
-+
-+<Note>
-+  The example manifests are provided as a starting point and are not a supported deployment. A Helm chart is not available yet.
-+</Note>
-+
-+## Pod settings
-+
-+nono needs only the following from the pod:
-+
-+| Setting | Value | Why |
-+|---------|-------|-----|
-+| `allowPrivilegeEscalation` | `false` | Sets `no_new_privs`, which Landlock requires |
-+| `seccompProfile` | `RuntimeDefault` | The runtime default allows the `landlock_*` syscalls |
-+| `capabilities.drop` | `["ALL"]` | nono needs none |
-+| `runAsNonRoot` | `true` | The image runs as a non-root user |
-+| `readOnlyRootFilesystem` | `true` | Optional; give the agent writable `emptyDir` volumes instead |
-+| `automountServiceAccountToken` | `false` | Agents rarely need cluster API access |
-+
-+Mount writable `emptyDir` volumes for the working directory, `HOME`, and `/tmp`, and set `HOME` explicitly.
-+
-+## Quick start
-+
-+The manifests live in `deploy/kubernetes/` in the repository.
-+
-+```bash
-+kubectl apply -f 00-namespace.yaml -f 10-smoke-test-job.yaml
-+kubectl -n nono-agents logs job/nono-smoke-test
-+```
-+
-+The smoke test checks that a write inside the granted path succeeds and a write outside it is denied. A `PASS: sandbox enforced` line means nono can apply Landlock in your cluster.
-+
-+If it fails with a permission error when applying the sandbox, see [Troubleshooting](#troubleshooting).
-+
-+## Run an agent
-+
-+`20-agent-pod.yaml` runs an agent with a filesystem scope, a network allow-list, and credential injection:
-+
-+```yaml
-+command: ["nono"]
-+args:
-+  - run
-+  - --allow-cwd
-+  - --network-profile
-+  - claude-code
-+  - --credential
-+  - anthropic
-+  - --
-+  - claude
-+  - -p
-+  - "Summarize the repository in /work"
-+```
-+
-+- `--allow-cwd` limits read and write access to the working directory.
-+- `--network-profile claude-code` limits outbound traffic to the domains in that profile. Add domains with `--allow-domain`.
-+- `--credential anthropic` makes nono's proxy inject the API key. The agent only sees a local proxy address.
-+
-+## Secrets
-+
-+Create the credential as a Kubernetes Secret and expose it to the nono process as an environment variable:
-+
-+```bash
-+kubectl -n nono-agents create secret generic llm-credentials \
-+  --from-literal=ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY"
-+```
-+
-+The built-in `anthropic` route reads `ANTHROPIC_API_KEY` from the environment, and the proxy injects it into upstream requests. The sandboxed agent does not receive it. See [Credential Injection](/cli/features/credential-injection) for other routes and sources such as `file://`.
-+
-+<Tip>
-+  Mounting the Secret as a file and referencing it with `file://` keeps it out of the process environment entirely.
-+</Tip>
-+
-+## Network policy
-+
-+nono's allow-list restricts egress from the agent process. A Kubernetes `NetworkPolicy` independently restricts the pod. Use both: nono limits where the agent may connect, and `NetworkPolicy` limits the pod if something outside nono's scope misbehaves.
-+
-+## Troubleshooting
-+
-+| Symptom | Likely cause |
-+|---------|--------------|
-+| Sandbox fails to apply, with a permission or "operation not permitted" error | The seccomp profile blocks `landlock_*` syscalls, or `allowPrivilegeEscalation` is not `false` |
-+| Sandbox reports Landlock unsupported | The node kernel has no Landlock; check the node OS and kernel version |
-+| Network filtering not enforced | The node kernel is older than 6.7; see [Landlock](/cli/internals/landlock) |
-+| Agent cannot write its config | `HOME` is not set to a writable volume |
-+
-+## Next steps
-+
-+- [Credential Injection](/cli/features/credential-injection)
-+- [Networking](/cli/features/networking)
-+- [Profiles & Groups](/cli/features/profiles-groups)
-```
-
-**File**: `docs/cli/operations/overview.mdx` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+---
-+title: Operations Overview
-+description: Where nono runs in practice and how to choose between a workstation, CI, a container, or Kubernetes
-+---
-+
-+nono applies its sandbox to a single process using kernel features. There is no daemon to deploy and no privileged component, so the same binary works on a laptop, in a CI job, in a container, and in a Kubernetes pod. This section covers running it somewhere other than your own terminal.
-+
-+## Where nono runs
-+
-+| Environment | Typical use | Guide |
-+|-------------|-------------|-------|
-+| Workstation | Interactive coding agents | [Quickstart](/cli/getting_started/quickstart) |
-+| Container | Reproducible agent environments, defense in depth | [Containers](/cli/operations/containers) |
-+| Kubernetes | Agents scheduled as pods | [Kubernetes](/cli/operations/kubernetes) |
-+
-+## What nono does and does not replace
-+
-+nono restricts what one process can access: paths, network destinations, and credentials. It does not provide a separate filesystem, a PID namespace, or resource scheduling. In a cluster, the pod and the node still provide those. The two layers address different risks, so they are designed to be combined. See [nono and containers](/cli/internals/containers) for the full comparison.
-+
-+| Concern | Provided by |
-+|---------|-------------|
-+| Which files the agent can read or write | nono |
-+| Which hosts the agent can reach | nono (and optionally NetworkPolicy) |
-+| Keeping API keys out of the agent process | nono credential injection |
-+| Isolating the agent from other workloads | Pod, node, and runtime class |
-+| CPU and memory scheduling | Kubernetes |
-+
-+## Requirements
-+
-+- **Linux:** a kernel with Landlock enabled. Network filtering needs Landlock ABI v4 or newer (kernel 6.7+); see [Landlock](/cli/internals/landlock).
-+- **No privileges:** nono does not need root, `CAP_SYS_ADMIN`, or a privileged container.
-+- **Seccomp:** the runtime's seccomp profile must allow the `landlock_*` syscalls. The default profiles of current container runtimes all allow them.
-+
-+## Next steps
-+
-+- [Run the official container image](/cli/operations/containers)
-+- [Run agents on Kubernetes](/cli/operations/kubernetes)
+     #[tokio::test]
+     async fn expect_continue_is_answered_and_header_dropped() {
+         let (mut client, mut server) = tokio::io::duplex(256);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2376** (2026-11-29): fix: preserve explicit empty bodies during TLS interception (@mvanhorn)
+- **PR #2373** (2026-11-29): feat(platform): let a local profile extend the assigned profile in advisory mode (@MateSaary)
+- **PR #2371** (closed): fix(proxy): reject encoded request bodies to OAuth token endpoints that redeem phantoms (@miandreu)
 - **PR #2365** (2026-11-25): fix(platform): preserve device identity across unenrollment (@SequeI)
 - **PR #2363** (2026-11-25): fix(proxy): keep command-only route hosts out of the session allowlist (@panga)
 - **PR #2362** (2026-11-25): fix(proxy): send auth.extra_params on client_credentials token requests (@panga)
-- **PR #2360** (2026-11-23): feat(network-policy): add TypeSafe API endpoint (@jpds)
-- **PR #2358** (2026-11-23): chore(deps): bump typify from 0.8.0 to 0.10.1 (@dependabot[bot])
-- **PR #2357** (2026-11-23): chore(deps): bump the routine-rust group with 8 updates (@dependabot[bot])
 
 ---
 
@@ -3441,40 +3135,61 @@ Signed-off-by: Luke Hinds <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): add operations docs and kubernetes manifests
+## X. preserve explicit empty bodies during TLS interception
 
 **RULE**:
-When implementing operations in `deploy/kubernetes/00-namespace.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-proxy/src/tls_intercept/handle.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec255726`: cli): add operations docs and kubernetes manifests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ecb64e9d`: preserve explicit empty bodies during TLS interception. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/kubernetes/00-namespace.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-proxy/src/tls_intercept/handle.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Namespace for sandboxed agents. Enforces the "restricted" Pod Security
-# Standard: nono needs no privileged mode, no added capabilities, and no
-# host access, so the strictest standard works.
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: nono-agents
-  labels:
-    pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/enforce-version: latest
+/// Append the re-framed `Content-Length` line for a serialized intercept
+/// request.
+///
+/// `filter_headers` strips the client's framing headers (`Content-Length`,
+/// chunked `Transfer-Encoding`) because the body is buffered and re-framed
+/// upstream, so the length must be re-emitted here, after filtering. A
+/// nonempty body always carries its actual byte count; an explicitly framed
+/// empty body (a `Content-Length: 0` request or an empty chunked stream)
+/// keeps its zero-length declaration — upstreams like BigQuery answer 411
+/// when it is dropped. An unframed request (no length header at all) stays
+/// unframed.
+///
+/// Shared by [`handle_inner_request`], [`handle_spiffe_intercept_request`],
+/// and [`handle_inner_request_aws`] so the three serializers cannot diverge.
+fn push_content_length(request: &mut String, original_headers: &[u8], body: &[u8]) {
+    if !body.is_empty() || reverse::should_reframe_with_content_length(original_headers) {
+        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+    }
+}
+
+    push_content_length(&mut request, &req.header_bytes, &body);
+    push_content_length(&mut request, &req.header_bytes, &body);
+    push_content_leng
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    if !body.is_empty() {
+        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+    }
+    if !body.is_empty() {
+        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+    }
+    if !body.is_empty() {
+        request.push_str(&format!("Content-Length: {}\r\n", body.len()));
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec255726` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ecb64e9d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

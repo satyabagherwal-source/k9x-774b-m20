@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T00:19:10.680Z",
+  "last_updated": "2026-11-30T00:28:28.418Z",
   "total_records": 2987,
   "domains": {
     "A": {
@@ -9738,8 +9738,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "be56096c9b52dfbf92e9805248875903e7ca5b14f9301bfffe7a025156685a5a",
-      "created_at": "2026-11-27T18:35:05.384Z"
+      "content_hash": "78c44bd16e9da3bd98e9802c3e5e78eff142165875a3658ba48127fb4ea0f18a",
+      "created_at": "2026-11-30T00:28:22.318Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -21551,8 +21551,8 @@
       "title": "Quality & Verification Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-thaw-app-thaw-quality-verification-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "87692ae2edc89b6209872e0b82035630c01beddc185b3b8c2d05788ec6f68740",
-      "created_at": "2026-11-15T09:49:56.638Z"
+      "content_hash": "823464e1a8de8da7a775f65223f0761e09c90cdfb78ddee6280ea4c7f7eaed1e",
+      "created_at": "2026-11-30T00:28:18.020Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-core-invariants",
@@ -21629,8 +21629,8 @@
       "title": "Quality & Verification Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-thaw-app-thaw-learnings-quality-verification-intelligence-thaw-app-thaw-learning.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "8195d3d41784b39c23a9779acfb832cf58b93977dd8842d274a9bfbd9d8b25dc",
-      "created_at": "2026-11-15T09:55:28.514Z"
+      "content_hash": "593e809a2a8b944f7262120414f6044b13c37f4db803776053ba17f2d07c1703",
+      "created_at": "2026-11-30T00:28:28.418Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "record_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -25719,8 +25719,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "2d5b767a17fd417dafc4d36725491c76566797cc55a20f1d7ab2a694ddd10bbc",
-      "created_at": "2026-11-27T16:41:33.989Z"
+      "content_hash": "fe1a9dadcbb306262ef84c821775fde46a560f8c081d387dab622793eeb7abd1",
+      "created_at": "2026-11-30T00:28:12.137Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -25737,8 +25737,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "c7d1761bb7ebef39cb583bff33ad681a4be1ccbeab4662eb864c1dfc31c7aaf5",
-      "created_at": "2026-11-27T16:41:43.647Z"
+      "content_hash": "c2c811c49dde2286c7d0b4d900fb1eb4e23638f6f849f3ae15438ce6488db1c1",
+      "created_at": "2026-11-30T00:28:26.579Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -30393,8 +30393,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-research-knowledge-intelligence-nvidia-nemotron.md",
       "repository": "nvidia/Nemotron-3-Diarization",
-      "content_hash": "0d9c3d0db94624fbf002f4cc68791bc31b8dce9b55a45dabf4414cb1fd84ef83",
-      "created_at": "2026-11-26T12:11:32.150Z"
+      "content_hash": "299ee5c84942e7201654cb5a7b9f22f8bb90c88a12367a3158fdff4807fa4535",
+      "created_at": "2026-11-30T00:28:10.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-",
@@ -30402,8 +30402,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-learnings-research-knowledge-intelligence-hf-nv.md",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
-      "content_hash": "cf17017383bbd0eeead26377c639cc3b208202d917fcb7b236eb7480ac2e5a9b",
-      "created_at": "2026-11-26T12:11:39.989Z"
+      "content_hash": "c18074d2adb2b198adc7ce8c0106367571f430e68f0cb777fce0fd4c1279e350",
+      "created_at": "2026-11-30T00:28:27.273Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants",
