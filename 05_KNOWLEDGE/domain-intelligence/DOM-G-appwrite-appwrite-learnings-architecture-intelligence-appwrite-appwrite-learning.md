@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T18:26:51.557Z",
+  "timestamp": "2026-11-30T01:30:37.655Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-appwrite-appwrite-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [appwrite-appwrite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T18:26:51.557Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T01:30:37.655Z`  
 > **Learning ID**: `LEARN-EVO-appwrite-appwrite-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from appwrite-appwrite-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source**: github ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
-> **Source Version**: `4507a263`  
+> **Source Version**: `7449ee91`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-13T18:25:55.397Z  
+> **Timestamp**: 2026-11-30T01:30:21.866Z  
 > **Learning ID**: `learn-github-appwrite-appwrite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-13T18:25:55.389Z  
+> **Harvest Timestamp**: 2026-11-30T01:30:21.859Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58082 stars
+- **Stars / Engagement**: 58650 stars
 
 ---
 
@@ -1388,6 +1388,318 @@ export function DomainsDefaultState({
 
 ```
 
+### Core Architecture Module: `apps/console/src/components/pages/home/factory/engine.ts`
+```
+import {
+  Box3,
+  type Color,
+  DirectionalLight,
+  Fog,
+  HemisphereLight,
+  type InstancedMesh,
+  LinearMipmapLinearFilter,
+  type Material,
+  MathUtils,
+  Mesh,
+  MeshDepthMaterial,
+  MeshStandardMaterial,
+  type Object3D,
+  NeutralToneMapping,
+  PCFShadowMap,
+  PerspectiveCamera,
+  PlaneGeometry,
+  type Points,
+  Raycaster,
+  SRGBColorSpace,
+  Scene,
+  type ShaderMaterial,
+  ShadowMaterial,
+  Vector2,
+  Vector3,
+  WebGLRenderTarget,
+  WebGLRenderer,
+  type Texture,
+} from 'three'
+import { ASSEMBLED, POWER_ON, SETTLED } from './assembly'
+import { GlowLayer, ShadowLayer } from './effects'
+import { createFrameworkAtlas, loadFrameworkIcons } from './frameworks'
+import { releaseShapes } from './geometry'
+import type { FrameState } from './frame'
+import {
+  applyKitPalette,
+  createKit,
+  createArrivingDepthMaterial,
+  disposeKit,
+  type FactoryKit,
+} from './kit'
+import {
+  BED_BACK,
+  BED_FRONT,
+  CYCLE,
+  HOLOGRAM,
+  MOVE,
+  STATION_COUNT,
+  TOWER_TOP,
+  easeInOutCubic,
+  easeOutCubic,
+  getLineState,
+  hologramBottom,
+  range,
+  stationX,
+} from './layout'
+import {
+  createFactoryPalette,
+  readPageBackground,
+  type FactoryPalette,
+} from './palette'
+import { ProductLine } from './products'
+import { DroneFleet } from './drones'
+import { ExtensionLine } from './extensions'
+import { StationLine } from './stations'
+import { createStudioEnvironment } from './studio'
+import {
+  createBlobTexture,
+  createDescriptionAtlas,
+  createNameplateAtlas,
+  createScreenAtlas,
+  createShadowTexture,
+  createTrackTexture,
+} from './textures'
+import { FactoryWorld, HOLOGRAM_LAYER, getStaticShadowShapes } from './world'
+
+export type FactoryEngineOptions = {
+  canvas: HTMLCanvasElement
+  /** Lucide SVG markup per station in `STATION_IDS` order, then the network gate's. */
+  icons: string[]
+  /** Translated product names, printed on each column, then the gate's sign. */
+  names: string[]
+  /** Translated product taglines, shown in a station's hologram. */
+  descriptions: string[]
+  /** Translated label of the shipped counter. */
+  counterLabel: string
+  /** Translated label on the cards the drones carry. */
+  promptLabel: string
+  /** Right-to-left page: nameplates put the icon on the right. */
+  rtl: boolean
+  dark: boolean
+  reducedMotion: boolean
+  onReady?: () => void
+  /** WebGL failed or the context was lost for good. */
+  onError?: () => void
+}
+
+/**
+ * `overlay`: the scene fills the hero behind copy on the start side, so the
+ * line runs low and recedes toward the core on the far side.
+ * `band`: the scene sits in its own block under the copy.
+ */
+export type FactoryComposition = 'overlay' | 'band'
+
+/** A rectangle on the stage, in CSS pixels from its top left. */
+export type CopyArea = {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
+type Framing = {
+  /** World width to fit across the frame at the target. */
+  span: number
+  /** World height to fit. */
+  tall: number
+  elevation: number
+  azimuth: number
+  target: [number, number, number]
+  /** Lens shift as a fraction of the frame (positive moves the scene right / down). */
+  shiftX: number
+  shiftY: number
+  /** Narrow screens pan along the line instead of fitting all of it. */
+  track: boolean
+}
+
+const FRAMINGS: Record<'overlay' | 'band' | 'narrow', Framing> = {
+  overlay: {
+    span: 21.5,
+    tall: 7.4,
+    elevation: MathUtils.degToRad(29),
+    azimuth: MathUtils.degToRad(-17),
+    target: [1.8, 1.0, -2.0],
+    shiftX: 0.06,
+    shiftY: 0.11,
+    track: false,
+  },
+  band: {
+    span: 21,
+    tall: 6.6,
+    elevation: MathUtils.degToRad(29),
+    azimuth: MathUtils.degToRad(-17),
+    target: [1.8, 1.0, -2.0],
+    shiftX: 0,
+    shiftY: 0.04,
+    track: false,
+  },
+  narrow: {
+    span: 6.6,
+    tall: 6.4,
+    elevation: MathUtils.degToRad(28),
+    azimuth: MathUtils.degToRad(-16),
+    target: [1.2, 1.0, -1.6],
+    shiftX: 0,
+    shiftY: 0.02,
+    track: true,
+  },
+}
+
+/** Factory clock when the line starts: full of products. */
+const START_TIME = 30 * CYCLE + MOVE + 0.02
+/** Still frame for reduced motion: several machines mid-action. */
+const STILL_TIME = 30 * CYCLE + MOVE + 0.5
+/** The line's power-up once it has assembled, in its own seconds: lights come on, then it starts moving. */
+const INTRO_END = 2.4
+/** The power-up plays this many times faster than it is written, so the line is up and moving within a second. */
+const INTRO_SPEED = 3
+const FOV = 30
+const FRAME_INTERVAL = 1000 / 60
+/** The lowest resolution scale the adaptive quality drops to. */
+const MIN_QUALITY = 0.5
+
+/** A material's stand-in for the reflection pass (see `setupTwins`). */
+type Twin = { material: Material; version: number }
+
+/** Makes `twin` match `source`, sharing what changes in place (colors, textures, uniforms). */
+function share(twin: Material, source: Material) {
+  twin.copy(source)
+  const fields = twin as unknown as Record<string, unknown>
+  for (const [key, value] of Object.entries(source)) {
+    if (
+      (value as Color | null)?.isColor ||
+      (value as Texture | null)?.isTexture
+    )
+      fields[key] = value
+  }
+  if ((source as ShaderMaterial).isShaderMaterial)
+    (twin as ShaderMaterial).uniforms = (source as ShaderMaterial).uniforms
+  twin.onBeforeCompile = source.onBeforeCompile
+  twin.customProgramCacheKey = source.customProgramCacheKey
+  twin.userData = source.userData
+  twin.needsUpdate = true
+}
+
+/** Work (ms) building may do before it yields a frame to the page (see `step`). */
+const STEP_BUDGET = 24
+
+const nextFrame = () =>
+  new Promise<void>((resolve) => {
+    if (typeof requestAnimationFrame === 'function')
+      requestAnimationFrame(() => resolve())
+    else setTimeout(resolve, 16)
+  })
+
+export class FactoryEngine {
+  private readonly renderer: WebGLRenderer
+  private readonly scene = new Scene()
+  private readonly camera = new PerspectiveCamera(FOV, 2, 0.5, 120)
+  /** The camera mirrored in the floor, for the reflection pass. */
+  private readonly mirror = new PerspectiveCamera()
+  private readonly target = new Vector3(1.5, 0.9, -0.3)
+  private readonly raycaster = new Raycaster()
+  private readonly hemi = new HemisphereLight()
+  private readonly key = new DirectionalLight()
+  private readonly rim = new DirectionalLight()
+  private readonly stationBoxes: Box3[] = []
+  private readonly displayBoxes: [Box3, Box3][] = []
+  private readonly scratch = new Vector3()
+  private readonly bufferSize = new Vector2()
+  private palette: FactoryPalette
+  private kit: FactoryKit | null = null
+  private world: FactoryWorld | null = null
+  private stations: StationLine | null = null
+  private extensions: ExtensionLine | null = null
+  private products: ProductLine | null = null
+  private drones: DroneFleet | null = null
+  private glows: GlowLayer | null = null
+  private shadows: ShadowLayer | null = null
+  private textures: Texture[] = []
+  private screenAtlas: Texture | null = null
+  private nameplateAtlas: Texture | null = null
+  private descriptionAtlas: Texture | null = null
+  private frameworkAtlas: Texture | null = null
+  /** Objects the floor should not mirror (things lying on it). */
+  private readonly unreflected: Object3D[] = []
+  /** Shadow casters' depth materials, one per kind of caster (see `setupShadows`). */
+  private readonly depthMaterials: MeshDepthMaterial[] = []
+  /** Per material drawn in the reflection, its twin there. */
+  private readonly twins = new Map<Material, Twin>()
+  /** Everything the reflection draws with a twin. */
+  private readonly mirrored: {
+    object: Mesh | Points
+    source: Material
+    twin: Twin
+  }[] = []
+  private readonly environments = new Map<boolean, Texture>()
+  private frameState: FrameState | null = null
+  /** Lines of page copy laid over the stage (see `setCopyLines`). */
+  private copyLines: CopyArea[] = []
+  /** How high every hologram's screen floats, 0 → 1 (see `fitDisplays`). */
+  private lift = 1
+  private reflection: WebGLRenderTarget | null = null
+  /** Whether the floor still mirrors the machine; off for good once frames run slow. */
+  private reflectionOn = true
+  /**
+   * 1 while the floor mirrors the machine. It starts at 0 and fades in once
+   * the reflection has been warmed up after the first frame, and eases back
+   * to 0 when the reflection is dropped.
+   */
+  private reflectionFade = 0
+  /** The reflection pass has run once, off the first frame's path. */
+  private reflectionWarm = false
+  /** When building last yielded a frame (see `step`). */
+  private lastYield = 0
+  private floor: Mesh | null = null
+  private shadowCatcher: Mesh | null = null
+
+  private width = 1
+  private height = 1
+  private quality = 1
+  private dpr = 1
+  private distance = 20
+  private active = false
+  private disposed = false
+  private ready = false
+  private rendered = false
+  private rafId = 0
+  private lastNow = 0
+  private lastRender = 0
+  private time = START_TIME
+  /** Real seconds of the factory assembling itself (see `assembly.ts`). */
+  private assembly = 0
+  private introTime = 0
+  private slowWindows = 0
+  private fastWindows = 0
+  private sampleCount = 0
+  private readonly samples = new Float32Array(30)
+  private readonly sorted = new Float32Array(30)
+  private pointer = new Vector2(0, 0)
+  private pointerTarget = new Vector2(0, 0)
+  private readonly hoverPointer = new Vector2()
+  private pointerInside = false
+  /** Whether the pointer may turn a hologram on, or (over the page copy) only keep one on. */
+  private pointerOpens = true
+  private hovered = -1
+  /** The layer over the page copy that holograms are drawn on (see `setFront`). */
+  private front: CanvasRenderingContext2D | null = null
+  /** The front layer shows a hologram, so it needs clearing once none is on. */
+  private frontShown = false
+  private needsHoverTest = false
+  private mobile = false
+  private composition: FactoryComposition = 'band'
+  private framing: Framing = FRAMINGS.band
+  /** Shadow maps and the mirrored floor: only where there is GPU to spare. */
+  private readonly studio: boolean
+  private readonly anisotropy: 
+```
+
 ### Core Architecture Module: `apps/console/src/components/pages/organizations/$orgId/apps/_components/AppsEmptyState.tsx`
 ```
 import { Check, FolderCheck, Package, ShieldCheck, Store } from 'lucide-react'
@@ -1775,201 +2087,6 @@ export function isSubscriptionFailedInvoiceWithError(
 
 ```
 
-### Core Architecture Module: `apps/console/src/components/pages/organizations/$orgId/domains/_components/DomainsEmptyState.tsx`
-```
-import { Check, Globe, Link2, ListTree, Server } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip'
-import {
-  ProductEmptyStateCreateButton,
-  ProductEmptyStateDocsButton,
-  ProductEmptyStateHero,
-  ProductEmptyStateSteps,
-  ProductEmptyStateVisual,
-  type ProductEmptyStateStep,
-} from '@/components/global/shared/ProductEmptyState'
-import { useT } from '@/lib/i18n/translate'
-import { cn } from '@/lib/utils'
-
-const STEPS: ProductEmptyStateStep[] = [
-  {
-    icon: Server,
-    title: 'Bring or buy a domain',
-    description:
-      'Add a domain you already own, transfer it in, or buy a new one without leaving the console.',
-  },
-  {
-    icon: ListTree,
-    title: 'Manage DNS in one place',
-    description:
-      'Point your nameservers to Appwrite, then add records or apply presets for email and verification.',
-  },
-  {
-    icon: Link2,
-    title: 'Connect it everywhere',
-    description:
-      'Use the domain and its subdomains for sites, functions, and project APIs across the organization.',
-  },
-]
-
-const RECORDS = [
-  { type: 'A', name: '@', target: 'Sites' },
-  { type: 'CNAME', name: 'api', target: 'API' },
-  { type: 'CNAME', name: 'hooks', target: 'Functions' },
-  { type: 'MX', name: '@', target: 'mail' },
-] as const
-
-/** Decorative organization domain with its DNS zone. */
-function DomainsVisual() {
-  return (
-    <ProductEmptyStateVisual className="w-[360px] pb-6">
-      <div className="overflow-hidden rounded-xl border border-border bg-card text-start shadow-xl">
-        <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-3 py-2">
-          <Globe className="h-3.5 w-3.5 text-muted-foreground" />
-          <span dir="ltr" className="font-mono text-[11px] text-foreground">
-            example.com
-          </span>
-          <span className="ms-auto flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-            <Check className="h-2.5 w-2.5" />
-          </span>
-        </div>
-        <ul dir="ltr" className="divide-y divide-border">
-          {RECORDS.map((record) => (
-            <li
-              key={`${record.type}-${record.name}-${record.target}`}
-              className="grid grid-cols-[3.25rem_3rem_1fr] items-center gap-2 px-3 py-2 font-mono text-[10px]"
-            >
-              <span className="w-fit rounded bg-muted px-1 text-muted-foreground">
-                {record.type}
-              </span>
-              <span className="text-foreground">{record.name}</span>
-              <span
-                className={cn(
-                  'h-1.5 rounded-full',
-                  record.target === 'mail'
-                    ? 'w-16 bg-muted-foreground/20'
-                    : 'w-24 bg-[color-mix(in_oklch,var(--brand-cta)_45%,transparent)]',
-                )}
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="absolute -start-48 top-14 w-44 rounded-lg border border-border bg-popover p-2.5 text-start shadow-lg">
-        <div className="flex items-center gap-1.5">
-          <Server className="h-3 w-3 text-muted-foreground" />
-          <span className="h-1.5 w-14 rounded-full bg-muted-foreground/25" />
-        </div>
-        <div dir="ltr" className="mt-2 space-y-1 font-mono text-[10px]">
-          <p className="text-foreground">ns1.appwrite.zone</p>
-          <p className="text-foreground">ns2.appwrite.zone</p>
-        </div>
-      </div>
-
-      <div className="absolute -end-24 -bottom-1 flex items-center gap-1.5 rounded-full border border-border bg-popover px-2.5 py-1.5 shadow-lg">
-        <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-cta)]" />
-        <span dir="ltr" className="font-mono text-[10px] text-foreground">
-          api.example.com
-        </span>
-      </div>
-    </ProductEmptyStateVisual>
-  )
-}
-
-function SecondaryAction({
-  label,
-  onClick,
-  disabledTooltip,
-}: {
-  label: string
-  onClick: () => void
-  disabledTooltip?: string
-}) {
-  const button = (
-    <Button
-      variant="outline"
-      className="h-9 text-[13px]"
-      onClick={onClick}
-      disabled={!!disabledTooltip}
-    >
-      {label}
-    </Button>
-  )
-  if (!disabledTooltip) return button
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span tabIndex={0}>{button}</span>
-      </TooltipTrigger>
-      <TooltipContent className="max-w-xs text-[12px]">
-        {disabledTooltip}
-      </TooltipContent>
-    </Tooltip>
-  )
-}
-
-export function DomainsEmptyState({
-  onAdd,
-  onBuy,
-  onTransfer,
-  disabledTooltip,
-}: {
-  onAdd: () => void
-  /** Omitted where buying and transferring are unavailable. */
-  onBuy?: () => void
-  onTransfer?: () => void
-  /** Set when the plan's domain limit blocks every action. */
-  disabledTooltip?: string
-}) {
-  const t = useT()
-  return (
-    <div className="mx-auto w-full max-w-4xl py-6 sm:py-10">
-      <ProductEmptyStateHero
-        visual={<DomainsVisual />}
-        icon={Globe}
-        title={t('Your domains, managed by Appwrite')}
-        description={t(
-          'Register, transfer, and manage domains for your whole organization. Configure DNS once and connect it to your sites, functions, and APIs.',
-        )}
-        actions={
-          <>
-            <ProductEmptyStateCreateButton
-              onClick={onAdd}
-              disabled={!!disabledTooltip}
-              disabledTooltip={disabledTooltip}
-            >
-              {t('Add domain')}
-            </ProductEmptyStateCreateButton>
-            {onBuy ? (
-              <SecondaryAction
-                label={t('Buy domain')}
-                onClick={onBuy}
-                disabledTooltip={disabledTooltip}
-              />
-            ) : null}
-            {onTransfer ? (
-              <SecondaryAction
-                label={t('Transfer in')}
-                onClick={onTransfer}
-                disabledTooltip={disabledTooltip}
-              />
-            ) : null}
-            <ProductEmptyStateDocsButton path="/docs/products/domains" />
-          </>
-        }
-      />
-      <ProductEmptyStateSteps steps={STEPS} />
-    </div>
-  )
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1997,268 +2114,441 @@ export function DomainsEmptyState({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f930f77` (2026-11-13)
-**Commit Message**: fix(dsn): look up getParam keys by their bytes
+### Incident Patch 1: `b022ccce` (2026-11-29)
+**Commit Message**: fix(executions): restore Store::upsertMany() for Cloud's repoint
 
-PHP's getParam is binary-safe: a query like ?%ff=1 has the key "\xff". The binding mapped a non-UTF-8 key to '' instead. The corpus now covers that key and a Stringable whose __toString() throws (its exception already passes through unchanged).
+#16280 deleted Store's write path with the PHP worker, but Cloud's
+ExecutionRepoint still rewrites a migrated project's executions under
+their new resource ids through upsertMany(). Its bump fails phpstan.
 
-**File**: `crates/extension/src/dsn.rs` (modified, +1/-2)
+upsertMany() comes back without the insert buffer: one unbuffered
+insert of a snapshot per execution, versioned by status as before, so
+a rewritten completed row still outranks a late pending one and a
+delete still outranks both. The create/update/upsert aliases stay
+gone.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/Appwrite/Execution/Store.php` (modified, +37/-8)
 ```diff
-@@ -303,8 +303,7 @@ impl Dsn {
-     /// `getParam(string $key, string $default = ''): string`.
-     #[php(defaults(default = "\"\""))]
-     pub fn get_param(&self, key: PhpString<'_>, default: PhpString<'_>) -> PhpResult<Param<'_>> {
--        let key = text(key.bytes(), MALFORMED).unwrap_or_default();
--        Ok(match self.dsn.param(key).map_err(thrown)? {
-+        Ok(match self.dsn.param(key.bytes()).map_err(thrown)? {
-             Some(value) => Param::Found(value),
-             None => Param::Default(default.0.into_owned()),
-         })
-```
-
-**File**: `crates/extension/tests/dsn.php` (modified, +7/-0)
-```diff
-@@ -158,6 +158,7 @@ function emit(string $case, array $result): void
- // Positional and named arguments, and getParam's default.
- emit('from positional', outcome(fn () => (string) DSN::from('redis', 'cache', 'u', 'p', 6379, 'db', ['a' => 'b'])));
- emit('getParam default', outcome(fn () => (new DSN('redis://h?a=1'))->getParam('b')));
-+emit('getParam binary key', outcome(fn () => bin2hex((new DSN('redis://h?%ff=1&=2'))->getParam("\xff"))));
+@@ -20,7 +20,8 @@
+  * ClickHouse persistence for function and site executions.
+  *
+  * Rows are immutable snapshots, written by the worker-executions app
+- * (apps/worker-executions) and, for deletes, by this store. ReplacingMergeTree
++ * (apps/worker-executions) and by this store, for deletes and for Cloud's
++ * repoint of a migrated project's executions. ReplacingMergeTree
+  * and the version column make updates and deletes append-only, while reads resolve the latest
+  * snapshot synchronously with argMax instead of waiting for background merges.
+  */
+@@ -34,6 +35,14 @@ class Store
  
- // DSN.php has no strict_types: PHP converts scalar arguments, and Cloud relies on it
- // (getParam('connectTimeout', 1.0) took down staging when the binding refused it).
-@@ -177,6 +178,12 @@ public function __toString(): string
-     'getParam array default' => fn () => (new DSN('redis://h'))->getParam('x', []),
-     'getParam int key' => fn () => (new DSN('redis://h?5=a'))->getParam(5),
-     'new Stringable' => fn () => (string) new DSN($stringable),
-+    'new throwing Stringable' => fn () => new DSN(new class () {
-+        public function __toString(): string
-+        {
-+            throw new LogicException('unprintable');
+     private const int VERSION_DELETE_RANK = 7;
+ 
++    private const array VERSION_STATUS_RANKS = [
++        'scheduled' => 1,
++        'waiting' => 1,
++        'processing' => 2,
++        'completed' => 3,
++        'failed' => 3,
++    ];
++
+     /** Executions one tombstone insert resolves and writes. */
+     private const int DELETE_BATCH = 1_000;
+ 
+@@ -213,9 +222,23 @@ public function isReady(): bool
+         return $this->ready;
+     }
+ 
++    /**
++     * Writes a new snapshot of each execution, versioned by its status.
++     *
++     * @param array<Document> $executions
++     */
++    public function upsertMany(string $projectId, array $executions): void
++    {
++        if ($executions === []) {
++            return;
 +        }
-+    }),
-     'new int' => fn () => (string) new DSN(5),
-     'new null' => fn () => (string) new DSN(null),
-     'new object' => fn () => (string) new DSN(new stdClass()),
++
++        $this->insert(\array_map(fn (Document $execution) => $this->snapshot($projectId, $execution, false), $executions));
++    }
++
+     public function delete(string $projectId, Document $execution): void
+     {
+-        $this->insert([$this->tombstone($projectId, $execution)]);
++        $this->insert([$this->snapshot($projectId, $execution, true)]);
+     }
+ 
+     public function deleteProject(string $projectId): void
+@@ -376,7 +399,7 @@ public function count(string $projectId, array $queries, int $max, ?array $roles
+     }
+ 
+     /** @return array<string, mixed> */
+-    private function tombstone(string $projectId, Document $execution): array
++    private function snapshot(string $projectId, Document $execution, bool $deleted): array
+     {
+         $createdAt = $execution->getCreatedAt();
+         if ($createdAt === null || $createdAt === '') {
+@@ -427,9 +450,11 @@ private function tombstone(string $projectId, Document $execution): array
+             'requestMethod' => (string) $execution->getAttribute('requestMethod', ''),
+             'requestPath' => (string) $execution->getAttribute('requestPath', ''),
+             'document' => \json_encode($execution->getArrayCopy(), JSON_THROW_ON_ERROR),
+-            'expiresAt' => $this->expiresAt(),
+-            'deleted' => 1,
+-            'version' => $this->nextVersion(self::VERSION_DELETE_RANK),
++            'expiresAt' => $this->expiresAt($createdAt, $deleted),
++            'deleted' => $deleted ? 1 : 0,
++            'version' => $this->nextVersion($deleted
++                ? self::VERSION_DELETE_RANK
++                : (self::VERSION_STATUS_RANKS[$execution->getAttribute('status', '')] ?? 2)),
+         ];
+     }
+ 
+@@ -888,9 +913,13 @@ private function publicTimestamps(Document $execution): void
+         }
+     }
+ 
+-    private function expiresAt(): string
++    private function expiresAt(string $createdAt, bool $deleted): string
+     {
+-        $date = new \DateTime();
++        try {
++            $date = new \DateTime($deleted ? 'now' : $createdAt);
++        } catch (\Throwable) {
++            $date = new \DateTime();
++        }
+         $date->modify('+' . \max(0, $this->retention) . ' seconds');
+ 
+         return DateTime::format($date);
 ```
 
-**File**: `crates/utopia/dsn/src/lib.rs` (modified, +4/-3)
+**File**: `tests/unit/Execution/StoreTest.php` (modified, +52/-0)
 ```diff
-@@ -518,13 +518,13 @@ impl Dsn {
-     /// echo $dsn->getParam('from'), "\n";          // +15550100
-     /// var_dump($dsn->getParam('region'));         // string(0) ""
-     /// ```
--    pub fn param(&self, key: &str) -> Result<Option<&[u8]>, Error> {
-+    pub fn param(&self, key: impl AsRef<[u8]>) -> Result<Option<&[u8]>, Error> {
-         let query = match self.query() {
-             None | Some("" | "0") => return Ok(None),
-             Some(q) => q,
-         };
-         let params = self.params.get_or_init(|| parse_str(query.as_bytes()));
--        match params.get_str(key) {
-+        match params.get_ref(php_std::types::KeyRef::normalize(key.as_ref())) {
-             None => Ok(None),
-             Some(Value::Str(value)) => Ok(Some(value)),
-             Some(_) => {
-@@ -551,7 +551,7 @@ impl Dsn {
-     /// $dsn = new DSN('s3://key:secret@s3.amazonaws.com/backups');
-     /// echo $dsn->getParam('region', 'us-east-1'), "\n"; // us-east-1
-     /// ```
--    pub fn param_or<'a>(&'a self, key: &str, default: &'a [u8]) -> Result<&'a [u8], Error> {
-+    pub fn param_or<'a>(&'a self, key: impl AsRef<[u8]>, default: &'a [u8]) -> Result<&'a [u8], Error> {
-         Ok(self.param(key)?.unwrap_or(default))
-     }
+@@ -51,6 +51,58 @@ public function testDeleteWritesATombstoneThatOutlivesTheExecution(): void
+ 
+ 
+ 
++    public function testUpsertManyWritesEveryExecutionInOneInsert(): void
++    {
++        $client = new CapturingClient();
++        $store = $this->store($client);
++
++        $store->upsertMany('project', [
++            new Document(['$id' => 'first', '$createdAt' => '2026-08-25T10:00:00.000+00:00', 'resourceInternalId' => '11', 'resourceType' => 'functions', 'status' => 'completed']),
++            new Document(['$id' => 'second', '$createdAt' => '2026-08-25T10:00:00.000+00:00', 'resourceInternalId' => '11', 'resourceType' => 'functions', 'status' => 'failed']),
++        ]);
++        $store->upsertMany('project', []);
++
++        $this->assertCount(1, $client->requests);
++        \parse_str($client->requests[0]->getUri()->getQuery(), $parameters);
++        $this->assertSame('0', $parameters['async_insert'] ?? null);
++        $rows = \array_map(
++            fn (string $line) => \json_decode($line, true, flags: JSON_THROW_ON_ERROR),
++            \array_values(\array_filter(\explode("\n", (string) $client->requests[0]->getBody())))
++        );
++        $this->assertSame(['first', 'second'], \array_column($rows, 'id'));
++        $this->assertSame(['11', '11'], \array_column($rows, 'resourceInternalId'));
++        $this->assertSame([0, 0], \array_column($rows, 'deleted'));
++        // A live snapshot is kept for the retention from its creation.
++        $this->assertSame(['2026-09-08 10:00:00.000', '2026-09-08 10:00:00.000'], \array_column($rows, 'expiresAt'));
++    }
++
++    public function testTerminalAndDeleteVersionsWinOverLatePendingWrites(): void
++    {
++        $client = new CapturingClient();
++        $store = $this->store($client);
++        $execution = new Document([
++            '$id' => 'execution',
++            '$createdAt' => '2026-08-25T10:00:00.000+00:00',
++            'status' => 'waiting',
++        ]);
++
++        $store->upsertMany('project', [$execution]);
++        $execution->setAttribute('status', 'completed');
++        $store->upsertMany('project', [$execution]);
++        $execution->setAttribute('status', 'waiting');
++        $store->upsertMany('project', [$execution]);
++        $store->delete('project', $execution);
++
++        [$waiting, $completed, $lateWaiting, $deleted] = \array_map(
++            fn ($request) => \json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR),
++            $client->requests
++        );
++
++        $this->assertGreaterThan($waiting['version'], $completed['version']);
++        $this->assertGreaterThan($lateWaiting['version'], $completed['version']);
++        $this->assertGreaterThan($completed['version'], $deleted['version']);
++    }
++
+     public function testGetsLatestAuthorizedExecution(): void
+     {
+         $document = [
+```
+
+---
+
+### Incident Patch 2: `80e6598d` (2026-11-29)
+**Commit Message**: Merge pull request #16281 from appwrite/fix/init-discord-event-links
+
+Link Init 5 schedule and prizes to Discord events
+
+**File**: `apps/console/src/components/pages/init/_components/InitPrizesSection.tsx` (modified, +42/-14)
+```diff
+@@ -208,19 +208,18 @@ function GrandPrizeCell({
+   className?: string
+ }) {
+   const platformMeta = grandPrize.platform ? PLATFORM_META[grandPrize.platform] : null
++  const resolvedHref = useInitHref(grandPrize.href)
+   const presenceHandlers = usePrizePresenceHandlers(
+     buildInitViewingGrandPrizeActivity(grandPrize),
+   )
++  const shellClass = cn(
++    'group flex h-full min-h-0 min-w-0 flex-col transition-colors hover:bg-accent/15',
++    PRIZE_CARD_BG,
++    className,
++  )
+ 
+-  return (
+-    <article
+-      className={cn(
+-        'group flex h-full min-h-0 min-w-0 flex-col transition-colors hover:bg-accent/15',
+-        PRIZE_CARD_BG,
+-        className,
+-      )}
+-      {...presenceHandlers}
+-    >
++  const content = (
++    <>
+       <div
+         className={cn(
+           'w-full shrink-0 border-b border-border',
+@@ -234,11 +233,19 @@ function GrandPrizeCell({
+ 
+       <div className="flex min-h-0 flex-1 flex-col justify-center px-5 py-5 sm:px-6 sm:py-6">
+         <div className="min-w-0 space-y-3">
+-          <p className={cn(PRIZE_LINE, 'text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground')}>
+-            Grand prize · Day {grandPrize.day}
+-            <span className="mx-1.5 text-border">·</span>
+-            {grandPrize.dateLabel}
+-          </p>
++          <div className="flex min-w-0 items-start justify-between gap-3">
++            <p className={cn(PRIZE_LINE, 'text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground')}>
++              Grand prize · Day {grandPrize.day}
++              <span className="mx-1.5 text-border">·</span>
++              {grandPrize.dateLabel}
++            </p>
++            {resolvedHref ? (
++              <ArrowUpRight
++                className="size-3.5 shrink-0 text-muted-foreground/70 transition-colors group-hover:text-foreground"
++                aria-hidden
++              />
++            ) : null}
++          </div>
+           <h4
+             className={cn(
+               PRIZE_LINE,
+@@ -261,6 +268,27 @@ function GrandPrizeCell({
+           </p>
+         </div>
+       </div>
++    </>
++  )
++
++  if (resolvedHref) {
++    return (
++      <a
++        href={resolvedHref.href}
++        {...(resolvedHref.external
++          ? { target: '_blank', rel: 'noopener noreferrer' }
++          : {})}
++        className={shellClass}
++        {...presenceHandlers}
++      >
++        {content}
++      </a>
++    )
++  }
++
++  return (
++    <article className={shellClass} {...presenceHandlers}>
++      {content}
+     </article>
+   )
  }
-@@ -664,6 +664,7 @@ mod tests {
-         assert_eq!(d.path(), b"database");
-         assert_eq!(d.param("timezone").unwrap(), Some(&b"UTC"[..]));
-         assert_eq!(d.param_or("region", b"us-east-1").unwrap(), b"us-east-1");
-+        assert_eq!(Dsn::parse("s://h?%ff=1&=2").unwrap().param(b"\xff").unwrap(), Some(&b"1"[..]));
-         let d = Dsn::parse("sms://user:sl%2Fsh%2B%24%40no%3Aher@localhost").unwrap();
-         assert_eq!(d.password(), Some(&b"sl/sh+$@no:her"[..]));
-         assert_eq!(d.path(), b"");
+```
+
+**File**: `apps/console/src/lib/init/init-nov-2026-content.ts` (modified, +18/-12)
+```diff
+@@ -4,8 +4,14 @@ import type {
+   LaunchEventPrizes,
+   LaunchEventScheduleItem,
+ } from './types'
+-/** Init 5's launch events happen on the Appwrite Discord server. */
+-const INIT_DISCORD_HREF = '/discord'
++/** Init 5's launch events happen on the Appwrite Discord server, one event per day. */
++const INIT_DISCORD_EVENT_HREFS = {
++  1: 'https://discord.gg/bRP2nEsyx?event=1575942749016957008',
++  2: 'https://discord.gg/bRP2nEsyx?event=1575942913379274772',
++  3: 'https://discord.gg/bRP2nEsyx?event=1575943040512823467',
++  4: 'https://discord.gg/bRP2nEsyx?event=1575943167709155448',
++  5: 'https://discord.gg/bRP2nEsyx?event=1575943306456596550',
++} as const
+ import { ZERO_PRODUCT_ICON } from '@/lib/zero/product-icon'
+ 
+ /**
+@@ -269,7 +275,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Analytics launch event',
+     startsAt: '2026-11-30T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[1],
+   },
+   {
+     id: 'sched-nov5-videos',
+@@ -278,7 +284,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Videos launch event',
+     startsAt: '2026-12-01T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[2],
+   },
+   {
+     id: 'sched-nov5-zero',
+@@ -287,7 +293,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Zero launch event',
+     startsAt: '2026-12-02T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[3],
+   },
+   {
+     id: 'sched-nov5-monitors',
+@@ -296,7 +302,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Monitors & Appwrite Beep launch event',
+     startsAt: '2026-12-03T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[4],
+   },
+   {
+     id: 'sched-nov5-finale',
+@@ -305,7 +311,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Reviews launch, plus the finale',
+     startsAt: '2026-12-04T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[5],
+   },
+   {
+     id: 'sched-nov5-ama',
+@@ -331,7 +337,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+       scheduleItemId: 'sched-nov5-analytics',
+       sessionTitle: 'Appwrite Analytics launch event',
+       platform: 'discord',
+-      href: INIT_DISCORD_HREF,
++      href: INIT_DISCORD_EVENT_HREFS[1],
+       prizeDescription: 'Init 5 hoodie and cap',
+       presenceActivity: 'Hoodie and cap wishlist',
+       // Init has no light theme: both themes show the image on its own dark ground.
+@@ -347,7 +353,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+       scheduleItemId: 'sched-nov5-videos',
+       sessionTitle: 'Appwrite Videos launch event',
+       platform: 'discord',
+-      href: INIT_DISCORD_HREF,
++      href: INIT_DISCORD_EVENT_HREFS[2],
+       prizeDescription: 'Light Appwriter keyboard and desk mat',
+       presenceActivity: 'Keyboard and desk mat envy',
+       visual: {
+@@ -363,7 +369,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+       scheduleItemId: 'sched-nov5-zero',
+       sessionTitle: 'Appwrite Zero launch event',
+       platform: 'discord',
+-      href: INIT_DISCORD_HREF,
++      href: INIT_DISCORD_EVENT_HREFS[3],
+       prizeDescription: 'Dark Appwriter keyboard, mug and stickers',
+       presenceActivity: 'Keyboard, mug and sticker dreams',
+       visual: {
+@@ -379,7 +385,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+       scheduleItemId: 'sched-nov5-monitors',
+       sessionTitle: 'Appwrite Monitors & Appwrite Beep launch event',
+       platform: 'discord',
+-      href: INIT_DISCORD_HREF,
++      href: INIT_DISCORD_EVENT_HREFS[4],
+       prizeDescription: 'Init 5 tee, beanie and poster',
+       presenceActivity: 'Tee, beanie and poster wishlist',
+       visual: {
+@@ -396,7 +402,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+     scheduleItemId: 'sched-nov5-finale',
+     sessionTitle: 'Appwrite Reviews launch, plus the finale',
+     platform: 'discord',
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[5],
+     title: 'The full Init 5 swag collection',
+     presenceActivity: 'Full swag collection dreams',
+     description:
 ```
 
 ---
 
-### Incident Patch 2: `a5c3657e` (2026-11-13)
-**Commit Message**: Merge pull request #15596 from appwrite/fix-device-switch-blocked-user
+### Incident Patch 3: `bea3cecf` (2026-11-29)
+**Commit Message**: Merge pull request #16290 from appwrite/fix/emails-cloudbytz-disposable
 
-fix(account): refuse device session switch to a blocked user
+fix(emails): treat cloudbytz.io as disposable
 
-**File**: `src/Appwrite/Platform/Modules/Account/Http/Account/Devices/Sessions/Update.php` (modified, +10/-2)
+**File**: `crates/utopia/emails/data/disposable-domains.txt` (modified, +1/-0)
 ```diff
-@@ -127,6 +127,16 @@ public function action(
-             throw new Exception(Exception::USER_DEVICE_SESSION_NOT_FOUND);
-         }
- 
-+        $user = $authorization->skip(fn () => $dbForProject->getDocument('users', $session->getAttribute('userId')));
-+
-+        if ($user->isEmpty()) {
-+            throw new Exception(Exception::USER_DEVICE_SESSION_NOT_FOUND);
-+        }
-+
-+        if ($user->getAttribute('status') === false) {
-+            throw new Exception(Exception::USER_BLOCKED);
-+        }
-+
-         $protocol = $request->getProtocol();
- 
-         // Session secrets are hashed, so the original can never be put back into a cookie. Switching
-@@ -147,8 +157,6 @@ public function action(
-             'activeSessionInternalId' => $session->getSequence(),
-         ])));
- 
--        $user = $authorization->skip(fn () => $dbForProject->getDocument('users', $session->getAttribute('userId')));
--
-         $dbForProject->purgeCachedDocument('users', $session->getAttribute('userId'));
- 
-         $store = new Store();
+@@ -19921,6 +19921,7 @@ cloud43music.xyz
+ cloud99.pro
+ cloud99.top
+ cloudbst.com
++cloudbytz.io
+ cloudcarib.net
+ cloudcourier.xyz
+ cloudcua.art
 ```
 
-**File**: `tests/e2e/Services/Account/AccountDevicesCustomClientTest.php` (modified, +39/-0)
+**File**: `packages/emails/data/disposable-domains-manual.php` (modified, +1/-0)
 ```diff
-@@ -724,6 +724,45 @@ public function testDeviceRefusesInvalidatedSessions(): void
-         $this->assertEquals('user_device_session_not_found', $response['body']['type']);
-     }
- 
-+    public function testDeviceRefusesBlockedUsers(): void
-+    {
-+        $projectId = $this->getProject()['$id'];
-+        $deviceKey = 'a_device_' . $projectId;
-+        $headers = [
-+            'origin' => 'http://localhost',
-+            'content-type' => 'application/json',
-+            'x-appwrite-project' => $projectId,
-+        ];
-+
-+        $email = \uniqid() . 'blocked@localhost.test';
-+        $userId = $this->createUserWithPassword($email, 'password');
-+        $deviceCookie = $this->createDevice()['cookie'];
-+
-+        $session = $this->signIn($deviceCookie, $email, 'password');
-+        $this->assertEquals(201, $session['headers']['status-code']);
-+        $deviceCookie = $session['cookies'][$deviceKey];
-+
-+        $blocked = $this->client->call(Client::METHOD_PATCH, '/users/' . $userId . '/status', [
-+            'content-type' => 'application/json',
-+            'x-appwrite-project' => $projectId,
-+            'x-appwrite-key' => $this->getProject()['apiKey'],
-+        ], [
-+            'status' => false,
-+        ]);
-+        $this->assertEquals(200, $blocked['headers']['status-code']);
-+
-+        /**
-+         * Test for FAILURE - the device still holds the session, but its user is blocked
-+         */
-+        $response = $this->client->call(Client::METHOD_PATCH, '/account/devices/current/session', \array_merge($headers, [
-+            'cookie' => $deviceKey . '=' . $deviceCookie,
-+        ]), [
-+            'sessionId' => $session['body']['$id'],
-+        ]);
-+        $this->assertEquals(403, $response['headers']['status-code']);
-+        $this->assertEquals('user_blocked', $response['body']['type']);
-+    }
-+
-     public function testFallbackCookiesCarryTheDeviceAndTheSession(): void
-     {
-         $projectId = $this->getProject()['$id'];
+@@ -36,4 +36,5 @@
+     'roomsranked.com',
+     'euploading.com',
+     'marchslurp.com',
++    'cloudbytz.io',
+ ];
 ```
 
----
-
-### Incident Patch 3: `5668053c` (2026-11-13)
-**Commit Message**: fix(account): refuse device session switch to a blocked user
-
-The switch route loaded the session's owner only after rotating its secret and never checked the owner's status, so a device could still switch to a blocked account's session. Load the user first and refuse with user_blocked, as the request pipeline does for callers.
-
-**File**: `src/Appwrite/Platform/Modules/Account/Http/Account/Devices/Sessions/Update.php` (modified, +10/-2)
+**File**: `packages/emails/data/disposable-domains.php` (modified, +1/-0)
 ```diff
-@@ -127,6 +127,16 @@ public function action(
-             throw new Exception(Exception::USER_DEVICE_SESSION_NOT_FOUND);
-         }
- 
-+        $user = $authorization->skip(fn () => $dbForProject->getDocument('users', $session->getAttribute('userId')));
-+
-+        if ($user->isEmpty()) {
-+            throw new Exception(Exception::USER_DEVICE_SESSION_NOT_FOUND);
-+        }
-+
-+        if ($user->getAttribute('status') === false) {
-+            throw new Exception(Exception::USER_BLOCKED);
-+        }
-+
-         $protocol = $request->getProtocol();
- 
-         // Session secrets are hashed, so the original can never be put back into a cookie. Switching
-@@ -147,8 +157,6 @@ public function action(
-             'activeSessionInternalId' => $session->getSequence(),
-         ])));
- 
--        $user = $authorization->skip(fn () => $dbForProject->getDocument('users', $session->getAttribute('userId')));
--
-         $dbForProject->purgeCachedDocument('users', $session->getAttribute('userId'));
- 
-         $store = new Store();
+@@ -19933,6 +19933,7 @@
+     'cloud99.pro',
+     'cloud99.top',
+     'cloudbst.com',
++    'cloudbytz.io',
+     'cloudcarib.net',
+     'cloudcourier.xyz',
+     'cloudcua.art',
 ```
 
-**File**: `tests/e2e/Services/Account/AccountDevicesCustomClientTest.php` (modified, +39/-0)
+**File**: `packages/emails/tests/Validator/EmailNotDisposableTest.php` (modified, +1/-0)
 ```diff
-@@ -724,6 +724,45 @@ public function testDeviceRefusesInvalidatedSessions(): void
-         $this->assertEquals('user_device_session_not_found', $response['body']['type']);
-     }
- 
-+    public function testDeviceRefusesBlockedUsers(): void
-+    {
-+        $projectId = $this->getProject()['$id'];
-+        $deviceKey = 'a_device_' . $projectId;
-+        $headers = [
-+            'origin' => 'http://localhost',
-+            'content-type' => 'application/json',
-+            'x-appwrite-project' => $projectId,
-+        ];
-+
-+        $email = \uniqid() . 'blocked@localhost.test';
-+        $userId = $this->createUserWithPassword($email, 'password');
-+        $deviceCookie = $this->createDevice()['cookie'];
-+
-+        $session = $this->signIn($deviceCookie, $email, 'password');
-+        $this->assertEquals(201, $session['headers']['status-code']);
-+        $deviceCookie = $session['cookies'][$deviceKey];
-+
-+        $blocked = $this->client->call(Client::METHOD_PATCH, '/users/' . $userId . '/status', [
-+            'content-type' => 'application/json',
-+            'x-appwrite-project' => $projectId,
-+            'x-appwrite-key' => $this->getProject()['apiKey'],
-+        ], [
-+            'status' => false,
-+        ]);
-+        $this->assertEquals(200, $blocked['headers']['status-code']);
-+
-+        /**
-+         * Test for FAILURE - the device still holds the session, but its user is blocked
-+         */
-+        $response = $this->client->call(Client::METHOD_PATCH, '/account/devices/current/session', \array_merge($headers, [
-+            'cookie' => $deviceKey . '=' . $deviceCookie,
-+        ]), [
-+            'sessionId' => $session['body']['$id'],
-+        ]);
-+        $this->assertEquals(403, $response['headers']['status-code']);
-+        $this->assertEquals('user_blocked', $response['body']['type']);
-+    }
-+
-     public function testFallbackCookiesCarryTheDeviceAndTheSession(): void
-     {
-         $projectId = $this->getProject()['$id'];
+@@ -35,6 +35,7 @@ public function test_invalid_disposable_email(): void
+         $this->assertSame(false, $validator->isValid('user@maildrop.cc'));
+         $this->assertSame(false, $validator->isValid('user@sharklasers.com'));
+         $this->assertSame(false, $validator->isValid('user@test.com'));
++        $this->assertSame(false, $validator->isValid('user@cloudbytz.io'));
+         // company.org is not disposable
+         $this->assertSame(true, $validator->isValid('user@company.org'));
+         $this->assertSame(true, $validator->isValid('user@business.org'));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15606** (closed): feat(console): link MCP1 in the expanded marketing footer (@eldadfux)
-- **PR #15602** (2026-11-13): feat(console): point agents at the public docs MCP server in llms.txt (@ChiragAgg5k)
-- **PR #15601** (2026-11-13): feat(console): declare Appwrite Cloud OAuth 2.0 scopes in /openapi.json (@ChiragAgg5k)
-- **PR #15600** (2026-11-13): feat(notifications): let the Beep app restyle alert pushes (@ChiragAgg5k)
-- **PR #15599** (2026-11-13): fix(extension): convert scalar arguments to DSN as PHP's weak mode does (@ChiragAgg5k)
-- **PR #15598** (2026-11-13): fix(console): start new projects with a web platform for localhost (@ChiragAgg5k)
+- **PR #16290** (2026-11-29): fix(emails): treat cloudbytz.io as disposable (@eldadfux)
+- **PR #16287** (2026-11-29): refactor(balancer): remove the PHP classes the utopia extension provides (@ChiragAgg5k)
+- **PR #16286** (closed): fix(auth): stop trusting native app IDs as hostnames [appwrite:appwrite:alert#5030] (@claudear)
+- **PR #16285** (2026-11-29): fix(executions): restore Store::upsertMany() for Cloud's repoint (@loks0n)
+- **PR #16282** (2026-11-29): fix(executions): find every bulk delete range in one aggregation (@ChiragAgg5k)
+- **PR #16281** (2026-11-29): Link Init 5 schedule and prizes to Discord events (@adityaoberai)
 
 ---
 
@@ -2278,32 +2568,68 @@ The switch route loaded the session's owner only after rotating its secret and n
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dsn): look up getParam keys by their bytes
+## X. executions): restore Store::upsertMany() for Cloud's repoint
 
 **RULE**:
-When implementing operations in `crates/extension/src/dsn.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Appwrite/Execution/Store.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f930f77`: dsn): look up getParam keys by their bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b022ccce`: executions): restore Store::upsertMany() for Cloud's repoint. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/extension/src/dsn.rs`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Appwrite/Execution/Store.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        Ok(match self.dsn.param(key.bytes()).map_err(thrown)? {
+ * (apps/worker-executions) and by this store, for deletes and for Cloud's
+ * repoint of a migrated project's executions. ReplacingMergeTree
+    private const array VERSION_STATUS_RANKS = [
+        'scheduled' => 1,
+        'waiting' => 1,
+        'processing' => 2,
+        'completed' => 3,
+        'failed' => 3,
+    ];
+
+    /**
+     * Writes a new snapshot of each execution, versioned by its status.
+     *
+     * @param array<Document> $executions
+     */
+    public function upsertMany(string $projectId, array $executions): void
+    {
+        if ($executions === []) {
+            return;
+        }
+
+        $this->insert(\array_map(fn (Document $execution) => $this->snapshot($projectId, $execution, false), $executions));
+    }
+
+        $this->insert([$this->snapshot($projectId, $execution, true)]);
+    private function snapshot(string $projectId, Document $execution, bool $deleted): array
+            'expiresAt' => $this->expiresAt($createdAt, $deleted),
+            'deleted' => $deleted ? 1 : 0,
+            'version' => $this->nextVersion($deleted
+                ? self::VERSION_DELETE_RANK
+                : (self::VERSION_STATUS_RANKS[$execution->getAttribute('status', '')] ?? 2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-        let key = text(key.bytes(), MALFORMED).unwrap_or_default();
-        Ok(match self.dsn.param(key).map_err(thrown)? {
+// Induced defect failure mode:
+ * (apps/worker-executions) and, for deletes, by this store. ReplacingMergeTree
+        $this->insert([$this->tombstone($projectId, $execution)]);
+    private function tombstone(string $projectId, Document $execution): array
+            'expiresAt' => $this->expiresAt(),
+            'deleted' => 1,
+            'version' => $this->nextVersion(self::VERSION_DELETE_RANK),
+    private function expiresAt(): string
+        $date = new \DateTime();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f930f77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b022ccce` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

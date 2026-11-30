@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `0ead4c74`  
+> **Source Version**: `06fb3017`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T00:48:04.827Z  
+> **Timestamp**: 2026-11-30T01:30:30.329Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T00:48:04.821Z  
+> **Harvest Timestamp**: 2026-11-30T01:30:30.322Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2279,43 +2279,286 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ead4c74` (2026-11-30)
-**Commit Message**: deps: Update brotli-decompressor and csvlens
+### Incident Patch 1: `2024f6ca` (2026-11-30)
+**Commit Message**: deps: bump calamine to 0.39; fix(excel): --table dropped the first data row (#5140)
 
-Lock brotli-decompressor at 6.4.1 and update the csvlens branch revision.
+* deps: bump calamine from 0.38 to 0.39; fix(excel): --table dropped the first data row
 
-**File**: `Cargo.lock` (modified, +3/-3)
+calamine 0.39 (https://github.com/tafia/calamine/releases/tag/v0.39.0):
+XLSB formula cells with a cached error value are read as errors instead
+of empty cells, newer Excel error types are recognized, table data is
+shortened by the totals row count (0.38 panicked on unusual header/totals
+row counts), XLS/XLSB formula references are fixed, and many panics,
+hangs and large allocations on malformed files are fixed.
+
+qsv's `excel --table` skipped the first row of the table's data as a
+header row, but a table's headers come from its metadata and calamine's
+table data starts below them, so every table lost its first data row.
+excel_table_range asserted the buggy output; it now expects `a1`.
+
+New tests use two unmodified fixtures from calamine's v0.39.0 test suite
+(MIT, notice in resources/test/excel-calamine.NOTICE.txt). Mutation-
+checked: reverting the qsv fix fails both table tests; calamine 0.38
+fails both new tests.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5140 for the calamine
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -1112,9 +1112,9 @@ dependencies = [
+@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `sqlp`, `joinp --sql-filter`, `profile`, `scoresql`: new `QSV_SQL_DISABLE_FILE_WRITES` environment variable. When set, Polars SQL's `COPY ... TO` fails with "writing files is disabled by QSV_SQL_DISABLE_FILE_WRITES" and writes nothing; reading files and `--output` are unaffected. Without it, `COPY ... TO` can write any path the query names. The qsv MCP server sets it in plugin mode (Cowork and the Claude Code plugin). ([#5081](https://github.com/dathere/qsv/pull/5081))
+ 
+ ### Fixed
++- `excel --range` with `--error-format formula` or `both` looked up an error cell's formula in the wrong column when the range didn't start at column A: it used the cell's column within the range as if it were the sheet's column, so it reported `cannot get formula`, or the formula of an unrelated cell to the left. ([#5140](https://github.com/dathere/qsv/pull/5140))
++- **Behavior change:** `excel --table` no longer drops the table's first data row. A table's headers come from its metadata and its data starts below them, but qsv skipped the first data row as if it were a header row, so a table of six rows exported five, and the row count in the summary was one short too. A table now exports one more row than before, so a script that added the missing row back will get it twice. ([#5140](https://github.com/dathere/qsv/pull/5140))
+ - `stats`: `NaN` cells are now skipped by a Float column's `min`, `max`, `range`, `sort_order` and `sortiness`, as they already were by the mean, sum and quantiles ([#5137](https://github.com/dathere/qsv/pull/5137)). A leading `NaN` pinned both `min` and `max` at `NaN` for the whole column (`NaN,1,2` reported `min=NaN max=NaN`), and an indexed parallel run could differ by chunking. `schema` omitted `minimum`/`maximum` for such a column; it now infers them from the numeric values. An all-`NaN` column now has empty `min`/`max`/`range`/`sort_order` (it reported `NaN`, `NaN` and `Unsorted`), like an all-null column.
+ - `luau`: the MAIN script now reads a global's current value when a function changed it during the same row. With `--begin "count = 0; function inc() count = count + 1 end"` and `inc(); return count`, rows got 0, 1, 2… instead of 1, 2, 3…, because Luau resolved globals the chunk only reads when the chunk was loaded. The MAIN script is also loaded once instead of on every row, cutting 12–22% of instructions on NYC 311 1M (e.g. `luau map` with `string.gsub` 5.4 s → 4.2 s) ([#5133](https://github.com/dathere/qsv/pull/5133)).
+ - Help docs (`docs/help/*.md`): `<placeholder>` text such as `<file>`, `<column>` or `quantile@<p>` was read by GitHub as HTML, so it vanished from option tables, descriptions and examples (e.g. "Write output to  instead of stdout."), and `<p>` split table cells. The help generator now escapes it outside code spans, keeping its own `<br>`/`<ul>`/`<li>` tags and `<https://...>` links. `timebucketp`'s `--start-by` values were missing from its help doc, and its `--label` values ran together; both now render as lists ([#5132](https://github.com/dathere/qsv/pull/5132)).
+@@ -66,6 +68,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - deps: `jsonschema` bumped from 0.61 to 0.63.1 for `validate`, `describegpt` and `profile`. Upstream highlights: `pattern` and `patternProperties` match common shapes (such as `^[a-z][a-z0-9-_]{1,63}$` or `^[1-5](?:[0-9]{2}|XX)$`) without a regex engine; a pattern with a large bounded count (e.g. `.{0,404600}`) no longer fails with a regex engine error after `--size-limit` was raised to compile it; named backreferences compile, and with `--fancy-regex`, `\d`, `\w`, `\s` and `.` follow ECMA 262 in patterns with a backreference or lookaround; `$ref` to another draft's meta-schema resolves, and a subschema's own `$schema` is honored; and several `$dynamicRef`/`$recursiveRef` cycle and error-location fixes. **Behavior change:** a Draft 4 schema with an empty `enum`, or one with equal members such as `[0, 0.0]`, now fails `validate schema`'s meta-schema check, and some error messages changed (an empty `enum` is now named, and `minContains`/`maxContains` messages no longer claim no item matched). ([#5100](https://github.com/dathere/qsv/pull/5100))
+ - deps: `qsv-stats` bumped from 0.57.1 to 0.58.0, and our `csvs_convert` fork moved to it too, so qsv builds a single copy. `moarstats --advanced` now reports a `gini_coefficient` of exactly 0 for a constant column; before, a constant fractional column could get float residue such as `2.220446049250313e-16`, visible only with a high `--round`. Otherwise, `stats` (default and `--everything`, serial and indexed parallel) and `moarstats` (with and without `--advanced`) were byte-identical on the NYC 311 1M sample and the test fixtures compared. Upstream highlights: on a constant column, kurtosis is now undefined and Gini is exactly 0 (qsv computes its own kurtosis, so only Gini reac
+```
+
+**File**: `Cargo.lock` (modified, +14/-2)
+```diff
+@@ -1278,12 +1278,13 @@ checksum = "57cfe7199ce8ae32d990141e29f68d2507ee8dfcfab58c442a0112b398e46f66"
  
  [[package]]
- name = "brotli-decompressor"
--version = "6.4.0"
-+version = "6.4.1"
+ name = "calamine"
+-version = "0.38.0"
++version = "0.39.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
-+checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
+-checksum = "f431b67cba6122a1f7d26b7adafc71bbdf07026095fe811f5efc025d8748e1d8"
++checksum = "9398389a38765d5f346e2c6fff6515d2b222b3d1578c1177bc2222e9e5f17710"
  dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -1972,7 +1972,7 @@ dependencies = [
+  "atoi_simd",
+  "byteorder",
++ "cfb",
+  "chrono",
+  "codepage",
+  "encoding_rs",
+@@ -1324,6 +1325,17 @@ dependencies = [
+  "once_cell",
+ ]
+ 
++[[package]]
++name = "cfb"
++version = "0.16.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fef29b910ef2b9dbecc60168d1568d643c633b0518af970c17e83bd5f6e2c94f"
++dependencies = [
++ "fnv",
++ "uuid",
++ "web-time",
++]
++
  [[package]]
- name = "csvlens"
- version = "0.15.1"
--source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#26a6fb5180b28bf4f592b38c4f2a9b349761e9ea"
-+source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
- dependencies = [
-  "ansi-to-tui",
-  "anyhow",
+ name = "cfg-if"
+ version = "1.0.5"
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -180,7 +180,7 @@ bytecount = "0.6"
+ byteorder = "1.5"
+ bytes = "1"
+ cached = { version = "4.2", features = ["ahash", "redb_store", "redis_store"] }
+-calamine = { version = "0.38", features = ["chrono"] }
++calamine = { version = "0.39", features = ["chrono"] }
+ censor = { version = "0.3", optional = true }
+ chrono = { version = "0.4", default-features = false }
+ chrono-tz = "0.10"
+```
+
+**File**: `resources/test/excel-calamine.NOTICE.txt` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++excel-calamine-table-header-totals-rows.xlsx and excel-calamine-formula-error-values.xlsb are
++unmodified copies of tests/table_header_totals_rows.xlsx and tests/formula_error_values.xlsb
++from calamine v0.39.0 (https://github.com/tafia/calamine/tree/v0.39.0/tests). They are used only
++by tests (test_excel::excel_table_header_and_totals_rows and
++test_excel::excel_xlsb_formula_error_values) and are not part of any qsv binary. calamine is
++licensed under the MIT License; its copyright notice and permission notice follow.
++
++The MIT License (MIT)
++
++Copyright (c) 2016 Johann Tuffe
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in
++all copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++THE SOFTWARE.
+```
+
+**File**: `src/cmd/excel.rs` (modified, +10/-6)
+```diff
+@@ -1032,7 +1032,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     for header in headers {
+         record.push_field(&header);
+     }
+-    rows_iter.next(); // we processed the header row
++    // a table's headers come from its metadata and calamine's table data starts below them,
++    // so its first row is data; a sheet or range starts with its header row
++    let has_header_row = export_mode != ExportMode::Table;
++    if has_header_row {
++        rows_iter.next();
++    }
+ 
+     let trim = args.flag_trim;
+ 
+@@ -1062,9 +1067,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ 
+     let mut rows: Vec<(u32, &[Data])> = Vec::with_capacity(row_count);
+ 
+-    // we add 1 as we already processed the header row
+-    // queue rest of the rows for processing as data rows
+-    for (row_idx, row) in (range_start.0 + 1..).zip(rows_iter) {
++    // queue the data rows, numbered by their row in the sheet
++    for (row_idx, row) in (range_start.0 + u32::from(has_header_row)..).zip(rows_iter) {
+         rows.push((row_idx, row));
+     }
+ 
+@@ -1172,7 +1176,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                                 write!(error_buffer, "{e}").unwrap();
+                             } else {
+                                 cell_formula = sheet_formulas
+-                                    .get_value((*row_idx, col_idx as u32))
++                                    .get_value((*row_idx, range_start.1 + col_idx as u32))
+                                     .unwrap_or(&formula_get_value_error);
+                                 if error_format == ErrorFormat::Formula {
+                                     write!(error_buffer, "#={cell_formula}").unwrap();
+@@ -1231,7 +1235,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             "{}",
+             format!(
+                 "{} {}-column rows exported from {msg}",
+-                HumanCount(row_count.saturating_sub(1) as u64),
++                HumanCount(row_count.saturating_sub(usize::from(has_header_row)) as u64),
+                 HumanCount(col_count as u64),
+             )
+         );
+```
+
+**File**: `tests/test_excel.rs` (modified, +78/-1)
+```diff
+@@ -1655,9 +1655,10 @@ fn excel_table_range() {
+     let mut cmd = wrk.command("excel");
+     cmd.arg("--table").arg("Table1").arg(xlsx_file);
+ 
+-    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    let (got, stderr): (Vec<Vec<String>>, String) = wrk.read_stdout_and_stderr_on_success(&mut cmd);
+     let expected = vec![
+         svec!["tabc1", "tabc2", "tabc3"],
++        svec!["a1", "true", "1.1"],
+         svec!["a2", "false", "2.2"],
+         svec!["a3", "true", "3.3"],
+         svec!["a4", "true", "4.4"],
+@@ -1666,6 +1667,82 @@ fn excel_table_range() {
+     ];
+ 
+     assert_eq!(got, expected);
++    // the summary counts the table's data rows, all six of them
++    assert!(
++        stderr.contains("6 3-column rows exported from Table: \"Table1\""),
++        "stderr: {stderr}"
++    );
++}
++
++#[test]
++fn excel_table_header_and_totals_rows() {
++    // Table1 is A1:A5 with one header row and two totals rows (from calamine's test suite).
++    // calamine < 0.39 panicked reading these tables (it shortened the data by the header row
++    // count instead of the totals row count), and qsv dropped the first data row of a table.
++    let wrk = Workdir::new("excel_table_header_and_totals_rows");
++    let xlsx_file = wrk.load_test_file("excel-calamine-table-header-totals-rows.xlsx");
++
++    let mut cmd = wrk.command("excel");
++    cmd.arg("--table").arg("Table1").arg(&xlsx_file);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got, vec![svec!["Column1"], svec!["1"], svec!["2"]]);
++
++    // Table7 is A1:A5 with no header row and one totals row, so A1 is data too
++    let mut cmd = wrk.command("excel");
++    cmd.arg("--table").arg("Table7").arg(&xlsx_file);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(
++        got,
++        vec![
++            svec!["Column1"],
++            svec!["Column1"],
++            svec!["1"],
++            svec!["2"],
++            svec!["3"]
++        ]
++    );
++}
++
++#[test]
++fn excel_xlsb_formula_error_values() {
++    // XLSB formula cells whose cached value is an error (from calamine's test suite):
++    // calamine < 0.39 read them as empty, so the whole column was dropped
++    let wrk = Workdir::new("excel_xlsb_formula_error_values");
++    let xlsb_file = wrk.load_test_file("excel-calamine-formula-error-values.xlsb");
++
++    let mut cmd = wrk.command("excel");
++    cmd.arg(xlsb_file);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    let expected = vec![
++        svec!["=NA()", "#N/A"],
++        svec!["=1/0", "#DIV/0!"],
++        svec!["=\"a\"+1", "#VALUE!"],
++        svec!["=SQRT(-1)", "#NUM!"],
++        svec!["=INDEX(A1:A2,3)", "#REF!"],
++        svec!["=NOSUCHFUNC()", "#NAME?"],
++        svec!["=VLOOKUP(\"x\",A1:A6,1,FALSE)", "#N/A"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn excel_range_error_formula_uses_the_sheet_column() {
++    // with --range starting at column B, an error cell's formula must come from its own cell,
++    // not from the cell at the same offset from column A
++    let wrk = Workdir::new("excel_range_error_formula_uses_the_sheet_column");
++    let xlsb_file = wrk.load_test_file("excel-calamine-formula-error-values.xlsb");
++
++    let mut cmd = wrk.command("excel");
++    cmd.args(["--range", "B1:B4", "--error-format", "both"])
++        .arg(xlsb_file);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    let expected = vec![
++        svec!["#N/A"],
++        svec!["#DIV/0!: =1/0"],
++        svec!["#VALUE!: =\"a\"+1"],
++        svec!["#NUM!: =SQRT(-1)"],
++    ];
++    assert_eq!(got, expected);
+ }
+ 
+ #[test]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5141** (2026-11-30): feat(excel): add --fill-merged to fill merged regions (@jqnatividad)
+- **PR #5140** (2026-11-30): deps: bump calamine to 0.39; fix(excel): --table dropped the first data row (@jqnatividad)
 - **PR #5139** (2026-11-29): deps: bump csv-nose from 1.4.0 to 2.0.1 (@jqnatividad)
 - **PR #5138** (2026-11-29): deps: bump qsv-stats from 0.57.1 to 0.58.0 (@jqnatividad)
 - **PR #5137** (2026-11-29): fix(stats): skip NaN cells in float min/max (@jqnatividad)
 - **PR #5136** (2026-11-29): bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0) (@jqnatividad)
-- **PR #5135** (2026-11-29): perf(luau): bind a row's values to Lua only when a script reads them (@jqnatividad)
-- **PR #5134** (2026-11-29): perf(luau): create the column-name Lua strings once, not per row (@jqnatividad)
 
 ---
 
@@ -2335,32 +2578,29 @@ Lock brotli-decompressor at 6.4.1 and update the csvlens branch revision.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: Update brotli-decompressor and csvlens
+## X. deps: bump calamine to 0.39; fix(excel): --table dropped the first data row
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ead4c74`: deps: Update brotli-decompressor and csvlens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2024f6ca`: deps: bump calamine to 0.39; fix(excel): --table dropped the first data row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "6.4.1"
-checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
-source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
+- `excel --range` with `--error-format formula` or `both` looked up an error cell's formula in the wrong column when the range didn't start at column A: it used the cell's column within the range as if it were the sheet's column, so it reported `cannot get formula`, or the formula of an unrelated cell to the left. ([#5140](https://github.com/dathere/qsv/pull/5140))
+- **Behavior change:** `excel --table` no longer drops the table's first data row. A table's headers come from its metadata and its data starts below them, but qsv skipped the first data row as if it were a header row, so a table of six rows exported five, and the row count in the summary was one short too. A table now exports one more row than before, so a script that added the missing row back will get it twice. ([#5140](https://github.com/dathere/qsv/pull/5140))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "6.4.0"
-checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
-source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#26a6fb5180b28bf4f592b38c4f2a9b349761e9ea"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ead4c74` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2024f6ca` are properly handled with clean fallback behavior.

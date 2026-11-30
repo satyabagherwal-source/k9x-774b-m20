@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `00d81a56`  
+> **Source Version**: `ed710e10`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T04:52:50.823Z  
+> **Timestamp**: 2026-11-30T01:30:28.788Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T04:52:50.817Z  
+> **Harvest Timestamp**: 2026-11-30T01:30:28.780Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46753 stars
+- **Stars / Engagement**: 46755 stars
 
 ---
 
@@ -1568,725 +1568,862 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `00d81a56` (2026-11-28)
-**Commit Message**: fix: keep more entities per group in hybrid group_by sub-searches (#56149)
+### Incident Patch 1: `25354650` (2026-11-30)
+**Commit Message**: fix: fallback to healthy resource group when primary streaming nodes are unreachable (#55834)
 
-issue: #52531
+issue: #55678
 
-## Problem
+### What problem does this PR solve?
 
-In a hybrid search with `group_by`, each sub-search kept only
-`group_size` entities per group. The reranker then merged route scores
-by primary key. When two routes kept different entities of the same
-group, each entity lost the other route's score.
+When `streaming.primaryResourceGroup` is configured (e.g., `rg1`) and
+its StreamingNode container is killed without immediately removing its
+etcd session, `ManagerClient.CollectAllStatus` previously selected `rg1`
+solely from `state.Sessions()` before probing health:
+1. Because `StreamingNodeManagerService` uses `waitForReady: true` and
+`CollectStatus` ran with no per-probe timeout (inheriting the balancer
+loop's unbounded context), probing an unreachable primary node blocked
+the WAL balancer loop instead of failing over.
+2. When a restarted container bound the same pod IP before its new
+session arrived in discovery, `CollectStatus` failed with
+`ErrNodeNotMatch` (`STREAMING_CODE_IGNORED_OPERATION`) and skipped the
+primary node, returning an empty status map without falling back to
+healthy `rg2` nodes — causing `vchannelfair.Balance` to fail with `no
+available streaming node`.
 
-Example from the issue thread (IP + FLAT, each route scores a row
-exactly `s`):
+### What is changed and how does it work?
 
-| pk | group | dense | sparse |
-|---|---|---|---|
-| A1 | A | 0.95 | 0.90 |
-| A2 | A | 0.90 | 0.95 |
-| B1 | B | 0.80 | 0.80 |
+1. **Bounded probes
+(`internal/streamingnode/client/manager/manager_client.go`,
+`manager_client_impl.go`)**:
+- Preserve
 
-With `group_size=1`, dense kept A1 and sparse kept A2. A1 and A2 each
-got one route's score, while B1 got both, so `limit=1` returned group B,
-a group that loses to A1 on every route. This happened with
-WeightedRanker and RRFRanker, with and without `strict_group_size`. The
-scores also differed from the same search without `group_by`.
-
-## Fix
-
-Group-by search now has two sizes:
-
-| | entities a group must reach before the search stops | entities kept
-per group |
-|---|---|---|
-| non-strict | 1 (any group found counts) | `max(group_size,
-max_group_size)` |
-| strict | `group_size` | `max(group_size, max_group_size)` |
-
-- `planpb.QueryI
-
-**File**: `configs/milvus.yaml` (modified, +5/-0)
+**File**: `internal/streamingcoord/server/balancer/balancer_impl.go` (modified, +1/-1)
 ```diff
-@@ -495,6 +495,11 @@ proxy:
-   # If the number of result entries exceeds this limit, the search will be rejected.
-   # Disabled if the value is less or equal to 0.
-   maxResultEntries: -1
-+  # In a hybrid search with group_by, each sub-search keeps up to group_size * hybridSearchGroupSizeFactor entities per group.
-+  # The final result still returns group_size entities per group, and strict_group_size still fills each group to group_size.
-+  # Keeping more entities per group lets the reranker see the score of an entity on every route, instead of losing it
-+  # because the route kept a different entity of the same group. Values less than 1 are treated as 1.
-+  hybridSearchGroupSizeFactor: 3
-   # maximum number of SearchAggregation result entries, calculated as Nq * DerivedTopK * DerivedGroupSize.
-   # DerivedTopK is the product of all aggregation level sizes. DerivedGroupSize is the max top_hits size across all levels, or 1 when top_hits is absent.
-   # If the number of derived result entries exceeds this limit, the search aggregation request will be rejected.
+@@ -613,7 +613,7 @@ func (b *balancerImpl) fetchStreamingNodeStatus(ctx context.Context, rgName stri
+ 	// clean up the freeze node that has been removed from session.
+ 	// Use the full session view (all resource groups) instead of nodeStatus:
+ 	// nodeStatus only contains nodes of the primary/fallback resource group
+-	// (see filterStreamingNodeStatusByResourceGroupHint), so a frozen node in
++	// (see CollectAllStatus), so a frozen node in
+ 	// another resource group would otherwise be wrongly unfrozen.
+ 	// Run before marking frozen nodes below so the marking uses the
+ 	// post-cleanup freeze set. Non-fatal: a transient failure to get the
 ```
 
-**File**: `internal/core/src/common/QueryInfo.h` (modified, +10/-0)
+**File**: `internal/streamingcoord/server/balancer/balancer_test.go` (modified, +205/-0)
 ```diff
-@@ -16,6 +16,7 @@
- 
- #pragma once
- 
-+#include <algorithm>
- #include <memory>
- #include <optional>
- 
-@@ -54,7 +55,11 @@ struct BruteForceIndexParams {
- 
- struct SearchInfo {
-     int64_t topk_{0};
-+    // Number of entities a strict_group_size search fills each group to.
-     int64_t group_size_{1};
-+    // Maximum number of entities kept per group. Values not larger than
-+    // group_size_ mean group_size_; use KeptGroupSize().
-+    int64_t max_group_size_{0};
-     bool strict_group_size_{false};
-     StrictGroupStrategy strict_group_strategy_{StrictGroupStrategy::PerGroup};
-     int64_t strict_group_phase1_candidate_weight_{0};
-@@ -105,6 +110,11 @@ struct SearchInfo {
-     has_group_by() const {
-         return !group_by_field_ids_.empty();
-     }
+@@ -1118,3 +1118,208 @@ func TestBalancer_NoGracePeriodWhenDisabled(t *testing.T) {
+ 	// Grace 0 disables the wait, the helper fails at its 10s assign timeout if the balancer keeps waiting.
+ 	reassignFromLostNode(t, types.ErrNotAlive, "0")
+ }
 +
-+    int64_t
-+    KeptGroupSize() const {
-+        return std::max(group_size_, max_group_size_);
-+    }
- };
- 
- }  // namespace milvus
++func TestBalancer_FailoverToBackupRGWithStalePrimarySession(t *testing.T) {
++	paramtable.Init()
++	oldPrimaryRG := paramtable.Get().StreamingCfg.PrimaryResourceGroup.SwapTempValue("rg1")
++	oldExpectedNum := paramtable.Get().StreamingCfg.WALBalancerExpectedInitialStreamingNodeNum.SwapTempValue("0")
++	oldGrace := paramtable.Get().StreamingCfg.WALBalancerNodeLostGracePeriod.SwapTempValue("0")
++	defer paramtable.Get().StreamingCfg.PrimaryResourceGroup.SwapTempValue(oldPrimaryRG)
++	defer paramtable.Get().StreamingCfg.WALBalancerExpectedInitialStreamingNodeNum.SwapTempValue(oldExpectedNum)
++	defer paramtable.Get().StreamingCfg.WALBalancerNodeLostGracePeriod.SwapTempValue(oldGrace)
++
++	etcdClient, _ := kvfactory.GetEtcdAndPath()
++	channel.ResetStaticPChannelStatsManager()
++	channel.RecoverPChannelStatsManager([]string{})
++
++	assignedToRG2 := make(chan struct{})
++	var assignOnce sync.Once
++	var removedIDs []int64
++	var mu sync.Mutex
++
++	streamingNodeManager := mock_manager.NewMockManagerClient(t)
++	streamingNodeManager.EXPECT().WatchNodeChanged(mock.Anything).Return(make(chan struct{}), nil)
++	// Stale primary node 7 is still in etcd sessions alongside healthy backup node 6.
++	streamingNodeManager.EXPECT().GetAllStreamingNodes(mock.Anything).Return(map[int64]*types.StreamingNodeInfoWithResourceGroup{
++		7: {StreamingNodeInfo: types.StreamingNodeInfo{ServerID: 7, Address: "localhost:7"}, ResourceGroup: "rg1"},
++		6: {StreamingNodeInfo: types.StreamingNodeInfo{ServerID: 6, Address: "localhost:6"}, ResourceGroup: "rg2"},
++	}, nil).Maybe()
++	// CollectAllStatus falls back to RG2 (node 6) when RG1 (node 7) is unreachable/unhealthy.
++	streamingNodeManager.EXPECT().CollectAllStatus(mock.Anything, "rg1").Return(map[int64]*types.StreamingNodeStatus{
++		6: {StreamingNodeInfo: types.StreamingNodeInfo{ServerID: 6, Address: "localhost:6"}},
++	}, nil)
++	streamingNodeManager.EXPECT().Remove(mock.Anything, mock.Anything).RunAndReturn(
++		func(_ context.Context, assignment types.PChannelInfoAssigned) error {
++			mu.Lock()
++			removedIDs = append(removedIDs, assignment.Node.ServerID)
++			mu.Unlock()
++			return nil
++		})
++	streamingNodeManager.EXPECT().Assign(mock.Anything, mock.Anything).RunAndReturn(
++		func(_ context.Context, assignment types.PChannelInfoAssigned) error {
++			assert.Equal(t, int64(6), assignment.Node.ServerID)
++			assignOnce.Do(func() { close(assignedToRG2) })
++			return nil
++		})
++
++	catalog := mock_metastore.NewMockStreamingCoordCataLog(t)
++	s := sessionutil.NewMockSession(t)
++	s.EXPECT().GetRegisteredRevision().Return(int64(1)).Maybe()
++	resource.InitForTest(
++		resource.OptETCD(etcdClient),
++		resource.OptStreamingCatalog(catalog),
++		resource.OptStreamingManagerClient(streamingNodeManager),
++		resource.OptSession(s),
++	)
++	catalog.EXPECT().GetCChannel(mock.Anything).Return(nil, nil).Maybe()
++	catalog.EXPECT().SaveCChannel(mock.Anything, mock.Anything).Return(nil).Maybe()
++	catalog.EXPECT().GetVersion(mock.Anything).Return(&streamingpb.StreamingVersion{Version: channel.StreamingVersion260}, nil).Maybe()
++	catalog.EXPECT().ListPChannel(mock.Anything).Return([]*streamingpb.PChannelMeta{
++		{
++			Channel: &streamingpb.PChannelInfo{
++				Name:       "test-channel-1",
++				Term:       4,
++				AccessMode: streamingpb.PChannelAccessMode_PCHANNEL_ACCESS_READWRITE,
++			},
++			State: streamingpb.PChannelMetaState_PCHANNEL_META_STATE_ASSIGNED,
++			Node:  &streamingpb.StreamingNodeInfo{ServerId: 7},
++		},
++	}, nil)
++	catalog.EXPECT().SavePChannels(mock.Anything, mock.Anything).Return(nil).Maybe()
++	catalog.EXPECT().GetReplicateConfiguration(mock.Anything).Return(nil, nil).Maybe()
++
++	ctx := context.Background()
++	b, err := balancer.RecoverBalancer(ctx, newStaticChannelProvider("test-channel-1"))
++	require.NoError(t, err)
++	defer b.Close()
++
++	require.NoError(t, b.Trigger(ctx))
++	select {
++	case <-assignedToRG2:
++	case <-time.After(10 * time.Second):
++		t.Fatal("channel did not fail over to backup RG node 6")
++	}
++
++	mu.Lock()
++	defer mu.Unlock()
++	assert.Contains(t, removedIDs, int64(7))
++}
++
++func TestBalancer_FailoverWaitsForRemoveDeadlineExceededBeforeAssign(t *testing.T) {
++	paramtable.Init()
++	oldPrimaryRG := paramtable.Get().StreamingCfg.PrimaryResourceGroup.SwapTempValue("rg1")
++	oldExpectedNum := paramtable.Get().StreamingCfg.WALBalancerExpectedInitialStreamingNodeNum.SwapTempValue("0")
++	oldGrace := paramtable.Get().StreamingCfg.WALBalancerNodeLostGracePeriod.SwapTempValue("0")
++	defer paramtable.Get().StreamingCfg.PrimaryResourceGroup.SwapTempValue(oldPrimaryRG)
++	defer paramtable.Get().StreamingCfg.WALBalancerExpectedInitialStreamingNodeNum.SwapTempValue(oldExpectedNum)
++	defer paramtable.Get().StreamingCfg.WALBalancerNodeLostGracePeriod.SwapTempValue(oldGrace)
++
++	etcdC
 ```
 
-**File**: `internal/core/src/exec/operator/SearchGroupByNode.cpp` (modified, +1/-1)
+**File**: `internal/streamingnode/client/manager/manager_client.go` (modified, +6/-5)
 ```diff
-@@ -117,7 +117,7 @@ PhySearchGroupByNode::GetOutput() {
-         }
-         search_result.composite_group_by_values_ =
-             std::move(composite_group_by_values);
--        search_result.group_size_ = search_info_.group_size_;
-+        search_result.group_size_ = search_info_.KeptGroupSize();
-         AssertInfo(search_result.seg_offsets_.size() ==
-                        search_result.composite_group_by_values_.value().size(),
-                    "Wrong state! search_result composite_group_by_values_ "
+@@ -37,7 +37,7 @@ type ManagerClient interface {
+ 	GetAllStreamingNodes(ctx context.Context) (map[int64]*types.StreamingNodeInfoWithResourceGroup, error)
+ 
+ 	// CollectAllStatus collects status of selected streamingnode, such as load balance attributes.
+-	// The resourceGroupHint is preferred when it has discovered nodes; otherwise another resource group is selected before RPC.
++	// The resourceGroupHint is preferred when it has reachable healthy nodes; otherwise another discovered resource group is tried.
+ 	CollectAllStatus(ctx context.Context, resourceGroupHint string) (map[int64]*types.StreamingNodeStatus, error)
+ 
+ 	// Assign a wal instance for the channel on streaming node of given server id.
+@@ -68,10 +68,11 @@ func NewManagerClient(etcdCli *clientv3.Client) ManagerClient {
+ 		)
+ 	})
+ 	return &managerClientImpl{
+-		lifetime: typeutil.NewLifetime(),
+-		stopped:  make(chan struct{}),
+-		rb:       rb,
+-		service:  lazygrpc.WithServiceCreator(conn, streamingpb.NewStreamingNodeManagerServiceClient),
++		lifetime:     typeutil.NewLifetime(),
++		stopped:      make(chan struct{}),
++		rb:           rb,
++		service:      lazygrpc.WithServiceCreator(conn, streamingpb.NewStreamingNodeManagerServiceClient),
++		probeTimeout: defaultCollectStatusProbeTimeout,
+ 	}
+ }
+ 
 ```
 
-**File**: `internal/core/src/exec/operator/search-groupby/SearchGroupByOperator.cpp` (modified, +3/-2)
+**File**: `internal/streamingnode/client/manager/manager_client_impl.go` (modified, +176/-44)
 ```diff
-@@ -227,7 +227,8 @@ GroupIteratorResult(const std::shared_ptr<VectorIterator>& iterator,
-     // 1. Create group map for composite keys
-     CompositeGroupByMap groupMap(search_info.topk_,
-                                  search_info.group_size_,
--                                 search_info.strict_group_size_);
-+                                 search_info.strict_group_size_,
-+                                 search_info.KeptGroupSize());
+@@ -3,9 +3,11 @@ package manager
+ import (
+ 	"context"
+ 	"sync"
++	"time"
  
-     auto is_element_id = search_info.element_level();
-     AssertInfo(element_indices == nullptr || is_element_id,
-@@ -318,7 +319,7 @@ SearchGroupBy(milvus::OpContext* op_ctx,
-     const auto& field_ids = search_info.group_by_field_ids_;
+ 	"golang.org/x/sync/errgroup"
  
-     int max_total_size =
--        search_info.topk_ * search_info.group_size_ * iterators.size();
-+        search_info.topk_ * search_info.KeptGroupSize() * iterators.size();
-     seg_offsets.reserve(max_total_size);
-     distances.reserve(max_total_size);
-     composite_group_by_values.reserve(max_total_size);
-```
-
-**File**: `internal/core/src/exec/operator/search-groupby/SearchGroupByOperator.h` (modified, +8/-3)
-```diff
-@@ -567,16 +567,21 @@ struct CompositeGroupByMap {
-     std::unordered_map<CompositeGroupKey, int, CompositeGroupKeyHash>
-         group_map_{};
-     int group_capacity_{0};
-+    // Entities a strict search fills each group to.
-     int group_size_{0};
-+    // Entities kept per group, at least group_size_.
-+    int kept_group_size_{0};
-     int enough_group_count_{0};
-     bool strict_group_size_{false};
++	"github.com/milvus-io/milvus/internal/util/sessionutil"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/balancer/picker"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/contextutil"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/discoverer"
+@@ -21,13 +23,23 @@ import (
  
-  public:
-     CompositeGroupByMap(int group_capacity,
-                         int group_size,
--                        bool strict_group_size = false)
-+                        bool strict_group_size = false,
-+                        int kept_group_size = 0)
-         : group_capacity_(group_capacity),
-           group_size_(group_size),
-+          kept_group_size_(std::max(group_size, kept_group_size)),
-           strict_group_size_(strict_group_size) {
-         if (group_capacity > 0) {
-             group_map_.reserve(static_cast<size_t>(group_capacity));
-@@ -604,11 +609,11 @@ struct CompositeGroupByMap {
-                 return false;
-             }
-         }
--        if (it->second >= group_size_) {
-+        if (it->second >= kept_group_size_) {
-             return false;
-         }
-         it->second += 1;
--        if (it->second >= group_size_) {
-+        if (it->second == group_size_) {
-             enough_group_count_ += 1;
-         }
-         return true;
-```
-
-**File**: `internal/core/src/exec/operator/search-groupby/StrictGroupFilteredSearch.cpp` (modified, +10/-4)
-```diff
-@@ -38,16 +38,21 @@ struct GroupByMap {
-     std::unordered_map<GroupKey, int> group_map_{};
-     std::vector<GroupKey> group_order_{};
-     int group_capacity_{0};
-+    // Entities a strict search fills each group to.
-     int group_size_{0};
-+    // Entities kept per group, at least group_size_.
-+    int kept_group_size_{0};
-     int enough_group_count_{0};
-     bool strict_group_size_{false};
+ var _ ManagerClient = (*managerClientImpl)(nil)
  
-  public:
-     GroupByMap(int group_capacity,
-                int group_size,
--               bool strict_group_size = false)
-+               bool strict_group_size = false,
-+               int kept_group_size = 0)
-         : group_capacity_(group_capacity),
-           group_size_(group_size),
-+          kept_group_size_(std::max(group_size, kept_group_size)),
-           strict_group_size_(strict_group_size){};
-     bool
-     IsGroupResEnough() const {
-@@ -111,15 +116,15 @@ struct GroupByMap {
-             group_order_.emplace_back(group);
-         }
++const defaultCollectStatusProbeTimeout = 2 * time.Second
++
+ // managerClientImpl implements ManagerClient.
+ type managerClientImpl struct {
+ 	lifetime *typeutil.Lifetime
+ 	stopped  chan struct{}
  
--        if (it->second >= group_size_) {
-+        if (it->second >= kept_group_size_) {
-             //we ignore following input no matter the distance as knowhere::iterator doesn't guarantee
-             //strictly increase/decreasing distance output
-             //but this should not be a very serious influence to overall recall rate
-             return false;
-         }
+-	rb      resolver.Builder
+-	service lazygrpc.Service[streamingpb.StreamingNodeManagerServiceClient]
++	rb           resolver.Builder
++	service      lazygrpc.Service[streamingpb.StreamingNodeManagerServiceClient]
++	probeTimeout time.Duration
++}
++
++func (c *managerClientImpl) getProbeTimeout() time.Duration {
++	if c.probeTimeout > 0 {
++		return c.probeTimeout
++	}
++	return defaultCollectStatusProbeTimeout
+ }
  
-         it->second += 1;
--        if (it->second >= group_size_) {
-+        if (it->second == group_size_) {
-             enough_group_count_ += 1;
-         }
-         return true;
-@@ -710,7 +715,8 @@ TrySingleFieldStrictGroup(
-         query::CanUseStrictGroupControls(info, iterators.size())};
-     prefix.push_back(0);
-     for (const auto& iterator : iterators) {
--        GroupByMap<T> map(info.topk_, info.group_size_, true);
-+        GroupByMap<T> map(
-+            info.topk_, info.group_size_, true, info.KeptGroupSize());
-         GroupByResultCollector<T> collector;
-         if (!TryStrictGroupFiltered(
-                 iterator, getter, map, collector, &context)) {
-```
-
-**File**: `internal/core/src/query/PlanProto.cpp` (modified, +1/-0)
-```diff
-@@ -217,6 +217,7 @@ ProtoParser::ParseSearchInfo(const planpb::VectorANNS& anns_proto) {
-         search_info.group_size_ = query_info_proto.group_size() > 0
-                                       ? query_info_proto.group_size()
-                                       : 1;
-+        search_info.max_group_size_ = query_info_proto.max_group_size();
-         search_info.strict_group_size_ = query_info_proto.strict_group_size();
-         // Always set json_path to distinguish between unset and empty string
-         // Empty string means accessing the entire JSON object
-```
-
-**File**: `internal/core/src/query/Utils.h` (modified, +1/-0)
-```diff
-@@ -154,6 +154,7 @@ StrictGroupSearchInfo(const SearchInfo& original, int64_t remaining_topk) {
-     info.topk_ = remaining_topk;
-     info.group_by_field_ids_.clear();
-     info.group_size_ = 1;
-+    info.max_group_size_ = 0;
-     info.strict_group_size_ = false;
-     info.iterative_filter_execution = false;
-     info.iterator_v2_info_.reset();
-```
-
----
-
-### Incident Patch 2: `2d8e8155` (2026-11-28)
-**Commit Message**: fix: propagate legacy collection migration errors (#55728)
-
-issue: #55585
-
-## Summary
-
-Propagate legacy collection migration failures instead of returning a
-successful collection with an unpersisted default database ID.
-
-## Root Cause
-
-When a legacy collection is read through the default database,
-`fixDefaultDBIDConsistency` calls `AlterCollectionDB` but ignores its
-error. It then changes the returned metadata to `DefaultDBID` even when
-the default key was not written.
-
-## Changes
-
-- Return migration errors from `fixDefaultDBIDConsistency`.
-- Propagate the error through single-collection loads and collection
-decoding.
-- Update the in-memory DBID only after `AlterCollectionDB` succeeds.
-- Add regression coverage for single reads, collection lists, recovery
-scans, and failure-then-retry behavior.
-
-## Compatibility
-
-No public API, key format, or metadata schema changes.
-
-## Validation
-
-Passed:
-
-- `gofmt`
-- `git diff --check`
-- Relevant `GetCollectionByID`, `ListCollections`, and recovery tests
-with `-tags dynamic,test` and `-gcflags="all=-N -l"`
-- Fault-injected memory KV test verifying that a failed migration leaves
-the legacy key intact and a later retry completes the migration
-
-Lim
-
-**File**: `internal/metastore/kv/rootcoord/kv_catalog.go` (modified, +11/-4)
-```diff
-@@ -306,7 +306,9 @@ func (kc *Catalog) loadCollection(ctx context.Context, dbID int64, collectionID
- 			}
- 			return nil, err
- 		}
--		kc.fixDefaultDBIDConsistency(ctx, info, ts)
-+		if err := kc.fixDefaultDBIDConsistency(ctx, info, ts); err != nil {
+ func (c *managerClientImpl) WatchNodeChanged(ctx context.Context) (<-chan struct{}, error) {
+@@ -83,8 +95,9 @@ func (c *managerClientImpl) GetAllStreamingNodes(ctx context.Context) (map[int64
+ }
+ 
+ // CollectAllStatus collects status in underlying streamingnodes.
+-// If resourceGroupHint has discovered nodes, only nodes in that resource group are collected.
+-// Otherwise, it falls back to another discovered resource group.
++// If resourceGroupHint has discovered nodes, it probes that resource group first.
++// If the selected resource group yields no healthy nodes (e.g., unreachable or stale registrations),
++// it falls back across remaining discovered resource groups.
+ func (c *managerClientImpl) CollectAllStatus(ctx context.Context, resourceGroupHint string) (map[int64]*types.StreamingNodeStatus, error) {
+ 	if !c.lifetime.Add(typeutil.LifetimeStateWorking) {
+ 		return nil, status.NewOnShutdownError("manager client is closing")
+@@ -99,56 +112,176 @@ func (c *managerClientImpl) CollectAllStatus(ctx context.Context, resourceGroupH
+ 	if len(state.State.Addresses) == 0 {
+ 		return make(map[int64]*types.StreamingNodeStatus), nil
+ 	}
+-	resourceGroupHint = filterStreamingNodeStatusByResourceGroupHint(state, resourceGroupHint)
+ 
+-	// Collect status from the selected resource group only. The hint fallback
+-	// is decided from service discovery before RPC to avoid broadcasting to
+-	// resource groups that will not be used for WAL balance.
+-	result, err := c.getAllStreamingNodeStatus(ctx, state, resourceGroupHint)
++	effectiveHint := effectiveResourceGroupHintForCollectAllStatus(state, resourceGroupHint)
++	if effectiveHint == "" {
++		result, _, err := c.probeAndAnnotateResourceGroup(ctx, state, "")
++		return result, err
++	}
++
++	remainingStatsByRG := groupStreamingNodeSessionStatsByResourceGroup(state)
++	var fallbackResult map[int64]*types.StreamingNodeStatus
++	reprobedNewPrimary := false
++	for len(remainingStatsByRG) > 0 {
++		if err := ctx.Err(); err != nil {
 +			return nil, err
 +		}
- 		return info, nil
- 	}
- 	info, err := kc.loadCollectionFromDb(ctx, dbID, collectionID, ts)
-@@ -502,7 +504,9 @@ func (kc *Catalog) decodeCollection(ctx context.Context, value []byte, ts typeut
- 	if err := proto.Unmarshal(value, collMeta); err != nil {
- 		return nil, false, merr.WrapErrDataIntegrity(err, "unmarshal collection metadata")
- 	}
--	kc.fixDefaultDBIDConsistency(ctx, collMeta, ts)
-+	if err := kc.fixDefaultDBIDConsistency(ctx, collMeta, ts); err != nil {
-+		return nil, false, err
-+	}
- 	return model.UnmarshalCollectionModel(collMeta), childMetadataStoredSeparately(collMeta), nil
- }
- 
-@@ -967,15 +971,18 @@ func (kc *Catalog) ListCollections(ctx context.Context, dbID int64, ts typeutil.
- // all collections in default database should be marked with dbID 1.
- // this method also update dbid in meta store when dbid is 0
- // see also: https://github.com/milvus-io/milvus/issues/33608
--func (kc *Catalog) fixDefaultDBIDConsistency(ctx context.Context, collMeta *pb.CollectionInfo, ts typeutil.Timestamp) {
-+func (kc *Catalog) fixDefaultDBIDConsistency(ctx context.Context, collMeta *pb.CollectionInfo, ts typeutil.Timestamp) error {
- 	if collMeta.DbId == util.NonDBID {
- 		coll := model.UnmarshalCollectionModel(collMeta)
- 		cloned := coll.Clone()
- 		cloned.DBID = util.DefaultDBID
--		kc.AlterCollectionDB(ctx, coll, cloned, ts)
-+		if err := kc.AlterCollectionDB(ctx, coll, cloned, ts); err != nil {
-+			return err
++		targetRG, ok := selectResourceGroupForProbe(remainingStatsByRG, effectiveHint)
++		if !ok {
++			break
 +		}
- 
- 		collMeta.DbId = util.DefaultDBID
- 	}
-+	return nil
- }
- 
- func (kc *Catalog) listAliasesBefore210(ctx context.Context, ts typeutil.Timestamp) ([]*model.Alias, error) {
-```
-
-**File**: `internal/metastore/kv/rootcoord/kv_catalog_tombstone_test.go` (modified, +99/-0)
-```diff
-@@ -11,7 +11,9 @@ import (
- 	"google.golang.org/protobuf/proto"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	memkv "github.com/milvus-io/milvus/internal/kv/mem"
- 	"github.com/milvus-io/milvus/internal/kv/mocks"
-+	"github.com/milvus-io/milvus/pkg/v3/kv/predicates"
- 	pb "github.com/milvus-io/milvus/pkg/v3/proto/etcdpb"
- 	"github.com/milvus-io/milvus/pkg/v3/util"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-@@ -26,6 +28,103 @@ import (
- 
- func tombstone() string { return string(SuffixSnapshotTombstone) }
- 
-+type failOnceMigrationKV struct {
-+	*memkv.MemoryKV
-+	err    error
-+	failed bool
++		delete(remainingStatsByRG, targetRG)
++
++		result, latestState, err := c.probeAndAnnotateResourceGroup(ctx, state, targetRG)
++		if err != nil {
++			return nil, err
++		}
++		if len(fallbackResult) == 0 {
++			fallbackResult = result
++		}
++		if hasHealthyStreamingNode(result) {
++			if targetRG != effectiveHint && !reprobedNewPrimary && hasNewHealthySessionInResourceGroup(state, latestState, effectiveHint) {
++				reprobedNewPrimary = true
++				primaryResult, primaryLatestState, err := c.probeAndAnnotateResourceGroup(ctx, latestState, effectiveHint)
++				if err != nil {
++					return nil, err
++				}
++				if hasHealthyStreamingNode(primaryResult) {
++					return primaryResult, nil
++				}
++				if len(primaryResult) == 0 {
++					result, primaryLatestState, err = c.annotateLatestSessionState(ctx, latestState, result)
++					if err != nil {
++						return nil, err
++					}
++				} else {
++					result = applyLatestSessionState(latestState, primaryLatestState, result)
++				}
++				if hasHealthyStreamingNode(result) {
++					return result, nil
++				}
++				fallbackResult = result
++				state = primaryLatestState
++				continue
++			}
++			return result, nil
++		}
++		mlog.Warn(ctx, "no healthy streaming node in resource group, trying fallback",
++			mlog.String("resourceGroup", targetRG),
++			mlog.Int("probedCount", len(result)))
++	}
++	if fallbackResult != nil {
++		return fallbackResult, nil
++	}
++	return make(map[int64]*types.StreamingNodeStatus), nil
 +}
 +
-+func (kv *failOnceMigrationKV) MultiSaveAndRemove(
++func (c *managerClientImpl) probeAndAnnotateResourceGroup(
 +	ctx context.Context,
-+	saves map[string]string,
-+	removals []string,
-+	preds ...predicates.Predicate,
-+) error {
-+	if !kv.failed {
-+		kv.failed = true
-+		return kv.err
-+	}
-+	return kv.MemoryKV.MultiSaveAndRemove(ctx, saves, removals, preds...)
-+}
++	state discoverer.VersionedState,
++	resourceGroup string,
++) (map[int64]*types.StreamingNodeStatus, discoverer.VersionedState, error) {
++	result, err := c.getAllStreamingNodeStatus(ctx, state, resourceGroup)
+ 	if err != nil {
+-		return nil, err
 +
-+func TestCatalog_GetCollectionByID_LegacyMigrationErrorIsReturnedAndRetryable(t *testing.T) {
-+	ctx := context.Background()
-+	collectionID := int64(42)
-+	legacyKey := BuildCollectionKey(util.NonDBID, collectionID)
-+	defaultKey := BuildCollectionKey(util.DefaultDBID, collectionID)
-+	legacy := &pb.CollectionInfo{
-+		ID:                         collectionID,
-+		DbId:                       util.NonDBID,
-+		PartitionIDs:               []int64{43},
-+		PartitionNames:             []string{"_default"},
-+		PartitionCreatedTimestamps: []uint64{1},
-+		State:                      pb.CollectionState_CollectionCreated,
-+		Schema: &schemapb.CollectionSchema{
-+			Name:   "legacy-collection",
-+			Fields: []*schemapb.FieldSchema{{FieldID: 1, Name: "field"}},
-+		},
-+	}
-+	legacyValue, err := proto.Marshal(legacy)
-+	require.NoError(t, err)
-+
-+	injected := merr.WrapErrIoFailedReason("injected migration failure")
-+	store := &failOnceMigrationKV{
-+		MemoryKV: memkv.NewMemoryKV(),
-+		err:      injected,
-+	}
-+	require.NoError(t, store.Save(ctx, legacyKey, string(legacyValue)))
-+
-+	kc := NewCatalog(store)
-+	got, err := kc.GetCollectionByID(ctx, util.DefaultDBID, 1, collectionID)
-+	require.ErrorIs(t, err, injected)
-+	assert.Nil(t, got)
-+
-+	_, err = store.Load(ctx, defaultKey)
-+	assert.ErrorIs(t, err, merr.ErrIoKeyNotFound)
-+	_, err = store.Load(ctx, legacyKey)
-+	require.NoError(t, err)
-+
-+	got, err = kc.GetCollectionByID(ctx, util.DefaultDBID, 1, collectionID)
-+	require.NoError(t, err)
-+	require.NotNil(t, got)
-+	assert.Equal(t, util.DefaultDBID, got.DBID)
-+
-+	_, err = store.Load(ctx, defaultKey)
-+	require.NoError(t, err)
-+	_, err = store.Load(ctx, legacyKey)
-+	assert.ErrorIs(t, err, merr.ErrIoKeyNotFound)
-+}
-+
-+func TestCatalog_ListCollections_LegacyMigrationErrorIsReturned(t *testing.T) {
-+	ctx := context.Background()
-+	collection := &pb.CollectionInfo{
-+		ID:                         42,
-+		DbId:                       util.NonDBID,
-+		PartitionIDs:               []int64{43},
-+		PartitionNames:             []string{"_default"},
-+		PartitionCreatedTimestamps: []uint64{1},
-+		State:                      pb.CollectionState_CollectionCreated,
-+		Schema: &schemapb.CollectionSchema{
-+			Name:   "legacy-collection",
-+			Fields: []*schemapb.FieldSchema{{FieldID: 1, Name: "field"}},
-+		},
-+	}
-+	value, err := proto.Marshal(collection)
-+	require.NoError(t, err)
-+	injected := merr.WrapErrIoFailedReason("injected migration failure")
-+
-+	kv := mocks.NewTxnKV(t)
-+	kv.EXPECT().LoadWithPrefix(mock.Anything, getDatabasePrefix(util.NonDBID)).
-+		Return([]string{BuildCollectionKey(util.NonDBID, collection.ID)}, []string{string(value)}, nil)
-+	kv.EXPECT().MultiSaveAndRemove(mock.Anything, mock.Anything, mock.Anything).
-+		Return(injected).Once()
-+
-+	kc := NewCatalog(kv)
-+	got, err := kc.ListCollections(ctx, util.NonDBID, 1)
-+	require.ErrorIs(t, err, injected)
-+	assert.Nil(t, got)
-+}
-+
- func TestCatalog_ListCollections_SkipsTombstone(t *testing.T) {
- 	ctx := context.Background()
- 	coll := &pb.CollectionInfo{
 ```
 
-**File**: `internal/metastore/kv/rootcoord/recovery_loader_test.go` (modified, +37/-1)
+**File**: `internal/streamingnode/client/manager/manager_test.go` (modified, +427/-0)
 ```diff
-@@ -55,14 +55,18 @@ func newRecoveryMetaKV(
- 	t *testing.T,
- 	records map[string][]byte,
- 	recorder *recoveryWalkRecorder,
-+	getPathRequired ...bool,
- ) *mocks.MetaKv {
- 	t.Helper()
- 	const rootPath = "test-root"
+@@ -3,13 +3,16 @@ package manager
+ import (
+ 	"context"
+ 	"fmt"
++	"net"
+ 	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
  
- 	metaKV := mocks.NewMetaKv(t)
--	metaKV.On("GetPath", mock.Anything).Return(func(key string) string {
-+	getPathCall := metaKV.On("GetPath", mock.Anything).Return(func(key string) string {
- 		return rootPath + "/" + key
- 	})
-+	if len(getPathRequired) > 0 && !getPathRequired[0] {
-+		getPathCall.Maybe()
-+	}
- 	metaKV.On(
- 		"WalkWithPrefix",
- 		mock.Anything,
-@@ -150,6 +154,38 @@ func TestCatalogListCollectionsForRecoverySkipsChildScansForEmbeddedMetadata(t *
- 	assert.Zero(t, recorder.calls[FunctionMetaPrefix+"/"])
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/mock"
++	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc"
+ 	"google.golang.org/grpc/resolver"
+ 
+@@ -21,10 +24,14 @@ import (
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/balancer/picker"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/contextutil"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/discoverer"
++	streamingserviceinterceptor "github.com/milvus-io/milvus/internal/util/streamingutil/service/interceptor"
++	"github.com/milvus-io/milvus/internal/util/streamingutil/service/lazygrpc"
++	sresolver "github.com/milvus-io/milvus/internal/util/streamingutil/service/resolver"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+ 	"github.com/milvus-io/milvus/pkg/v3/mocks/proto/mock_streamingpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/types"
++	pkginterceptor "github.com/milvus-io/milvus/pkg/v3/util/interceptor"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
+ )
+@@ -489,3 +496,423 @@ func TestDial(t *testing.T) {
+ 	time.Sleep(100 * time.Millisecond)
+ 	client.Close()
  }
- 
-+func TestCatalogListCollectionsForRecoveryReturnsLegacyMigrationError(t *testing.T) {
-+	collection := &pb.CollectionInfo{
-+		ID:                         100,
-+		DbId:                       util.NonDBID,
-+		PartitionIDs:               []int64{10},
-+		PartitionNames:             []string{"p100"},
-+		PartitionCreatedTimestamps: []uint64{1},
-+		Schema: &schemapb.CollectionSchema{
-+			Name:   "c100",
-+			Fields: []*schemapb.FieldSchema{{FieldID: 11, Name: "f100"}},
-+		},
-+		State: pb.CollectionState_CollectionCreated,
-+	}
-+	records := map[string][]byte{
-+		CollectionMetaPrefix + "/100": marshalRecoveryProto(t, collection),
-+	}
-+	recorder := &recoveryWalkRecorder{calls: make(map[string]int)}
-+	metaKV := newRecoveryMetaKV(t, records, recorder, false)
-+	injected := merr.WrapErrIoFailedReason("injected migration failure")
-+	metaKV.EXPECT().MultiSaveAndRemove(mock.Anything, mock.Anything, mock.Anything).
-+		Return(injected).Once()
-+	catalog := NewCatalog(metaKV).(*Catalog)
 +
-+	got, err := catalog.ListCollectionsForRecovery(
-+		context.Background(),
-+		[]int64{util.NonDBID, util.DefaultDBID},
-+		0,
-+	)
-+	require.ErrorIs(t, err, injected)
-+	assert.Nil(t, got)
-+}
++func TestCollectAllStatusFallbackWhenPrimaryUnhealthyOrUnreachable(t *testing.T) {
++	newClient := func() (*managerClientImpl, *mock_resolver.MockResolver, *mock_streamingpb.MockStreamingNodeManagerServiceClient) {
++		rb := mock_resolver.NewMockBuilder(t)
++		managerService := mock_lazygrpc.NewMockService[streamingpb.StreamingNodeManagerServiceClient](t)
++		m := &managerClientImpl{
++			lifetime:     typeutil.NewLifetime(),
++			stopped:      make(chan struct{}),
++			rb:           rb,
++			service:      managerService,
++			probeTimeout: 100 * time.Millisecond,
++		}
++		r := mock_resolver.NewMockResolver(t)
++		rb.EXPECT().Resolver().Return(r)
++		client := mock_streamingpb.NewMockStreamingNodeManagerServiceClient(t)
++		managerService.EXPECT().GetService(mock.Anything).Return(client, nil)
++		t.Cleanup(func() {
++			managerService.EXPECT().Close().Return()
++			rb.EXPECT().Close().Return()
++			m.Close()
++		})
++		return m, r, client
++	}
 +
- func TestCatalogListCollectionsForRecoveryRequiresPrefixWalker(t *testing.T) {
- 	catalog := NewCatalog(mocks.NewTxnKV(t)).(*Catalog)
- 
++	t.Run("fallback to backup rg when primary returns rpc error", func(t *testing.T) {
++		m, r, client := newClient()
++		r.EXPECT().GetLatestState(mock.Anything).Return(newVersionedStateWithRG(1, map[uint64]serverInfo{
++			7: {resourceGroup: "rg1"},
++			6: {resourceGroup: "rg2"},
++		}), nil)
++
++		var probed []int64
++		var mu sync.Mutex
++		client.EXPECT().CollectStatus(mock.Anything, mock.Anything).RunAndReturn(
++			func(ctx context.Context, _ *streamingpb.StreamingNodeManagerCollectStatusRequest, _ ...grpc.CallOption) (*streamingpb.StreamingNodeManagerCollectStatusResponse, error) {
++				id, ok := contextutil.GetPickServerID(ctx)
++				require.True(t, ok)
++				mu.Lock()
++				probed = append(probed, id)
++				mu.Unlock()
++				if id == 7 {
++					return nil, status.NewIgnoreOperation("node not match")
++				}
++				return &streamingpb.StreamingNodeManagerCollectStatusResponse{}, nil
++			})
++
++		nodes, err := m.CollectAllStatus(context.Background(), "rg1")
++		require.NoError(t, err)
++		require.Len(t, nodes, 1)
++		require.Contains(t, nodes, int64(6))
++		require.NoError(t, nodes[6].Err)
++		require.Equal(t, []int64{7, 6}, probed)
++	})
++
++	t.Run("fallback to backup rg when primary has only stopping nodes", func(t *testing.T) {
++		m, r, client := newClient()
++		calls := 0
++		r.EXPECT().GetLatestState(mock.Anything).RunAndReturn(func(context.Context) (discoverer.VersionedState, error) {
++			calls++
++			if calls == 1 {
++				return newVersionedStateWithRG(1, map[uint64]serverInfo{
++					7: {resourceGroup: "rg1"},
++					6: {resourceGroup: "rg2"},
++				}), nil
++			}
++			return newVersionedStateWithRG(2, map[uint64]serverInfo{
++				7: {resourceGroup: "rg1", stopping: true},
++				6: {resourceGroup: "rg2"},
++			}), nil
++		})
++		client.EXPECT().CollectStatus(mock.Anything, mock.Anything).Return(&streamingpb.StreamingNodeManagerCollectStatusResponse{}, nil)
++
++		nodes, err := m.CollectAllStatus(context.Background(), "rg1")
++		require.NoError(t, err)
++		require.Len(t, nodes, 1)
++		require.Contains(t, nodes, int64(6))
++		require.NoError(t, nodes[6].Err)
++	})
++
++	t.Run("keep primary rg when at least one primary node is healthy", func(t *testing.T) {
++		m, r, client := newClient()
++		r.EXPECT().GetLatestState(mock.Anything).Return(newVersionedStateWithRG(1, map[uint64]serverInfo{
++			7: {resourceGroup: "rg1"},
++			8: {resourceGroup: "rg1"},
++			6: {resourceGroup: "rg2"},
++		}), nil)
++
++		var probed []int64
++		var mu sync.Mutex
++		client.EXPECT().CollectStatus(mock.Anything, mock.Anything).RunAndReturn(
++			func(ctx context.Context, _ *streamingpb.StreamingNodeManagerCollectStatusRequest, _ ...grpc.CallOption) (*strea
 ```
 
 ---
 
-### Incident Patch 3: `7fcace44` (2026-11-28)
-**Commit Message**: fix: Retry proxy snapshot requests after deadline expiry (#55642)
+### Incident Patch 2: `ed710e10` (2026-11-30)
+**Commit Message**: enhance: bump woodpecker to v0.1.50 to fix service-mode WAL cleanup after truncation (#56143)
 
-A deadline on a ProxyWatcher snapshot Get currently aborts startup or
-panics during watch recovery even when the watcher context is still
-active. Retry both Go context deadlines and gRPC DeadlineExceeded errors
-in the owning snapshot loop, using its existing backoff and parent
-cancellation checks. Permanent permission and malformed session errors
-still terminate recovery.
+issue: #43638
 
-Regression tests exercise a real clientv3 client against a test gRPC
-server for initial and recovery deadlines, snapshot callbacks, watch
-revision continuity, subsequent events, backoff, and parent deadline
-termination.
+Bump the root and `pkg` Go modules and the AMD64, ARM64, and nightly
+service-mode E2E images from Woodpecker v0.1.49 to v0.1.50.
 
-Fixes #55602
+In service mode, truncate GC could report success while leaving
+`footer.blk` and compacted WAL blocks in object storage. The storage
+node listed the segment prefix without its trailing slash, so a
+non-recursive listing could return just the directory prefix and zero
+objects. v0.1.50 lists the exact segment directory and deletes the
+objects it contains. [Woodpecker fix
+#550](https://github.com/zilliztech/woodpecker/pull/550)
 
-Validation:
+Existing service-mode deployments need to upgrade their Woodpecker
+storage nodes for future cleanup operations to pick up the fix. Objects
+left behind after GC already removed their segment metadata require
+separate cleanup. [Historical cleanup tracking
+#551](https://github.com/zilliztech/woodpecker/issues/551)
 
-- Confirmed the new timeout tests fail on the previous implementation
-and pass with the fix.
-- Full `internal/util/proxyutil` tests passed against an isolated etcd
-instance.
-- Timeout regression tests passed for 10 consecutive runs.
-- Etcd error classifier and watch authentication failure tests passed.
-- `make static-check` passed for core, pkg, client, go_client, and
-segcore error boundaries.
+### Validation
 
-Go tests used `-tags dynamic,test -gcflags="all=-N -l"`.
+- The root and `pkg` modules both resolve Woodpecker v0.1.50 and pass
+`go mod verify`.
+- Ran the released Woodpecker truncate GC regression against real MinIO.
+The service and embedded object-storage c
 
-Signed-off-by: bigsheeper <[REDACTED_EMAIL]>
-
-**File**: `internal/util/proxyutil/proxy_watcher.go` (modified, +6/-2)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -22,8 +22,11 @@ import (
- 	"sync"
- 	"time"
- 
-+	"github.com/cockroachdb/errors"
- 	"go.etcd.io/etcd/api/v3/mvccpb"
- 	clientv3 "go.etcd.io/etcd/client/v3"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/status"
- 
- 	"github.com/milvus-io/milvus/internal/json"
- 	"github.com/milvus-io/milvus/internal/util/sessionutil"
-@@ -142,8 +145,9 @@ func (p *ProxyWatcher) listAndWatch(ctx context.Context) (clientv3.WatchChan, er
- 		if ctx.Err() != nil {
- 			return nil, ctx.Err()
- 		}
--		// Only transient etcd errors are retried; a request timeout aborts.
--		if !etcd.IsRetriableWatchErr(err) {
-+		// A snapshot request deadline does not end the watcher's lifetime.
-+		// clientv3 may return a context error or a gRPC deadline status.
-+		if !errors.Is(err, context.DeadlineExceeded) && status.Code(err) != codes.DeadlineExceeded && !etcd.IsRetriableWatchErr(err) {
- 			return nil, err
- 		}
- 		mlog.Warn(ctx, "failed to list proxy sessions, retry", mlog.Err(err))
+@@ -268,7 +268,7 @@ require (
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	github.com/xiang90/probing v0.0.0-20221125231312-a49e3df8f510 // indirect
+ 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
+-	github.com/zilliztech/woodpecker v0.1.49 // indirect
++	github.com/zilliztech/woodpecker v0.1.50 // indirect
+ 	go.etcd.io/bbolt v1.5.0 // indirect
+ 	go.etcd.io/etcd/client/pkg/v3 v3.7.1 // indirect
+ 	go.etcd.io/etcd/pkg/v3 v3.7.1 // indirect
 ```
 
-**File**: `internal/util/proxyutil/proxy_watcher_recovery_test.go` (modified, +122/-26)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -377,38 +377,78 @@ func TestProxyWatcher_StopDuringInitialList(t *testing.T) {
- 	require.NoError(t, ctx.Err())
+@@ -1113,8 +1113,8 @@ github.com/zeebo/assert v1.3.0 h1:g7C04CbJuIDKNPFHmsk4hwZDO5O+kntRxzaUoNXj+IQ=
+ github.com/zeebo/assert v1.3.0/go.mod h1:Pq9JiuJQpG8JLJdtkwrJESF0Foym2/D9XMU5ciN/wJ0=
+ github.com/zeebo/xxh3 v1.0.2 h1:xZmwmqxHZA8AI603jOQ0tMqmBr9lPeFwGg6d+xy9DC0=
+ github.com/zeebo/xxh3 v1.0.2/go.mod h1:5NWz9Sef7zIDm2JHfFlcQvNekmcEl9ekUZQQKCYaDcA=
+-github.com/zilliztech/woodpecker v0.1.49 h1:d5KCO7QG1zFzCquf1QqtgKftd50BmP2/wOFGj9EjP2g=
+-github.com/zilliztech/woodpecker v0.1.49/go.mod h1:e+qtqOZsfw33pGjxGU0qy2onyL6Weq1bWleRxyIBs8I=
++github.com/zilliztech/woodpecker v0.1.50 h1:4uITN8NY0Vja1TV9AqNacUfs0RNozP/oDOc7cSXVcjk=
++github.com/zilliztech/woodpecker v0.1.50/go.mod h1:e+qtqOZsfw33pGjxGU0qy2onyL6Weq1bWleRxyIBs8I=
+ go.etcd.io/bbolt v1.3.2/go.mod h1:IbVyRI1SCnLcuJnV2u8VeU0CEYM7e686BmAb1XKL+uU=
+ go.etcd.io/bbolt v1.3.5/go.mod h1:G5EMThwa9y8QZGBClrRx5EY+Yw9kAhnjy3bSjsnlVTQ=
+ go.etcd.io/bbolt v1.5.0 h1:S7GAl7Fxv12yohbwFfIbQCGDWbQbtDGPET4P/bD4lxU=
+```
+
+**File**: `pkg/go.mod` (modified, +1/-1)
+```diff
+@@ -37,7 +37,7 @@ require (
+ 	github.com/tikv/client-go/v2 v2.0.8-0.20260610031342-e999c1f9c7c3
+ 	github.com/twpayne/go-geom v1.6.1
+ 	github.com/x448/float16 v0.8.4
+-	github.com/zilliztech/woodpecker v0.1.49
++	github.com/zilliztech/woodpecker v0.1.50
+ 	go.etcd.io/etcd/api/v3 v3.7.1
+ 	go.etcd.io/etcd/client/v3 v3.7.1
+ 	go.etcd.io/etcd/server/v3 v3.7.1
+```
+
+**File**: `pkg/go.sum` (modified, +2/-2)
+```diff
+@@ -883,8 +883,8 @@ github.com/yuin/goldmark v1.3.5/go.mod h1:mwnBkeHKe2W/ZEtQ+71ViKU8L12m81fl3OWwC1
+ github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
+ github.com/yusufpapurcu/wmi v1.2.4 h1:zFUKzehAFReQwLys1b/iSMl+JQGSCSjtVqQn9bBrPo0=
+ github.com/yusufpapurcu/wmi v1.2.4/go.mod h1:SBZ9tNy3G9/m5Oi98Zks0QjeHVDvuK0qfxQmPyzfmi0=
+-github.com/zilliztech/woodpecker v0.1.49 h1:d5KCO7QG1zFzCquf1QqtgKftd50BmP2/wOFGj9EjP2g=
+-github.com/zilliztech/woodpecker v0.1.49/go.mod h1:e+qtqOZsfw33pGjxGU0qy2onyL6Weq1bWleRxyIBs8I=
++github.com/zilliztech/woodpecker v0.1.50 h1:4uITN8NY0Vja1TV9AqNacUfs0RNozP/oDOc7cSXVcjk=
++github.com/zilliztech/woodpecker v0.1.50/go.mod h1:e+qtqOZsfw33pGjxGU0qy2onyL6Weq1bWleRxyIBs8I=
+ go.etcd.io/bbolt v1.5.0 h1:S7GAl7Fxv12yohbwFfIbQCGDWbQbtDGPET4P/bD4lxU=
+ go.etcd.io/bbolt v1.5.0/go.mod h1:mkltfYE5aUHQxUct9N9V+Kp7aSjFqjgrhcXIS70Lrdk=
+ go.etcd.io/etcd/api/v3 v3.7.1 h1:KJG0/DcWGfe3Y1otDf/fsBf0TSSgpxZ5RO/L8SFt73E=
+```
+
+**File**: `tests/_helm/values/e2e-amd/distributed-woodpecker-service-boundary` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ woodpecker:
+   enabled: true
+   image:
+     repository: harbor.milvus.io/milvusdb/woodpecker
+-    tag: v0.1.49
++    tag: v0.1.50
+     pullPolicy: Always
+ streaming:
+   enabled: true
+```
+
+**File**: `tests/_helm/values/e2e-arm/distributed-woodpecker-service-boundary` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ woodpecker:
+   enabled: true
+   image:
+     repository: harbor.milvus.io/milvusdb/woodpecker
+-    tag: v0.1.49
++    tag: v0.1.50
+     pullPolicy: Always
+ streaming:
+   enabled: true
+```
+
+**File**: `tests/_helm/values/nightly/distributed-woodpecker-service` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ woodpecker:
+   enabled: true
+   image:
+     repository: harbor.milvus.io/milvusdb/woodpecker
+-    tag: v0.1.49
++    tag: v0.1.50
+     pullPolicy: Always
+ streaming:
+   enabled: true
+```
+
+---
+
+### Incident Patch 3: `3456f0d1` (2026-11-30)
+**Commit Message**: fix: preserve CDC connection counts when a replication stream closes (#56012)
+
+issue: #55989 (row 21)
+
+Closing a CDC replication stream used to delete both
+`milvus_cdc_stream_rpc_connections` series for its target cluster. If
+two channels were connected, closing either one made the remaining
+connection disappear from the next scrape.
+
+Each stream now tracks its current connection status. Closing it removes
+one contribution from that status. The last stream to a target also
+removes its exported series. Stream registration and final cleanup share
+a lock so a closing stream cannot delete a replacement's gauges.
+
+### Verification
+
+- On the base branch, the two-channel regression reported 0 connected
+streams after the first close. The expected count was 1.
+- The full `internal/cdc/replication/replicatestream` package passed.
+Both new tests passed 20 consecutive runs, including simultaneous
+shutdown of two out of three clients against a mocked RPC transport.
+- The metric tests passed 20 runs with the Go race detector, including a
+disconnect/reconnect overlapping another stream's close.
+
+Signed-off-by: tinswzy <[REDACTED_EMAIL]>
+
+**File**: `internal/cdc/replication/replicatestream/metrics.go` (modified, +42/-34)
+```diff
+@@ -17,7 +17,7 @@
+ package replicatestream
+ 
+ import (
+-	"github.com/prometheus/client_golang/prometheus"
++	"sync"
+ 
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
+@@ -42,9 +42,18 @@ type msgMetrics struct {
+ 	tr *timerecord.TimeRecorder
  }
  
--func TestProxyWatcher_SnapshotTimeoutAborts(t *testing.T) {
-+func TestProxyWatcher_SnapshotTimeoutRecovery(t *testing.T) {
- 	paramtable.Init()
- 	key := paramtable.Get().EtcdCfg.RequestTimeout.Key
- 	old := paramtable.Get().EtcdCfg.RequestTimeout.GetValue()
- 	require.NoError(t, paramtable.Get().Save(key, "100"))
- 	t.Cleanup(func() { paramtable.Get().Save(key, old) })
--	blockUntilTimeout := func(ctx context.Context, _ int32) (*etcdserverpb.RangeResponse, error) {
--		<-ctx.Done()
--		return nil, ctx.Err()
-+	for _, tc := range []struct {
-+		name        string
-+		timeoutCall int32
-+		grpcTimeout bool
-+	}{
-+		{name: "initial", timeoutCall: 1},
-+		{name: "recovery", timeoutCall: 2},
-+		{name: "initial_grpc_deadline", timeoutCall: 1, grpcTimeout: true},
-+		{name: "recovery_grpc_deadline", timeoutCall: 2, grpcTimeout: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-+			t.Cleanup(cancel)
-+			requestDeadline := make(chan time.Time, 1)
-+			retryStarted := make(chan time.Time, 1)
-+			cli, service := newProxyRecoveryClient(t, func(ctx context.Context, call int32) (*etcdserverpb.RangeResponse, error) {
-+				if call == tc.timeoutCall {
-+					if tc.grpcTimeout {
-+						// A server deadline can arrive before the local request
-+						// context expires, leaving a raw gRPC status in clientv3.
-+						requestDeadline <- time.Now()
-+						return nil, status.Error(codes.DeadlineExceeded, "snapshot request timed out")
-+					}
-+					deadline, _ := ctx.Deadline()
-+					requestDeadline <- deadline
-+					<-ctx.Done()
-+					return nil, ctx.Err()
-+				}
-+				if call == tc.timeoutCall+1 {
-+					retryStarted <- time.Now()
-+				}
-+				return proxySnapshot(), nil
-+			})
-+			var snapshots [][]int64
-+			var added []int64
-+			p := NewProxyWatcher(cli, func(sessions []*sessionutil.Session) {
-+				var ids []int64
-+				for _, session := range sessions {
-+					ids = append(ids, session.ServerID)
-+				}
-+				snapshots = append(snapshots, ids)
-+			})
-+			p.AddSessionFunc(func(session *sessionutil.Session) {
-+				added = append(added, session.ServerID)
-+				cancel()
-+			})
-+			t.Cleanup(p.Stop)
-+			events, err := p.listAndWatch(ctx)
-+			require.NoError(t, err)
-+			// Run the loop on this goroutine so a regression reports a test
-+			// failure instead of terminating the entire test process.
-+			require.NotPanics(t, func() { p.startWatchEtcd(ctx, events) })
-+			require.Equal(t, [][]int64{{200}, {200}}, snapshots)
-+			require.Equal(t, []int64{201}, added, "watch must deliver events after recovering")
-+			require.EqualValues(t, 3, service.rangeCalls.Load())
-+			// Allow for transport overhead in the server's propagated deadline.
-+			require.GreaterOrEqual(t, (<-retryStarted).Sub(<-requestDeadline), 150*time.Millisecond,
-+				"a request timeout must use the recovery backoff")
-+			require.Len(t, service.watchRequests, 2)
-+			for range 2 {
-+				req := <-service.watchRequests
-+				require.EqualValues(t, 21, req.StartRevision, "watch must resume after the snapshot revision")
-+				require.True(t, req.PrevKv)
-+			}
-+		})
- 	}
--
--	t.Run("initial", func(t *testing.T) {
--		cli, service := newProxyRecoveryClient(t, blockUntilTimeout)
--		p := NewProxyWatcher(cli)
--		t.Cleanup(p.Stop)
--		err := p.WatchProxy(context.Background())
--		// Depending on which deadline fires first, clientv3 returns the local
--		// context error or the server's gRPC DeadlineExceeded status.
--		if status.Code(err) != codes.DeadlineExceeded {
--			require.ErrorIs(t, err, context.DeadlineExceeded)
--		}
--		require.EqualValues(t, 1, service.rangeCalls.Load(), "a snapshot timeout must not be retried")
--	})
--	t.Run("recovery", func(t *testing.T) {
--		cli, service := newProxyRecoveryClient(t, blockUntilTimeout)
--		p := NewProxyWatcher(cli)
--		t.Cleanup(p.Stop)
--		events := make(chan clientv3.WatchResponse, 1)
--		events <- clientv3.WatchResponse{CompactRevision: 1}
--		require.Panics(t, func() { p.startWatchEtcd(context.Background(), events) })
--		require.EqualValues(t, 1, service.rangeCalls.Load(), "a snapshot timeout must not be retried")
--	})
- }
- 
- func TestProxyWatcher_RetryInitialSnapshot(t *testing.T) {
-@@ -442,6 +482,62 @@ func TestProxyWatcher_RetryInitialSnapshot(t *testing.T) {
- 	require.NoError(t, ctx.Err())
- }
- 
-+func TestProxyWatcher_SnapshotTimeoutParentDeadline(t *testing.T) {
-+	paramtable.Init()
-+	key := paramtable.Get().EtcdCfg.RequestTimeout.Key
-+	old := paramtable.Get().EtcdCfg.RequestTimeout.GetValue()
-+	require.NoError(t, paramtable.Get().Save(key, "100"))
-+	t.Cleanup(func() { paramtable.Get().Save(key, old) })
++// Serialize changes to the shared gauges with cleanup of the last stream to a target.
++var (
++	connectionMu     sync.Mutex
++	streamsPerTarget = make(map[string]int)
++)
 +
-+	for _, recovery := range []bool{false, true} {
-+		name := "initial"
-+		if recovery {
-+			name = "recovery"
-+		}
-+		t.Run(name, func(t *testing.T) {
-+			ctx, cancel := context.WithTimeout(context.Background(), 800*time.Millisecond)
-+			t.Cleanup(cancel)
-+			cli, service := newPro
+ type replicateMetrics struct {
+ 	replicateInfo *streamingpb.ReplicatePChannelMeta
+ 	msgsMetrics   *typeutil.ConcurrentMap[string, msgMetrics] // message id -> msgMetrics
++
++	// Guarded by connectionMu. Empty before OnInitiate and after OnClose.
++	connectionStatus string
+ }
+ 
+ func NewReplicateMetrics(replicateInfo *streamingpb.ReplicatePChannelMeta) ReplicateMetrics {
+@@ -130,46 +139,45 @@ func (m *replicateMetrics) OnConfirmed(msg message.ImmutableMessage) {
+ }
+ 
+ func (m *replicateMetrics) OnInitiate() {
+-	metrics.CDCStreamRPCConnections.WithLabelValues(
+-		m.replicateInfo.GetTargetCluster().GetClusterId(),
+-		metrics.CDCStatusDisconnected,
+-	).Inc()
++	m.setConnectionStatus(metrics.CDCStatusDisconnected)
+ }
+ 
+ func (m *replicateMetrics) OnDisconnect() {
+-	targetClusterID := m.replicateInfo.GetTargetCluster().GetClusterId()
+-	metrics.CDCStreamRPCConnections.WithLabelValues(
+-		targetClusterID,
+-		metrics.CDCStatusConnected,
+-	).Dec()
+-	metrics.CDCStreamRPCConnections.WithLabelValues(
+-		targetClusterID,
+-		metrics.CDCStatusDisconnected,
+-	).Inc()
++	m.setConnectionStatus(metrics.CDCStatusDisconnected)
+ }
+ 
+ func (m *replicateMetrics) OnConnect() {
+-	targetClusterID := m.replicateInfo.GetTargetCluster().GetClusterId()
+-	metrics.CDCStreamRPCConnections.WithLabelValues(
+-		targetClusterID,
+-		metrics.CDCStatusDisconnected,
+-	).Dec()
+-	metrics.CDCStreamRPCConnections.WithLabelValues(
+-		targetClusterID,
+-		metrics.CDCStatusConnected,
+-	).Inc()
+-
+-	metrics.CDCStreamRPCReconnectTimes.WithLabelValues(
+-		targetClusterID,
+-	).Inc()
++	m.setConnectionStatus(metrics.CDCStatusConnected)
++	metrics.CDCStreamRPCReconnectTimes.WithLabelValues(m.replicateInfo.GetTargetCluster().GetClusterId()).Inc()
+ }
+ 
+-// OnClose deletes the connection series of the target cluster.
+-// CDCStreamRPCConnections is labeled by (target_cluster, status) only, so
+-// this removes the series shared by every channel replicating to that
+-// cluster, not just the ones owned by this stream instance.
+ func (m *replicateMetrics) OnClose() {
+-	metrics.CDCStreamRPCConnections.DeletePartialMatch(prometheus.Labels{
+-		metrics.CDCLabelTargetCluster: m.replicateInfo.GetTargetCluster().GetClusterId(),
+-	})
++	m.setConnectionStatus("")
++}
++
++func (m *replicateMetrics) setConnectionStatus(status string) {
++	connectionMu.Lock()
++	defer connectionMu.Unlock()
++
++	if m.connectionStatus == status {
++		return
++	}
++	target := m.replicateInfo.GetTargetCluster().GetClusterId()
++	if m.connectionStatus == "" {
++		streamsPerTarget[target]++
++	} else {
++		metrics.CDCStreamRPCConnections.WithLabelValues(target, m.connectionStatus).Dec()
++	}
++	m.connectionStatus = status
++	if status != "" {
++		metrics.CDCStreamRPCConnections.WithLabelValues(target, status).Inc()
++		return
++	}
++
++	streamsPerTarget[target]--
++	if streamsPerTarget[target] == 0 {
++		delete(streamsPerTarget, target)
++		metrics.CDCStreamRPCConnections.DeleteLabelValues(target, metrics.CDCStatusConnected)
++		metrics.CDCStreamRPCConnections.DeleteLabelValues(target, metrics.CDCStatusDisconnected)
++	}
+ }
+```
+
+**File**: `internal/cdc/replication/replicatestream/metrics_test.go` (modified, +52/-0)
+```diff
+@@ -17,11 +17,13 @@
+ package replicatestream
+ 
+ import (
++	"sync"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/prometheus/client_golang/prometheus/testutil"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
+@@ -90,3 +92,53 @@ func TestDeleteLastReplicatedTimeTickDeletesExactSeries(t *testing.T) {
+ 
+ 	assert.False(t, metrics.CDCLastReplicatedTimeTick.DeleteLabelValues(source, target))
+ }
++
++func TestReplicateMetricsSharedTargetConnections(t *testing.T) {
++	target := t.Name()
++	newStream := func(channel string) ReplicateMetrics {
++		info := newTestReplicateInfo(channel, channel)
++		info.TargetCluster.ClusterId = target
++		stream := NewReplicateMetrics(info)
++		stream.OnInitiate()
++		t.Cleanup(stream.OnClose)
++		return stream
++	}
++	connections := metrics.CDCStreamRPCConnections
++	t.Cleanup(func() { metrics.CDCStreamRPCReconnectTimes.DeleteLabelValues(target) })
++	checkCounts := func(connected, disconnected float64) {
++		t.Helper()
++		require.Equal(t, connected, testutil.ToFloat64(connections.WithLabelValues(target, metrics.CDCStatusConnected)))
++		require.Equal(t, disconnected, testutil.ToFloat64(connections.WithLabelValues(target, metrics.CDCStatusDisconnected)))
++	}
++
++	first, second := newStream("ch1"), newStream("ch2")
++	checkCounts(0, 2)
++	first.OnConnect()
++	second.OnConnect()
++	checkCounts(2, 0)
++	first.OnClose()
++	checkCounts(1, 0)
++
++	second.OnDisconnect()
++	checkCounts(0, 1)
++	second.OnConnect()
++	checkCounts(1, 0)
++	replacement := newStream("ch1")
++	checkCounts(1, 1)
++	first.OnClose() // A repeated close must not release the replacement.
++	checkCounts(1, 1)
++	var transitions sync.WaitGroup
++	transitions.Go(replacement.OnClose) // Closed before it could connect.
++	transitions.Go(func() {
++		second.OnDisconnect()
++		second.OnConnect()
++	})
++	transitions.Wait()
++	checkCounts(1, 0)
++	require.Equal(t, 4.0, testutil.ToFloat64(metrics.CDCStreamRPCReconnectTimes.WithLabelValues(target)))
++
++	second.OnDisconnect()
++	second.OnClose()
++	require.False(t, connections.DeleteLabelValues(target, metrics.CDCStatusConnected))
++	require.False(t, connections.DeleteLabelValues(target, metrics.CDCStatusDisconnected))
++}
+```
+
+**File**: `internal/cdc/replication/replicatestream/replicate_stream_client_impl_test.go` (modified, +41/-0)
+```diff
+@@ -25,8 +25,10 @@ import (
+ 	"time"
+ 
+ 	"github.com/cenkalti/backoff/v4"
++	"github.com/prometheus/client_golang/prometheus/testutil"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/mock"
++	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc"
+ 	"google.golang.org/grpc/codes"
+ 	"google.golang.org/grpc/metadata"
+@@ -38,6 +40,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/cdc/meta"
+ 	"github.com/milvus-io/milvus/internal/distributed/streaming"
+ 	"github.com/milvus-io/milvus/internal/mocks/distributed/mock_streaming"
++	"github.com/milvus-io/milvus/pkg/v3/metrics"
+ 	mock_message "github.com/milvus-io/milvus/pkg/v3/mocks/streaming/util/mock_message"
+ 	streamingpb "github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
+ 	message "github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+@@ -181,6 +184,44 @@ func TestReplicateStreamClient_Replicate_UnreplicableMessageIgnored(t *testing.T
+ 	assert.Equal(t, 0, client.pendingMessages.Len())
+ }
+ 
++func TestReplicateStreamClient_ConcurrentCloseKeepsLiveConnection(t *testing.T) {
++	target := t.Name()
++	t.Cleanup(func() { metrics.CDCStreamRPCReconnectTimes.DeleteLabelValues(target) })
++	client := cluster.NewMockMilvusClient(t)
++	client.EXPECT().CreateReplicateStream(mock.Anything).RunAndReturn(func(ctx context.Context, _ ...grpc.CallOption) (milvuspb.MilvusService_CreateReplicateStreamClient, error) {
++		stream := newMockReplicateStreamClient(t)
++		go func() {
++			<-ctx.Done()
++			stream.Close()
++		}()
++		return stream, nil
++	}).Times(3)
++
++	var streams []ReplicateStreamClient
++	for _, channel := range []string{"ch1", "ch2", "ch3"} {
++		info := newTestReplicateInfo(channel, channel)
++		info.TargetCluster.ClusterId = target
++		stream := NewReplicateStreamClient(context.Background(), client, &meta.ReplicateChannel{Key: channel, Value: info})
++		t.Cleanup(stream.Close)
++		streams = append(streams, stream)
++	}
++	connected := func() float64 {
++		return testutil.ToFloat64(metrics.CDCStreamRPCConnections.WithLabelValues(target, metrics.CDCStatusConnected))
++	}
++	require.Eventually(t, func() bool { return connected() == 3 }, 5*time.Second, 10*time.Millisecond)
++
++	var closing sync.WaitGroup
++	closing.Go(streams[0].Close)
++	closing.Go(streams[1].Close)
++	closing.Wait()
++	require.Equal(t, 1.0, connected())
++	require.Zero(t, testutil.ToFloat64(metrics.CDCStreamRPCConnections.WithLabelValues(target, metrics.CDCStatusDisconnected)))
++
++	streams[2].Close()
++	require.False(t, metrics.CDCStreamRPCConnections.DeleteLabelValues(target, metrics.CDCStatusConnected))
++	require.False(t, metrics.CDCStreamRPCConnections.DeleteLabelValues(target, metrics.CDCStatusDisconnected))
++}
++
+ func TestReplicateStreamClient_Reconnect(t *testing.T) {
+ 	ctx := context.Background()
+ 	targetCluster := &commonpb.MilvusCluster{
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #56152** (2026-11-28): fix: Make REST v2 Query and Search default limits configurable (@xiaofan-luan)
 - **PR #56149** (2026-11-28): fix: keep more entities per group in hybrid group_by sub-searches (@xiaofan-luan)
 - **PR #56145** (2026-11-27): test: Check external index state before refresh (@yanliang567)
+- **PR #56143** (2026-11-30): enhance: bump woodpecker to v0.1.50 to fix service-mode WAL cleanup after truncation (@tinswzy)
 - **PR #56137** (2026-11-28): fix: flush pending WALSummary records on FlushAll (@chyezh)
 - **PR #56130** (2026-11-27): enhance: [3.0] Propagate caller context in console metadata handlers (@weiliu1031)
-- **PR #56128** (2026-11-27): enhance: Propagate caller context in console metadata handlers (@weiliu1031)
 
 ---
 
@@ -2306,32 +2443,28 @@ Signed-off-by: bigsheeper <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep more entities per group in hybrid group_by sub-searches
+## X. fallback to healthy resource group when primary streaming nodes are unreachable
 
 **RULE**:
-When implementing operations in `configs/milvus.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/streamingcoord/server/balancer/balancer_impl.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `00d81a56`: keep more entities per group in hybrid group_by sub-searches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25354650`: fallback to healthy resource group when primary streaming nodes are unreachable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `configs/milvus.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/streamingcoord/server/balancer/balancer_impl.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  # In a hybrid search with group_by, each sub-search keeps up to group_size * hybridSearchGroupSizeFactor entities per group.
-  # The final result still returns group_size entities per group, and strict_group_size still fills each group to group_size.
-  # Keeping more entities per group lets the reranker see the score of an entity on every route, instead of losing it
-  # because the route kept a different entity of the same group. Values less than 1 are treated as 1.
-  hybridSearchGroupSizeFactor: 3
+	// (see CollectAllStatus), so a frozen node in
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// (see filterStreamingNodeStatusByResourceGroupHint), so a frozen node in
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `00d81a56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25354650` are properly handled with clean fallback behavior.

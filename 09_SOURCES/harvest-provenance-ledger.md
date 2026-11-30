@@ -14514,3 +14514,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-11-30T01:11:27.127Z |
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `cb748ca9` | Multi-dimensional audit evidence | 2026-11-30T01:11:33.726Z |
 | `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-11-30T01:20:22.420Z |
+| `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-11-30T01:30:14.665Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `7449ee91` | Multi-dimensional audit evidence | 2026-11-30T01:30:23.470Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `ed710e10` | Multi-dimensional audit evidence | 2026-11-30T01:30:30.399Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `06fb3017` | Multi-dimensional audit evidence | 2026-11-30T01:30:31.998Z |

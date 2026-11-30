@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
   "source_version": "hf-cross-encoder-ms-marco-minilm-l6-v2",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T22:27:23.292Z",
+  "timestamp": "2026-11-30T01:30:15.009Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Revision: `hf-cross-e`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T22:27:23.292Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T01:30:15.009Z`  
 > **Learning ID**: `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T22:27:22.307Z  
+> **Harvest Timestamp**: 2026-11-30T01:30:13.626Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

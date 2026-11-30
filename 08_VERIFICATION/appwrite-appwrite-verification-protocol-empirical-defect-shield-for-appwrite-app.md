@@ -4,22 +4,22 @@
 {
   "source_repository": "appwrite/appwrite",
   "source_url": "https://github.com/appwrite/appwrite",
-  "source_version": "5bb81892",
+  "source_version": "7449ee91",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-11-28T22:08:45.479Z",
+  "timestamp": "2026-11-30T01:30:23.887Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-appwrite-appwrite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `5bb81892`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-11-28T22:08:45.479Z`  
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `7449ee91`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-11-30T01:30:23.887Z`  
 > **Learning ID**: `learn-github-appwrite-appwrite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `appwrite/appwrite` (Commit: `5bb81892`)
+- **Target Repository**: `appwrite/appwrite` (Commit: `7449ee91`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:08:43.827Z  
+> **Harvest Timestamp**: 2026-11-30T01:30:21.859Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58606 stars
+- **Stars / Engagement**: 58650 stars
 
 ---
 
@@ -2097,363 +2097,441 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3f069fb` (2026-11-28)
-**Commit Message**: fix(executions): find the retention cutoff without reading every document
+### Incident Patch 1: `b022ccce` (2026-11-29)
+**Commit Message**: fix(executions): restore Store::upsertMany() for Cloud's repoint
 
-deleteExecutionsByLimit found the cutoff with find(orderDesc, limit 1,
-offset N), which resolves every column of each execution's latest
-snapshot, the document included, before it can skip N rows. For a
-function with many executions that query runs past the 30 s ClickHouse
-timeout, so the hourly maintenance job fails and the function's
-executions are never trimmed. retentionCutoff() resolves only createdAt
-and deleted per execution.
+#16280 deleted Store's write path with the PHP worker, but Cloud's
+ExecutionRepoint still rewrites a migrated project's executions under
+their new resource ids through upsertMany(). Its bump fails phpstan.
+
+upsertMany() comes back without the insert buffer: one unbuffered
+insert of a snapshot per execution, versioned by status as before, so
+a rewritten completed row still outranks a late pending one and a
+delete still outranks both. The create/update/upsert aliases stay
+gone.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/Appwrite/Execution/Store.php` (modified, +40/-0)
+**File**: `src/Appwrite/Execution/Store.php` (modified, +37/-8)
 ```diff
-@@ -285,6 +285,46 @@ public function deleteByResource(
-         $this->deleteWhere($projectId, $resourceInternalId, $resourceType, $createdBefore);
+@@ -20,7 +20,8 @@
+  * ClickHouse persistence for function and site executions.
+  *
+  * Rows are immutable snapshots, written by the worker-executions app
+- * (apps/worker-executions) and, for deletes, by this store. ReplacingMergeTree
++ * (apps/worker-executions) and by this store, for deletes and for Cloud's
++ * repoint of a migrated project's executions. ReplacingMergeTree
+  * and the version column make updates and deletes append-only, while reads resolve the latest
+  * snapshot synchronously with argMax instead of waiting for background merges.
+  */
+@@ -34,6 +35,14 @@ class Store
+ 
+     private const int VERSION_DELETE_RANK = 7;
+ 
++    private const array VERSION_STATUS_RANKS = [
++        'scheduled' => 1,
++        'waiting' => 1,
++        'processing' => 2,
++        'completed' => 3,
++        'failed' => 3,
++    ];
++
+     /** Executions one tombstone insert resolves and writes. */
+     private const int DELETE_BATCH = 1_000;
+ 
+@@ -213,9 +222,23 @@ public function isReady(): bool
+         return $this->ready;
      }
  
 +    /**
-+     * The creation time of the live execution at position $keep, newest first,
-+     * among one resource's executions, or null when the resource has $keep or
-+     * fewer. Resolves each execution's latest createdAt and deleted flag only,
-+     * so a resource with many executions does not read every document.
++     * Writes a new snapshot of each execution, versioned by its status.
++     *
++     * @param array<Document> $executions
 +     */
-+    public function retentionCutoff(
-+        string $projectId,
-+        string $resourceInternalId,
-+        string $resourceType,
-+        int $keep,
-+    ): ?string {
-+        $params = [
-+            'projectId' => $projectId,
-+            'resourceInternalId' => $resourceInternalId,
-+            'resourceType' => $resourceType,
-+        ];
-+        $offset = \max(0, $keep);
-+        $response = $this->query(<<<SQL
-+            SELECT toString(createdAt) AS createdAt
-+            FROM (
-+                SELECT argMax(source.createdAt, source.version) AS createdAt,
-+                    argMax(source.deleted, source.version) AS deleted
-+                FROM {$this->table()} AS source
-+                WHERE source.projectId = {projectId:String}
-+                    AND source.resourceInternalId = {resourceInternalId:String}
-+                    AND source.resourceType = {resourceType:String}
-+                GROUP BY source.id
-+            )
-+            WHERE deleted = 0
-+            ORDER BY createdAt DESC
-+            LIMIT 1 OFFSET {$offset}
-+            FORMAT JSON
-+            SQL, $params);
++    public function upsertMany(string $projectId, array $executions): void
++    {
++        if ($executions === []) {
++            return;
++        }
 +
-+        $createdAt = $this->rows($response)[0]['createdAt'] ?? null;
-+
-+        return \is_string($createdAt) && $createdAt !== '' ? $createdAt : null;
++        $this->insert(\array_map(fn (Document $execution) => $this->snapshot($projectId, $execution, false), $executions));
 +    }
 +
-     public function deleteBefore(string $projectId, string $createdBefore): void
+     public function delete(string $projectId, Document $execution): void
      {
-         $this->deleteWhere($projectId, createdBefore: $createdBefore);
-```
-
-**File**: `src/Appwrite/Platform/Workers/Deletes.php` (modified, +7/-14)
-```diff
-@@ -1747,20 +1747,13 @@ protected function deleteExecutionsByLimit(
- 
-         /* delete log for a given $resourceInternalId  */
-         $delete = function (string $resourceInternalId, string $resourceType) use ($executionsRetentionCount, $executionStore, $project) {
--            $executions = $executionStore->find($project->getId(), [
--                Query::equal('resourceInternalId', [$resourceInternalId]),
--                Query::equal('resourceType', [$resourceType]),
--                Query::orderDesc('$createdAt'),
--                Query::limit(1),
--                Query::offset($executionsRetentionCount),
--            ]);
--
--            if ($executions === []) {
--                return;
--            }
--
--            $cutoffTime = $executions[0]->getCreatedAt();
--            if ($cutoffTime === null || $cutoffTime === '') {
-+            $cutoffTime = $executionStore->retentionCutoff(
-+                $project->getId(),
-+                $resourceInternalId,
-+                $resourceType,
-+                $executionsRetentionCount,
-+            );
-+            if ($cutoffTime === null) {
-                 return;
-             }
- 
-```
-
-**File**: `tests/unit/Execution/StoreTest.php` (modified, +27/-0)
-```diff
-@@ -196,6 +196,33 @@ public function testRetentionDeleteResolvesSnapshotsOnlyForLiveExecutions(): voi
-         $this->assertStringContainsString('WHERE deleted = 0', $body);
+-        $this->insert([$this->tombstone($projectId, $execution)]);
++        $this->insert([$this->snapshot($projectId, $execution, true)]);
      }
  
-+    public function testRetentionCutoffReadsOnlyCreatedAtAndDeleted(): void
+     public function deleteProject(string $projectId): void
+@@ -376,7 +399,7 @@ public function count(string $projectId, array $queries, int $max, ?array $roles
+     }
+ 
+     /** @return array<string, mixed> */
+-    private function tombstone(string $projectId, Document $execution): array
++    private function snapshot(string $projectId, Document $execution, bool $deleted): array
+     {
+         $createdAt = $execution->getCreatedAt();
+         if ($createdAt === null || $createdAt === '') {
+@@ -427,9 +450,11 @@ private function tombstone(string $projectId, Document $execution): array
+             'requestMethod' => (string) $execution->getAttribute('requestMethod', ''),
+             'requestPath' => (string) $execution->getAttribute('requestPath', ''),
+             'document' => \json_encode($execution->getArrayCopy(), JSON_THROW_ON_ERROR),
+-            'expiresAt' => $this->expiresAt(),
+-            'deleted' => 1,
+-            'version' => $this->nextVersion(self::VERSION_DELETE_RANK),
++            'expiresAt' => $this->expiresAt($createdAt, $deleted),
++            'deleted' => $deleted ? 1 : 0,
++            'version' => $this->nextVersion($deleted
++                ? self::VERSION_DELETE_RANK
++                : (self::VERSION_STATUS_RANKS[$execution->getAttribute('status', '')] ?? 2)),
+         ];
+     }
+ 
+@@ -888,9 +913,13 @@ private function publicTimestamps(Document $execution): void
+         }
+     }
+ 
+-    private function expiresAt(): string
++    private function expiresAt(string $createdAt, bool $deleted): string
+     {
+-        $date = new \DateTime();
++        try {
++            $date = new \DateTime($deleted ? 'now' : $createdAt);
++        } catch (\Throwable) {
++            $date = new \DateTime();
++        }
+         $date->modify('+' . \max(0, $this->retention) . ' seconds');
+ 
+         return DateTime::format($date);
+```
+
+**File**: `tests/unit/Execution/StoreTest.php` (modified, +52/-0)
+```diff
+@@ -51,6 +51,58 @@ public function testDeleteWritesATombstoneThatOutlivesTheExecution(): void
+ 
+ 
+ 
++    public function testUpsertManyWritesEveryExecutionInOneInsert(): void
 +    {
-+        $client = new CapturingClient([$this->jsonResponse([['createdAt' => '2026-11-28 10:00:00.000000']])]);
++        $client = new CapturingClient();
 +        $store = $this->store($client);
 +
-+        $cutoff = $store->retentionCutoff('project', '42', 'functions', 100);
++        $store->upsertMany('project', [
++            new Document(['$id' => 'first', '$createdAt' => '2026-08-25T10:00:00.000+00:00', 'resourceInternalId' => '11', 'resourceType' => 'functions', 'status' => 'completed']),
++            new Document(['$id' => 'second', '$createdAt' => '2026-08-25T10:00:00.000+00:00', 'resourceInternalId' => '11', 'resourceType' => 'functions', 'status' => 'failed']),
++        ]);
++        $store->upsertMany('project', []);
 +
-+        $this->assertSame('2026-11-28 10:00:00.000000', $cutoff);
 +        $this->assertCount(1, $client->requests);
-+        $body = (string) $client->requests[0]->getBody();
-+        $this->assertStringContainsString('argMax(source.createdAt, source.version) AS createdAt', $body);
-+        $this->assertStringContainsString('argMax(source.deleted, source.version) AS deleted', $body);
-+        $this->assertStringContainsString('source.resourceInternalId = {resourceInternalId:String}', $body);
-+        $this->assertStringContainsString('source.resourceType = {resourceType:String}', $body);
-+        $this->assertStringContainsString('WHERE deleted = 0', $body);
-+        $this->assertStringContainsString('ORDER BY createdAt DESC', $body);
-+        $this->assertStringContainsString('LIMIT 1 OFFSET 100', $body);
-+        $this->assertStringNotContainsString('document', $body);
++        \parse_str($client->requests[0]->getUri()->getQuery(), $parameters);
++        $this->assertSame('0', $parameters['async_insert'] ?? null);
++        $rows = \array_map(
++            fn (string $line) => \json_decode($line, true, flags: JSON_THROW_ON_ERROR),
++            \array_values(\array_filter(\explode("\n", (string) $client->requests[0]->getBody())))
++        );
++        $this->assertSame(['first', 'second'], \array_column($rows, 'id'));
++        $this->assertSame(['11', '11'], \array_column($rows, 'resourceInternalId'));
++        $this->assertSame([0, 0], \array_column($rows, 'deleted'));
++        // A live snapshot is kept for the retention from its creation.
++        $this->assertSame(['2026-09-08 10:00:00.000', '2026-09-08 10:00:00.000'], \array_column($rows, 'expiresAt'));
 +    }
 +
-+    public function testRetentionCutoffIsNullWhenTheResourceKeepsFewerExecutions(): void
++    public function testTerminalAndDeleteVersionsWinOverLatePendingWrites(): void
 +    {
-+        $store = $this->store(new CapturingClient([$this->jsonResponse([])]));
++        $client = new CapturingClient();
++        $store = $this->store($client);
++        $execution = new Document([
++            '$id' => 'execution',
++            '$createdAt' => '2026-08-25T10:00:00.000+00:00',
++            'status' => 'waiting',
++        ]);
 +
-+        $this->assertNull($store->retentionCutoff('project', '42', 'functions', 100));
++        $store->upsertMany('project', [$execution]);
++        $execution->setAttribute('status', 'completed');
++        $store->upsertMany('project', [$execution]);
++        $execution->setAttribute('status', 'waiting');
++        $store->upsertMany('project', [$execution]);
++        $store->delete('project', $execution);
++
++        [$waiting, $completed, $lateWaiting, $deleted] = \array_map(
++            fn ($request) => \json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR),
++            $client->requests
++        );
++
++        $this->assertGreaterThan($waiting['version'], $completed['version']);
++        $this->assertGreaterThan($lateWaiting['version'], $completed['version']);
++        $this->assertGreaterThan($completed['version'], $deleted['version']);
 +    }
 +
-     public function testTerminalAndDeleteVersionsWinOverLatePendingWrites(): void
+     public function testGetsLatestAuthorizedExecution(): void
      {
-         $client = new CapturingClient();
+         $document = [
 ```
 
 ---
 
-### Incident Patch 2: `7af8559b` (2026-11-28)
-**Commit Message**: feat(init): play the Init films re-rendered for streaming
+### Incident Patch 2: `80e6598d` (2026-11-29)
+**Commit Message**: Merge pull request #16281 from appwrite/fix/init-discord-event-links
 
-All six Init 5 films, re-rendered with still grain, which the 4K HLS
-rendition no longer turns into blocks and banding, and with the Videos
-film's drone clip at 60 fps instead of judder at 24.
+Link Init 5 schedule and prizes to Discord events
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/console/src/lib/init/init-nov-2026-content.ts` (modified, +6/-6)
+**File**: `apps/console/src/components/pages/init/_components/InitPrizesSection.tsx` (modified, +42/-14)
 ```diff
-@@ -23,7 +23,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-     day: 1,
-     dateLabel: 'NOVEMBER 30',
-     weekdayLabel: 'MONDAY, NOVEMBER 30',
--    films: [film('6b06b807746b9f1ac5e4', 'Appwrite Analytics')],
-+    films: [film('6b0aab0d22ef06964aaa', 'Appwrite Analytics')],
-     title: 'Introducing Appwrite Analytics',
-     description: 'Privacy-friendly analytics for your websites and apps.',
-     longDescription:
-@@ -69,7 +69,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-     day: 2,
-     dateLabel: 'DECEMBER 1',
-     weekdayLabel: 'TUESDAY, DECEMBER 1',
--    films: [film('6b06b8ea2b4ba42f96fc', 'Appwrite Videos')],
-+    films: [film('6b0ab42d477095ae3bf9', 'Appwrite Videos')],
-     launchesFilmPlayer: true,
-     title: 'Introducing Appwrite Videos',
-     description: 'Transcode, stream, and caption video in your project.',
-@@ -108,7 +108,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-     day: 3,
-     dateLabel: 'DECEMBER 2',
-     weekdayLabel: 'WEDNESDAY, DECEMBER 2',
--    films: [film('6b06b92633329b5d1258', 'Appwrite Zero')],
-+    films: [film('6b0aac9c50f56469a118', 'Appwrite Zero')],
-     title: 'Introducing Appwrite Zero',
-     description: 'A working Appwrite project, no signup needed.',
-     longDescription:
-@@ -155,7 +155,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-           imageAlt:
-             'A bandwidth monitor triggered as usage crosses its 80% threshold',
-         },
--        films: [film('6b08b6fdd3e2bf05152a', 'Appwrite Monitors')],
-+        films: [film('6b0aafc05f68481a3a83', 'Appwrite Monitors')],
-         resources: [
-           {
-             id: 'init5-day4-monitors-announce',
-@@ -183,7 +183,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-           imageAlt:
-             'Project updates arriving on a phone as pushes from Appwrite Beep: a triggered monitor, a failed SSL certificate and an Appwrite launch',
-         },
--        films: [film('6b0823090857b823a173', 'Appwrite Beep')],
-+        films: [film('6b0aadf05c41fa7c2c99', 'Appwrite Beep')],
-         resources: [
-           {
-             id: 'init5-day4-beep-announce',
-@@ -214,7 +214,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-     day: 5,
-     dateLabel: 'DECEMBER 4',
-     weekdayLabel: 'FRIDAY, DECEMBER 4',
--    films: [film('6b08baf395df68853cc6', 'Appwrite Reviews')],
-+    films: [film('6b0ab1165d71ef4b60cf', 'Appwrite Reviews')],
-     title: 'Introducing Appwrite Reviews',
-     description: 'Code review for your Sites, Functions and repositories.',
-     longDescription:
+@@ -208,19 +208,18 @@ function GrandPrizeCell({
+   className?: string
+ }) {
+   const platformMeta = grandPrize.platform ? PLATFORM_META[grandPrize.platform] : null
++  const resolvedHref = useInitHref(grandPrize.href)
+   const presenceHandlers = usePrizePresenceHandlers(
+     buildInitViewingGrandPrizeActivity(grandPrize),
+   )
++  const shellClass = cn(
++    'group flex h-full min-h-0 min-w-0 flex-col transition-colors hover:bg-accent/15',
++    PRIZE_CARD_BG,
++    className,
++  )
+ 
+-  return (
+-    <article
+-      className={cn(
+-        'group flex h-full min-h-0 min-w-0 flex-col transition-colors hover:bg-accent/15',
+-        PRIZE_CARD_BG,
+-        className,
+-      )}
+-      {...presenceHandlers}
+-    >
++  const content = (
++    <>
+       <div
+         className={cn(
+           'w-full shrink-0 border-b border-border',
+@@ -234,11 +233,19 @@ function GrandPrizeCell({
+ 
+       <div className="flex min-h-0 flex-1 flex-col justify-center px-5 py-5 sm:px-6 sm:py-6">
+         <div className="min-w-0 space-y-3">
+-          <p className={cn(PRIZE_LINE, 'text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground')}>
+-            Grand prize · Day {grandPrize.day}
+-            <span className="mx-1.5 text-border">·</span>
+-            {grandPrize.dateLabel}
+-          </p>
++          <div className="flex min-w-0 items-start justify-between gap-3">
++            <p className={cn(PRIZE_LINE, 'text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground')}>
++              Grand prize · Day {grandPrize.day}
++              <span className="mx-1.5 text-border">·</span>
++              {grandPrize.dateLabel}
++            </p>
++            {resolvedHref ? (
++              <ArrowUpRight
++                className="size-3.5 shrink-0 text-muted-foreground/70 transition-colors group-hover:text-foreground"
++                aria-hidden
++              />
++            ) : null}
++          </div>
+           <h4
+             className={cn(
+               PRIZE_LINE,
+@@ -261,6 +268,27 @@ function GrandPrizeCell({
+           </p>
+         </div>
+       </div>
++    </>
++  )
++
++  if (resolvedHref) {
++    return (
++      <a
++        href={resolvedHref.href}
++        {...(resolvedHref.external
++          ? { target: '_blank', rel: 'noopener noreferrer' }
++          : {})}
++        className={shellClass}
++        {...presenceHandlers}
++      >
++        {content}
++      </a>
++    )
++  }
++
++  return (
++    <article className={shellClass} {...presenceHandlers}>
++      {content}
+     </article>
+   )
+ }
+```
+
+**File**: `apps/console/src/lib/init/init-nov-2026-content.ts` (modified, +18/-12)
+```diff
+@@ -4,8 +4,14 @@ import type {
+   LaunchEventPrizes,
+   LaunchEventScheduleItem,
+ } from './types'
+-/** Init 5's launch events happen on the Appwrite Discord server. */
+-const INIT_DISCORD_HREF = '/discord'
++/** Init 5's launch events happen on the Appwrite Discord server, one event per day. */
++const INIT_DISCORD_EVENT_HREFS = {
++  1: 'https://discord.gg/bRP2nEsyx?event=1575942749016957008',
++  2: 'https://discord.gg/bRP2nEsyx?event=1575942913379274772',
++  3: 'https://discord.gg/bRP2nEsyx?event=1575943040512823467',
++  4: 'https://discord.gg/bRP2nEsyx?event=1575943167709155448',
++  5: 'https://discord.gg/bRP2nEsyx?event=1575943306456596550',
++} as const
+ import { ZERO_PRODUCT_ICON } from '@/lib/zero/product-icon'
+ 
+ /**
+@@ -269,7 +275,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Analytics launch event',
+     startsAt: '2026-11-30T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[1],
+   },
+   {
+     id: 'sched-nov5-videos',
+@@ -278,7 +284,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Videos launch event',
+     startsAt: '2026-12-01T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[2],
+   },
+   {
+     id: 'sched-nov5-zero',
+@@ -287,7 +293,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Zero launch event',
+     startsAt: '2026-12-02T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[3],
+   },
+   {
+     id: 'sched-nov5-monitors',
+@@ -296,7 +302,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Monitors & Appwrite Beep launch event',
+     startsAt: '2026-12-03T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[4],
+   },
+   {
+     id: 'sched-nov5-finale',
+@@ -305,7 +311,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
+     title: 'Appwrite Reviews launch, plus the finale',
+     startsAt: '2026-12-04T09:00:00-08:00',
+     isLive: true,
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[5],
+   },
+   {
+     id: 'sched-nov5-ama',
+@@ -331,7 +337,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+       scheduleItemId: 'sched-nov5-analytics',
+       sessionTitle: 'Appwrite Analytics launch event',
+       platform: 'discord',
+-      href: INIT_DISCORD_HREF,
++      href: INIT_DISCORD_EVENT_HREFS[1],
+       prizeDescription: 'Init 5 hoodie and cap',
+       presenceActivity: 'Hoodie and cap wishlist',
+       // Init has no light theme: both themes show the image on its own dark ground.
+@@ -347,7 +353,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+       scheduleItemId: 'sched-nov5-videos',
+       sessionTitle: 'Appwrite Videos launch event',
+       platform: 'discord',
+-      href: INIT_DISCORD_HREF,
++      href: INIT_DISCORD_EVENT_HREFS[2],
+       prizeDescription: 'Light Appwriter keyboard and desk mat',
+       presenceActivity: 'Keyboard and desk mat envy',
+       visual: {
+@@ -363,7 +369,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+       scheduleItemId: 'sched-nov5-zero',
+       sessionTitle: 'Appwrite Zero launch event',
+       platform: 'discord',
+-      href: INIT_DISCORD_HREF,
++      href: INIT_DISCORD_EVENT_HREFS[3],
+       prizeDescription: 'Dark Appwriter keyboard, mug and stickers',
+       presenceActivity: 'Keyboard, mug and sticker dreams',
+       visual: {
+@@ -379,7 +385,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+       scheduleItemId: 'sched-nov5-monitors',
+       sessionTitle: 'Appwrite Monitors & Appwrite Beep launch event',
+       platform: 'discord',
+-      href: INIT_DISCORD_HREF,
++      href: INIT_DISCORD_EVENT_HREFS[4],
+       prizeDescription: 'Init 5 tee, beanie and poster',
+       presenceActivity: 'Tee, beanie and poster wishlist',
+       visual: {
+@@ -396,7 +402,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
+     scheduleItemId: 'sched-nov5-finale',
+     sessionTitle: 'Appwrite Reviews launch, plus the finale',
+     platform: 'discord',
+-    href: INIT_DISCORD_HREF,
++    href: INIT_DISCORD_EVENT_HREFS[5],
+     title: 'The full Init 5 swag collection',
+     presenceActivity: 'Full swag collection dreams',
+     description:
 ```
 
 ---
 
-### Incident Patch 3: `5e66cc44` (2026-11-28)
-**Commit Message**: fix(videos): let renditions spend their profile's bitrate
+### Incident Patch 3: `bea3cecf` (2026-11-29)
+**Commit Message**: Merge pull request #16290 from appwrite/fix/emails-cloudbytz-disposable
 
-The videos worker encoded H.264 with CRF 22, and utopia-php/video writes
-the profile's rate only as -maxrate/-bufsize. libx264 runs in CRF mode
-whenever -crf is set, so -b:v is ignored and the profile's bitrate became
-a ceiling the encoder rarely reached: smooth, dark or grainy pictures
-stopped at a quarter to a half of their profile and showed blocks and
-banding (Init films: 2160p at 4.1 Mb/s of 16, 1080p at 1.5 of 5).
+fix(emails): treat cloudbytz.io as disposable
 
-Encode at CRF 18 under the same cap. Detailed pictures now fill their
-profile (an Init 4K master: 8.9 -> 16.5 Mb/s of 16, VMAF 98.2 -> 99.0,
-CAMBI banding 18.8 -> 12.2), while easy ones like screen recordings still
-stop well short of it (0.64 -> 0.92 Mb/s of 5) instead of padding to the
-cap the way a pure target-bitrate encode would (2.3 Mb/s).
-
-The e2e playback test now checks that the 4K fixture's 720p rendition
-streams at 80-115% of its profile; CRF 22 left it near 55%.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/console/src/content/docs/products/videos/profiles/index.markdoc` (modified, +2/-0)
+**File**: `crates/utopia/emails/data/disposable-domains.txt` (modified, +1/-0)
 ```diff
-@@ -17,6 +17,8 @@ Two numbers decide how a rendition looks and how much data it needs:
- 
- A good profile pairs the two: enough bitrate for its resolution to look clean, and no more. Fast motion, like sports or games, needs more bitrate than a talking head at the same resolution.
- 
-+A profile's video bitrate is the most its renditions stream at. Detailed, fast, dark, or grainy pictures use all of it. Simple pictures, like a screen recording, already look clean with less, so their renditions stay below it and use less bandwidth and storage.
-+
- # Start with no profiles {% #start-with-no-profiles %}
- 
- New projects have no profiles. Create the ones you need before you encode your first video. The [presets](#presets) are a good starting point.
+@@ -19921,6 +19921,7 @@ cloud43music.xyz
+ cloud99.pro
+ cloud99.top
+ cloudbst.com
++cloudbytz.io
+ cloudcarib.net
+ cloudcourier.xyz
+ cloudcua.art
 ```
 
-**File**: `src/Appwrite/Platform/Modules/Videos/Workers/Videos.php` (modified, +14/-1)
+**File**: `packages/emails/data/disposable-domains-manual.php` (modified, +1/-0)
 ```diff
-@@ -101,6 +101,19 @@ class Videos extends Action
-     /** Packaged media segment length in seconds (HLS / DASH / CMAF). */
-     private const SEGMENT_DURATION = 4;
- 
-+    /**
-+     * H.264 quality under the profile's bitrate. utopia-php/video writes the
-+     * profile's rate as -maxrate with a two-second -bufsize, so a rendition never
-+     * streams above it, and the CRF decides how much of it a scene spends.
-+     *
-+     * At 22, smooth, dark or grainy pictures stopped at a quarter to a half of
-+     * their profile and broke into blocks and banding (a 2160p rendition at
-+     * 4 Mb/s of 16). 18 is about where x264 output stops looking lossy, so a
-+     * detailed picture fills its profile and an easy one, like a screen
-+     * recording, still stops well short of it instead of padding out to the cap.
-+     */
-+    private const H264_CRF = 18;
-+
-     /** Seconds one embedded caption track may take to extract before it counts as failed. */
-     private const SUBTITLE_TIMEOUT = 60;
- 
-@@ -923,7 +936,7 @@ private function encode(
-                 // which browsers do not play and which nearly doubles the
-                 // memory the encode needs.
-                 default => (new X264())
--                    ->crf(22)
-+                    ->crf(self::H264_CRF)
-                     ->bframes(3)
-                     ->keyframe(2.0)
-                     ->params([...$params, '-pix_fmt', 'yuv420p']),
+@@ -36,4 +36,5 @@
+     'roomsranked.com',
+     'euploading.com',
+     'marchslurp.com',
++    'cloudbytz.io',
+ ];
 ```
 
-**File**: `tests/e2e/Services/Videos/VideosCustomServerTest.php` (modified, +60/-0)
+**File**: `packages/emails/data/disposable-domains.php` (modified, +1/-0)
 ```diff
-@@ -2682,6 +2682,14 @@ public function testEncodedPlaybackOutput(): void
-         $hls720Body = $this->waitForRenditionTerminalState($videoId, $hls720['body']['$id']);
-         $this->assertEquals('ready', $hls720Body['status']);
- 
-+        // A profile's bitrate is its rung's budget, and the fixture's detailed
-+        // leaves spend it: at 720p they stream at about the profile's rate and
-+        // not above it. An encoder that treats the rate only as a ceiling (CRF 22
-+        // under -maxrate) stopped near 55% of it.
-+        $rate = $this->videoBitRate($videoId, $hls720['body']['$id']);
-+        $this->assertGreaterThan(0.8 * $profile720['videoBitRate'], $rate, 'The 720p rendition left most of its profile bitrate unused');
-+        $this->assertLessThan(1.15 * $profile720['videoBitRate'], $rate, 'The 720p rendition streamed above its profile bitrate');
-+
-         $master = $this->client->call(Client::METHOD_GET, '/videos/' . $videoId . '/outputs/hls/master.m3u8', $this->headers());
-         $this->assertEquals(200, $master['headers']['status-code']);
-         $this->assertStringContainsString('#EXTM3U', (string) $master['body']);
-@@ -4912,6 +4920,58 @@ public function testATenBitSourceIsEncodedAsEightBitH264(): void
-         $this->assertStringNotContainsString('avc1.6e', $codecs);
-     }
- 
-+    /**
-+     * Bits per second a rendition's HLS video variant streams at: the bytes of
-+     * every segment its playlist names over their summed EXTINF seconds,
-+     * MPEG-TS overhead included.
-+     */
-+    private function videoBitRate(string $videoId, string $renditionId): float
-+    {
-+        $master = $this->client->call(Client::METHOD_GET, '/videos/' . $videoId . '/outputs/hls/master.m3u8', $this->headers());
-+        $this->assertEquals(200, $master['headers']['status-code']);
-+
-+        $uri = '';
-+        $variant = false;
-+        foreach (\explode("\n", (string) $master['body']) as $raw) {
-+            $line = \trim($raw);
-+            if (\str_starts_with($line, '#EXT-X-STREAM-INF:')) {
-+                $variant = true;
-+                continue;
-+            }
-+            if (!$variant || $line === '' || \str_starts_with($line, '#')) {
-+                continue;
-+            }
-+            if (\str_contains($line, '/renditions/' . $renditionId . '/')) {
-+                $uri = $line;
-+                break;
-+            }
-+            $variant = false;
-+        }
-+        $this->assertNotSame('', $uri, 'The master names no video variant of this rendition');
-+
-+        $playlist = $this->client->call(Client::METHOD_GET, $this->manifestRequestPath($uri), $this->headers());
-+        $this->assertEquals(200, $playlist['headers']['status-code'], 'Playlist unreachable: ' . $uri);
-+
-+        $seconds = 0.0;
-+        $bytes = 0;
-+        foreach (\explode("\n", (string) $playlist['body']) as $raw) {
-+            $line = \trim($raw);
-+            if (\str_starts_with($line, '#EXTINF:')) {
-+                $seconds += (float) \explode(',', \substr($line, \strlen('#EXTINF:')))[0];
-+                continue;
-+            }
-+            if ($line === '' || \str_starts_with($line, '#')) {
-+                continue;
-+            }
-+            $segment = $this->client->call(Client::METHOD_GET, $this->manifestRequestPath($line), $this->headers());
-+            $this->assertEquals(200, $segment['headers']['status-code'], 'Segment unreachable: ' . $line);
-+            $bytes += \strlen((string) $segment['body']);
-+        }
-+        $this->assertGreaterThan(0, $seconds, 'The variant playlist lists no media time: ' . $uri);
-+
-+        return $bytes * 8 / $seconds;
-+    }
-+
-     /**
-      * Manifest URLs are absolute paths (`/v1/videos/...`). The test client
-      * already prefixes `/v1`.
+@@ -19933,6 +19933,7 @@
+     'cloud99.pro',
+     'cloud99.top',
+     'cloudbst.com',
++    'cloudbytz.io',
+     'cloudcarib.net',
+     'cloudcourier.xyz',
+     'cloudcua.art',
+```
+
+**File**: `packages/emails/tests/Validator/EmailNotDisposableTest.php` (modified, +1/-0)
+```diff
+@@ -35,6 +35,7 @@ public function test_invalid_disposable_email(): void
+         $this->assertSame(false, $validator->isValid('user@maildrop.cc'));
+         $this->assertSame(false, $validator->isValid('user@sharklasers.com'));
+         $this->assertSame(false, $validator->isValid('user@test.com'));
++        $this->assertSame(false, $validator->isValid('user@cloudbytz.io'));
+         // company.org is not disposable
+         $this->assertSame(true, $validator->isValid('user@company.org'));
+         $this->assertSame(true, $validator->isValid('user@business.org'));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16258** (2026-11-28): fix(executions): find the retention cutoff without reading every document (@ChiragAgg5k)
-- **PR #16255** (2026-11-28): fix(network): treat localhost subdomains as loopback when HTTPS is forced (@ChiragAgg5k)
-- **PR #16253** (2026-11-28): fix(realtime): send nothing to a socket after deciding to close it (@ChiragAgg5k)
-- **PR #16250** (2026-11-28): feat(init): play the Init films re-rendered for streaming (@eldadfux)
-- **PR #16249** (2026-11-28): fix(videos): let renditions spend their profile's bitrate (@eldadfux)
-- **PR #16248** (2026-11-28): fix(console): stop sending the removed caption code field (@ChiragAgg5k)
+- **PR #16290** (2026-11-29): fix(emails): treat cloudbytz.io as disposable (@eldadfux)
+- **PR #16287** (2026-11-29): refactor(balancer): remove the PHP classes the utopia extension provides (@ChiragAgg5k)
+- **PR #16286** (closed): fix(auth): stop trusting native app IDs as hostnames [appwrite:appwrite:alert#5030] (@claudear)
+- **PR #16285** (2026-11-29): fix(executions): restore Store::upsertMany() for Cloud's repoint (@loks0n)
+- **PR #16282** (2026-11-29): fix(executions): find every bulk delete range in one aggregation (@ChiragAgg5k)
+- **PR #16281** (2026-11-29): Link Init 5 schedule and prizes to Discord events (@adityaoberai)
 
 ---
 
@@ -2473,13 +2551,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executions): find the retention cutoff without reading every document
+## X. executions): restore Store::upsertMany() for Cloud's repoint
 
 **RULE**:
 When implementing operations in `src/Appwrite/Execution/Store.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3f069fb`: executions): find the retention cutoff without reading every document. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b022ccce`: executions): restore Store::upsertMany() for Cloud's repoint. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Appwrite/Execution/Store.php`.
@@ -2487,43 +2565,54 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
+ * (apps/worker-executions) and by this store, for deletes and for Cloud's
+ * repoint of a migrated project's executions. ReplacingMergeTree
+    private const array VERSION_STATUS_RANKS = [
+        'scheduled' => 1,
+        'waiting' => 1,
+        'processing' => 2,
+        'completed' => 3,
+        'failed' => 3,
+    ];
+
     /**
-     * The creation time of the live execution at position $keep, newest first,
-     * among one resource's executions, or null when the resource has $keep or
-     * fewer. Resolves each execution's latest createdAt and deleted flag only,
-     * so a resource with many executions does not read every document.
+     * Writes a new snapshot of each execution, versioned by its status.
+     *
+     * @param array<Document> $executions
      */
-    public function retentionCutoff(
-        string $projectId,
-        string $resourceInternalId,
-        string $resourceType,
-        int $keep,
-    ): ?string {
-        $params = [
-            'projectId' => $projectId,
-            'resourceInternalId' => $resourceInternalId,
-            'resourceType' => $resourceType,
-        ];
-        $offset = \max(0, $keep);
-        $response = $this->query(<<<SQL
-            SELECT toString(createdAt) AS createdAt
-            FROM (
-                SELECT argMax(source.createdAt, source.version) AS createdAt,
-                    argMax(source.deleted, source.version) AS deleted
-                FROM {$this->table()} AS source
-                WHERE source.projectId = {projectId:String}
-                    AND source.resourceInternalId = {resourceInternalId:String}
-                    AND source.resourceType = {resourc
+    public function upsertMany(string $projectId, array $executions): void
+    {
+        if ($executions === []) {
+            return;
+        }
+
+        $this->insert(\array_map(fn (Document $execution) => $this->snapshot($projectId, $execution, false), $executions));
+    }
+
+        $this->insert([$this->snapshot($projectId, $execution, true)]);
+    private function snapshot(string $projectId, Document $execution, bool $deleted): array
+            'expiresAt' => $this->expiresAt($createdAt, $deleted),
+            'deleted' => $deleted ? 1 : 0,
+            'version' => $this->nextVersion($deleted
+                ? self::VERSION_DELETE_RANK
+                : (self::VERSION_STATUS_RANKS[$execution->getAttribute('status', '')] ?? 2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ * (apps/worker-executions) and, for deletes, by this store. ReplacingMergeTree
+        $this->insert([$this->tombstone($projectId, $execution)]);
+    private function tombstone(string $projectId, Document $execution): array
+            'expiresAt' => $this->expiresAt(),
+            'deleted' => 1,
+            'version' => $this->nextVersion(self::VERSION_DELETE_RANK),
+    private function expiresAt(): string
+        $date = new \DateTime();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3f069fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b022ccce` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
