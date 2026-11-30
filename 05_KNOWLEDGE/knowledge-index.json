@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T03:34:22.756Z",
+  "last_updated": "2026-11-30T03:45:27.145Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27763,
+  "total_items": 27765,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0af482f5b19a0c45bc2799de00de208b3f45a530723c7ef5effe6b7a788dd161",
+      "content_hash": "42a962e14e0bdf54f14a0adc57968d53085747035a7bb7bcfb59dd68f7d22a83",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T03:34:22.560Z"
+      "persisted_at": "2026-11-30T03:45:26.738Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "60258374cff3b90cb474293e06cc7f447247dda88627e42b34eea286936ac8c3",
+      "content_hash": "bc3e77fe13b323c87944b94a31bcf4a2dcf7fbdb294aaec8f7013b7fc6291637",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T03:34:22.756Z"
+      "persisted_at": "2026-11-30T03:45:27.145Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -216220,8 +216220,8 @@
       "slug": "react-navigation-react-navigation",
       "platform": "github",
       "source_url": "https://github.com/react-navigation/react-navigation",
-      "source_version": "ca036e81",
-      "content_hash": "16eb5f6dbee0360d3d8bd9dfec7a19257965a012c5c51993338dbeecd8bc88ef",
+      "source_version": "e67585d7",
+      "content_hash": "370d705b3a42a72b7a7bbd8c7404e03a8328991f1966981ef7718babed41cb36",
       "dossier_path": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "promoted_rules": [
@@ -216239,6 +216239,11 @@
           "number": 9797,
           "title": "keep insets in sync with edges and measurements in LayoutRegionView",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11324,
+          "title": "fix edge cases when parsing paths for linking",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216246,7 +216251,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-21T15:31:22.896Z",
+      "verified_at": "2026-11-30T03:44:38.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216288,10 +216293,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-react-navigation-react-navigation-architecture-intelligence-react-navigation-rea.md",
       "title": "Architecture Intelligence: react-navigation/react-navigation Core Invariants",
       "repository": "react-navigation/react-navigation",
-      "source_version": "ca036e81",
-      "content_hash": "9a7e98d3bf479826afe019c526f103b883a538933f727ae33b3471b056a2036d",
+      "source_version": "e67585d7",
+      "content_hash": "886f530a99ec1eb8dd89993c55038ae1622835ed8d91c47d8c5f2e91acbf1c47",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T15:31:23.414Z"
+      "persisted_at": "2026-11-30T03:44:39.599Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-navigation-react-navigat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-navigation-react-navigat",
@@ -216301,9 +216306,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-navigation-react-navigation-learnings",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "7869fc0fe60d1566febdccba9fc6d3f7b3783f811355a299c2e8be1ba62a05ef",
+      "content_hash": "a3ecfa26d8b554f2de5a41ed909486fdc62224b72a28946951fc8fb578a715b1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T15:32:05.813Z"
+      "persisted_at": "2026-11-30T03:45:25.398Z"
     },
     "learn-github-envoyproxy-envoy": {
       "learning_id": "learn-github-envoyproxy-envoy",
@@ -216795,9 +216800,9 @@
       "title": "Architecture Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9609d8e9c3937bcec3f7da2a7a6bdffd316a1fa5556ce8d6bc3648ebc8cb8d3",
+      "content_hash": "e8ff5aa49eba8fc5658f61dade444749c63468988b9fb59e7623df6c38534dcb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T15:32:05.638Z"
+      "persisted_at": "2026-11-30T03:45:24.988Z"
     },
     "domain_intelligence-technical-construction-intelligence-envoyproxy-envoy-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-envoyproxy-envoy-learnings-core-invariants",
@@ -289504,7 +289509,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "a2e4c1539fb3530f946c7cb4c1c6f1bed264ed79cae62aa3fd0faea6a53e7586",
+      "content_hash": "07362d87dd6f8b293f0023c157fda3b99ab1b62ddc3b266bbd69c0dc19643043",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "promoted_rules": [],
@@ -289513,7 +289518,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T12:28:54.994Z",
+      "verified_at": "2026-11-30T03:44:30.439Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289530,9 +289535,9 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "115ce42ade376a667b201fa8eabac75b4de75d0f00d61a249cd68ba260b5f8d7",
+      "content_hash": "4b495218e7e802a668fe16154dbeb61e8f7d5d9110df55187b2bd56197c555fc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T12:28:55.473Z"
+      "persisted_at": "2026-11-30T03:44:31.233Z"
     },
     "rule-9104": {
       "learning_id": "rule-9104",
@@ -289580,9 +289585,9 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ad1c000a88ec5e5068b1b79a34e62d451902c3d4d925347a37227acfa9b1395",
+      "content_hash": "81280b8ad7a1722218c4e1d4879e79575a55e0237e7fe0acdbe46ec371b9508e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T12:29:14.282Z"
+      "persisted_at": "2026-11-30T03:44:43.311Z"
     },
     "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona",
@@ -363242,13 +363247,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S4NG-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6D0C-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8fbc75e206b072adb46675942c1987f8863255b94d52ae885f0c611688027a5",
+      "content_hash": "8742f117254465d50a5ffd4915ee35c58276b33899abf7867f4e35044ec9e1b0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T03:34:22.351Z"
+      "persisted_at": "2026-11-30T03:45:26.377Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -382275,6 +382280,32 @@
       "content_hash": "d72aea464f005b83819c17a2ce2496857be5a9746b7e6a8486b92347a6bfbc72",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T03:25:21.221Z"
+    },
+    "rule-11324": {
+      "learning_id": "rule-11324",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11324,
+      "title": "fix edge cases when parsing paths for linking",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "source_version": "e67585d7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T03:44:38.437Z"
+    },
+    "candidate_directive-fix-edge-cases-when-parsing-paths-for-linking": {
+      "item_id": "candidate_directive-fix-edge-cases-when-parsing-paths-for-linking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6BNX-fix-edge-cases-when-parsing-paths-for-linking.md",
+      "title": "fix edge cases when parsing paths for linking",
+      "repository": "react-navigation-react-navigation-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a485f366f296eefeaf5069892e913559a87c30c432e1b0336105462e5689324b",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T03:45:24.621Z"
     }
   },
   "ai-builder-brain": {

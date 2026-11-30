@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-VYCQ",
-    "timestamp": "2026-11-28T04:29:59.594Z",
-    "repository": "RevenueCat/purchases-ios",
-    "learningId": "learn-github-revenuecat-purchases-ios",
-    "contentHash": "e6d496ff7c4abb92682f42316a21ad0abb04fc38d5c37ed4308c316ecacdc27b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-W025",
-    "timestamp": "2026-11-28T04:30:01.805Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "2594db83aacedb87e552960e8d1d6d598f522a7687ade3e9020e386062261f7b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-73ZG",
     "timestamp": "2026-11-28T04:38:40.108Z",
     "repository": "apache/maka",
@@ -7492,6 +7462,36 @@
     "contentHash": "a5a91064a22ad97a16dcaf6cf3369a358bdc91d3f336874f9b74a03e08211d4a",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-567S",
+    "timestamp": "2026-11-30T03:44:30.904Z",
+    "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+    "contentHash": "07362d87dd6f8b293f0023c157fda3b99ab1b62ddc3b266bbd69c0dc19643043",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-5CDX",
+    "timestamp": "2026-11-30T03:44:38.901Z",
+    "repository": "react-navigation/react-navigation",
+    "learningId": "learn-github-react-navigation-react-navigation",
+    "contentHash": "370d705b3a42a72b7a7bbd8c7404e03a8328991f1966981ef7718babed41cb36",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

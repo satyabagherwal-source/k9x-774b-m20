@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T03:34:20.387Z",
-    "lastVerified": "2026-11-30T03:34:20.387Z",
+    "lastChecked": "2026-11-30T03:44:42.742Z",
+    "lastVerified": "2026-11-30T03:44:42.742Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-30T02:54:48.788Z",
+    "lastChecked": "2026-11-30T03:44:42.226Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-30T02:54:48.788Z"
+    "lastVerified": "2026-11-30T03:44:42.226Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1131,5 +1131,67 @@
     "lastChecked": "2026-11-30T03:34:17.821Z",
     "revisionIdentifier": "f16560b6",
     "lastVerified": "2026-11-30T03:34:17.821Z"
+  },
+  "watchexec-watchexec": {
+    "name": "watchexec",
+    "officialUrl": "https://github.com/watchexec/watchexec",
+    "lastChecked": "2026-11-30T03:44:27.161Z",
+    "revisionIdentifier": "3e5e4d4a",
+    "lastVerified": "2026-11-30T03:44:27.161Z"
+  },
+  "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
+    "name": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "officialUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T03:44:29.828Z",
+    "lastVerified": "2026-11-30T03:44:29.828Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+    "contentHash": "07362d87dd6f8b293f0023c157fda3b99ab1b62ddc3b266bbd69c0dc19643043",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-navigation-react-navigation": {
+    "name": "react-navigation/react-navigation",
+    "officialUrl": "https://github.com/react-navigation/react-navigation",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-11-30T03:44:37.107Z",
+    "lastVerified": "2026-11-30T03:44:37.107Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-react-navigation-react-navigation",
+    "contentHash": "370d705b3a42a72b7a7bbd8c7404e03a8328991f1966981ef7718babed41cb36",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nats-io-nats-server": {
+    "name": "nats-server",
+    "officialUrl": "https://github.com/nats-io/nats-server",
+    "lastChecked": "2026-11-30T03:44:34.720Z",
+    "revisionIdentifier": "52f36cf2",
+    "lastVerified": "2026-11-30T03:44:34.720Z"
+  },
+  "lunasec-io-lunasec": {
+    "name": "lunasec",
+    "officialUrl": "https://github.com/lunasec-io/lunasec",
+    "lastChecked": "2026-11-30T03:44:37.127Z",
+    "revisionIdentifier": "c6bb0762",
+    "lastVerified": "2026-11-30T03:44:37.127Z"
+  },
+  "seaql-sea-orm": {
+    "name": "sea-orm",
+    "officialUrl": "https://github.com/SeaQL/sea-orm",
+    "lastChecked": "2026-11-30T03:44:39.798Z",
+    "revisionIdentifier": "c453c64e",
+    "lastVerified": "2026-11-30T03:44:39.798Z"
   }
 }

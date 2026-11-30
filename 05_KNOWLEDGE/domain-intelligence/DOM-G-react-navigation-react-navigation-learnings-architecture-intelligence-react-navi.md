@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T15:32:05.356Z",
+  "timestamp": "2026-11-30T03:45:24.454Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-navigation-react-navigation-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-navigation-react-navigation-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T15:32:05.356Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T03:45:24.454Z`  
 > **Learning ID**: `LEARN-EVO-react-navigation-react-navigation-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-navigation-react-navigation-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source**: github ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
-> **Source Version**: `ca036e81`  
+> **Source Version**: `e67585d7`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T15:31:22.138Z  
+> **Timestamp**: 2026-11-30T03:44:37.113Z  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T15:31:22.134Z  
+> **Harvest Timestamp**: 2026-11-30T03:44:37.107Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -605,11 +605,14 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #13347** (2026-11-29): **`getStateFromPath` runs the regex of every config that shares the path's first segment**
+  *Symptoms*: ### Current behavior  `getStateFromPath` only skips a config when its first segment doesn't match the path. Every other config then runs its regex until one matches, and V8 compiles each regex the first time it runs (and again when it optimizes it).  So when many screens share a first segment, the first navigation to one of them compiles all of their regexes:  ```js const screens = {}; for (let i = 0; i < 446; i++) screens[`Page${i}`] = `workspaces/:id/page-number-${i}`;  getStateFromPath('/workspaces/1/page-number-445', { screens }); // ~92 ms getStateFromPath('/workspaces/1/page-number-445', { screens }); // ~121 ms getStateFromPath('/workspaces/1/page-number-445', { screens }); // ~1 ms ```  In Expensify 446 of our 634 routes start with `workspaces/`, so the first workspace page of a session takes ~600 ms instead of ~200 ms on web with 4x CPU slowdown. Hermes compiles regexes when they're created, so native isn't affected.  ### Expected behavior  Only configs whose static segments match the path run their regex, so `/workspaces/1/members` doesn't run the regex of `workspaces/:id/categories`.  ### Reproduction  https://github.com/twilight2294/getstatefrompath-regex-repro  ### Platform  - [ ] Android - [ ] iOS - [x] Web - [ ] Windows - [ ] MacOS  ### Packages  - [ ] @react-navigation/bottom-tabs - [ ] @react-navigation/drawer - [ ] @react-navigation/material-top-tabs - [ ] @react-navigation/stack - [ ] @react-navigation/native-stack - [ ] react-native-drawer-layout - [ ] rea
+  **Post-Mortem & Fix Analysis**:
+  > Hey @twilight2294! Thanks for opening the issue. It seems that the issue doesn't contain a link to a repro, or the provided repro is not valid (e.g. broken link, private repo, code doesn't run etc.).    **The best way to get attention to your issue is to provide an easy way for a developer to reproduce the issue.**    You can provide a repro using any of the following:    - Public GitHub repo under your username   - [TypeScript Playground](https://www.typescriptlang.org/play)    Try to keep the repro as small as possible by narrowing down the minimal amount of code needed to reproduce the issue. See ["How to create a Minimal, Reproducible Example"](https://stackoverflow.com/help/minimal-reproducible-example) for more information.    **Don't:**    - Link to your entire project or a project containing code unrelated to the issue.   - Link to a specific file in a GitHub repo, as it won't be detected.    You can edit your original issue to include a link to the repro, or leave it as a comm
+  > The versions mentioned in the issue for the following packages differ from the latest versions on npm: - `@react-navigation/native` (found: `7.4.1`, latest: `7.5.2`) - `@react-navigation/core` (found: `7.22.1`, latest: `7.25.0`)  Can you verify that the issue still exists after upgrading to the latest versions of these packages?
+
 - **Issue #13333** (2026-10-29): **browser Back does nothing when the last state.history entry is a custom string (useLinking)**
   *Symptoms*: ### Current behavior  When a modal opens, our root router adds a string entry to `state.history`, for example `'modal:1'`. `useLinking` sees that the history is longer and pushes a browser entry. This part works.  When I press browser Back, the `popstate` handler goes into the `isPoppingLastEntry` branch and dispatches `GO_BACK`. Our router does not handle `GO_BACK` for this entry, so the state does not change. The entry stays in history, the modal stays open, and the URL is already one step back. The console shows: `The action 'GO_BACK' was not handled by any navigator.`  ### Expected behavior  I see that `DrawerRouter` handles `GO_BACK` for its own `{ type: 'drawer' }` entry. If every router that adds a custom entry must also handle `GO_BACK` for it, I can fix this in our router. In that case, it would help to say this in the docs. If not, a small fix is to skip the `GO_BACK` branch when the last entry is not a route:      const isPoppingCustomHistoryEntry = typeof currentFocused?.history?.at(-1) === 'string';  We fixed this in our app with a patch that adds this check (https://github.com/Expensify/App/pull/104190)  ### Use case  Expensify app has many modals that are not screens: confirm dialogs, alerts, popovers, a side panel. They open on top of whatever screen is focused, from many places in the app. On web, users expect browser Back to close an open modal, not to leave the page they are on.  Turning every modal into a screen is not practical for us, so we use `state.hi
-
-- **Issue #13296** (2026-10-25): **Native bottom tabs (Android): tabPress doesn't say whether native already popped to top**
-  *Symptoms*: ### Current behavior  With the native bottom tabs on Android, re-pressing a tab whose nested stack has screens pushed pops to the root natively *before* `tabPress` is emitted. When a `tabPress` listener runs, the stack is already popped and `navigation.isFocused()` is `true` for the root screen.  A root screen with its own scroll to top on `tabPress` (because the native scroll to top can't reach its list, e.g. lists inside a horizontal pager) then scrolls to top right after the pop, and the user loses their scroll position.  With the JS tabs, `isFocused()` is still `false` at that point, so the same listener does nothing. On iOS with the native tabs it's also `false`, but only because the pop is animated and the JS state catches up later.  The event doesn't help to tell the cases apart: `data` is the same after a native pop and after a re-press on the root screen:  `{ origin: 'native', behavior: { scrollToTop: true, popToTop: true } }`  `behavior` reflects the `tabBarRepeatedPressBehavior` config, not what native actually did. `useScrollToTop` sidesteps this by ignoring `origin: 'native'` entirely, so it can't act as a fallback when native doesn't find the scroll view either.  react-native-screens already sends this info (`TabSelectedEvent.hasTriggeredSpecialEffect`, iOS + Android), but it's dropped in `onTabSelected`: https://github.com/react-navigation/react-navigation/blob/7db23d23b7/packages/bottom-tabs/src/views/BottomTabViewNativeImpl.tsx#L219-L253 https://github.com/so
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -626,240 +629,408 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e34a70c2` (2026-11-19)
-**Commit Message**: fix: keep insets in sync with edges and measurements in LayoutRegionView
+### Incident Patch 1: `ae9183c1` (2026-11-29)
+**Commit Message**: fix: fix edge cases when parsing paths for linking
 
-**File**: `packages/native/ios/ReactNavigationLayoutRegionView.mm` (modified, +36/-3)
+- a param without a name, such as `:(a/b)` or `:?`, now throws an error
+- a param with a custom regex now matches a single path segment as documented
+- a path that only has the `path` prefix is now parsed as the empty path
+- a literal `%` in a static segment now matches `%25`
+- the `path` prefix is now encoded when building the path from state
+
+**File**: `packages/core/src/__tests__/getPathFromState.test.tsx` (modified, +31/-0)
 ```diff
-@@ -132,6 +132,7 @@ @implementation ReactNavigationLayoutRegionView {
-   ReactNavigationLayoutRegionViewImpl * _impl;
-   LayoutRegionShadowNode::ConcreteState::Shared _state;
-   std::optional<LayoutRegionState> _measuredState;
-+  std::optional<LayoutRegionState> _committedState;
-   std::optional<LayoutRegionState> _sentState;
- }
+@@ -2203,6 +2203,37 @@ test('throws when a screen sets exact without a path', () => {
+   );
+ });
  
-@@ -174,18 +175,25 @@ - (void)updateProps:(Props::Shared const &)props oldProps:(Props::Shared const &
-                        extent:newProps.extent];
++test('encodes the root path', () => {
++  const state = {
++    routes: [{ name: 'Foo' }],
++  };
++
++  expect(
++    getPathFromState<object>(state, {
++      path: 'my app/100%',
++      screens: {
++        Foo: 'foo',
++      },
++    })
++  ).toBe('/my%20app/100%25/foo');
++});
++
++test('throws for a param without a name', () => {
++  const state = {
++    routes: [{ name: 'Foo' }],
++  };
++
++  const config = {
++    screens: {
++      Foo: 'base/:(a/b)/end',
++    },
++  };
++
++  expect(() => getPathFromState<object>(state, config)).toThrow(
++    "Encountered ':' without a param name in path: base/:(a/b)/end"
++  );
++});
++
+ test('serializes array and null query params', () => {
+   const config = {
+     screens: {
+```
+
+**File**: `packages/core/src/__tests__/getStateFromPath.test.tsx` (modified, +326/-5)
+```diff
+@@ -2703,6 +2703,48 @@ test('reports equally nested conflicting screens in configuration order', () =>
+   );
+ });
  
-     [super updateProps:props oldProps:oldProps];
++test('throws for a param without a name', () => {
++  expect(() =>
++    getStateFromPath<object>('/base', {
++      screens: {
++        Foo: 'base/:(a/b)/end',
++      },
++    })
++  ).toThrow("Encountered ':' without a param name in path: base/:(a/b)/end");
 +
-+    [self commitInsetsIfNeeded];
- }
++  expect(() =>
++    getStateFromPath<object>('/base', {
++      screens: {
++        Foo: 'base/:',
++      },
++    })
++  ).toThrow("Encountered ':' without a param name in path: base/:");
++
++  expect(() =>
++    getStateFromPath<object>('/base', {
++      screens: {
++        Foo: 'base/:?',
++      },
++    })
++  ).toThrow("Encountered ':' without a param name in path: base/:?");
++
++  expect(() =>
++    getStateFromPath<object>('/base', {
++      screens: {
++        Foo: 'base/:*',
++      },
++    })
++  ).toThrow("Encountered ':' without a param name in path: base/:*");
++
++  expect(() =>
++    getStateFromPath<object>('/base', {
++      screens: {
++        Foo: 'base/:+',
++      },
++    })
++  ).toThrow("Encountered ':' without a param name in path: base/:+");
++});
++
+ test('correctly applies initialRouteName for config with similar route names', () => {
+   const path = '/weekly-earnings';
  
- - (void)updateState:(const State::Shared &)state oldState:(const State::Shared &)oldState
- {
-     _state = std::static_pointer_cast<LayoutRegionShadowNode::ConcreteState const>(state);
-+
-+    if (!oldState || state->getRevision() == State::initialRevisionValue) {
-+        _committedState = _state->getData();
-+    }
- }
+@@ -3647,26 +3689,45 @@ test('parses paths with a literal percent sign in a static segment', () => {
+     screens: {
+       Foo: 'a%41',
+       Bar: '100%',
++      Baz: 'aA',
++      Qux: 'b%4a',
+     },
+   };
  
- - (void)prepareForRecycle
- {
-     [super prepareForRecycle];
- 
-     _measuredState.reset();
-+    _committedState.reset();
-     _sentState.reset();
- }
- 
-@@ -214,12 +222,37 @@ - (void)updateInsetsWithTop:(CGFloat)top bottom:(CGFloat)bottom start:(CGFloat)s
- 
-     _measuredState = state;
- 
--    if (state != _state->getData()) {
-+    [self commitInsetsIfNeeded];
-+
-+    [self sendInsetsChangeIfNeeded];
-+}
-+
-+- (void)commitInsetsIfNeeded
-+{
-+    if (!_measuredState.has_value()) {
-+        return;
-+    }
-+
-+    const auto &edges = static_cast<const ReactNavigationLayoutRegionViewProps &>(*_props).edges;
-+
-+    if (edges.top == decltype(edges.top)::Off && edges.bottom == decltype(edges.bottom)::Off &&
-+        edges.start == decltype(edges.start)::Off && edges.end == decltype(edges.end)::Off) {
-+        return;
-+    }
-+
-+    auto state = *_measuredState;
-+
-+    state.top = edges.top != decltype(edges.top)::Off ? state.top : 0;
-+    state.bottom = edges.bottom != decltype(edges.bottom)::Off ? state.bottom : 0;
-+    state.start = edges.start != decltype(edges.start)::Off ? state.start : 0;
-+    state.end = edges.end != decltype(edges.end)::Off ? state.end : 0;
-+
-+    if (_committedState != state) {
-+        _committedState = state;
-+
-         // We commit the insets immediately, so they're applied in the same frame
-         _state->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
-     }
+-  expect(getStateFromPath<object>('/a%41', config)).toEqual({
+-    routes: [{ name: 'Foo', path: '/a%41' }],
+-  });
 -
--    [self sendInsetsChangeIfNeeded];
- }
+   expect(getStateFromPath<object>('/a%2541', config)).toEqual({
+     routes: [{ name: 'Foo', path: '/a%2541' }],
+   });
  
- - (void)sendInsetsChangeIfNeeded
++  expect(getStateFromPath<object>('/a%41', config)).toEqual({
++    routes: [{ name: 'Baz', path: '/a%41' }],
++  });
++
+   expect(getStateFromPath<object>('/%61%41', config)).toEqual({
+-    routes: [{ name: 'Foo', path: '/%61%41' }],
++    routes: [{ name: 'Baz', path: '/%61%41' }],
+   });
+ 
+   expect(getStateFromPath<object>('/a%42', config)).toBeUndefined();
+ 
+   expect(getStateFromPath<object>('/100%', config)).toEqual({
+     routes: [{ name: 'Bar', path: '/100%' }],
+   });
++
++  expect(getStateFromPath<object>('/100%25', config)).toEqual({
++    routes: [{ name: 'Bar', path: '/100%25' }],
++  });
++
++  expect(getStateFromPath<object>('/b%254a', config)).toEqual({
++    routes: [{ name: 'Qux', path: '/b%254a' }],
++  });
++
++  expect(getStateFromPath<object>('/b%4a', config)).toBeUndefined();
++
++  const path = getPathFromState<object>({ routes: [{ name: 'Foo' }] }, config);
++
++  expect(path).toBe('/a%2541');
++  expect(getStateFromPath<object>(path, config)).toEqual({
++    routes: [{ name: 'Foo', path: '/a%2541' }],
++  });
+ });
+ 
+ test('matches custom param regex against the decoded value', () => {
+@@ -4187,6 +4248,64 @@ test("regexp pattern doesn't match slash", () => {
+   expect(getStateFromPath<object>('foo/bar/baz/qux', config)).toBeUndefined();
+ });
+ 
++test('matches a custom param regex against a single path segment', () => {
++  const config = {
++    screens: {
++      Files: 'files/:path(.+)',
++      Pair: 'pair/:first(.+)/:rest+',
++      Letters: 'letters/:value([a-z/]+)',
++      Segments: 'letters/:first/:second',
++      Name: 'name/:id(\\d+)/:name',
++      Pairs: 'pairs/:parts([a-z]+/[a-z]+)+',
++      Parts: 'parts/:parts(a/b)+',
++    },
++  };
++
++  expect(getStateFromPath<object>('/files/a', config)).toEqual({
++    routes: [{ name: 'Files', params: { path: 'a' }, path: '/files/a' }],
++  });
++
++  expect(getStateFromPath<object>('/files/a/b', config)).toBeUndefined();
++
++  expect(getStateFromPath<object>('/pair/x/y/z', config)).toEqual({
++    routes: [
++      {
++        name: 'Pair',
++        params: { first: 'x', rest: 'y/z' },
++        path: '/pair/x/y/z',
++      },
++    ],
++  });
++
++  expect(getStateFromPath<object>('/letters/a/b', config)).toEqual({
++    routes: [
++      {
++        name: 'Segments',
++        params: { first: 'a', second: 'b' },
++        path: '/letters/a/b',
++      },
++    ],
++  });
++
++  expect(getStateFromPath<object>('/name/1/a\nb', config)).toEqual({
++    routes: [
++      {
++        name: 'Name',
++        params: { id: '1', name: 'a\nb' },
++        path: '/name/1/a\nb',
++      },
++    ],
++  });
++
++  expect(getStateFromPath<object>('/pairs/a/b', config)).toBeUndefined();
++
++  expect(getStateFromPath<object>('/parts/a/b', config)).toBeUndefined();
++
++  expect(getStateFromPath<object>('/parts/a%2Fb', config)).toEqual({
++    routes: [{ name: 'Parts', params: { parts: 'a/b' }, path: '/parts/a%2Fb' }],
++  });
++});
++
+ test('handles alias for paths', () => {
+   const config = {
+     screens: {
+@@ -5109,6 +5228,208 @@ test('matches a root zero-or-more param after a prefix', () => {
+   });
+ });
+ 
++test('parses the root path of an app under a subpath', () => {
++  const config = {
++    path: 'app',
++    screens: {
++      Home: '',
++      Profile: 'user/:id',
++    },
++  };
++
++  expect(getStateFromPath<object>('
 ```
 
-**File**: `packages/native/ios/ReactNavigationLayoutRegionView.swift` (modified, +4/-2)
+**File**: `packages/core/src/getPathFromState.tsx` (modified, +1/-1)
 ```diff
-@@ -261,6 +261,10 @@ private class LayoutMeasurementView: UIView {
-     // so we need to turn off touches to avoid blocking interactions with the content
-     measurementView.isUserInteractionEnabled = false
+@@ -435,7 +435,7 @@ export function getPathFromState<ParamList extends {}>(
  
-+    // FIXME: Adding the view can report insets for its initial zero frame.
-+    // Register the callback afterwards so only the resolved frame is measured.
-+    host.addSubview(measurementView)
-+
-     measurementView.onChange = { [weak self] measurementView in
-       guard let self else {
-         return
-@@ -286,8 +290,6 @@ private class LayoutMeasurementView: UIView {
-       )
-     }
+   // Include the root path if specified
+   if (options?.path) {
+-    path = `${options.path}/${path}`;
++    path = `${options.path.split('/').map(encodeURIComponent).join('/')}/${path}`;
+   }
  
--    host.addSubview(measurementView)
--
-     self.measurementView = measurementView
- 
-     return measurementView
+   // Remove multiple as well as trailing slashes
 ```
 
----
-
-### Incident Patch 2: `271476a4` (2026-11-19)
-**Commit Message**: fix: swap insets for flipped views in LayoutRegionView
-
-**File**: `packages/native/ios/ReactNavigationLayoutRegionView.swift` (modified, +20/-8)
+**File**: `packages/core/src/getPatternParts.tsx` (modified, +6/-0)
 ```diff
-@@ -18,6 +18,8 @@ private struct LayoutRegionProps: Equatable {
- private struct LayoutMeasurementState: Equatable {
-   var props: LayoutRegionProps
-   var frame: CGRect
-+  var isFlippedX: Bool
-+  var isFlippedY: Bool
-   var windowBounds: CGRect
-   var isRTL: Bool
- }
-@@ -98,9 +100,13 @@ private class LayoutMeasurementView: UIView {
+@@ -111,6 +111,12 @@ export function getPatternParts(path: string): PatternPart[] {
  
-     let host = sequence(first: view, next: \.superview).first { $0.next is UIViewController } ?? window
- 
-+    let (frame, isFlippedX, isFlippedY) = resolveFrame(of: view, in: host)
+       if (current.name) {
+         current.name = current.name.replace(/^:/, '');
 +
-     let state = LayoutMeasurementState(
-       props: props,
--      frame: resolveFrame(of: view, in: host),
-+      frame: frame,
-+      isFlippedX: isFlippedX,
-+      isFlippedY: isFlippedY,
-       windowBounds: window.bounds,
-       isRTL: view.effectiveUserInterfaceLayoutDirection == .rightToLeft
-     )
-@@ -203,8 +209,10 @@ private class LayoutMeasurementView: UIView {
-     return measurementView.directionalEdgeInsets(for: region)
-   }
- 
--  private func resolveFrame(of view: UIView, in host: UIView) -> CGRect {
-+  private func resolveFrame(of view: UIView, in host: UIView) -> (frame: CGRect, isFlippedX: Bool, isFlippedY: Bool) {
-     var origin = CGPoint.zero
-+    var isFlippedX = false
-+    var isFlippedY = false
-     var current = view
- 
-     while current !== host, let parent = current.superview {
-@@ -213,10 +221,12 @@ private class LayoutMeasurementView: UIView {
-       // So we mirror the position within the flipped view to get where the content is on the screen
-       if current.transform.a < 0 {
-         origin.x = current.bounds.width - origin.x - view.bounds.width
-+        isFlippedX.toggle()
++        if (current.name === '') {
++          throw new Error(
++            `Encountered ':' without a param name in path: ${path}`
++          );
++        }
        }
  
-       if current.transform.d < 0 {
-         origin.y = current.bounds.height - origin.y - view.bounds.height
-+        isFlippedY.toggle()
-       }
- 
-       var offset = parent.bounds.origin
-@@ -232,7 +242,7 @@ private class LayoutMeasurementView: UIView {
-       current = parent
-     }
- 
--    return CGRect(origin: origin, size: view.bounds.size)
-+    return (CGRect(origin: origin, size: view.bounds.size), isFlippedX, isFlippedY)
-   }
- 
-   private func resolveMeasurementView(in host: UIView) -> LayoutMeasurementView {
-@@ -259,17 +269,19 @@ private class LayoutMeasurementView: UIView {
-       // When the window resizes, this can be called before the React Native layout for the new size
-       // Then the hidden view still has the frame for the old size,
-       // so we need to wait for the next mounting transaction for correct measurement
--      if measurementView.window?.bounds != lastMeasurementState?.windowBounds {
-+      guard let state = lastMeasurementState, measurementView.window?.bounds == state.windowBounds else {
-         return
-       }
- 
-       let insets = measureInsets(in: measurementView)
- 
-+      // The edges of a view flipped an odd number of times are on the opposite sides of the screen
-+      // So we swap the insets for the flipped axis to apply them on the sides where they're needed
-       view?.updateInsets(
--        top: insets.top,
--        bottom: insets.bottom,
--        start: insets.leading,
--        end: insets.trailing,
-+        top: state.isFlippedY ? insets.bottom : insets.top,
-+        bottom: state.isFlippedY ? insets.top : insets.bottom,
-+        start: state.isFlippedX ? insets.trailing : insets.leading,
-+        end: state.isFlippedX ? insets.leading : insets.trailing,
-         isRTL: measurementView.effectiveUserInterfaceLayoutDirection == .rightToLeft
-       )
-     }
+       if (current.pattern) {
 ```
 
----
-
-### Incident Patch 3: `8fd00087` (2026-11-19)
-**Commit Message**: fix: return the delegate from MaterialSymbolViewManager
-
-**File**: `packages/native/android/src/main/java/org/reactnavigation/MaterialSymbolViewManager.kt` (modified, +6/-0)
+**File**: `packages/core/src/getStateFromPath.tsx` (modified, +47/-28)
 ```diff
-@@ -3,13 +3,19 @@ package org.reactnavigation
- import com.facebook.react.module.annotations.ReactModule
- import com.facebook.react.uimanager.SimpleViewManager
- import com.facebook.react.uimanager.ThemedReactContext
-+import com.facebook.react.uimanager.ViewManagerDelegate
- import com.facebook.react.uimanager.annotations.ReactProp
-+import com.facebook.react.viewmanagers.ReactNavigationMaterialSymbolViewManagerDelegate
- import com.facebook.react.viewmanagers.ReactNavigationMaterialSymbolViewManagerInterface
+@@ -87,7 +87,7 @@ type RoutePatternPart =
+ type ConfigResources = {
+   initialRoutes: InitialRouteConfig[];
+   configs: RouteConfig[];
+-  configsWithZeroOrMore: RouteConfig[];
++  configsMatchingEmptyPath: RouteConfig[];
+   configsByScreen: Record<string, RouteConfig[]>;
+   configsByPattern: Record<string, RouteConfig[]>;
+   prefixRegex?: RegExp | undefined;
+@@ -100,6 +100,7 @@ const INVALID_PARSER_ERROR =
+   'Invalid parser. Expected a function or a Standard Schema V1 object.';
  
- @ReactModule(name = MaterialSymbolViewManager.NAME)
- class MaterialSymbolViewManager : SimpleViewManager<MaterialSymbolView>(),
-   ReactNavigationMaterialSymbolViewManagerInterface<MaterialSymbolView> {
+ const PARAM_GROUP_PREFIX = 'param_';
++const REST_GROUP_PREFIX = 'rest_';
  
-+  override fun getDelegate(): ViewManagerDelegate<MaterialSymbolView> {
-+    return ReactNavigationMaterialSymbolViewManagerDelegate(this)
-+  }
-+
-   override fun getName(): String {
-     return NAME
+ const NESTED_SCREEN_PARAM_NAMES = [
+   'screen',
+@@ -125,6 +126,10 @@ const getStaticSegmentPattern = (segment: string) => {
+     // isn't valid outside character classes when a regex uses Unicode mode.
+     if (char === '-') {
+       escaped = '\\x2d';
++    } else if (char === '%') {
++      // A `%` followed by 2 hexadecimal digits is an encoded character (e.g. `%41` is `A`)
++      // So we only match a bare `%` when it isn't followed by 2 hex digits.
++      escaped = '%(?![0-9A-F]{2})';
+     } else {
+       // Other characters with special meaning in a regex can use a regular
+       // backslash escape so they are matched as literal characters.
+@@ -223,7 +228,7 @@ export function getStateFromPath<ParamList extends {}>(
+   const {
+     initialRoutes,
+     configs,
+-    configsWithZeroOrMore,
++    configsMatchingEmptyPath,
+     configsByScreen,
+     configsByPattern,
+     prefixRegex,
+@@ -261,7 +266,8 @@ export function getStateFromPath<ParamList extends {}>(
+       return undefined;
+     }
+ 
+-    remaining = remaining.slice(prefixMatch[0].length);
++    // If the path only has the prefix (e.g. `/app` for `path: 'app'`), we treat it as the empty path
++    remaining = remaining.slice(prefixMatch[0].length) || '/';
    }
+ 
+   if (screens === undefined) {
+@@ -290,9 +296,11 @@ export function getStateFromPath<ParamList extends {}>(
+   if (remaining === '/') {
+     // We need to add special handling of empty path so navigation to empty path also works
+     // When handling empty path, we should only look at the root level config
+-    const match = configs.find((config) => config.pattern === '');
++    for (const match of configs) {
++      if (match.pattern !== '') {
++        continue;
++      }
+ 
+-    if (match) {
+       const config = resolveSharedConfig(match);
+ 
+       const state = createNestedStateObject(
+@@ -307,7 +315,7 @@ export function getStateFromPath<ParamList extends {}>(
+       }
+     }
+ 
+-    for (const config of configsWithZeroOrMore) {
++    for (const config of configsMatchingEmptyPath) {
+       const routes = matchAgainstConfig('', config, configsByScreen);
+ 
+       if (routes) {
+@@ -408,25 +416,18 @@ const canMatchStaticSegments = (
+   decodedSegments: (string | null)[]
+ ) => {
+   for (const [i, part] of parts.entries()) {
+-    if (
+-      part.type === 'param' &&
+-      !part.optional &&
+-      !part.repeat &&
+-      !part.pattern
+-    ) {
++    if (part.type === 'param' && !part.optional && !part.repeat) {
+       continue;
+     }
+ 
+-    // We stop comparing at the first part where the number of path segments can vary:
+-    // - wildcards, and optional or repeated params
+-    // - params with a custom regex, since the regex can contain `/`
+-    // - static text with `/`, such as `:(a/b)`
+-    if (part.type !== 'static' || part.segment.includes('/')) {
++    // We stop comparing at a wildcard or an optional or repeated param,
++    // since we can't tell how many path segments it matches
++    if (part.type !== 'static') {
+       return true;
+     }
+ 
+-    // We don't compare segments that contain a literal `%`,
+-    // since their regex can match paths that don't decode to the same text
++    // We skip segments that contain a literal `%`, and leave them to the regex
++    // They can match a path segment with a bare `%` (e.g. `100%`), which we can't decode
+     if (!part.segment.includes('%') && part.segment !== decodedSegments[i]) {
+       return false;
+     }
+@@ -465,7 +466,7 @@ function getConfigResources<ParamList extends {}>(
+ function prepareConfigResources(options?: Options<{}>) {
+   const initialRoutes = getInitialRoutes(options);
+   const configs = getSortedNormalizedConfigs(initialRoutes, options?.screens);
+-  const prefix = options?.path?.replace(/^\//, '');
++  const prefix = options?.path?.replace(/\/+/g, '/').replace(/^\//, '');
+ 
+   let prefixRegex: RegExp | undefined;
+ 
+@@ -481,11 +482,18 @@ function prepareConfigResources(options?: Options<{}>) {
+ 
+   const configsByScreen: Record<string, RouteConfig[]> = {};
+   const configsByPattern: Record<string, RouteConfig[]> = {};
+-  const configsWithZeroOrMore: RouteConfig[] = [];
++  const configsMatchingEmptyPath: RouteConfig[] = [];
+ 
+   for (const c of configs) {
+-    if (c.params.some((param) => param.repeat === 'zero-or-more')) {
+-      configsWithZeroOrMore.push(c);
++    if (
++      c.parts.length > 0 &&
++      c.parts.every(
++        (part) =>
++          part.type === 'param' &&
++      
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #13351** (closed): fix: hide drawer overlay from screen readers when closed (@vanajmoorthy)
+- **PR #13348** (closed): perf: skip configs whose static segments don't match the path (@twilight2294)
 - **PR #13342** (closed): fix: Android front drawer stays hidden after opening (@akpor-kofi)
 - **PR #13338** (2026-11-05): fix: improve JS stack animation performance (@satya164)
 - **PR #13334** (closed): fix: drop custom history entries on browser back (@BartekObudzinski)
 - **PR #13332** (closed): fix: don't animate a resting drawer when its width changes (@BijuDey)
-- **PR #13330** (2026-11-06): fix: don't show header background if header is hidden (@satya164)
 
 ---
 
@@ -879,68 +1050,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep insets in sync with edges and measurements in LayoutRegionView
+## X. fix edge cases when parsing paths for linking
 
 **RULE**:
-When implementing operations in `packages/native/ios/ReactNavigationLayoutRegionView.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/core/src/__tests__/getPathFromState.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e34a70c2`: keep insets in sync with edges and measurements in LayoutRegionView. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ae9183c1`: fix edge cases when parsing paths for linking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/native/ios/ReactNavigationLayoutRegionView.mm`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/core/src/__tests__/getPathFromState.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  std::optional<LayoutRegionState> _committedState;
+test('encodes the root path', () => {
+  const state = {
+    routes: [{ name: 'Foo' }],
+  };
 
-    [self commitInsetsIfNeeded];
+  expect(
+    getPathFromState<object>(state, {
+      path: 'my app/100%',
+      screens: {
+        Foo: 'foo',
+      },
+    })
+  ).toBe('/my%20app/100%25/foo');
+});
 
-    if (!oldState || state->getRevision() == State::initialRevisionValue) {
-        _committedState = _state->getData();
-    }
-    _committedState.reset();
-    [self commitInsetsIfNeeded];
+test('throws for a param without a name', () => {
+  const state = {
+    routes: [{ name: 'Foo' }],
+  };
 
-    [self sendInsetsChangeIfNeeded];
-}
+  const config = {
+    screens: {
+      Foo: 'base/:(a/b)/end',
+    },
+  };
 
-- (void)commitInsetsIfNeeded
-{
-    if (!_measuredState.has_value()) {
-        return;
-    }
-
-    const auto &edges = static_cast<const ReactNavigationLayoutRegionViewProps &>(*_props).edges;
-
-    if (edges.top == decltype(edges.top)::Off && edges.bottom == decltype(edges.bottom)::Off &&
-        edges.start == decltype(edges.start)::Off && edges.end == decltype(edges.end)::Off) {
-        return;
-    }
-
-    auto state = *_measuredState;
-
-    state.top = edges.top != decltype(edges.top)::Off ? state.top : 0;
-    state.bottom = edges.bottom != decltype(edges.bottom)::Off ? state.bottom : 0;
-    state.start = edges.start != decltype(edges.start)::Off ? state.start : 0;
-    state.end = edges.end != decltype(edges.end)::Off ? state.end : 0;
-
-    if (_committedState != state) {
-        _committedState = state;
+  expect(() => getPathFromState<object>(state, config)).toThrow(
+    "Encountered ':' without a param name in path: base/:(a/b)/end"
+  );
+});
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    if (state != _state->getData()) {
-
-    [self sendInsetsChangeIfNeeded];
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e34a70c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ae9183c1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

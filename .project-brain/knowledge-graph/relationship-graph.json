@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-30T00:48:38.161Z",
+  "updated_at": "2026-11-30T03:45:23.706Z",
   "statistics": {
-    "total_nodes": 634,
+    "total_nodes": 635,
     "total_edges": 244,
     "domain_distribution": {
       "D": 370,
       "M": 1,
-      "H": 131,
+      "H": 132,
       "J": 23,
       "K": 42,
       "L": 9,
@@ -14138,6 +14138,28 @@
       ],
       "created_at": "2026-11-30T00:48:38.160Z",
       "updated_at": "2026-11-30T00:48:38.160Z"
+    },
+    "DOM-H-984C151F": {
+      "id": "DOM-H-984C151F",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "fix edge cases when parsing paths for linking",
+      "summary": "Prevents defects observed in production commit `ae9183c1`: fix edge cases when parsing paths for linking. Unvalidated execution paths cause  -> When implementing operations in `packages/core/src/__tests__/getPathFromState.test.tsx`, engineers MUST enforce rigorous boundary validation",
+      "confidence": 0.69,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "e67585d7",
+        "observed_at": "2026-11-30T03:44:37.113Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-11-30T03:45:23.706Z",
+      "updated_at": "2026-11-30T03:45:23.706Z"
     }
   },
   "edges": [

@@ -14512,3 +14512,6 @@
 | `CYCLE-20261130-G83F` | `2026-11-30T03:25:06.939Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11322` | Yes (`455bd2a6...`) |
 | `CYCLE-20261130-GDNO` | `2026-11-30T03:25:14.149Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11323` | Yes (`2a1daabe...`) |
 | `CYCLE-20261130-RU7C` | `2026-11-30T03:34:08.808Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`a5a91064...`) |
+| `CYCLE-20261130-567S` | `2026-11-30T03:44:30.904Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | Yes (`07362d87...`) |
+| `CYCLE-20261130-5CDX` | `2026-11-30T03:44:38.901Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11324` | Yes (`370d705b...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T03:45:23.711Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-984C151F` [Domain H] | Yes (`42bc8d0d...`) |
