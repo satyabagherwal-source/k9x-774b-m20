@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-1XIG",
-    "timestamp": "2026-11-29T00:10:22.312Z",
-    "repository": "FastVideo/FastH3-Omni-Comfy",
-    "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-    "contentHash": "35934eccc904f73c862cdc2ddefccdaa956ec43b7566d60b465e54428d8e87b5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-2AE1",
-    "timestamp": "2026-11-29T00:10:39.001Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "305e2603cce8cb715c619a0a81aabc78be37d492fe9ce9b2b9aced58b7089045",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-2AEA",
     "timestamp": "2026-11-29T00:10:39.010Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "dragonflydb/dragonfly",
     "learningId": "learn-github-dragonflydb-dragonfly",
     "contentHash": "b2d5b2607953a9742679bd454c996c2c65eb66e5f7593c6043e84b9b7931be81",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-ED70",
+    "timestamp": "2026-11-30T19:15:27.180Z",
+    "repository": "jialinyyzz/humanizer",
+    "learningId": "learn-huggingface-jialinyyzz-humanizer",
+    "contentHash": "e8ef55bc84da0afc583086bd584e63b504f0189e530baf681457f59130433515",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-EPN8",
+    "timestamp": "2026-11-30T19:15:43.316Z",
+    "repository": "duckdb/duckdb",
+    "learningId": "learn-github-duckdb-duckdb",
+    "contentHash": "26bc880be3fcd629f770aa8c728a19ca766f64ea85545d5cf97c9f412a2e9b8a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

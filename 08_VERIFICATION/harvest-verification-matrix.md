@@ -14719,3 +14719,5 @@
 | `CYCLE-20261130-26L6` | `2026-11-30T19:05:58.746Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11419` | Yes (`0f5e0f36...`) |
 | `CYCLE-20261130-28C2` | `2026-11-30T19:06:01.010Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11420` | Yes (`4fc16128...`) |
 | `CYCLE-20261130-2BQ4` | `2026-11-30T19:06:05.404Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11421` | Yes (`b2d5b260...`) |
+| `CYCLE-20261130-ED70` | `2026-11-30T19:15:27.180Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`e8ef55bc...`) |
+| `CYCLE-20261130-EPN8` | `2026-11-30T19:15:43.316Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11422` | Yes (`26bc880b...`) |

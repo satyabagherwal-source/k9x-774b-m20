@@ -14752,3 +14752,5 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `03868bb4` | Multi-dimensional audit evidence | 2026-11-30T19:05:58.752Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1231d188` | Multi-dimensional audit evidence | 2026-11-30T19:06:01.015Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `c95c648b` | Multi-dimensional audit evidence | 2026-11-30T19:06:05.409Z |
+| `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-11-30T19:15:27.185Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `06afe915` | Multi-dimensional audit evidence | 2026-11-30T19:15:43.321Z |

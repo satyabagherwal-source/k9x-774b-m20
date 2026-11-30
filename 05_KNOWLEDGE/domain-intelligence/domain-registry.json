@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T19:06:13.666Z",
+  "last_updated": "2026-11-30T19:15:50.441Z",
   "total_records": 3018,
   "domains": {
     "A": {
@@ -8914,8 +8914,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "f72d95b59ca1e1d50268d55f989b52057d770347862508f272b0ef0546c420e9",
-      "created_at": "2026-11-29T02:32:10.809Z"
+      "content_hash": "91c428a50acd6cfe0ba3d034087b9f9d6cb80148094f94a659b68508a125d03b",
+      "created_at": "2026-11-30T19:15:43.897Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -17432,8 +17432,8 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-research-knowledge-intelligence-jialinyyzz-humanizer-cor.md",
       "repository": "jialinyyzz/humanizer",
-      "content_hash": "0c09a5ae2e95698e2c37a2eca9914b14eeb410a4a02fdf0f17c3a6ab2a0847c6",
-      "created_at": "2026-11-27T02:49:36.840Z"
+      "content_hash": "896a188ab83ff04401176ce026ddddc94a995a819aa37eb69cc95fd4b6616a77",
+      "created_at": "2026-11-30T19:15:27.478Z"
     },
     "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants",
@@ -17510,8 +17510,8 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-learnings-research-knowledge-intelligence-hf-jialinyyzz-.md",
       "repository": "hf-jialinyyzz-humanizer-learnings",
-      "content_hash": "a7a471539a035eaaf33057659873e85367b0c15d7b93158790581794ae4f092b",
-      "created_at": "2026-11-27T02:49:50.955Z"
+      "content_hash": "fdb623a7bdb5dfd50b867d2e027e86fe76f4885fe3acd0bd3a1de78a7eb77a43",
+      "created_at": "2026-11-30T19:15:47.379Z"
     },
     "DOM-H-305CEBA3": {
       "record_id": "DOM-H-305CEBA3",
@@ -18668,8 +18668,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "086c5ef6e68d861adc00e1a45ede910534d2f734a6129ffcd6ed85556902c09f",
-      "created_at": "2026-11-30T17:18:08.663Z"
+      "content_hash": "7a7807a607c2cda6c457bd1a818bc3cd815bc7fed14b170d87f43101af70feea",
+      "created_at": "2026-11-30T19:15:50.441Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -19191,8 +19191,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "fdb5547893fd91e4ab465b59f0ec61bccb91133123749a3e920dd42574c61eb7",
-      "created_at": "2026-11-29T02:32:14.914Z"
+      "content_hash": "6f08ed35f9852088427c2e9c65cb837ed78dbdc0725b4e9619c12b4c0bbc21f2",
+      "created_at": "2026-11-30T19:15:48.507Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",

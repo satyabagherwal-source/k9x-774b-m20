@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T19:06:05.421Z",
+  "last_updated": "2026-11-30T19:15:43.330Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1760,14 +1760,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
-      "content_hash": "096c07fb5770577c604372e9e3d249b5c3f56786d917a3d535ce68e1d5635199",
-      "verified_at": "2026-11-27T02:49:36.580Z",
+      "content_hash": "e8ef55bc84da0afc583086bd584e63b504f0189e530baf681457f59130433515",
+      "verified_at": "2026-11-30T19:15:27.195Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T02:49:36.580Z"
+      "last_updated": "2026-11-30T19:15:27.195Z"
     },
     "autotrust/JEV-27B-VL": {
       "repository": "autotrust/JEV-27B-VL",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "ccdbff9ba09dac602fb93ba64a0395c5b95fe8e1b66af9d8223d1c2689429bf6",
-      "verified_at": "2026-11-29T02:32:10.345Z",
+      "content_hash": "26bc880be3fcd629f770aa8c728a19ca766f64ea85545d5cf97c9f412a2e9b8a",
+      "verified_at": "2026-11-30T19:15:43.330Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T02:32:10.345Z"
+      "last_updated": "2026-11-30T19:15:43.330Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T19:06:09.186Z",
-    "lastVerified": "2026-11-30T19:06:09.186Z",
+    "lastChecked": "2026-11-30T19:15:46.873Z",
+    "lastVerified": "2026-11-30T19:15:46.873Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-30T18:37:23.361Z",
+    "lastChecked": "2026-11-30T19:15:38.439Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-30T18:37:23.361Z"
+    "lastVerified": "2026-11-30T19:15:38.439Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1399,9 +1399,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-11-30T14:40:39.041Z",
+    "lastChecked": "2026-11-30T19:15:33.407Z",
     "revisionIdentifier": "fd42a8ca",
-    "lastVerified": "2026-11-30T14:40:39.041Z"
+    "lastVerified": "2026-11-30T19:15:33.407Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -5909,6 +5909,61 @@
     "contentHash": "b2d5b2607953a9742679bd454c996c2c65eb66e5f7593c6043e84b9b7931be81",
     "promotedRulesCount": 1,
     "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jhspetersson-fselect": {
+    "name": "fselect",
+    "officialUrl": "https://github.com/jhspetersson/fselect",
+    "lastChecked": "2026-11-30T19:15:23.463Z",
+    "revisionIdentifier": "b6241e09",
+    "lastVerified": "2026-11-30T19:15:23.463Z"
+  },
+  "hf-jialinyyzz-humanizer": {
+    "name": "jialinyyzz/humanizer",
+    "officialUrl": "https://huggingface.co/jialinyyzz/humanizer",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T19:15:26.350Z",
+    "lastVerified": "2026-11-30T19:15:26.350Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jialinyyzz-humanizer",
+    "contentHash": "e8ef55bc84da0afc583086bd584e63b504f0189e530baf681457f59130433515",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apollographql-apollo-kotlin": {
+    "name": "apollo-kotlin",
+    "officialUrl": "https://github.com/apollographql/apollo-kotlin",
+    "lastChecked": "2026-11-30T19:15:28.575Z",
+    "revisionIdentifier": "ce7030fd",
+    "lastVerified": "2026-11-30T19:15:28.575Z"
+  },
+  "k3s-io-k3s": {
+    "name": "k3s",
+    "officialUrl": "https://github.com/k3s-io/k3s",
+    "lastChecked": "2026-11-30T19:15:30.950Z",
+    "revisionIdentifier": "9b575d91",
+    "lastVerified": "2026-11-30T19:15:30.950Z"
+  },
+  "duckdb-duckdb": {
+    "name": "duckdb/duckdb",
+    "officialUrl": "https://github.com/duckdb/duckdb",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-11-30T19:15:41.944Z",
+    "lastVerified": "2026-11-30T19:15:41.944Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-duckdb-duckdb",
+    "contentHash": "26bc880be3fcd629f770aa8c728a19ca766f64ea85545d5cf97c9f412a2e9b8a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

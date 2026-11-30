@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T19:06:05.416Z",
-  "total_cycles_completed": 13957,
-  "total_learnings_persisted": 13957,
-  "total_rules_promoted": 12371,
+  "last_updated": "2026-11-30T19:15:43.327Z",
+  "total_cycles_completed": 13959,
+  "total_learnings_persisted": 13959,
+  "total_rules_promoted": 12372,
   "history": [
-    {
-      "timestamp": "2026-11-30T03:44:38.916Z",
-      "repository": "react-navigation/react-navigation",
-      "learningId": "learn-github-react-navigation-react-navigation",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T03:54:22.317Z",
-      "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T03:54:28.798Z",
       "repository": "pubkey/rxdb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T19:06:05.416Z",
       "repository": "dragonflydb/dragonfly",
       "learningId": "learn-github-dragonflydb-dragonfly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T19:15:27.192Z",
+      "repository": "jialinyyzz/humanizer",
+      "learningId": "learn-huggingface-jialinyyzz-humanizer",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T19:15:43.327Z",
+      "repository": "duckdb/duckdb",
+      "learningId": "learn-github-duckdb-duckdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

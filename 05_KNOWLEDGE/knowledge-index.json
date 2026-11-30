@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T19:06:13.950Z",
+  "last_updated": "2026-11-30T19:15:50.441Z",
   "total_verified_learnings": 9164,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28046,
+  "total_items": 28048,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112449,10 +112449,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "ef9639c1",
-      "content_hash": "f72d95b59ca1e1d50268d55f989b52057d770347862508f272b0ef0546c420e9",
+      "source_version": "06afe915",
+      "content_hash": "91c428a50acd6cfe0ba3d034087b9f9d6cb80148094f94a659b68508a125d03b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T02:32:10.809Z"
+      "persisted_at": "2026-11-30T19:15:43.897Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112461,10 +112461,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "ef9639c1",
-      "content_hash": "95067fa24cb6bd2d2305283d6148a342713adbb9683ce2b8d13c6e31f13710db",
+      "source_version": "06afe915",
+      "content_hash": "8a7a54d934acbe8592db54bfbe52133c0afd21db48216c3116a30069b1296306",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T02:32:11.006Z"
+      "persisted_at": "2026-11-30T19:15:44.134Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -236755,7 +236755,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "096c07fb5770577c604372e9e3d249b5c3f56786d917a3d535ce68e1d5635199",
+      "content_hash": "e8ef55bc84da0afc583086bd584e63b504f0189e530baf681457f59130433515",
       "dossier_path": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "promoted_rules": [],
@@ -236764,7 +236764,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T02:49:36.191Z",
+      "verified_at": "2026-11-30T19:15:26.865Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236781,9 +236781,9 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "repository": "jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "0c09a5ae2e95698e2c37a2eca9914b14eeb410a4a02fdf0f17c3a6ab2a0847c6",
+      "content_hash": "896a188ab83ff04401176ce026ddddc94a995a819aa37eb69cc95fd4b6616a77",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T02:49:36.840Z"
+      "persisted_at": "2026-11-30T19:15:27.478Z"
     },
     "learn-github-astral-sh-ruff": {
       "learning_id": "learn-github-astral-sh-ruff",
@@ -237028,9 +237028,9 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "repository": "hf-jialinyyzz-humanizer-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7a471539a035eaaf33057659873e85367b0c15d7b93158790581794ae4f092b",
+      "content_hash": "fdb623a7bdb5dfd50b867d2e027e86fe76f4885fe3acd0bd3a1de78a7eb77a43",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T02:49:50.955Z"
+      "persisted_at": "2026-11-30T19:15:47.379Z"
     },
     "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum": {
       "item_id": "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum",
@@ -241126,9 +241126,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "086c5ef6e68d861adc00e1a45ede910534d2f734a6129ffcd6ed85556902c09f",
+      "content_hash": "7a7807a607c2cda6c457bd1a818bc3cd815bc7fed14b170d87f43101af70feea",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T17:18:08.663Z"
+      "persisted_at": "2026-11-30T19:15:50.441Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -243307,8 +243307,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "ef9639c1",
-      "content_hash": "ccdbff9ba09dac602fb93ba64a0395c5b95fe8e1b66af9d8223d1c2689429bf6",
+      "source_version": "06afe915",
+      "content_hash": "26bc880be3fcd629f770aa8c728a19ca766f64ea85545d5cf97c9f412a2e9b8a",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -243371,6 +243371,11 @@
           "number": 11191,
           "title": "Skip DuckLake's SQLite multiple flush test on musl, where it exceeds the extensi",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11422,
+          "title": "LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243378,7 +243383,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:32:10.070Z",
+      "verified_at": "2026-11-30T19:15:43.003Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243469,9 +243474,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdb5547893fd91e4ab465b59f0ec61bccb91133123749a3e920dd42574c61eb7",
+      "content_hash": "6f08ed35f9852088427c2e9c65cb837ed78dbdc0725b4e9619c12b4c0bbc21f2",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T02:32:14.914Z"
+      "persisted_at": "2026-11-30T19:15:48.507Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -243481,9 +243486,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2d3d06dd3d5e65479263e46bd455152d6568d1e6b25fd7a4a84f578e376723b",
+      "content_hash": "7fd9d2bb8468f799afc1a6e0f4dd540e0e866d883f41992364125c0ced1a65c7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T02:32:15.124Z"
+      "persisted_at": "2026-11-30T19:15:48.773Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -386456,6 +386461,32 @@
       "content_hash": "dea051df3a9bf50d6c65d0306a8a43f5e48400d74906e65a78d7de7e72e07e5a",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T19:06:13.358Z"
+    },
+    "rule-11422": {
+      "learning_id": "rule-11422",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11422,
+      "title": "LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "06afe915",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T19:15:43.003Z"
+    },
+    "candidate_directive-lead-lag-with-secondary-order-by-return-the-default-on-ignore-nulls-overflow": {
+      "item_id": "candidate_directive-lead-lag-with-secondary-order-by-return-the-default-on-ignore-nulls-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ETFM-lead-lag-with-secondary-order-by-return-the-default-on-ignore-nulls-overflow.md",
+      "title": "LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "39b8e20e71e80c7f6eddca7d8efc4986c01008eedb5cadc96c8d5d6b09883012",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T19:15:48.232Z"
     }
   },
   "ai-builder-brain": {

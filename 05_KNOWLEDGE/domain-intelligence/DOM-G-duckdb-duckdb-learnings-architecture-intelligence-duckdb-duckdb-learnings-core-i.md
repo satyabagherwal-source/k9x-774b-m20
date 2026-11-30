@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T02:32:14.601Z",
+  "timestamp": "2026-11-30T19:15:48.084Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T02:32:14.601Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T19:15:48.084Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: E (Creative Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duckdb-duckdb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `ef9639c1`  
+> **Source Version**: `06afe915`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T02:32:09.197Z  
+> **Timestamp**: 2026-11-30T19:15:41.950Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:32:09.192Z  
+> **Harvest Timestamp**: 2026-11-30T19:15:41.944Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43467 stars
+- **Stars / Engagement**: 43522 stars
 
 ---
 
@@ -1622,8 +1622,8 @@ struct MedianAbsoluteDeviationOperation : QuantileOperation {
 	                   Vector &result, idx_t row_idx) {
 		using MAD = MadAccessor<INPUT_TYPE, RESULT_TYPE, MEDIAN_TYPE>;
 
-		auto &state = *reinterpret_cast<STATE *>(l_state);
-		auto gstate = reinterpret_cast<const STATE *>(g_state);
+		auto &state = STATE::Get(l_state);
+		auto gstate = STATE::Get(g_state);
 
 		auto &data = state.GetOrCreateWindowCursor(partition);
 		const auto &fmask = partition.filter_mask;
@@ -1706,7 +1706,7 @@ struct MedianAbsoluteDeviationOperation : QuantileOperation {
 					dest[1] = SelectUnionNth<RESULT_TYPE>(left_count, right_count, interp.CRN, left, right);
 				}
 
-				rdata[ridx] = interp.template Extrac
+				rdata[ridx] = interp.template Extract<RESULT_TYPE, RESULT_TYPE>(dest.data
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/mode.cpp`
@@ -1999,11 +1999,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #29534** (2026-11-28): **2.0 regression: binding struct_pack expressions is about 1.7x slower than on v1.5.5**
-  *Symptoms*: ### What happens?  Binding `struct_pack` expressions takes about 1.7x as long on v2.0.1 and the current nightly as on v1.5.5. Integer arithmetic of a similar size binds at the same speed on both, so the extra time is specific to struct expressions. It grows linearly with the number of expressions:  | `PREPARE` | v1.5.5 | v2.0.1 | nightly f09095cd82 | |---|---|---|---| | 100 × 8-field `struct_pack` | 7 ms | 12 ms | | | 400 × 8-field `struct_pack` | 26 ms | 44 ms | 47 ms | | 800 × 8-field `struct_pack` | 52 ms | 87 ms | | | 2000 integer expressions (control) | 374 ms | 379 ms | 373 ms |  (Best of 5, CLI `.timer on`. The query reads no table, so the time is binding and planning.)  A build of #29526 (the fix for #29401) gives the same numbers: 46 ms and 375 ms.  We found this through macros that build structs inside `list_reduce` lambdas: with that fix applied, one of our statements still prepares in 27 ms against 9 ms on v1.5.5. I have not isolated how much of that gap this struct case explains.  ### To Reproduce  The query is 400 copies of one `struct_pack` in a SELECT list. This generates it:  ```python s = ", ".join("struct_pack(" + ", ".join(f"f{j} := x + {j}" for j in range(8)) + ")" for _ in range(400)) open("struct400.sql", "w").write(f"PREPARE p AS SELECT {s} FROM (SELECT 1 AS x);\n") i = ", ".join(f"x + {k} * x - {k}" for k in range(2000)) open("int2000.sql", "w").write(f"PREPARE p AS SELECT {i} FROM (SELECT 1 AS x);\n") ```  ``` duckdb -c ".timer on" -c ".read struct40
+- **Issue #29599** (2026-11-30): **Backport 29506 and 29588 to v2.0**
+  *Symptoms*: For more info see #29506 and #29588
 
-- **Issue #29505** (2026-11-27): **Prune NOT IN filters containing NULL constants**
-  *Symptoms*: A literal `NOT IN` list containing NULL cannot pass a filter, but mixed lists currently retain a scan and its fallback cardinality estimate. Extend the existing filter-statistics proof to recognize these lists, allowing scan elimination and a zero-row bound.  The proof applies to a direct column and constant list. Projected membership keeps its three-valued result, and NULL-free membership estimates retain their current policy. 
+- **Issue #29598** (2026-11-30): **Buffer managed indexes 7b - Read through pins in ARTMerger and remove old Prefix class **
+  *Symptoms*: https://github.com/duckdblabs/duckdb-internal/issues/10564  Follow-up to https://github.com/duckdb/duckdb/pull/29586: the ARTMerger now also reads through pins. GetBytes and ExtractChildren copy into the arena under a ConstNodeHandle. Previously, BaseLeaf::GetBytes returned a view into an unpinned leaf while MergeLeaves inserted into the other leaf. MergePrefixes reads both prefixes through ConstPrefixHandles and releases them before Split, Reduce or FreeNode.  Prefix::Reduce is ported to PrefixHandle::Reduce. The old version wrote the shifted bytes and the count through a read-only Get, so the buffer was never marked modified. The new one pins with a NodeHandle, which fixes that.  The legacy Prefix class has no callers left and is removed; its layout constants moved to PrefixHandle. The on-disk format is unchanged.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2020,219 +2020,843 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `57d1056b` (2026-11-28)
-**Commit Message**: Skip DuckLake's SQLite multiple flush test on musl, where it exceeds the extension CI timeout
+### Incident Patch 1: `529209fb` (2026-11-30)
+**Commit Message**: Fix LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow (#29546)
 
-The test writes 211,500 column statistics rows into SQLite metadata and spends its time in the allocator. It
-takes about 27 seconds on glibc arm64, on main and on this branch alike, which the slower musl allocator and
-runner push past the 300-second batch timeout.
+Fixes #29538
 
-**File**: `.github/patches/extensions/ducklake/0033-skip-multiple-flush-on-musl.patch` (added, +12/-0)
+`LEAD`/`LAG` with a secondary `ORDER BY` inside the aggregate and
+`IGNORE NULLS` returned NULL instead of the explicit default when the
+computed index ran past the non-NULL values of the frame:
+
+```sql
+SELECT o, LEAD(v, 1, 999 ORDER BY v IGNORE NULLS)
+       OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
+FROM (VALUES (1, 10), (2, NULL), (3, NULL), (4, NULL)) t(o, v) ORDER BY o;
+-- main:  NULL, NULL, NULL, 999
+-- fixed: 999,  999,  999,  999
+```
+
+`COALESCE(LEAD(v, 1 ORDER BY v IGNORE NULLS), 999)` already returns
+`999` for the same input, so the explicit-default form should agree.
+
+### Root cause
+
+In `WindowLeadLagExecutor::GetData` the lookup is frame-bounded: an
+index outside the frame returns the default (`has_default`). But when
+the index falls inside the frame and `WindowIndexTree::SelectNth`
+overflows — which happens with `IGNORE NULLS`, because the value tree
+indexes only the non-NULL rows — the overflow branch emitted NULL
+unconditionally.
+
+### Fix
+
+Return the explicit default in the overflow branch when one was
+supplied, and NULL otherwise.
+
+
+
+**File**: `src/function/window/window_value_function.cpp` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,12 @@
-+--- a/test/sql/metadata/sqlite_metadata_multiple_flush.test
-++++ b/test/sql/metadata/sqlite_metadata_multiple_flush.test
-+@@ -8,6 +8,9 @@
-+ 
-+ require sqlite_scanner
-+ 
-++# exceeds the 300-second extension CI timeout with the musl allocator
-++require notmusl
-++
-+ statement ok
-+ ATTACH 'ducklake:sqlite:{TEST_DIR}/sqlite_multiple_flush.db' AS lake (DATA_PATH '{TEST_DIR}/sqlite_multiple_flush_files', DATA_INLINING_ROW_LIMIT 0)
-+ 
+@@ -710,7 +710,11 @@ void WindowLeadLagExecutor::GetData(ExecutionContext &context, DataChunk &eval_c
+ 				// (4) evaluate the expression provided to LEAD/LAG on this row.
+ 				if (nth_index.second) {
+ 					//	Overflow
+-					FlatVector::SetNull(result, i, true);
++					if (has_default) {
++						leadlag_default.CopyCell(result, i);
++					} else {
++						FlatVector::SetNull(result, i, true);
++					}
+ 				} else {
+ 					cursor.CopyCell(0, nth_index.first, result, i);
+ 				}
+```
+
+**File**: `test/sql/window/test_leadlag_orderby_default.test` (added, +110/-0)
+```diff
+@@ -0,0 +1,110 @@
++# name: test/sql/window/test_leadlag_orderby_default.test
++# description: Test LEAD/LAG with secondary ORDER BY and IGNORE NULLS returns the default value (issue #29538)
++# group: [window]
++
++statement ok
++CREATE TABLE t (o INTEGER, v INTEGER);
++
++statement ok
++INSERT INTO t VALUES (1, 10), (2, NULL), (3, NULL), (4, NULL);
++
++# the value tree holds a single value, so every forward offset past it overflows
++query III
++SELECT o,
++	LEAD(v, 1, 999 ORDER BY v IGNORE NULLS)
++		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING),
++	COALESCE(LEAD(v, 1 ORDER BY v IGNORE NULLS)
++		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING), 999)
++FROM t
++ORDER BY o
++----
++1	999	999
++2	999	999
++3	999	999
++4	999	999
++
++# without a default the overflow is NULL
++query II
++SELECT o,
++	LEAD(v, 1 ORDER BY v IGNORE NULLS)
++		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
++FROM t
++ORDER BY o
++----
++1	NULL
++2	NULL
++3	NULL
++4	NULL
++
++statement ok
++CREATE TABLE u (o INTEGER, v INTEGER);
++
++statement ok
++INSERT INTO u VALUES (1, 10), (2, 20), (3, 30), (4, NULL);
++
++# offsets that land on a value are unaffected
++query IIII
++SELECT o,
++	LEAD(v, 2, 999 ORDER BY v IGNORE NULLS)
++		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING),
++	LEAD(v, -1, 999 ORDER BY v IGNORE NULLS)
++		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING),
++	LAG(v, -1, 999 ORDER BY v IGNORE NULLS)
++		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
++FROM u
++ORDER BY o
++----
++1	30	999	20
++2	999	10	30
++3	999	20	999
++4	999	30	999
++
++# descending secondary ordering
++query II
++SELECT o,
++	LEAD(v, 1, 999 ORDER BY v DESC IGNORE NULLS)
++		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
++FROM u
++ORDER BY o
++----
++1	999
++2	10
++3	20
++4	999
++
++# the default is per partition: the all-NULL partition has no values at all
++statement ok
++CREATE TABLE p (o INTEGER, g INTEGER, v INTEGER);
++
++statement ok
++INSERT INTO p VALUES (1, 1, 10), (2, 1, 30), (3, 1, NULL), (4, 2, NULL), (5, 2, NULL);
++
++query II
++SELECT o,
++	LEAD(v, 1, 999 ORDER BY v IGNORE NULLS)
++		OVER (PARTITION BY g ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
++FROM p
++ORDER BY o
++----
++1	30
++2	999
++3	999
++4	999
++5	999
++
++statement ok
++CREATE TABLE s (o INTEGER, v VARCHAR);
++
++statement ok
++INSERT INTO s VALUES (1, 'a'), (2, NULL), (3, NULL);
++
++query II
++SELECT o,
++	LEAD(v, 1, 'none' ORDER BY v IGNORE NULLS)
++		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
++FROM s
++ORDER BY o
++----
++1	none
++2	none
++3	none
 ```
 
 ---
 
-### Incident Patch 2: `2c158cc5` (2026-11-27)
-**Commit Message**: List the logger benchmarks under their file_opener names again, which the base build can run
+### Incident Patch 2: `e11c9d2f` (2026-11-30)
+**Commit Message**: Buffer managed indexes 7b - Read through pins in ARTMerger and remove old Prefix class  (#29598)
 
-**File**: `.github/regression/micro.csv` (modified, +3/-3)
+https://github.com/duckdblabs/duckdb-internal/issues/10564
+
+Follow-up to https://github.com/duckdb/duckdb/pull/29586: the ARTMerger
+now also reads through pins. GetBytes and ExtractChildren copy into the
+arena under a ConstNodeHandle. Previously, BaseLeaf::GetBytes returned a
+view into an unpinned leaf while MergeLeaves inserted into the other
+leaf. MergePrefixes reads both prefixes through ConstPrefixHandles and
+releases them before Split, Reduce or FreeNode.
+
+Prefix::Reduce is ported to PrefixHandle::Reduce. The old version wrote
+the shifted bytes and the count through a read-only Get, so the buffer
+was never marked modified. The new one pins with a NodeHandle, which
+fixes that.
+
+The legacy Prefix class has no callers left and is removed; its layout
+constants moved to PrefixHandle. The on-disk format is unchanged.
+
+**File**: `src/execution/index/art/CMakeLists.txt` (modified, +0/-1)
 ```diff
-@@ -20,13 +20,13 @@ benchmark/tpch/pivot/lineitem_pivot_shipdate.benchmark
- benchmark/micro/logger/disabled/logging_disabled_global.benchmark
- benchmark/micro/logger/disabled/logging_disabled_client_context.benchmark
- benchmark/micro/logger/disabled/logging_disabled_reference.benchmark
--benchmark/micro/logger/disabled/logging_disabled_context.benchmark
-+benchmark/micro/logger/disabled/logging_disabled_file_opener.benchmark
- benchmark/micro/logger/enabled/logging_enabled_client_context.benchmark
- benchmark/micro/logger/enabled/logging_enabled_global.benchmark
--benchmark/micro/logger/enabled/logging_enabled_context.benchmark
-+benchmark/micro/logger/enabled/logging_enabled_file_opener.benchmark
- benchmark/micro/logger/enabled/logging_enabled_global.benchmark
- benchmark/micro/logger/filtered_out_by_log_type/client_context.benchmark
--benchmark/micro/logger/filtered_out_by_log_type/context.benchmark
-+benchmark/micro/logger/filtered_out_by_log_type/file_opener.benchmark
- benchmark/micro/logger/filtered_out_by_log_type/global.benchmark
- benchmark/micro/logger/file_handle_log/csv/file_handle_logging_csv.benchmark
- benchmark/micro/logger/file_handle_log/parquet/file_handle_logging_parquet.benchmark
+@@ -15,7 +15,6 @@ add_library_unity(
+   node256.cpp
+   node256_leaf.cpp
+   node48.cpp
+-  prefix.cpp
+   prefix_handle.cpp
+   const_prefix_handle.cpp)
+ 
+```
+
+**File**: `src/execution/index/art/art.cpp` (modified, +10/-9)
+```diff
+@@ -17,7 +17,7 @@
+ #include "duckdb/execution/index/art/node256.hpp"
+ #include "duckdb/execution/index/art/node256_leaf.hpp"
+ #include "duckdb/execution/index/art/node48.hpp"
+-#include "duckdb/execution/index/art/prefix.hpp"
++#include "duckdb/execution/index/art/prefix_handle.hpp"
+ #include "duckdb/optimizer/matcher/expression_matcher.hpp"
+ #include "duckdb/planner/expression/bound_between_expression.hpp"
+ #include "duckdb/planner/expression/bound_comparison_expression.hpp"
+@@ -124,7 +124,7 @@ ART::ART(const Identifier &name, const IndexConstraintType index_constraint_type
+ 	SetPrefixCount(info);
+ 	if (!allocators) {
+ 		owns_data = true;
+-		auto prefix_size = NumericCast<idx_t>(prefix_count) + NumericCast<idx_t>(Prefix::METADATA_SIZE);
++		auto prefix_size = NumericCast<idx_t>(prefix_count) + NumericCast<idx_t>(PrefixHandle::METADATA_SIZE);
+ 		auto &block_manager = table_io_manager.GetIndexBlockManager();
+ 		const auto leaf256_size = GetNode256LeafSegmentSize(info, db.GetStorageManager().GetStorageVersion());
+ 
+@@ -1131,8 +1131,9 @@ void ART::TransformToDeprecated() {
+ 	auto idx = NodePtr::GetAllocatorIdx(NType::PREFIX);
+ 	auto &block_manager = (*allocators)[idx]->block_manager;
+ 	unsafe_unique_ptr<FixedSizeAllocator> deprecated_allocator = nullptr;
+-	if (prefix_count != Prefix::DEPRECATED_COUNT) {
+-		auto prefix_size = NumericCast<idx_t>(Prefix::DEPRECATED_COUNT) + NumericCast<idx_t>(Prefix::METADATA_SIZE);
++	if (prefix_count != PrefixHandle::DEPRECATED_COUNT) {
++		auto prefix_size =
++		    NumericCast<idx_t>(PrefixHandle::DEPRECATED_COUNT) + NumericCast<idx_t>(PrefixHandle::METADATA_SIZE);
+ 		deprecated_allocator = make_unsafe_uniq<FixedSizeAllocator>(prefix_size, block_manager);
+ 	}
+ 
+@@ -1147,7 +1148,7 @@ void ART::TransformToDeprecated() {
+ 	// Replace the prefix allocator with the deprecated allocator.
+ 	if (state->HasAllocator()) {
+ 		deprecated_allocator = state->TakeAllocator();
+-		prefix_count = Prefix::DEPRECATED_COUNT;
++		prefix_count = PrefixHandle::DEPRECATED_COUNT;
+ 
+ 		D_ASSERT((*allocators)[idx]->Empty());
+ 		(*allocators)[idx]->Reset();
+@@ -1185,7 +1186,7 @@ IndexStorageInfo ART::PrepareSerialize(const ARTSerializationFormat target_forma
+ 		D_ASSERT((*allocators)[NodePtr::GetAllocatorIdx(NType::NODE_15_LEAF)]->Empty());
+ 		D_ASSERT((*allocators)[NodePtr::GetAllocatorIdx(NType::NODE_256_LEAF)]->Empty());
+ 		D_ASSERT((*allocators)[NodePtr::GetAllocatorIdx(NType::PREFIX)]->GetSegmentSize() ==
+-		         Prefix::DEPRECATED_COUNT + Prefix::METADATA_SIZE);
++		         PrefixHandle::DEPRECATED_COUNT + PrefixHandle::METADATA_SIZE);
+ 	}
+ #endif
+ 
+@@ -1263,12 +1264,12 @@ void ART::Deserialize(const BlockPointer &pointer) {
+ 
+ void ART::SetPrefixCount(const IndexStorageInfo &info) {
+ 	if (info.IsValid() && info.root_block_ptr.IsValid()) {
+-		prefix_count = Prefix::DEPRECATED_COUNT;
++		prefix_count = PrefixHandle::DEPRECATED_COUNT;
+ 		return;
+ 	}
+ 
+ 	if (info.IsValid()) {
+-		auto serialized_count = info.allocator_infos[0].segment_size - Prefix::METADATA_SIZE;
++		auto serialized_count = info.allocator_infos[0].segment_size - PrefixHandle::METADATA_SIZE;
+ 		prefix_count = NumericCast<uint8_t>(serialized_count);
+ 		return;
+ 	}
+@@ -1281,7 +1282,7 @@ void ART::SetPrefixCount(const IndexStorageInfo &info) {
+ 	// Get the maximum possible prefix size.
+ 	// Minus one to index the prefix count (last byte).
+ 	auto numeric_max = NumericLimits<uint8_t>().Maximum();
+-	uint8_t max_aligned = AlignValueFloor<uint8_t>(numeric_max - Prefix::METADATA_SIZE) - 1;
++	uint8_t max_aligned = AlignValueFloor<uint8_t>(numeric_max - PrefixHandle::METADATA_SIZE) - 1;
+ 
+ 	// Ceiling of compound size,
+ 	// minus one to index the prefix count (last byte).
+```
+
+**File**: `src/execution/index/art/art_merger.cpp` (modified, +40/-28)
+```diff
+@@ -3,7 +3,7 @@
+ #include "duckdb/common/swap.hpp"
+ #include "duckdb/execution/index/art/base_leaf.hpp"
+ #include "duckdb/execution/index/art/node256_leaf.hpp"
+-#include "duckdb/execution/index/art/prefix.hpp"
++#include "duckdb/execution/index/art/const_prefix_handle.hpp"
+ #include "duckdb/execution/index/art/prefix_handle.hpp"
+ #include "duckdb/execution/index/art/base_node.hpp"
+ #include "duckdb/execution/index/art/node48.hpp"
+@@ -135,13 +135,14 @@ ARTConflictType ARTMerger::MergeNodeAndInlined(NodePtr &left_ptr, NodeEntry &ent
+ 
+ array_ptr<uint8_t> ARTMerger::GetBytes(NodePtr &leaf_ptr) {
+ 	const auto type = leaf_ptr.GetType();
++	ConstNodeHandle handle(art, leaf_ptr);
+ 	switch (type) {
+ 	case NType::NODE_7_LEAF:
+-		return NodePtr::Ref<Node7Leaf>(art, leaf_ptr, type).GetBytes();
++		return handle.Get<Node7Leaf>().GetBytes(arena);
+ 	case NType::NODE_15_LEAF:
+-		return NodePtr::Ref<Node15Leaf>(art, leaf_ptr, type).GetBytes();
++		return handle.Get<Node15Leaf>().GetBytes(arena);
+ 	case NType::NODE_256_LEAF:
+-		return NodePtr::Ref<Node256Leaf>(art, leaf_ptr, type).GetBytes(arena);
++		return handle.Get<Node256Leaf>().GetBytes(arena);
+ 	default:
+ 		throw InternalException("invalid node type for ARTMerger::GetBytes: %s", EnumUtil::ToString(type));
+ 	}
+@@ -172,15 +173,16 @@ void ARTMerger::MergeLeaves(NodePtr &left_ptr, NodeEntry &entry) {
+ 
+ NodeChildren ARTMerger::ExtractChildren(NodePtr &node_ptr) {
+ 	const auto type = node_ptr.GetType();
++	ConstNodeHandle handle(art, node_ptr);
+ 	switch (type) {
+ 	case NType::NODE_4:
+-		return NodePtr::Ref<Node4>(art, node_ptr, type).ExtractChildren(arena);
++		return handle.Get<Node4>().ExtractChildren(arena);
+ 	case NType::NODE_16:
+-		return NodePtr::Ref<Node16>(art, node_ptr, type).ExtractChildren(arena);
++		return handle.Get<Node16>().ExtractChildren(arena);
+ 	case NType::NODE_48:
+-		return NodePtr::Ref<Node48>(art, node_ptr, type).ExtractChildren(arena);
++		return handle.Get<Node48>().ExtractChildren(arena);
+ 	case NType::NODE_256:
+-		return NodePtr::Ref<Node256>(art, node_ptr, type).ExtractChildren(arena);
++		return handle.Get<Node256>().ExtractChildren(arena);
+ 	default:
+ 		throw InternalException("invalid node type for ARTMerger::GetChildren: %s", EnumUtil::ToString(type));
+ 	}
+@@ -236,9 +238,9 @@ void ARTMerger::MergeNodeAndPrefix(NodePtr &node_ptr, NodePtr &prefix_ptr, const
+ 	D_ASSERT(node_ptr.IsInternalNode());
+ 	D_ASSERT(prefix_ptr.GetType() == NType::PREFIX);
+ 
+-	const auto byte = Prefix::GetByte(art, prefix_ptr, pos);
++	const auto byte = ConstPrefixHandle(art, prefix_ptr).GetByte(pos);
+ 	// Reduce the prefix to the bytes after pos.
+-	Prefix::Reduce(art, prefix_ptr, pos);
++	PrefixHandle::Reduce(art, prefix_ptr, pos);
+ 
+ 	{
+ 		// Get the child at the prefix byte, or nullptr, if there is no child.
+@@ -281,18 +283,31 @@ void ARTMerger::MergePrefixes(NodePtr &left_ptr, NodeEntry &entry) {
+ 	// the prefixes are the same. That means, we only need to keep
+ 	// one of them around.
+ 
+-	Prefix l_prefix(art, left_ptr, true);
+-	Prefix r_prefix(art, entry.right_ptr, true);
+-	const auto count = art.PrefixCount();
+-
+-	// Find a byte at pos where the prefixes differ.
+-	// If they match up to max_count, then pos stays invalid.
+-	const auto max_count = MinValue(l_prefix.data[count], r_prefix.data[count]);
++	uint8_t l_count;
++	uint8_t r_count;
++	uint8_t max_count;
+ 	optional_idx pos;
+-	for (idx_t i = 0; i < max_count; i++) {
+-		if (l_prefix.data[i] != r_prefix.data[i]) {
+-			pos = i;
+-			break;
++	uint8_t l_byte = 0;
++	uint8_t r_byte = 0;
++	NodePtr r_child_ptr;
++	{
++		// Release the pins before Split, Reduce, or FreeNode change the prefixes.
++		ConstPrefixHandle l_prefix(art, left_ptr);
++		ConstPrefixHandle r_prefix(art, entry.right_ptr);
++		l_count = l_prefix.GetCount(art);
++		r_count = r_prefix.GetCount(art);
++		r_child_ptr = r_prefix.Child(art);
++
++		// Find a byte at pos where the prefixes differ.
++		// If they match up to max_count, then pos stays invalid.
++		max_count = MinValue(l_count, r_count);
++		for (idx_t i = 0; i < max_count; i++) {
++			if (l_prefix.GetByte(i) != r_prefix.GetByte(i)) {
++				pos = i;
++				l_byte = l_prefix.GetByte(i);
++				r_byte = r_prefix.GetByte(i);
++				break;
++			}
+ 		}
+ 	}
+ 
+@@ -302,37 +317,34 @@ void ARTMerger::MergePrefixes(NodePtr &left_ptr, NodeEntry &entry) {
+ 		// Then, we insert both remainders into a new Node4.
+ 		// Then, we are done.
+ 		const auto split_pos = UnsafeNumericCast<uint8_t>(pos.GetIndex());
+-		const auto l_byte = Prefix::GetByte(art, left_ptr, split_pos);
+-		const auto r_byte = Prefix::GetByte(art, entry.right_ptr, split_pos);
+ 
+ 		// Split and reduce.
+ 		NodePtr branching_node4_ptr;
+ 		Node4::New(art, branching_node4_ptr);
+ 		auto l_child_ptr = PrefixHandle::Split(art, left_ptr, branching_node4_ptr, split_pos);
+-		Prefix::Reduce(art, entry.right_ptr, split_pos);
++		PrefixHandle::Reduce(art, entry.right_ptr, split_pos);
+ 
+ 		Node4::InsertChild(art, branching_node4_ptr, l_byte, l_child_ptr);
+ 		Node4::InsertChild(art, branching_n
+```
+
+**File**: `src/execution/index/art/base_leaf.cpp` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+ #include "duckdb/execution/index/art/art_key.hpp"
+ #include "duckdb/execution/index/art/base_node.hpp"
+ #include "duckdb/execution/index/art/leaf.hpp"
+-#include "duckdb/execution/index/art/prefix.hpp"
++#include "duckdb/execution/index/art/prefix_handle.hpp"
+ #include "duckdb/execution/index/art/node256_leaf.hpp"
+ 
+ namespace duckdb {
+```
+
+**File**: `src/execution/index/art/iterator.cpp` (modified, +5/-5)
+```diff
+@@ -7,7 +7,7 @@
+ #include "duckdb/execution/index/art/const_prefix_handle.hpp"
+ #include "duckdb/execution/index/art/node.hpp"
+ #include "duckdb/execution/index/art/node_handle.hpp"
+-#include "duckdb/execution/index/art/prefix.hpp"
++#include "duckdb/execution/index/art/prefix_handle.hpp"
+ 
+ namespace duckdb {
+ 
+@@ -191,7 +191,7 @@ void Iterator::FindMinimum(NodePtr current_ptr) {
+ 					if (status == GateStatus::GATE_SET) {
+ 						row_id[nested_depth] = data[i];
+ 						nested_depth++;
+-						D_ASSERT(nested_depth < Prefix::ROW_ID_SIZE);
++						D_ASSERT(nested_depth < PrefixHandle::ROW_ID_SIZE);
+ 					}
+ 				}
+ 				// Copy the child locator before releasing the prefix handle.
+@@ -212,7 +212,7 @@ void Iterator::FindMinimum(NodePtr current_ptr) {
+ 		if (status == GateStatus::GATE_SET) {
+ 			row_id[nested_depth] = byte;
+ 			nested_depth++;
+-			D_ASSERT(nested_depth < Prefix::ROW_ID_SIZE);
++			D_ASSERT(nested_depth < PrefixHandle::ROW_ID_SIZE);
+ 		}
+ 		nodes.emplace(current_ptr, byte);
+ 		current_ptr = child_ptr.Get();
+@@ -355,7 +355,7 @@ void Iterator::PopNode() {
+ 		current_key.Pop(1);
+ 		if (status == GateStatus::GATE_SET) {
+ 			nested_depth--;
+-			D_ASSERT(nested_depth < Prefix::ROW_ID_SIZE);
++			D_ASSERT(nested_depth < PrefixHandle::ROW_ID_SIZE);
+ 		}
+ 
+ 	} else {
+@@ -367,7 +367,7 @@ void Iterator::PopNode() {
+ 
+ 		if (status == GateStatus::GATE_SET) {
+ 			nested_depth -= prefix_byte_count;
+-			D_ASSERT(nested_depth < Prefix::ROW_ID_SIZE);
++			D_ASSERT(nested_depth < PrefixHandle::ROW_ID_SIZE);
+ 		}
+ 	}
+ 	nodes.pop();
+```
+
+**File**: `src/execution/index/art/leaf.cpp` (modified, +1/-2)
+```diff
+@@ -7,7 +7,6 @@
+ #include "duckdb/execution/index/art/base_node.hpp"
+ #include "duckdb/execution/index/art/iterator.hpp"
+ #include "duckdb/execution/index/art/node.hpp"
+-#include "duckdb/execution/index/art/prefix.hpp"
+ #include "duckdb/execution/index/art/prefix_handle.hpp"
+ #include "duckdb/execution/index/art/art_operator.hpp"
+ 
+@@ -47,7 +46,7 @@ void Leaf::MergeInlined(ArenaAllocator &arena, ART &art, NodePtr &left_ptr, Node
+ 	auto right_byte = right_key.data[pos];
+ 
+ 	NodePtr merged_root_ptr;
+-	if (pos == Prefix::ROW_ID_COUNT) {
++	if (pos == PrefixHandle::ROW_ID_COUNT) {
+ 		// The row IDs differ on the last byte.
+ 		Node7Leaf::New(art, merged_root_ptr);
+ 		Node7Leaf::InsertByte(art, merged_root_ptr, left_byte);
+```
+
+**File**: `src/execution/index/art/node.cpp` (modified, +0/-1)
+```diff
+@@ -13,7 +13,6 @@
+ #include "duckdb/execution/index/art/node256_leaf.hpp"
+ #include "duckdb/execution/index/art/node48.hpp"
+ #include "duckdb/execution/index/art/const_prefix_handle.hpp"
+-#include "duckdb/execution/index/art/prefix.hpp"
+ #include "duckdb/execution/index/art/prefix_handle.hpp"
+ #include "duckdb/storage/table_io_manager.hpp"
+ 
+```
+
+**File**: `src/execution/index/art/node256_leaf.cpp` (modified, +2/-3)
+```diff
+@@ -53,14 +53,13 @@ bool Node256Leaf::HasByte(const uint8_t byte) const {
+ 	return ValidityMask::RowIsValid(mask[entry_idx], idx_in_entry);
+ }
+ 
+-array_ptr<uint8_t> Node256Leaf::GetBytes(ArenaAllocator &arena) {
++array_ptr<uint8_t> Node256Leaf::GetBytes(ArenaAllocator &arena) const {
+ 	auto mem = arena.AllocateAligned(sizeof(uint8_t) * count);
+ 	array_ptr<uint8_t> bytes(mem, count);
+ 
+-	ValidityMask v_mask(&mask[0], Node256::CAPACITY);
+ 	uint16_t ptr_idx = 0;
+ 	for (uint16_t i = 0; i < CAPACITY; i++) {
+-		if (v_mask.RowIsValid(i)) {
++		if (HasByte(UnsafeNumericCast<uint8_t>(i))) {
+ 			bytes[ptr_idx++] = UnsafeNumericCast<uint8_t>(i);
+ 		}
+ 	}
 ```
 
 ---
 
-### Incident Patch 3: `5925ab4d` (2026-11-27)
-**Commit Message**: Keep the logger benchmarks runnable on the base build, pass the Context to CanAccessFile in Delta
+### Incident Patch 3: `7a721351` (2026-11-30)
+**Commit Message**: Merge upstream main for LIMIT membership fixture integration
 
-The benchmark comparison runs each benchmark on main as well, which has no context scope in write_log. The
-benchmarks keep their file_opener names and scope, which write_log now accepts as the former name of the context
-scope. Delta's table location check moves to the CanAccessFile that takes a Context.
-
-**File**: `.github/patches/extensions/delta/0008-can-access-file-takes-context.patch` (added, +12/-0)
+**File**: `src/common/settings.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,12 @@
-+--- a/src/functions/delta_scan/delta_multi_file_list.cpp
-++++ b/src/functions/delta_scan/delta_multi_file_list.cpp
-+@@ -595,7 +595,8 @@
-+     : SimpleMultiFileList({ToDeltaPath(path_p)}), version(version_p) {
-+ 	// delta-kernel resolves the table location using its own file and HTTP I/O, outside of the file systems of DuckDB,
-+ 	// so check the file access settings here before that happens
-+-	if (!DBConfig::GetConfig(context_p).CanAccessFile(ToDuckDBPath(path_p), FileType::FILE_TYPE_DIR)) {
-++	auto &config = DBConfig::GetConfig(context_p);
-++	if (!config.CanAccessFile(context_p.GetContext(), ToDuckDBPath(path_p), FileType::FILE_TYPE_DIR)) {
-+ 		throw PermissionException("Cannot access \"%s\" - file system operations are disabled by configuration",
-+ 		                          path_p);
-+ 	}
+@@ -1070,7 +1070,7 @@
+     },
+     {
+         "name": "external_file_cache_request_sizing",
+-        "description": "How reads of cached files are sized: AUTO lets each reader choose, GRID reads the aligned blocks of the cache block size around each read, EXACT reads exactly the requested bytes. Reads of files that are not cached are always exact.",
++        "description": "How external file reads are sized: AUTO lets each reader choose, GRID aligns cached reads to cache block boundaries, and EXACT uses reader-sized ranges. When the external file cache is disabled, EXACT also skips splitting reads at the cache block size.",
+         "type": "ENUM<ExternalFileCacheRequestSizing>",
+         "scope": "global",
+         "default_value": "AUTO"
 ```
 
-**File**: `benchmark/micro/logger/disabled/logging_disabled_context.benchmark` (removed, +0/-10)
+**File**: `src/execution/index/art/art.cpp` (modified, +3/-1)
 ```diff
-@@ -1,10 +0,0 @@
--# name: benchmark/micro/logger/disabled/logging_disabled_context.benchmark
--# description: Benchmarking the Context logger (has an extra step of indirection so will be a little slower)
--# group: [disabled]
--
--name Context NopLogger
--group logger
--
--# Note: this will call the Logger, but logging is disabled so this will call the NopLogger
--run
--SELECT write_log('hello world', scope := 'context') from range(0,50000000);
+@@ -1489,7 +1489,9 @@ bool ART::MergeIndexes(IndexLock &state, BoundIndex &source_index) {
+ 		ArenaAllocator arena(Allocator::Get(db));
+ 		ARTMerger merger(arena, *this);
+ 		merger.Init(root_ptr, other_art.root_ptr);
+-		return merger.Merge() == ARTConflictType::NO_CONFLICT;
++		const auto conflict_type = merger.Merge();
++		other_art.root_ptr.Clear();
++		return conflict_type == ARTConflictType::NO_CONFLICT;
+ 	}
+ 
+ 	root_ptr = other_art.root_ptr;
 ```
 
-**File**: `benchmark/micro/logger/disabled/logging_disabled_file_opener.benchmark` (added, +10/-0)
+**File**: `src/execution/index/art/art_merger.cpp` (modified, +78/-49)
 ```diff
-@@ -0,0 +1,10 @@
-+# name: benchmark/micro/logger/disabled/logging_disabled_file_opener.benchmark
-+# description: Benchmarking the File Opener logger (has an extra step of indirection so will be a little slower)
-+# group: [disabled]
+@@ -13,8 +13,9 @@
+ 
+ namespace duckdb {
+ 
+-void ARTMerger::Init(NodePtr &left_ptr, NodePtr &right_ptr) {
+-	Emplace(left_ptr, right_ptr, GateStatus::GATE_NOT_SET, 0);
++void ARTMerger::Init(NodePtr &left_ptr, const NodePtr right_ptr) {
++	root_ptr = left_ptr;
++	Emplace(left_ptr, NodePtr(), 0, right_ptr, GateStatus::GATE_NOT_SET, 0);
+ }
+ 
+ ARTConflictType ARTMerger::Merge() {
+@@ -23,7 +24,11 @@ ARTConflictType ARTMerger::Merge() {
+ 		auto entry = s.top();
+ 		s.pop();
+ 
+-		const auto left_type = entry.left_ptr.GetType();
++		// Pin the location of the left NodePtr for this step.
++		auto left_ptr_handle = PinLeft(entry);
++		auto &left_ptr = left_ptr_handle.Get();
 +
-+name FileOpener NopLogger
-+group logger
++		const auto left_type = left_ptr.GetType();
+ 		const auto right_type = entry.right_ptr.GetType();
+ 
+ 		// Early-out due to a constraint violation.
+@@ -37,13 +42,13 @@ ARTConflictType ARTMerger::Merge() {
+ 		if (left_type == NType::LEAF_INLINED) {
+ 			// Both left and right are inlined leaves.
+ 			D_ASSERT(right_type == NType::LEAF_INLINED);
+-			Leaf::MergeInlined(arena, art, entry.left_ptr, entry.right_ptr, entry.status, entry.depth);
++			Leaf::MergeInlined(arena, art, left_ptr, entry.right_ptr, entry.status, entry.depth);
+ 			continue;
+ 		}
+ 
+ 		if (right_type == NType::LEAF_INLINED) {
+ 			// Left is any node except LEAF_INLINED, right is LEAF_INLINED.
+-			auto result = MergeNodeAndInlined(entry);
++			auto result = MergeNodeAndInlined(left_ptr, entry);
+ 			if (result != ARTConflictType::NO_CONFLICT) {
+ 				return result;
+ 			}
+@@ -52,32 +57,33 @@ ARTConflictType ARTMerger::Merge() {
+ 
+ 		if (entry.right_ptr.IsNestedLeaf()) {
+ 			// Both left and right are nested leaves.
+-			D_ASSERT(entry.left_ptr.IsNestedLeaf());
+-			MergeLeaves(entry);
++			D_ASSERT(left_ptr.IsNestedLeaf());
++			MergeLeaves(left_ptr, entry);
+ 			continue;
+ 		}
+ 
+-		if (entry.left_ptr.IsInternalNode() && entry.right_ptr.IsInternalNode()) {
++		if (left_ptr.IsInternalNode() && entry.right_ptr.IsInternalNode()) {
+ 			// Both left and right are internal nodes.
+-			MergeNodes(entry);
++			MergeNodes(left_ptr, entry);
+ 			continue;
+ 		}
+ 
+ 		D_ASSERT(right_type == NType::PREFIX);
+ 		if (left_type == NType::PREFIX) {
+ 			// Both left and right are prefixes.
+-			MergePrefixes(entry);
++			MergePrefixes(left_ptr, entry);
+ 			continue;
+ 		}
+ 		// Left is a node, right is a PREFIX.
+-		MergeNodeAndPrefix(entry.left_ptr, entry.right_ptr, entry.status, entry.depth);
++		MergeNodeAndPrefix(left_ptr, entry.right_ptr, entry.status, entry.depth);
+ 	}
+ 
+ 	// We exhausted the stack.
+ 	return ARTConflictType::NO_CONFLICT;
+ }
+ 
+-void ARTMerger::Emplace(NodePtr &left_ptr, NodePtr &right_ptr, const GateStatus parent_status, const idx_t depth) {
++void ARTMerger::Emplace(NodePtr &left_ptr, const NodePtr left_parent_ptr, const uint8_t left_byte, NodePtr right_ptr,
++                        const GateStatus parent_status, const idx_t depth) {
+ 	const auto left_type = left_ptr.GetType();
+ 	const auto right_type = right_ptr.GetType();
+ 
+@@ -91,23 +97,39 @@ void ARTMerger::Emplace(NodePtr &left_ptr, NodePtr &right_ptr, const GateStatus
+ 	// When outside the gate, we propagate the parent_status (GATE_NOT_SET) and the depth.
+ 	// When inside the gate, we already reset the depth, and we propagate the parent_status (GATE_SET).
+ 	if (left_ptr.GetGateStatus() == GateStatus::GATE_NOT_SET) {
+-		s.emplace(left_ptr, right_ptr, parent_status, depth);
++		s.emplace(left_parent_ptr, left_byte, right_ptr, parent_status, depth);
+ 		return;
+ 	}
+ 
+ 	// Enter a gate.
+ 	// Reset the depth.
+ 	D_ASSERT(parent_status == GateStatus::GATE_NOT_SET);
+-	s.emplace(left_ptr, right_ptr, GateStatus::GATE_SET, 0);
++	s.emplace(left_parent_ptr, left_byte, right_ptr, GateStatus::GATE_SET, 0);
++}
 +
-+# Note: this will call the Logger, but logging is disabled so this will call the NopLogger
-+run
-+SELECT write_log('hello world', scope := 'file_opener') from range(0,50000000);
++NodePtrHandle ARTMerger::PinLeft(const NodeEntry &entry) {
++	if (!entry.left_parent_ptr.HasMetadata()) {
++		return NodePtrHandle::Unpinned(*root_ptr);
++	}
++	NodeHandle parent_handle(art, entry.left_parent_ptr);
++	if (entry.left_parent_ptr.GetType() == NType::PREFIX) {
++		return NodePtrHandle::PrefixChild(art, std::move(parent_handle));
++	}
++	D_ASSERT(entry.left_parent_ptr.IsInternalNode());
++	auto child_ptr_handle = NodePtrHandle::Child(std::move(parent_handle), entry.left_byte);
++	if (!child_ptr_handle) {
++		throw InternalException("ARTMerger: no child at byte %d of the parent of a stack entry", entry.left_byte);
++	}
++	return std::move(*child_ptr_handle);
+ }
+ 
+-ARTConflictType ARTMerger::MergeNodeAndInlined(NodeEntry &entry) {
++ARTConflictType ARTMerger::MergeNodeAndInlined(NodePtr &left_ptr, NodeEntry &entry) {
+ 	D_ASSERT(entry.right_ptr.GetType() == NType::LEAF_INLINED);
+ 	D_ASSERT(entry.status == GateStatus::GATE_SET);
+ 
+ 	// We fall back to the ART insertion code.
+ 	auto row_id_key = ARTKey::CreateARTKey<row_t>(arena, entry.right_ptr.GetRowId());
+-	return ARTOperator::Insert(arena, art, entry.left_ptr, row_id_key, entry.depth, row_id_key, GateStatus::GATE_SET,
++	return ARTOperator::Insert(arena, art, left_ptr, row_id_key, entry.depth, row_id_key, GateSta
 ```
 
-**File**: `benchmark/micro/logger/enabled/logging_enabled_context.benchmark` (removed, +0/-20)
+**File**: `src/execution/index/art/node.cpp` (modified, +0/-4)
 ```diff
-@@ -1,20 +0,0 @@
--# name: benchmark/micro/logger/enabled/logging_enabled_context.benchmark
--# description: Benchmarking the Context Memory logger
--# group: [enabled]
+@@ -230,10 +230,6 @@ const unsafe_optional_ptr<NodePtr> NodePtr::GetChild(ART &art, const uint8_t byt
+ 	return GetChildInternal(art, *this, byte, false);
+ }
+ 
+-unsafe_optional_ptr<NodePtr> NodePtr::GetChildMutableUnsafe(ART &art, const uint8_t byte) const {
+-	return GetChildInternal(art, *this, byte, false);
+-}
 -
--name Context Memory Logger
--group logger
--
--load
--set logging_storage='memory';
--set enable_logging=true;
--set logging_level='debug'
--
--run
--SELECT write_log('hello world', level := 'warning', scope := 'context', log_type := 'duckdb.SomeName.SomeOtherName.BlaBla' ) from range(0,1000000);
--
--cleanup
--set enable_logging=false;
--set logging_storage='stdout';
--set logging_storage='memory';
--set enable_logging=true;
+ OptionalNodePtr NodePtr::GetChildNode(const ART &art, const uint8_t byte) const {
+ 	D_ASSERT(HasMetadata());
+ 	auto type = GetType();
 ```
 
-**File**: `benchmark/micro/logger/enabled/logging_enabled_file_opener.benchmark` (added, +20/-0)
+**File**: `src/function/window/window_value_function.cpp` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,20 @@
-+# name: benchmark/micro/logger/enabled/logging_enabled_file_opener.benchmark
-+# description: Benchmarking the File Opener Memory logger
-+# group: [enabled]
-+
-+name FileOpener Memory Logger
-+group logger
-+
-+load
-+set logging_storage='memory';
-+set enable_logging=true;
-+set logging_level='debug'
-+
-+run
-+SELECT write_log('hello world', level := 'warning', scope := 'file_opener', log_type := 'duckdb.SomeName.SomeOtherName.BlaBla' ) from range(0,1000000);
-+
-+cleanup
-+set enable_logging=false;
-+set logging_storage='stdout';
-+set logging_storage='memory';
-+set enable_logging=true;
+@@ -710,7 +710,11 @@ void WindowLeadLagExecutor::GetData(ExecutionContext &context, DataChunk &eval_c
+ 				// (4) evaluate the expression provided to LEAD/LAG on this row.
+ 				if (nth_index.second) {
+ 					//	Overflow
+-					FlatVector::SetNull(result, i, true);
++					if (has_default) {
++						leadlag_default.CopyCell(result, i);
++					} else {
++						FlatVector::SetNull(result, i, true);
++					}
+ 				} else {
+ 					cursor.CopyCell(0, nth_index.first, result, i);
+ 				}
 ```
 
-**File**: `benchmark/micro/logger/filtered_out_by_log_type/context.benchmark` (removed, +0/-13)
+**File**: `src/include/duckdb/execution/index/art/art_merger.hpp` (modified, +22/-10)
 ```diff
-@@ -1,13 +0,0 @@
--# name: benchmark/micro/logger/filtered_out_by_log_type/context.benchmark
--# description: Benchmarking the Context logger filtering out disabled log types
--# group: [filtered_out_by_log_type]
--
--name Context
--group logger
--
--load
--CALL enable_logging('FileSystem');
--
--# Note: this will call the Logger, but the log type is filtered out
--run
--SELECT write_log('hello world', level := 'warning', scope := 'context', log_type := 'duckdb.SomeName.SomeOtherName.BlaBla' ) from range(0,10000000);
+@@ -10,6 +10,7 @@
+ 
+ #include "duckdb/common/stack.hpp"
+ #include "duckdb/execution/index/art/art.hpp"
++#include "duckdb/execution/index/art/node_handle.hpp"
+ 
+ namespace duckdb {
+ 
+@@ -26,7 +27,7 @@ class ARTMerger {
+ 
+ public:
+ 	//! Init the merge by setting the initial nodes.
+-	void Init(NodePtr &left_ptr, NodePtr &right_ptr);
++	void Init(NodePtr &left_ptr, const NodePtr right_ptr);
+ 	//! Merge until (1) triggering constraint violation or (2) all nodes have been processed.
+ 	ARTConflictType Merge();
+ 
+@@ -35,13 +36,18 @@ class ARTMerger {
+ 	//! The ARTMerger always merges into the left node.
+ 	//! If inside a gate, status is always GATE_SET, otherwise, it is GATE_NOT_SET.
+ 	//! The depth resets when entering a gate.
++	//! The left NodePtr is stored as its location: the child at left_byte of the inner node left_parent_ptr,
++	//! the child of the prefix left_parent_ptr, or the root, if left_parent_ptr is empty.
+ 	struct NodeEntry {
+ 		NodeEntry() = delete;
+-		NodeEntry(NodePtr &left_ptr, NodePtr &right_ptr, const GateStatus status, const idx_t depth)
+-		    : left_ptr(left_ptr), right_ptr(right_ptr), status(status), depth(depth) {};
++		NodeEntry(const NodePtr left_parent_ptr, const uint8_t left_byte, const NodePtr right_ptr,
++		          const GateStatus status, const idx_t depth)
++		    : left_parent_ptr(left_parent_ptr), left_byte(left_byte), right_ptr(right_ptr), status(status),
++		      depth(depth) {};
+ 
+-		NodePtr &left_ptr;
+-		NodePtr &right_ptr;
++		NodePtr left_parent_ptr;
++		uint8_t left_byte;
++		NodePtr right_ptr;
+ 		GateStatus status;
+ 		idx_t depth;
+ 	};
+@@ -50,22 +56,28 @@ class ARTMerger {
+ 	ArenaAllocator &arena;
+ 	//! The ART holding the node memory.
+ 	ART &art;
++	//! The root of the ART merged into.
++	optional_ptr<NodePtr> root_ptr;
+ 	//! The stack. While merging, NodeEntry elements are pushed onto of the stack.
+ 	stack<NodeEntry> s;
+ 
+ private:
+ 	// When pushing anything on the stack, we ensure that:
+ 	// - if left is LEAF_INLINED, then right is also LEAF_INLINED.
+ 	// - if left is PREFIX, then right is also PREFIX (except for PREFIX + LEAF_INLINED).
+-	void Emplace(NodePtr &left_ptr, NodePtr &right_ptr, const GateStatus parent_status, const idx_t depth);
++	// left_parent_ptr is the node that contains left_ptr. The caller keeps it pinned.
++	void Emplace(NodePtr &left_ptr, const NodePtr left_parent_ptr, const uint8_t left_byte, NodePtr right_ptr,
++	             const GateStatus parent_status, const idx_t depth);
++	//! Pins the location of the entry's left NodePtr.
++	NodePtrHandle PinLeft(const NodeEntry &entry);
+ 
+-	ARTConflictType MergeNodeAndInlined(NodeEntry &entry);
++	ARTConflictType MergeNodeAndInlined(NodePtr &left_ptr, NodeEntry &entry);
+ 
+ 	array_ptr<uint8_t> GetBytes(NodePtr &leaf_ptr);
+-	void MergeLeaves(NodeEntry &entry);
++	void MergeLeaves(NodePtr &left_ptr, NodeEntry &entry);
+ 
+ 	NodeChildren ExtractChildren(NodePtr &node_ptr);
+-	void MergeNodes(NodeEntry &entry);
++	void MergeNodes(NodePtr &left_ptr, NodeEntry &entry);
+ 
+ 	//! Merges a node and a prefix.
+ 	//! pos determines up to which position we need to reduce the prefix.
+@@ -75,7 +87,7 @@ class ARTMerger {
+ 	                        const idx_t parent_depth, const uint8_t pos);
+ 	void MergeNodeAndPrefix(NodePtr &node_ptr, NodePtr &prefix_ptr, const GateStatus parent_status,
+ 	                        const idx_t parent_depth);
+-	void MergePrefixes(NodeEntry &entry);
++	void MergePrefixes(NodePtr &left_ptr, NodeEntry &entry);
+ };
+ 
+ } // namespace duckdb
 ```
 
-**File**: `benchmark/micro/logger/filtered_out_by_log_type/file_opener.benchmark` (added, +13/-0)
+**File**: `src/include/duckdb/execution/index/art/node.hpp` (modified, +0/-2)
 ```diff
-@@ -0,0 +1,13 @@
-+# name: benchmark/micro/logger/filtered_out_by_log_type/file_opener.benchmark
-+# description: Benchmarking the File Opener logger filtering out disabled log types
-+# group: [filtered_out_by_log_type]
-+
-+name FileOpener
-+group logger
-+
-+load
-+CALL enable_logging('FileSystem');
-+
-+# Note: this will call the Logger, but the log type is filtered out
-+run
-+SELECT write_log('hello world', level := 'warning', scope := 'file_opener', log_type := 'duckdb.SomeName.SomeOtherName.BlaBla' ) from range(0,10000000);
+@@ -163,8 +163,6 @@ class NodePtr : public IndexPointer {
+ 	OptionalNodePtr GetNextChildNode(const ART &art, uint8_t &byte) const;
+ 	//! Get the immutable child at byte.
+ 	const unsafe_optional_ptr<NodePtr> GetChild(ART &art, const uint8_t byte) const;
+-	//! Get the child at byte.
+-	unsafe_optional_ptr<NodePtr> GetChildMutableUnsafe(ART &art, const uint8_t byte) const;
+ 	//! Get the first immutable child greater than or equal to the byte.
+ 	const unsafe_optional_ptr<NodePtr> GetNextChild(ART &art, uint8_t &byte) const;
+ 	//! Returns true, if the byte exists, else false.
 ```
 
-**File**: `src/function/scalar/system/write_log.cpp` (modified, +2/-1)
+**File**: `src/include/duckdb/execution/index/art/node_handle.hpp` (modified, +6/-3)
 ```diff
-@@ -133,7 +133,8 @@ void WriteLogFunction(DataChunk &args, ExpressionState &state, Vector &result) {
- 		} else if (info.scope == "database") {
- 			WriteLogValues<const DatabaseInstance>(*info.context->db, info.level, input_data, idata.sel, args.size(),
- 			                                       info.type);
--		} else if (info.scope == "context") {
-+		} else if (info.scope == "context" || info.scope == "file_opener") {
-+			// file_opener is the former name of the context scope
- 			WriteLogValues<const Context>(info.context->GetContext(), info.level, input_data, idata.sel, args.size(),
- 			                              info.type);
- 		} else {
+@@ -88,11 +88,14 @@ class ConstNodeHandle {
+ 
+ //! NodePtrHandle refers to a mutable NodePtr and owns the pin on the node storing it.
+ //! NodeHandle pins the node that a NodePtr points to; NodePtrHandle pins the node that contains the NodePtr.
+-//! Use it only to pass a NodePtr to a callee that may free the node storing it, as in Delete: the callee releases
+-//! the pin before that free. Otherwise, keep a NodeHandle in scope and use a NodePtr reference, as Insert does.
+-//! Only ARTOperator can create an unpinned NodePtrHandle, for a NodePtr that no node stores, e.g., the ART root.
++//! Use it to pass a NodePtr to a callee that may free the node storing it, as in Delete: the callee releases
++//! the pin before that free. ARTMerger uses it to pin the node that contains the left NodePtr of a merge step.
++//! Otherwise, keep a NodeHandle in scope and use a NodePtr reference, as Insert does.
++//! Only ARTOperator and ARTMerger can create an unpinned NodePtrHandle, for a NodePtr that no node stores,
++//! e.g., the ART root.
+ class NodePtrHandle {
+ 	friend class ARTOperator;
++	friend class ARTMerger;
+ 
+ public:
+ 	NodePtrHandle(const NodePtrHandle &) = delete;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29505** (2026-11-27): Prune NOT IN filters containing NULL constants (@lnkuiper)
-- **PR #29504** (2026-11-27): Bump aws ec414ba main (@carlopi)
-- **PR #29503** (2026-11-29): Replace FileOpener and QueryContext with a mandatory Context& in the file system API (@Robinho-MR)
-- **PR #29502** (2026-11-27): Bump duckdb-aws to ec414ba (@carlopi)
-- **PR #29501** (2026-11-28): C API V2: let a data source declare the result of its exec callback and block on tasks (@Robinho-MR)
-- **PR #29500** (2026-11-27): Reduce thread and address sanitizer CI test time (@smvv)
+- **PR #29599** (2026-11-30): Backport 29506 and 29588 to v2.0 (@DinosL)
+- **PR #29598** (2026-11-30): Buffer managed indexes 7b - Read through pins in ARTMerger and remove old Prefix class  (@artjomPlaunov)
+- **PR #29597** (2026-11-30): Reconstruct selected join trees iteratively (@lnkuiper)
+- **PR #29596** (2026-11-30): Share partition-selection bookkeeping between column and tuple data (@lnkuiper)
+- **PR #29595** (2026-11-30): Traverse binding replacement expressions iteratively (@lnkuiper)
+- **PR #29593** (2026-11-30): Improve aggregation and pipeline execution performance (@lnkuiper)
 
 ---
 
@@ -2252,41 +2876,35 @@ scope. Delta's table location check moves to the CanAccessFile that takes a Cont
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Skip DuckLake's SQLite multiple flush test on musl, where it exceeds the extensi
+## X. LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow
 
 **RULE**:
-When implementing operations in `.github/patches/extensions/ducklake/0033-skip-multiple-flush-on-musl.patch`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/function/window/window_value_function.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `57d1056b`: Skip DuckLake's SQLite multiple flush test on musl, where it exceeds the extension CI timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `529209fb`: LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/patches/extensions/ducklake/0033-skip-multiple-flush-on-musl.patch`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/function/window/window_value_function.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
---- a/test/sql/metadata/sqlite_metadata_multiple_flush.test
-@@ -8,6 +8,9 @@
- 
- require sqlite_scanner
- 
-+# exceeds the 300-second extension CI timeout with the musl allocator
-+require notmusl
-+
- statement ok
- ATTACH 'ducklake:sqlite:{TEST_DIR}/sqlite_multiple_flush.db' AS lake (DATA_PATH '{TEST_DIR}/sqlite_multiple_flush_files', DATA_INLINING_ROW_LIMIT 0)
- 
+					if (has_default) {
+						leadlag_default.CopyCell(result, i);
+					} else {
+						FlatVector::SetNull(result, i, true);
+					}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+					FlatVector::SetNull(result, i, true);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `57d1056b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `529209fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
