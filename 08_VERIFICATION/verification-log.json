@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-CKX7",
-    "timestamp": "2026-11-28T22:26:40.747Z",
-    "repository": "KRAFTON/Raon-1-mini-preview",
-    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
-    "contentHash": "dd11eb426d409c4188b9b4f07c978f4c3cf4996f08636671721e7d594d992926",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-CLKM",
-    "timestamp": "2026-11-28T22:26:41.590Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "82d4c3bba673e261884ce0e422466e6cc23aac5f5ff3e45cedcd83fdafbdfc92",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-CQV7",
-    "timestamp": "2026-11-28T22:26:48.451Z",
-    "repository": "expo/expo",
-    "learningId": "learn-github-expo-expo",
-    "contentHash": "0b674362dc121c9da4873c3cc6e01e3c2f341773089bcca11fa8584af9c8f0bc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-CTUX",
     "timestamp": "2026-11-28T22:26:52.329Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7445,51 @@
     "repository": "amir1376/ab-download-manager",
     "learningId": "learn-github-amir1376-ab-download-manager",
     "contentHash": "546f12ebdf5668f7cd0c26701a82101b8a5bd11d1673173fcdf7effee6f689ab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-V252",
+    "timestamp": "2026-11-30T17:36:27.542Z",
+    "repository": "Qwen/Qwen3-8B",
+    "learningId": "learn-huggingface-qwen-qwen3-8b",
+    "contentHash": "7566d8763b395815ec98800aa4ea8936e1ecd5a8fc486758f799cb6df230ee35",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-VA91",
+    "timestamp": "2026-11-30T17:36:38.053Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "6590e845d362a4bdbe0a39784e9791d36e8a30ada23038a4f0754d5f5f4824d6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-VEQC",
+    "timestamp": "2026-11-30T17:36:43.860Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "27f1d61ddcb90085d767505b16bd7e18aae056a325282f5183925ceeb7ebc095",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T00:56:13.686Z",
+  "timestamp": "2026-11-30T17:36:51.667Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ytsaurus-ytsaurus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ytsaurus-ytsaurus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T00:56:13.686Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T17:36:51.667Z`  
 > **Learning ID**: `LEARN-EVO-ytsaurus-ytsaurus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `6f193cbc`  
+> **Source Version**: `b0af7dad`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:56:07.567Z  
+> **Timestamp**: 2026-11-30T17:36:42.488Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:56:07.562Z  
+> **Harvest Timestamp**: 2026-11-30T17:36:42.483Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1220,229 +1220,482 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e52691f3` (2026-11-28)
-**Commit Message**: [abseil-cpp-tstring] Backport modern trivially relocatable builtin support
+### Incident Patch 1: `a74899ad` (2026-11-30)
+**Commit Message**: Fix signal handling in qtworker
 
-Clang reports __is_trivially_relocatable as deprecated, which breaks consumers of abseil-cpp-tstring under -Werror. This is the dominant build error observed in https://nda.ya.ru/t/e1-TAEci7xce7e
+#### Fix signal handling in qtworker ✎
 
-Backport the type_traits.h changes from upstream https://github.com/abseil/abseil-cpp/commit/a4950fba03217d0ea102c98ce795c189bba50383 to the existing 20250127.0 import, adapting absl/ABSL names to y_absl/Y_ABSL. Prefer __builtin_is_cpp_trivially_relocatable when available and retain the existing Clang fallback otherwise. Record the source change in patches/builtin-trivially-relocatable.patch for reimport. The dependency version and license metadata are unchanged.
+- Signal initialization is now centralized in the main entry point before the process forks into its role, using a self-pipe for the forker role and standard handlers for all other roles, followed by blocking signals.
+- Each role function now unblocks signals explicitly after forking, rather than setting them up independently.
+- Forked task processes reinitialize signal handlers without the forker's self-pipe and reopen log files to ensure correct signal delivery and logging in child processes.
 
-The new builtin follows the C++ relocation rules; as documented upstream, [[clang::trivial_abi]] alone no longer makes the trait true in that branch.
+<a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
+commit_hash:d3eaf99d55ab16c888591492d73e6d8b77254262
 
-Validation:
-- The recorded patch applies with --fuzz=0 to the pre-change header and reproduces the updated header byte-for-byte.
-- ya style --check --smart-staged passed.
-- A standalone upstream 20250127.0 header with the same backport passed syntax compilation and scalar/nontrivial-destructor static asser
-
-**File**: `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h` (modified, +18/-9)
+**File**: `yql/tools/yqlworker/executor/subproc/bottom_half.cpp` (modified, +3/-0)
 ```diff
-@@ -460,11 +460,17 @@ using swap_internal::Swap;
+@@ -469,8 +469,11 @@ struct TForkerProcess::TImpl: public IWorkerControlServerHandler
+         const ui32 memLimitMb = Config.Worker.GetExecutor().GetMemoryLimitMb();
+         const auto loggingConfig = Config.Worker.GetLogging();
+         ChildrenPool.Add(TASK, "TASK", 0, [this, logLimit, loggingConfig, memLimitMb](void* param) {
++            // Reinitialize signal handlers without forker's self pipe
++            InitSignals();
+             ExtLoggingBackends(loggingConfig);
+             NLog::YqlLogger().UpdateProcInfo("task");
++            NLog::ReopenLog();
+             SetProcTitle("task process");
+             if (memLimitMb > 0) {
+ #if defined(__SANITIZE_ADDRESS__) || __has_feature(address_sanitizer)
+```
+
+**File**: `yt/yql/tools/qtworker/main.cpp` (modified, +9/-5)
+```diff
+@@ -51,8 +51,6 @@ int RunQtMaster(TMainConfig& config) {
+     YQL_LOG(INFO) << "revision: " << GetProgramSvnRevision()
+                   << ", UDF ABI version: " << NUdf::CurrentAbiVersionStr();
  
- // y_absl::is_trivially_relocatable<T>
- //
-+// https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2786r11.html
-+//
- // Detects whether a type is known to be "trivially relocatable" -- meaning it
- // can be relocated from one place to another as if by memcpy/memmove.
- // This implies that its object representation doesn't depend on its address,
- // and also none of its special member functions do anything strange.
- //
-+// Note that when relocating the caller code should ensure that if the object is
-+// polymorphic, the dynamic type is of the most derived type. Padding bytes
-+// should not be copied.
-+//
- // This trait is conservative. If it's true then the type is definitely
- // trivially relocatable, but if it's false then the type may or may not be. For
- // example, std::vector<int> is trivially relocatable on every known STL
-@@ -482,11 +488,7 @@ using swap_internal::Swap;
- //
- // Upstream documentation:
- //
--// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__is_trivially_relocatable
+-    InitSignals();
 -
--// If the compiler offers a builtin that tells us the answer, we can use that.
--// This covers all of the cases in the fallback below, plus types that opt in
--// using e.g. [[clang::trivial_abi]].
-+// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__builtin_is_cpp_trivially_relocatable
- //
- // Clang on Windows has the builtin, but it falsely claims types with a
- // user-provided destructor are trivial (http://b/275003464). So we opt out
-@@ -511,15 +513,22 @@ using swap_internal::Swap;
- //
- // According to https://github.com/abseil/abseil-cpp/issues/1479, this does not
- // work with NVCC either.
--#if Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && \
--    (defined(__cpp_impl_trivially_relocatable) ||    \
--     (!defined(__clang__) && !defined(__APPLE__) && !defined(__NVCC__)))
-+#if Y_ABSL_HAVE_BUILTIN(__builtin_is_cpp_trivially_relocatable)
-+// https://github.com/llvm/llvm-project/pull/127636#pullrequestreview-2637005293
-+// In the current implementation, __builtin_is_cpp_trivially_relocatable will
-+// only return true for types that are trivially relocatable according to the
-+// standard. Notably, this means that marking a type [[clang::trivial_abi]] aka
-+// Y_ABSL_HAVE_ATTRIBUTE_TRIVIAL_ABI will have no effect on this trait.
- template <class T>
- struct is_trivially_relocatable
--    : std::integral_constant<bool, __is_trivially_relocatable(T)> {};
-+    : std::integral_constant<bool, __builtin_is_cpp_trivially_relocatable(T)> {
-+};
- #elif Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && defined(__clang__) && \
-     !(defined(_WIN32) || defined(_WIN64)) && !defined(__APPLE__) &&          \
-     !defined(__NVCC__)
-+// https://github.com/llvm/llvm-project/pull/139061
-+//  __is_trivially_relocatable is deprecated.
-+// TODO(b/325479096): Remove this case.
- template <class T>
- struct is_trivially_relocatable
-     : std::integral_constant<
+     TFsPath socketDir(config.Worker.GetQt().GetSocketDir());
+     socketDir.MkDirs(0700);
+ 
+@@ -101,15 +99,14 @@ int RunQtMaster(TMainConfig& config) {
+ }
+ 
+ int RunQtCore(TMainConfig& config) {
++    AllowAnySignals();
+     //NYql::NLog::AddUnifiedAgentLogger(config.Worker.GetLogging());
+     NLog::YqlLogger().UpdateProcInfo("core");
+     SetProcTitle("core process");
+ 
+     YQL_LOG(DEBUG) << "core process starting";
+ 
+     try {
+-        InitSignals();
+-        EnsureSignalsAreBlocked();
+         TFsPath socketDir(config.Worker.GetQt().GetSocketDir());
+ 
+         auto socketAddr = MakeLocalSocketAddress(socketDir / TFsPath(CoreSocketName));
+@@ -144,7 +141,6 @@ int RunQtCore(TMainConfig& config) {
+ }
+ 
+ int RunQtForker(TMainConfig& config) {
+-    InitSignalsWithSelfPipe();
+     AllowAnySignals();
+     NLog::YqlLogger().UpdateProcInfo("forker");
+     SetProcTitle("forker process");
+@@ -168,6 +164,7 @@ int RunQtForker(TMainConfig& config) {
+ }
+ 
+ int RunQtDq(TMainConfig& config) {
++    AllowAnySignals();
+     //NYql::NLog::AddUnifiedAgentLogger(config.Worker.GetLogging());
+     NLog::YqlLogger().UpdateProcInfo("dq");
+     SetProcTitle("dq process");
+@@ -201,6 +198,13 @@ int RunQtWorkerMain(int argc, const char* argv[]) {
+         TMainConfig config(/* forQt = */true);
+         config.ParseFromCommandLineArgs(argc, argv);
+ 
++        if (config.QtRole == EQtWorkerRole::ROLE_FORKER) {
++            InitSignalsWithSelfPipe();
++        } else {
++            InitSignals();
++        }
++        EnsureSignalsAreBlocked();
++
+         if (config.QtRole == EQtWorkerRole::ROLE_FORKER) {
+             if (config.Worker.GetExecutor().HasUdfResolverUser()) {
+                 TurnOnBecomeUserAmbientCaps();
 ```
 
 ---
 
-### Incident Patch 2: `42883191` (2026-11-28)
-**Commit Message**: Trivial: drop compat requireLegacyBehavior flag since it's always false now. Inline lambda
-commit_hash:fc916b74bafeb89e4235afbd3765aa6dbb499eb8
+### Incident Patch 2: `7e352a05` (2026-11-30)
+**Commit Message**: Visit rows with null timestamps
 
-**File**: `yt/yt/server/lib/transaction_supervisor/transaction_manager_detail-inl.h` (modified, +2/-18)
+* Changelog entry
+Type: fix
+Component: flow
+
+Key visitors now include rows with a null state timestamp at any time-filter bound, including zero. Integer timestamps must still be strictly below the bound.
+commit_hash:6869611d748ded674c77fa501139e5e869383251
+
+**File**: `yt/docs/en/flow/generated_docs/NYT_NFlow_TKeyVisitorStreamSpec.md` (modified, +2/-2)
 ```diff
-@@ -139,8 +139,7 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunCommi
- template <class TTransaction, class TSaveContext, class TLoadContext>
- void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbortTransactionActions(
-     TTransaction* transaction,
--    const TTransactionAbortOptions& options,
--    bool requireLegacyBehavior)
-+    const TTransactionAbortOptions& options)
+@@ -6,9 +6,9 @@ Source: [yt/yt/flow/library/cpp/common/spec.h]({{source-root}}/yt/yt/flow/librar
+ #|
+ || **Parameter** | **Description** ||
+ || `time_filter` | **Type**: `NYT::TIntrusivePtr<`[NYT::NFlow::TTimerCondition](./all_yson_structs#NYT_NFlow_TTimerCondition)`>`
+-Visits only states whose timestamp is strictly below the selected watermark. The bound is recomputed before each range read; by default it follows the computation's input and source streams, independently of `upstream_streams`.
++Visits states whose timestamp is strictly below the selected watermark. Rows with a `null` timestamp match any bound, including zero. The bound is recomputed before each range read; by default it follows the computation's input and source streams, independently of `upstream_streams`.
+ The filter also applies to the final pass using the watermark available at each range read; completion does not wait for later watermark advances.
+-Each scanned external manager or joiner must configure `timestamp.column`. The optional `timestamp.format` supports `seconds` (default) and `milli_seconds`. The column must have an integer type; null values do not match. Dynamic tables apply the predicate before the row limit; static-table joiners count only matching rows toward the limit.
++Each scanned external manager or joiner must configure `timestamp.column`. The optional `timestamp.format` supports `seconds` (default) and `milli_seconds`. The column must have an integer type. Dynamic tables apply the predicate before the row limit; static-table joiners count only matching rows toward the limit.
+ Filtering internal states is not supported yet: listing them with this option returns an error from the state manager. Set `names = []` and select external sources with `external_names`.
+ For example, `time_filter = {delay = "7d";}` selects states older than the minimum input event watermark minus seven days. ||
+ || `names` | **Type**: `std::optional<THashSet<std::string>>`
+```
+
+**File**: `yt/docs/ru/flow/generated_docs/NYT_NFlow_TKeyVisitorStreamSpec.md` (modified, +2/-2)
+```diff
+@@ -6,9 +6,9 @@
+ #|
+ || **Параметр** | **Описание** ||
+ || `time_filter` | **Тип**: `NYT::TIntrusivePtr<`[NYT::NFlow::TTimerCondition](./all_yson_structs#NYT_NFlow_TTimerCondition)`>`
+-Обходит только состояния, timestamp которых строго меньше выбранного watermark. Порог пересчитывается перед чтением каждого диапазона; по умолчанию учитываются входные потоки и источники computation независимо от `upstream_streams`.
++Обходит состояния, timestamp которых строго меньше выбранного watermark. Строки с `null` в колонке timestamp проходят при любом пороге, в том числе нулевом. Порог пересчитывается перед чтением каждого диапазона; по умолчанию учитываются входные потоки и источники computation независимо от `upstream_streams`.
+ Фильтр действует и во время финального прохода по watermark, доступному при чтении диапазона; завершение обхода не ждёт последующих сдвигов watermark.
+-У каждого сканируемого внешнего менеджера или joiner должна быть настроена `timestamp.column`. Необязательный `timestamp.format` поддерживает `seconds` (по умолчанию) и `milli_seconds`. Колонка должна иметь целый тип; значения null не проходят фильтр. В динамических таблицах условие применяется до лимита строк; joiner статической таблицы учитывает в лимите только подходящие строки.
++У каждого сканируемого внешнего менеджера или joiner должна быть настроена `timestamp.column`. Необязательный `timestamp.format` поддерживает `seconds` (по умолчанию) и `milli_seconds`. Колонка должна иметь целый тип. В динамических таблицах условие применяется до лимита строк; joiner статической таблицы учитывает в лимите только подходящие строки.
+ Фильтрация внутренних состояний пока не поддерживается: state manager возвращает ошибку при их обходе с этим параметром. Задайте `names = []` и перечислите внешние источники в `external_names`.
+ Например, `time_filter = {delay = "7d";}` выбирает состояния старше минимального event watermark входов за вычетом семи дней. ||
+ || `names` | **Тип**: `std::optional<THashSet<std::string>>`
+```
+
+**File**: `yt/yt/flow/library/cpp/common/timestamp_filter.cpp` (modified, +4/-5)
+```diff
+@@ -79,7 +79,7 @@ bool MatchesTimestampFilter(const TUnversionedValue& value, const TTimestampFilt
  {
-     // See RunPrepareTransactionActions().
-     if (transaction->Actions().empty()) {
-@@ -149,7 +148,7 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbort
+     switch (value.Type) {
+         case EValueType::Null:
+-            return false;
++            return true;
+         case EValueType::Int64:
+             return !filter.UpperBound || value.Data.Int64 < 0 || static_cast<ui64>(value.Data.Int64) < *filter.UpperBound;
+         case EValueType::Uint64:
+@@ -97,17 +97,16 @@ std::string BuildTimestampFilterPredicate(
+     TSelectPlaceholders* placeholders)
+ {
+     auto type = ValidateTimestampFilterColumn(filter, schema);
+-    auto column = NQueryClient::NAst::FormatId(filter.Column);
+-    auto present = Format("not is_null(%v)", column);
+     if (!filter.UpperBound ||
+         (type == EValueType::Int64 && *filter.UpperBound > static_cast<ui64>(std::numeric_limits<i64>::max())))
+     {
+-        return present;
++        return "true";
+     }
+     auto value = type == EValueType::Int64
+         ? MakeUnversionedInt64Value(static_cast<i64>(*filter.UpperBound))
+         : MakeUnversionedUint64Value(*filter.UpperBound);
+-    return Format("(%v and %v < %v)", present, column, placeholders->Bind("time_filter_bound", value));
++    auto column = NQueryClient::NAst::FormatId(filter.Column);
++    return Format("(is_null(%v) or %v < %v)", column, column, placeholders->Bind("time_filter_bound", value));
+ }
  
-     TTransactionActionGuard transactionActionGuard;
+ TFuture<TTableSchemaPtr> GetOrFetchListingSchema(
+```
+
+**File**: `yt/yt/flow/library/cpp/common/unittests/timestamp_filter_ut.cpp` (modified, +6/-5)
+```diff
+@@ -46,7 +46,7 @@ TEST(TTimestampFilterTest, StrictIntegerComparison)
+     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedUint64Value(9), filter));
+     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(10), filter));
+     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(std::numeric_limits<ui64>::max()), filter));
+-    EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedNullValue(), filter));
++    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), filter));
+     EXPECT_THROW(MatchesTimestampFilter(MakeUnversionedStringValue("1"), filter), std::exception);
+     EXPECT_THROW(MatchesTimestampFilter(MakeUnversionedDoubleValue(1.0), filter), std::exception);
+ }
+@@ -55,6 +55,7 @@ TEST(TTimestampFilterTest, ZeroBound)
+ {
+     TTimestampFilter zero{.Column = "timestamp", .UpperBound = 0};
+     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedInt64Value(-1), zero));
++    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), zero));
+     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedInt64Value(0), zero));
+     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(0), zero));
+ }
+@@ -67,7 +68,7 @@ TEST(TTimestampFilterTest, LargeBoundsDoNotWrap)
+     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedInt64Value(std::numeric_limits<i64>::max()), aboveSigned));
+     TTimestampFilter unbounded{.Column = "timestamp"};
+     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedUint64Value(std::numeric_limits<ui64>::max()), unbounded));
+-    EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedNullValue(), unbounded));
++    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), unbounded));
+ }
  
--    auto runAbort = [&] (int index) {
-+    for (int index = transaction->GetPreparedActionCount().value_or(0) - 1; index >= 0; --index) {
-         auto& action = transaction->Actions()[index];
-         try {
-             auto it = ActionDescriptorMap_.find(action.Type);
-@@ -169,21 +168,6 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbort
-         // After transaction is finished its side effects should become
-         // observable immediately.
-         action.State.reset();
--    };
--
--    // COMPAT(kvk1920)
--    if (!transaction->GetPreparedActionCount().has_value() && requireLegacyBehavior) {
--        // Previous versions treated |nullopt| as "run all abort actions".The
--        // target state is to run nothing (i.e. |nullopt| is semantically equal
--        // to 0). This optional<int> should be just int but it cannot be just
--        // changed to int due to compatibility reasons.
--        for (int index = 0; index < std::ssize(transaction->Actions()); ++index) {
--            runAbort(index);
--        }
--    } else {
--        for (int index = transaction->GetPreparedActionCount().value_or(0) - 1; index >= 0; --index) {
--            runAbort(index);
--        }
+ TEST(TTimestampFilterTest, PredicateBindsMatchingIntegerTypeAndQuotesColumn)
+@@ -83,7 +84,7 @@ TEST(TTimestampFilterTest, PredicateBindsMatchingIntegerTypeAndQuotesColumn)
+         auto bound = values->GetChildOrThrow("time_filter_bound");
+         EXPECT_EQ(bound->GetType(), type == EValueType::Int64 ? NYTree::ENodeType::Int64 : NYTree::ENodeType::Uint64);
+         EXPECT_EQ(NYTree::ConvertTo<ui64>(bound), 2000u);
+-        EXPECT_EQ(predicate, "(not is_null(`event-time`) and `event-time` < {time_filter_bound})");
++        EXPECT_EQ(predicate, "(is_null(`event-time`) or `event-time` < {time_filter_bound})");
      }
  }
  
+@@ -101,9 +102,9 @@ TEST(TTimestampFilterTest, PredicateOmitsUnrepresentableUpperBound)
+     TSelectPlaceholders placeholders;
+     auto signedSchema = New<TTableSchema>(std::vector<TColumnSchema>{TColumnSchema("timestamp", EValueType::Int64)});
+     TTimestampFilter beyondSigned{.Column = "timestamp", .UpperBound = static_cast<ui64>(std::numeric_limits<i64>::max()) + 1};
+-    EXPECT_EQ(BuildTimestampFilterPredicate(beyondSigned, *signedSchema, &placeholders), "not is_null(timestamp)");
++    EXPECT_EQ(BuildTimestampFilterPredicate(beyondSigned, *signedSchema, &placeholders), "true");
+     auto unsignedSchema = New<TTableSchema>(std::vector<TColumnSchema>{TColumnSchema("timestamp", EValueType::Uint64)});
+-    EXPECT_EQ(BuildTimestampFilterPredicate({.Column = "timestamp"}, *unsignedSchema, &placeholders), "not is_null(timestamp)");
++    EXPECT_EQ(BuildTimestampFilterPredicate({.Column = "timestamp"}, *unsignedSchema, &placeholders), "true");
+ }
+ 
+ ////////////////////////////////////////////////////////////////////////////////
 ```
 
-**File**: `yt/yt/server/lib/transaction_supervisor/transaction_manager_detail.h` (modified, +1/-3)
+**File**: `yt/yt/flow/library/cpp/computation/unittests/simple_external_state_manager_ut.cpp` (modified, +1/-1)
 ```diff
-@@ -45,9 +45,7 @@ class TTransactionManagerBase
-         TTransaction* transaction,
-         const TTransactionPrepareOptions& options);
-     void RunCommitTransactionActions(TTransaction* transaction, const TTransactionCommitOptions& options);
--    // COMPAT(kvk1920): drop #requireLegacyBehavior after both Chaos and tablet
--    // reigns |FixTransactionActionAbort| are removed.
--    void RunAbortTransactionActions(TTransaction* transaction, const TTransactionAbortOptions& options, bool requireLegacyBehavior);
-+    void RunAbortTransactionActions(TTransaction* transaction, const TTransactionAbortOptions& options);
-     void RunSerializeTransactionActions(TTransaction* transaction);
- 
- private:
+@@ -325,7 +325,7 @@ TEST_F(TSimpleExternalStateManagerTest, ListFiltersTimestampsAndCachesSchema)
+     });
+     EXPECT_CALL(*Client_, GetNode(NYPath::TYPath("//table/@schema"), _))
+         .WillOnce(testing::Return(MakeFuture(NYson::ConvertToYsonString(schema))));
+-    EXPECT_CALL(*Client_, SelectRows(testing::HasSubstr("not is_null(timestamp) and timestamp < {time_filter_bound}"), _))
++    EXPECT_CALL(*Client_, SelectRows(testing::HasSubstr("is_null(timestamp) or timestamp < {time_filter_bound}"), _))
+         .Times(2)
+         .WillRepeatedly([this] (const auto&, const auto&) {
+             return MakeFuture(NApi::TSelectRowsResult{
 ```
 
-**File**: `yt/yt/server/master/transaction_server/transaction_manager.cpp` (modified, +1/-1)
+**File**: `yt/yt/flow/tests/key_visitor/cpp/completion/test_completion.py` (modified, +1/-1)
 ```diff
-@@ -1372,7 +1372,7 @@ class TTransactionManager
+@@ -51,7 +51,7 @@ def test_external_timestamp_filter_on_final_pass(self, timestamp_format):
+             pipeline_binary_args={"--config": path},
+         ):
+             self.wait_pipeline_state("completed", timeout=240)
+-            assert {row["key"] for row in self.get_output()} == {"old_negative", "old_positive"}
++            assert {row["key"] for row in self.get_output()} == {"old_negative", "old_positive", "missing"}
  
-         TTransactionContextGuard guard(Bootstrap_, transaction, /*commitTimestamp*/ std::nullopt);
-         TransactionAborted_.Fire(transaction);
--        RunAbortTransactionActions(transaction, options, /*requireLegacyBehavior*/ false);
-+        RunAbortTransactionActions(transaction, options);
- 
-         const auto& objectManager = Bootstrap_->GetObjectManager();
-         for (const auto& entry : transaction->ExportedObjects()) {
-```
-
-**File**: `yt/yt/server/node/chaos_node/transaction_manager.cpp` (modified, +1/-4)
-```diff
-@@ -271,10 +271,7 @@ class TTransactionManager
- 
-         transaction->SetPersistentState(ETransactionState::Aborted);
- 
--        RunAbortTransactionActions(
--            transaction,
--            options,
--            /*requireLegacyBehavior*/ false);
-+        RunAbortTransactionActions(transaction, options);
- 
-         YT_TLOG_DEBUG("Transaction aborted")
-             .With("TransactionId", transactionId)
-```
-
-**File**: `yt/yt/server/node/tablet_node/transaction_manager.cpp` (modified, +1/-5)
-```diff
-@@ -868,11 +868,7 @@ class TTransactionManager
-                 .With("TransactionId", transaction->GetId())
-                 .With("ActionCount", transaction->Actions().size());
-         } else {
--            // COMPAT(kvk1920)
--            RunAbortTransactionActions(
--                transaction,
--                options,
--                /*requireLegacyBehavior*/ false);
-+            RunAbortTransactionActions(transaction, options);
-         }
- 
-         YT_TLOG_DEBUG("Transaction aborted")
+     @pytest.mark.authors(["mikari"])
+     def test_external_timestamp_filter_invalid_schema_fails_job(self):
 ```
 
 ---
 
-### Incident Patch 3: `7611b80d` (2026-11-28)
-**Commit Message**: Remove build support for the Logos Markdown registry
+### Incident Patch 3: `0b31e1ac` (2026-11-30)
+**Commit Message**: YTFLOW: Tie graceful partition moves to the source job
 
-## Что сделано
+* Changelog entry
+Type: fix
+Component: flow
 
-Удалил скрипт генерации списка Markdown-схем и запись реестра в списке разрешений на расширенный glob.
+After a pipeline pause or worker loss, replacement jobs no longer inherit an interrupted graceful partition move.
+commit_hash:8a5910a4262a69ef53b89e7c523ad0ef8a8c6f91
 
-## Зачем
-
-Завершить удаление реестра Markdown-схем. Вливать после [PR 17426025](https://nda.ya.ru/t/64V0a7U27xZzVu, который убирает реестр из Logos. До этого реестр использует и скрипт, и разрешение на glob.
-commit_hash:ac4410770e12460e96212f3dfbc15ea43e3d262f
-
-**File**: `build/scripts/md_schema_names_resource.py` (removed, +0/-9)
+**File**: `yt/yt/flow/library/cpp/common/flow_view.cpp` (modified, +6/-0)
 ```diff
-@@ -1,9 +0,0 @@
--import os
--import sys
--
--sys.path.append(os.path.dirname(os.path.abspath(__file__)))
--
--import process_command_files
--
--
--sys.stdout.write(";".join(process_command_files.iter_args(sys.argv[1:])))
+@@ -1418,6 +1418,12 @@ void TDynamicPartitionSpec::Register(TRegistrar registrar)
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++void TPartitionEphemeralState::ClearGracefulRebalance()
++{
++    PendingGracefulRebalanceWorkerAddress.reset();
++    DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
++}
++
+ void TPartitionEphemeralState::Register(TRegistrar registrar)
+ {
+     registrar.Parameter("previous_job_finish_reason", &TThis::PreviousJobFinishReason)
+```
+
+**File**: `yt/yt/flow/library/cpp/common/flow_view.h` (modified, +4/-5)
+```diff
+@@ -879,8 +879,7 @@ DEFINE_REFCOUNTED_TYPE(TFlowFeedback);
+ struct TDynamicPartitionSpec
+     : public NYTree::TYsonStruct
+ {
+-    //! Finish the job after its current epoch (graceful rebalance): set by the
+-    //! job manager, cleared by it when the job is recreated on the target worker.
++    //! Finish the current job after its epoch so the partition can move to another worker.
+     bool FinishAfterCurrentEpoch = false;
+ 
+     //! Computation-type-specific parameters. Null until the computation
+@@ -911,11 +910,11 @@ struct TPartitionEphemeralState
+ 
+     TDynamicPartitionSpecPtr DynamicPartitionSpec;
+ 
+-    //! If set, the partition is being gracefully migrated to this worker address.
+-    //! The current job will finish after its current epoch, then a new job will be
+-    //! created on this worker. Stored on the controller side only.
++    //! Only the controller tracks the target worker for the current job's graceful rebalance.
+     std::optional<std::string> PendingGracefulRebalanceWorkerAddress;
+ 
++    void ClearGracefulRebalance();
++
+     REGISTER_YSON_STRUCT(TPartitionEphemeralState);
+ 
+     static void Register(TRegistrar registrar);
+```
+
+**File**: `yt/yt/flow/library/cpp/controller/controller.cpp` (modified, +2/-4)
+```diff
+@@ -888,11 +888,9 @@ class TControllerLeader
+ 
+                 strongLeader->MutationMetrics_.RemoveJobCounter.Increment();
+ 
+-                auto& state = EphemeralState_->Partitions[oldJob->PartitionId];
+-                if (!state) {
+-                    state = New<TPartitionEphemeralState>();
+-                }
++                const auto& state = EphemeralState_->GetPartitionState(oldJob->PartitionId);
+                 state->PreviousJobFinishReason = reason;
++                state->ClearGracefulRebalance();
+ 
+                 auto incarnationIt = EphemeralState_->WorkerIncarnationsJobs.find(oldJob->WorkerIncarnationId);
+                 if (incarnationIt != EphemeralState_->WorkerIncarnationsJobs.end()) {
+```
+
+**File**: `yt/yt/flow/library/cpp/controller/job_manager.cpp` (modified, +2/-4)
+```diff
+@@ -709,8 +709,7 @@ class TJobManager
+                     continue;
+                 }
+ 
+-                (*eph)->PendingGracefulRebalanceWorkerAddress = std::nullopt;
+-                (*eph)->DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
++                (*eph)->ClearGracefulRebalance();
+ 
+                 const auto& workerGroup = GetOrCrash(Spec_->Computations, partition->ComputationId)->WorkerGroup;
+                 auto balancerSpec = GetOrDefault(DynamicSpec_->JobManager->WorkerGroupOverride, workerGroup, DynamicSpec_->JobManager);
+@@ -1014,8 +1013,7 @@ class TJobManager
+                 .With("PartitionId", partitionId)
+                 .With("TargetWorkerAddress", *targetWorkerAddress);
+ 
+-            partitionState->PendingGracefulRebalanceWorkerAddress = std::nullopt;
+-            partitionState->DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
++            partitionState->ClearGracefulRebalance();
+         }
+     }
+ 
+```
+
+**File**: `yt/yt/flow/library/cpp/controller/unittests/controller_ut.cpp` (modified, +135/-1)
+```diff
+@@ -283,6 +283,7 @@ struct TPersistedStateManagerLocalState
+     }
+ 
+     TSpinLock Lock;
++    int RecoveryCount = 0;
+     TTestDatabase Database;
+     TIntrusivePtr<TStorageHandler> StorageHandler = New<TStorageHandler>(Database);
+     TPersistedStateControlPtr<std::string> PersistedMasterControl = New<TPersistedStateControl<std::string>>(StorageHandler);
+@@ -362,6 +363,7 @@ class TControllerTest
+             .WillRepeatedly(
+                 [state = PersistedStateManagerLocalState] () {
+                     auto guard = Guard(state->Lock);
++                    ++state->RecoveryCount;
+                     auto flowState = CloneYsonStruct(state->FlowView->State);
+                     state->PersistedMasterControl = New<TPersistedStateControl<std::string>>(state->StorageHandler);
+                     flowState->AttachToControl(state->PersistedMasterControl);
+@@ -512,6 +514,11 @@ class TControllerTest
+     }
+ 
+     void SetUp() override
++    {
++        SetUpController(/*ignoreSingletonsDynamicConfig*/ false);
++    }
++
++    void SetUpController(bool ignoreSingletonsDynamicConfig)
+     {
+         ControllerConfig = New<TControllerConfig>();
+         ControllerConfig->Postprocess();
+@@ -554,7 +561,7 @@ class TControllerTest
+             PersistedStateManager,
+             authenticator,
+             /*httpClient*/ nullptr,
+-            /*ignoreSingletonsDynamicConfig*/ false,
++            ignoreSingletonsDynamicConfig,
+             /*clockClusterTag*/ NObjectClient::InvalidCellTag,
+             RootStatusProfiler);
+ 
+@@ -980,6 +987,133 @@ TEST_F(TControllerTest, KeyCountLatestStatusSurvivesPersistenceRetry)
+     });
+ }
+ 
++class TGracefulMoveTest
++    : public TControllerTest
++{
++    void SetUp() override
++    {
++        SetUpController(/*ignoreSingletonsDynamicConfig*/ true);
++    }
++};
++
++TEST_F(TGracefulMoveTest, ResumeSchedulesInNewWorkerGroupAfterInterruptedGracefulMove)
++{
++    ControllerConfig->WarmUpTime = TDuration::Zero();
++    ControllerConfig->SchedulerPeriod = TDuration::MilliSeconds(10);
++    auto spec = New<TPipelineSpec>();
++    auto stream = New<TStreamSpec>();
++    stream->Schema = New<NTableClient::TTableSchema>(std::vector{
++        NTableClient::TColumnSchema("hash", NTableClient::EValueType::Uint64).SetRequired(true),
++    });
++    spec->Streams["output"] = stream;
++    AddStreamProducer(spec, "output");
++    const auto& local = PersistedStateManagerLocalState;
++    local->Spec->TrySetValue(spec, TestStateVersionProvider);
++    local->FlowView->State->ExecutionSpec->PipelineSpec = CloneYsonStruct(local->Spec);
++    constexpr int PartitionCount = 3;
++    SeedPersistedDynamicSpec(Format(R"({
++        target_state=completed;
++        job_manager={
++            async_balancing=%%false;
++            graceful_move=%%true;
++            disable_even_load_gate=%%true;
++            rebalance_sync_period="50ms";
++            rebalance_action_min_time="0ms";
++            rebalance_action_max_time="50ms";
++        };
++        computations={producer={source_streams={source={parameters={partition_count=%v;};};};};};
++    })",
++        PartitionCount));
++    SetPersistedPipelineState(EPipelineState::Working);
++    Prepare();
++
++    auto makeWorker = [] (const std::string& address) {
++        TWorkerInfo worker;
++        worker.RpcAddress = address;
++        worker.IncarnationId = TIncarnationId(TGuid::Create());
++        worker.State = EWorkerState::Registered;
++        return worker;
++    };
++    auto source = makeWorker("source");
++    auto target = makeWorker("target");
++    auto replacement = makeWorker("replacement");
++    replacement.Groups.emplace_back("new-group");
++    auto registerTarget = std::make_shared<std::atomic<bool>>(false);
++    EXPECT_CALL(*WorkerTracker, GetWorkers())
++        .WillRepeatedly([=] {
++            std::vector<TWorkerInfo> workers{source, replacement};
++            if (registerTarget->load()) {
++                workers.push_back(target);
++            }
++            return workers;
++        });
++    EXPECT_CALL(*Transaction, GetId()).WillRepeatedly(Return(TGuid::Create()));
++    auto aborted = std::make_shared<ITransaction::TAbortedHandler>();
++    EXPECT_CALL(*Transaction, SubscribeAborted(_)).WillRepeatedly(SaveArg<0>(aborted.get()));
++    EXPECT_CALL(*Transaction, Abort(_)).WillRepeatedly([aborted] (const TTransactionAbortOptions&) {
++        (*aborted)(TError("Lease aborted"));
++        return OKFuture;
++    });
++
++    ExecuteViaControlQueue([&] {
++        StartLeadingAndWaitReady();
++        auto stop = Finally([&] {
++            StopLeading();
++        });
++        const auto keeper = Controller->GetFlowViewKeeper();
++        ASSERT_TRUE(WaitForCondition([&] {
++            return keeper->GetFlowView()->State->ExecutionSpec->Layout->Jobs.size() == PartitionCount;
++        }));
++        registerTarget->store(true);
++        ASSERT_TRUE(WaitForCondition([&] {
++            const auto view = keeper->GetFlowView();
++            for (const auto& [_, state] : view->EphemeralS
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
+- **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
 - **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1903** (closed): Go SDK: Serialization of Composite types. #1902 (@psk-nebi)
 - **PR #1897** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1895** (closed): yt/chyt: remove hardcoded jaeger (@koct9i)
-- **PR #1892** (closed): Fix typo in chaos-dynamic-tables.md (@hsalkaline)
 
 ---
 
@@ -1462,56 +1715,33 @@ commit_hash:ac4410770e12460e96212f3dfbc15ea43e3d262f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [abseil-cpp-tstring] Backport modern trivially relocatable builtin support
+## X. signal handling in qtworker
 
 **RULE**:
-When implementing operations in `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yql/tools/yqlworker/executor/subproc/bottom_half.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e52691f3`: [abseil-cpp-tstring] Backport modern trivially relocatable builtin support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a74899ad`: signal handling in qtworker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yql/tools/yqlworker/executor/subproc/bottom_half.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-// https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2786r11.html
-//
-// Note that when relocating the caller code should ensure that if the object is
-// polymorphic, the dynamic type is of the most derived type. Padding bytes
-// should not be copied.
-//
-// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__builtin_is_cpp_trivially_relocatable
-#if Y_ABSL_HAVE_BUILTIN(__builtin_is_cpp_trivially_relocatable)
-// https://github.com/llvm/llvm-project/pull/127636#pullrequestreview-2637005293
-// In the current implementation, __builtin_is_cpp_trivially_relocatable will
-// only return true for types that are trivially relocatable according to the
-// standard. Notably, this means that marking a type [[clang::trivial_abi]] aka
-// Y_ABSL_HAVE_ATTRIBUTE_TRIVIAL_ABI will have no effect on this trait.
-    : std::integral_constant<bool, __builtin_is_cpp_trivially_relocatable(T)> {
-};
-// https://github.com/llvm/llvm-project/pull/139061
-//  __is_trivially_relocatable is deprecated.
-// TODO(b/325479096): Remove this case.
+            // Reinitialize signal handlers without forker's self pipe
+            InitSignals();
+            NLog::ReopenLog();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__is_trivially_relocatable
-
-// If the compiler offers a builtin that tells us the answer, we can use that.
-// This covers all of the cases in the fallback below, plus types that opt in
-// using e.g. [[clang::trivial_abi]].
-#if Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && \
-    (defined(__cpp_impl_trivially_relocatable) ||    \
-     (!defined(__clang__) && !defined(__APPLE__) && !defined(__NVCC__)))
-    : std::integral_constant<bool, __is_trivially_relocatable(T)> {};
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e52691f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a74899ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

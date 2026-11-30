@@ -1225,8 +1225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
     "sourceVersion": "hf-qwen-qwen3-8b",
     "license": "Open-Source",
-    "contentHash": "63fa725e9a384e2b26725285c84891a1f8c1e217c517c1a5e412dd81f115642b",
-    "lastHarvestedAt": "2026-11-27T00:58:50.046Z",
+    "contentHash": "7566d8763b395815ec98800aa4ea8936e1ecd5a8fc486758f799cb6df230ee35",
+    "lastHarvestedAt": "2026-11-30T17:36:27.547Z",
     "learningId": "learn-huggingface-qwen-qwen3-8b"
   },
   "hf-google-vit-base-patch16-224": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "6f193cbc",
+    "sourceVersion": "b0af7dad",
     "license": "Apache-2.0",
-    "contentHash": "7f086e8f2a5a489a275636768e167514dbdc82e04ef6d69372fc72ff536cf646",
-    "lastHarvestedAt": "2026-11-29T00:56:08.742Z",
+    "contentHash": "27f1d61ddcb90085d767505b16bd7e18aae056a325282f5183925ceeb7ebc095",
+    "lastHarvestedAt": "2026-11-30T17:36:43.864Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "df109532",
+    "sourceVersion": "3544ff12",
     "license": "Apache-2.0",
-    "contentHash": "0ccf8ecdde166909b3065e6ecedd4bc20795ed437b7b5c168db52503428a12db",
-    "lastHarvestedAt": "2026-11-27T16:21:39.304Z",
+    "contentHash": "6590e845d362a4bdbe0a39784e9791d36e8a30ada23038a4f0754d5f5f4824d6",
+    "lastHarvestedAt": "2026-11-30T17:36:38.057Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {

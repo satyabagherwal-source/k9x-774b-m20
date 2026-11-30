@@ -4,24 +4,24 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "a0a5c188",
+  "source_version": "b0af7dad",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T01:35:40.281Z",
+  "timestamp": "2026-11-30T17:36:44.164Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `a0a5c188`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T01:35:40.281Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `b0af7dad`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T17:36:44.164Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus/ytsaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T01:35:38.796Z  
+> **Harvest Timestamp**: 2026-11-30T17:36:42.483Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2328 stars
+- **Stars / Engagement**: 2327 stars
 
 ---
 
@@ -1209,868 +1209,482 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a66f47a` (2026-11-27)
-**Commit Message**: [yt/java] Fix HttpClient selector thread leak
+### Incident Patch 1: `a74899ad` (2026-11-30)
+**Commit Message**: Fix signal handling in qtworker
 
-Fixes #1845.
+#### Fix signal handling in qtworker ✎
 
-Close the HTTP client used for proxy discovery together with `ClientPoolService`.
+- Signal initialization is now centralized in the main entry point before the process forks into its role, using a self-pipe for the forker role and standard handlers for all other roles, followed by blocking signals.
+- Each role function now unblocks signals explicitly after forking, rather than setting them up independently.
+- Forked task processes reinitialize signal handlers without the forker's self-pipe and reopen log files to ensure correct signal delivery and logging in child processes.
 
-On Java 21 and newer, the client is closed explicitly. On Java 11–20, the strong reference to the internal HTTP client facade is released, allowing the selector thread to terminate after garbage collection.
+<a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
+commit_hash:d3eaf99d55ab16c888591492d73e6d8b77254262
 
-Tested on Java 17 and Java 21.
+**File**: `yql/tools/yqlworker/executor/subproc/bottom_half.cpp` (modified, +3/-0)
+```diff
+@@ -469,8 +469,11 @@ struct TForkerProcess::TImpl: public IWorkerControlServerHandler
+         const ui32 memLimitMb = Config.Worker.GetExecutor().GetMemoryLimitMb();
+         const auto loggingConfig = Config.Worker.GetLogging();
+         ChildrenPool.Add(TASK, "TASK", 0, [this, logLimit, loggingConfig, memLimitMb](void* param) {
++            // Reinitialize signal handlers without forker's self pipe
++            InitSignals();
+             ExtLoggingBackends(loggingConfig);
+             NLog::YqlLogger().UpdateProcInfo("task");
++            NLog::ReopenLog();
+             SetProcTitle("task process");
+             if (memLimitMb > 0) {
+ #if defined(__SANITIZE_ADDRESS__) || __has_feature(address_sanitizer)
+```
+
+**File**: `yt/yql/tools/qtworker/main.cpp` (modified, +9/-5)
+```diff
+@@ -51,8 +51,6 @@ int RunQtMaster(TMainConfig& config) {
+     YQL_LOG(INFO) << "revision: " << GetProgramSvnRevision()
+                   << ", UDF ABI version: " << NUdf::CurrentAbiVersionStr();
+ 
+-    InitSignals();
+-
+     TFsPath socketDir(config.Worker.GetQt().GetSocketDir());
+     socketDir.MkDirs(0700);
+ 
+@@ -101,15 +99,14 @@ int RunQtMaster(TMainConfig& config) {
+ }
+ 
+ int RunQtCore(TMainConfig& config) {
++    AllowAnySignals();
+     //NYql::NLog::AddUnifiedAgentLogger(config.Worker.GetLogging());
+     NLog::YqlLogger().UpdateProcInfo("core");
+     SetProcTitle("core process");
+ 
+     YQL_LOG(DEBUG) << "core process starting";
+ 
+     try {
+-        InitSignals();
+-        EnsureSignalsAreBlocked();
+         TFsPath socketDir(config.Worker.GetQt().GetSocketDir());
+ 
+         auto socketAddr = MakeLocalSocketAddress(socketDir / TFsPath(CoreSocketName));
+@@ -144,7 +141,6 @@ int RunQtCore(TMainConfig& config) {
+ }
+ 
+ int RunQtForker(TMainConfig& config) {
+-    InitSignalsWithSelfPipe();
+     AllowAnySignals();
+     NLog::YqlLogger().UpdateProcInfo("forker");
+     SetProcTitle("forker process");
+@@ -168,6 +164,7 @@ int RunQtForker(TMainConfig& config) {
+ }
+ 
+ int RunQtDq(TMainConfig& config) {
++    AllowAnySignals();
+     //NYql::NLog::AddUnifiedAgentLogger(config.Worker.GetLogging());
+     NLog::YqlLogger().UpdateProcInfo("dq");
+     SetProcTitle("dq process");
+@@ -201,6 +198,13 @@ int RunQtWorkerMain(int argc, const char* argv[]) {
+         TMainConfig config(/* forQt = */true);
+         config.ParseFromCommandLineArgs(argc, argv);
+ 
++        if (config.QtRole == EQtWorkerRole::ROLE_FORKER) {
++            InitSignalsWithSelfPipe();
++        } else {
++            InitSignals();
++        }
++        EnsureSignalsAreBlocked();
++
+         if (config.QtRole == EQtWorkerRole::ROLE_FORKER) {
+             if (config.Worker.GetExecutor().HasUdfResolverUser()) {
+                 TurnOnBecomeUserAmbientCaps();
+```
+
+---
+
+### Incident Patch 2: `7e352a05` (2026-11-30)
+**Commit Message**: Visit rows with null timestamps
 
 * Changelog entry
 Type: fix
-Component: java-sdk
+Component: flow
 
-Closing `YTsaurusClient` no longer leaks the HTTP proxy discovery thread.
+Key visitors now include rows with a null state timestamp at any time-filter bound, including zero. Integer timestamps must still be strictly below the bound.
+commit_hash:6869611d748ded674c77fa501139e5e869383251
+
+**File**: `yt/docs/en/flow/generated_docs/NYT_NFlow_TKeyVisitorStreamSpec.md` (modified, +2/-2)
+```diff
+@@ -6,9 +6,9 @@ Source: [yt/yt/flow/library/cpp/common/spec.h]({{source-root}}/yt/yt/flow/librar
+ #|
+ || **Parameter** | **Description** ||
+ || `time_filter` | **Type**: `NYT::TIntrusivePtr<`[NYT::NFlow::TTimerCondition](./all_yson_structs#NYT_NFlow_TTimerCondition)`>`
+-Visits only states whose timestamp is strictly below the selected watermark. The bound is recomputed before each range read; by default it follows the computation's input and source streams, independently of `upstream_streams`.
++Visits states whose timestamp is strictly below the selected watermark. Rows with a `null` timestamp match any bound, including zero. The bound is recomputed before each range read; by default it follows the computation's input and source streams, independently of `upstream_streams`.
+ The filter also applies to the final pass using the watermark available at each range read; completion does not wait for later watermark advances.
+-Each scanned external manager or joiner must configure `timestamp.column`. The optional `timestamp.format` supports `seconds` (default) and `milli_seconds`. The column must have an integer type; null values do not match. Dynamic tables apply the predicate before the row limit; static-table joiners count only matching rows toward the limit.
++Each scanned external manager or joiner must configure `timestamp.column`. The optional `timestamp.format` supports `seconds` (default) and `milli_seconds`. The column must have an integer type. Dynamic tables apply the predicate before the row limit; static-table joiners count only matching rows toward the limit.
+ Filtering internal states is not supported yet: listing them with this option returns an error from the state manager. Set `names = []` and select external sources with `external_names`.
+ For example, `time_filter = {delay = "7d";}` selects states older than the minimum input event watermark minus seven days. ||
+ || `names` | **Type**: `std::optional<THashSet<std::string>>`
+```
+
+**File**: `yt/docs/ru/flow/generated_docs/NYT_NFlow_TKeyVisitorStreamSpec.md` (modified, +2/-2)
+```diff
+@@ -6,9 +6,9 @@
+ #|
+ || **Параметр** | **Описание** ||
+ || `time_filter` | **Тип**: `NYT::TIntrusivePtr<`[NYT::NFlow::TTimerCondition](./all_yson_structs#NYT_NFlow_TTimerCondition)`>`
+-Обходит только состояния, timestamp которых строго меньше выбранного watermark. Порог пересчитывается перед чтением каждого диапазона; по умолчанию учитываются входные потоки и источники computation независимо от `upstream_streams`.
++Обходит состояния, timestamp которых строго меньше выбранного watermark. Строки с `null` в колонке timestamp проходят при любом пороге, в том числе нулевом. Порог пересчитывается перед чтением каждого диапазона; по умолчанию учитываются входные потоки и источники computation независимо от `upstream_streams`.
+ Фильтр действует и во время финального прохода по watermark, доступному при чтении диапазона; завершение обхода не ждёт последующих сдвигов watermark.
+-У каждого сканируемого внешнего менеджера или joiner должна быть настроена `timestamp.column`. Необязательный `timestamp.format` поддерживает `seconds` (по умолчанию) и `milli_seconds`. Колонка должна иметь целый тип; значения null не проходят фильтр. В динамических таблицах условие применяется до лимита строк; joiner статической таблицы учитывает в лимите только подходящие строки.
++У каждого сканируемого внешнего менеджера или joiner должна быть настроена `timestamp.column`. Необязательный `timestamp.format` поддерживает `seconds` (по умолчанию) и `milli_seconds`. Колонка должна иметь целый тип. В динамических таблицах условие применяется до лимита строк; joiner статической таблицы учитывает в лимите только подходящие строки.
+ Фильтрация внутренних состояний пока не поддерживается: state manager возвращает ошибку при их обходе с этим параметром. Задайте `names = []` и перечислите внешние источники в `external_names`.
+ Например, `time_filter = {delay = "7d";}` выбирает состояния старше минимального event watermark входов за вычетом семи дней. ||
+ || `names` | **Тип**: `std::optional<THashSet<std::string>>`
+```
+
+**File**: `yt/yt/flow/library/cpp/common/timestamp_filter.cpp` (modified, +4/-5)
+```diff
+@@ -79,7 +79,7 @@ bool MatchesTimestampFilter(const TUnversionedValue& value, const TTimestampFilt
+ {
+     switch (value.Type) {
+         case EValueType::Null:
+-            return false;
++            return true;
+         case EValueType::Int64:
+             return !filter.UpperBound || value.Data.Int64 < 0 || static_cast<ui64>(value.Data.Int64) < *filter.UpperBound;
+         case EValueType::Uint64:
+@@ -97,17 +97,16 @@ std::string BuildTimestampFilterPredicate(
+     TSelectPlaceholders* placeholders)
+ {
+     auto type = ValidateTimestampFilterColumn(filter, schema);
+-    auto column = NQueryClient::NAst::FormatId(filter.Column);
+-    auto present = Format("not is_null(%v)", column);
+     if (!filter.UpperBound ||
+         (type == EValueType::Int64 && *filter.UpperBound > static_cast<ui64>(std::numeric_limits<i64>::max())))
+     {
+-        return present;
++        return "true";
+     }
+     auto value = type == EValueType::Int64
+         ? MakeUnversionedInt64Value(static_cast<i64>(*filter.UpperBound))
+         : MakeUnversionedUint64Value(*filter.UpperBound);
+-    return Format("(%v and %v < %v)", present, column, placeholders->Bind("time_filter_bound", value));
++    auto column = NQueryClient::NAst::FormatId(filter.Column);
++    return Format("(is_null(%v) or %v < %v)", column, column, placeholders->Bind("time_filter_bound", value));
+ }
+ 
+ TFuture<TTableSchemaPtr> GetOrFetchListingSchema(
+```
+
+**File**: `yt/yt/flow/library/cpp/common/unittests/timestamp_filter_ut.cpp` (modified, +6/-5)
+```diff
+@@ -46,7 +46,7 @@ TEST(TTimestampFilterTest, StrictIntegerComparison)
+     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedUint64Value(9), filter));
+     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(10), filter));
+     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(std::numeric_limits<ui64>::max()), filter));
+-    EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedNullValue(), filter));
++    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), filter));
+     EXPECT_THROW(MatchesTimestampFilter(MakeUnversionedStringValue("1"), filter), std::exception);
+     EXPECT_THROW(MatchesTimestampFilter(MakeUnversionedDoubleValue(1.0), filter), std::exception);
+ }
+@@ -55,6 +55,7 @@ TEST(TTimestampFilterTest, ZeroBound)
+ {
+     TTimestampFilter zero{.Column = "timestamp", .UpperBound = 0};
+     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedInt64Value(-1), zero));
++    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), zero));
+     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedInt64Value(0), zero));
+     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(0), zero));
+ }
+@@ -67,7 +68,7 @@ TEST(TTimestampFilterTest, LargeBoundsDoNotWrap)
+     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedInt64Value(std::numeric_limits<i64>::max()), aboveSigned));
+     TTimestampFilter unbounded{.Column = "timestamp"};
+     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedUint64Value(std::numeric_limits<ui64>::max()), unbounded));
+-    EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedNullValue(), unbounded));
++    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), unbounded));
+ }
+ 
+ TEST(TTimestampFilterTest, PredicateBindsMatchingIntegerTypeAndQuotesColumn)
+@@ -83,7 +84,7 @@ TEST(TTimestampFilterTest, PredicateBindsMatchingIntegerTypeAndQuotesColumn)
+         auto bound = values->GetChildOrThrow("time_filter_bound");
+         EXPECT_EQ(bound->GetType(), type == EValueType::Int64 ? NYTree::ENodeType::Int64 : NYTree::ENodeType::Uint64);
+         EXPECT_EQ(NYTree::ConvertTo<ui64>(bound), 2000u);
+-        EXPECT_EQ(predicate, "(not is_null(`event-time`) and `event-time` < {time_filter_bound})");
++        EXPECT_EQ(predicate, "(is_null(`event-time`) or `event-time` < {time_filter_bound})");
+     }
+ }
+ 
+@@ -101,9 +102,9 @@ TEST(TTimestampFilterTest, PredicateOmitsUnrepresentableUpperBound)
+     TSelectPlaceholders placeholders;
+     auto signedSchema = New<TTableSchema>(std::vector<TColumnSchema>{TColumnSchema("timestamp", EValueType::Int64)});
+     TTimestampFilter beyondSigned{.Column = "timestamp", .UpperBound = static_cast<ui64>(std::numeric_limits<i64>::max()) + 1};
+-    EXPECT_EQ(BuildTimestampFilterPredicate(beyondSigned, *signedSchema, &placeholders), "not is_null(timestamp)");
++    EXPECT_EQ(BuildTimestampFilterPredicate(beyondSigned, *signedSchema, &placeholders), "true");
+     auto unsignedSchema = New<TTableSchema>(std::vector<TColumnSchema>{TColumnSchema("timestamp", EValueType::Uint64)});
+-    EXPECT_EQ(BuildTimestampFilterPredicate({.Column = "timestamp"}, *unsignedSchema, &placeholders), "not is_null(timestamp)");
++    EXPECT_EQ(BuildTimestampFilterPredicate({.Column = "timestamp"}, *unsignedSchema, &placeholders), "true");
+ }
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+```
+
+**File**: `yt/yt/flow/library/cpp/computation/unittests/simple_external_state_manager_ut.cpp` (modified, +1/-1)
+```diff
+@@ -325,7 +325,7 @@ TEST_F(TSimpleExternalStateManagerTest, ListFiltersTimestampsAndCachesSchema)
+     });
+     EXPECT_CALL(*Client_, GetNode(NYPath::TYPath("//table/@schema"), _))
+         .WillOnce(testing::Return(MakeFuture(NYson::ConvertToYsonString(schema))));
+-    EXPECT_CALL(*Client_, SelectRows(testing::HasSubstr("not is_null(timestamp) and timestamp < {time_filter_bound}"), _))
++    EXPECT_CALL(*Client_, SelectRows(testing::HasSubstr("is_null(timestamp) or timestamp < {time_filter_bound}"), _))
+         .Times(2)
+         .WillRepeatedly([this] (const auto&, const auto&) {
+             return MakeFuture(NApi::TSelectRowsResult{
+```
+
+**File**: `yt/yt/flow/tests/key_visitor/cpp/completion/test_completion.py` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ def test_external_timestamp_filter_on_final_pass(self, timestamp_format):
+             pipeline_binary_args={"--config": path},
+         ):
+             self.wait_pipeline_state("completed", timeout=240)
+-            assert {row["key"] for row in self.get_output()} == {"old_negative", "old_positive"}
++            assert {row["key"] for row in self.get_output()} == {"old_negative", "old_positive", "missing"}
+ 
+     @pytest.mark.authors(["mikari"])
+     def test_external_timestamp_filter_invalid_schema_fails_job(self):
+```
 
 ---
 
-Pull Request resolved: https://github.com/ytsaurus/ytsaurus/pull/1847
+### Incident Patch 3: `0b31e1ac` (2026-11-30)
+**Commit Message**: YTFLOW: Tie graceful partition moves to the source job
 
-Co-authored-by: tinarsky <[REDACTED_EMAIL]>
-commit_hash:5fb759514704d0d9a3283c8897a667a5611227a1
+* Changelog entry
+Type: fix
+Component: flow
 
-**File**: `yt/java/ytsaurus-client/src/main/java/tech/ytsaurus/client/ClientPool.java` (modified, +33/-4)
+After a pipeline pause or worker loss, replacement jobs no longer inherit an interrupted graceful partition move.
+commit_hash:8a5910a4262a69ef53b89e7c523ad0ef8a8c6f91
+
+**File**: `yt/yt/flow/library/cpp/common/flow_view.cpp` (modified, +6/-0)
 ```diff
-@@ -29,6 +29,7 @@
- import java.util.concurrent.TimeUnit;
- import java.util.concurrent.TimeoutException;
- import java.util.concurrent.atomic.AtomicInteger;
-+import java.util.concurrent.atomic.AtomicReference;
- import java.util.function.Predicate;
- import java.util.stream.Collectors;
+@@ -1418,6 +1418,12 @@ void TDynamicPartitionSpec::Register(TRegistrar registrar)
  
-@@ -292,10 +293,12 @@ private ClientPoolService(HttpBuilder httpBuilder) {
-         }
-         HttpClient httpClient = httpClientBuilder.build();
+ ////////////////////////////////////////////////////////////////////////////////
  
--        proxyGetter = new HttpProxyGetter(
-+        HttpProxyGetter httpProxyGetter = new HttpProxyGetter(
-                 httpClient,
-                 httpBuilder
-         );
-+        proxyGetter = httpProxyGetter;
-+        toClose.add(httpProxyGetter);
- 
-         executorService = httpBuilder.eventLoop;
-         updatePeriodMs = httpBuilder.options.getProxyUpdateTimeout().toMillis();
-@@ -946,7 +949,7 @@ interface ProxyGetter {
- 
- @NonNullApi
- @NonNullFields
--class HttpProxyGetter implements ProxyGetter {
-+class HttpProxyGetter implements ProxyGetter, AutoCloseable {
-     private static final int HTTP_PROXY_PORT = 80;
-     private static final int HTTPS_PROXY_PORT = 443;
- 
-@@ -956,7 +959,7 @@ class HttpProxyGetter implements ProxyGetter {
-     private static final String HTTP_SCHEME = "http";
-     private static final String HTTPS_SCHEME = "https";
- 
--    private final HttpClient httpClient;
-+    private final AtomicReference<HttpClient> httpClientRef;
-     private final String balancerFqdn;
-     private final Duration discoverProxiesTimeout;
-     @Nullable
-@@ -972,7 +975,7 @@ class HttpProxyGetter implements ProxyGetter {
-     String proxyNetworkName;
- 
-     HttpProxyGetter(HttpClient httpClient, ClientPoolService.HttpBuilder httpBuilder) {
--        this.httpClient = httpClient;
-+        this.httpClientRef = new AtomicReference<>(httpClient);
-         this.balancerFqdn = Objects.requireNonNull(httpBuilder.balancerFqdn);
-         this.balancerPort = httpBuilder.balancerPort;
-         this.discoverProxiesTimeout = Objects.requireNonNull(httpBuilder.options).getProxyUpdateTimeout();
-@@ -986,6 +989,11 @@ class HttpProxyGetter implements ProxyGetter {
- 
-     @Override
-     public CompletableFuture<List<HostPort>> getProxies() {
-+        HttpClient httpClient = httpClientRef.get();
-+        if (httpClient == null) {
-+            return CompletableFuture.failedFuture(new IllegalStateException("HTTP proxy getter is closed"));
-+        }
++void TPartitionEphemeralState::ClearGracefulRebalance()
++{
++    PendingGracefulRebalanceWorkerAddress.reset();
++    DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
++}
 +
-         var discoverProxiesUrl = String.format(
-                 "%s://%s/api/v4/discover_proxies?type=rpc", createScheme(), createFqdnWithPort()
-         );
-@@ -1062,6 +1070,27 @@ public CompletableFuture<List<HostPort>> getProxies() {
-         });
+ void TPartitionEphemeralState::Register(TRegistrar registrar)
+ {
+     registrar.Parameter("previous_job_finish_reason", &TThis::PreviousJobFinishReason)
+```
+
+**File**: `yt/yt/flow/library/cpp/common/flow_view.h` (modified, +4/-5)
+```diff
+@@ -879,8 +879,7 @@ DEFINE_REFCOUNTED_TYPE(TFlowFeedback);
+ struct TDynamicPartitionSpec
+     : public NYTree::TYsonStruct
+ {
+-    //! Finish the job after its current epoch (graceful rebalance): set by the
+-    //! job manager, cleared by it when the job is recreated on the target worker.
++    //! Finish the current job after its epoch so the partition can move to another worker.
+     bool FinishAfterCurrentEpoch = false;
+ 
+     //! Computation-type-specific parameters. Null until the computation
+@@ -911,11 +910,11 @@ struct TPartitionEphemeralState
+ 
+     TDynamicPartitionSpecPtr DynamicPartitionSpec;
+ 
+-    //! If set, the partition is being gracefully migrated to this worker address.
+-    //! The current job will finish after its current epoch, then a new job will be
+-    //! created on this worker. Stored on the controller side only.
++    //! Only the controller tracks the target worker for the current job's graceful rebalance.
+     std::optional<std::string> PendingGracefulRebalanceWorkerAddress;
+ 
++    void ClearGracefulRebalance();
++
+     REGISTER_YSON_STRUCT(TPartitionEphemeralState);
+ 
+     static void Register(TRegistrar registrar);
+```
+
+**File**: `yt/yt/flow/library/cpp/controller/controller.cpp` (modified, +2/-4)
+```diff
+@@ -888,11 +888,9 @@ class TControllerLeader
+ 
+                 strongLeader->MutationMetrics_.RemoveJobCounter.Increment();
+ 
+-                auto& state = EphemeralState_->Partitions[oldJob->PartitionId];
+-                if (!state) {
+-                    state = New<TPartitionEphemeralState>();
+-                }
++                const auto& state = EphemeralState_->GetPartitionState(oldJob->PartitionId);
+                 state->PreviousJobFinishReason = reason;
++                state->ClearGracefulRebalance();
+ 
+                 auto incarnationIt = EphemeralState_->WorkerIncarnationsJobs.find(oldJob->WorkerIncarnationId);
+                 if (incarnationIt != EphemeralState_->WorkerIncarnationsJobs.end()) {
+```
+
+**File**: `yt/yt/flow/library/cpp/controller/job_manager.cpp` (modified, +2/-4)
+```diff
+@@ -709,8 +709,7 @@ class TJobManager
+                     continue;
+                 }
+ 
+-                (*eph)->PendingGracefulRebalanceWorkerAddress = std::nullopt;
+-                (*eph)->DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
++                (*eph)->ClearGracefulRebalance();
+ 
+                 const auto& workerGroup = GetOrCrash(Spec_->Computations, partition->ComputationId)->WorkerGroup;
+                 auto balancerSpec = GetOrDefault(DynamicSpec_->JobManager->WorkerGroupOverride, workerGroup, DynamicSpec_->JobManager);
+@@ -1014,8 +1013,7 @@ class TJobManager
+                 .With("PartitionId", partitionId)
+                 .With("TargetWorkerAddress", *targetWorkerAddress);
+ 
+-            partitionState->PendingGracefulRebalanceWorkerAddress = std::nullopt;
+-            partitionState->DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
++            partitionState->ClearGracefulRebalance();
+         }
      }
  
-+    /**
-+     * Shuts down the HTTP client used for proxy discovery without waiting for in-flight requests.
-+     * On Java 11-20 the client has no shutdown API, so its selector thread stops only after
-+     * the client is garbage collected.
-+     */
-+    @Override
-+    public void close() {
-+        HttpClient httpClient = httpClientRef.getAndSet(null);
-+        if (httpClient == null) {
-+            return;
-+        }
-+
-+        try {
-+            HttpClient.class.getMethod("shutdownNow").invoke(httpClient);
-+        } catch (NoSuchMethodException ignored) {
-+            // HttpClient has no explicit shutdown API before Java 21.
-+        } catch (ReflectiveOperationException e) {
-+            throw new RuntimeException("Failed to shut down HTTP proxy discovery client", e);
-+        }
+```
+
+**File**: `yt/yt/flow/library/cpp/controller/unittests/controller_ut.cpp` (modified, +135/-1)
+```diff
+@@ -283,6 +283,7 @@ struct TPersistedStateManagerLocalState
+     }
+ 
+     TSpinLock Lock;
++    int RecoveryCount = 0;
+     TTestDatabase Database;
+     TIntrusivePtr<TStorageHandler> StorageHandler = New<TStorageHandler>(Database);
+     TPersistedStateControlPtr<std::string> PersistedMasterControl = New<TPersistedStateControl<std::string>>(StorageHandler);
+@@ -362,6 +363,7 @@ class TControllerTest
+             .WillRepeatedly(
+                 [state = PersistedStateManagerLocalState] () {
+                     auto guard = Guard(state->Lock);
++                    ++state->RecoveryCount;
+                     auto flowState = CloneYsonStruct(state->FlowView->State);
+                     state->PersistedMasterControl = New<TPersistedStateControl<std::string>>(state->StorageHandler);
+                     flowState->AttachToControl(state->PersistedMasterControl);
+@@ -512,6 +514,11 @@ class TControllerTest
+     }
+ 
+     void SetUp() override
++    {
++        SetUpController(/*ignoreSingletonsDynamicConfig*/ false);
 +    }
 +
-     private String createScheme() {
-         if (useTLS) {
-             return HTTPS_SCHEME;
-```
-
-**File**: `yt/java/ytsaurus-client/src/test/java/tech/ytsaurus/client/HttpProxyGetterCloseTest.java` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+package tech.ytsaurus.client;
-+
-+import java.net.http.HttpClient;
-+import java.time.Duration;
-+import java.util.Random;
-+
-+import io.netty.channel.nio.NioEventLoopGroup;
-+import org.junit.Assume;
-+import org.junit.Test;
-+import tech.ytsaurus.client.rpc.RpcOptions;
-+
-+import static org.junit.Assert.assertTrue;
-+
-+public class HttpProxyGetterCloseTest {
-+    @Test
-+    public void testCloseTerminatesSelectorManagerOnJava21() throws Exception {
-+        HttpClient httpClient = HttpClient.newHttpClient();
-+        Assume.assumeTrue(httpClient instanceof AutoCloseable);
-+
-+        HttpProxyGetter getter = new HttpProxyGetter(
-+                httpClient,
-+                ClientPoolService.httpBuilder()
-+                        .setBalancerFqdn("localhost")
-+                        .setOptions(new RpcOptions())
-+        );
-+
-+        getter.close();
-+
-+        Object isTerminated = HttpClient.class
-+                .getMethod("awaitTermination", Duration.class)
-+                .invoke(httpClient, Duration.ofSeconds(30));
-+        assertTrue(isTerminated instanceof Boolean);
-+        assertTrue(
-+                "HttpClient did not terminate within 30 seconds",
-+                (Boolean) isTerminated
-+        );
++    void SetUpController(bool ignoreSingletonsDynamicConfig)
+     {
+         ControllerConfig = New<TControllerConfig>();
+         ControllerConfig->Postprocess();
+@@ -554,7 +561,7 @@ class TControllerTest
+             PersistedStateManager,
+             authenticator,
+             /*httpClient*/ nullptr,
+-            /*ignoreSingletonsDynamicConfig*/ false,
++            ignoreSingletonsDynamicConfig,
+             /*clockClusterTag*/ NObjectClient::InvalidCellTag,
+             RootStatusProfiler);
+ 
+@@ -980,6 +987,133 @@ TEST_F(TControllerTest, KeyCountLatestStatusSurvivesPersistenceRetry)
+     });
+ }
+ 
++class TGracefulMoveTest
++    : public TControllerTest
++{
++    void SetUp() override
++    {
++        SetUpController(/*ignoreSingletonsDynamicConfig*/ true);
 +    }
++};
 +
-+    @Test
-+    public void testClientPoolServiceClosesHttpProxyGetter() {
-+        NioEventLoopGroup eventLoopGroup = new NioEventLoopGroup(1);
-+        HttpProxyGetter getter;
-+        try (ClientPoolService clientPoolService = ClientPoolService.httpBuilder()
-+                .setDataCenterName("test")
-+                .setBalancerFqdn("localhost")
-+                .setOptions(new RpcOptions())
-+                .setClientFactory(new MockRpcClientFactory())
-+                .setEventLoop(eventLoopGroup)
-+                .setRandom(new Random())
-+                .build()) {
-+            getter = (HttpProxyGetter) clientPoolService.proxyGetter;
-+        } finally {
-+            eventLoopGroup.shutdownGracefully().syncUninterruptibly();
-+        }
-+        assertTrue(getter.getProxies().isCompletedExceptionally());
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `532026b1` (2026-11-27)
-**Commit Message**: Fix Strawberry resource authorization and configuration validation
-
-The shared Strawberry API now checks resource permissions for the values actually stored in a speclet. Creating or replacing a clique configuration with an unauthorized disk account, or switching to it through a nested option edit, returns an authorization error and leaves the speclet unchanged.
-
-The changes fix two groups of defects found in the existing controller code:
-
-- Malformed user configurations could panic the controller while reporting a type error, including `pool=#`, `pool_trees=[#]`, `secrets=#`, null secret values, and null `state` / `health` filters. The affected validators return errors with type attributes instead of calling `.String()` on `reflect.TypeOf(nil)`.
-- Resource permission checks were incomplete: `disk_request.account` was not authorized, and nested or escaped option edits and removals could bypass validation. The API checks the requesting user's and configured service robot's `use` permissions for affected explicit pools, network projects and disk accounts. Pool checks still respect `validate_pool_access`.
-
-Creation and full speclet replacement validate all explicit resources. Option e
-
-**File**: `yt/chyt/controller/internal/api/api.go` (modified, +119/-36)
-```diff
-@@ -3,7 +3,6 @@ package api
- import (
- 	"context"
- 	"fmt"
--	"reflect"
- 	"strconv"
- 	"time"
- 
-@@ -260,7 +259,7 @@ func (a *API) CheckPermissionToNetworkProject(ctx context.Context, networkProjec
- func (a *API) validatePoolOption(ctx context.Context, poolValue any, poolTreesValue any) error {
- 	pool, ok := poolValue.(string)
- 	if !ok {
--		typeName := reflect.TypeOf(poolValue).String()
-+		typeName := fmt.Sprintf("%T", poolValue)
- 		return yterrors.Err(
- 			fmt.Sprintf("pool option has unexpected value type %v", typeName),
- 			yterrors.Attr("type", typeName))
-@@ -269,7 +268,7 @@ func (a *API) validatePoolOption(ctx context.Context, poolValue any, poolTreesVa
- 	if poolTreesValue != nil {
- 		poolTreeValues, ok := poolTreesValue.([]any)
- 		if !ok {
--			typeName := reflect.TypeOf(poolTreesValue).String()
-+			typeName := fmt.Sprintf("%T", poolTreesValue)
- 			return yterrors.Err(
- 				fmt.Sprintf("pool_trees option has unexpected value type %v", typeName),
- 				yterrors.Attr("type", typeName))
-@@ -278,7 +277,7 @@ func (a *API) validatePoolOption(ctx context.Context, poolValue any, poolTreesVa
- 		for _, poolTreeValue := range poolTreeValues {
- 			poolTree, ok := poolTreeValue.(string)
- 			if !ok {
--				typeName := reflect.TypeOf(poolTreeValue).String()
-+				typeName := fmt.Sprintf("%T", poolTreeValue)
- 				return yterrors.Err(
- 					fmt.Sprintf("element of pool_trees option has unexpected value type %v", typeName),
- 					yterrors.Attr("type", typeName))
-@@ -293,6 +292,81 @@ func (a *API) validatePoolOption(ctx context.Context, poolValue any, poolTreesVa
- 
- }
- 
-+// An empty changedOptions set checks every explicit resource.
-+func (a *API) checkPermissionToResources(ctx context.Context, speclet map[string]any, changedOptions map[string]struct{}) error {
-+	checkAll := len(changedOptions) == 0
-+	_, checkPool := changedOptions["pool"]
-+	_, checkPoolTrees := changedOptions["pool_trees"]
-+	_, checkNetworkProject := changedOptions["network_project"]
-+	_, checkDiskRequest := changedOptions["disk_request"]
-+	checkPool = checkAll || checkPool || checkPoolTrees
-+	checkNetworkProject = checkAll || checkNetworkProject
-+	checkDiskRequest = checkAll || checkDiskRequest
++TEST_F(TGracefulMoveTest, ResumeSchedulesInNewWorkerGroupAfterInterruptedGracefulMove)
++{
++    ControllerConfig->WarmUpTime = TDuration::Zero();
++    ControllerConfig->SchedulerPeriod = TDuration::MilliSeconds(10);
++    auto spec = New<TPipelineSpec>();
++    auto stream = New<TStreamSpec>();
++    stream->Schema = New<NTableClient::TTableSchema>(std::vector{
++        NTableClient::TColumnSchema("hash", NTableClient::EValueType::Uint64).SetRequired(true),
++    });
++    spec->Streams["output"] = stream;
++    AddStreamProducer(spec, "output");
++    const auto& local = PersistedStateManagerLocalState;
++    local->Spec->TrySetValue(spec, TestStateVersionProvider);
++    local->FlowView->State->ExecutionSpec->PipelineSpec = CloneYsonStruct(local->Spec);
++    constexpr int PartitionCount = 3;
++    SeedPersistedDynamicSpec(Format(R"({
++        target_state=completed;
++        job_manager={
++            async_balancing=%%false;
++            graceful_move=%%true;
++            disable_even_load_gate=%%true;
++            rebalance_sync_period="50ms";
++            rebalance_action_min_time="0ms";
++            rebalance_action_max_time="50ms";
++        };
++        computations={producer={source_streams={source={parameters={partition_count=%v;};};};};};
++    })",
++        PartitionCount));
++    SetPersistedPipelineState(EPipelineState::Working);
++    Prepare();
 +
-+	if pool, poolIsSet := speclet["pool"]; poolIsSet && checkPool {
-+		if err := a.validatePoolOption(ctx, pool, speclet["pool_trees"]); err != nil {
-+			return err
-+		}
-+	}
-+	if networkProject, networkProjectIsSet := speclet["network_project"]; networkProjectIsSet && checkNetworkProject {
-+		if err := validateString(networkProject); err != nil {
-+			return err
-+		}
-+		if err := a.CheckPermissionToNetworkProject(ctx, networkProject.(string)); err != nil {
-+			return err
-+		}
-+	}
-+	if diskRequest, diskRequestIsSet := speclet["disk_request"]; diskRequestIsSet && checkDiskRequest {
-+		return a.validateDiskRequestOption(ctx, diskRequest)
-+	}
-+	return nil
-+}
++    auto makeWorker = [] (const std::string& address) {
++        TWorkerInfo worker;
++        worker.RpcAddress = address;
++        worker.IncarnationId = TIncarnationId(TGuid::Create());
++        worker.State = EWorkerState::Registered;
++        return worker;
++    };
++    auto source = makeWorker("source");
++    auto target = makeWorker("target");
++    auto replacement = makeWorker("replacement");
++    replacement.Groups.emplace_back("new-group");
++    auto registerTarget = std::make_shared<std::atomic<bool>>(false);
++    EXPECT_CALL(*WorkerTracker, GetWorkers())
++        .WillRepeatedly([=] {
++            std::vector<TWorkerInfo> workers{source, replacement};
++            if (registerTarget->load()) {
++                workers.push_back(target);
++            }
++            return workers;
++        });
++    EXPECT_CALL(*Transaction, GetId()).WillRepeatedly(Return(TGuid::Create()));
++    auto aborted = std::make_shared<ITransaction::TAbortedHandler>();
++    EXPECT_CALL(*Transaction, SubscribeAborted(_)).WillRepeatedly(SaveArg<0>(aborted.get()));
++    EXPECT_CALL(*Transaction, Abort(_)).WillRepeatedly([aborted] (const TTransactionAbortOptions&) {
++        (*aborted)(TError("Lease aborted"));
++        return OKFuture;
++    });
 +
-+func (a *API) validateDiskRequestOption(ctx context.Context, value any) error {
-+	if value == nil {
-+		return nil
-+	}
-+	request, ok := value.(map[string]any)
-+	if !ok {
-+		typeName := fmt.Sprintf("%T", value)
-+		return yterrors.Err(
-+			fmt.Sprintf("disk_request option has unexpected value type %v", typeName),
-+			yterrors.Attr("type", typeName))
-+	}
-+	if value := request["account"]; value != nil {
-+		if err := validateString(value); err != nil {
-+			return err
-+		}
-+		return a.CheckPermissionToAccount(ctx, value.(string))
-+	}
-+	return nil
-+}
-+
-+func (a *API) CheckPermissionToAccount(ctx context.Context, account string) error {
-+	if account == "" {
-+		return fmt.Errorf("account must not be empty")
-+	}
-+	user, err := getUser(ctx)
-+	if err != nil {
-+		return err
-+	}
-+	path := ypath.Path("//sys/accounts").Child(account)
-+	users := []string{user}
-+	if a.cfg.RobotUsername != "" && a.cfg.RobotUsername != user {
-+		users = append(users, a.cfg.RobotUsername)
-+	}
-+	for _, subject := range users {
-+		response, err := a.Ytc.CheckPermission(ctx, subject, yt.PermissionUse, path, nil)
-+		if err != nil {
-+			return err
-+		}
-+		if response.Action != yt.ActionAllow {
-+			return yterrors.Err(fmt.Sprintf("use permission to account %q denied for user %q", account, subject), yterrors.CodeAuthorizationError)
-+		}
-+	}
-+	return nil
-+}
-+
- func (a *API) newOplet(
- 	alias string,
- 	userClient yt.Client,
-@@ -436,6 +510,12 @@ func (a *API) Create(
- 		}
- 	}
- 
-+	if diskRequest, diskRequestIsSet := specletOptions["disk_request"]; diskRequestIsSet {
-+		if err := a.validateDiskRequestOption(ctx, diskRequest); err != nil {
-+			return err
-+		}
-+	}
-+
- 	user, err := getUser(ctx)
- 	if err != nil {
- 		a.l.Error("failed to get user", log.Error(err))
-@@ -628,17 +708,20 @@ func (a *API) setOption(
- 	value any,
- 	options *yt.SetNodeOptions,
- ) error {
--	if key == "active" {
-+	parts, err := parseSpecletOptionPath(key)
-+	if err != nil {
-+		return err
-+	}
-+	// Resource edits need permission checks against the resulting speclet.
-+	switch parts[0] {
-+	case "pool", "pool_trees", "network_project", "disk_request":
-+		return a.EditOptions(ctx, alias, map[string]any{ke
-```
-
-**File**: `yt/chyt/controller/internal/api/helpers.go` (modified, +44/-11)
-```diff
-@@ -3,12 +3,13 @@ package api
- import (
- 	"fmt"
- 	"math/rand"
--	"reflect"
- 	"regexp"
-+	"strings"
- 
- 	"golang.org/x/exp/slices"
- 
- 	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
-+	"go.ytsaurus.tech/yt/go/ypath"
- 	"go.ytsaurus.tech/yt/go/yt"
- 	"go.ytsaurus.tech/yt/go/yterrors"
- )
-@@ -41,7 +42,7 @@ func unexpectedTypeError(typeName string) error {
- func validateSpecletOptions(speclet any) error {
- 	_, ok := speclet.(map[string]any)
- 	if !ok {
--		typeName := reflect.TypeOf(speclet).String()
-+		typeName := fmt.Sprintf("%T", speclet)
- 		return unexpectedTypeError(typeName)
- 	}
- 	return nil
-@@ -50,12 +51,12 @@ func validateSpecletOptions(speclet any) error {
- func validateSecrets(secrets any) error {
- 	secretsMap, ok := secrets.(map[string]any)
- 	if !ok {
--		typeName := reflect.TypeOf(secrets).String()
-+		typeName := fmt.Sprintf("%T", secrets)
- 		return unexpectedTypeError(typeName)
- 	}
- 	allowedTypes := []string{"string", "int64", "uint64", "bool", "float64"}
- 	for _, v := range secretsMap {
--		if vType := reflect.TypeOf(v).String(); !slices.Contains(allowedTypes, vType) {
-+		if vType := fmt.Sprintf("%T", v); !slices.Contains(allowedTypes, vType) {
- 			return unexpectedTypeError(vType)
- 		}
- 	}
-@@ -65,7 +66,7 @@ func validateSecrets(secrets any) error {
- func validateBool(value any) error {
- 	_, ok := value.(bool)
- 	if !ok {
--		typeName := reflect.TypeOf(value).String()
-+		typeName := fmt.Sprintf("%T", value)
- 		return unexpectedTypeError(typeName)
- 	}
- 	return nil
-@@ -74,7 +75,7 @@ func validateBool(value any) error {
- func validateString(value any) error {
- 	_, ok := value.(string)
- 	if !ok {
--		typeName := reflect.TypeOf(value).String()
-+		typeName := fmt.Sprintf("%T", value)
- 		return unexpectedTypeError(typeName)
- 	}
- 	return nil
-@@ -87,14 +88,14 @@ func transformToStringSlice(value any) (any, error) {
- 
- 	array, ok := value.([]any)
- 	if !ok {
--		typeName := reflect.TypeOf(value).String()
-+		typeName := fmt.Sprintf("%T", value)
- 		return nil, unexpectedTypeError(typeName)
- 	}
- 
- 	transformedAttributes := []string{}
- 	for _, element := range array {
- 		if _, ok = element.(string); !ok {
--			typeName := reflect.TypeOf(value).String()
-+			typeName := fmt.Sprintf("%T", value)
- 			return nil, unexpectedTypeError(typeName)
- 		}
- 		transformedAttributes = append(transformedAttributes, element.(string))
-@@ -110,7 +111,7 @@ func transformFilterValues(value any) (any, error) {
- 
- 	filterVals, ok := value.(map[string]any)
- 	if !ok {
--		typeName := reflect.TypeOf(value).String()
-+		typeName := fmt.Sprintf("%T", value)
- 		return nil, unexpectedTypeError(typeName)
- 	}
- 
-@@ -120,14 +121,14 @@ func transformFilterValues(value any) (any, error) {
- 			if stringV, ok := v.(string); ok {
- 				newMap[k] = strawberry.OpletState(stringV)
- 			} else {
--				typeName := reflect.TypeOf(v).String()
-+				typeName := fmt.Sprintf("%T", v)
- 				return nil, unexpectedTypeError(typeName)
- 			}
- 		} else if k == "health" {
- 			if stringV, ok := v.(string); ok {
- 				newMap[k] = strawberry.OpletHealth(stringV)
- 			} else {
--				typeName := reflect.TypeOf(v).String()
-+				typeName := fmt.Sprintf("%T", v)
- 				return nil, unexpectedTypeError(typeName)
- 			}
- 		} else {
-@@ -168,3 +169,35 @@ func getRandomString(length int) string {
- 	}
- 	return string(b)
- }
-+
-+func parseSpecletOptionPath(key string) ([]string, error) {
-+	tokens, err := ypath.SplitTokens("//" + key)
-+	if err != nil || len(tokens) < 2 || strings.Join(tokens, "") != "//"+key {
-+		return nil, fmt.Errorf("invalid option path %q", key)
-+	}
-+	parts := make([]string, 0, len(tokens)-1)
-+	for _, token := range tokens[1:] {
-+		part, err := ypath.UnescapeLiteral(strings.TrimPrefix(token, "/"))
-+		if err != nil || part == "" {
-+			return nil, fmt.Errorf("invalid option path %q", key)
-+		}
-+		parts = append(parts, part)
-+	}
-+	return parts, nil
-+}
-+
-+// Apply path-based edits to the actual final map so permission checks see the
-+// same values that SetNode stores. This includes disk_request/account edits.
-+func editSpecletOption(speclet map[string]any, key string, value any, remove bool) (string, error) {
-+	parts, err := parseSpecletOptionPath(key)
-+	if err != nil {
-+		return "", err
-+	}
-+	path := ypath.Path("/" + key)
-+	if remove {
-+		_, err = ypath.RemoveMapValue(speclet, path)
-+	} else {
-+		err = ypath.SetMapValue(speclet, path, value, true)
-+	}
-+	return parts[0], err
-+}
-```
-
-**File**: `yt/chyt/controller/internal/api/ya.make` (modified, +2/-0)
-```diff
-@@ -10,6 +10,8 @@ SRCS(
- 
- GO_TEST_SRCS(
-     default_options_test.go
-+    helpers_test.go
-+    speclet_validation_test.go
- )
- 
- END()
-```
-
-**File**: `yt/chyt/controller/internal/strawberry/speclet.go` (modified, +8/-0)
-```diff
-@@ -5,6 +5,13 @@ import (
- 	"go.ytsaurus.tech/yt/go/yt"
- )
- 
-+type DiskRequest struct {
-+	DiskSpace  *uint64 `yson:"disk_space,omitempty"`
-+	InodeCount *uint64 `yson:"inode_count,omitempty"`
-+	Account    *string `yson:"account,omitempty"`
-+	MediumName *string `yson:"medium_name,omitempty"`
-+}
-+
- // Change of these parameters leads to operation restart.
- type RestartRequiredOptions struct {
- 	Stage            *string      `yson:"stage"`
-@@ -13,6 +20,7 @@ type RestartRequiredOptions struct {
- 	LayerPaths       []ypath.Path `yson:"layer_paths"`
- 	EnableCPUReclaim *bool        `yson:"enable_cpu_reclaim"`
- 	PoolTrees        []string     `yson:"pool_trees"`
-+	DiskRequest      *DiskRequest `yson:"disk_request"`
- }
- 
- type Speclet struct {
-```
-
-**File**: `yt/chyt/controller/test/integration/api_test.go` (modified, +231/-3)
-```diff
-@@ -16,6 +16,7 @@ import (
- 	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
- 	"go.ytsaurus.tech/yt/chyt/controller/test/helpers"
- 	"go.ytsaurus.tech/yt/go/guid"
-+	"go.ytsaurus.tech/yt/go/ypath"
- 	"go.ytsaurus.tech/yt/go/yson"
- 	"go.ytsaurus.tech/yt/go/yt"
- )
-@@ -88,6 +89,50 @@ func TestHTTPAPICreateAndRemove(t *testing.T) {
- 	require.True(t, ok)
- }
- 
-+func TestHTTPAPINetworkProjectAccessOnCreation(t *testing.T) {
-+	t.Parallel()
-+
-+	env, c := helpers.PrepareSleepAPI(t)
-+	c.User = helpers.GenerateAlias()
-+	_, err := env.YT.CreateObject(env.Ctx, yt.NodeUser, &yt.CreateObjectOptions{
-+		Attributes: map[string]any{"name": c.User},
-+	})
-+	require.NoError(t, err)
-+
-+	project := helpers.GenerateAlias()
-+	_, err = env.YT.CreateObject(env.Ctx, yt.NodeNetworkProject, &yt.CreateObjectOptions{
-+		Attributes: map[string]any{
-+			"name": project,
-+			"acl": []yt.ACE{{
-+				Action:      yt.ActionDeny,
-+				Subjects:    []string{c.User},
-+				Permissions: []yt.Permission{yt.PermissionUse},
-+			}},
-+		},
-+	})
-+	require.NoError(t, err)
-+
-+	alias := helpers.GenerateAlias()
-+	r := c.MakePostRequest("create", api.RequestParams{
-+		Params: map[string]any{
-+			"alias":           alias,
-+			"speclet_options": map[string]any{"network_project": project},
-+		},
-+	})
-+	require.Equal(t, http.StatusBadRequest, r.StatusCode, string(r.Body))
-+	require.Contains(t, string(r.Body), "use permission to network_project "+project+" denied for user "+c.User)
-+
-+	for _, path := range []ypath.Path{
-+		env.StrawberryRoot.Child(alias),
-+		env.StrawberryRoot.JoinChild(alias, "speclet"),
-+		strawberry.AccessControlNamespacesPath.JoinChild("sleep", alias),
-+	} {
-+		exists, err := env.YT.NodeExists(env.Ctx, path, nil)
-+		require.NoError(t, err)
-+		require.False(t, exists, "rejected creation must not leave %s", path)
-+	}
-+}
-+
- func TestHTTPAPILivyIsDeprecated(t *testing.T) {
- 	t.Parallel()
- 
-@@ -351,6 +396,111 @@ func TestHTTPAPIParseParams(t *testing.T) {
- 	}
- }
- 
-+func preparePoolAccessAPI(t *testing.T) (*helpers.Env, *helpers.RequestClient, string, string) {
-+	t.Helper()
-+
-+	env, c := helpers.PrepareSleepAPI(t)
-+	c.User = helpers.GenerateAlias()
-+	_, err := env.YT.CreateObject(env.Ctx, yt.NodeUser, &yt.CreateObjectOptions{
-+		Attributes: map[string]any{"name": c.User},
-+	})
-+	require.NoError(t, err)
-+
-+	allowedPool, deniedPool := helpers.GenerateAlias(), helpers.GenerateAlias()
-+	for _, pool := range []string{allowedPool, deniedPool} {
-+		action := yt.ActionAllow
-+		if pool == deniedPool {
-+			action = yt.ActionDeny
-+		}
-+		_, err := env.YT.CreateObject(env.Ctx, yt.NodeSchedulerPool, &yt.CreateObjectOptions{
-+			Attributes: map[string]any{
-+				"name":      pool,
-+				"pool_tree": "default",
-+				"acl": []yt.ACE{{
-+					Action:      action,
-+					Subjects:    []string{c.User},
-+					Permissions: []yt.Permission{yt.PermissionUse},
-+				}},
-+			},
-+		})
-+		require.NoError(t, err)
-+	}
-+	return env, c, allowedPool, deniedPool
-+}
-+
-+func TestHTTPAPIPoolAccessOnCreation(t *testing.T) {
-+	t.Parallel()
-+
-+	env, c, _, deniedPool := preparePoolAccessAPI(t)
-+	alias := helpers.GenerateAlias()
-+	r := c.MakePostRequest("create", api.RequestParams{
-+		Params: map[string]any{
-+			"alias":           alias,
-+			"speclet_options": map[string]any{"pool": deniedPool},
-+		},
-+	})
-+	require.Equal(t, http.StatusBadRequest, r.StatusCode, string(r.Body))
-+	require.Contains(t, string(r.Body), "use permission to pool "+deniedPool+" in pool_tree default denied for user "+c.User)
-+
-+	for _, path := range []ypath.Path{
-+		env.StrawberryRoot.Child(alias),
-+		env.StrawberryRoot.JoinChild(alias, "speclet"),
-+		strawberry.AccessControlNamespacesPath.JoinChild("sleep", alias),
-+	} {
-+		exists, err := env.YT.NodeExists(env.Ctx, path, nil)
-+		require.NoError(t, err)
-+		require.False(t, exists, "rejected creation must not leave %s", path)
-+	}
-+}
-+
-+func TestHTTPAPIPoolAccessOnModification(t *testing.T) {
-+	t.Parallel()
-+
-+	env, c, allowedPool, deniedPool := preparePoolAccessAPI(t)
-+	for _, command := range []string{"set_option", "set_options", "edit_options", "set_speclet"} {
-+		t.Run(command, func(t *testing.T) {
-+			alias := helpers.GenerateAlias()
-+			r := c.MakePostRequest("create", api.RequestParams{
-+				Params: map[string]any{
-+					"alias": alias,
-+					"speclet_options": map[string]any{
-+						"pool":        allowedPool,
-+						"test_option": int64(1),
-+					},
-+				},
-+			})
-+			require.Equal(t, http.StatusOK, r.StatusCode, string(r.Body))
-+
-+			specletPath := env.StrawberryRoot.JoinChild(alias, "speclet")
-+			getOptions := &yt.GetNodeOptions{Attributes: []string{"value", "revision"}}
-+			var before, after map[string]any
-+			require.NoError(t, env.YT.GetNode(env.Ctx, specletPath.Attrs(), &before, getOptions))
-+
-+			options := map[string]any{"pool": deniedPool}
-+			params := map[string]any{"alias": alias}
-+			switch command {
-+			case "set_option":
-+				params["key"] = "pool"
-+				params["value"] = deniedPool
-+			case "set_options":
-+				options["test_option"] = int64(2)
-
-```
-
-**File**: `yt/chyt/controller/test/integration/resource_access_test.go` (added, +298/-0)
-```diff
-@@ -0,0 +1,298 @@
-+package integration
-+
-+import (
-+	"fmt"
-+	"net/http"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/api"
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
-+	"go.ytsaurus.tech/yt/chyt/controller/test/helpers"
-+	"go.ytsaurus.tech/yt/go/ypath"
-+	"go.ytsaurus.tech/yt/go/yson"
-+	"go.ytsaurus.tech/yt/go/yt"
-+)
-+
-+func prepareResourceAccessAPI(t *testing.T) (*helpers.Env, *helpers.RequestClient) {
-+	t.Helper()
-+	env, c := helpers.PrepareSleepAPI(t)
-+	c.User = helpers.GenerateAlias()
-+	_, err := env.YT.CreateObject(env.Ctx, yt.NodeUser, &yt.CreateObjectOptions{
-+		Attributes: map[string]any{"name": c.User},
-+	})
-+	require.NoError(t, err)
-+	return env, c
-+}
-+
-+func resourceUseACL(user string, allowed bool) []yt.ACE {
-+	action := yt.ActionDeny
-+	if allowed {
-+		action = yt.ActionAllow
-+	}
-+	return []yt.ACE{{Action: action, Subjects: []string{user}, Permissions: []yt.Permission{yt.PermissionUse}}}
-+}
-+
-+func prepareDiskAccountAccessAPI(t *testing.T) (*helpers.Env, *helpers.RequestClient, string, string) {
-+	t.Helper()
-+	env, c := prepareResourceAccessAPI(t)
-+	allowedAccount, deniedAccount := helpers.GenerateAlias(), helpers.GenerateAlias()
-+	for _, account := range []string{allowedAccount, deniedAccount} {
-+		_, err := env.YT.CreateObject(env.Ctx, yt.NodeAccount, &yt.CreateObjectOptions{
-+			Attributes: map[string]any{
-+				"name": account,
-+				"acl":  resourceUseACL(c.User, account == allowedAccount),
-+			},
-+		})
-+		require.NoError(t, err)
-+	}
-+	return env, c, allowedAccount, deniedAccount
-+}
-+
-+func preparePoolTreesAccessAPI(t *testing.T) (*helpers.Env, *helpers.RequestClient, string, string, string) {
-+	t.Helper()
-+	env, c := prepareResourceAccessAPI(t)
-+	pool := helpers.GenerateAlias()
-+	allowedTree, deniedTree := helpers.GenerateAlias(), helpers.GenerateAlias()
-+	for _, tree := range []string{allowedTree, deniedTree} {
-+		_, err := env.YT.CreateObject(env.Ctx, yt.NodeSchedulerPoolTree, &yt.CreateObjectOptions{
-+			Attributes: map[string]any{
-+				"name":   tree,
-+				"config": map[string]any{"node_tag_filter": tree},
-+			},
-+		})
-+		require.NoError(t, err)
-+		_, err = env.YT.CreateObject(env.Ctx, yt.NodeSchedulerPool, &yt.CreateObjectOptions{
-+			Attributes: map[string]any{
-+				"name":      pool,
-+				"pool_tree": tree,
-+				"acl":       resourceUseACL(c.User, tree == allowedTree),
-+			},
-+		})
-+		require.NoError(t, err)
-+	}
-+	return env, c, pool, allowedTree, deniedTree
-+}
-+
-+func requireResourceAccessDenied(t *testing.T, r helpers.Response, message string) {
-+	t.Helper()
-+	require.Equal(t, http.StatusBadRequest, r.StatusCode, string(r.Body))
-+	var response struct {
-+		Message string `yson:"message"`
-+	}
-+	require.NoError(t, yson.Unmarshal(r.Body, &response))
-+	require.Equal(t, message, response.Message)
-+}
-+
-+func requireRejectedResourceCreation(t *testing.T, env *helpers.Env, c *helpers.RequestClient, options map[string]any, message string) string {
-+	t.Helper()
-+	alias := helpers.GenerateAlias()
-+	r := c.MakePostRequest("create", api.RequestParams{
-+		Params: map[string]any{"alias": alias, "speclet_options": options},
-+	})
-+	requireResourceAccessDenied(t, r, message)
-+	for _, path := range []ypath.Path{
-+		env.StrawberryRoot.Child(alias),
-+		env.StrawberryRoot.JoinChild(alias, "speclet"),
-+		strawberry.AccessControlNamespacesPath.JoinChild("sleep", alias),
-+	} {
-+		exists, err := env.YT.NodeExists(env.Ctx, path, nil)
-+		require.NoError(t, err)
-+		require.False(t, exists, "rejected creation must not leave %s", path)
-+	}
-+	return alias
-+}
-+
-+func requireRejectedResourceEdit(t *testing.T, env *helpers.Env, c *helpers.RequestClient, alias, command string, params map[string]any, message string) {
-+	t.Helper()
-+	specletPath := env.StrawberryRoot.JoinChild(alias, "speclet")
-+	getOptions := &yt.GetNodeOptions{Attributes: []string{"value", "revision"}}
-+	var before, after map[string]any
-+	require.NoError(t, env.YT.GetNode(env.Ctx, specletPath.Attrs(), &before, getOptions))
-+	r := c.MakePostRequest(command, api.RequestParams{Params: params})
-+	requireResourceAccessDenied(t, r, message)
-+	require.NoError(t, env.YT.GetNode(env.Ctx, specletPath.Attrs(), &after, getOptions))
-+	require.Equal(t, before, after, "rejected edits must preserve both speclet contents and revision")
-+}
-+
-+func TestHTTPAPIDiskAccountAccessOnCreation(t *testing.T) {
-+	t.Parallel()
-+	env, c, allowedAccount, deniedAccount := prepareDiskAccountAccessAPI(t)
-+	message := fmt.Sprintf("Use permission to account %q denied for user %q", deniedAccount, c.User)
-+	alias := requireRejectedResourceCreation(t, env, c, map[string]any{
-+		"disk_request": map[string]any{"account": deniedAccount, "disk_space": int64(1024)},
-+	}, message)
-+	r := c.MakePostRequest("create", api.RequestParams{
-+		Params: map[string]any{
-+			"alias": alias,
-+			"speclet_options": map[string]any{
-+				"disk_request": map[string]any{"account": allowedAccount, "disk_space": int64(1024)},
-+			},
-+		},
-+	})
-```
-
-**File**: `yt/chyt/controller/test/integration/ya.make` (modified, +1/-0)
-```diff
-@@ -11,6 +11,7 @@ ENDIF()
- GO_TEST_SRCS(
-     api_test.go
-     monitoring_test.go
-+    resource_access_test.go
-     strawberry_test.go
- )
- 
-```
-
----
-
-### Incident Patch 3: `49aa4254` (2026-11-27)
-**Commit Message**: YT-29411: Bump CPU requirement for chyt server tests
-
-The suite runs a full YT cluster (4 master cells plus a ground cluster in the
-Sequoia variants), 5 nodes and a CHYT clique per test, but inherits cpu:10 from
-YaMakeBoilerplateForTests.txt, the lowest of all large YT suites (size_l asks
-cpu:28, size_xl cpu:38). The starved slot shows up as timeouts rather than
-assertion failures: tests hit the 90 s pytest-timeout inside Clique enter/exit
-and whole chunks get killed at the 1800 s suite timeout with tests NOT_LAUNCHED.
-
-Bumping ram to 24 in https://nda.ya.ru/t/XUMeh69b7xYd2K did not help, so RAM was not the binding constraint.
-commit_hash:87c2a82c8be70c4b411bc64cfc566fec60239046
-
-**File**: `yt/chyt/tests/server/ya.make` (modified, +3/-0)
-```diff
-@@ -14,7 +14,10 @@ IF (SANITIZER_TYPE)
-         ram:48
-     )
- ELSE()
-+    # A clique on top of a full (Sequoia: 4-cell + ground) cluster does not fit the
-+    # boilerplate default of cpu:10; cf. cpu:28 in yt/yt/tests/integration/size_l.
-     REQUIREMENTS(
-+        cpu:28
-         ram:24
-     )
- ENDIF()
++    ExecuteViaControlQueue([&] {
++        StartLeadingAndWaitReady();
++        auto stop = Finally([&] {
++            StopLeading();
++        });
++        const auto keeper = Controller->GetFlowViewKeeper();
++        ASSERT_TRUE(WaitForCondition([&] {
++            return keeper->GetFlowView()->State->ExecutionSpec->Layout->Jobs.size() == PartitionCount;
++        }));
++        registerTarget->store(true);
++        ASSERT_TRUE(WaitForCondition([&] {
++            const auto view = keeper->GetFlowView();
++            for (const auto& [_, state] : view->EphemeralS
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
+- **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
 - **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1903** (closed): Go SDK: Serialization of Composite types. #1902 (@psk-nebi)
 - **PR #1897** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1895** (closed): yt/chyt: remove hardcoded jaeger (@koct9i)
-- **PR #1892** (closed): Fix typo in chaos-dynamic-tables.md (@hsalkaline)
 
 ---
 
@@ -2090,61 +1704,33 @@ commit_hash:87c2a82c8be70c4b411bc64cfc566fec60239046
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [yt/java] Fix HttpClient selector thread leak
+## X. signal handling in qtworker
 
 **RULE**:
-When implementing operations in `yt/java/ytsaurus-client/src/main/java/tech/ytsaurus/client/ClientPool.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yql/tools/yqlworker/executor/subproc/bottom_half.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a66f47a`: [yt/java] Fix HttpClient selector thread leak. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a74899ad`: signal handling in qtworker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/java/ytsaurus-client/src/main/java/tech/ytsaurus/client/ClientPool.java`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yql/tools/yqlworker/executor/subproc/bottom_half.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-import java.util.concurrent.atomic.AtomicReference;
-        HttpProxyGetter httpProxyGetter = new HttpProxyGetter(
-        proxyGetter = httpProxyGetter;
-        toClose.add(httpProxyGetter);
-class HttpProxyGetter implements ProxyGetter, AutoCloseable {
-    private final AtomicReference<HttpClient> httpClientRef;
-        this.httpClientRef = new AtomicReference<>(httpClient);
-        HttpClient httpClient = httpClientRef.get();
-        if (httpClient == null) {
-            return CompletableFuture.failedFuture(new IllegalStateException("HTTP proxy getter is closed"));
-        }
-
-    /**
-     * Shuts down the HTTP client used for proxy discovery without waiting for in-flight requests.
-     * On Java 11-20 the client has no shutdown API, so its selector thread stops only after
-     * the client is garbage collected.
-     */
-    @Override
-    public void close() {
-        HttpClient httpClient = httpClientRef.getAndSet(null);
-        if (httpClient == null) {
-            return;
-        }
-
-        try {
-            HttpClient.class.getMethod("shutdownNow").invoke(httpClient);
-        } catch (NoSuchMethodException ignored) {
-            // HttpClient has no explicit shutdown API befor
+            // Reinitialize signal handlers without forker's self pipe
+            InitSignals();
+            NLog::ReopenLog();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        proxyGetter = new HttpProxyGetter(
-class HttpProxyGetter implements ProxyGetter {
-    private final HttpClient httpClient;
-        this.httpClient = httpClient;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a66f47a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a74899ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

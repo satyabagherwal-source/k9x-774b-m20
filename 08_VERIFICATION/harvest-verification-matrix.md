@@ -14687,3 +14687,6 @@
 | `CYCLE-20261130-IYVJ` | `2026-11-30T17:27:03.439Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`b97d436d...`) |
 | `CYCLE-20261130-IZ3L` | `2026-11-30T17:27:03.729Z` | `graphprotocol/graph-node` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11401` | Yes (`d52e6d8a...`) |
 | `CYCLE-20261130-J2ZW` | `2026-11-30T17:27:08.780Z` | `amir1376/ab-download-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11402` | Yes (`546f12eb...`) |
+| `CYCLE-20261130-V252` | `2026-11-30T17:36:27.542Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`7566d876...`) |
+| `CYCLE-20261130-VA91` | `2026-11-30T17:36:38.053Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11403` | Yes (`6590e845...`) |
+| `CYCLE-20261130-VEQC` | `2026-11-30T17:36:43.860Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11404` | Yes (`27f1d61d...`) |

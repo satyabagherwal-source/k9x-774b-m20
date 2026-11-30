@@ -14720,3 +14720,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-11-30T17:27:03.444Z |
 | `learn-github-graphprotocol-graph-node` | `https://github.com/graphprotocol/graph-node` | `b87b4c0c` | Multi-dimensional audit evidence | 2026-11-30T17:27:03.735Z |
 | `learn-github-amir1376-ab-download-manager` | `https://github.com/amir1376/ab-download-manager` | `1b5bd27a` | Multi-dimensional audit evidence | 2026-11-30T17:27:08.785Z |
+| `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T17:36:27.547Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `3544ff12` | Multi-dimensional audit evidence | 2026-11-30T17:36:38.057Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `b0af7dad` | Multi-dimensional audit evidence | 2026-11-30T17:36:43.864Z |

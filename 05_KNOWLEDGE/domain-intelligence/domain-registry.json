@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T17:27:16.026Z",
+  "last_updated": "2026-11-30T17:36:52.121Z",
   "total_records": 3018,
   "domains": {
     "A": {
@@ -16556,8 +16556,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants.md",
       "repository": "Qwen/Qwen3-8B",
-      "content_hash": "4b0eb2fe9fec5a451ba3d47d2727a6babf12cbf1fb01559c812a4cd312cc8508",
-      "created_at": "2026-11-27T00:58:50.319Z"
+      "content_hash": "54415cd70e1101f5082b5d0eae5270832a4be83fcb1da0e869bfe4330bb61574",
+      "created_at": "2026-11-30T17:36:27.836Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants",
@@ -16616,8 +16616,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8b-lear.md",
       "repository": "hf-qwen-qwen3-8b-learnings",
-      "content_hash": "0518efb63f256a68db9896451c7657e950a682140d1596ead0ba592a2eb33fcb",
-      "created_at": "2026-11-27T00:59:09.002Z"
+      "content_hash": "9526db27974ecea3f9151ded502156d3e6abbd9c56775b83c7d300f95b082182",
+      "created_at": "2026-11-30T17:36:47.970Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants",
@@ -18434,8 +18434,8 @@
       "title": "Architecture Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ytsaurus-ytsaurus-architecture-intelligence-ytsaurus-ytsaurus-core-invariants.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "888e0e89a5d304ce00c1f5b6e9c7c4b5ff485535d4358c4a0a6f296f37de7d68",
-      "created_at": "2026-11-28T01:35:40.497Z"
+      "content_hash": "2e94906a779e0d407f5699b321845a64bcbc9ee089b189cb14d9febff4f53960",
+      "created_at": "2026-11-30T17:36:44.410Z"
     },
     "DOM-D-CC7591B7": {
       "record_id": "DOM-D-CC7591B7",
@@ -18503,8 +18503,8 @@
       "title": "Architecture Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ytsaurus-ytsaurus-learnings-architecture-intelligence-ytsaurus-ytsaurus-learning.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "bf0a382e220e8d3e5d1ba084f4b0c4c3f27f877b9593d2ae3374067b5a869d84",
-      "created_at": "2026-11-19T02:56:56.216Z"
+      "content_hash": "b01cd68654f2a3f69c22382b8e9f037908e4ea93793019472d7a245492393e63",
+      "created_at": "2026-11-30T17:36:52.121Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-ggu",
@@ -41361,8 +41361,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "52b47a9850e842a8a6f7f54109088ea456e84865cb943d3966f45114eb0d439f",
-      "created_at": "2026-11-25T04:15:56.307Z"
+      "content_hash": "814f910efdb80d284f39c9cd3389b6f9565b787ff95c641326d5a7750c3a8847",
+      "created_at": "2026-11-30T17:36:38.721Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -41370,8 +41370,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "c0812578755bcac077c0f941e62b28189c872cfaa1fe565647972938389c5bfb",
-      "created_at": "2026-11-25T04:16:03.101Z"
+      "content_hash": "93a357d84096bd94bd59997b8cfe232f0f7a56d65fa10b6b12d909b985c16b30",
+      "created_at": "2026-11-30T17:36:50.721Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",
