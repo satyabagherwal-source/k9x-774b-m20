@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T06:18:32.746Z",
+  "last_updated": "2026-11-30T06:27:31.041Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -665,14 +665,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-      "content_hash": "79765fe6b3baca1d15e155c407c3294e36780859a082c043810007244eac050d",
-      "verified_at": "2026-11-26T15:02:09.942Z",
+      "content_hash": "503850564dee2b9e51cf9057964f6a7451abd44beedb25d4f4dfa92340c25353",
+      "verified_at": "2026-11-30T06:27:31.041Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T15:02:09.942Z"
+      "last_updated": "2026-11-30T06:27:31.041Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Pro-RL": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",

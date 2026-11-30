@@ -14578,3 +14578,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-11-30T06:18:22.343Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `91ebea8f` | Multi-dimensional audit evidence | 2026-11-30T06:18:25.301Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `ad12135d` | Multi-dimensional audit evidence | 2026-11-30T06:18:32.736Z |
+| `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-30T06:27:31.033Z |

@@ -14545,3 +14545,4 @@
 | `CYCLE-20261130-N18H` | `2026-11-30T06:18:22.337Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`03a43b29...`) |
 | `CYCLE-20261130-N3IO` | `2026-11-30T06:18:25.296Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11335` | Yes (`480bf721...`) |
 | `CYCLE-20261130-N998` | `2026-11-30T06:18:32.732Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 1692` | Yes (`020188a4...`) |
+| `CYCLE-20261130-YSLW` | `2026-11-30T06:27:31.028Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`50385056...`) |
