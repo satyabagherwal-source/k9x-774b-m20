@@ -685,8 +685,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef",
     "sourceVersion": "hf-cloudflare-clef",
     "license": "Open-Source",
-    "contentHash": "035da65b790b8ba555a804a670f314b7a09562653fc174ae188fd801ad9c22b5",
-    "lastHarvestedAt": "2026-11-26T17:06:12.938Z",
+    "contentHash": "74a10c5ed0b0dc579b06e5218a04eee7db08761875a8b17f42bde13fb90cc9c2",
+    "lastHarvestedAt": "2026-11-30T08:08:27.181Z",
     "learningId": "learn-huggingface-cloudflare-clef"
   },
   "hf-cloudflare-clef-flash": {

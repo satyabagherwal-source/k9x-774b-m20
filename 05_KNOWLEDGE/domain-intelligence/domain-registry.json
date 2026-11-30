@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T07:54:39.824Z",
+  "last_updated": "2026-11-30T08:08:32.629Z",
   "total_records": 2998,
   "domains": {
     "A": {
@@ -8813,8 +8813,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "ade750b4be46c7761dcf9533a09f97f5671de7a8917aee6123227d2592b06559",
-      "created_at": "2026-11-30T07:45:34.666Z"
+      "content_hash": "931065cf53d80547ce8cdeb890d92d0be1ee39faeadff7b0532b0933bc26a4d7",
+      "created_at": "2026-11-30T08:08:32.629Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9731,8 +9731,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "187a66067c846edafef49e083bda11f99a38b6b801c1b44133bcbf9625abfd8a",
-      "created_at": "2026-11-30T07:16:38.513Z"
+      "content_hash": "b936c860e98bb0b3f501f1becba620315edbbf7bc5b5097aa68e8aa80ae53caf",
+      "created_at": "2026-11-30T08:08:31.469Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11144,8 +11144,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-research-knowledge-intelligence-cloudflare-clef-core-invarian.md",
       "repository": "Cloudflare/clef",
-      "content_hash": "4343c8a7281fd408c6b0e9da70ec699a3d7623b1f2093bf251d4f57374733cfa",
-      "created_at": "2026-11-26T17:06:13.154Z"
+      "content_hash": "0f297af948b700a1fbbaef09239109753fe83829d2b6916c5f37eb2d7120f2fa",
+      "created_at": "2026-11-30T08:08:27.430Z"
     },
     "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -11213,8 +11213,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-learnings-research-knowledge-intelligence-hf-cloudflare-clef-.md",
       "repository": "hf-cloudflare-clef-learnings",
-      "content_hash": "41892869152b158fb1571af7acb04d405f361b572d31d672d241d97be25969d5",
-      "created_at": "2026-11-26T17:06:28.856Z"
+      "content_hash": "1a54bb10ed3dd2ef39b122a1b3e48369bebd587c0ca3b975902103f230c4ed63",
+      "created_at": "2026-11-30T08:08:30.634Z"
     },
     "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants",
