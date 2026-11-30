@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T21:27:01.652Z",
+  "updated_at": "2026-11-30T21:36:36.997Z",
   "stats": {
-    "total_discovered": 11888,
-    "approved_pending_harvest": 11287,
+    "total_discovered": 11891,
+    "approved_pending_harvest": 11290,
     "harvested_count": 0,
     "rejected_count": 601,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11317,
+      "COMMUNITY_AND_EXPERT": 11320,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -257358,6 +257358,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kube-rs-kube-learnings.md",
         "fileName": "kube-rs-kube-learnings.md"
+      }
+    },
+    "SRC-3D6C01130EA3": {
+      "id": "SRC-3D6C01130EA3",
+      "url": "https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features",
+      "title": "https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T21:36:36.618Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-FE5C31CC1BF1": {
+      "id": "SRC-FE5C31CC1BF1",
+      "url": "https://static.rust-lang.org/rustup/archive/$%7BRUSTUP_VERSION",
+      "title": "https://static.rust-lang.org/rustup/archive/$%7BRUSTUP_VERSION",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T21:36:36.885Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-4FE5FB4DB7D5": {
+      "id": "SRC-4FE5FB4DB7D5",
+      "url": "https://www.meilisearch.com/docs/learn/configuration/configuring_index_settings",
+      "title": "https://www.meilisearch.com/docs/learn/configuration/configuring_index_settings",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T21:36:36.997Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
       }
     }
   }

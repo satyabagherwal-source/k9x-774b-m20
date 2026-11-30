@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-N3VC",
-    "timestamp": "2026-11-29T03:14:48.024Z",
-    "repository": "speridlabs/idol",
-    "learningId": "learn-huggingface-speridlabs-idol",
-    "contentHash": "8479e3eaa2e0510c574ff731f6e15a7d9c39c1b814f234101bf92f2fc22f838f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-N4PW",
-    "timestamp": "2026-11-29T03:14:49.124Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "5ad044eaf76cf46959a36c6ff7df9793d4d4e42796424d52ff6d5cac8eaaa891",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-N9GD",
-    "timestamp": "2026-11-29T03:14:55.261Z",
-    "repository": "software-mansion/react-native-reanimated",
-    "learningId": "learn-github-software-mansion-react-native-reanimated",
-    "contentHash": "2156caf74841a291fe2709e5ad563d2cb81181edc61fdedffe443f64e9d03e16",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-NEVD",
     "timestamp": "2026-11-29T03:15:02.281Z",
     "repository": "Open-Source-Legal/OpenContracts",
@@ -7490,6 +7445,51 @@
     "repository": "nolabs-ai/nono",
     "learningId": "learn-github-nolabs-ai-nono",
     "contentHash": "6a200092b7788c5d8029c7747908519a6d5b59a4324e0847100694e058d06d91",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-FGEJ",
+    "timestamp": "2026-11-30T21:36:16.075Z",
+    "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
+    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
+    "contentHash": "249bce6bc586ff5008c40ef33cf832f69583d6e3aadcac9dd45a3d236daec4f1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-FND5",
+    "timestamp": "2026-11-30T21:36:25.097Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "88515eb28f36733c72a9c3000de95e70d26432b6791e1e70bf5e4f9709c38529",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-FRF0",
+    "timestamp": "2026-11-30T21:36:30.348Z",
+    "repository": "meilisearch/meilisearch",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "0bb1e55b0b3cb99e6c8e1549754180d6721f1a9b5121df1983ba9641c1cfdbcc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

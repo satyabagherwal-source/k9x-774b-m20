@@ -14763,3 +14763,6 @@
 | `CYCLE-20261130-2NZ6` | `2026-11-30T21:26:19.362Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11441` | Yes (`38441543...`) |
 | `CYCLE-20261130-2QRW` | `2026-11-30T21:26:22.988Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11442` | Yes (`6a200092...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T21:27:01.076Z` | `kube-rs-kube` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AA17AA25` [Domain H] | Yes (`a9f1f2eb...`) |
+| `CYCLE-20261130-FGEJ` | `2026-11-30T21:36:16.075Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`249bce6b...`) |
+| `CYCLE-20261130-FND5` | `2026-11-30T21:36:25.097Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11443` | Yes (`88515eb2...`) |
+| `CYCLE-20261130-FRF0` | `2026-11-30T21:36:30.348Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11444` | Yes (`0bb1e55b...`) |

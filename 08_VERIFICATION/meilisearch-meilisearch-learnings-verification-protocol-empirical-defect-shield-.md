@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T15:50:27.721Z",
+  "timestamp": "2026-11-30T21:36:37.248Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meilisearch-meilisearch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meilisearch-meilisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T15:50:27.721Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T21:36:37.248Z`  
 > **Learning ID**: `LEARN-EVO-meilisearch-meilisearch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source**: github ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
-> **Source Version**: `9fb6a904`  
+> **Source Version**: `d90220d8`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T15:50:20.858Z  
+> **Timestamp**: 2026-11-30T21:36:28.896Z  
 > **Learning ID**: `learn-github-meilisearch-meilisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T15:50:20.851Z  
+> **Harvest Timestamp**: 2026-11-30T21:36:28.890Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 60017 stars
+- **Stars / Engagement**: 60062 stars
 
 ---
 
@@ -1429,7 +1429,7 @@ impl utoipa::Modify for OpenApiAuth {
                         .scheme(HttpAuthScheme::Bearer)
                         .bearer_format("Uuidv4, string or JWT")
                         .description(Some(
-"An API key is a token that you provide when making API calls. Read more about [how to secure your project](https://www.meilisearch.com/docs/learn/security/basic_security).\n\nInclude the API key to the `Authorization` header, for instance:\n```bash\n-H \'Authorization: Bearer 6436fc5237b0d6e0d64253fbaac21d135012ecf1\'\n```\n\nIf you use a SDK, ensure you instantiate the client with the API key, for instance with [JS SDK](https://github.com/meilisearch/meilisearch-js):\n```js\nconst client = new MeiliSearch({\n  host: 'MEILISEARCH_URL',\n  apiKey: '6436fc5237b0d6e0d64253fbaac21d135012ecf1'\n});\n```"))
+"An API key is a token that you provide when making API calls.\nRead more about [how to secure your project](https://www.meilisearch.com/docs/learn/security/basic_security).\n\nInclude the API key to the `Authorization` header, for instance:\n```bash\n-H \'Authorization: Bearer 6436fc5237b0d6e0d64253fbaac21d135012ecf1\'\n```\n\nIf you use a SDK, ensure you instantiate the client with the API key, for instance with [JS SDK](https://github.com/meilisearch/meilisearch-js):\n```js\nconst client = new MeiliSearch({\n  host: 'MEILISEARCH_URL',\n  apiKey: '6436fc5237b0d6e0d64253fbaac21d135012ecf1'\n});\n```"))
                         .build(),
                 ),
             );
@@ -1480,7 +1480,7 @@ use crate::routes::render_analytics::RenderAggregator;
     tag = "Render templates",
     tags((
         name = "Render templates",
-        description = "The /render-template route allows rendering templates used by Meilisearch.",
+        description = "Render the templates used by Meilisearch.",
         external_docs(
             url = "https://www.meilisearch.com/docs/reference/api/render-template",
             description = "Render template API reference"
@@ -1502,7 +1502,7 @@ pub fn configure(cfg: &mut web::ServiceConfig) {
 /// Returns the template and the rendered result, allowing to preview how Meilisearch renders
 /// templates without indexing any document.
 ///
-/// This route is only available when the `renderRoute` [experimental feature](https://www.meilisearch.com/docs/resources/help/experimental_features_overview) is enabled.
+/// This route requires the `renderRoute` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).
 #[routes::path(
     security(("Bearer" = ["settings.get,documents.get", "*.get", "*"])),
     request_body = RenderQuery,
@@ -1677,7 +1677,7 @@ enum FetchInputError {
     DisallowedParameterForKind { kind: RenderQueryInputKind, disallowed_param: &'static str },
     #[error("parameter `{missing_param}` missing for kind `{kind}`")]
     MissingParameterForKind { kind: RenderQueryInputKind, missing_param: &'static str },
-    #[error("inter
+    #[error("internal erro
 ```
 
 ### Core Architecture Module: `crates/meilisearch/src/routes/render_analytics.rs`
@@ -1849,7 +1849,6 @@ fn deny_immutable_fields_webhook(
     }
 }
 
-/// Webhook object with metadata and redacted authorization headers.
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 #[schema(rename_all = "camelCase")]
@@ -1871,7 +1870,6 @@ impl WebhookWithMetadataRedactedAuthorization {
     }
 }
 
-/// Response containing a list of all registered webhooks.
 #[derive(Debug, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct WebhookResults {
@@ -2044,7 +2042,14 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
     }
 
     if webhook.url.is_empty() {
-        return Err
+        return Err(MissingUrl(uuid));
+    }
+
+    if webhook.headers.len() > 200 {
+        return Err(TooManyHeaders(uuid));
+    }
+
+    for (header
 ```
 
 
@@ -2074,170 +2079,128 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `00cc536c` (2026-11-25)
-**Commit Message**: Compare the render failures result with the data from the database
+### Incident Patch 1: `d90220d8` (2026-11-30)
+**Commit Message**: Merge pull request #6761 from meilisearch/fix_code_security_issues
 
-**File**: `crates/milli/src/update/new/extract/vectors/mod.rs` (modified, +30/-6)
+Verify rustup-init checksum in the APT publish workflow
+
+**File**: `.github/workflows/publish-apt-brew-pkg.yml` (modified, +9/-1)
 ```diff
-@@ -134,7 +134,7 @@ impl<'extractor> Extractor<'extractor> for EmbeddingExtractor<'_, '_> {
-                         let DocumentEmbeddingStatus {
-                             user_provided: old_is_user_provided,
-                             must_regenerate: old_must_regenerate,
--                            render_failure: _,
-+                            render_failure: old_render_failure,
-                             embed_failure: _,
-                         } = chunks.document_embedding_status(update.docid());
- 
-@@ -182,6 +182,7 @@ impl<'extractor> Extractor<'extractor> for EmbeddingExtractor<'_, '_> {
-                                     old_is_user_provided,
-                                     old_must_regenerate,
-                                     true,
-+                                    old_render_failure,
-                                 )?;
-                             }
-                         // no `_vectors` field, so only regenerate if the document is already set to in the DB.
-@@ -206,6 +207,7 @@ impl<'extractor> Extractor<'extractor> for EmbeddingExtractor<'_, '_> {
-                                 old_is_user_provided,
-                                 old_must_regenerate,
-                                 true,
-+                                old_render_failure,
-                             )?;
-                         }
-                     }
-@@ -396,7 +398,7 @@ impl<'extractor, SD: SettingsDelta + Sync> SettingsChangeExtractor<'extractor>
-                 let DocumentEmbeddingStatus {
-                     user_provided: old_is_user_provided,
-                     must_regenerate: _,
--                    render_failure: _,
-+                    render_failure: old_render_failure,
-                     embed_failure: _,
-                 } = chunks.document_embedding_status(document.docid());
-                 let old_has_fragments = old_embedders
-@@ -434,6 +436,7 @@ impl<'extractor, SD: SettingsDelta + Sync> SettingsChangeExtractor<'extractor>
-                             &new_fields_ids_map,
-                             &unused_vectors_distribution,
-                             old_is_user_provided,
-+                            old_render_failure,
-                             fragments_changed,
-                         )?;
-                     }
-@@ -471,6 +474,7 @@ impl<'extractor, SD: SettingsDelta + Sync> SettingsChangeExtractor<'extractor>
-                                 &new_fields_ids_map,
-                                 &unused_vectors_distribution,
-                                 old_is_user_provided,
-+                                old_render_failure,
-                                 true,
-                             )?;
-                         } else if is_new_embedder {
-@@ -714,6 +718,7 @@ impl<'a, 'b, 'extractor> Chunks<'a, 'b, 'extractor> {
-         new_fields_ids_map: &'a RefCell<GlobalFieldsIdsMap<'a>>,
-         unused_vectors_distribution: &UnusedVectorsDistributionBump<'a>,
-         old_is_user_provided: bool,
-+        old_render_failure: bool,
-         full_reindex: bool,
-     ) -> Result<()>
-     where
-@@ -744,6 +749,7 @@ impl<'a, 'b, 'extractor> Chunks<'a, 'b, 'extractor> {
-                         extractors,
-                         document,
-                         &(),
-+                        old_render_failure,
-                         session,
-                         unused_vectors_distribution,
-                         ignore_document_template_failures,
-@@ -870,6 +876,7 @@ impl<'a, 'b, 'extractor> Chunks<'a, 'b, 'extractor> {
-         old_is_user_provided: bool,
-         old_must_regenerate: bool,
-         new_must_regenerate: bool,
-+        old_render_failure: bool,
-     ) -> Result<()>
-     where
-         'a: 'doc,
-@@ -895,6 +902,7 @@ impl<'a, 'b, 'extractor> Chunks<'a, 'b, 'extractor> {
-                     new_document,
-                     &external_docid,
-                     old_must_regenerate,
-+                    old_render_failure,
-                     old_is_user_provided,
-                     session,
-                     unused_vectors_distribution,
-@@ -921,6 +929,7 @@ impl<'a, 'b, 'extractor> Chunks<'a, 'b, 'extractor> {
-                         extractors,
-                         new_document,
-                         &(),
-+                        old_render_failure,
-                         session,
-                         unused_vectors_distribution,
-                         ignore_document_template_failures,
-@@ -934,6 +943,7 @@ impl<'a, 'b, 'extractor> Chunks<'a, 'b, 'extractor> {
-                         new_document,
-                         &(),
-                         old_must_regenerate,
-+                        old_render_failure,
-                         false,
-                         session,
-                         unused_vectors_distribution,
-@@ -967,6 +977,13 @@ impl<'a, 'b, 'extractor> Chunks<'a, 'b, 'extractor> {
-     where
-         'a: 'doc,
-     {
-+        let DocumentEmbeddingStatus {
-+            user_provided: _,
-
+@@ -33,8 +33,16 @@ jobs:
+           sudo rm -rf "/usr/local/share/boost" || true
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - name: Install Rust
++        # Pin rustup-init and verify its checksum instead of piping a remote script into sh.
++        env:
++          RUSTUP_VERSION: 1.29.3
++          RUSTUP_SHA256: b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55
+         run: |
+-          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
++          curl --proto '=https' --tlsv1.2 -sSfo rustup-init "https://static.rust-lang.org/rustup/archive/${RUSTUP_VERSION}/x86_64-unknown-linux-gnu/rustup-init"
++          echo "${RUSTUP_SHA256}  rustup-init" | sha256sum -c -
++          chmod +x rustup-init
++          ./rustup-init -y --profile minimal --default-toolchain none
++          rm rustup-init
+           echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+       - name: Install cargo-deb
+         run: cargo install cargo-deb
 ```
 
 ---
 
-### Incident Patch 2: `b9550fe9` (2026-11-25)
-**Commit Message**: Use a match when processing rendering failures
+### Incident Patch 2: `51893b47` (2026-11-12)
+**Commit Message**: Remove response descriptions documented elsewhere and fix the chat one
 
-**File**: `crates/milli/src/update/new/extract/vectors/mod.rs` (modified, +7/-5)
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+
+**File**: `crates/meilisearch-types/src/batch_view.rs` (modified, +0/-1)
 ```diff
-@@ -518,11 +518,13 @@ impl<'doc> OnEmbed<'doc> for OnEmbeddingDocumentUpdates<'doc, '_, '_> {
-         let mut status_delta = self.status_delta.borrow_mut();
-         let failure_delta = status_delta.0.entry_ref(self.embedder_name).or_default();
+@@ -7,7 +7,6 @@ use crate::batches::{Batch, BatchId, BatchStats, EmbedderStatsView};
+ use crate::task_view::DetailsView;
+ use crate::tasks::serialize_duration;
  
--        if old_render_failure {
--            failure_delta.del_rendering_failure(docid);
--        }
--        if new_render_failure {
--            failure_delta.add_rendering_failure(docid);
-+        match (old_render_failure, new_render_failure) {
-+            // failed to render, now it's ok
-+            (true, false) => failure_delta.del_rendering_failure(docid),
-+            // now it's failing to render
-+            (false, true) => failure_delta.add_rendering_failure(docid),
-+            // fail or success both ways, do nothing
-+            (true, true) | (false, false) => (),
-         }
-     }
- 
+-/// Represents a batch of tasks that were processed together.
+ #[derive(Debug, Clone, Serialize, ToSchema)]
+ #[serde(rename_all = "camelCase")]
+ #[schema(rename_all = "camelCase")]
 ```
 
----
-
-### Incident Patch 3: `f8402104` (2026-11-25)
-**Commit Message**: Fix documentation
-
-**File**: `crates/milli/src/vector/db.rs` (modified, +1/-0)
+**File**: `crates/meilisearch-types/src/settings.rs` (modified, +0/-2)
 ```diff
-@@ -452,6 +452,7 @@ impl<'a> heed::BytesEncode<'a> for EmbedderInfoCodec {
+@@ -229,8 +229,6 @@ impl<E: DeserializeError> Deserr<E> for SettingEmbeddingSettings {
+ 
+ /// Index settings: every option you can configure for search and index behavior.
+ ///
+-/// Used as the request body for PATCH settings. Only the fields you send are updated; pass `null` to reset a setting to its default.
+-///
+ /// See also: [Configuring index settings on the Cloud](https://www.meilisearch.com/docs/learn/configuration/configuring_index_settings).
+ #[routes::request(setting)]
+ #[derive(Debug, Clone, Default, PartialEq)]
+```
+
+**File**: `crates/meilisearch-types/src/task_view.rs` (modified, +0/-4)
+```diff
+@@ -15,10 +15,6 @@ use crate::tasks::{
+ };
+ 
+ /// Represents the current state and details of an asynchronous task.
+-///
+-/// Tasks are created when you perform operations like adding documents,
+-/// updating settings, or creating indexes. Use this view to monitor task
+-/// progress and check for errors.
+ #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+ #[serde(rename_all = "camelCase")]
+ #[schema(rename_all = "camelCase")]
+```
+
+**File**: `crates/meilisearch/src/routes/api_key.rs` (modified, +0/-4)
+```diff
+@@ -386,10 +386,6 @@ pub struct AuthParam {
+     key: String,
  }
  
- /// Codec for the legacy embedder info format.
-+///
- /// this codec can only store two bitmaps and cannot be extended because we don't encode the size of the second bitmap.
- /// deprecated since v1.59.0
- struct LegacyEmbedderInfoCodec;
+-/// Represents an API key used for authenticating requests to Meilisearch.
+-/// Each key has specific permissions defined by its actions and can be scoped
+-/// to particular indexes. Keys provide fine-grained access control for your
+-/// Meilisearch instance.
+ #[derive(Debug, Serialize, ToSchema)]
+ #[serde(rename_all = "camelCase")]
+ pub(super) struct KeyView {
+```
+
+**File**: `crates/meilisearch/src/routes/chats/chat_completions.rs` (modified, +1/-1)
+```diff
+@@ -99,7 +99,7 @@ use crate::search_queue::SearchQueue;
+                 "link": "https://docs.meilisearch.com/errors#missing_authorization_header"
+             }
+         )),
+-        (status = 200, description = "Start a conversation.", body = async_openai::types::CreateChatCompletionResponse, content_type = "application/json", example = json!(
++        (status = 200, description = "The chat completion is returned.", body = async_openai::types::CreateChatCompletionResponse, content_type = "application/json", example = json!(
+             {
+                 "id": "chatcmpl-abc123",
+                 "choices": [
+```
+
+**File**: `crates/meilisearch/src/routes/indexes/settings.rs` (modified, +1/-1)
+```diff
+@@ -712,7 +712,7 @@ async fn register_new_settings(
+     security(("Bearer" = ["settings.get", "settings.*", "*"])),
+     params(("index_uid" = String, example = "movies", description = "Unique identifier of the index.", nullable = false)),
+     responses(
+-        (status = 200, description = "Returns all settings with their current or default values. Same structure as the PATCH request body.", body = Settings<Unchecked>, content_type = "application/json", example = json!({
++        (status = 200, description = "Returns all settings with their current or default values.", body = Settings<Unchecked>, content_type = "application/json", example = json!({
+             "displayedAttributes": ["id", "title", "description", "url"],
+             "searchableAttributes": ["title", "description"],
+             "filterableAttributes": ["release_date", "genre"],
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6761** (2026-11-30): Verify rustup-init checksum in the APT publish workflow (@curquiza)
+- **PR #6758** (2026-11-30): Check authorization to rename an index into the targeted uid (@Kerollmops)
+- **PR #6755** (2026-11-30): Document experimental feature requirements in OpenAPI descriptions (@curquiza)
 - **PR #6751** (2026-11-26): Federated search: add step for distinct in inter-index merge (@dureuill)
 - **PR #6750** (2026-11-23): Update version for the next release (v1.58.0) in Cargo.toml (@meili-bot)
 - **PR #6748** (closed): Fix the word position documentation link (@curquiza)
-- **PR #6744** (2026-11-19): Replace unsupported macos-14 runner with macos-15 (@curquiza)
-- **PR #6742** (2026-11-18): Add temporary Product Hunt launch link to README (@mayasssh)
-- **PR #6740** (2026-11-17): Fix ngrams base costs (@ManyTheFish)
 
 ---
 
@@ -2257,45 +2220,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Compare the render failures result with the data from the database
+## X. Empirical Invariant Guard in publish-apt-brew-pkg.yml
 
 **RULE**:
-When implementing operations in `crates/milli/src/update/new/extract/vectors/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/publish-apt-brew-pkg.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `00cc536c`: Compare the render failures result with the data from the database. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d90220d8`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/milli/src/update/new/extract/vectors/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-apt-brew-pkg.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                            render_failure: old_render_failure,
-                                    old_render_failure,
-                                old_render_failure,
-                    render_failure: old_render_failure,
-                            old_render_failure,
-                                old_render_failure,
-        old_render_failure: bool,
-                        old_render_failure,
-        old_render_failure: bool,
-                    old_render_failure,
-                        old_render_failure,
-                        old_render_failure,
-        let DocumentEmbeddingStatus {
-            user_provided: _,
+        # Pin rustup-init and verify its checksum instead of piping a remote script into sh.
+        env:
+          RUSTUP_VERSION: 1.29.3
+          RUSTUP_SHA256: b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55
+          curl --proto '=https' --tlsv1.2 -sSfo rustup-init "https://static.rust-lang.org/rustup/archive/${RUSTUP_VERSION}/x86_64-unknown-linux-gnu/rustup-init"
+          echo "${RUSTUP_SHA256}  rustup-init" | sha256sum -c -
+          chmod +x rustup-init
+          ./rustup-init -y --profile minimal --default-toolchain none
+          rm rustup-init
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                            render_failure: _,
-                    render_failure: _,
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `00cc536c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d90220d8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -14796,3 +14796,6 @@ Every entry in this ledger must capture:
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `b5747ab0` | Multi-dimensional audit evidence | 2026-11-30T21:26:19.367Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `7e3a269c` | Multi-dimensional audit evidence | 2026-11-30T21:26:22.993Z |
 | `learn-dom-h-aa17aa25` | `project://kube-rs-kube` | `b5747ab0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kube-rs-kube-learnings.md` | 2026-11-30T21:27:01.076Z |
+| `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-11-30T21:36:16.081Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `71fe0a45` | Multi-dimensional audit evidence | 2026-11-30T21:36:25.101Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `d90220d8` | Multi-dimensional audit evidence | 2026-11-30T21:36:30.403Z |

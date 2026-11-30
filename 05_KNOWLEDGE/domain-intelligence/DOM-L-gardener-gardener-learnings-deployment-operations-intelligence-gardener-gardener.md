@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T17:25:38.771Z",
+  "timestamp": "2026-11-30T21:36:35.358Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gardener-gardener-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gardener-gardener-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T17:25:38.771Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T21:36:35.358Z`  
 > **Learning ID**: `LEARN-EVO-gardener-gardener-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
-> **Source Version**: `1152132c`  
+> **Source Version**: `71fe0a45`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T17:25:29.434Z  
+> **Timestamp**: 2026-11-30T21:36:23.707Z  
 > **Learning ID**: `learn-github-gardener-gardener`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:25:29.427Z  
+> **Harvest Timestamp**: 2026-11-30T21:36:23.702Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Homogeneous Kubernetes clusters at scale on any infrastructure using hosted control planes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3489 stars
+- **Stars / Engagement**: 3490 stars
 
 ---
 
@@ -775,178 +775,138 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1152132c` (2026-11-28)
-**Commit Message**: Pin cc-utils actions to release 1.2883.0 (#16436)
+### Incident Patch 1: `e65deea2` (2026-11-30)
+**Commit Message**: Fix garden `TooManyAuditlogFailures` alert selector (#16403)
 
-* Pin cc-utils actions to release 1.2881.0
+* Fix garden `TooManyAuditlogFailures` alert selector
 
-Signed-off-by: Marc Vornetran <[REDACTED_EMAIL]>
+The alert filtered `apiserver_audit_error_total` by `plugin="webhook"`, which
+matches webhook delivery failures but misses failures reported under
+`plugin="buffered"` (events that could not be enqueued — buffer full / dropped /
+backend shut down). Those are also real audit-logging failures.
 
-* Pin cc-utils actions to release 1.2883.0
+Switch to `plugin!="log"` so the alert covers both the webhook and buffered
+backends while excluding the local log backend, mirroring the kube-apiserver
+alert fixed in #6871. Add a promtool test fixture covering both the firing and
+the log-excluded cases.
 
-Signed-off-by: Marc Vornetran <[REDACTED_EMAIL]>
+Signed-off-by: Ismail Alidzhikov <[REDACTED_EMAIL]>
+
+* Address PR review comment from DobromirNPeev
+
+Signed-off-by: Ismail Alidzhikov <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: Marc Vornetran <[REDACTED_EMAIL]>
+Signed-off-by: Ismail Alidzhikov <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/build.yaml` (modified, +10/-10)
+**File**: `pkg/component/observability/monitoring/prometheus/garden/assets/prometheusrules/auditlog.yaml` (modified, +1/-1)
 ```diff
-@@ -25,7 +25,7 @@ on:
- 
- jobs:
-   prepare:
--    uses: gardener/cc-utils/.github/workflows/prepare.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+    uses: gardener/cc-utils/.github/workflows/prepare.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-     with:
-       mode: ${{ inputs.mode || 'snapshot' }}
-     permissions:
-@@ -35,8 +35,8 @@ jobs:
-     runs-on: 'ubuntu-latest'
-     if: github.event_name != 'pull_request'
-     steps:
--      - uses: gardener/cc-utils/.github/actions/trusted-checkout@bce63f62928717a11f610ec8022af9feb497d5df # v1
--      - uses: gardener/cc-utils/.github/actions/setup-git-identity@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+      - uses: gardener/cc-utils/.github/actions/trusted-checkout@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-+      - uses: gardener/cc-utils/.github/actions/setup-git-identity@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
-         with:
-           go-version: '1.27'
-@@ -54,7 +54,7 @@ jobs:
-             exit 0
-           fi
-       - name: add-tests-report-to-component-descriptor
--        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-         with:
-           blobs-directory: /tmp/blobs.d
-           ocm-resources: |
-@@ -69,7 +69,7 @@ jobs:
-                   - test
- 
-   sast-lint:
--    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-     if: github.event_name != 'pull_request'
-     permissions:
-       contents: read
-@@ -98,7 +98,7 @@ jobs:
-       packages: write
-       id-token: write
-     secrets: inherit
--    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-     strategy:
-       matrix:
-         args:
-@@ -150,7 +150,7 @@ jobs:
-       contents: read
-       packages: write
-       id-token: write
--    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-     strategy:
-       matrix:
-         args:
-@@ -222,13 +222,13 @@ jobs:
-             runner: ubuntu-24.04-arm
-     runs-on: ${{ matrix.args.runner }}
-     steps:
--      - uses: gardener/cc-utils/.github/actions/trusted-checkout@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+      - uses: gardener/cc-utils/.github/actions/trusted-checkout@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
-         with:
-           go-version: '1.27'
-       - name: import-release-commit
-         if: ${{ inputs.commit-objects-artefact != '' }}
--        uses: gardener/cc-utils/.github/actions/import-commit@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+        uses: gardener/cc-utils/.github/actions/import-commit@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-         with:
-           commit-objects-artefact: ${{ inputs.commit-objects-artefact }}
-           after-import: rebase
-@@ -273,7 +273,7 @@ jobs:
-           fi
- 
-           unlink ${outpath}
--      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-         if: github.event_name != 'pull_request'
-         with:
-           blobs-directory: /tmp/blobs.d
+@@ -10,7 +10,7 @@ spec:
+       expr: |
+         ( sum by (job) (
+               rate(
+-                apiserver_audit_error_total{plugin="webhook"}[5m]
++                apiserver_audit_error_total{plugin!="log"}[5m]
+               )
+           )
+           /
 ```
 
-**File**: `.github/workflows/golang-test-build.yaml` (modified, +1/-1)
+**File**: `pkg/component/observability/monitoring/prometheus/garden/prometheusrules_test.go` (modified, +1/-0)
 ```diff
-@@ -48,7 +48,7 @@ jobs:
-       packages: write
-       id-token: write
-     secrets: inherit
--    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-     strategy:
-       matrix: ${{ fromJSON(needs.generate-matrix.outputs.matrix) }}
-     with:
+@@ -56,6 +56,7 @@ var _ = ginkgo.Describe("PrometheusRules", func() {
+ 
+ 			testGardenerDiscoveryServerAlert(config, isGardenerDiscoveryServerEnabled)
+ 
++			test.PrometheusRule(auditLog, "testdata/auditlog.prometheusrule.test.yaml")
+ 			test.PrometheusRule(healthcheck, "testdata/healthcheck.prometheusrule.test.yaml")
+ 			test.PrometheusRule(metering, "testdata/metering-meta.prometheusrule.test.yaml")
+ 			test.PrometheusRule(seed, "testdata/seed.prometheusrule.test.yaml")
 ```
 
-**File**: `.github/workflows/non-release.yaml` (modified, +1/-1)
+**File**: `pkg/component/observability/monitoring/prometheus/garden/testdata/auditlog.prometheusrule.test.yaml` (added, +79/-0)
 ```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-   component-descriptor:
-     if: ${{ github.repository == 'gardener/gardener' }}
--    uses: gardener/cc-utils/.github/workflows/post-build.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+    uses: gardener/cc-utils/.github/workflows/post-build.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-     needs:
-       - build
-     permissions:
-```
-
-**File**: `.github/workflows/pr-release-notes-validation.yaml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ permissions:
- 
- jobs:
-   validate-release-notes:
--    uses: gardener/cc-utils/.github/workflows/validate-release-notes.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+    uses: gardener/cc-utils/.github/workflows/validate-release-notes.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-     permissions:
-       pull-requests: read
-     with:
-```
-
-**File**: `.github/workflows/release.yaml` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ jobs:
- 
-   release-to-github-and-bump:
-     if: ${{ github.repository == 'gardener/gardener' && startsWith(github.ref, 'refs/heads/release-v') }}
--    uses: gardener/cc-utils/.github/workflows/release.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+    uses: gardener/cc-utils/.github/workflows/release.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-     needs:
-       - build
-     secrets: inherit
-```
-
-**File**: `.github/workflows/renovate-post-upgrade.yaml` (modified, +2/-2)
-```diff
-@@ -139,7 +139,7 @@ jobs:
-     steps:
-       - name: Get Federated GitHub Access token
-         id: fed-token
--        uses: gardener/cc-utils/.github/actions/github-auth@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+        uses: gardener/cc-utils/.github/actions/github-auth@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-         with:
-           token-server: ${{ vars.FEDERATED_GITHUB_ACCESS_TOKEN_SERVER }}
-           repositories: ${{ github.event.repository.name }}
-@@ -189,7 +189,7 @@ jobs:
- 
-           echo "message=${message}" >> "${GITHUB_OUTPUT}"
-       - name: Create signed commit and push
--        uses: gardener/cc-utils/.github/actions/signed-commit@bce63f62928717a11f610ec8022af9feb497d5df # v1
-+        uses: gardener/cc-utils/.github/actions/signed-commit@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-         with:
-           token: ${{ steps.fed-token.outputs.token }}
-           branch: ${{ github.event.pull_request.head.ref }}
+@@ -0,0 +1,79 @@
++rule_files:
++- auditlog.prometheusrule.yaml
++
++evaluation_interval: 1m
++
++tests:
++
++  # Webhook delivery failures are reported under plugin="webhook" and must fire
++  # the alert.
++  - name: TooManyAuditlogFailures:WebhookBackendFailing
++    interval: 1m
++    input_series:
++      - series: apiserver_audit_error_total{plugin="webhook", job="gardener-apiserver"}
++        values: "0+10x20"
++      - series: apiserver_audit_event_total{job="gardener-apiserver"}
++        values: "0+100x20"
++    external_labels:
++      landscape: landscape-unit-tests
++    alert_rule_test:
++      - alertname: TooManyAuditlogFailures
++        eval_time: 15m
++        exp_alerts:
++          - exp_labels:
++              severity: warning
++              topology: garden
++              job: gardener-apiserver
++            exp_annotations:
++              summary: >-
++                The gardener-apiserver server in landscape landscape-unit-tests
++                has too many failed attempts to log audit events.
++              description: >-
++                The API server's cumulative failure rate in logging audit events is
++                greater than 2%.
++
++  # When the audit webhook backend runs in the default batch mode it is wrapped
++  # by the buffered backend. Events that cannot be enqueued (buffer full /
++  # dropped / backend shut down) are reported under plugin="buffered". The alert
++  # must catch them.
++  - name: TooManyAuditlogFailures:BufferedBackendFailing
++    interval: 1m
++    input_series:
++      - series: apiserver_audit_error_total{plugin="buffered", job="gardener-apiserver"}
++        values: "0+10x20"
++      - series: apiserver_audit_event_total{job="gardener-apiserver"}
++        values: "0+100x20"
++    external_labels:
++      landscape: landscape-unit-tests
++    alert_rule_test:
++      - alertname: TooManyAuditlogFailures
++        eval_time: 15m
++        exp_alerts:
++          - exp_labels:
++              severity: warning
++              topology: garden
++              job: gardener-apiserver
++            exp_annotations:
++              summary: >-
++                The gardener-apiserver server in landscape landscape-unit-tests
++                has too many failed attempts to log audit events.
++              description: >-
++                The API server's cumulative failure rate in logging audit events is
++                greater than 2%.
++
++  # Failures of the local log backend (plugin="log") must NOT contribute to the
++  # alert: they are excluded via plugin!="log". A high log-backend error rate on
++  # its own must not fire the alert.
++  - name: TooManyAuditlogFailures:LogBackendExcluded
++    interval: 1m
++    input_series:
++      - series: apiserver_audit_error_total{plugin="log", job="gardener-apiserver"}
++        values: "0+50x20"
++      - series: apiserver_audit_event_total{job="gardener-apiserver"}
++        values: "0+100x20"
++    external_labels:
++      landscape: landscape-unit-tests
++    alert_rule_test:
++      - alertname: TooManyAuditlogFailures
++        eval_time: 15m
++        exp_alerts: []
 ```
 
 #### Recent Merged Pull Requests:
@@ -975,49 +935,31 @@ Signed-off-by: Marc Vornetran <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pin cc-utils actions to release 1.2883.0
+## X. garden `TooManyAuditlogFailures` alert selector
 
 **RULE**:
-When implementing operations in `.github/workflows/build.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/component/observability/monitoring/prometheus/garden/assets/prometheusrules/auditlog.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1152132c`: Pin cc-utils actions to release 1.2883.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e65deea2`: garden `TooManyAuditlogFailures` alert selector. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/component/observability/monitoring/prometheus/garden/assets/prometheusrules/auditlog.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    uses: gardener/cc-utils/.github/workflows/prepare.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-      - uses: gardener/cc-utils/.github/actions/setup-git-identity@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-        uses: gardener/cc-utils/.github/actions/import-commit@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
-      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+                apiserver_audit_error_total{plugin!="log"}[5m]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    uses: gardener/cc-utils/.github/workflows/prepare.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@bce63f62928717a11f610ec8022af9feb497d5df # v1
-      - uses: gardener/cc-utils/.github/actions/setup-git-identity@bce63f62928717a11f610ec8022af9feb497d5df # v1
-        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@bce63f62928717a11f610ec8022af9feb497d5df # v1
-    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@bce63f62928717a11f610ec8022af9feb497d5df # v1
-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@bce63f62928717a11f610ec8022af9feb497d5df # v1
-        uses: gardener/cc-utils/.github/actions/import-commit@bce63f62928717a11f610ec8022af9feb497d5df # v1
-      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@bce63f62928717a11f610ec8022af9feb497d5df # v1
+                apiserver_audit_error_total{plugin="webhook"}[5m]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1152132c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e65deea2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

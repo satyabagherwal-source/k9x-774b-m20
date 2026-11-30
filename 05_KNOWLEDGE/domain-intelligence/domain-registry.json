@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T21:27:02.242Z",
+  "last_updated": "2026-11-30T21:36:37.698Z",
   "total_records": 3028,
   "domains": {
     "A": {
@@ -9788,8 +9788,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "45eb62f56fe4818f696ab8e5f2355b491490d77a8c086e8e12e6787368775173",
-      "created_at": "2026-11-26T15:50:23.128Z"
+      "content_hash": "b83c3e40b97da8b694d5bda2c86219d56a80abf77e38d2988afa02a2324e7b15",
+      "created_at": "2026-11-30T21:36:30.967Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -9857,8 +9857,8 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-learnings-technical-construction-intelligence-meilisearc.md",
       "repository": "meilisearch-meilisearch-learnings",
-      "content_hash": "7e0779f0a57df08f89f6caa41a83fe90b1b15ea3e2b678e198f636df28adc979",
-      "created_at": "2026-11-26T15:50:28.200Z"
+      "content_hash": "810dc99d56f729eed8965ee60ca49003ebd1837fb51ee5fb7b7140a0f0ff3a3f",
+      "created_at": "2026-11-30T21:36:37.698Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -12617,8 +12617,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "a11da44f196aacf08190170d9189c794af912fada102d0726c7818d82b63cf2f",
-      "created_at": "2026-11-28T17:25:31.697Z"
+      "content_hash": "be195c8b25449621284c8d209c216cc6715641a6c1f59758fec2199a65e03db3",
+      "created_at": "2026-11-30T21:36:25.736Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -12712,8 +12712,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "039c3fbe5e3a77942ea9490b47e0dd7f3b57197aebaa6e33577160cbc83e429a",
-      "created_at": "2026-11-28T17:25:39.204Z"
+      "content_hash": "36eb2a519493add279751e86210ffdd9ddfc99efa02cddb3c8cf9f77f000fc2e",
+      "created_at": "2026-11-30T21:36:35.826Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -18669,8 +18669,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-saluki-27b-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-learnings-research-knowledge-intellige.md",
       "repository": "hf-conwayresearch-underdog-saluki-27b-1.0-learnings",
-      "content_hash": "d4caac41393f9f462f0881be126d1fe58b1e3a202dd86d9c86136e760dce4ddc",
-      "created_at": "2026-11-27T05:12:03.177Z"
+      "content_hash": "79a2df3d0f301be38a75161a900e087c2d0bdb5a9b2379b29d747ada8fb68a97",
+      "created_at": "2026-11-30T21:36:34.648Z"
     },
     "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants",
@@ -47566,8 +47566,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Saluki-27B-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-research-knowledge-intelligence-loyala.md",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "content_hash": "a9fbdd3c1aaf5d56a300e9af23068f0c7cc03df1c9f5b383e4535458db6151c2",
-      "created_at": "2026-11-27T05:11:14.118Z"
+      "content_hash": "7f329494e587ddf36da449b0125f2087d5811ffd0b303691432f38c07c668e0e",
+      "created_at": "2026-11-30T21:36:16.392Z"
     },
     "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants",
