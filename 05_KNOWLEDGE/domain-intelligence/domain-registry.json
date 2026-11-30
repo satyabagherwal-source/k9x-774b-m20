@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T04:56:44.850Z",
+  "last_updated": "2026-11-30T05:05:51.806Z",
   "total_records": 2993,
   "domains": {
     "A": {
@@ -9396,8 +9396,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-research-knowledge-intelligence-orcarouter-orcasaq-2.md",
       "repository": "orcarouter/OrcaSAQ-2-27B",
-      "content_hash": "263bb91b0a873d08a51ecfdd3dc8dac6bc543ddd0d7bd2f61734108e7fb644ee",
-      "created_at": "2026-11-26T13:44:35.160Z"
+      "content_hash": "822f767eb0d50811774829c3d9f65c846fd61234cca67d127b796bd24a2f874e",
+      "created_at": "2026-11-30T05:05:31.395Z"
     },
     "DOM-D-1FD73085": {
       "record_id": "DOM-D-1FD73085",
@@ -9447,8 +9447,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-learnings-research-knowledge-intelligence-hf-orcarou.md",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
-      "content_hash": "abd3d635ff3b01dd6c4f772421ab3832e8bff1a1d1de9779ab1d07bf2e5f88fd",
-      "created_at": "2026-11-26T13:44:56.332Z"
+      "content_hash": "cac4b1afd0c612f093ea095548c03de57ae6fa2bc98fbee63f1c1964762e42cd",
+      "created_at": "2026-11-30T05:05:49.681Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -15784,8 +15784,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "805baa7a6fc57ea4d02416e71b4da8fcf1b2b1a1d4c06addbbea4b47406f0a80",
-      "created_at": "2026-11-30T03:10:10.313Z"
+      "content_hash": "da0981fa7c639c361bdf1cbcbafebeb96802eaed9f98a8816b91e9999885a957",
+      "created_at": "2026-11-30T05:05:51.806Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -25563,8 +25563,8 @@
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "repository": "databendlabs/databend",
-      "content_hash": "a11178f8b7e2cb254c8fc8b69e2dcfd128dbb5b06a7b6db41a489ee80f6fb41b",
-      "created_at": "2026-11-28T09:54:34.383Z"
+      "content_hash": "c4a5b4ba32d4a3219dafc90fbad6f9e37d2e849318ad2d431659411acddf08be",
+      "created_at": "2026-11-30T05:05:46.249Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants",
@@ -25572,8 +25572,8 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-learnings-architecture-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "8794d1f4c4e40ac3f0fb3ff204a6c9bb13bd2553daaded8683bfbf1c6a7ab1d5",
-      "created_at": "2026-11-28T09:54:41.593Z"
+      "content_hash": "d2798a055d3ec0d1d6c996755a50ceb4cc74ba3d0874c59ee8617aeaea8b3d3c",
+      "created_at": "2026-11-30T05:05:50.658Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants",

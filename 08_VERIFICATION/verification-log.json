@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-Y44L",
-    "timestamp": "2026-11-28T05:55:39.237Z",
-    "repository": "topoteretes/cognee",
-    "learningId": "learn-github-topoteretes-cognee",
-    "contentHash": "8c402e4131015189c8e1989a83e0ad05fee3b3e5d5164a94a64c3bebd3d5af1b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-957D",
-    "timestamp": "2026-11-28T06:04:13.849Z",
-    "repository": "unsloth/Inkling-2-Mini-GGUF",
-    "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf",
-    "contentHash": "b0f8c879fca20c937d608ff8713edc94fa95e4793d2585e99c45a5f1b13935dd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-966R",
     "timestamp": "2026-11-28T06:04:15.123Z",
     "repository": "arxanas/git-branchless",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "1e2450e5cc054d9aee3b417a64e9c092ad80258373e900c6de1ee0199005d47f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-1CEJ",
+    "timestamp": "2026-11-30T05:05:31.147Z",
+    "repository": "orcarouter/OrcaSAQ-2-27B",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
+    "contentHash": "1126a659e8ca22e6390d55e19c0411e6e07ad2cc0d47919c25abd53ac1cdc6fa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-1NOY",
+    "timestamp": "2026-11-30T05:05:45.778Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "be9bb7d379acbc37f3f35bd958ae63e2c13d4b64405162312a416a358157930a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T04:56:43.625Z",
+  "last_updated": "2026-11-30T05:05:51.584Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-ZANS",
+      "id": "CD-1S67",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZANS-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1S67-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
@@ -82814,6 +82814,37 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9F6DF4-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-1NW4",
+      "directive_title": "unify enable_selector_executor in FilterExecutor",
+      "source_repo": "databendlabs/databend",
+      "source_commit": "9e220b43",
+      "staged_file": "11_INBOX/candidate-directives/CD-1NW4-unify-enable_selector_executor-in-filterexecutor.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1RAH",
+      "directive_title": "query): unify enable_selector_executor in FilterExecutor",
+      "source_repo": "databendlabs-databend-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1RAH-query-unify-enable_selector_executor-in-filterexecutor.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8D6A6D",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8D6A6D-bump-version-number.md",
       "staged_date": "2026-11-30"
     }
   ]

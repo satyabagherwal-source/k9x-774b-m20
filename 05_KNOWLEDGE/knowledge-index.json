@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T04:56:44.850Z",
+  "last_updated": "2026-11-30T05:05:52.017Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27782,
+  "total_items": 27785,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113314,9 +113314,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "repository": "orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "263bb91b0a873d08a51ecfdd3dc8dac6bc543ddd0d7bd2f61734108e7fb644ee",
+      "content_hash": "822f767eb0d50811774829c3d9f65c846fd61234cca67d127b796bd24a2f874e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:44:35.160Z"
+      "persisted_at": "2026-11-30T05:05:31.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar",
@@ -113326,9 +113326,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "abd3d635ff3b01dd6c4f772421ab3832e8bff1a1d1de9779ab1d07bf2e5f88fd",
+      "content_hash": "cac4b1afd0c612f093ea095548c03de57ae6fa2bc98fbee63f1c1964762e42cd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:44:56.332Z"
+      "persisted_at": "2026-11-30T05:05:49.681Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -218350,8 +218350,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "dc443680",
-      "content_hash": "b91402fc92d864cacb1888354ababb498153b46c916384e1a8e580c13ce2cd0f",
+      "source_version": "9e220b43",
+      "content_hash": "be9bb7d379acbc37f3f35bd958ae63e2c13d4b64405162312a416a358157930a",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -218439,6 +218439,11 @@
           "number": 11219,
           "title": "Graceful Out-of-Memory Controlled Panic Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11330,
+          "title": "unify enable_selector_executor in FilterExecutor",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218446,7 +218451,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T08:29:04.547Z",
+      "verified_at": "2026-11-30T05:05:45.515Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218500,10 +218505,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "dc443680",
-      "content_hash": "262836292453eb5f67fce64f9a4c3b5448dab1155c63dd95bd7f7b493b40742a",
+      "source_version": "9e220b43",
+      "content_hash": "d96af91c0c7ac8e0ea59568a60f47a24c619354a14d102c10712b867875d4b50",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T08:29:05.957Z"
+      "persisted_at": "2026-11-30T05:05:46.459Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -230921,9 +230926,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "805baa7a6fc57ea4d02416e71b4da8fcf1b2b1a1d4c06addbbea4b47406f0a80",
+      "content_hash": "da0981fa7c639c361bdf1cbcbafebeb96802eaed9f98a8816b91e9999885a957",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T03:10:10.313Z"
+      "persisted_at": "2026-11-30T05:05:51.806Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230933,9 +230938,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3a4dce181629b0d74cf69dc6c5178880b485c81e3d8c331a47d71d100b917bb",
+      "content_hash": "4534ac2688a1b7a982b600a8460cac326957b4e8c12b375fbff10f6e519a4d97",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T03:10:10.622Z"
+      "persisted_at": "2026-11-30T05:05:52.017Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -251559,9 +251564,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2976b79b27f1af3839b7b01961c9dd132fd3033ce5b9985e2c59f99c0df6a23",
+      "content_hash": "de6f500f938a9b974b90a1ae4ed366b7ccd736432abbb50cc6cd57aae67f2ded",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:54:41.870Z"
+      "persisted_at": "2026-11-30T05:05:50.895Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -267679,10 +267684,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "ec96ff49",
-      "content_hash": "a11178f8b7e2cb254c8fc8b69e2dcfd128dbb5b06a7b6db41a489ee80f6fb41b",
+      "source_version": "9e220b43",
+      "content_hash": "c4a5b4ba32d4a3219dafc90fbad6f9e37d2e849318ad2d431659411acddf08be",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T09:54:34.383Z"
+      "persisted_at": "2026-11-30T05:05:46.249Z"
     },
     "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id": {
       "item_id": "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id",
@@ -267728,9 +267733,9 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "8794d1f4c4e40ac3f0fb3ff204a6c9bb13bd2553daaded8683bfbf1c6a7ab1d5",
+      "content_hash": "d2798a055d3ec0d1d6c996755a50ceb4cc74ba3d0874c59ee8617aeaea8b3d3c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T09:54:41.593Z"
+      "persisted_at": "2026-11-30T05:05:50.658Z"
     },
     "rule-8792": {
       "learning_id": "rule-8792",
@@ -290556,7 +290561,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "e0dd0c0c17337545968447fa8c16325c3a817d3b11e77df4898e21d5cd460b9d",
+      "content_hash": "1126a659e8ca22e6390d55e19c0411e6e07ad2cc0d47919c25abd53ac1cdc6fa",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "promoted_rules": [],
@@ -290565,7 +290570,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T13:44:34.510Z",
+      "verified_at": "2026-11-30T05:05:30.873Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352344,13 +352349,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZANS-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1S67-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "17a2f126ef52f9e74268a0f3952883a06e5590334954b31bef48bdea3b6fd37a",
+      "content_hash": "7891afb4ecf9a907eb9b54318f3ee09eec6324106ec146426c9e5bced6ce1b78",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T04:07:56.344Z"
+      "persisted_at": "2026-11-30T05:05:51.584Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -382545,6 +382550,44 @@
       "content_hash": "2a74ab901a5414b9e0942a6109116cca2223b3e80b97101a6dfdc7963f513e4d",
       "domain_letter": "M",
       "persisted_at": "2026-11-30T04:56:42.981Z"
+    },
+    "rule-11330": {
+      "learning_id": "rule-11330",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11330,
+      "title": "unify enable_selector_executor in FilterExecutor",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "9e220b43",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T05:05:45.515Z"
+    },
+    "candidate_directive-unify-enable_selector_executor-in-filterexecutor": {
+      "item_id": "candidate_directive-unify-enable_selector_executor-in-filterexecutor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1NW4-unify-enable_selector_executor-in-filterexecutor.md",
+      "title": "unify enable_selector_executor in FilterExecutor",
+      "repository": "databendlabs/databend",
+      "source_version": "9e220b43",
+      "content_hash": "67400beefc6f31a4de8e0a6814702a9fa4b6fbe8fb89a10daaabfcf0ee7ac0ab",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T05:05:46.039Z"
+    },
+    "candidate_directive-query-unify-enable_selector_executor-in-filterexecutor": {
+      "item_id": "candidate_directive-query-unify-enable_selector_executor-in-filterexecutor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1RAH-query-unify-enable_selector_executor-in-filterexecutor.md",
+      "title": "query): unify enable_selector_executor in FilterExecutor",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9e1ce0467e4279d4cf4fc4b8c24c6bd29d5f1720bac028eacd98922e1a3e49ef",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T05:05:50.444Z"
     }
   },
   "ai-builder-brain": {

@@ -14529,3 +14529,5 @@
 | `CYCLE-20261130-DYT0` | `2026-11-30T04:47:20.436Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`96012735...`) |
 | `CYCLE-20261130-PK8G` | `2026-11-30T04:56:21.424Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`acaa2da7...`) |
 | `CYCLE-20261130-PWTX` | `2026-11-30T04:56:37.749Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11329` | Yes (`1e2450e5...`) |
+| `CYCLE-20261130-1CEJ` | `2026-11-30T05:05:31.147Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`1126a659...`) |
+| `CYCLE-20261130-1NOY` | `2026-11-30T05:05:45.778Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11330` | Yes (`be9bb7d3...`) |

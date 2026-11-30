@@ -445,8 +445,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
     "sourceVersion": "hf-orcarouter-orcasaq-2-27b",
     "license": "Open-Source",
-    "contentHash": "e0dd0c0c17337545968447fa8c16325c3a817d3b11e77df4898e21d5cd460b9d",
-    "lastHarvestedAt": "2026-11-26T13:44:34.891Z",
+    "contentHash": "1126a659e8ca22e6390d55e19c0411e6e07ad2cc0d47919c25abd53ac1cdc6fa",
+    "lastHarvestedAt": "2026-11-30T05:05:31.151Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "dc443680",
+    "sourceVersion": "9e220b43",
     "license": "Apache-2.0",
-    "contentHash": "b91402fc92d864cacb1888354ababb498153b46c916384e1a8e580c13ce2cd0f",
-    "lastHarvestedAt": "2026-11-29T08:29:04.824Z",
+    "contentHash": "be9bb7d379acbc37f3f35bd958ae63e2c13d4b64405162312a416a358157930a",
+    "lastHarvestedAt": "2026-11-30T05:05:45.783Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {

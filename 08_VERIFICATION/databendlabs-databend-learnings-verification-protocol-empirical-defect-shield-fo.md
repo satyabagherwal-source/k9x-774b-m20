@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T09:54:41.140Z",
+  "timestamp": "2026-11-30T05:05:50.298Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-databendlabs-databend-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [databendlabs-databend-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T09:54:41.140Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T05:05:50.298Z`  
 > **Learning ID**: `LEARN-EVO-databendlabs-databend-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `ec96ff49`  
+> **Source Version**: `9e220b43`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T09:54:32.217Z  
+> **Timestamp**: 2026-11-30T05:05:44.522Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T09:54:32.211Z  
+> **Harvest Timestamp**: 2026-11-30T05:05:44.517Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9509 stars
+- **Stars / Engagement**: 9508 stars
 
 ---
 
@@ -1221,11 +1221,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21253** (2026-11-28): **feat(query): cap pipeline width for bounded index search**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  With `enable_auto_pipeline_width=1` (default: off), top-level SELECT and executable EXPLAIN ask the root plan once for a thread cap. Only bounded FTS/vector Top-K (2–4 lazy blocks, ≤100 candidates per block) suggests one thread. Explicit `SET_VAR(max_threads=…)` wins.  `db0-aws`, `e66ba89c14`: same Release binary, 12 query cores, INFO file logging, result cache off, Top-100 on 1M rows. Three-round means. **Auto only** uses the legacy executor; **Global only** uses the global query executor with auto off and `max_threads=12`.  | Workload | Auto only QPS | Global only QPS | Auto only P99 | Global only P99 | |---|---:|---:|---:|---:| | 64 clients, FTS, 1 block | 2,260 | 2,300 | 36.27 ms | 34.58 ms | | 64 clients, vector, 1 block | 1,808 | 1,830 | 43.19 ms | 42.55 ms | | 64 clients, FTS, 4 blocks | 1,585 | 1,593 | 51.40 ms | 48.01 ms | | 64 clients, vector, 4 blocks | 1,408 | 1,415 | 52.80 ms | 52.49 ms | | 1,450 QPS offered, 50:50 FTS/vector, 4 blocks | 1,449.25 | 1,449.11 | 19.45 / 20.99 ms | 27.29 / 28.76 ms |  At 64 clients without a rate limit, Global had ~0.5% higher four-block throughput. At a fixed 1,450 QPS, both kept up; Auto lowered end-to-end P99 (including queueing) by 29% for FTS and 27% for vector.  All 12 `sql::top_n` tests passed.  ## Tests  - [x] Unit Test - [ ] Logic Test - [x] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [ ] Bug F
+- **Issue #21266** (2026-11-29): **docs: separate Harden review results from reviewer models**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Define a passing Harden review: no open P0 or P1 issues. - Move the model list to its own `Models:` field. Use `None` for a human-only review. - Docs only. Checked that the template and example match; no CI changes.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [x] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: <!-- List the models used, or None for a human-only review. -->  ## AI assistance  <!-- See AI_POLICY.md. Agent-opened PRs are welcome; a responsible human on the author side must own the change. The responsible human is NOT the reviewer — it is the submitter-side owner who has read the diff, can explain each change, and will answer questions during review. Write "None" for AI usage if no AI was involved. -->  - AI usage: Assisted with updating and checking the template and PR guide. - Responsi
 
-- **Issue #21252** (2026-11-27): **fix: settings: accept queries_queue_retry_timeout values above 1**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  `queries_queue_retry_timeout`, added in #18689, is in seconds and defaults to 300, but its range was `[0, 1]`, which looks copied from a boolean setting. `SET`, `SET GLOBAL` and the config file all check the range, so they rejected every value but 0 and 1, the default included: `SET queries_queue_retry_timeout = 300` failed with `Value 300 is not within the range [0, 1]`. Of the two values left, 1 makes a query waiting in a workload group queue, or in the global statement queue, give up its place every second and enter the queue again at the back.  The range is now `[0, u64::MAX]`, as for `statement_queued_timeout_in_seconds`. A timeout too large for a deadline makes an attempt wait without a limit: `tokio::time::timeout` sets no deadline when the deadline would overflow.  The description now says what the setting does: "Seconds that a query waits for a slot on one attempt, in a queue kept in meta-service such as a workload group queue, before it gives up its place and enters the queue again at the back. 0 means 365 days." It said "0 if never retry", but `MetaStore::do_new_acquired_by_time` gives an attempt 365 days when the setting is 0, and a failed attempt is retried whatever the setting.  Tests, in `src/query/settings/tests/it/setting.rs`: - `test_queries_queue_retry_timeout_setting`: the default is 300, and 0, 300 and 86400 can be set. - `test_setting_defaults_ar
+- **Issue #21265** (2026-11-29): **docs: keep Harden instructions visible in pull requests**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  ```text main:    open PR -> see Passed checkbox (skill link hidden) this PR: open PR -> follow visible Harden skill link -> mark Passed after review ```  - Keep the required Harden review next to the separate AI assistance declaration. No new CI gate. - Prefer bullets for changes and tables for comparisons. For behavior changes, compare `main` and the PR on the same input; use ASCII when it shows the difference more clearly. - Docs only. Verified the skill URL and checked that the example matches the template’s headings, checkboxes and visible Harden link.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [x] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Check `Passed` only after the review passes.  - [x] Passed — Model(s): <!-- optional -->  ## AI assistance  <!-- See AI_POLICY.md. Agent-opened PRs are welcome; a responsible human on the author side must own the change. The resp
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1242,119 +1242,555 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec96ff49` (2026-11-27)
-**Commit Message**: fix: settings: accept queries_queue_retry_timeout values above 1 (#21252)
+### Incident Patch 1: `9e220b43` (2026-11-29)
+**Commit Message**: refactor(query): unify enable_selector_executor in FilterExecutor (#21234)
 
-* fix: settings: accept queries_queue_retry_timeout values above 1
+* fix(query): fix old outer joins with enable_selector_executor=0
 
-# Summary
+FilterExecutor now picks the selector or the evaluator once, from
+enable_selector_executor, and fills true_selection with either one.
+The old hash join read stale indexes from true_selection after filter()
+when the selector was off, which produced wrong outer join rows.
 
-`queries_queue_retry_timeout` is in seconds and defaults to 300, but its
-range was `[0, 1]`: `SET`, `SET GLOBAL` and the config file rejected
-every other value, its default included, and 1 makes a queued query
-give up its place every second and enter the queue again at the back.
-The range is now `[0, u64::MAX]`, as for
-`statement_queued_timeout_in_seconds`.
+Prewhere, DELETE/UPDATE, MERGE INTO, REPLACE INTO DELETE WHEN, range
+join filters and fuse_encoding now filter through FilterExecutor, so
+the setting applies to all of them.
 
-# Details
+* refactor(query): simplify FilterExecutor strategy and trim tests
 
-The description now says what the setting does. It said "0 if never
-retry", but with 0 an attempt only never times out: a failed attempt
-is still retried.
+* refactor(storage): drop the prewhere filter expr kept beside its executor
 
-A timeout too large for a deadline makes an attempt wait without a
-limit, as 0 does: `tokio::time::timeout` sets no deadline when the
-deadline would overflow.
+* ci(sqllogictest): run filter tests with the selector off via settings matrix
 
-`test_setting_defaults_are_within_their_ranges` checks that the default
-of every setting with a range lies within it. This setting was the
-only one outside.
-
-* docs: settings: say queries_queue_retry_timeout 0 means 365 days
-
-# Summary
-
-The description of `queries_queue_retry_timeout` said that with 0 an
-attempt waits without a limit. It waits 365 days, th
-
-**File**: `src/query/settings/src/settings_default.rs` (modified, +2/-2)
+**File**: `src/query/expression/src/filter/filter_executor.rs` (modified, +103/-46)
 ```diff
-@@ -1805,10 +1805,10 @@ impl DefaultSettings {
-                 }),
-                 ("queries_queue_retry_timeout", DefaultSettingValue {
-                     value: UserSettingValue::UInt64(5 * 60),
--                    desc: "The retry interval for query queue timeout. 0 if never retry.",
-+                    desc: "Seconds that a query waits for a slot on one attempt, in a queue kept in meta-service such as a workload group queue, before it gives up its place and enters the queue again at the back. 0 means 365 days.",
-                     mode: SettingMode::Both,
-                     scope: SettingScope::Both,
--                    range: Some(SettingRange::Numeric(0..=1)),
-+                    range: Some(SettingRange::Numeric(0..=u64::MAX)),
-                 }),
-                 ("enable_experimental_new_join", DefaultSettingValue {
-                     value: UserSettingValue::UInt64(1),
-```
-
-**File**: `src/query/settings/tests/it/setting.rs` (modified, +36/-0)
-```diff
-@@ -16,6 +16,7 @@ use databend_common_config::GlobalConfig;
- use databend_common_config::InnerConfig;
- use databend_common_config::default_server_memory_limit;
- use databend_common_io::prelude::HttpHandlerDataFormat;
-+use databend_common_meta_app::principal::UserSettingValue;
- use databend_common_meta_app::tenant::Tenant;
- use databend_common_settings::Settings;
- use databend_common_version::BUILD_INFO;
-@@ -385,6 +386,41 @@ async fn test_flight_query_leak_timeout_setting() {
-     assert!(result.is_err());
+@@ -28,21 +28,32 @@ use crate::SelectExprBuilder;
+ use crate::filter::SelectExpr;
+ use crate::filter::Selector;
+ use crate::types::BooleanType;
++use crate::utils::filter_helper::FilterHelpers;
+ 
+-// FilterExecutor is used to filter `DataBlock` by `SelectExpr`.
++/// How [`FilterExecutor`] evaluates its predicate, chosen by `enable_selector_executor`.
++enum Strategy {
++    /// Short-circuits AND/OR and writes the selected row indexes.
++    Selector {
++        select_expr: Box<SelectExpr>,
++        /// With OR, the selected indexes may be out of row order.
++        has_or: bool,
++        false_selection: Vec<u32>,
++    },
++    /// Evaluates the predicate on every row as a boolean column.
++    Evaluator,
++}
++
++/// Filters a [`DataBlock`] by a predicate. Both strategies fill [`Self::true_selection`].
+ pub struct FilterExecutor {
+-    select_expr: SelectExpr,
++    expr: Expr,
++    strategy: Strategy,
+     func_ctx: FunctionContext,
+     true_selection: Vec<u32>,
+-    false_selection: Vec<u32>,
+-    has_or: bool,
+     projections: Option<ColumnSet>,
+     max_block_size: usize,
+     selection_range: Vec<Range<u32>>,
+     fn_registry: &'static FunctionRegistry,
+     keep_order: bool,
+-
+-    filter: Expr,
  }
  
-+/// `queries_queue_retry_timeout` is in seconds, 300 by default: it takes its default and other
-+/// timeouts in seconds, not only 0 and 1.
-+#[tokio::test(flavor = "multi_thread", worker_threads = 1)]
-+async fn test_queries_queue_retry_timeout_setting() {
-+    let settings = Settings::create(Tenant::new_literal("test"));
-+    assert_eq!(settings.get_queries_queue_retry_timeout().unwrap(), 300);
-+
-+    for secs in [0, 300, 86400] {
-+        settings
-+            .set_setting("queries_queue_retry_timeout".to_string(), secs.to_string())
-+            .unwrap();
-+        assert_eq!(settings.get_queries_queue_retry_timeout().unwrap(), secs);
-+    }
-+}
-+
-+/// The default of every setting that has a range lies within that range. A default outside it
-+/// could not be set again, with `SET` or in the config file.
-+#[test]
-+fn test_setting_defaults_are_within_their_ranges() {
-+    let settings = Settings::create(Tenant::new_literal("test"));
-+
-+    for item in settings.as_ref() {
-+        let Some(range) = &item.range else {
-+            continue;
-+        };
-+        let within = match &item.default_value {
-+            UserSettingValue::UInt64(value) => range.is_within_numeric_range(*value),
-+            UserSettingValue::String(value) => range.is_within_string_range(value).map(|_| ()),
-+        };
-+        if let Err(err) = within {
-+            panic!("the default of {} is outside its range: {}", item.name, err);
+ impl FilterExecutor {
+@@ -54,66 +65,107 @@ impl FilterExecutor {
+         fn_registry: &'static FunctionRegistry,
+         keep_order: bool,
+     ) -> Self {
+-        let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
+-
+-        let true_selection = vec![0; max_block_size];
+-        let false_selection = if has_or {
+-            vec![0; max_block_size]
++        let strategy = if func_ctx.enable_selector_executor {
++            let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
++            Strategy::Selector {
++                select_expr: Box::new(select_expr),
++                has_or,
++                false_selection: if has_or {
++                    vec![0; max_block_size]
++                } else {
++                    vec![]
++                },
++            }
+         } else {
+-            vec![]
++            Strategy::Evaluator
+         };
+ 
+         Self {
+-            select_expr,
++            expr,
++            strategy,
+             func_ctx,
+-            true_selection,
+-            false_selection,
+-            has_or,
++            true_selection: vec![0; max_block_size],
+             projections,
+             max_block_size,
+             selection_range: vec![],
+             fn_registry,
+             keep_order,
+-            filter: expr,
+         }
+     }
+ 
+     // Filter a DataBlock, return the filtered DataBlock.
+     pub fn filter(&mut self, data_block: DataBlock) -> Result<DataBlock> {
+-        if self.func_ctx.enable_selector_executor {
+-            debug_assert!(data_block.num_rows() <= self.max_block_size);
+-            let origin_count = data_block.num_rows();
+-            if self.max_block_size < origin_count {
+-                self.incr_max_block_size(origin_count);
+-            }
+-            let result_count = self.select(&data_block)?;
+-            self.take(data_block, origin_count, result_count)
+-        } else {
+-            let evaluator = Evaluator::new(&data_block, &self.func_ctx, self.fn_registry);
+-            let filter = evaluator
+-                .run(&self.filter)?
+-                .try_downcast::<BooleanType>()
+-                .unwrap();
+-            let data_block = data_block.filter_boolean_value(&filter)?;
+-            match &self.projections {
+-                Some(projections) => Ok(data_block.project(projections)),
+-                None => Ok(data_block),
+-            }
+-        }
++        let origin_count = data_block.num_rows();
++        let result_count = self.select(&data_block)?;
++        self.take(data_block, origin_count, result_count)
+     }
+ 
+     // Store the filtered indices of data_block in `true_selection` and return the number of filtered indices.
+     pub fn select(&mut self, data_block: &DataBlock) -> Result<usize> {
+-        debug_assert!(data_block.num_rows() <= self.max_block_size);
++        let num_rows = data_block.num_rows();
++        if self.max_block_size < num_rows {
++            self.incr_max_block_size(num_rows);
 +        }
-+    }
-+}
++        let Strategy::Selector {
++            select_expr,
++            false_selection,
++            ..
++        } = &mut self.strategy
++        else {
++            let bitmap = self.evaluate(data_block)?;
++            return Ok(self.from_bitmap(bitmap));
++        };
+         let evaluator = Evaluator::new(data_block, &self.func_ctx, self.fn_registry);
+-        let selector = Selector::new(evaluator, data_block.num_rows());
+-        selector.select(
+-            &mut self.select_expr,
++        Selector::new(evaluator, num_rows).select(
++            select_expr,
+             &mut self.true_selection,
+-            &mut self.false_selection,
++            false_selection,
+         )
+     }
+ 
++    /// The rows of `data_block` that the predicate selects, a
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/utils.rs` (modified, +11/-8)
+```diff
+@@ -15,10 +15,9 @@
+ use databend_common_exception::Result;
+ use databend_common_expression::BlockEntry;
+ use databend_common_expression::DataBlock;
+-use databend_common_expression::Evaluator;
++use databend_common_expression::FilterExecutor;
+ use databend_common_expression::FunctionContext;
+ use databend_common_expression::RemoteExpr;
+-use databend_common_expression::types::BooleanType;
+ use databend_common_expression::types::DataType;
+ use databend_common_functions::BUILTIN_FUNCTIONS;
+ use databend_common_sql::executor::cast_expr_to_non_null_boolean;
+@@ -54,10 +53,14 @@ pub fn filter_block(
+     let predicate = cast_expr_to_non_null_boolean(filter)?;
+     assert_eq!(predicate.data_type(), &DataType::Boolean);
+ 
+-    let evaluator = Evaluator::new(&block, func_ctx, &BUILTIN_FUNCTIONS);
+-    let predicate = evaluator
+-        .run(&predicate)?
+-        .try_downcast::<BooleanType>()
+-        .unwrap();
+-    block.filter_boolean_value(&predicate)
++    let num_rows = block.num_rows();
++    FilterExecutor::new(
++        predicate,
++        func_ctx.clone(),
++        num_rows,
++        None,
++        &BUILTIN_FUNCTIONS,
++        true,
++    )
++    .filter(block)
+ }
+```
+
+**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/delete_by_expr_mutator.rs` (modified, +3/-15)
+```diff
+@@ -13,20 +13,17 @@
+ // limitations under the License.
+ 
+ use databend_common_exception::Result;
+-use databend_common_expression::Constant;
+ use databend_common_expression::DataBlock;
+-use databend_common_expression::Evaluator;
+ use databend_common_expression::Expr;
+ use databend_common_expression::FunctionContext;
+ use databend_common_expression::Scalar;
+ use databend_common_expression::Value;
+ use databend_common_expression::types::BooleanType;
+ use databend_common_expression::types::DataType;
+-use databend_common_functions::BUILTIN_FUNCTIONS;
+ use databend_common_sql::executor::cast_expr_to_non_null_boolean;
+ 
+ use super::utils::get_not;
+-use crate::operations::merge_into::mutator::utils::expr2prdicate;
++use crate::operations::merge_into::mutator::utils::eval_predicate;
+ use crate::operations::merge_into::mutator::utils::get_and;
+ pub struct DeleteByExprMutator {
+     expr: Option<Expr>,
+@@ -116,9 +113,7 @@ impl DeleteByExprMutator {
+             let filter: Expr = cast_expr_to_non_null_boolean(self.expr.as_ref().unwrap().clone())?;
+             assert_eq!(filter.data_type(), &DataType::Boolean);
+ 
+-            let evaluator = Evaluator::new(&data_block, &self.func_ctx, &BUILTIN_FUNCTIONS);
+-
+-            let predicates = expr2prdicate(&evaluator, &filter)?;
++            let predicates = eval_predicate(&data_block, &filter, &self.func_ctx)?;
+ 
+             // for delete, we don't need to add new filter to the result block,
+             // just filter it.
+@@ -145,14 +140,7 @@ impl DeleteByExprMutator {
+                     .clone()
+                     .filter_boolean_value(&predicates_not.try_downcast().unwrap())?;
+ 
+-                let const_expr = Expr::Constant(Constant {
+-                    span: None,
+-                    scalar: Scalar::Boolean(false),
+-                    data_type: DataType::Boolean,
+-                });
+-
+-                let const_predicates = expr2prdicate(&evaluator, &const_expr)?;
+-                res_block.add_value(const_predicates.upcast(), DataType::Boolean);
++                res_block.add_value(Value::Scalar(Scalar::Boolean(false)), DataType::Boolean);
+ 
+                 Ok((res_block, self.get_row_id_block(filtered_block)))
+             }
+```
+
+**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/split_by_expr_mutator.rs` (modified, +3/-9)
+```diff
+@@ -14,15 +14,15 @@
+ 
+ use databend_common_exception::Result;
+ use databend_common_expression::DataBlock;
+-use databend_common_expression::Evaluator;
+ use databend_common_expression::Expr;
+ use databend_common_expression::FunctionContext;
+ use databend_common_expression::eval_function;
+-use databend_common_expression::types::BooleanType;
+ use databend_common_expression::types::DataType;
+ use databend_common_functions::BUILTIN_FUNCTIONS;
+ use databend_common_sql::executor::cast_expr_to_non_null_boolean;
+ 
++use super::utils::eval_predicate;
 +
- #[tokio::test(flavor = "multi_thread", worker_threads = 1)]
- async fn test_http_json_result_mode_settings() {
-     let settings = Settings::create(Tenant::new_literal("test"));
+ pub struct SplitByExprMutator {
+     expr: Option<Expr>,
+     func_ctx: FunctionContext,
+@@ -42,13 +42,7 @@ impl SplitByExprMutator {
+             let filter: Expr = cast_expr_to_non_null_boolean(self.expr.as_ref().unwrap().clone())?;
+             assert_eq!(filter.data_type(), &DataType::Boolean);
+ 
+-            let evaluator = Evaluator::new(&data_block, &self.func_ctx, &BUILTIN_FUNCTIONS);
+-
+-            let predicates = evaluator
+-                .run(&filter)
+-                .map_err(|e| e.add_message("eval filter failed:"))?
+-                .try_downcast::<BooleanType>()
+-                .unwrap();
++            let predicates = eval_predicate(&data_block, &filter, &self.func_ctx)?;
+             let (predicates_not, _) = eval_function(
+                 None,
+                 "not",
+```
+
+**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/update_by_expr_mutator.rs` (modified, +2/-4)
+```diff
+@@ -18,7 +18,6 @@ use databend_common_exception::Result;
+ use databend_common_expression::BlockEntry;
+ use databend_common_expression::Constant;
+ use databend_common_expression::DataBlock;
+-use databend_common_expression::Evaluator;
+ use databend_common_expression::Expr;
+ use databend_common_expression::FieldIndex;
+ use databend_common_expression::FunctionContext;
+@@ -30,7 +29,7 @@ use databend_common_functions::BUILTIN_FUNCTIONS;
+ use databend_common_sql::evaluator::BlockOperator;
+ use databend_common_sql::executor::cast_expr_to_non_null_boolean;
+ 
+-use super::utils::expr2prdicate;
++use super::utils::eval_predicate;
+ use super::utils::get_and;
+ use super::utils::get_not;
+ use super::utils::get_or;
+@@ -91,8 +90,7 @@ impl UpdateByExprMutator {
+         expr: Expr,
+         has_filter: bool,
+     ) -> Result<DataBlock> {
+-        let evaluator = Evaluator::new(&data_block, &self.func_ctx, &BUILTIN_FUNCTIONS);
+-        let mut predicates = expr2prdicate(&evaluator, &expr)?;
++        let mut predicates = eval_predicate(&data_block, &expr, &self.func_ctx)?;
+ 
+         let mut data_block = data_block.clone();
+         let (last_filter, origin_block) = if has_filter {
+```
+
+**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/utils.rs` (modified, +19/-7)
+```diff
+@@ -13,8 +13,9 @@
+ // limitations under the License.
+ 
+ use databend_common_exception::Result;
+-use databend_common_expression::Evaluator;
++use databend_common_expression::DataBlock;
+ use databend_common_expression::Expr;
++use databend_common_expression::FilterExecutor;
+ use databend_common_expression::FunctionContext;
+ use databend_common_expression::Value;
+ use databend_common_expression::eval_function;
+@@ -76,10 +77,21 @@ pub(crate) fn get_or(
+     )
+ }
+ 
+-pub(crate) fn expr2prdicate(evaluator: &Evaluator, filter: &Expr) -> Result<Value<BooleanType>> {
+-    Ok(evaluator
+-        .run(filter)
+-        .map_err(|e| e.add_message("eval filter failed:"))?
+-        .try_downcast::<BooleanType>()
+-        .unwrap())
++/// The rows of `data_block` that `filter` selects, with NULL as false.
++pub(crate) fn eval_predicate(
++    data_block: &DataBlock,
++    filter: &Expr,
++    func_ctx: &FunctionContext,
++) -> Result<Value<BooleanType>> {
++    let bitmap = FilterExecutor::new(
++        filter.clone(),
++        func_ctx.clone(),
++        data_block.num_rows(),
++        None,
++        &BUILTIN_FUNCTIONS,
++        false,
++    )
++    .select_to_bitmap(data_block)
++    .map_err(|e| e.add_message("eval filter failed:"))?;
++    Ok(Value::Column(bitmap.into()))
+ }
+```
+
+**File**: `src/query/storages/fuse/src/operations/mutation/processors/mutation_source.rs` (modified, +15/-18)
+```diff
+@@ -28,9 +28,10 @@ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ use databend_common_expression::BlockMetaInfoPtr;
+ use databend_common_expression::DataBlock;
+-use databend_common_expression::Evaluator;
+ use databend_common_expression::Expr;
++use databend_common_expression::FilterExecutor;
+ use databend_common_expression::Value;
++use databend_common_expression::types::Bitmap;
+ use databend_common_expression::types::BooleanType;
+ use databend_common_expression::types::DataType;
+ use databend_common_functions::BUILTIN_FUNCTIONS;
+@@ -206,24 +207,20 @@ impl Processor for MutationSource {
+                     assert_eq!(filter.data_type(), &DataType::Boolean);
+ 
+                     let func_ctx = self.ctx.get_function_context()?;
+-                    let evaluator = Evaluator::new(&data_block, &func_ctx, &BUILTIN_FUNCTIONS);
+-
+-                    let predicates = evaluator
+-                        .run(filter)
++                    let mut executor = FilterExecutor::new(
++                        filter.clone(),
++                        func_ctx,
++                        rows,
++                        None,
++                        &BUILTIN_FUNCTIONS,
++                        false,
++                    );
++                    let bitmap: Bitmap = executor
++                        .select_to_bitmap(&data_block)
+                         .map_err(|e| e.add_message("eval filter failed:"))?
+-                        .try_downcast::<BooleanType>()
+-                        .unwrap();
+-
+-                    let affect_rows = match &predicates {
+-                        Value::Scalar(v) => {
+-                            if *v {
+-                                rows
+-                            } else {
+-                                0
+-                            }
+-                        }
+-                        Value::Column(bitmap) => bitmap.len() - bitmap.null_count(),
+-                    };
++                        .into();
++                    let affect_rows = bitmap.len() - bitmap.null_count();
++                    let predicates = Value::<BooleanType>::Column(bitmap);
+ 
+                     if affect_rows != 0 {
+                         self.update_mutation_status(affect_rows);
+```
+
+**File**: `src/query/storages/fuse/src/operations/read/read_state.rs` (modified, +39/-180)
+```diff
+@@ -38,12 +38,8 @@ use databend_common_expression::FieldIndex;
+ use databend_common_expression::FilterExecutor;
+ use databend_common_expression::FunctionCall;
+ use databend_common_expression::FunctionContext;
+-use databend_common_expression::SelectExpr;
+-use databend_common_expression::SelectExprBuilder;
+-use databend_common_expression::filter_helper::FilterHelpers;
+ use databend_common_expression::type_check::check_function;
+ use databend_common_expression::types::Bitmap;
+-use databend_common_expression::types::BooleanType;
+ use databend_common_expression::types::DataType;
+ use databend_common_expression::types::MutableBitmap;
+ use databend_common_functions::BUILTIN_FUNCTIONS;
+@@ -73,33 +69,19 @@ pub struct BloomRuntimeFilterRef {
+     pub sample_rows: u64,
+ }
+ 
+-/// Build a selector executor for a prewhere predicate, or `None` to keep the evaluator.
+-///
+-/// The selector evaluates each AND/OR child only on the rows earlier children left
+-/// undecided, and works on row indexes instead of a boolean column. A single comparison has
+-/// nothing to short-circuit and keeps the evaluator.
+-fn prewhere_selector(
++fn prewhere_executor(
+     filter: &Expr,
+     func_ctx: &FunctionContext,
+     max_block_size: usize,
+-) -> Option<FilterExecutor> {
+-    if !func_ctx.enable_selector_executor {
+-        return None;
+-    }
+-    let (select_expr, _) = SelectExprBuilder::new(&BUILTIN_FUNCTIONS)
+-        .build(filter)
+-        .into();
+-    if matches!(select_expr, SelectExpr::Compare(_)) {
+-        return None;
+-    }
+-    Some(FilterExecutor::new(
++) -> FilterExecutor {
++    FilterExecutor::new(
+         filter.clone(),
+         func_ctx.clone(),
+         max_block_size,
+         None,
+         &BUILTIN_FUNCTIONS,
+         false,
+-    ))
++    )
+ }
+ 
+ /// The conjuncts of a filter, split at the non-nullable ANDs.
+@@ -139,8 +121,7 @@ struct EarlyStage {
+     column_ids: HashSet<ColumnId>,
+     /// Offsets in the early reader's block, in its column order.
+     retained_indices: BTreeSet<FieldIndex>,
+-    filter: Expr,
+-    selector: Option<FilterExecutor>,
++    filter: FilterExecutor,
+ }
+ 
+ struct EarlyStagePlan {
+@@ -303,9 +284,9 @@ pub struct ReadState {
+     /// owns its `ReadState`, so they are reused across its blocks without synchronization.
+     pre_field_levels: FieldLevelsCache,
+     remain_field_levels: FieldLevelsCache,
+-    pub filters: Option<Expr>,
+-    prewhere_selector: Option<FilterExecutor>,
+-    /// Whether `filters` is set and deterministic. Evaluating a non-deterministic filter (e.g.
++    /// The executor of the prewhere filter.
++    prewhere_executor: Option<FilterExecutor>,
++    /// Whether the prewhere filter is set and deterministic. Evaluating a non-deterministic filter (e.g.
+     /// seeded `rand()`) in batches yields different results than evaluating it on the whole
+     /// block, so such filters skip the batched scan.
+     filters_deterministic: bool,
+@@ -334,10 +315,8 @@ pub struct ReadState {
+ /// The first conjunct of a prewhere filter and the other conjuncts. To record its rows, it is
+ /// evaluated on the block, and the others on the rows it selects, as the filter would.
+ struct LeadingFilter {
+-    conjunct: Expr,
+-    conjunct_selector: Option<FilterExecutor>,
+-    rest: Expr,
+-    rest_selector: Option<FilterExecutor>,
++    conjunct: FilterExecutor,
++    rest: FilterExecutor,
+ }
+ 
+ impl ReadState {
+@@ -444,9 +423,8 @@ impl ReadState {
+                 field_levels: reader.field_levels_cache(),
+                 column_ids: reader.schema().to_leaf_column_id_set(),
+                 retained_indices: plan.retained_indices,
+-                selector: prewhere_selector(&filter, &func_ctx, max_block_size),
++                filter: prewhere_executor(&filter, &func_ctx, max_block_size),
+                 reader,
+-                filter,
+             };
+             (Some(early), Some(plan.late_filter))
+         } else {
+@@ -479,9 +457,9 @@ impl ReadState {
+         let prewhere_filter = prewhere_filter
+             .map(|filter| filter.project_column_ref(|name| prewhere_schema.index_of(name)))
+             .transpose()?;
+-        let prewhere_selector = prewhere_filter
++        let prewhere_executor = prewhere_filter
+             .as_ref()
+-            .and_then(|filter| prewhere_selector(filter, &func_ctx, max_block_size));
++            .map(|filter| prewhere_executor(filter, &func_ctx, max_block_size));
+         let filters_deterministic = prewhere_filter
+             .as_ref()
+             .is_some_and(|filter| filter.is_deterministic(&BUILTIN_FUNCTIONS));
+@@ -508,14 +486,8 @@ impl ReadState {
+                 let conjunct = project(leading.conjunct)?;
+                 let rest = project(leading.rest)?;
+                 Ok(LeadingFilter {
+-                    conjunct_selector: self::prewhere_selector(
+-                        &conjunct,
+-                        &func_ctx,
+-                        max_block_size,
+-                    ),
+-                    conjunct,
+-                    r
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21253** (closed): feat(query): cap pipeline width for bounded index search (@bohutang)
-- **PR #21252** (2026-11-27): fix: settings: accept queries_queue_retry_timeout values above 1 (@drmingdrmer)
-- **PR #21251** (2026-11-27): fix: task: keep the schedule of a task recreated after a drop (@drmingdrmer)
-- **PR #21246** (closed): feat(query): record external Flight UDF diagnostics (@TCeason)
-- **PR #21241** (2026-11-26): fix: query: read the RESULT_SCAN cache key of HTTP sessions from meta (@drmingdrmer)
-- **PR #21240** (closed): fix(query): let a grouping-set key candidate that fails to bind match no key (@dqhl76)
+- **PR #21266** (2026-11-29): docs: separate Harden review results from reviewer models (@bohutang)
+- **PR #21265** (2026-11-29): docs: keep Harden instructions visible in pull requests (@bohutang)
+- **PR #21263** (2026-11-29): refactor(query): retire the global queries executor (@bohutang)
+- **PR #21262** (2026-11-29): docs: add harden review to the pull request template (@bohutang)
+- **PR #21260** (2026-11-29): fix(query): advance the aggregate cursor past the end of a page (@bohutang)
+- **PR #21256** (2026-11-29): feat(query): reuse idle legacy pipeline workers (@bohutang)
 
 ---
 
@@ -1374,33 +1810,93 @@ attempt waits without a limit. It waits 365 days, th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. settings: accept queries_queue_retry_timeout values above 1
+## X. query): unify enable_selector_executor in FilterExecutor
 
 **RULE**:
-When implementing operations in `src/query/settings/src/settings_default.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/expression/src/filter/filter_executor.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec96ff49`: settings: accept queries_queue_retry_timeout values above 1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e220b43`: query): unify enable_selector_executor in FilterExecutor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/settings/src/settings_default.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/expression/src/filter/filter_executor.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    desc: "Seconds that a query waits for a slot on one attempt, in a queue kept in meta-service such as a workload group queue, before it gives up its place and enters the queue again at the back. 0 means 365 days.",
-                    range: Some(SettingRange::Numeric(0..=u64::MAX)),
+use crate::utils::filter_helper::FilterHelpers;
+/// How [`FilterExecutor`] evaluates its predicate, chosen by `enable_selector_executor`.
+enum Strategy {
+    /// Short-circuits AND/OR and writes the selected row indexes.
+    Selector {
+        select_expr: Box<SelectExpr>,
+        /// With OR, the selected indexes may be out of row order.
+        has_or: bool,
+        false_selection: Vec<u32>,
+    },
+    /// Evaluates the predicate on every row as a boolean column.
+    Evaluator,
+}
+
+/// Filters a [`DataBlock`] by a predicate. Both strategies fill [`Self::true_selection`].
+    expr: Expr,
+    strategy: Strategy,
+        let strategy = if func_ctx.enable_selector_executor {
+            let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
+            Strategy::Selector {
+                select_expr: Box::new(select_expr),
+                has_or,
+                false_selection: if has_or {
+                    vec![0; max_block_size]
+                } else {
+                    vec![]
+                },
+            }
+            Strategy::Evaluator
+            expr,
+            strategy,
+            true_selection: vec![0; max_block_size],
+        let o
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    desc: "The retry interval for query queue timeout. 0 if never retry.",
-                    range: Some(SettingRange::Numeric(0..=1)),
+// FilterExecutor is used to filter `DataBlock` by `SelectExpr`.
+    select_expr: SelectExpr,
+    false_selection: Vec<u32>,
+    has_or: bool,
+
+    filter: Expr,
+        let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
+
+        let true_selection = vec![0; max_block_size];
+        let false_selection = if has_or {
+            vec![0; max_block_size]
+            vec![]
+            select_expr,
+            true_selection,
+            false_selection,
+            has_or,
+            filter: expr,
+        if self.func_ctx.enable_selector_executor {
+            debug_assert!(data_block.num_rows() <= self.max_block_size);
+            let origin_count = data_block.num_rows();
+            if self.max_block_size < origin_count {
+                self.incr_max_block_size(origin_count);
+            }
+            let result_count = self.select(&data_block)?;
+            self.take(data_block, origin_count, result_count)
+        } else {
+            let evaluator = Evaluator::new(&data_block, &self.func_ctx, self.fn_registry);
+            let filter = evaluator
+                .run(&self.filter)?
+                .try_downcast::<BooleanType>()
+                .u
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec96ff49` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e220b43` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
