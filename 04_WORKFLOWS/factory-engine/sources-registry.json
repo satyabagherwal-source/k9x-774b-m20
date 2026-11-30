@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T21:45:36.317Z",
-    "lastVerified": "2026-11-30T21:45:36.317Z",
+    "lastChecked": "2026-11-30T21:54:52.557Z",
+    "lastVerified": "2026-11-30T21:54:52.557Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -103,8 +103,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T21:17:08.358Z",
-    "lastVerified": "2026-11-30T21:17:08.358Z",
+    "lastChecked": "2026-11-30T21:54:52.548Z",
+    "lastVerified": "2026-11-30T21:54:52.548Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -333,9 +333,9 @@
   "run-llama-llama_index": {
     "name": "llama_index",
     "officialUrl": "https://github.com/run-llama/llama_index",
-    "lastChecked": "2026-11-30T01:20:31.448Z",
+    "lastChecked": "2026-11-30T21:54:50.153Z",
     "revisionIdentifier": "40d4f79e",
-    "lastVerified": "2026-11-30T01:20:31.448Z"
+    "lastVerified": "2026-11-30T21:54:50.153Z"
   },
   "tabbyml-tabby": {
     "name": "tabby",
@@ -706,9 +706,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-11-30T17:18:01.759Z",
+    "lastChecked": "2026-11-30T21:54:47.489Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-11-30T17:18:01.759Z"
+    "lastVerified": "2026-11-30T21:54:47.489Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -813,9 +813,9 @@
   "kong-kubernetes-ingress-controller": {
     "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "lastChecked": "2026-11-30T02:26:03.520Z",
+    "lastChecked": "2026-11-30T21:54:45.018Z",
     "revisionIdentifier": "41e944f8",
-    "lastVerified": "2026-11-30T02:26:03.520Z"
+    "lastVerified": "2026-11-30T21:54:45.018Z"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -6722,5 +6722,46 @@
     "lastChecked": "2026-11-30T21:45:26.565Z",
     "revisionIdentifier": "666a7437",
     "lastVerified": "2026-11-30T21:45:26.565Z"
+  },
+  "imsnif-diskonaut": {
+    "name": "diskonaut",
+    "officialUrl": "https://github.com/imsnif/diskonaut",
+    "lastChecked": "2026-11-30T21:54:37.507Z",
+    "revisionIdentifier": "65cd8290",
+    "lastVerified": "2026-11-30T21:54:37.507Z"
+  },
+  "hf-phocinae-phocinae-largha-150m-v1": {
+    "name": "Phocinae/Phocinae-Largha-150M-v1",
+    "officialUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T21:54:40.053Z",
+    "lastVerified": "2026-11-30T21:54:40.053Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+    "contentHash": "4df8ff81c3f11f772c4db69dec672b328235d85f2453a2b74fb1c56c04a93cdd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "microsoft-react-native-windows": {
+    "name": "microsoft/react-native-windows",
+    "officialUrl": "https://github.com/microsoft/react-native-windows",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-11-30T21:54:46.377Z",
+    "lastVerified": "2026-11-30T21:54:46.377Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-microsoft-react-native-windows",
+    "contentHash": "29bcb9f7dfc0c836ef696e2aff2af92d501e147c18a22c9147add220ba90b962",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

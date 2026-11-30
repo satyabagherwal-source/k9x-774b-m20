@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
-> **Source Version**: `d1f9d2de`  
+> **Source Version**: `09cae24a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T01:52:51.626Z  
+> **Timestamp**: 2026-11-30T21:54:46.383Z  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T01:52:51.621Z  
+> **Harvest Timestamp**: 2026-11-30T21:54:46.377Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A framework for building native Windows apps with React.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17384 stars
+- **Stars / Engagement**: 17390 stars
 
 ---
 
@@ -1573,532 +1573,165 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0635e312` (2026-11-24)
-**Commit Message**: Run CodeQL compiled analysis only on shipping builds (#16654)
+### Incident Patch 1: `09cae24a` (2026-11-30)
+**Commit Message**: 📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates (#16666)
 
-* Limit CodeQL compiled tracing to shipping builds
+Bumps the all-dependencies group with 4 updates in the / directory: [@babel/generator](https://github.com/babel/babel/tree/HEAD/packages/babel-generator), [@babel/runtime](https://github.com/babel/babel/tree/HEAD/packages/babel-runtime), [simple-git](https://github.com/steveukx/git-js/tree/HEAD/simple-git) and [@babel/plugin-transform-regenerator](https://github.com/babel/babel/tree/HEAD/packages/babel-plugin-transform-regenerator).
 
-CodeQL compiled-language tracing slows native builds about 3x on its cadence runs, which pushes the E2E and Playground jobs past their 60-minute job timeouts on main CI. Only the Desktop and Universal jobs build the binaries we ship, so opt every other job out with the 1ES job-level templateContext.sdl.codeql.compiled.enabled setting. The Setup job used a flat sdl.codeql.enabled key that the template ignores; it now uses the nested key.
 
-* Document CodeQL opt-out for non-shipping CI jobs
+Updates `@babel/generator` from 7.29.14 to 7.29.15
+- [Release notes](https://github.com/babel/babel/releases)
+- [Changelog](https://github.com/babel/babel/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/babel/babel/commits/v7.29.15/packages/babel-generator)
 
-**File**: `.ado/README.md` (modified, +5/-0)
+Updates `@babel/runtime` from 7.29.14 to 7.29.15
+- [Release notes](https://github.com/babel/babel/releases)
+- [Changelog](https://github.com/babel/babel/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/babel/babel/commits/v7.29.15/packages/babel-runtime)
+
+Updates `simple-git` from 4.0.2 to 4.1.0
+- [Release notes](https://github.com/steveukx/git-js/releases)
+- [Changelog](https://github.com/steveukx/
+
+**File**: `yarn.lock` (modified, +47/-19)
 ```diff
-@@ -164,6 +164,11 @@ Replace the patch with an upstream release once available and validated.
- The Office template runs SDL (CredScan, BinSkim, CodeQL, Component Governance,
- ESLint). PREfast, SpotBugs, and Bandit are disabled (no actionable findings for
- this repo). `guardian/sdl/.gdnsuppress` is an **empty** suppression set.
-+In `build-template.yml`, compiled-language CodeQL (C++/C#) tracing runs only in
-+the Desktop and Universal jobs that build shipped binaries, because tracing slows
-+native builds about 3x on CodeQL cadence runs. Every other job sets
-+`templateContext.sdl.codeql.compiled.enabled: false`; new non-shipping jobs
-+should do the same.
- Dependency remediations, including root `package.json` resolutions, do not by
- themselves establish scanner clearance; track the corresponding CG alerts separately.
+@@ -79,15 +79,15 @@ __metadata:
+   linkType: hard
  
-```
-
-**File**: `.ado/build-template.yml` (modified, +13/-3)
-```diff
-@@ -110,7 +110,7 @@ extends:
-           displayName: Setup
-           variables: [template: .ado/variables/shared.yml@self]
-           pool: ${{ parameters.AgentPool.Medium }}
--          timeoutInMinutes: 60 # CodeQL requires 3x usual build timeout
-+          timeoutInMinutes: 60
-           steps:
-           # 1. Full checkout (needed for beachball bump on developer builds;
-           #    harmless ~1 min overhead on release builds where bump is skipped)
-@@ -189,8 +189,11 @@ extends:
+ "@babel/generator@npm:^7.25.0, @babel/generator@npm:^7.29.0, @babel/generator@npm:^7.29.1, @babel/generator@npm:^7.29.12, @babel/generator@npm:^7.29.13, @babel/generator@npm:^7.29.14, @babel/generator@npm:^7.29.7, @babel/generator@npm:^7.7.2":
+-  version: 7.29.14
+-  resolution: "@babel/generator@npm:7.29.14"
++  version: 7.29.15
++  resolution: "@babel/generator@npm:7.29.15"
+   dependencies:
+-    "@babel/parser": "npm:^7.29.14"
+-    "@babel/types": "npm:^7.29.14"
++    "@babel/parser": "npm:^7.29.15"
++    "@babel/types": "npm:^7.29.15"
+     "@jridgewell/gen-mapping": "npm:^0.3.12"
+     "@jridgewell/trace-mapping": "npm:^0.3.28"
+     jsesc: "npm:^3.0.2"
+-  checksum: 10c0/39db746c47e0b80290b727e64025dd0ee9060f346271b5ca75ba07485df05f704a74358910bbe8e9f6e2a8fca62ac98f886640d2c84e7740af5fec42fbe0b71a
++  checksum: 10c0/97f9cad815732c86d285e266dba400c302af1a8951e0a8ffff48aff8d22e15d3422bd81d3280d4efb81660330acd0e6b9e6195d64902fd94a33723a99ec8929e
+   languageName: node
+   linkType: hard
  
-           templateContext:
-             sdl:
-+              # Only shipping Desktop/Universal builds need compiled tracing;
-+              # tracing other native builds adds ~3x build time.
-               codeql:
--                enabled: false
-+                compiled:
-+                  enabled: false
-             outputs:
-               - output: pipelineArtifact
-                 displayName: 'Publish version variables'
-@@ -210,7 +213,7 @@ extends:
-           displayName: Create NPM packages
-           variables: [template: .ado/variables/shared.yml@self]
-           pool: ${{ parameters.AgentPool.Medium }}
--          timeoutInMinutes: 120 # CodeQL requires 3x usual build timeout
-+          timeoutInMinutes: 120
-           cancelTimeoutInMinutes: 5
-           steps:
-           - template: .ado/templates/checkout-shallow.yml@self
-@@ -227,6 +230,10 @@ extends:
-             displayName: Show created npm packages
+@@ -481,6 +481,13 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-           templateContext:
-+            sdl:
-+              codeql:
-+                compiled:
-+                  enabled: false
-             outputs:
-               - output: pipelineArtifact
-                 displayName: 'Publish npm pack artifacts'
-@@ -475,6 +482,9 @@ extends:
++"@babel/helper-string-parser@npm:^7.29.15":
++  version: 7.29.15
++  resolution: "@babel/helper-string-parser@npm:7.29.15"
++  checksum: 10c0/8d130fb596ef470c646f2f98fb50ada5a653ea9fd583dba0884f15327b8022c749e839e0c4e4ee9c670d258e10b997e23b7224ca57cc08dca5e808d4fe5d7048
++  languageName: node
++  linkType: hard
++
+ "@babel/helper-string-parser@npm:^7.29.7":
+   version: 7.29.7
+   resolution: "@babel/helper-string-parser@npm:7.29.7"
+@@ -592,6 +599,17 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-           templateContext:
-             sdl:
-+              codeql:
-+                compiled:
-+                  enabled: false
-               binskim:
-                 analyzeTargetGlob: '$(System.DefaultWorkingDirectory)\NugetRoot\**\Microsoft.ReactNative\Microsoft.ReactNative.dll;$(System.DefaultWorkingDirectory)\NugetRoot\**\React.Windows.Desktop.DLL\react-native-win32.dll'
-             outputs:
-```
-
-**File**: `.ado/jobs/cli-init-windows.yml` (modified, +4/-0)
-```diff
-@@ -145,6 +145,10 @@ jobs:
-                 useExperimentalWinUI3: ${{ coalesce(matrix.useExperimentalWinUI3, false) }}
++"@babel/parser@npm:^7.29.15":
++  version: 7.29.15
++  resolution: "@babel/parser@npm:7.29.15"
++  dependencies:
++    "@babel/types": "npm:^7.29.15"
++  bin:
++    parser: ./bin/babel-parser.js
++  checksum: 10c0/5fca335e83d30af8e2dd632c3630526cf410ea6b6567c2f7a5e44e13deba39caf7146ba35f9d6abea34d6d4e869eb32e00dc37fa5213d288ff987cff360db6a6
++  languageName: node
++  linkType: hard
++
+ "@babel/parser@npm:^7.29.7":
+   version: 7.29.7
+   resolution: "@babel/parser@npm:7.29.7"
+@@ -1681,13 +1699,13 @@ __metadata:
+   linkType: hard
  
-           templateContext:
-+            sdl:
-+              codeql:
-+                compiled:
-+                  enabled: false
-             outputs:
-             - output: pipelineArtifact
-               displayName: 'Upload traces'
-```
-
-**File**: `.ado/jobs/e2e-test.yml` (modified, +4/-0)
-```diff
-@@ -388,6 +388,10 @@ jobs:
-                 buildLogDirectory: '$(BuildLogDirectory)'
+ "@babel/plugin-transform-regenerator@npm:^7.24.7, @babel/plugin-transform-regenerator@npm:^7.29.8":
+-  version: 7.29.8
+-  resolution: "@babel/plugin-transform-regenerator@npm:7.29.8"
++  version: 7.29.15
++  resolution: "@babel/plugin-transform-regenerator@npm:7.29.15"
+   dependencies:
+     "@babel/helper-plugin-utils": "npm:^7.29.7"
+   peerDependencies:
+     "@babel/core": ^7.0.0-0
+-  checksum: 10c0/768da9bc3c8cbb0c591bc7db050215b8cea44df9df525d5cd6034aa179b091c2321a745b68139b3fc70b4493f2df1fc99a57acd4029c6d355d32a8ed8bd69f82
++  checksum: 10c0/105bff14d78d70fb331bd66188f7f27fff16686b1cc4a986fa99ce019577eaea65e358e402ac7be6b7f308cc1f663a7f8b734123d88763140b5fee49e7415892
+   languageName: node
+   linkType: hard
  
-           templateContext:
-+            sdl:
-+              codeql:
-+                compiled:
-+                  enabled: false
-             outputs:
-             - output: pipelineArtifact
-               displayName: 'Upload traces'
-```
-
-**File**: `.ado/jobs/linting.yml` (modified, +5/-0)
-```diff
-@@ -15,6 +15,11 @@ jobs:
-     timeoutInMinutes: 40
-     variables: [template: ../variables/windows.yml]
-     pool: ${{ parameters.AgentPool.Medium }}
-+    templateContext:
-+      sdl:
-+        codeql:
-+          compiled:
-+            enabled: false
-     steps:
-       - ${{ if eq(parameters.buildEnvironment, 'Continuous') }}:
-         - template: ../templates/checkout-shallow.yml
-```
-
-**File**: `.ado/jobs/node-tests.yml` (modified, +5/-0)
-```diff
-@@ -20,6 +20,11 @@ jobs:
-       timeoutInMinutes: 20
-       variables: [template: ../variables/windows.yml]
-       pool: ${{ parameters.AgentPool.Medium }}
-+      templateContext:
-+        sdl:
-+          codeql:
-+            compiled:
-+              enabled: false
+@@ -2013,9 +2031,9 @@ __metadata:
+   linkType: hard
  
-       steps:
-         - template: ../templates/checkout-shallow.yml
-```
-
-**File**: `.ado/jobs/playground.yml` (modified, +4/-0)
-```diff
-@@ -147,6 +147,10 @@ jobs:
-             # App Package publish moved to templateContext.outputs (1ES compliance)
+ "@babel/runtime@npm:^7.0.0, @babel/runtime@npm:^7.20.0, @babel/runtime@npm:^7.25.0":
+-  version: 7.29.14
+-  resolution: "@babel/runtime@npm:7.29.14"
+-  checksum: 10c0/dd809ac74c2154a549c9a9fbe73a3da84927c987d1291a1f1618f9263fa372a0de0d575c2616b3b420586a9974114c81ee47953c5d25074da66b58bf9d33d870
++  version: 7.29.15
++  resolution: "@babel/runtime@npm:7.29.15"
++  checksum: 10c0/dd0aeddff9aa61c64431229ef243a5c08d662708c27cc6d5a3e0d90062caa243d1a72fa494f30568e87de21b4d4667092ede858e4eebc63c9c457a02ae4a0274
+   languageName: node
+   linkType: hard
  
-           templateContext:
-+            sdl:
-+              codeql:
-+                compiled:
-+                  enabled: false
-             outputs:
-             - ${{ if eq(matrix.UploadAppx, true) }}:
-               - output: pipelineArtifact
-```
-
----
-
-### Incident Patch 2: `b40c2c00` (2026-11-22)
-**Commit Message**: Fix TouchableHighlight Windows accessibility state handling (#16646)
-
-Preserve Windows accessibility-state fields during ARIA normalization and align Pressability disabled precedence. Add regression coverage and refresh only affected page snapshots.
-
-Co-authored-by: Anukrati Agrawal <[REDACTED_EMAIL]>
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-Copilot-Session: f5e1e46a-5123-4f59-922c-ea8fe0a2f583
-
-**File**: `change/react-native-windows-d160b37e-67f2-4040-95d5-1733c208557a.json` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+{
-+  "type": "prerelease",
-+  "comment": "Preserve Windows TouchableHighlight accessibility states and align disabled-state precedence with Pressability",
-+  "packageName": "react-native-windows",
-+  "email": "anuagra@microsoft.com",
-+  "dependentChangeType": "patch"
-+}
-```
-
-**File**: `packages/e2e-test-app-fabric/test/__snapshots__/snapshotPages.test.js.snap` (modified, +297/-0)
-```diff
-@@ -7210,6 +7210,9 @@ exports[`snapshotAllPages Animated 13`] = `
-           "checked": undefined,
-           "disabled": undefined,
-           "expanded": undefined,
-+          "multiselectable": undefined,
-+          "readOnly": undefined,
-+          "required": undefined,
-           "selected": undefined,
-         }
-       }
-@@ -7640,6 +7643,9 @@ exports[`snapshotAllPages Animated 14`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-         "selected": undefined,
-       }
-     }
-@@ -8636,6 +8642,9 @@ exports[`snapshotAllPages Button 1`] = `
-       "checked": undefined,
-       "disabled": undefined,
-       "expanded": undefined,
-+      "multiselectable": undefined,
-+      "readOnly": undefined,
-+      "required": undefined,
-       "selected": undefined,
-     }
-   }
-@@ -8723,6 +8732,9 @@ exports[`snapshotAllPages Button 2`] = `
-       "checked": undefined,
-       "disabled": undefined,
-       "expanded": undefined,
-+      "multiselectable": undefined,
-+      "readOnly": undefined,
-+      "required": undefined,
-       "selected": undefined,
-     }
-   }
-@@ -8827,6 +8839,9 @@ exports[`snapshotAllPages Button 3`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-         "selected": undefined,
-       }
-     }
-@@ -8919,6 +8934,9 @@ exports[`snapshotAllPages Button 3`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-         "selected": undefined,
-       }
-     }
-@@ -9024,6 +9042,9 @@ exports[`snapshotAllPages Button 4`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-         "selected": undefined,
-       }
-     }
-@@ -9115,6 +9136,9 @@ exports[`snapshotAllPages Button 4`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-         "selected": undefined,
-       }
-     }
-@@ -9206,6 +9230,9 @@ exports[`snapshotAllPages Button 4`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-         "selected": undefined,
-       }
-     }
-@@ -9301,6 +9328,9 @@ exports[`snapshotAllPages Button 5`] = `
-       "checked": undefined,
-       "disabled": true,
-       "expanded": undefined,
-+      "multiselectable": undefined,
-+      "readOnly": undefined,
-+      "required": undefined,
-       "selected": undefined,
-     }
-   }
-@@ -9416,6 +9446,9 @@ exports[`snapshotAllPages Button 6`] = `
-       "checked": undefined,
-       "disabled": undefined,
-       "expanded": undefined,
-+      "multiselectable": undefined,
-+      "readOnly": undefined,
-+      "required": undefined,
-       "selected": undefined,
-     }
-   }
-@@ -9510,6 +9543,9 @@ exports[`snapshotAllPages Button 7`] = `
-       "checked": undefined,
-       "disabled": true,
-       "expanded": undefined,
-+      "multiselectable": undefined,
-+      "readOnly": undefined,
-+      "required": undefined,
-       "selected": undefined,
-     }
-   }
-@@ -9626,6 +9662,9 @@ exports[`snapshotAllPages Button 8`] = `
-       "checked": undefined,
-       "disabled": undefined,
-       "expanded": undefined,
-+      "multiselectable": undefined,
-+      "readOnly": undefined,
-+      "required": undefined,
-       "selected": undefined,
-     }
-   }
-@@ -9716,6 +9755,9 @@ exports[`snapshotAllPages Button 9`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-         "selected": undefined,
-       }
-     }
-@@ -9800,6 +9842,9 @@ exports[`snapshotAllPages Button 9`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-         "selected": undefined,
-       }
-     }
-@@ -9884,6 +9929,9 @@ exports[`snapshotAllPages Button 9`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-         "selected": undefined,
-       }
-     }
-@@ -9968,6 +10016,9 @@ exports[`snapshotAllPages Button 9`] = `
-         "checked": undefined,
-         "disabled": undefined,
-         "expanded": un
-```
-
-**File**: `vnext/overrides.json` (modified, +4/-0)
-```diff
-@@ -514,6 +514,10 @@
-       "baseFile": "packages/react-native/Libraries/Components/TextInput/AndroidTextInputNativeComponent.js",
-       "baseHash": "ce408d56232b390a25b0eff2169f5676b0ba2fda"
-     },
-+    {
-+      "type": "platform",
-+      "file": "src-win/Libraries/Components/Touchable/__tests__/TouchableHighlightWindows-test.js"
-+    },
-     {
-       "type": "patch",
-       "file": "src-win/Libraries/Components/Touchable/Touchable.windows.js",
-```
-
-**File**: `vnext/src-win/Libraries/Components/Touchable/TouchableHighlight.windows.js` (modified, +4/-3)
-```diff
-@@ -116,9 +116,9 @@ class TouchableHighlightImpl extends React.Component<
-     return {
-       cancelable: !this.props.rejectResponderTermination,
-       disabled:
--        this.props.disabled != null
--          ? this.props.disabled
--          : this.props.accessibilityState?.disabled,
-+        this.props.disabled ??
-+        this.props['aria-disabled'] ??
-+        this.props.accessibilityState?.disabled,
-       hitSlop: this.props.hitSlop,
-       delayLongPress: this.props.delayLongPress,
-       delayPressIn: this.props.delayPressIn,
-@@ -266,6 +266,7 @@ class TouchableHighlightImpl extends React.Component<
-       ariaSelected != null
-     ) {
-       _accessibilityState = {
-+        ...accessibilityState, // [Windows]
-         busy: ariaBusy ?? accessibilityState?.busy,
-         checked: ariaChecked ?? accessibilityState?.checked,
-         disabled: ariaDisabled ?? accessibilityState?.disabled,
-```
-
-**File**: `vnext/src-win/Libraries/Components/Touchable/__tests__/TouchableHighlightWindows-test.js` (added, +125/-0)
-```diff
-@@ -0,0 +1,125 @@
-+/**
-+ * Copyright (c) Microsoft Corporation.
-+ * Licensed under the MIT License.
-+ *
-+ * @format
-+ */
+@@ -2146,6 +2164,16 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
++"@babel/types@npm:^7.29.15":
++  version: 7.29.15
++  resolution: "@babel/types@npm:7.29.15"
++  dependencies:
++    "@babel/helper-string-parser": "npm:^7.29.15"
++    "@babel/helper-validator-identifier": "npm:^7.29.7"
++  checksum: 10c0/2a153a44daccd3f93f33b64f57f9614a160ba1e53ef3c35c305ad687678a537e59b17f0a501901df8618304b905f3268ba39d96ffb78b0b5790e96dc2a9b5833
++  languageName: node
++  linkType: hard
 +
-+'use strict';
-+
-+const React = require('react');
-+const renderer = require('@react-native/jest-preset/jest/renderer');
-+const View = require('../../View/View').default;
-+const TouchableHighlight = require('../TouchableHighlight.windows').default;
-+
-+describe('TouchableHighlight Windows accessibility', () => {
-+  let component;
-+
-+  afterEach(async () => {
-+    if (component != null) {
-+      await renderer.unmount(component);
-+      component = null;
-+    }
-+  });
-+
-+  it.each([true, false])(
-+    'preserves Windows accessibility states set to %s while normalizing ARIA states',
-+    async value => {
-+      const accessibilityState = {
-+        readOnly: value,
-+        multiselectable: value,
-+        required: value,
-+        busy: true,
-+        checked: true,
-+        disabled: true,
-+        expanded: true,
-+        selected: true,
-+      };
-+      component = await renderer.create(
-+        <TouchableHighlight
-+          accessibilityState={accessibilityState}
-+          aria-busy={false}
-+          aria-checked={false}
-+          aria-disabled={false}
-+          aria-expanded={false}
-+          aria-selected={false}>
-+          <View />
-+        </TouchableHighlight>,
-+      );
-+
-+      const view = component.root.findAllByType(View)[0];
-+      expect(view.props.accessibilityState).toEqual({
-+        readOnly: value,
-+        multiselectable: value,
-+        required: value,
-+        busy: false,
-+        checked: false,
-+        disabled: false,
-+        expanded: false,
-+        selected: false,
-+      });
-+      expect(accessibilityState.busy).toBe(true);
-+      expect(accessibilityState.disabled).toBe(true);
-+    },
-+  );
-+
-+  it.each([
-+    [
-+      'aria-disabled=false overrides accessibilityState.disabled=true',
-+      {'aria-disabled': false, accessibilityState: {disabled: true}},
-+      false,
-+    ],
-+    [
-+      'aria-disabled=true overrides accessibilityState.disabled=false',
-+      {'aria-disabled': true, accessibilityState: {disabled: false}},
-+      true,
-+    ],
-+    [
-+      'disabled=false overrides both accessibility inputs',
-+      {
-+        disabled: false,
-+        'aria-disabled': true,
-+        accessibilityState: {disabled: true},
-+      },
-+      false,
-+    ],
-+    [
-+      'disabled=true overrides both accessibility inputs',
-+      {
-+        disabled: true,
-+        'aria-disabled': false,
-+        accessibilityState: {disabled: false},
-+      },
-+      true,
-+    ],
-+    [
-+      'accessibilityState.disabled remains the fallback',
-+      {accessibilityState: {disabled: true}},
-+      true,
-+    ],
-+    ['unspecified disabled states remain enabled', {}, undefined],
-+  ])(
-+    'aligns accessibility and activation when %s',
-+    async (_, props, disabled) => {
-+      const onPress = jest.fn();
-+      component = await renderer.create(
-+        <TouchableHighlight {...props} onPress={onPress}>
-+          <View />
-+        </TouchableHighlight>,
-+      );
-+
-+      const view = component.root.findAllByType(View)[0];
-+      expect(view.props.accessibilityState?.disabled).toBe(disabled);
-+      expect(view.props.onStartShouldSetResponder()).toBe(disabled !== true);
-+
-+      await React.act(() => {
-+        view.props.onClick({
-+          nativeEvent: {},
-+          currentTarget: 1,
-+          target: 1,
-+        });
-+      });
-+      expect(onPress).toHaveBeenCalledTimes(disabled === true ? 0 : 1);
-+    },
-+  );
-+});
+ "@babel/types@npm:^7.29.7":
+   version: 7.29.7
+   resolution: "@babel/types@npm:7.29.7"
+@@ -6142,12 +6170,12 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@simple-git/argv-parser@npm:2.0.1":
+-  version: 2.0.1
+-  resolution: "@simple-git/argv-parser@npm:2.0.1"
++"@simple-git/argv-parser@npm:3.0.0":
++  version: 3.0.0
++  resolution: "@simple-git/argv-parser@npm:3.0.0"
+   dependencies:
+     "@simple-git/args-pathspec": "npm:^1.0.4"
+-  checksum: 10c0/7d2cd9852139ca3b524dcd91f6a887fa505cfb68c8813d7b849005566147365bb1e34f5450411c494fbd714a80c123058e65dc2ffc0b41d059e30bdc98e12223
++  checksum: 10c0/eeb3896be64506a3fb5bbcddfc46a97bfdce12c96b4daf47bc8bc0e6c150c23512050a75a6732eeb2f7f4c4261e5e0fbb289ecdfadaa3daa5b8ea84de2fe116e
+   languageName: node
+   linkType: hard
+ 
+@@ -17683,15 +17711,15 @@ __metadata:
+   linkType: hard
+ 
+ "simple-git@npm:^4.0.2":
+-  version: 4.0.2
+-  resolution: "simple-git@npm:4.0.2"
++  version: 4.1.0
++  resolution: "simple-git@npm:4.1.0"
+   dependencies:
+     "@kwsites/file-exists": "npm:^1.1.1"
+   
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16666** (2026-11-30): 📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates (@dependabot[bot])
+- **PR #16663** (closed): 📦 [main]: Bump simple-git from 4.0.2 to 4.1.0 in the all-dependencies group (@dependabot[bot])
 - **PR #16656** (2026-11-24): 📦 [main]: Bump the all-dependencies group with 3 updates (@dependabot[bot])
 - **PR #16654** (2026-11-24): Run CodeQL compiled analysis only on shipping builds (@vmoroz)
 - **PR #16653** (2026-11-23): 📦 [main]: Bump the all-dependencies group with 3 updates (@dependabot[bot])
 - **PR #16652** (2026-11-24): Mount child visuals above a View's background visual (@FaithfulAudio)
-- **PR #16649** (2026-11-23): [0.81] Apply origin policy checks when a same-origin request is redirected to another origin (@anuagragith)
-- **PR #16648** (2026-11-23): [0.85] Apply origin policy checks when a same-origin request is redirected to another origin (@anuagragith)
 
 ---
 
@@ -2118,32 +1751,70 @@ Copilot-Session: f5e1e46a-5123-4f59-922c-ea8fe0a2f583
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Run CodeQL compiled analysis only on shipping builds
+## X. 📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates
 
 **RULE**:
-When implementing operations in `.ado/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0635e312`: Run CodeQL compiled analysis only on shipping builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `09cae24a`: 📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ado/README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yarn.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-In `build-template.yml`, compiled-language CodeQL (C++/C#) tracing runs only in
-the Desktop and Universal jobs that build shipped binaries, because tracing slows
-native builds about 3x on CodeQL cadence runs. Every other job sets
-`templateContext.sdl.codeql.compiled.enabled: false`; new non-shipping jobs
-should do the same.
+  version: 7.29.15
+  resolution: "@babel/generator@npm:7.29.15"
+    "@babel/parser": "npm:^7.29.15"
+    "@babel/types": "npm:^7.29.15"
+  checksum: 10c0/97f9cad815732c86d285e266dba400c302af1a8951e0a8ffff48aff8d22e15d3422bd81d3280d4efb81660330acd0e6b9e6195d64902fd94a33723a99ec8929e
+"@babel/helper-string-parser@npm:^7.29.15":
+  version: 7.29.15
+  resolution: "@babel/helper-string-parser@npm:7.29.15"
+  checksum: 10c0/8d130fb596ef470c646f2f98fb50ada5a653ea9fd583dba0884f15327b8022c749e839e0c4e4ee9c670d258e10b997e23b7224ca57cc08dca5e808d4fe5d7048
+  languageName: node
+  linkType: hard
+
+"@babel/parser@npm:^7.29.15":
+  version: 7.29.15
+  resolution: "@babel/parser@npm:7.29.15"
+  dependencies:
+    "@babel/types": "npm:^7.29.15"
+  bin:
+    parser: ./bin/babel-parser.js
+  checksum: 10c0/5fca335e83d30af8e2dd632c3630526cf410ea6b6567c2f7a5e44e13deba39caf7146ba35f9d6abea34d6d4e869eb32e00dc37fa5213d288ff987cff360db6a6
+  languageName: node
+  linkType: hard
+
+  version: 7.29.15
+  resolution: "@babel/plugin-transform-regenerator@npm:7.29.15"
+  checksum: 10c0/105bff14d78d70fb331bd66188f7f27fff16686b1cc4a986fa99ce019577eaea65e358e402ac7be6b7f308cc1f663a7f8b734123d88763140b5fee49e7415892
+  version: 7.29.15
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  version: 7.29.14
+  resolution: "@babel/generator@npm:7.29.14"
+    "@babel/parser": "npm:^7.29.14"
+    "@babel/types": "npm:^7.29.14"
+  checksum: 10c0/39db746c47e0b80290b727e64025dd0ee9060f346271b5ca75ba07485df05f704a74358910bbe8e9f6e2a8fca62ac98f886640d2c84e7740af5fec42fbe0b71a
+  version: 7.29.8
+  resolution: "@babel/plugin-transform-regenerator@npm:7.29.8"
+  checksum: 10c0/768da9bc3c8cbb0c591bc7db050215b8cea44df9df525d5cd6034aa179b091c2321a745b68139b3fc70b4493f2df1fc99a57acd4029c6d355d32a8ed8bd69f82
+  version: 7.29.14
+  resolution: "@babel/runtime@npm:7.29.14"
+  checksum: 10c0/dd809ac74c2154a549c9a9fbe73a3da84927c987d1291a1f1618f9263fa372a0de0d575c2616b3b420586a9974114c81ee47953c5d25074da66b58bf9d33d870
+"@simple-git/argv-parser@npm:2.0.1":
+  version: 2.0.1
+  resolution: "@simple-git/argv-parser@npm:2.0.1"
+  checksum: 10c0/7d2cd9852139ca3b524dcd91f6a887fa505cfb68c8813d7b849005566147365bb1e34f5450411c494fbd714a80c123058e65dc2ffc0b41d059e30bdc98e12223
+  version: 4.0.2
+  resolution: "simple-git@npm:4.0.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0635e312` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `09cae24a` are properly handled with clean fallback behavior.

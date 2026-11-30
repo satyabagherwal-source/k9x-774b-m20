@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T21:45:24.880Z",
-  "total_cycles_completed": 14000,
-  "total_learnings_persisted": 14000,
-  "total_rules_promoted": 12396,
+  "last_updated": "2026-11-30T21:54:47.810Z",
+  "total_cycles_completed": 14002,
+  "total_learnings_persisted": 14002,
+  "total_rules_promoted": 12397,
   "history": [
-    {
-      "timestamp": "2026-11-30T07:26:23.070Z",
-      "repository": "atuinsh/atuin",
-      "learningId": "learn-github-atuinsh-atuin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T07:26:25.727Z",
-      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T07:26:39.912Z",
       "repository": "lioensky/VCPToolBox",
@@ -1403,6 +1389,20 @@
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
       "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T21:54:40.980Z",
+      "repository": "Phocinae/Phocinae-Largha-150M-v1",
+      "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T21:54:47.810Z",
+      "repository": "microsoft/react-native-windows",
+      "learningId": "learn-github-microsoft-react-native-windows",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

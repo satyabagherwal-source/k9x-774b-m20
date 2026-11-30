@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T21:45:39.535Z",
+  "last_updated": "2026-11-30T21:54:56.696Z",
   "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28109,
+  "total_items": 28111,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7641382a96e09f30b35d9de0369a20997a6c9ff646ecd2932335a9e5d62cd950",
+      "content_hash": "8eadcba9dc868ef51025da1ac4f9c52d1fa6e7f4be9394de66dd898c3fbf0827",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:45:37.893Z"
+      "persisted_at": "2026-11-30T21:54:56.435Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9133460d335153459da43dd6c18bebc0c9cfb96beec6fee47a914795db57c75",
+      "content_hash": "533ab8bc750b8eff04ec7a81920ec43e46580cd1a728e34bda99e3884ad982b6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:45:38.167Z"
+      "persisted_at": "2026-11-30T21:54:56.696Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -242126,7 +242126,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
       "source_version": "hf-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "562d5f6a29ccba99a4796ddaff78a5dcdb5db610458820dc03759c3e27045e7c",
+      "content_hash": "4df8ff81c3f11f772c4db69dec672b328235d85f2453a2b74fb1c56c04a93cdd",
       "dossier_path": "07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md",
       "promoted_rules": [],
@@ -242135,7 +242135,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T05:30:03.747Z",
+      "verified_at": "2026-11-30T21:54:40.596Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242152,9 +242152,9 @@
       "title": "Research & Knowledge Intelligence: Phocinae/Phocinae-Largha-150M-v1 Core Invariants",
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
       "source_version": "hf-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "daa4d0eb016b627074325e56121d0f35ef398b4c42d8f7022a9546b23d63ffc4",
+      "content_hash": "c57e607fae8004984d3ba98a125ffa769b6c3dd767c72cca71d4640bc24c94d6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T05:30:04.253Z"
+      "persisted_at": "2026-11-30T21:54:41.266Z"
     },
     "learn-github-automattic-harper": {
       "learning_id": "learn-github-automattic-harper",
@@ -242590,9 +242590,9 @@
       "title": "Research & Knowledge Intelligence: hf-phocinae-phocinae-largha-150m-v1-learnings Core Invariants",
       "repository": "hf-phocinae-phocinae-largha-150m-v1-learnings",
       "source_version": "HEAD",
-      "content_hash": "164f7ab8d27368ad6105cc3a37539d5882860e3a24f933d084c771500c71ba5e",
+      "content_hash": "4fc0fd399c4e2fa3b4cf3dc8b46b9e32c3b7ca186b28217cd26a371c85be886a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T05:30:25.213Z"
+      "persisted_at": "2026-11-30T21:54:53.067Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants",
@@ -248506,8 +248506,8 @@
       "slug": "microsoft-react-native-windows",
       "platform": "github",
       "source_url": "https://github.com/microsoft/react-native-windows",
-      "source_version": "d1f9d2de",
-      "content_hash": "7b3df9c74a1bc2ff4fb45797ce89fb24f91626c5d8ce776f0b5f686b206c90db",
+      "source_version": "09cae24a",
+      "content_hash": "29bcb9f7dfc0c836ef696e2aff2af92d501e147c18a22c9147add220ba90b962",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "promoted_rules": [
@@ -248530,6 +248530,11 @@
           "number": 10423,
           "title": "Run CodeQL compiled analysis only on shipping builds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11445,
+          "title": "📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248537,7 +248542,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T01:52:52.561Z",
+      "verified_at": "2026-11-30T21:54:47.448Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248579,10 +248584,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "repository": "microsoft/react-native-windows",
-      "source_version": "d1f9d2de",
-      "content_hash": "eca4b1c9c6652dfe168db6066c2d83bfa0bb6fc1f684969b36f9e058d682ab71",
+      "source_version": "09cae24a",
+      "content_hash": "307ff20059d2685de0ce12b8a45275cb9789d55f4a14b00c6389940c1ce189d4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T01:52:53.220Z"
+      "persisted_at": "2026-11-30T21:54:48.456Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows",
@@ -248592,9 +248597,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-react-native-windows-learnings",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "736c3807e37e0c6e26a88a14afb32a748f09955c576f7c3136faf00174d74880",
+      "content_hash": "3f48232ccddff773e03dba1afc02748ff0c22fa4de98fadae7cece3338e3fb39",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T01:52:59.718Z"
+      "persisted_at": "2026-11-30T21:54:55.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings",
@@ -248616,9 +248621,9 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "073bc1f0a9fecb6ce213a3d38282583c7ed536224a3c51c3e74d7350f663601e",
+      "content_hash": "96e89e34e6d6399aa8be37ddd4cf2a5134aefe569bf0f29b420e316204199fed",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T01:52:59.528Z"
+      "persisted_at": "2026-11-30T21:54:55.151Z"
     },
     "learn-huggingface-openmoss-team-moss-image-base": {
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
@@ -363832,13 +363837,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RHN4-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3GN8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d893ffabb9ffa24392818c20494c42adbf2c5ee631594908f0fe18a7d90a6f3d",
+      "content_hash": "cb23b6af5f9ffb7b768ef5484e141992aea3d9d04847eab79ec353a659becaa0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:45:37.556Z"
+      "persisted_at": "2026-11-30T21:54:56.137Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -387381,6 +387386,32 @@
       "content_hash": "c2b38dd1583ff9e404bf67ec5cd8bb4441ba7522f4a393f5b9ac3f5a5902afbb",
       "domain_letter": "D",
       "persisted_at": "2026-11-30T21:36:37.390Z"
+    },
+    "rule-11445": {
+      "learning_id": "rule-11445",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11445,
+      "title": "📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates",
+      "source_url": "https://github.com/microsoft/react-native-windows",
+      "source_version": "09cae24a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T21:54:47.448Z"
+    },
+    "candidate_directive-main-bump-the-all-dependencies-group-across-1-directory-with-4-updates": {
+      "item_id": "candidate_directive-main-bump-the-all-dependencies-group-across-1-directory-with-4-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3FOK-main-bump-the-all-dependencies-group-across-1-directory-with-4-updates.md",
+      "title": "📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates",
+      "repository": "microsoft-react-native-windows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b03198040fa16d09402389669cc4a9f9565e295784c77d7afe3aa1661232bb93",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T21:54:54.889Z"
     }
   },
   "ai-builder-brain": {

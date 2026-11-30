@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T21:45:38.999Z",
+  "last_updated": "2026-11-30T21:54:56.137Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-RHN4",
+      "id": "CD-3GN8",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RHN4-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3GN8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
@@ -85899,6 +85899,35 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E48C9D-calls-set-timeout-for-all-failed-to-crea.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-3FOK",
+      "directive_title": "📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates",
+      "source_repo": "microsoft-react-native-windows-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3FOK-main-bump-the-all-dependencies-group-across-1-directory-with-4-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-57364C",
+      "directive_title": "📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "microsoft-react-native-windows",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-57364C--main-bump-the-all-dependencies-group-ac.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-1840BF",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1840BF-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-11-30"
     }
   ]

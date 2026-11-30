@@ -14767,3 +14767,5 @@
 | `CYCLE-20261130-FND5` | `2026-11-30T21:36:25.097Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11443` | Yes (`88515eb2...`) |
 | `CYCLE-20261130-FRF0` | `2026-11-30T21:36:30.348Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11444` | Yes (`0bb1e55b...`) |
 | `CYCLE-20261130-R7UR` | `2026-11-30T21:45:24.867Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`e00acf32...`) |
+| `CYCLE-20261130-34Y2` | `2026-11-30T21:54:40.970Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`4df8ff81...`) |
+| `CYCLE-20261130-3A63` | `2026-11-30T21:54:47.739Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11445` | Yes (`29bcb9f7...`) |

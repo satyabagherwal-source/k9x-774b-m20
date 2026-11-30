@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T21:45:39.265Z",
+  "last_updated": "2026-11-30T21:54:56.435Z",
   "total_records": 3028,
   "domains": {
     "A": {
@@ -9761,8 +9761,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "7641382a96e09f30b35d9de0369a20997a6c9ff646ecd2932335a9e5d62cd950",
-      "created_at": "2026-11-30T21:45:37.893Z"
+      "content_hash": "8eadcba9dc868ef51025da1ac4f9c52d1fa6e7f4be9394de66dd898c3fbf0827",
+      "created_at": "2026-11-30T21:54:56.435Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18871,8 +18871,8 @@
       "title": "Research & Knowledge Intelligence: Phocinae/Phocinae-Largha-150M-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-research-knowledge-intelligence-phocinae-pho.md",
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
-      "content_hash": "daa4d0eb016b627074325e56121d0f35ef398b4c42d8f7022a9546b23d63ffc4",
-      "created_at": "2026-11-27T05:30:04.253Z"
+      "content_hash": "c57e607fae8004984d3ba98a125ffa769b6c3dd767c72cca71d4640bc24c94d6",
+      "created_at": "2026-11-30T21:54:41.266Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants",
@@ -18958,8 +18958,8 @@
       "title": "Research & Knowledge Intelligence: hf-phocinae-phocinae-largha-150m-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-phocinae-phocinae-largha-150m-v1-learnings",
-      "content_hash": "164f7ab8d27368ad6105cc3a37539d5882860e3a24f933d084c771500c71ba5e",
-      "created_at": "2026-11-27T05:30:25.213Z"
+      "content_hash": "4fc0fd399c4e2fa3b4cf3dc8b46b9e32c3b7ca186b28217cd26a371c85be886a",
+      "created_at": "2026-11-30T21:54:53.067Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants",
@@ -20581,8 +20581,8 @@
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "repository": "microsoft/react-native-windows",
-      "content_hash": "eca4b1c9c6652dfe168db6066c2d83bfa0bb6fc1f684969b36f9e058d682ab71",
-      "created_at": "2026-11-25T01:52:53.220Z"
+      "content_hash": "307ff20059d2685de0ce12b8a45275cb9789d55f4a14b00c6389940c1ce189d4",
+      "created_at": "2026-11-30T21:54:48.456Z"
     },
     "DOM-D-31A60A1E": {
       "record_id": "DOM-D-31A60A1E",
@@ -20683,8 +20683,8 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-learnings-technical-construction-intelligence-mic.md",
       "repository": "microsoft-react-native-windows-learnings",
-      "content_hash": "073bc1f0a9fecb6ce213a3d38282583c7ed536224a3c51c3e74d7350f663601e",
-      "created_at": "2026-11-25T01:52:59.528Z"
+      "content_hash": "96e89e34e6d6399aa8be37ddd4cf2a5134aefe569bf0f29b420e316204199fed",
+      "created_at": "2026-11-30T21:54:55.151Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants",
