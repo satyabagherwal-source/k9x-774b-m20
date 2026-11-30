@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T11:31:09.588Z",
+  "last_updated": "2026-11-30T11:42:23.451Z",
   "total_verified_learnings": 9161,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27873,
+  "total_items": 27875,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "578d1a7776fd9d39dc6772cf056cadda65de2f30f042a4bc3c5e2f75400e7c35",
+      "content_hash": "8a6a9e096926223897825e92d5bf42e1a5472e4bd42245c03287f01525192b9e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T11:31:09.350Z"
+      "persisted_at": "2026-11-30T11:42:23.143Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a088e67d73ec7e187e2d0e54fd554de136bfa748295a480b4652f028a880763e",
+      "content_hash": "15a20922293afe65ca7f4479aa8d3d193826dea17be9090327c00b98277b6837",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:31:09.588Z"
+      "persisted_at": "2026-11-30T11:42:23.451Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -222086,7 +222086,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "eb0eceee45dab69903d845f55f44f4885bd01a81780d8938f60d539f8054aff8",
+      "content_hash": "91bf67b9b2aec5f946e41d964f40b802e389ab47b2793ba628fab341557f07d1",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "promoted_rules": [
@@ -222111,7 +222111,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T19:07:34.743Z",
+      "verified_at": "2026-11-30T11:41:59.649Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222128,9 +222128,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-schnell Core Invariants",
       "repository": "black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "026003ca99724f7c6f6833173cdc67286a7ec54c144386bdb563ae47dbdd7ac1",
+      "content_hash": "cc17f240a85108cef146c78b591912303c54ff226f0aa239f31f0c4924f8a91f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T19:07:35.409Z"
+      "persisted_at": "2026-11-30T11:42:00.328Z"
     },
     "learn-github-flux-iac-tofu-controller": {
       "learning_id": "learn-github-flux-iac-tofu-controller",
@@ -222248,9 +222248,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-schnell-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux.1-schnell-learnings",
       "source_version": "HEAD",
-      "content_hash": "60ff68a661319f42caf549d2efe991f3f1a11c5242ed2786f2050ea849b38986",
+      "content_hash": "b7bff0e3d3b2ec7b46ef0957559007fec375e942ace93a51f9ab598aec3271ab",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T19:07:54.411Z"
+      "persisted_at": "2026-11-30T11:42:20.158Z"
     },
     "candidate_directive-runner-set-controller-instance-id-in-environment": {
       "item_id": "candidate_directive-runner-set-controller-instance-id-in-environment",
@@ -232066,8 +232066,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "df6c4d34",
-      "content_hash": "a988cfde7077a1c7abd91a68a180ceb8a346cd35dca047fef4f46498ff6f6d02",
+      "source_version": "39087039",
+      "content_hash": "967277250843d4ca9d1c6d049e03dcb74b7e88a4bdc7c6ea0ca5a71ec52e76cc",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232505,6 +232505,11 @@
           "number": 11357,
           "title": "Draft NUC 178 Interpolated Lists and Objects as JSON",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11360,
+          "title": "Clear build caches after single-proposal NUC rounds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232512,7 +232517,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T10:56:33.110Z",
+      "verified_at": "2026-11-30T11:42:15.460Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232554,10 +232559,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "37188d36",
-      "content_hash": "84c98f7ac0aa17fdaee43a3c872d9c0a4ef7f107be812a89ed67a902cf5944c0",
+      "source_version": "39087039",
+      "content_hash": "a456aa1d0b7fa9b4c6961047a127e75d6b808b4cb4c4d6d6b9334b7a9f6938dc",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T10:04:51.579Z"
+      "persisted_at": "2026-11-30T11:42:16.458Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -232566,10 +232571,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "df6c4d34",
-      "content_hash": "5f3650aab8a06d13667c26559aff73a6bc0e4df24e233507c431510fd64aa8d3",
+      "source_version": "39087039",
+      "content_hash": "1a84d609f9f8c144feec7e2c79bfaa83a7fc9dc4880d2796aa8d5b77565469bf",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T10:56:34.447Z"
+      "persisted_at": "2026-11-30T11:42:16.743Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233782,9 +233787,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "3aeff62871c9b01804801a898673a32a3973acd78d1296c2de2fdb661292ddf8",
+      "content_hash": "574ff3d84f5893a04dc08d70414441a560f37dcd762e139d20cfb23bc90e421c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T10:04:57.596Z"
+      "persisted_at": "2026-11-30T11:42:21.766Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -233794,9 +233799,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba82f5b8afe11bbb6e11e2fae5eb293a63e32ce124230b60df56caa4b36f8fa6",
+      "content_hash": "5c5a2328da024015bc660c3ee230ee57225e9530d1cea6af7dc3e8d33d99b0aa",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T10:56:41.765Z"
+      "persisted_at": "2026-11-30T11:42:22.049Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -363417,13 +363422,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T9R1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7PMR-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4899e1606da3c0c90ec04495afaef768e52ca53c580a13f869217fc10d2e4046",
+      "content_hash": "1e92e8d8b4950c3a4a80f052f6c2b3f90514f9cd966e7a590894a0e215c9a19f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T11:31:09.091Z"
+      "persisted_at": "2026-11-30T11:42:22.858Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -383888,6 +383893,32 @@
       "content_hash": "5525d5d715e51b6671670a4ffc1044b9ae44ef07243a2188c4508bf8d3437acd",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T11:31:07.626Z"
+    },
+    "rule-11360": {
+      "learning_id": "rule-11360",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11360,
+      "title": "Clear build caches after single-proposal NUC rounds",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "39087039",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T11:42:15.460Z"
+    },
+    "candidate_directive-clear-build-caches-after-single-proposal-nuc-rounds": {
+      "item_id": "candidate_directive-clear-build-caches-after-single-proposal-nuc-rounds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7OK1-clear-build-caches-after-single-proposal-nuc-rounds.md",
+      "title": "Clear build caches after single-proposal NUC rounds",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11b09004cc24d49c41a6c49914fa8a4ce640bca2212a3e52f367b5ebcc987529",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T11:42:21.463Z"
     }
   },
   "ai-builder-brain": {

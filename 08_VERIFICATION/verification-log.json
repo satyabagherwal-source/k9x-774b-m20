@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-9NJV",
-    "timestamp": "2026-11-28T14:56:30.331Z",
-    "repository": "exyte/Chat",
-    "learningId": "learn-github-exyte-chat",
-    "contentHash": "a98c9a9d1e5c47e90429955deb5cc22421b64442b369bdf61dff93b1aa7277eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-LRM6",
-    "timestamp": "2026-11-28T15:05:55.470Z",
-    "repository": "MemTensor/MemT-1.0-Pro",
-    "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
-    "contentHash": "646879a7fd3f6228d5fcd0f16d585b5539587bf9caac24eefd025e9992c77642",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-LTP8",
     "timestamp": "2026-11-28T15:05:58.172Z",
     "repository": "yyjeqhc/webcodex",
@@ -7490,6 +7460,36 @@
     "repository": "MaterializeInc/materialize",
     "learningId": "learn-github-materializeinc-materialize",
     "contentHash": "453350f713130e4027baff6ee0c4c2c35f7ee291c77c041c55e5d1e0bc69306e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-77ZI",
+    "timestamp": "2026-11-30T11:41:59.982Z",
+    "repository": "black-forest-labs/FLUX.1-schnell",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+    "contentHash": "91bf67b9b2aec5f946e41d964f40b802e389ab47b2793ba628fab341557f07d1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-7K6R",
+    "timestamp": "2026-11-30T11:42:15.795Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "967277250843d4ca9d1c6d049e03dcb74b7e88a4bdc7c6ea0ca5a71ec52e76cc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
