@@ -14573,3 +14573,5 @@ Every entry in this ledger must capture:
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `988f5a44` | Multi-dimensional audit evidence | 2026-11-30T05:49:41.868Z |
 | `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-11-30T06:00:04.284Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `169b8306` | Multi-dimensional audit evidence | 2026-11-30T06:00:07.316Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-11-30T06:09:07.091Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `4cdf625c` | Multi-dimensional audit evidence | 2026-11-30T06:09:22.669Z |

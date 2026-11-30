@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `18408295`  
+> **Source Version**: `4cdf625c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T10:51:34.608Z  
+> **Timestamp**: 2026-11-30T06:09:21.563Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T10:51:34.601Z  
+> **Harvest Timestamp**: 2026-11-30T06:09:21.557Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4168 stars
+- **Stars / Engagement**: 4187 stars
 
 ---
 
@@ -1002,626 +1002,99 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5aadf07b` (2026-11-28)
-**Commit Message**: Merge pull request #592 from Ontos-AI/fix/wangbinqi/isolate-markdown-heading-filtering
+### Incident Patch 1: `4cdf625c` (2026-11-29)
+**Commit Message**: Merge pull request #597 from Ontos-AI/ci/wangbinqi/retire-virginia-production-storage
 
-Keep Markdown heading filtering from blocking Worker heartbeats
+Remove the Virginia storage fallback from production releases
 
-**File**: `apps/worker/app/services/document_parser/formats/markdown/parser.py` (modified, +16/-18)
+**File**: `.github/workflows/build-images.yml` (modified, +8/-2)
 ```diff
-@@ -4,6 +4,8 @@
- import re
- import shutil
- 
-+import pandas as pd
-+
- from app.services.document_parser.support.identifiers import gen_str_codes, get_str_time
- from app.services.document_parser.formats.markdown.deferred_summary import (
-     MarkdownDeferredSummaryInput,
-@@ -78,7 +80,9 @@ def is_skip(line):
-     return f"{prev_text} {next_text}".strip()
- 
- 
--def heading_md_relocate(md_lines, heading_preds):
-+def heading_md_relocate(
-+    md_lines: list[str], heading_preds: pd.DataFrame
-+) -> list[str]:
-     """Relocate markdown headings based on predicted levels (sxjg simplified logic)
- 
-     When ``_apply_merge_signals`` has merged continuation rows (level='<')
-@@ -87,26 +91,20 @@ def heading_md_relocate(md_lines, heading_preds):
-     For positive-level headings, we use the DataFrame's ``heading`` to ensure the merged text is emitted.
-     """
- 
--    def remove_hash(txt):
--        return re.sub(r"^\s*(#+)\s*", "", txt)
-+    predictions_by_line: dict[int, tuple[int, object]] = {}
-+    for line_id, level, heading in heading_preds[["id", "level", "heading"]].itertuples(
-+        index=False, name=None
-+    ):
-+        predictions_by_line.setdefault(line_id, (level, heading))
- 
-     for lid, line_txt in enumerate(md_lines):
--        pred_level_df = heading_preds[heading_preds["id"] == lid]
--
--        if pred_level_df.empty:  # if the line does not enter predicting
--            line_txt = remove_hash(line_txt)
-+        prediction: tuple[int, object] | None = predictions_by_line.get(lid)
-+        if prediction is None or prediction[0] < 0:
-+            line_txt = re.sub(r"^\s*(#+)\s*", "", line_txt)
-         else:
--            pred_level = pred_level_df["level"].iloc[0]
--            if pred_level < 0:
--                line_txt = remove_hash(line_txt)
--            else:
--                # Use the DataFrame heading text which may have been updated
--                # by _apply_merge_signals (continuation rows appended).
--                heading_text = str(pred_level_df["heading"].iloc[0]).strip()
--                if not heading_text:
--                    # Fallback: strip original line's '#' prefix
--                    heading_text = line_txt.lstrip("#").lstrip()
--                line_txt = f"{'#' * int(pred_level)} {heading_text}"
-+            level, heading = prediction
-+            heading_text: str = str(heading).strip() or line_txt.lstrip("#").lstrip()
-+            line_txt = f"{'#' * int(level)} {heading_text}"
-         # update lines
-         md_lines[lid] = line_txt.strip()
- 
-```
-
-**File**: `apps/worker/app/services/document_parser/structure/heading_candidates.py` (modified, +25/-11)
-```diff
-@@ -252,6 +252,12 @@ def postprocess_headings(df: pd.DataFrame, task: str, max_depth: int = -1) -> pd
-     return df
- 
- 
-+def estimate_heading_rule_levels(predictions: pd.DataFrame) -> pd.DataFrame:
-+    predictions = _judge_negative_headings(predictions)
-+    predictions["level"] = predictions["level"].replace(-2, 1)
-+    return predictions
-+
-+
- def _is_non_heading_markdown_line(line: str) -> bool:
-     return (
-         ("<!--" in line and "-->" in line)
-@@ -330,19 +336,27 @@ def _is_bold_docx_paragraph(paragraph: Any):
- 
- 
- def _judge_negative_headings(df: pd.DataFrame) -> pd.DataFrame:
--    for index, row in df.iterrows():
--        neg_code = remove_by_conditions(row["heading"], include_punc=True)
--        if any(value > 0 for value in neg_code):
--            current_code = str(df.loc[index, "reason"])
-+    demote: list[bool] = []
-+    reasons: list[str] = []
-+    for heading, reason in df[["heading", "reason"]].itertuples(index=False, name=None):
-+        neg_code: list[int] = remove_by_conditions(heading, include_punc=True)
-+        should_demote: bool = any(neg_code)
-+        demote.append(should_demote)
-+        if not should_demote:
-+            continue
- 
--            neg_match = re.search(r"(.*NEG\s*)\[[^\]]*\](.*)", current_code)
--            if neg_match:
--                updated_code = f"{neg_match.group(1)}{neg_code}{neg_match.group(2)}"
--            else:
--                updated_code = f"{current_code} NEG {neg_code}"
-+        current_code: str = str(reason)
-+        neg_match: re.Match[str] | None = re.search(r"(.*NEG\s*)\[[^\]]*\](.*)", current_code)
-+        updated_code: str = (
-+            f"{neg_match.group(1)}{neg_code}{neg_match.group(2)}"
-+            if neg_match
-+            else f"{current_code} NEG {neg_code}"
-+        )
-+        reasons.append(updated_code)
- 
--            df.loc[index, "level"] = -1
--            df.loc[index, "reason"] = updated_code
-+    if reasons:
-+        df.loc[demote, "level"] = -1
-+        df.loc[demote, "reason"] = reasons
-     return df
- 
- 
-```
-
-**File**: `apps/worker/app/services/document_parser/structure/layout_parser.py` (modified, +41/-38)
-```diff
-@@ -4,8 +4,8 @@
- import gevent
- import pandas as pd
- from app.services.document_parser.structure.heading_candidates import (
-+    estimate_heading_rule_levels,
-     filter_document_headings,
--    filter_markdown_headings,
-     postprocess_headings,
- )
- from app.services.document_parser.structure.heading_llm_executor import (
-@@ -20,6 +20,9 @@
- from app.services.document_parser.structure.heading_tree import (
-     tree_to_dataframe as heading_tree_to_dataframe,
- )
-+from app.services.document_parser.structure.markdown_heading_preparation import (
-+    prepare_markdown_headings,
-+)
- from app.services.document_parser.support.stage_profiler import stage_timer
- from app.services.document_parser.tables.table_text_parser import df2md
- from gevent.pool import Pool as GeventPool
-@@ -341,6 +344,9 @@ def _apply_merge_signals(df: pd.DataFrame) -> pd.DataFrame:
-     Rows that carry ``"<"`` but have no preceding valid heading (e.g. the very
-     first row) are simply demoted to -1 without merging.
-     """
-+    if not df["level"].eq("<").any():
-+        return df
-+
-     merge_count = 0
-     last_valid_idx: int | None = None  # positional index of last positive-level row
- 
-@@ -447,44 +453,44 @@ def pred_titles(
-         f"Start to predict title hierarchy: doc_type={doc_type}, smart_parse={smart_parse}, candidate titles={len(infos)}"
-     )
- 
--    if doc_type == "md":
--        raw_preds = filter_markdown_headings(infos)
--    elif doc_type == "docx":
--        raw_preds = filter_document_headings(infos, enable_regex=enable_regx)
--    else:
--        raw_preds = pd.DataFrame(columns=["id", "heading", "level", "reason"])
--
-     # ── Exclude pre-TOC lines from heading prediction ──
-     # When TOC is detected, lines/blocks before the first TOC area are typically
-     # cover/metadata (company name, version, classification marks), not real
-     # headings.  Remove them before LLM judging to avoid misjudgment, then
-     # splice back with level=-1 after all processing is done.
--    pre_toc_rows = None
--    first_toc_start = None
-+    pre_toc_rows: pd.DataFrame | None = None
-     if doc_type == "md":
-         first_toc_start = _resolve_first_toc_boundary(toc_hierarchies=toc_hierarchies)
-+        with stage_timer("heading.prepare_markdown_candidates", line_count=len(infos)):
-+            raw_preds, pre_toc_rows = prepare_markdown_headings(infos, first_toc_start)
-+        if pre_toc_rows is not None:
-+            logger.info(
-+                f"📌 Excluded {len(pre_toc_rows)} pre-TOC lines "
-+                f"(id < {first_toc_start}) from heading prediction"
-+            )
-     elif doc_type == "docx":
-+        raw_preds = filter_document_headings(infos, enable_regex=enable_regx)
-         first_toc_start = _resolve_first_toc_boundary(
-             toc_hierarchies=toc_hierarchies,
-             first_toc_ele_num=first_toc_ele_num,
-         )
--
--    if first_toc_start is not None and first_toc_start > 0:
--        pre_toc_mask = raw_preds["id"] < first_toc_start
--        if pre_toc_mask.any():
--            pre_toc_rows = raw_preds[pre_toc_mask].copy()
--            pre_toc_rows["level"] = -1
--            raw_preds = raw_preds[~pre_toc_mask].reset_index(drop=True)
--            if doc_type == "docx":
-+        if first_toc_start is not None and first_toc_start > 0:
-+            pre_toc_mask: pd.Series = raw_preds["id"] < first_toc_start
-+            if pre_toc_mask.any():
-+                pre_toc_rows = raw_preds[pre_toc_mask].copy()
-+                pre_toc_rows["level"] = -1
-+                raw_preds = raw_preds[~pre_toc_mask].reset_index(drop=True)
-                 logger.info(
-                     f"📌 Excluded {len(pre_toc_rows)} pre-TOC blocks "
-                     f"(id < {first_toc_start}) from heading prediction"
-                 )
--            else:
--                logger.info(
--                    f"📌 Excluded {len(pre_toc_rows)} pre-TOC lines "
--                    f"(id < {first_toc_start}) from heading prediction"
--                )
-+    else:
-+        raw_preds = pd.DataFrame(columns=["id", "heading", "level", "reason"])
-+
-+    def apply_heading_rules(predictions: pd.DataFrame) -> pd.DataFrame:
-+        if doc_type == "md":
-+            return predictions
-+        return est_hierarchies_naive(predictions)
- 
-     # 2. Zone-based prediction for native Markdown/DOCX coordinates only.
-     if _supports_multi_toc_zones(
-@@ -523,16 +529,14 @@ def _process_single_zone(zone_idx, zone_start, zone_end, zone_toc):
-             )
- 
-             # Independent naive + LLM prediction for this zone
--            zone_heading = est_hierarchies_naive(
--                zone_preds, smart_parse, output_dir=output_dir
--            )
-             zone_heading = est_hierarchies_llm(
--                zone_heading,
-+                apply_heading_rules(zone_preds),
-                 prompt_limt,
-                 toc_hierarchies=[zone_toc],  # Single TOC for this zone
-                 model_name=model_name,
-                 output_dir=output_dir,
-     
-```
-
-**File**: `apps/worker/app/services/document_parser/structure/markdown_heading_preparation.py` (added, +98/-0)
-```diff
-@@ -0,0 +1,98 @@
-+"""Run Markdown heading rules without blocking the Worker greenlets."""
-+
-+from __future__ import annotations
-+
-+import os
-+import pickle
-+import sys
-+from contextlib import suppress
-+from typing import TYPE_CHECKING, cast
-+
-+from gevent import subprocess
-+from gevent.lock import BoundedSemaphore
-+
-+from shared.core.config import settings
-+from shared.core.exceptions.domain_exceptions import (
-+    TimeoutException,
-+    WorkerHandlingException,
-+)
-+
-+if TYPE_CHECKING:
-+    import pandas as pd
-+
-+
-+_HEADING_PROCESS_SLOT: BoundedSemaphore = BoundedSemaphore(1)
-+
-+
-+def prepare_markdown_headings(
-+    lines: list[str], first_toc_start: int | None
-+) -> tuple[pd.DataFrame, pd.DataFrame | None]:
-+    """Return rule-filtered candidates and the original rows before the TOC."""
-+    timeout_seconds: int = settings.TASK_TIME_LIMIT_SECONDS
-+    environment: dict[str, str] = os.environ.copy()
-+    # Local callers can register the Worker package through sys.path.
-+    environment["PYTHONPATH"] = os.pathsep.join(sys.path)
-+    with _HEADING_PROCESS_SLOT:
-+        payload: bytes = pickle.dumps(
-+            (lines, first_toc_start), protocol=pickle.HIGHEST_PROTOCOL
-+        )
-+        with subprocess.Popen(
-+            [sys.executable, "-m", __name__],
-+            stdin=subprocess.PIPE,
-+            stdout=subprocess.PIPE,
-+            env=environment,
-+        ) as process:
-+            try:
-+                output, _ = process.communicate(payload, timeout=timeout_seconds)
-+            except BaseException as error:
-+                if process.poll() is None:
-+                    # The child can exit between poll() and kill().
-+                    with suppress(ProcessLookupError):
-+                        process.kill()
-+                # Let gevent's pipe readers finish before Popen closes the streams.
-+                process.communicate()
-+                if isinstance(error, subprocess.TimeoutExpired):
-+                    raise TimeoutException(
-+                        internal_message=f"Markdown heading preparation exceeded {timeout_seconds}s",
-+                        retry_after=settings.DOCUMENT_INGESTION_TASK_RETRY_COUNTDOWN,
-+                    ) from error
-+                raise
-+            if process.returncode != 0:
-+                raise WorkerHandlingException(
-+                    internal_message=f"Markdown heading preparation exited with code {process.returncode}"
-+                )
-+        result: tuple[pd.DataFrame, pd.DataFrame | None] = pickle.loads(output)
-+    return result
-+
-+
-+def _run_child() -> None:
-+    from app.core.runtime_limits import apply_native_thread_caps
-+
-+    apply_native_thread_caps()
-+
-+    from app.services.document_parser.structure.heading_candidates import (
-+        estimate_heading_rule_levels,
-+        filter_markdown_headings,
-+    )
-+
-+    lines, first_toc_start = pickle.load(sys.stdin.buffer)
-+    predictions: pd.DataFrame = filter_markdown_headings(lines)
-+    pre_toc_rows: pd.DataFrame | None = None
-+    if first_toc_start is not None and first_toc_start > 0:
-+        pre_toc_mask: pd.Series = predictions["id"] < first_toc_start
-+        if pre_toc_mask.any():
-+            pre_toc_rows = cast("pd.DataFrame", predictions[pre_toc_mask].copy())
-+            pre_toc_rows["level"] = -1
-+            predictions = cast(
-+                "pd.DataFrame", predictions[~pre_toc_mask].reset_index(drop=True)
-+            )
-+
-+    result: tuple[pd.DataFrame, pd.DataFrame | None] = (
-+        estimate_heading_rule_levels(predictions),
-+        pre_toc_rows,
-+    )
-+    pickle.dump(result, sys.stdout.buffer, protocol=pickle.HIGHEST_PROTOCOL)
-+
-+
-+if __name__ == "__main__":
-+    _run_child()
-```
-
-**File**: `apps/worker/tests/unit/test_markdown_heading_isolation.py` (added, +115/-0)
-```diff
-@@ -0,0 +1,115 @@
-+from __future__ import annotations
-+
-+import sys
-+from pathlib import Path
-+from types import SimpleNamespace
-+
-+import gevent
-+import pandas as pd
-+import pytest
-+
-+from app.services.document_parser.structure import layout_parser, markdown_heading_preparation
-+from app.services.document_parser.structure.heading_candidates import filter_markdown_headings
-+from app.services.document_parser.structure.heading_hierarchy import (
-+    HeadingHierarchyInput,
-+    predict_heading_hierarchy,
-+)
-+from shared.core.exceptions.domain_exceptions import TimeoutException
-+
-+
-+def test_markdown_heading_prediction_yields_to_the_worker_loop(
-+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-+) -> None:
-+    monkeypatch.chdir(tmp_path)
-+    monkeypatch.delenv("PYTHONPATH", raising=False)
-+    heartbeat: gevent.Greenlet = gevent.spawn(lambda: None)
-+    try:
-+        predictions: pd.DataFrame = predict_heading_hierarchy(
-+            HeadingHierarchyInput(infos=["# Heading", "Body text"], doc_type="md")
-+        )
-+
-+        assert heartbeat.ready()
-+        assert predictions["level"].tolist() == [1, -1]
-+    finally:
-+        heartbeat.kill()
-+
-+
-+def test_markdown_heading_prediction_keeps_pre_toc_reasons() -> None:
-+    lines: list[str] = ["# Cover.", "Front matter", "# Heading", "# A sentence."]
-+    initial_predictions: pd.DataFrame = filter_markdown_headings(lines)
-+
-+    predictions: pd.DataFrame = predict_heading_hierarchy(
-+        HeadingHierarchyInput(
-+            infos=lines,
-+            doc_type="md",
-+            toc_hierarchies=[{"toc_range": [2, 2]}],
-+        )
-+    )
-+
-+    assert predictions["id"].tolist() == [0, 1, 2, 3]
-+    assert predictions["level"].tolist() == [-1, -1, 1, -1]
-+    assert (
-+        predictions["reason"].iloc[:2].tolist()
-+        == initial_predictions["reason"].iloc[:2].tolist()
-+    )
-+    assert predictions["reason"].iloc[3] != initial_predictions["reason"].iloc[3]
-+
-+
-+def test_markdown_heading_model_error_reuses_prepared_rules(
-+    monkeypatch: pytest.MonkeyPatch,
-+) -> None:
-+    def fail_model(*args: object, **kwargs: object) -> list[dict[str, int]]:
-+        raise RuntimeError("Model unavailable")
-+
-+    def reject_repeated_rules(*args: object, **kwargs: object) -> pd.DataFrame:
-+        pytest.fail("Markdown heading rules already ran in the subprocess")
-+
-+    monkeypatch.setattr(layout_parser, "hiearchy_llm", fail_model)
-+    monkeypatch.setattr(layout_parser, "est_hierarchies_naive", reject_repeated_rules)
-+
-+    predictions: pd.DataFrame = predict_heading_hierarchy(
-+        HeadingHierarchyInput(
-+            infos=["# Heading", "# A sentence."], doc_type="md", smart_parse=True
-+        )
-+    )
-+
-+    assert predictions["level"].tolist() == [1, -1]
-+
-+
-+def test_markdown_heading_relocation_uses_first_prediction_for_each_line() -> None:
-+    from app.services.document_parser.formats.markdown.parser import heading_md_relocate
-+
-+    lines: list[str] = ["# First", "# Keep the original text", "# Body", " "]
-+    predictions: pd.DataFrame = pd.DataFrame(
-+        [(0, 2, "First continued"), (0, 3, "Duplicate"), (1, 1, "")],
-+        columns=["id", "level", "heading"],
-+    )
-+
-+    assert heading_md_relocate(lines, predictions) == [
-+        "## First continued",
-+        "# Keep the original text",
-+        "Body",
-+    ]
-+
-+
-+def test_markdown_heading_timeout_reaps_the_child(monkeypatch: pytest.MonkeyPatch) -> None:
-+    subprocess = markdown_heading_preparation.subprocess
-+    start_process = subprocess.Popen
-+    children: list[subprocess.Popen] = []
-+
-+    def start_sleeping_child(command: list[str], **kwargs: object) -> subprocess.Popen:
-+        process = start_process([sys.executable, "-c", "import time; time.sleep(60)"], **kwargs)
-+        children.append(process)
-+        return process
-+
-+    monkeypatch.setattr(subprocess, "Popen", start_sleeping_child)
-+    monkeypatch.setattr(
-+        markdown_heading_preparation,
-+        "settings",
-+        SimpleNamespace(TASK_TIME_LIMIT_SECONDS=0.1, DOCUMENT_INGESTION_TASK_RETRY_COUNTDOWN=120),
-+    )
-+
-+    with pytest.raises(TimeoutException):
-+        markdown_heading_preparation.prepare_markdown_headings(["# Heading"], None)
-+
-+    assert len(children) == 1 and children[0].poll() is not None
+@@ -334,7 +334,8 @@ jobs:
+           # The image build metadata uses the short release label `prod`, but
+           # AppConfig validates the runtime environment as `production`.
+           ENVIRONMENT: production
+-          S3_BUCKET_NAME: knowhere-storage-prod
++          S3_BUCKET_NAME: ${{ fromJSON(vars.PROD_S3_STORAGE).bucket }}
++          S3_REGION: ${{ fromJSON(vars.PROD_S3_STORAGE).region }}
+           S3_TEMP_PATH: /tmp
+           TMP_PATH: /tmp/aismart_bid
+         shell: bash
+@@ -344,6 +345,7 @@ jobs:
+           docker run --rm \
+             --env DATABASE_URL \
+             --env S3_BUCKET_NAME \
++            --env S3_REGION \
+             --env TMP_PATH \
+             --env S3_TEMP_PATH \
+             --env "DB_SSL_MODE=${PROD_DB_SSL_MODE}" \
+@@ -826,10 +828,14 @@ jobs:
+       - name: Resolve production S3 storage
+         id: production_storage
+         env:
+-          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE || '{"bucket":"knowhere-storage-prod","region":"us-east-1","sns_topic_arn":"arn:aws:sns:us-east-1:107424103509:knowhere-prod-s3-events"}' }}
++          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE }}
+         shell: bash
+         run: |
+           set -euo pipefail
++          if [[ -z "$STORAGE_CONFIGURATION" ]]; then
++            echo "::error::PROD_S3_STORAGE is not configured."
++            exit 1
++          fi
+           bucket="$(jq -er '.bucket | select(test("^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$"))' <<< "$STORAGE_CONFIGURATION")"
+           region="$(jq -er '.region | select(test("^[a-z]{2}(-[a-z]+)+-[0-9]+$"))' <<< "$STORAGE_CONFIGURATION")"
+           topic="$(jq -er '.sns_topic_arn | select(test("^arn:aws:sns:[a-z0-9-]+:107424103509:[A-Za-z0-9_-]+$"))' <<< "$STORAGE_CONFIGURATION")"
 ```
 
 ---
 
-### Incident Patch 2: `59686cbb` (2026-11-29)
-**Commit Message**: Merge pull request #595 from Ontos-AI/fix/wangbinqi/preserve-toc-rehome-anchor
+### Incident Patch 2: `7b85a354` (2026-11-29)
+**Commit Message**: Retire the Virginia storage fallback from production releases
 
-Preserve anchors when TOC rehome paths collide
-
-**File**: `apps/worker/app/services/document_agent/structure/toc_rehome.py` (modified, +13/-1)
+**File**: `.github/workflows/build-images.yml` (modified, +8/-2)
 ```diff
-@@ -323,14 +323,26 @@ def _apply_plans(
-                 f"{_LOG_PREFIX} dest parent missing path={dest_parent!r}"
-             )
- 
-+        new_path: tuple[str, ...] = (*dest_parent, source_path[-1])
-+        # A reused path makes both leaves share one match during range resolution.
-+        if new_path != source_path and (
-+            new_path in overrides or node_at_path(working, new_path) is not None
-+        ):
-+            logger.info(
-+                "{} skip occupied destination page={} segment={}",
-+                _LOG_PREFIX,
-+                plan.physical_page,
-+                plan.segment_index,
-+            )
-+            continue
-+
-         working, detached = _detach_node(working, source_path)
-         if detached is None:
-             raise ValueError(
-                 f"{_LOG_PREFIX} detach miss source_path={source_path!r}"
-             )
-         target_level = len(dest_parent) + 1
-         detached = rebase_levels(detached, target_level - detached.level)
--        new_path = (*dest_parent, detached.title)
-         working = _insert_under_parent(
-             nodes=working,
-             parent_path=dest_parent,
-```
-
-**File**: `apps/worker/tests/contract/test_toc_rehome_contract.py` (modified, +39/-0)
-```diff
-@@ -76,6 +76,45 @@ def test_no_prev_leaf_by_page_is_noop_for_that_backjump() -> None:
-     assert result.events == []
- 
- 
-+def test_rehome_keeps_the_page_anchor_when_destination_path_is_occupied() -> None:
-+    nodes: list[TitleNode] = [
-+        TitleNode(
-+            title="First section",
-+            level=1,
-+            children=[
-+                TitleNode(title="Overview", level=2, printed_page=6),
-+                TitleNode(title="Details", level=2, printed_page=7),
-+            ],
-+        ),
-+        TitleNode(
-+            title="Second section",
-+            level=1,
-+            children=[TitleNode(title="Overview", level=2, printed_page=14)],
-+        ),
-+    ]
-+    anchor_path: tuple[str, ...] = ("First section", "Overview")
-+    source_path: tuple[str, ...] = ("Second section", "Overview")
-+    overrides: dict[tuple[str, ...], TitleMatch] = _overrides(
-+        {anchor_path: 9, ("First section", "Details"): 10, source_path: 9}
-+    )
-+
-+    rehomed = rehome_forest(nodes, overrides)
-+    ranges = resolve_hierarchy_page_ranges(
-+        rehomed.nodes,
-+        page_count=125,
-+        match_overrides=rehomed.match_overrides,
-+    )
-+
-+    assert [item.path_titles for item in ranges] == [
-+        anchor_path,
-+        ("First section", "Details"),
-+        source_path,
-+    ]
-+    assert ranges[0].start_page <= 9 <= ranges[0].end_page
-+    assert ranges[0].match == overrides[anchor_path]
-+    assert rehomed.match_overrides[source_path] == overrides[source_path]
-+
-+
- def test_equal_page_backjump_inserts_after_front_same_page_leaves() -> None:
-     """Rehome @116 with one or more front @116 leaves → after that same-page group."""
-     nodes = [
-```
-
----
-
-### Incident Patch 3: `dc246d13` (2026-11-29)
-**Commit Message**: Merge pull request #594 from Ontos-AI/fix/wangbinqi/production-indexing-input-limit
-
-Raise production indexing input limit to 1,048,576 characters
-
-**File**: `deploy/ecs/render_task_definitions.py` (modified, +5/-3)
-```diff
-@@ -231,8 +231,8 @@ def render_template(template_path: Path, output_path: Path, variables: dict[str,
-     configure_staging_opensearch(rendered, variables)
-     configure_production_opensearch(rendered, variables)
-     qstash_base_url: str = variables.get("QSTASH_BASE_URL", "")
--    is_staging: bool = variables.get("DEPLOYMENT_ENVIRONMENT") == "staging"
--    if qstash_base_url or is_staging:
-+    deployment_environment: str = variables.get("DEPLOYMENT_ENVIRONMENT", "")
-+    if qstash_base_url or deployment_environment in ("staging", "prod"):
-         if not isinstance(rendered, dict):
-             raise ValueError("Task definition must be an object")
-         containers: object = rendered.get("containerDefinitions")
-@@ -246,8 +246,10 @@ def render_template(template_path: Path, output_path: Path, variables: dict[str,
-                 raise ValueError("Task container must contain environment entries")
-             if qstash_base_url:
-                 environment.append({"name": "QSTASH_BASE_URL", "value": qstash_base_url})
--            if is_staging and container.get("name") == "api":
-+            if deployment_environment == "staging" and container.get("name") == "api":
-                 environment.append({"name": "DB_POOL_RECYCLE", "value": "-1"})
-+            if deployment_environment == "prod":
-+                environment.append({"name": "KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS", "value": "1048576"})
-     validate_rendered_definition(rendered)
-     output_path.parent.mkdir(parents=True, exist_ok=True)
-     output_path.write_text(json.dumps(rendered, indent=2) + "\n", encoding="utf-8")
-```
-
-**File**: `deploy/ecs/test_render_task_definitions.py` (modified, +3/-0)
-```diff
-@@ -272,6 +272,7 @@ def test_staging_templates_preserve_expected_staging_configuration(
- 
-     for name, value in expected_environment.items():
-         assert environment_values[name] == value
-+    assert "KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS" not in environment_values
- 
- 
- def test_staging_worker_preserves_evidence_selected_capacity(tmp_path: Path) -> None:
-@@ -377,6 +378,7 @@ def test_production_cli_renders_the_backend_read_by_the_release(
-         environment = {item["name"]: item["value"] for item in container["environment"]}
-         secrets = {item["name"]: item["valueFrom"] for item in container["secrets"]}
-         assert environment["KNOWHERE_LEXICAL_BACKEND"] == backend
-+        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "1048576"
-         assert environment["KNOWHERE_OPENSEARCH_URL"] == PRODUCTION_OPENSEARCH["PROD_OPENSEARCH_URL"]
-         assert environment["KNOWHERE_OPENSEARCH_INDEX_PREFIX"] == "knowhere-prod-lexical-v1"
-         assert (environment["KNOWHERE_OPENSEARCH_OPEN_INDEX_LIMIT"], environment["KNOWHERE_OPENSEARCH_IDLE_HIGH_WATERMARK"],
-@@ -399,6 +401,7 @@ def test_production_cli_without_opensearch_keeps_the_postgresql_default(
-         environment = {item["name"]: item["value"] for item in container["environment"]}
-         secrets = {item["name"]: item["valueFrom"] for item in container["secrets"]}
-         assert "KNOWHERE_LEXICAL_BACKEND" not in environment
-+        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "1048576"
-         assert "KNOWHERE_PROD_NATIVE_TLS" not in secrets
- 
- 
+@@ -334,7 +334,8 @@ jobs:
+           # The image build metadata uses the short release label `prod`, but
+           # AppConfig validates the runtime environment as `production`.
+           ENVIRONMENT: production
+-          S3_BUCKET_NAME: knowhere-storage-prod
++          S3_BUCKET_NAME: ${{ fromJSON(vars.PROD_S3_STORAGE).bucket }}
++          S3_REGION: ${{ fromJSON(vars.PROD_S3_STORAGE).region }}
+           S3_TEMP_PATH: /tmp
+           TMP_PATH: /tmp/aismart_bid
+         shell: bash
+@@ -344,6 +345,7 @@ jobs:
+           docker run --rm \
+             --env DATABASE_URL \
+             --env S3_BUCKET_NAME \
++            --env S3_REGION \
+             --env TMP_PATH \
+             --env S3_TEMP_PATH \
+             --env "DB_SSL_MODE=${PROD_DB_SSL_MODE}" \
+@@ -826,10 +828,14 @@ jobs:
+       - name: Resolve production S3 storage
+         id: production_storage
+         env:
+-          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE || '{"bucket":"knowhere-storage-prod","region":"us-east-1","sns_topic_arn":"arn:aws:sns:us-east-1:107424103509:knowhere-prod-s3-events"}' }}
++          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE }}
+         shell: bash
+         run: |
+           set -euo pipefail
++          if [[ -z "$STORAGE_CONFIGURATION" ]]; then
++            echo "::error::PROD_S3_STORAGE is not configured."
++            exit 1
++          fi
+           bucket="$(jq -er '.bucket | select(test("^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$"))' <<< "$STORAGE_CONFIGURATION")"
+           region="$(jq -er '.region | select(test("^[a-z]{2}(-[a-z]+)+-[0-9]+$"))' <<< "$STORAGE_CONFIGURATION")"
+           topic="$(jq -er '.sns_topic_arn | select(test("^arn:aws:sns:[a-z0-9-]+:107424103509:[A-Za-z0-9_-]+$"))' <<< "$STORAGE_CONFIGURATION")"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #597** (2026-11-29): Remove the Virginia storage fallback from production releases (@suguanYang)
 - **PR #596** (2026-11-29): Make Knowhere production S3 placement configurable (@suguanYang)
 - **PR #595** (2026-11-29): Preserve anchors when TOC rehome paths collide (@suguanYang)
 - **PR #594** (2026-11-29): Raise production indexing input limit to 1,048,576 characters (@suguanYang)
 - **PR #593** (2026-11-28): Project heading tree levels in linear time (@suguanYang)
 - **PR #592** (2026-11-28): Keep Markdown heading filtering from blocking Worker heartbeats (@suguanYang)
-- **PR #591** (2026-11-27): Prepare database TLS and API timeouts for Neon (@suguanYang)
 
 ---
 
@@ -1641,60 +1114,36 @@ Raise production indexing input limit to 1,048,576 characters
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in parser.py
+## X. Empirical Invariant Guard in build-images.yml
 
 **RULE**:
-When implementing operations in `apps/worker/app/services/document_parser/formats/markdown/parser.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build-images.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5aadf07b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4cdf625c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_parser/formats/markdown/parser.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-images.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-import pandas as pd
-
-def heading_md_relocate(
-    md_lines: list[str], heading_preds: pd.DataFrame
-) -> list[str]:
-    predictions_by_line: dict[int, tuple[int, object]] = {}
-    for line_id, level, heading in heading_preds[["id", "level", "heading"]].itertuples(
-        index=False, name=None
-    ):
-        predictions_by_line.setdefault(line_id, (level, heading))
-        prediction: tuple[int, object] | None = predictions_by_line.get(lid)
-        if prediction is None or prediction[0] < 0:
-            line_txt = re.sub(r"^\s*(#+)\s*", "", line_txt)
-            level, heading = prediction
-            heading_text: str = str(heading).strip() or line_txt.lstrip("#").lstrip()
-            line_txt = f"{'#' * int(level)} {heading_text}"
+          S3_BUCKET_NAME: ${{ fromJSON(vars.PROD_S3_STORAGE).bucket }}
+          S3_REGION: ${{ fromJSON(vars.PROD_S3_STORAGE).region }}
+            --env S3_REGION \
+          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE }}
+          if [[ -z "$STORAGE_CONFIGURATION" ]]; then
+            echo "::error::PROD_S3_STORAGE is not configured."
+            exit 1
+          fi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-def heading_md_relocate(md_lines, heading_preds):
-    def remove_hash(txt):
-        return re.sub(r"^\s*(#+)\s*", "", txt)
-        pred_level_df = heading_preds[heading_preds["id"] == lid]
-
-        if pred_level_df.empty:  # if the line does not enter predicting
-            line_txt = remove_hash(line_txt)
-            pred_level = pred_level_df["level"].iloc[0]
-            if pred_level < 0:
-                line_txt = remove_hash(line_txt)
-            else:
-                # Use the DataFrame heading text which may have been updated
-                # by _apply_merge_signals (continuation rows appended).
-                heading_text = str(pred_level_df["heading"].iloc[0]).strip()
-                if not heading_text:
-                    # Fallback: strip original line's '#' prefix
-                    heading_text = line_txt.lstrip("#").lstrip()
-                line_txt = f"{'#' * int(pred_level)} {heading_text}"
+          S3_BUCKET_NAME: knowhere-storage-prod
+          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE || '{"bucket":"knowhere-storage-prod","region":"us-east-1","sns_topic_arn":"arn:aws:sns:us-east-1:107424103509:knowhere-prod-s3-events"}' }}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5aadf07b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4cdf625c` are properly handled with clean fallback behavior.

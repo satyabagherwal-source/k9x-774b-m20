@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T06:00:20.135Z",
+  "last_updated": "2026-11-30T06:09:28.969Z",
   "total_records": 2993,
   "domains": {
     "A": {
@@ -9933,8 +9933,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-research-knowledge-intelligence-deepseek-ai-d.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "content_hash": "0fa37137dceed99840401eee58a83834d1bf9cc56236c56019c3ed68d5b7956d",
-      "created_at": "2026-11-26T14:44:29.073Z"
+      "content_hash": "02ea944ba8c69531bb2c362f5002daabc512eb9a658d548dbdb0f203b27fb26f",
+      "created_at": "2026-11-30T06:09:07.368Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants",
@@ -10002,8 +10002,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
-      "content_hash": "3422b3f8e3c2c37329963240742725aac02ddf152d750653c5504cd0da8d91d4",
-      "created_at": "2026-11-26T14:44:45.971Z"
+      "content_hash": "5baf34f95c64f79351e2342a8bfe834fbd8c9838ef5d2456bda987476790f0a6",
+      "created_at": "2026-11-30T06:09:26.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -12384,8 +12384,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "29dc5f4b3762ce1441c664d9fd47bfcf8506702060c11d496707ff2d84522c3b",
-      "created_at": "2026-11-30T04:07:56.551Z"
+      "content_hash": "69f4b965b307b7f221a04938833df19d01b68bd14c0240f070f747f28030224d",
+      "created_at": "2026-11-30T06:09:28.969Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -12507,8 +12507,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "5d6f9c4804c98519d61403e67a4826c78358fc66b43b4c76878983d100d1ad15",
-      "created_at": "2026-11-29T10:51:36.790Z"
+      "content_hash": "fe6f423d5bf1a3d293fca9d7f183f851b9fd3e54d75fe87780d9e171cc15d579",
+      "created_at": "2026-11-30T06:09:23.255Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -12573,8 +12573,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "5cd4521140691e4d8a438367b200bd09dab9c17919305dd902a4c934ad928f98",
-      "created_at": "2026-11-29T10:56:30.609Z"
+      "content_hash": "af0bc2d28a65af7f7540eec4f67f529bae915cbebc00679e3ed4d24e646692e3",
+      "created_at": "2026-11-30T06:09:27.648Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",

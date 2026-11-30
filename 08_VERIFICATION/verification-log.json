@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-0L9A",
-    "timestamp": "2026-11-28T06:53:33.982Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "b5519ce8d4f689a8cdea6b50819fb0aa973766f4bf1aeb5387b755314afc5e12",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-DJB4",
-    "timestamp": "2026-11-28T07:03:37.984Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "a3c5c053c6ad886a1a41bac365ba0c409444b3e140ccecbec2783bff1e91680b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-PH7N",
     "timestamp": "2026-11-28T07:12:55.139Z",
     "repository": "google/closure-compiler",
@@ -7490,6 +7460,36 @@
     "repository": "1jehuang/jcode",
     "learningId": "learn-github-1jehuang-jcode",
     "contentHash": "e649644fc35232c29c168cfbe6436773acb8ba9800af2b4c0271dcdc54195fa8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-B4ST",
+    "timestamp": "2026-11-30T06:09:07.085Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+    "contentHash": "1624905c4288ac6e0d608c59ee2985b13d09756def899d7212440468b4c08060",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-BGTJ",
+    "timestamp": "2026-11-30T06:09:22.663Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "0488f8e9f52e453892450f74daee3be1b2436ea750b625efe7d3375b33543eeb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

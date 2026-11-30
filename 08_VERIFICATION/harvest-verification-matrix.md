@@ -14540,3 +14540,5 @@
 | `CYCLE-20261130-M5PJ` | `2026-11-30T05:49:41.863Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11333` | Yes (`c9877441...`) |
 | `CYCLE-20261130-ZHYT` | `2026-11-30T06:00:04.277Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`13b559d1...`) |
 | `CYCLE-20261130-ZKB1` | `2026-11-30T06:00:07.309Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11334` | Yes (`e649644f...`) |
+| `CYCLE-20261130-B4ST` | `2026-11-30T06:09:07.085Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`1624905c...`) |
+| `CYCLE-20261130-BGTJ` | `2026-11-30T06:09:22.663Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9888` | Yes (`0488f8e9...`) |
