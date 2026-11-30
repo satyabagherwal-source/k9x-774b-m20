@@ -14823,3 +14823,8 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `9eedc64c` | Multi-dimensional audit evidence | 2026-11-30T22:44:42.307Z |
 | `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-11-30T22:53:48.716Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `6a55b1cc` | Multi-dimensional audit evidence | 2026-11-30T22:53:50.918Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-2b` | `https://huggingface.co/ibm-granite/granite-docling-v2-2b` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-11-30T23:04:23.762Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-11-30T23:04:26.731Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `8c05b1dd` | Multi-dimensional audit evidence | 2026-11-30T23:04:37.238Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `5b239766` | Multi-dimensional audit evidence | 2026-11-30T23:04:42.601Z |
+| `learn-dom-d-e5bdf5b1` | `project://hf-ibm-granite-granite-docling-v2-2b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | 2026-11-30T23:05:21.939Z |

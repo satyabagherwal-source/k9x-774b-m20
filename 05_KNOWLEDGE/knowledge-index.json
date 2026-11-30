@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T22:54:03.799Z",
-  "total_verified_learnings": 9166,
+  "last_updated": "2026-11-30T23:05:25.256Z",
+  "total_verified_learnings": 9167,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28143,
+  "total_items": 28150,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115017,10 +115017,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "repository": "weaviate/weaviate",
-      "source_version": "4c6a489e",
-      "content_hash": "c6394752597f082d9253037b15a3e70caa93b915eef1b841ecce78fd04bd44ac",
+      "source_version": "5b239766",
+      "content_hash": "685e8c803f6383904081c8c200e094c9358828e0411a1374859d5b90faae3225",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T06:13:21.773Z"
+      "persisted_at": "2026-11-30T23:04:43.255Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate",
@@ -115029,10 +115029,10 @@
       "relative_path": "08_VERIFICATION/weaviate-weaviate-verification-protocol-empirical-defect-shield-for-weaviate-wea.md",
       "title": "Verification Protocol: Empirical Defect Shield for weaviate/weaviate",
       "repository": "weaviate/weaviate",
-      "source_version": "4c6a489e",
-      "content_hash": "8a67a789675a4026d15a4416bb13d202ffb425a31b41efaa53ece8cd39848e79",
+      "source_version": "5b239766",
+      "content_hash": "6aaeb6d57df12fca134bc23f780779b8d5ebc90c3d8f502edca64ba595c9ff7d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T06:13:21.981Z"
+      "persisted_at": "2026-11-30T23:04:43.538Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants",
@@ -223801,8 +223801,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "52f36cf2",
-      "content_hash": "f25eb65d3213d2b60147dd325030bbf565d0039ead58b65327b98d90717b561a",
+      "source_version": "8c05b1dd",
+      "content_hash": "d4d37611609b6bc0d0cf9ec78ac9f464859d98d6913efa3e94dce5e7052f4383",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -223860,6 +223860,11 @@
           "number": 10968,
           "title": "(2.15) [FIXED] Pre-2.15 leafnodes reject a no_advertise hub as wrong port",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11456,
+          "title": "replicated consumer monitor goroutine shutdown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223867,7 +223872,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T21:30:09.052Z",
+      "verified_at": "2026-11-30T23:04:36.880Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223909,10 +223914,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "52f36cf2",
-      "content_hash": "b0bbd205894351be43af56a0a205604e990ae10e9e6454717b3297a68cba9fc2",
+      "source_version": "8c05b1dd",
+      "content_hash": "79ad71219226067a92331a6600270c25b85836d04be7d72990cd868697ede86d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T21:30:10.159Z"
+      "persisted_at": "2026-11-30T23:04:37.922Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -223921,10 +223926,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "52f36cf2",
-      "content_hash": "17bb2107d9e5675c9dbdb402f651ab326d9351658d504ea4772c3c4dec37a7a8",
+      "source_version": "8c05b1dd",
+      "content_hash": "76a4c6cf297a9222907f761ca85a360cd6984aca0d2a21e6b0476be8dc569baf",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:30:10.477Z"
+      "persisted_at": "2026-11-30T23:04:38.209Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -223958,9 +223963,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "b816a8bdeb273ed7a73b014a83b574c940ae4e8292394423ec378e2a49b87416",
+      "content_hash": "11d7d9c289902050ef9bef65c75a129038e77974bdd7e0f208eafcf8f12b3dd3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T21:30:19.507Z"
+      "persisted_at": "2026-11-30T23:05:24.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings",
@@ -223970,9 +223975,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats-server-learnings",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fc82cbc775e0497d1dfd432d5a94573a7a9857d8c5d47133a319cbff041962b",
+      "content_hash": "5684bbd5b2c66c60f7e3e046ece62177be4ced6c446a94305877060a460ccb0f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:30:19.819Z"
+      "persisted_at": "2026-11-30T23:05:25.256Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b-instruct": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
@@ -244381,7 +244386,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "e2a4d90b5a3f3e5774edd51ecafe51cf6368a1a9f432728e31539d43480a653c",
+      "content_hash": "8bf24afa7fe7323aa25c98f3c807b1440c2cc3f8e03b93f51fe5c8be373ffcac",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "promoted_rules": [],
@@ -244390,7 +244395,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T06:37:41.106Z",
+      "verified_at": "2026-11-30T23:04:26.361Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244403,13 +244408,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "b3d832944386a392690ab3435450fd021a05563d76f21dd5250d6d69625c168f",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
+      "content_hash": "3b851d5a763f49e32500d8aac5ec8c5472effa008644b995c15fc2998fc34b00",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T01:11:27.370Z"
+      "persisted_at": "2026-11-30T23:04:27.126Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -244537,9 +244542,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "6902cd2d7f6eabb998023e04530cc39b0af72ffa708b564fee87165e6e77ac85",
+      "content_hash": "8717e9c5714a7e7c656d822518fc4dc7bb53f9e731d5b23e53f17e267ea5c950",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T06:37:54.856Z"
+      "persisted_at": "2026-11-30T23:05:23.162Z"
     },
     "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers": {
       "item_id": "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers",
@@ -264855,8 +264860,8 @@
       "slug": "weaviate-weaviate",
       "platform": "github",
       "source_url": "https://github.com/weaviate/weaviate",
-      "source_version": "4c6a489e",
-      "content_hash": "d7e1aa8b16d7e98510cf5807f0a67dcf52f1ec2e0d28fad54c6598c4467f399d",
+      "source_version": "5b239766",
+      "content_hash": "d4d6529c1ab3940c510ecb0a12b5af4d5aa8d0152e3dde981df1c3db2aace408",
       "dossier_path": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "promoted_rules": [
@@ -264904,6 +264909,11 @@
           "number": 11051,
           "title": "handlers/grpc): return error unchanged if it coulnd't be mapped",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11457,
+          "title": "test(vectormanifest): a refused rebuild task names itself and the way past it (f",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264911,7 +264921,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T06:13:21.016Z",
+      "verified_at": "2026-11-30T23:04:42.268Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -387881,6 +387891,109 @@
       "content_hash": "0bf5d7d0276477a4b58dccf586d36fb9e5532d5f14f428b2cf4b9ca28c60bf33",
       "domain_letter": "I",
       "persisted_at": "2026-11-30T22:54:01.419Z"
+    },
+    "learn-huggingface-ibm-granite-granite-docling-v2-2b": {
+      "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ibm-granite/granite-docling-v2-2b",
+      "repository": "ibm-granite/granite-docling-v2-2b",
+      "slug": "hf-ibm-granite-granite-docling-v2-2b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "source_version": "hf-ibm-granite-granite-docling-v2-2b",
+      "content_hash": "a6241398dc2f3c07074db5703771432ab5d2ff8fc8b2fac4b3a38f5fa81d8e46",
+      "dossier_path": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-11-30T23:04:23.422Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-2b-core-invariant": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-2b-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-research-knowledge-intelligence-ibm-granite.md",
+      "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-2b Core Invariants",
+      "repository": "ibm-granite/granite-docling-v2-2b",
+      "source_version": "hf-ibm-granite-granite-docling-v2-2b",
+      "content_hash": "39f92b2d8dfeb1995deb5b5cf7d31040ff6c0b9c5893956b2906924b0e7e9dfa",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T23:04:24.103Z"
+    },
+    "rule-11456": {
+      "learning_id": "rule-11456",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11456,
+      "title": "replicated consumer monitor goroutine shutdown",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "8c05b1dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T23:04:36.880Z"
+    },
+    "candidate_directive-replicated-consumer-monitor-goroutine-shutdown": {
+      "item_id": "candidate_directive-replicated-consumer-monitor-goroutine-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M3DT-replicated-consumer-monitor-goroutine-shutdown.md",
+      "title": "replicated consumer monitor goroutine shutdown",
+      "repository": "nats-io-nats-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d9e56752b1196e56fd8507e6e3f12ebcc94a3a33ff83ff5de7a4469b7d47fbe6",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T23:05:24.642Z"
+    },
+    "rule-11457": {
+      "learning_id": "rule-11457",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11457,
+      "title": "test(vectormanifest): a refused rebuild task names itself and the way past it (f",
+      "source_url": "https://github.com/weaviate/weaviate",
+      "source_version": "5b239766",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T23:04:42.268Z"
+    },
+    "candidate_directive-test-vectormanifest-a-refused-rebuild-task-names-itself-and-the-way-past-it-f": {
+      "item_id": "candidate_directive-test-vectormanifest-a-refused-rebuild-task-names-itself-and-the-way-past-it-f",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L782-test-vectormanifest-a-refused-rebuild-task-names-itself-and-the-way-past-it-f.md",
+      "title": "test(vectormanifest): a refused rebuild task names itself and the way past it (f",
+      "repository": "weaviate/weaviate",
+      "source_version": "5b239766",
+      "content_hash": "4c3770fe073bb9e74dabf95bd73eb570ddae8d8a6f84f382e079dac4db038589",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T23:04:42.969Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-c": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-c",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-learnings-research-knowledge-intelligence-h.md",
+      "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-2b-learnings Core Invariants",
+      "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2b0642291723d774d0f6c3a478c6ce2b779414bb08a0f558f4350234dc861dee",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T23:05:22.419Z"
     }
   },
   "ai-builder-brain": {

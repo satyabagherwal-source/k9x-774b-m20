@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T22:54:03.799Z",
-  "total_records": 3036,
+  "last_updated": "2026-11-30T23:05:24.946Z",
+  "total_records": 3039,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1101,
+      "total": 1104,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1183,7 +1183,10 @@
         "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen3-8-27b-core-invarian",
         "DOM-D-3680545F",
         "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learnings-",
-        "DOM-D-CF919B8A"
+        "DOM-D-CF919B8A",
+        "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-2b-core-invariant",
+        "DOM-D-E5BDF5B1",
+        "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-c"
       ]
     },
     "E": {
@@ -10570,8 +10573,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "c6394752597f082d9253037b15a3e70caa93b915eef1b841ecce78fd04bd44ac",
-      "created_at": "2026-11-28T06:13:21.773Z"
+      "content_hash": "685e8c803f6383904081c8c200e094c9358828e0411a1374859d5b90faae3225",
+      "created_at": "2026-11-30T23:04:43.255Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -13450,8 +13453,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "b0bbd205894351be43af56a0a205604e990ae10e9e6454717b3297a68cba9fc2",
-      "created_at": "2026-11-27T21:30:10.159Z"
+      "content_hash": "79ad71219226067a92331a6600270c25b85836d04be7d72990cd868697ede86d",
+      "created_at": "2026-11-30T23:04:37.922Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -13561,8 +13564,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "b816a8bdeb273ed7a73b014a83b574c940ae4e8292394423ec378e2a49b87416",
-      "created_at": "2026-11-27T21:30:19.507Z"
+      "content_hash": "11d7d9c289902050ef9bef65c75a129038e77974bdd7e0f208eafcf8f12b3dd3",
+      "created_at": "2026-11-30T23:05:24.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -19435,10 +19438,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "b3d832944386a392690ab3435450fd021a05563d76f21dd5250d6d69625c168f",
-      "created_at": "2026-11-30T01:11:27.370Z"
+      "content_hash": "3b851d5a763f49e32500d8aac5ec8c5472effa008644b995c15fc2998fc34b00",
+      "created_at": "2026-11-30T23:04:27.126Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -19455,8 +19458,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-learnings-research-knowledge-in.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
-      "content_hash": "6902cd2d7f6eabb998023e04530cc39b0af72ffa708b564fee87165e6e77ac85",
-      "created_at": "2026-11-27T06:37:54.856Z"
+      "content_hash": "8717e9c5714a7e7c656d822518fc4dc7bb53f9e731d5b23e53f17e267ea5c950",
+      "created_at": "2026-11-30T23:05:23.162Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
@@ -51980,6 +51983,66 @@
       "repository": "codewhale-hq-codewhale-learnings",
       "content_hash": "3259b66d455bf38ab2eb835fada6d42bfe66950bb2b40b59e0bcd294a3bc8715",
       "created_at": "2026-11-30T22:25:42.788Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-2b-core-invariant": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-2b-core-invariant",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-2b Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-research-knowledge-intelligence-ibm-granite.md",
+      "repository": "ibm-granite/granite-docling-v2-2b",
+      "content_hash": "39f92b2d8dfeb1995deb5b5cf7d31040ff6c0b9c5893956b2906924b0e7e9dfa",
+      "created_at": "2026-11-30T23:04:24.103Z"
+    },
+    "DOM-D-E5BDF5B1": {
+      "record_id": "DOM-D-E5BDF5B1",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ibm-granite/granite-docling-v2-2b",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ibm-granite/granite-docling-v2-2b](https://huggingface.co/ibm-granite/granite-docling-v2-2b))  \n> **Source Version**: `hf-ibm-grani`  \n> **L",
+      "content_hash": "93ea37c0bb95b26060f9e2c2877eaaaba0e02e3c2363408b488ec238f10ab2b9",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md`  \n> **Source**: huggingface ([htt -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md`  \n> **Source**: huggingface ([htt",
+      "provenance": {
+        "source_uri": "project://hf-ibm-granite-granite-docling-v2-2b/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T23:04:46.567Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ibm-granite-granite-docling-v2-2b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ibm-granite-granite-docling-v2-2b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T23:05:21.894Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-c": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-c",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-2b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-learnings-research-knowledge-intelligence-h.md",
+      "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
+      "content_hash": "2b0642291723d774d0f6c3a478c6ce2b779414bb08a0f558f4350234dc861dee",
+      "created_at": "2026-11-30T23:05:22.419Z"
     }
   }
 }

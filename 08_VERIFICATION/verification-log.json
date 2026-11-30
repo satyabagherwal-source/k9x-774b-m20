@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-HRIC",
-    "timestamp": "2026-11-29T05:02:37.188Z",
-    "repository": "NihilDigit/piko",
-    "learningId": "learn-github-nihildigit-piko",
-    "contentHash": "8d2032628648103ab63a6958f1b23c2d1fe4d47dbcb1896788ba7f8fcc99b994",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-HX2K",
-    "timestamp": "2026-11-29T05:02:44.396Z",
-    "repository": "VectifyAI/PageIndex",
-    "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "f2d7a704f0fc0aaa7981deae1f78d54b42a466728fcf428c85252fbfaa83c916",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-S2H6",
-    "timestamp": "2026-11-29T05:10:37.962Z",
-    "repository": "sensenova/SenseNova-Loop-9B-Preview",
-    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
-    "contentHash": "8b70d6f854fcbb457e4f450ddb63e646b7d05c3248615962990d832ed2b1f4f1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-SA7K",
-    "timestamp": "2026-11-29T05:10:47.984Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "d6db125796ee05b6a1a1bd9075ca333d77629c2c89c545814e9312ac54f72211",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-3FQB",
     "timestamp": "2026-11-29T05:19:28.355Z",
     "repository": "pyannote/speaker-diarization-3.1",
@@ -7490,6 +7430,66 @@
     "repository": "zed-industries/zed",
     "learningId": "learn-github-zed-industries-zed",
     "contentHash": "928438aad76f8695d5b17cb0cdb5539231f65a08f7712ca974405b0271bc34e4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-KSEL",
+    "timestamp": "2026-11-30T23:04:23.757Z",
+    "repository": "ibm-granite/granite-docling-v2-2b",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
+    "contentHash": "a6241398dc2f3c07074db5703771432ab5d2ff8fc8b2fac4b3a38f5fa81d8e46",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-KUP2",
+    "timestamp": "2026-11-30T23:04:26.726Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+    "contentHash": "8bf24afa7fe7323aa25c98f3c807b1440c2cc3f8e03b93f51fe5c8be373ffcac",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-L2SW",
+    "timestamp": "2026-11-30T23:04:37.232Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "d4d37611609b6bc0d0cf9ec78ac9f464859d98d6913efa3e94dce5e7052f4383",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-L6XW",
+    "timestamp": "2026-11-30T23:04:42.596Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "d4d6529c1ab3940c510ecb0a12b5af4d5aa8d0152e3dde981df1c3db2aace408",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

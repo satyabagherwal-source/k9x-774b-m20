@@ -1295,8 +1295,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
     "license": "Open-Source",
-    "contentHash": "e2a4d90b5a3f3e5774edd51ecafe51cf6368a1a9f432728e31539d43480a653c",
-    "lastHarvestedAt": "2026-11-27T06:37:41.410Z",
+    "contentHash": "8bf24afa7fe7323aa25c98f3c807b1440c2cc3f8e03b93f51fe5c8be373ffcac",
+    "lastHarvestedAt": "2026-11-30T23:04:26.731Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized"
   },
   "iliyami-macsai": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "4c6a489e",
+    "sourceVersion": "5b239766",
     "license": "NOASSERTION",
-    "contentHash": "d7e1aa8b16d7e98510cf5807f0a67dcf52f1ec2e0d28fad54c6598c4467f399d",
-    "lastHarvestedAt": "2026-11-28T06:13:21.297Z",
+    "contentHash": "d4d6529c1ab3940c510ecb0a12b5af4d5aa8d0152e3dde981df1c3db2aace408",
+    "lastHarvestedAt": "2026-11-30T23:04:42.601Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "52f36cf2",
+    "sourceVersion": "8c05b1dd",
     "license": "Apache-2.0",
-    "contentHash": "f25eb65d3213d2b60147dd325030bbf565d0039ead58b65327b98d90717b561a",
-    "lastHarvestedAt": "2026-11-27T21:30:09.490Z",
+    "contentHash": "d4d37611609b6bc0d0cf9ec78ac9f464859d98d6913efa3e94dce5e7052f4383",
+    "lastHarvestedAt": "2026-11-30T23:04:37.238Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {
@@ -13738,5 +13738,15 @@
     "contentHash": "fbb470f7959f96db0345d883283b86b23381eac13cdc438a5b11e4feaa49ef82",
     "lastHarvestedAt": "2026-11-30T22:04:51.328Z",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b"
+  },
+  "hf-ibm-granite-granite-docling-v2-2b": {
+    "repository": "ibm-granite/granite-docling-v2-2b",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+    "sourceVersion": "hf-ibm-granite-granite-docling-v2-2b",
+    "license": "Open-Source",
+    "contentHash": "a6241398dc2f3c07074db5703771432ab5d2ff8fc8b2fac4b3a38f5fa81d8e46",
+    "lastHarvestedAt": "2026-11-30T23:04:23.762Z",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b"
   }
 }

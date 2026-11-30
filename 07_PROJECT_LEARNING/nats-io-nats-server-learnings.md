@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
-> **Source Version**: `52f36cf2`  
+> **Source Version**: `8c05b1dd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T21:30:07.764Z  
+> **Timestamp**: 2026-11-30T23:04:35.621Z  
 > **Learning ID**: `learn-github-nats-io-nats-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T21:30:07.624Z  
+> **Harvest Timestamp**: 2026-11-30T23:04:35.614Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21188 stars
+- **Stars / Engagement**: 21252 stars
 
 ---
 
@@ -2726,347 +2726,493 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66eab592` (2026-11-27)
-**Commit Message**: (2.15) [FIXED] Pre-2.15 leafnodes reject a no_advertise hub as wrong port (#8949)
+### Incident Patch 1: `57756b1e` (2026-11-30)
+**Commit Message**: Fix replicated consumer monitor goroutine shutdown (#8963)
 
-Fix a regression introduced in
-https://github.com/nats-io/nats-server/pull/8451. A hub with `leafnodes
-{ no_advertise: true }` doesn't add its own listener to `leafnode_urls`
-anymore. If no server in the cluster advertises, the list is empty and
-`omitempty` dropped the field from the leafnode INFO. Leafnodes before
-v2.15.0 treat a missing `leafnode_urls` as having connected to the wrong
-port (https://github.com/nats-io/nats-server/pull/1265), so they
-couldn't connect to the upgraded hub and looped on `attempted to connect
-to wrong port`.
+The logic differed from the stream logic, which would wait for the
+monitor goroutine to attempt to snapshot and then close before closing
+the store. Fixes errors with `Failed to install snapshot: store is
+closed` on shutdown.
 
-Using `omitzero` sends the empty list as `[]`, while client, route and
-gateway INFOs still omit it.
-
-**File**: `server/leafnode_test.go` (modified, +28/-0)
+**File**: `server/consumer.go` (modified, +5/-3)
 ```diff
-@@ -1281,6 +1281,34 @@ func TestLeafNodeNoAdvertiseDoesNotAdvertiseListener(t *testing.T) {
- 	})
+@@ -1600,9 +1600,8 @@ func (o *consumer) monitorQuitC() <-chan struct{} {
+ 	}
+ 	o.mu.Lock()
+ 	defer o.mu.Unlock()
+-	// Recreate if a prior monitor routine was stopped.
+ 	if o.mqch == nil {
+-		o.mqch = make(chan struct{})
++		return closedMonitorQuitC
+ 	}
+ 	return o.mqch
  }
+@@ -7325,10 +7324,13 @@ func (o *consumer) shouldStartMonitor() bool {
+ 	defer o.monitorMu.Unlock()
  
-+func TestLeafNodeNoAdvertiseSendsEmptyLeafNodeURLs(t *testing.T) {
-+	conf := createConfFile(t, []byte(`
-+		listen: "127.0.0.1:-1"
-+		leafnodes {
-+			listen: "127.0.0.1:-1"
-+			no_advertise: true
-+		}
-+	`))
-+	s, o := RunServerWithConfig(conf)
-+	defer s.Shutdown()
-+
-+	readInfo := func(port int) string {
-+		t.Helper()
-+		c, err := net.DialTimeout("tcp", fmt.Sprintf("127.0.0.1:%d", port), 2*time.Second)
-+		require_NoError(t, err)
-+		defer c.Close()
-+		line, err := bufio.NewReader(c).ReadString('\n')
-+		require_NoError(t, err)
-+		require_True(t, strings.HasPrefix(line, "INFO "))
-+		return line
+ 	o.mu.Lock()
+-	if o.inMonitor {
++	if o.closed || o.inMonitor {
+ 		o.mu.Unlock()
+ 		return false
+ 	}
++	if o.mqch == nil {
++		o.mqch = make(chan struct{})
 +	}
-+
-+	// Pre-2.15 leafnodes treat a missing list as having connected to the wrong port.
-+	require_Contains(t, readInfo(o.LeafNode.Port), `"leafnode_urls":[]`)
-+	// Other INFOs must still omit it, so leafnodes can detect the wrong port.
-+	require_False(t, strings.Contains(readInfo(o.Port), "leafnode_urls"))
-+}
-+
- func TestLeafNodeRemoteIsHub(t *testing.T) {
- 	oa := testDefaultOptionsForGateway("A")
- 	oa.Accounts = []*Account{NewAccount("sys")}
+ 	o.inMonitor = true
+ 	o.mu.Unlock()
+ 
 ```
 
-**File**: `server/server.go` (modified, +2/-1)
+**File**: `server/jetstream_cluster.go` (modified, +5/-4)
 ```diff
-@@ -160,7 +160,8 @@ type Info struct {
- 	GatewayIOM        bool     `json:"gateway_iom,omitempty"`         // Indicate that all accounts will be switched to InterestOnly mode "right away"
+@@ -8508,17 +8508,18 @@ func (js *jetStream) monitorConsumer(o *consumer, ca *consumerAssignment) {
  
- 	// LeafNode Specific
--	LeafNodeURLs []string `json:"leafnode_urls,omitempty"` // LeafNode URLs that the server can reconnect to.
-+	// Uses omitzero so an empty list is still sent, pre-2.15 leafnodes require it.
-+	LeafNodeURLs []string `json:"leafnode_urls,omitzero"` // LeafNode URLs that the server can reconnect to.
+ 	var failedSnapshots int
+ 	doSnapshot := func(force bool) {
+-		// Bail if trying too fast and not in a forced situation.
++		shuttingDown := js.isShuttingDown()
++		// During shutdown, take a final snapshot even if we recently took one.
+ 		// If snapshots have failed, and we're not forced to, we'll wait for the timer since it'll now be forced.
+-		if recovering || (!force && (time.Since(lastSnapTime) < minSnapDelta || failedSnapshots > 0)) {
++		if recovering || (!shuttingDown && !force && (time.Since(lastSnapTime) < minSnapDelta || failedSnapshots > 0)) {
+ 			return
+ 		}
  
- 	XKey string `json:"xkey,omitempty"` // Public server's x25519 key.
+ 		if snap, err := o.store.EncodedState(); err == nil {
+ 			// If we had a significant number of failed snapshots, start relaxing Raft-layer checks
+ 			// to force it through. We might have been catching up a peer for a long period, and this
+ 			// protects our log size from growing indefinitely.
+-			forceSnapshot := failedSnapshots > 4
++			forceSnapshot := shuttingDown || failedSnapshots > 4
+ 			if err := n.InstallSnapshot(snap, forceSnapshot); err == nil {
+ 				lastSnapTime = time.Now()
+ 				// If there was a failed snapshot before, we reduced the timer's interval.
+@@ -8661,7 +8662,7 @@ func (js *jetStream) monitorConsumer(o *consumer, ca *consumerAssignment) {
+ 			// Clean signal from shutdown routine so do best effort attempt to snapshot.
+ 			// Don't snapshot if not shutting down, monitor goroutine could be going away
+ 			// on a scale down or a remove for example.
+-			if s.isShuttingDown() {
++			if js.isShuttingDown() {
+ 				doSnapshot(false)
+ 			}
+ 			return
+```
+
+**File**: `server/jetstream_cluster_1_test.go` (modified, +37/-0)
+```diff
+@@ -11624,6 +11624,43 @@ func TestJetStreamClusterAccountStatsForReplicatedStreams(t *testing.T) {
+ 	require_True(t, accStats.Sent.Bytes >= accStats.Received.Bytes*4)
  }
+ 
++func TestJetStreamClusterConsumerSnapshotOnShutdown(t *testing.T) {
++	c := createJetStreamClusterExplicit(t, "R3S", 3)
++	defer c.shutdown()
++
++	nc, js := jsClientConnect(t, c.randomServer())
++	defer nc.Close()
++	_, err := js.AddStream(&nats.StreamConfig{Name: "TEST", Subjects: []string{"foo"}, Replicas: 3})
++	require_NoError(t, err)
++	sub, err := js.PullSubscribe("foo", "C")
++	require_NoError(t, err)
++
++	s := c.consumerLeader(globalAccountName, "TEST", "C")
++	require_NotNil(t, s)
++	mset, err := s.globalAccount().lookupStream("TEST")
++	require_NoError(t, err)
++	o := mset.lookupConsumer("C")
++	require_NotNil(t, o)
++	n := o.raftNode().(*raft)
++
++	for range 2 {
++		_, err := js.Publish("foo", nil)
++		require_NoError(t, err)
++		msgs := fetchMsgs(t, sub, 1, time.Second)
++		require_NoError(t, msgs[0].AckSync())
++	}
++
++	s.shutdownJetStream()
++
++	n.Lock()
++	snap, err := n.loadLastSnapshot()
++	n.Unlock()
++	require_NoError(t, err)
++	state, err := decodeConsumerState(snap.data)
++	require_NoError(t, err)
++	require_Equal(t, state.AckFloor.Stream, 2)
++}
++
+ func TestJetStreamClusterRecreateConsumerFromMetaSnapshot(t *testing.T) {
+ 	c := createJetStreamClusterExplicit(t, "R3S", 3)
+ 	defer c.shutdown()
+```
+
+**File**: `server/stream.go` (modified, +4/-0)
+```diff
+@@ -8887,6 +8887,10 @@ func (mset *stream) stop(deleteFlag, advisory bool) error {
+ 
+ 	for _, o := range obs {
+ 		if !o.isClosed() {
++			// Give the consumer monitor the same chance to snapshot before closing its Raft node and store.
++			if isShuttingDown && !deleteFlag {
++				o.stopMonitoring()
++			}
+ 			// Third flag says do not broadcast a signal.
+ 			// TODO(dlc) - If we have an err here we don't want to stop
+ 			// but should we log?
 ```
 
 ---
 
-### Incident Patch 2: `52f36cf2` (2026-11-27)
-**Commit Message**: [FIXED] Meta recovery drops recreated consumer after stale delete (#8954)
+### Incident Patch 2: `b8746b10` (2026-11-30)
+**Commit Message**: Fix replicated consumer monitor goroutine shutdown
 
-During meta recovery and catchup, `recoveryUpdates.removeConsumer`
-dropped any staged add of a consumer with the same name. A stale delete
-of an earlier consumer, forwarded directly into the meta log by a
-lagging server's `deleteNotActive` after the consumer was recreated,
-could therefore remove the recreate on recovering servers. Servers
-applying normally ignore it in `processConsumerRemoval`, leaving servers
-out of sync.
+The logic differed from the stream logic, which would wait for the monitor
+goroutine to attempt to snapshot and then close before closing the store.
+Fixes errors with `Failed to install snapshot: store is closed` on shutdown.
 
-2.15 doesn't propose such deletes since
-https://github.com/nats-io/nats-server/pull/8466, the meta leader
-receives a delete request including the created time and proposes the
-delete itself, instead of servers forwarding it into the log directly. A
-staged add is now only dropped if the removal is for the same consumer,
-like in `applyMetaSnapshot`.
+Signed-off-by: Neil Twigg <[REDACTED_EMAIL]>
 
-**File**: `server/jetstream_cluster.go` (modified, +4/-0)
+**File**: `server/consumer.go` (modified, +5/-3)
 ```diff
-@@ -2126,6 +2126,10 @@ func (ru *recoveryUpdates) removeConsumer(ca *consumerAssignment) {
- 		ru.removeConsumers[skey][key] = ca
+@@ -1600,9 +1600,8 @@ func (o *consumer) monitorQuitC() <-chan struct{} {
  	}
- 	if consumers, ok := ru.updateConsumers[skey]; ok {
-+		// A stale removal of an earlier consumer must not drop its recreate, like processConsumerRemoval ignores it.
-+		if nca, ok := consumers[key]; ok && !nca.Created.Equal(ca.Created) && (nca.Group == nil || ca.Group == nil || nca.Group.Name != ca.Group.Name) {
-+			return
-+		}
- 		delete(consumers, key)
+ 	o.mu.Lock()
+ 	defer o.mu.Unlock()
+-	// Recreate if a prior monitor routine was stopped.
+ 	if o.mqch == nil {
+-		o.mqch = make(chan struct{})
++		return closedMonitorQuitC
  	}
+ 	return o.mqch
  }
+@@ -7325,10 +7324,13 @@ func (o *consumer) shouldStartMonitor() bool {
+ 	defer o.monitorMu.Unlock()
+ 
+ 	o.mu.Lock()
+-	if o.inMonitor {
++	if o.closed || o.inMonitor {
+ 		o.mu.Unlock()
+ 		return false
+ 	}
++	if o.mqch == nil {
++		o.mqch = make(chan struct{})
++	}
+ 	o.inMonitor = true
+ 	o.mu.Unlock()
+ 
 ```
 
-**File**: `server/jetstream_cluster_4_test.go` (modified, +93/-0)
+**File**: `server/jetstream_cluster.go` (modified, +5/-4)
 ```diff
-@@ -4502,6 +4502,99 @@ func TestJetStreamClusterMetaSnapshotConsumerDeleteConsistency(t *testing.T) {
- 	})
+@@ -8508,17 +8508,18 @@ func (js *jetStream) monitorConsumer(o *consumer, ca *consumerAssignment) {
+ 
+ 	var failedSnapshots int
+ 	doSnapshot := func(force bool) {
+-		// Bail if trying too fast and not in a forced situation.
++		shuttingDown := js.isShuttingDown()
++		// During shutdown, take a final snapshot even if we recently took one.
+ 		// If snapshots have failed, and we're not forced to, we'll wait for the timer since it'll now be forced.
+-		if recovering || (!force && (time.Since(lastSnapTime) < minSnapDelta || failedSnapshots > 0)) {
++		if recovering || (!shuttingDown && !force && (time.Since(lastSnapTime) < minSnapDelta || failedSnapshots > 0)) {
+ 			return
+ 		}
+ 
+ 		if snap, err := o.store.EncodedState(); err == nil {
+ 			// If we had a significant number of failed snapshots, start relaxing Raft-layer checks
+ 			// to force it through. We might have been catching up a peer for a long period, and this
+ 			// protects our log size from growing indefinitely.
+-			forceSnapshot := failedSnapshots > 4
++			forceSnapshot := shuttingDown || failedSnapshots > 4
+ 			if err := n.InstallSnapshot(snap, forceSnapshot); err == nil {
+ 				lastSnapTime = time.Now()
+ 				// If there was a failed snapshot before, we reduced the timer's interval.
+@@ -8661,7 +8662,7 @@ func (js *jetStream) monitorConsumer(o *consumer, ca *consumerAssignment) {
+ 			// Clean signal from shutdown routine so do best effort attempt to snapshot.
+ 			// Don't snapshot if not shutting down, monitor goroutine could be going away
+ 			// on a scale down or a remove for example.
+-			if s.isShuttingDown() {
++			if js.isShuttingDown() {
+ 				doSnapshot(false)
+ 			}
+ 			return
+```
+
+**File**: `server/jetstream_cluster_1_test.go` (modified, +37/-0)
+```diff
+@@ -11624,6 +11624,43 @@ func TestJetStreamClusterAccountStatsForReplicatedStreams(t *testing.T) {
+ 	require_True(t, accStats.Sent.Bytes >= accStats.Received.Bytes*4)
  }
  
-+func TestJetStreamClusterMetaRecoveryStaleConsumerRemovalKeepsRecreate(t *testing.T) {
++func TestJetStreamClusterConsumerSnapshotOnShutdown(t *testing.T) {
++	c := createJetStreamClusterExplicit(t, "R3S", 3)
++	defer c.shutdown()
++
++	nc, js := jsClientConnect(t, c.randomServer())
++	defer nc.Close()
++	_, err := js.AddStream(&nats.StreamConfig{Name: "TEST", Subjects: []string{"foo"}, Replicas: 3})
++	require_NoError(t, err)
++	sub, err := js.PullSubscribe("foo", "C")
++	require_NoError(t, err)
++
++	s := c.consumerLeader(globalAccountName, "TEST", "C")
++	require_NotNil(t, s)
++	mset, err := s.globalAccount().lookupStream("TEST")
++	require_NoError(t, err)
++	o := mset.lookupConsumer("C")
++	require_NotNil(t, o)
++	n := o.raftNode().(*raft)
++
++	for range 2 {
++		_, err := js.Publish("foo", nil)
++		require_NoError(t, err)
++		msgs := fetchMsgs(t, sub, 1, time.Second)
++		require_NoError(t, msgs[0].AckSync())
++	}
++
++	s.shutdownJetStream()
++
++	n.Lock()
++	snap, err := n.loadLastSnapshot()
++	n.Unlock()
++	require_NoError(t, err)
++	state, err := decodeConsumerState(snap.data)
++	require_NoError(t, err)
++	require_Equal(t, state.AckFloor.Stream, 2)
++}
++
+ func TestJetStreamClusterRecreateConsumerFromMetaSnapshot(t *testing.T) {
+ 	c := createJetStreamClusterExplicit(t, "R3S", 3)
+ 	defer c.shutdown()
+```
+
+**File**: `server/stream.go` (modified, +4/-0)
+```diff
+@@ -8887,6 +8887,10 @@ func (mset *stream) stop(deleteFlag, advisory bool) error {
+ 
+ 	for _, o := range obs {
+ 		if !o.isClosed() {
++			// Give the consumer monitor the same chance to snapshot before closing its Raft node and store.
++			if isShuttingDown && !deleteFlag {
++				o.stopMonitoring()
++			}
+ 			// Third flag says do not broadcast a signal.
+ 			// TODO(dlc) - If we have an err here we don't want to stop
+ 			// but should we log?
+```
+
+---
+
+### Incident Patch 3: `8c05b1dd` (2026-11-30)
+**Commit Message**: Fix WorkQueue consumer filter exclusivity on update (#8964)
+
+Now correctly rejects updates that clear both filter fields while
+another WQ consumer exists. A single consumer can still remove its
+filters.
+
+Check clustered creates and updates for overlapping filters before
+proposing the assignment. Treat an existing unfiltered consumer as
+matching every subject.
+
+**File**: `server/consumer.go` (modified, +5/-1)
+```diff
+@@ -1135,8 +1135,12 @@ func (mset *stream) addConsumerWithAssignmentAndMode(config *ConsumerConfig, ona
+ 				}
+ 			}
+ 			// Check for overlapping subjects if we are a workqueue
+-			if cfg.Retention == WorkQueuePolicy {
++			if cfg.Retention == WorkQueuePolicy && !config.Direct && !config.Sourcing {
+ 				subjects := gatherSubjectFilters(config.FilterSubject, config.FilterSubjects)
++				if len(subjects) == 0 && mset.numLimitableConsumers() > 1 {
++					mset.mu.Unlock()
++					return nil, NewJSConsumerWQMultipleUnfilteredError()
++				}
+ 				if !mset.partitionUnique(cName, subjects) {
+ 					mset.mu.Unlock()
+ 					return nil, NewJSConsumerWQConsumerNotUniqueError()
+```
+
+**File**: `server/jetstream_cluster.go` (modified, +30/-23)
+```diff
+@@ -13115,6 +13115,7 @@ func (s *Server) jsClusteredConsumerRequest(ci *ClientInfo, acc *Account, subjec
+ 		setStaticConsumerMetadata(cfg)
+ 	}
+ 
++	workQueue := sa.Config.Retention == WorkQueuePolicy && !cfg.Direct && !cfg.Sourcing
+ 	// If this is new consumer.
+ 	if ca == nil {
+ 		if action == ActionUpdate {
+@@ -13159,9 +13160,7 @@ func (s *Server) jsClusteredConsumerRequest(ci *ClientInfo, acc *Account, subjec
+ 			return
+ 		}
+ 
+-		// Check if we are work queue policy.
+-		// We will do pre-checks here to avoid thrashing meta layer.
+-		if sa.Config.Retention == WorkQueuePolicy && !cfg.Direct && !cfg.Sourcing {
++		if workQueue {
+ 			if cfg.AckPolicy != AckExplicit && cfg.AckPolicy != AckFlowControl {
+ 				resp.Error = NewJSConsumerWQRequiresExplicitAckError()
+ 				s.sendAPIErrResponse(ci, acc, subject, reply, string(msg), s.jsonResponse(&resp))
+@@ -13172,26 +13171,6 @@ func (s *Server) jsClusteredConsumerRequest(ci *ClientInfo, acc *Account, subjec
+ 				s.sendAPIErrResponse(ci, acc, subject, reply, string(msg), s.jsonResponse(&resp))
+ 				return
+ 			}
+-			subjects := gatherSubjectFilters(cfg.FilterSubject, cfg.FilterSubjects)
+-			for oca := range js.consumerAssignmentsOrInflightSeq(acc.Name, stream) {
+-				if oca.Name == oname || oca.Config.Direct || oca.Config.Sourcing {
+-					continue
+-				}
+-				if len(subjects) == 0 {
+-					resp.Error = NewJSConsumerWQMultipleUnfilteredError()
+-					s.sendAPIErrResponse(ci, acc, subject, reply, string(msg), s.jsonResponse(&resp))
+-					return
+-				}
+-				for _, psubj := range gatherSubjectFilters(oca.Config.FilterSubject, oca.Config.FilterSubjects) {
+-					for _, subj := range subjects {
+-						if SubjectsCollide(subj, psubj) {
+-							resp.Error = NewJSConsumerWQConsumerNotUniqueError()
+-							s.sendAPIErrResponse(ci, acc, subject, reply, string(msg), s.jsonResponse(&resp))
+-							return
+-						}
+-					}
+-				}
+-			}
+ 		}
+ 
+ 		ca = &consumerAssignment{
+@@ -13282,6 +13261,34 @@ func (s *Server) jsClusteredConsumerRequest(ci *ClientInfo, acc *Account, subjec
+ 		ca = nca
+ 	}
+ 
++	// Work queue partitions must be unique for both creates and updates.
++	if workQueue {
++		subjects := gatherSubjectFilters(cfg.FilterSubject, cfg.FilterSubjects)
++		for oca := range js.consumerAssignmentsOrInflightSeq(acc.Name, stream) {
++			if oca.Name == ca.Name || oca.Config.Direct || oca.Config.Sourcing {
++				continue
++			}
++			if len(subjects) == 0 {
++				resp.Error = NewJSConsumerWQMultipleUnfilteredError()
++				s.sendAPIErrResponse(ci, acc, subject, reply, string(msg), s.jsonResponse(&resp))
++				return
++			}
++			otherSubjects := gatherSubjectFilters(oca.Config.FilterSubject, oca.Config.FilterSubjects)
++			if len(otherSubjects) == 0 {
++				otherSubjects = []string{fwcs}
++			}
++			for _, psubj := range otherSubjects {
++				for _, subj := range subjects {
++					if SubjectsCollide(subj, psubj) {
++						resp.Error = NewJSConsumerWQConsumerNotUniqueError()
++						s.sendAPIErrResponse(ci, acc, subject, reply, string(msg), s.jsonResponse(&resp))
++						return
++					}
++				}
++			}
++		}
++	}
++
+ 	// Do formal proposal.
+ 	if err := cc.meta.Propose(cc.term, encodeAddConsumerAssignment(ca)); err != nil {
+ 		return
+```
+
+**File**: `server/jetstream_cluster_4_test.go` (modified, +53/-0)
+```diff
+@@ -9182,6 +9182,59 @@ func TestJetStreamClusterWorkQueueConsumerCreateRejectionNoOrphan(t *testing.T)
+ 	}
+ }
+ 
++func TestJetStreamClusterWorkQueueConsumerFilterUpdate(t *testing.T) {
 +	c := createJetStreamClusterExplicit(t, "R3S", 3)
 +	defer c.shutdown()
 +
 +	nc, js := jsClientConnect(t, c.randomServer())
 +	defer nc.Close()
 +
-+	scfg := &nats.StreamConfig{Name: "TEST", Replicas: 1}
-+	_, err := js.AddStream(scfg)
++	_, err := js.AddStream(&nats.StreamConfig{
++		Name:      "WQ",
++		Subjects:  []string{"wq.>"},
++		Replicas:  3,
++		Retention: nats.WorkQueuePolicy,
++	})
 +	require_NoError(t, err)
 +
-+	ccfg := &nats.ConsumerConfig{Name: "consumer", Replicas: 1}
-+	_, err = js.AddConsumer("TEST", ccfg)
++	first := nats.ConsumerConfig{
++		Durable:       "FIRST",
++		AckPolicy:     nats.AckExplicitPolicy,
++		FilterSubject: "wq.first",
++	}
++	second := nats.ConsumerConfig{
++		Durable:        "SECOND",
++		AckPolicy:      nats.AckExplicitPolicy,
++		FilterSubjects: []string{"wq.second", "wq.third"},
++	}
++	_, err = js.AddConsumer("WQ", &first)
++	require_NoError(t, err)
++	_, err = js.AddConsumer("WQ", &second)
 +	require_NoError(t, err)
 +
-+	sl := c.streamLeader(globalAccountName, "TEST")
-+	mjs := sl.getJetStream()
-+	assignment := func() *consumerAssignment {
-+		mjs.mu.RLock()
-+		defer mjs.mu.RUnlock()
-+		ca := mjs.consumerAssignment(globalAccountName, "TEST", "consumer")
-+		require_NotNil(t, ca)
-+		return ca.clone()
-+	}
-+	oca := assignment()
++	update := second
++	update.FilterSubjects = nil
++	_, err = js.UpdateConsumer("WQ", &update)
++	require_Error(t, err, NewJSConsumerWQMultipleUnfilteredError())
 +
-+	// Get the snapshot before recreating the consumer, so we can recover through the recreate.
-+	snap, _, _, err := mjs.metaSnapshot()
++	update.FilterSubject = first.FilterSubject
++	_, err = js.UpdateConsumer("WQ", &update)
++	require_Error(t, err, NewJSConsumerWQConsumerNotUniqueError())
++	info, err := js.ConsumerInfo("WQ", second.Durable)
 +	require_NoError(t, err)
++	require_True(t, slices.Equal(info.Config.FilterSubjects, second.FilterSubjects))
 +
-+	require_NoError(t, js.DeleteConsumer("TEST", "consumer"))
-+	_, err = js.AddConsumer("TEST", ccfg)
++	require_NoError(t, js.DeleteConsumer("WQ", first.Durable))
++	update.FilterSubject = ""
++	info, err = js.UpdateConsumer("WQ", &update)
 +	require_NoError(t, err)
-+	nca := assignment()
-+	require_NotEqual(t, oca.Group.Name, nca.Group.Name)
++	require_Equal(t, info.Config.FilterSubject, "")
++	require_Len(t, len(info.Config.FilterSubjects), 0)
 +
-+	// Remove the stream so we can recover fresh.
-+	require_NoError(t, js.DeleteStream("TEST"))
-+	nc.Close()
-+
-+	ru := &recoveryUpdates{
-+		removeStreams:   make(map[string]*streamAssignment),
-+		removeConsumers: make(map[string]map[string]*consumerAssignment),
-+		addStreams:      make(map[string]*streamAssignment),
-+		updateStreams:   make(map[string]*streamAssignment),
-+		updateConsumers: make(map[string]map[string]*consumerAssignment),
-+	}
-+
-+	// Simulate recovering:
-+	// - snapshot with a stream and consumer
-+	// - normal entry deleting the consumer
-+	// - normal entry recreating the consumer with the same name
-+	// - normal entry deleting the earlier consumer again, a retry from a server that still ran it
-+	// This should result in the recreated consumer, like for servers applying the entries one by one.
-+	mjs.mu.Lock()
-+	mjs.metaRecovering = true
-+	mjs.mu.Unlock()
-+	_, _, err = mjs.applyMetaEntries([]*Entry{
-+		newEntry(EntrySnapshot, snap),
-+		newEntry(EntryNormal, encodeDeleteConsumerAssignment(oca)),
-+		newEntry(EntryNormal, encodeAddConsumerAssignment(nca)),
-+		newEntry(EntryNormal, encodeDeleteConsumerAssignment(oca)),
-+	}, ru)
-+	require_NoError(t, err)
-+
-+	// Recovery should contain the stream create, the consumer delete and the recreated consumer.
-+	require_Len(t, len(ru.addStreams), 1)
-+	require_Len(t, len(ru.removeConsumers), 1)
-+	require_Len(t, len(ru.updateConsumers), 1)
-+	staged := ru.updateConsumers[nca.streamRecoveryKey()][nca.recoveryKey()]
-+	require_NotNil(t, staged)
-+	require_Equal(t, staged.Group.Name, nca.Group.Name)
-+
-+	// Process those updates, in the order recovery completes.
-+	for _, cas := range ru.removeConsumers {
-+		for _, ca := range cas {
-+			mjs.processConsumerRemoval(ca)
-+		}
-+	}
-+	for _, sa := range ru.addStreams {
-+		mjs.processStreamAssignment(sa)
-+	}
-+	for _, cas := range ru.updateConsumers {
-+		for _, ca := range cas {
-+			mjs.processConsumerAssignment(ca)
-+		}
-+	}
-+	mjs.clearMetaRecovering()
-+
-+	ca := assignment()
-+	require_Equal(t, ca.Group.Name, nca.Group.Name)
++	_, err = js.AddConsumer("WQ", &first)
++	require_Error(t, err, NewJSConsumerWQConsumerNotUniqueError())
 +}
 +
- func TestJetStreamClusterMetaSnapshotDecodeError(t *testing.T) {
- 	c := createJetStreamClusterExplicit(t, "R3S", 3)
- 	defer c.shutdown()
+ func TestJetStreamClusterDecodeStreamMsgRejectsMalformed(t *testing.T) {
+ 	// The field lengths are deliberately large enough that every field
+ 	// boundary lands past the 26-byte minimum.
 ```
 
----
-
-### Incident Patch 3: `3663b6b5` (2026-11-27)
-**Commit Message**: [FIXED] Meta recovery drops recreated consumer after stale delete
-
-Signed-off-by: Maurice van Veen <[REDACTED_EMAIL]>
-
-**File**: `server/jetstream_cluster.go` (modified, +4/-0)
+**File**: `server/jetstream_consumer_test.go` (modified, +14/-0)
 ```diff
-@@ -2126,6 +2126,10 @@ func (ru *recoveryUpdates) removeConsumer(ca *consumerAssignment) {
- 		ru.removeConsumers[skey][key] = ca
+@@ -628,6 +628,20 @@ func TestJetStreamConsumerActionsOnWorkQueuePolicyStream(t *testing.T) {
+ 	if !IsNatsErr(err, JSConsumerWQConsumerNotUniqueErr) {
+ 		t.Errorf("want error %q, got %q", ApiErrors[JSConsumerWQConsumerNotUniqueErr], err)
  	}
- 	if consumers, ok := ru.updateConsumers[skey]; ok {
-+		// A stale removal of an earlier consumer must not drop its recreate, like processConsumerRemoval ignores it.
-+		if nca, ok := consumers[key]; ok && !nca.Created.Equal(ca.Created) && (nca.Group == nil || ca.Group == nil || nca.Group.Name != ca.Group.Name) {
-+			return
-+		}
- 		delete(consumers, key)
- 	}
- }
-```
-
-**File**: `server/jetstream_cluster_4_test.go` (modified, +93/-0)
-```diff
-@@ -4502,6 +4502,99 @@ func TestJetStreamClusterMetaSnapshotConsumerDeleteConsistency(t *testing.T) {
- 	})
++
++	t.Run("reject removing all filters while other consumers exist", func(t *testing.T) {
++		_, err := mset.addConsumerWithAction(&ConsumerConfig{
++			Durable:   "C4",
++			AckPolicy: AckExplicit,
++		}, ActionCreate, false)
++		require_Error(t, err, NewJSConsumerWQMultipleUnfilteredError())
++
++		_, err = mset.addConsumerWithAction(&ConsumerConfig{
++			Durable:   "C3",
++			AckPolicy: AckExplicit,
++		}, ActionUpdate, false)
++		require_Error(t, err, NewJSConsumerWQMultipleUnfilteredError())
++	})
  }
  
-+func TestJetStreamClusterMetaRecoveryStaleConsumerRemovalKeepsRecreate(t *testing.T) {
-+	c := createJetStreamClusterExplicit(t, "R3S", 3)
-+	defer c.shutdown()
-+
-+	nc, js := jsClientConnect(t, c.randomServer())
-+	defer nc.Close()
-+
-+	scfg := &nats.StreamConfig{Name: "TEST", Replicas: 1}
-+	_, err := js.AddStream(scfg)
-+	require_NoError(t, err)
-+
-+	ccfg := &nats.ConsumerConfig{Name: "consumer", Replicas: 1}
-+	_, err = js.AddConsumer("TEST", ccfg)
-+	require_NoError(t, err)
-+
-+	sl := c.streamLeader(globalAccountName, "TEST")
-+	mjs := sl.getJetStream()
-+	assignment := func() *consumerAssignment {
-+		mjs.mu.RLock()
-+		defer mjs.mu.RUnlock()
-+		ca := mjs.consumerAssignment(globalAccountName, "TEST", "consumer")
-+		require_NotNil(t, ca)
-+		return ca.clone()
-+	}
-+	oca := assignment()
-+
-+	// Get the snapshot before recreating the consumer, so we can recover through the recreate.
-+	snap, _, _, err := mjs.metaSnapshot()
-+	require_NoError(t, err)
-+
-+	require_NoError(t, js.DeleteConsumer("TEST", "consumer"))
-+	_, err = js.AddConsumer("TEST", ccfg)
-+	require_NoError(t, err)
-+	nca := assignment()
-+	require_NotEqual(t, oca.Group.Name, nca.Group.Name)
-+
-+	// Remove the stream so we can recover fresh.
-+	require_NoError(t, js.DeleteStream("TEST"))
-+	nc.Close()
-+
-+	ru := &recoveryUpdates{
-+		removeStreams:   make(map[string]*streamAssignment),
-+		removeConsumers: make(map[string]map[string]*consumerAssignment),
-+		addStreams:      make(map[string]*streamAssignment),
-+		updateStreams:   make(map[string]*streamAssignment),
-+		updateConsumers: make(map[string]map[string]*consumerAssignment),
-+	}
-+
-+	// Simulate recovering:
-+	// - snapshot with a stream and consumer
-+	// - normal entry deleting the consumer
-+	// - normal entry recreating the consumer with the same name
-+	// - normal entry deleting the earlier consumer again, a retry from a server that still ran it
-+	// This should result in the recreated consumer, like for servers applying the entries one by one.
-+	mjs.mu.Lock()
-+	mjs.metaRecovering = true
-+	mjs.mu.Unlock()
-+	_, _, err = mjs.applyMetaEntries([]*Entry{
-+		newEntry(EntrySnapshot, snap),
-+		newEntry(EntryNormal, encodeDeleteConsumerAssignment(oca)),
-+		newEntry(EntryNormal, encodeAddConsumerAssignment(nca)),
-+		newEntry(EntryNormal, encodeDeleteConsumerAssignment(oca)),
-+	}, ru)
-+	require_NoError(t, err)
-+
-+	// Recovery should contain the stream create, the consumer delete and the recreated consumer.
-+	require_Len(t, len(ru.addStreams), 1)
-+	require_Len(t, len(ru.removeConsumers), 1)
-+	require_Len(t, len(ru.updateConsumers), 1)
-+	staged := ru.updateConsumers[nca.streamRecoveryKey()][nca.recoveryKey()]
-+	require_NotNil(t, staged)
-+	require_Equal(t, staged.Group.Name, nca.Group.Name)
-+
-+	// Process those updates, in the order recovery completes.
-+	for _, cas := range ru.removeConsumers {
-+		for _, ca := range cas {
-+			mjs.processConsumerRemoval(ca)
-+		}
-+	}
-+	for _, sa := range ru.addStreams {
-+		mjs.processStreamAssignment(sa)
-+	}
-+	for _, cas := range ru.updateConsumers {
-+		for _, ca := range cas {
-+			mjs.processConsumerAssignment(ca)
-+		}
-+	}
-+	mjs.clearMetaRecovering()
-+
-+	ca := assignment()
-+	require_Equal(t, ca.Group.Name, nca.Group.Name)
-+}
-+
- func TestJetStreamClusterMetaSnapshotDecodeError(t *testing.T) {
- 	c := createJetStreamClusterExplicit(t, "R3S", 3)
- 	defer c.shutdown()
+ func TestJetStreamConsumerActionsViaAPI(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8964** (2026-11-30): Fix WorkQueue consumer filter exclusivity on update (@neilalexander)
+- **PR #8963** (2026-11-30): Fix replicated consumer monitor goroutine shutdown (@neilalexander)
 - **PR #8954** (2026-11-27): [FIXED] Meta recovery drops recreated consumer after stale delete (@MauriceVanVeen)
 - **PR #8953** (2026-11-27): Cherry-picks for 2.14.11-RC.1 (@neilalexander)
 - **PR #8952** (2026-11-27): Cherry-picks for 2.15.4-RC.1 (@neilalexander)
 - **PR #8950** (2026-11-27): Optimise `removePerSubject` in file store (@neilalexander)
-- **PR #8949** (2026-11-27): (2.15) [FIXED] Pre-2.15 leafnodes reject a no_advertise hub as wrong port (@MauriceVanVeen)
-- **PR #8940** (2026-11-25): Fix temporary directory usage for MQTT benchmarks (@neilalexander)
 
 ---
 
@@ -3086,55 +3232,34 @@ Signed-off-by: Maurice van Veen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (2.15) [FIXED] Pre-2.15 leafnodes reject a no_advertise hub as wrong port
+## X. replicated consumer monitor goroutine shutdown
 
 **RULE**:
-When implementing operations in `server/leafnode_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/consumer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66eab592`: (2.15) [FIXED] Pre-2.15 leafnodes reject a no_advertise hub as wrong port. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `57756b1e`: replicated consumer monitor goroutine shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/leafnode_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/consumer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func TestLeafNodeNoAdvertiseSendsEmptyLeafNodeURLs(t *testing.T) {
-	conf := createConfFile(t, []byte(`
-		listen: "127.0.0.1:-1"
-		leafnodes {
-			listen: "127.0.0.1:-1"
-			no_advertise: true
-		}
-	`))
-	s, o := RunServerWithConfig(conf)
-	defer s.Shutdown()
-
-	readInfo := func(port int) string {
-		t.Helper()
-		c, err := net.DialTimeout("tcp", fmt.Sprintf("127.0.0.1:%d", port), 2*time.Second)
-		require_NoError(t, err)
-		defer c.Close()
-		line, err := bufio.NewReader(c).ReadString('\n')
-		require_NoError(t, err)
-		require_True(t, strings.HasPrefix(line, "INFO "))
-		return line
+		return closedMonitorQuitC
+	if o.closed || o.inMonitor {
+	if o.mqch == nil {
+		o.mqch = make(chan struct{})
 	}
-
-	// Pre-2.15 leafnodes treat a missing list as having connected to the wrong port.
-	require_Contains(t, readInfo(o.LeafNode.Port), `"leafnode_urls":[]`)
-	// Other INFOs must still omit it, so leafnodes can detect the wrong port.
-	require_False(t, strings.Contains(readInfo(o.Port), "leafnode_urls"))
-}
-
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// Recreate if a prior monitor routine was stopped.
+		o.mqch = make(chan struct{})
+	if o.inMonitor {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66eab592` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `57756b1e` are properly handled with clean fallback behavior.

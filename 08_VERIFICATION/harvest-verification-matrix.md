@@ -14790,3 +14790,8 @@
 | `CYCLE-20261130-VGSD` | `2026-11-30T22:44:42.301Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11454` | Yes (`97e24eea...`) |
 | `CYCLE-20261130-76EF` | `2026-11-30T22:53:48.711Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`d39abcec...`) |
 | `CYCLE-20261130-783L` | `2026-11-30T22:53:50.913Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11455` | Yes (`928438aa...`) |
+| `CYCLE-20261130-KSEL` | `2026-11-30T23:04:23.757Z` | `ibm-granite/granite-docling-v2-2b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | Yes (`a6241398...`) |
+| `CYCLE-20261130-KUP2` | `2026-11-30T23:04:26.726Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`8bf24afa...`) |
+| `CYCLE-20261130-L2SW` | `2026-11-30T23:04:37.232Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11456` | Yes (`d4d37611...`) |
+| `CYCLE-20261130-L6XW` | `2026-11-30T23:04:42.596Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11457` | Yes (`d4d6529c...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T23:05:21.939Z` | `hf-ibm-granite-granite-docling-v2-2b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E5BDF5B1` [Domain D] | Yes (`93ea37c0...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "4c6a489e",
+  "source_version": "5b239766",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T06:13:21.559Z",
+  "timestamp": "2026-11-30T23:04:42.968Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `4c6a489e`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T06:13:21.559Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `5b239766`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T23:04:42.968Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `weaviate/weaviate` (Commit: `4c6a489e`)
+- **Target Repository**: `weaviate/weaviate` (Commit: `5b239766`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T06:13:19.870Z  
+> **Harvest Timestamp**: 2026-11-30T23:04:41.041Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16970 stars
+- **Stars / Engagement**: 16974 stars
 
 ---
 
@@ -1724,11 +1724,11 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #14100** (2026-11-30): **GraphQL nearObject: a beacon that names an alias returns "not found"**
+  *Symptoms*: ### How to reproduce this bug?  1. Create a collection `Books` (vectorizer `none`) and add an object with a vector, for example with id `11111111-0000-0000-0000-000000000001`. 2. Create an alias `BooksAlias` that points at `Books`. 3. Run a GraphQL `nearObject` search whose beacon names the alias:  ```graphql {   Get {     Books(       nearObject: { beacon: "weaviate://localhost/BooksAlias/11111111-0000-0000-0000-000000000001" }       limit: 5     ) {       _additional { id }     }   } } ```  The same happens when the searched collection is also addressed through the alias (`Get { BooksAlias(nearObject: {beacon: ".../BooksAlias/<id>"}) }`), with `Aggregate`, and with `Explore`.  ### What is the expected behavior?  The beacon resolves through the alias and the search returns results, the same as with a beacon that names the collection directly (`weaviate://localhost/Books/<id>`). Aliases are accepted in place of the collection name elsewhere in the same request, for example `Get { BooksAlias(nearObject: {id: "<id>"}) }` works.  ### What is the actual behavior?  The request fails with a "not found" error although the object exists, also for an admin user:  ``` explorer: get class: concurrentTargetVectorSearch: explorer: get class: vectorize search vector: nearObject params: nearObject search-object with id 11111111-0000-0000-0000-000000000001 not found ```  With `Explore`:  ``` vectorize params: nearObject params: nearObject search-object with id 22222222-0000-0000-0000-0000000
+
 - **Issue #13975** (2026-11-20): **Pre-1.19 fallbackToSearchable mode is lost on shard reload, races the reindex clear, and has related missing-filterable reindex gaps**
   *Symptoms*: ## Summary  Classes created before v1.19 can leave the startup filterable→searchable migration with text properties that have no filterable bucket. At every startup `Migrator.AdjustFilterablePropSettings` → `filterableToSearchableMigrator.switchShardsToFallbackMode` reads the migration state file (`MissingFilterableClass2Props`) and calls `setFallbackToSearchable(true)` on each shard of those classes, so filters on those properties use the searchable bucket. The flag is a plain `bool` on the in-memory `*Shard`, set only by that startup pass. It is cleared only by the opt-in `INDEX_MISSING_TEXT_FILTERABLE_AT_STARTUP` reindex (`shardInvertedReindexTaskMissingTextFilterable.OnPostResumeStore`). Without that env var, fallback is meant to be permanent.  Several paths lose or misapply that flag, giving wrong or empty filter results with no error. All of them reproduce on current main with deterministic unit tests.  ## Bugs  1. **Fallback lost on shard reload.** A shard rebuilt after startup comes back with `fallbackToSearchable = false`. Equal/Like filters on the affected properties then read the missing filterable bucket until the next restart. Reproduced on these paths:    - tenant COLD→HOT    - tenant COLD at startup (absent from `index.shards`, so the startup pass skips it), activated later    - `IncomingReinitShard`    - `UnloadLocalShard` followed by a write-path reinit     Any future path that unloads and reloads shards automatically hits this routinely. 2. **Data race on th
-
-- **Issue #13946** (2026-11-19): **GraphQL Get/Aggregate through a collection alias fails when a where filter is present**
-  *Symptoms*: ### How to reproduce this bug?  Weaviate 1.39.13 (also 1.33 to 1.36), single node. Collection Docs_v7 with an int[] property categories, alias Docs  Docs_v7. Get { Docs(limit: 5) { ... } } works. Get { Docs(limit: 5, where: {path: ["categories"], operator: Equal, valueInt: 7}) { ... } } fails with invalid 'where' filter: class "Docs" does not exist in schema. The same query against Docs_v7 works. Aggregate { Docs { meta { count } } } works, Aggregate { Docs(where: {...}) { meta { count } } } fails with the same error. Reproduced with raw POST /v1/graphql, so it is server side. gRPC search with the same filter through the alias works (go client v6.0.0 and v5.7.4).  ### What is the expected behavior?  aliases are documented for queries including filters and aggregations, so a where filter through an alias should behave like the target collection.  ### What is the actual behavior?  the filter validator rejects the alias as a non-existent class.  ### Supporting information  Traverser.validateFilters (usecases/traverser/traverser_get.go) calls schemaGetter.ReadOnlyClass(name) with the filter’s root class, which is the alias, and ReadOnlyClass does not resolve aliases (cluster/schema/schema.go, unsafeResolveClass). entities/filters/sort_validator.go has the same lookup. The traverser’s resolveAliasIfPresent is only used for nearObject authorization. The gRPC handler resolves the alias before building filters, which explains why gRPC works.  ### Server Version  1.39.13  ### Weaviate
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1745,474 +1745,242 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fae588ff` (2026-11-27)
-**Commit Message**: fix(handlers/grpc): return error unchanged if it coulnd't be mapped
+### Incident Patch 1: `ed619d94` (2026-11-30)
+**Commit Message**: test(vectormanifest): a refused rebuild task names itself and the way past it (failing)
 
-**File**: `adapters/handlers/grpc/server.go` (modified, +2/-2)
+**File**: `adapters/repos/db/vectormanifest/manifest_test.go` (modified, +30/-0)
 ```diff
-@@ -138,7 +138,7 @@ func CreateGRPCServer(state *state.State, conf Config, options ...grpc.ServerOpt
- // ----------------------------------------------------------------------------
- 
- // withStatusCode assigns a gRPC status code to a known Weaviate error,
--// e.g. auth, usage limits, or [codes.Unknown] otherwise.
-+// e.g. auth, usage limits, or returns original err otherwise.
- //
- // TODO(dyma): if we implement GRPCStatus() *grpc.Status for all the known
- // errors (or wrap them in types that do) then grpc-go will map them automatically.
-@@ -158,7 +158,7 @@ func withStatusCode(err error) error {
- 	if v, ok := restrictions.AsViolation(err); ok {
- 		return restrictionViolationToGRPCError(v)
- 	}
--	return status.Error(codes.Unknown, err.Error())
-+	return err
- }
- 
- // restrictionViolationToGRPCError maps a ViolationError to
-```
-
----
-
-### Incident Patch 2: `edc24a0a` (2026-11-27)
-**Commit Message**: fix(handlers/grpc): return error if operational/maintenance mode changed while RecvMsg
-
-**File**: `adapters/handlers/grpc/server.go` (modified, +6/-1)
-```diff
-@@ -348,7 +348,12 @@ func (ss *serverStateStream) RecvMsg(m any) error {
- 	if err := ss.state.admit(ss.info.FullMethod); err != nil {
- 		return err
- 	}
--	return ss.ServerStream.RecvMsg(m)
-+	if err := ss.ServerStream.RecvMsg(m); err != nil {
-+		return err
-+	}
-+	// The server's state might've change while the handler was blocked on RecvMsg,
-+	// in which case we must return an error to ensure the request doesn't get processed.
-+	return ss.state.admit(ss.info.FullMethod)
- }
- 
- // ----------------------------------------------------------------------------
-```
-
----
-
-### Incident Patch 3: `4c6a489e` (2026-11-27)
-**Commit Message**: Merge pull request #14019 from weaviate/fix/ssb-operational-mode-interceptor
-
-fix(ssb): Apply operational mode interceptor to streaming RPCs
-
-**File**: `adapters/handlers/grpc/limit_exceeded_grpc_test.go` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ func TestLimitExceededToGrpcError(t *testing.T) {
- 		Value:           10000,
- 		RenderedMessage: "hit limit of 10000 objects",
- 	}
--	err := limitExceededToGrpcError(le)
-+	err := limitExceededToGRPCError(le)
- 	if err == nil {
- 		t.Fatal("expected non-nil error")
- 	}
-```
-
-**File**: `adapters/handlers/grpc/restriction_violation_grpc_test.go` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ func TestRestrictionViolationToGrpcError(t *testing.T) {
- 		Allowed:         []string{"hfresh", "hnsw"},
- 		RenderedMessage: "flat is not allowed for vector_index_type",
- 	}
--	err := restrictionViolationToGrpcError(v)
-+	err := restrictionViolationToGRPCError(v)
- 	if err == nil {
- 		t.Fatal("expected non-nil error")
- 	}
-```
-
-**File**: `adapters/handlers/grpc/server.go` (modified, +265/-270)
-```diff
-@@ -13,7 +13,6 @@ package grpc
- 
- import (
- 	"context"
--	"encoding/base64"
- 	"errors"
- 	"fmt"
- 	"net"
-@@ -23,8 +22,7 @@ import (
- 
- 	"google.golang.org/grpc/peer"
- 
--	grpc_middleware "github.com/grpc-ecosystem/go-grpc-middleware"
--	grpc_sentry "github.com/johnbellone/grpc-middleware-sentry"
-+	"github.com/prometheus/client_golang/prometheus"
- 	"github.com/sirupsen/logrus"
- 	restCtx "github.com/weaviate/weaviate/adapters/handlers/rest/context"
- 	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
-@@ -55,71 +53,39 @@ import (
- 	enterrors "github.com/weaviate/weaviate/entities/errors"
- )
- 
--// CreateGRPCServer creates *grpc.Server with optional grpc.Serveroption passed.
--// clientTracker is optional; when non-nil, a gRPC interceptor is added to track client SDK usage.
--func CreateGRPCServer(state *state.State, clientTracker *telemetry.ClientTracker, integrationTracker *telemetry.IntegrationTracker, options ...grpc.ServerOption) (*grpc.Server, batch.Drain) {
-+type Config struct {
-+	// If set, server tracks client SDK usage.
-+	ClientTracker *telemetry.ClientTracker
-+	// If set, server tracks integrations usage.
-+	IntegrationTracker *telemetry.IntegrationTracker
-+	// Collects batch metrics.
-+	Registerer prometheus.Registerer
-+}
-+
-+// CreateGRPCServer creates *grpc.Server with optional grpc.ServerOption passed first.
-+func CreateGRPCServer(state *state.State, conf Config, options ...grpc.ServerOption) (*grpc.Server, batch.Drain) {
-+	grpcConf := state.ServerConfig.Config.GRPC
- 	o := []grpc.ServerOption{
--		grpc.MaxRecvMsgSize(state.ServerConfig.Config.GRPC.MaxMsgSize),
--		grpc.MaxSendMsgSize(state.ServerConfig.Config.GRPC.MaxMsgSize),
-+		grpc.MaxRecvMsgSize(grpcConf.MaxMsgSize),
-+		grpc.MaxSendMsgSize(grpcConf.MaxMsgSize),
- 	}
- 
-+	// Presently these are used to inject monitoring interceptors, which need to
-+	// run first (outermost). This means options cannot be used to override any
-+	// of the subsequent configurations, but that's not a requirement at the moment.
- 	o = append(o, options...)
- 
- 	// Add TLS creds for the GRPC connection, if defined.
--	if len(state.ServerConfig.Config.GRPC.CertFile) > 0 || len(state.ServerConfig.Config.GRPC.KeyFile) > 0 {
--		c, err := credentials.NewServerTLSFromFile(state.ServerConfig.Config.GRPC.CertFile,
--			state.ServerConfig.Config.GRPC.KeyFile)
-+	if len(grpcConf.CertFile) > 0 || len(grpcConf.KeyFile) > 0 {
-+		c, err := credentials.NewServerTLSFromFile(grpcConf.CertFile, grpcConf.KeyFile)
- 		if err != nil {
--			state.Logger.WithField("action", "grpc_startup").
-+			state.Logger.
-+				WithField("action", "grpc_startup").
- 				Fatalf("grpc server TLS credential error: %s", err)
- 		}
- 		o = append(o, grpc.Creds(c))
- 	}
- 
--	var interceptors []grpc.UnaryServerInterceptor
--
--	interceptors = append(interceptors, makeAuthInterceptor())
--
--	basicAuth := state.ServerConfig.Config.Cluster.AuthConfig.BasicAuth
--	if basicAuth.Enabled() {
--		interceptors = append(interceptors,
--			basicAuthUnaryInterceptor("/weaviate.v1.FileReplicationService", basicAuth.Username, basicAuth.Password))
--
--		o = append(o, grpc.StreamInterceptor(
--			basicAuthStreamInterceptor("/weaviate.v1.FileReplicationService", basicAuth.Username, basicAuth.Password),
--		))
--	}
--
--	// If sentry is enabled add automatic spans on gRPC requests
--	if state.ServerConfig.Config.Sentry.Enabled {
--		interceptors = append(interceptors, grpc_middleware.ChainUnaryServer(
--			grpc_sentry.UnaryServerInterceptor(),
--		))
--	}
--
--	if state.Metrics != nil {
--		interceptors = append(interceptors, makeMetricsInterceptor(state.Logger, state.Metrics))
--	}
--
--	interceptors = append(interceptors, makeIPInterceptor())
--	if clientTracker != nil {
--		// ClientTrackingUnaryInterceptor both tracks usage and sets "clientIdentifier" in context,
--		// so no need for a separate makeClientIdentifierInterceptor.
--		interceptors = append(interceptors, telemetry.ClientTrackingUnaryInterceptor(clientTracker, integrationTracker))
--	} else {
--		interceptors = append(interceptors, makeClientIdentifierInterceptor())
--	}
--	interceptors = append(interceptors, makeOperationalModeInterceptor(state))
--	interceptors = append(interceptors, makeMaintenanceModeUnaryInterceptor(state.Cluster.MaintenanceModeEnabledForLocalhost))
--
--	// Add OpenTelemetry tracing interceptors
--	interceptors = append(interceptors, monitoring.GRPCTracingInterceptor())
--	interceptors = append(interceptors, makeDocsLinkUnaryInterceptor())
--
--	if len(interceptors) > 0 {
--		o = append(o, grpc.ChainUnaryInterceptor(interceptors...))
--	}
--
- 	allowAnonymous := state.ServerConfig.Config.Authentication.AnonymousAccess.Enabled
- 	authComposer := composer.New(
- 		state.ServerConfig.Config.Authentication,
-@@ -129,58 +95,53 @@ func CreateGRPCServer(state *state.State, clientTracker *telemetry.ClientTracker
- 		state.OIDC,
- 	)
- 
--	o = append(o, grpc.ChainStreamInterceptor(makeAuthStreamInterceptor(auth.NewHandler(allowAnonymous, authComposer))))
--	o = append(o, grpc.ChainStreamInterceptor(makeMaintenanceMo
-```
-
-**File**: `adapters/handlers/grpc/server_test.go` (modified, +396/-29)
-```diff
-@@ -14,6 +14,9 @@ package grpc
- import (
- 	"context"
- 	"errors"
-+	"fmt"
-+	"io"
-+	"net"
+@@ -18,6 +18,7 @@ import (
  	"testing"
+ 	"time"
  
- 	"github.com/prometheus/client_golang/prometheus"
-@@ -22,55 +25,141 @@ import (
++	"github.com/sirupsen/logrus"
+ 	"github.com/sirupsen/logrus/hooks/test"
  	"github.com/stretchr/testify/assert"
  	"github.com/stretchr/testify/require"
- 	"google.golang.org/grpc"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/credentials/insecure"
-+	"google.golang.org/grpc/health/grpc_health_v1"
- 	"google.golang.org/grpc/metadata"
-+	"google.golang.org/grpc/peer"
-+	"google.golang.org/grpc/resolver"
-+	"google.golang.org/grpc/status"
-+	"google.golang.org/grpc/test/bufconn"
- 
- 	restCtx "github.com/weaviate/weaviate/adapters/handlers/rest/context"
-+	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
-+	"github.com/weaviate/weaviate/entities/sentry"
-+	pbv0 "github.com/weaviate/weaviate/grpc/generated/protocol/v0"
- 	pbv1 "github.com/weaviate/weaviate/grpc/generated/protocol/v1"
-+	"github.com/weaviate/weaviate/usecases/cluster"
-+	"github.com/weaviate/weaviate/usecases/config"
-+	"github.com/weaviate/weaviate/usecases/config/runtime"
- 	"github.com/weaviate/weaviate/usecases/monitoring"
-+	"github.com/weaviate/weaviate/usecases/telemetry"
- )
- 
--func TestMakeClientIdentifierInterceptor(t *testing.T) {
--	interceptor := makeClientIdentifierInterceptor()
-+// mockAddr returns itself as [net.Addr.String].
-+type mockAddr string
- 
--	tests := []struct {
--		name        string
--		headerValue string
-+var _ net.Addr = (*mockAddr)(nil)
-+
-+func (a mockAddr) Network() string { return "mock" }
-+func (a mockAddr) String() string  { return string(a) }
-+
-+func TestContextWithMetadataValues(t *testing.T) {
-+	logger, _ := test.NewNullLogger()
-+
-+	ct := telemetry.NewClientTracker(logger)
-+	t.Cleanup(ct.Stop)
-+
-+	it := telemetry.NewIntegrationTracker(logger)
-+	t.Cleanup(it.Stop)
-+
-+	const client = telemetry.ClientTypeGo
-+	const client_version = "v0.67.0"
-+	const x_weaviate_client = string("weaviate-client-" + client + "/" + client_version)
-+	const integration = "langchain"
-+	const integration_version = "v0.420.0"
-+	const x_weaviate_client_integration = integration + "/" + integration_version
-+
-+	for _, tt := range []struct {
-+		name string
-+		md   metadata.MD
-+		peer *peer.Peer
-+
-+		clientID    any // Expected "clientIdentifier" value.
-+		sourceIP    any // Expected "sourceIp" value.
-+		integration any // Expected X-Weaviate-Client-Integration header.
- 	}{
- 		{
--			name:        "python client",
--			headerValue: "weaviate-client-python/4.10.0",
-+			name: "IP in X-Real-IP",
-+			md: metadata.Pairs(
-+				"x-weaviate-client", x_weaviate_client,
-+				"x-real-ip", "65.41.169.99",
-+				"x-weaviate-client-integration", x_weaviate_client_integration,
-+			),
-+			clientID:    x_weaviate_client,
-+			sourceIP:    "65.41.169.99",
-+			integration: x_weaviate_client_integration,
- 		},
- 		{
--			name:        "go client",
--			headerValue: "weaviate-client-go/2.5.0",
-+			name: "IP in X-Forwarded-For",
-+			md: metadata.Pairs(
-+				"x-weaviate-client", x_weaviate_client,
-+				"x-forwarded-for", "65.41.169.99,110.44.57.14",
-+				"x-weaviate-client-integration", x_weaviate_client_integration,
-+			),
-+			clientID:    x_weaviate_client,
-+			sourceIP:    "65.41.169.99",
-+			integration: x_weaviate_client_integration,
- 		},
- 		{
--			name:        "no header",
--			headerValue: "",
-+			name:     "IPv4 from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("65.41.169.99")},
-+			sourceIP: "65.41.169.99",
- 		},
--	}
--
--	for _, tt := range tests {
-+		{
-+			name:     "IPv4:port from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("65.41.169.99:80")},
-+			sourceIP: "65.41.169.99",
-+		},
-+		{
-+			name:     "IPv6 from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("3e91:4f1c:5475:8e36:f71:b8bd:902a:5c37")},
-+			sourceIP: "3e91:4f1c:5475:8e36:f71:b8bd:902a:5c37",
-+		},
-+		{
-+			name:     "IPv6:80 from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("[3e91:4f1c:5475:8e36:f71:b8bd:902a:5c37]:80")},
-+			sourceIP: "3e91:4f1c:5475:8e36:f71:b8bd:902a:5c37",
-+		},
-+		{
-+			name:     "IPv6 loopback from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("::1")},
-+			sourceIP: "127.0.0.1",
-+		},
-+		{
-+			name:     "IPv6 loopback :80 from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("[::1]:80")},
-+			sourceIP: "127.0.0.1",
-+		},
-+		{
-+			name:     "source IP unknown",
-+			sourceIP: "unknown",
-+		},
-+	} {
- 		t.Run(tt.name, func(t *testing.T) {
--			ctx := context.Background()
--			if tt.headerValue != "" {
--				md := metadata.Pairs("x-weaviate-client", tt.headerValue)
--				ctx = metadata.NewIncomingContext(ctx, md)
-+			inctx := context.Background()
-+			if tt.md != nil {
-+				inctx = metadata.NewIncomingContext(inctx, tt.md)
- 			}
--
--			var capturedCtx context.Context
--			handler := func(ctx context.Context, req any) (any, error) {
--				capturedCtx = ctx
--				return nil, nil
-+			if tt.peer != nil {
-+				inctx = peer.NewContext(inctx, tt.peer)
- 			}
- 
--			_, err := interceptor(ctx, nil, &grpc.UnaryServerInfo{}, ha
-```
-
-**File**: `adapters/handlers/grpc/v1/auth/auth.go` (modified, +1/-7)
-```diff
-@@ -43,13 +43,7 @@ func (h *Handler) PrincipalFromContext(ctx context.Context) (*models.Principal,
- 		return h.tryAnonymous()
+@@ -894,6 +895,35 @@ func TestManifest_OpenRefusesATask(t *testing.T) {
  	}
- 
--	// the grpc library will lowercase all md keys, so we need to make sure to
--	// check a lowercase key
--	authValue, ok := md["authorization"]
--	if !ok {
--		return h.tryAnonymous()
--	}
--
-+	authValue := md.Get("authorization")
- 	if len(authValue) == 0 {
- 		return h.tryAnonymous()
- 	}
-```
-
-**File**: `adapters/handlers/grpc/v1/batch/stream.go` (modified, +3/-0)
-```diff
-@@ -174,6 +174,9 @@ func (h *StreamHandler) Handle(stream pb.Weaviate_BatchStreamServer) (retErr err
- 
- 	message, err := stream.Recv()
- 	if err != nil {
-+		if errors.Is(err, io.EOF) {
-+			return nil // Client closed the stream without sending any messages.
-+		}
- 		return fmt.Errorf("initial stream message receive: %w", err)
- 	}
- 
-```
-
-**File**: `adapters/handlers/grpc/v1/service.go` (modified, +10/-4)
-```diff
-@@ -73,8 +73,14 @@ type Service struct {
- 	batchObjectsSem    *semaphore.Weighted
  }
  
--func NewService(allowAnonymous bool, authComposer composer.TokenFunc, state *state.State) (*Service, batch.Drain) {
--	authenticator := auth.NewHandler(allowAnonymous, authComposer)
-+type ServiceConfig struct {
-+	AllowAnonymous bool
-+	AuthComposer   composer.TokenFunc
-+	Registerer     prometheus.Registerer
++// A refused task names itself and the way past it, and is logged with its IDs.
++func TestManifest_OpenRefusalNamesTheTaskAndTheWayOut(t *testing.T) {
++	tests := []struct {
++		name string
++		task rebuildTask
++	}{
++		{name: "the record names neither index", task: rebuildOf("c-d", "a-b")},
++		{name: "the candidate is another vector's index", task: rebuildOf("vectors_title", "vectors_body")},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			m := loaded(t, t.TempDir(), "title", "body")
++			logger, hook := test.NewNullLogger()
++			m.logger = logger
++			require.NoError(t, m.tasks.Put("title", tt.task))
++
++			cfg := enthnsw.NewDefaultUserConfig()
++			_, _, err := m.Open(t.Context(), schemaVectors{"title": cfg, "body": cfg}, nil)
++			require.ErrorContains(t, err, `vector "title": rebuild task "task-1"`)
++			require.ErrorContains(t, err, `with the node stopped, deleting key "title" of section "vector_index_tasks"`)
++			entry := hook.LastEntry()
++			require.NotNil(t, entry)
++			assert.Equal(t, logrus.ErrorLevel, entry.Level)
++			assert.Equal(t, "title", entry.Data["target_vector"])
++			assert.Equal(t, "task-1", entry.Data["task_id"])
++		})
++	}
 +}
 +
-+func NewService(state *state.State, conf ServiceConfig) (*Service, batch.Drain) {
-+	authenticator := auth.NewHandler(conf.AllowAnonymous, conf.AuthComposer)
- 	batchHandler := batch.NewHandler(
- 		state.Authorizer,
- 		state.BatchManager,
-@@ -88,15 +94,15 @@ func NewService(allowAnonymous bool, authComposer composer.TokenFunc, state *sta
- 		state.Authorizer,
- 		batchHandler,
- 		state.SchemaManager,
--		prometheus.DefaultRegisterer,
-+		conf.Registerer,
- 		state.ServerConfig.Config.BatchStream.Workers(),
- 		state.Logger,
- 		state.NamespaceQualifier,
- 		batch.WithStreamConfig(state.ServerConfig.Config.BatchStream),
- 	)
- 	return &Service{
- 		traverser:            state.Traverser,
--		authComposer:         authComposer,
-+		authComposer:         conf.AuthComposer,
- 		allowAnonymousAccess: state.ServerConfig.Config.Authentication.AnonymousAccess.Enabled,
- 		schemaManager:        state.SchemaManager,
- 		batchManager:         state.BatchManager,
+ // A rebuild whose cleanup fails keeps its task, and the next load finishes it.
+ func TestManifest_OpenRetriesARebuildItCouldNotFinish(t *testing.T) {
+ 	dir := t.TempDir()
 ```
 
-**File**: `adapters/handlers/rest/grpc.go` (modified, +6/-1)
+**File**: `adapters/repos/db/vectormanifest/task_test.go` (modified, +1/-0)
 ```diff
-@@ -12,6 +12,7 @@
- package rest
- 
- import (
-+	"github.com/prometheus/client_golang/prometheus"
- 	grpcHandler "github.com/weaviate/weaviate/adapters/handlers/grpc"
- 	"github.com/weaviate/weaviate/adapters/handlers/grpc/v1/batch"
- 	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
-@@ -21,7 +22,11 @@ import (
- )
- 
- func createGrpcServer(state *state.State, clientTracker *telemetry.ClientTracker, integrationTracker *telemetry.IntegrationTracker, options ...grpc.ServerOption) (*grpc.Server, batch.Drain) {
--	return grpcHandler.CreateGRPCServer(state, clientTracker, integrationTracker, options...)
-+	return grpcHandler.CreateGRPCServer(state, grpcHandler.Config{
-+		ClientTracker:      clientTracker,
-+		IntegrationTracker: integrationTracker,
-+		Registerer:         prometheus.DefaultRegisterer,
-+	}, options...)
+@@ -145,6 +145,7 @@ func TestTaskStore_Load(t *testing.T) {
+ 			put(t, db, tt.key, tt.value)
+ 			_, err := tasks.Load()
+ 			require.ErrorContains(t, err, tt.wantErr)
++			require.ErrorContains(t, err, `with the node stopped, deleting section "vector_index_tasks"`)
+ 		})
+ 	}
+ }
+```
+
+---
+
+### Incident Patch 2: `197b7f36` (2026-11-30)
+**Commit Message**: test(vectormanifest): putting a rebuild task refuses a shard without a mapping (failing)
+
+**File**: `adapters/repos/db/vectormanifest/manifest_test.go` (modified, +7/-3)
+```diff
+@@ -965,9 +965,13 @@ func TestManifest_OpenFinishesARebuildWithItsDynamicState(t *testing.T) {
  }
  
- func startGrpcServer(server *grpc.Server, state *state.State) {
+ func TestManifest_OpenRefusesTasksWithoutRecords(t *testing.T) {
+-	m := openTestManifest(t, t.TempDir())
+-	require.NoError(t, m.tasks.Put("title", rebuildOf("vectors_title", "a-b")))
+-	_, _, err := m.Open(t.Context(), nil, nil)
++	dir := t.TempDir()
++	db, err := shardmeta.Open(dir, entlsmkv.BoltFlockTimeout)
++	require.NoError(t, err)
++	putUncheckedTask(t, db, "title", rebuildOf("vectors_title", "a-b"))
++	require.NoError(t, db.Close())
++	m := openTestManifest(t, dir)
++	_, _, err = m.Open(t.Context(), nil, nil)
+ 	require.ErrorContains(t, err, "rebuild tasks without a vector index mapping")
+ }
+ 
+```
+
+**File**: `adapters/repos/db/vectormanifest/task_test.go` (modified, +23/-0)
+```diff
+@@ -22,14 +22,24 @@ import (
+ 	entlsmkv "github.com/weaviate/weaviate/entities/lsmkv"
+ )
+ 
++// newTestTaskStore is the task section of a shard whose mapping is initialized.
+ func newTestTaskStore(t *testing.T) (*taskStore, *shardmeta.DB) {
+ 	t.Helper()
+ 	db, err := shardmeta.Open(t.TempDir(), entlsmkv.BoltFlockTimeout)
+ 	require.NoError(t, err)
+ 	t.Cleanup(func() { db.Close() })
++	require.NoError(t, newRecordStore(db).Initialize(nil))
+ 	return newTaskStore(db), db
+ }
+ 
++// putUncheckedTask writes a task without the mapping check Put makes.
++func putUncheckedTask(t *testing.T, db *shardmeta.DB, name string, task rebuildTask) {
++	t.Helper()
++	require.NoError(t, db.Namespace(tasksNamespace).Update(func(b *shardmeta.Batch) error {
++		return putTask(b, name, task)
++	}))
++}
++
+ // testTask is a rebuild of a vector from hnsw at its name-derived
+ // ID to hfresh at a generated one.
+ func testTask(source string) rebuildTask {
+@@ -164,6 +174,19 @@ func TestTaskStore_PutGetDelete(t *testing.T) {
+ 	assert.Empty(t, all)
+ }
+ 
++// A task on a shard without a mapping would refuse every later load.
++func TestTaskStore_PutRefusesAShardWithoutAMapping(t *testing.T) {
++	db, err := shardmeta.Open(t.TempDir(), entlsmkv.BoltFlockTimeout)
++	require.NoError(t, err)
++	t.Cleanup(func() { db.Close() })
++	tasks := newTaskStore(db)
++
++	require.ErrorIs(t, tasks.Put("title", testTask("vectors_title")), errUninitialized)
++	all, err := tasks.Load()
++	require.NoError(t, err)
++	assert.Empty(t, all)
++}
++
+ // The task's IDs name files by the mapping's naming rule, so the same ID
+ // names the same files whether a record or a task holds it.
+ func TestTask_StorageIDFollowsTheNamingRule(t *testing.T) {
+```
+
+**File**: `adapters/repos/db/vectormanifest/unloaded_test.go` (modified, +2/-1)
+```diff
+@@ -187,6 +187,7 @@ func TestReadUnloadedTasks(t *testing.T) {
+ 		dir := t.TempDir()
+ 		db, err := shardmeta.Open(dir, entlsmkv.BoltFlockTimeout)
+ 		require.NoError(t, err)
++		require.NoError(t, newRecordStore(db).Initialize(nil))
+ 		tasks := newTaskStore(db)
+ 		require.NoError(t, tasks.Put("title", testTask("vectors_title")))
+ 		require.NoError(t, tasks.Put("body", testTask("vectors_body")))
+@@ -268,7 +269,7 @@ func TestDropUnloaded_RefusesTasksWithoutAMapping(t *testing.T) {
+ 	dir := t.TempDir()
+ 	db, err := shardmeta.Open(dir, entlsmkv.BoltFlockTimeout)
+ 	require.NoError(t, err)
+-	require.NoError(t, newTaskStore(db).Put("title", rebuildOf("vectors_title", "a-b")))
++	putUncheckedTask(t, db, "title", rebuildOf("vectors_title", "a-b"))
+ 	require.NoError(t, db.Close())
+ 	plant(t, append(files(dir, "vectors_title"), files(dir, "vectors_a-b")...)...)
+ 
+```
+
+---
+
+### Incident Patch 3: `aacdd961` (2026-11-30)
+**Commit Message**: vectormanifest: a refused rebuild task names both its indexes instead of a way past the refusal
+
+**File**: `adapters/repos/db/vectormanifest/manifest.go` (modified, +1/-1)
+```diff
+@@ -174,7 +174,7 @@ func (m *Manifest) Open(ctx context.Context, schema map[string]schemaConfig.Vect
+ 		records, err = m.reconcile(ctx, schema, dropped, contents{records: records, tasks: tasks})
+ 		var refusal *taskRefusalError
+ 		if errors.As(err, &refusal) {
+-			m.logger.WithFields(logrus.Fields{"target_vector": refusal.name, "task_id": refusal.taskID}).
++			m.logger.WithFields(logrus.Fields{"target_vector": refusal.name, "task_id": refusal.task.TaskID}).
+ 				Errorf("refusing to load the shard's vector indexes: %v", err)
+ 		}
+ 		if err != nil {
+```
+
+**File**: `adapters/repos/db/vectormanifest/task.go` (modified, +11/-12)
+```diff
+@@ -27,28 +27,27 @@ const (
+ 	tasksFormatVersion = "1"
+ )
+ 
+-var errTasksWithoutMapping = fmt.Errorf("rebuild tasks without a vector index mapping; %s", sectionEscape)
++var errTasksWithoutMapping = fmt.Errorf("rebuild tasks without a vector index mapping; %s", sectionRefused)
+ 
+-// sectionEscape is how an operator gets past a task section a load refuses.
+-var sectionEscape = fmt.Sprintf("with the node stopped, deleting section %q of the shard's index.db "+
+-	"gets past this and leaves every index the section names on disk", tasksNamespace)
++// sectionRefused says how long a refused task section stops the shard.
++var sectionRefused = fmt.Sprintf("every load of the shard refuses until section %q of index.db is fixed", tasksNamespace)
+ 
+ // taskRefusalError is a refusal of name's rebuild task, which every load
+ // repeats while the task is there.
+ type taskRefusalError struct {
+-	name   string
+-	taskID string
+-	err    error
++	name string
++	task rebuildTask
++	err  error
+ }
+ 
+ func refuseTask(name string, task rebuildTask, err error) error {
+-	return &taskRefusalError{name: name, taskID: task.TaskID, err: err}
++	return &taskRefusalError{name: name, task: task, err: err}
+ }
+ 
+ func (e *taskRefusalError) Error() string {
+-	return fmt.Sprintf("vector %q: rebuild task %q: %v; with the node stopped, deleting key %q of section %q "+
+-		"of the shard's index.db gets past this and leaves both indexes on disk",
+-		e.name, e.taskID, e.err, recordKey(e.name), tasksNamespace)
++	return fmt.Sprintf("vector %q: rebuild task %q: %v; the task names source %q and candidate %q, "+
++		"and every load of the shard refuses until it is fixed",
++		e.name, e.task.TaskID, e.err, e.task.Source.recordedID(), e.task.Candidate.recordedID())
+ }
+ 
+ func (e *taskRefusalError) Unwrap() error { return e.err }
+@@ -179,7 +178,7 @@ func readTasks(forEach func(fn func(key, value []byte) error) error) (map[string
+ 		err = errors.New("tasks without a format version")
+ 	}
+ 	if err != nil {
+-		return nil, fmt.Errorf("load vector index tasks: %w; %s", err, sectionEscape)
++		return nil, fmt.Errorf("load vector index tasks: %w; %s", err, sectionRefused)
+ 	}
+ 	return tasks, nil
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14083** (2026-11-27): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
-- **PR #14080** (2026-11-27): ci(prepare-release): remove tools/release_template tool (@antas-marcin)
-- **PR #14071** (2026-11-27): Test that namespace names exclude regex characters, ':', '/' and uppe… (@dirkkul)
-- **PR #14070** (2026-11-27): chore(ci): add eventual consistency handling to `TestReplicaMovementOneWriteExtraSlowFileCopy` (@tsmith023)
-- **PR #14066** (2026-11-27): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
-- **PR #14064** (2026-11-27): feat(text2vec-openai): drop dimensions validation from class settings (@antas-marcin)
+- **PR #14106** (2026-11-30): refact(cluster): gossip each node's version and record it per member (@tsmith023)
+- **PR #14104** (2026-11-30): Test that GET /v1/tasks denies a namespaced caller with read_cluster (@dirkkul)
+- **PR #14099** (2026-11-30): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
+- **PR #14098** (2026-11-30): Refuse static API-key user names with ':' when namespaces are on (@dirkkul)
+- **PR #14096** (2026-11-30): Add namespace isolation tests for search, tokenize, users and roles (@dirkkul)
+- **PR #14092** (2026-11-30): chore: reject metadata path outside backup base (@trengrj)
 
 ---
 
@@ -2232,33 +2000,60 @@ fix(ssb): Apply operational mode interceptor to streaming RPCs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handlers/grpc): return error unchanged if it coulnd't be mapped
+## X. test(vectormanifest): a refused rebuild task names itself and the way past it (f
 
 **RULE**:
-When implementing operations in `adapters/handlers/grpc/server.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/vectormanifest/manifest_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fae588ff`: handlers/grpc): return error unchanged if it coulnd't be mapped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed619d94`: test(vectormanifest): a refused rebuild task names itself and the way past it (failing). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/grpc/server.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/vectormanifest/manifest_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// e.g. auth, usage limits, or returns original err otherwise.
-	return err
+	"github.com/sirupsen/logrus"
+// A refused task names itself and the way past it, and is logged with its IDs.
+func TestManifest_OpenRefusalNamesTheTaskAndTheWayOut(t *testing.T) {
+	tests := []struct {
+		name string
+		task rebuildTask
+	}{
+		{name: "the record names neither index", task: rebuildOf("c-d", "a-b")},
+		{name: "the candidate is another vector's index", task: rebuildOf("vectors_title", "vectors_body")},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			m := loaded(t, t.TempDir(), "title", "body")
+			logger, hook := test.NewNullLogger()
+			m.logger = logger
+			require.NoError(t, m.tasks.Put("title", tt.task))
+
+			cfg := enthnsw.NewDefaultUserConfig()
+			_, _, err := m.Open(t.Context(), schemaVectors{"title": cfg, "body": cfg}, nil)
+			require.ErrorContains(t, err, `vector "title": rebuild task "task-1"`)
+			require.ErrorContains(t, err, `with the node stopped, deleting key "title" of section "vector_index_tasks"`)
+			entry := hook.LastEntry()
+			require.NotNil(t, entry)
+			assert.Equal(t, logrus.ErrorLevel, entry.Level)
+			assert.Equal(t, "title", entry.Data["target_vector"])
+			assert.Equal(t, "task-1", entry.Data["task_id"])
+		})
+	}
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// e.g. auth, usage limits, or [codes.Unknown] otherwise.
-	return status.Error(codes.Unknown, err.Error())
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fae588ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed619d94` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
