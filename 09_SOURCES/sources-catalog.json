@@ -965,8 +965,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
     "sourceVersion": "hf-meta-llama-llama-2-7b-chat-hf",
     "license": "Open-Source",
-    "contentHash": "af161230f5429381b467bdc113b23a772ba8226c9bf1f07c9ad9244790d8167d",
-    "lastHarvestedAt": "2026-11-26T20:49:38.174Z",
+    "contentHash": "cacdfcf54f63771c80198907786b1f6e3e13ff0958d0f9e09177cdf402551c5b",
+    "lastHarvestedAt": "2026-11-30T13:43:39.876Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf"
   },
   "hf-meta-llama-llama-2-7b": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "f89d6750",
+    "sourceVersion": "9a565f1d",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "a5ef16a27e580ed87933f44891b213429426407944eba35ebde502902bb54e30",
-    "lastHarvestedAt": "2026-11-27T15:54:27.181Z",
+    "contentHash": "c3dbfb517c2bb9f61f222185b38c8cb79a80ec668487d87a6a2cff0cc5d93e7d",
+    "lastHarvestedAt": "2026-11-30T13:43:10.484Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "f6d320a1",
+    "sourceVersion": "5db4452d",
     "license": "Apache-2.0",
-    "contentHash": "e76645c8a57353f789c4d23c2f8b3079714822e5c3f362a49aad7a23bb2a23c2",
-    "lastHarvestedAt": "2026-11-28T05:46:47.321Z",
+    "contentHash": "e5461da0eb87ff2fed9f0e973d1ead26d5a036a26ebc1e78c23afd320665c5d9",
+    "lastHarvestedAt": "2026-11-30T13:43:08.045Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "3c087c31",
+    "sourceVersion": "9417face",
     "license": "MIT",
-    "contentHash": "ad9a91559ef32c2281e2b67e6bb978784a2fb741d4b1e67f8c6852d48761c928",
-    "lastHarvestedAt": "2026-11-29T09:41:49.461Z",
+    "contentHash": "9d70e1d547c1ec004861c2835ab796e4cbb0c963131cf2bec54f9dc71e60f6af",
+    "lastHarvestedAt": "2026-11-30T13:43:04.115Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {

@@ -14624,3 +14624,7 @@
 | `CYCLE-20261130-VGHL` | `2026-11-30T13:24:49.593Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11369` | Yes (`2a63f655...`) |
 | `CYCLE-20261130-VI88` | `2026-11-30T13:24:51.848Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11370` | Yes (`faaff62a...`) |
 | `CYCLE-20261130-72LS` | `2026-11-30T13:33:51.472Z` | `stabilityai/stable-diffusion-3-medium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md` | Yes (`844eb3f4...`) |
+| `CYCLE-20261130-IX0U` | `2026-11-30T13:43:04.110Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11371` | Yes (`9d70e1d5...`) |
+| `CYCLE-20261130-J020` | `2026-11-30T13:43:08.040Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11372` | Yes (`e5461da0...`) |
+| `CYCLE-20261130-J1XR` | `2026-11-30T13:43:10.479Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11373` | Yes (`c3dbfb51...`) |
+| `CYCLE-20261130-JOM7` | `2026-11-30T13:43:39.871Z` | `meta-llama/Llama-2-7b-chat-hf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md` | Yes (`cacdfcf5...`) |

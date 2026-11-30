@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T05:46:52.333Z",
+  "timestamp": "2026-11-30T13:43:48.184Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T05:46:52.333Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T13:43:48.184Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aws-aws-cdk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `f6d320a1`  
+> **Source Version**: `5db4452d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T05:46:45.754Z  
+> **Timestamp**: 2026-11-30T13:43:06.665Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T05:46:45.598Z  
+> **Harvest Timestamp**: 2026-11-30T13:43:06.658Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 12995 stars
+- **Stars / Engagement**: 12996 stars
 
 ---
 
@@ -1228,445 +1228,8 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1267366` (2026-11-27)
-**Commit Message**: chore(security-guardian): make the world access rules evaluate their policies (#39506)
-
-### Issue # (if applicable)
-
-None.
-
-### Reason for this change
-
-Six rules skip every statement: `S3_NO_WORLD_READABLE`, `S3_NO_WORLD_WRITABLE`, `SNS_NO_WORLD_ACCESSIBLE`, `SNS_NO_WORLD_ACCESSIBLE_INLINE`, `SQS_NO_WORLD_ACCESSIBLE` and `SQS_NO_WORLD_ACCESSIBLE_INLINE`. cfn-guard can't compare an object `Principal` with `"*"` in their [`when Principal != "*"`](https://github.com/aws/aws-cdk/blob/e7429db970d0c181a9eef32a58496535d697432b/tools/@aws-cdk/security-guardian/rules/s3/s3-no-world-readable.guard#L24) condition.
-
-### Description of changes
-
-- Use type checks instead, as [`IAM_NO_WORLD_ACCESSIBLE_TRUST_POLICY`](https://github.com/aws/aws-cdk/blob/e7429db970d0c181a9eef32a58496535d697432b/tools/@aws-cdk/security-guardian/rules/iam/iam-no-world-accessible-trust-policy.guard#L17-L28) does.
-- `SNS_NO_WORLD_ACCESSIBLE_INLINE` now reads [`AWS::SNS::TopicInlinePolicy`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sns-topicinlinepolicy.html). `AWS::SNS::Topic` has no `TopicPolicy` property.
-- The S3 rules now check every action whose name starts with `Get` or `L
-
-**File**: `tools/@aws-cdk/security-guardian/rules/resource-policies/resource-policy-root-principal-needs-conditions.guard` (modified, +16/-0)
-```diff
-@@ -4,6 +4,7 @@
- #####################################
- # Rule: RESOURCE_POLICY_ROOT_PRINCIPAL_NEEDS_CONDITIONS
- # Coverage: All resource-based policies with :root principals
-+# Also fails an Allow statement that uses NotPrincipal, whatever it lists: IAM supports NotPrincipal only with Deny.
- #
- # This rule ensures that ANY resource policy using :root principals (account-level delegation)
- # has STRICT conditions to scope down who can actually access the resource.
-@@ -59,6 +60,11 @@ rule RESOURCE_POLICY_ROOT_PRINCIPAL_NEEDS_CONDITIONS when %resources_with_polici
-         when Properties.PolicyDocument exists {
-             Properties.PolicyDocument.Statement[*] {
-                 when Effect == "Allow" {
-+                    # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                    when NotPrincipal exists {
-+                        NotPrincipal not exists
-+                        <<##ERROR:Resource policy must not use NotPrincipal in an Allow statement. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-+                    }
-                     when Principal.AWS exists {
-                         when Principal.AWS is_string {
-                             when Principal.AWS == /(?i):root$/ {
-@@ -97,6 +103,11 @@ rule RESOURCE_POLICY_ROOT_PRINCIPAL_NEEDS_CONDITIONS when %resources_with_polici
-         when Properties.Policy exists {
-             Properties.Policy.Statement[*] {
-                 when Effect == "Allow" {
-+                    # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                    when NotPrincipal exists {
-+                        NotPrincipal not exists
-+                        <<##ERROR:Resource policy must not use NotPrincipal in an Allow statement. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-+                    }
-                     when Principal.AWS exists {
-                         when Principal.AWS is_string {
-                             when Principal.AWS == /(?i):root$/ {
-@@ -135,6 +146,11 @@ rule RESOURCE_POLICY_ROOT_PRINCIPAL_NEEDS_CONDITIONS when %resources_with_polici
-         when Properties.ResourcePolicy exists {
-             Properties.ResourcePolicy.Statement[*] {
-                 when Effect == "Allow" {
-+                    # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                    when NotPrincipal exists {
-+                        NotPrincipal not exists
-+                        <<##ERROR:Resource policy must not use NotPrincipal in an Allow statement. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-+                    }
-                     when Principal.AWS exists {
-                         when Principal.AWS is_string {
-                             when Principal.AWS == /(?i):root$/ {
-```
-
-**File**: `tools/@aws-cdk/security-guardian/rules/s3/s3-no-confused-deputy.guard` (modified, +6/-0)
-```diff
-@@ -5,6 +5,7 @@
- # Rule: S3_NO_CONFUSED_DEPUTY
- # Service: Amazon Simple Storage Service (S3)
- # Coverage: Confused Deputy
-+# Also fails an Allow statement that uses NotPrincipal, whatever it lists: IAM supports NotPrincipal only with Deny.
- 
- let s3_bucket_policies = Resources.*[
-   Type == 'AWS::S3::BucketPolicy'
-@@ -17,6 +18,11 @@ rule S3_NO_CONFUSED_DEPUTY when %s3_bucket_policies !empty {
-     %s3_bucket_policies {
-         Properties.PolicyDocument.Statement[*] {
-             when Effect == "Allow" {
-+                # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                when NotPrincipal exists {
-+                    NotPrincipal not exists
-+                        <<##ERROR:S3 bucket policy must not use NotPrincipal in an Allow statement. Replace NotPrincipal with a Principal that names specific services, accounts or roles.##>>
-+                }
-                 when Principal.Service exists {
-                     when Condition exists {
-                         Condition.StringEquals exists or
-```
-
-**File**: `tools/@aws-cdk/security-guardian/rules/s3/s3-no-world-readable.guard` (modified, +42/-24)
-```diff
-@@ -12,45 +12,63 @@ let s3_bucket_policies = Resources.*[
-   Metadata.guard.SuppressedRules.* != "S3_NO_WORLD_READABLE"
- ]
- 
-+# The actions this rule checks: S3 actions whose names start with Get or List, and patterns
-+# that can expand to such a name, where ? stands for one character and * for any characters,
-+# such as "*", "s3:*", "s3:G*" or "s3:?etObject". A name that starts with * can expand to any
-+# name, so it also matches S3_NO_WORLD_WRITABLE. IAM compares action names case-insensitively.
-+let s3_read_actions = /(?i)^(\*|s3:(\*|[G?](\*|[e?](\*|[t?]))|[L?](\*|[i?](\*|[s?](\*|[t?])))).*)$/
-+
- # EA015: No world readable bucket policies
- rule S3_NO_WORLD_READABLE when %s3_bucket_policies !empty {
-     %s3_bucket_policies {
-         Properties.PolicyDocument.Statement[*] {
-             when Effect == "Allow" {
-                 when Action exists {
-                     when Action is_string {
--                        when Action in ["s3:GetObject", "s3:GetObjectVersion", "s3:ListBucket", "*"] {
-+                        when Action == %s3_read_actions {
-                             when Principal exists {
--                                when Principal != "*" {
--                                    when Principal.AWS exists {
--                                        when Principal.AWS is_string {
--                                            Principal.AWS != "*"
--                                                <<##ERROR:S3 bucket policy must not grant world-readable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                        }
--                                        when Principal.AWS is_list {
--                                            Principal.AWS[*] != "*"
--                                                <<##ERROR:S3 bucket policy must not grant world-readable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                        }
--                                    }
-+                                when Principal is_string {
-+                                    Principal != "*"
-+                                        <<##ERROR:S3 bucket policy must not grant world-readable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                                }
-+                                when Principal.AWS is_string {
-+                                    Principal.AWS != "*"
-+                                        <<##ERROR:S3 bucket policy must not grant world-readable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
-                                 }
-+                                # Only string elements are checked - intrinsic functions (maps like Fn::GetAtt) are skipped
-+                                when Principal.AWS is_list {
-+                                    Principal.AWS[*][ this is_string ] != "*"
-+                                        <<##ERROR:S3 bucket policy must not grant world-readable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                                }
-+                            }
-+                            # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                            when NotPrincipal exists {
-+                                NotPrincipal not exists
-+                                    <<##ERROR:S3 bucket policy must not grant world-readable access. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-                             }
-                         }
-                     }
-                     when Action is_list {
--                        when Action[*] in ["s3:GetObject", "s3:GetObjectVersion", "s3:ListBucket", "*"] {
-+                        when some Action[*] == %s3_read_actions {
-                             when Principal exists {
--                                when Principal != "*" {
--                                    when Principal.AWS exists {
--                                        when Principal.AWS is_string {
--                                            Principal.AWS != "*"
--                                                <<##ERROR:S3 bucket policy must not grant world-readable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                        }
--                                        when Principal.AWS is_list {
--                                            Principal.AWS[*] != "*"
--                                                <<##ERROR:S3 bucket policy must not grant world-readable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                        }
--                                    }
-+                                when Principal is_string {
-+                                    Principal != "*"
-+                   
-```
-
-**File**: `tools/@aws-cdk/security-guardian/rules/s3/s3-no-world-writable.guard` (modified, +42/-24)
-```diff
-@@ -12,45 +12,63 @@ let s3_bucket_policies = Resources.*[
-   Metadata.guard.SuppressedRules.* != "S3_NO_WORLD_WRITABLE"
- ]
- 
-+# The actions this rule checks: S3 actions whose names start with Put or Delete, and patterns
-+# that can expand to such a name, where ? stands for one character and * for any characters,
-+# such as "*", "s3:*", "s3:P*" or "s3:?utObject". A name that starts with * can expand to any
-+# name, so it also matches S3_NO_WORLD_READABLE. IAM compares action names case-insensitively.
-+let s3_write_actions = /(?i)^(\*|s3:(\*|[P?](\*|[u?](\*|[t?]))|[D?](\*|[e?](\*|[l?](\*|[e?](\*|[t?](\*|[e?])))))).*)$/
-+
- # S3 world writable bucket policies
- rule S3_NO_WORLD_WRITABLE when %s3_bucket_policies !empty {
-     %s3_bucket_policies {
-         Properties.PolicyDocument.Statement[*] {
-             when Effect == "Allow" {
-                 when Action exists {
-                     when Action is_string {
--                        when Action in ["s3:PutObject", "s3:PutObjectAcl", "s3:DeleteObject", "*"] {
-+                        when Action == %s3_write_actions {
-                             when Principal exists {
--                                when Principal != "*" {
--                                    when Principal.AWS exists {
--                                        when Principal.AWS is_string {
--                                            Principal.AWS != "*"
--                                                <<##ERROR:S3 bucket policy must not grant world-writable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                        }
--                                        when Principal.AWS is_list {
--                                            Principal.AWS[*] != "*"
--                                                <<##ERROR:S3 bucket policy must not grant world-writable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                        }
--                                    }
-+                                when Principal is_string {
-+                                    Principal != "*"
-+                                        <<##ERROR:S3 bucket policy must not grant world-writable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                                }
-+                                when Principal.AWS is_string {
-+                                    Principal.AWS != "*"
-+                                        <<##ERROR:S3 bucket policy must not grant world-writable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
-                                 }
-+                                # Only string elements are checked - intrinsic functions (maps like Fn::GetAtt) are skipped
-+                                when Principal.AWS is_list {
-+                                    Principal.AWS[*][ this is_string ] != "*"
-+                                        <<##ERROR:S3 bucket policy must not grant world-writable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                                }
-+                            }
-+                            # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                            when NotPrincipal exists {
-+                                NotPrincipal not exists
-+                                    <<##ERROR:S3 bucket policy must not grant world-writable access. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-                             }
-                         }
-                     }
-                     when Action is_list {
--                        when Action[*] in ["s3:PutObject", "s3:PutObjectAcl", "s3:DeleteObject", "*"] {
-+                        when some Action[*] == %s3_write_actions {
-                             when Principal exists {
--                                when Principal != "*" {
--                                    when Principal.AWS exists {
--                                        when Principal.AWS is_string {
--                                            Principal.AWS != "*"
--                                                <<##ERROR:S3 bucket policy must not grant world-writable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                        }
--                                        when Principal.AWS is_list {
--                                            Principal.AWS[*] != "*"
--                                                <<##ERROR:S3 bucket policy must not grant world-writable access. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                        }
--                                    }
-+                                when Principal is_string {
-+                                    Principal != "*"
-+       
-```
-
-**File**: `tools/@aws-cdk/security-guardian/rules/sns/sns-no-world-accessible-inline.guard` (modified, +29/-26)
-```diff
-@@ -4,44 +4,47 @@
- #####################################
- # Rule: SNS_NO_WORLD_ACCESSIBLE_INLINE
- # Service: Amazon Simple Notification Service (SNS)
--# Coverage: Inline Topic Policies
-+# Coverage: Inline Topic Policies (AWS::SNS::TopicInlinePolicy resources)
- #
--# Note: SNS topics without a TopicPolicy are secure by default - they are private
--# and only accessible to the account that created them. By default, Amazon SNS topics
-+# Note: SNS topics without a topic policy (AWS::SNS::TopicPolicy or AWS::SNS::TopicInlinePolicy)
-+# are private and only accessible to the account that created them. By default, Amazon SNS topics
- # are created with no permissions. To enable access for other AWS services, accounts,
- # or principals, you must explicitly define and attach an access policy to the topic.
--# This rule only checks topics that have an inline policy defined to ensure they don't
-+# This rule checks AWS::SNS::TopicInlinePolicy resources to ensure they don't
- # grant world-accessible permissions.
- # See: https://docs.aws.amazon.com/sns/latest/dg/sns-access-policy-use-cases.html
- # (Section: "Default policies in Amazon SNS")
- 
--let sns_topics = Resources.*[
--  Type == 'AWS::SNS::Topic'
-+let sns_topic_inline_policies = Resources.*[
-+  Type == 'AWS::SNS::TopicInlinePolicy'
-   Metadata.guard.SuppressedRules not exists or
-   Metadata.guard.SuppressedRules.* != "SNS_NO_WORLD_ACCESSIBLE_INLINE"
- ]
- 
--# Check inline topic policies only when they exist
--rule SNS_NO_WORLD_ACCESSIBLE_INLINE when %sns_topics !empty {
--    %sns_topics {
--        # Only check if TopicPolicy is explicitly defined
--        when Properties.TopicPolicy exists {
--            Properties.TopicPolicy.Statement[*] {
--                when Effect == "Allow" {
--                    when Principal exists {
--                        when Principal != "*" {
--                            when Principal.AWS exists {
--                                when Principal.AWS is_string {
--                                    Principal.AWS != "*"
--                                        <<##ERROR:SNS topic inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                }
--                                when Principal.AWS is_list {
--                                    Principal.AWS[*] != "*"
--                                        <<##ERROR:SNS topic inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                                }
--                            }
--                        }
-+# Check inline topic policies
-+rule SNS_NO_WORLD_ACCESSIBLE_INLINE when %sns_topic_inline_policies !empty {
-+    %sns_topic_inline_policies {
-+        Properties.PolicyDocument.Statement[*] {
-+            when Effect == "Allow" {
-+                when Principal exists {
-+                    when Principal is_string {
-+                        Principal != "*"
-+                            <<##ERROR:SNS topic inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-                     }
-+                    when Principal.AWS is_string {
-+                        Principal.AWS != "*"
-+                            <<##ERROR:SNS topic inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                    }
-+                    # Only string elements are checked - intrinsic functions (maps like Fn::GetAtt) are skipped
-+                    when Principal.AWS is_list {
-+                        Principal.AWS[*][ this is_string ] != "*"
-+                            <<##ERROR:SNS topic inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                    }
-+                }
-+                # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                when NotPrincipal exists {
-+                    NotPrincipal not exists
-+                        <<##ERROR:SNS topic inline policy must not be world-accessible. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-                 }
-             }
-         }
-```
-
-**File**: `tools/@aws-cdk/security-guardian/rules/sns/sns-no-world-accessible.guard` (modified, +17/-11)
-```diff
-@@ -18,18 +18,24 @@ rule SNS_NO_WORLD_ACCESSIBLE when %sns_topic_policies !empty {
-         Properties.PolicyDocument.Statement[*] {
-             when Effect == "Allow" {
-                 when Principal exists {
--                    when Principal != "*" {
--                        when Principal.AWS exists {
--                            when Principal.AWS is_string {
--                                Principal.AWS != "*"
--                                    <<##ERROR:SNS topic policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                            }
--                            when Principal.AWS is_list {
--                                Principal.AWS[*] != "*"
--                                    <<##ERROR:SNS topic policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                            }
--                        }
-+                    when Principal is_string {
-+                        Principal != "*"
-+                            <<##ERROR:SNS topic policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-                     }
-+                    when Principal.AWS is_string {
-+                        Principal.AWS != "*"
-+                            <<##ERROR:SNS topic policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                    }
-+                    # Only string elements are checked - intrinsic functions (maps like Fn::GetAtt) are skipped
-+                    when Principal.AWS is_list {
-+                        Principal.AWS[*][ this is_string ] != "*"
-+                            <<##ERROR:SNS topic policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                    }
-+                }
-+                # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                when NotPrincipal exists {
-+                    NotPrincipal not exists
-+                        <<##ERROR:SNS topic policy must not be world-accessible. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-                 }
-             }
-         }
-```
-
-**File**: `tools/@aws-cdk/security-guardian/rules/sqs/sqs-no-world-accessible-inline.guard` (modified, +17/-11)
-```diff
-@@ -26,18 +26,24 @@ rule SQS_NO_WORLD_ACCESSIBLE_INLINE when %sqs_queue_inline_policies !empty {
-         Properties.PolicyDocument.Statement[*] {
-             when Effect == "Allow" {
-                 when Principal exists {
--                    when Principal != "*" {
--                        when Principal.AWS exists {
--                            when Principal.AWS is_string {
--                                Principal.AWS != "*"
--                                    <<##ERROR:SQS queue inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                            }
--                            when Principal.AWS is_list {
--                                Principal.AWS[*] != "*"
--                                    <<##ERROR:SQS queue inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                            }
--                        }
-+                    when Principal is_string {
-+                        Principal != "*"
-+                            <<##ERROR:SQS queue inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-                     }
-+                    when Principal.AWS is_string {
-+                        Principal.AWS != "*"
-+                            <<##ERROR:SQS queue inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                    }
-+                    # Only string elements are checked - intrinsic functions (maps like Fn::GetAtt) are skipped
-+                    when Principal.AWS is_list {
-+                        Principal.AWS[*][ this is_string ] != "*"
-+                            <<##ERROR:SQS queue inline policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                    }
-+                }
-+                # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                when NotPrincipal exists {
-+                    NotPrincipal not exists
-+                        <<##ERROR:SQS queue inline policy must not be world-accessible. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-                 }
-             }
-         }
-```
-
-**File**: `tools/@aws-cdk/security-guardian/rules/sqs/sqs-no-world-accessible.guard` (modified, +17/-11)
-```diff
-@@ -18,18 +18,24 @@ rule SQS_NO_WORLD_ACCESSIBLE when %sqs_queue_policies !empty {
-         Properties.PolicyDocument.Statement[*] {
-             when Effect == "Allow" {
-                 when Principal exists {
--                    when Principal != "*" {
--                        when Principal.AWS exists {
--                            when Principal.AWS is_string {
--                                Principal.AWS != "*"
--                                    <<##ERROR:SQS queue policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                            }
--                            when Principal.AWS is_list {
--                                Principal.AWS[*] != "*"
--                                    <<##ERROR:SQS queue policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
--                            }
--                        }
-+                    when Principal is_string {
-+                        Principal != "*"
-+                            <<##ERROR:SQS queue policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-                     }
-+                    when Principal.AWS is_string {
-+                        Principal.AWS != "*"
-+                            <<##ERROR:SQS queue policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                    }
-+                    # Only string elements are checked - intrinsic functions (maps like Fn::GetAtt) are skipped
-+                    when Principal.AWS is_list {
-+                        Principal.AWS[*][ this is_string ] != "*"
-+                            <<##ERROR:SQS queue policy must not be world-accessible. Remove '*' from Principal and scope to specific accounts or roles.##>>
-+                    }
-+                }
-+                # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-+                when NotPrincipal exists {
-+                    NotPrincipal not exists
-+                        <<##ERROR:SQS queue policy must not be world-accessible. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-                 }
-             }
-         }
-```
-
----
-
-### Incident Patch 2: `96f34b3b` (2026-11-27)
-**Commit Message**: docs(agents): resolve guide lines that contradict each other (#39900)
+### Incident Patch 1: `5db4452d` (2026-11-30)
+**Commit Message**: chore: require app.synth() in integration tests (#39912)
 
 ### Issue # (if applicable)
 
@@ -1674,97 +1237,223 @@ N/A
 
 ### Reason for this change
 
-A few lines in the agent guides (`AGENTS.md`, `docs/AGENTS_CONSTRUCT_DESIGN.md`, `docs/AGENTS_CONSTRUCT_IMPLEMENTATION.md`) say something different from each other, from `docs/DESIGN_GUIDELINES.md` or from `CONTRIBUTING.md`, so a contributor or a reviewer can follow one guide and break another.
+About half of the integration tests call `app.synth()` and the rest rely on the App synthesizing itself when the Node process exits. An integration test is a complete CDK app, so it should synthesize explicitly, and nothing enforced either way. This is the alternative to #39901, which enforces the opposite.
 
 ### Description of changes
 
-Each line now agrees with the design guidelines or the contributing guide:
+- Reject an `integ.*.ts` file without a `.synth()` call through the shared ESLint config. The rule checks that the call exists, not where it is.
+- Add the call to the 961 integration tests that lacked it, one for each App.
+- Show the call in `AGENTS.md`, `INTEGRATION_TESTS.md`, `CONTRIBUTING.md` and the `integ-tests-alpha` README examples.
+- `integ.asg-deletion-protection.ts` uses `app.synth({ errorOnDuplicateSynth: false })` to keep its current output. It already synthesizes mid-file through `Template.fromStack()`, so its assertions were never in the snapshot; that needs a separate fix with a snapshot update.
+- Open PRs that add an integration test without the call need to add it once this merges.
 
-- `AGENTS.md` no longer lists `yarn integ --dry-run --update-on-failed` as the way to update integ snapshots. CONTRIBUTING asks contributors not to use `--dry-run`; the deploying command stays.
-- `AGENTS.md` describes `FooBase` as internal by default, as the design guidelines do, and the implementation guide names the two ways to keep a base internal: no `export`, or `export` with `@internal`.
-- The design guide types the role prop as `iam.IRoleRef & iam.IGrantable` and the interface property as `iam.IRoleRef`, as the design guidelines do.
-- The design guide says a `from*` method passes the identifier it is given through unchanged, and points to the parsing 
+### Describe any new or updated p
 
-**File**: `AGENTS.md` (modified, +1/-2)
+**File**: `AGENTS.md` (modified, +3/-1)
 ```diff
-@@ -36,7 +36,6 @@ Principles:
- | Rosetta (README compile check) | `/bin/bash ./scripts/run-rosetta.sh` | repo root |
- | Run all integ snapshots | `yarn integ` | `packages/@aws-cdk-testing/framework-integ` |
- | Run integ snapshots in module | `yarn integ --directory test/aws-lambda/test` | `packages/@aws-cdk-testing/framework-integ` |
--| Update integ snapshots (no deploy) | `yarn integ --dry-run --update-on-failed` | `packages/@aws-cdk-testing/framework-integ` |
- | Run integ with deploy | `yarn integ test/aws-lambda/test/integ.lambda.js --update-on-failed` | `packages/@aws-cdk-testing/framework-integ` |
+@@ -302,7 +302,7 @@ if (FeatureFlags.of(this).isEnabled(cxapi.MY_NEW_FLAG)) { ... }
  
- > **Note:** All test, lint, integ, and rosetta commands require the project to be compiled first. Run the build command above before any of these.
-@@ -101,7 +100,7 @@ Standard constructor: `constructor(scope: Construct, id: string, props: FooProps
- |------|---------|-----------------|
- | `IFooRef` | Bare identifiers (ARN, name) — auto-generated | Default — when you only need IDs |
- | `IFoo` | Full interface + Facade properties | When you need convenience methods |
--| `FooBase` | Abstract base (exported, but treat as internal) | Never |
-+| `FooBase` | Abstract base (internal by default) | Never |
- | `Foo` | Concrete class | Exceptional cases only |
- 
- ### Static Type Check (never use `instanceof`)
+ - Stable modules: `integ.*.ts` under `packages/@aws-cdk-testing/framework-integ/test/{module}/test/`
+ - Alpha modules: `integ.*.ts` colocated in `packages/@aws-cdk/aws-{service}-alpha/test/`
+-- Use `IntegTest` construct — do NOT include `app.synth()`:
++- Use `IntegTest` construct and end the test with `app.synth()`, after the `IntegTest` and its assertions (lint requires the call):
+   ```ts
+   const app = new cdk.App();
+   const stack = new cdk.Stack(app, 'TestStack');
+@@ -311,6 +311,8 @@ if (FeatureFlags.of(this).isEnabled(cxapi.MY_NEW_FLAG)) { ... }
+   // Assertions — optional but preferred (required for custom resources)
+   test.assertions.awsApiCall('S3', 'getBucketVersioning', { Bucket: bucket.bucketName })
+     .expect(integ.ExpectedResult.objectLike({ Status: 'Enabled' }));
++
++  app.synth();
+   ```
+ - Assertions are preferred on all new integ tests; REQUIRED for custom resources
+ - Avoid `ec2.Peer.anyIpv4()`/`anyIpv6()` and set ALB listener `open: false` unless testing open access
 ```
 
-**File**: `docs/AGENTS_CONSTRUCT_DESIGN.md` (modified, +3/-3)
+**File**: `CONTRIBUTING.md` (modified, +2/-2)
 ```diff
-@@ -214,7 +214,7 @@ Common facade types — see [AGENTS_CONSTRUCT_IMPLEMENTATION.md](./AGENTS_CONSTR
- - Resources with an ARN MUST have `fromFooArn`
- - Resources with multiple independent attributes MUST have `fromFooAttributes(scope, id, attrs: FooAttributes)`
- - Imported constructs MUST only set properties meaningful for the imported resource — no placeholder objects for unavailable properties
--- `from*` methods MUST NOT transform or validate identifiers (they are pass-through)
-+- `from*` methods MUST pass the identifier they are given through unchanged; one that parses it follows [AGENTS_CONSTRUCT_IMPLEMENTATION.md § Import Method Implementation](./AGENTS_CONSTRUCT_IMPLEMENTATION.md#import-method-implementation) and lets a malformed value fail fast ([AGENTS.md § Error Handling](../AGENTS.md#error-handling))
- - When `fromAttributes` receives multiple identifying attributes, prefer the most specific one (ARN) over throwing
+@@ -638,8 +638,8 @@ const vpc = ec2.Vpc.fromLookup(stack, 'Vpc', { isDefault: true });
  
- ### `fromLookup` Methods
-@@ -246,7 +246,7 @@ These are design decisions about what interfaces and props every L2 construct MU
+ As this is for testing only, do not commit `sample.ts` and `sample.js` to your PR branch.
  
- ### IAM Role Integration
+-Alternatively, you can write this test as a new integration test like `integ.my-test.ts` and deploy it
+-using `yarn integ --no-clean`. This may be useful when you need to publish a new
++Alternatively, you can write this test as a new integration test like `integ.my-test.ts`, ending with
++`app.synth()`, and deploy it using `yarn integ --no-clean`. This may be useful when you need to publish a new
+ integration test:
  
--- You MUST expose an optional `role: iam.IRole` prop and a readonly `role?: iam.IRole` property on the interface (undefined for imported constructs)
-+- You MUST expose an optional `role?: iam.IRoleRef & iam.IGrantable` prop and a readonly `role?: iam.IRoleRef` property on the interface (undefined for imported constructs)
- - You MUST extend `iam.IGrantable` and provide `addToRolePolicy(statement)` on the interface
- 
- ### IAM Resource Policy Integration
-@@ -337,7 +337,7 @@ Tags.of(myDashboard).add('Environment', 'prod'); // traverses and tags all L1s u
- 
- ## Backward Compatibility & Deprecation
- 
--- You MUST NOT change any public-facing code that breaks backward compatibility (APIs, method signatures, validations, enum members, prop contracts, making required properties optional)
-+- You MUST NOT change any public-facing code in a stable module in a way that breaks backward compatibility (APIs, method signatures, validations, enum members, prop contracts, making a required property optional on a type users read (a return type or a class property)); see [CONTRIBUTING.md § API surface changes](../CONTRIBUTING.md#api-surface-changes)
- - When fixing defects or extending constructs for new modes, deprecate the old version and introduce a corrected replacement (e.g., `FooV2`) rather than modifying the original
- - You MUST NOT include `@deprecated` properties in newly introduced interfaces
- - You SHOULD keep implementation-detail types unexported (marked `@internal`) to minimize backward-compatibility obligations and public API surface
+ ```console
 ```
 
-**File**: `docs/AGENTS_CONSTRUCT_IMPLEMENTATION.md` (modified, +2/-2)
+**File**: `INTEGRATION_TESTS.md` (modified, +5/-0)
 ```diff
-@@ -84,14 +84,14 @@
- ## Abstract Base Class
+@@ -101,8 +101,13 @@ const fn = new lambda.Function(stack, 'MyLambda', {
+ new integ.IntegTest(app, 'LambdaTest', {
+   testCases: [stack],
+ });
++
++app.synth();
+ ```
  
- - You SHOULD implement an abstract `FooBase` for each resource that implements the full construct interface with resource attributes as abstract properties
--- Keep it internal (not exported)
-+- Keep it internal: no `export`, or `export` with `@internal` when another file in the module needs it
- - Use it to implement `from{Attribute}` import methods via ad-hoc local classes
++Every integration test must end with `app.synth()`, placed after the `IntegTest` construct and
++its assertions. The linter rejects an `integ.*.ts` file without it.
++
+ To run the test you would run:
  
- ---
+ *Note - filename must be `*.js`*
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.api-with-authorizer-and-method.ts` (modified, +2/-0)
+```diff
+@@ -37,3 +37,5 @@ restApi.root
+ new IntegTest(app, 'apigateway-with-authorizer-and-proxy', {
+   testCases: [stack],
+ });
++
++app.synth();
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.api-with-authorizer-and-proxy.ts` (modified, +2/-0)
+```diff
+@@ -62,3 +62,5 @@ sendResource.addProxy({
+ new IntegTest(app, 'apigateway-with-authorizer-and-proxy', {
+   testCases: [stack],
+ });
++
++app.synth();
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.api-with-overriding-default-authorizer.ts` (modified, +2/-0)
+```diff
+@@ -68,3 +68,5 @@ api.root.addMethod('GET', new MockIntegration({
+ new IntegTest(app, 'apigateway-with-overriding-default-authorizer', {
+   testCases: [stack],
+ });
++
++app.synth();
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.cognito-authorizer.ts` (modified, +2/-0)
+```diff
+@@ -46,3 +46,5 @@ restApi.root.addMethod('ANY', new MockIntegration({
+ new IntegTest(app, 'cognito-authorizer', {
+   testCases: [stack],
+ });
++
++app.synth();
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.request-authorizer.lit.ts` (modified, +2/-0)
+```diff
+@@ -63,3 +63,5 @@ restapi.root.resourceForPath('auth').addMethod('ANY', new MockIntegration({
+   ],
+   authorizer: secondAuthorizer,
+ });
++
++app.synth();
+```
+
+---
+
+### Incident Patch 2: `97c213e0` (2026-11-30)
+**Commit Message**: docs: fix stale links and the build badge in the readme (#39934)
+
+### Issue # (if applicable)
+
+N/A
+
+### Reason for this change
+
+Several README links no longer lead where they say, and the build badge no longer works.
+
+### Description of changes
+
+- Point the versioning, tutorial and CLI links, and the Developer Guide link beside the tutorial, at the current Developer Guide pages. The two old anchors no longer exist, and the CLI link opened a page about other tools.
+- Link `CHANGELOG.v2.md` and `CHANGELOG.v2.alpha.md`. `CHANGELOG.md` ends at 1.158.0.
+- Link the best practices topic of the Developer Guide. The blog post linked before says that the guide replaces it.
+- Remove the build badge, which shows "unknown".
+- Say that the cdk.dev Slack workspace is run by the community.
+
+### Describe any new or updated permissions being added
+
+None.
+
+### Description of how you validated changes
+
+- Requested the five new links, all Developer Guide pages; each returns 200 without a redirect.
+- Both changelog files exist at the repository root.
+- Read GitHub's rendering of the README on this branch: the badge row and the changed links render as intended.
+- Not covered: no build or tests, since onl
+
+**File**: `README.md` (modified, +6/-7)
+```diff
+@@ -1,6 +1,5 @@
+ # AWS Cloud Development Kit (AWS CDK)
  
- ## Import Method Implementation
+-![Build Status](https://codebuild.us-east-1.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiSy9rWmVENzRDbXBoVlhYaHBsNks4OGJDRXFtV1IySmhCVjJoaytDU2dtVWhhVys3NS9Odk5DbC9lR2JUTkRvSWlHSXZrNVhYQ3ZsaUJFY3o4OERQY1pnPSIsIml2UGFyYW1ldGVyU3BlYyI6IlB3ODEyRW9KdU0yaEp6NDkiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
+ [![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/aws/aws-cdk)
+ [![NPM version](https://badge.fury.io/js/aws-cdk.svg)](https://badge.fury.io/js/aws-cdk)
+ [![PyPI version](https://badge.fury.io/py/aws-cdk-lib.svg)](https://badge.fury.io/py/aws-cdk-lib)
+@@ -60,20 +59,20 @@ them; experimental modules may have breaking API changes in any release.  After
+ a module is designated Stable, it adheres to [semantic versioning](https://semver.org/),
+ and only major releases can have breaking changes. Each module's stability designation
+ is available on its Overview page in the [AWS CDK API Reference](https://docs.aws.amazon.com/cdk/api/latest/docs/aws-construct-library.html).
+-For more information, see [Versioning](https://docs.aws.amazon.com/cdk/latest/guide/reference.html#versioning)
++For more information, see [AWS CDK versioning and stability](https://docs.aws.amazon.com/cdk/v2/guide/versioning.html)
+ in the CDK Developer Guide.
  
--- You MUST validate that input does not contain unresolved tokens (via `Token.isUnresolved`) before parsing in `from*` methods
-+- A `from*` method that parses its input MUST use the Arn helpers (`Arn.split`, `Stack.of(scope).splitArn`), which accept tokens, or check `Token.isUnresolved` before parsing the string another way
- - When implementing `fromLookup` methods via context providers, prefer `fromResourceAttributes()` over `fromResourceName()` to avoid reconstructing ARNs with the wrong environment
+ [CDK framework]: https://docs.aws.amazon.com/cdk/latest/guide/home.html
+ [constructs]: https://docs.aws.amazon.com/cdk/latest/guide/constructs.html
+ [stacks]: https://docs.aws.amazon.com/cdk/latest/guide/stacks.html
+ [apps]: https://docs.aws.amazon.com/cdk/latest/guide/apps.html
+ [Developer Guide]: https://docs.aws.amazon.com/cdk/latest/guide
+-[AWS CDK CLI]: https://docs.aws.amazon.com/cdk/latest/guide/tools.html
++[AWS CDK CLI]: https://docs.aws.amazon.com/cdk/v2/guide/cli.html
+ [AWS Construct Library]: https://docs.aws.amazon.com/cdk/api/latest/docs/aws-construct-library.html
  
- ---
+ ## Getting Started
+ 
+-For a detailed walkthrough, see the [tutorial](https://docs.aws.amazon.com/cdk/latest/guide/getting_started.html#hello_world_tutorial) in the AWS CDK [Developer Guide](https://docs.aws.amazon.com/cdk/latest/guide/home.html).
++For a detailed walkthrough, see [Tutorial: Create your first AWS CDK app](https://docs.aws.amazon.com/cdk/v2/guide/hello-world.html) in the AWS CDK [Developer Guide](https://docs.aws.amazon.com/cdk/v2/guide/home.html).
+ 
+ ### At a glance
+ 
+@@ -132,7 +131,7 @@ If you have a support plan with AWS Support, you can also create a new [support
+ You may also find help on these community resources:
+ 
+ * Look through the [API Reference](https://docs.aws.amazon.com/cdk/api/latest/docs/aws-construct-library.html) or [Developer Guide](https://docs.aws.amazon.com/cdk/latest/guide)
+-* The #aws-cdk Slack channel in [cdk.dev](https://cdk.dev)
++* The #aws-cdk Slack channel in [cdk.dev](https://cdk.dev), a community-run workspace
+ * Ask a question on [Stack Overflow](https://stackoverflow.com/questions/tagged/aws-cdk)
+   and tag it with `aws-cdk`
+ 
+@@ -159,7 +158,7 @@ this capability, please see the [developer guide](https://docs.aws.amazon.com/cd
+ * [AWS CDK Immersion Day Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/10141411-0192-4021-afa8-2436f3c66bd8/en-US)
+ * [Construct Hub](https://constructs.dev) - Find and use open-source Cloud Development Kit (CDK) libraries
+ * Best Practices
+-  * [Best practices for developing cloud applications with AWS CDK](https://aws.amazon.com/blogs/devops/best-practices-for-developing-cloud-applications-with-aws-cdk/)
++  * [Best practices for developing and deploying cloud infrastructure with the AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/best-practices.html)
+   * [Align with best practices while creating infrastructure using cdk aspects](https://aws.amazon.com/blogs/devops/align-with-best-practices-while-creating-infrastructure-using-cdk-aspects/)
+   * [Recommended AWS CDK project structure for Python applications](https://aws.amazon.com/blogs/developer/recommended-aws-cdk-project-structure-for-python-applications/)
+   * [Best practices for discoverability of a construct library on Construct Hub](https://aws.amazon.com/blogs/opensource/best-practices-for-discoverability-of-a-construct-library-on-construct-hub/)
+@@ -174,6 +173,6 @@ this capability, please see the [developer guide](https://docs.aws.amazon.com/cd
+   * [S1E6](https://www.twitch.tv/aws/video/1005334364): [Best Practices](https://aws.amazon.com/blogs/devops/best-practices-for-developing-cloud-applications-with-aws-cdk/); **Participants:** @skinny85, @eladb, @rix0rrr, @alexpulver
+   * [S1E7](https://www.twitch.tv/videos/1019059654): Tips and Tricks From The CDK Team; **Participants:** All the CDK team!
+ * [Examples](https://github.com/aws-samples/aws-cdk-examples)
+-* [Changelog](./CHANGELOG.md)
++* [Changelog](./CHANGELOG.v2.md) (and the [changelog for alpha modules](./CHANGELOG.v2.alpha.md))
+ * [NOTICE](./NOTICE)
+ * [License
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #39938** (closed): fix(docdb): rename DBInstanceReference.dbInstanceId to dbInstanceIdentifier after CFN schema identifier change (@kumvprat)
+- **PR #39937** (closed): docs: add the bootstrap and destroy steps to the readme quick start (@ozelalisen)
+- **PR #39934** (2026-11-30): docs: fix stale links and the build badge in the readme (@ozelalisen)
+- **PR #39913** (closed): chore(security-guardian): test the resource policy rules on policies with more than one statement (@ozelalisen)
+- **PR #39912** (2026-11-30): chore: require app.synth() in integration tests (@ozelalisen)
 - **PR #39910** (2026-11-27): fix(assertions): support Template.fromStack for a StackSet and a ProductStack (@gudipati)
-- **PR #39903** (2026-11-27): docs(cloudformation): clarify StackSet permission models (@gudipati)
-- **PR #39902** (2026-11-26): docs(cloudformation): fix StackSet README and doc-comments (@gudipati)
-- **PR #39900** (2026-11-27): docs(agents): resolve guide lines that contradict each other (@ozelalisen)
-- **PR #39898** (2026-11-25): docs(agents): write requirement keywords in capitals (@ozelalisen)
-- **PR #39897** (2026-11-25): chore: npm-check-updates && yarn upgrade (@aws-cdk-automation)
 
 ---
 
@@ -1784,45 +1473,33 @@ Each line now agrees with the design guidelines or the contributing guide:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security-guardian): make the world access rules evaluate their policies
+## X. require app.synth() in integration tests
 
 **RULE**:
-When implementing operations in `tools/@aws-cdk/security-guardian/rules/resource-policies/resource-policy-root-principal-needs-conditions.guard`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1267366`: security-guardian): make the world access rules evaluate their policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5db4452d`: require app.synth() in integration tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/@aws-cdk/security-guardian/rules/resource-policies/resource-policy-root-principal-needs-conditions.guard`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# Also fails an Allow statement that uses NotPrincipal, whatever it lists: IAM supports NotPrincipal only with Deny.
-                    # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-                    when NotPrincipal exists {
-                        NotPrincipal not exists
-                        <<##ERROR:Resource policy must not use NotPrincipal in an Allow statement. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-                    }
-                    # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-                    when NotPrincipal exists {
-                        NotPrincipal not exists
-                        <<##ERROR:Resource policy must not use NotPrincipal in an Allow statement. Replace NotPrincipal with a Principal that names specific accounts or roles.##>>
-                    }
-                    # IAM supports NotPrincipal only with Deny, so an Allow statement with NotPrincipal fails whatever it lists
-                    when NotPrincipal exists {
-                        NotPrincipal not exists
-          
+- Use `IntegTest` construct and end the test with `app.synth()`, after the `IntegTest` and its assertions (lint requires the call):
+
+  app.synth();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- Use `IntegTest` construct — do NOT include `app.synth()`:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1267366` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5db4452d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

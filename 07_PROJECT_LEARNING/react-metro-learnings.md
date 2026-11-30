@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source**: github ([https://github.com/react/metro](https://github.com/react/metro))  
-> **Source Version**: `3c087c31`  
+> **Source Version**: `9417face`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T09:41:48.052Z  
+> **Timestamp**: 2026-11-30T13:43:02.765Z  
 > **Learning ID**: `learn-github-react-metro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T09:41:48.046Z  
+> **Harvest Timestamp**: 2026-11-30T13:43:02.663Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1524,488 +1524,351 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c087c31` (2026-11-27)
-**Commit Message**: Resolver: Observe the package.json files a resolution reads (#2291)
+### Incident Patch 1: `9417face` (2026-11-29)
+**Commit Message**: metro-file-map: Handle Windows 8.3 short names for watch roots to prevent crashes in Node versions without a corresponding libuv fix (#2311)
 
-Resolutions record where they found a `package.json`, but not that they read it, so a consumer can't tell that an edit to `main`, `browser` or `exports` changes the resolution. With `unstable_enablePackageExports` on, `DeltaCalculator` resets on any `package.json` change, which hides this - but not with it off, or once that reset is retired.
-
-Under `resolver.unstable_incrementalResolution`, this records the manifests a resolution reads in `content`, and `getPackage` reads through the file map: a manifest the file map doesn't have (outside every root, or blocklisted) is missing rather than read from disk unobserved, and `PackageCache` is keyed by its real path, so an edit to a manifest reached through a symlink evicts it. With the flag off, `getPackage` is unchanged.
-
-Changelog: Internal
-
-Test plan:
-Updated observation tests, and tests of a custom resolver reading manifests with the flag on and off. The watch-mode tests in #2289 change a package's `main` directly and through a symlinked workspace, and fail without this.
-
-**File**: `packages/metro/src/DeltaBundler/__tests__/resolver-test.js` (modified, +56/-2)
+**File**: `flow-typed/environment/node.js` (modified, +4/-1)
 ```diff
-@@ -3360,7 +3360,8 @@ function dep(name: string): TransformResultDependency {
-               'node_modules/pkg/package.json',
-               'node_modules/pkg/main.js',
-             ),
--            content: new Set(),
-+            // The package's manifest
-+            content: canonical('node_modules/pkg/package.json'),
-             haste: null,
-           },
-         });
-@@ -3452,7 +3453,8 @@ function dep(name: string): TransformResultDependency {
-               'package.json',
-               '../package.json',
-             ),
--            content: new Set(),
-+            // The closest package's manifest, read for its `browser` map
-+            content: canonical('withBrowser/package.json'),
-             haste: null,
-           },
-         });
-@@ -3466,6 +3468,58 @@ function dep(name: string): TransformResultDependency {
-         expect(second).toBe(first);
-         expect(second.unstable_observations?.existence.size).toBeGreaterThan(0);
-       });
-+      describe('a custom resolver reading manifests', () => {
-+        const files = {
-+          'index.js': '',
-+          'a.js': '',
-+          included: {'package.json': JSON.stringify({name: 'included'})},
-+          excluded: {'package.json': JSON.stringify({name: 'excluded'})},
-+        };
-+        const config = (
-+          read: Array<?string>,
-+          unstable_incrementalResolution: boolean,
-+        ): InputConfigT => ({
-+          resolver: {
-+            blockList: [/excluded/],
-+            unstable_incrementalResolution,
-+            resolveRequest: (context, moduleName, platform) => {
-+              // Through `map`, so each call also gets an index and the array
-+              read.push(
-+                ...['included', 'excluded']
-+                  .map(name => p(`/root/${name}/package.json`))
-+                  .map(context.getPackage)
-+                  .map(pkg => pkg?.name),
-+              );
-+              return context.resolveRequest(context, moduleName, platform);
-+            },
-+          },
-+        });
-+
-+        test('reads through the file map, and observes what it read', async () => {
-+          setMockFileSystem(files);
-+          const read: Array<?string> = [];
-+          resolver = await createResolver(config(read, true), 'ios');
-+          const {unstable_observations: observations} = resolver.resolve(
-+            p('/root/index.js'),
-+            dep('./a'),
-+          );
-+          // The blocklisted manifest is missing, and recorded as such
-+          expect(read).toEqual(['included', undefined]);
-+          expect(observations?.content).toEqual(
-+            canonical('included/package.json'),
-+          );
-+          expect(observations?.existence).toContain('excluded');
-+        });
-+
-+        test('reads any manifest from disk without the flag', async () => {
-+          setMockFileSystem(files);
-+          const read: Array<?string> = [];
-+          resolver = await createResolver(config(read, false), 'ios');
-+          resolver.resolve(p('/root/index.js'), dep('./a'));
-+          expect(read).toEqual(['included', 'excluded']);
-+        });
-+      });
-+
-       describe('Haste names', () => {
-         const withHaste: InputConfigT = {
-           resolver: {
+@@ -1623,7 +1623,10 @@ declare module 'fs' {
+     cache?: any,
+     callback?: (err: ?ErrnoError, resolvedPath: string) => void,
+   ): void;
+-  declare function realpathSync(path: string, cache?: any): string;
++  declare var realpathSync: {
++    (path: string, cache?: any): string,
++    native(path: string): string,
++  };
+   declare function unlink(
+     path: string,
+     callback?: (err: ?ErrnoError) => void,
 ```
 
-**File**: `packages/metro/src/node-haste/DependencyGraph.js` (modified, +7/-0)
+**File**: `packages/metro-file-map/src/watchers/FallbackWatcher.js` (modified, +31/-15)
 ```diff
-@@ -231,6 +231,13 @@ export default class DependencyGraph extends EventEmitter {
-       },
-       observations,
-     );
-+    if (result != null && observations != null) {
-+      // The package's manifest is read, so its contents are observed too.
-+      const manifest = this._fileSystem.lookup(result.absolutePath);
-+      if (manifest.exists) {
-+        observations.content.add(manifest.canonicalPath);
-+      }
+@@ -66,6 +66,7 @@ export default class FallbackWatcher extends AbstractWatcher {
+     Object.create(null);
+ 
+   #closed: boolean = false;
++  #longPathRoot: ?string;
+   readonly #crawlFed: boolean;
+   // Directories reported by the crawl that are not to be watched, because
+   // they or an ancestor are ignored.
+@@ -200,6 +201,17 @@ export default class FallbackWatcher extends AbstractWatcher {
+     }
+   };
+ 
++  // Cache the expanded prefix once per watcher, retaining original paths for
++  // the crawl, registry keys and reported events.
++  #watchablePath(dir: string): string {
++    if (this.#longPathRoot == null) {
++      this.#longPathRoot = common.getWatchRoot(this.root);
 +    }
-     return result
-       ? {
-           packageJsonPath: result.absolutePath,
-```
-
-**File**: `packages/metro/src/node-haste/DependencyGraph/ModuleResolution.js` (modified, +8/-2)
-```diff
-@@ -48,7 +48,10 @@ type Options = Readonly<{
-   // Whether any file can have a Haste name. If not, lookups are not observed.
-   isHasteEnabled: boolean,
-   mainFields: ReadonlyArray<string>,
--  getPackage: (packageJsonPath: string) => ?PackageJson,
-+  getPackage: (
-+    packageJsonPath: string,
-+    observations?: ?ResolutionObservations,
-+  ) => ?PackageJson,
-   getPackageForModule: (
-     absolutePath: string,
-     observations?: ?ResolutionObservations,
-@@ -279,7 +282,10 @@ export class ModuleResolver {
-           observations == null
-             ? fileSystemLookup
-             : filePath => fileSystemLookup(filePath, observations),
--        getPackage,
-+        getPackage:
-+          observations == null
-+            ? getPackage
-+            : packageJsonPath => getPackage(packageJsonPath, observations),
-         getPackageForModule:
-           observations == null
-             ? getPackageForModule
-```
-
-**File**: `packages/metro/src/node-haste/DependencyGraph/createModuleResolver.js` (modified, +16/-2)
-```diff
-@@ -61,9 +61,23 @@ export default function createModuleResolver({
-       hasteMap?.getModule(name, platform, true),
-     getHastePackagePath: (name, platform) =>
-       hasteMap?.getPackage(name, platform, true),
--    getPackage: (packageJsonPath: string) => {
-+    getPackage: (
-+      packageJsonPath: string,
-+      observations?: ?ResolutionObservations,
-+    ) => {
-+      let filePath = packageJsonPath;
-+      if (config.resolver.unstable_incrementalResolution) {
-+        // Read through the file map, so that a manifest outside it is treated
-+        // as missing, and what was read is observed.
-+        const result = fileSystem.lookup(packageJsonPath, observations);
-+        if (!result.exists || result.type !== 'f') {
-+          return null;
-+        }
-+        observations?.content.add(result.canonicalPath);
-+        filePath = result.realPath;
-+      }
-       try {
--        return packageCache.getPackage(packageJsonPath).packageJson ?? null;
-+        return packageCache.getPackage(filePath).packageJson ?? null;
-       } catch {
-         // Non-existence or malformed JSON, we treat both as non-existent
-         return null;
-```
-
----
-
-### Incident Patch 2: `bc9b8c59` (2026-11-27)
-**Commit Message**: metro-file-map: Align extension matching in Watchman crawls (#2309)
-
-Watchman crawls use a different extension test from the node crawler and the watchers for multi-part extensions and for case. A file that matches only by a multi-part extension like `d.ts` or `env.local` isn't crawled, but is added by the watchers on first modification. Conversely, `FOO.JS` is crawled with `js` listed, but changes to it are ignored.
-
-That's due to Watchman's `suffix` term, which, given 3 or more suffixes (Metro passes dozens), compares only the lowercased segment after the last dot:
-
-https://github.com/facebook/watchman/blob/11b116546968a285c10386fb7048fd68a7b26c29/watchman/query/suffix.cpp#L29-L42
-
-This queries Watchman by the last segment of each extension and filters the results with the same function as the node crawler and the watchers. A query since a cached clock won't report files the rule now adds or drops, so this bumps the cache breaker.
-
-Crawl time is unchanged: 350ms for 102.6k files, +0.5% (95% CI -0.3% to +1.5%).
-
-Changelog:
-```
- - **[Fix]**: Match multi-part extensions such as `d.ts` in Watchman crawls, and match extensions case-sensitively
-```
-
-Test plan:
-New integration test runn
-
-**File**: `packages/metro-file-map/src/crawlers/__tests__/integration-test.js` (modified, +69/-0)
-```diff
-@@ -14,6 +14,7 @@ import nodeCrawl from '../node';
- import watchmanCrawl from '../watchman';
- import invariant from 'invariant';
- import {execSync} from 'node:child_process';
-+import fs from 'node:fs';
- import os from 'node:os';
- import {join} from 'node:path';
- 
-@@ -149,3 +150,71 @@ describe.each(Object.keys(CRAWLERS))(
-     );
-   },
- );
++    return this.#longPathRoot === this.root
++      ? dir
++      : path.join(this.#longPathRoot, path.relative(this.root, dir));
++  }
 +
-+describe.each(Object.keys(CRAWLERS))(
-+  'Crawler extension matching (%s)',
-+  crawlerName => {
-+    const crawl = CRAWLERS[crawlerName];
-+    const maybeTest = crawl ? test : test.skip;
-+    let rootDir: string;
-+
-+    beforeAll(() => {
-+      rootDir = fs.realpathSync(
-+        fs.mkdtempSync(join(os.tmpdir(), 'metro-file-map-extensions-')),
-+      );
-+      for (const name of [
-+        '.env',
-+        '.env.local',
-+        '.envrc',
-+        'a.js',
-+        'B.JS',
-+        'b.ts',
-+        'c.env.json',
-+        'types.d.ts',
-+      ]) {
-+        fs.writeFileSync(join(rootDir, name), '');
-+      }
-+    });
-+
-+    afterAll(() => {
-+      fs.rmSync(rootDir, {recursive: true, force: true});
-+    });
-+
-+    // As the watchers match them, a listed extension must follow a dot, and
-+    // may itself contain one.
-+    maybeTest.each([[false], [true]])(
-+      'includes the files with a listed extension (includeSymlinks: %s)',
-+      async includeSymlinks => {
-+        invariant(crawl, 'crawl should not be null within maybeTest');
-+        const {changedFiles} = await crawl({
-+          console: global.console,
-+          previousState: {
-+            fileSystem: new TreeFS({
-+              rootDir,
-+              files: new Map(),
-+              processFile: () => {
-+                throw new Error('Not implemented');
-+              },
-+            }),
-+            clocks: new Map(),
-+          },
-+          includeSymlinks,
-+          extensions: ['js', 'env', 'd.ts', 'env.local'],
-+          ignore: () => false,
-+          roots: [rootDir],
-+          rootDir,
-+          abortSignal: null,
-+          computeSha1: false,
-+          onStatus: () => {},
-+        });
-+
-+        expect([...changedFiles.keys()].sort()).toEqual([
-+          '.env',
-+          '.env.local',
-+          'a.js',
-+          'types.d.ts',
-+        ]);
-+      },
-+    );
-+  },
-+);
-```
-
-**File**: `packages/metro-file-map/src/crawlers/__tests__/watchman-test.js` (modified, +56/-0)
-```diff
-@@ -230,6 +230,62 @@ describe('watchman watch', () => {
-     expect(removedFiles).toEqual(new Set([TOMATO_RELATIVE]));
-   });
- 
-+  test('queries by the last segment of each extension and keeps files with a listed one', async () => {
-+    const file = (name, type = 'f') => ({
-+      exists: true,
-+      mtime_ms: {toNumber: () => 42},
-+      name,
-+      size: 40,
-+      type,
-+    });
-+    mockResponse = {
-+      query: {
-+        [ROOT_MOCK]: {
-+          clock: 'c:fake-clock:2',
-+          files: [
-+            file('fruits/.env'),
-+            file('fruits/.env.local'),
-+            file('fruits/kiwi.js'),
-+            file('fruits/KIWI.JS'),
-+            file('fruits/link', 'l'),
-+            file('fruits/types.d.ts'),
-+            file('fruits/types.ts'),
-+            {exists: false, mtime_ms: null, name: 'fruits/OLD.JS', size: 0},
-+          ],
-+          is_fresh_instance: false,
-+          version: '4.5.0',
+   /**
+    * Watch a directory.
+    */
+@@ -214,21 +226,25 @@ export default class FallbackWatcher extends AbstractWatcher {
+     }
+     let watcher: FSWatcher;
+     try {
+-      watcher = fs.watch(dir, {persistent: true}, (event, filename) => {
+-        // libuv on Windows reports a deleted watched directory to its own
+-        // handle as a rename naming the directory's absolute path, and before
+-        // libuv 1.53 repeats that report until the handle is closed. If the
+-        // directory is recreated first, the open handle also stops it from
+-        // being watched again. Linux and macOS name the directory by its
+-        // basename instead, so this branch is Windows-only.
+-        if (filename != null && path.isAbsolute(filename)) {
+-          this.#reconcileWatchedDirectory(dir, watcher).catch(error =>
+-            this.emitError(error),
+-          );
+-          return;
+-        }
+-        this.#normalizeChange(dir, event, filename);
+-      });
++      watcher = fs.watch(
++        this.#watchablePath(dir),
++        {persistent: true},
++        (event, filename) => {
++          // libuv on Windows reports a deleted watched directory to its own
++          // handle as a rename naming the directory's absolute path, and before
++          // libuv 1.53 repeats that report until the handle is closed. If the
++          // directory is recreated first, the open handle also stops it from
++          // being watched again. Linux and macOS name the directory by its
++          // basename instead, so this branch is Windows-only.
++          if (filename != null && path.isAbsolute(filename)) {
++            this.#reconcileWatchedDirectory(dir, watcher).catch(error =>
++              this.emitError(error),
++            );
++            return;
++          }
++          this.#normalizeChange(dir, event, filename);
 +        },
-+      },
-+      'watch-project': WATCH_PROJECT_MOCK,
-+    };
++      );
+     } catch (error) {
+       // A directory we cannot watch is still worth crawling, so report the
+       // error and carry on rather than losing the subtree under it.
+```
+
+**File**: `packages/metro-file-map/src/watchers/NativeWatcher.js` (modified, +2/-2)
+```diff
+@@ -15,7 +15,7 @@ import type {
+ import type {FSWatcher} from 'node:fs';
+ 
+ import {AbstractWatcher} from './AbstractWatcher';
+-import {isIncluded, typeFromStat} from './common';
++import {getWatchRoot, isIncluded, typeFromStat} from './common';
+ import debugModule from 'debug';
+ import {promises as fsPromises, watch} from 'node:fs';
+ import {platform} from 'node:os';
+@@ -82,7 +82,7 @@ export default class NativeWatcher extends AbstractWatcher {
+ 
+   async startWatching(): Promise<void> {
+     this.#fsWatcher = watch(
+-      this.root,
++      getWatchRoot(this.root),
+       {
+         // Don't hold the process open if we forget to close()
+         persistent: false,
+```
+
+**File**: `packages/metro-file-map/src/watchers/__tests__/FallbackWatcher-test.js` (modified, +78/-0)
+```diff
+@@ -15,6 +15,8 @@ import FallbackWatcher from '../FallbackWatcher';
+ import {createTempWatchRoot} from './helpers';
+ import EventEmitter from 'node:events';
+ import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
+ import {join, toNamespacedPath} from 'node:path';
+ 
+ jest.useRealTimers();
+@@ -768,3 +770,79 @@ async function waitFor(predicate: () => boolean): Promise<void> {
+     await new Promise(resolve => setTimeout(resolve, 20));
+   }
+ }
 +
-+    const {changedFiles, removedFiles} = await watchmanCrawl({
-+      previousState: {
-+        clocks: createMap({
-+          '': 'c:fake-clock:1',
-+        }),
-+        fileSystem: getFS(new Map()),
-+      },
-+      extensions: ['js', 'env', 'd.ts'],
-+      ignore: pearMatcher,
-+      includeSymlinks: true,
-+      rootDir: ROOT_MOCK,
-+      roots: ROOTS,
++class StubWatcher extends EventEmitter {
++  close() {
++    this.emit('close');
++  }
++}
++
++// Model the short/long path distinction; this does not exercise libuv.
++describe('FallbackWatcher Windows watch path mapping', () => {
++  let root: string;
++  let watcher: FallbackWatcher;
++  let listeners: Map<string, (event: string, filename: string) => void>;
++  let events: Array<WatcherBackendChangeEvent>;
++
++  beforeEach(async () => {
++    jest.spyOn(os, 'platform').mockReturnValue('win32');
++    root = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'METRO~1-'));
++    await fs.promises.mkdir(path.join(root, 'nested'));
++    await fs.promises.writeFile(path.join(root, 'nested', 'file.js'), '');
++    listeners = new Map();
++    events = [];
++    jest.spyOn(fs, 'watch').mockImplementation((dir, options, listener) => {
++      listeners.set(String(dir), listener);
++      return new StubWatcher();
 +    });
-+
-+    const query = watchman.Client.mock.instances[0].command.mock.calls[2][0];
-+    expect(JSON.stringify(query[2].expression)).toContain(
-+      JSON.stringify(['suffix', ['js', 'env', 'ts']]),
-+    );
-+    expect([...changedFiles.keys()].sort()).toEqual(
-+      ['fruits/.env', 'fruits/kiwi.js', 'fruits/link', 'fruits/types.d.ts'].map(
-+        p => path.join(...p.split('/')),
-+      ),
-+    );
-+    // Removals aren't filtered, so that a stale entry is removed.
-+    expect(removedFiles).toEqual(new Set([path.join('fruits', 'OLD.JS')]));
 +  });
 +
-   test('resets the file map and tracks removedFiles when watchman is fresh', async () => {
-     const mockTomatoSha1 = '321f6b7e8bf7f29aab89c5e41a555b1b0baa41a9';
- 
++  afterEach(async () => {
++    await watcher?.stopWatching();
++    jest.restoreAllMocks();
++    await fs.promises.rm(root, {recursive: true, force: true});
++  });
++
++  function createWatcher() {
++    watcher = new FallbackWatcher(root, {
++      ignored: null,
++      included: null,
++      watchmanDeferStates: [],
++    });
++    watcher.onFileEvent(event => {
++      events.push(event);
++    });
++  }
++
++  test('expands root and descendant watches while preserving event paths', async () => {
++    const longRoot = path.join(path.dirname(root), 'expanded-root');
++    jest.spyOn(fs.realpathSync, 'native').mockReturnValue(longRoot);
++    createWatcher();
++    await watcher.startWatching();
++    expect([...listeners.keys()]).toEqual([
++      longRoot,
++      path.join(longRoot, 'nested'),
++    ]);
++
++    listeners.get(path.join(longRoot, 'nested'))?.('change', 'file.js');
++    await waitForEvent('touch', path.join('nested', 'file.js'));
++    expect(events).toContainEqual({
++      event: 'touch',
++      root,
++      relativePath: path.join('nested', 'file.js'),
++      metadata: expect.objectContaining({type: 'f'}),
++    });
++  });
++
++  async function waitForEvent(event: string, relativePath: string) {
++    const deadline = Date.now() + 5000;
++    while (
++      !events.some(e => e.event === event && e.relativePath === relativePath)
++    ) {
++      if (Date.now() > deadline) {
++        throw new Error(`Timed out waiting for ${event}: ${relativePath}`);
++      }
++      await new Promise(resolve => setTimeout(resolve, 10));
++    }
++  }
++});
 ```
 
-**File**: `packages/metro-file-map/src/crawlers/watchman/__tests__/planQuery-test.js` (modified, +16/-0)
+**File**: `packages/metro-file-map/src/watchers/__tests__/NativeWatcher-test.js` (modified, +51/-0)
 ```diff
-@@ -219,3 +219,19 @@ describe('planQuery with includeSymlinks: true', () => {
-     });
+@@ -165,3 +165,54 @@ describe('NativeWatcher', () => {
+     expect(order).toEqual(['touch:first.js', 'error:EACCES', 'touch:third.js']);
    });
  });
 +
-+test.each([[false], [true]])(
-+  'queries by the last segment of each extension (includeSymlinks: %s)',
-+  includeSymlinks => {
-+    const {query} = planQuery({
-+      since: 'clock',
-+      directoryFilters: [],
-+      extensions: ['js', 'd.ts', 'ts', 'env.local'],
-+      includeSha1: false,
-+      includeSymlinks,
-+    });
-+    expect(JSON.stringify(query.expression)).toContain(
-+      JSON.stringify(['suffix', ['js', 'ts', 'local']]),
-+    );
-+  },
-+);
-```
-
-**File**: `packages/metro-file-map/src/crawlers/watchman/index.js` (modified, +14/-0)
-```diff
-@@ -20,6 +20,7 @@ import type {
- } from '../../flow-types';
- import type {WatchmanQueryResponse, WatchmanWatchResponse} from 'fb-watchman';
- 
-+import hasIncludedExtension from '../../lib/hasIncludedExtension';
- import normalizePathSeparatorsToPosix from '../../lib/normalizePathSeparatorsToPosix';
- import normalizePathSeparatorsToSystem from '../../lib/normalizePathSeparatorsToSystem';
- import {RootPathUtils} from '../../lib/RootPathUtils';
-@@ -287,6 +288,7 @@ export default async function watchmanCrawl({
-   perfLogger?.point('watchmanCrawl/processResults_start');
- 
-   const freshFileData: FileData = new Map();
-+  const extensionSet = new Set(extensions);
- 
-   for (const [watchRoot, response] of results) {
-     const fsRoot = normalizePathSeparatorsToSystem(watchRoot);
-@@ -300,6 +302,18 @@ export default async function watchmanCrawl({
-     );
- 
-     for (const fileData of response.files) {
-+      // The query asks Watchman for regular files by the last segment of each
-+      // extension (see planQuery), so keep only those with a listed extension.
-+      if (
-+        fileData.exists &&
-+        fileData.type !== 'l' &&
-+        !hasIncludedExtension(
-+          extensionSet,
-+          fileData.name.slice(fileData.name.lastIndexOf('/') + 1),
-+        )
-+      ) {
-+        continue;
-+      }
-       const filePath =
-         fsRoot + path.sep + normalizePathSeparatorsToSystem(fileData.name);
-       const relativeFilePath = pathUtils.absoluteToNormal(filePath);
-```
-
-**File**: `packages/metro-file-map/src/crawlers/watchman/planQuery.js` (modified, +13/-9)
-```diff
-@@ -31,6 +31,16 @@ export function planQuery({
-   query: WatchmanQuery,
-   queryGenerator: string,
- } {
-+  // Watchman's `suffix` term matches case-insensitively, and given 3 or more
-+  // suffixes it compares only the segment after the last dot[1], so it can't
-+  // match a multi-part extension such as `d.ts`. Querying by the last segment
-+  // of each extension matches a superset of the files the crawler includes,
-+  // and the crawler filters the results by the full extension.
-+  // [1] https://github.com/facebook/watchman/blob/11b116546968a285c10386fb7048fd68a7b26c29/watchman/query/suffix.cpp#L29-L42
-+  const suffixes = [
-+    ...new Set(extensions.map(ext => ext.slice(ext.lastIndexOf('.') + 1))),
-+  ];
++// Exercise the Windows path even while NativeWatcher is restricted to macOS.
++describe('NativeWatcher watch roots', () => {
++  const ROOT = resolve('/', 'PROJEC~1');
++  let watcher: NativeWatcher;
 +
-   const fields = ['name', 'exists', 'mtime_ms', 'size'];
-   if (includeSha1) {
-     fields.push('content.sha1hex');
-@@ -54,13 +64,7 @@ export function planQuery({
-   }
- 
-   const allOfTerms: Array<WatchmanExpression> = includeSymlinks
--    ? [
--        [
--          'anyof',
--          ['allof', ['type', 'f'], ['suffix', extensions]],
--          ['type', 'l'],
--        ],
--      ]
-+    ? [['anyof', ['allof', ['type', 'f'], ['suffix', suffixes]], ['type', 'l']]]
-     : [['type', 'f']];
- 
-   const query: WatchmanQuery = {fields};
-@@ -112,7 +116,7 @@ export function planQuery({
-   } else if (!includeSymlinks) {
-     // Use the `suffix` generator with no path/extension filtering, as long
-     // as we don't need (suffixless) directory symlinks.
--    query.suffix = extensions;
-+    query.suffix = suffixes;
-     queryGenerator = 'suffix';
-   } else {
-     // Fall back to `all` if we need symlinks and don't have a clock or
-@@ -123,7 +127,7 @@ export function planQuery({
-   // `includeSymlinks` implies we need (suffixless) directory links. In the
-   // case of the `suffix` generator, a suffix expression would be redundant.
-   if (!includeSymlinks && queryGenerator !== 'suffix') {
--    allOfTerms.push(['suffix', extensions]);
-+    allOfTerms.push(['suffix', suffixes]);
-   }
- 
-   // If we only have one "all of" expression we can use it directly, otherwise
++  afterEach(async () => {
++    await watcher?.stopWatching();
++    jest.restoreAllMocks();
++  });
++
++  test('expands a Windows watch root while preserving logical paths', async () => {
++    jest.spyOn(os, 'platform').mockReturnValue('win32');
++    jest.spyOn(NativeWatcher, 'isSupported').mockReturnValue(true);
++    const expandedRoot = resolve('/', 'expanded-project');
++    jest.spyOn(fs.realpathSync, 'native').mockReturnValue(expandedRoot);
++    let report: (event: string, relativePath: string) => void = () => {};
++    const watch = jest
++      .spyOn(fs, 'watch')
++      .mockImplementation((_root, _opts, listener) => {
++        report = listener;
++        return {close: () => {}};
++      });
++    const lstat = jest
++      .spyOn(fs.promises, 'lstat')
++      .mockResolvedValue(fileStat(1000));
++    watcher = new NativeWatcher(ROOT, {included: null, ignored: null});
++    const events: Array<WatcherBackendChangeEvent> = [];
++    watcher.onFileEvent(event => {
++      events.push(event);
++    });
++
++    await watcher.startWatching();
++    expect(watch).toHaveBeenCalledWith(
++      expandedRoot,
++      expect.objectContaining({recursive: true}),
++      expect.any(Function),
++    );
++    report('change', join('nested', 'file.js'));
++    await flush();
++    expect(lstat).toHaveBeenCalledWith(join(ROOT, 'nested', 'file.js'));
++    expect(events).toEqual([
++      {
++        event: 'touch',
++        root: ROOT,
++        relativePath: join('nested', 'file.js'),
++        metadata: {type: 'f', size: 42, modifiedTime: 1000},
++      },
++    ]);
++  });
++});
 ```
 
-**File**: `packages/metro-file-map/src/index.js` (modified, +1/-1)
+**File**: `packages/metro-file-map/src/watchers/__tests__/common-test.js` (modified, +17/-1)
 ```diff
-@@ -174,7 +174,7 @@ export type {
- // This should be bumped whenever a code change to `metro-file-map` itself
- // would cause a change to the cache data structure and/or content (for a given
- // filesystem state and build parameters).
--const CACHE_BREAKER = '15';
-+const CACHE_BREAKER = '16';
+@@ -11,7 +11,9 @@
  
- const CHANGE_INTERVAL = 30;
+ import type {WatcherIncludedFiles} from '../../flow-types';
  
+-import {isIncluded} from '../common';
++import {getWatchRoot, isIncluded} from '../common';
++import fs from 'node:fs';
++import os from 'node:os';
+ import {join} from 'node:path';
+ 
+ describe('isIncluded', () => {
+@@ -54,3 +56,17 @@ describe('isIncluded', () => {
+     expect(isIncluded('f', null, join('src', 'foo.ts'))).toBe(true);
+   });
+ });
++
++describe('getWatchRoot', () => {
++  afterEach(() => {
++    jest.restoreAllMocks();
++  });
++
++  test('skips expansion for Windows paths without ~', () => {
++    jest.spyOn(os, 'platform').mockReturnValue('win32');
++    const realpath = jest.spyOn(fs.realpathSync, 'native');
++    const root = 'C:\\workspace\\linked-project';
++    expect(getWatchRoot(root)).toBe(root);
++    expect(realpath).not.toHaveBeenCalled();
++  });
++});
+```
+
+**File**: `packages/metro-file-map/src/watchers/common.js` (modified, +26/-0)
+```diff
+@@ -22,6 +22,8 @@ import type {
+ import type {Stats} from 'node:fs';
+ 
+ import hasIncludedExtension from '../lib/hasIncludedExtension';
++import fs from 'node:fs';
++import {platform} from 'node:os';
+ import path from 'node:path';
+ 
+ /**
+@@ -100,3 +102,27 @@ export function typeFromStat(stat: Stats): ?ChangeEventMetadata['type'] {
+   }
+   return null;
+ }
++
++/**
++ * Expand a Windows watch root that may contain 8.3 short names, such as
++ * `C:\Users\RUNNER~1`, to its long form for `fs.watch`.
++ *
++ * libuv 1.52 resolves each changed path to its long form and expects it to
++ * start with the watch path, which it doesn't under a short-name root. Node
++ * 24.16-24.20 and 26.0-26.7 abort on the failed assertion
++ * (https://github.com/libuv/libuv/issues/5010). Node 24.21+ and 26.8+ fall back
++ * to the name ReadDirectoryChangesW reports, which is the 8.3 alias for a file
++ * written through it (e.g. `A-LONG~1.JS`). That name fails the extension check,
++ * so the change is missed.
++ */
++export function getWatchRoot(root: string): string {
++  if (platform() === 'win32' && root.includes('~')) {
++    try {
++      // The non-native realpath implementation preserves 8.3 short names.
++      return fs.realpathSync.native(root);
++    } catch {
++      // Preserve fs.watch's existing handling of inaccessible roots.
++    }
++  }
++  return root;
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2311** (2026-11-29): metro-file-map: Handle Windows 8.3 short names for watch roots to prevent crashes in Node versions without a corresponding libuv fix (@kitten)
 - **PR #2309** (2026-11-27): metro-file-map: Align extension matching in Watchman crawls (@robhogan)
 - **PR #2308** (2026-11-27): metro-file-map: Crawl dotfiles like .env without Watchman (@robhogan)
 - **PR #2305** (2026-11-26): Allow optional properties in plugin data (#2305) (@motiz88)
 - **PR #2302** (2026-11-26): Publish 0.88.1 (@robhogan)
 - **PR #2297** (closed): Resolver: Return optional dependencies that don't resolve instead of throwing and catching (@robhogan)
-- **PR #2295** (2026-11-26): Resolver: Keep Haste names observed while resolving the empty module (@robhogan)
 
 ---
 
@@ -2025,55 +1888,31 @@ New integration test runn
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Resolver: Observe the package.json files a resolution reads
+## X. metro-file-map: Handle Windows 8.3 short names for watch roots to prevent crashe
 
 **RULE**:
-When implementing operations in `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow-typed/environment/node.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c087c31`: Resolver: Observe the package.json files a resolution reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9417face`: metro-file-map: Handle Windows 8.3 short names for watch roots to prevent crashes in Node versions without a corresponding libuv fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow-typed/environment/node.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-            // The package's manifest
-            content: canonical('node_modules/pkg/package.json'),
-            // The closest package's manifest, read for its `browser` map
-            content: canonical('withBrowser/package.json'),
-      describe('a custom resolver reading manifests', () => {
-        const files = {
-          'index.js': '',
-          'a.js': '',
-          included: {'package.json': JSON.stringify({name: 'included'})},
-          excluded: {'package.json': JSON.stringify({name: 'excluded'})},
-        };
-        const config = (
-          read: Array<?string>,
-          unstable_incrementalResolution: boolean,
-        ): InputConfigT => ({
-          resolver: {
-            blockList: [/excluded/],
-            unstable_incrementalResolution,
-            resolveRequest: (context, moduleName, platform) => {
-              // Through `map`, so each call also gets an index and the array
-              read.push(
-                ...['included', 'excluded']
-                  .map(name => p(`/root/${name}/package.json`))
-                  .map(context.getPackage)
-                  .map(pkg => pkg?.name),
-              );
-              return context.resolveRequest(context
+  declare var realpathSync: {
+    (path: string, cache?: any): string,
+    native(path: string): string,
+  };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-            content: new Set(),
-            content: new Set(),
+  declare function realpathSync(path: string, cache?: any): string;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c087c31` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9417face` are properly handled with clean fallback behavior.

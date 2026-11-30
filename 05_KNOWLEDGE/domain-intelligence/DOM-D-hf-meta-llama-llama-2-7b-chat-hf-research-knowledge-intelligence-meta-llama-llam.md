@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
   "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T20:49:38.415Z",
+  "timestamp": "2026-11-30T13:43:40.129Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meta-llama/Llama-2-7b-chat-hf](https://huggingface.co/meta-llama/Llama-2-7b-chat-hf) (Revision: `hf-meta-ll`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T20:49:38.415Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T13:43:40.129Z`  
 > **Learning ID**: `learn-huggingface-meta-llama-llama-2-7b-chat-hf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/meta-llama/Llama-2-7b-chat-hf](https://huggingface.co/meta-llama/Llama-2-7b-chat-hf))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T20:49:37.481Z  
+> **Harvest Timestamp**: 2026-11-30T13:42:56.901Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 85031 downloads | 4980 likes
+- **Stars / Engagement**: 78512 downloads | 4984 likes
 
 ---
 

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T13:34:03.104Z",
-    "lastVerified": "2026-11-30T13:34:03.104Z",
+    "lastChecked": "2026-11-30T13:43:42.870Z",
+    "lastVerified": "2026-11-30T13:43:42.870Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-30T13:04:31.748Z",
+    "lastChecked": "2026-11-30T13:43:09.543Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-30T13:04:31.748Z"
+    "lastVerified": "2026-11-30T13:43:09.543Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1077,11 +1077,21 @@
     "lastVerified": "2026-11-30T03:25:03.928Z"
   },
   "rustcrypto-hashes": {
-    "name": "hashes",
+    "name": "RustCrypto/hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
-    "lastChecked": "2026-11-30T07:54:31.767Z",
-    "revisionIdentifier": "f89d6750",
-    "lastVerified": "2026-11-30T07:54:31.767Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T13:43:09.105Z",
+    "lastVerified": "2026-11-30T13:43:09.105Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rustcrypto-hashes",
+    "contentHash": "c3dbfb517c2bb9f61f222185b38c8cb79a80ec668487d87a6a2cff0cc5d93e7d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -4021,5 +4031,70 @@
     "lastChecked": "2026-11-30T13:34:00.510Z",
     "revisionIdentifier": "7b1b5f7e",
     "lastVerified": "2026-11-30T13:34:00.510Z"
+  },
+  "tokio-rs-console": {
+    "name": "console",
+    "officialUrl": "https://github.com/tokio-rs/console",
+    "lastChecked": "2026-11-30T13:42:54.413Z",
+    "revisionIdentifier": "b59758e5",
+    "lastVerified": "2026-11-30T13:42:54.413Z"
+  },
+  "hf-meta-llama-llama-2-7b-chat-hf": {
+    "name": "meta-llama/Llama-2-7b-chat-hf",
+    "officialUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T13:42:56.901Z",
+    "lastVerified": "2026-11-30T13:42:56.901Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
+    "contentHash": "cacdfcf54f63771c80198907786b1f6e3e13ff0958d0f9e09177cdf402551c5b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-metro": {
+    "name": "react/metro",
+    "officialUrl": "https://github.com/react/metro",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-11-30T13:43:02.663Z",
+    "lastVerified": "2026-11-30T13:43:02.663Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-react-metro",
+    "contentHash": "9d70e1d547c1ec004861c2835ab796e4cbb0c963131cf2bec54f9dc71e60f6af",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "aws-aws-cdk": {
+    "name": "aws/aws-cdk",
+    "officialUrl": "https://github.com/aws/aws-cdk",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-11-30T13:43:06.658Z",
+    "lastVerified": "2026-11-30T13:43:06.658Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "e5461da0eb87ff2fed9f0e973d1ead26d5a036a26ebc1e78c23afd320665c5d9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gluesql-gluesql": {
+    "name": "gluesql",
+    "officialUrl": "https://github.com/gluesql/gluesql",
+    "lastChecked": "2026-11-30T13:43:07.144Z",
+    "revisionIdentifier": "40f0b84f",
+    "lastVerified": "2026-11-30T13:43:07.144Z"
   }
 }

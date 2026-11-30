@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T13:34:05.571Z",
+  "last_updated": "2026-11-30T13:43:48.788Z",
   "total_verified_learnings": 9163,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27912,
+  "total_items": 27919,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226094,7 +226094,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "af161230f5429381b467bdc113b23a772ba8226c9bf1f07c9ad9244790d8167d",
+      "content_hash": "cacdfcf54f63771c80198907786b1f6e3e13ff0958d0f9e09177cdf402551c5b",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "promoted_rules": [],
@@ -226103,7 +226103,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T20:49:37.904Z",
+      "verified_at": "2026-11-30T13:43:39.557Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226120,9 +226120,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "a937bc4a215ea43b986fa931aaa9cc60c97035c7db99c6a0e6ffd2c9794b263d",
+      "content_hash": "0439596cc3315ab3557832493ec4e75cbe81a4ca13cdad779e32d6377bd757d3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T20:49:38.416Z"
+      "persisted_at": "2026-11-30T13:43:40.130Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -226144,9 +226144,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
       "source_version": "HEAD",
-      "content_hash": "b51b8e1a22282dba1daeb0d72f5d0dfbcc68c9f8fc25c6e2ffe19635e869c60a",
+      "content_hash": "b9f09cfa603fd40577c17d7a15fc0d5011a89ae50ab01fefca329d6902ecf07d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T20:50:19.034Z"
+      "persisted_at": "2026-11-30T13:43:43.354Z"
     },
     "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1": {
       "learning_id": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
@@ -234006,8 +234006,8 @@
       "slug": "react-metro",
       "platform": "github",
       "source_url": "https://github.com/react/metro",
-      "source_version": "3c087c31",
-      "content_hash": "ad9a91559ef32c2281e2b67e6bb978784a2fb741d4b1e67f8c6852d48761c928",
+      "source_version": "9417face",
+      "content_hash": "9d70e1d547c1ec004861c2835ab796e4cbb0c963131cf2bec54f9dc71e60f6af",
       "dossier_path": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "promoted_rules": [
@@ -234045,6 +234045,11 @@
           "number": 11230,
           "title": "Observe the package.json files a resolution reads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11371,
+          "title": "Handle Windows 8.3 short names for watch roots to prevent crashe",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234052,7 +234057,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T09:41:49.171Z",
+      "verified_at": "2026-11-30T13:43:03.820Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234094,10 +234099,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "repository": "react/metro",
-      "source_version": "3c087c31",
-      "content_hash": "5a0f243591047c4b40dad06c595b4afbf590a9429f8c9266c07eec4bacbb8213",
+      "source_version": "9417face",
+      "content_hash": "7a0636f5cace260afaa0c766006a88221264ed1d3dd96566665ef97f8ce67378",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T09:41:49.959Z"
+      "persisted_at": "2026-11-30T13:43:04.650Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro",
@@ -234106,10 +234111,10 @@
       "relative_path": "08_VERIFICATION/react-metro-verification-protocol-empirical-defect-shield-for-react-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/metro",
       "repository": "react/metro",
-      "source_version": "3c087c31",
-      "content_hash": "4ddb22570833d925f6346f4833fc1bcb9ab231f3e9baba9a28e20de58a92035a",
+      "source_version": "9417face",
+      "content_hash": "3a6051b1c7b46267eb99cf0863ee878ce2d07f50b81927fda4db5fcfa8ab8c9d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T09:41:50.190Z"
+      "persisted_at": "2026-11-30T13:43:04.890Z"
     },
     "learn-huggingface-google-vit-base-patch16-224": {
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
@@ -234208,9 +234213,9 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "e59f6885e2de78393b92957c3cdfea9e669d42d0c7d62db94204aaa751c9ebfd",
+      "content_hash": "2e94d55b561e84aa82e52b2c316ad5802049570da37544f4e9a1b8e59949f122",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T09:42:37.100Z"
+      "persisted_at": "2026-11-30T13:43:44.592Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings",
@@ -234220,9 +234225,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-metro-learnings",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "80e8d66bee6e15a6ab23a25653dbdbd9b4570c5e9f1a79204873d05c5eefe131",
+      "content_hash": "72c2e84e57f9892d5e9c37b1192d19d5fea46ffbe425789e0c24c76c0dd35f9b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T09:42:37.364Z"
+      "persisted_at": "2026-11-30T13:43:44.817Z"
     },
     "candidate_directive-clippy-unnecessary-to-owned": {
       "item_id": "candidate_directive-clippy-unnecessary-to-owned",
@@ -240695,8 +240700,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "f6d320a1",
-      "content_hash": "e76645c8a57353f789c4d23c2f8b3079714822e5c3f362a49aad7a23bb2a23c2",
+      "source_version": "5db4452d",
+      "content_hash": "e5461da0eb87ff2fed9f0e973d1ead26d5a036a26ebc1e78c23afd320665c5d9",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -240754,6 +240759,11 @@
           "number": 11046,
           "title": "make the world access rules evaluate their policies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11372,
+          "title": "require app.synth() in integration tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240761,7 +240771,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T05:46:46.961Z",
+      "verified_at": "2026-11-30T13:43:07.759Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240803,10 +240813,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "f6d320a1",
-      "content_hash": "8cc8ca772bc547af5f14ff96b8a8ad4a684f9923e04bae2844dbbdcb9e99f126",
+      "source_version": "5db4452d",
+      "content_hash": "6c120058f3ff06d745fafe43f9706ba011f608e5f5bb905b61af296a0a409a37",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T05:46:47.958Z"
+      "persisted_at": "2026-11-30T13:43:08.545Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -240815,10 +240825,10 @@
       "relative_path": "08_VERIFICATION/aws-aws-cdk-verification-protocol-empirical-defect-shield-for-aws-aws-cdk.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws/aws-cdk",
       "repository": "aws/aws-cdk",
-      "source_version": "f6d320a1",
-      "content_hash": "deb721edaa98a988298b2a26a429d7499f9befd70c1d1e13e5d7a05442d58155",
+      "source_version": "5db4452d",
+      "content_hash": "3d9d76ca49c46219858b059e97985cc1c3c6aa3861463f9325f8f8a8a797d9c1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T05:46:48.567Z"
+      "persisted_at": "2026-11-30T13:43:08.770Z"
     },
     "learn-huggingface-qwen-qwen3-4b": {
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
@@ -240891,9 +240901,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "97281a99e9d482bf4bedb873442d97faf1f7a106deab74a83ff8e4c1a6958fbc",
+      "content_hash": "e233935eee571fe92dbe6a2beff26076c6ebc6cb7057d386e321393b86051294",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T05:46:52.801Z"
+      "persisted_at": "2026-11-30T13:43:48.557Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -240903,9 +240913,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6674860b5772c5bda80b4e6c49c090eab25eaa472feb745db7c91622beb4677",
+      "content_hash": "384dfb9b662f124d1065340beb59c2820068073fb08677e00962cc38f91fccef",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T05:46:53.333Z"
+      "persisted_at": "2026-11-30T13:43:48.788Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -297921,8 +297931,8 @@
       "slug": "rustcrypto-hashes",
       "platform": "github",
       "source_url": "https://github.com/RustCrypto/hashes",
-      "source_version": "f89d6750",
-      "content_hash": "a5ef16a27e580ed87933f44891b213429426407944eba35ebde502902bb54e30",
+      "source_version": "9a565f1d",
+      "content_hash": "c3dbfb517c2bb9f61f222185b38c8cb79a80ec668487d87a6a2cff0cc5d93e7d",
       "dossier_path": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "promoted_rules": [
@@ -297945,6 +297955,11 @@
           "number": 10922,
           "title": "compilation error for explicitly selected `aarch64-sha2` backend",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11373,
+          "title": "document output-size units and variant distinction",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -297952,7 +297967,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T15:54:26.900Z",
+      "verified_at": "2026-11-30T13:43:10.202Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297994,10 +298009,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "f89d6750",
-      "content_hash": "62c036367d99fb1904c380c681fb615ad950beadaa44844e99e51bfb3d1d937f",
+      "source_version": "9a565f1d",
+      "content_hash": "0fa413c6ccf907585d9c78b8b3c60878e9ed818af60eee8dac8cd18d7a284258",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T15:54:27.650Z"
+      "persisted_at": "2026-11-30T13:43:10.972Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -298006,10 +298021,10 @@
       "relative_path": "08_VERIFICATION/rustcrypto-hashes-verification-protocol-empirical-defect-shield-for-rustcrypto-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for RustCrypto/hashes",
       "repository": "RustCrypto/hashes",
-      "source_version": "f89d6750",
-      "content_hash": "69216e4263a31149368123a4c34403771f57c42cb1b08b6983f7642d16bfe643",
+      "source_version": "9a565f1d",
+      "content_hash": "9d8b7ce2b7dbe8eff1e2318a96d4285f9662c172c4b82599d29dcdee1665bea2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T15:54:27.859Z"
+      "persisted_at": "2026-11-30T13:43:11.202Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings",
@@ -384465,6 +384480,96 @@
       "content_hash": "1156dc5aac675c3dd34a9abc2f51660f662bcc7b265216fc0df2f98d4d705553",
       "domain_letter": "K",
       "persisted_at": "2026-11-30T13:24:56.409Z"
+    },
+    "rule-11371": {
+      "learning_id": "rule-11371",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11371,
+      "title": "Handle Windows 8.3 short names for watch roots to prevent crashe",
+      "source_url": "https://github.com/react/metro",
+      "source_version": "9417face",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T13:43:03.820Z"
+    },
+    "candidate_directive-handle-windows-8-3-short-names-for-watch-roots-to-prevent-crashe": {
+      "item_id": "candidate_directive-handle-windows-8-3-short-names-for-watch-roots-to-prevent-crashe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IX8P-handle-windows-8-3-short-names-for-watch-roots-to-prevent-crashe.md",
+      "title": "Handle Windows 8.3 short names for watch roots to prevent crashe",
+      "repository": "react/metro",
+      "source_version": "9417face",
+      "content_hash": "ad931d7e34e9e01ba2fea593b1f6bfb946fd2ee4b9f639a788ccf2b77431fc0f",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T13:43:04.394Z"
+    },
+    "rule-11372": {
+      "learning_id": "rule-11372",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11372,
+      "title": "require app.synth() in integration tests",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "5db4452d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T13:43:07.759Z"
+    },
+    "candidate_directive-require-app-synth-in-integration-tests": {
+      "item_id": "candidate_directive-require-app-synth-in-integration-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JV57-require-app-synth-in-integration-tests.md",
+      "title": "require app.synth() in integration tests",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cda9c4ef89439e28b5f740a55dfb46ca051ac67eb2696ba2b011e4b4292b4355",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T13:43:48.332Z"
+    },
+    "rule-11373": {
+      "learning_id": "rule-11373",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11373,
+      "title": "document output-size units and variant distinction",
+      "source_url": "https://github.com/RustCrypto/hashes",
+      "source_version": "9a565f1d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T13:43:10.202Z"
+    },
+    "candidate_directive-document-output-size-units-and-variant-distinction": {
+      "item_id": "candidate_directive-document-output-size-units-and-variant-distinction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J24Z-document-output-size-units-and-variant-distinction.md",
+      "title": "document output-size units and variant distinction",
+      "repository": "RustCrypto/hashes",
+      "source_version": "9a565f1d",
+      "content_hash": "73c7c8b786bfeb2aa01f18a771f74f7433ff750093646aeeaf4e460364100084",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T13:43:10.740Z"
+    },
+    "candidate_directive-metro-file-map-handle-windows-8-3-short-names-for-watch-roots-to-prevent-crashe": {
+      "item_id": "candidate_directive-metro-file-map-handle-windows-8-3-short-names-for-watch-roots-to-prevent-crashe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JS2T-metro-file-map-handle-windows-8-3-short-names-for-watch-roots-to-prevent-crashe.md",
+      "title": "metro-file-map: Handle Windows 8.3 short names for watch roots to prevent crashe",
+      "repository": "react-metro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5aed0e351d242850c0ee6d574362679bbd40af6503b7295e28de178843156222",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T13:43:44.357Z"
     }
   },
   "ai-builder-brain": {

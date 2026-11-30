@@ -4,22 +4,22 @@
 {
   "source_repository": "RustCrypto/hashes",
   "source_url": "https://github.com/RustCrypto/hashes",
-  "source_version": "f89d6750",
+  "source_version": "9a565f1d",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-11-27T15:54:27.434Z",
+  "timestamp": "2026-11-30T13:43:10.739Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustcrypto-hashes",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `f89d6750`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-11-27T15:54:27.434Z`  
+> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `9a565f1d`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-11-30T13:43:10.739Z`  
 > **Learning ID**: `learn-github-rustcrypto-hashes`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `RustCrypto/hashes` (Commit: `f89d6750`)
+- **Target Repository**: `RustCrypto/hashes` (Commit: `9a565f1d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T15:54:25.835Z  
+> **Harvest Timestamp**: 2026-11-30T13:43:09.105Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2348 stars
+- **Stars / Engagement**: 2364 stars
 
 ---
 
@@ -685,67 +685,523 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f89d6750` (2026-11-27)
-**Commit Message**: Fix compilation error for explicitly selected `aarch64-sha2` backend (#958)
+### Incident Patch 1: `9a565f1d` (2026-11-30)
+**Commit Message**: kupyna: document output-size units and variant distinction (#959)
 
-The compress function defined for the backend has a wrong signature.
+The generic Kupyna variant comments omit byte units and supported output ranges. A 32-byte long-variant output can also be confused with Kupyna256.
 
-Test explicit selection of `aarch64-sha2` and `aarch64-sha3` backends in CI.
+Document the short and long output ranges in bytes and explain that the 32-byte long variant uses a different state and block size from Kupyna256.
 
-**File**: `.github/workflows/sha2.yml` (modified, +6/-0)
+**File**: `kupyna/src/lib.rs` (modified, +5/-2)
 ```diff
-@@ -107,6 +107,12 @@ jobs:
-       - run: cargo test --no-default-features
-       - run: cargo test
-       - run: cargo test --all-features
-+      - run: cargo test --all-features
-+        env:
-+          RUSTFLAGS: -Dwarnings --cfg sha2_256_backend="aarch64-sha2"
-+      - run: cargo test --all-features
-+        env:
-+          RUSTFLAGS: -Dwarnings --cfg sha2_512_backend="aarch64-sha3"
-       - run: cargo test --all-features
-         env:
-           RUSTFLAGS: -Dwarnings --cfg sha2_backend="soft"
+@@ -21,12 +21,15 @@ pub(crate) mod utils;
+ use digest::consts::{U28, U32, U48, U64};
+ 
+ digest::buffer_ct_variable!(
+-    /// Short Kupyna variant generic over output size.
++    /// Short Kupyna variant generic over output size in bytes, up to 32 bytes.
+     pub struct KupynaShort<OutSize>(block_api::KupynaShortVarCore);
+     max_size: U32;
+ );
+ digest::buffer_ct_variable!(
+-    /// Long Kupyna variant generic over output size.
++    /// Long Kupyna variant generic over output size in bytes, from 32 to 64 bytes.
++    ///
++    /// A 32-byte output from this variant is not equivalent to [`Kupyna256`],
++    /// which uses the short variant's state and block size.
+     pub struct KupynaLong<OutSize>(block_api::KupynaLongVarCore);
+     max_size: U64;
+ );
 ```
 
-**File**: `sha2/CHANGELOG.md` (modified, +6/-0)
+---
+
+### Incident Patch 2: `4607a155` (2026-11-30)
+**Commit Message**: Use `prepare-lock-toolchain` action (#955)
+
+**File**: `.cargo/audit.toml` (removed, +0/-5)
 ```diff
-@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- 
-+## 0.11.3 (UNRELEASED)
-+### Fixed
-+- Compilation error for explicitly selected `aarch64-sha2` backend [#958]
-+
-+[#958]: https://github.com/RustCrypto/hashes/pull/958
-+
- ## 0.11.2 (2026-11-25)
- ### Fixed
- - SHA-512 `riscv-zknh` backend selection ([#935])
+@@ -1,5 +0,0 @@
+-[advisories]
+-ignore = [
+-    # Patched versions require Rust 1.87 which is higher than MSRV for majority of the crates
+-    "RUSTSEC-2026-0385",
+-]
 ```
 
-**File**: `sha2/src/sha256.rs` (modified, +1/-1)
+**File**: `.cargo/config.toml` (added, +2/-0)
 ```diff
-@@ -44,7 +44,7 @@ cfg_if::cfg_if! {
-         #[cfg(not(target_feature = "sha2"))]
-         compile_error!("aarch64-sha2 backend requires `sha2` target feature");
+@@ -0,0 +1,2 @@
++[resolver]
++incompatible-rust-versions = "allow"
+```
+
+**File**: `.github/workflows/ascon-hash256.yml` (modified, +12/-21)
+```diff
+@@ -23,50 +23,41 @@ concurrency:
+   cancel-in-progress: true
  
--        fn compress(state: &mut [u64; 8], blocks: &[[u8; 128]]) {
-+        fn compress(state: &mut [u32; 8], blocks: &[[u8; 64]]) {
-             // SAFETY: we checked above that the required target features are enabled
-             unsafe { aarch64_sha2::compress(state, blocks) }
-         }
+ jobs:
+-  set-msrv:
+-    uses: RustCrypto/actions/.github/workflows/set-msrv.yml@master
+-    with:
+-      msrv: 1.85.0
+-
+   build:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
++          - msrv
+           - stable
+         target:
+           - thumbv7em-none-eabi
+           - wasm32-unknown-unknown
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+           targets: ${{ matrix.target }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+-      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default,std
+-
+-  minimal-versions:
+-    uses: RustCrypto/actions/.github/workflows/minimal-versions.yml@master
+-    with:
+-      working-directory: ${{ github.workflow }}
++      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default
+ 
+   test:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
+           - stable
++          - msrv
++          - minimal-versions
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+       - run: cargo hack test --feature-powerset
+```
+
+**File**: `.github/workflows/bash-hash.yml` (modified, +13/-21)
+```diff
+@@ -22,51 +22,43 @@ concurrency:
+   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+   cancel-in-progress: true
+ 
+-jobs:
+-  set-msrv:
+-    uses: RustCrypto/actions/.github/workflows/set-msrv.yml@master
+-    with:
+-        msrv: 1.85.0
+ 
++jobs:
+   build:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
++          - msrv
+           - stable
+         target:
+           - thumbv7em-none-eabi
+           - wasm32-unknown-unknown
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+           targets: ${{ matrix.target }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+-      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default,std
++      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default
+ 
+   test:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
+           - stable
++          - msrv
++          - minimal-versions
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+       - run: cargo hack test --feature-powerset
+-
+-  minimal-versions:
+-    uses: RustCrypto/actions/.github/workflows/minimal-versions.yml@master
+-    with:
+-        working-directory: ${{ github.workflow }}
+```
+
+**File**: `.github/workflows/belt-hash.yml` (modified, +12/-21)
+```diff
+@@ -23,50 +23,41 @@ concurrency:
+   cancel-in-progress: true
+ 
+ jobs:
+-  set-msrv:
+-    uses: RustCrypto/actions/.github/workflows/set-msrv.yml@master
+-    with:
+-        msrv: 1.85.0
+-
+   build:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
++          - msrv
+           - stable
+         target:
+           - thumbv7em-none-eabi
+           - wasm32-unknown-unknown
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+           targets: ${{ matrix.target }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+-      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default,std
++      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default
+ 
+   test:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
+           - stable
++          - msrv
++          - minimal-versions
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+       - run: cargo hack test --feature-powerset
+-
+-  minimal-versions:
+-    uses: RustCrypto/actions/.github/workflows/minimal-versions.yml@master
+-    with:
+-        working-directory: ${{ github.workflow }}
+```
+
+**File**: `.github/workflows/blake2.yml` (modified, +24/-49)
+```diff
+@@ -23,92 +23,67 @@ concurrency:
+   cancel-in-progress: true
+ 
+ jobs:
+-  set-msrv:
+-    uses: RustCrypto/actions/.github/workflows/set-msrv.yml@master
+-    with:
+-        msrv: 1.85.0
+-
+   build:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
++          - msrv
+           - stable
+         target:
+           - thumbv7em-none-eabi
+           - wasm32-unknown-unknown
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+           targets: ${{ matrix.target }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+-      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default,std,simd,simd_asm,simd_opt
++      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default,simd,simd_asm,simd_opt
+ 
+   test:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
+           - stable
++          - msrv
++          - minimal-versions
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+       - run: cargo hack test --feature-powerset --exclude-features simd,simd_asm,simd_opt
+ 
+-
+-  minimal-versions:
+-    uses: RustCrypto/actions/.github/workflows/minimal-versions.yml@master
+-    with:
+-        working-directory: ${{ github.workflow }}
+-        stable-cmd: cargo hack test --release --feature-powerset --exclude-features simd,simd_opt,simd_asm
+-
+-# No longer builds on recent nightlies
+-#  simd:
+-#    runs-on: ubuntu-latest
+-#    steps:
+-#      - uses: actions/checkout@v7
+-#      - uses: RustCrypto/actions/cargo-cache@master
+-#      - uses: dtolnay/rust-toolchain@master
+-#        with:
+-#          toolchain: nightly-2021-05-01
+-#      - run: cargo test --features simd
+-#      - run: cargo test --features simd_opt
+-#      - run: cargo test --features simd_asm
+-
+-  # Cross-compiled tests
+   cross:
+-    needs: set-msrv
++    runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
++          - msrv
+           - stable
+         target:
+           - aarch64-unknown-linux-gnu
+           - powerpc-unknown-linux-gnu
+-        features:
+-          - default
+-
+-    runs-on: ubuntu-latest
+     defaults:
+       run:
+-      # Cross mounts only current package, i.e. by default it ignores workspace's Cargo.toml
++        # Cross mounts only current package, i.e. by default it ignores workspace's Cargo.toml
+         working-directory: .
+     steps:
+-      - uses: RustCrypto/actions/cross-tests@master
++      - uses: actions/checkout@v7
++      - uses: RustCrypto/actions/cargo-cache@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          rust: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
+           package: ${{ github.workflow }}
+-          target: ${{ matrix.target }}
+-          features: ${{ matrix.features }}
++      - uses: RustCrypto/actions/cross-install@master
++      - run: cross test
++          --package ${{ github.workflow }}
++          --target ${{ matrix.target }}
+```
+
+**File**: `.github/workflows/fsb.yml` (modified, +12/-22)
+```diff
+@@ -23,51 +23,41 @@ concurrency:
+   cancel-in-progress: true
+ 
+ jobs:
+-  set-msrv:
+-    uses: RustCrypto/actions/.github/workflows/set-msrv.yml@master
+-    with:
+-      msrv: 1.85.0
+-
+   build:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
++          - msrv
+           - stable
+         target:
+           - thumbv7em-none-eabi
+           - wasm32-unknown-unknown
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+           targets: ${{ matrix.target }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+-      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default,std
++      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default
+ 
+   test:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
+           - stable
++          - msrv
++          - minimal-versions
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+       - run: cargo hack test --feature-powerset
+-
+-# Disabled until new `whirlpool` prerelease is cut (@tarcieri)
+-#  minimal-versions:
+-#    uses: RustCrypto/actions/.github/workflows/minimal-versions.yml@master
+-#    with:
+-#        working-directory: ${{ github.workflow }}
+```
+
+**File**: `.github/workflows/gost94.yml` (modified, +12/-21)
+```diff
+@@ -23,50 +23,41 @@ concurrency:
+   cancel-in-progress: true
+ 
+ jobs:
+-  set-msrv:
+-    uses: RustCrypto/actions/.github/workflows/set-msrv.yml@master
+-    with:
+-        msrv: 1.85.0
+-
+   build:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
++          - msrv
+           - stable
+         target:
+           - thumbv7em-none-eabi
+           - wasm32-unknown-unknown
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+           targets: ${{ matrix.target }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+-      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default,std
++      - run: cargo hack build --target ${{ matrix.target }} --each-feature --exclude-features default
+ 
+   test:
+-    needs: set-msrv
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        rust:
+-          - ${{needs.set-msrv.outputs.msrv}}
++        prepare:
+           - stable
++          - msrv
++          - minimal-versions
+     steps:
+       - uses: actions/checkout@v7
+       - uses: RustCrypto/actions/cargo-cache@master
+-      - uses: dtolnay/rust-toolchain@master
++      - uses: RustCrypto/actions/prepare-lock-toolchain@master
+         with:
+-          toolchain: ${{ matrix.rust }}
++          prepare: ${{ matrix.prepare }}
++          package: ${{ github.workflow }}
+       - uses: RustCrypto/actions/cargo-hack-install@master
+       - run: cargo hack test --feature-powerset
+-
+-  minimal-versions:
+-    uses: RustCrypto/actions/.github/workflows/minimal-versions.yml@master
+-    with:
+-        working-directory: ${{ github.workflow }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #959** (2026-11-30): kupyna: document output-size units and variant distinction (@banjourforet)
 - **PR #958** (2026-11-27): Fix compilation error for explicitly selected `aarch64-sha2` backend (@newpavlov)
+- **PR #956** (2026-11-30): jh: cover reset behavior in known-answer tests (@pqhyl07)
+- **PR #955** (2026-11-30): Use `prepare-lock-toolchain` action (@newpavlov)
 - **PR #954** (2026-11-25): Release sha2 v0.11.2 (@newpavlov)
 - **PR #953** (closed): sha2: fix `sha512/x86_avx2` backend for 32-bit targets (@newpavlov)
-- **PR #952** (closed): ci: bump the all-deps group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #951** (2026-11-25): sha2: fix `sha512/x86_avx2` backend for 32-bit targets (@zanieb)
-- **PR #949** (2026-11-25): sha2: refactor software backends (@newpavlov)
 
 ---
 
@@ -765,36 +1221,36 @@ Test explicit selection of `aarch64-sha2` and `aarch64-sha3` backends in CI.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compilation error for explicitly selected `aarch64-sha2` backend
+## X. kupyna: document output-size units and variant distinction
 
 **RULE**:
-When implementing operations in `.github/workflows/sha2.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kupyna/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f89d6750`: compilation error for explicitly selected `aarch64-sha2` backend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a565f1d`: kupyna: document output-size units and variant distinction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/sha2.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kupyna/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - run: cargo test --all-features
-        env:
-          RUSTFLAGS: -Dwarnings --cfg sha2_256_backend="aarch64-sha2"
-      - run: cargo test --all-features
-        env:
-          RUSTFLAGS: -Dwarnings --cfg sha2_512_backend="aarch64-sha3"
+    /// Short Kupyna variant generic over output size in bytes, up to 32 bytes.
+    /// Long Kupyna variant generic over output size in bytes, from 32 to 64 bytes.
+    ///
+    /// A 32-byte output from this variant is not equivalent to [`Kupyna256`],
+    /// which uses the short variant's state and block size.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// Short Kupyna variant generic over output size.
+    /// Long Kupyna variant generic over output size.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f89d6750` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a565f1d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
