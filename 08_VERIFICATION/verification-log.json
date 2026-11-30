@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-RCCO",
-    "timestamp": "2026-11-28T13:18:17.160Z",
-    "repository": "gitroomhq/postiz-app",
-    "learningId": "learn-github-gitroomhq-postiz-app",
-    "contentHash": "4592fa4ae2bff83d8fbc3d5b52ce49882f1a2a3cb7011368c5388a818f3a60d5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-J3GV",
-    "timestamp": "2026-11-28T13:39:52.015Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "ccc1d7a7faffcba1a864e3ebb93752c942ff547384f36bdd2477fe16554f7e3e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-3IA8",
     "timestamp": "2026-11-28T13:55:44.336Z",
     "repository": "avajs/ava",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "9c608eb30491f99a4a17d7882d7f895f5bd3d9a7e209fc588aa2cecc515ead24",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-B8RQ",
+    "timestamp": "2026-11-30T10:21:08.774Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "5687858735615cb87469ad2ef4e560c9987f574335f258ef9e2f975f639db063",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-G719",
+    "timestamp": "2026-11-30T10:24:59.805Z",
+    "repository": "amazon/chronos-2",
+    "learningId": "learn-huggingface-amazon-chronos-2",
+    "contentHash": "d9cab420ee9523b83cd4157817c4fa6e0eff4d69eb80d998f29d4ac36338c025",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

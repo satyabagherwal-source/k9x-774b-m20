@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T10:04:57.596Z",
+  "last_updated": "2026-11-30T10:25:07.011Z",
   "total_records": 3001,
   "domains": {
     "A": {
@@ -8888,8 +8888,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "2d969015e4bceaf1803896b943103a5763063f93fae809bd4b5f1ecd33bc792c",
-      "created_at": "2026-11-29T23:11:32.468Z"
+      "content_hash": "4a04abd84c048a56647b5839bb2201b6e57bc2ec83e31cf2ed20416f17ed56d0",
+      "created_at": "2026-11-30T10:21:09.412Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -12104,8 +12104,8 @@
       "title": "Research & Knowledge Intelligence: amazon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-research-knowledge-intelligence-amazon-chronos-2-core-invari.md",
       "repository": "amazon/chronos-2",
-      "content_hash": "ab6cb85924ac994e972fae8b20f93d6147582d54a936b498ee1458bd0a2dcef2",
-      "created_at": "2026-11-26T18:14:23.928Z"
+      "content_hash": "8d8412fbe8cb9bdc0ef29be5f00782241ff4808bcb0238c33fdf90fee2a8c3cf",
+      "created_at": "2026-11-30T10:25:00.161Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants",
@@ -12164,8 +12164,8 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-learnings-research-knowledge-intelligence-hf-amazon-chronos-.md",
       "repository": "hf-amazon-chronos-2-learnings",
-      "content_hash": "f85eadaf72ba2483dceea59e51e92b347789700f9c4c7af495d944f60eab4644",
-      "created_at": "2026-11-26T18:14:43.331Z"
+      "content_hash": "e9c071b3594f3ec2308977e88f22683c3fe12e31c61be442e78bc2535c0b020b",
+      "created_at": "2026-11-30T10:25:03.571Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings",
@@ -13915,8 +13915,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "1fe56c0d2e37ef6adcfd5b530d0c7c6612b6cd63480f10aa3622bf3a22dc12b0",
-      "created_at": "2026-11-29T23:11:36.597Z"
+      "content_hash": "839d591c8aa940bbfbcd3871ee53af8ba4ee38d2763acfcb052935b7d0f72091",
+      "created_at": "2026-11-30T10:25:05.510Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -15792,8 +15792,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "06a217b3f0a08cf569e8107af6b95994654e58cf06fae214b0dd89d8cd74aa31",
-      "created_at": "2026-11-30T06:27:45.524Z"
+      "content_hash": "645a433da3c78f657090f0bbd441dd6c6c87cee3d031fe68f1e7e3e7145e364c",
+      "created_at": "2026-11-30T10:25:07.011Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

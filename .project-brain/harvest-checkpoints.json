@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T10:04:51.087Z",
+  "last_updated": "2026-11-30T10:24:59.822Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1025,14 +1025,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-amazon-chronos-2",
-      "content_hash": "16ffb404afd7414d81208dcb225ea65a09dafb2ce19f47b55e01c9822bcaea61",
-      "verified_at": "2026-11-26T18:14:23.700Z",
+      "content_hash": "d9cab420ee9523b83cd4157817c4fa6e0eff4d69eb80d998f29d4ac36338c025",
+      "verified_at": "2026-11-30T10:24:59.821Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T18:14:23.700Z"
+      "last_updated": "2026-11-30T10:24:59.821Z"
     },
     "CompVis/stable-diffusion-v1-4": {
       "repository": "CompVis/stable-diffusion-v1-4",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "35cc3611b616747fa3f531a36d47aaaa985f67a727854ddb45b309eb85dae5f9",
-      "verified_at": "2026-11-29T23:11:32.017Z",
+      "content_hash": "5687858735615cb87469ad2ef4e560c9987f574335f258ef9e2f975f639db063",
+      "verified_at": "2026-11-30T10:21:08.789Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T23:11:32.017Z"
+      "last_updated": "2026-11-30T10:21:08.789Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",

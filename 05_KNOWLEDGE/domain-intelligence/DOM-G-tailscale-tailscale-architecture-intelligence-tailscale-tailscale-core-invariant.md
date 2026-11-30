@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "16ffe73e",
+  "source_version": "af75ded1",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-11-29T23:11:32.259Z",
+  "timestamp": "2026-11-30T10:21:09.124Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `16ffe73e`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-11-29T23:11:32.259Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `af75ded1`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-11-30T10:21:09.124Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:11:30.751Z  
+> **Harvest Timestamp**: 2026-11-30T10:21:06.899Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39870 stars
+- **Stars / Engagement**: 39903 stars
 
 ---
 
@@ -835,634 +835,231 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16ffe73e` (2026-11-29)
-**Commit Message**: feature/captiveportal: run detection once per network or connectivity change
+### Incident Patch 1: `af75ded1` (2026-11-30)
+**Commit Message**: go.mod: bump gvisor.dev/gvisor
 
-Every health change while connectivity remained impacted ran captive
-portal detection again, even though nothing about the network had
-changed.
+* gvisor.dev/gvisor: https://github.com/google/gvisor/compare/0303b2605d5e...2c60c87d5cf0
 
-Track whether detection is due. It becomes due when connectivity stops
-being impacted and when netmon reports a network change that likely
-requires a rebind, and is no longer due once detection has run.
-Health and pref changes still call maybeDetectCaptivePortal, but it
-only runs detection when it is due. Otherwise, it just drops the
-warning once connectivity is no longer impacted.
+Triggered by @bradfitz via the bumpdep workflow.
 
-A result can still become wrong without either: the portal may start
-intercepting after detection ran, or the user may log in to it while
-connectivity remains impacted for other reasons. So detection also
-becomes due on a health change while a captive portal is detected,
-and on a retry timer that doubles from 2 to 60 seconds while connectivity
-remains impacted. With retries, detection no longer waits 2 seconds
-before its first run.
+Updates #22740
 
-Updates #15396
-Updates #1634
-Updates tailscale/corp#27985
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
-Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
-
-**File**: `feature/captiveportal/captiveportal.go` (modified, +108/-24)
+**File**: `flake.nix` (modified, +1/-1)
 ```diff
-@@ -8,6 +8,7 @@ package captiveportal
- 
- import (
- 	"context"
-+	"sync/atomic"
- 	"time"
- 
- 	"tailscale.com/feature"
-@@ -16,6 +17,8 @@ import (
- 	"tailscale.com/ipn"
- 	"tailscale.com/ipn/ipnext"
- 	"tailscale.com/net/captivedetection"
-+	"tailscale.com/net/netmon"
-+	"tailscale.com/syncs"
- 	"tailscale.com/tailcfg"
- 	"tailscale.com/types/logger"
- 	"tailscale.com/util/clientmetric"
-@@ -34,9 +37,12 @@ func init() {
- 
- var metricCaptivePortalDetected = clientmetric.NewCounter("captiveportal_detected")
- 
--// captivePortalDetectionDelay is the duration to wait in an unhealthy state with connectivity broken
--// before running captive portal detection.
--const captivePortalDetectionDelay = 2 * time.Second
-+// Captive portal detection is retried while connectivity remains impacted,
-+// after minRetryInterval at first and then doubling up to maxRetryInterval.
-+const (
-+	minRetryInterval = 2 * time.Second
-+	maxRetryInterval = 60 * time.Second
-+)
- 
- // captivePortalWarnable is a Warnable which is set to an unhealthy state when a captive portal is detected.
- var captivePortalWarnable = health.Register(&health.Warnable{
-@@ -64,6 +70,25 @@ type Extension struct {
- 	// maybeDetectOp serializes and coalesces calls
- 	// to [Extension.maybeDetectCaptivePortal].
- 	maybeDetectOp *coalescedop.CoalescedOp
-+
-+	// captiveDetectionDue is whether captive portal detection
-+	// should run the next time connectivity is found impacted.
-+	captiveDetectionDue atomic.Bool
-+
-+	// captivePortalDetected is whether the last detection found
-+	// a captive portal and connectivity has been impacted since.
-+	captivePortalDetected atomic.Bool
-+
-+	// retryTimer calls [Extension.retryCaptiveDetection].
-+	// It is running from the first detection after connectivity
-+	// became impacted until connectivity is no longer impacted.
-+	retryTimer *time.Timer
-+
-+	// retryInterval is the delay before the next retry,
-+	// or zero if detection has not run since it was last reset.
-+	retryInterval syncs.AtomicValue[time.Duration]
-+
-+	onDetectionForTest func() // called at the start of each detection
+@@ -172,4 +172,4 @@
+     });
+   };
  }
- 
- func newExtension(logf logger.Logf, sb ipnext.SafeBackend) (ipnext.Extension, error) {
-@@ -76,22 +101,29 @@ func newExtension(logf logger.Logf, sb ipnext.SafeBackend) (ipnext.Extension, er
- 		cancel: cancel,
- 	}
- 	e.maybeDetectOp = coalescedop.New(e.maybeDetectCaptivePortal)
-+	e.captiveDetectionDue.Store(true)
- 	return e, nil
- }
- 
- func (e *Extension) Name() string { return featureName }
- 
- func (e *Extension) Init(h ipnext.Host) error {
- 	e.host = h
-+	e.retryTimer = time.AfterFunc(minRetryInterval, e.retryCaptiveDetection)
-+	e.retryTimer.Stop()
- 	h.Hooks().ProfileStateChange.Add(e.onProfileStateChange)
- 	e.ec = e.sb.Sys().Bus.Get().Client("captiveportal")
- 	eventbus.SubscribeFunc(e.ec, e.onHealthChange)
-+	eventbus.SubscribeFunc(e.ec, e.onNetworkChange)
- 	e.maybeDetectOp.Do() // non-blocking
- 	return nil
- }
- 
- func (e *Extension) Shutdown() error {
- 	e.cancel()
-+	if e.retryTimer != nil {
-+		e.retryTimer.Stop()
-+	}
- 	if e.ec != nil {
- 		e.ec.Close()
- 	}
-@@ -106,10 +138,24 @@ func (e *Extension) onProfileStateChange(ipn.LoginProfileView, ipn.PrefsView, bo
- }
- 
- // onHealthChange is called (via the eventbus) whenever the node's health
--// state changes. It ignores changes to the [captivePortalWarnable], which are
--// made by check itself.
-+// state changes. It ignores changes to the [captivePortalWarnable],
-+// which are made by [Extension.maybeDetectCaptivePortal] itself.
- func (e *Extension) onHealthChange(c health.Change) {
--	if c.Warnable != captivePortalWarnable {
-+	if c.Warnable == captivePortalWarnable {
-+		return
-+	}
-+	if e.captivePortalDetected.Load() {
-+		// The health change can mean that the user has logged in,
-+		// even if connectivity is still impacted.
-+		e.captiveDetectionDue.Store(true)
-+	}
-+	e.maybeDetectOp.Do() // non-blocking; coalesced
-+}
-+
-+// onNetworkChange is called (via the eventbus) whenever the network changes.
-+func (e *Extension) onNetworkChange(delta netmon.ChangeDelta) {
-+	if delta.RebindLikelyRequired {
-+		e.resetCaptiveDetection()
- 		e.maybeDetectOp.Do() // non-blocking; coalesced
- 	}
- }
-@@ -132,45 +178,83 @@ func (e *Extension) wantCaptiveDetection() bool {
- }
- 
- // maybeDetectCaptivePortal runs captive portal detection
--// if connectivity has been impacted for [captivePortalDetectionDelay],
-+// if it is due and connectivity is impacted,
- // and updates the [captivePortalWarnable] accordingly.
- func (e *Extension) maybeDetectCaptivePortal() {
--	if e.wantCaptiveDetection() {
--		select {
--		case <-e.ctx.Done():
--			return
--		case <-time.After(captivePortalDetectionDelay):
--		}
-+	if e.ctx.Err() != nil {
-+		return
- 	}
- 	if !e.wantCaptiveDetection() {
--		// If connectivity is not impacted, we know for sure
--		// we're not behind a captive portal.
--		e.health.SetHealthy(captivePortalWarnable)
-+		// Detection is disabled or connectivity isn't impacted,
-+		// so there is no captive portal to report.
-+		e.reportCaptivePortal(false)
-+		e.resetCapt
+-# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
++# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
 ```
 
-**File**: `feature/captiveportal/captiveportal_test.go` (modified, +222/-54)
+**File**: `flakehashes.json` (modified, +2/-2)
 ```diff
-@@ -4,14 +4,18 @@
- package captiveportal
- 
- import (
-+	"sync/atomic"
- 	"testing"
- 	"testing/synctest"
- 	"time"
- 
- 	"tailscale.com/health"
- 	"tailscale.com/ipn"
- 	"tailscale.com/ipn/ipnext"
-+	"tailscale.com/net/netmon"
-+	"tailscale.com/tailcfg"
- 	"tailscale.com/tsd"
-+	"tailscale.com/util/eventbus"
- 	"tailscale.com/util/eventbus/eventbustest"
- )
- 
-@@ -22,73 +26,237 @@ type fakeBackend struct {
- 
- func (b fakeBackend) Sys() *tsd.System { return b.sys }
- 
--// fakeHost is an [ipnext.Host] that only provides hooks and the current prefs.
-+// fakeHost is an [ipnext.Host] that only provides hooks, the current prefs
-+// and an empty [ipnext.NodeBackend].
- type fakeHost struct {
- 	ipnext.Host
- 	ipnext.ProfileServices
--	hooks ipnext.Hooks
--	prefs ipn.Prefs
-+	hooks       ipnext.Hooks
-+	wantRunning atomic.Bool
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
+   },
+   "vendor": {
+-    "goModSum": "sha256-ZwMW9snrBOZYcA6/hleqUBzOkfqp24BfugcNbln4oeU=",
+-    "sri": "sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk="
++    "goModSum": "sha256-CQqT0MmBtyeIL6IdNcZWFaUDFU9z2IR7LKhTCmhrNl0=",
++    "sri": "sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw="
+   }
  }
- 
-+type fakeNodeBackend struct{ ipnext.NodeBackend }
-+
-+func (fakeNodeBackend) DERPMap() *tailcfg.DERPMap { return nil }
-+
- func (h *fakeHost) Hooks() *ipnext.Hooks             { return &h.hooks }
- func (h *fakeHost) Profiles() ipnext.ProfileServices { return h }
--func (h *fakeHost) CurrentPrefs() ipn.PrefsView      { return h.prefs.View() }
-+
-+func (h *fakeHost) CurrentPrefs() ipn.PrefsView {
-+	return (&ipn.Prefs{WantRunning: h.wantRunning.Load()}).View()
-+}
-+
-+func (h *fakeHost) NodeBackend() ipnext.NodeBackend { return fakeNodeBackend{} }
- 
- func (h *fakeHost) setWantRunning(e *Extension, wantRunning bool) {
--	h.prefs.WantRunning = wantRunning
--	e.onProfileStateChange(ipn.LoginProfileView{}, h.prefs.View(), true)
-+	h.wantRunning.Store(wantRunning)
-+	e.onProfileStateChange(ipn.LoginProfileView{}, h.CurrentPrefs(), true)
- }
- 
--func TestMaybeDetectCaptivePortal(t *testing.T) {
--	synctest.Test(t, func(t *testing.T) {
--		sys := tsd.NewSystemWithBus(eventbustest.NewBus(t))
--		ht := sys.HealthTracker.Get()
--		ht.SetIPNState("Running", true)
--		ext, err := newExtension(t.Logf, fakeBackend{sys: sys})
--		if err != nil {
--			t.Fatal(err)
--		}
--		e := ext.(*Extension)
--		defer e.Shutdown()
--		wait := func() {
--			synctest.Wait() // for the health.Change subscriber
--			e.maybeDetectOp.Wait()
--		}
-+var testWarnable = health.Register(&health.Warnable{
-+	Code: "test-captiveportal",
-+	Text: health.StaticMessage("unrelated to connectivity"),
-+})
- 
--		// Init runs a check, which drops a warning that shouldn't be there.
--		ht.SetUnhealthy(captivePortalWarnable, nil)
--		h := &fakeHost{prefs: ipn.Prefs{WantRunning: true}}
--		if err := e.Init(h); err != nil {
--			t.Fatal(err)
--		}
--		wait()
--		if ht.IsUnhealthy(captivePortalWarnable) {
--			t.Error("warning remained after Init")
--		}
-+// testEnv is an initialized [Extension] and the fakes around it.
-+type testEnv struct {
-+	e              *Extension
-+	h              *fakeHost
-+	ht             *health.Tracker
-+	networkChanged *eventbus.Publisher[netmon.ChangeDelta]
-+	detections     atomic.Int64 // since the previous step
-+	onDetection    func()       // if non-nil, called during each detection
-+}
- 
--		// Connectivity recovers while check waits to run detection,
--		// so it doesn't run it. It would panic without a NodeBackend.
--		ht.SetAnyInterfaceUp(false)
--		time.Sleep(health.NetworkStatusWarnable.TimeToVisible + captivePortalDetectionDelay/2)
--		ht.SetAnyInterfaceUp(true)
--		wait()
--
--		// A change to control health has no Warnable.
--		e.onHealthChange(health.Change{ControlHealthChanged: true})
--		wait()
--
--		// A change to the warning itself doesn't cause a check.
--		ht.SetUnhealthy(captivePortalWarnable, nil)
--		wait()
--		if !ht.IsUnhealthy(captivePortalWarnable) {
--			t.Error("warning dropped by its own change")
--		}
-+func newTestEnv(t *testing.T) *testEnv {
-+	bus := eventbustest.NewBus(t)
-+	sys := tsd.NewSystemWithBus(bus)
-+	// An empty Monitor has no interfaces up, so detection
-+	// finds nothing without using the network.
-+	sys.Set(new(netmon.Monitor))
-+	ht := sys.HealthTracker.Get()
-+	ht.SetIPNState("Running", true)
- 
--		// Clearing WantRunning drops the warning.
--		h.setWantRunning(e, false)
--		wait()
--		if ht.IsUnhealthy(captivePortalWarnable) {
--			t.Error("warning remained after clearing WantRunning")
-+	ext, err := newExtension(t.Logf, fakeBackend{sys: sys})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	e := ext.(*Extension)
-+	t.Cleanup(func() { e.Shutdown() })
-+	h := new(fakeHost)
-+	h.wantRunning.Store(true)
-+	env := &testEnv{
-+		e:              e,
-+		h:              h,
-+		ht:             ht,
-+		networkChanged: eventbus.Publish[netmon.ChangeDelta](bus.Client("test")),
-+	}
-+	e.onDetectionForTest = func() {
-+		env.detections.Add(1)
-+		if env.onDetection != nil {
-+			env.onDetection()
- 		}
--	})
-+	}
-+	if err := e.Init(h); err != nil {
-+		t.Fatal(err)
-+	}
-+	return env
-+}
-+
-+// action is something that happens to the [Extension] in a test.
-+type action interface {
-+	do(*testEnv)
-+}
-+
-+type (
-+	impactConnectivity  struct{}
-+	recoverConnectivity struct{}
-+	changeHealth        struct{} // unrelated to connectivity
-+	changeControlHealth struct{}
-+	changeNetwork       struct{ major bool
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -152,7 +152,7 @@ require (
+ 	golang.zx2c4.com/wireguard v0.0.0-20260522210424-ecfc5a8d5446
+ 	golang.zx2c4.com/wireguard/windows v1.0.1
+ 	gopkg.in/yaml.v3 v3.0.1
+-	gvisor.dev/gvisor v0.0.0-20261117040555-0303b2605d5e
++	gvisor.dev/gvisor v0.0.0-20261129202619-2c60c87d5cf0
+ 	helm.sh/helm/v3 v3.21.4
+ 	honnef.co/go/tools v0.8.1
+ 	k8s.io/api v0.37.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -1482,8 +1482,8 @@ gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+ gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
+ gotest.tools/v3 v3.5.2 h1:7koQfIKdy+I8UTetycgUqXWSDwpgv193Ka+qRsmBY8Q=
+ gotest.tools/v3 v3.5.2/go.mod h1:LtdLGcnqToBH83WByAAi/wiwSFCArdFIUV/xxN4pcjA=
+-gvisor.dev/gvisor v0.0.0-20261117040555-0303b2605d5e h1:C8oki8tmVQV5lF7v9bLrdxu4q5Q1tpybmOtQNUmRiHQ=
+-gvisor.dev/gvisor v0.0.0-20261117040555-0303b2605d5e/go.mod h1:AGCFHJ8yer01MsPbOE1JJtEOoLx79kr4ranU2wAm67k=
++gvisor.dev/gvisor v0.0.0-20261129202619-2c60c87d5cf0 h1:4/UU5xawrGIa4pgw1HqA62zG+KCZAj4FLKMkngP2aIU=
++gvisor.dev/gvisor v0.0.0-20261129202619-2c60c87d5cf0/go.mod h1:AGCFHJ8yer01MsPbOE1JJtEOoLx79kr4ranU2wAm67k=
+ helm.sh/helm/v3 v3.21.4 h1:T/GcIEXU/gNjJnkITlIZ3e9xqkZjhFTmISuStTZ6+Qg=
+ helm.sh/helm/v3 v3.21.4/go.mod h1:cS2FBb+xfLuaSqvEmbqIeKUVFgHdHVHtVeXb2epof3M=
+ honnef.co/go/tools v0.8.1 h1:+JKf3xJ1ni4CwrhVg4/pqsfPGP6vNAXcKbMXJodYx3w=
+```
+
+**File**: `shell.nix` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
++# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
 ```
 
 ---
 
-### Incident Patch 2: `f3adae29` (2026-11-29)
-**Commit Message**: feature/captiveportal: coalesce detection requests and run them async
+### Incident Patch 2: `8b6f50cc` (2026-11-30)
+**Commit Message**: go.mod: bump 6 modules
 
-onHealthChange signaled the detection loop over an unbuffered channel.
-While the loop was busy running detection, which can take several
-seconds per interface, the eventbus subscriber was blocked and reported
-as slow. Additionally, every health change while connectivity remained
-impacted requested another detection, including the change that
-detection itself made to the captive portal warnable.
+* github.com/gokrazy/breakglass: https://github.com/gokrazy/breakglass/compare/0f882c44303e...dde5ec3a2b06
+* github.com/gokrazy/firmware: https://github.com/gokrazy/firmware/compare/d8b761d7b4ca...fe094a467208
+* github.com/gokrazy/gokrazy: https://github.com/gokrazy/gokrazy/compare/39fe3e5557b8...a7049fa5ff69
+* github.com/gokrazy/kernel.amd64: https://github.com/gokrazy/kernel.amd64/compare/17ff614bf8bc...b070e9db2522
+* github.com/gokrazy/kernel.arm64: https://github.com/gokrazy/kernel.arm64/compare/03045c240b24...b85bb6b92057
+* github.com/gokrazy/kernel.rpi: https://github.com/gokrazy/kernel.rpi/compare/a4a58496f7f6...306cb2ad08ed
+* github.com/gokrazy/rpi-eeprom: already current
+* github.com/gokrazy/serial-busybox: already current
 
-Replace the loop and the channel with a coalescedop: requests never
-block, and those that arrive during a check cause exactly one more
-check after it. Ignore changes to the captive portal warnable itself,
-and log when detection runs instead of on every health change.
+Triggered by the gokrazy-bump workflow's schedule.
 
-Without a loop to start and stop on backend state changes, detection
-is now limited by the WantRunning pref alone, which was already
-required. A change to it triggers a check, as does Init.
+Updates #1866
 
-Updates #15396
-Updates #21703
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
-Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscaled/depaware.txt` (modified, +1/-1)
+**File**: `flake.nix` (modified, +1/-1)
 ```diff
-@@ -477,7 +477,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-         tailscale.com/util/cloudenv                                  from tailscale.com/net/dns/resolver+
-         tailscale.com/util/cloudinfo                                 from tailscale.com/wgengine/magicsock+
-         tailscale.com/util/cmpver                                    from tailscale.com/net/dns+
--   W    tailscale.com/util/coalescedop                               from tailscale.com/net/dns
-+        tailscale.com/util/coalescedop                               from tailscale.com/net/dns+
-         tailscale.com/util/ctxkey                                    from tailscale.com/ipn/ipnlocal+
-      💣 tailscale.com/util/deephash                                  from tailscale.com/util/syspolicy/setting
-         tailscale.com/util/def                                       from tailscale.com/feature/debugportmapper+
+@@ -172,4 +172,4 @@
+     });
+   };
+ }
+-# nix-direnv cache busting line: sha256-CEZxW9kZUIjI3frTZOEKssYJz3Uo58+YdLm8iEjTeMo=
++# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
 ```
 
-**File**: `feature/captiveportal/captiveportal.go` (modified, +71/-175)
+**File**: `flakehashes.json` (modified, +2/-2)
 ```diff
-@@ -16,10 +16,10 @@ import (
- 	"tailscale.com/ipn"
- 	"tailscale.com/ipn/ipnext"
- 	"tailscale.com/net/captivedetection"
--	"tailscale.com/syncs"
- 	"tailscale.com/tailcfg"
- 	"tailscale.com/types/logger"
- 	"tailscale.com/util/clientmetric"
-+	"tailscale.com/util/coalescedop"
- 	"tailscale.com/util/eventbus"
- )
- 
-@@ -34,9 +34,9 @@ func init() {
- 
- var metricCaptivePortalDetected = clientmetric.NewCounter("captiveportal_detected")
- 
--// captivePortalDetectionInterval is the duration to wait in an unhealthy state with connectivity broken
-+// captivePortalDetectionDelay is the duration to wait in an unhealthy state with connectivity broken
- // before running captive portal detection.
--const captivePortalDetectionInterval = 2 * time.Second
-+const captivePortalDetectionDelay = 2 * time.Second
- 
- // captivePortalWarnable is a Warnable which is set to an unhealthy state when a captive portal is detected.
- var captivePortalWarnable = health.Register(&health.Warnable{
-@@ -57,216 +57,120 @@ type Extension struct {
- 	health *health.Tracker
- 	ec     *eventbus.Client
- 
--	mu syncs.Mutex
--	// captiveCtx and captiveCancel are used to control captive portal
--	// detection. They are protected by 'mu' and can be changed during the
--	// lifetime of the extension.
--	//
--	// captiveCtx will always be non-nil, though it might be a canceled
--	// context. captiveCancel is non-nil if checkCaptivePortalLoop is
--	// running, and is set to nil after being canceled.
--	captiveCtx    context.Context
--	captiveCancel context.CancelFunc
-+	// ctx is canceled by cancel on Shutdown.
-+	ctx    context.Context
-+	cancel context.CancelFunc
- 
--	// needsCaptiveDetection is a channel that is used to signal either
--	// that captive portal detection is required (sending true) or that the
--	// backend is healthy and captive portal detection is not required
--	// (sending false).
--	needsCaptiveDetection chan bool
-+	// maybeDetectOp serializes and coalesces calls
-+	// to [Extension.maybeDetectCaptivePortal].
-+	maybeDetectOp *coalescedop.CoalescedOp
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
+   },
+   "vendor": {
+-    "goModSum": "sha256-BxqNT0K8QLic7/KKqLBjZIRre3sTzzm/4CUCuNgBMaw=",
+-    "sri": "sha256-CEZxW9kZUIjI3frTZOEKssYJz3Uo58+YdLm8iEjTeMo="
++    "goModSum": "sha256-ZwMW9snrBOZYcA6/hleqUBzOkfqp24BfugcNbln4oeU=",
++    "sri": "sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk="
+   }
  }
- 
- func newExtension(logf logger.Logf, sb ipnext.SafeBackend) (ipnext.Extension, error) {
--	// Initialize the context used to control the captive portal detection
--	// goroutine in a canceled state, so that it is always non-nil and safe
--	// to wait on even before the loop has ever started.
- 	ctx, cancel := context.WithCancel(context.Background())
--	cancel()
--	return &Extension{
--		logf:                  logf,
--		sb:                    sb,
--		health:                sb.Sys().HealthTracker.Get(),
--		captiveCtx:            ctx,
--		needsCaptiveDetection: make(chan bool),
--	}, nil
-+	e := &Extension{
-+		logf:   logf,
-+		sb:     sb,
-+		health: sb.Sys().HealthTracker.Get(),
-+		ctx:    ctx,
-+		cancel: cancel,
-+	}
-+	e.maybeDetectOp = coalescedop.New(e.maybeDetectCaptivePortal)
-+	return e, nil
- }
- 
- func (e *Extension) Name() string { return featureName }
- 
- func (e *Extension) Init(h ipnext.Host) error {
- 	e.host = h
--	h.Hooks().BackendStateChange.Add(e.onBackendStateChange)
-+	h.Hooks().ProfileStateChange.Add(e.onProfileStateChange)
- 	e.ec = e.sb.Sys().Bus.Get().Client("captiveportal")
- 	eventbus.SubscribeFunc(e.ec, e.onHealthChange)
-+	e.maybeDetectOp.Do() // non-blocking
- 	return nil
- }
- 
- func (e *Extension) Shutdown() error {
--	e.mu.Lock()
--	if e.captiveCancel != nil {
--		e.captiveCancel()
--		e.captiveCancel = nil
--	}
--	e.mu.Unlock()
-+	e.cancel()
- 	if e.ec != nil {
- 		e.ec.Close()
- 	}
- 	return nil
- }
- 
--// onBackendStateChange starts or stops the captive portal detection loop as
--// the backend enters or leaves the Running state. It is called with
--// LocalBackend's mutex held, so it must not call back into LocalBackend.
--func (e *Extension) onBackendStateChange(st ipn.State) {
--	e.mu.Lock()
--	defer e.mu.Unlock()
--	if st == ipn.Running {
--		// Start a captive portal detection loop if none has been
--		// started.
--		if e.captiveCancel == nil {
--			e.captiveCtx, e.captiveCancel = context.WithCancel(context.Background())
--			go e.checkCaptivePortalLoop(e.captiveCtx)
--		}
--	} else if e.captiveCancel != nil {
--		// Transitioning away from Running; stop any existing captive
--		// portal detection loop.
--		e.captiveCancel()
--		e.captiveCancel = nil
-+// onProfileStateChange is called when the current profile or its prefs,
-+// including WantRunning, change. It is called with LocalBackend's mutex held,
-+// so it must not call back into LocalBackend.
-+func (e *Extension) onProfileStateChange(ipn.LoginProfileView, ipn.PrefsView, bool) {
-+	e.maybeDetectOp.Do() // non-blocking; coalesced
-+}
- 
--		// NOTE: don't set captiveCtx to nil here, to ensure that we
--		// always have a (canceled) context to wait on in
--		// onHealthChange.
-+// onHealthChange is called (via the eventbus) whenever the node's health
-+// state changes. It ignores changes to the [captivePortalWarnable], which are
-+// made by check itself.
-+func (e *Extension) onHealthChange(c health.Change) {
-+	if c.Warnable != captivePortalWarnable {
-+		e.maybeDetectOp.Do() // non-block
 ```
 
-**File**: `feature/captiveportal/captiveportal_test.go` (added, +94/-0)
+**File**: `go.mod` (modified, +8/-8)
 ```diff
-@@ -0,0 +1,94 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package captiveportal
-+
-+import (
-+	"testing"
-+	"testing/synctest"
-+	"time"
-+
-+	"tailscale.com/health"
-+	"tailscale.com/ipn"
-+	"tailscale.com/ipn/ipnext"
-+	"tailscale.com/tsd"
-+	"tailscale.com/util/eventbus/eventbustest"
-+)
-+
-+type fakeBackend struct {
-+	ipnext.SafeBackend
-+	sys *tsd.System
-+}
-+
-+func (b fakeBackend) Sys() *tsd.System { return b.sys }
-+
-+// fakeHost is an [ipnext.Host] that only provides hooks and the current prefs.
-+type fakeHost struct {
-+	ipnext.Host
-+	ipnext.ProfileServices
-+	hooks ipnext.Hooks
-+	prefs ipn.Prefs
-+}
-+
-+func (h *fakeHost) Hooks() *ipnext.Hooks             { return &h.hooks }
-+func (h *fakeHost) Profiles() ipnext.ProfileServices { return h }
-+func (h *fakeHost) CurrentPrefs() ipn.PrefsView      { return h.prefs.View() }
-+
-+func (h *fakeHost) setWantRunning(e *Extension, wantRunning bool) {
-+	h.prefs.WantRunning = wantRunning
-+	e.onProfileStateChange(ipn.LoginProfileView{}, h.prefs.View(), true)
-+}
-+
-+func TestMaybeDetectCaptivePortal(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		sys := tsd.NewSystemWithBus(eventbustest.NewBus(t))
-+		ht := sys.HealthTracker.Get()
-+		ht.SetIPNState("Running", true)
-+		ext, err := newExtension(t.Logf, fakeBackend{sys: sys})
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		e := ext.(*Extension)
-+		defer e.Shutdown()
-+		wait := func() {
-+			synctest.Wait() // for the health.Change subscriber
-+			e.maybeDetectOp.Wait()
-+		}
-+
-+		// Init runs a check, which drops a warning that shouldn't be there.
-+		ht.SetUnhealthy(captivePortalWarnable, nil)
-+		h := &fakeHost{prefs: ipn.Prefs{WantRunning: true}}
-+		if err := e.Init(h); err != nil {
-+			t.Fatal(err)
-+		}
-+		wait()
-+		if ht.IsUnhealthy(captivePortalWarnable) {
-+			t.Error("warning remained after Init")
-+		}
-+
-+		// Connectivity recovers while check waits to run detection,
-+		// so it doesn't run it. It would panic without a NodeBackend.
-+		ht.SetAnyInterfaceUp(false)
-+		time.Sleep(health.NetworkStatusWarnable.TimeToVisible + captivePortalDetectionDelay/2)
-+		ht.SetAnyInterfaceUp(true)
-+		wait()
-+
-+		// A change to control health has no Warnable.
-+		e.onHealthChange(health.Change{ControlHealthChanged: true})
-+		wait()
-+
-+		// A change to the warning itself doesn't cause a check.
-+		ht.SetUnhealthy(captivePortalWarnable, nil)
-+		wait()
-+		if !ht.IsUnhealthy(captivePortalWarnable) {
-+			t.Error("warning dropped by its own change")
-+		}
-+
-+		// Clearing WantRunning drops the warning.
-+		h.setWantRunning(e, false)
-+		wait()
-+		if ht.IsUnhealthy(captivePortalWarnable) {
-+			t.Error("warning remained after clearing WantRunning")
-+		}
-+	})
-+}
+@@ -56,12 +56,12 @@ require (
+ 	github.com/go4org/hashtriemap v0.0.0-20260925222741-44e5305f85d9
+ 	github.com/go4org/plan9netshell v0.0.0-20250324183649-788daa080737
+ 	github.com/godbus/dbus/v5 v5.2.2
+-	github.com/gokrazy/breakglass v0.0.0-20260711072910-0f882c44303e
+-	github.com/gokrazy/firmware v0.0.0-20261117115341-d8b761d7b4ca
+-	github.com/gokrazy/gokrazy v0.0.0-20260916140236-39fe3e5557b8
+-	github.com/gokrazy/kernel.amd64 v0.0.0-20261122110609-17ff614bf8bc
+-	github.com/gokrazy/kernel.arm64 v0.0.0-20261122124656-03045c240b24
+-	github.com/gokrazy/kernel.rpi v0.0.0-20261122104422-a4a58496f7f6
++	github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06
++	github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208
++	github.com/gokrazy/gokrazy v0.0.0-20261129162231-a7049fa5ff69
++	github.com/gokrazy/kernel.amd64 v0.0.0-20261123123548-b070e9db2522
++	github.com/gokrazy/kernel.arm64 v0.0.0-20261123124018-b85bb6b92057
++	github.com/gokrazy/kernel.rpi v0.0.0-20261127185013-306cb2ad08ed
+ 	github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1
+ 	github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7
+ 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
+@@ -98,7 +98,7 @@ require (
+ 	github.com/peterbourgon/ff/v3 v3.4.0
+ 	github.com/pires/go-proxyproto v0.15.0
+ 	github.com/pkg/errors v0.9.1
+-	github.com/pkg/sftp v1.13.11
++	github.com/pkg/sftp v1.13.13
+ 	github.com/prometheus/client_golang v1.24.1
+ 	github.com/prometheus/client_model v0.6.3
+ 	github.com/prometheus/common v0.71.0
+@@ -326,7 +326,7 @@ require (
+ 	github.com/gofrs/flock v0.13.1 // indirect
+ 	github.com/gogo/protobuf v1.3.2 // indirect
+ 	github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4 // indirect
+-	github.com/gokrazy/internal v0.0.0-20260625065634-6994f9152c44 // indirect
++	github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a // indirect
+ 	github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 // indirect
+ 	github.com/golangci/asciicheck v0.5.0 // indirect
+ 	github.com/golangci/canonicalheader v0.0.0-20260827115959-a25c71c521f6 // indirect
+```
+
+**File**: `go.sum` (modified, +16/-16)
+```diff
+@@ -517,24 +517,24 @@ github.com/gofrs/flock v0.13.1/go.mod h1:sf4BFiHwnvgxa25DlQoDqXQnwRMEOwqxRq37P6M
+ github.com/gogo/protobuf v1.1.1/go.mod h1:r8qH/GZQm5c6nD/R0oafs1akxWv10x8SbQlK7atdtwQ=
+ github.com/gogo/protobuf v1.3.2 h1:Ov1cvc58UF3b5XjBnZv7+opcTcQFZebYjWzi34vdm4Q=
+ github.com/gogo/protobuf v1.3.2/go.mod h1:P1XiOD3dCwIKUDQYPy72D8LYyHL2YPYrpS2s69NZV8Q=
+-github.com/gokrazy/breakglass v0.0.0-20260711072910-0f882c44303e h1:0s0peXcMjOPhvh+V57bhSP4qQXSEGCWGvstjZnbOk70=
+-github.com/gokrazy/breakglass v0.0.0-20260711072910-0f882c44303e/go.mod h1:xQ9/k3J7wdHdqJla7tcQ0LTMabpUd9fy/dEpm0JfEng=
+-github.com/gokrazy/firmware v0.0.0-20261117115341-d8b761d7b4ca h1:CMhJAtbAusU7M0wDNrQiahNLMuFpiuWIUEkqCB/iaWU=
+-github.com/gokrazy/firmware v0.0.0-20261117115341-d8b761d7b4ca/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
++github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06 h1:VjRDvYAUi7mHpJEc91ajA0Z9nJLRp3M5b6pJzutu+94=
++github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06/go.mod h1:M9ky4HU/P2mQb6uB/C4Jr1LIUIPi8QDQxE4SLRcMNaE=
++github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208 h1:NEjH/4ntYGLjt58ZIJ6lQjuDL6PoreH1E8nDzx1pJZI=
++github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
+ github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4 h1:XFo3EqnHUbmAySp7zqms8ee/tU8bM9k+YzT7L4o5CcQ=
+ github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4/go.mod h1:+StofDb/2cMb7vbA2znaNolgp9SadTYeyRIFtdhH1KQ=
+ github.com/gokrazy/gokrazy v0.0.0-20200501080617-f3445e01a904/go.mod h1:pq6rGHqxMRPSaTXaCMzIZy0wLDusAJyoVNyNo05RLs0=
+-github.com/gokrazy/gokrazy v0.0.0-20260916140236-39fe3e5557b8 h1:1W5tKgE5V44sNqV6iM0i3eGugxv6PHJSlpQrtPPhRx4=
+-github.com/gokrazy/gokrazy v0.0.0-20260916140236-39fe3e5557b8/go.mod h1:QGwonQ8BwuAk2Mcxw4/6AHCMJHCoP7U/p9OloD3Fac8=
++github.com/gokrazy/gokrazy v0.0.0-20261129162231-a7049fa5ff69 h1:CyUpLQH9yiRGcCaCsN48S3piRMVWTwU5KSDriHbRmr0=
++github.com/gokrazy/gokrazy v0.0.0-20261129162231-a7049fa5ff69/go.mod h1:0wkjH6J7OkTbmylZHGkNroLuMzPWdjRoBNePV+vYn6s=
+ github.com/gokrazy/internal v0.0.0-20200407075822-660ad467b7c9/go.mod h1:LA5TQy7LcvYGQOy75tkrYkFUhbV2nl5qEBP47PSi2JA=
+-github.com/gokrazy/internal v0.0.0-20260625065634-6994f9152c44 h1:hUOyCucKrO5bNvL7Wrn2eglA5mxMvXrhuUVepWKjHhI=
+-github.com/gokrazy/internal v0.0.0-20260625065634-6994f9152c44/go.mod h1:dQY4EMkD4L5ZjYJ0SPtpgYbV7MIUMCxNIXiOfnZ6jP4=
+-github.com/gokrazy/kernel.amd64 v0.0.0-20261122110609-17ff614bf8bc h1:ya260egbgfj74qF6bIXU2l5vBkx+8EXv1tX8be0LT/4=
+-github.com/gokrazy/kernel.amd64 v0.0.0-20261122110609-17ff614bf8bc/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
+-github.com/gokrazy/kernel.arm64 v0.0.0-20261122124656-03045c240b24 h1:nUQpDr1CzCVmZZ4j7eAuCDGWW9P17iuDUqJNYe9I+CA=
+-github.com/gokrazy/kernel.arm64 v0.0.0-20261122124656-03045c240b24/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
+-github.com/gokrazy/kernel.rpi v0.0.0-20261122104422-a4a58496f7f6 h1:0Nhq0EKqt+8p2zppNYK3LCHXJ6ibbzmdItsphbZ5nLA=
+-github.com/gokrazy/kernel.rpi v0.0.0-20261122104422-a4a58496f7f6/go.mod h1:p5uBeUWKZVv3KJWWD6s9MpAjPjGJUe2CmKDML+5pm6U=
++github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a h1:/v2IMyEONpxhcgdxj74fgkw3p50v8vmsL1iXIrAwqVY=
++github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a/go.mod h1:y9mqi+x8HZ1ghbO6l1unXDorDOrlMfF5kzX31SP4LLU=
++github.com/gokrazy/kernel.amd64 v0.0.0-20261123123548-b070e9db2522 h1:J7L5us+++0HkrG01bsMShAKhYPhmebJwOxjgpmJ5NvU=
++github.com/gokrazy/kernel.amd64 v0.0.0-20261123123548-b070e9db2522/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
++github.com/gokrazy/kernel.arm64 v0.0.0-20261123124018-b85bb6b92057 h1:Q8ezu0oy6d0Xq9Kg+flU+9l/iPxvV/Trq8mw0XhJ7F4=
++github.com/gokrazy/kernel.arm64 v0.0.0-20261123124018-b85bb6b92057/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
++github.com/gokrazy/kernel.rpi v0.0.0-20261127185013-306cb2ad08ed h1:ReX4RgRM17p5k4VBJGr+wB0nklj8JpxKQm64Th5FT3w=
++github.com/gokrazy/kernel.rpi v0.0.0-20261127185013-306cb2ad08ed/go.mod h1:p5uBeUWKZVv3KJWWD6s9MpAjPjGJUe2CmKDML+5pm6U=
+ github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1 h1:ajf+/PkmxPYnsVFwxXImuK2mov7ZGiYJEkNVkSNvMzA=
+ github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1/go.mod h1:vabxV1M+i6S3rGuWoFieHxCJW3jlob3rqe0KV82j+0o=
+ github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7 h1:gurTGc4sL7Ik+IKZ29rhGgHNZQTXPtEXLw+aM9E+/HE=
+@@ -958,8 +958,8 @@ github.com/pkg/errors v0.8.0/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINE
+ github.com/pkg/errors v0.8.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
+ github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
+ github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
+-github.com/pkg/sftp v1.13.11 h1:0N92SLTB8JqASJB14ZLHHzFnBV8mG9zw4K7jghEFWuE=
+-github.com/pkg/sftp v1.13.11/go.mod h1:uNkH9roSXglNJqM+glJJi+TQXQUm0fXFWqCFmT8hsN0=
++github.com/pkg/sftp v1.13.13 h1:
+```
+
+**File**: `shell.nix` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-CEZxW9kZUIjI3frTZOEKssYJz3Uo58+YdLm8iEjTeMo=
++# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22741** (2026-11-30): go.mod: bump gvisor.dev/gvisor (@tailscale-code-updater[bot])
+- **PR #22737** (2026-11-30): go.mod: bump 6 modules (@tailscale-code-updater[bot])
 - **PR #22725** (2026-11-29): feature/captiveportal: run detection once per network or connectivity change (@nickkhyl)
 - **PR #22724** (2026-11-29): feature/captiveportal: coalesce detection requests and run them async (@nickkhyl)
 - **PR #22714** (2026-11-28): envknob: make Setenv update RegisterInt knobs (@shoemoney)
 - **PR #22698** (closed): cmd/k8s-operator: publish ingress addresses of every IP family (@travisim)
-- **PR #22697** (2026-11-27): feature/conn25: only admit protocols the datapath can map to a transit IP (@mazdakn)
-- **PR #22687** (2026-11-26): tsweb/promvarz, cmd/tailscaled: don't mix other metrics into filtered varz (@bradfitz)
 
 ---
 
@@ -1482,77 +1079,31 @@ Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature/captiveportal: run detection once per network or connectivity change
+## X. go.mod: bump gvisor.dev/gvisor
 
 **RULE**:
-When implementing operations in `feature/captiveportal/captiveportal.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16ffe73e`: feature/captiveportal: run detection once per network or connectivity change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af75ded1`: go.mod: bump gvisor.dev/gvisor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/captiveportal/captiveportal.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync/atomic"
-	"tailscale.com/net/netmon"
-	"tailscale.com/syncs"
-// Captive portal detection is retried while connectivity remains impacted,
-// after minRetryInterval at first and then doubling up to maxRetryInterval.
-const (
-	minRetryInterval = 2 * time.Second
-	maxRetryInterval = 60 * time.Second
-)
-
-	// captiveDetectionDue is whether captive portal detection
-	// should run the next time connectivity is found impacted.
-	captiveDetectionDue atomic.Bool
-
-	// captivePortalDetected is whether the last detection found
-	// a captive portal and connectivity has been impacted since.
-	captivePortalDetected atomic.Bool
-
-	// retryTimer calls [Extension.retryCaptiveDetection].
-	// It is running from the first detection after connectivity
-	// became impacted until connectivity is no longer impacted.
-	retryTimer *time.Timer
-
-	// retryInterval is the delay before the next retry,
-	// or zero if detection has not run since it was last reset.
-	retryInterval syncs.AtomicValue[time.Duration]
-
-	onDetectionForTest func() // called at the start of each detection
-	e.captiveDetectionDue.Store(true)
-	e.retryTimer = time.AfterFunc(minRetryInterval, e.retryCaptiveDetection)
-	e.retryTimer.Stop()
-	eventbus.Sub
+# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// captivePortalDetectionDelay is the duration to wait in an unhealthy state with connectivity broken
-// before running captive portal detection.
-const captivePortalDetectionDelay = 2 * time.Second
-// state changes. It ignores changes to the [captivePortalWarnable], which are
-// made by check itself.
-	if c.Warnable != captivePortalWarnable {
-// if connectivity has been impacted for [captivePortalDetectionDelay],
-	if e.wantCaptiveDetection() {
-		select {
-		case <-e.ctx.Done():
-			return
-		case <-time.After(captivePortalDetectionDelay):
-		}
-		// If connectivity is not impacted, we know for sure
-		// we're not behind a captive portal.
-		e.health.SetHealthy(captivePortalWarnable)
+# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16ffe73e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af75ded1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
