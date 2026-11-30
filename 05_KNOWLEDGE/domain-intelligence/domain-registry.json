@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T19:15:50.441Z",
-  "total_records": 3018,
+  "last_updated": "2026-11-30T19:25:44.262Z",
+  "total_records": 3021,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1093,
+      "total": 1096,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1175,7 +1175,10 @@
         "DOM-D-D07C6E5F",
         "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
-        "DOM-D-71D913C5"
+        "DOM-D-71D913C5",
+        "domain_intelligence-research-knowledge-intelligence-ccore-inkling-2-mini-3d-coder-core-invariants",
+        "DOM-D-B65D5B75",
+        "domain_intelligence-research-knowledge-intelligence-hf-ccore-inkling-2-mini-3d-coder-learnings-core-"
       ]
     },
     "E": {
@@ -8761,8 +8764,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "8fe4e5eb9b1270118b51e1d2053ab3959dd0b51f3fd418e2bbb947aa4b7776a6",
-      "created_at": "2026-11-30T14:50:38.587Z"
+      "content_hash": "0c45dc1f8b42a0bd0d5610c43593a15b042f3142d2004bd2c84934e49c2611ec",
+      "created_at": "2026-11-30T19:25:01.844Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9019,8 +9022,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "098e87f45c5b01a1eb65ae94c9b81e9743ef1abd027cd143b81a5a4fe998bff2",
-      "created_at": "2026-11-29T02:40:50.057Z"
+      "content_hash": "bd8ff543582ccd0c3ec3b951f9f4c5de028bdf6c95902776ce3a06bbb7dd3489",
+      "created_at": "2026-11-30T19:25:04.698Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -11764,8 +11767,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "ef6cea187f2f4f355412bd75b4aac305a326bb255735b8c9e296d1f4b65f949b",
-      "created_at": "2026-11-27T18:08:26.062Z"
+      "content_hash": "d4a4b8efb9f68fe7d50bd2d864ae2975ddd9579db07a4253002403eae9afd8ec",
+      "created_at": "2026-11-30T19:24:57.605Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -16097,8 +16100,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "674dcf8c888f6af53cd13c318d896e2bd0ce90d197ee0ae8b48f1b30d30b505d",
-      "created_at": "2026-11-30T18:47:10.775Z"
+      "content_hash": "63853af18b09bf4248d5b4c74df40d2a7f09ae6aeb68ae580608e328bde41b64",
+      "created_at": "2026-11-30T19:25:05.588Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17586,10 +17589,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "91e00f276a2ba59552565bc9b24af16b8c7d6ce0c1a1bd6b3d9af5e3e7f1c8fc",
-      "created_at": "2026-11-29T18:47:27.486Z"
+      "content_hash": "bf45cfe144cf3c1ecef7ba8530d518f7bf29c845f78f48cc3b23ab243c8ae0c3",
+      "created_at": "2026-11-30T19:24:48.350Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -17648,8 +17651,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-learnings-research-knowledge-intelligence-hf-autotrust-j.md",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
-      "content_hash": "959110ff069b769dd4561d1efff3b3057a144f3868d866c85b53be6dc43fb98d",
-      "created_at": "2026-11-27T02:58:26.946Z"
+      "content_hash": "21e4f3efc85b6215ebc642a10d0465d34d4361f7bd1f162d7ed6794e5fd60611",
+      "created_at": "2026-11-30T19:25:43.110Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -25081,8 +25084,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "e5ec381687acffd6f7c519c9ae3cd0f4f7873b34b2a6fd155032e7f8ef723f59",
-      "created_at": "2026-11-27T18:08:36.228Z"
+      "content_hash": "2c7b596d7853b8d8443e31fdd1b9847249da5110dd698a18699ec08c98527edb",
+      "created_at": "2026-11-30T19:25:44.262Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -51571,6 +51574,66 @@
       "repository": "greptimeteam-greptimedb-learnings",
       "content_hash": "e5a2f7f668a45454bdd9e5d916ed58563b8a14fb9225e202ecc672821a045dae",
       "created_at": "2026-11-30T16:49:21.862Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ccore-inkling-2-mini-3d-coder-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-inkling-2-mini-3d-coder-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ccore/Inkling-2-Mini-3D-Coder Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-research-knowledge-intelligence-ccore-inkling-2.md",
+      "repository": "ccore/Inkling-2-Mini-3D-Coder",
+      "content_hash": "f6dc10eb8518d7c77ad329aad3f67537d4629d8537d27a693fd781e4b63f7d65",
+      "created_at": "2026-11-30T19:24:45.720Z"
+    },
+    "DOM-D-B65D5B75": {
+      "record_id": "DOM-D-B65D5B75",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ccore/Inkling-2-Mini-3D-Coder",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder))  \n> **Source Version**: `hf-ccore-ink`  \n> **License**: Op",
+      "content_hash": "d043b6f6bb39d69f34c01d89d2f6e3f4de23f8cd0312200ef833853d25cf2d7a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md`  \n> **Source**: huggingface ([https:/ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md`  \n> **Source**: huggingface ([https:/",
+      "provenance": {
+        "source_uri": "project://hf-ccore-inkling-2-mini-3d-coder/hf-ccore-inkling-2-mini-3d-coder-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T19:25:08.738Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ccore-inkling-2-mini-3d-coder)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ccore-inkling-2-mini-3d-coder"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T19:25:41.997Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ccore-inkling-2-mini-3d-coder-learnings-core-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-inkling-2-mini-3d-coder-learnings-core-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ccore-inkling-2-mini-3d-coder-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
+      "repository": "hf-ccore-inkling-2-mini-3d-coder-learnings",
+      "content_hash": "36dc6576fa06c449b8ee3d8f44366d73250f66fc3153bf7f06664566465eca2a",
+      "created_at": "2026-11-30T19:25:42.472Z"
     }
   }
 }

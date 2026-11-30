@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T19:15:50.441Z",
-  "total_verified_learnings": 9164,
+  "last_updated": "2026-11-30T19:25:44.534Z",
+  "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28048,
+  "total_items": 28059,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "e3c198ad",
-      "content_hash": "8fe4e5eb9b1270118b51e1d2053ab3959dd0b51f3fd418e2bbb947aa4b7776a6",
+      "source_version": "64b388ca",
+      "content_hash": "0c45dc1f8b42a0bd0d5610c43593a15b042f3142d2004bd2c84934e49c2611ec",
       "domain_letter": "B",
-      "persisted_at": "2026-11-30T14:50:38.587Z"
+      "persisted_at": "2026-11-30T19:25:01.844Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "e3c198ad",
-      "content_hash": "86b974ff25f81f8fbd01d0d2dbe2ebfa460f35e133e859a285c857247505d9b1",
+      "source_version": "64b388ca",
+      "content_hash": "026d920e4ad9dd48057621e887ba591be10b2a5f888cfbdb87e4dfa12b0b366e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:50:38.782Z"
+      "persisted_at": "2026-11-30T19:25:02.070Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112653,10 +112653,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "8d978f48",
-      "content_hash": "098e87f45c5b01a1eb65ae94c9b81e9743ef1abd027cd143b81a5a4fe998bff2",
+      "source_version": "2f5a928a",
+      "content_hash": "bd8ff543582ccd0c3ec3b951f9f4c5de028bdf6c95902776ce3a06bbb7dd3489",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:40:50.057Z"
+      "persisted_at": "2026-11-30T19:25:04.698Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse",
@@ -112665,10 +112665,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "8d978f48",
-      "content_hash": "668f8c0eb491de30f37d5a65ca69190de729cde3607f02406d92a1d0786620f0",
+      "source_version": "2f5a928a",
+      "content_hash": "c6c962035ab9a54d5fb5933ecd41326f7785d2228514333d88deac6b88f234d3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T02:40:50.295Z"
+      "persisted_at": "2026-11-30T19:25:04.941Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -214562,8 +214562,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "e3c198ad",
-      "content_hash": "0ea2b84d2b9db886d19ecf2a0bc09c4dc0bc84008c41be790cf9fe7e1a9904fb",
+      "source_version": "64b388ca",
+      "content_hash": "4f18fd79d14e31ba10483c2ebc8a502a40a9b01b6adfda53a69f5b3b57e0caab",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214731,6 +214731,11 @@
           "number": 11380,
           "title": "update module github.com/aws/smithy-go to v1.28.10",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11424,
+          "title": "USERS.md: add Exaqube",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214738,7 +214743,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T14:50:37.883Z",
+      "verified_at": "2026-11-30T19:25:01.026Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217548,8 +217553,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "ccdfcea8",
-      "content_hash": "fcd5bab914bec93e98c05589b35022243281597d3ce25660912f39de8f3fb4c8",
+      "source_version": "abe91c0c",
+      "content_hash": "464e9bf12c259849bc8a85b55318d1614a188d5eaaf2b1478f7a0c49152458b2",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -217617,6 +217622,11 @@
           "number": 10943,
           "title": "honor search cancellation and report timeouts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11423,
+          "title": "only skip histogram buckets for operations known not to need them",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217624,7 +217634,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T18:08:25.299Z",
+      "verified_at": "2026-11-30T19:24:56.761Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217666,10 +217676,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "ccdfcea8",
-      "content_hash": "ef6cea187f2f4f355412bd75b4aac305a326bb255735b8c9e296d1f4b65f949b",
+      "source_version": "abe91c0c",
+      "content_hash": "d4a4b8efb9f68fe7d50bd2d864ae2975ddd9579db07a4253002403eae9afd8ec",
       "domain_letter": "I",
-      "persisted_at": "2026-11-27T18:08:26.062Z"
+      "persisted_at": "2026-11-30T19:24:57.605Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -217678,10 +217688,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "ccdfcea8",
-      "content_hash": "9d737d194dc769b153bc0530cdac4fea34d672a54cf32b599a136f6d7230053e",
+      "source_version": "abe91c0c",
+      "content_hash": "13e1b5075ae4fee470e069cc46a5b54e1f658afbc70caf8eb26b66c85b54f59e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:08:26.287Z"
+      "persisted_at": "2026-11-30T19:24:57.837Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -232679,10 +232689,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a4fd5d86",
-      "content_hash": "674dcf8c888f6af53cd13c318d896e2bd0ce90d197ee0ae8b48f1b30d30b505d",
+      "source_version": "057ef9f1",
+      "content_hash": "63853af18b09bf4248d5b4c74df40d2a7f09ae6aeb68ae580608e328bde41b64",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:47:10.775Z"
+      "persisted_at": "2026-11-30T19:25:05.588Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -232691,10 +232701,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a4fd5d86",
-      "content_hash": "2f8092d7e649ba32e6d8b95d93bd0fcced6e0859211c826af2c974a47915bb01",
+      "source_version": "057ef9f1",
+      "content_hash": "417252d7063a46d0b521c566750a93125505112e4c3066cafdb5e10d2837c3c4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:47:10.966Z"
+      "persisted_at": "2026-11-30T19:25:05.825Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -237356,7 +237366,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-27B-VL",
       "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "a64f2ebaba65016f559fb248cf4e357537f6ef03474de27607c0e562085e3c78",
+      "content_hash": "bd9416653e603ff68c39f77c4b77b56db9e6d93d057a9024e45dee12e7cc3a75",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "promoted_rules": [
@@ -237381,7 +237391,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T02:58:15.335Z",
+      "verified_at": "2026-11-30T19:24:47.771Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237394,13 +237404,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "91e00f276a2ba59552565bc9b24af16b8c7d6ce0c1a1bd6b3d9af5e3e7f1c8fc",
+      "source_version": "hf-autotrust-jev-27b-vl",
+      "content_hash": "bf45cfe144cf3c1ecef7ba8530d518f7bf29c845f78f48cc3b23ab243c8ae0c3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T18:47:27.486Z"
+      "persisted_at": "2026-11-30T19:24:48.350Z"
     },
     "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job": {
       "item_id": "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job",
@@ -237446,9 +237456,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
       "source_version": "HEAD",
-      "content_hash": "959110ff069b769dd4561d1efff3b3057a144f3868d866c85b53be6dc43fb98d",
+      "content_hash": "21e4f3efc85b6215ebc642a10d0465d34d4361f7bd1f162d7ed6794e5fd60611",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T02:58:26.946Z"
+      "persisted_at": "2026-11-30T19:25:43.110Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -243498,8 +243508,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "8d978f48",
-      "content_hash": "dbc91b88861afd187c803e7328bb76a99038a6e961516a5969ccb3c7ea8e4871",
+      "source_version": "2f5a928a",
+      "content_hash": "933e390451bbda47eb7fe86f786dbfda21c0e093063859343cf18267a955d972",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -243572,6 +243582,11 @@
           "number": 11193,
           "title": "Keep the CI Logs export off in integration tests on sanitizer and coverage build",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11425,
+          "title": "AI review: administrator setup never lowers a security defect",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243579,7 +243594,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:40:49.297Z",
+      "verified_at": "2026-11-30T19:25:03.883Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265109,9 +265124,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5ec381687acffd6f7c519c9ae3cd0f4f7873b34b2a6fd155032e7f8ef723f59",
+      "content_hash": "2c7b596d7853b8d8443e31fdd1b9847249da5110dd698a18699ec08c98527edb",
       "domain_letter": "I",
-      "persisted_at": "2026-11-27T18:08:36.228Z"
+      "persisted_at": "2026-11-30T19:25:44.262Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -265121,9 +265136,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "50c02696ad3d08bc21eda87ae0eeedb4d33ce0282b3a01094a2bdb68cc9fdda4",
+      "content_hash": "ae1d311cbb927417896c62358d8589cdba65731116e2f663d8a78b3da2fc3bd3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:08:36.443Z"
+      "persisted_at": "2026-11-30T19:25:44.534Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -386487,6 +386502,159 @@
       "content_hash": "39b8e20e71e80c7f6eddca7d8efc4986c01008eedb5cadc96c8d5d6b09883012",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T19:15:48.232Z"
+    },
+    "learn-huggingface-ccore-inkling-2-mini-3d-coder": {
+      "learning_id": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ccore/Inkling-2-Mini-3D-Coder",
+      "repository": "ccore/Inkling-2-Mini-3D-Coder",
+      "slug": "hf-ccore-inkling-2-mini-3d-coder",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder",
+      "source_version": "hf-ccore-inkling-2-mini-3d-coder",
+      "content_hash": "2e48c776f9e4c6bfe255c3284eb8cf9c6531ac1af65f75545702969899dd09f9",
+      "dossier_path": "07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-11-30T19:24:45.146Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-ccore-inkling-2-mini-3d-coder-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-ccore-inkling-2-mini-3d-coder-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-research-knowledge-intelligence-ccore-inkling-2.md",
+      "title": "Research & Knowledge Intelligence: ccore/Inkling-2-Mini-3D-Coder Core Invariants",
+      "repository": "ccore/Inkling-2-Mini-3D-Coder",
+      "source_version": "hf-ccore-inkling-2-mini-3d-coder",
+      "content_hash": "f6dc10eb8518d7c77ad329aad3f67537d4629d8537d27a693fd781e4b63f7d65",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T19:24:45.720Z"
+    },
+    "rule-11423": {
+      "learning_id": "rule-11423",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11423,
+      "title": "only skip histogram buckets for operations known not to need them",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "abe91c0c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T19:24:56.761Z"
+    },
+    "candidate_directive-only-skip-histogram-buckets-for-operations-known-not-to-need-them": {
+      "item_id": "candidate_directive-only-skip-histogram-buckets-for-operations-known-not-to-need-them",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QL58-only-skip-histogram-buckets-for-operations-known-not-to-need-them.md",
+      "title": "only skip histogram buckets for operations known not to need them",
+      "repository": "prometheus/prometheus",
+      "source_version": "abe91c0c",
+      "content_hash": "4487564cd40e296c4a2018b7d7cd220a8b308da085c61b51cc45745e6a2e9676",
+      "domain_letter": "A",
+      "persisted_at": "2026-11-30T19:24:57.360Z"
+    },
+    "rule-11424": {
+      "learning_id": "rule-11424",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11424,
+      "title": "USERS.md: add Exaqube",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "64b388ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T19:25:01.026Z"
+    },
+    "candidate_directive-users-md-add-exaqube": {
+      "item_id": "candidate_directive-users-md-add-exaqube",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QOFF-users-md-add-exaqube.md",
+      "title": "USERS.md: add Exaqube",
+      "repository": "cilium/cilium",
+      "source_version": "64b388ca",
+      "content_hash": "cb4c3b8ec829bda699e7f217b846853e53eabe337968bfd0102200e6923deece",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-30T19:25:01.612Z"
+    },
+    "rule-11425": {
+      "learning_id": "rule-11425",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11425,
+      "title": "AI review: administrator setup never lowers a security defect",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "2f5a928a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T19:25:03.883Z"
+    },
+    "candidate_directive-ai-review-administrator-setup-never-lowers-a-security-defect": {
+      "item_id": "candidate_directive-ai-review-administrator-setup-never-lowers-a-security-defect",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QQML-ai-review-administrator-setup-never-lowers-a-security-defect.md",
+      "title": "AI review: administrator setup never lowers a security defect",
+      "repository": "ClickHouse/ClickHouse",
+      "source_version": "2f5a928a",
+      "content_hash": "cfd288e9b3cdb20e171ae2eb87cfc5c25272e1521634e8d6d82c624282cee732",
+      "domain_letter": "M",
+      "persisted_at": "2026-11-30T19:25:04.462Z"
+    },
+    "candidate_directive-draft-nuc-181-optional-f-string-prefix": {
+      "item_id": "candidate_directive-draft-nuc-181-optional-f-string-prefix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QRB8-draft-nuc-181-optional-f-string-prefix.md",
+      "title": "Draft NUC 181 Optional F-String Prefix",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "057ef9f1",
+      "content_hash": "091ca905db89ae7d60a4756e7f050af514a0d63e5c40cc1df56ca27893bea289",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T19:25:05.352Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ccore-inkling-2-mini-3d-coder-learnings-core-": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-inkling-2-mini-3d-coder-learnings-core-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
+      "title": "Research & Knowledge Intelligence: hf-ccore-inkling-2-mini-3d-coder-learnings Core Invariants",
+      "repository": "hf-ccore-inkling-2-mini-3d-coder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "36dc6576fa06c449b8ee3d8f44366d73250f66fc3153bf7f06664566465eca2a",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T19:25:42.472Z"
+    },
+    "candidate_directive-promql-only-skip-histogram-buckets-for-operations-known-not-to-need-them": {
+      "item_id": "candidate_directive-promql-only-skip-histogram-buckets-for-operations-known-not-to-need-them",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RL4L-promql-only-skip-histogram-buckets-for-operations-known-not-to-need-them.md",
+      "title": "PromQL): only skip histogram buckets for operations known not to need them",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e23bbd9ba8e63eac3f3702ffed04fc748ea2575621ded998ecf31f82af80a53",
+      "domain_letter": "A",
+      "persisted_at": "2026-11-30T19:25:44.000Z"
     }
   },
   "ai-builder-brain": {

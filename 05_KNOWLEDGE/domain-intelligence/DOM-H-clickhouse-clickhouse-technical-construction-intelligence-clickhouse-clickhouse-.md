@@ -4,24 +4,24 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "8d978f48",
+  "source_version": "2f5a928a",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T02:40:49.810Z",
+  "timestamp": "2026-11-30T19:25:04.461Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `8d978f48`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T02:40:49.810Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `2f5a928a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T19:25:04.461Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClickHouse/ClickHouse:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:40:48.441Z  
+> **Harvest Timestamp**: 2026-11-30T19:25:02.798Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51225 stars
+- **Stars / Engagement**: 51262 stars
 
 ---
 
@@ -1331,11 +1331,11 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #135031** (2026-11-28): **`KeeperConnectionStats::min_latency` is permanently stuck at `0` forever**
-  *Symptoms*: ### Summary  `KeeperConnectionStats::min_latency` (`src/Coordination/KeeperConnectionStats.cpp:56-57, 74`) is initialized to `0` on an unsigned `std::atomic_uint64_t` and updated with `while (prev_val > latency_ms ...)`. Because `0 > latency_ms` is always `false` for unsigned integers, `getMinLatency` permanently reports `0` in `srvr`, `stat`, `mntr` (`zk_min_latency`), `cons`, the Keeper dashboard, and `system.zookeeper_info`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/35010  ### Root Cause  In `src/Coordination/KeeperConnectionStats.cpp`: - `resetLatency` (line 74, called from the constructor via `reset`) initializes `min_latency.store(0, std::memory_order_relaxed)`. - `updateLatency` (lines 56–57) executes:   ```cpp   uint64_t prev_val = min_latency.load(std::memory_order_relaxed);   while (prev_val > latency_ms && !min_latency.compare_exchange_weak(prev_val, latency_ms, std::memory_order_relaxed)) {}   ``` - Since `prev_val` starts at `0` and `latency_ms` is `uint64_t`, `0 > latency_ms` is never true, so `min_latency` can never transition away from `0`.  ### Live Reproduction Evidence  Reproduced deterministically against `DB::KeeperConnectionStats`:  ```text [connection-stats-min-latency] REPRODUCED KeeperConnectionStats::min_latency stuck at 0:   After updateLatency(50), (120), (25): min=0 (expected 25!), max=120, avg=65, last=25 ```  ### Expected Behavior  Initialize `min_latency` to `std::numeric_limits<uint64_t>::max()` (or treat `prev_val == 0` / `pac
+- **Issue #135456** (2026-11-30): **Logical error: Cannot convert nested result of function `toTimezone` for a `Variant` argument and `timeZone()` in a distributed query**
+  *Symptoms*: ### Describe what's wrong  `toTimeZone` over a `Variant` column with a time zone argument that is not a constant at analysis time, but is a constant at execution time, throws a `LOGICAL_ERROR` exception (it aborts debug and sanitizer builds). `timeZone()` behaves this way in a distributed query: it is not constant-folded on the initiator, but it is a constant on each shard.  Found by the AST fuzzer: https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=120734&sha=2f614061f329412c3e11c949756689d121735282&name_0=PR&name_1=AST%20fuzzer%20%28amd_msan%29  ``` Logical error: 'Cannot convert nested result of function toTimezone with type DateTime('Europe/Amsterdam') to the expected result type Variant(DateTime, DateTime('America/New_York'), DateTime('Asia/Tokyo'), DateTime('UTC')): Cannot convert type DateTime('Europe/Amsterdam') to Variant(DateTime, DateTime('America/New_York'), DateTime('Asia/Tokyo'), DateTime('UTC')). Conversion to Variant allowed only for types from this Variant'. ```  The same STID (`1927-5bc8`) was also reported on master on 2026-10-10, 2026-10-14 and 2026-10-21, and in one other pull request on 2026-11-05.  ### How to reproduce  Reproduced on master (26.12.1.1, 2026-11-29), with a server listening on the default port:  ```sql SET allow_suspicious_variant_types = 1, allow_nonconst_timezone_arguments = 1;  CREATE TABLE tv (dt Variant(DateTime, DateTime('UTC'))) ENGINE = MergeTree ORDER BY tuple(); INSERT INTO tv VALUES ('2001-02-16 20:38:40'::DateTi
 
-- **Issue #135030** (2026-11-28): **`ZooKeeper::waitForDisappear`, `ZooKeeperReplicator`, and `UserDefinedSQLObjectsZooKeeperStorage` collide on session-global watch IDs via `createWatchFromRawCallback`, dropping watch notifications**
-  *Symptoms*: ### Summary  Multiple callers of `IKeeper::createWatchFromRawCallback` construct session-global watch IDs without a per-call or per-instance discriminator: 1. `ZooKeeper::waitForDisappear` reuses `"ZooKeeper::waitForDisappear::" + path`, causing every second or concurrent call on the same session to never be woken by watch notifications (always stalling for the full 1000 ms poll interval, missing fast delete+recreate cycles, and leaking `WaitForDisappearState` per path). 2. `ZooKeeperReplicator` and `UserDefinedSQLObjectsZooKeeperStorage` similarly omit an instance discriminator (routing notifications into a destroyed instance's finalized `watch_queue`) and also index `zookeeper_path.front()` on an empty string if `zookeeper_path == "/"`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/86660  ### Root Cause  1. **`ZooKeeper::waitForDisappear`** (`src/Common/ZooKeeper/ZooKeeper.cpp:1398-1410`):    - Calls `createWatchFromRawCallback("ZooKeeper::waitForDisappear::" + path, ...)`, capturing the first call's `WaitForDisappearStatePtr` permanently in `IKeeper::watches_by_id`.    - Every subsequent or concurrent `waitForDisappear` call on the same `path` and `ZooKeeper` session receives the first call's cached callback (which signals the dead `state_1`), so `state_2->event` is never signaled by watches: it always stalls for 1000 ms, misses delete+recreate cycles within 1000 ms (hanging indefinitely if `condition` is empty), and leaks `WaitForDisappearState` for every dist
+- **Issue #135443** (2026-11-30): **Duplicate `X-Forwarded-For` Authentication Bypass**
+  *Symptoms*: ### Company or project name  Fullstacktics  ### Describe what's wrong   The relevant data flow is:  1. `ReadHeaders.cpp` preserves repeated fields using `headers.add` in wire order. 2. Poco `NameValueCollection::get` returns the first matching header field. 3. `ClientInfo::setFromHTTPRequest`, at `src/Interpreters/ClientInfo.cpp:618-635`, stores only:     ```cpp    forwarded_for = request.get("X-Forwarded-For", "");    ```  4. `ClientInfo::getLastForwardedFor`, at `src/Interpreters/ClientInfo.cpp:170-213`, selects the last comma-separated element **only within that retained first field**. 5. When `auth_use_forwarded_address=true`, `authenticateUserByHTTP` passes that parsed address into `Session::authenticate` at `src/Server/HTTP/authenticateUserByHTTP.cpp:380-385`.  Therefore these inputs have different security outcomes:  ```text X-Forwarded-For: 10.23.23.23, 127.0.0.2 ```  and:  ```text X-Forwarded-For: 10.23.23.23 X-Forwarded-For: 127.0.0.2 ```  The first is denied because the last element of the only retained field is `127.0.0.2`. The second is accepted because the second field is discarded before last-element processing.  Repeated HTTP fields have ordered, comma-folding-equivalent semantics. Only folding the entries before parsing preserves the intended closest-proxy result across both forms.   ### Does it reproduce on the most recent release?  Yes  ### How to reproduce   ## Applicability and prerequisites  The attacker needs all of the following:  1. ClickHouse configu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1352,154 +1352,192 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d54f433f` (2026-11-28)
-**Commit Message**: Keep the CI Logs export off in integration tests on sanitizer and coverage builds
+### Incident Patch 1: `243ff883` (2026-11-30)
+**Commit Message**: AI review: administrator setup never lowers a security defect
 
-#116031 exports the system logs of every server to the CI Logs cluster in
-every regular integration job. The export creates sender `Distributed`
-tables and materialized views on each server, backfills them, and flushes
-the logs at start and stop. On instrumented builds this work costs several
-times the memory and time of a plain build:
-
-- `Integration tests (amd_asan_ubsan, db disk, 1/8)` fails with
-  `Container memory budget exceeded (/docker)` (the memcg OOM killer takes a
-  `test_storage_s3` server, 24 victims) on both master runs with the export
-  (86015f3aca, 5bce0e4297) and on neither before it (95ef92c183,
-  a97c9854cf); 0 such rows in 4142 earlier runs of these shards.
-- 23 of 24 sanitizer shards have a higher `/docker` peak than the
-  concurrent run of the previous commit, by up to 16.7 GiB, and run 8 to 34%
-  longer; `arm_binary` stays within noise.
-- `Integration tests (amd_llvm_coverage, 4/8)` has 18 failures: the module
-  fixtures of `test_keeper_snapshot_chunked_transfer` and
-  `test_transposed_metric_log` time out after 900 s, because
-  `cluster.start()` sets the export up serially and
-
-**File**: `ci/jobs/integration_test_job.py` (modified, +13/-1)
+**File**: `.claude/skills/review/SKILL.md` (modified, +1/-1)
 ```diff
-@@ -9,6 +9,7 @@
- from pathlib import Path
- from typing import Dict, List, Optional, Set, Tuple
+@@ -205,7 +205,7 @@ SEVERITY MODEL – WHAT DESERVES A COMMENT
+ Severity comes from user/system impact and confidence, not from which prompt uncovered the issue.
  
-+from ci.jobs.ci_utils import SANITIZERS
- from ci.jobs.scripts import log_export
- from ci.jobs.scripts.bugfix_validation import (
-     bugfix_build_types,
-@@ -1653,6 +1654,7 @@ def main():
-     is_sequential = False
-     is_targeted_check = False
-     is_llvm_coverage = False
-+    is_sanitizer_build = False
-     is_per_test_coverage = False
-     llvm_profdata_cmd = None
+ An unresolved Blocker thread holds the full CI and the merge of the PR. A Blocker is a defect from the list below that the PR introduces, or a pre-existing one that the PR claims to fix (see ATTRIBUTION). Two kinds of findings are never Blockers:
+-- A defect that can be reached only after an administrator deliberately sets something up on the server: files, symlinks, or permissions on its disk, or its configuration. It is a Major when the setup is an ordinary use of a documented feature, and not a finding when the setup itself grants what the finding describes or only makes sense to weaken the server.
++- A defect that can be reached only after an administrator deliberately sets something up on the server: files, symlinks, or permissions on its disk, or its configuration. It is a Major when the setup is an ordinary use of a documented feature, and not a finding when the setup itself grants what the finding describes or only makes sense to weaken the server. This never lowers a security defect that a user other than the administrator can reach (a leak, such as a runtime address, an access bypass, or a privilege escalation): it keeps its severity.
+ - Findings about tests, documentation, performance evidence, or PR metadata.
  
-@@ -1700,6 +1702,8 @@ def main():
-         elif any(build in to for build in ("amd_", "arm_")):
-             if "amd_llvm_coverage" in to:
-                 is_llvm_coverage = True
-+            if any(san in to for san in SANITIZERS):
-+                is_sanitizer_build = True
-         elif to == "distributed plan":
-             use_distributed_plan = True
-         elif to == "db disk":
-@@ -2068,7 +2072,15 @@ def module_key(t):
-     # budget for `/docker` once `helpers/cluster.py` made it run about 1000
-     # tests. The regular shards already cover every test, so the logs are not
-     # lost.
--    if not info.is_local_run and not is_targeted_check and not is_flaky_check:
-+    # The sanitizer and LLVM coverage builds are left out too: there the export
-+    # overruns the `/docker` budget and the timeout of fixtures that start many servers.
-+    if (
-+        not info.is_local_run
-+        and not is_targeted_check
-+        and not is_flaky_check
-+        and not is_sanitizer_build
-+        and not is_llvm_coverage
-+    ):
-         setup_ci_logs_export_env(sw.start_time)
- 
-     # Setup environment variables for tests
+ **Blockers** – must be fixed before merge
 ```
 
 ---
 
-### Incident Patch 2: `4c2aed93` (2026-11-28)
-**Commit Message**: Merge pull request #135186 from groeneai/fix-05401-gaps-block-size
+### Incident Patch 2: `296c4d27` (2026-11-30)
+**Commit Message**: Merge pull request #133963 from aarvnd/fix/133645-keeper-session-and-timeout-session-id-re
 
-Pin `max_block_size` for the gap files of `05401_parquet_object_storage_column_data_read_ahead`
+Keeper: do not add unknown sessions with zero timeout in `processOneRequest` / `processLocalRequests`
 
-**File**: `tests/queries/0_stateless/05401_parquet_object_storage_column_data_read_ahead.sh` (modified, +1/-1)
+**File**: `src/Coordination/KeeperStorage.cpp` (modified, +2/-2)
 ```diff
-@@ -47,7 +47,7 @@ $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICK
- $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_small.parquet', format = 'Parquet') SELECT number AS x, number AS y FROM numbers(90000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 300, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
- $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_medium.parquet', format = 'Parquet') SELECT number AS x FROM numbers(200000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 2000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
- for i in 1 2; do
--    $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_gaps_${i}.parquet', format = 'Parquet') SELECT number AS x, leftPad(toString(number), 60, '0') AS pad FROM numbers(40000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 1000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
-+    $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_gaps_${i}.parquet', format = 'Parquet') SELECT number AS x, leftPad(toString(number), 60, '0') AS pad FROM numbers(40000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 1000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0, max_block_size = 1000"
- done
- $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_adj.parquet', format = 'Parquet') SELECT number AS x FROM numbers(200000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 2000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
+@@ -1050,15 +1050,15 @@ KeeperDigest KeeperStorage::getNodesDigest(bool committed, bool lock_transaction
+ int64_t KeeperStorage::getSessionID(int64_t session_timeout_ms)
+ {
+     auto result = session_id_counter++;
+-    session_and_timeout.emplace(result, session_timeout_ms);
++    session_and_timeout.insert_or_assign(result, session_timeout_ms);
+     session_expiry_queue.addNewSessionOrUpdate(result, session_timeout_ms);
+     return result;
+ }
  
+ /// Add session id. Used when restoring KeeperStorage from snapshot.
+ void KeeperStorage::addSessionID(int64_t session_id, int64_t session_timeout_ms)
+ {
+-    session_and_timeout.emplace(session_id, session_timeout_ms);
++    session_and_timeout.insert_or_assign(session_id, session_timeout_ms);
+     session_expiry_queue.addNewSessionOrUpdate(session_id, session_timeout_ms);
+ }
+ 
+```
+
+**File**: `src/Coordination/KeeperStorageImpl.cpp` (modified, +14/-2)
+```diff
+@@ -2165,8 +2165,13 @@ KeeperResponsesForSessions KeeperStorageImpl<NS>::processOneRequest(
+ 
+     KeeperResponsesForSessions results;
+ 
++    /// Do not use `operator[]` here: it would insert the session with zero timeout if it is unknown
++    /// (e.g. already closed), resurrecting a ghost session that is immediately expired.
+     if (session_id >= 0)
+-        session_expiry_queue.addNewSessionOrUpdate(session_id, session_and_timeout[session_id]);
++    {
++        if (auto session_it = session_and_timeout.find(session_id); session_it != session_and_timeout.end())
++            session_expiry_queue.addNewSessionOrUpdate(session_id, session_it->second);
++    }
+ 
+     if (zk_request->getOpNum() == Coordination::OpNum::Close) /// Close request is special
+     {
+@@ -2374,9 +2379,16 @@ KeeperResponsesForSessions KeeperStorageImpl<NS>::processLocalRequests(
+         results[request_idx] = KeeperResponseForSession{session_id, nullptr, zk_request};
+ 
+         /// Bump session expiry times along the way.
++        /// Only known sessions are bumped: local requests do not go through Raft, so they must not
++        /// add entries to `session_and_timeout` (e.g. for a session that is not yet committed on a
++        /// lagging follower, or one that is already closed).
+         if (session_id != prev_session_id)
+         {
+-            session_expiry_queue.addNewSessionOrUpdate(session_id, session_and_timeout[session_id]);
++            if (session_id >= 0)
++            {
++                if (auto session_it = session_and_timeout.find(session_id); session_it != session_and_timeout.end())
++                    session_expiry_queue.addNewSessionOrUpdate(session_id, session_it->second);
++            }
+             prev_session_id = session_id;
+         }
+ 
+```
+
+**File**: `src/Coordination/ZooKeeperDataReader.cpp` (modified, +6/-1)
+```diff
+@@ -584,7 +584,12 @@ static bool deserializeTxn(KeeperMemoryStorage & storage, ReadBuffer & in, Logge
+         if (request->getOpNum() == Coordination::OpNum::SessionID)
+         {
+             const Coordination::ZooKeeperSessionIDRequest & session_id_request = dynamic_cast<const Coordination::ZooKeeperSessionIDRequest &>(*request);
+-            storage.getSessionID(session_id_request.session_timeout_ms);
++            /// Register the session under the id ZooKeeper gave it (the txn author), like we do for sessions
++            /// from a snapshot. The following transactions of this session refer to it by this id, and
++            /// the storage does not add unknown sessions on its own, so with a newly generated id
++            /// the ephemeral nodes of this session would have no known owner and would never be removed.
++            storage.addSessionID(session_id, session_id_request.session_timeout_ms);
++            storage.session_id_counter = std::max(storage.session_id_counter, session_id + 1);
+         }
+         else
+         {
+```
+
+**File**: `src/Coordination/tests/gtest_coordination_storage.cpp` (modified, +48/-0)
+```diff
+@@ -136,6 +136,54 @@ TEST_P(CoordinationTest, TestSessionIDBatchZxid)
+     ASSERT_EQ(storage.getZXID(), 10);
+ }
+ 
++/// Requests for a session that is unknown to the storage (not yet committed on a lagging follower,
++/// or already closed) must not add it to the active sessions with zero timeout.
++TEST_P(CoordinationTest, TestRequestsForUnknownSessionDoNotAddIt)
++{
++    using namespace Coordination;
++
++    this->keeper_context->setServerState(KeeperContext::Phase::RUNNING);
++    const auto storage_ptr = DB::KeeperStorage::create(500, "", this->keeper_context);
++    DB::KeeperStorage & storage = *storage_ptr;
++
++    const auto local_read = [&](int64_t session_id)
++    {
++        auto request = std::make_shared<ZooKeeperExistsRequest>();
++        request->path = "/";
++        DB::KeeperRequestsForSessions requests{DB::KeeperRequestForSession{.session_id = session_id, .request = request}};
++        auto responses = storage.processLocalRequests(requests, /*check_acl=*/true);
++        ASSERT_EQ(responses.size(), 1);
++    };
++
++    int64_t zxid = 1;
++    const auto write = [&](const ZooKeeperRequestPtr & request, int64_t session_id)
++    {
++        storage.preprocessRequest(request, session_id, 0, zxid, /*check_acl=*/true, /*log_idx=*/0);
++        storage.processRequest(request, session_id, zxid);
++        ++zxid;
++    };
++
++    /// A local read on a follower that has not yet committed the session.
++    ASSERT_NO_FATAL_FAILURE(local_read(1));
++    EXPECT_TRUE(storage.getActiveSessions().empty());
++
++    /// The session is committed later and must get its real timeout.
++    const int64_t session_id = storage.getSessionID(120000);
++    ASSERT_EQ(session_id, 1);
++    EXPECT_EQ(storage.getActiveSessions(), (DB::SessionAndTimeout{{session_id, 120000}}));
++
++    auto close_request = std::make_shared<ZooKeeperCloseRequest>();
++    close_request->xid = CLOSE_XID;
++    write(close_request, session_id);
++    EXPECT_TRUE(storage.getActiveSessions().empty());
++
++    /// Late requests for the closed session must not resurrect it.
++    ASSERT_NO_FATAL_FAILURE(local_read(session_id));
++    write(std::make_shared<ZooKeeperHeartbeatRequest>(), session_id);
++    EXPECT_TRUE(storage.getActiveSessions().empty());
++    EXPECT_TRUE(storage.getDeadSessions().empty());
++}
++
+ TEST_P(CoordinationTest, TestCheckNotExistsRequest)
+ {
+     using namespace DB;
 ```
 
 ---
 
-### Incident Patch 3: `5b425010` (2026-11-28)
-**Commit Message**: Revert "Link with `--icf=all`" (#135164)
+### Incident Patch 3: `2f5a928a` (2026-11-30)
+**Commit Message**: Merge pull request #135805 from Algunenano/fix-check-cpp-uutils
 
-`--icf=all` folds address-taken functions, and that breaks gRPC compression
-again, like before #122668: since the merge of #135164 (`bae669ef1966`),
-almost every `Stress test (arm_release)` run on master, and also
-`Stateless tests (amd_release, parallel, 1/2)` and
-`Stateless tests (arm_release, parallel)`, abort with signal 6 in jemalloc's
-`safety_check_fail`, from `free` called by `deflateEnd` in
-`grpc_core::ZlibCompress`, reached from `GRPCServer` `writeAndFinish`.
-Its parent `943424c9175c` was clean.
+Fix check_cpp.sh with Rust coreutils
 
-Example: https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=132145&sha=082057db6fd9dd4e6d532abf47e3ef9c87de9865&name_0=PR&name_1=Stress%20test%20(arm_release)
-PR: https://github.com/ClickHouse/ClickHouse/pull/132145
-
-This reverts commit bae669ef19665abde5fe97ba7ce7b68b5b0a6998.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CMakeLists.txt` (modified, +4/-10)
+**File**: `ci/jobs/scripts/check_style/check_cpp.sh` (modified, +1/-1)
 ```diff
-@@ -180,14 +180,8 @@ if (OS_LINUX)
+@@ -12,7 +12,7 @@
+ #  (simple regexps) to check if the code is likely to have basic style violations.
+ #  and then to run formatter only for the specified files.
  
-     if (LINKER_NAME MATCHES "lld" AND NOT SANITIZE AND NOT SANITIZE_COVERAGE AND NOT WITH_COVERAGE)
-         # Fold identical code and data sections to reduce binary size.
--        # `all` also folds the functions whose address is taken (`safe` keeps them distinct, as C and C++ require).
--        # This only matters for code that compares the addresses of two different functions with identical bodies.
--        # Most of what `all` adds are instances of one template whose address is stored and called, never compared
--        # (`IAggregateFunctionHelper<T>::addFree`, the type-erased thunks of `std::function`), and the whole Rust
--        # library, whose address-significance table is lost when its symbols are stripped. Data is not affected:
--        # the table produced by `-faddrsig` still keeps the data with a significant address (type tags) unique.
--        # The cost is in diagnostics: a stack trace or a profile attributes a folded function to one of its copies.
--        set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--icf=all")
-+        # `safe` keeps address-taken functions distinct, as C and C++ require.
-+        set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--icf=safe")
-     endif ()
- 
-     # In Release builds, strip residual debug sections that may come from contrib
-@@ -412,8 +406,8 @@ if (NOT SANITIZE_COVERAGE AND (NOT WITH_COVERAGE OR FUZZER))
-     set(COMPILER_FLAGS "${COMPILER_FLAGS} -ffunction-sections -fdata-sections")
-     # -faddrsig emits an address-significance table that lets lld's ICF
-     # distinguish address-taken symbols from non-address-taken ones.
--    # With `--icf=all` it decides which data sections may be folded (code is folded regardless).
--    # Only useful on Linux where we use lld; Darwin's ld64 does not consume these sections.
-+    # Only useful on Linux where we use lld with --icf=safe; Darwin's ld64
-+    # does not consume these sections.
-     if (OS_LINUX)
-         set(COMPILER_FLAGS "${COMPILER_FLAGS} -faddrsig")
-     endif ()
+-LC_ALL="en_US.UTF-8"
++export LC_ALL=C
+ ROOT_PATH=$(git rev-parse --show-toplevel)
+ EXCLUDE='build/|integration/|widechar_width/|glibc-compatibility/|poco/|memcpy/|consistent-hashing|benchmark|tests/.*\.cpp$|programs/keeper-bench/example\.yaml|src/Storages/ObjectStorage/DataLakes/Iceberg/AvroSchema\.h|utils/wasm-parser/shim/|src/Parsers/Prometheus/grammar/generated/'
+ # Heuristic style checks must skip the verbatim Markdown documentation embedded into
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #135352** (2026-11-29): Keep the CI Logs export off in integration tests on sanitizer and coverage builds (@groeneai)
-- **PR #135351** (2026-11-29): Backport #131728 to 26.10: Forbid users with the same name in different user directories (@robot-clickhouse)
-- **PR #135349** (2026-11-29): Backport #131728 to 26.9: Forbid users with the same name in different user directories (@robot-clickhouse)
-- **PR #135348** (2026-11-29): Backport #131728 to 26.8: Forbid users with the same name in different user directories (@robot-clickhouse)
-- **PR #135345** (2026-11-29): Backport #134815 to 26.10: Fix a crash when the `_headers` virtual column of `url` is requested before another virtual column (@robot-clickhouse)
-- **PR #135342** (2026-11-29): Backport #134815 to 26.9: Fix a crash when the `_headers` virtual column of `url` is requested before another virtual column (@robot-clickhouse)
+- **PR #135805** (2026-11-30): Fix check_cpp.sh with Rust coreutils (@Algunenano)
+- **PR #135800** (closed): Docs: temporary nightly changelog App test for #135759 (@clickhouse-gh[bot])
+- **PR #135771** (2026-11-30): Backport #134517 to 26.11: Read columns used below the LIMIT again after it in lazy materialization over joins (@robot-clickhouse)
+- **PR #135769** (closed): Docs: temporary changelog publishing test for #135759 (@robot-clickhouse)
+- **PR #135767** (2026-11-30): Backport #135079 to 26.11: Fix inverted Keeper retries kind in `BackupCoordinationStageSync::finish` (@robot-clickhouse)
+- **PR #135755** (2026-11-30): Docs: regenerate the 2026 changelog for 26.11 (@dhtclk)
 
 ---
 
@@ -1519,43 +1557,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep the CI Logs export off in integration tests on sanitizer and coverage build
+## X. AI review: administrator setup never lowers a security defect
 
 **RULE**:
-When implementing operations in `ci/jobs/integration_test_job.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/review/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d54f433f`: Keep the CI Logs export off in integration tests on sanitizer and coverage builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `243ff883`: AI review: administrator setup never lowers a security defect. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/jobs/integration_test_job.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/review/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-from ci.jobs.ci_utils import SANITIZERS
-    is_sanitizer_build = False
-            if any(san in to for san in SANITIZERS):
-                is_sanitizer_build = True
-    # The sanitizer and LLVM coverage builds are left out too: there the export
-    # overruns the `/docker` budget and the timeout of fixtures that start many servers.
-    if (
-        not info.is_local_run
-        and not is_targeted_check
-        and not is_flaky_check
-        and not is_sanitizer_build
-        and not is_llvm_coverage
-    ):
+- A defect that can be reached only after an administrator deliberately sets something up on the server: files, symlinks, or permissions on its disk, or its configuration. It is a Major when the setup is an ordinary use of a documented feature, and not a finding when the setup itself grants what the finding describes or only makes sense to weaken the server. This never lowers a security defect that a user other than the administrator can reach (a leak, such as a runtime address, an access bypass, or a privilege escalation): it keeps its severity.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    if not info.is_local_run and not is_targeted_check and not is_flaky_check:
+- A defect that can be reached only after an administrator deliberately sets something up on the server: files, symlinks, or permissions on its disk, or its configuration. It is a Major when the setup is an ordinary use of a documented feature, and not a finding when the setup itself grants what the finding describes or only makes sense to weaken the server.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d54f433f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `243ff883` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

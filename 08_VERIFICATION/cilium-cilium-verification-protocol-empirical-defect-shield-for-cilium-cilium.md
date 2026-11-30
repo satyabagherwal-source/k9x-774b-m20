@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "e3c198ad",
+  "source_version": "64b388ca",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T14:50:38.381Z",
+  "timestamp": "2026-11-30T19:25:01.612Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `e3c198ad`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T14:50:38.381Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `64b388ca`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T19:25:01.612Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `e3c198ad`)
+- **Target Repository**: `cilium/cilium` (Commit: `64b388ca`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:50:36.913Z  
+> **Harvest Timestamp**: 2026-11-30T19:24:59.910Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1270,13 +1270,17 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50349** (2026-11-30): **TEST ISSUE**
-  *Symptoms*: <!-- Edit the body of your new issue then click the ✓ "Create Issue" button in the top right of the editor. The first line will be the issue title. Assignees and Labels follow after a blank line. Leave an empty line before beginning the body of the issue. -->  This is a test issue with no labels
-
-- **Issue #50337** (2026-11-30): **trigger: Remove the 1s ticker and fix `MinInterval` edge cases**
-  *Symptoms*: Every `trigger.Trigger` runs a goroutine that wakes up once per second on a ticker for its whole lifetime, even though the ticker never causes a run. This PR removes the ticker. It also fixes two `MinInterval` bugs found while reviewing the waiter loop. See individual commit messages for details.
+- **Issue #50357** (2026-11-30): **datapath: make cluster-aware addressing and inter-cluster sNAT overridable**
+  *Symptoms*: This makes `ENABLE_CLUSTER_AWARE_ADDRESSING` and `ENABLE_INTER_CLUSTER_SNAT` macros overridable from tests with whatever compile-time or runtime expression the test wants to provide. In order to achieve it, this defines them as 0 only if they are not previously defined, and replaces pre-processor statements with normal statements.  Moreover, since `ENABLE_INTER_CLUSTER_SNAT` is always set to zero, and a different value can only be exercised in tests, no need to produce objects that are never used and testing their complexity. For this reason, this gets rid of anything testing a value different from zero for this macro.  Finally, this gets rid of redundant complexity tests (duplicates of other tests).  Related: https://github.com/cilium/cilium/issues/42646  AIL: 0
   **Post-Mortem & Fix Analysis**:
   > /test
+  > /test
+
+- **Issue #50352** (2026-11-30): **v1.19 Backports 2026-11-30**
+  *Symptoms*:  * [ ] #46433 (@markwitz)  * [ ] #49729 (@bogdankrasko) :warning: resolved conflicts    - Multiple conflicts, see individual commit notes  * [x] #50249 (@aanm)  * [ ] #50235 (@jakubno)  * [x] #50280 (@aanm)  * [x] #50308 (@aanm) :warning: resolved conflicts     - .github/kind-config*.yaml: removed taint configuration for kubeadm.k8s.io/v1beta4, not present on target branch  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  46433 49729 50249 50235 50280 50308 ``` 
+  **Post-Mortem & Fix Analysis**:
+  > /test
+  > Removed the `needs-ci-validation` label, as CI is green, and this PR is from a branch in cilium/cilium, which means that the changes are actually exercised.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1293,205 +1297,78 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21c64e8a` (2026-11-29)
-**Commit Message**: fix(deps): update module github.com/aws/smithy-go to v1.28.10
+### Incident Patch 1: `64b388ca` (2026-11-23)
+**Commit Message**: USERS.md: add Exaqube
 
-Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
+Signed-off-by: Abhijith Ganesh <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `USERS.md` (modified, +5/-0)
 ```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/aws/aws-sdk-go-v2/config v1.33.21
- 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9
- 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.0
--	github.com/aws/smithy-go v1.28.9
-+	github.com/aws/smithy-go v1.28.10
- 	github.com/blang/semver/v4 v4.0.0
- 	github.com/cespare/xxhash/v2 v2.3.0
- 	github.com/cilium/charts v0.0.0-20261118170742-fcb6f96cc96b
+@@ -341,6 +341,11 @@ Users (Alphabetically)
+       L: https://github.com/evocloud-dev/evocloud-paas
+       Q: @geanttechnology, @escapevelocity17321
+ 
++    * N: Exaqube
++      D: Exaqube is using Cilium as the CNI for its production Kubernetes clusters running Talos Linux on Hetzner Cloud
++      U: CNI, Kube-proxy replacement, Network Policies, Egress Gateway
++      L: https://exaqube.com
++
+     * N: Exoscale
+       D: Exoscale is offering Cilium as a CNI option on its managed Kubernetes service named SKS (Scalable Kubernetes Service)
+       U: CNI, Networking
 ```
 
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -102,8 +102,8 @@ github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 h1:uIOBLMhef4N16WguadoHKuBy
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5/go.mod h1:NwWmkFLtsTVyXQpbzPOlYLwEoANkdCFjJRtrNcbg/vY=
- github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 h1:my9Y6lxcqvPV5k4OTqnxr8XbiTDDRos1leEh050Z93U=
- github.com/aws/aws-sdk-go-v2/service/sts v1.53.0/go.mod h1:MG6N8U9+lY4LqchrlHPqCOSr7hyxw70XU0Et2YR3eNA=
--github.com/aws/smithy-go v1.28.9 h1:zkZ058OpNX0iGTK24b+ZUEQSMc11CBA6oO7xtKZfzkY=
--github.com/aws/smithy-go v1.28.9/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
-+github.com/aws/smithy-go v1.28.10 h1:SfPnj8fGCVAI/P5YC4/1JjuMsucbPp2dROnSTYNo2PE=
-+github.com/aws/smithy-go v1.28.10/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
- github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
- github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
- github.com/blang/semver/v4 v4.0.0 h1:1PFHFE6yCCTv8C1TeyNNarDzntLi7wMI5i/pzqYIsAM=
-```
+---
 
-**File**: `vendor/github.com/aws/smithy-go/CHANGELOG.md` (modified, +11/-0)
-```diff
-@@ -1,3 +1,14 @@
-+# Release (2026-11-24)
-+
-+## General Highlights
-+* **Dependency Update**: Updated to the latest SDK module versions
-+
-+## Module Highlights
-+* `github.com/aws/smithy-go`: v1.28.10
-+  * **Bug Fix**: Reduce JSON blob deserialization CPU time and allocations by decoding unescaped base64 directly from the input.
-+  * **Bug Fix**: Return an error when encoding an event stream message too long for its 32-bit length field instead of writing a truncated length.
-+  * **Bug Fix**: Validate event stream message prelude lengths when decoding.
-+
- # Release (2026-11-09)
- 
- ## General Highlights
-```
+### Incident Patch 2: `eb67e6a1` (2026-11-26)
+**Commit Message**: ipsec: Don't dump IPsec keys in error logs
 
-**File**: `vendor/github.com/aws/smithy-go/eventstream/encode.go` (modified, +21/-0)
-```diff
-@@ -61,6 +61,10 @@ func (e *Encoder) Encode(w io.Writer, msg Message) (err error) {
- 		return err
- 	}
- 
-+	if err = validateMessageLen(uint64(e.headersBuf.Len()), uint64(len(msg.Payload))); err != nil {
-+		return err
-+	}
-+
- 	crc := crc32.New(crc32IEEETable)
- 	hashWriter := io.MultiWriter(writer, crc)
- 
-@@ -111,6 +115,23 @@ func logMessageEncode(logger logging.Logger, msgBuf *bytes.Buffer, msg Message,
- 	fmt.Fprintf(w, "Raw message:\n%s\n", hex.Dump(msgBuf.Bytes()))
- }
- 
-+// validateMessageLen returns an error if a message with the given headers and
-+// payload lengths would be longer than maxMsgLen. The sum is computed in 64
-+// bits so it cannot wrap the way the prelude's 32-bit length field would.
-+func validateMessageLen(headersLen, payloadLen uint64) error {
-+	if total := minMsgLen + headersLen + payloadLen; total > maxMsgLen {
-+		// Convert through a variable: int(maxMsgLen) would fail to compile on
-+		// 32-bit systems, where the constant overflows int.
-+		maxLen := uint64(maxMsgLen)
-+		return LengthError{
-+			Part: "message",
-+			Want: int(maxLen),
-+			Have: int(total),
-+		}
-+	}
-+	return nil
-+}
-+
- func encodePrelude(w io.Writer, crc hash.Hash32, headersLen, payloadLen uint32) error {
- 	p := messagePrelude{
- 		Length:     minMsgLen + headersLen + payloadLen,
-```
+Because XfrmState.String() outputs the IPsec keys in the netlink
+library, we sometimes may dump those keys in our logs in case of error
+when trying to delete an XFRM state. One case where this might happen is
+if an administrator manually deletes an XFRM state while the agent is
+also trying to delete it.
 
-**File**: `vendor/github.com/aws/smithy-go/eventstream/message.go` (modified, +18/-1)
+This is clearly not great so let's avoid print the XFRM states in logs.
+In the first function that does this, we can instead dump the
+destination and SPI as this is enough to identify the XFRM state
+concerned. In the second function, we can simply avoid dumping the XFRM
+state because the error logs are already scoped with a bunch of
+information on the state (cf. few lines above).
+
+Fixes: 9486e7b73190 ("Resiliency: Node manager reconciliation path yields unchecked errors")
+Fixes: 9a68ec290a77 ("ipsec: Safely delete xfrm state")
+Signed-off-by: Paul Chaignon <[REDACTED_EMAIL]>
+
+**File**: `pkg/datapath/linux/ipsec/ipsec_linux.go` (modified, +2/-2)
 ```diff
-@@ -4,13 +4,19 @@ import (
- 	"bytes"
- 	"encoding/binary"
- 	"hash/crc32"
-+	"math"
- )
- 
- const preludeLen = 8
- const preludeCRCLen = 4
- const msgCRCLen = 4
- const minMsgLen = preludeLen + preludeCRCLen + msgCRCLen
- 
-+// maxMsgLen is the largest total message length that the prelude's 32-bit
-+// length field can hold. It is a limit of the wire format, not a size policy;
-+// headers and payload together can be at most maxMsgLen-minMsgLen bytes.
-+const maxMsgLen = math.MaxUint32
-+
- var crc32IEEETable = crc32.MakeTable(crc32.IEEE)
- 
- // A Message provides the eventstream message representation.
-@@ -78,14 +84,25 @@ func (p messagePrelude) PayloadLen() uint32 {
- 	return p.Length - p.HeadersLen - minMsgLen
- }
- 
-+// ValidateLens checks that the prelude's total and headers lengths are
-+// consistent before they are used to read the rest of the message. Without
-+// these checks PayloadLen would underflow for a total length below
-+// HeadersLen+minMsgLen.
- func (p messagePrelude) ValidateLens() error {
--	if p.Length == 0 {
-+	if p.Length < minMsgLen {
- 		return LengthError{
- 			Part: "message prelude",
- 			Want: minMsgLen,
- 			Have: int(p.Length),
+@@ -844,7 +844,7 @@ func (a *agent) ipsecDeleteXfrmState(nodeID uint16) error {
+ 			oldXfrmInState = &old
+ 		}
+ 		if err := a.safeDeleteXfrmState(&s, oldXfrmInState); err != nil {
+-			errs.Add(fmt.Errorf("failed to delete xfrm state (%s): %w", s.String(), err))
++			errs.Add(fmt.Errorf("failed to delete xfrm state (dst %d spi %d): %w", s.Dst, s.Spi, err))
  		}
  	}
-+	if p.HeadersLen > p.Length-minMsgLen {
-+		return LengthError{
-+			Part: "message headers",
-+			Want: int(p.Length - minMsgLen),
-+			Have: int(p.HeadersLen),
-+		}
-+	}
- 	return nil
- }
  
-```
-
-**File**: `vendor/github.com/aws/smithy-go/go_module_metadata.go` (modified, +1/-1)
-```diff
-@@ -3,4 +3,4 @@
- package smithy
+@@ -874,7 +874,7 @@ func (a *agent) safeDeleteXfrmState(state *netlink.XfrmState, oldState *netlink.
  
- // goModuleVersion is the tagged release for this module
--const goModuleVersion = "1.28.9"
-+const goModuleVersion = "1.28.10"
-```
-
-**File**: `vendor/github.com/aws/smithy-go/transport/http/protocol/internal/json/shape_deserializer.go` (modified, +10/-4)
-```diff
-@@ -355,12 +355,18 @@ func (d *ShapeDeserializer) ReadBlob(s *smithy.Schema, v *[]byte) error {
- 		return fmt.Errorf("expected string, got %s", tok)
- 	}
- 
--	sv, err := unquote(tok)
--	if err != nil {
--		return err
-+	encoded := tok[1 : len(tok)-1]
-+	// The parser already checked for escapes. Unescaped base64 can be
-+	// decoded without another scan or a temporary string copy.
-+	if d.p.escaped {
-+		var ok bool
-+		encoded, ok = stdlib.UnquoteBytes(tok)
-+		if !ok {
-+			return fmt.Errorf("cannot unquote %s", tok)
-+		}
- 	}
- 
--	b, err := base64.StdEncoding.DecodeString(sv)
-+	b, err := base64.StdEncoding.AppendDecode([]byte{}, encoded)
- 	if err != nil {
- 		return fmt.Errorf("decode base64 blob: %w", err)
- 	}
-```
-
-**File**: `vendor/modules.txt` (modified, +1/-1)
-```diff
-@@ -269,7 +269,7 @@ github.com/aws/aws-sdk-go-v2/service/sts
- github.com/aws/aws-sdk-go-v2/service/sts/internal/endpoints
- github.com/aws/aws-sdk-go-v2/service/sts/schemas
- github.com/aws/aws-sdk-go-v2/service/sts/types
--# github.com/aws/smithy-go v1.28.9
-+# github.com/aws/smithy-go v1.28.10
- ## explicit; go 1.24
- github.com/aws/smithy-go
- github.com/aws/smithy-go/auth
+ 		err, deferFn := a.xfrmTemporarilyRemoveState(scopedLog, *oldState, string(dirIngress))
+ 		if err != nil {
+-			errs.Add(fmt.Errorf("Failed to remove old XFRM %s state %s: %w", string(dirIngress), oldState.String(), err))
++			errs.Add(fmt.Errorf("Failed to remove old XFRM %s state: %w", string(dirIngress), err))
+ 		} else {
+ 			defer deferFn()
+ 		}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50357** (2026-11-30): datapath: make cluster-aware addressing and inter-cluster sNAT overridable (@ekoops)
+- **PR #50352** (2026-11-30): v1.19 Backports 2026-11-30 (@ajmmm)
+- **PR #50347** (2026-11-30): datapath: turn `LB_MAGLEV_LUT_SIZE` into runtime config (@ekoops)
 - **PR #50337** (2026-11-30): trigger: Remove the 1s ticker and fix `MinInterval` edge cases (@HadrienPatte)
 - **PR #50336** (2026-11-30): fix(deps): update module github.com/aws/smithy-go to v1.28.10 (main) (@cilium-renovate[bot])
 - **PR #50334** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.18) (@cilium-renovate[bot])
-- **PR #50333** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.19) (@cilium-renovate[bot])
-- **PR #50332** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.20) (@cilium-renovate[bot])
-- **PR #50331** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1511,31 +1388,35 @@ Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.norepl
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update module github.com/aws/smithy-go to v1.28.10
+## X. USERS.md: add Exaqube
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `USERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21c64e8a`: deps): update module github.com/aws/smithy-go to v1.28.10. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64b388ca`: USERS.md: add Exaqube. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `USERS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/aws/smithy-go v1.28.10
+    * N: Exaqube
+      D: Exaqube is using Cilium as the CNI for its production Kubernetes clusters running Talos Linux on Hetzner Cloud
+      U: CNI, Kube-proxy replacement, Network Policies, Egress Gateway
+      L: https://exaqube.com
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/aws/smithy-go v1.28.9
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21c64e8a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64b388ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

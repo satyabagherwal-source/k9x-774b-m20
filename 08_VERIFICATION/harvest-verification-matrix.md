@@ -14721,3 +14721,10 @@
 | `CYCLE-20261130-2BQ4` | `2026-11-30T19:06:05.404Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11421` | Yes (`b2d5b260...`) |
 | `CYCLE-20261130-ED70` | `2026-11-30T19:15:27.180Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`e8ef55bc...`) |
 | `CYCLE-20261130-EPN8` | `2026-11-30T19:15:43.316Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11422` | Yes (`26bc880b...`) |
+| `CYCLE-20261130-QBYN` | `2026-11-30T19:24:45.455Z` | `ccore/Inkling-2-Mini-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | Yes (`2e48c776...`) |
+| `CYCLE-20261130-QDZN` | `2026-11-30T19:24:48.083Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md` | Yes (`bd941665...`) |
+| `CYCLE-20261130-QKX1` | `2026-11-30T19:24:57.061Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11423` | Yes (`464e9bf1...`) |
+| `CYCLE-20261130-QO7C` | `2026-11-30T19:25:01.320Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11424` | Yes (`4f18fd79...`) |
+| `CYCLE-20261130-QQEN` | `2026-11-30T19:25:04.175Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11425` | Yes (`933e3904...`) |
+| `CYCLE-20261130-QR37` | `2026-11-30T19:25:05.059Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11426` | Yes (`7372cbf2...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T19:25:42.034Z` | `hf-ccore-inkling-2-mini-3d-coder` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B65D5B75` [Domain D] | Yes (`d043b6f6...`) |

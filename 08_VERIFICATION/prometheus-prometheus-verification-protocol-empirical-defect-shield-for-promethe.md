@@ -4,22 +4,22 @@
 {
   "source_repository": "prometheus/prometheus",
   "source_url": "https://github.com/prometheus/prometheus",
-  "source_version": "ccdfcea8",
+  "source_version": "abe91c0c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T18:08:25.838Z",
+  "timestamp": "2026-11-30T19:24:57.359Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prometheus-prometheus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `ccdfcea8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T18:08:25.838Z`  
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `abe91c0c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T19:24:57.359Z`  
 > **Learning ID**: `learn-github-prometheus-prometheus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `prometheus/prometheus` (Commit: `ccdfcea8`)
+- **Target Repository**: `prometheus/prometheus` (Commit: `abe91c0c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T18:08:24.294Z  
+> **Harvest Timestamp**: 2026-11-30T19:24:55.676Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 67923 stars
+- **Stars / Engagement**: 68052 stars
 
 ---
 
@@ -1793,11 +1793,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20628** (2026-11-28): **docs: add agent skills plugin marketplace**
+  *Symptoms*: Adds an agent-agnostic [Agent Skills](https://agentskills.io/) plugin marketplace so coding agents (Codex, Claude Code and anything that reads `.agents` marketplaces) can load Prometheus skills straight from this repository.  - `.agents/plugins/marketplace.json` registers a `prometheus` plugin at `.agents/plugins/prometheus`. It sits under `.agents/` next to the existing maintainer skills, so the Go `plugins/` package is untouched. - Three skills, each grounded in `docs/`:   - `prometheus-promql`: selectors, rate before aggregation, vector matching, classic and native histograms, staleness/lookback, cheap queries, `promtool query`.   - `prometheus-rules`: recording and alerting rule files, templating, `promtool check rules`, and `promtool test rules` with the `input_series` notation.   - `prometheus-config`: `prometheus.yml` skeleton, `relabel_configs` vs `metric_relabel_configs`, `promtool check config`, reload, agent mode and remote write. - Codex and Claude Code manifests, using `documentation/images/prometheus-logo.svg` rendered to PNG. - A short "Agent skills" section in `README.md`.  No Go code, tests or docs pages change. JSON validated with `python3 -m json.tool`.  #### Which issue(s) does the PR fix:  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes NONE ``` 
+
 - **Issue #20622** (2026-11-27): **chore: sync release-4.0 with main**
   *Symptoms*: Automated sync of main into release-4.0 while 4.0 is still under development.  Opened by [workflow run](https://github.com/machine424/prometheus/actions/runs/45985014624).  Use Create a merge commitâ€”squashing or rebasing erases main's merge history and causes future syncs to repeat these commits and conflicts.  While this is open the sync is paused, so merging or closing it is what lets the next run continue.  ```release-notes NONE ```
-
-- **Issue #20610** (2026-11-27): **ui: escape line breaks in autocompleted label values**
-  *Symptoms*: #### Which issue(s) does the PR fix:  No issue filed.  When a label value is autocompleted inside a string (`metric{label="|"}`), the editor inserts `escapePromQLString(value)` (`web/ui/module/codemirror-promql/src/complete/hybrid.ts`). It escaped `\` and `"`, but not line breaks. PromQL doesn't allow a raw newline in a quoted string (the lexer reports `unterminated quoted string`), so picking a value that contains a line break, as some exporters put in error or description labels, leaves the query broken right away.  The function now also escapes `\n` and `\r`. Other characters are unchanged.  This is the same rule as #20602, which fixes `escapeString` in the mantine UI. Neither change depends on the other.  Test: the label value fixture (`src/test/label_env_values.json`) gets a value with a line break, and the "online autocomplete of label value corresponding to a metric and a label name" case in `hybrid.test.ts` now expects `apply: 'multi\nline'`. Without the change that case fails; with it, the full `codemirror-promql` suite passes (9 suites, 425 tests).  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes [BUGFIX] UI: Escape line breaks in label values inserted by autocompletion, so the resulting query stays valid. ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1814,658 +1814,352 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77b65d53` (2026-11-27)
-**Commit Message**: api: honor search cancellation and report timeouts (#19991)
+### Incident Patch 1: `02e7eb9b` (2026-11-30)
+**Commit Message**: fix(PromQL): only skip histogram buckets for operations known not to need them (#20099)
 
-* api: honor cancellation during indexed search
+* fix(PromQL): only skip histogram buckets for operations known not to need them
 
-Stop indexed filtering on context cancellation and classify search deadlines before and during streaming. Preserve secondary storage errors as warnings.
+Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
+
+* test(PromQL): check that skipping histogram buckets does not change query results
+
+Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
+
+* fix(PromQL): do not skip histogram buckets when adding or subtracting histograms
+
+Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
+
+* test(PromQL): add test suite cases for skipping histogram buckets
+
+Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
+
+* perf(PromQL): skip histogram buckets below info
+
+Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
+
+* Revise comments according to review
+
+Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
+
+* Update promql/engine.go
+
+Co-authored-by: Vilius Pranckaitis <[REDACTED_EMAIL]>
+Signed-off-by: zenador <[REDACTED_EMAIL]>
+
+* Affirm empty cases
+
+Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
+Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
+Signed-off-by: zenador <[REDACTED_EMAIL]>
+Co-authored-by: Vilius Pranckaitis <[REDACTED_EMAIL]>
 
-**File**: `storage/generic.go` (modified, +44/-31)
+**File**: `promql/engine.go` (modified, +107/-58)
 ```diff
-@@ -247,58 +247,59 @@ func NewSearchResultSetFromSliceAndError(results []SearchResult, warns annotatio
- // keeping the upfront allocation small for sparse matches against large indices.
- const minLinearAllocCap = 256
- 
--// ApplySearchHints filters, sorts, and limits a slice of string values according to hints,
--// returning scored SearchResult entries. A nil hints value is treated as the zero value.
--// The input values slice is assumed to be ordered ascending by value; the function only
--// performs extra work for orderings that differ from this.
--//
--// Allocation and ordering are tuned to the (Filter, OrderBy, Limit) combination:
--//   - Filter == nil: at most Limit entries are copied; OrderByValueDesc walks the input
--//     in reverse so we never materialise the full slice when limited.
--//   - OrderByValueAsc + Filter + Limit: stream-filter with early exit at Limit matches.
--//   - OrderByValueDesc + Filter + Limit: reverse stream-filter with early exit at Limit
--//     matches, taking advantage of the input being ascending so the tail is the largest.
--//   - OrderByScoreDesc + Filter + Limit: top-K min-heap of size Limit, avoiding a full
--//     sort over the matched set.
--//   - Other combinations fall back to filter-then-reorder-then-slice, with the upfront
--//     capacity capped by min(len(values), max(2*Limit, minLinearAllocCap)).
--func ApplySearchHints(values []string, hints *SearchHints) []SearchResult {
-+// checkContextEveryNIterations is used in some tight loops to check if the context is done.
-+const checkContextEveryNIterations = 128
-+
-+// ApplySearchHints filters, orders, and limits values using a non-nil ctx.
-+// Values must be ascending unless hints specifies score ordering with a filter.
-+// Nil hints use the zero-value defaults. Cancellation returns the context error.
-+func ApplySearchHints(ctx context.Context, values []string, hints *SearchHints) ([]SearchResult, error) {
- 	if hints == nil {
- 		hints = &SearchHints{}
- 	}
- 	if hints.Filter == nil {
--		return applySearchHintsNoFilter(values, hints)
-+		return applySearchHintsNoFilter(ctx, values, hints)
- 	}
- 	if hints.Limit > 0 {
- 		switch hints.OrderBy {
- 		case OrderByScoreDesc:
--			return topKByScore(values, hints.Filter, hints.Limit)
-+			return topKByScore(ctx, values, hints.Filter, hints.Limit)
- 		case OrderByValueDesc:
--			return reverseFilterEarlyExit(values, hints.Filter, hints.Limit)
-+			return reverseFilterEarlyExit(ctx, values, hints.Filter, hints.Limit)
+@@ -5510,69 +5510,118 @@ func detectHistogramStatsDecoding(expr parser.Expr) {
+ 		if !ok {
+ 			return nil
  		}
- 	}
--	return applySearchHintsLinear(values, hints)
-+	return applySearchHintsLinear(ctx, values, hints)
-+}
-+
-+func searchHintsContextErr(ctx context.Context, i int) error {
-+	if i%checkContextEveryNIterations != 0 {
++		n.SkipHistogramBuckets = canSkipHistogramBuckets(path)
 +		return nil
-+	}
-+	return ctx.Err()
- }
++	})
++}
  
- // reverseFilterEarlyExit walks the input ascending-sorted slice from the tail,
- // accepting up to limit matches. Because the input is ascending, the tail
- // holds the lex-largest entries, so iterating in reverse yields results in
- // descending order without an extra sort.
--func reverseFilterEarlyExit(values []string, filter Filter, limit int) []SearchResult {
-+func reverseFilterEarlyExit(ctx context.Context, values []string, filter Filter, limit int) ([]SearchResult, error) {
- 	results := make([]SearchResult, 0, min(limit, len(values)))
- 	for i := len(values) - 1; i >= 0 && len(results) < limit; i-- {
-+		if err := searchHintsContextErr(ctx, len(values)-1-i); err != nil {
-+			return nil, err
+-	pathLoop:
+-		for _, v := range slices.Backward(path) { // Walk backwards up the path.
+-			switch p := v.(type) {
+-			case *parser.SubqueryExpr:
+-				// If we ever see a subquery in the path, we
+-				// will not skip the buckets. We need the
+-				// buckets for correct counter reset detection.
+-				n.SkipHistogramBuckets = false
+-				break pathLoop
+-
+-			case *parser.Call:
+-				switch p.Func.Name {
+-				case "histogram_count", "histogram_sum", "histogram_avg", "timestamp", "start_timestamp", "absent":
+-					// These functions only need the count and sum
+-					// of a histogram (histogram_count, histogram_sum,
+-					// histogram_avg), or do not look at sample values
+-					// at all (timestamp, start_timestamp, absent).
+-					// We allow skipping buckets preliminarily. But
+-					// we will continue through the path to see if
+-					// we find a subquery (or a histogram function)
+-					// further up (the latter wouldn't make sense,
+-					// but no harm in detecting it).
+-					n.SkipHistogramBuckets = true
+-				case "histogram_quantile", "histogram_quantiles", "histogram_fraction", "histogram_stddev", "histogram_stdvar":
+-					// If we ever see a function that needs the
+-					// whole histogram, we will not skip the
+-					// buckets.
+-					n.SkipHistogramBuckets = false
+-					break pathLoop
+-				case "changes":
+-					// Detecting a change compares whole
+-					// histograms, including their buckets.
+-					n.SkipHistogramBuckets = false
+-					break pathLoop
+-				}
++// histogramStatsSafeFunctions lists the functions that may appear between a
++// vector selector and a histogram statistics function (see
++// canSkipHistogramBuckets) without requiring histogram buckets. They either
++// pass histograms through, combine them using only count and sum, or only look
++// at timestamps and labels. Any function not listed here is assumed to need
++// the buckets. Functions that ignore histograms are not listed, as below a
++// histogram statistics function they always give an empty result.
++var histogramStatsSafeFunctions = map[string]struct{}{
++	// Counter reset detection, where needed, happens in
++	// HistogramStatsIterator, which still sees the buckets.
++	"rate":     {},
++	"increase": {},
++	"irate":    {},
++	"delta":    {},
++	"idelta":   {},
++
++	"sum_over_time":         {},
++	"avg_over_time":         {},
++	"first_over_time":       {},
++	"last_over_time":        {},
++	"count_over_time":       {},
++	"present_over_time":     {},
++	"absent_over_time":      {},
++	"ts_of_first_over_time": {},
++	"ts_of_last_over_time":  {},
++
++	"label_replace":      {},
++	"label_join":         {},
++	"sort_by_label":      {},
++	"sort_by_label_desc": {},
++
++	// info only adds labels from the info series, and passes the
++	// histograms through unchanged.
++	"info": {},
++}
++
++// canSkipHistogramBuckets reports whether a vector selector with the given
++// path (from the root to the parent of the selector) only needs histogram
++// statistics. Only nodes known not to look at buckets may appear between the
++// selector and a histogram statistics function, so that any new function or
++// operator needs buckets by default, rather than silently giving wrong results.
++func canSkipHistogramBuckets(path []parser.Node) bool {
++	statsFuncFound := false
++	for _, v := range slices.Backward(path) { // Walk backwards up the path.
++		if _, ok := v.(*parser.SubqueryExpr); ok {
++			// If we ever see a subquery in the path, we will not
++			// skip the buckets. We need the buckets for correct
++			// counter reset detection.
++			// TODO: handle cases when counter resets don't matter, e.g.:
++			// count_over_time, last_over_time, present_over_time.
++			return false
 +		}
- 		accepted, score := filter.Accept(values[i])
- 		if !accepted {
- 			continue
- 		}
- 		results = append(results, SearchResult{Value: values[i], Score: score})
- 	}
--	return results
-+	return results, nil
- }
- 
- // applySearchHintsNoFilter handles the unfiltered path: scores are uniformly 1.0
- // and at most Limit entries are emitted in the requested order.
--func applySearchHintsNoFilter(values []string, hints *SearchHints) []SearchResult {
-+func applySearchHintsNoFilter(ctx context.Context, values []string, hints *SearchHints) ([]SearchResult, error) {
- 	n := len(values)
- 	if hints.Limit > 0 && hints.Limit < n {
- 		n = hints.Limit
-@@ -310,25 +311,34 @@ func applySearchHintsNoFilter(values []string, hints *SearchHints) []SearchResul
- 		// guard is defensive: n is clamped to len(values) above, so we
- 		// should always exit on len(results) == n first.
- 		for i := len(values) - 1; i >= 0 && len(results) < n; i-- {
-+			if err := searchHintsContextErr(ctx, len(values)-1-i); err != nil {
-+				return nil, err
++		if statsFuncFound {
++			// Only floats flow above the histogram statistics
++			// function, so only subqueries are relevant from here.
++			continue
++		}
++		switch p := v.(type) {
++		case *parser.Call:
++			switch p.Func.Name {
++			case "histogram_count", "histogram_sum", "histogram_avg", "timestamp", "start_timestamp", "absent":
++				// These histogram statistics functions only need
++				// the count and sum of a histogram
++				// (histogram_count, histogram_sum, histogram_avg),
++				// or do not look at sample values at all
++				// (timestamp, start_timestamp, absent), and return
++				// floats.
++				statsFuncFound = true
++				continue
 +			}
- 			results = append(results, SearchResult{Value: values[i], Score: 1.0})
- 		}
--		return results
-+		return results, nil
- 	}
- 	// OrderByValueAsc and OrderByScoreDesc both reduce to value-ascending here:
- 	// uniform scores tie-break on Value asc under (Score desc, Value asc).
- 	for i := range n {
-+		if err := searchHintsContextErr(ctx, i); err != nil {
-+			return nil, err
-+		}
- 		results = append(results, SearchResult{Value: values[i], Score: 1.0})
- 	}
--	return results
-+	return results, nil
- }
++			if _, ok := histogramStatsSafeFunctions[p.Func.Name]; !ok {
++				return false
++			}
  
- // applySearchHintsLinear 
+-			case *parser.AggregateExpr:
+-				if p.Op == parser.COUNT_VALUES {
+-					// The value label is the string
+-					// representation of the whole histogram,
+-					// including its buckets.
+-					n.SkipHistogramBuckets = false
+-					break pathLoop
+-				}
++		case *parser.AggregateExpr:
++			switch p.Op {
++			case parser.SUM, parser.AVG, parser.COUNT, parser.GROUP, parser.LIMITK, parser.LIMIT_RAT
 ```
 
-**File**: `storage/generic_test.go` (modified, +120/-22)
+**File**: `promql/engine_internal_test.go` (modified, +9/-0)
 ```diff
-@@ -14,6 +14,7 @@
- package storage
- 
- import (
-+	"context"
- 	"errors"
- 	"fmt"
- 	"math"
-@@ -46,10 +47,12 @@ type constScoreFilter float64
- func (f constScoreFilter) Accept(string) (bool, float64) { return true, float64(f) }
- 
- func TestApplySearchHints(t *testing.T) {
--	values := []string{"alpha", "beta", "gamma", "delta", "epsilon"}
-+	values := []string{"alpha", "beta", "delta", "epsilon", "gamma"}
-+	unsortedValues := []string{"alpha", "beta", "gamma", "delta", "epsilon"}
- 
- 	t.Run("nil hints returns all with score 1", func(t *testing.T) {
--		got := ApplySearchHints(values, nil)
-+		got, err := ApplySearchHints(t.Context(), values, nil)
-+		require.NoError(t, err)
- 		require.Len(t, got, len(values))
- 		for i, r := range got {
- 			require.Equal(t, values[i], r.Value)
-@@ -58,19 +61,21 @@ func TestApplySearchHints(t *testing.T) {
- 	})
- 
- 	t.Run("no filter ascending limit", func(t *testing.T) {
--		got := ApplySearchHints(values, &SearchHints{Limit: 3})
-+		got, err := ApplySearchHints(t.Context(), values, &SearchHints{Limit: 3})
-+		require.NoError(t, err)
- 		require.Equal(t, []SearchResult{
- 			{Value: "alpha", Score: 1.0},
- 			{Value: "beta", Score: 1.0},
--			{Value: "gamma", Score: 1.0},
-+			{Value: "delta", Score: 1.0},
- 		}, got)
- 	})
- 
- 	t.Run("no filter descending limit walks input in reverse", func(t *testing.T) {
--		got := ApplySearchHints(values, &SearchHints{OrderBy: OrderByValueDesc, Limit: 2})
-+		got, err := ApplySearchHints(t.Context(), values, &SearchHints{OrderBy: OrderByValueDesc, Limit: 2})
-+		require.NoError(t, err)
- 		require.Equal(t, []SearchResult{
-+			{Value: "gamma", Score: 1.0},
- 			{Value: "epsilon", Score: 1.0},
--			{Value: "delta", Score: 1.0},
- 		}, got)
- 	})
- 
-@@ -80,23 +85,25 @@ func TestApplySearchHints(t *testing.T) {
- 			hits++
- 			return true, 1.0
- 		})
--		got := ApplySearchHints(values, &SearchHints{Filter: filter, Limit: 2})
-+		got, err := ApplySearchHints(t.Context(), values, &SearchHints{Filter: filter, Limit: 2})
-+		require.NoError(t, err)
- 		require.Len(t, got, 2)
- 		// Early exit: the filter should not have been called for values past
- 		// the second match.
- 		require.Equal(t, 2, hits)
- 	})
- 
- 	t.Run("filter descending reverses then limits", func(t *testing.T) {
--		got := ApplySearchHints(values, &SearchHints{
-+		got, err := ApplySearchHints(t.Context(), values, &SearchHints{
- 			Filter:  prefixScoreFilter{prefix: ""}, // accepts everything.
- 			OrderBy: OrderByValueDesc,
- 			Limit:   2,
- 		})
-+		require.NoError(t, err)
- 		require.Len(t, got, 2)
--		// Input order is values[0..4]; reverse picks epsilon then delta.
--		require.Equal(t, "epsilon", got[0].Value)
--		require.Equal(t, "delta", got[1].Value)
-+		// Reverse picks gamma then epsilon.
-+		require.Equal(t, "gamma", got[0].Value)
-+		require.Equal(t, "epsilon", got[1].Value)
- 	})
- 
- 	t.Run("filter descending limit early exits without scanning all", func(t *testing.T) {
-@@ -107,14 +114,15 @@ func TestApplySearchHints(t *testing.T) {
- 			hits++
- 			return true, 1.0
- 		})
--		got := ApplySearchHints(values, &SearchHints{
-+		got, err := ApplySearchHints(t.Context(), values, &SearchHints{
- 			Filter:  filter,
- 			OrderBy: OrderByValueDesc,
- 			Limit:   2,
- 		})
-+		require.NoError(t, err)
- 		require.Equal(t, []SearchResult{
-+			{Value: "gamma", Score: 1.0},
- 			{Value: "epsilon", Score: 1.0},
--			{Value: "delta", Score: 1.0},
- 		}, got)
- 		require.Equal(t, 2, hits, "must early-exit at limit for OrderByValueDesc")
- 	})
-@@ -126,11 +134,12 @@ func TestApplySearchHints(t *testing.T) {
- 		for i := range 100 {
- 			input = append(input, fmt.Sprintf("x%0*d", i+1, i))
- 		}
--		got := ApplySearchHints(input, &SearchHints{
-+		got, err := ApplySearchHints(t.Context(), input, &SearchHints{
- 			Filter:  prefixScoreFilter{prefix: "x"},
- 			OrderBy: OrderByScoreDesc,
- 			Limit:   3,
- 		})
-+		require.NoError(t, err)
- 		require.Len(t, got, 3)
- 		// Scores are non-increasing.
- 		for i := 1; i < len(got); i++ {
-@@ -142,11 +151,12 @@ func TestApplySearchHints(t *testing.T) {
- 
- 	t.Run("score desc tie-break on Value asc", func(t *testing.T) {
- 		// With a constant score, ordering tie-breaks on Value ascending.
--		got := ApplySearchHints(values, &SearchHints{
-+		got, err := ApplySearchHints(t.Context(), unsortedValues, &SearchHints{
- 			Filter:  constScoreFilter(0.5),
- 			OrderBy: OrderByScoreDesc,
- 			Limit:   3,
- 		})
-+		require.NoError(t, err)
- 		require.Equal(t, []SearchResult{
- 			{Value: "alpha", Score: 0.5},
- 			{Value: "beta", Score: 0.5},
-@@ -155,10 +165,11 @@ func TestApplySearchHints(t *testing.T) {
- 	})
- 
- 	t.Run("score desc unlimited keeps all matches sorted", func(t *testing.T) {
--		got := ApplySearchHints(values, &SearchHints{
-+		got, err := ApplySearchHints(t.Context(), unsortedValues, &SearchHints{
- 			Filter:  prefixScoreFilter{prefix: ""},
- 			OrderBy: OrderByScoreDesc,
- 		})
-+		require.NoError(t, err)
- 		require.Len(t, got, len(values))
- 		for i := 1; i < len(got); i++ {
- 			if got[i-1].Score == got[i].Score {
-@@ -173,20 +184,22 @@ f
-```
-
-**File**: `storage/interface.go` (modified, +2/-0)
-```diff
-@@ -417,6 +417,8 @@ type SearchResult struct {
- //
- // For a given Value and SearchHints.Filter, Score must be deterministic
- // and identical across Searcher implementations.
-+// Implementations must stop on context cancellation and report the context error through Err.
-+// Composites may convert errors from best-effort secondary storage into warnings.
- type Searcher interface {
- 	// SearchLabelNames returns an iterator over label names matching the search criteria.
- 	// Results include relevance scores based on the Filter.
-```
-
-**File**: `tsdb/querier.go` (modified, +11/-4)
-```diff
-@@ -103,7 +103,11 @@ func (q *blockBaseQuerier) SearchLabelNames(ctx context.Context, hints *storage.
- 		return storage.ErrSearchResultSet(err)
- 	}
- 
--	return storage.NewSearchResultSetFromSlice(storage.ApplySearchHints(names, hints), nil)
-+	results, err := storage.ApplySearchHints(ctx, names, hints)
-+	if err != nil {
-+		return storage.ErrSearchResultSet(err)
-+	}
-+	return storage.NewSearchResultSetFromSlice(results, nil)
- }
- 
- // SearchLabelValues implements storage.Searcher.
-@@ -133,8 +137,7 @@ func (q *blockBaseQuerier) SearchLabelValues(ctx context.Context, name string, h
- 		values []string
- 		err    error
- 	)
--	// ApplySearchHints needs the values ascending by value.
--	// OrderByScore relies on the score calculated by the filter.
-+	// ApplySearchHints needs ascending values except for score ordering with a filter.
- 	if hints.OrderBy == storage.OrderByScoreDesc && hints.Filter != nil {
- 		values, err = q.index.LabelValues(ctx, name, labelHints, matchers...)
- 	} else {
-@@ -144,7 +147,11 @@ func (q *blockBaseQuerier) SearchLabelValues(ctx context.Context, name string, h
- 		return storage.ErrSearchResultSet(err)
- 	}
- 
--	return storage.NewSearchResultSetFromSlice(storage.ApplySearchHints(values, hints), nil)
-+	results, err := storage.ApplySearchHints(ctx, values, hints)
-+	if err != nil {
-+		return storage.ErrSearchResultSet(err)
-+	}
-+	return storage.NewSearchResultSetFromSlice(results, nil)
- }
- 
- func (q *blockBaseQuerier) Close() error {
-```
-
-**File**: `tsdb/querier_test.go` (modified, +2/-3)
-```diff
-@@ -4476,9 +4476,8 @@ func TestSearchLabelValuesLimitAppliedAfterOrdering(t *testing.T) {
- 		})
- 	})
- 
--	// ApplySearchHints documents that its input must be ascending by value. With
--	// a nil filter the score ordering degenerates to value ascending, so the
--	// index-level sort cannot be skipped.
-+	// With a nil filter, score ordering degenerates to value ascending, so
-+	// ApplySearchHints requires ascending input and the index-level sort cannot be skipped.
- 	t.Run("OrderByScoreDesc without a filter", func(t *testing.T) {
- 		forEachSearchBackend(t, unorderedInsertion, func(t *testing.T, q storage.Searcher) {
- 			rs := q.SearchLabelValues(t.Context(), "__name__", &storage.SearchHints{
-```
-
-**File**: `util/searchexpr/compiler_test.go` (modified, +2/-1)
-```diff
-@@ -185,9 +185,10 @@ func TestCompileEquivalentExpressionsRankIdentically(t *testing.T) {
- 	} {
- 		t.Run(expression, func(t *testing.T) {
- 			filter := compileContains(t, expression, map[string]float64{"a": 0.75, "b": 0.75, "c": 0.75, "d": 0.25, "other": 0.55})
--			results := storage.ApplySearchHints([]string{"a_b_c_d", "other"}, &storage.SearchHints{
-+			results, err := storage.ApplySearchHints(t.Context(), []string{"a_b_c_d", "other"}, &storage.SearchHints{
- 				Filter: filter, Limit: 1, OrderBy: storage.OrderByScoreDesc,
- 			})
-+			require.NoError(t, err)
- 			require.Equal(t, []storage.SearchResult{{Value: "a_b_c_d", Score: 1.75 / 3}}, results)
+@@ -303,3 +303,12 @@ func TestCostFallbackSampleWindow(t *testing.T) {
  		})
  	}
-```
-
-**File**: `web/api/v1/search.go` (modified, +24/-3)
-```diff
-@@ -503,6 +503,9 @@ func sortOrdering(sortBy, sortDir string) storage.Ordering {
  }
- 
- func searchAPIError(err error) *apiError {
-+	if errors.Is(err, context.DeadlineExceeded) {
-+		return &apiError{errorTimeout, err}
++
++func TestHistogramStatsSafeFunctionsExist(t *testing.T) {
++	// A misspelled or renamed function would silently lose the
++	// optimization, as unknown functions are treated as needing buckets.
++	for name := range histogramStatsSafeFunctions {
++		_, ok := parser.Functions[name]
++		require.True(t, ok, "unknown function %q", name)
 +	}
- 	result := setUnavailStatusOnTSDBNotReady(apiFuncResult{err: returnAPIError(err)})
- 	return result.err
- }
-@@ -520,6 +523,19 @@ func writeStreamInternalError(nw *ndjsonWriter, err error) {
- 	_ = nw.writeLine(searchErrorResponse{Status: "error", ErrorType: errorInternal.str, Error: err.Error()})
- }
- 
-+// streamContextDone reports whether ctx is done, ending the stream with a timeout
-+// record on deadline expiry and writing nothing for a canceled request.
-+func streamContextDone(ctx context.Context, nw *ndjsonWriter) bool {
-+	err := ctx.Err()
-+	if err == nil {
-+		return false
-+	}
-+	if errors.Is(err, context.DeadlineExceeded) {
-+		writeStreamSearchError(nw, err)
-+	}
-+	return true
 +}
+```
+
+**File**: `promql/engine_test.go` (modified, +121/-6)
+```diff
+@@ -5530,9 +5530,8 @@ func TestPreprocessExpr(t *testing.T) {
+ 								Func: parser.MustGetFunction("abs"),
+ 								Args: parser.Expressions{
+ 									&parser.VectorSelector{
+-										Name:                 "metric",
+-										Timestamp:            makeInt64Pointer(10000),
+-										SkipHistogramBuckets: true,
++										Name:      "metric",
++										Timestamp: makeInt64Pointer(10000),
+ 										LabelMatchers: []*labels.Matcher{
+ 											parser.MustLabelMatcher(labels.MatchEqual, "__name__", "metric"),
+ 										},
+@@ -5649,13 +5648,33 @@ func TestDetectHistogramStatsDecoding(t *testing.T) {
+ 		// expectSkip is whether the vector selector in the expression is
+ 		// expected to have SkipHistogramBuckets set after preprocessing.
+ 		expectSkip bool
++		// expectSkipBySelector overrides expectSkip for the vector
++		// selectors with the given metric names.
++		expectSkipBySelector map[string]bool
+ 	}{
+ 		{expr: `metric`, expectSkip: false},
+ 		{expr: `histogram_count(metric)`, expectSkip: true},
+ 		{expr: `histogram_sum(metric)`, expectSkip: true},
+ 		{expr: `histogram_avg(metric)`, expectSkip: true},
+ 		{expr: `histogram_count(rate(metric[1m]))`, expectSkip: true},
+ 		{expr: `histogram_count(sum(rate(metric[1m])))`, expectSkip: true},
++		{expr: `histogram_avg(sum by (job) (increase(metric[5m] @ 100)))`, expectSkip: true},
++		{expr: `histogram_count(-metric * 2 / 3)`, expectSkip: true},
++		{expr: `histogram_count((metric or other) unless third)`, expectSkip: true},
++		{expr: `histogram_count(label_replace(last_over_time(metric[5m]), "x", "$1", "y", "(.*)"))`, expectSkip: true},
++		{expr: `histogram_count(limitk(1, avg_over_time(metric[5m])))`, expectSkip: true},
++		{expr: `histogram_count(metric and count_over_time(other[5m]))`, expectSkip: true},
++		{expr: `histogram_count(irate(metric[5m]) and delta(other[5m]) unless idelta(third[5m]))`, expectSkip: true},
++		{expr: `histogram_count(sum_over_time(metric[5m]) or first_over_time(other[5m]))`, expectSkip: true},
++		{expr: `histogram_count(metric and present_over_time(other[5m]) unless absent_over_time(third[5m]))`, expectSkip: true},
++		{expr: `histogram_count(metric and ts_of_first_over_time(other[5m]) and ts_of_last_over_time(third[5m]))`, expectSkip: true},
++		{expr: `histogram_count(sort_by_label(label_join(metric, "x", "-", "job"), "x") or sort_by_label_desc(other, "job"))`, expectSkip: true},
++		{expr: `histogram_count(avg(metric) and on() count(other) and on() group(third))`, expectSkip: true},
++		{expr: `histogram_count(limit_ratio(0.5, metric))`, expectSkip: true},
++		{expr: `histogram_count(info(rate(metric[5m])))`, expectSkip: true},
++		{expr: `histogram_avg(info(metric, {env="prod"}))`, expectSkip: true},
++		// Functions not known to be safe need the buckets.
++		{expr: `histogram_count(sort(metric))`, expectSkip: false},
+ 		{expr: `histogram_quantile(0.9, metric)`, expectSkip: false},
+ 		{expr: `histogram_fraction(0, 0.5, metric)`, expectSkip: false},
+ 		// timestamp(), start_timestamp() and absent() do not look at
+@@ -5672,15 +5691,38 @@ func TestDetectHistogramStatsDecoding(t *testing.T) {
+ 		{expr: `timestamp(histogram_stdvar(metric))`, expectSkip: false},
+ 		// Buckets are needed for counter reset detection inside subqueries.
+ 		{expr: `histogram_count(last_over_time(metric[5m:1m]))`, expectSkip: false},
++		{expr: `max_over_time(histogram_count(metric)[5m:1m])`, expectSkip: false},
+ 		// Comparing histograms for (in)equality needs the buckets.
+ 		{expr: `histogram_count(metric == other)`, expectSkip: false},
++		{expr: `histogram_count(metric != other)`, expectSkip: false},
+ 		{expr: `timestamp(metric != other)`, expectSkip: false},
+ 		{expr: `absent(metric == other)`, expectSkip: false},
+-		// Other binary operators do not prevent skipping buckets.
+-		{expr: `histogram_count(metric + other)`, expectSkip: true},
++		// Adding or subtracting histograms can drop the result on
++		// conflicting counter resets, and the counter reset hints
++		// depend on whether the buckets are decoded.
++		{expr: `histogram_count(metric + other)`, expectSkip: false},
++		{expr: `histogram_count(first_over_time(metric[2m]) - last_over_time(metric[2m]))`, expectSkip: false},
++		{expr: `histogram_count(metric + (other - third))`, expectSkip: false},
+ 		// Detecting changes and counting distinct values needs the buckets.
+ 		{expr: `timestamp(changes(metric[5m]))`, expectSkip: false},
+ 		{expr: `timestamp(count_values("value", metric))`, expectSkip: false},
++		// Some resets of gauge histograms are only visible in the buckets.
++		{expr: `timestamp(resets(metric[5m]) > 0)`, expectSkip: false},
++		{expr: `absent(resets(metric[5m]) > 0)`, expectSkip: false},
++		{expr: `histogram_count(metric and changes(other[5m]) > 0)`, expectSkip: true, expectSkipBySelector: map[string]bool{"other": false}},
++		{expr: `histogram_count(metric and on() count_values("value", other))`, expectSkip: true, expectSkipBySelector: map[string]bool{"other": false}},
++		{expr: `histogram_count(m
+```
+
+**File**: `promql/promqltest/testdata/native_histograms.test` (modified, +48/-1)
+```diff
+@@ -2700,12 +2700,14 @@ eval instant at 2m count(timestamp(hist_eq_a != hist_eq_b))
+ 
+ clear
+ 
+-# Detecting changes and counting distinct values needs the buckets, even if
++# Detecting changes and counter resets, counting distinct values and
++# calculating the standard deviation or variance needs the buckets, even if
+ # the surrounding function would otherwise allow skipping them.
+ load 1m
+   hist_changes {{schema:0 count:4 sum:10 buckets:[1 2 1]}} {{schema:0 count:4 sum:10 buckets:[2 1 1]}}x2
+   hist_values_a {{schema:0 count:4 sum:10 buckets:[1 2 1]}}x2
+   hist_values_b {{schema:0 count:4 sum:10 buckets:[2 1 1]}}x2
++  hist_gauge_resets {{schema:0 count:4 sum:10 buckets:[1 2 1] counter_reset_hint:gauge}} {{schema:0 count:5 sum:10 buckets:[2 1 2] counter_reset_hint:gauge}}
+ 
+ eval instant at 2m changes(hist_changes[5m])
+   {} 1
+@@ -2727,4 +2729,49 @@ eval instant at 2m absent(changes(hist_changes[5m]) > 0)
+ eval instant at 2m count(timestamp(count_values("value", {__name__=~"hist_values_.*"})))
+   {} 2
+ 
++eval instant at 2m resets(hist_gauge_resets[5m])
++  {} 1
 +
- func searchWarnings(rs storage.SearchResultSet) []string {
- 	var warnings []string
- 	for _, w := range rs.Warnings() {
-@@ -575,6 +591,10 @@ func streamSearchResults[T any](ctx context.Context, api *API, w http.ResponseWr
- 	}
- 
- 	firstBatch, firstErr := streamer.nextBatch()
-+	if err := ctx.Err(); errors.Is(err, context.DeadlineExceeded) {
-+		api.respondPreStreamSearchError(w, err)
-+		return
-+	}
- 	// A non-nil firstErr with zero results means the underlying iterator
- 	// could not produce anything; respond with the standard JSON error so
- 	// clients see a well-formed failure. When firstErr arrives alongside
-@@ -631,12 +651,13 @@ func streamSearchResults[T any](ctx context.Context, api *API, w http.ResponseWr
- 		// Stop pulling from storage as soon as the client goes away.
- 		// Without this check, an abandoned request keeps iterating the
- 		// underlying SearchResultSet (which may itself be doing real I/O).
--		select {
--		case <-ctx.Done():
-+		if streamContextDone(ctx, nw) {
- 			return
--		default:
- 		}
- 		batch, err := streamer.nextBatch()
-+		if streamContextDone(ctx, nw) {
-+			return
-+		}
- 		if len(batch) > 0 {
- 			if writeErr := nw.writeLine(searchBatch[T]{Results: batch}); writeErr != nil {
- 				writeStreamInternalError(nw, writeErr)
-```
-
-**File**: `web/api/v1/search_test.go` (modified, +153/-46)
-```diff
-@@ -27,6 +27,7 @@ import (
- 	"strconv"
- 	"strings"
- 	"testing"
-+	"testing/synctest"
- 	"time"
- 
- 	"github.com/prometheus/common/model"
-@@ -1446,21 +1447,16 @@ func TestSearchEndpointsCtxCancelled(t *testing.T) {
- 	// Use a controlled fake searcher so the test does not depend on the
- 	// shape of any storage fixture. With three explicit results and
- 	// batch_size=1, firstBatch is non-empty and the streaming loop must
--	// observe the pre-cancelled context on its first iteration and return
--	// before writing a success trailer.
--	q := &sequentialSearchQuerier{
--		calls: []sequentialResp{
--			{results: []storage.SearchResult{
--				{Value: "alpha", Score: 1.0},
--				{Value: "beta", Score: 1.0},
--				{Value: "gamma", Score: 1.0},
--			}},
--		},
--	}
--	queryable := errorTestQueryable{q: q}
-+	// observe the pre-cancelled context on its first iteration, returning
-+	// before it pulls more results or writes a success trailer.
-+	rs := &hookedSearchResultSet{SearchResultSet: storage.NewSearchResultSetFromSlice([]storage.SearchResult{
-+		{Value: "alpha", Score: 1.0},
-+		{Value: "beta", Score: 1.0},
-+		{Value: "gamma", Score: 1.0},
-+	}, nil)}
- 
- 	api := minimalSearchAPI()
--	api.Queryable = queryable
-+	api.Queryable = errorTestQueryable{q: fixedSearchQuerier{rs: rs}}
- 
- 	ctx, cancel := context.WithCancel(t.Context())
- 	cancel()
-@@ -1477,6 +1473,8 @@ func TestSearchEndpointsCtxCancelled(t *testing.T) {
- 	// returning. An empty body would otherwise let a regression slip
- 	// through this test silently.
- 	require.NotEmpty(t, lines, "expected at least the first batch line to be written before ctx-cancel takes effect")
-+	// An abandoned request must not keep iterating storage past the first batch.
-+	require.Equal(t, 1, rs.calls, "expected no Next call after the first batch")
- 
- 	// No line should decode as a success trailer. This is robust to a
- 	// truncated body, an empty firstBatch path, or an earlier exit before
-@@ -1505,45 +1503,154 @@ func (q fixedSearchQuerier) SearchLabelValues(context.Context, string, *storage.
- 	return q.rs
- }
- 
--// TestSearchStreamFirstBatchError exercises the boundary where the first
--// batch that streamSearchResults assembles already contains both partial
--// results and a tail error. The handler must stream the partial results
--// before terminating with an in-band NDJSON error line.
--func TestSearchStreamFirstBatchError(t *testing.T) {
--	rs := storage.NewSearchResultSetFromSliceAndError(
--		[]storage.SearchResult{
--			{Value: "alpha", Score: 1.0},
--			{Value: "beta", Score: 1.0},
-+// hookedSearchResultSet counts Next calls and runs onNext, if set, before each
-+// one, so tests can observe how far streaming pulls or act at a given call.
-+type hookedSearchResultSet struct {
-+	storage.SearchResultSet
-+	calls  int
-+	onNext func(call int)
-+}
++eval instant at 2m timestamp(resets(hist_gauge_resets[5m]) > 0)
++  {} 120
 +
-+func (s *hookedSearchResultSet) Next() bool {
-+	s.calls++
-+	if s.onNext != nil {
-+		s.onNext(s.calls)
-+	}
-+	return s.SearchResultSet.Next()
-+}
++eval instant at 2m absent(resets(hist_gauge_resets[5m]) > 0)
 +
-+// TestAPI_SearchMetricNames_StreamErrors checks storage errors and request
-+// deadlines before streaming and after partial results.
-+func TestAPI_SearchMetricNames_StreamErrors(t *testing.T) {
-+	for _, tc := range []struct {
-+		name      string
-+		resultSet storage.SearchResultSet
-+		// expireOnNext, when positive, lets the request deadline pass during that Next call.
-+		expireOnNext      int
-+		expectedNames     []string
-+		expectedCode      int
-+		expectedErrorType string
-+		expectedError     string
-+	}{
-+		{
-+			name: "execution error after partial results",
-+			resultSet: storage.NewSearchResultSetFromSliceAndError(
-+				[]storage.SearchResult{{Value: "alpha", Score: 1.0}, {Value: "beta", Score: 1.0}},
-+				nil,
-+				errors.New("tail failure"),
-+			),
-+			expectedNames:     []string{"alpha", "beta"},
-+			expectedCode:      http.StatusOK,
-+			expectedErrorType: errorExec.str,
-+			expectedError:     "tail failure",
-+		},
-+		{
-+			name:              "deadline error before streaming",
-+			resultSet:         storage.ErrSearchResultSet(context.DeadlineExceeded),
-+			expectedCode:      http.StatusServiceUnavailable,
-+			expectedErrorType: errorTimeout.str,
-+			expectedError:     context.DeadlineExceeded.Error(),
-+		},
-+		{
-+			name: "deadline error after partial results",
-+			resultSet: storage.NewSearchResultSetFromSliceAndError(
-+				[]storage.SearchResult{{Value: "alpha", Score: 1.0}},
-+				nil,
-+				context.DeadlineExceeded,
-+			),
-+			expectedNames:     []string{"alpha"},
-+			expectedCode:      http.StatusOK,
-+			expectedErrorType: errorTimeout.str,
-+			expectedError:     context.DeadlineExceeded.Error(),
- 		},
--		nil,
--		errors.New("tail failure"),
--	)
--	queryable := errorTestQueryable{q: fixedSearchQuerier{rs: rs}}
-+		{
-+			// Composites turn secondary errors, deadlines included, into
-+			// warnings, so a nil Err does not prove the results are complete.
-+			// Unlike a finished ApplySearchHints scan, results pulled after
-+			// the deadline are therefore rejected.
-+			name: "deadline during first batch",
-+			r
-```
-
----
-
-### Incident Patch 2: `b1bbab44` (2026-11-27)
-**Commit Message**: Merge pull request #20610 from rida-ghreizy/ui-completion-escape-newlines
-
-ui: escape line breaks in autocompleted label values
-
-**File**: `web/ui/module/codemirror-promql/src/complete/hybrid.test.ts` (modified, +5/-0)
-```diff
-@@ -1804,6 +1804,11 @@ describe('autocomplete promQL test', () => {
-             apply: 'quoted\\"value',
-             type: 'text',
-           },
-+          {
-+            label: 'multi\nline',
-+            apply: 'multi\\nline',
-+            type: 'text',
-+          },
-         ],
-         from: 25,
-         to: 25,
-```
-
-**File**: `web/ui/module/codemirror-promql/src/complete/hybrid.ts` (modified, +6/-2)
-```diff
-@@ -185,8 +185,12 @@ function arrayToCompletionResult(data: Completion[], from: number, to: number, i
- function escapePromQLString(str: string): string {
-   // PromQL only evaluates escape sequences in single- and double-quoted strings.
-   // Backtick-quoted string completions are not handled separately today, so keep
--  // the inserted value escaped unconditionally.
--  return str.replace(/([\\"])/g, '\\$1');
-+  // the inserted value escaped unconditionally. A raw line break would end the
-+  // string literal with a syntax error, so line breaks are escaped as well.
-+  return str
-+    .replace(/([\\"])/g, '\\$1')
-+    .replace(/\n/g, '\\n')
-+    .replace(/\r/g, '\\r');
- }
- 
- function isAfterClosedFunctionCallBody(state: EditorState, node: SyntaxNode, pos: number): boolean {
-```
-
-**File**: `web/ui/module/codemirror-promql/src/test/label_env_values.json` (modified, +2/-1)
-```diff
-@@ -3,6 +3,7 @@
-   "data": [
-     "demo",
-     "\\x2d",
--    "quoted\"value"
-+    "quoted\"value",
-+    "multi\nline"
-   ]
- }
-```
-
----
-
-### Incident Patch 3: `b168ccab` (2026-11-27)
-**Commit Message**: Merge pull request #20607 from rida-ghreizy/ui-duration-rounding-carry
-
-ui: carry rounded milliseconds over to the next duration unit
-
-**File**: `web/ui/mantine-ui/src/lib/formatTime.test.ts` (modified, +8/-0)
-```diff
-@@ -48,6 +48,14 @@ describe("formatPrometheusDuration", () => {
-     expect(formatPrometheusDuration(3599999)).toBe("59m59s999ms");
-   });
- 
-+  test("carries over fractional milliseconds that round up to the next unit", () => {
-+    expect(humanizeDuration(59999.6)).toBe("1m");
-+    expect(humanizeDuration(119999.7)).toBe("2m");
-+    expect(humanizeDuration(3599999.8)).toBe("1h");
-+    expect(humanizeDuration(1999.9996)).toBe("2s");
-+    expect(humanizeDuration(1500.4)).toBe("1.5s");
-+  });
++# The count and sum of a histogram divided by a float only depend on the count
++# and sum of the histogram, so the left selector can skip the buckets. The
++# function on the right needs the buckets, so its selector must still decode
++# them.
++eval instant at 2m histogram_count(hist_values_a / on() changes(hist_changes[5m]))
++  {} 4
 +
-   test("formats hours correctly", () => {
-     expect(formatPrometheusDuration(3600000)).toBe("1h");
-     expect(formatPrometheusDuration(7200000)).toBe("2h");
-```
-
-**File**: `web/ui/mantine-ui/src/lib/formatTime.ts` (modified, +3/-1)
-```diff
-@@ -58,7 +58,9 @@ const formatDuration = (
-   }
- 
-   const sign = d < 0 ? "-" : "";
--  let ms = Math.abs(d);
-+  // Round to whole milliseconds first, so that e.g. 59999.6ms carries over to
-+  // "1m" instead of being shown as "60s" (or "59m 60s" for one hour).
-+  let ms = Math.round(Math.abs(d));
-   const r: string[] = [];
- 
-   for (const { unit, mult, exact } of [
++eval instant at 2m histogram_count(hist_values_a / on() resets(hist_gauge_resets[5m]))
++  {} 4
++
++eval instant at 2m histogram_count(hist_values_a / on() histogram_stddev(hist_values_b))
++  {} 2.8800598391512384
++
++eval instant at 2m histogram_count(hist_values_a / on() histogram_stdvar(hist_values_b))
++  {} 2.0736861692729645
++
+ clear
++
++# Adding or subtracting histograms needs the buckets, because the counter
++# reset hints depend on them. These histograms have counter resets that only
++# show in the buckets (at 2m for job="a" and at 4m for job="b"), and must not
++# cause conflicting counter resets.
++load 1m
++  hist_add_sub{job="a"} {{schema:0 count:4 sum:10 buckets:[1 2 1]}} {{schema:0 count:6 sum:14 buckets:[2 3 1]}} {{schema:0 count:7 sum:15 buckets:[4 1 2]}} {{schema:0 count:9 sum:20 buckets:[5 2 2]}} {{schema:0 count:12 sum:26 buckets:[6 3 3]}}
++  hist_add_sub{job="b"} {{schema:1 count:4 sum:10 buckets:[1 1 1 1]}} {{schema:1 count:6 sum:14 buckets:[1 2 1 2]}} {{schema:1 count:7 sum:15 buckets:[2 2 1 2]}} {{schema:1 count:9 sum:20 buckets:[3 2 2 2]}} {{schema:1 count:12 sum:26 buckets:[5 1 2 4]}}
++
++eval range from 0 to 4m step 1m histogram_count(hist_add_sub{job="a"} + ignoring(job) hist_add_sub{job="b"})
++  expect no_warn
++  {} 8 12 14 18 24
++
++eval range from 0 to 4m step 1m histogram_avg(hist_add_sub{job="a"} + ignoring(job) hist_add_sub{job="b"})
++  expect no_warn
++  {} 2.5 2.3333333333333335 2.142857142857143 2.2222222222222223 2.1666666666666665
++
++eval range from 0 to 4m step 1m histogram_count(first_over_time(hist_add_sub[2m]) - last_over_time(hist_add_sub[2m]))
++  expect no_warn
++  {job="a"} 0 -2 -1 -2 -3
++  {job="b"} 0 -2 -1 -2 -3
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20628** (closed): docs: add agent skills plugin marketplace (@GamerDubz)
 - **PR #20622** (2026-11-27): chore: sync release-4.0 with main (@machine424)
 - **PR #20610** (2026-11-27): ui: escape line breaks in autocompleted label values (@rida-ghreizy)
 - **PR #20607** (2026-11-27): ui: carry rounded milliseconds over to the next duration unit (@rida-ghreizy)
 - **PR #20606** (closed): textparse: reject NaN count in OpenMetrics 2.0 native histograms (@CJstate)
 - **PR #20605** (closed): textparse: reject duplicate label names in OpenMetrics 2.0 (@CJstate)
-- **PR #20602** (2026-11-27): ui: escape line breaks in PromQL strings built by the UI (@rida-ghreizy)
 
 ---
 
@@ -2485,69 +2179,89 @@ ui: carry rounded milliseconds over to the next duration unit
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. api: honor search cancellation and report timeouts
+## X. PromQL): only skip histogram buckets for operations known not to need them
 
 **RULE**:
-When implementing operations in `storage/generic.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `promql/engine.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77b65d53`: api: honor search cancellation and report timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `02e7eb9b`: PromQL): only skip histogram buckets for operations known not to need them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/generic.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `promql/engine.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// checkContextEveryNIterations is used in some tight loops to check if the context is done.
-const checkContextEveryNIterations = 128
-
-// ApplySearchHints filters, orders, and limits values using a non-nil ctx.
-// Values must be ascending unless hints specifies score ordering with a filter.
-// Nil hints use the zero-value defaults. Cancellation returns the context error.
-func ApplySearchHints(ctx context.Context, values []string, hints *SearchHints) ([]SearchResult, error) {
-		return applySearchHintsNoFilter(ctx, values, hints)
-			return topKByScore(ctx, values, hints.Filter, hints.Limit)
-			return reverseFilterEarlyExit(ctx, values, hints.Filter, hints.Limit)
-	return applySearchHintsLinear(ctx, values, hints)
-}
-
-func searchHintsContextErr(ctx context.Context, i int) error {
-	if i%checkContextEveryNIterations != 0 {
+		n.SkipHistogramBuckets = canSkipHistogramBuckets(path)
 		return nil
-	}
-	return ctx.Err()
-func reverseFilterEarlyExit(ctx context.Context, values []string, filter Filter, limit int) ([]SearchResult, error) {
-		if err := searchHintsContextErr(ctx, len(values)-1-i); err != nil {
-			return nil, err
-		}
-	return results, nil
-func applySearchHintsNoFilter(ctx context.Context, values []string, hints *SearchHints) ([]SearchResult, e
+	})
+}
+// histogramStatsSafeFunctions lists the functions that may appear between a
+// vector selector and a histogram statistics function (see
+// canSkipHistogramBuckets) without requiring histogram buckets. They either
+// pass histograms through, combine them using only count and sum, or only look
+// at timestamps and labels. Any function not listed here is assumed to need
+// the buckets. Functions that ignore histograms are not listed, as below a
+// histogram statistics function they always give an empty result.
+var histogramStatsSafeFunctions = map[string]struct{}{
+	// Counter reset detection, where needed, happens in
+	// HistogramStatsIterator, which still sees the buckets.
+	"rate":     {},
+	"increase": {},
+	"irate":    {},
+	"delta":    {},
+	"idelta":   {},
+
+	"sum_over_time":         {},
+	"avg_over_time":         {},
+	"first_over_time":       {},
+	"last_over_time":        {},
+	"count_over_time":       {},
+	"present_over_time":     {},
+	"absent_over_time":      {},
+	"ts_of_first_over_time": {},
+	"ts_of_last_over_time":  {},
+
+	"label_replace":      {},
+	"label_join":         {},
+	"sort_by_label":      {},
+	"sor
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// ApplySearchHints filters, sorts, and limits a slice of string values according to hints,
-// returning scored SearchResult entries. A nil hints value is treated as the zero value.
-// The input values slice is assumed to be ordered ascending by value; the function only
-// performs extra work for orderings that differ from this.
-//
-// Allocation and ordering are tuned to the (Filter, OrderBy, Limit) combination:
-//   - Filter == nil: at most Limit entries are copied; OrderByValueDesc walks the input
-//     in reverse so we never materialise the full slice when limited.
-//   - OrderByValueAsc + Filter + Limit: stream-filter with early exit at Limit matches.
-//   - OrderByValueDesc + Filter + Limit: reverse stream-filter with early exit at Limit
-//     matches, taking advantage of the input being ascending so the tail is the largest.
-//   - OrderByScoreDesc + Filter + Limit: top-K min-heap of size Limit, avoiding a full
-//     sort over the matched set.
-//   - Other combinations fall back to filter-then-reorder-then-slice, with the upfront
-//     capacity capped by min(len(values), max(2*Limit, minLinearAllocCap)).
-func ApplySearchHints(values []string, hints *SearchHints) []SearchRe
+	pathLoop:
+		for _, v := range slices.Backward(path) { // Walk backwards up the path.
+			switch p := v.(type) {
+			case *parser.SubqueryExpr:
+				// If we ever see a subquery in the path, we
+				// will not skip the buckets. We need the
+				// buckets for correct counter reset detection.
+				n.SkipHistogramBuckets = false
+				break pathLoop
+
+			case *parser.Call:
+				switch p.Func.Name {
+				case "histogram_count", "histogram_sum", "histogram_avg", "timestamp", "start_timestamp", "absent":
+					// These functions only need the count and sum
+					// of a histogram (histogram_count, histogram_sum,
+					// histogram_avg), or do not look at sample values
+					// at all (timestamp, start_timestamp, absent).
+					// We allow skipping buckets preliminarily. But
+					// we will continue through the path to see if
+					// we find a subquery (or a histogram function)
+					// further up (the latter wouldn't make sense,
+					// but no harm in detecting it).
+					n.SkipHistogramBuckets = true
+				case "histogram_quantile", "histogram_quantiles", "histogram_fraction", "histogram_stddev", "histogram_stdvar":
+					// If we ever see a function that needs the
+					// whole histogram, we will not ski
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77b65d53` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `02e7eb9b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

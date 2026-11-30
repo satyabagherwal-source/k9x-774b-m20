@@ -14754,3 +14754,10 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `c95c648b` | Multi-dimensional audit evidence | 2026-11-30T19:06:05.409Z |
 | `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-11-30T19:15:27.185Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `06afe915` | Multi-dimensional audit evidence | 2026-11-30T19:15:43.321Z |
+| `learn-huggingface-ccore-inkling-2-mini-3d-coder` | `https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder` | `hf-ccore-i` | Multi-dimensional audit evidence | 2026-11-30T19:24:45.461Z |
+| `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-30T19:24:48.088Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `abe91c0c` | Multi-dimensional audit evidence | 2026-11-30T19:24:57.066Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `64b388ca` | Multi-dimensional audit evidence | 2026-11-30T19:25:01.325Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `2f5a928a` | Multi-dimensional audit evidence | 2026-11-30T19:25:04.180Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `057ef9f1` | Multi-dimensional audit evidence | 2026-11-30T19:25:05.065Z |
+| `learn-dom-d-b65d5b75` | `project://hf-ccore-inkling-2-mini-3d-coder` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | 2026-11-30T19:25:42.034Z |

@@ -95,8 +95,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
     "sourceVersion": "hf-autotrust-jev-27b-vl",
     "license": "Open-Source",
-    "contentHash": "a64f2ebaba65016f559fb248cf4e357537f6ef03474de27607c0e562085e3c78",
-    "lastHarvestedAt": "2026-11-27T02:58:15.624Z",
+    "contentHash": "bd9416653e603ff68c39f77c4b77b56db9e6d93d057a9024e45dee12e7cc3a75",
+    "lastHarvestedAt": "2026-11-30T19:24:48.088Z",
     "learningId": "learn-huggingface-autotrust-jev-27b-vl"
   },
   "hf-autotrust-gev-26b-decide": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a4fd5d86",
+    "sourceVersion": "057ef9f1",
     "license": "Apache-2.0",
-    "contentHash": "43f5462328712bc040493c9352302ea282086d2f15eb85842afd55e63e45eb34",
-    "lastHarvestedAt": "2026-11-30T18:47:10.262Z",
+    "contentHash": "7372cbf2302507dd5b79b9d44390cac03d8dba995c7b3c7fc031f71548080e64",
+    "lastHarvestedAt": "2026-11-30T19:25:05.065Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "e3c198ad",
+    "sourceVersion": "64b388ca",
     "license": "Apache-2.0",
-    "contentHash": "0ea2b84d2b9db886d19ecf2a0bc09c4dc0bc84008c41be790cf9fe7e1a9904fb",
-    "lastHarvestedAt": "2026-11-30T14:50:38.138Z",
+    "contentHash": "4f18fd79d14e31ba10483c2ebc8a502a40a9b01b6adfda53a69f5b3b57e0caab",
+    "lastHarvestedAt": "2026-11-30T19:25:01.325Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "8d978f48",
+    "sourceVersion": "2f5a928a",
     "license": "Apache-2.0",
-    "contentHash": "dbc91b88861afd187c803e7328bb76a99038a6e961516a5969ccb3c7ea8e4871",
-    "lastHarvestedAt": "2026-11-29T02:40:49.571Z",
+    "contentHash": "933e390451bbda47eb7fe86f786dbfda21c0e093063859343cf18267a955d972",
+    "lastHarvestedAt": "2026-11-30T19:25:04.180Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "ccdfcea8",
+    "sourceVersion": "abe91c0c",
     "license": "Apache-2.0",
-    "contentHash": "fcd5bab914bec93e98c05589b35022243281597d3ce25660912f39de8f3fb4c8",
-    "lastHarvestedAt": "2026-11-27T18:08:25.585Z",
+    "contentHash": "464e9bf12c259849bc8a85b55318d1614a188d5eaaf2b1478f7a0c49152458b2",
+    "lastHarvestedAt": "2026-11-30T19:24:57.066Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -13718,5 +13718,15 @@
     "contentHash": "91ad72079843797e9e18c7ee4b8c5cdfb0ac4b9aa3e281fd1204357a3232c039",
     "lastHarvestedAt": "2026-11-30T12:54:20.863Z",
     "learningId": "learn-github-spree-spree"
+  },
+  "hf-ccore-inkling-2-mini-3d-coder": {
+    "repository": "ccore/Inkling-2-Mini-3D-Coder",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder",
+    "sourceVersion": "hf-ccore-inkling-2-mini-3d-coder",
+    "license": "Open-Source",
+    "contentHash": "2e48c776f9e4c6bfe255c3284eb8cf9c6531ac1af65f75545702969899dd09f9",
+    "lastHarvestedAt": "2026-11-30T19:24:45.461Z",
+    "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder"
   }
 }
