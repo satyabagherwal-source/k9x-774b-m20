@@ -4,22 +4,22 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "d5904b3a",
+  "source_version": "03868bb4",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T09:41:52.646Z",
+  "timestamp": "2026-11-30T19:05:59.124Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `d5904b3a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T09:41:52.646Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `03868bb4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T19:05:59.124Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `envoyproxy/envoy` (Commit: `d5904b3a`)
+- **Target Repository**: `envoyproxy/envoy` (Commit: `03868bb4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T09:41:50.999Z  
+> **Harvest Timestamp**: 2026-11-30T19:05:57.141Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29318 stars
+- **Stars / Engagement**: 29326 stars
 
 ---
 
@@ -1035,13 +1035,11 @@ public:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #49689** (2026-11-30): **docs: broken link to "IP-address lookup using LC-tries" paper in IP Tagging filter docs**
+  *Symptoms*: *Title*: *docs: broken link to "IP-address lookup using LC-tries" paper in IP Tagging filter docs*  *Description*:  In the IP Tagging HTTP filter documentation, the reference link for **"IP-address lookup using LC-tries"** (originally pointing to a KTH page) is no longer available at that location.      * **Documentation page:** https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ip_tagging_filter#ip-tagging   *i am willing to submit a PR*
+
 - **Issue #49165** (2026-11-12): **compat/openssl: prefixer fails to link on aarch64 hosts (x86_64 libstdc++.a)**
   *Symptoms*: *Title*: *compat/openssl: prefixer fails to link on aarch64 hosts (x86_64 libstdc++.a)*  *Description*:  `bazel build --config=openssl` cannot build the `compat/openssl` `prefixer` tool on a Linux aarch64 host. The tool is compiled for aarch64 but linked against the **x86_64** `libstdc++.a`:  ``` ld.lld: error: external/envoy_toolshed++gcc_extension+gcc_runtime_linux_x86_64/lib64/libstdc++.a(compatibility.o) is incompatible with elf64-littleaarch64 ld.lld: error: external/envoy_toolshed++gcc_extension+gcc_runtime_linux_x86_64/lib64/libstdc++.a(compatibility-debug_list.o) is incompatible with elf64-littleaarch64 ... (repeated for every object) ld.lld: error: too many errors emitted, stopping now (use --error-limit=0 to see all errors) Target //compat/openssl/prefixer:prefixer failed to build ```  `//compat/openssl:prefixed_ossl_source` runs the `prefixer`, so this blocks every `--config=openssl` build (including `//source/exe:envoy-static`) on aarch64, although `bazel/SSL.md` lists "Supported architectures: Linux x86_64, aarch64, ppc64le" for OpenSSL.  *Repro steps*:  * Host: Linux aarch64 (I used an NVIDIA BlueField-3 DPU). Build container: the  `docker.io/envoyproxy/envoy-build` image pinned in `.github/config.yml`. Bazel 9.3.2. * Source: `main` at 93aab937d9074b05c1b1d86dcfa85367a4cebf20 (`VERSION.txt` = 1.41.0-dev).  ``` bazel build -c opt --config=openssl //compat/openssl/prefixer:prefixer ```  I only reproduced this on the host above. The cause below is independent of th
-
-- **Issue #49003** (2026-11-07): **`connect_grpc_bridge`: update unary HTTP status code mappings to match current Connect spec**
-  *Symptoms*: The `connect_grpc_bridge` filter currently maps gRPC status codes to HTTP status codes using the original Connect protocol specification from when the filter was introduced in #24836  In March 2024, the Connect specification updated the HTTP status mappings for four error codes (https://github.com/connectrpc/connectrpc.com/pull/130):  | Connect Error Code | Current Envoy Mapping | Current Connect Spec | | :--- | :--- | :--- | | `canceled` (1) | `408 Request Timeout` | `499 Client Closed Request` | | `deadline_exceeded` (4) | `408 Request Timeout` | `504 Gateway Timeout` | | `failed_precondition` (9) | `412 Precondition Failed` | `400 Bad Request` | | `unimplemented` (12) | `404 Not Found` | `501 Not Implemented` |  While Connect clients parse the `"code"` field directly from the JSON response body and aren't broken by this, infrastructure and observability tools that rely on raw HTTP status codes (such as access logs, metrics, 5xx alerting rules), and middleware misclassify these responses. Envoy's `connect_grpc_bridge` filter should be updated to match the current specification.  *Repro steps*: 1. Configure an Envoy listener with the `envoy.filters.http.connect_grpc_bridge` HTTP filter enabled in front of an upstream gRPC service. 2. Send a unary Connect request (with header `Connect-Protocol-Version: 1` and `Content-Type: application/proto`). 3. Have the upstream gRPC server respond with `grpc-status: 4` (`DEADLINE_EXCEEDED`), `grpc-status: 1` (`CANCELED`), `grpc-status: 9`
-  **Post-Mortem & Fix Analysis**:
-  > cc: @jchadwick-buf @mattklein123
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1058,161 +1056,329 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5904b3a` (2026-11-29)
-**Commit Message**: runtime: Freeze restart features after the initial runtime snapshot (#49009)
+### Incident Patch 1: `3c78b024` (2026-11-30)
+**Commit Message**: ci: add test_only and server_only variants for dev and debug targets (#49641)
 
-**File**: `changelogs/current/behavior_changes/server__freeze-restart-features.rst` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+:ref:`Restart features <arch_overview_runtime_restart_features>` (``envoy.restart_features.*``)
-+are now only set by the runtime layers present at startup. Later changes from RTDS or disk layers
-+are ignored and logged as errors, and ``/runtime_modify`` rejects them with ``400 Bad Request``.
-+Restart features set through RTDS need to move to a static or disk layer, or the freeze can be
-+reverted by setting ``envoy.restart_features.freeze_restart_features`` to ``false`` in such a layer.
-+Ignored values are counted in ``runtime.restart_feature_ignored``, and ``/runtime`` then lists a
-+final ``frozen_restart_features`` layer holding the values in use.
-```
+Commit Message: ci: add test_only and server_only variants for dev and
+debug targets
+Additional Description:
+Adds `dev.test_only`, `dev.server_only`, `dev.contrib.test_only`,
+`dev.contrib.server_only` and `debug.test_only` to `ci/do_ci.sh`, so
+local development can run only the tests (or only build the binary)
+under `-c fastbuild` / `-c dbg`, the same way `release.test_only`
+already works for `-c opt`. `debug.server_only` is folded into the
+shared `debug` case.
 
-**File**: `docs/root/configuration/operations/runtime.rst` (modified, +2/-1)
-```diff
-@@ -285,6 +285,7 @@ The file system runtime provider emits some statistics in the *runtime.* namespa
-   load_error, Counter, Total number of load attempts that resulted in an error in any layer
-   load_success, Counter, Total number of load attempts that were successful at all layers
-   num_keys, Gauge, Number of keys currently loaded
--  num_layers, Gauge, Number of layers currently active (without loading errors)
-+  num_layers, Gauge, Number of layers currently active (excluding layers that failed to load and the ``frozen_restart_features`` layer)
-   override_dir_exists, Counter, Total number of loads that did use an override directory
-   override_dir_not_exists, Counter, Total number of loads that did not use an override directory
-+  restart_feature_ignored, Counter, Total number of :ref:`restart feature <arch_overview_runtime_restart_features>` values ignored when loading runtime layers
-```
+The existing `dev`, `dev.contrib`, `debug` and `debug.server_only`
+targets keep their current behavior and step order. A TODO notes that
+`dev` and `dev.contrib` should eventually run tests before the binary
+build, as `debug` and `release` do.
 
-**File**: `docs/root/intro/arch_overview/operations/runtime.rst` (modified, +14/-0)
+None of these targets are used by CI workflows.
+
+Developed with AI assistance; the submitter has reviewed and understands
+all changes.
+Risk Level: Low
+Testing: `bash -n ci/do_ci.sh`
+Docs Changes: `ci/README.md` lists the new targets.
+Release Notes: N/A
+
+Signed-off-by: wbpcode <[REDACTED_EMAIL]>
+
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -23,6 +23,20 @@ See Runtime :ref:`configuration <config_runtime>` as well as the
- `contributing guide <https://github.com/envoyproxy/envoy/blob/main/CONTRIBUTING.md#runtime-guarding>`_
- for more information.
+@@ -63,7 +63,7 @@ See `bazel/README.md` for full build documentation. Common commands:
+ # Docker-based (recommended — matches CI environment)
+ ./ci/run_envoy_docker.sh bash                                   # interactive shell
+ ./ci/do_ci.sh debug //test/common/http/...                      # build + test
+-./ci/do_ci.sh debug.server_only                                 # build binary only
++./ci/do_ci.sh debug.server                                      # build binary only
  
-+.. _arch_overview_runtime_restart_features:
+ # Local (requires local dependencies)
+ bazel test -c dbg //test/common/http/...                         # run tests
+```
+
+**File**: `ci/README.md` (modified, +10/-2)
+```diff
+@@ -162,7 +162,7 @@ To enable the previous behavior of the `release.server_only` target where the fi
+ For a debug version of the Envoy binary you can run:
+ 
+ ```bash
+-./ci/run_envoy_docker.sh './ci/do_ci.sh debug.server_only'
++./ci/run_envoy_docker.sh './ci/do_ci.sh debug.server'
+ ```
+ 
+ The build artifact can be found in `/tmp/envoy-docker-build/envoy/source/exe/envoy-debug` (or wherever
+@@ -189,11 +189,19 @@ The `./ci/run_envoy_docker.sh './ci/do_ci.sh <TARGET>'` targets are:
+ * `asan <test>` &mdash; build and run a specified test or test dir under `-c dbg --config=asan` with clang.
+ * `debug` &mdash; build Envoy static binary and run tests under `-c dbg`.
+ * `debug <test>` &mdash; build Envoy static binary and run a specified test or test dir under `-c dbg`.
+-* `debug.server_only` &mdash; build Envoy static binary under `-c dbg`.
++* `debug.server` &mdash; build Envoy static binary under `-c dbg`.
++* `debug.test` &mdash; run tests under `-c dbg`, without building the Envoy static binary.
++* `debug.test <test>` &mdash; run a specified test or test dir under `-c dbg`, without building the Envoy static binary.
+ * `dev` &mdash; build Envoy static binary and run tests under `-c fastbuild` with clang.
+ * `dev <test>` &mdash; build Envoy static binary and run a specified test or test dir under `-c fastbuild` with clang.
++* `dev.server` &mdash; build Envoy static binary under `-c fastbuild` with clang.
++* `dev.test` &mdash; run tests under `-c fastbuild` with clang, without building the Envoy static binary.
++* `dev.test <test>` &mdash; run a specified test or test dir under `-c fastbuild` with clang, without building the Envoy static binary.
+ * `dev.contrib` &mdash; build Envoy static binary with contrib and run tests under `-c fastbuild` with clang.
+ * `dev.contrib <test>` &mdash; build Envoy static binary with contrib and run a specified test or test dir under `-c fastbuild` with clang.
++* `dev.contrib.server` &mdash; build Envoy static binary with contrib under `-c fastbuild` with clang.
++* `dev.contrib.test` &mdash; run tests under `-c fastbuild` with clang, without building the Envoy static binary with contrib.
++* `dev.contrib.test <test>` &mdash; run a specified test or test dir under `-c fastbuild` with clang, without building the Envoy static binary with contrib.
+ * `release` &mdash; build Envoy static binary and run tests under `-c opt` with clang.
+ * `release <test>` &mdash; build Envoy static binaries and run a specified test or test dir under `-c opt` with clang.
+ * `release.server_only` &mdash; build Envoy static binaries under `-c opt` with clang.
+```
+
+**File**: `ci/do_ci.sh` (modified, +40/-31)
+```diff
+@@ -770,22 +770,21 @@ case $CI_TARGET in
+               //test/server:cgroup_cpu_simple_integration_test
+         ;;
+ 
+-    debug)
+-        echo "Testing ${TEST_TARGETS[*]}"
+-        # Make sure that there are no regressions to building Envoy with autolink disabled.
+-        EXTRA_OPTIONS=(
+-            "--define" "library_autolink=disabled")
+-        bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
+-              "${EXTRA_OPTIONS[@]}" \
+-              -c dbg \
+-              "${TEST_TARGETS[@]}"
+-        echo "bazel debug build with tests..."
+-        bazel_envoy_binary_build debug
+-        ;;
+-
+-    debug.server_only)
+-        echo "bazel debug build..."
+-        bazel_envoy_binary_build debug
++    debug|debug.test|debug.server)
++        if [[ "$CI_TARGET" != "debug.server" ]]; then
++            echo "Testing ${TEST_TARGETS[*]}"
++            # Make sure that there are no regressions to building Envoy with autolink disabled.
++            EXTRA_OPTIONS=(
++                "--define" "library_autolink=disabled")
++            bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
++                  "${EXTRA_OPTIONS[@]}" \
++                  -c dbg \
++                  "${TEST_TARGETS[@]}"
++        fi
++        if [[ "$CI_TARGET" != "debug.test" ]]; then
++            echo "bazel debug build..."
++            bazel_envoy_binary_build debug
++        fi
+         ;;
+ 
+     deps)
+@@ -830,25 +829,35 @@ case $CI_TARGET in
+         deps_update "${DEPENDENCY_ARGS[@]}"
+         ;;
+ 
+-    dev)
++    dev|dev.test|dev.server)
+         # This doesn't go into CI but is available for developer convenience.
+-        echo "bazel fastbuild build with tests..."
+-        echo "Building..."
+-        bazel_envoy_binary_build fastbuild
+-        echo "Testing ${TEST_TARGETS[*]}"
+-        bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
+-              -c fastbuild "${TEST_TARGETS[@]}"
++        # TODO(wbpcode): run the tests before the binary build, as `debug` and `release` do, so
++        # test failures are reported before the slower binary link.
++        if [[ "$CI_TARGET" != "dev.test" ]]; then
++            echo "bazel fastbuild build..."
++            bazel_envoy_binary_build fastbuild
++        fi
++        if [[ "$CI_TARGET" != "dev.server" ]]; then
++            echo "Testing ${TEST_TARGETS[*]}"
++            bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
++                  -c fastbuild "${TEST_TARGETS[@]}"
++        fi
+         ;;
+ 
+-    dev.contrib)
++    dev.contrib|dev.contrib.test|dev.contrib.server)
+         # This doesn't go into CI but is available for developer convenience.
+-        echo "bazel fastbuild build with contrib extensions and tests..."
+-        echo "Building..."
+-        bazel_contrib_binary_build fastbuild
+-        echo "Testing ${TEST_TARGETS[*]}"
+-        bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
+-              -c fastbuild \
+-              "${TEST_TARGETS[@]}"
++        # TODO(wbpcode): run the tests before the binary build, as `debug` and `release` do, so
++        # test failures are reported before the slower binary link.
++        if [[ "$CI_TARGET" != "dev.contrib.test" ]]; then
++            echo "bazel fastbuild build with contrib extensions..."
++            bazel_contrib_binary_build fastbuild
++        fi
++        if [[ "$CI_TARGET" != "dev.contrib.server" ]]; then
++            echo "Testing ${TEST_TARGETS[*]}"
++            bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
++                  -c fastbuild \
++                  "${TEST_TARGETS[@]}"
++        fi
+         ;;
+ 
+     dockerhub-publish)
+```
+
+---
+
+### Incident Patch 2: `03868bb4` (2026-11-30)
+**Commit Message**: deps: Bump build images -> `v0.2.6` (#49698)
+
+
+Signed-off-by: dependency-envoy[bot] <148525496+dependency-envoy[bot]@users.noreply.github.com>
+
+**File**: `.github/config.yml` (modified, +6/-6)
+```diff
+@@ -4,12 +4,12 @@ build-image:
+   repo: docker.io/envoyproxy/envoy-build
+   repo-gcr: gcr.io/envoy-ci/envoy-build
+   # default ci caching (ci)
+-  sha: 8fdf16ea0d40cb0e4726b13f97df8b73e80e331b206b62b224ceb2498149a1d5
+-  sha-ci: 8fdf16ea0d40cb0e4726b13f97df8b73e80e331b206b62b224ceb2498149a1d5
+-  sha-devtools: 5914ff8694b377cbd137317acb4a0f91c9496e08a17e867743f942e15f4deb83
+-  sha-docker: 75bc814bc49ea2c4fe8807bd487fdb513b4b1ce9b6cce19bb1781ae9d28f80cf
+-  sha-worker: 58abaea3f29aae5340f32dc99fc66c97a6c2fec0902345d03cf6d47684606a1d
+-  tag: v0.2.5
++  sha: f829ffef96a0581f2e28087dfb410e329633a04bfce8694f3b02eef846b00eac
++  sha-ci: f829ffef96a0581f2e28087dfb410e329633a04bfce8694f3b02eef846b00eac
++  sha-devtools: 4481bdf19efae2c0bfe78e697ff2ee94647466a719a971bd31d16cc78144e110
++  sha-docker: 44182686c29799856c32421a2310e8583b8ffb106fd32143538f4109a8f08e27
++  sha-worker: 7f5d034a792dd8a4af66c547f685a92d2c22cac3c8c0d55ec5b122a2afc96844
++  tag: v0.2.6
+ 
+ config:
+   envoy:
+```
+
+**File**: `.github/workflows/envoy-dependency.yml` (modified, +2/-2)
+```diff
+@@ -261,7 +261,7 @@ jobs:
+             # Source of truth: the latest `docker-v*` GitHub release in
+             # envoyproxy/toolshed. Strip only the `docker-` prefix - the
+             # published images keep the leading `v`, eg
+-            # `envoyproxy/envoy-build:ci-v0.2.5`.
++            # `envoyproxy/envoy-build:ci-v0.2.6`.
+             CONTAINER_TAG=$(
+                 gh api -H "Accept: application/vnd.github+json" \
+                     --paginate \
+@@ -274,7 +274,7 @@ jobs:
+             echo "ERROR: Could not determine build image tag from envoyproxy/toolshed releases" >&2
+             exit 1
+         fi
+-        # Normalize: accept `docker-v0.2.5`, `v0.2.5` or `0.1.4` from inputs.version
++        # Normalize: accept `docker-v0.2.6`, `v0.2.6` or `0.1.4` from inputs.version
+         CONTAINER_TAG="${CONTAINER_TAG#docker-}"
+         [[ "$CONTAINER_TAG" == v* ]] || CONTAINER_TAG="v${CONTAINER_TAG}"
+         echo "tag=${CONTAINER_TAG}" >> "$GITHUB_OUTPUT"
+```
+
+---
+
+### Incident Patch 3: `619cab5f` (2026-11-30)
+**Commit Message**: fix mac compile errors (#49607)
+
+Getting unusedfield compilation errors on Mac for these fields
+
+Signed-off-by: Rama Chavali <[REDACTED_EMAIL]>
+
+**File**: `source/extensions/transport_sockets/dynamic_modules/splice_pump.cc` (modified, +2/-4)
+```diff
+@@ -498,10 +498,8 @@ void SplicePump::complete(Outcome outcome) {
+ 
+ // splice and kTLS are Linux only. Elsewhere prepare fails, so the caller stays on the buffered path
+ // and every other method is an unused no-op.
+-SplicePump::SplicePump(os_fd_t down_fd, os_fd_t up_fd, Event::Dispatcher& dispatcher,
+-                       CompletionCb on_complete, uint64_t max_bytes_per_wakeup)
+-    : down_fd_(down_fd), up_fd_(up_fd), dispatcher_(dispatcher),
+-      on_complete_(std::move(on_complete)), max_bytes_per_wakeup_(max_bytes_per_wakeup) {}
++SplicePump::SplicePump(os_fd_t, os_fd_t, Event::Dispatcher&, CompletionCb on_complete, uint64_t)
++    : on_complete_(std::move(on_complete)) {}
+ 
+ SplicePump::~SplicePump() = default;
+ bool SplicePump::prepare(bool) { return false; }
+```
+
+**File**: `source/extensions/transport_sockets/dynamic_modules/splice_pump.h` (modified, +11/-0)
+```diff
+@@ -95,28 +95,38 @@ class SplicePump : public Logger::Loggable<Logger::Id::dynamic_modules> {
+   // upstream error.
+   bool sendUpstreamCloseNotify();
+ 
++  // splice and kTLS are Linux only. On other platforms prepare() always fails and every other
++  // method is a no-op, so the state below (only ever touched by the Linux implementation) would
++  // otherwise sit unused and trip -Wunused-private-field.
++#if defined(__linux__)
+   const os_fd_t down_fd_;
+   const os_fd_t up_fd_;
+   Event::Dispatcher& dispatcher_;
++#endif
+   CompletionCb on_complete_;
++#if defined(__linux__)
+   const uint64_t max_bytes_per_wakeup_;
+   // Whether prepare found kTLS on the upstream socket.
+   bool up_is_ktls_{false};
++#endif
+ 
+   Pipe u2d_; // Upstream to downstream, the plaintext download. Unused for a kTLS download.
+   Pipe d2u_; // Downstream to upstream, the upload.
+   // The kTLS download read with recvmsg, how many bytes it holds, and how many have reached the
+   // downstream socket. A short write keeps the rest for the next pass.
+   std::vector<uint8_t> download_buf_;
++#if defined(__linux__)
+   size_t download_len_{0};
+   size_t download_offset_{0};
++#endif
+   Event::FileEventPtr up_file_event_;
+   Event::FileEventPtr down_file_event_;
+   // Resumes a pass that stopped at its byte budget, on the next loop iteration.
+   Event::SchedulableCallbackPtr resume_cb_;
+   uint64_t bytes_uploaded_{0};
+   uint64_t bytes_downloaded_{0};
+ 
++#if defined(__linux__)
+   // Read readiness latches set by the file events and cleared on EAGAIN.
+   bool up_readable_{false};
+   bool down_readable_{false};
+@@ -125,6 +135,7 @@ class SplicePump : public Logger::Loggable<Logger::Id::dynamic_modules> {
+   bool down_write_shutdown_{false};
+   bool up_write_shutdown_{false};
+   bool completed_{false};
++#endif
+ };
+ 
+ using SplicePumpPtr = std::unique_ptr<SplicePump>;
+```
+
+**File**: `source/extensions/watchdog/backtrace_action/backtrace_action.cc` (modified, +6/-0)
+```diff
+@@ -22,6 +22,12 @@ namespace {
+ 
+ using ProtoConfig = envoy::extensions::watchdog::backtrace_action::v3::BacktraceActionConfig;
+ 
++// Some build environments define DEBUG as a macro (see quiche_logging_impl.h for precedent),
++// which would otherwise rewrite the ProtoConfig::DEBUG enumerator reference below.
++#ifdef DEBUG
++#undef DEBUG
++#endif
 +
-+Restart features
-+----------------
-+
-+Runtime guards named ``envoy.restart_features.*`` can only be changed by a restart. Set them in
-+static layers or in the files of disk layers present at startup. Values set later, in RTDS layers or
-+by changing disk layers, are ignored and logged as an error. :ref:`/runtime_modify
-+<operations_admin_interface_runtime_modify>` rejects them with ``400 Bad Request``. Setting
-+``envoy.restart_features.freeze_restart_features`` to ``false`` in a static or disk layer present at
-+startup lets restart features change at runtime again. Ignored values are counted in
-+``runtime.restart_feature_ignored``. A disk layer that fails to load drops its values, so the
-+restart features it set are reported as removed.
-+
- .. _arch_overview_runtime_breaking_changes:
- 
- Introducing a breaking change
-```
-
-**File**: `docs/root/operations/admin.rst` (modified, +5/-1)
-```diff
-@@ -943,6 +943,8 @@ modify different aspects of the server:
-   more information on how these values are configured and utilized. The output include the list of
-   the active runtime override layers and the stack of layer values for each key. Empty strings
-   indicate no value, and the final active value from the stack also is included in a separate key.
-+  Ignored :ref:`restart feature <arch_overview_runtime_restart_features>` values are overridden by
-+  a final ``frozen_restart_features`` layer holding the values in use.
-   Example output:
- 
- .. code-block:: json
-@@ -979,7 +981,9 @@ modify different aspects of the server:
- 
-   Adds or modifies runtime values as passed in query parameters. To delete a previously added key,
-   use an empty string as the value. Note that deletion only applies to overrides added via this
--  endpoint; values loaded from disk can be modified via override but not deleted.
-+  endpoint; values loaded from disk can be modified via override but not deleted. Requests that set
-+  or delete :ref:`restart features <arch_overview_runtime_restart_features>` are rejected with
-+  ``400 Bad Request``.
- 
- .. attention::
- 
-```
-
-**File**: `envoy/runtime/runtime.h` (modified, +2/-1)
-```diff
-@@ -256,7 +256,8 @@ class Loader {
- 
-   /**
-    * Merge the given map of key-value pairs into the runtime's state. To remove a previous merge for
--   * a key, use an empty string as the value.
-+   * a key, use an empty string as the value. If any of the values may not be modified, none of them
-+   * are merged and FailedPrecondition is returned, which admin clients receive as a bad request.
-    * @param values the values to merge
-    * @return a status indicating success or failure.
-    */
-```
-
-**File**: `source/common/runtime/BUILD` (modified, +2/-0)
-```diff
-@@ -108,6 +108,8 @@ envoy_cc_library(
-         "//source/common/init:watcher_lib",
-         "//source/common/protobuf:message_validator_lib",
-         "//source/common/protobuf:utility_lib",
-+        "@abseil-cpp//absl/container:flat_hash_map",
-+        "@abseil-cpp//absl/container:flat_hash_set",
-         "@envoy_api//envoy/config/bootstrap/v3:pkg_cc_proto",
-         "@envoy_api//envoy/config/core/v3:pkg_cc_proto",
-         "@envoy_api//envoy/service/discovery/v3:pkg_cc_proto",
-```
-
-**File**: `source/common/runtime/runtime_features.cc` (modified, +7/-0)
-```diff
-@@ -267,6 +267,7 @@ FALSE_RUNTIME_GUARD(envoy_restart_features_shared_cares_dns_resolver);
- RUNTIME_GUARD(envoy_reloadable_features_zipkin_preserve_b3_single_header_format);
- RUNTIME_GUARD(envoy_reloadable_features_zstd_compressor_flush);
- RUNTIME_GUARD(envoy_restart_features_defer_worker_routing_init);
-+RUNTIME_GUARD(envoy_restart_features_freeze_restart_features);
- RUNTIME_GUARD(envoy_restart_features_worker_threads_watchdog_fix);
- // Begin false flags. Most of them should come with a TODO to flip true.
- 
-@@ -275,6 +276,8 @@ RUNTIME_GUARD(envoy_restart_features_worker_threads_watchdog_fix);
- FALSE_RUNTIME_GUARD(envoy_reloadable_features_reverse_tunnel_listener_drain);
- // Sentinel and test flag.
- FALSE_RUNTIME_GUARD(envoy_reloadable_features_test_feature_false);
-+// Test flag.
-+FALSE_RUNTIME_GUARD(envoy_restart_features_test_feature);
- FALSE_RUNTIME_GUARD(envoy_reloadable_features_srds_partial_acceptance);
- // When true (and the stats config carries no custom tags), the stats store uses the explicit-tags
- // scope logic that propagates scope-level tags onto every stat. Evaluated once at startup.
-@@ -468,6 +471,10 @@ bool isRuntimeFeature(absl::string_view feature) {
-   return RuntimeFeaturesDefaults::get().getFlag(feature) != nullptr;
- }
- 
-+bool isRestartFeature(absl::string_view feature) {
-+  return absl::StartsWith(feature, "envoy.restart_features.") && isRuntimeFeature(feature);
-+}
-+
- bool isLegacyRuntimeFeature(absl::string_view feature) {
-   return feature == Http::MaxRequestHeadersCountOverrideKey ||
-          feature == Http::MaxResponseHeadersCountOverrideKey ||
-```
-
-**File**: `source/common/runtime/runtime_features.h` (modified, +1/-0)
-```diff
-@@ -16,6 +16,7 @@ namespace Runtime {
- 
- bool hasRuntimePrefix(absl::string_view feature);
- bool isRuntimeFeature(absl::string_view feature);
-+bool isRestartFeature(absl::string_view feature);
- 
- // Returns true if the feature is one of the legacy runtime features that uses the
- // `envoy.reloadable_features` prefix but is not implemented like all other runtime
+ spdlog::level::level_enum logLevelFromProto(ProtoConfig::LogLevel level) {
+   switch (level) {
+     PANIC_ON_PROTO_ENUM_SENTINEL_VALUES;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #49699** (closed): resource_monitors: add adaptive worker capacity resource monitor (@antoniovleonti)
+- **PR #49698** (2026-11-30): deps: Bump build images -> `v0.2.6` (@dependency-envoy[bot])
+- **PR #49690** (2026-11-30): docs: update reference link for IP Tagging filter documentation (@eveniota)
 - **PR #49671** (closed): [bp/v1.37] dynamic_modules: use a mutex-guarded scheduler target instead of holding owner refs (#49606) (@wbpcode)
 - **PR #49667** (closed): quic: advertise settings_wt_max_sessions for webtransport (@rafaelgaspar)
 - **PR #49666** (2026-11-28): dynamic_modules: document thread requirements for scheduler creation (@wbpcode)
-- **PR #49662** (2026-11-27): deps: Bump toolshed actions -> actions-v0.4.36 (@dependency-envoy[bot])
-- **PR #49650** (2026-11-27): docs: fix duplicate words in HTTP conn manager and fault filter docs (@ag6393163475-lab)
-- **PR #49647** (2026-11-28): http2: splice the active stream to the front instead of reallocating (@botengyao)
 
 ---
 
@@ -1232,37 +1398,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtime: Freeze restart features after the initial runtime snapshot
+## X. ci: add test_only and server_only variants for dev and debug targets
 
 **RULE**:
-When implementing operations in `changelogs/current/behavior_changes/server__freeze-restart-features.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5904b3a`: runtime: Freeze restart features after the initial runtime snapshot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3c78b024`: ci: add test_only and server_only variants for dev and debug targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/behavior_changes/server__freeze-restart-features.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-:ref:`Restart features <arch_overview_runtime_restart_features>` (``envoy.restart_features.*``)
-are now only set by the runtime layers present at startup. Later changes from RTDS or disk layers
-are ignored and logged as errors, and ``/runtime_modify`` rejects them with ``400 Bad Request``.
-Restart features set through RTDS need to move to a static or disk layer, or the freeze can be
-reverted by setting ``envoy.restart_features.freeze_restart_features`` to ``false`` in such a layer.
-Ignored values are counted in ``runtime.restart_feature_ignored``, and ``/runtime`` then lists a
-final ``frozen_restart_features`` layer holding the values in use.
+./ci/do_ci.sh debug.server                                      # build binary only
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+./ci/do_ci.sh debug.server_only                                 # build binary only
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5904b3a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3c78b024` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

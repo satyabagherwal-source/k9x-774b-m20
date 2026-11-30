@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `4cb8c8ae`  
+> **Source Version**: `1231d188`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T14:31:23.677Z  
+> **Timestamp**: 2026-11-30T19:05:59.406Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:31:23.672Z  
+> **Harvest Timestamp**: 2026-11-30T19:05:59.396Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1938,146 +1938,808 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4cb8c8ae` (2026-11-30)
-**Commit Message**: chore: bump semgrep in /scripts (#4283)
+### Incident Patch 1: `3b55f4de` (2026-11-30)
+**Commit Message**: fix(integer): bitwise ops with noisy inputs and narrow signed scalars (#4205)
 
-Bumps [semgrep](https://github.com/semgrep/semgrep) in `/scripts` from 1.183.0 to 1.186.0.
+Move the bitwise tests (bitand, bitor, bitxor, bitnot, encrypted and
+scalar, signed and unsigned) to the new harness.
 
+This uncovered 2 bugs usual bugs that the old tests did not exercise:
 
-Updates `semgrep` from 1.183.0 to 1.186.0
-- [Release notes](https://github.com/semgrep/semgrep/releases)
-- [Changelog](https://github.com/semgrep/semgrep/blob/develop/CHANGELOG.md)
-- [Commits](https://github.com/semgrep/semgrep/compare/v1.183.0...v1.186.0)
+- Inputs were not properly cleaned (when there was noise, but no carries)
+  leading to problems of NoiseTooBig and non clean (noise-wise) outputs
 
----
-updated-dependencies:
-- dependency-name: semgrep
-  dependency-version: 1.186.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: uv
-...
+- Scalar bitand/bitor/bitxor gave wrong results with a negative signed
+  scalar smaller than the radix (e.g. an i8 on a 10-bit radix): the
+  scalar was zero extended instead of sign extended, so the upper
+  blocks were zeroed (bitand) or left unchanged (bitor/bitxor).
+  The scalar is now decomposed on the radix block count.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+HLAPI is not affected by these bugs, as the scalar type is always
+at least as big as the radix type, and it only uses default ops
+(so outputs of ops are always clean noise-wise)
 
-**File**: `scripts/gpu-lint-requirements.in` (modified, +1/-1)
+Also as a small optimization:
+Scalar bitor/bitxor now skip the PBS on the blocks whose result is known
+without it (| 0 and ^ 0 on a clean block, | all ones, ^ all ones as a
+block bitnot).
+Bitand already did this kind of optimization.
+
+**File**: `tfhe/src/integer/ciphertext/integer_ciphertext.rs` (modified, +1/-4)
 ```diff
-@@ -1,3 +1,3 @@
--semgrep==1.183.0
-+semgrep==1.186.0
- tree-sitter==0.25.2
- tree-sitter-rust==0.24.2
+@@ -1,5 +1,4 @@
+ use super::{RadixCiphertext, SignedRadixCiphertext};
+-use crate::shortint::ciphertext::NoiseLevel;
+ use crate::shortint::Ciphertext;
+ 
+ pub trait IntegerCiphertext: Clone {
+@@ -30,9 +29,7 @@ pub trait IntegerRadixCiphertext: IntegerCiphertext + Sync + Send + From<Vec<Cip
+     ///
+     /// [`full_propagate_parallelized`]: crate::integer::ServerKey::full_propagate_parallelized
+     fn is_clean(&self) -> bool {
+-        self.blocks()
+-            .iter()
+-            .all(|block| block.carry_is_empty() && block.noise_level() <= NoiseLevel::NOMINAL)
++        self.blocks().iter().all(Ciphertext::is_clean)
+     }
+ 
+     /// Returns whether the ciphertext _seems_ like it holds/encrypts
 ```
 
-**File**: `scripts/gpu-lint-requirements.txt` (modified, +12/-8)
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/legacy_default_tests.rs` (modified, +344/-2)
 ```diff
-@@ -957,14 +957,14 @@ semantic-version==2.10.0 \
-     --hash=sha256:bdabb6d336998cbb378d4b9db3a4b56a1e3235701dc05ea2690d9a997ed5041c \
-     --hash=sha256:de78a3b8e0feda74cabc54aab2da702113e33ac9d9eb9d2389bcf1f58b7d9177
-     # via semgrep
--semgrep==1.183.0 \
--    --hash=sha256:204dce82a74be29cf6d84aa6a32b2244ff7429fafd3d77e0ea44996d0398ba4a \
--    --hash=sha256:8e9d96b976d6cb8e1240d454e50245decd52d1329d84540df26c7f06787439f7 \
--    --hash=sha256:a06b09d20c5595a31be210283b8ce50251305d49fb6e9214b50329a119779751 \
--    --hash=sha256:b058cc62ca32af79d2eaf44c3ff0931bfecc74857107eaf6b1b0ebb6676604ec \
--    --hash=sha256:d6c85da0e679423faa82e31191460b4746124f73b29af8e864ba10a421f91037 \
--    --hash=sha256:f36115c4d0cb43056ceb308273421a2f6a35e055e7e029601e130850f836646e \
--    --hash=sha256:fa13eb666ea84cb9d11cea244cb106fefde57ffe51e251a0f91c7de1c4da0944
-+semgrep==1.186.0 \
-+    --hash=sha256:378b67e7a6627749ad385f5d2e194ba456ece29f37462cd52d3b8897d58a4ea3 \
-+    --hash=sha256:54ebaf79adf4e5855c54d5e4457d8d03f27cc6bf73d79642281790b833d92e4f \
-+    --hash=sha256:6f776a581d2e6598d149b6f67e65accb8f9809218a9ab59515a2bd96d5029900 \
-+    --hash=sha256:94b473227b1abe89d104bf87a50e257b3c47f0e09483e4290babc99c01e3aea8 \
-+    --hash=sha256:bd0cfe78d0fab4da9a27e591c7dfde118757fba71e483b74bc2007ef695a1108 \
-+    --hash=sha256:bde206edcfa9ac2f5ed5e3fc58d1c675b4e9979a716ecb46b4e60e6bb6a035a4 \
-+    --hash=sha256:efb8dde6c4041eeb51d001bc379f6860a403f2bbc351c001551439e2ce6f6320
-     # via -r gpu-lint-requirements.in
- sse-starlette==3.7.0 \
-     --hash=sha256:326416da2ab52e9a41b3f409d3ff897eda45aa68c9f3b7b17d0913aab8d219c3 \
-@@ -976,6 +976,10 @@ starlette==1.10.0 \
-     # via
-     #   mcp
-     #   sse-starlette
-+structlog==26.1.0 \
-+    --hash=sha256:e081a26d6c373e6d201eca24eede26d8ffab07f88f477822e679183428d3d91e \
-+    --hash=sha256:f63a716cbd1b1291cf7661de7794b455acfa4c43c5bcf1630e6ad5ddc1adb3b7
-+    # via semgrep
- tomli==2.4.1 \
-     --hash=sha256:01f520d4f53ef97964a240a035ec2a869fe1a37dde002b57ebc4417a27ccd853 \
-     --hash=sha256:0d85819802132122da43cb86656f8d1f8c6587d54ae7dcaf30e90533028b49fe \
+@@ -2,8 +2,9 @@
+ //!
+ //! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
+ //! (see `radix_parallel::tests_signed::test_scalar_shift`, `test_scalar_rotate`,
+-//! `test_shift`, `test_rotate`, `test_scalar_add`, `test_scalar_sub`, `test_neg` and
+-//! `test_comparison`), which also exercises inputs at the maximum degree and noise level. The GPU
++//! `test_shift`, `test_rotate`, `test_scalar_add`, `test_scalar_sub`, `test_neg`,
++//! `test_comparison`, `test_bitwise_op` and `test_scalar_bitwise_op`), which also exercises
++//! inputs at the maximum degree and noise level. The GPU
+ //! full propagation cannot take blocks at the maximum degree yet. The overflowing scalar tests also
+ //! cover scalars that fit the radix blocks but not the signed range, for which the GPU
+ //! implementations return the opposite overflow flag: the CPU fix is `ScalarOverflowFlagSource` in
+@@ -1475,3 +1476,344 @@ where
+         }
+     }
+ }
++
++pub(crate) fn legacy_signed_default_bitnot_test<P, T>(param: P, mut executor: T)
++where
++    P: Into<TestParameters>,
++    T: for<'a> FunctionExecutor<&'a SignedRadixCiphertext, SignedRadixCiphertext>,
++{
++    let param = param.into();
++    let nb_tests = nb_tests_for_params(param);
++    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
++    sks.set_deterministic_pbs_execution(true);
++    let cks = RadixClientKey::from((cks, NB_CTXT));
++    let sks = Arc::new(sks);
++
++    let mut rng = rand::thread_rng();
++
++    let modulus = (cks.parameters().message_modulus().0.pow(NB_CTXT as u32) / 2) as i64;
++
++    executor.setup(&cks, sks);
++
++    for _ in 0..nb_tests {
++        let clear_0 = rng.gen::<i64>() % modulus;
++
++        let ctxt_0 = cks.encrypt_signed(clear_0);
++
++        let ct_res = executor.execute(&ctxt_0);
++        let ct_res2 = executor.execute(&ctxt_0);
++        assert_eq!(ct_res, ct_res2);
++
++        let dec_res: i64 = cks.decrypt_signed(&ct_res);
++        let clear_res = !clear_0;
++        assert_eq!(clear_res, dec_res);
++    }
++}
++
++pub(crate) fn legacy_signed_default_bitand_test<P, T>(param: P, mut executor: T)
++where
++    P: Into<TestParameters>,
++    T: for<'a> FunctionExecutor<
++        (&'a SignedRadixCiphertext, &'a SignedRadixCiphertext),
++        SignedRadixCiphertext,
++    >,
++{
++    let param = param.into();
++    let nb_tests = nb_tests_for_params(param);
++    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
++    sks.set_deterministic_pbs_execution(true);
++    let cks = RadixClientKey::from((cks, NB_CTXT));
++    let sks = Arc::new(sks);
++
++    let mut rng = rand::thread_rng();
++
++    let modulus = (cks.parameters().message_modulus().0.pow(NB_CTXT as u32) / 2) as i64;
++
++    executor.setup(&cks, sks.clone());
++
++    for _ in 0..nb_tests {
++        let mut clear_0 = rng.gen::<i64>() % modulus;
++        let mut clear_1 = rng.gen::<i64>() % modulus;
++
++        let mut ctxt_0 = cks.encrypt_signed(clear_0);
++        let mut ctxt_1 = cks.encrypt_signed(clear_1);
++
++        let ct_res = executor.execute((&ctxt_0, &ctxt_1));
++        let ct_res2 = executor.execute((&ctxt_0, &ctxt_1));
++        assert_eq!(ct_res, ct_res2);
++
++        let dec_res: i64 = cks.decrypt_signed(&ct_res);
++        let clear_res = clear_0 & clear_1;
++        assert_eq!(clear_res, dec_res);
++
++        let clear_2 = random_non_zero_value(&mut rng, modulus);
++        let clear_3 = random_non_zero_value(&mut rng, modulus);
++
++        sks.unchecked_scalar_add_assign(&mut ctxt_0, clear_2);
++        sks.unchecked_scalar_add_assign(&mut ctxt_1, clear_3);
++
++        assert!(!ctxt_0.block_carries_are_empty());
++        assert!(!ctxt_1.block_carries_are_empty());
++
++        clear_0 = signed_add_under_modulus(clear_0, clear_2, modulus);
++        clear_1 = signed_add_under_modulus(clear_1, clear_3, modulus);
++
++        let ct_res = executor.execute((&ctxt_0, &ctxt_1));
++        assert!(ct_res.block_carries_are_empty());
++        let dec_res: i64 = cks.decrypt_signed(&ct_res);
++
++        let expected_result = clear_0 & clear_1;
++        assert_eq!(dec_res, expected_result);
++    }
++}
++
++pub(crate) fn legacy_signed_default_bitor_test<P, T>(param: P, mut executor: T)
++where
++    P: Into<TestParameters>,
++    T: for<'a> FunctionExecutor<
++        (&'a SignedRadixCiphertext, &'a SignedRadixCiphertext),
++        SignedRadixCiphertext,
++    >,
++{
++    let param = param.into();
++    let nb_tests = nb_tests_for_params(param);
++    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
++    sks.set_deterministic_pbs_execution(true);
++    let cks = RadixClientKey::from((cks, NB_CTXT));
++    let sks = Arc::new(sks);
++
++    let mut rng = rand::thread_rng();
++
++    let modulus = (cks.parameters().message_modulus().0.pow(NB_CTXT as u32) / 2) as i64;
++
++    executor.setup(&cks, sks.clone());
++
++    for _ in 0..nb_tests {
++        let mut clear_0 = rng.gen::<i64>() % modulus;
++        let mut clear_1 = rng.gen::<i64>() % modulus;
++
++        let mut ctxt_0 = cks.encrypt_signed(clear_0);
++        
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_bitwise_op.rs` (modified, +9/-7)
+```diff
+@@ -1,11 +1,13 @@
++use super::legacy_default_tests::{
++    legacy_signed_default_bitand_test, legacy_signed_default_bitnot_test,
++    legacy_signed_default_bitor_test, legacy_signed_default_bitxor_test,
++};
+ use crate::integer::gpu::server_key::radix::tests_unsigned::{
+     create_gpu_parameterized_test, GpuFunctionExecutor,
+ };
+ use crate::integer::gpu::CudaServerKey;
+ use crate::integer::server_key::radix_parallel::tests_signed::test_bitwise_op::{
+-    signed_default_bitand_test, signed_default_bitnot_test, signed_default_bitor_test,
+-    signed_default_bitxor_test, signed_unchecked_bitand_test, signed_unchecked_bitor_test,
+-    signed_unchecked_bitxor_test,
++    signed_unchecked_bitand_test, signed_unchecked_bitor_test, signed_unchecked_bitxor_test,
+ };
+ use crate::shortint::parameters::test_params::*;
+ use crate::shortint::parameters::*;
+@@ -47,29 +49,29 @@ where
+     P: Into<TestParameters>,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitnot);
+-    signed_default_bitnot_test(param, executor);
++    legacy_signed_default_bitnot_test(param, executor);
+ }
+ 
+ fn integer_signed_default_bitand<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitand);
+-    signed_default_bitand_test(param, executor);
++    legacy_signed_default_bitand_test(param, executor);
+ }
+ 
+ fn integer_signed_default_bitor<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitor);
+-    signed_default_bitor_test(param, executor);
++    legacy_signed_default_bitor_test(param, executor);
+ }
+ 
+ fn integer_signed_default_bitxor<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitxor);
+-    signed_default_bitxor_test(param, executor);
++    legacy_signed_default_bitxor_test(param, executor);
+ }
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_scalar_bitwise_op.rs` (modified, +7/-7)
+```diff
+@@ -1,11 +1,11 @@
++use super::legacy_default_tests::{
++    legacy_signed_default_scalar_bitand_test, legacy_signed_default_scalar_bitor_test,
++    legacy_signed_default_scalar_bitxor_test,
++};
+ use crate::integer::gpu::server_key::radix::tests_unsigned::{
+     create_gpu_parameterized_test, GpuFunctionExecutor,
+ };
+ use crate::integer::gpu::CudaServerKey;
+-use crate::integer::server_key::radix_parallel::tests_signed::test_scalar_bitwise_op::{
+-    signed_default_scalar_bitand_test, signed_default_scalar_bitor_test,
+-    signed_default_scalar_bitxor_test,
+-};
+ use crate::shortint::parameters::test_params::*;
+ use crate::shortint::parameters::*;
+ 
+@@ -18,21 +18,21 @@ where
+     P: Into<TestParameters>,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitand);
+-    signed_default_scalar_bitand_test(param, executor);
++    legacy_signed_default_scalar_bitand_test(param, executor);
+ }
+ 
+ fn integer_signed_default_scalar_bitor<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitor);
+-    signed_default_scalar_bitor_test(param, executor);
++    legacy_signed_default_scalar_bitor_test(param, executor);
+ }
+ 
+ fn integer_signed_default_scalar_bitxor<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitxor);
+-    signed_default_scalar_bitxor_test(param, executor);
++    legacy_signed_default_scalar_bitxor_test(param, executor);
+ }
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/legacy_default_tests.rs` (modified, +352/-2)
+```diff
+@@ -3,8 +3,8 @@
+ //! FIXME(gpu): the CPU tests for these operations moved to
+ //! `radix_parallel::test_harness` (see `radix_parallel::tests_unsigned::test_add`,
+ //! `test_scalar_add`, `test_scalar_shift`, `test_scalar_rotate`, `test_shift`, `test_rotate`,
+-//! `test_sum`, `test_neg` and `test_comparison`), which also exercises inputs at the maximum
+-//! degree and noise level.
++//! `test_sum`, `test_neg`, `test_comparison`, `test_bitwise_op` and `test_scalar_bitwise_op`),
++//! which also exercises inputs at the maximum degree and noise level.
+ //! The GPU full propagation cannot take blocks at the maximum degree yet.
+ //!
+ //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
+@@ -1269,3 +1269,353 @@ where
+         }
+     }
+ }
++
++pub(crate) fn legacy_default_bitand_test<P, T>(param: P, mut executor: T)
++where
++    P: Into<TestParameters>,
++    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), RadixCiphertext>,
++{
++    let param = param.into();
++    let nb_tests_smaller = nb_tests_smaller_for_params(param);
++    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
++    let cks = RadixClientKey::from((cks, NB_CTXT));
++
++    sks.set_deterministic_pbs_execution(true);
++    let sks = Arc::new(sks);
++
++    let mut rng = rand::thread_rng();
++
++    // message_modulus^vec_length
++    let modulus = cks.parameters().message_modulus().0.pow(NB_CTXT as u32);
++
++    executor.setup(&cks, sks);
++
++    let mut clear;
++
++    for _ in 0..nb_tests_smaller {
++        let clear_0 = rng.gen::<u64>() % modulus;
++        let clear_1 = rng.gen::<u64>() % modulus;
++
++        let ctxt_0 = cks.encrypt(clear_0);
++        let ctxt_1 = cks.encrypt(clear_1);
++
++        let mut ct_res = executor.execute((&ctxt_0, &ctxt_1));
++        assert!(ct_res.block_carries_are_empty());
++
++        clear = clear_0 & clear_1;
++
++        for _ in 0..nb_tests_smaller {
++            let clear_2 = rng.gen::<u64>() % modulus;
++
++            let ctxt_2 = cks.encrypt(clear_2);
++
++            let tmp = executor.execute((&ct_res, &ctxt_2));
++            ct_res = executor.execute((&ct_res, &ctxt_2));
++            assert!(ct_res.block_carries_are_empty());
++            assert_eq!(ct_res, tmp);
++            clear &= clear_2;
++
++            let dec_res: u64 = cks.decrypt(&ct_res);
++            assert_eq!(clear, dec_res);
++        }
++    }
++}
++
++pub(crate) fn legacy_default_bitor_test<P, T>(param: P, mut executor: T)
++where
++    P: Into<TestParameters>,
++    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), RadixCiphertext>,
++{
++    let param = param.into();
++    let nb_tests_smaller = nb_tests_smaller_for_params(param);
++    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
++    let cks = RadixClientKey::from((cks, NB_CTXT));
++
++    sks.set_deterministic_pbs_execution(true);
++    let sks = Arc::new(sks);
++
++    let mut rng = rand::thread_rng();
++
++    // message_modulus^vec_length
++    let modulus = cks.parameters().message_modulus().0.pow(NB_CTXT as u32);
++
++    executor.setup(&cks, sks);
++
++    let mut clear;
++
++    for _ in 0..nb_tests_smaller {
++        let clear_0 = rng.gen::<u64>() % modulus;
++        let clear_1 = rng.gen::<u64>() % modulus;
++
++        let ctxt_0 = cks.encrypt(clear_0);
++        let ctxt_1 = cks.encrypt(clear_1);
++
++        let mut ct_res = executor.execute((&ctxt_0, &ctxt_1));
++        assert!(ct_res.block_carries_are_empty());
++
++        clear = (clear_0 | clear_1) % modulus;
++
++        for _ in 0..nb_tests_smaller {
++            let clear_2 = rng.gen::<u64>() % modulus;
++
++            let ctxt_2 = cks.encrypt(clear_2);
++
++            let tmp = executor.execute((&ct_res, &ctxt_2));
++            ct_res = executor.execute((&ct_res, &ctxt_2));
++            assert!(ct_res.block_carries_are_empty());
++            assert_eq!(ct_res, tmp);
++            clear |= clear_2;
++
++            let dec_res: u64 = cks.decrypt(&ct_res);
++            assert_eq!(clear, dec_res);
++        }
++    }
++}
++
++pub(crate) fn legacy_default_bitxor_test<P, T>(param: P, mut executor: T)
++where
++    P: Into<TestParameters>,
++    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), RadixCiphertext>,
++{
++    let param = param.into();
++    let nb_tests_smaller = nb_tests_smaller_for_params(param);
++    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
++    let cks = RadixClientKey::from((cks, NB_CTXT));
++
++    sks.set_deterministic_pbs_execution(true);
++    let sks = Arc::new(sks);
++
++    let mut rng = rand::thread_rng();
++
++    // message_modulus^vec_length
++    let modulus = cks.parameters().message_modulus().0.pow(NB_CTXT as u32);
++
++    executor.setup(&cks, sks);
++
++    let mut clear;
++
++    for _ in 0..nb_tests_smaller {
++        let clear_0 = rng.gen::<u64>() % modulus;
++        let clear_1 = rng.gen::<u64>() % modulus;
++
++        let ctxt_0 = cks.encrypt(clear_0);
++        let ctxt_1 = cks.encrypt(clear_1);
++
++        let mut ct_res = executor.execute((&ctxt_
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_bitwise_op.rs` (modified, +17/-14)
+```diff
+@@ -1,9 +1,12 @@
++use super::legacy_default_tests::{
++    legacy_default_bitand_test, legacy_default_bitnot_test, legacy_default_bitor_test,
++    legacy_default_bitxor_test,
++};
+ use crate::integer::gpu::server_key::radix::tests_unsigned::{
+     create_gpu_parameterized_test, GpuFunctionExecutor,
+ };
+ use crate::integer::gpu::CudaServerKey;
+-use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
+-    default_bitand_test, default_bitnot_test, default_bitor_test, default_bitxor_test,
++use crate::integer::server_key::radix_parallel::tests_unsigned::test_bitwise_op::{
+     unchecked_bitand_test, unchecked_bitnot_test, unchecked_bitor_test, unchecked_bitxor_test,
+ };
+ use crate::shortint::parameters::test_params::*;
+@@ -13,10 +16,10 @@ create_gpu_parameterized_test!(integer_unchecked_bitnot);
+ create_gpu_parameterized_test!(integer_unchecked_bitand);
+ create_gpu_parameterized_test!(integer_unchecked_bitor);
+ create_gpu_parameterized_test!(integer_unchecked_bitxor);
+-create_gpu_parameterized_test!(integer_bitnot);
+-create_gpu_parameterized_test!(integer_bitand);
+-create_gpu_parameterized_test!(integer_bitor);
+-create_gpu_parameterized_test!(integer_bitxor {
++create_gpu_parameterized_test!(integer_default_bitnot);
++create_gpu_parameterized_test!(integer_default_bitand);
++create_gpu_parameterized_test!(integer_default_bitor);
++create_gpu_parameterized_test!(integer_default_bitxor {
+     PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+     TEST_PARAM_MESSAGE_3_CARRY_3_KS_PBS_GAUSSIAN_2M128,
+     TEST_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+@@ -55,34 +58,34 @@ where
+     unchecked_bitxor_test(param, executor);
+ }
+ 
+-fn integer_bitnot<P>(param: P)
++fn integer_default_bitnot<P>(param: P)
+ where
+     P: Into<TestParameters> + Copy,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitnot);
+-    default_bitnot_test(param, executor);
++    legacy_default_bitnot_test(param, executor);
+ }
+ 
+-fn integer_bitand<P>(param: P)
++fn integer_default_bitand<P>(param: P)
+ where
+     P: Into<TestParameters> + Copy,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitand);
+-    default_bitand_test(param, executor);
++    legacy_default_bitand_test(param, executor);
+ }
+ 
+-fn integer_bitor<P>(param: P)
++fn integer_default_bitor<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitor);
+-    default_bitor_test(param, executor);
++    legacy_default_bitor_test(param, executor);
+ }
+ 
+-fn integer_bitxor<P>(param: P)
++fn integer_default_bitxor<P>(param: P)
+ where
+     P: Into<TestParameters> + Copy,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitxor);
+-    default_bitxor_test(param, executor);
++    legacy_default_bitxor_test(param, executor);
+ }
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_scalar_bitwise_op.rs` (modified, +13/-12)
+```diff
+@@ -1,37 +1,38 @@
++use super::legacy_default_tests::{
++    legacy_default_scalar_bitand_test, legacy_default_scalar_bitor_test,
++    legacy_default_scalar_bitxor_test,
++};
+ use crate::integer::gpu::server_key::radix::tests_unsigned::{
+     create_gpu_parameterized_test, GpuFunctionExecutor,
+ };
+ use crate::integer::gpu::CudaServerKey;
+-use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
+-    default_scalar_bitand_test, default_scalar_bitor_test, default_scalar_bitxor_test,
+-};
+ use crate::shortint::parameters::test_params::*;
+ use crate::shortint::parameters::*;
+ 
+-create_gpu_parameterized_test!(integer_scalar_bitand);
+-create_gpu_parameterized_test!(integer_scalar_bitor);
+-create_gpu_parameterized_test!(integer_scalar_bitxor);
++create_gpu_parameterized_test!(integer_default_scalar_bitand);
++create_gpu_parameterized_test!(integer_default_scalar_bitor);
++create_gpu_parameterized_test!(integer_default_scalar_bitxor);
+ 
+-fn integer_scalar_bitand<P>(param: P)
++fn integer_default_scalar_bitand<P>(param: P)
+ where
+     P: Into<TestParameters> + Copy,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitand);
+-    default_scalar_bitand_test(param, executor);
++    legacy_default_scalar_bitand_test(param, executor);
+ }
+ 
+-fn integer_scalar_bitor<P>(param: P)
++fn integer_default_scalar_bitor<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitor);
+-    default_scalar_bitor_test(param, executor);
++    legacy_default_scalar_bitor_test(param, executor);
+ }
+ 
+-fn integer_scalar_bitxor<P>(param: P)
++fn integer_default_scalar_bitxor<P>(param: P)
+ where
+     P: Into<TestParameters> + Copy,
+ {
+     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitxor);
+-    default_scalar_bitxor_test(param, executor);
++    legacy_default_scalar_bitxor_test(param, executor);
+ }
+```
+
+**File**: `tfhe/src/integer/server_key/radix_parallel/bitwise_op.rs` (modified, +9/-83)
+```diff
+@@ -71,37 +71,13 @@ impl ServerKey {
+         ct_res
+     }
+ 
+-    pub fn bitand_assign_parallelized<T>(&self, ct_left: &mut T, ct_right: &T)
++    pub fn bitand_assign_parallelized<T>(&self, lhs: &mut T, rhs: &T)
+     where
+         T: IntegerRadixCiphertext,
+     {
+-        let mut tmp_rhs;
++        let rhs = self.clean_for_default_binary_assign_op(lhs, rhs);
+ 
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
+-            (true, true) => (ct_left, ct_right),
+-            (true, false) => {
+-                tmp_rhs = ct_right.clone();
+-                self.full_propagate_parallelized(&mut tmp_rhs);
+-                (ct_left, &tmp_rhs)
+-            }
+-            (false, true) => {
+-                self.full_propagate_parallelized(ct_left);
+-                (ct_left, ct_right)
+-            }
+-            (false, false) => {
+-                tmp_rhs = ct_right.clone();
+-                rayon::join(
+-                    || self.full_propagate_parallelized(ct_left),
+-                    || self.full_propagate_parallelized(&mut tmp_rhs),
+-                );
+-                (ct_left, &tmp_rhs)
+-            }
+-        };
+-
+-        self.unchecked_bitand_assign_parallelized(lhs, rhs);
++        self.unchecked_bitand_assign_parallelized(lhs, &rhs);
+     }
+ 
+     pub fn unchecked_bitor_parallelized<T>(&self, ct_left: &T, ct_right: &T) -> T
+@@ -172,37 +148,12 @@ impl ServerKey {
+         ct_res
+     }
+ 
+-    pub fn bitor_assign_parallelized<T>(&self, ct_left: &mut T, ct_right: &T)
++    pub fn bitor_assign_parallelized<T>(&self, lhs: &mut T, rhs: &T)
+     where
+         T: IntegerRadixCiphertext,
+     {
+-        let mut tmp_rhs;
+-
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
+-            (true, true) => (ct_left, ct_right),
+-            (true, false) => {
+-                tmp_rhs = ct_right.clone();
+-                self.full_propagate_parallelized(&mut tmp_rhs);
+-                (ct_left, &tmp_rhs)
+-            }
+-            (false, true) => {
+-                self.full_propagate_parallelized(ct_left);
+-                (ct_left, ct_right)
+-            }
+-            (false, false) => {
+-                tmp_rhs = ct_right.clone();
+-                rayon::join(
+-                    || self.full_propagate_parallelized(ct_left),
+-                    || self.full_propagate_parallelized(&mut tmp_rhs),
+-                );
+-                (ct_left, &tmp_rhs)
+-            }
+-        };
+-
+-        self.unchecked_bitor_assign_parallelized(lhs, rhs);
++        let rhs = self.clean_for_default_binary_assign_op(lhs, rhs);
++        self.unchecked_bitor_assign_parallelized(lhs, &rhs);
+     }
+ 
+     pub fn unchecked_bitxor_parallelized<T>(&self, ct_left: &T, ct_right: &T) -> T
+@@ -273,37 +224,12 @@ impl ServerKey {
+         ct_res
+     }
+ 
+-    pub fn bitxor_assign_parallelized<T>(&self, ct_left: &mut T, ct_right: &T)
++    pub fn bitxor_assign_parallelized<T>(&self, lhs: &mut T, rhs: &T)
+     where
+         T: IntegerRadixCiphertext,
+     {
+-        let mut tmp_rhs;
+-
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
+-            (true, true) => (ct_left, ct_right),
+-            (true, false) => {
+-                tmp_rhs = ct_right.clone();
+-                self.full_propagate_parallelized(&mut tmp_rhs);
+-                (ct_left, &tmp_rhs)
+-            }
+-            (false, true) => {
+-                self.full_propagate_parallelized(ct_left);
+-                (ct_left, ct_right)
+-            }
+-            (false, false) => {
+-                tmp_rhs = ct_right.clone();
+-                rayon::join(
+-                    || self.full_propagate_parallelized(ct_left),
+-                    || self.full_propagate_parallelized(&mut tmp_rhs),
+-                );
+-                (ct_left, &tmp_rhs)
+-            }
+-        };
+-
+-        self.unchecked_bitxor_assign_parallelized(lhs, rhs);
++        let rhs = self.clean_for_default_binary_assign_op(lhs, rhs);
++        self.unchecked_bitxor_assign_parallelized(lhs, &rhs);
+     }
+ 
+     /// Computes homomorphically a bitnot on a ciphertext encrypting integer values.
 ```
 
 ---
 
-### Incident Patch 2: `2003aab8` (2026-11-30)
-**Commit Message**: chore: bump tree-sitter-rust in /scripts (#4285)
+### Incident Patch 2: `bda9fd4f` (2026-11-30)
+**Commit Message**: fix(gpu): update metadata in group carry helpers (#4278)
 
-Bumps [tree-sitter-rust](https://github.com/tree-sitter/tree-sitter-rust) in `/scripts` from 0.24.0 to 0.24.2.
-
-
-Updates `tree-sitter-rust` from 0.24.0 to 0.24.2
-- [Release notes](https://github.com/tree-sitter/tree-sitter-rust/releases)
-- [Commits](https://github.com/tree-sitter/tree-sitter-rust/compare/v0.24.0...v0.24.2)
-
----
-updated-dependencies:
-- dependency-name: tree-sitter-rust
-  dependency-version: 0.24.2
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: uv
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `scripts/gpu-lint-requirements.in` (modified, +1/-1)
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +29/-4)
 ```diff
-@@ -1,3 +1,3 @@
- semgrep==1.183.0
- tree-sitter==0.25.2
--tree-sitter-rust==0.24.0
-+tree-sitter-rust==0.24.2
+@@ -379,8 +379,6 @@ __global__ void device_radix_cumulative_sum_in_groups(Torus *dest, Torus *src,
+   }
+ }
+ 
+-/// This function does not update noise level/degree at this stage,
+-/// it can be added later
+ template <typename Torus>
+ __host__ void host_radix_cumulative_sum_in_groups(cudaStream_t stream,
+                                                   uint32_t gpu_index,
+@@ -406,6 +404,15 @@ __host__ void host_radix_cumulative_sum_in_groups(cudaStream_t stream,
+           (Torus *)dest->ptr, (Torus *)src->ptr, num_radix_blocks, lwe_size,
+           group_size);
+   check_cuda_error(cudaGetLastError());
++
++  // Running sums of the metadata, restarting at each group. Works in place
++  // (dest == src): src[i] is read before dest[i] is written and not read again.
++  for (uint32_t i = 0; i < num_radix_blocks; i++) {
++    bool first = i % group_size == 0;
++    dest->degrees[i] = src->degrees[i] + (first ? 0 : dest->degrees[i - 1]);
++    dest->noise_levels[i] =
++        src->noise_levels[i] + (first ? 0 : dest->noise_levels[i - 1]);
++  }
+ }
+ 
+ template <typename Torus>
+@@ -449,8 +456,6 @@ __global__ void device_radix_split_simulators_and_grouping_pgns(
+   }
+ }
+ 
+-/// This function does not update noise level/degree at this stage,
+-/// it can be added later
+ template <typename Torus>
+ __host__ void host_radix_split_simulators_and_grouping_pgns(
+     cudaStream_t stream, uint32_t gpu_index, CudaRadixCiphertextFFI *simulators,
+@@ -479,6 +484,26 @@ __host__ void host_radix_split_simulators_and_grouping_pgns(
+           (Torus *)simulators->ptr, (Torus *)grouping_pgns->ptr,
+           (Torus *)src->ptr, num_radix_blocks, lwe_size, group_size, delta);
+   check_cuda_error(cudaGetLastError());
++
++  // Same moves as the kernel, on the metadata: a simulator is the previous
++  // block inside its group and a trivial 0 (first group) or 1 at the group
++  // start. Each group but the last hands its last block to grouping_pgns.
++  auto num_groups = CEIL_DIV(num_radix_blocks, group_size);
++  for (uint32_t i = 0; i < num_radix_blocks; i++) {
++    if (i % group_size != 0) {
++      simulators->degrees[i] = src->degrees[i - 1];
++      simulators->noise_levels[i] = src->noise_levels[i - 1];
++      continue;
++    }
++    simulators->degrees[i] = i == 0 ? 0 : 1;
++    simulators->noise_levels[i] = NoiseLevel::ZERO;
++    uint32_t group = i / group_size;
++    if (group + 1 < num_groups) {
++      uint32_t last = i + group_size - 1;
++      grouping_pgns->degrees[group] = src->degrees[last];
++      grouping_pgns->noise_levels[group] = src->noise_levels[last];
++    }
++  }
+ }
+ 
+ // If group_size = 4, the first group of 4 elements will be transformed as
 ```
 
-**File**: `scripts/gpu-lint-requirements.txt` (modified, +10/-9)
+---
+
+### Incident Patch 3: `d1970966` (2026-11-30)
+**Commit Message**: fix(gpu): set many-LUT output degrees per function (#4277)
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +9/-3)
 ```diff
-@@ -1063,15 +1063,16 @@ tree-sitter==0.25.2 \
-     --hash=sha256:fbb1706407c0e451c4f8cc016fec27d72d4b211fdd3173320b1ada7a6c74c3ac \
-     --hash=sha256:fe43c158555da46723b28b52e058ad444195afd1db3ca7720c59a254544e9c20
-     # via -r gpu-lint-requirements.in
--tree-sitter-rust==0.24.0 \
--    --hash=sha256:2e29be0292eaf1f99389b3af4281f92187612af31ba129e90f4755f762993441 \
--    --hash=sha256:615f989241b717f14105b1bc621ff0c2200c86f1c3b36f1842d61f6605021152 \
--    --hash=sha256:7a0538eaf4063b443c6cd80a47df19249f65e27dbdf129396a9193749912d0c0 \
--    --hash=sha256:7ea455443f5ab245afd8c5ce63a8ae38da455ef27437b459ce3618a9d4ec4f9a \
--    --hash=sha256:a0a1a2694117a0e86e156b28ee7def810ec94e52402069bf805be22d43e3c1a1 \
--    --hash=sha256:bf2c1f4b87df568352a9e523600af7cb32c5748dc75275f4794d6f811ab13dfe \
--    --hash=sha256:c7185f482717bd41f24ffcd90b5ee24e7e0d6334fecce69f1579609994cd599d \
--    --hash=sha256:f3362992ea3150b0dd15577dd59caef4f2926b6e10806f2bb4f2533485acee2f
-+tree-sitter-rust==0.24.2 \
-+    --hash=sha256:01a46622735498493f29f3e628a90de95c96a07bfbeb88996243eb986b1cee36 \
-+    --hash=sha256:3620cfd12340efa43082d45df76349ff511893a9c361da2f8d6d51e307020a59 \
-+    --hash=sha256:4529c125d928882ddfb879fdc6bc0704913261ecc078b6fa7902559e0daf200d \
-+    --hash=sha256:54fb02a5911e345308b405174465112479f56dc39e3f1e7744d7568595f00db9 \
-+    --hash=sha256:66ba90f61bd54f4c4f5d30434957daf64507c16b0313df76becb37d63f70a227 \
-+    --hash=sha256:87930163a462408c49ab62c667e74029bc26b4cc7123dd1bdc7352215786c64a \
-+    --hash=sha256:9d76d1208c3638b871236090759dfc13d478921320653a6c9da5336e7c58f65a \
-+    --hash=sha256:da2b86099028fd42c6cd32878b7b16b01f8aac0f7b0e98742b7fa6bc3cf09b89 \
-+    --hash=sha256:e033c5a93b57c88e0a835880de39fc802909ff69f57aaff6000211c196ea5190
-     # via -r gpu-lint-requirements.in
- typing-extensions==4.16.0 \
-     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
+@@ -1100,9 +1100,15 @@ __host__ void integer_radix_apply_many_univariate_lookup_table(
+     lut->multi_gpu_gather_barrier.stream_0_wait_for_local_streams(
+         active_streams);
+   }
+-  for (uint i = 0; i < lwe_array_out->num_radix_blocks; i++) {
+-    auto degrees_index = lut->h_lut_indexes[i % lut->num_blocks];
+-    lwe_array_out->degrees[i] = lut->degrees[degrees_index];
++  // Outputs are laid out function by function: output i is function
++  // i / num_radix_blocks applied to block i % num_radix_blocks. Each LUT stores
++  // num_many_lut degrees, one per function (int_radix_lut::get_degree).
++  for (uint32_t i = 0; i < num_many_lut * num_radix_blocks; i++) {
++    uint32_t block = i % num_radix_blocks;
++    uint32_t function = i / num_radix_blocks;
++    auto lut_index = lut->h_lut_indexes[block];
++    lwe_array_out->degrees[i] =
++        lut->degrees[num_many_lut * lut_index + function];
+     lwe_array_out->noise_levels[i] = NoiseLevel::NOMINAL;
+     CHECK_NOISE_LEVEL(lwe_array_out->noise_levels[i], params.message_modulus,
+                       params.carry_modulus);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4287** (2026-11-30): chore: add ci dir for npm to dependabot coverage (@IceTDrinker)
+- **PR #4286** (2026-11-30): chore: bump rand from 0.8.6 to 0.8.8 in data generation crates (@IceTDrinker)
 - **PR #4285** (2026-11-30): chore: bump tree-sitter-rust in /scripts (@dependabot[bot])
+- **PR #4284** (2026-11-30): chore: bump tree-sitter in /scripts (@dependabot[bot])
 - **PR #4283** (2026-11-30): chore: bump semgrep in /scripts (@dependabot[bot])
-- **PR #4274** (2026-11-30): chore: make sure major bumps are grouped (@IceTDrinker)
-- **PR #4272** (closed): chore: bump rand from 0.8.6 to 0.10.4 in /utils/tfhe-forward-compat-matrices/compat_nightly (@dependabot[bot])
-- **PR #4271** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-forward-compat-matrices/compat_nightly (@dependabot[bot])
-- **PR #4270** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-backward-compat-data/crates/generate_1_9 (@dependabot[bot])
+- **PR #4282** (2026-11-30): chore: bump pyyaml in /ci (@dependabot[bot])
 
 ---
 
@@ -2097,28 +2759,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump semgrep in /scripts
+## X. integer): bitwise ops with noisy inputs and narrow signed scalars
 
 **RULE**:
-When implementing operations in `scripts/gpu-lint-requirements.in`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe/src/integer/ciphertext/integer_ciphertext.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4cb8c8ae`: bump semgrep in /scripts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b55f4de`: integer): bitwise ops with noisy inputs and narrow signed scalars. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/gpu-lint-requirements.in`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/integer/ciphertext/integer_ciphertext.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-semgrep==1.186.0
+        self.blocks().iter().all(Ciphertext::is_clean)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-semgrep==1.183.0
+use crate::shortint::ciphertext::NoiseLevel;
+        self.blocks()
+            .iter()
+            .all(|block| block.carry_is_empty() && block.noise_level() <= NoiseLevel::NOMINAL)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4cb8c8ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b55f4de` are properly handled with clean fallback behavior.

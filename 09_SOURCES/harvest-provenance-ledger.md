@@ -14746,3 +14746,9 @@ Every entry in this ledger must capture:
 | `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `ada47a5d` | Multi-dimensional audit evidence | 2026-11-30T18:55:37.738Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `406fcaf8` | Multi-dimensional audit evidence | 2026-11-30T18:55:45.622Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `06e4a719` | Multi-dimensional audit evidence | 2026-11-30T18:55:50.499Z |
+| `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-11-30T19:05:47.065Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `7d004d49` | Multi-dimensional audit evidence | 2026-11-30T19:05:49.817Z |
+| `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `7a0ee93f` | Multi-dimensional audit evidence | 2026-11-30T19:05:54.518Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `03868bb4` | Multi-dimensional audit evidence | 2026-11-30T19:05:58.752Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1231d188` | Multi-dimensional audit evidence | 2026-11-30T19:06:01.015Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `c95c648b` | Multi-dimensional audit evidence | 2026-11-30T19:06:05.409Z |

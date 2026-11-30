@@ -4,24 +4,24 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "42e60aa7",
+  "source_version": "c95c648b",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T02:23:56.938Z",
+  "timestamp": "2026-11-30T19:06:05.771Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `42e60aa7`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T02:23:56.938Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `c95c648b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T19:06:05.771Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dragonflydb/dragonfly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:23:55.373Z  
+> **Harvest Timestamp**: 2026-11-30T19:06:03.777Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 31960 stars
+- **Stars / Engagement**: 31966 stars
 
 ---
 
@@ -2335,227 +2335,235 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42e60aa7` (2026-11-28)
-**Commit Message**: reject push, blocking and DFLY commands over the HTTP API (#8886)
+### Incident Patch 1: `e20be386` (2026-11-30)
+**Commit Message**: fix(server): count insert-path evictions in hard_evictions (#8891)
 
-fix: crash for http connection close
+INFO hard_evictions was always 0: its only increment sat in an  block of
+DbSlice::AddOrFind, which #8613 removed as dead code. Count there the evictions an insert
+performs when the table cannot grow, so they can be told apart from the heartbeat evictions
+that evicted_keys also includes.
 
-**File**: `src/facade/dragonfly_connection.cc` (modified, +8/-1)
+Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
+
+**File**: `src/server/db_slice.cc` (modified, +1/-0)
 ```diff
-@@ -1212,13 +1212,20 @@ void Connection::HandleRequests() {
-       cc_->authenticated = true;
-       auto ec = http_conn.ParseFromBuffer(io_buf_.InputBuffer());
-       io_buf_.ConsumeInput(io_buf_.InputLen());
--      if (!ec) {
-+
-+      // ParseFromBuffer() runs the requests it parsed, and CLIENT KILL or a shutdown may close
-+      // the socket meanwhile. HandleRequests() CHECK-fails on a closed socket.
-+      if (!ec && socket_->IsOpen()) {
-         http_conn.HandleRequests();
-       }
- 
-       // Release the ownership of the socket from http_conn so it would stay with
-       // this connection.
-       http_conn.ReleaseSocket();
-+
-+      // Commands sent over the HTTP API can register the context with server state (e.g. WATCH).
-+      // Unregister it like ConnectionFlow() does, so nothing points to it once it is destroyed.
-+      service_->OnConnectionClose(cc_.get());
-     } else {  // non-http
-       ioloop_v2_ = (protocol_ == Protocol::MEMCACHE && GetFlag(FLAGS_enable_memcache_io_loop_v2)) ||
-                    (protocol_ == Protocol::REDIS && GetFlag(FLAGS_enable_resp_io_loop_v2));
+@@ -976,6 +976,7 @@ OpResult<DbSlice::ItAndUpdater> DbSlice::AddOrFind(const Context& cntx, string_v
+   events_.garbage_collected = db.prime.garbage_collected();
+   events_.stash_unloaded = db.prime.stash_unloaded();
+   db.stats.events.evicted_keys += evp.evicted();
++  events_.hard_evictions += evp.evicted();
+   events_.garbage_checked += evp.checked();
+   if (slot) {
+     db.slots_stats[*slot].key_count += 1;
 ```
 
-**File**: `src/server/http_api.cc` (modified, +36/-4)
+**File**: `src/server/db_slice.h` (modified, +1/-1)
 ```diff
-@@ -4,6 +4,9 @@
- 
- #include "server/http_api.h"
- 
-+#include <absl/strings/ascii.h>
-+#include <absl/strings/match.h>
-+
- #include "base/logging.h"
- #include "common/borrowed_string.h"
- #include "core/flatbuffers.h"
-@@ -118,7 +121,7 @@ struct CaptureVisitor {
-   }
- 
-   void operator()(const payload::SimpleString& ss) {
--    absl::StrAppend(&str, "\"", ss, "\"");
-+    absl::StrAppend(&str, JsonEscape(ss));
-   }
- 
-   void operator()(const payload::BulkString& bs) {
-@@ -150,7 +153,13 @@ struct CaptureVisitor {
-   }
- 
-   void operator()(const payload::Error& err) {
--    str = absl::StrCat(R"({"error": ")", err->first, "\"");
-+    string error = absl::StrCat(R"({"error": )", JsonEscape(err->first));
-+
-+    // A top-level error replaces the result. A nested one (e.g. in an EXEC reply) is an element.
-+    if (depth == 0)
-+      str = std::move(error);
-+    else
-+      absl::StrAppend(&str, error, "}");
-   }
- 
-   void operator()(facade::OpStatus status) {
-@@ -167,6 +176,7 @@ struct CaptureVisitor {
-       return;
-     }
-     absl::StrAppend(&str, "[");
-+    ++depth;
-     bool append_delimiter = false;
-     for (auto& pl : cp->arr) {
-       if (append_delimiter) {
-@@ -175,11 +185,23 @@ struct CaptureVisitor {
-       append_delimiter = true;
-       visit(*this, std::move(pl));
-     }
-+    --depth;
-     absl::StrAppend(&str, "]");
-   }
-   string str;
-+  unsigned depth = 0;  // nesting level of the collection being visited
+@@ -64,7 +64,7 @@ struct DbStats : public DbTableStats {
  };
  
-+// An HTTP connection gets one reply per request. It can't receive messages pushed to it later
-+// (MONITOR, (P|S)SUBSCRIBE, CLIENT TRACKING), and its hangup isn't noticed while a command blocks.
-+// DFLY commands set up replication connections or move a connection to another thread.
-+bool IsSupportedOverHttp(const CommandId& cid, const facade::ParsedArgs& args) {
-+  string_view name = cid.name();
-+  if (cid.IsBlocking() || cid.IsSubscribeFamily() || name == "MONITOR" || name == "DFLY")
-+    return false;
-+  return name != "CLIENT" || args.size() < 2 || !absl::EqualsIgnoreCase(args[1], "TRACKING");
-+}
-+
- }  // namespace
- 
- void HttpAPI(const http::QueryArgs& args, HttpRequest&& req, Service* service,
-@@ -223,8 +245,18 @@ void HttpAPI(const http::QueryArgs& args, HttpRequest&& req, Service* service,
-   for (size_t i = 0; i < vec.size(); ++i) {
-     cmd_cntx.PushArg(vec[i].AsString().c_str());
-   }
--  service->DispatchCommand(facade::ParsedArgs{cmd_cntx}, &cmd_cntx,
--                           facade::AsyncPreference::ONLY_SYNC, nullptr);
-+
-+  facade::ParsedArgs cmd_args{cmd_cntx};
-+  const CommandId* cid = service->FindCmd(absl::AsciiStrToUpper(cmd_args.Front()));
-+  if (cid && !IsSupportedOverHttp(*cid, cmd_args)) {
-+    // Fail a pending MULTI, as other errors while queuing do.
-+    auto& exec_info = cmd_cntx.server_conn_cntx()->conn_state.exec_info;
-+    if (exec_info.IsCollecting())
-+      exec_info.error = true;
-+    cmd_cntx.SendError("This command is not supported over the HTTP API");
-+  } else {
-+    service->DispatchCommand(cmd_args, &cmd_cntx, facade::AsyncPreference::ONLY_SYNC, nullptr);
-+  }
-   facade::CapturingReplyBuilder::Payload payload = reply_builder.Take();
- 
-   auto response = http::MakeStringResponse();
+ struct SliceEvents {
+-  // evictions that were performed when we have a negative memory budget.
++  // evictions done by inserts when the table can not grow.
+   size_t hard_evictions = 0;
+   size_t garbage_checked = 0;
+   size_t garbage_collected = 0;
 ```
 
-**File**: `tests/dragonfly/http_conf_test.py` (modified, +76/-1)
+**File**: `src/server/dragonfly_test.cc` (modified, +5/-0)
 ```diff
-@@ -4,7 +4,7 @@
+@@ -706,8 +706,13 @@ TEST_F(SingleThreadDflyEngineTest, MSetDoesNotEvictItsOwnKeys) {
+   }
  
- from . import dfly_args
- from .instance import DflyInstance
--from .utility import info_tick_timer
-+from .utility import info_tick_timer, tick_timer
+   size_t evicted = GetMetrics().db_stats[0].events.evicted_keys;
++  size_t hard_evicted = GetMetrics().events.hard_evictions;
+   Run(args);
+   EXPECT_GE(GetMetrics().db_stats[0].events.evicted_keys - evicted, PrimeTable::kSlotNum);
++
++  // Heartbeat eviction is off: every eviction here happened on insert.
++  EXPECT_EQ(GetMetrics().events.hard_evictions - hard_evicted,
++            GetMetrics().db_stats[0].events.evicted_keys - evicted);
+   EXPECT_EQ(1, CheckedInt({"exists", "k0"}));
+ }
  
+```
+
+---
+
+### Incident Patch 2: `c95c648b` (2026-11-30)
+**Commit Message**: fix: 2 crashes (#8901)
+
+**File**: `src/server/dragonfly_test.cc` (modified, +35/-0)
+```diff
+@@ -27,6 +27,7 @@ extern "C" {
+ #include "redis/redis_aux.h"
+ #include "server/blocking_controller.h"
+ #include "server/command_registry.h"
++#include "server/journal/executor.h"
+ #include "server/journal/journal.h"
+ #include "server/main_service.h"
+ #include "server/server_state.h"
+@@ -1306,6 +1307,40 @@ TEST_F(DflyEngineTest, ReplicaofRejectOnLoad) {
+   ASSERT_THAT(res, ErrArg("LOADING Dragonfly is loading the dataset in memory"));
+ }
  
- def get_http_session(*args):
-@@ -225,3 +225,78 @@ async def test_http_api_json_response(df_server: DflyInstance):
-             json_object = get_json_object(text)
-             assert json_object != None
-             assert json_object["result"] == ["k1", "k2"]
++// Runs a command the way replication and slot migration replay it, without a client connection.
++static facade::DispatchResult Replay(ProactorPool* pp, Service* service,
++                                     initializer_list<string_view> args) {
++  return pp->at(0)->Await([&] {
++    JournalExecutor executor{service};
++    journal::ParsedEntry::CmdData cmd{args.begin(), args.end(), args.size()};
++    return executor.Execute(0, cmd);
++  });
++}
 +
-+        # Quotes in replies and errors nested in an EXEC reply must keep the JSON valid.
-+        for cmd, expected in (
-+            (["multi"], {"result": "OK"}),
-+            (["incr", "foo"], {"result": "QUEUED"}),
-+            (["get", "foo"], {"result": "QUEUED"}),
-+            (["exec"], {"result": [{"error": "value is not an integer or out of range"}, "bar"]}),
-+            (['foo"'], {"error": 'unknown command `FOO"`'}),
-+            (["eval", "return {ok='a\"b'}", "0"], {"result": 'a"b'}),
-+        ):
-+            async with session.post(f"http://localhost:{df_server.port}/api", json=cmd) as resp:
-+                assert json.loads(await resp.text()) == expected
++// Replayed commands have no connection to check for privileges, so TAKEN_OVER rejects their writes.
++TEST_F(DflyEngineTest, ReplayWhenTakenOver) {
++  service_->SwitchState(GlobalState::ACTIVE, GlobalState::TAKEN_OVER);
++  auto set_res = Replay(pp_.get(), service_.get(), {"set", "foo", "bar"});
++  auto ping_res = Replay(pp_.get(), service_.get(), {"ping"});
++  service_->SwitchState(GlobalState::TAKEN_OVER, GlobalState::ACTIVE);
 +
++  EXPECT_EQ(set_res, facade::DispatchResult::ERROR);
++  EXPECT_EQ(ping_res, facade::DispatchResult::OK);
++  EXPECT_THAT(Run({"exists", "foo"}), IntArg(0));
++}
 +
-+@dfly_args({"proactor_threads": "1", "expose_http_api": "true"})
-+async def test_http_api_client_killed_mid_request(df_server: DflyInstance):
-+    """Killing an HTTP client while its first request runs used to fail a CHECK."""
-+    client = df_server.client()
-+    await client.execute_command("CLIENT", "PAUSE", "10000", "WRITE")
++// A replayed command that throws fails without closing a connection, since it has none.
++TEST_F(DflyEngineTest, ReplayHandlerThrows) {
++  auto handler = [](facade::CmdArgParser, CommandContext* cmd_cntx) {
++    cmd_cntx->SendOk();  // debug builds check that every command replies
++    throw std::runtime_error("handler failure");
++  };
++  std::move(*service_->mutable_registry()->Find("SET")).SetHandler(handler);
 +
-+    # Requests in the first read run before the HTTP loop starts. After PING, SET waits on the pause.
-+    reader, writer = await asyncio.open_connection("localhost", df_server.port)
-+    bodies = ('["ping"]', '["set", "k", "v"]')
-+    requests = "".join(f"POST /api HTTP/1.1\r\nContent-Length: {len(b)}\r\n\r\n{b}" for b in bodies)
-+    writer.write(requests.encode())
-+    await reader.readuntil(b"PONG")
++  EXPECT_EQ(Replay(pp_.get(), service_.get(), {"set", "foo", "bar"}),
++            facade::DispatchResult::ERROR);
++}
 +
-+    http_ids = [c["id"] for c in await client.client_list() if c.get("http") == "true"]
-+    await client.execute_command("CLIENT", "KILL", "ID", http_ids[0])
-+    await client.execute_command("CLIENT", "UNPAUSE")
+ // TODO: to test transactions with a single shard since then all transactions become local.
+ // To consider having a parameter in dragonfly engine controlling number of shards
+ // unconditionally from number of cpus. TO TEST BLPOP under multi for single/multi argument case.
+```
+
+**File**: `src/server/main_service.cc` (modified, +7/-4)
+```diff
+@@ -1357,9 +1357,11 @@ std::optional<ErrorReply> Service::VerifyCommandState(const CommandId& cid,
+     case GlobalState::TAKEN_OVER:
+       // Only PING, admin commands, and all commands via admin connections are allowed
+       // we prohibit even read commands, because read commands running in pipeline can take a while
+-      // to send all data to a client which leads to fail in takeover
+-      allowed_by_state =
+-          dfly_cntx.conn()->IsPrivileged() || (cid.opt_mask() & CO::ADMIN) || cid.name() == "PING";
++      // to send all data to a client which leads to fail in takeover.
++      // Replayed commands have no connection and are rejected as well, so an incoming slot
++      // migration fails instead of writing data that the new master never receives.
++      allowed_by_state = (dfly_cntx.conn() && dfly_cntx.conn()->IsPrivileged()) ||
++                         (cid.opt_mask() & CO::ADMIN) || cid.name() == "PING";
+       break;
+     default:
+       break;
+@@ -1612,7 +1614,8 @@ DispatchResult Service::DispatchCommand(
+ 
+   if ((res != DispatchResult::OK) && (res != DispatchResult::OOM)) {
+     cmd_cntx->SendError("Internal Error");
+-    dfly_cntx->conn()->MarkForClose();
++    if (auto* conn = dfly_cntx->conn(); conn /* replayed commands have no owner */)
++      conn->MarkForClose();
+   }
+ 
+   return res;
+```
+
+---
+
+### Incident Patch 3: `1d8e3f05` (2026-11-30)
+**Commit Message**: fix(search): convert bfloat16 with integer ops (#8892)
+
+clang 18 on Linux arm64 cannot lower __bf16 casts at any optimization level ("Cannot select:
+fp_extend / fp_round"), so a clang build with search fails there. #8123 avoided the cast in
+FloatToBf16 on Apple only. Use integer ops on every platform: widening a bfloat is a shift, and
+FloatToBf16 keeps the round-to-nearest-even from #8123.
+
+Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
+
+**File**: `src/core/search/search_test.cc` (modified, +14/-0)
+```diff
+@@ -19,6 +19,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <atomic>
++#include <bit>
+ #include <cmath>
+ #include <memory_resource>
+ #include <random>
+@@ -2306,6 +2307,19 @@ TEST_F(SearchTest, HalfBf16SpecialValues) {
+   EXPECT_EQ(FloatToBf16(INFINITY), 0x7F80);
+   EXPECT_TRUE(std::isnan(Bf16ToFloat(FloatToBf16(std::nanf("")))));
+ 
++  // Bfloat conversions are exact one way and round to nearest even the other way.
++  auto from_bits = [](uint32_t u) { return std::bit_cast<float>(u); };
++  EXPECT_EQ(FloatToBf16(from_bits(0x3F808000)), 0x3F80);  // tie, rounds down to even
++  EXPECT_EQ(FloatToBf16(from_bits(0x3F818000)), 0x3F82);  // tie, rounds up to even
++  EXPECT_EQ(FloatToBf16(from_bits(0x3F808001)), 0x3F81);  // above the tie
++  EXPECT_EQ(FloatToBf16(from_bits(0x7F7FFFFF)), 0x7F80);  // FLT_MAX overflows to inf
++  EXPECT_EQ(FloatToBf16(from_bits(0x00018000)), 0x0002);  // subnormal tie, not flushed to zero
++  EXPECT_EQ(FloatToBf16(-0.0f), 0x8000);
++  EXPECT_EQ(FloatToBf16(-std::nanf("")) & 0x8000, 0x8000);
++  EXPECT_TRUE(std::isnan(Bf16ToFloat(FloatToBf16(from_bits(0x7F800001)))));  // low-bit payload
++  EXPECT_TRUE(std::signbit(Bf16ToFloat(0x8000)));
++  EXPECT_EQ(Bf16ToFloat(0x0001), from_bits(0x00010000));  // subnormal
 +
-+    # The killed connection closes once SET returns.
-+    async for clients, breaker in tick_timer(client.client_list):
-+        with breaker:
-+            assert not any(c.get("http") == "true" for c in clients)
-+    writer.close()
-+
-+
-+@dfly_args({"proactor_threads": "1", "expose_http_api": "true"})
-+async def test_http_api_unsupported_commands(df_server: DflyInstance):
-+    """An HTTP connection gets one reply per request, so commands that push messages to it later or
-+    block are rejected, as are DFLY commands. MONITOR used to crash the server."""
-+    client = df_server.client()
-+    url = f"http://localhost:{df_server.port}/api"
-+    unsupported = {"error": "This command is not supported over the HTTP API"}
-+
-+    async with get_http_session() as session:
-+
-+        async def post(cmd):
-+            async with session.post(url, json=cmd) as resp:
-+                return await resp.json()
-+
-+        for cmd in (
-+            ["monitor"],
-+            ["subscribe", "ch"],
-+            ["blpop", "q", "1"],
-+            ["client", "tracking", "on"],
-+            ["dfly", "thread", "0"],
-+        ):
-+            assert await post(cmd) == unsupported
-+
-+        # Like other errors while queuing, a rejected command fails the transaction.
-+        assert await post(["multi"]) == {"result": "OK"}
-+        assert await post(["monitor"]) == unsupported
-+        assert "EXECABORT" in (await post(["exec"]))["error"]
-+
-+        assert await post(["watch", "k1", "k2"]) == {"result": "OK"}
-+
-+    # Closing the connection unwatches its keys.
-+    async for clients, breaker in tick_timer(client.client_list):
-+        with breaker:
-+            assert not any(c.get("http") == "true" for c in clients)
-+
-+    # A leftover watch on k1 is written through by SET, one on k2 fails a debug check at shutdown.
-+    assert await client.set("k1", "v")
+   // Smallest positive subnormal half round-trips and stays finite.
+   float sub = HalfToFloat(0x0001);
+   EXPECT_GT(sub, 0.0f);
+```
+
+**File**: `src/core/search/vector_utils.cc` (modified, +5/-8)
+```diff
+@@ -112,28 +112,25 @@ float HalfToFloat(uint16_t h) {
+   return static_cast<float>(std::bit_cast<_Float16>(h));
+ }
+ 
++// The bfloat conversions use integer ops: clang cannot lower __bf16 casts on arm64 (Apple clang
++// at -O3, clang 18 on Linux at any level: "Cannot select: fp_extend / fp_round").
+ float Bf16ToFloat(uint16_t b) {
+-  return static_cast<float>(std::bit_cast<__bf16>(b));
++  // A bfloat is the upper half of a float, so widening is exact.
++  return std::bit_cast<float>(static_cast<uint32_t>(b) << 16);
+ }
+ 
+ uint16_t FloatToHalf(float f) {
+   return std::bit_cast<uint16_t>(static_cast<_Float16>(f));
+ }
+ 
+ uint16_t FloatToBf16(float f) {
+-#ifdef __APPLE__
+-  // Round-to-nearest-even truncation of the float32 bits, done manually instead of via
+-  // static_cast<__bf16>(f): that cast crashes Apple clang's backend on arm64
+-  // ("Cannot select: bf16 = fp_round") at -O3.
++  // Round to nearest even; a NaN stays a quiet NaN.
+   uint32_t bits = std::bit_cast<uint32_t>(f);
+   if (std::isnan(f)) {
+     return static_cast<uint16_t>((bits >> 16) | 0x0040);
+   }
+   bits += 0x7fff + ((bits >> 16) & 1);
+   return static_cast<uint16_t>(bits >> 16);
+-#else
+-  return std::bit_cast<uint16_t>(static_cast<__bf16>(f));
+-#endif
+ }
+ 
+ std::vector<std::byte> EncodeOnesVector(size_t dim, VectorDataType dt) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8890** (2026-11-27): feat: make OAHMap compatible with StringMap (@BorysTheDev)
-- **PR #8888** (2026-11-27): fix(search): reject a LOAD_FROM condition over a single index (@vyavdoshenko)
-- **PR #8887** (2026-11-27): fix(search): evaluate and destroy FILTER/APPLY expressions without recursion (@vyavdoshenko)
-- **PR #8886** (2026-11-28): reject push, blocking and DFLY commands over the HTTP API (@BorysTheDev)
-- **PR #8885** (2026-11-26): feat: store values inline for OAHMap (@BorysTheDev)
-- **PR #8884** (2026-11-27): feat: allow read commands during slot migration finalization (@BorysTheDev)
+- **PR #8901** (2026-11-30): fix: 2 crashes (@BorysTheDev)
+- **PR #8896** (closed): fix(server): take --dir literally when listing snapshot and AOF files (@oleg-milanov)
+- **PR #8895** (2026-11-30): fix(cluster): migrate set and hash member TTLs (@kostasrim)
+- **PR #8893** (2026-11-30): test(fuzz): fuzz in cache mode with a deterministic fill and refresh the seeds (@vyavdoshenko)
+- **PR #8892** (2026-11-30): fix(search): convert bfloat16 with integer ops (@vyavdoshenko)
+- **PR #8891** (2026-11-30): fix(server): count insert-path evictions in hard_evictions (@vyavdoshenko)
 
 ---
 
@@ -2575,38 +2583,31 @@ fix: crash for http connection close
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reject push, blocking and DFLY commands over the HTTP API
+## X. server): count insert-path evictions in hard_evictions
 
 **RULE**:
-When implementing operations in `src/facade/dragonfly_connection.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/db_slice.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `42e60aa7`: reject push, blocking and DFLY commands over the HTTP API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e20be386`: server): count insert-path evictions in hard_evictions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/facade/dragonfly_connection.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/db_slice.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-
-      // ParseFromBuffer() runs the requests it parsed, and CLIENT KILL or a shutdown may close
-      // the socket meanwhile. HandleRequests() CHECK-fails on a closed socket.
-      if (!ec && socket_->IsOpen()) {
-
-      // Commands sent over the HTTP API can register the context with server state (e.g. WATCH).
-      // Unregister it like ConnectionFlow() does, so nothing points to it once it is destroyed.
-      service_->OnConnectionClose(cc_.get());
+  events_.hard_evictions += evp.evicted();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      if (!ec) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `42e60aa7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e20be386` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

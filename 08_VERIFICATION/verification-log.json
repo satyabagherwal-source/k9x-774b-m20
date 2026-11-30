@@ -1,95 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-93GA",
-    "timestamp": "2026-11-28T23:47:56.986Z",
-    "repository": "Nasiko-Labs/nasiko",
-    "learningId": "learn-github-nasiko-labs-nasiko",
-    "contentHash": "46558590824ed8009827d10930f7536b42f7ddb5e5cb0f5219d27c6180cc3e03",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-9DA4",
-    "timestamp": "2026-11-28T23:48:09.724Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "046768a37bae373b924452d9ce605692abe859ef5faa7a6a6e932c004c702051",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-PEWY",
-    "timestamp": "2026-11-29T00:00:38.338Z",
-    "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-    "contentHash": "ba08ebb2f1515a102c81521d8247d26d5e433a62724de1a8fa09a0a1eb4821a1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-PM2I",
-    "timestamp": "2026-11-29T00:00:47.610Z",
-    "repository": "zulip/zulip",
-    "learningId": "learn-github-zulip-zulip",
-    "contentHash": "d99bc79bd1498e06c5b6338d8ddf4c1f6e89b2cafc853a48ffd18caceaf6b19b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-PMIP",
-    "timestamp": "2026-11-29T00:00:48.193Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "a012ac7f9304c7886647155edf652a33269e7d5e5a5292c5ba685b24c0fc2b3c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-PRZX",
-    "timestamp": "2026-11-29T00:00:55.293Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "eceb8f6e1e90377ac141456041d6645a673b0ed630eb972e59012f7437fe5636",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-1XIG",
     "timestamp": "2026-11-29T00:10:22.312Z",
     "repository": "FastVideo/FastH3-Omni-Comfy",
@@ -7490,6 +7400,96 @@
     "repository": "RediSearch/RediSearch",
     "learningId": "learn-github-redisearch-redisearch",
     "contentHash": "a5c168c539c1289c0325afb0f8a8f1f19875f5156205ee5bd3b0e15e1fa0cfb9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-1XKJ",
+    "timestamp": "2026-11-30T19:05:47.060Z",
+    "repository": "mudler/locate-anything.cpp-gguf",
+    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
+    "contentHash": "8774e48ded9d45a0ca9f96a29654acf6abd46cc63ebfa345198a1bb2389ccc51",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-1ZP0",
+    "timestamp": "2026-11-30T19:05:49.812Z",
+    "repository": "restatedev/restate",
+    "learningId": "learn-github-restatedev-restate",
+    "contentHash": "21d8ed3d978d919b41364f294e968ceaeabf5ca4bed6ecf0b10be47746713255",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-23BK",
+    "timestamp": "2026-11-30T19:05:54.512Z",
+    "repository": "mikepenz/AboutLibraries",
+    "learningId": "learn-github-mikepenz-aboutlibraries",
+    "contentHash": "1106899b3eb813eb7ea5a9b832a05060378af4946ce8db5971a3f0066171af54",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-26L6",
+    "timestamp": "2026-11-30T19:05:58.746Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "0f5e0f36646634d181f72eed43650a5bfd76b277643597a30d1505405e2971a0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-28C2",
+    "timestamp": "2026-11-30T19:06:01.010Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "4fc1612825d19f1a8828f4b0d942d42b2a191dc1165ea4b64f987794975d3c86",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-2BQ4",
+    "timestamp": "2026-11-30T19:06:05.404Z",
+    "repository": "dragonflydb/dragonfly",
+    "learningId": "learn-github-dragonflydb-dragonfly",
+    "contentHash": "b2d5b2607953a9742679bd454c996c2c65eb66e5f7593c6043e84b9b7931be81",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

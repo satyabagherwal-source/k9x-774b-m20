@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T18:55:55.833Z",
+  "updated_at": "2026-11-30T19:06:10.690Z",
   "stats": {
-    "total_discovered": 11818,
-    "approved_pending_harvest": 11217,
+    "total_discovered": 11825,
+    "approved_pending_harvest": 11224,
     "harvested_count": 0,
     "rejected_count": 601,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11248,
+      "COMMUNITY_AND_EXPERT": 11255,
       "OFFICIAL_DOCUMENTATION": 323,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -255818,6 +255818,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
         "fileName": "temporalio-temporal-learnings.md"
+      }
+    },
+    "SRC-92F84DC64C88": {
+      "id": "SRC-92F84DC64C88",
+      "url": "https://pullfrog.com/",
+      "title": "https://pullfrog.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T19:06:09.767Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-A916EDDFE846": {
+      "id": "SRC-A916EDDFE846",
+      "url": "https://pullfrog.com/logos/frog-squircle-18px.png",
+      "title": "https://pullfrog.com/logos/frog-squircle-18px.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T19:06:09.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-635E11DE6433": {
+      "id": "SRC-635E11DE6433",
+      "url": "https://pullfrog.com/logos/frog-green-full-18px.png",
+      "title": "https://pullfrog.com/logos/frog-green-full-18px.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T19:06:10.035Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-6D4F2819F9CC": {
+      "id": "SRC-6D4F2819F9CC",
+      "url": "https://pullfrog.com/trigger/restatedev/restate/6102?action=build",
+      "title": "https://pullfrog.com/trigger/restatedev/restate/6102?action=build",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T19:06:10.155Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-6FAE1E5D9D1C": {
+      "id": "SRC-6FAE1E5D9D1C",
+      "url": "https://pullfrog.com/trigger/restatedev/restate/6102?action=plan",
+      "title": "https://pullfrog.com/trigger/restatedev/restate/6102?action=plan",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T19:06:10.276Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-118AB9AF578A": {
+      "id": "SRC-118AB9AF578A",
+      "url": "https://github.com/restatedev/restate-web-ui/releases/download/v1.1.10/ui-v1.1.10.tar",
+      "title": "https://github.com/restatedev/restate-web-ui/releases/download/v1.1.10/ui-v1.1.10.tar",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T19:06:10.517Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-A3A0E61E82CD": {
+      "id": "SRC-A3A0E61E82CD",
+      "url": "https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.10",
+      "title": "https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.10",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T19:06:10.690Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
       }
     }
   }

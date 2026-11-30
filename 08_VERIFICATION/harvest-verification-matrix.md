@@ -14713,3 +14713,9 @@
 | `CYCLE-20261130-OVEU` | `2026-11-30T18:55:37.734Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11414` | Yes (`5553bafb...`) |
 | `CYCLE-20261130-P1HV` | `2026-11-30T18:55:45.619Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11415` | Yes (`9ac0c5a1...`) |
 | `CYCLE-20261130-P59B` | `2026-11-30T18:55:50.495Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11416` | Yes (`a5c168c5...`) |
+| `CYCLE-20261130-1XKJ` | `2026-11-30T19:05:47.060Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`8774e48d...`) |
+| `CYCLE-20261130-1ZP0` | `2026-11-30T19:05:49.812Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11417` | Yes (`21d8ed3d...`) |
+| `CYCLE-20261130-23BK` | `2026-11-30T19:05:54.512Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11418` | Yes (`1106899b...`) |
+| `CYCLE-20261130-26L6` | `2026-11-30T19:05:58.746Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11419` | Yes (`0f5e0f36...`) |
+| `CYCLE-20261130-28C2` | `2026-11-30T19:06:01.010Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11420` | Yes (`4fc16128...`) |
+| `CYCLE-20261130-2BQ4` | `2026-11-30T19:06:05.404Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11421` | Yes (`b2d5b260...`) |

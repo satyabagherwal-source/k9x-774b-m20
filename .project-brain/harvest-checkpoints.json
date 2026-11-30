@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T18:55:50.507Z",
+  "last_updated": "2026-11-30T19:06:05.421Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1745,14 +1745,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-      "content_hash": "af6b8df8cecf38b4845d73442628efbe9a73e1e71d27f45333d91ae263dea467",
-      "verified_at": "2026-11-27T02:40:44.114Z",
+      "content_hash": "8774e48ded9d45a0ca9f96a29654acf6abd46cc63ebfa345198a1bb2389ccc51",
+      "verified_at": "2026-11-30T19:05:47.076Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T02:40:44.114Z"
+      "last_updated": "2026-11-30T19:05:47.076Z"
     },
     "jialinyyzz/humanizer": {
       "repository": "jialinyyzz/humanizer",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "bc1fd8f24d84085de271f97269ad7677f25be471e0d09926394434fc0fb5183a",
-      "verified_at": "2026-11-30T14:31:25.026Z",
+      "content_hash": "4fc1612825d19f1a8828f4b0d942d42b2a191dc1165ea4b64f987794975d3c86",
+      "verified_at": "2026-11-30T19:06:01.025Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T14:31:25.026Z"
+      "last_updated": "2026-11-30T19:06:01.025Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "1750be1c432a001eb3eeecf143f36309026e7f99a6c11aaa81cfdb064642b714",
-      "verified_at": "2026-11-29T02:23:56.686Z",
+      "content_hash": "b2d5b2607953a9742679bd454c996c2c65eb66e5f7593c6043e84b9b7931be81",
+      "verified_at": "2026-11-30T19:06:05.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T02:23:56.686Z"
+      "last_updated": "2026-11-30T19:06:05.420Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "6ed92065b7adaabe4262c0a55958da773af55b8681a3b6b23b6e929825491088",
-      "verified_at": "2026-11-29T09:41:52.391Z",
+      "content_hash": "0f5e0f36646634d181f72eed43650a5bfd76b277643597a30d1505405e2971a0",
+      "verified_at": "2026-11-30T19:05:58.762Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T09:41:52.391Z"
+      "last_updated": "2026-11-30T19:05:58.762Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "16c476683a54b695f5d6253025029f4bd6d9e21a6e908c312e6d91544f945044",
-      "verified_at": "2026-11-29T10:30:13.159Z",
+      "content_hash": "21d8ed3d978d919b41364f294e968ceaeabf5ca4bed6ecf0b10be47746713255",
+      "verified_at": "2026-11-30T19:05:49.828Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T10:30:13.159Z"
+      "last_updated": "2026-11-30T19:05:49.828Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -10596,14 +10596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikepenz-aboutlibraries",
-      "content_hash": "c15d2054a7e0fda0ef464108eb87498f016dc055e4ed051597177449df319b27",
-      "verified_at": "2026-11-24T23:24:50.071Z",
+      "content_hash": "1106899b3eb813eb7ea5a9b832a05060378af4946ce8db5971a3f0066171af54",
+      "verified_at": "2026-11-30T19:05:54.528Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T23:24:50.071Z"
+      "last_updated": "2026-11-30T19:05:54.528Z"
     },
     "flux-iac/tofu-controller": {
       "repository": "flux-iac/tofu-controller",

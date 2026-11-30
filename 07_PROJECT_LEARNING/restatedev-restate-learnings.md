@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source**: github ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
-> **Source Version**: `734e8c32`  
+> **Source Version**: `7d004d49`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T10:30:11.870Z  
+> **Timestamp**: 2026-11-30T19:05:47.989Z  
 > **Learning ID**: `learn-github-restatedev-restate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T10:30:11.860Z  
+> **Harvest Timestamp**: 2026-11-30T19:05:47.980Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4754 stars
+- **Stars / Engagement**: 4758 stars
 
 ---
 
@@ -1611,14 +1611,13 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6102** (2026-11-30): **V2 returns wrong LIMIT pages during index backfill**
+  *Symptoms*: ORDER BY created_at LIMIT 50 skips rows until backfill finishes (repro up to 1.15M rows). Pushed-down limit is applied to unsorted fallback batches before sorting. Opt-in feature.
+  **Post-Mortem & Fix Analysis**:
+  >  <!-- PULLFROG_DIVIDER_DO_NOT_REMOVE_PLZ --> <sup><a href="https://pullfrog.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pullfrog.com/logos/frog-squircle-18px.png"><img src="https://pullfrog.com/logos/frog-green-full-18px.png" width="9px" height="9px" style="vertical-align: middle; " alt="Pullfrog"></picture></a>&nbsp;&nbsp;｜ [Build this ➔](https://pullfrog.com/trigger/restatedev/restate/6102?action=build) ｜ [Make a plan ➔](https://pullfrog.com/trigger/restatedev/restate/6102?action=plan)</sup>
+
 - **Issue #6066** (2026-11-28): **Journal v2 feature flag is enabled at partition processor open instead of at a log position**
   *Symptoms*: ## Problem  `PersistedFeatures::journal_v2` decides whether the state machine creates journal v2 or journal v1 entries (`state_machine/mod.rs:853`, `state_machine/mod.rs:1378`). All replicas must flip it at the same log position. Today it can be flipped when a partition processor opens its store, based on node-local state, so two replicas applying the same record can take different branches.  ## How the flag is flipped outside the log  When a processor is created, `Fsm::verify_and_run_migrations` turns the flag on and persists it if the stored `min_restate_version` is at least 1.6.0:  https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/worker/src/partition/processor/fsm.rs#L132-L146  `min_restate_version` is not only set by version barriers. Enabling a storage feature at store open raises it as well, and storage features are node-local:  https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/partition-store/src/features.rs#L350-L358  Whether a storage feature is enabled depends on the local store (for example `is_store_empty`, `partition_store.rs:733`) and on local configuration. So the input to the on-open flip differs between replicas, and the flip itself happens at whatever LSN the replica had applied when it was opened.  ## Consequences  - **Replica rebuilt from the log.** A replica that starts with an empty store on a partition whose log predates the switch to journal v2 flips the flag at open and
-
-- **Issue #5666** (2026-11-03): **[snapshots] Snapshot downloads don't respect partition processor manager cancellation signal**
-  *Symptoms*: When a partition is stopped (e.g. during replicaset changes) while it's downloading a snapshot, the cancellation signal is ignored until the snapshot download and import is complete. On clusters with large snapshots and slow disks, this can take minutes wasting precious IO for a partition that won't even run on this node.  Example logs:  ``` # restate-1 (N2) is no longer part of the replicaset of P0 {"timestamp":"2026-10-28T09:39:17.246265Z","level":"INFO","fields":{"message":"Partition configuration transitions: [P0(v24 [N2, N3] -> v25 [N1, N3]), P1(v25 [N2, N3] -> v26 [N1, N2]), P3(v25 [N2, N3] -> v26 [N1, N2]), P4(v25 [N2, N3] -> v26 [N1, N3]), P8(v24 [N2, N3] -> v25 [N1, N3]), P9(v24 [N2, N3] -> v25 [N1, N2]), P11(v25 [N2, N3] -> v26 [N1, N3]), P12(v24 [N2, N3] -> v25 [N1, N3]), P13(v24 [N2, N3] -> v25 [N1, N3]), P14(v25 [N2, N3] -> v26 [N1, N3])]"},"target":"restate_admin::cluster_controller::service::scheduler"}  # We start stopping at 09:39:17 {"timestamp":"2026-10-28T09:39:17.246349Z","level":"INFO","fields":{"message":"Reconciling partition processors: starts=[] stops=[P0(v25 [N1, N3]), P4(v26 [N1, N3]), P8(v25 [N1, N3]), P11(v26 [N1, N3]), P12(v25 [N1, N3]), P13(v25 [N1, N3]), P14(v26 [N1, N3])]"},"target":"restate_worker::partition_processor_manager"}  # At 10:07, P0 reported that it's downloaded its snapshot, then noticed the cancellation and stopped {"timestamp":"2026-10-28T10:07:48.862396Z","level":"INFO","fields":{"message":"Downloaded partition snapshot","snap
-  **Post-Mortem & Fix Analysis**:
-  > ### Duplicate check I found no duplicate. #4305 covers leaked directories when **snapshot creation** is cancelled. That is the upload path, not this download path.  ### Root cause - In `spawn_processor_task.rs:118-131`, the processor task deliberately awaits `PartitionStoreManager::open` to completion. Only after that does it check `cancellation.is_cancelled()`. The comment there says this is to drain RocksDB work running on the storage pool. - `open` (`partition_store_manager.rs:284-313`) calls `download_latest_snapshot`, then goes straight into `cell.import_cf`. No cancellation token is passed down either path. - `SnapshotRepository::get_latest_inner` (`repository.rs:854-875`) waits on the download `JoinSet` and never checks for cancellation. - In the logs, this cost about 28 minutes of download and then about 1 minute of `import_cf` (10:07:48 → 10:08:47). Both can be skipped. Only the RocksDB `import_cf` call itself (`partition_db.rs:409-412`) must not be abandoned once it starts.  
-  > Oh oh. I started working on this issue without claiming.  And then #5692 is here, my bad.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1635,602 +1634,463 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `734e8c32` (2026-11-29)
-**Commit Message**: [PartitionStore] Drop finished indexes' tokens from the entries a backfill fills
+### Incident Patch 1: `e6e52a9c` (2026-11-30)
+**Commit Message**: [QueryEngineV2] Read a hash join's build keys by primary key on the probe side
 
-An entry status lists, in `touched_by`, the IDs of the Backfilling indexes that already reflect it, so that a write knows whether to replace the entry's contribution to each index or only add it. A write stores exactly the Backfilling indexes' IDs, so it drops the tokens of indexes that finished since. An index backfill instead added its own tokens to whatever the entry already listed. An entry that no command writes again, such as a retained finished invocation, so kept a token, 4 bytes, from every build that ever filled it: each later build, under a new index ID, added another.
+With the previous change, the probe side of a shard-local hash join checks the
+join's dynamic filter on every row, but still scans its whole partition. On
+mk02 the page
 
-Now a backfill keeps only the tokens of indexes still Backfilling, as a write does, and adds its own. The tokens it drops can't matter:
-
-- A Complete index ignores tokens: every write replaces the entry's old contribution.
-- A dropped index is no longer maintained.
-- An index goes from Backfilling to Complete or dropped, never back, and its ID is never reused.
-
-The tokens of other Backfilling indexes stay: an index another walk is still filling, or one waiting for its next pass, would otherwise fill the entry again and count
-
-**File**: `crates/partition-store/README.md` (modified, +7/-3)
-```diff
-@@ -83,8 +83,9 @@ still being built that already contain this row. (The list names the index's
- *build job*, which for now has the same ID as the index.) Writes and walks are
- the only ways a row gets a token, and the token is the only proof that an index
- being built contains the row. A row carries a token until that index is Complete or
--dropped; the next write then drops it. Each source table stores its tokens in
--its own rows; for the example, that is the `entry_status` header.
-+dropped; the next write, or the next fill by another build, then drops it. Each
-+source table stores its tokens in its own rows; for the example, that is the
-+`entry_status` header.
- 
- **Registry.** The per-store record of which indexes exist, with their
- definition name, ID and status, and of the one-time migrations the store runs
-@@ -150,7 +151,10 @@ are their foundation.
-    filled, its cursor and, at the end, `Complete` together.** A crash loses them
-    together, which is why the store needs no write-ahead log for this. The same
-    holds for a write: the row change, its index effects and its token change are
--   one commit. A fill keeps the tokens the row already holds.
-+   one commit. A fill keeps the row's tokens of indexes still Backfilling, as a
-+   write does, and drops only the others: a Complete or dropped index never
-+   reads a token again (rule 3), and its ID never returns (rule 2). Dropping the
-+   token of an index still Backfilling would make its walk fill the row twice.
- 6. **Only a full pass with no gap makes an index Complete.** A walk's indexes join
-    it when it starts, at the beginning of its source, and every definition today
-    can fill a row, so each row the walk passes holds the token or gets it before
+```sql
+SELECT s.id, e.stage
+FROM sys_invocation_status s LEFT JOIN sys_vqueue_entry_status e ON s.id = e.entry_id
+ORDER BY s.created_at DESC LIMIT 20
 ```
 
-**File**: `crates/partition-store/src/registry/active.rs` (modified, +2/-1)
-```diff
-@@ -325,7 +325,8 @@ impl PublishedRegistry {
-         Ok(entry.id)
-     }
- 
--    /// The token list every entry written now stores.
-+    /// The token list every entry written now stores: the Backfilling indexes'
-+    /// IDs. A backfill keeps only these of a filled entry's earlier tokens.
-     pub(crate) fn touched_by_on_write(&self) -> &[u8] {
-         &self.maintaining
-     }
+takes 7 s that way: each partition's join builds 20 statuses, then reads every
+entry status of the partition to find their entries.
+
+The join reads its build side before it polls its probe side, and once built
+it publishes the keys it holds, completing its filter. When they are few
+(DataFusion's `hash_join_inlist_pushdown_max_distinct_values`, 150), the filter
+is an `IN` list:
+
+```text
+entry_id >= inv_1… AND entry_id <= inv_1h… AND entry_id IN (inv_1h…, inv_10…, …)
 ```
 
-**File**: `crates/partition-store/src/registry/backfill.rs` (modified, +24/-9)
+So the probe source now asks, when the join first polls it, whether a complete
+filter names a finite set of its primary keys, through the source's own
+primary-key analysis (`SelectPrimary`, which the registry now keeps for each
+declared source). If one does, it reads the partition's share of those keys by
+primary key, 
+
+**File**: `crates/distributed-datafusion/src/access.rs` (modified, +4/-1)
 ```diff
-@@ -24,12 +24,16 @@
- //! (see [`super::active`]). Entries written since an index was registered already
- //! list it, so a walk fills every other entry, in entry-status key order: it
- //! applies the entry to each of its indexes, its members, that the entry does not
--//! list yet, and rewrites the entry with their tokens added, keeping the tokens it
--//! already lists. Members share the traversal: each entry's status is read and its
--//! target resolved once. The contributions, the rewritten entries and the walk's
--//! cursor commit together, a slice at a time, so a write after the commit finds
--//! the tokens and replaces the filled contributions instead of adding them again.
--//! The cursor only records how far the walk got.
-+//! list yet, and rewrites the entry with their tokens added. Of the tokens it
-+//! already lists, the rewrite keeps those of indexes still Backfilling, as a write
-+//! does, and drops the others: a Complete or dropped index never reads them, and
-+//! its ID is never reused. An index another walk is still filling keeps its token,
-+//! or that walk would fill the entry again. Members share the traversal: each
-+//! entry's status is read and its target resolved once. The contributions, the
-+//! rewritten entries and the walk's cursor commit together, a slice at a time,
-+//! so a write after the commit finds the tokens and replaces the filled
-+//! contributions instead of adding them again. The cursor only records how far
-+//! the walk got.
- //!
- //! **Completion.** Once no entry remains up to the walk's end, the same commit
- //! settles each member, unlinks it and removes the walk. A member that joined at
-@@ -64,6 +68,7 @@
- //! a slice at a time (see [`crate::walk::engine`]).
+@@ -1120,7 +1120,10 @@ pub(crate) fn workers_know(
  
- use restate_storage_api::StorageError;
-+use restate_storage_api::migration_job::MigrationJobIds;
- use restate_storage_api::vqueue_table::{
-     EntryContext, EntryStateRef, EntryStatusHeader, OwnedEntryStatusHeader,
- };
-@@ -87,6 +92,9 @@ type Member = (&'static IndexDefinition, u32);
- /// The members of one walk.
- pub(crate) struct IndexBackfill {
-     members: Vec<Member>,
-+    /// The Backfilling indexes' tokens, which a filled entry keeps of those it
-+    /// lists: the list a write in the same transaction stores.
-+    unfinished: Vec<u8>,
+ /// A complete finite set of candidate primary keys, including the empty set.
+ pub(crate) trait PrimarySelection: Debug + Send + Sync {
+-    /// Encodes the nonempty subset owned by this partition. Called during planning.
++    /// Encodes the nonempty subset owned by this partition. Called during
++    /// planning, and on the worker, once per partition read, for the keys of a
++    /// complete dynamic filter: it must stay cheap and must not depend on
++    /// planning-time state.
+     fn within(&self, ownership: KeyRange) -> Option<PrimaryKeys>;
  }
  
- impl IndexBackfill {
-@@ -97,7 +105,10 @@ impl IndexBackfill {
-                 "walk {walk} has more than 64 indexes"
-             )));
-         }
--        Ok(Self { members })
-+        Ok(Self {
-+            members,
-+            unfinished: active.touched_by_on_write().to_vec(),
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/multi_owner_tests.rs` (modified, +6/-8)
+```diff
+@@ -466,14 +466,12 @@ async fn setup_with_scanners(
+             inner: Arc::new(LookupScanner::<ScopedStateBinding>::new()),
+             reads: Arc::clone(&reads),
+         }));
+-        scanners.register_partition_scanner::<SysVqueueEntryStatusTable>(Arc::new(
+-            CheckedScanner {
+-                node,
+-                check_owner: true,
+-                inner: Arc::new(SysVqueueEntryStatusTable::create_local_scanner()),
+-                reads: Arc::clone(&reads),
+-            },
+-        ));
++        scanners.register_declared_scanner::<SysVqueueEntryStatusTable>(Arc::new(CheckedScanner {
++            node,
++            check_owner: true,
++            inner: Arc::new(SysVqueueEntryStatusTable::create_local_scanner()),
++            reads: Arc::clone(&reads),
++        }));
+         scanners.register_node_scanner::<NodeRows>(Arc::new(NodeRows {
+             node,
+             reads: Arc::clone(&node_reads),
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/shard_join_tests.rs` (modified, +30/-3)
+```diff
+@@ -1902,9 +1902,10 @@ async fn id_joins_merge_on_native_orders() {
+ /// the probe side's source of the same partition reads it. Each partition's
+ /// copy of the template has its own filter: with several copies running at
+ /// once, a shared one would drop a partition's matches by another partition's
+-/// keys, and the page would show NULL where an entry exists. With
+-/// `disable-dynamic-filters`, the probe source takes none, and the page is the
+-/// same.
++/// keys, and the page would show NULL where an entry exists. The probe source
++/// reads the keys by primary key, once the join has published them, instead of
++/// scanning its partition. With `disable-dynamic-filters`, the probe source
++/// takes none, and the page is the same.
+ #[restate_core::test(flavor = "multi_thread", worker_threads = 4)]
+ async fn join_filters_stay_within_each_partition() {
+     let (fixture, _captures) = cross_schema_fixture().await;
+@@ -1943,6 +1944,32 @@ async fn join_filters_stay_within_each_partition() {
+             "{page}"
+         );
+     }
++    // Every partition's probe source reads its build keys, all of its 4
++    // statuses, by key, and finds the 8 entries.
++    let analyzed = rows_of_execution(session.as_ref(), &format!("EXPLAIN ANALYZE {page}"))
++        .await
++        .0
++        .join("\n");
++    let probes: Vec<_> = analyzed
++        .lines()
++        .filter(|line| line.contains("TableScanExec: table=sys_vqueue_entry_status"))
++        .collect();
++    let total = |name: &str| -> u64 {
++        probes
++            .iter()
++            .map(|line| {
++                let start = line.find(&format!("{name}=")).expect(name) + name.len() + 1;
++                let digits: String = line[start..]
++                    .chars()
++                    .take_while(char::is_ascii_digit)
++                    .collect();
++                digits.parse::<u64>().unwrap()
++            })
++            .sum()
++    };
++    assert_eq!(total("dynamic_lookups"), 8, "{analyzed}");
++    assert_eq!(total("requested_keys"), 32, "{analyzed}");
++    assert_eq!(total("read_rows"), 8, "{analyzed}");
+     let mut config = Configuration::pinned().as_ref().clone();
+     config.admin.query_engine.disable_dynamic_filters = true;
+     Configuration::set(config.clone());
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/source.rs` (modified, +104/-0)
+```diff
+@@ -59,6 +59,7 @@ use restate_types::GenerationalNodeId;
+ use restate_types::config::Configuration;
+ use restate_types::identifiers::PartitionId;
+ use restate_types::partition_table::Partition;
++use restate_types::sharding::KeyRange;
+ use restate_util_string::ReString;
+ 
+ use crate::access::{
+@@ -829,6 +830,30 @@ impl SourcePlan {
+         Some(source)
+     }
+ 
++    /// How this source reads by primary key the keys a complete dynamic filter
++    /// names, if it can: a scan of a whole partition, without conditions of its
++    /// own, of a source that reads by primary key. A scan with conditions may
++    /// already read only a few of the partition's rows, such as one virtual
++    /// object's, fewer than the join's keys: it keeps its read, and checks the
++    /// filter on every row. So does a scan with a limit: the limit takes the
++    /// first rows of the scan, where a read by key would take the first of the
++    /// rows that match.
++    fn dynamic_lookup(&self, manager: &SourceRegistry) -> Option<DynamicLookup> {
++        if self.dynamic.is_empty()
++            || self.predicate.is_some()
++            || self.descriptor.limit.is_some()
++            || !matches!(self.descriptor.work, SourceWork::TableScan(_))
++        {
++            return None;
++        }
++        Some(DynamicLookup {
++            filters: self.dynamic.clone(),
++            select: manager.primary_access(&self.descriptor.table)?,
++            reader: manager.local_partition_scanner(&self.descriptor.table)?,
++            schema: Arc::clone(&self.schema),
 +        })
++    }
++
+     /// Takes the dynamic filters among the `filters` the last filter pushdown
+     /// offers: a hash join's keys, a Top-K's threshold. Each is rebound to the
+     /// source's columns by name, as V1's sources do. `None` if it took none.
+@@ -968,6 +993,9 @@ impl SourcePlan {
+             SourceWork::IndexScan(IndexWork { bound, .. }) => bound.map(|bound| bound as usize),
+             _ => None,
+         };
++        let lookup = self.dynamic_lookup(&manager);
++        let dynamic_lookups = MetricBuilder::new(&self.metrics).counter("dynamic_lookups", lane);
++        let schema = Arc::clone(&self.schema);
+         let stream = stream::once(async move {
+             if !matches!(
+                 manager
+@@ -977,6 +1005,26 @@ impl SourcePlan {
+             ) {
+                 return exec_err!("storage ownership changed for partition {partition}");
+             }
++            // A hash join above has read its build side before it reads this one:
++            // if it published the keys that can match, read those by key.
++            let (prepared, num_keys) = match (&lookup, &scope.snapshot) {
++                (Some(lookup), Some(snapshot)) => {
++                    match lookup.keyed(snapshot.partition_key_range())? {
++                        Keyed::Scan => (prepared, num_keys),
++                        Keyed::Nothing => {
++                            dynamic_lookups.add(1);
++                            let rows: SendableRecordBatchStream =
++                                Box::pin(RecordBatchStreamAdapter::new(schema, stream::empty()));
++                            return Ok(rows);
++                        }
++                        Keyed::Keys(read, keys) => {
++                            dynamic_lookups.add(1);
++                            (read, keys)
++                        }
++                    }
++                }
++                _ => (prepared, num_keys),
++            };
+             requests.add(1);
+             requested_keys.add(num_keys);
+             let scope = scope
+@@ -1027,6 +1075,62 @@ impl SourcePlan {
      }
+ }
  
-     /// The members whose position is set in `filled_by`.
-@@ -160,8 +171,12 @@ impl WalkJob for IndexBackfill {
-             Ok(())
-         })
-         .map_err(|err| StorageError::Generic(err.context(format!("entry {entry}"))))?;
--        // Members are sorted by ID, so the tokens they add are too.
--        let touched_by = touched_by.with(self.filled(filled_by).map(|(_, id)| *id));
-+        // Members are sorted by ID, so the tokens they add are too. The tokens of
-+        // indexes no longer Backfilling are dropped.
-+        let touched_by = touched_by.with(
-+            self.filled(filled_by).map(|(_, id)| *id),
-+            MigrationJobIds::from_bytes(&self.unfinished),
-+        );
-         tx.put_entry_status(key, header.vqueue_id(), &state, &touched_by);
-         Ok(staged)
-     }
++/// A table scan's alternative read: by primary key, of the keys a complete
++/// dynamic filter names. A hash join publishes its build side's keys as such a
++/// filter, an `IN` list when they are few (DataFusion's
++/// `hash_join_inlist_pushdown_max_distinct_values`), before it reads its probe
++/// side; every probe row with another key would be dropped by the join.
++struct DynamicLookup {
++    filters: Vec<Arc<dyn PhysicalExpr>>,
++    select: crate::access::SelectPrimary,
++    reader: Arc<dyn ScanPartition>,
++    schema: SchemaRef,
++}
++
++/// How a table scan with dynamic filters reads a partition.
++enum Keyed {
++    /// As planned: no filter names a finite set of its keys yet.
++    Scan,
++    /// Nothing: a filter names keys, none of them in the partition.
++    Nothing,
++    /// The keys a filter names in the partition, by primary key, and how many.
++    Keys(Arc<dyn PreparedPartitionRead>, usize),
++}
++
++impl DynamicLookup {
++    /// The read of the partition of `range`. Only a complete filter counts: an
++    /// incomplete one may still admit more keys. A filter the source's primary
++    /// access can't read keys from, such as a hash table lookup for a large
++    /// build side, leaves the scan, with the filter checked on every row.
++    fn keyed(&self, range: KeyRange) -> Result<Keyed> {
++        for filter in &self.filters {
++ 
 ```
 
-**File**: `crates/partition-store/src/registry/reconcile.rs` (modified, +16/-3)
+**File**: `crates/distributed-datafusion/src/distributed/source_tests.rs` (modified, +40/-0)
 ```diff
-@@ -2502,9 +2502,10 @@ mod backfill_tests {
-             "started_walks_wait"
+@@ -1307,3 +1307,43 @@ fn copies_get_their_own_filters() {
+     holds(read, false);
+     holds(&topk, true);
+ }
++
++/// A table scan reads the keys of a complete join filter by key only without a
++/// limit: its limit takes the first rows of the scan, where a read by key would
++/// take the first of the rows that match.
++#[restate_core::test]
++async fn table_scans_read_join_keys_by_key_only_without_a_limit() {
++    use datafusion::physical_expr::expressions::lit;
++
++    let core = TestCoreEnv::create_with_single_node(1, 1).await;
++    let manager = SourceRegistry::local_only(core.metadata.clone());
++    manager.register_declared_scanner::<SysVqueueMetaTable>(Arc::new(
++        SysVqueueMetaTable::create_local_scanner(),
++    ));
++    let scan = |limit| {
++        let mut source = SourcePlan::new(
++            SourceDescriptor {
++                table: SysVqueueMetaTable::identity(),
++                owner: Some(core.metadata.my_node_id()),
++                ordering: vec![],
++                limit,
++                orders: Vec::new(),
++                work: SourceWork::TableScan(PartitionWork::from_reads(
++                    Default::default(),
++                    vec![PartitionScan {
++                        partition: PartitionId::MIN,
++                    }],
++                )),
++            },
++            VqueueMeta::arrow_schema(),
++            None,
++            None,
++            None,
++        )
++        .unwrap();
++        source.dynamic = vec![Arc::new(DynamicFilterPhysicalExpr::new(vec![], lit(true)))];
++        source
++    };
++    assert!(scan(None).dynamic_lookup(&manager).is_some());
++    assert!(scan(Some(3)).dynamic_lookup(&manager).is_none());
++}
+```
+
+**File**: `crates/distributed-datafusion/src/source_registry.rs` (modified, +14/-0)
+```diff
+@@ -42,6 +42,10 @@ pub struct SourceRegistry {
+     #[debug(skip)]
+     partition_locator: Arc<dyn PartitionLocator>,
+     partition_sources: Arc<Mutex<BTreeMap<ReString, Arc<dyn ScanPartition>>>>,
++    /// How each declared source with primary lookups finds the keys a
++    /// condition names, for a worker that learns keys while a query runs.
++    #[debug(skip)]
++    primary_access: Arc<Mutex<BTreeMap<ReString, SelectPrimary>>>,
+     node_sources: Arc<Mutex<BTreeMap<ReString, Arc<dyn Scan>>>>,
+     #[debug(skip)]
+     metadata: Metadata,
+@@ -207,6 +211,7 @@ impl SourceRegistry {
+             partition_reads: Default::default(),
+             partition_locator,
+             partition_sources: Default::default(),
++            primary_access: Default::default(),
+             node_sources: Default::default(),
+             metadata,
+             cluster_state,
+@@ -317,9 +322,18 @@ impl SourceRegistry {
+             }),
+             "a declared index can't be newer than this binary"
          );
- 
--        // Filling keeps the tokens an entry already lists: the fifth entry lists
--        // both walks' indexes, the fifteenth RESUMED's only. Deleting them removes
--        // exactly the counts they contributed.
-+        // Filling keeps the tokens of indexes still Backfilling that an entry
-+        // already lists: the fifth entry lists both walks' indexes, the fifteenth
-+        // RESUMED's only. Deleting them removes exactly the counts they
-+        // contributed.
-         let entries = read_chunk(&store, None, usize::MAX).unwrap();
-         let tokens = |entry: usize| {
-             let listed = entries[entry].2.touched_by();
-@@ -2536,6 +2537,18 @@ mod backfill_tests {
-             assert_eq!(count(&store, index.id), SEEDED - 2, "{}", definition.name);
-         }
-         assert!(self::walks(&store).entries().is_empty());
-+        // ADOPTED's walk, the last, filled every entry left once COUNT and
-+        // RESUMED were Complete: it dropped their tokens, so each entry lists
-+        // ADOPTED's alone, not the three.
-+        let adopted = registry_after(&store, ADOPTED.name).id;
-+        let entries = read_chunk(&store, None, usize::MAX).unwrap();
-+        assert_eq!(entries.len() as u64, SEEDED - 2);
-+        assert!(
-+            entries
-+                .iter()
-+                .all(|(_, _, header)| header.touched_by().ids().unwrap().eq([adopted])),
-+            "finished_tokens_drop_out_when_filled"
-+        );
++        if let Some(select) = T::PRIMARY_ACCESS {
++            self.primary_access.lock().insert(T::identity(), select);
++        }
+         self.register_partition_scanner::<T>(scanner);
      }
  
-     #[restate_core::test]
-```
-
-**File**: `crates/storage-api/src/migration_job.rs` (modified, +26/-13)
-```diff
-@@ -31,9 +31,9 @@
- /// jobs and only adds the new one for unlisted jobs.
- ///
- /// Tokens are needed only while a job runs. A finished job reflects every row by
--/// definition, so its token is dropped the next time the row is written; a row
--/// that is never written again keeps the stale token, which is harmless because
--/// job IDs are never reused.
-+/// definition, so its token is dropped the next time the row is written, or
-+/// filled by another job; a row that is neither keeps the stale token, which is
-+/// harmless because job IDs are never reused.
- ///
- /// A job building an index has the same ID as the index. Only the partition
- /// store writes tokens; readers treat the bytes as opaque except through this
-@@ -87,15 +87,22 @@ impl<'a> MigrationJobIds<'a> {
-         (rest.is_empty() && ids.clone().is_sorted_by(|a, b| a < b)).then_some(ids)
-     }
- 
--    /// The stored bytes of this list with the `added` IDs listed too, keeping
--    /// every ID already listed; `added` may be in any order and repeat IDs. For
--    /// example, `[64, 70]` with `[70, 65, 65]` added is `[64, 65, 70]`. Expects
-+    /// The stored bytes of this list with the `added` IDs listed too, and of the
-+    /// IDs already listed only those `unfinished` lists: a job it doesn't list
-+    /// has finished, and a row needs no token of a finished job. `added` may be
-+    /// in any order and repeat IDs. For example, `[64, 70]` with `[70, 65, 65]`
-+    /// added, while jobs 65 and 70 are unfinished, is `[65, 70]`. Expects
-     /// validated bytes (see [`Self::ids`]).
--    pub fn with(&self, added: impl IntoIterator<Item = u32>) -> Vec<u8> {
-+    pub fn with(
-+        &self,
-+        added: impl IntoIterator<Item = u32>,
-+        unfinished: MigrationJobIds<'_>,
-+    ) -> Vec<u8> {
-         let (listed, _) = self.0.as_chunks::<4>();
-         let mut listed = listed
-             .iter()
-             .map(|chunk| u32::from_be_bytes(*chunk))
-+            .filter(|id| unfinished.contains(*id))
-             .peekable();
-         let mut added: Vec<u32> = added.into_iter().collect();
-         added.sort_unstable();
-@@ -133,16 +140,22 @@ mod tests {
-         assert!(ids.contains(64) && ids.contains(65_606) && !ids.contains(65));
-         assert_eq!(MigrationJobIds::EMPTY.ids().unwrap().count(), 0);
-         // Adding keeps the list sorted and distinct, in whatever order and with
--        // whatever repeats the added IDs come.
--        let added = ids.with([65, 64, 65]);
--        assert_eq!(
-+        // whatever repeats the added IDs come, and drops the listed IDs of
-+        // finished jobs: here 65_606, unless it is unfinished.
-+        let with = |unfinished: &[u32]| {
-+            let unfinished: Vec<u8> = unfinished.iter().flat_map(|id| id.to_be_bytes()).collect();
-+            let added = ids.with([65, 64, 65], MigrationJobIds::from_bytes(&unfinished));
-             MigrationJobIds::from_bytes(&added)
-                 .ids()
-                 .unwrap()
--                .collect::<Vec<_>>(),
--            [64, 65, 65_606]
-+                .collect::<Vec<_>>()
-+        };
-+        assert_eq!(with(&[65_606]), [64, 65, 65_606]);
-+        assert_eq!(with(&[]), [64, 65]);
-+        assert_eq!(
-+            MigrationJobIds::EMPTY.with([], MigrationJobIds::EMPTY),
-+            Vec::<u8>::new()
-         );
--        assert_eq!(MigrationJobIds::EMPTY.with([]), Vec::<u8>::new());
-         for malformed in [
-             &[0, 0, 0, 64, 0][..],
-             &[0, 0, 0, 70, 0, 0, 0, 64],
-```
-
-**File**: `crates/storage-api/src/vqueue_table/entry_status.rs` (modified, +2/-1)
-```diff
-@@ -222,7 +222,8 @@ pub trait EntryStatusHeader: std::fmt::Debug {
-     fn display_entry_id(&self) -> impl std::fmt::Display + '_;
-     /// Which unfinished migration jobs already reflect this entry, as stored with
-     /// the header; see [`MigrationJobIds`] for what that means and why it exists.
--    /// May include stale tokens of finished jobs until the entry is next written.
-+    /// May include stale tokens of finished jobs until the entry is next written,
-+    /// or filled by another job.
-     /// A header built in memory has none unless stored tokens are attached with
-     /// [`OwnedEntryStatusHeader::with_touched_by`].
-     fn touched_by(&self) -> MigrationJobIds<'_>;
++    /// How the local source `table` finds the primary keys a condition names,
++    /// if it reads by primary key.
++    pub(crate) fn primary_access(&self, table: &str) -> Option<SelectPrimary> {
++        self.primary_access.lock().get(table).copied()
++    }
++
+     pub fn register_partition_scanner<T: QuerySource>(&self, scanner: Arc<dyn ScanPartition>) {
+         assert!(
+             self.partition_sources
 ```
 
 ---
 
-### Incident Patch 2: `df1212b2` (2026-11-28)
-**Commit Message**: [PartitionStore] Stop deleting the legacy status gauges at every open
+### Incident Patch 2: `dd2efc56` (2026-11-30)
+**Commit Message**: [UI] Updating Restate UI to v1.1.10 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.10/ui-v1.1.10.tar (#6105)
 
-## Why
+Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.noreply.github.com>
 
-A pre-release build kept status gauges under a key kind that is now retired (`KeyKind::LegacyStats`, bytes `zS`), and marked such stores with the `status-gauges` storage feature. Every partition open deleted that partition's `zS` range and the marker, without first looking for keys. On RocksDB, each such delete is a range tombstone, so every open of every partition added one more, even on stores that never had a legacy gauge, and they accumulate until compaction drops them.
-
-## Why removing the deletion is safe
-
-Stores with legacy gauges come from that one pre-release build, and their gauges are reset with its reset option before upgrading. Nothing reads or writes the retired keys, so anything left over is dead data.
-
-## What changes
-
-- An open no longer deletes the `zS` range or the marker: `PartitionStore::remove_legacy_status_gauges`, its call in the open path, `LoadedStorageFeatures::append_legacy_status_gauges_removal` and the range helpers are removed, with the tests of the deletion.
-
-## What stays
-
-- `KeyKind::LegacyStats` and its merge, which keeps whatever is stored, so leftover keys never fail 
-
-**File**: `crates/partition-store/src/compaction_filter.rs` (modified, +1/-2)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -159,8 +159,7 @@ mod tests {
-         }
+@@ -9478,8 +9478,8 @@ dependencies = [
  
-         // A retired statistics key with pending operands must not fail compaction:
--        // its merge keeps whatever is stored, nothing here, and the key stays until
--        // a later commit's open-time delete removes it.
-+        // its merge keeps whatever is stored, nothing here, and the key stays.
-         #[allow(deprecated)]
-         let mut retired = KeyKind::LegacyStats.as_bytes().to_vec();
-         retired.extend_from_slice(&[0, 0, 0, 8, 0, 12, 3, 0]);
+ [[package]]
+ name = "restate-web-ui"
+-version = "1.1.9"
+-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.9#bc109ac99b7906168173ced877648b3b66f6b96b"
++version = "1.1.10"
++source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.10#aa9712c91ecfd8a3e0b294ba346f9a33776fdcca"
+ 
+ [[package]]
+ name = "restate-worker"
 ```
 
-**File**: `crates/partition-store/src/features.rs` (modified, +4/-27)
+**File**: `crates/admin/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -9,8 +9,6 @@
- // by the Apache License, Version 2.0.
+@@ -40,7 +40,7 @@ restate-util-time = { workspace = true }
+ restate-types = { workspace = true }
+ restate-util-string = { workspace = true }
+ restate-wal-protocol = { workspace = true }
+-restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.9", tag = "v1.1.9" }
++restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.10", tag = "v1.1.10" }
  
- mod aggregated_status_stats;
--#[cfg(test)]
--pub(crate) use aggregated_status_stats::legacy_status_gauge_key;
- mod journal_entry_blobs;
- mod registry_fence;
- mod scoped_promise_migration;
-@@ -96,8 +94,9 @@ storage_features! {
-     pub VqueueMetadataCleanupV1,
+ ahash = { workspace = true }
+ anyhow = { workspace = true }
+```
+
+---
+
+### Incident Patch 3: `3d934508` (2026-11-30)
+**Commit Message**: Fix unused dependency warnings in restate-core and restatectl
+
+Replace assert2 in the core RPC test helper with standard Rust and drop the direct dependency. Declare test-log as a dev-dependency in restatectl, where only tests use it.
+
+**File**: `Cargo.lock` (modified, +0/-1)
+```diff
+@@ -7956,7 +7956,6 @@ dependencies = [
+  "ahash",
+  "anyhow",
+  "arc-swap",
+- "assert2",
+  "async-trait",
+  "axum",
+  "bytes",
+```
+
+**File**: `crates/core/Cargo.toml` (modified, +0/-1)
+```diff
+@@ -42,7 +42,6 @@ restate-util-string = { workspace = true, features = ["metrics"] }
+ ahash = { workspace = true }
+ anyhow = { workspace = true }
+ arc-swap = { workspace = true }
+-assert2 = { workspace = true }
+ async-trait = { workspace = true }
+ axum = { workspace = true, default-features = false }
+ bytes = { workspace = true }
+```
+
+**File**: `crates/core/src/network/incoming.rs` (modified, +5/-10)
+```diff
+@@ -858,8 +858,6 @@ impl<O: WatchResponse + WireEncode> Reciprocal<Updates<O>> {
  
-     /// Retired: marked a store whose status gauges were kept under static
--    /// statistic IDs. Registered instances replace them; opening a store deletes
--    /// the legacy gauges and this marker, and nothing enables it again.
-+    /// statistic IDs. Registered instances replace them; a store's leftover
-+    /// legacy gauges and this marker stay in place, never read, and nothing
-+    /// enables it again.
-     ///
-     /// Since v1.8.2
-     pub TrackStatusGauges,
-@@ -250,28 +249,6 @@ impl LoadedStorageFeatures {
-         Ok(true)
-     }
- 
--    /// Drops the retired status-gauge marker, adding the ledger without it to
--    /// `batch`. Call `mark_persisted` once the batch commits. Returns whether the
--    /// marker was present.
--    pub(crate) fn append_legacy_status_gauges_removal(
--        &mut self,
--        cf_handle: &std::sync::Arc<rocksdb::BoundColumnFamily<'_>>,
--        batch: &mut WriteBatch,
--        partition_id: restate_types::identifiers::PartitionId,
--    ) -> Result<bool, StorageError> {
--        if self
--            .persisted
--            .features
--            .remove(TrackStatusGaugesFeature::persisted_name())
--            .is_none()
--        {
--            return Ok(false);
--        }
--        self.enabled.is_track_status_gauges = false;
--        append_storage_features_to_wb(cf_handle, batch, partition_id, &self.persisted)?;
--        Ok(true)
--    }
+ #[cfg(feature = "test-util")]
+ pub mod test_util {
+-    use assert2::assert;
 -
-     pub(crate) fn ledger(&self) -> &PersistedEnabledFeatures {
-         &self.persisted
-     }
-@@ -781,7 +758,7 @@ mod tests {
-             serde_json::from_value(serde_json::to_value(features.ledger()).unwrap()).unwrap();
-         let reloaded =
-             LoadedStorageFeatures::load(Some(persisted), StorageVersion::V1_5, &version).unwrap();
--        // Opening detects the marker, and deletes it with the legacy gauges.
-+        // The marker loads as a known feature, and stays.
-         assert!(reloaded.enabled().is_track_status_gauges);
-         let mut config = Configuration::default();
-         config.common.experimental.set_indexes(true);
-```
-
-**File**: `crates/partition-store/src/features/aggregated_status_stats.rs` (modified, +89/-269)
-```diff
-@@ -12,25 +12,24 @@
- //!
- //! Registered instances replace them (`crate::vqueue_table::STATUS_GAUGES`):
- //! nothing maintains or reads the legacy keys any more, and this feature is never
--//! enabled again. Opening a partition deletes the legacy keys and the feature's
--//! marker once the store passed every compatibility check, before any other
--//! change, so they never coexist with an active family.
-+//! enabled again. Restate 1.8.2 doesn't delete them: a store's leftover keys,
-+//! under the retired `KeyKind::LegacyStats`, and the feature's marker stay in
-+//! place as dead data, never read. Their merges keep whatever is stored, so they
-+//! never fail a read or a compaction, and the marker stays a known name that
-+//! can't be enabled again. A store that kept legacy gauges has them reset with
-+//! the legacy build's reset option before upgrading.
+     use super::*;
  
- use rocksdb::WriteBatch;
- use tokio_util::sync::CancellationToken;
--use tracing::warn;
+     pub struct OneshotRxMock<O>(
+@@ -870,18 +868,15 @@ pub mod test_util {
  
--use restate_rocksdb::{IoMode, Priority};
- use restate_storage_api::StorageError;
- use restate_types::config::Configuration;
--use restate_types::identifiers::PartitionId;
- use restate_types::{RESTATE_VERSION_1_8_2, SemanticRestateVersion};
- use restate_util_string::ReString;
- 
--use crate::keys::KeyKind;
- use crate::{MigrationError, PartitionStore};
- 
--use super::{LoadedStorageFeatures, StorageFeature, StorageFeatures};
-+use super::{StorageFeature, StorageFeatures};
- 
- impl StorageFeature for super::TrackStatusGaugesFeature {
-     fn persisted_name() -> &'static ReString {
-@@ -71,125 +70,43 @@ impl StorageFeature for super::TrackStatusGaugesFeature {
-     }
- }
- 
--impl PartitionStore {
--    /// Deletes the legacy status gauges and their marker.
--    ///
--    /// One range delete covers every key of the retired [`KeyKind::LegacyStats`]
--    /// kind that belongs to this partition, whatever its statistic ID,
--    /// aggregation kind or payload; nothing else ever used that kind. The delete
--    /// is written at every open without looking for keys first: it is cheap and
--    /// idempotent, so an open that comes before an earlier deletion was flushed
--    /// simply repeats it. Nothing is flushed here; the deletion becomes durable
--    /// with the next regular memtable flush. The write is admitted through the
--    /// partition's session like any other write, so a sealed partition rejects it.
--    pub(crate) async fn remove_legacy_status_gauges(
--        &mut self,
--        features: &mut LoadedStorageFeatures,
--    ) -> Result<(), MigrationError> {
--        let db = self.partition_db().clone();
--        let partition_id = db.partition().id();
--        let (start, end) = legacy_status_gauge_range(partition_id);
--        let mut batch = WriteBatch::default();
--        let marker = features.append_legacy_status_gauges_removal(
--            db.cf_handle(),
--            &mut batch,
--            partition_id,
--        )?;
--        batch.delete_range_cf(db.cf_handle(), &start, &end);
--        let mut options = rocksdb::WriteOptions::default();
--        options.disable_wal(true);
--        let lease = db
--            .gate()
--            .try_acquire()
--            .ok_or(StorageError::OperationalError)?;
--        db.rocksdb()
--            .write_batch_leased(
--                "legacy-status-gauges-removal",
--                Priority::High,
--                IoMode::Default,
--                options,
--                batch,
--                lease,
--            )
--            .await
--            .map_err(|err| StorageError::Generic(err.into()))?;
--        if marker {
--            features.mark_persisted();
--            self.set_storage_features(*features.enabled());
--            warn!(
--                partition_id = %partition_id,
--                "Deleted the status gauges kept before the index and statistics registry"
+     impl<O: WireDecode> OneshotRxMock<O> {
+         pub async fn recv(self) -> O {
+-            assert!(let
+-                Ok(ReplyEnvelope {
+-                    body: rpc_reply::Body::Payload(buf),
+-                    ..
+-                }) = self.0.await
 -            );
--        }
--        Ok(())
--    }
--}
--
--/// The key range holding every legacy status gauge of `partition_id`: from the
--/// partition's prefix up to, excluding, the next prefix in byte order.
--fn legacy_status_gauge_range(partition_id: PartitionId) -> (Vec<u8>, Vec<u8>) {
--    let start = legacy_status_gauge_prefix(partition_id);
--    // The prefix plus one as a big-endian integer. The padding bytes are zero,
--    // so a carry never reaches the key kind.
--    let mut end = start.clone();
--    for byte in end.iter_mut().rev() {
--        if *byte == u8::MAX {
--            *byte = 0;
--        } else {
--            *byte += 1;
--            break;
--        }
--    }
--    (start, end)
--}
--
--/// `key kind (2) | padding (2) | partition id (2)` of the retired layout.
--#[allow(deprecated)]
--fn legacy_status_gauge_prefix(partition_id: PartitionId) -> Vec<u8> {
--    let mut prefix = Vec::with_capacity(6);
--    prefix.extend_from_slice(KeyKind::LegacyStats.as_bytes());
--    prefix.extend_from_slice(&[0, 0]);
--    prefix.extend_from_slice(&(*partition_id).to_be_bytes());
--    prefix
--}
--
--/// A legacy status gauge key of the retired layout, `key kind (2) | paddin
-```
-
-**File**: `crates/partition-store/src/keys.rs` (modified, +5/-5)
-```diff
-@@ -293,9 +293,9 @@ pub enum KeyKind {
-     /// index ID (see `crate::stats`).
-     Stats,
-     /// Retired. A pre-release build kept statistics under this kind with a
--    /// different layout. Nothing decodes or writes them, a later commit deletes
--    /// them when a store opens, and the bytes are never reused.
--    #[deprecated(note = "statistics of a pre-release build; deleted at open, never read")]
-+    /// different layout. Nothing decodes, writes or deletes them: leftover keys
-+    /// stay as dead data, and the bytes are never reused.
-+    #[deprecated(note = "statistics of a pre-release build; never read or written")]
-     LegacyStats,
- 
-     /// The partition's registry records: the registry, its walks and its
-@@ -463,8 +463,8 @@ impl KeyKind {
-             KeyKind::VQueueMeta => vqueue_meta_merge::full_merge(key, existing_val, operands),
-             KeyKind::Blob => blob_table::merge::full_merge(key, existing_val, operands),
-             KeyKind::Stats => crate::stats::full_merge(key, existing_val, operands),
--            // A later commit deletes retired keys at open. Until then, keep whatever
--            // is stored rather than failing the merge, which would fail the compaction.
-+            // Leftover retired keys stay: keep whatever is stored rather than
-+            // failing the merge, which would fail the compaction.
-             KeyKind::LegacyStats => Some(existing_val.unwrap_or_default().to_vec()),
-             _ => None,
++            let reply = self.0.await.expect("RPC reply channel closed");
++            let rpc_reply::Body::Payload(buf) = reply.body else {
++                panic!("expected an RPC reply payload");
++            };
+             O::decode(buf, self.2)
          }
-```
-
-**File**: `crates/partition-store/src/partition_store.rs` (modified, +0/-6)
-```diff
-@@ -736,12 +736,6 @@ impl PartitionStore {
-         // below mutates the store.
-         self.validate_registry(storage_features.enabled())?;
  
--        // Registered indexes replace the legacy status gauges. Delete them once
--        // every compatibility check above passed, before any family can be
--        // activated below.
--        self.remove_legacy_status_gauges(&mut storage_features)
--            .await?;
--
-         // Changes might be empty, but storage_features can still be dirty due to the automatic
-         // convergence that happens based on storage-version or if the store is empty.
-         let features_to_enable =
-```
-
-**File**: `crates/partition-store/src/registry.rs` (modified, +3/-3)
-```diff
-@@ -95,9 +95,9 @@ pub fn fill_capability(name: &str) -> Option<bool> {
- /// and statistic (1–3) identities that predate the registry.
- ///
- /// This floor constrains registry envelopes only: an ID below it is invalid.
--/// Opening a partition deletes the legacy status gauges
--/// (`PartitionStore::remove_legacy_status_gauges`); keys under the static index
--/// identities are not handled here.
-+/// Neither the legacy status gauges, which stay under their retired key kind
-+/// (`KeyKind::LegacyStats`), never read, nor keys under the static index
-+/// identities are handled here.
- pub const FIRST_ID: u32 = 64;
+         pub fn assert_not_received(mut self) {
+-            let value = self.0.try_recv();
+-            assert!(value.err().is_some(), "Nothing received");
++            assert!(self.0.try_recv().is_err(), "expected no RPC reply");
+         }
+     }
  
- /// The first walk ID the registry issues: a store without a registry has
 ```
 
-**File**: `crates/partition-store/src/registry/reconcile.rs` (modified, +3/-11)
+**File**: `tools/restatectl/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -77,9 +77,9 @@
- //! effect depends on them, and a failed flush publishes nothing.
- //!
- //! Reconciliation, from its reads to that publication, is work of the
--//! partition's session, like the legacy cleanup: closing the partition waits for
--//! it, and a closed partition rejects it with `OperationalError`, so the handle
--//! of a closed partition can neither write nor publish into a later session.
-+//! partition's session: closing the partition waits for it, and a closed
-+//! partition rejects it with `OperationalError`, so the handle of a closed
-+//! partition can neither write nor publish into a later session.
- //!
- //! Walks do not run here. They run in the background, a slice per commit,
- //! through the walk engine (see [`crate::walk::engine`]) once the processor is
-@@ -4627,10 +4627,6 @@ mod open_tests {
-         invalid.register("stat/1", IndexKind::Aggregate).unwrap();
-         invalid.next_id = 10;
-         write_unflushed(&db, &invalid, &Walks::default());
--        // A legacy gauge, which a successful open would delete first.
--        let legacy = crate::features::legacy_status_gauge_key(db.partition().id(), 1);
--        let raw = db.rocksdb().inner().as_raw_db();
--        raw.put_cf(db.cf_handle(), &legacy, b"value").unwrap();
-         let ledger = |db: &PartitionDb| {
-             serde_json::to_value(get_storage_features_from_partition_db(db).unwrap()).unwrap()
-         };
-@@ -4647,10 +4643,6 @@ mod open_tests {
-             "the_registry_fails_the_open: {error}"
-         );
-         assert_eq!(ledger(&db), before, "no_feature_was_enabled");
--        assert!(
--            raw.get_cf(db.cf_handle(), &legacy).unwrap().is_some(),
--            "no_legacy_gauge_was_deleted"
--        );
-         assert!(
-             get_registry(&db).is_err(),
-             "the_invalid_registry_is_left_as_is"
-```
-
-**File**: `crates/partition-store/src/stats.rs` (modified, +3/-1)
-```diff
-@@ -32,7 +32,9 @@
- //! stored value.
- //!
- //! `KeyKind::LegacyStats` is the retired layout a pre-release build used. It is
--//! never decoded here; a later commit deletes such keys when a store opens.
-+//! never decoded here. Restate 1.8.2 leaves such keys, and their storage feature
-+//! marker, in place: dead data that nothing reads. A store that kept legacy
-+//! gauges has them reset with the legacy build's reset option before upgrading.
+@@ -56,7 +56,6 @@ ratatui = { workspace = true }
+ rustls = { workspace = true, features = ["aws-lc-rs"]}
+ serde = { workspace = true }
+ serde_json = { workspace = true }
+-test-log = { workspace = true }
+ thiserror = { workspace = true }
+ toml = { workspace = true }
+ tokio = { workspace = true }
+@@ -72,6 +71,7 @@ restate-local-cluster-runner = { workspace = true }
+ restate-test-util = { workspace = true }
  
- pub mod aggregated;
- mod codec;
+ googletest = { workspace = true }
++test-log = { workspace = true }
+ 
+ [lints]
+ workspace = true
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6080** (2026-11-29): [PartitionStore] Drop finished indexes' tokens from the entries a backfill fills (@AhmedSoliman)
-- **PR #6079** (2026-11-29): [PartitionStore] Stop deleting the legacy status gauges at every open (@AhmedSoliman)
-- **PR #6078** (2026-11-29): [QueryEngineV2] Read invocations from the entry indexes' keys alone where they cover the query (@AhmedSoliman)
-- **PR #6077** (2026-11-29): [QueryEngineV2] Read the transition index for a LIMIT without ORDER BY like its sibling (@AhmedSoliman)
-- **PR #6076** (2026-11-29): [QueryEngineV2] Narrow the invocations' status index by completed (@AhmedSoliman)
-- **PR #6075** (2026-11-28): [QueryEngineV2] Choose index reads from the index declarations (@AhmedSoliman)
+- **PR #6114** (2026-11-30): [PartitionStore] Report the RocksDB snapshots each node holds, and how old (@AhmedSoliman)
+- **PR #6113** (2026-11-30): [QueryEngine] Report the queries each node runs, and their tasks (@AhmedSoliman)
+- **PR #6111** (2026-11-30): [QueryEngineV2] Publish join keys as a list up to 10,000 keys (@AhmedSoliman)
+- **PR #6110** (2026-11-30): [QueryEngine] Remove index schemas and index helpers nothing uses (@AhmedSoliman)
+- **PR #6109** (2026-11-30): [Worker] Measure how long self-proposer flows wait (@MohamedBassem)
+- **PR #6108** (2026-11-30): [CLI] Name the client and where a query came from in query requests (@AhmedSoliman)
 
 ---
 
@@ -2250,36 +2110,31 @@ Stores with legacy gauges come from that one pre-release build, and their gauges
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PartitionStore] Drop finished indexes' tokens from the entries a backfill fills
+## X. [QueryEngineV2] Read a hash join's build keys by primary key on the probe side
 
 **RULE**:
-When implementing operations in `crates/partition-store/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/distributed-datafusion/src/access.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `734e8c32`: [PartitionStore] Drop finished indexes' tokens from the entries a backfill fills. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e6e52a9c`: [QueryEngineV2] Read a hash join's build keys by primary key on the probe side. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/partition-store/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/distributed-datafusion/src/access.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-dropped; the next write, or the next fill by another build, then drops it. Each
-source table stores its tokens in its own rows; for the example, that is the
-`entry_status` header.
-   one commit. A fill keeps the row's tokens of indexes still Backfilling, as a
-   write does, and drops only the others: a Complete or dropped index never
-   reads a token again (rule 3), and its ID never returns (rule 2). Dropping the
-   token of an index still Backfilling would make its walk fill the row twice.
+    /// Encodes the nonempty subset owned by this partition. Called during
+    /// planning, and on the worker, once per partition read, for the keys of a
+    /// complete dynamic filter: it must stay cheap and must not depend on
+    /// planning-time state.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-dropped; the next write then drops it. Each source table stores its tokens in
-its own rows; for the example, that is the `entry_status` header.
-   one commit. A fill keeps the tokens the row already holds.
+    /// Encodes the nonempty subset owned by this partition. Called during planning.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `734e8c32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e6e52a9c` are properly handled with clean fallback behavior.

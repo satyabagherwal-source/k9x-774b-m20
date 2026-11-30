@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T18:55:56.122Z",
+  "last_updated": "2026-11-30T19:06:13.358Z",
   "directives": [
     {
       "id": "CD-001",
@@ -85273,6 +85273,81 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0B5B47-bump-go-temporal-io-testx-to-774527c2b.md",
       "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-2G75",
+      "directive_title": "[QueryEngineV2] Read a hash join's build keys by primary key on the probe side",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2G75-queryenginev2-read-a-hash-join-s-build-keys-by-primary-key-on-the-probe-side.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-23LB",
+      "directive_title": "update dependency org.apache.maven:maven-model-builder to v3.10.2",
+      "source_repo": "mikepenz/AboutLibraries",
+      "source_commit": "7a0ee93f",
+      "staged_file": "11_INBOX/candidate-directives/CD-23LB-update-dependency-org-apache-maven-maven-model-builder-to-v3-10-2.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-26VN",
+      "directive_title": "add test_only and server_only variants for dev and debug targets",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "03868bb4",
+      "staged_file": "11_INBOX/candidate-directives/CD-26VN-add-test_only-and-server_only-variants-for-dev-and-debug-targets.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-28MD",
+      "directive_title": "bitwise ops with noisy inputs and narrow signed scalars",
+      "source_repo": "zama-ai/tfhe-rs",
+      "source_commit": "1231d188",
+      "staged_file": "11_INBOX/candidate-directives/CD-28MD-bitwise-ops-with-noisy-inputs-and-narrow-signed-scalars.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2C0B",
+      "directive_title": "count insert-path evictions in hard_evictions",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "c95c648b",
+      "staged_file": "11_INBOX/candidate-directives/CD-2C0B-count-insert-path-evictions-in-hard_evictions.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F4C988",
+      "directive_title": "[QueryEngineV2] Read a hash join's build keys by primary key on the probe side",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "restatedev-restate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F4C988--queryenginev2-read-a-hash-join-s-build-.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-2HV2",
+      "directive_title": "deps): update dependency org.apache.maven:maven-model-builder to v3.10.2",
+      "source_repo": "mikepenz-aboutlibraries-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2HV2-deps-update-dependency-org-apache-maven-maven-model-builder-to-v3-10-2.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
     }
   ]
 }
