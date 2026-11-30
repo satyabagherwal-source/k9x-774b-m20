@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `160b6959`  
+> **Source Version**: `fab99625`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T09:17:56.494Z  
+> **Timestamp**: 2026-11-30T18:37:12.364Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T09:17:56.397Z  
+> **Harvest Timestamp**: 2026-11-30T18:37:12.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Per-process network monitoring for your terminal with deep packet inspection. Cross-platform, sandboxed.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5278 stars
+- **Stars / Engagement**: 5277 stars
 
 ---
 
@@ -2530,451 +2530,338 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `160b6959` (2026-11-28)
-**Commit Message**: fix(dpi): drop trailing NULs from the DHCP host name (#760)
+### Incident Patch 1: `fab99625` (2026-11-30)
+**Commit Message**: chore: address pre-release docs, packaging, and tooling findings (#765)
 
-Co-authored-by: JROtto5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +26/-26)
 ```diff
-@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Retire eligible Linux TCP/UDP flows after verified process exit and socket disappearance, including protected processes and sockets present at startup; preserve shared sockets and show cleanup status in Details (#684)
+@@ -12,21 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Update zstd dependencies to patched releases (#701)
+ - Update ctutils to 0.4.4 for RUSTSEC-2026-0385 and replace yanked clipboard-win 5.4.1 with 5.4.3 (#698)
  
- ### Fixed
-+- Drop the trailing NUL that Windows DHCP clients add to the host name option, so DHCP hostnames no longer carry a `\0` into the connection label, Details, filters and JSON output
- - Skip reverse DNS and `/etc/hosts` lookups for unspecified (`0.0.0.0`, `::`) and other special-purpose addresses so DHCP traffic from `0.0.0.0` does not display sinkholed blocklist domains (#757)
- - Keep a STUN `SOFTWARE` value longer than 128 bytes when the 128-byte cap splits a multi-byte UTF-8 character, instead of dropping it
- - Allow pressing `t` directly in `5 Health & Host > Findings` to toggle historic connections immediately (matching the `press t for history` prompt on closed TCP attempts) and show `t history` in the Findings status bar and help overlay
+-### Changed
+-- Redesign `5 Health & Host > Findings` with a structured tree accordion: aligned finding columns with severity icons and status pills, faint tree guide rails (`│ ├─ └─`), a TCP handshake health bar, single-line tabular attempt rows with inline anomalies, aligned `Resets and ICMP` / `Interface drops` / `Capture quality` sub-tables, and full-width row selection highlighting (#748)
+-- Polish Overview and Findings health indicators: keep Overview's TCP handshake summary on one compact line while quiet or healthy, let sidebar DNS/TCP rows jump to Findings, show a tab-bar severity badge and attention counts on `5 Health & Host`, show trailing action chips on linked rows, and share destination ranking and health help between views (#734)
+-- Optimize TCP attempt tracking on steady-state packets: skip mutex locking when no handshakes are pending, reduce lookups, reclaim expired entries before counting capacity omissions, reuse unchanged snapshots with exact expiry deadlines, and select recent issues without sorting all retained attempts (#734)
+-- Update bundled OUI MAC vendor database (#708)
+-- Skip process ownership accounting work on the default packet ingestion path (#721)
+-- Speed up executable-path conversion in headless snapshots while preserving path encoding (#721)
+-- Retain only directory traversal privileges in the Windows sandbox while preserving token groups and integrity level (#721)
+-- Avoid allocating idle rate strings in the UI while preserving rate labels and placeholders (#429)
+-- Reuse unchanged historic headless connection JSON with a bounded cache while preserving full snapshots and late metadata updates (#709)
+-- Share DNS/RTT pending-request bookkeeping, procfs socket parsing, and JSON log construction while preserving protocol and output behavior (#699)
+-- Remove redundant `IngestOutcome` timing fields and the `network::platform` shim; library callers read retained timings from `Connection` and import host lookup from `rustnet_host` (#699)
+-- Run Windows CI tests independently and start DEB installation checks after GNU/Linux builds, preserving all existing checks (#686)
+-- Avoid allocating static Overview titles and expanded process-group connectors on each render (#412)
+-
+ ### Added
+ - Add a per-row 8-second throughput `Trend` sparkline column to the connection tables (individual connections and process-group aggregates), using RX/TX/mixed wave colors with a glyph-only `NO_COLOR` fallback, responsive column hiding, and live byte-delta sampling for per-connection Details traffic graphs (#745)
+ - Add `--rate-unit <bytes|bits>` and `[view] rate_unit` in `config.toml` to display live TUI traffic rates in decimal SI bits (`bps`, `kbps`, `Mbps`, `Gbps`) instead of the default binary IEC bytes (`B/s`, `KiB/s`, `MiB/s`, `GiB/s`) (#755)
+@@ -41,41 +26,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Show inline TCP handshake health and the worst affected destination in Overview, with recovered-anomaly counts and contextual help (#734)
+ - Add headless automation controls, opt-in full metadata and capture accounting, and guarded Linux executable retention (#721)
+ - Add opt-in incremental headless JSONL with sequence checks, bounded baselines, and periodic full snapshots for resynchronization (#719)
+-- Add shared observation windows for network events and interface errors, keeping cumulative totals visible
+-- Show per-resolver DNS health, retries, pending age, selectable 60s/5m/1h/since-startup windows, and 15-minute recent issue evidence in Host
++- Add shared observation windows for network events and interface errors, keeping cumulative totals visible (#693)
++- Show per-resolver DNS health, retries, pending age, selectable 60s/5m/1h/since-startup windows, and 15-minute recent issue evidence in Host (#693)
+ - Log cached local listening/bound port status on incoming new TCP/UDP connections (#682)
+ - Show observed TCP resets and ICMP errors in Health, with sent/received counts and best-effort TCP/UDP error correlation in Details (#683)
+ - Retire observed TCP/UDP flows after confirmed socket disappearance on macOS, Windows, and FreeBSD; keep timeout fallback for incomplete or restricted inventories (#684)
+ - Retire eligible Linux TCP/UDP flows after verified process exit and socket disappearance, including protected processes and sockets present at startup; preserve shared sockets and show cleanup status in Details (#684)
+ - Preserve original HTTP response status tokens in Details and mark malformed values as `invalid format`, without changing protocol detection (#673)
+ 
++### Changed
++- Redesign `5 Health & Host > Findings` with a structured tree accordion: aligned finding columns with severi
 ```
 
-**File**: `crates/rustnet-core/src/network/dpi/dhcp.rs` (modified, +18/-1)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -81,7 +81,10 @@ fn parse_dhcp_options(options: &[u8]) -> Option<(DhcpMessageType, Option<String>
-                 message_type = Some(parse_message_type(opt_data[0]));
-             }
-             DHCP_OPT_HOSTNAME => {
--                if let Ok(name) = std::str::from_utf8(opt_data) {
-+                // RFC 2132 section 2: receivers must drop trailing NULs, which
-+                // Windows clients send on the host name.
-+                let end = opt_data.iter().rposition(|&b| b != 0).map_or(0, |i| i + 1);
-+                if let Ok(name) = std::str::from_utf8(&opt_data[..end]) {
-                     hostname = Some(name.to_string());
-                 }
-             }
-@@ -177,6 +180,20 @@ mod tests {
-         }
-     }
+@@ -178,7 +178,7 @@ disabled-strategies = ["quick-install", "compile"]
+ pkg-fmt = "zip"
  
-+    #[test]
-+    fn test_dhcp_hostname_trailing_nuls_dropped() {
-+        let mac = [0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff];
-+        for (raw, expected) in [
-+            ("DESKTOP-ABC\0", "DESKTOP-ABC"),
-+            ("printer\0\0", "printer"),
-+            ("\0", ""),
-+        ] {
-+            let packet = build_dhcp_packet(3, Some(raw), &mac);
-+            let info = analyze_dhcp(&packet).expect("valid DHCP message");
-+            assert_eq!(info.hostname.as_deref(), Some(expected), "{raw:?}");
-+        }
-+    }
+ # Android releases use static musl binaries labeled by architecture.
+-[package.metadata.binstall.overrides.'cfg(any(target_env = "android", target_env = "androideabi"))']
++[package.metadata.binstall.overrides.'cfg(any(target_os = "android", target_env = "android", target_env = "androideabi"))']
+ pkg-url = "{ repo }/releases/download/v{ version }/rustnet-v{ version }-{ target-arch }-linux-android-musl.tar.gz"
+ bin-dir = "rustnet-v{ version }-{ target-arch }-linux-android-musl/{ bin }"
+ 
+```
+
+**File**: `RELEASE.md` (modified, +4/-3)
+```diff
+@@ -53,7 +53,8 @@ both versions with the version being prepared and its preceding tag.
+ ```bash
+ # Update Cargo.toml [package] version (e.g., version = "1.7.0"), NOT the
+ #   [workspace.package] version unless you intend to bump the library crates.
+-# Update rpm/rustnet.spec Version field (e.g., Version: 1.7.0)
++# Update rpm/rustnet.spec Version field (e.g., Version: 1.7.0) and reset
++#   Release to 1%{?dist} if a prior spec-only rebuild bumped it.
+ 
+ # In CHANGELOG.md:
+ #   1. Rename "## [Unreleased]" to "## [1.7.0] - YYYY-MM-DD" (review/polish the entries)
+@@ -83,7 +84,7 @@ Before committing, update documentation availability notes in every existing tra
+ Locate these notes before each release:
+ 
+ ```bash
+-rg -n 'Release status|发布状态|リリース状況|Documentation version|文档版本|[Uu]nreleased|尚未发布|未リリース|/blob/v[0-9]' README*.md USAGE*.md INSTALL*.md SECURITY*.md ARCHITECTURE*.md
++rg -n 'Release status|发布状态|リリース状況|Documentation version|文档版本|[Uu]nreleased|[Dd]evelopment|尚未发布|未发布|开发版|开发版本|开发中|未リリース|開発版|/blob/v[0-9]' README*.md USAGE*.md INSTALL*.md SECURITY*.md ARCHITECTURE*.md
+ ```
+ 
+ ### 3. Commit Release Changes
+@@ -221,7 +222,7 @@ Before pushing the tag, ensure:
+ - [ ] Pre-release checks pass: `./scripts/pre-release-check.sh x.y.z`
+ - [ ] Test Platform Builds workflow passes for all platforms (including static)
+ - [ ] Binary version updated in `Cargo.toml` `[package]` (not `[workspace.package]` unless bumping the library crates)
+-- [ ] Version number updated in `rpm/rustnet.spec` (line 5: `Version: x.y.z`)
++- [ ] Version number updated in `rpm/rustnet.spec` (line 5: `Version: x.y.z`; line 6: `Release: 1%{?dist}`)
+ - [ ] `Cargo.lock` updated (via `cargo build`)
+ - [ ] `CHANGELOG.md`: `[Unreleased]` renamed to `## [x.y.z] - YYYY-MM-DD`, a fresh empty `[Unreleased]` added, comparison links updated
+ - [ ] Documentation-version labels and release links updated in `README*.md`, `USAGE*.md`, `INSTALL*.md`, `SECURITY*.md`, and `ARCHITECTURE*.md`, preserving language and target file
+```
+
+**File**: `USAGE.ja.md` (modified, +3/-1)
+```diff
+@@ -11,7 +11,7 @@
+ 権限の設定は[インストールガイド（英語）](INSTALL.md)を参照してください。
+ `rustnet` で起動し、必要なら `-i <interface>` でキャプチャ対象を指定します。
+ 
+-- `1`～`5` または Tab / Shift+Tab：Overview、Details、Activity、Graph、Health & Host の切り替え。`Alt+←` / `Alt+→`：表示したタブを戻る／進む。
++- `1`～`5` または Tab / Shift+Tab：Overview、Details、Activity、Graph、Health & Host の切り替え。`Alt+←` / `Alt+→`（macOS 端末の `Option+←` / `Option+→` 向けに `Alt+b` / `Alt+f` も対応）：表示したタブを戻る／進む（未リリース）。
+ - `/`：接続の絞り込み。Enter：選択した接続の詳細。Esc：戻る。
+ - `h`：現在の画面のヘルプ。`q`：終了。
+ 
+@@ -63,6 +63,8 @@ Findings > Resets and ICMP は TCP リセットと ICMPv4/v6 エラーの送信/
+ 対象は到達不能、禁止、パケット過大/フラグメント化要求、時間超過、パラメーター異常です。
+ 起動またはクリア以降の捕獲した通信を集計し、表示フィルターや接続保持期間には依存しません。
+ ファイアウォール判定や OS 全体のカウンターではなく、MTU や traceroute の応答は正常な場合もあります。
++リンクローカル（TTL／ホップ制限 1）の LLMNR TCP 問い合わせに対する一致する相手のリセットは情報として扱い、
++Details と生の RST カウントには残しつつ、TCP 接続試行の障害件数には含めません。
+ 
+ Details > Health は件数と最新エラーのタイプ/コード、報告元、方向、経過時間、取得できた通知 MTU を表示します。
+ 引用された端点で TCP/UDP 接続に対応付け、接続状態や通信量は変更しません。
+```
+
+**File**: `USAGE.md` (modified, +14/-5)
+```diff
+@@ -98,9 +98,15 @@ Options:
+       --no-localhost                     Filter out localhost connections (default: filtered)
+       --show-localhost                   Show localhost connections (overrides default filtering)
+       --headless                         Run without the interactive terminal UI
++      --list-interfaces                  List capture interfaces as JSON and exit without starting capture
++      --stop-on-stdin-close              Stop headless capture when the controlling stdin pipe closes
++      --include-historic                 Include retained closed connections in headless snapshots
++      --headless-details <LEVEL>         Headless detail level: basic or full protocol, health and network metadata
++                                         [default: basic]
++      --capture-accounting               Collect lifetime capture and process-attribution coverage in headless output
+       --duration <SECONDS>               Stop headless monitoring after this many seconds
+-      --output <FORMAT>                  Headless output format: jsonl (stream snapshots) or
+-                                         json (final snapshot)
++      --output <FORMAT>                  Headless output format: jsonl (snapshots), jsonl-delta (incremental),
++                                         or json (final snapshot)
+       --filter <QUERY>                   Filter headless output using the shared connection filter syntax
+   -r, --refresh-interval <MILLISECONDS>  UI and headless snapshot refresh interval in milliseconds
+                                          [default: 500]
+@@ -171,7 +177,7 @@ The headless controls are:
+ 
+ - **`--headless`**: disables terminal setup and reserves stdout for machine-readable records only. Diagnostics go to stderr or configured log files.
+ - **`--duration <SECONDS>`**: stops after a positive whole number of seconds. Without it, monitoring continues until a supported shutdown signal arrives. JSONL also stops when it discovers that its output pipe has closed. Headless shutdown signals are SIGINT, SIGTERM, and SIGHUP on Unix, and Ctrl+C and Ctrl+Break on Windows.
+-- **`--output jsonl|json`**: selects the output shape. JSONL is the default and writes versioned latest-value snapshots, one JSON object per line. Under output backpressure, a stale queued snapshot is replaced by the newest one; consumers can detect skipped `runtime.snapshot_generation` values. After a duration or signal shutdown, JSONL also writes a final terminal record containing the termination reason and shutdown result. JSON waits for shutdown and writes exactly one final versioned record.
++- **`--output jsonl|jsonl-delta|json`**: selects the output shape. JSONL is the default and writes versioned latest-value snapshots, one JSON object per line. Under output backpressure, a stale queued snapshot is replaced by the newest one; consumers can detect skipped `runtime.snapshot_generation` values. After a duration or signal shutdown, JSONL also writes a final terminal record containing the termination reason and shutdown result. `jsonl-delta` (unreleased) opts into schema version 2 incremental updates (see below). JSON waits for shutdown and writes exactly one final versioned record.
+ - **`--filter <QUERY>`**: applies the same connection-filter syntax as the TUI, including fields such as `port:`, `src:`, `dst:`, `sni:`, `process:`, `state:`, and `proto:`, plus `/pattern/` regular expressions.
+ 
+ #### Headless automation (unreleased)
+@@ -551,7 +557,7 @@ rustnet --kubernetes on
+ - `Tab` - Next tab
+ - `Shift+Tab` - Previous tab
+ - `1` / `2` / `3` / `4` / `5` - Jump directly to Overview / Details / Activity / Graph / Health & Host
+-- `Alt+Left` / `Alt+Right` - Go back / forward through the tabs you visited
++- `Alt+Left` / `Alt+Right` (or `Alt+b` / `Alt+f` on macOS terminals where `Option+Left` / `Option+Right` send Esc sequences) - Go back / forward through the tabs you visited (unreleased)
+ - `Enter` - View detailed information about selected connection
+ - `Esc` - Go back to previous view or clear active filter
+ - `h` - Toggle a help overlay containing controls for the active tab
+@@ -1206,7 +1212,10 @@ Findings > Resets and ICMP counts sent/received TCP resets and ICMPv4/v6 errors:
+ prohibited, packet too big/fragmentation needed, time exceeded, and parameter problems.
+ Counts cover captured traffic since startup or clear, independent of display filters
+ and connection retention. They are observations, not firewall verdicts or OS-wide
+-counters; MTU and traceroute messages can be normal.
++counters; MTU and traceroute messages can be normal. A matching peer reset to a
++link-scoped (TTL/hop limit 1) LLMNR TCP lookup is treated as informational: it
++still appears in Details and raw reset counts, while TCP attempt health excludes
++it from failure counts.
+ 
+ Details > Health shows counts and the latest error's type/code, reporter, direction,
+ age, and advertised MTU when available. TCP/UDP correlation uses quoted endpoints
+```
+
+**File**: `USAGE.zh-CN.md` (modified, +13/-6)
+```diff
+@@ -97,8 +97,14 @@ Options:
+       --no-localhost                     过滤掉 localhost 连接（默认：已过滤）
+       --show-localhost                   显示 localhost 连接（覆盖默认过滤）
+       --headless                         不启动交互式终端 UI
++      --list-interfaces                  以 JSON 列出抓包接口并退出，不启动抓包
++      --stop-on-stdin-close              当控制端 stdin 管道关闭时停止无界面抓包
++      --include-historic                 在无界面快照中包含保留的已关闭连接
++      --headless-details <LEVEL>         无界面详细级别：basic 或 full（协议、健康状态与网络元数据）
++                                         [默认：basic]
++      --capture-accounting               在无界面输出中统计累计抓包与进程归属覆盖率
+       --duration <SECONDS>               在指定秒数后停止无界面监控
+-      --output <FORMAT>                  无界面输出格式：jsonl（流式快照）或
++      --output <FORMAT>                  无界面输出格式：jsonl（快照）、jsonl-delta（增量）或
+                                          json（最终快照）
+       --filter <QUERY>                   使用共享的连接过滤语法筛选无界面输出
+   -r, --refresh-interval <MILLISECONDS>  UI 和无界面快照的刷新间隔，单位为毫秒
+@@ -149,8 +155,6 @@ rustnet --headless --duration 60 --output json
+ rustnet --headless --filter 'process:curl app:https'
+ ```
+ 
+-无界面模式的参数如下：
+-
+ 开发中的扩展输出需要显式启用。`--headless-details full` 在每条连接上增加协议、
+ 健康状态、网络、账户名称和生命周期字段，并额外输出顶层 `findings` 诊断报告（包含
+ `summary` 计数以及按五分钟窗口和当前过滤条件评估的结构化 `items` 与有界
+@@ -164,9 +168,11 @@ rustnet --headless --filter 'process:curl app:https'
+ 终态记录也不例外，因此目录服务不会延迟关闭。后续快照可用解析出的名称替换这些 ID。
+ 查询队列和账户缓存均有容量上限。
+ 
++无界面模式的参数如下：
 +
-     #[test]
-     fn test_dhcp_too_short() {
-         let packet = vec![0u8; 100];
+ - **`--headless`**：不设置终端，并确保 stdout 仅包含机器可读记录。诊断信息会写入 stderr 或已配置的日志文件。
+ - **`--duration <SECONDS>`**：在指定的正整数秒数后停止。如果省略，监控会持续到收到支持的关闭信号。JSONL 在发现输出管道已关闭时也会停止。无界面模式在 Unix 上支持 SIGINT、SIGTERM 和 SIGHUP，在 Windows 上支持 Ctrl+C 和 Ctrl+Break。
+-- **`--output jsonl|json`**：选择输出形式。JSONL 是默认格式，以每行一个 JSON 对象的方式写出带版本号的最新值快照。当输出产生背压时，队列中的旧快照会被最新快照替换；使用方可通过不连续的 `runtime.snapshot_generation` 值检测到跳过的快照。由时长或信号触发关闭后，JSONL 还会写出一条最终终止记录，其中包含终止原因和关闭结果。JSON 会等待监控停止，然后仅写出一条带版本号的最终记录。
++- **`--output jsonl|jsonl-delta|json`**：选择输出形式。JSONL 是默认格式，以每行一个 JSON 对象的方式写出带版本号的最新值快照。当输出产生背压时，队列中的旧快照会被最新快照替换；使用方可通过不连续的 `runtime.snapshot_generation` 值检测到跳过的快照。由时长或信号触发关闭后，JSONL 还会写出一条最终终止记录，其中包含终止原因和关闭结果。`jsonl-delta`（未发布）显式启用 schema 版本 2 的增量更新（见下文）。JSON 会等待监控停止，然后仅写出一条带版本号的最终记录。
+ - **`--filter <QUERY>`**：使用与 TUI 相同的连接过滤语法，包括 `port:`、`src:`、`dst:`、`sni:`、`process:`、`state:` 和 `proto:` 等字段，以及 `/pattern/` 正则表达式。
+ 
+ #### 无界面自动化（未发布）
+@@ -532,7 +538,7 @@ rustnet --kubernetes on
+ - `Tab`：下一个标签页
+ - `Shift+Tab`：上一个标签页
+ - `1` / `2` / `3` / `4` / `5`：直接跳转到 概览 / 详情 / 活动 / 图表 / 健康与主机（Health & Host）
+-- `Alt+Left` / `Alt+Right`：在访问过的标签页之间后退 / 前进
++- `Alt+Left` / `Alt+Right`（在将 `Option+Left` / `Option+Right` 发送为 Esc 序列的 macOS 终端中也可使用 `Alt+b` / `Alt+f`）：在访问过的标签页之间后退 / 前进（未发布）
+ - `Enter` —— 查看所选连接的详细信息
+ - `Esc` —— 返回上一个视图或清除活动过滤器
+ - `h`：切换仅包含当前标签页相关操作的帮助浮层
+@@ -1129,7 +1135,8 @@ Linux 在沙箱启用后为未变化的套接字保留启动时缓存的进程
+ Findings > Resets and ICMP 统计 TCP 重置和 ICMPv4/v6 错误的发送/接收数，包括不可达、禁止访问、
+ 数据包过大/需要分片、超时和参数问题。计数覆盖启动或清空以来捕获的流量，
+ 不受显示筛选或连接保留期限影响。这些是观测值，不是防火墙判定或整个系统的计数；
+-MTU 和 traceroute 消息也可能是正常行为。
++MTU 和 traceroute 消息也可能是正常行为。对链路本地（TTL/跳数限制为 1）LLMNR TCP 查询的
++匹配对端重置视为提示信息：Details 和原始重置计数仍会显示该拒绝，但 TCP 连接尝试健康统计不将其计为失败。
+ 
+ Details > Health 显示计数和最近错误的类型/代码、报告地址、方向、距今时间及可用的通告 MTU。
+ 通过引用的端点匹配 TCP/UDP 连接，不改变连接状态或流量总数。
+```
+
+**File**: `debian/control` (modified, +2/-2)
+```diff
+@@ -21,8 +21,8 @@ Package: rustnet
+ Architecture: amd64 arm64 armhf
+ Depends: ${shlibs:Depends},
+          ${misc:Depends},
+-         libpcap0.8,
+-         libelf1
++         libpcap0.8 | libpcap0.8t64,
++         libelf1 | libelf1t64
+ Recommends: libcap2-bin
+ Description: Cross-platform network monitoring terminal UI tool
+  RustNet provides real-time visibility into network connections with
+```
+
+**File**: `rpm/README.md` (modified, +9/-9)
+```diff
+@@ -2,20 +2,20 @@
+ 
+ ## English
+ 
+-The [spec](rustnet.spec) builds the tagged release. RPM release 2 adds a
+-Fedora aarch64 build workaround for libbpf 1.7.0: its private `linux/types.h`
+-lacks the `__s128` and `__u128` types required by Linux 7.3 headers.
+-`LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs only
+-while compiling libbpf-sys, preserving any existing extra flags.
++The [spec](rustnet.spec) builds the tagged release. Starting with `1.7.0-2`, it
++includes a Fedora aarch64 build workaround for libbpf 1.7.0: its private
++`linux/types.h` lacks the `__s128` and `__u128` types required by Linux 7.3
++headers. `LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs
++only while compiling libbpf-sys, preserving any existing extra flags.
+ 
+ Remove the workaround once the release's libbpf-sys dependency includes
+ [upstream fix f90a9c487d75](https://github.com/libbpf/libbpf/commit/f90a9c487d7542d91fa584b83b6a624a4fbeb341).
+ It does not change the RustNet version or disable eBPF.
+ 
+ ## 简体中文
+ 
+-[spec 文件](rustnet.spec) 构建带版本标签的发布源码。RPM release 2 为 Fedora
+-aarch64 添加了 libbpf 1.7.0 的构建兼容措施：其私有 `linux/types.h` 缺少
++[spec 文件](rustnet.spec) 构建带版本标签的发布源码。从 `1.7.0-2` 起，其中包含针对
++Fedora aarch64 的 libbpf 1.7.0 构建兼容措施：其私有 `linux/types.h` 缺少
+ Linux 7.3 头文件所需的 `__s128` 和 `__u128` 类型。通过
+ `LIBBPF_SYS_EXTRA_CFLAGS`，仅在编译 libbpf-sys 时包含与上游一致的类型定义，
+ 并保留已有的额外编译参数。
+@@ -25,8 +25,8 @@ Linux 7.3 头文件所需的 `__s128` 和 `__u128` 类型。通过
+ 
+ ## 日本語
+ 
+-[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。
+-RPM release 2 は Fedora aarch64 向けに libbpf 1.7.0 のビルド互換処理を追加します。
++[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。`1.7.0-2` 以降、
++Fedora aarch64 向けに libbpf 1.7.0 のビルド互換処理を含めています。
+ 同梱の `linux/types.h` には Linux 7.3 のヘッダーが必要とする `__s128` と
+ `__u128` がありません。`LIBBPF_SYS_EXTRA_CFLAGS` で既存の追加フラグを保持し、
+ libbpf-sys のコンパイル時だけ上流と同じ型定義を読み込みます。
 ```
 
 ---
 
-### Incident Patch 2: `a0ccae9f` (2026-11-28)
-**Commit Message**: feat(ui): add per-row throughput trend sparkline column (#745)
+### Incident Patch 2: `df76e4bd` (2026-11-30)
+**Commit Message**: deps: update sha2 to 0.11.3 and rustix to 1.1.6 (#764)
 
-* feat(ui): add per-row throughput trend sparkline column
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `Cargo.lock` (modified, +5/-5)
 ```diff
-@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Add `--rate-unit <bytes|bits>` and `[view] rate_unit` in `config.toml` to display live TUI traffic rates in decimal SI bits (`bps`, `kbps`, `Mbps`, `Gbps`) instead of the default binary IEC bytes (`B/s`, `KiB/s`, `MiB/s`, `GiB/s`)
- - Go back and forward through visited tabs with `Alt+Left` / `Alt+Right`
- - Mirror the Graph tab's RX/TX traffic waves around a shared center time horizon (RX up, TX down), with `m` to toggle back to the split view and `[view] mirrored_traffic_graph` in `config.toml`
-+- Add a per-row 8-second throughput `Trend` sparkline column to the connection tables (individual connections and process-group aggregates), using RX/TX/mixed wave colors with a glyph-only `NO_COLOR` fallback, responsive column hiding, and live byte-delta sampling for per-connection Details traffic graphs
- - Sort findings by severity while preserving the selected finding and evidence position (#734)
- - Align health colors across Findings, Overview, Details and host inventory, and leave zero error counts neutral (#734)
- - Combine Findings, Sockets, Interfaces and DNS resolvers in 5 Health & Host, with a single expandable list, item-by-item navigation and return links (#734)
-```
-
-**File**: `USAGE.ja.md` (modified, +2/-0)
-```diff
-@@ -145,6 +145,8 @@ group_by_process = true
- `[view]` に `mirrored_traffic_graph = false` を指定します。既定値は `true` です。
- Overview で `r` を押すと、グラフのレイアウトを含む表示設定が設定値に戻ります。
+@@ -2554,9 +2554,9 @@ dependencies = [
  
-+**Trend 列（開発版）。** Overview と Details の接続一覧には、直近約 8 秒の通信量が 8 本の棒で表示されます。右端が最新です。RustNet は `--refresh-interval` の設定にかかわらず、毎秒バイト数を読み取ります。プロセスの見出し行では、フィルターに一致するアクティブな接続の値を合算します。棒の高さは送受信速度の合計を表し、行ごとの最大値を基準にします。目盛りの上限は最低 1 KiB/s です。色は受信中心・送信中心・双方向（各方向が 25% 以上）を示し、点は通信がない区間または未計測の区間を示します。履歴行は空欄になり、表の幅が狭いときはこの列が隠れます。
-+
- ## 無画面出力の拡張（開発版）
+ [[package]]
+ name = "rustix"
+-version = "1.1.4"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
++checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+ dependencies = [
+  "bitflags 2.13.2",
+  "errno 0.3.14",
+@@ -2639,7 +2639,7 @@ dependencies = [
+  "rustnet-sandbox",
+  "serde",
+  "serde_json",
+- "sha2 0.11.2",
++ "sha2 0.11.3",
+  "simplelog",
+  "toml",
+  "windows 0.62.2",
+@@ -2792,9 +2792,9 @@ dependencies = [
  
- `--headless-details full` はプロトコル、健全性、ネットワーク、アカウント名、
-```
-
-**File**: `USAGE.md` (modified, +2/-0)
-```diff
-@@ -939,6 +939,8 @@ When grouping is enabled, the connection list shows process groups:
- - Tree-style prefixes (`├─` / `└─`) with the PID (the group header carries the process name)
- - The same columns as the flat view (addresses, state, application, bandwidth)
- 
-+**Trend column (development version).** In Overview and the Details connection strip, the eight bars show about eight seconds of live throughput, newest on the right. Each second, RustNet samples byte counters independently of `--refresh-interval`. A process header sums its matching live connections. Bar height shows the combined receive and send rate relative to that row’s peak, with a minimum scale of 1 KiB/s. Color shows whether traffic in that second is mostly RX, mostly TX, or mixed (both directions at least 25%). A dot marks an idle or unsampled interval. Historic rows are blank, and narrow tables hide the column.
-+
- ### Expanding and Collapsing Groups
- 
- | Key | Action |
-```
-
-**File**: `USAGE.zh-CN.md` (modified, +2/-0)
-```diff
-@@ -840,6 +840,8 @@ RustNet 可以按进程名分组连接，提供聚合视图，让你更容易看
- - 树形前缀（`├─` / `└─`）加 PID（进程名由上方的分组头部承载）
- - 单个连接详情（协议、地址、状态、应用）
- 
-+**Trend 列（开发版）。** 在 Overview 和 Details 的连接列表中，八个柱形显示最近约八秒的实时吞吐量，最新的在右侧。RustNet 每秒采样一次字节计数，不受 `--refresh-interval` 影响。进程分组行汇总符合当前筛选条件的活动连接。柱高表示收发速率之和，按本行峰值缩放，满刻度最低为 1 KiB/s。颜色区分以接收为主、以发送为主或双向混合流量（收发各占至少 25%）。圆点表示空闲或未采样的时段。历史连接的这一列留空，表格较窄时不显示此列。
-+
- ### 展开和折叠分组<a id="expanding-and-collapsing-groups"></a>
- 
- | 按键 | 操作 |
-```
-
-**File**: `crates/rustnet-core/src/network/filter.rs` (modified, +14/-10)
-```diff
-@@ -209,12 +209,17 @@ impl ConnectionFilter {
-     }
- 
-     pub fn matches(&self, connection: &Connection) -> bool {
-+        self.matches_with_service(connection, connection.service_name.as_deref())
-+    }
-+
-+    /// Match a live record with the service label resolved for its table row.
-+    pub fn matches_with_service(&self, connection: &Connection, service: Option<&str>) -> bool {
-         if self.criteria.is_empty() {
-             return true;
-         }
- 
-         self.criteria.iter().all(|criterion| match criterion {
--            FilterCriteria::General(fv) => self.matches_general(connection, fv),
-+            FilterCriteria::General(fv) => self.matches_general(connection, service, fv),
-             FilterCriteria::Port(pm) => {
-                 match_port(connection.local_addr.port(), pm)
-                     || match_port(connection.remote_addr.port(), pm)
-@@ -234,13 +239,7 @@ impl ConnectionFilter {
-                 fv,
-             ),
-             FilterCriteria::Pid(pid) => pid.is_some() && connection.pid == *pid,
--            FilterCriteria::Service(fv) => {
--                if let Some(ref service_name) = connection.service_name {
--                    match_text(service_name, fv)
--                } else {
--                    false
--                }
--            }
-+            FilterCriteria::Service(fv) => service.is_some_and(|name| match_text(name, fv)),
-             FilterCriteria::Sni(fv) => self.matches_sni(connection, fv),
-             FilterCriteria::Application(fv) => self.matches_application(connection, fv),
-             FilterCriteria::State(fv) => match_text(&connection.state(), fv),
-@@ -280,7 +279,12 @@ impl ConnectionFilter {
- 
-     /// General text search across basic connection info, process, service,
-     /// DPI details, the DNS-attributed hostname and ARP vendor names.
--    fn matches_general(&self, connection: &Connection, fv: &FilterValue) -> bool {
-+    fn matches_general(
-+        &self,
-+        connection: &Connection,
-+        service: Option<&str>,
-+        fv: &FilterValue,
-+    ) -> bool {
-         let (arp_sender_vendor, arp_target_vendor) = match connection.protocol_state {
-             ProtocolState::Arp(ref arp_info) => (
-                 arp_info.sender_vendor.as_deref(),
-@@ -296,7 +300,7 @@ impl ConnectionFilter {
-                 fv,
-                 [
-                     connection.process_name.as_deref(),
--                    connection.service_name.as_deref(),
-+                    service,
-                     connection
-                         .attributed_hostname
-                         .as_ref()
-```
-
-**File**: `src/app/sampling.rs` (modified, +60/-32)
-```diff
-@@ -4,6 +4,7 @@
- use anyhow::Result;
- use dashmap::DashMap;
- use log::{debug, info, warn};
-+use rustnet_core::network::filter::ConnectionFilter;
- use std::collections::HashMap;
- use std::sync::atomic::{AtomicU64, Ordering};
- use std::sync::{Arc, RwLock};
-@@ -130,6 +131,12 @@ fn sample_process_activity(
-     });
- }
- 
-+fn lookup_service<'a>(lookup: &'a ServiceLookup, conn: &Connection) -> Option<&'a str> {
-+    lookup
-+        .lookup(conn.remote_addr.port(), conn.protocol)
-+        .or_else(|| lookup.lookup(conn.local_addr.port(), conn.protocol))
-+}
-+
- /// Build the same deterministic, service-enriched connection view used by
- /// interactive and headless frontends. Calling this after workers have joined
- /// captures the fully drained tracker state for final machine output.
-@@ -141,15 +148,7 @@ pub(super) fn build_connection_snapshot(
- ) -> Vec<Connection> {
-     let enrich_and_filter = |connection: &mut Connection| {
-         if connection.service_name.is_none() {
--            if let Some(service) =
--                service_lookup.lookup(connection.remote_addr.port(), connection.protocol)
--            {
--                connection.service_name = Some(service.to_string());
--            } else if let Some(service) =
--                service_lookup.lookup(connection.local_addr.port(), connection.protocol)
--            {
--                connection.service_name = Some(service.to_string());
--            }
-+            connection.service_name = lookup_service(service_lookup, connection).map(str::to_owned);
-         }
-         passes_localhost_filter(connection, filter_localhost)
-     };
-@@ -193,6 +192,36 @@ fn publish_sample_if_current(
- }
- 
- impl App {
-+    /// Visit the live counters with the same visibility and service labels as
-+    /// the connection table, even between publications of its UI snapshot.
-+    /// The boolean argument reports whether the connection matches `query`,
-+    /// so callers can keep per-connection history continuous across filter
-+    /// edits while scoping group aggregates to matching connections.
-+    pub(crate) fn visit_live_connections(
-+        &self,
-+        query: &str,
-+        mut visit: impl FnMut(&Connection, bool),
-+    ) {
-+        let filter = (!query.trim().is_empty()).then(|| ConnectionFilter::parse(query));
-+        let hide_ptr = self.hide_ptr_lookups();
-+        for entry in self.tracker.connections().iter() {
-+            let conn = entry.value();
-+            if !passes_localhost_filter(conn, self.config.filter_localhost)
-+                || (hide_ptr && is_ptr_lookup(conn))
-+            {
-+                continue;
-+            }
-+            let matches_filter = filter.as_ref().is_none_or(|filter| {
-+                let service = conn
-+                    .service_name
-+                    .as_deref()
-+                    .or_else(|| lookup_service(&self.service_lookup, conn));
-+                filter.matches_with_service(conn, service)
-+            });
-+            visit(conn, matches_filter);
-+        }
-+    }
-+
-     pub(super) fn start_snapshot_provider(
-         &mut self,
-         tracker: Arc<ConnectionTracker>,
-@@ -416,6 +445,7 @@ impl App {
-         let mut prev_connections_archived =
-             stats.total_connections_archived.load(Ordering::Relaxed);
-         let mut previous_sample_at = Instant::now();
-+        let mut previous_conn_sample: Option<(Instant, SystemTime)> = None;
- 
-         // Update twice per second for a more responsive graph.
-         spawn_loop(
-@@ -430,30 +460,29 @@ impl App {
-                     .ok()
-                     .and_then(|rates| traffic_rates(&rates, traffic_interface.as_deref()));
- 
--                // Get active connection count from snapshot (excludes
--                // historic) and record per-connection rate samples on
--                // the same cadence as the aggregate history.
-+                let sampled_at = Instant::now();
-+                let wall_now = SystemTime::now();
-+                // Sample per-connection byte deltas directly from live tracker
-+                // counters so short sub-second bursts appear in Details' 60s
-+                // wave graphs rather than flattening to zero.
-+                if let Ok(mut rates) = conn_rate_history.write() {
-+                    for entry in tracker.connections().iter() {
-+                        let conn = entry.value();
-+                        rates.entry(conn.key()).or_default().observe_counters(
-+                            conn,
-+                            sampled_at,
-+                            previous_conn_sample,
-+                            TRAFFIC_HISTORY_CAPACITY,
-+                        );
-+                    }
-+                    rates.retain(|_, history| history.was_sampled_at(sampled_at));
-+                }
-+                previous_conn_sample = Some((sampled_at, wall_now));
-+
-+                // Get active connection count from snapshot (excludes historic).
-                 let connection_count = connections_snapshot
-       
-```
-
-**File**: `src/app/state.rs` (modified, +4/-0)
-```diff
-@@ -1109,6 +1109,10 @@ impl App {
-             history.clear();
-         }
- 
-+        if let Ok(mut rates) = self.conn_rate_history.write() {
-+            rates.clear();
-+        }
-+
-         if let Ok(mut activity) = self.process_activity.write() {
-             activity.clear();
-         }
-```
-
-**File**: `src/app/types.rs` (modified, +127/-3)
-```diff
-@@ -6,7 +6,7 @@ use std::collections::{HashSet, VecDeque};
- use std::fs::File;
- use std::sync::atomic::{AtomicU64, Ordering};
- use std::sync::{Mutex, RwLock};
--use std::time::{Instant, SystemTime};
-+use std::time::{Duration, Instant, SystemTime};
- 
- use crate::network::types::{Connection, GraphScale, GraphScroll, Protocol};
- 
-@@ -367,6 +367,18 @@ impl AppStats {
-     }
- }
- 
-+/// Slack before the previous sample's wall clock when classifying a newly
-+/// observed flow as born during the current interval (capture batches can
-+/// delay committing kernel-timestamped packets by ~100 ms).
-+const CONN_RATE_BIRTH_SLACK: Duration = Duration::from_millis(250);
-+
-+fn per_second_bytes(delta: u64, elapsed_seconds: f64) -> u64 {
-+    if elapsed_seconds < super::MIN_RATE_SAMPLE_SECONDS {
-+        return 0;
-+    }
-+    (delta as f64 / elapsed_seconds).round() as u64
-+}
-+
- /// Ring buffers of per-connection RX/TX rates (bytes/sec), capped at
- /// the same 60-second window as [`TrafficHistory`](crate::network::types::TrafficHistory).
- #[derive(Debug, Clone, Default)]
-@@ -378,14 +390,75 @@ pub struct ConnRateHistory {
-     pub(super) rx_scale: GraphScale,
-     pub(super) tx_scale: GraphScale,
-     generation: Option<SystemTime>,
-+    last_bytes_received: u64,
-+    last_bytes_sent: u64,
-+    last_sampled_at: Option<Instant>,
- }
- 
- impl ConnRateHistory {
-+    /// Record one sample from a live connection's cumulative byte counters.
-+    ///
-+    /// Diffing `bytes_received` / `bytes_sent` directly preserves short
-+    /// sub-second exchanges (such as DNS queries or keepalive pings) that
-+    /// `RateTracker`'s 10-second sliding average zeroes out whenever all
-+    /// packets in the window span `< 1s`.
-+    pub(super) fn observe_counters(
-+        &mut self,
-+        conn: &Connection,
-+        now: Instant,
-+        previous_sample: Option<(Instant, SystemTime)>,
-+        cap: usize,
-+    ) {
-+        if self.generation != Some(conn.created_at) {
-+            *self = Self {
-+                generation: Some(conn.created_at),
-+                ..Self::default()
-+            };
-+        }
-+        let (rx, tx) = match self.last_sampled_at {
-+            Some(prev_at) => {
-+                let elapsed = now.saturating_duration_since(prev_at).as_secs_f64();
-+                let rx_delta = conn.bytes_received.saturating_sub(self.last_bytes_received);
-+                let tx_delta = conn.bytes_sent.saturating_sub(self.last_bytes_sent);
-+                (
-+                    per_second_bytes(rx_delta, elapsed),
-+                    per_second_bytes(tx_delta, elapsed),
-+                )
-+            }
-+            None => {
-+                let born_this_interval = previous_sample.is_some_and(|(_, wall_last)| {
-+                    let cutoff = wall_last
-+                        .checked_sub(CONN_RATE_BIRTH_SLACK)
-+                        .unwrap_or(SystemTime::UNIX_EPOCH);
-+                    conn.created_at > cutoff
-+                });
-+                if born_this_interval && let Some((prev_instant, _)) = previous_sample {
-+                    let elapsed = now.saturating_duration_since(prev_instant).as_secs_f64();
-+                    (
-+                        per_second_bytes(conn.bytes_received, elapsed),
-+                        per_second_bytes(conn.bytes_sent, elapsed),
-+                    )
-+                } else {
-+                    (0, 0)
-+                }
-+            }
-+        };
-+        self.last_bytes_received = conn.bytes_received;
-+        self.last_bytes_sent = conn.bytes_sent;
-+        self.last_sampled_at = Some(now);
-+        self.push_at(now, rx, tx, cap);
-+    }
-+
-+    pub(super) fn was_sampled_at(&self, now: Instant) -> bool {
-+        self.last_sampled_at == Some(now)
-+    }
-+
-     /// Push one sample for the connection generation stamped `created_at`.
-     /// Live connection keys are tuple-only, so a replacement generation reuses
-     /// its predecessor's map entry; a new generation resets the rings (and
-     /// the sticky graph scales) instead of inheriting the old connection's
-     /// graph and ceiling.
-+    #[cfg(test)]
-     pub(super) fn push_for_generation(
-         &mut self,
-         created_at: SystemTime,
-@@ -399,10 +472,15 @@ impl ConnRateHistory {
-                 ..Self::default()
-             };
-         }
--        self.push(rx, tx, cap);
-+        self.push_at(Instant::now(), rx, tx, cap);
-     }
- 
-+    #[cfg(test)]
-     pub(super) fn push(&mut self, rx: u64, tx: u64, cap: usize) {
-+        self.push_at(Instant::now(), rx, tx, cap);
-+    }
-+
-+    fn push_at(&mut self, now: Instant, rx: u64, tx: u64, cap: usize) {
-         if self.rx.len() >= cap {
-             self.rx.pop_front();
-         }
-@@ -412,7 +490,6 @@ impl ConnRateHistory {
-         if self.timestamps.len() >= cap {
-             self.timestamps.pop_front();
-         }
--        let now = Instant::now();
-         self.scroll.record_at(now);
-         self.timestamps.push_back(now);
-         self.rx.push_back(rx);
-@@ -471,
+ [[package]]
+ name = "sha2"
+-version = "0.11.2"
++version = "0.11.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5b0e5c7d67bc53f435386b2130fdc900488c5703770f6d8a4633060e34288a27"
++checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+ dependencies = [
+  "cfg-if",
+  "cpufeatures 0.3.1",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #765** (2026-11-30): chore: address pre-release docs, packaging, and tooling findings (@domcyrus)
+- **PR #764** (2026-11-30): deps: update sha2 to 0.11.3 and rustix to 1.1.6 (@domcyrus)
+- **PR #763** (2026-11-30): Treat link-local LLMNR connection refusals as informational (@domcyrus)
+- **PR #762** (2026-11-30): chore(deps): bump the rust-dependencies group with 3 updates (@dependabot[bot])
+- **PR #761** (2026-11-30): docs: document diagnostic findings, rate units, and clean up changelog (@domcyrus)
 - **PR #760** (2026-11-28): fix(dpi): drop trailing NULs from the DHCP host name (@JROtto5)
-- **PR #758** (2026-11-27): docs: clarify release DEB and RPM capability setup in INSTALL guides (@domcyrus)
-- **PR #757** (2026-11-27): fix(dns): skip reverse lookups for unspecified and special-purpose IPs (@domcyrus)
-- **PR #756** (closed): Prompt for capture permissions during DEB installation (@domcyrus)
-- **PR #755** (2026-11-27): feat(ui): add configurable TUI traffic rate units (@l1a)
-- **PR #754** (2026-11-26): chore(deps): bump anyhow from 1.0.104 to 1.0.105 in the rust-dependencies group (@dependabot[bot])
 
 ---
 
@@ -2994,13 +2881,13 @@ Co-authored-by: JROtto5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dpi): drop trailing NULs from the DHCP host name
+## X. address pre-release docs, packaging, and tooling findings
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `160b6959`: dpi): drop trailing NULs from the DHCP host name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fab99625`: address pre-release docs, packaging, and tooling findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3008,14 +2895,23 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Drop the trailing NUL that Windows DHCP clients add to the host name option, so DHCP hostnames no longer carry a `\0` into the connection label, Details, filters and JSON output
+- Add shared observation windows for network events and interface errors, keeping cumulative totals visible (#693)
+- Show per-resolver DNS health, retries, pending age, selectable 60s/5m/1h/since-startup windows, and 15-minute recent issue evidence in Host (#693)
+### Changed
+- Redesign `5 Health & Host > Findings` with a structured tree accordion: aligned finding columns with severi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+### Changed
+- Redesign `5 Health & Host > Findings` with a structured tree accordion: aligned finding columns with severity icons and status pills, faint tree guide rails (`│ ├─ └─`), a TCP handshake health bar, single-line tabular attempt rows with inline anomalies, aligned `Resets and ICMP` / `Interface drops` / `Capture quality` sub-tables, and full-width row selection highlighting (#748)
+- Polish Overview and Findings health indicators: keep Overview's TCP handshake summary on one compact line while quiet or healthy, let sidebar DNS/TCP rows jump to Findings, show a tab-bar severity badge and attention counts on `5 Health & Host`, show trailing action chips on linked rows, and share destination ranking and health help between views (#734)
+- Optimize TCP attempt tracking on steady-state packets: skip mutex locking when no handshakes are pending, reduce lookups, reclaim expired entries before counting capacity omissions, reuse unchanged snapshots with exact expiry deadlines, and select recent issues without sorting all retained attempts (#734)
+- Update bundled OUI MAC vendor database (#708)
+- Skip process ownership accounting work on the default packet ingestion path (#721)
+- Spe
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `160b6959` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fab99625` are properly handled with clean fallback behavior.

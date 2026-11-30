@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-WLZX",
-    "timestamp": "2026-11-28T23:10:14.877Z",
-    "repository": "mattermost/mattermost",
-    "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "a85c72ed0498e522998285b6a1aa6ed6858b44539c1bfa3de3d6a5498d169f2d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-7OM3",
-    "timestamp": "2026-11-28T23:18:51.483Z",
-    "repository": "Nanbeige/Nanbeige4.3-33B",
-    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-    "contentHash": "d38af77f5781ea9176a561a2e44bc2a786644771b3f7d0ffbcdb03eb9bcbcb8c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-7U7F",
     "timestamp": "2026-11-28T23:18:58.731Z",
     "repository": "NervJS/taro",
@@ -7492,6 +7462,36 @@
     "contentHash": "e220fe9f63b64dd1af0f086dad905fc14b7225725f6ff14e24f4aa84bbec60b8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-1609",
+    "timestamp": "2026-11-30T18:37:11.721Z",
+    "repository": "lilylilith/QI_2.1_AnyAngle",
+    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
+    "contentHash": "a86f571e0a9d323de11294902164587bc0b2c1d5c09004813a29c5174775e022",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-1756",
+    "timestamp": "2026-11-30T18:37:13.194Z",
+    "repository": "domcyrus/rustnet",
+    "learningId": "learn-github-domcyrus-rustnet",
+    "contentHash": "7195351004dcecaef29328bfcc7b1e99f8d777b40deb18f74a690f1317931539",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

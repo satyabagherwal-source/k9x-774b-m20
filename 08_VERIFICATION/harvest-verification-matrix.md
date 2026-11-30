@@ -14702,3 +14702,5 @@
 | `CYCLE-20261130-N2GM` | `2026-11-30T18:26:13.942Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`6662769b...`) |
 | `CYCLE-20261130-NBYY` | `2026-11-30T18:26:26.266Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11409` | Yes (`df417ad7...`) |
 | `CYCLE-20261130-NEG1` | `2026-11-30T18:26:29.473Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11410` | Yes (`e220fe9f...`) |
+| `CYCLE-20261130-1609` | `2026-11-30T18:37:11.721Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`a86f571e...`) |
+| `CYCLE-20261130-1756` | `2026-11-30T18:37:13.194Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md` | Yes (`71953510...`) |

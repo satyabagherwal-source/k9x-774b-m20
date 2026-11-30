@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T18:26:37.760Z",
+  "last_updated": "2026-11-30T18:37:27.111Z",
   "total_verified_learnings": 9164,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28022,
+  "total_items": 28023,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa8cd710e154141a2d08598e610e686c2b8cb2076cba2751968ca3943b483ab3",
+      "content_hash": "a230c77b4bb500a99b7a9f223e5a1427a3d50502f96004270d8583064d58650b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T17:08:59.166Z"
+      "persisted_at": "2026-11-30T18:37:26.855Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8cf35015eead672563280f5bf8bfa392c9103825239a5ec2c38761a41d817ad",
+      "content_hash": "7f769db56068a472e30f611b25156d9ffe3313c9f28f04b637fecd0eb196807f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T17:08:59.479Z"
+      "persisted_at": "2026-11-30T18:37:27.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -226275,8 +226275,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "160b6959",
-      "content_hash": "69bd9b42976f26d274588ce9ea40f03d3e1da53e5ae680e56e890c612bc96e37",
+      "source_version": "fab99625",
+      "content_hash": "7195351004dcecaef29328bfcc7b1e99f8d777b40deb18f74a690f1317931539",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -226341,7 +226341,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T09:17:57.785Z",
+      "verified_at": "2026-11-30T18:37:12.748Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226383,10 +226383,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "160b6959",
-      "content_hash": "0ada3c1e80ebbf91d9ccc273d7b6fe459e52c19ad965761cbe2f1871a57e77f9",
+      "source_version": "fab99625",
+      "content_hash": "61224affc64a967c187939018a801172c590878a263c9dc07c6f23968310026e",
       "domain_letter": "B",
-      "persisted_at": "2026-11-29T09:17:58.969Z"
+      "persisted_at": "2026-11-30T18:37:13.937Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -226395,10 +226395,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "160b6959",
-      "content_hash": "ab2199be9cb47b52e9b4a0fcb9d6fc6ceb2b447f7fc2e4f8b2327b043d127d90",
+      "source_version": "fab99625",
+      "content_hash": "3a5410379e8db84984f214b1906e16c22cf98301b54604f7dc2ac950e241710d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T09:17:59.250Z"
+      "persisted_at": "2026-11-30T18:37:14.243Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -226506,9 +226506,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "95f39da0f25a492d61ebaf139928c388e85d6f992f9dd8d6fb4963a471b4d7ce",
+      "content_hash": "f57bd702c33630090f60f5495b66b5907b0b5a7a6342ed09f3b8d76a77d8fe3e",
       "domain_letter": "B",
-      "persisted_at": "2026-11-29T09:18:09.918Z"
+      "persisted_at": "2026-11-30T18:37:25.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -226518,9 +226518,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "3eb912c21f4d084ea8446f7ff82e21edcc55e79af2b05965a070e2511ee9d215",
+      "content_hash": "9afbdca0f9cda1070e2c285987682fbfa24a9ddab39744de40bbd15859515369",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T09:18:10.212Z"
+      "persisted_at": "2026-11-30T18:37:25.301Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -235155,7 +235155,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "bc042f6e2d8a34df8d159f47d8854d58d1cc019f1e2bbdc6d35be3ad1f8f8b65",
+      "content_hash": "a86f571e0a9d323de11294902164587bc0b2c1d5c09004813a29c5174775e022",
       "dossier_path": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "promoted_rules": [],
@@ -235164,7 +235164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T02:07:53.566Z",
+      "verified_at": "2026-11-30T18:37:11.366Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235181,9 +235181,9 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "repository": "lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "03ace18a46c3833277801032182dd7d87f40df0f767cd5f482e65fd51bcf39ca",
+      "content_hash": "c7eb47cd97e1db0e63265e3ef7dd6c5b421acca453d308b904d1689a946482ac",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T02:07:54.072Z"
+      "persisted_at": "2026-11-30T18:37:12.029Z"
     },
     "learn-github-biomejs-biome": {
       "learning_id": "learn-github-biomejs-biome",
@@ -301727,9 +301727,9 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
       "source_version": "HEAD",
-      "content_hash": "a668af5f941caf05ef7a6bba1c0eb1161d009cbb93a0aa03ec344568adb40ae9",
+      "content_hash": "9767136000b021253606cd6421962a4c8ef281c7f493c97ce3542ea338ba8f30",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T02:08:05.906Z"
+      "persisted_at": "2026-11-30T18:37:25.851Z"
     },
     "rule-9332": {
       "learning_id": "rule-9332",
@@ -363667,13 +363667,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VQ0D-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1HGS-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f682e82e1b942c3cb0813a758b0227f90d10e349e4cd28b2f95931249c8d70c",
+      "content_hash": "6d18d0e052030da5234f2881b078cf6e4eac03b6054e84d25781a3f5bd99bb0a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T17:08:58.868Z"
+      "persisted_at": "2026-11-30T18:37:26.578Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -386091,6 +386091,18 @@
       "content_hash": "97ff7271b3c5d28333a6e936a0124656c959b86e373d22688701664934ad08c6",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T18:26:35.477Z"
+    },
+    "candidate_directive-address-pre-release-docs-packaging-and-tooling-findings": {
+      "item_id": "candidate_directive-address-pre-release-docs-packaging-and-tooling-findings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1G1M-address-pre-release-docs-packaging-and-tooling-findings.md",
+      "title": "address pre-release docs, packaging, and tooling findings",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2db921e3f03daaa631f32edbc8485c4e2c4a9654e6cbd3a06c249406a750ecfd",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-30T18:37:24.736Z"
     }
   },
   "ai-builder-brain": {

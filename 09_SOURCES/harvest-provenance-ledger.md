@@ -14735,3 +14735,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-11-30T18:26:13.947Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `c930667c` | Multi-dimensional audit evidence | 2026-11-30T18:26:26.271Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `27b1a19b` | Multi-dimensional audit evidence | 2026-11-30T18:26:29.478Z |
+| `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-11-30T18:37:11.726Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `fab99625` | Multi-dimensional audit evidence | 2026-11-30T18:37:13.200Z |
