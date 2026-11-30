@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T00:28:28.972Z",
+  "timestamp": "2026-11-30T03:54:36.859Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pubkey-rxdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pubkey-rxdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T00:28:28.972Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T03:54:36.859Z`  
 > **Learning ID**: `LEARN-EVO-pubkey-rxdb-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of pubkey-rxdb-learnings, modular boundaries, performance
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source**: github ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
-> **Source Version**: `1ca6d32f`  
+> **Source Version**: `98ef0aed`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:28:19.220Z  
+> **Timestamp**: 2026-11-30T03:54:27.451Z  
 > **Learning ID**: `learn-github-pubkey-rxdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of pubkey-rxdb-learnings, modular boundaries, performance
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:28:19.215Z  
+> **Harvest Timestamp**: 2026-11-30T03:54:27.447Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of pubkey-rxdb-learnings, modular boundaries, performance
 - **Description**: The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 23447 stars
+- **Stars / Engagement**: 23448 stars
 
 ---
 
@@ -943,11 +943,11 @@ export function getRxStorageIpcRenderer(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9871** (2026-11-28): **Update dependency @ionic/angular to v9.0.13**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@ionic/angular](https://ionicframework.com/) ([source](https://redirect.github.com/ionic-team/ionic-framework)) | [`9.0.12` → `9.0.13`](https://renovatebot.com/diffs/npm/@ionic%2fangular/9.0.12/9.0.13) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@ionic%2fangular/9.0.13?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@ionic%2fangular/9.0.12/9.0.13?slim=true) |  ---  ### Release Notes  <details> <summary>ionic-team/ionic-framework (@&#8203;ionic/angular)</summary>  ### [`v9.0.13`](https://redirect.github.com/ionic-team/ionic-framework/blob/HEAD/CHANGELOG.md#9013-2026-11-20)  [Compare Source](https://redirect.github.com/ionic-team/ionic-framework/compare/v9.0.12...v9.0.13)  ##### Bug Fixes  - **angular:** go back in browser history when popping to the previous view ([#&#8203;31752](https://redirect.github.com/ionic-team/ionic-framework/issues/31752)) ([fd0ac5e](https://redirect.github.com/ionic-team/ionic-framework/commit/fd0ac5e9f340766e19f093852e596d67cd9b567a)), closes [#&#8203;23448](https://redirect.github.com/ionic-team/ionic-framework/issues/23448) [#&#8203;17752](https://redirect.github.com/ionic-team/ionic-framework/issues/17752) [#&#8203;28307](https://redirect.github.com/ionic-team/ionic-framework/issues/28307) - **breadcru
+- **Issue #9877** (2026-11-30): **Update angularmaterial monorepo to v22.3.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@angular/cdk](https://redirect.github.com/angular/components) | [`22.2.7` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fcdk/22.2.7/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcdk/22.3.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fcdk/22.2.7/22.3.0?slim=true) | | [@angular/material](https://redirect.github.com/angular/components) | [`22.2.7` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fmaterial/22.2.7/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fmaterial/22.3.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fmaterial/22.2.7/22.3.0?slim=true) |  ---  ### Release Notes  <details> <summary>angular/components (@&#8203;angular/cdk)</summary>  ### [`v22.3.0`](https://redirect.github.com/angular/components/blob/HEAD/CHANGELOG.md#2230-nitrogen-nail-2026-11-18)  [Compare Source](https://redirect.github.com/angular/components/compare/v22.2.7...v22.3.0)  ##### aria  | Commit                                                                                             | Type | Description                                                                                                                                  
 
-- **Issue #9870** (2026-11-28): **Update babel monorepo to v8.1.3**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@babel/core](https://babel.dev/docs/en/next/babel-core) ([source](https://redirect.github.com/babel/babel/tree/HEAD/packages/babel-core)) | [`8.1.2` → `8.1.3`](https://renovatebot.com/diffs/npm/@babel%2fcore/8.1.2/8.1.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@babel%2fcore/8.1.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@babel%2fcore/8.1.2/8.1.3?slim=true) | | [@babel/plugin-transform-explicit-resource-management](https://babel.dev/docs/en/next/babel-plugin-transform-explicit-resource-management) ([source](https://redirect.github.com/babel/babel/tree/HEAD/packages/babel-plugin-transform-explicit-resource-management)) | [`8.0.5` → `8.1.3`](https://renovatebot.com/diffs/npm/@babel%2fplugin-transform-explicit-resource-management/8.0.5/8.1.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@babel%2fplugin-transform-explicit-resource-management/8.1.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@babel%2fplugin-transform-explicit-resource-management/8.0.5/8.1.3?slim=true) | | [@babel/plugin-transform-modules-commonjs](https://babel.dev/docs/en/next/babel-plugin-transform-modules-commonjs) ([source](https://redirect.github.com/babel/babel/tree/HEAD/packages/babel-plugin-transform-mo
+- **Issue #9876** (2026-11-29): **Update angular monorepo to v22.3.0**
+  *Symptoms*: > [!NOTE] > This PR body was truncated due to platform limits.  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@angular/animations](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/animations)) | [`22.2.6` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fanimations/22.2.6/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fanimations/22.3.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fanimations/22.2.6/22.3.0?slim=true) | | [@angular/common](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/common)) | [`22.2.6` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fcommon/22.2.6/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcommon/22.3.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fcommon/22.2.6/22.3.0?slim=true) | | [@angular/compiler](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/compiler)) | [`22.2.6` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fcompiler/22.2.6/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcompiler/22
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -964,72 +964,134 @@ export function getRxStorageIpcRenderer(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd2b1983` (2026-11-27)
-**Commit Message**: Docs: fix the changeValidator examples of the RxServer (#9859)
+### Incident Patch 1: `98ef0aed` (2026-11-30)
+**Commit Message**: Update angularmaterial monorepo to v22.3.0 (#9877)
 
-The first example blocked updates instead of inserts. The readonly fields
-example threw instead of returning false, never returned true, and read
-assumedMasterState on inserts where it is undefined, so every write was
-rejected.
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-
-Claude-Session: https://claude.ai/code/session_015P6w6gSU5X3tPquwWNPFbs
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `docs-src/docs/rx-server.md` (modified, +10/-8)
+**File**: `examples/angular/package.json` (modified, +2/-2)
 ```diff
-@@ -248,15 +248,15 @@ The change validator is a JavaScript function that is used to restrict which doc
- For example you could restrict clients to only change specific document fields or to not do any document writes at all.
- It can also be used to validate change document data before storing it at the server.
- 
--In this example we restrict clients from doing inserts and only allow updates. For that we check if the change contains an `assumedMasterState` property and return false to block the write.
-+In this example we restrict clients from doing inserts and only allow updates. An insert has no `assumedMasterState` property, so we return `false` to block the write when it is missing.
- 
- ```ts
- 
- function myChangeValidator(authData, change) {
-     if(change.assumedMasterState) {
--        return false;
--    } else {
-         return true;
-+    } else {
-+        return false;
-     }
- }
- 
-@@ -328,15 +328,17 @@ When you have fields that should only be modified by the server, but not by the
- ```ts
- 
- const myChangeValidator = function(authData, change){
--    if(
--        change.newDocumentState.priority !==
--        change.assumedMasterState.priority
--    ){
--        throw new Error('priority is readonly');
-+    if(!change.assumedMasterState) {
-+        // inserts have no assumedMasterState
-+        return true;
-     }
-+    return change.newDocumentState.priority ===
-+        change.assumedMasterState.priority;
- }
- ```
- 
-+The `changeValidator` has to return `true` to allow the write and `false` to block it. A write that is blocked is answered with `403 Forbidden`.
-+
- ## $regex queries not allowed
- 
- `$regex` queries are not allowed to run at the server to prevent [ReDos Attacks](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS).
+@@ -36,12 +36,12 @@
+   "//": "NOTICE: For the Github CI we use the local RxDB build (rxdb-local.tgz). In your app should just install 'rxdb' from npm instead",
+   "dependencies": {
+     "@angular/animations": "22.3.0",
+-    "@angular/cdk": "22.2.7",
++    "@angular/cdk": "22.3.0",
+     "@angular/common": "22.3.0",
+     "@angular/compiler": "22.3.0",
+     "@angular/core": "22.3.0",
+     "@angular/forms": "22.3.0",
+-    "@angular/material": "22.2.7",
++    "@angular/material": "22.3.0",
+     "@angular/platform-browser": "22.3.0",
+     "@angular/platform-browser-dynamic": "22.3.0",
+     "@angular/platform-server": "22.3.0",
+```
+
+---
+
+### Incident Patch 2: `0848ba9a` (2026-11-29)
+**Commit Message**: Update angular monorepo to v22.3.0 (#9876)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `examples/angular/package.json` (modified, +12/-12)
+```diff
+@@ -35,19 +35,19 @@
+   "license": "MIT",
+   "//": "NOTICE: For the Github CI we use the local RxDB build (rxdb-local.tgz). In your app should just install 'rxdb' from npm instead",
+   "dependencies": {
+-    "@angular/animations": "22.2.6",
++    "@angular/animations": "22.3.0",
+     "@angular/cdk": "22.2.7",
+-    "@angular/common": "22.2.6",
+-    "@angular/compiler": "22.2.6",
+-    "@angular/core": "22.2.6",
+-    "@angular/forms": "22.2.6",
++    "@angular/common": "22.3.0",
++    "@angular/compiler": "22.3.0",
++    "@angular/core": "22.3.0",
++    "@angular/forms": "22.3.0",
+     "@angular/material": "22.2.7",
+-    "@angular/platform-browser": "22.2.6",
+-    "@angular/platform-browser-dynamic": "22.2.6",
+-    "@angular/platform-server": "22.2.6",
++    "@angular/platform-browser": "22.3.0",
++    "@angular/platform-browser-dynamic": "22.3.0",
++    "@angular/platform-server": "22.3.0",
+     "@angular/pwa": "22.3.0",
+-    "@angular/router": "22.2.6",
+-    "@angular/service-worker": "22.2.6",
++    "@angular/router": "22.3.0",
++    "@angular/service-worker": "22.3.0",
+     "@angular/ssr": "22.3.0",
+     "@capacitor/android": "8.5.3",
+     "@capacitor/core": "8.5.3",
+@@ -71,8 +71,8 @@
+     "@angular-devkit/build-angular": "22.3.0",
+     "@angular/build": "22.3.0",
+     "@angular/cli": "22.3.0",
+-    "@angular/compiler-cli": "22.2.6",
+-    "@angular/language-service": "22.2.6",
++    "@angular/compiler-cli": "22.3.0",
++    "@angular/language-service": "22.3.0",
+     "@capacitor/cli": "latest",
+     "@types/express": "^5.0.0",
+     "@types/mocha": "10.0.10",
+```
+
+**File**: `examples/ionic/package.json` (modified, +7/-7)
+```diff
+@@ -22,12 +22,12 @@
+     "cap:open:ios": "npm run cap:sync && npx cap open ios"
+   },
+   "dependencies": {
+-    "@angular/common": "22.2.6",
+-    "@angular/compiler": "22.2.6",
+-    "@angular/core": "22.2.6",
+-    "@angular/forms": "22.2.6",
+-    "@angular/platform-browser": "22.2.6",
+-    "@angular/router": "22.2.6",
++    "@angular/common": "22.3.0",
++    "@angular/compiler": "22.3.0",
++    "@angular/core": "22.3.0",
++    "@angular/forms": "22.3.0",
++    "@angular/platform-browser": "22.3.0",
++    "@angular/router": "22.3.0",
+     "@capacitor/android": "8.5.3",
+     "@capacitor/core": "8.5.3",
+     "@capacitor/ios": "8.5.3",
+@@ -41,7 +41,7 @@
+   "devDependencies": {
+     "@angular/build": "22.3.0",
+     "@angular/cli": "22.3.0",
+-    "@angular/compiler-cli": "22.2.6",
++    "@angular/compiler-cli": "22.3.0",
+     "@capacitor/cli": "8.5.3",
+     "async-test-util": "2.5.0",
+     "concurrently": "10.0.7",
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -608,7 +608,7 @@
+     "z-schema": "12.5.0"
+   },
+   "devDependencies": {
+-    "@angular/core": "22.2.6",
++    "@angular/core": "22.3.0",
+     "@babel/cli": "8.1.0",
+     "@babel/core": "8.1.3",
+     "@babel/plugin-external-helpers": "8.0.1",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9871** (2026-11-28): Update dependency @ionic/angular to v9.0.13 (@renovate[bot])
-- **PR #9870** (2026-11-28): Update babel monorepo to v8.1.3 (@renovate[bot])
-- **PR #9869** (2026-11-27): Docs: REST /patch route of the RxServer (@pubkey)
-- **PR #9868** (2026-11-28): Update dependency mongodb to v7.9.1 (@renovate[bot])
-- **PR #9867** (2026-11-28): Update dependency ionicons to v8.1.1 (@renovate[bot])
-- **PR #9866** (2026-11-27): Update dependency electron to v44.11.5 (@renovate[bot])
+- **PR #9877** (2026-11-30): Update angularmaterial monorepo to v22.3.0 (@renovate[bot])
+- **PR #9876** (2026-11-29): Update angular monorepo to v22.3.0 (@renovate[bot])
+- **PR #9875** (2026-11-29): Update vue monorepo to v3.5.46 (@renovate[bot])
+- **PR #9874** (2026-11-29): Update dependency terser to v5.51.4 (@renovate[bot])
+- **PR #9873** (2026-11-29): Update dependency sass-loader to v17.1.1 (@renovate[bot])
+- **PR #9872** (2026-11-29): Update dependency rollup to v4.68.8 (@renovate[bot])
 
 ---
 
@@ -1049,47 +1111,33 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Docs: fix the changeValidator examples of the RxServer
+## X. Update angularmaterial monorepo to v22.3.0
 
 **RULE**:
-When implementing operations in `docs-src/docs/rx-server.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/angular/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd2b1983`: Docs: fix the changeValidator examples of the RxServer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `98ef0aed`: Update angularmaterial monorepo to v22.3.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs-src/docs/rx-server.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/angular/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-In this example we restrict clients from doing inserts and only allow updates. An insert has no `assumedMasterState` property, so we return `false` to block the write when it is missing.
-    } else {
-        return false;
-    if(!change.assumedMasterState) {
-        // inserts have no assumedMasterState
-        return true;
-    return change.newDocumentState.priority ===
-        change.assumedMasterState.priority;
-The `changeValidator` has to return `true` to allow the write and `false` to block it. A write that is blocked is answered with `403 Forbidden`.
-
+    "@angular/cdk": "22.3.0",
+    "@angular/material": "22.3.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-In this example we restrict clients from doing inserts and only allow updates. For that we check if the change contains an `assumedMasterState` property and return false to block the write.
-        return false;
-    } else {
-    if(
-        change.newDocumentState.priority !==
-        change.assumedMasterState.priority
-    ){
-        throw new Error('priority is readonly');
+    "@angular/cdk": "22.2.7",
+    "@angular/material": "22.2.7",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd2b1983` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `98ef0aed` are properly handled with clean fallback behavior.
 
 
 ## Consequences

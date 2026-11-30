@@ -14515,3 +14515,5 @@
 | `CYCLE-20261130-567S` | `2026-11-30T03:44:30.904Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | Yes (`07362d87...`) |
 | `CYCLE-20261130-5CDX` | `2026-11-30T03:44:38.901Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11324` | Yes (`370d705b...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T03:45:23.711Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-984C151F` [Domain H] | Yes (`42bc8d0d...`) |
+| `CYCLE-20261130-HUJN` | `2026-11-30T03:54:22.307Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`e543373d...`) |
+| `CYCLE-20261130-HZJN` | `2026-11-30T03:54:28.787Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11325` | Yes (`3149889a...`) |

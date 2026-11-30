@@ -14548,3 +14548,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-11-30T03:44:30.910Z |
 | `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `e67585d7` | Multi-dimensional audit evidence | 2026-11-30T03:44:38.908Z |
 | `learn-dom-h-984c151f` | `project://react-navigation-react-navigation` | `e67585d7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-11-30T03:45:23.711Z |
+| `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-11-30T03:54:22.312Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `98ef0aed` | Multi-dimensional audit evidence | 2026-11-30T03:54:28.792Z |
