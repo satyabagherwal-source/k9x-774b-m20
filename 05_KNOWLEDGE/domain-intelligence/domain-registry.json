@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T09:53:46.695Z",
+  "last_updated": "2026-11-30T10:04:57.596Z",
   "total_records": 3001,
   "domains": {
     "A": {
@@ -11999,8 +11999,8 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-research-knowledge-intelligence-google-t5-t5-small-core-in.md",
       "repository": "google-t5/t5-small",
-      "content_hash": "2fc469afbd023085c40fe8c974b58ba7ae3c467638147a2da73546c7d6361383",
-      "created_at": "2026-11-26T18:05:38.680Z"
+      "content_hash": "6c98da8851dee6c9a60db6b722adc379b9690463f8df1f1ef813c5350b06973a",
+      "created_at": "2026-11-30T10:04:34.073Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -12059,8 +12059,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-learnings-research-knowledge-intelligence-hf-google-t5-t5-.md",
       "repository": "hf-google-t5-t5-small-learnings",
-      "content_hash": "33a5ca01425f8a1c0e9b2dbac8625de27286b10c3fdf8e1fe8638a9df6a48f4e",
-      "created_at": "2026-11-26T18:05:57.070Z"
+      "content_hash": "1b65e876db955dcba41bbba063a2c8f23973e089678c6beb1d007632ef037221",
+      "created_at": "2026-11-30T10:04:54.996Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -16080,8 +16080,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "4d0e65f2f68871c167f0dddb99866b24a018d29d383b9315c9242613ed571d34",
-      "created_at": "2026-11-30T06:37:57.963Z"
+      "content_hash": "84c98f7ac0aa17fdaee43a3c872d9c0a4ef7f107be812a89ed67a902cf5944c0",
+      "created_at": "2026-11-30T10:04:51.579Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16530,8 +16530,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "cf4ecff15f6e07cde671054100e87c29803b71f86849f78eb7b0908ae8a3315b",
-      "created_at": "2026-11-30T06:38:03.416Z"
+      "content_hash": "3aeff62871c9b01804801a898673a32a3973acd78d1296c2de2fdb661292ddf8",
+      "created_at": "2026-11-30T10:04:57.596Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -50108,8 +50108,8 @@
       "title": "Technical Construction Intelligence: liftbridge-io/liftbridge Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-technical-construction-intelligence-liftbridge-io-liftb.md",
       "repository": "liftbridge-io/liftbridge",
-      "content_hash": "9d81ecffcf6e616ed04d2af0edd31560200d96ce9dbeabbbcc131674e3cac0a8",
-      "created_at": "2026-11-29T23:20:44.419Z"
+      "content_hash": "52d462225766e0caa12a808b9e472ea4d984706936609ea606a3cbee12cd4edb",
+      "created_at": "2026-11-30T10:04:44.798Z"
     },
     "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva",
@@ -50117,8 +50117,8 @@
       "title": "Technical Construction Intelligence: liftbridge-io-liftbridge-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-learnings-technical-construction-intelligence-liftbridg.md",
       "repository": "liftbridge-io-liftbridge-learnings",
-      "content_hash": "a3fec52bb0efef864032c77883694f9ab6df4b0592ab3734b8848a0f1cf12247",
-      "created_at": "2026-11-29T23:20:48.988Z"
+      "content_hash": "76ba3485c87f02af8b35f314bb949e6470466f827739d507c74041871ee586ee",
+      "created_at": "2026-11-30T10:04:56.150Z"
     },
     "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants",

@@ -755,8 +755,8 @@
     "sourceUrl": "https://huggingface.co/google-t5/t5-small",
     "sourceVersion": "hf-google-t5-t5-small",
     "license": "Open-Source",
-    "contentHash": "6780c9dc725f185b0246967f0a698fefb7f0d01fc75c7788efbe6665d4bfb7a6",
-    "lastHarvestedAt": "2026-11-26T18:05:38.401Z",
+    "contentHash": "a10e4cd9b7ba731f2b803aa87a7a21531d2264e446246dd5405bd803f788dc8c",
+    "lastHarvestedAt": "2026-11-30T10:04:33.807Z",
     "learningId": "learn-huggingface-google-t5-t5-small"
   },
   "hf-comfy-org-minimax-h3": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "495ee8e4",
+    "sourceVersion": "37188d36",
     "license": "Apache-2.0",
-    "contentHash": "eda8c83fa1e9be0f3389f543ea0677609f3d7d1726bfb1d249a7ce400a500d29",
-    "lastHarvestedAt": "2026-11-30T06:37:57.314Z",
+    "contentHash": "9c608eb30491f99a4a17d7882d7f895f5bd3d9a7e209fc588aa2cecc515ead24",
+    "lastHarvestedAt": "2026-11-30T10:04:51.027Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3813,10 +3813,10 @@
     "repository": "liftbridge-io/liftbridge",
     "platform": "github",
     "sourceUrl": "https://github.com/liftbridge-io/liftbridge",
-    "sourceVersion": "125e9129",
+    "sourceVersion": "91602663",
     "license": "Apache-2.0",
-    "contentHash": "61104cfba8bf0684012b7bab8fbe234fb0e53b51c667aa56e8a427370fa46fc9",
-    "lastHarvestedAt": "2026-11-29T23:20:43.867Z",
+    "contentHash": "a65a321ec1ca4accac584be2620c01d6fe9a3891d09ea478f9b3c25fed4b7727",
+    "lastHarvestedAt": "2026-11-30T10:04:44.266Z",
     "learningId": "learn-github-liftbridge-io-liftbridge"
   },
   "erikgrinaker-toydb": {

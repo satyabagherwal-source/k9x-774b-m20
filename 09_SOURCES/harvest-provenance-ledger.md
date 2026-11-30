@@ -14617,3 +14617,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T09:53:27.763Z |
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `342728ca` | Multi-dimensional audit evidence | 2026-11-30T09:53:34.110Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `c1081562` | Multi-dimensional audit evidence | 2026-11-30T09:53:39.208Z |
+| `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T10:04:33.807Z |
+| `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `91602663` | Multi-dimensional audit evidence | 2026-11-30T10:04:44.266Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `37188d36` | Multi-dimensional audit evidence | 2026-11-30T10:04:51.027Z |

@@ -14584,3 +14584,6 @@
 | `CYCLE-20261130-BN4E` | `2026-11-30T09:53:27.758Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`3305a61e...`) |
 | `CYCLE-20261130-BS0Q` | `2026-11-30T09:53:34.106Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11352` | Yes (`bd695f93...`) |
 | `CYCLE-20261130-BVYB` | `2026-11-30T09:53:39.203Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11353` | Yes (`1eda12a0...`) |
+| `CYCLE-20261130-PX1L` | `2026-11-30T10:04:33.801Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`a10e4cd9...`) |
+| `CYCLE-20261130-Q545` | `2026-11-30T10:04:44.261Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11354` | Yes (`a65a321e...`) |
+| `CYCLE-20261130-QABY` | `2026-11-30T10:04:51.022Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`9c608eb3...`) |

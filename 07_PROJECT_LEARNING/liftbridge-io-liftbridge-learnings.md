@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source**: github ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
-> **Source Version**: `125e9129`  
+> **Source Version**: `91602663`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T23:20:42.471Z  
+> **Timestamp**: 2026-11-30T10:04:42.893Z  
 > **Learning ID**: `learn-github-liftbridge-io-liftbridge`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:20:42.464Z  
+> **Harvest Timestamp**: 2026-11-30T10:04:42.887Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -42,7 +42,9 @@
 package commitlog
 
 import (
+	"fmt"
 	"os"
+	"path/filepath"
 	"sort"
 )
 
@@ -116,6 +118,21 @@ func roundDown(total, factor int64) int64 {
 func exists(path string) bool {
 	_, err := os.Stat(path)
 	return err == nil
+}
+
+// removeSegmentFiles removes the log and index files of a segment with the
+// given suffix (e.g. a temporary copy left by an interrupted cleaning or
+// truncation), if present.
+func removeSegmentFiles(path string, baseOffset int64, suffix string) error {
+	for _, name := range []string{
+		filepath.Join(path, fmt.Sprintf(fileFormat, baseOffset, logSuffix+suffix)),
+		filepath.Join(path, fmt.Sprintf(fileFormat, baseOffset, indexSuffix+suffix)),
+	} {
+		if err := os.Remove(name); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
+	return nil
 }
 
 ```
@@ -1541,1349 +1558,1461 @@ func normalizeNatsServers(natsServers []string) ([]string, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4259109a` (2026-11-28)
-**Commit Message**: fix(server): keep follower truncation no worse than before in failure cases
+### Incident Patch 1: `45c83fc0` (2026-11-30)
+**Commit Message**: fix(commitlog): address clean/truncate review findings
 
-Address review findings on the follower epoch truncation change.
+- Skip installing a compacted copy if the segment changed since it was
+  scanned: a truncation can make it active again, and it can take
+  appends and roll before the commit (the copy predates them).
+- Don't rewrite or reinstall segments compaction removes nothing from,
+  and flush the copy before taking the log lock: the lock covers only
+  the renames and reopening the index.
+- A scan error on a segment truncated away meanwhile skips it instead
+  of failing the run; the cleaner loop doesn't log errors once the log
+  is closed.
+- Find segments by binary search (no quadratic scans per run); split
+  stores the active segment directly (it's checked under the lock).
+- Comments: markDeleted, MarkDeleted, ErrSegmentReplaced, deleteSegments
+  retry, Clean, stopFollowing bound; CHANGELOG.
+- Tests: segment changed since scan (reproduces the review's loss),
+  unchanged segments not rewritten; hook tests updated.
 
-- A follower term that never truncated against its leader (it couldn't
-  reach it) ends by truncating to the HW, in stopFollowing, whatever
-  comes next: leading, following another leader, closing or pausing.
-  Retrying until stopped otherwise let the replica carry an uncommitted
-  tail that diverges from what the skipped leader wrote into the next
-  term, where the previous HW fallback happened to prevent that. The
-  state is persisted as a marker file in the partition directory
-  (written with the HW checkpointed first, fsynced with its directory),
-  so a restart after a crash truncates to the same HW before any term
-  starts. A leader term always removes the marker. Epoch-aware
-  truncation (KIP-279) will replace this; tracked separately.
-- Non-leaders stay silent on leader epoch offset requests instead of
-  replying NotLeader. A request takes the first reply, so a stale
-  server's immediate refusal beat the real leader's answer and followers
-  reported a healthy leader. A server answers if it leads in the
-  requester's epoch or a later o
-
-**File**: `CHANGELOG.md` (modified, +22/-6)
+**File**: `CHANGELOG.md` (modified, +8/-6)
 ```diff
-@@ -26,9 +26,19 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
-   still reported after `clustering.replica.max.leader.timeout`.
- - **Old leaders could answer for the new leader**: a server that had lost
-   leadership but not yet applied the change still answered leader epoch offset
--  requests with its own log end, which could include uncommitted messages. Only
--  the leader for the requester's leader epoch answers now; others reply "not
--  leader". Replicas on earlier versions get the previous behavior.
-+  requests with its own log end, which could include uncommitted messages.
-+  Requests now carry the requester's leader epoch, and only a server leading in
-+  that epoch (or a later one) answers; anyone else stays silent, so a stale
-+  server can't beat the real leader's answer either. Requests from replicas on
-+  earlier versions are answered if leading, as before.
-+- **A follower term that never reconciled with its leader ends by truncating
-+  to the high watermark.** A follower that never reached its leader (and so
-+  never truncated) could otherwise carry an uncommitted tail that diverges from
-+  what that leader wrote into whatever comes next: leading, following a later
-+  leader, or a restart. The partition truncates to its high watermark when such
-+  a term ends, and a marker file in the partition directory makes a restart do
-+  the same if the server stopped before that. This matches the previous
-+  behavior for that case.
- - **Leader changes no longer block metadata updates**: follower truncation used
-   to run inside the Raft FSM, blocking all metadata changes on the server while
-   it waited for the new leader. It now runs in the follower's own goroutine.
-@@ -37,9 +47,15 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
-   delaying commits for `AckPolicy_ALL` publishes. It now retries with a short
-   backoff (50 ms up to 1 s).
- - **Stopping a follower now waits for its replication loop**, so it never
--  overlaps the next leader or follower term, and partitions stop leading or
--  following before their log is closed or deleted. A follower appending to a
--  closed log during shutdown or stream deletion could panic.
-+  overlaps the next leader or follower term. Closing or deleting a partition
-+  stops it and, if that succeeded, waits for all of its leader and follower
-+  goroutines (including a term being stopped concurrently by a leader change)
-+  before closing or deleting the log. A follower appending to a closed log during shutdown or
-+  stream deletion could panic.
-+- **Leader failover needed a fresh quorum only once**: after a partition or
-+  consumer group failover, the witnesses that triggered it were kept, so a
-+  single report about the next leader triggered another failover without a
-+  quorum. Witnesses now reset after each failover.
- - **Partition leader step-down didn't wait for its goroutines**: the helpers
-   that register partition goroutines took their `sync.WaitGroup` by value
-   (since 2022), so a partition stepping down as leader returned without waiting
+@@ -127,12 +127,14 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+   concurrent truncation (a follower reconciling with a new leader), bringing
+   back truncated segments and leaving the active segment out of the list. Now
+   compaction installs each rewritten segment under the log lock, only if the
+-  log is still open and the segment still part of it, and stops if a
+-  truncation reached the high watermark it compacts up to; retention changes
+-  the segment list under the lock; read errors abort instead of truncating
+-  the copy; rolling a new segment is atomic with truncation; and readers in a
+-  segment retention deletes move on instead of failing. A truncation waits at
+-  most for one segment to be installed.
++  log is still open and the segment is still part of it, unchanged since it
++  was rewritten, and stops if a truncation reached the high watermark it
++  compacts up to; retention changes the segment list under the lock; read
++  errors abort instead of truncating the copy; rolling a new segment is atomic
++  with truncation; and readers in a segment retention deletes move on instead
++  of failing. A truncation waits at most for one segment to be installed (its
++  renames and reopening its index). Compaction also no longer rewrites
++  segments it has nothing to remove from on every run.
+ - **Partitions start after a restart covered by a snapshot, or after a
+   snapshot installed at runtime**
+   ([#498](https://github.com/liftbridge-io/liftbridge/issues/498)): restored
 ```
 
-**File**: `server/commitlog/commitlog.go` (modified, +12/-0)
+**File**: `server/commitlog/clean_truncate_test.go` (modified, +81/-4)
 ```diff
-@@ -829,6 +829,18 @@ func (l *commitLog) checkpointHWLoop() {
+@@ -266,8 +266,8 @@ func TestCompactClosedSegmentKeepsData(t *testing.T) {
  	}
  }
  
-+// CheckpointHW writes the current high watermark to disk now, rather than
-+// waiting for the periodic checkpoint. It returns ErrCommitLogClosed if the log
-+// is closed.
-+func (l *commitLog) CheckpointHW() error {
-+	l.mu.RLock()
-+	defer l.mu.RUnlock()
-+	if l.IsClosed() {
-+		return ErrCommitLogClosed
-+	}
-+	return l.checkpointHW()
-+}
-+
- func (l *commitLog) checkpointHW() error {
- 	var (
- 		hw   = l.hw
-```
-
-**File**: `server/commitlog/interface.go` (modified, +5/-0)
-```diff
-@@ -2,6 +2,11 @@ package commitlog
- 
- // CommitLog is the durable write-ahead log interface used to back each stream.
- type CommitLog interface {
-+	// CheckpointHW writes the current high watermark to disk now, rather than
-+	// waiting for the periodic checkpoint. It returns ErrCommitLogClosed if the
-+	// log is closed.
-+	CheckpointHW() error
-+
- 	// Delete closes the log and removes all data associated with it from the
- 	// filesystem.
- 	Delete() error
-```
-
-**File**: `server/failover.go` (modified, +5/-0)
-```diff
-@@ -64,7 +64,12 @@ func (f *failoverStatus) report(ctx context.Context, witness string) *status.Sta
- 	if leaderFailed {
- 		if f.timer != nil {
- 			f.timer.Stop()
-+			f.timer = nil
+-// Ensure a segment truncated away after it was rewritten, just before its
+-// compacted copy is installed, is skipped (the copy is discarded).
++// Ensure a segment a truncation above the HW makes the last one, just before
++// its compacted copy is installed, is skipped (the copy is discarded).
+ func TestCleanTruncateSegmentBeingInstalled(t *testing.T) {
+ 	path := tempDir(t)
+ 	defer remove(t, path)
+@@ -276,7 +276,7 @@ func TestCleanTruncateSegmentBeingInstalled(t *testing.T) {
+ 	opts := cleanTestOptions(path)
+ 	opts.compactHook = func() {
+ 		calls++
+-		if calls == 3 { // Installing the segment at offset 4
++		if calls == 2 { // Installing the segment at offset 2
+ 			require.NoError(t, l.Truncate(4))
  		}
-+		// Start over for the next failover. These witnesses reported the
-+		// leader being replaced; keeping them would let a single report about
-+		// a later leader trigger another failover without a quorum.
-+		f.witnesses = make(map[string]struct{})
- 		f.mu.Unlock()
- 		return f.failover.Failover(ctx)
  	}
-```
-
-**File**: `server/failover_test.go` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+package server
-+
-+import (
-+	"context"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc/status"
-+)
-+
-+type testFailover struct {
-+	quorum    int
-+	failovers int32
-+	expired   int32
-+}
-+
-+func (f *testFailover) Quorum() int            { return f.quorum }
-+func (f *testFailover) Timeout() time.Duration { return time.Hour }
-+func (f *testFailover) OnExpired()             { atomic.AddInt32(&f.expired, 1) }
-+func (f *testFailover) Failover(context.Context) *status.Status {
-+	atomic.AddInt32(&f.failovers, 1)
-+	return nil
-+}
-+
-+// Ensure a failover needs a fresh quorum of witnesses each time. Witnesses that
-+// triggered a failover reported the previous leader; they must not count
-+// toward failing over its successor.
-+func TestFailoverStatusQuorumResetsAfterFailover(t *testing.T) {
-+	f := &testFailover{quorum: 1}
-+	status := newFailoverStatus(f)
-+	ctx := context.Background()
-+
-+	require.Nil(t, status.report(ctx, "a"))
-+	require.Equal(t, int32(0), atomic.LoadInt32(&f.failovers))
-+	require.Nil(t, status.report(ctx, "b"))
-+	require.Equal(t, int32(1), atomic.LoadInt32(&f.failovers))
-+
-+	// A single report about the next leader isn't a quorum.
-+	require.Nil(t, status.report(ctx, "a"))
-+	require.Equal(t, int32(1), atomic.LoadInt32(&f.failovers),
-+		"failed over again on a single report")
-+	require.Nil(t, status.report(ctx, "c"))
-+	require.Equal(t, int32(2), atomic.LoadInt32(&f.failovers))
-+	status.cancel()
-+}
-```
-
-**File**: `server/partition.go` (modified, +196/-43)
-```diff
-@@ -4,6 +4,7 @@ import (
- 	"context"
- 	"fmt"
- 	"math/rand"
-+	"os"
- 	"path/filepath"
- 	"strconv"
- 	"sync"
-@@ -26,6 +27,11 @@ import (
- // message processing loop.
- const recvChannelSize = 64 * 1024
+@@ -286,11 +286,88 @@ func TestCleanTruncateSegmentBeingInstalled(t *testing.T) {
+ 	defer l.Close()
+ 	appendToLog(t, l, cleanTestEntries, false)
+ 	l.SetHighWatermark(3)
++	before := readAll(t, l)
  
-+// followerUntruncatedMarker is the name of a file in the partition directory
-+// that exists while a follower term hasn't truncated against its leader yet,
-+// so a restart knows the log may hold a divergent tail (see becomeFollower).
-+const followerUntruncatedMarker = "follower-untruncated"
+ 	require.NoError(t, l.Clean())
+-	require.Equal(t, 3, calls)
++	require.Equal(t, 2, calls)
+ 	requireConsistent(t, l, 3)
++	after := readAll(t, l)
++	require.NotContains(t, after, int64(0), "first segment not compacted")
++	require.Equal(t, before[2], after[2], "last segment compacted")
+ 	matches, err := filepath.Glob(filepath.Join(path, "*"+cleanedSuffix))
+ 	require.NoError(t, err)
+ 	require.Empty(t, matches, "compacted copy left")
+ }
 +
- const (
- 	// replicaRetryMinBackoff and replicaRetryMaxBackoff bound the backoff a
- 	// follower uses when a request to the partition leader fails.
-@@ -34,10 +40,6 @@ const (
- )
- 
- var (
--	// errNotLeader is returned when the server asked for a leader epoch offset
--	// is not the partition leader for the requester's leader epoch.
--	errNotLeader = errors.New("not the partition leader for this leader epoch")
--
- 	// errMalformedLeaderOffsetResponse is returned when a leader epoch offset
- 	// response can't be decoded.
- 	errMalformedLeaderOffsetResponse = errors.New("malformed leader epoch offset response")
-@@ -149,7 +151,9 @@ type partition struct {
- 	isFollowing                   bool
- 	isClosed                      bool
- 	followerShutdown              sync.WaitGroup // Tracks the follower replication loop so stopFollowing can wait for it
--	closing                       bool // Set when close() begins; any path that starts a leader/follower term must check it after stopLeadingOrFollowing (which may release mu)
-+	followerUntruncated           bool           // A follower term started and hasn't truncated against its leader yet (persisted as followerUntruncatedMarker)
-+	dir                           string         // Partition data directory
-+	closing                       bool           // Set when close() begins; any path that starts a leader/follower term must check it after stopLeadingOrFollowing (which may release mu)
- 	replicas                      map[string]struct{}
- 	isr                           map[string]*replica
- 	minISR                        int
-@@ -241,6 +245,7 @@ func (s *Server) newPartition(protoPartition *proto.Partition, recovered bool, c
- 
- 	st := &partition{
- 		Partition:                     protoPartition,
-+		dir:                           file,
- 		log:                           log,
- 		srv:                           s,
- 		replicas:                      replicas,
-@@ -266,6 +271,21 @@ func (s *Server) newPartition(protoPartition *proto.Partition, recovered bool, c
- 		st.encryptionHandler = encryptionHandler
- 	}
- 
-+	// A follower term that never truncated against its leader before the
-+	// server stopped (e.g. it crashed while its leader was unreachable) left a
-+	// marker. Truncate to the HW before any term starts, as the follower would
-+	// have done had it given up on reaching the leader.
-+	if _, err := os.Stat(filepath.Join(file, followerUntruncatedMarker)); err == nil {
-+		s.logger.Warnf("Partition %s was following without having truncated against its "+
-+			"leader when last stopped, truncating log to the HW", name)
-+		if err := st.truncateToHW(); err != nil {
-+			return nil, errors.Wrap(err, "failed to truncate log")
++// Ensure a segment a truncation makes active again, and that takes appends and
++// rolls before its compacted copy is installed, keeps those appends: the copy
++// predates them and is discarded.
++func TestCleanSkipsSegmentChangedSinceScan(t *testing.T) {
++	path := tempDir(t)
++	defer remove(t, path)
++	var (
++		l        *commitLog
++		armed    bool
++		appended []int64
++	)
++	opts := cleanTestOptions(path)
++	opts.MaxSegmentBytes = 150 // Four messages
++	opts.compactHook = func() {
++		if !armed {
++			return
 +		}
-+		if err := removeFollowerMarker(file); err != nil {
-+			return nil, errors.Wrap(err, "failed to remove follower marker")
++		armed = false
++		require.NoError(t, l.Truncate(l.Segments()[1].BaseOffset)) // The first segment is active again
++		for len(l.Segments()) < 2 {                                // Append until it rolls
++			offsets, err := l.Append([]*Message{{Key: []byte("n"), Value: []byte("v")}})
++			require.NoError(t, err)
++			appended = append(appended, offsets...)
 +		}
 +	}
++	cl, err := New(opts)
++	require.NoError(t, err)
++	l = cl.(*commitLog)
++	defer l.Close()
++	appendToLog(t, l, []keyValue{
++		{[]byte("x"), []byte("1")}, {[]byte("y"), []byte("1")}, {[]byte("x"), []byte("2")}, {[]byte("y"), []byte("2")},
++		{[]byte("z"), []byte("1")}, {[]byte("w"), []byte("1")}, {[]byte("u"), []byte("1")}, {[]byte("v"), []byte("1")},
++	}, false)
++	require.Equal(t, int64(4), l.Segments()[1].BaseOffset)
++	l.SetHighWatermark(2)
++	require.NoError(t, l.Clean()) // Drops x=1: the first segment has room again
 +
- 	return st, nil
++	l.SetHighWatermark(3) // Supersedes y=1; the second segment is uncommitted
++	armed = true
++	require.NoError(t, l.Clean())
++	require.NotEmpty(t, appended)
++	msgs := readAll(t, l)
++	for _, offset := range appended {
++		require.Equal(t, "n=v", msgs[offset], "appended offset %d lost", offset)
++	}
++}
++
++// Ensure compaction leaves a segment it has nothing to remove from as it is
++// (no rewrite).
++func TestCompactSkipsUnchangedSegments(t *testing.T) {
++	path := tempDir(t)
++	defer remove(t, path)
++	cl, err := New(cleanTestOptions(path))
++	require.NoError(t, err)
++	l := cl.(*commitLog)
++	defer l.Close()
++	entries := make([]keyValue, 0, 10)
++	for i := 0; i < 10; i++ {
++		entries = append(entries, keyValue{[]byte{byte('a' + i)}, []byte("v")}) // Unique keys
++	}
++	appendToLog(t, l, entries, true)
++	before := l.Segments()
++	require.NoError(t, l.Clean())
++	after := l.Segments()
++	require.Equal(t, len(before), len(after))
++	for i := range before {
++		require.Same(t, before[i], after[i])
++	}
++	matches, err := filepath.Glob(filepath.Join(path, "*"+cleanedSuffix))
++	require.NoError(t, err)
++	require.Empty(t, matches)
++}
+```
+
+**File**: `server/commitlog/commitlog.go` (modified, +37/-37)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"math"
+ 	"os"
+ 	"path/filepath"
++	"sort"
+ 	"strconv"
+ 	"strings"
+ 	"sync"
+@@ -815,15 +816,8 @@ func (l *commitLog) split(oldActiveSegment *segment) error {
+ 	if err != nil {
+ 		return err
+ 	}
+-	// Do a CAS on the active segment to ensure no other threads have replaced
+-	// it already. If this fails, it means another thread has already replaced
+-	// it, so delete the new segment and return ErrSegmentExists.
+-	if !atomic.CompareAndSwapPointer(
+-		(*unsafe.Pointer)(unsafe.Pointer(&l.vActiveSegment)),
+-		unsafe.Pointer(oldActiveSegment), unsafe.Pointer(newSeg)) {
+-		newSeg.Delete() // nolint: errcheck
+-		return ErrSegmentExists
+-	}
++	// The active segment can't change meanwhile (it's replaced under mu).
++	atomic.StorePointer((*unsafe.Pointer)(unsafe.Pointer(&l.vActiveSegment)), unsafe.Pointer(newSeg))
+ 	// Copy on write: readers search the list without the lock.
+ 	segments := make([]*segment, 0, len(l.segments)+1)
+ 	l.segments = append(append(segments, l.segments...), newSeg)
+@@ -843,7 +837,9 @@ func (l *commitLog) cleanerLoop() {
+ 		// Check to see if the active segment should be split.
+ 		split, err := l.checkAndPerformSplit()
+ 		if err != nil {
+-			l.Logger.Errorf("Failed to split log %s: %v", l.Path, err)
++			if !l.IsClosed() {
++				l.Logger.Errorf("Failed to split log %s: %v", l.Path, err)
++			}
+ 			continue
+ 		}
+ 
+@@ -853,7 +849,7 @@ func (l *commitLog) cleanerLoop() {
+ 			continue
+ 		}
+ 
+-		if err := l.Clean(); err != nil {
++		if err := l.Clean(); err != nil && !l.IsClosed() {
+ 			l.Logger.Errorf("Failed to clean log %s: %v", l.Path, err)
+ 		}
+ 	}
+@@ -867,8 +863,9 @@ var errCompactionAborted = errors.New("compaction aborted: log truncated below i
+ //
+ // Retention changes the segment list under the log lock. Compaction scans and
+ // rewrites segments without it, then installs each rewritten segment under the
+-// lock only if the log is still open, the segment is still in the log (not
+-// truncated away or replaced) and no truncation reached the HW the run uses.
++// lock (renames and reopening its index) only if the log is still open, the
++// segment is still in the log unchanged since it was scanned and isn't the
++// last, and no truncation reached the HW the run uses (see commitCompacted).
+ // So concurrent truncations, closes and deletions are never undone, and they
+ // wait at most for one segment to be installed.
+ func (l *commitLog) Clean() error {
+@@ -894,12 +891,13 @@ func (l *commitLog) Clean() error {
+ 	l.truncatedBelow = math.MaxInt64
+ 	l.mu.Unlock()
+ 
+-	_, err := l.compactCleaner.compactWith(hw, segments, l.isCompactable, func(old, cleaned *segment) (*segment, error) {
+-		if l.compactHook != nil {
+-			l.compactHook()
+-		}
+-		return l.commitCompacted(old, cleaned, hw)
+-	})
++	_, err := l.compactCleaner.compactWith(hw, segments, l.isCompactable,
++		func(old, cleaned *segment, scanned int64) (*segment, error) {
++			if l.compactHook != nil {
++				l.compactHook()
++			}
++			return l.commitCompacted(old, cleaned, hw, scanned)
++		})
+ 	if errors.Cause(err) == errCompactionAborted {
+ 		l.Logger.Debugf("Stopped compacting log %s: truncated below its high watermark", l.Path)
+ 		return nil
+@@ -934,24 +932,20 @@ func (l *commitLog) applyRetention() error {
+ // commitCompacted installs a compacted segment in place of the original one
+ // (empty: the original is removed), unless the log was closed, the original is
+ // no longer one of its segments other than the last (truncated away, replaced,
+-// or now active), or a truncation since the compaction run started reached the
+-// run's HW (its key map may then keep superseded messages or drop latest
+-// ones). The cleaned segment is deleted if it isn't installed.
+-func (l *commitLog) commitCompacted(old, cleaned *segment, hw int64) (*segment, error) {
++// or now active), it changed since it was scanned (a truncation made it
++// active again and it took appends before rolling), or a truncation since the
++// compaction run started reached the run's HW (its key map may then keep
++// superseded messages or drop latest ones). The cleaned segment is deleted if
++// it isn't installed.
++func (l *commitLog) commitCompacted(old, cleaned *segment, hw, scanned int64) (*segment, error) {
+ 	l.mu.Lock()
+ 	defer l.mu.Unlock()
+ 	if l.IsClosed() {
+ 		cleaned.Delete() // nolint: errcheck
+ 		return nil, ErrCommitLogClosed
+ 	}
+-	idx := -1
+-	for i, seg := range l.segments {
+-		if seg == old {
+-			idx = i
+-			break
+-		}
+-	}
+-	if l.truncatedBelow <= hw || idx < 0 || idx == len(l.segments)-1 {
++	idx := l.indexOf(old)
++	if l.truncatedBelow <= hw || idx < 0 || idx == len(l.segments)-1 || old.Position() != scanned {
+ 		cleaned.Delete() // nolint: errcheck
+ 		if l.truncatedBelow <= hw {
+ 			return nil, errCompactionAborted
+@@ -962,7 +956,7 @@ func (l *commitLog) commitCompacted(old, cleaned *segment, hw int64) (*segment,
+ 	// Copy on write: readers search the list without the lock.
+ 	segments := make([]*segment, 0, len(l.segments))
+ 	segments = append(segments, l.s
+```
+
+**File**: `server/commitlog/compact_cleaner.go` (modified, +40/-16)
+```diff
+@@ -37,12 +37,13 @@ func newCompactCleaner(opts compactCleanerOptions) *compactCleaner {
  }
  
-@@ -310,8 +330,12 @@ func (p *partition) close() error {
- 	// to a closed log. A follower appending replicated data to a closed log
- 	// panics. Close the log even if stopping failed (e.g. a NATS unsubscribe
- 	// error during shutdown): an open log keeps its background checkpointing
--	// running after the partition is gone.
-+	// running after the partition is gone. We can't wait for the goroutines
-+	// then, since a failed stopLeading never signalled them to stop.
- 	stopErr := p.stopLeadingOrFollowing()
-+	if stopErr == nil {
-+		p.waitForTermGoroutines()
-+	}
+ // compactCommit installs a cleaned segment in place of the original one
+-// (empty: the original is removed). It returns the resulting segment, nil if
+-// removed. An error stops the compaction.
+-type compactCommit func(old, cleaned *segment) (*segment, error)
++// (empty: the original is removed), given the original's position when it was
++// scanned. It returns the resulting segment, nil if removed. An error stops
++// the compaction.
++type compactCommit func(old, cleaned *segment, scanned int64) (*segment, error)
  
- 	if err := p.log.Close(); err != nil {
- 		return err
-@@ -324,6 +348,20 @@ func (p *partition) close() error {
+ // replaceSegment is a compactCommit that only replaces the files.
+-func replaceSegment(old, cleaned *segment) (*segment, error) {
++func replaceSegment(old, cleaned *segment, _ int64) (*segment, error) {
+ 	if cleaned.IsEmpty() {
+ 		return nil, cleanupEmptySegment(cleaned, old)
+ 	}
+@@ -61,7 +62,9 @@ func (c *compactCleaner) Compact(hw int64, segments []*segment) ([]*segment, err
+ }
+ 
+ // compactWith compacts the segments, installing each cleaned segment with
+-// commit. Segments live reports aren't live (if set) are left as they are.
++// commit. If live is set, segments it reports as no longer part of the log
++// (e.g. truncated away meanwhile) are left alone, and a failure to read one
++// isn't an error.
+ func (c *compactCleaner) compactWith(hw int64, segments []*segment, live func(*segment) bool,
+ 	commit compactCommit) ([]*segment, error) {
+ 	if len(segments) <= 1 {
+@@ -111,7 +114,7 @@ func (c *compactCleaner) compact(hw int64, segments []*segment, live func(*segme
+ 		compacted = make([]*segment, 0, len(segments))
+ 		removed   = 0
+ 	)
+-	keyOffsets, err := c.scanKeys(hw, segments)
++	keyOffsets, err := c.scanKeys(hw, segments, live)
+ 	if err != nil {
+ 		return nil, 0, err
+ 	}
+@@ -123,7 +126,7 @@ func (c *compactCleaner) compact(hw int64, segments []*segment, live func(*segme
+ 			compacted = append(compacted, seg)
+ 			continue
+ 		}
+-		cleaned, msgsRemoved, err := c.cleanSegment(seg, keyOffsets, hw, commit)
++		cleaned, msgsRemoved, err := c.cleanSegment(seg, keyOffsets, hw, live, commit)
+ 		if err != nil {
+ 			return nil, 0, err
+ 		}
+@@ -139,7 +142,7 @@ func (c *compactCleaner) compact(hw int64, segments []*segment, live func(*segme
+ 	return compacted, removed, nil
+ }
+ 
+-func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int64,
++func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int64, live func(*segment) bool,
+ 	commit compactCommit) (*segment, int, error) {
+ 
+ 	// A cleaned segment left by an interrupted run would be appended to.
+@@ -151,6 +154,7 @@ func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int
+ 		return nil, 0, err
+ 	}
+ 	var (
++		scanned = seg.Position()
+ 		ss      = newSegmentScanner(seg)
+ 		removed = 0
+ 	)
+@@ -163,6 +167,9 @@ func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int
+ 			// Not the end of the segment (e.g. it was closed): never
+ 			// install a partial copy.
+ 			cleaned.Delete() // nolint: errcheck
++			if live != nil && !live(seg) {
++				return seg, 0, nil // Truncated away meanwhile
++			}
+ 			return nil, removed, err
+ 		}
+ 		var (
+@@ -188,14 +195,24 @@ func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int
+ 		}
+ 	}
+ 
+-	installed, err := commit(seg, cleaned)
++	if removed == 0 && !cleaned.IsEmpty() {
++		// Nothing to compact: keep the segment.
++		return seg, 0, cleaned.Delete()
++	}
++	// Flush the copy before installing it (installing may hold the log
++	// lock).
++	if err := cleaned.Close(); err != nil {
++		cleaned.Delete() // nolint: errcheck
++		return nil, removed, err
++	}
++	installed, err := commit(seg, cleaned, scanned)
+ 	if err != nil {
+ 		return nil, removed, err
+ 	}
+ 	return installed, removed, nil
+ }
+ 
+-func (c *compactCleaner) scanKeys(hw int64, segments []*segment) (*sync.Map, error) {
++func (c *compactCleaner) scanKeys(hw int64, segments []*segment, live func(*segment) bool) (*sync.Map, error) {
+ 	var (
+ 		wg            sync.WaitGroup
+ 		keyOffsets    = new(sync.Map)
+@@ -207,7 +224,14 @@ func (c *compactCleaner) scanKeys(hw int64, segments []*segment) (*sync.Map, err
+ 	if len(segments) < numGoroutines {
+ 		numGoroutines = len(segments)
+ 	}
+-	setErr := func(err error) {
++	setErr := func(seg *segment, err error) {
++		if live != nil && !live(seg) {
++			// Truncated away meanwhile: what it held at or below the
++			// HW is still in the segment that replaced it, which was
++			// scanned or is newer (a missed key only means less
++			// compaction).
++			return
++		}
+ 		errMu.Lock()
+ 		if firstErr == nil {
+ 			firstErr = err
+@@ -231,24 +255,24 @@ func (c *compactCleaner) scanKeys(hw int64, segments []*segment) (*sync.Map, err
+ }
+ 
+ func (c *compactCleaner) scanSegments(hw int64, ch <-chan *segment, wg *sync.WaitGroup, keyOffsets *sync.Map,
+-	setErr func(error)) {
++	setErr func(*segment, error)) {
+ 
+ 	defer wg.Done()
++SEGMENTS:
+ 	for seg := range ch
+```
+
+**File**: `server/commitlog/delete_cleaner.go` (modified, +7/-5)
+```diff
+@@ -129,8 +129,9 @@ func (c *deleteCleaner) applyAgeLimit(segments []*segment, toDelete *[]*segment)
+ 	return segments[idx:]
+ }
+ 
+-// markDeleted removes the segments from the read path: a reader holding one
+-// gets ErrSegmentReplaced once it's closed and looks the segments up again.
++// markDeleted marks segments being removed from the log so that a reader
++// holding one gets ErrSegmentReplaced once it's closed, and looks the log's
++// segments up again (they must be out of the list by then).
+ func markDeleted(segments []*segment) {
+ 	for _, seg := range segments {
+ 		seg.MarkDeleted()
+@@ -140,9 +141,10 @@ func markDeleted(segments []*segment) {
+ 	}
+ }
+ 
+-// deleteSegments marks the given segments deleted and deletes their files.
+-// It keeps going past failures (the files are deleted on a later run or at
+-// restart, as head segments) and returns the first.
++// deleteSegments marks segments removed from the log deleted (see
++// markDeleted) and deletes their files. It keeps going past failures and
++// returns the first; files it couldn't delete come back as head segments on
++// restart, and retention deletes them again.
+ func (c *deleteCleaner) deleteSegments(segments []*segment) error {
+ 	markDeleted(segments)
+ 	var firstErr error
+```
+
+**File**: `server/commitlog/segment.go` (modified, +4/-4)
+```diff
+@@ -33,7 +33,8 @@ var (
+ 	ErrSegmentExists = errors.New("segment already exists")
+ 
+ 	// ErrSegmentReplaced is returned when attempting to read from a segment
+-	// that has been replaced due to log compaction. When this error is
++	// that has been replaced or removed (compaction, retention, truncation).
++	// When this error is
+ 	// encountered, operations should be retried in order to run against the
+ 	// new segment.
+ 	ErrSegmentReplaced = errors.New("segment was replaced")
+@@ -521,9 +522,8 @@ func (s *segment) Delete() error {
  	return nil
  }
  
-+// waitForTermGoroutines waits for the leader and follower goroutines of any
-+// term to exit, releasing the partition mutex while waiting since they acquire
-+// it. stopLeadingOrFollowing only waits for the term it stops itself; if
-+// another caller (e.g. a leader change applied by the Raft FSM) is already
-+// stopping the term, it finds nothing to stop and returns while that term's
-+// goroutines are still running. Must be called with the mutex held and
-+// p.closing set, so no new term starts meanwhile.
-+func (p *partition) waitForTermGoroutines() {
-+	p.mu.Unlock()
-+	p.shutdown.Wait()
-+	p.followerShutdown.Wait()
-+	p.mu.Lock()
-+}
-+
- // Close stops the partition if it is running and closes the commit log.
- func (p *partition) Close() error {
- 	p.mu.Lock()
-@@ -387,9 +425,13 @@ func (p *partition) Delete() error {
- 
- 	// As in close: no new term may start, and stop leading or following before
- 	// deleting the log so the partition goroutines 
+-// MarkDeleted marks the segment as deleted, removing it from the read path.
+-// This should be called before actually deleting files to ensure readers
+-// don't see the segment while deletion is in progress.
++// MarkDeleted marks the segment as deleted (see markDeleted, which also makes
++// readers holding it look the log's segments up again).
+ func (s *segment) MarkDeleted() {
+ 	s.Lock()
+ 	defer s.Unlock()
 ```
 
-**File**: `server/partition_test.go` (modified, +396/-46)
+**File**: `server/partition.go` (modified, +2/-1)
 ```diff
-@@ -894,9 +894,9 @@ func TestPartitionStopLeadingWaitsForLeaderGoroutines(t *testing.T) {
- }
- 
- // Ensure a Close that arrives while a leader change is stepping the partition
--// down (Close waits on nothing; the step-down is waiting for leader goroutines)
--// succeeds, and the step-down then does not start a follower term on the closed
--// partition. Truncating the closed log would replace its segment with an empty
-+// down (the step-down is waiting for leader goroutines) waits for them before
-+// closing the log, and the step-down then does not start a follower term on
-+// the closed partition. Truncating the closed log would replace its segment with an empty
- // one. Server shutdown closes partitions while the Raft FSM may be applying a
- // leader change.
- func TestPartitionCloseDuringStepDownToFollower(t *testing.T) {
-@@ -929,21 +929,24 @@ func TestPartitionCloseDuringStepDownToFollower(t *testing.T) {
- 	go func() { stepped <- p.SetLeader("b", 2) }()
- 	waitForStepDown(t, p)
- 
-+	// Close must not close the log while the term's goroutines still run, so
-+	// it waits for them too.
- 	closed := make(chan error, 1)
- 	go func() { closed <- p.Close() }()
- 	select {
--	case err := <-closed:
--		require.NoError(t, err)
--	case <-time.After(5 * time.Second):
--		t.Fatal("Close blocked while the step-down was waiting")
-+	case <-closed:
-+		t.Fatal("Close returned while leader goroutines were still running")
-+	case <-time.After(200 * time.Millisecond):
- 	}
- 
- 	release()
--	select {
--	case err := <-stepped:
--		require.NoError(t, err)
--	case <-time.After(5 * time.Second):
--		t.Fatal("step-down did not return after leader goroutines exited")
-+	for _, ch := range []chan error{closed, stepped} {
-+		select {
-+		case err := <-ch:
-+			require.NoError(t, err)
-+		case <-time.After(5 * time.Second):
-+			t.Fatal("Close or the step-down did not return after leader goroutines exited")
-+		}
- 	}
- 
- 	p.mu.Lock()
-@@ -1212,9 +1215,10 @@ func TestPartitionFollowerTruncatesAgainstLateLeader(t *testing.T) {
- 		"follower truncated messages the leader still has")
- }
- 
--// Ensure only the current partition leader answers leader epoch offset
--// requests, and that replicas which don't send their leader epoch (older
--// versions) get the previous behavior.
-+// Ensure only the partition leader answers leader epoch offset requests, and
-+// that a server which is no longer leading but still subscribed stays silent:
-+// its log end may include uncommitted entries, and any reply from it would race
-+// the real leader's answer (a request takes the first reply).
- func TestPartitionLeaderOffsetRequestFencing(t *testing.T) {
- 	defer cleanupStorage(t)
- 
-@@ -1228,51 +1232,56 @@ func TestPartitionLeaderOffsetRequestFencing(t *testing.T) {
- 	p := newFollowerPartitionWithLog(t, server)
- 	defer p.Close()
- 
--	request := func(currentEpoch uint64) (*proto.LeaderEpochOffsetResponse, error) {
-+	request := func(currentEpoch uint64) (int64, error) {
- 		data, err := proto.MarshalLeaderEpochOffsetRequest(&proto.LeaderEpochOffsetRequest{
- 			LeaderEpoch:        1,
- 			CurrentLeaderEpoch: currentEpoch,
- 		})
- 		require.NoError(t, err)
--		msg, err := nc.Request(p.getLeaderOffsetRequestInbox(), data, 500*time.Millisecond)
-+		msg, err := nc.Request(p.getLeaderOffsetRequestInbox(), data, 300*time.Millisecond)
- 		if err != nil {
--			return nil, err
-+			return 0, err
- 		}
--		return proto.UnmarshalLeaderEpochOffsetResponse(msg.Data)
-+		resp, err := proto.UnmarshalLeaderEpochOffsetResponse(msg.Data)
-+		require.NoError(t, err)
-+		return resp.EndOffset, nil
- 	}
- 
--	// Leading in epoch 2.
-+	// Leading in epoch 2: answers requesters in epoch 2, behind it (1), and
-+	// older replicas that don't send an epoch (0). Stays silent for a
-+	// requester in a later epoch: this server would be a stale leader.
- 	require.NoError(t, p.SetLeader("a", 2))
--	resp, err := request(2)
--	require.NoError(t, err)
--	require.False(t, resp.NotLeader)
--	require.Equal(t, int64(9), resp.EndOffset)
--
--	resp, err = request(3)
--	require.NoError(t, err)
--	require.True(t, resp.NotLeader, "answered for a different leader epoch")
--
--	resp, err = request(0)
--	require.NoError(t, err)
--	require.False(t, resp.NotLeader)
--	require.Equal(t, int64(9), resp.EndOffset)
-+	for _, epoch := range []uint64{2, 1, 0} {
-+		end, err := request(epoch)
-+		require.NoError(t, err, "epoch %d", epoch)
-+		require.Equal(t, int64(9), end)
-+	}
-+	_, err = request(3)
-+	require.Error(t, err, "answered a requester in a later leader epoch")
- 
- 	// No longer leading, but still subscribed (an old leader that hasn't
--	// stepped down yet). Simulate the stale subscription with the handler.
-+	// stepped down yet), alongside the real leader whose log ends at 7. Every
-+	// request must get the real leader's answer.
- 	require.NoError(t, p.SetLeader("b", 3))
--	sub, err := nc.Subscribe(p.getLeaderOffsetRequestInbox(), p.handleLeaderOffsetRequest)
-+	stale, err := nc.Subscribe(p.getLeaderOffsetRequestInbox(), p.handleLeaderOffsetRequest)
- 	require.NoError(t, err)
-
-```
-
-**File**: `server/protocol/internal.pb.go` (modified, +127/-169)
-```diff
-@@ -2108,7 +2108,6 @@ func (m *LeaderEpochOffsetRequest) GetCurrentLeaderEpoch() uint64 {
- 
- type LeaderEpochOffsetResponse struct {
- 	EndOffset            int64    `protobuf:"varint,1,opt,name=endOffset,proto3" json:"endOffset,omitempty"`
--	NotLeader            bool     `protobuf:"varint,2,opt,name=notLeader,proto3" json:"notLeader,omitempty"`
- 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
- 	XXX_unrecognized     []byte   `json:"-"`
- 	XXX_sizecache        int32    `json:"-"`
-@@ -2154,13 +2153,6 @@ func (m *LeaderEpochOffsetResponse) GetEndOffset() int64 {
- 	return 0
- }
- 
--func (m *LeaderEpochOffsetResponse) GetNotLeader() bool {
--	if m != nil {
--		return m.NotLeader
--	}
--	return false
--}
--
- type PropagatedRequest struct {
- 	Op                               Op                                `protobuf:"varint,1,opt,name=op,proto3,enum=protocol.Op" json:"op,omitempty"`
- 	CreateStreamOp                   *CreateStreamOp                   `protobuf:"bytes,2,opt,name=createStreamOp,proto3" json:"createStreamOp,omitempty"`
-@@ -2875,134 +2867,133 @@ func init() {
- func init() { proto.RegisterFile("server/protocol/internal.proto", fileDescriptor_7d9410777bf851c3) }
- 
- var fileDescriptor_7d9410777bf851c3 = []byte{
--	// 2018 bytes of a gzipped FileDescriptorProto
--	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xe4, 0x58, 0x4f, 0x6f, 0x23, 0x49,
--	0x15, 0x5f, 0xdb, 0xb1, 0x63, 0x3f, 0x27, 0x5e, 0xa7, 0x26, 0xc9, 0x78, 0x86, 0xd9, 0x10, 0x1a,
--	0x46, 0x0a, 0xa3, 0x25, 0x23, 0x32, 0xab, 0x41, 0x42, 0x02, 0xe1, 0x71, 0x9a, 0x99, 0xde, 0x75,
--	0xec, 0xa8, 0xec, 0x0c, 0x2c, 0x42, 0x1b, 0x75, 0xba, 0xcb, 0x4e, 0x0f, 0xed, 0xae, 0xa6, 0xba,
--	0x1c, 0x65, 0x3e, 0x00, 0xdf, 0x80, 0x03, 0x20, 0x2e, 0x9c, 0xf8, 0x20, 0x5c, 0xe0, 0xc6, 0x91,
--	0xe3, 0x6a, 0xf8, 0x02, 0x7c, 0x04, 0x54, 0xd5, 0xd5, 0xff, 0x6d, 0x47, 0x38, 0x1c, 0x90, 0xb8,
--	0xf5, 0x7b, 0xf5, 0x7b, 0x7f, 0xea, 0xd5, 0xab, 0xf7, 0x5e, 0x17, 0x1c, 0x04, 0x84, 0xdd, 0x10,
--	0xf6, 0xdc, 0x67, 0x94, 0x53, 0x8b, 0xba, 0xcf, 0x1d, 0x8f, 0x13, 0xe6, 0x99, 0xee, 0xb1, 0xe4,
--	0xa0, 0x7a, 0xb4, 0xa0, 0x7d, 0x17, 0x9a, 0x23, 0x89, 0x1d, 0x71, 0x93, 0x13, 0xf4, 0x18, 0xea,
--	0xa1, 0xa8, 0x71, 0xda, 0x29, 0x1d, 0x96, 0x8e, 0x1a, 0x38, 0xa6, 0xb5, 0x7f, 0x6d, 0xc2, 0x26,
--	0x36, 0x27, 0xbc, 0x4f, 0xa7, 0xe8, 0x09, 0x94, 0xa9, 0x2f, 0x11, 0xad, 0x93, 0xad, 0xe3, 0x48,
--	0xdb, 0xf1, 0xd0, 0xc7, 0x65, 0xea, 0xa3, 0x9f, 0x40, 0xcb, 0x62, 0xc4, 0xe4, 0x64, 0xc4, 0x19,
--	0x31, 0x67, 0x43, 0xbf, 0x53, 0x3e, 0x2c, 0x1d, 0x35, 0x4f, 0x3a, 0x09, 0xb2, 0x97, 0x59, 0xc7,
--	0x39, 0x3c, 0xfa, 0x01, 0x34, 0x83, 0x6b, 0xe6, 0x78, 0xbf, 0x32, 0x46, 0x78, 0xe8, 0x77, 0x2a,
--	0x52, 0x7c, 0x2f, 0x11, 0x1f, 0x25, 0x8b, 0x38, 0x8d, 0x94, 0xa6, 0xaf, 0x4d, 0x6f, 0x4a, 0xfa,
--	0xc4, 0xb4, 0x09, 0x1b, 0xfa, 0x9d, 0x8d, 0x82, 0xe9, 0xcc, 0x3a, 0xce, 0xe1, 0x85, 0x69, 0x72,
--	0xeb, 0x9b, 0x9e, 0x1d, 0x9a, 0xae, 0xe6, 0x4d, 0xeb, 0xc9, 0x22, 0x4e, 0x23, 0x85, 0x69, 0x9b,
--	0xb8, 0x24, 0xb5, 0xeb, 0x5a, 0xde, 0xf4, 0x69, 0x66, 0x1d, 0xe7, 0xf0, 0xe8, 0x47, 0xb0, 0xed,
--	0x9b, 0xf3, 0x20, 0x51, 0xb0, 0x29, 0x15, 0x3c, 0x4c, 0x14, 0x9c, 0xa7, 0x97, 0x71, 0x16, 0x2d,
--	0x1c, 0x60, 0x24, 0x98, 0xcf, 0x12, 0xf9, 0x7a, 0xde, 0x01, 0x9c, 0x59, 0xc7, 0x39, 0x3c, 0x32,
--	0x60, 0xc7, 0x9f, 0x5f, 0xb9, 0x4e, 0x70, 0xdd, 0xb5, 0xb8, 0x73, 0xe3, 0xf0, 0xf7, 0x43, 0xbf,
--	0xd3, 0x90, 0x4a, 0xbe, 0x91, 0x72, 0x22, 0x0f, 0xc1, 0x45, 0x29, 0x34, 0x84, 0x07, 0x01, 0xe1,
--	0xa1, 0x66, 0x4c, 0x4c, 0x9b, 0x7a, 0xae, 0x50, 0x06, 0x52, 0xd9, 0x27, 0xa9, 0x93, 0x2c, 0x82,
--	0xf0, 0x22, 0x49, 0x74, 0x01, 0x7b, 0x61, 0x92, 0xf4, 0xa8, 0x27, 0x9c, 0x66, 0xaf, 0x19, 0x9d,
--	0xfb, 0x43, 0xbf, 0xd3, 0x94, 0x2a, 0xbf, 0x99, 0xcf, 0xad, 0x1c, 0x0c, 0x2f, 0x96, 0x16, 0x7e,
--	0xbe, 0xa3, 0x8e, 0x97, 0x57, 0xba, 0x95, 0xf7, 0xf3, 0xf3, 0x22, 0x08, 0x2f, 0x92, 0x44, 0x18,
--	0x76, 0x5d, 0x62, 0xde, 0x14, 0xdc, 0xdc, 0x96, 0x1a, 0x0f, 0x12, 0x8d, 0xfd, 0x05, 0x28, 0xbc,
--	0x50, 0x16, 0xdd, 0xc0, 0x61, 0x98, 0xa5, 0x99, 0x85, 0x1e, 0xa5, 0xcc, 0x76, 0x3c, 0x93, 0x53,
--	0x91, 0xe7, 0x2d, 0xa9, 0xff, 0x59, 0x3e, 0xcf, 0x97, 0x4b, 0xe0, 0x3b, 0x75, 0x6a, 0x3f, 0x84,
--	0x56, 0xf6, 0xa2, 0xa2, 0x23, 0xa8, 0x05, 0xf2, 0x5b, 0x5e, 0xfe, 0xe6, 0x49, 0x3b, 0x75, 0x92,
--	0xe1, 0x89, 0xa9, 0x75, 0xed, 0xcf, 0x25, 0x68, 0xa6, 0xae, 0x29, 0xda, 0xcf, 0x48, 0x36, 0x22,
--	0x1c, 0x7a, 0x02, 0x0d, 0xdf, 0x64, 0xdc, 0xe1, 0x0e, 0xf5, 0x64, 0x9d, 0xa8, 0xe2, 0x84, 0x81,
--	0x8e, 0xe0, 0x63, 0x46, 0x7c, 0xd7, 0xb1, 0xcc, 0x31, 0xc5, 0x64, 0x46, 0x6f, 0x88, 0x2c, 0x06,
--	0x0d, 0x9c, 0x67, 0x0b, 0xfd, 0xae, 0xbc, 0xc3, 0xf2, 0xc6, 0x37, 0xb0, 0xa2, 0xd0, 0x21, 0x34,
--	0xc3, 0x2f, 0xdd, 0xa7, 0xd6, 0xb5, 0xbc, 0xcf, 0x1b, 0x38, 0xcd, 0xd2, 0xfe, 0x54, 0x82, 0x66,
--	0xea, 0x56, 0xaf, 0xe9, 0xa9, 0x06, 0x5b, 0xb1, 0x4b, 0x5d, 0xdb, 0x56, 0x6e, 0x66, 0x78, 0xf7,
--	0xf0, 0xf1, 0x08, 0x5a, 0xd9, 0xe2, 0xb1, 0xcc, 0x4b, 0x8d, 0xc0, 0x76, 0xa6, 0x4a, 0x2c, 0xdd,
--	0xce, 0x01, 0x40, 0xec, 0x7d, 0xd0, 0x29, 0x1f, 0x56, 0x8e, 0xaa, 0x38, 0xc5, 0x11, 0xdb, 0x0d,
--	0xcb,
+@@ -1151,7 +1151,8 @@ func (p *partition) stopFollowing() error {
+ 	// waiting since the loop acquires it. The loop's blocking calls are bounded
+ 	// by the stop channel (requests use a context cancelled on stop) or short
+ 	// (a log truncation waits at most for a compaction to install one
+-	// segment, see commitLog.Clean), and it reports the leader
++	// segment: renames and reopening its index, see commitLog.Clean), and it
++	// reports the leader
+ 	// asynchronously, because this may run on the Raft FSM
+ 	// goroutine with the metadata mutex held (e.g. DeleteStream). Callers that
+ 	// resume after this returns must re-check p.closing (see close).
 ```
 
 ---
 
-### Incident Patch 2: `c66b4672` (2026-11-28)
-**Commit Message**: fix(server): retry follower epoch truncation instead of falling back to HW
+### Incident Patch 2: `a4277ca7` (2026-11-30)
+**Commit Message**: fix(server): address recovery start review findings
 
-When a replica becomes follower it asks the new leader for the end offset
-of its latest leader epoch and truncates its log to it. The request only
-retried nats.ErrTimeout. A new leader that hasn't subscribed yet yields
-nats.ErrNoResponders immediately (no-responders is enabled whenever the
-server supports headers), so the follower fell back to truncating to its
-high watermark. That is common, not just a race: the Raft leader node
-applies the leader change first, so a follower on it asks before the new
-partition leader has applied anything. If that follower was then elected
-leader before catching up, messages above its stale HW were lost (#38).
-Reproduced in a 3-node cluster on every stream creation.
+- Record each stream's incarnation (creation time) in its data dir.
+  When replay finishes or a snapshot is installed, reset data of another
+  incarnation and remove dirs of streams that don't exist; a new stream
+  removes another incarnation's data. Staleness no longer comes from
+  in-memory metadata, which a failed install leaves empty or partial
+  (a retried install deleted every stream's data), and covers a delete
+  and recreate replayed without having been applied, orphans left by a
+  crash mid-install, and legacy dirs (no marker: kept).
+- An entry that isn't one recorded at startup (it replaced the recorded
+  tail) finishes replay before it's applied, as new.
+- A runtime install returns nil once the metadata is restored; failing
+  to start partitions (or any finish step) is retried by the watchdog
+  instead of panicking or making Raft resend the snapshot. Tombstone
+  deletion errors don't stop the rest; watchdog errors are rate-limited.
+- No snapshot is taken mid-replay (deletions pending).
+- Tests: install retry keeps data, restart reconciles data, unrecorded
+  entries are new, snapshot refused mid-replay; install tests co
 
-- Truncation moves from becomeFollower (which runs on the Raft FSM
-  goroutine, where waiting stalls all metadata apply on the server) to
-  the start of the follower loop. It retries with backoff until the
-  leader answers or the follower is stopped, and the loop never fetches
-  before truncating. HW fallback remains only for a malformed response.
-  Failed attempts don't count as hearing from the leader, so a l
-
-**File**: `CHANGELOG.md` (modified, +26/-0)
+**File**: `CHANGELOG.md` (modified, +14/-6)
 ```diff
-@@ -14,6 +14,32 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
- ## Unreleased
- 
- ### Bug Fixes
-+- **Followers could truncate acknowledged messages after a leader change**: a
-+  replica becoming follower asks the new leader where its log ends before
-+  fetching. If the new leader hadn't subscribed yet (which is common: the Raft
-+  leader node applies the change first) the request failed immediately with
-+  "no responders", which wasn't retried, and the follower fell back to
-+  truncating its log to its high watermark. If that follower was then elected
-+  leader before catching up, messages above its stale high watermark were lost
-+  (issue #38). Followers now retry until the leader answers or the follower is
-+  stopped, and never fetch before truncating; a leader that never answers is
-+  still reported after `clustering.replica.max.leader.timeout`.
-+- **Old leaders could answer for the new leader**: a server that had lost
-+  leadership but not yet applied the change still answered leader epoch offset
-+  requests with its own log end, which could include uncommitted messages. Only
-+  the leader for the requester's leader epoch answers now; others reply "not
-+  leader". Replicas on earlier versions get the previous behavior.
-+- **Leader changes no longer block metadata updates**: follower truncation used
-+  to run inside the Raft FSM, blocking all metadata changes on the server while
-+  it waited for the new leader. It now runs in the follower's own goroutine.
-+- **~10 s commit stall after a leader change**: after a failed fetch the follower
-+  waited `clustering.replica.max.idle.wait` (10 s by default) before retrying,
-+  delaying commits for `AckPolicy_ALL` publishes. It now retries with a short
-+  backoff (50 ms up to 1 s).
-+- **Stopping a follower now waits for its replication loop**, so it never
-+  overlaps the next leader or follower term, and partitions stop leading or
-+  following before their log is closed or deleted. A follower appending to a
-+  closed log during shutdown or stream deletion could panic.
- - **Partition leader step-down didn't wait for its goroutines**: the helpers
-   that register partition goroutines took their `sync.WaitGroup` by value
-   (since 2022), so a partition stepping down as leader returned without waiting
+@@ -129,12 +129,20 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+   commit index a new metadata leader reports, which can be stale, so a
+   replayed stream deletion could remove the data of the stream recreated after
+   it), and starts the partitions once those entries are applied or were
+-  overwritten. A snapshot installed at runtime removes the data of streams it
+-  doesn't have (or that were recreated meanwhile) and starts its partitions;
+-  this server's partitions in it are fenced as after a restart (#487).
+-  Snapshots no longer include streams deleted during a replay. If the latest
+-  snapshot can't be read, the server now fails to start instead of falling
+-  back to an older one (which would skip the entries in between).
++  overwritten (an entry that replaced them is applied as new). A snapshot
++  installed at runtime starts its partitions too; this server's partitions in
++  it are fenced as after a restart (#487), and a failure to start them is
++  retried instead of making Raft send the snapshot again.
++  Each stream's data directory now records which incarnation of the stream it
++  holds (`.stream`, the stream's creation time). When replay finishes or a
++  snapshot is installed, data of another incarnation (a stream deleted and
++  recreated while this server was down, or before it applied the change) is
++  reset and directories of streams that no longer exist are removed; a new
++  stream doesn't reuse another incarnation's data either. Directories written
++  by earlier versions have no record and are kept as before. No snapshot is
++  taken mid-replay. If the latest snapshot can't be opened or decoded, the
++  server now fails to start instead of falling back to an older one (which
++  would skip the entries in between).
+ - **A restarted partition leader no longer continues its leader epoch**
+   ([#487](https://github.com/liftbridge-io/liftbridge/issues/487)): a server
+   that led a partition and restarted (a crash or power loss, or a stop whose
 ```
 
-**File**: `server/partition.go` (modified, +261/-87)
+**File**: `server/fsm.go` (modified, +32/-14)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"path/filepath"
- 	"strconv"
- 	"sync"
-+	"sync/atomic"
- 	"time"
- 
- 	"github.com/Workiva/go-datastructures/queue"
-@@ -25,6 +26,23 @@ import (
- // message processing loop.
- const recvChannelSize = 64 * 1024
- 
-+const (
-+	// replicaRetryMinBackoff and replicaRetryMaxBackoff bound the backoff a
-+	// follower uses when a request to the partition leader fails.
-+	replicaRetryMinBackoff = 50 * time.Millisecond
-+	replicaRetryMaxBackoff = time.Second
-+)
-+
-+var (
-+	// errNotLeader is returned when the server asked for a leader epoch offset
-+	// is not the partition leader for the requester's leader epoch.
-+	errNotLeader = errors.New("not the partition leader for this leader epoch")
-+
-+	// errMalformedLeaderOffsetResponse is returned when a leader epoch offset
-+	// response can't be decoded.
-+	errMalformedLeaderOffsetResponse = errors.New("malformed leader epoch offset response")
-+)
-+
- // timestamp returns the current time in Unix nanoseconds. This function exists
- // for mocking purposes.
- var timestamp = func() int64 { return time.Now().UnixNano() }
-@@ -130,6 +148,7 @@ type partition struct {
- 	isLeading                     bool
- 	isFollowing                   bool
- 	isClosed                      bool
-+	followerShutdown              sync.WaitGroup // Tracks the follower replication loop so stopFollowing can wait for it
- 	closing                       bool // Set when close() begins; any path that starts a leader/follower term must check it after stopLeadingOrFollowing (which may release mu)
- 	replicas                      map[string]struct{}
- 	isr                           map[string]*replica
-@@ -286,12 +305,19 @@ func (p *partition) close() error {
- 	// we are about to close, or have just closed).
- 	p.closing = true
- 
-+	// Stop leading or following before closing the log, so the leader and
-+	// follower goroutines (which stopLeadingOrFollowing waits for) never write
-+	// to a closed log. A follower appending replicated data to a closed log
-+	// panics. Close the log even if stopping failed (e.g. a NATS unsubscribe
-+	// error during shutdown): an open log keeps its background checkpointing
-+	// running after the partition is gone.
-+	stopErr := p.stopLeadingOrFollowing()
-+
- 	if err := p.log.Close(); err != nil {
- 		return err
+@@ -78,6 +78,13 @@ func (s *Server) Apply(l *raft.Log) interface{} {
+ 			r.until = lastCommittedLog.Index
+ 		}
  	}
--
--	if err := p.stopLeadingOrFollowing(); err != nil {
--		return err
-+	if stopErr != nil {
-+		return stopErr
- 	}
- 
- 	p.isClosed = true
-@@ -359,11 +385,16 @@ func (p *partition) Delete() error {
- 	p.mu.Lock()
- 	defer p.mu.Unlock()
- 
-+	// As in close: no new term may start, and stop leading or following before
-+	// deleting the log so the partition goroutines never write to it once it's
-+	// closed. Delete the log even if stopping failed.
-+	p.closing = true
-+	stopErr := p.stopLeadingOrFollowing()
-+
- 	if err := p.log.Delete(); err != nil {
- 		return err
- 	}
--
--	return p.stopLeadingOrFollowing()
-+	return stopErr
- }
- 
- // Subscribe sets up a subscription on the partition and begins sending
-@@ -871,8 +902,14 @@ func (p *partition) becomeLeader(epoch uint64) error {
- 
- 	// Subscribe to the NATS subject and begin sequencing messages.
- 	// TODO: This should be drained on shutdown.
-+	// The send is bounded by stop: once the processing loop has exited nobody
-+	// receives, and a blocked send would block NATS dispatch forever.
-+	leaderStop := p.stopLeader
- 	sub, err := p.srv.nc.QueueSubscribe(p.getSubject(), p.Group, func(m *nats.Msg) {
--		recvChan <- m
-+		select {
-+		case recvChan <- m:
-+		case <-leaderStop:
++	if r.active && r.recorded && !r.isRecorded(l.Index, l.Term) {
++		// Not an entry the server started with (they're done, or were
++		// overwritten): it's new, so replay is over.
++		if err := s.finishRecovery(r.applied); err != nil {
++			s.logger.Errorf("Failed to finish metadata recovery, retrying: %v", err)
 +		}
- 	})
- 	if err != nil {
- 		return abort(errors.Wrap(err, "failed to subscribe to NATS"))
-@@ -985,12 +1022,11 @@ func (p *partition) becomeFollower() error {
- 		return nil
++	}
+ 	recovered := r.active
+ 	if recovered && !r.logging {
+ 		s.logger.Debug("fsm: Replaying Raft log...")
+@@ -88,7 +95,7 @@ func (s *Server) Apply(l *raft.Log) interface{} {
+ 		// streams and consumer groups and delete tombstoned streams.
+ 		defer func() {
+ 			if err := s.finishRecovery(l.Index); err != nil {
+-				panic(fmt.Sprintf("failed to recover from Raft log: %v", err))
++				s.logger.Errorf("Failed to finish metadata recovery, retrying: %v", err)
+ 			}
+ 		}()
  	}
- 
--	// Truncate potentially uncommitted messages from the log.
--	if err := p.truncateUncommitted(); err != nil {
--		return errors.Wrap(err, "failed to truncate log")
--	}
--
--	// Start fetching messages from the leader's log starting at the HW.
-+	// Start the follower loop. It first truncates potentially uncommitted
-+	// messages from the log, then fetches from the leader. Truncation happens
-+	// there rather than here because it has to ask the leader, which may not
-+	// be ready yet, and this runs on the Raft FSM goroutine: waiting here would
-+	// stall all metadata changes on this server.
- 	p.stopFollower = make(chan struct{})
- 	// Capture the leader, epoch and stop channel while holding the partition
- 	// mutex. Reading them inside the goroutine races with later leader
-@@ -1003,9 +1039,9 @@ func (p *partition) becomeFollower() error {
- 		stop   = p.stopFollower
- 	)
- 	p.srv.logger.Debugf("Replicating partition %s from leader %s", p, leader)
--	p.srv.startGoroutine(func() {
-+	p.srv.startGoroutineWG(func() {
- 		p.replicationRequestLoop(leader, epoch, stop)
--	})
-+	}, &p.followerShutdown)
- 
- 	p.isFollowing = true
- 	p.isLeading = false
-@@ -1016,10 +1052,22 @@ func (p *partition) becomeFollower() error {
- // stopFollowing causes the partition to step down as a follower by stopping
- // replication requests a
-```
-
-**File**: `server/partition_test.go` (modified, +369/-1)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"path/filepath"
- 	"strconv"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
-@@ -537,7 +538,16 @@ func TestPartitionReplicationRequestLoopPreempt(t *testing.T) {
- 
- 	leaderEpoch := uint64(1)
- 
--	// Set up mock leader.
-+	// Set up mock leader. The follower loop first asks for the leader epoch
-+	// end offset to truncate its log; answer with an empty log.
-+	_, err = nc.Subscribe(p.getLeaderOffsetRequestInbox(), func(msg *nats.Msg) {
-+		resp, err := proto.MarshalLeaderEpochOffsetResponse(
-+			&proto.LeaderEpochOffsetResponse{EndOffset: -1})
-+		if err == nil {
-+			msg.Respond(resp)
-+		}
-+	})
-+	require.NoError(t, err)
- 	requests := make(chan struct{}, 2)
- 	_, err = nc.Subscribe(p.getReplicationRequestInbox(), func(msg *nats.Msg) {
- 		// Send empty replication response.
-@@ -1115,3 +1125,361 @@ func TestPartitionLeaderFollowerFlipFlop(t *testing.T) {
- 		t.Fatal("leader/follower transitions deadlocked")
+@@ -271,11 +278,7 @@ func (s *Server) startedRecovery() {
  	}
  }
-+
-+// newFollowerPartitionWithLog creates partition foo/0 with replicas a (this
-+// server) and b, writes messages at offsets 0..9 in leader epoch 1, and sets the
-+// HW to 4, so the tail 5..9 is uncommitted from this replica's point of view.
-+func newFollowerPartitionWithLog(t *testing.T, server *Server) *partition {
-+	p, err := server.newPartition(&proto.Partition{
-+		Subject:  "foo",
-+		Stream:   "foo",
-+		Replicas: []string{"a", "b"},
-+		Leader:   "a",
-+		Isr:      []string{"a", "b"},
-+	}, false, nil)
-+	require.NoError(t, err)
-+	require.NoError(t, p.log.NewLeaderEpoch(1))
-+	for i := 0; i < 10; i++ {
-+		_, err := p.log.Append([]*commitlog.Message{{
-+			Value:       []byte(strconv.Itoa(i)),
-+			Timestamp:   time.Now().UnixNano(),
-+			LeaderEpoch: 1,
-+		}})
-+		require.NoError(t, err)
-+	}
-+	p.log.SetHighWatermark(4)
-+	require.Equal(t, int64(9), p.log.NewestOffset())
-+	return p
-+}
-+
-+// respondLeaderOffset answers leader epoch offset requests on behalf of a mock
-+// leader whose log ends at endOffset, and counts requests.
-+func respondLeaderOffset(t *testing.T, nc *nats.Conn, p *partition, endOffset int64, count *int32) *nats.Subscription {
-+	sub, err := nc.Subscribe(p.getLeaderOffsetRequestInbox(), func(msg *nats.Msg) {
-+		atomic.AddInt32(count, 1)
-+		resp, err := proto.MarshalLeaderEpochOffsetResponse(
-+			&proto.LeaderEpochOffsetResponse{EndOffset: endOffset})
-+		if err == nil {
-+			msg.Respond(resp)
-+		}
-+	})
-+	require.NoError(t, err)
-+	require.NoError(t, nc.Flush())
-+	return sub
-+}
-+
-+// Ensure a follower whose new leader hasn't subscribed yet (no responders)
-+// keeps asking instead of falling back to HW truncation, which would drop the
-+// tail the leader still has and can lose acknowledged messages if this
-+// follower is later elected leader (issue #38). The leader change itself must
-+// not block on this: it runs on the Raft FSM goroutine.
-+func TestPartitionFollowerTruncatesAgainstLateLeader(t *testing.T) {
-+	defer cleanupStorage(t)
-+
-+	config := getTestConfig("a", true, 5050)
-+	config.Clustering.ReplicaMaxIdleWait = time.Hour
-+	server := runServerWithConfig(t, config)
-+	defer server.Stop()
-+
-+	nc, err := nats.GetDefaultOptions().Connect()
-+	require.NoError(t, err)
-+	defer nc.Close()
-+
-+	p := newFollowerPartitionWithLog(t, server)
-+	defer p.Close()
-+
-+	// Become follower of "b". Nobody answers for "b" yet.
-+	start := time.Now()
-+	require.NoError(t, p.SetLeader("b", 2))
-+	require.Less(t, int64(time.Since(start)), int64(500*time.Millisecond),
-+		"leader change blocked waiting for the leader")
-+
-+	// The leader comes up later; its log has all of 0..9.
-+	time.Sleep(300 * time.Millisecond)
-+	var answered int32
-+	respondLeaderOffset(t, nc, p, 9, &answered)
-+
-+	deadline := time.Now().Add(5 * time.Second)
-+	for atomic.LoadInt32(&answered) == 0 {
-+		if time.Now().After(deadline) {
-+			t.Fatal("follower did not retry the leader epoch offset request")
-+		}
-+		time.Sleep(10 * time.Millisecond)
-+	}
-+	// Give truncation a moment to complete after the answer.
-+	time.Sleep(100 * time.Millisecond)
-+	require.Equal(t, int64(9), p.log.NewestOffset(),
-+		"follower truncated messages the leader still has")
-+}
-+
-+// Ensure only the current partition leader answers leader epoch offset
-+// requests, and that replicas which don't send their leader epoch (older
-+// versions) get the previous behavior.
-+func TestPartitionLeaderOffsetRequestFencing(t *testing.T) {
-+	defer cleanupStorage(t)
-+
-+	server := runServerWithConfig(t, getTestConfig("a", true, 5050))
-+	defer server.Stop()
-+
-+	nc, err := nats.GetDefaultOptions().Connect()
-+	require.NoError(t, err)
-+	defer nc.Close()
-+
-+	p := newFollowerPartitionWithLog(t, server)
-+	defer p.Close()
-+
-+	request := func(currentEpoch uint64) (*proto.LeaderEpochOffsetResponse, error) {
-+		data, err := proto.MarshalLeaderEpochOffsetRequest(&proto.LeaderEpochOffsetRequest{
-+			LeaderEpoch:        1,
-+			CurrentLeaderEpoch: currentEpoch,
-+		})
-+		require.NoError(t, err)
-+		msg, err := nc.Request(p.getLeaderOffsetRequestInbox(), data, 500*time.Millisecond)
-+		if err != ni
-```
-
-**File**: `server/protocol/internal.pb.go` (modified, +203/-125)
-```diff
-@@ -2053,6 +2053,7 @@ func (m *ReplicationRequest) GetLeaderEpoch() uint64 {
  
- type LeaderEpochOffsetRequest struct {
- 	LeaderEpoch          uint64   `protobuf:"varint,1,opt,name=leaderEpoch,proto3" json:"leaderEpoch,omitempty"`
-+	CurrentLeaderEpoch   uint64   `protobuf:"varint,2,opt,name=currentLeaderEpoch,proto3" json:"currentLeaderEpoch,omitempty"`
- 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
- 	XXX_unrecognized     []byte   `json:"-"`
- 	XXX_sizecache        int32    `json:"-"`
-@@ -2098,8 +2099,16 @@ func (m *LeaderEpochOffsetRequest) GetLeaderEpoch() uint64 {
- 	return 0
- }
- 
-+func (m *LeaderEpochOffsetRequest) GetCurrentLeaderEpoch() uint64 {
-+	if m != nil {
-+		return m.CurrentLeaderEpoch
-+	}
-+	return 0
-+}
-+
- type LeaderEpochOffsetResponse struct {
- 	EndOffset            int64    `protobuf:"varint,1,opt,name=endOffset,proto3" json:"endOffset,omitempty"`
-+	NotLeader            bool     `protobuf:"varint,2,opt,name=notLeader,proto3" json:"notLeader,omitempty"`
- 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
- 	XXX_unrecognized     []byte   `json:"-"`
- 	XXX_sizecache        int32    `json:"-"`
-@@ -2145,6 +2154,13 @@ func (m *LeaderEpochOffsetResponse) GetEndOffset() int64 {
- 	return 0
- }
- 
-+func (m *LeaderEpochOffsetResponse) GetNotLeader() bool {
-+	if m != nil {
-+		return m.NotLeader
-+	}
-+	return false
-+}
-+
- type PropagatedRequest struct {
- 	Op                               Op                                `protobuf:"varint,1,opt,name=op,proto3,enum=protocol.Op" json:"op,omitempty"`
- 	CreateStreamOp                   *CreateStreamOp                   `protobuf:"bytes,2,opt,name=createStreamOp,proto3" json:"createStreamOp,omitempty"`
-@@ -2859,132 +2875,134 @@ func init() {
- func init() { proto.RegisterFile("server/protocol/internal.proto", fileDescriptor_7d9410777bf851c3) }
- 
- var fileDescriptor_7d9410777bf851c3 = []byte{
--	// 1997 bytes of a gzipped FileDescriptorProto
--	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xe4, 0x58, 0x5f, 0x6f, 0x1b, 0x4b,
--	0x15, 0xbf, 0xb6, 0x63, 0xc7, 0x3e, 0x4e, 0x5c, 0x67, 0x9a, 0xa4, 0x6e, 0xe9, 0x0d, 0x61, 0xa1,
--	0x52, 0xa8, 0x2e, 0xad, 0x48, 0xaf, 0x8a, 0x40, 0x80, 0x70, 0x9d, 0xa5, 0xdd, 0x7b, 0x1d, 0x3b,
--	0x1a, 0x3b, 0x15, 0x17, 0xa1, 0x1b, 0x6d, 0x76, 0xc7, 0xce, 0x96, 0xf5, 0xce, 0x32, 0x3b, 0x8e,
--	0xd2, 0x0f, 0xc0, 0x37, 0xe0, 0x01, 0x10, 0x2f, 0x3c, 0xf1, 0x41, 0x78, 0x81, 0x37, 0x1e, 0x79,
--	0xbc, 0x2a, 0x5f, 0x80, 0x8f, 0x80, 0x66, 0x76, 0xf6, 0xbf, 0xed, 0x08, 0x87, 0x07, 0xa4, 0xfb,
--	0xb6, 0xe7, 0xcc, 0xef, 0xfc, 0x9b, 0x39, 0x73, 0xce, 0xd9, 0x81, 0x83, 0x80, 0xb0, 0x6b, 0xc2,
--	0x9e, 0xfb, 0x8c, 0x72, 0x6a, 0x51, 0xf7, 0xb9, 0xe3, 0x71, 0xc2, 0x3c, 0xd3, 0x7d, 0x26, 0x39,
--	0xa8, 0x1e, 0x2d, 0x68, 0xdf, 0x85, 0xe6, 0x48, 0x62, 0x47, 0xdc, 0xe4, 0x04, 0x3d, 0x82, 0x7a,
--	0x28, 0x6a, 0x9c, 0x74, 0x4a, 0x87, 0xa5, 0xa3, 0x06, 0x8e, 0x69, 0xed, 0xdf, 0x9b, 0xb0, 0x89,
--	0xcd, 0x09, 0xef, 0xd3, 0x29, 0x7a, 0x0c, 0x65, 0xea, 0x4b, 0x44, 0xeb, 0x78, 0xeb, 0x59, 0xa4,
--	0xed, 0xd9, 0xd0, 0xc7, 0x65, 0xea, 0xa3, 0x9f, 0x41, 0xcb, 0x62, 0xc4, 0xe4, 0x64, 0xc4, 0x19,
--	0x31, 0x67, 0x43, 0xbf, 0x53, 0x3e, 0x2c, 0x1d, 0x35, 0x8f, 0x3b, 0x09, 0xb2, 0x97, 0x59, 0xc7,
--	0x39, 0x3c, 0xfa, 0x01, 0x34, 0x83, 0x2b, 0xe6, 0x78, 0xbf, 0x36, 0x46, 0x78, 0xe8, 0x77, 0x2a,
--	0x52, 0x7c, 0x2f, 0x11, 0x1f, 0x25, 0x8b, 0x38, 0x8d, 0x94, 0xa6, 0xaf, 0x4c, 0x6f, 0x4a, 0xfa,
-+	// 2018 bytes of a gzipped FileDescriptorProto
-+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xe4, 0x58, 0x4f, 0x6f, 0x23, 0x49,
-+	0x15, 0x5f, 0xdb, 0xb1, 0x63, 0x3f, 0x27, 0x5e, 0xa7, 0x26, 0xc9, 0x78, 0x86, 0xd9, 0x10, 0x1a,
-+	0x46, 0x0a, 0xa3, 0x25, 0x23, 0x32, 0xab, 0x41, 0x42, 0x02, 0xe1, 0x71, 0x9a, 0x99, 0xde, 0x75,
-+	0xec, 0xa8, 0xec, 0x0c, 0x2c, 0x42, 0x1b, 0x75, 0xba, 0xcb, 0x4e, 0x0f, 0xed, 0xae, 0xa6, 0xba,
-+	0x1c, 0x65, 0x3e, 0x00, 0xdf, 0x80, 0x03, 0x20, 0x2e, 0x9c, 0xf8, 0x20, 0x5c, 0xe0, 0xc6, 0x91,
-+	0xe3, 0x6a, 0xf8, 0x02, 0x7c, 0x04, 0x54, 0xd5, 0xd5, 0xff, 0x6d, 0x47, 0x38, 0x1c, 0x90, 0xb8,
-+	0xf5, 0x7b, 0xf5, 0x7b, 0x7f, 0xea, 0xd5, 0xab, 0xf7, 0x5e, 0x17, 0x1c, 0x04, 0x84, 0xdd, 0x10,
-+	0xf6, 0xdc, 0x67, 0x94, 0x53, 0x8b, 0xba, 0xcf, 0x1d, 0x8f, 0x13, 0xe6, 0x99, 0xee, 0xb1, 0xe4,
-+	0xa0, 0x7a, 0xb4, 0xa0, 0x7d, 0x17, 0x9a, 0x23, 0x89, 0x1d, 0x71, 0x93, 0x13, 0xf4, 0x18, 0xea,
-+	0xa1, 0xa8, 0x71, 0xda, 0x29, 0x1d, 0x96, 0x8e, 0x1a, 0x38, 0xa6, 0xb5, 0x7f, 0x6d, 0xc2, 0x26,
-+	0x36, 0x27, 0xbc, 0x4f, 0xa7, 0xe8, 0x09, 0x94, 0xa9, 0x2f, 0x11, 0xad, 0x93, 0xad, 0xe3, 0x48,
-+	0xdb, 0xf1, 0xd0, 0xc7, 0x65, 0xea, 0xa3, 0x9f, 0x40, 0xcb, 0x62, 0xc4, 0xe4, 0x64, 0xc4, 0x19,
-+	0x31, 0x67, 0x43, 0xbf, 0x53, 0x3e, 0x2c, 0x1d, 0x35, 0x4f, 0x3a, 0x09, 0xb2, 0x97, 0x59, 0xc7,
-+	0x39, 0x3c, 0xfa, 0x01, 0x34, 0x83, 0x6b, 0xe6, 0x78, 0xbf, 0x32, 0x46, 0x78, 0xe8, 0x77, 0x2a,
-+	0x52, 0x7c, 0x2f, 0x11, 0x1f, 0x25, 0x8b, 0x38, 0x8d, 0x94, 0xa6, 0xaf, 0x4d, 0x6f, 0x4a, 0xfa,
- 	0xc4, 0xb4, 0x09, 0x1b, 0xfa, 0x9d, 0x8d, 0x82, 0xe9, 0xcc, 0x3a, 0xce, 0xe1, 0x85, 0x69, 0x72,
--	0xe3, 0x9b, 0x
-```
-
-**File**: `server/protocol/internal.proto` (modified, +3/-1)
-```diff
-@@ -214,11 +214,13 @@ message ReplicationRequest {
- }
- 
- message LeaderEpochOffsetRequest {
--    uint64 leaderEpoch = 1;
-+    uint64 leaderEpoch        = 1; // Latest leader epoch in the requester's log
-+    uint64 currentLeaderEpoch = 2; // Requester's view of the partition leader epoch (0 = unknown, older replicas)
- }
- 
- message LeaderEpochOffsetResponse {
-     int64 endOffset = 1;
-+    bool  notLeader = 2; // Responder is not the partition leader for currentLeaderEpoch; endOffset is unset
- }
- 
- message PropagatedRequest {
-```
-
-**File**: `server/replicator_test.go` (modified, +32/-3)
-```diff
-@@ -913,9 +913,11 @@ func TestReplicatorNotifyNewData(t *testing.T) {
- 		follower = s1
+-// finishedRecovery should be called when the FSM has finished replaying any
+-// unapplied log entries. This will start any stream partitions and consumer
+-// groups recovered during the replay and delete any tombstoned streams. It
+-// returns the number of streams which had partitions that were recovered and
+-// the number of consumer groups that were recovered.
++// stoppedRecoveryLogging undoes startedRecovery's logging changes.
+ func (s *Server) stoppedRecoveryLogging() {
+ 	s.recovery.logging = false
+ 	if s.config.LogRecovery {
+@@ -288,18 +291,27 @@ func (s *Server) stoppedRecoveryLogging() {
  	}
+ }
  
--	// At this point, the follower is caught up with the leader since there
--	// aren't any messages. Set up a NATS subscription to intercept
--	// notifications.
-+	// Wait until the leader has seen the follower caught up (it registers a
-+	// data waiter for it then). The follower first truncates its log against
-+	// the leader, retrying while the new leader subscribes, so it may not
-+	// have fetched yet. Set up a NATS subscription to intercept notifications.
-+	waitForReplicaCaughtUp(t, 5*time.Second, leader, name, 0, follower.config.Clustering.ServerID)
+-// finishedRecovery starts recovered partitions and consumer groups and deletes
+-// tombstoned streams. A partition that fails to start doesn't stop the others;
+-// the first error is returned (calling it again retries the partitions still
+-// recovered).
+-func (s *Server) finishedRecovery(epoch uint64) (int, int, error) {
++// finishedRecovery deletes tombstoned streams, makes stream data on disk match
++// the metadata if reconcile is set (see reconcileStreamData), and starts
++// recovered partitions and consumer groups. A failure doesn't stop the rest;
++// the first error is returned (calling it again retries what's left).
++func (s *Server) finishedRecovery(epoch uint64, reconcile bool) (int, int, error) {
+ 	var firstErr error
+-	recoveredStreams := make(map[string]struct{})
+ 	for _, stream := range s.metadata.GetStreams() {
+ 		if stream.IsTombstoned() {
+-			if err := s.metadata.RemoveTombstonedStream(stream, epoch); err != nil {
+-				return 0, 0, errors.Wrap(err, "failed to delete tombstoned stream")
++			if err := s.metadata.RemoveTombstonedStream(stream, epoch); err != nil && firstErr == nil {
++				firstErr = errors.Wrap(err, "failed to delete tombstoned stream")
+ 			}
++		}
++	}
++	if reconcile && firstErr == nil {
++		if err := s.reconcileStreamData(); err != nil {
++			firstErr = err
++		}
++	}
++	recoveredStreams := make(map[string]struct{})
++	for _, stream := range s.metadata.GetStreams() {
++		if stream.IsTombstoned() {
+ 			continue
+ 		}
+ 		for _, partition := range stream.GetPartitions() {
+@@ -373,6 +385,12 @@ func (f *fsmSnapshot) Release() {}
+ func (s *Server) Snapshot() (raft.FSMSnapshot, error) {
+ 	s.fsmMu.Lock()
+ 	defer s.fsmMu.Unlock()
++	if s.recovery.active {
++		// Mid-replay metadata isn't settled (deletions are pending, so
++		// their effects, e.g. on consumer groups, are missing): Raft
++		// retries later.
++		return nil, errors.New("metadata recovery in progress")
++	}
  	var (
- 		notifications = make(chan *proto.PartitionNotification, 1)
- 		inbox         = follower.getPartitionNotificationInbox(
-@@ -1025,3 +1027,30 @@ func TestShrinkExpandISR(t *testing.T) {
- 	// Wait for ISR to expand to 3.
- 	waitForISR(t, 10*time.Second, name, 0, 3, servers...)
+ 		streams      = s.metadata.GetStreams()
+ 		groups       = s.metadata.GetConsumerGroups()
+```
+
+**File**: `server/metadata.go` (modified, +54/-0)
+```diff
+@@ -1150,6 +1150,22 @@ func (m *metadataAPI) AddStream(protoStream *proto.Stream, recovered bool, epoch
+ 		m.removeStream(existing, epoch)
+ 	}
+ 
++	// A new stream's data directory may hold data of another incarnation of
++	// it (left by a failure): remove it. Data of this incarnation (e.g. a
++	// server whose metadata was lost) or of unknown incarnation is kept.
++	dataDir := m.streamDataDir(protoStream.Name)
++	_, statErr := os.Stat(dataDir)
++	newDir := os.IsNotExist(statErr)
++	if !recovered {
++		if marker, ok, err := readStreamMarker(dataDir); err == nil && ok && marker != protoStream.CreationTimestamp {
++			m.logger.Infof("Removing data of another incarnation of stream %s", protoStream.Name)
++			if err := os.RemoveAll(dataDir); err != nil {
++				return nil, errors.Wrap(err, "failed to remove stale stream data")
++			}
++			newDir = true
++		}
++	}
++
+ 	config := protoStream.GetConfig()
+ 	creationTime := time.Unix(0, protoStream.CreationTimestamp)
+ 	stream := newStream(protoStream.Name, protoStream.Subject, config, creationTime, m.config)
+@@ -1162,6 +1178,12 @@ func (m *metadataAPI) AddStream(protoStream *proto.Stream, recovered bool, epoch
+ 		}
+ 	}
+ 
++	if newDir {
++		if err := writeStreamMarker(dataDir, protoStream.CreationTimestamp); err != nil {
++			m.logger.Warnf("Failed to record the incarnation of stream %s's data: %v", protoStream.Name, err)
++		}
++	}
++
+ 	// Update broker load counts.
+ 	m.stats.Lock()
+ 	for _, partition := range stream.GetPartitions() {
+@@ -1175,6 +1197,38 @@ func (m *metadataAPI) AddStream(protoStream *proto.Stream, recovered bool, epoch
+ 	return stream, nil
  }
-+
-+// waitForReplicaCaughtUp waits until the leader's replicator for the given
-+// replica has seen it caught up with the leader's log, i.e. it registered a
-+// waiter to notify the replica of new data.
-+func waitForReplicaCaughtUp(t *testing.T, timeout time.Duration, leader *Server,
-+	stream string, partitionID int32, replica string) {
-+
-+	deadline := time.Now().Add(timeout)
-+	for time.Now().Before(deadline) {
-+		partition := leader.metadata.GetPartition(stream, partitionID)
-+		if partition != nil {
-+			partition.mu.RLock()
-+			r := partition.replicators[replica]
-+			partition.mu.RUnlock()
-+			if r != nil {
-+				r.mu.RLock()
-+				caughtUp := r.waiter != nil
-+				r.mu.RUnlock()
-+				if caughtUp {
-+					return
-+				}
+ 
++// resetStreamData replaces the data of the stream's partitions with empty logs
++// (it's of another incarnation of the stream). The partitions must not be
++// started yet; the new ones are recovered (started when recovery finishes).
++func (m *metadataAPI) resetStreamData(stream *stream) error {
++	m.mu.Lock()
++	defer m.mu.Unlock()
++	partitions := stream.GetPartitions()
++	protos := make([]*proto.Partition, 0, len(partitions))
++	for _, p := range partitions {
++		protos = append(protos, p.snapshotProto())
++	}
++	if err := stream.Close(); err != nil {
++		return err
++	}
++	if err := os.RemoveAll(m.streamDataDir(stream.GetName())); err != nil {
++		return err
++	}
++	for _, protoPartition := range protos {
++		p, err := m.newPartition(protoPartition, true, stream.GetConfig())
++		if err != nil {
++			return err
++		}
++		stream.SetPartition(protoPartition.Id, p)
++		if protoPartition.Paused {
++			if err := p.Pause(); err != nil {
++				return err
 +			}
 +		}
-+		time.Sleep(5 * time.Millisecond)
 +	}
-+	stackFatalf(t, "Replica %s for partition %d of stream %s did not catch up", replica, partitionID, stream)
++	return nil
 +}
++
+ func (m *metadataAPI) addPartition(stream *stream, protoPartition *proto.Partition, recovered bool, config *proto.StreamConfig) error {
+ 	if p := stream.GetPartition(protoPartition.Id); p != nil {
+ 		// Partition already exists for stream.
+```
+
+**File**: `server/partition.go` (modified, +2/-1)
+```diff
+@@ -2541,7 +2541,8 @@ func (p *partition) markPendingExpand(r *replicator, inSync bool) (epoch uint64,
+ // given leader epoch before it started: leader epochs are the Raft indices of
+ // the entries that assigned them, so any epoch up to the local Raft log's last
+ // index at startup may have been. Leading it again would continue a term whose
+-// state (the log tail, pending ISR additions) may be gone.
++// state (the log tail, pending ISR additions) may be gone. A snapshot installed
++// at runtime raises the threshold to the epochs it has this server leading.
+ //
+ // A partition with no other replica has nobody to diverge from and an ISR that
+ // can't grow: it isn't fenced (becoming leader lowers its HW to its log end).
+```
+
+**File**: `server/raft.go` (modified, +6/-7)
+```diff
+@@ -431,13 +431,13 @@ func (s *Server) detectBootstrapMisconfig() {
+ 	}
+ }
+ 
+-// createRaftNode creates and starts an embedded Raft node for replicating
+-// cluster metadata. It returns a bool indicating if the Raft node had existing
+-// state that was loaded.
+ // testRaftTrailingLogs, if set, is the number of Raft log entries kept after
+ // a snapshot (tests use it to make lagging servers install snapshots).
+ var testRaftTrailingLogs uint64
+ 
++// createRaftNode creates and starts an embedded Raft node for replicating
++// cluster metadata. It returns a bool indicating if the Raft node had existing
++// state that was loaded.
+ func (s *Server) createRaftNode() (*raftNode, bool, error) {
+ 	path := filepath.Join(s.config.DataDir, "raft")
+ 
+@@ -551,11 +551,10 @@ func (s *Server) createRaftNode() (*raftNode, bool, error) {
+ 	// Finish replaying the metadata the server started with if no applied
+ 	// entry does (see recoveryState.caughtUp).
+ 	s.fsmMu.Lock()
+-	replaying := s.recovery.active
+-	s.fsmMu.Unlock()
+-	if replaying {
+-		s.startGoroutine(func() { s.watchRecovery(raftNode) })
++	if s.recovery.active && s.recovery.recorded {
++		s.watchRecovery()
+ 	}
++	s.fsmMu.Unlock()
+ 
+ 	// Handle requests to join the cluster.
+ 	subj := fmt.Sprintf("%s.join", s.baseMetadataRaftSubject())
+```
+
+**File**: `server/recovery.go` (modified, +167/-102)
+```diff
+@@ -5,6 +5,9 @@ import (
+ 	"io"
+ 	"os"
+ 	"path/filepath"
++	"sort"
++	"strconv"
++	"strings"
+ 	"sync/atomic"
+ 	"time"
+ 
+@@ -14,9 +17,15 @@ import (
+ 	proto "github.com/liftbridge-io/liftbridge/server/protocol"
+ )
+ 
+-// recoveryCheckInterval is how often the recovery watchdog checks whether
+-// replay is done.
+-const recoveryCheckInterval = 250 * time.Millisecond
++const (
++	// recoveryCheckInterval is how often the recovery watchdog checks whether
++	// replay is done.
++	recoveryCheckInterval = 250 * time.Millisecond
++
++	// streamMarkerFile, in a stream's data directory, holds the creation
++	// timestamp of the stream incarnation the data belongs to.
++	streamMarkerFile = ".stream"
++)
+ 
+ // recoveryEntry is a Raft command entry present in the log when the server
+ // started.
+@@ -37,6 +46,9 @@ type recoveryState struct {
+ 	firstApply bool
+ 	// active is set while replaying.
+ 	active bool
++	// recorded is set while replaying the entries recorded at startup (see
++	// entries): an entry that isn't one of them is new.
++	recorded bool
+ 	// until is the index of the last entry to replay.
+ 	until uint64
+ 	// entries are the command entries in the log, above the restored
+@@ -46,27 +58,69 @@ type recoveryState struct {
+ 	// applied is the index of the last entry the FSM applied (or of the
+ 	// snapshot restored at startup).
+ 	applied uint64
+-	// incarnations are, during replay, the possible creation times of the
+-	// data on disk of each stream: those of the restored snapshot and of the
+-	// recorded entries creating it.
+-	incarnations map[string][]int64
++	// reconcile is set if, when recovery finishes, the metadata covers
++	// everything applied before (all entries the server started with, or a
++	// snapshot installed at runtime): stream data on disk that doesn't
++	// belong to it is then removed (see reconcileStreamData).
++	reconcile bool
+ 	// logging is set while recovery logging is on (see startedRecovery).
+ 	logging bool
+-	// retryStart is set if starting recovered partitions failed.
++	// retryStart is set if finishing recovery failed (it's retried).
+ 	retryStart bool
++	// watching is set while the recovery watchdog runs.
++	watching bool
++	// lastError is when the watchdog last logged a failure.
++	lastError time.Time
+ 	// stopped is set once the server is stopping: recovery no longer starts
+ 	// anything.
+ 	stopped bool
+ }
+ 
++// isRecorded reports whether the entry is one of those recorded at startup.
++func (r *recoveryState) isRecorded(index, term uint64) bool {
++	i := sort.Search(len(r.entries), func(i int) bool { return r.entries[i].index >= index })
++	return i < len(r.entries) && r.entries[i].index == index && r.entries[i].term == term
++}
++
+ // creationTimestamp returns the creation timestamp of the stream as stored in
+ // snapshots and operations.
+ func creationTimestamp(s *stream) int64 {
+-	t := s.GetCreationTime()
+-	if t.IsZero() {
+-		return 0
++	return s.GetCreationTime().UnixNano()
++}
++
++// streamDataDir returns the data directory of the given stream.
++func (s *Server) streamDataDir(name string) string {
++	return filepath.Join(s.config.DataDir, "streams", name)
++}
++
++// readStreamMarker returns the creation timestamp of the stream incarnation
++// the data in the directory belongs to, if it's known.
++func readStreamMarker(dir string) (int64, bool, error) {
++	data, err := os.ReadFile(filepath.Join(dir, streamMarkerFile))
++	if os.IsNotExist(err) {
++		return 0, false, nil
+ 	}
+-	return t.UnixNano()
++	if err != nil {
++		return 0, false, err
++	}
++	ts, err := strconv.ParseInt(strings.TrimSpace(string(data)), 10, 64)
++	if err != nil {
++		return 0, false, nil // Unreadable: unknown
++	}
++	return ts, true, nil
++}
++
++// writeStreamMarker records the stream incarnation the data in the directory
++// belongs to.
++func writeStreamMarker(dir string, ts int64) error {
++	if err := os.MkdirAll(dir, 0o755); err != nil {
++		return err
++	}
++	tmp := filepath.Join(dir, streamMarkerFile+".tmp")
++	if err := os.WriteFile(tmp, []byte(strconv.FormatInt(ts, 10)), 0o644); err != nil {
++		return err
++	}
++	return os.Rename(tmp, filepath.Join(dir, streamMarkerFile))
+ }
+ 
+ // readSnapshot reads a metadata snapshot written by fsmSnapshot.Persist.
+@@ -114,7 +168,6 @@ func (s *Server) prepareRecovery(snapshots raft.SnapshotStore, logStore raft.Log
+ 	s.fsmMu.Lock()
+ 	defer s.fsmMu.Unlock()
+ 	r := &s.recovery
+-	r.incarnations = make(map[string][]int64)
+ 
+ 	metas, err := snapshots.List()
+ 	if err != nil {
+@@ -136,9 +189,6 @@ func (s *Server) prepareRecovery(snapshots raft.SnapshotStore, logStore raft.Log
+ 		if err := s.restoreMetadata(snap); err != nil {
+ 			return errors.Wrapf(err, "failed to restore snapshot %s", metas[0].ID)
+ 		}
+-		for _, stream := range snap.Streams {
+-			r.incarnations[stream.Name] = append(r.incarnations[stream.Name], stream.CreationTimestamp)
+-		}
+ 		r.applied = metas[0].Index
+ 		s.logger.Debugf("fsm: Restored Raft state from snapshot %s, recovered %d streams",
+ 			metas[0].ID, len(snap.Streams))
+@@ -160,15 +210,8 @@ func (s *S
+```
+
+**File**: `server/recovery_test.go` (modified, +135/-5)
+```diff
+@@ -134,8 +134,11 @@ func TestRuntimeSnapshotInstallStartsPartitions(t *testing.T) {
+ 	require.NotNil(t, getPartitionLeader(t, 10*time.Second, "bar", 0, s1, s2))
+ 	_, err = client.Publish(ctx, "bar", []byte("recreated"), lift.AckPolicyLeader())
+ 	require.NoError(t, err)
+-	leader := getMetadataLeader(t, 10*time.Second, s1, s2)
+-	require.NoError(t, leader.getRaft().Snapshot().Error())
++	// Compact both logs: whichever leads when s3 returns must send a
++	// snapshot.
++	waitForPartition(t, 10*time.Second, "new", 0, s1, s2)
++	require.NoError(t, s1.getRaft().Snapshot().Error())
++	require.NoError(t, s2.getRaft().Snapshot().Error())
+ 
+ 	s3 = runServerWithConfig(t, s3Config)
+ 	defer s3.Stop()
+@@ -252,10 +255,12 @@ func TestSnapshotInstallDuringReplayKeepsRecreatedStream(t *testing.T) {
+ 	marker := filepath.Join(s3Config.DataDir, "streams", "bar", "marker")
+ 	require.NoError(t, os.WriteFile(marker, nil, 0o600))
+ 
+-	// Compact the leader's log past what s3 has.
++	// Compact both logs past what s3 has: whichever leads when s3 returns
++	// must send a snapshot.
+ 	require.NoError(t, client.CreateStream(ctx, "other", "other"))
+-	leader := getMetadataLeader(t, 10*time.Second, s1, s2)
+-	require.NoError(t, leader.getRaft().Snapshot().Error())
++	waitForPartition(t, 10*time.Second, "other", 0, s1, s2)
++	require.NoError(t, s1.getRaft().Snapshot().Error())
++	require.NoError(t, s2.getRaft().Snapshot().Error())
+ 
+ 	s3 = runServerWithConfig(t, s3Config)
+ 	defer s3.Stop()
+@@ -264,3 +269,128 @@ func TestSnapshotInstallDuringReplayKeepsRecreatedStream(t *testing.T) {
+ 	_, err = os.Stat(marker)
+ 	require.NoError(t, err, "data of the recreated stream removed")
+ }
++
++// createStreamLog returns a Raft command entry creating a stream this server
++// ("z") doesn't replicate.
++func createStreamLog(t *testing.T, name string, index, term uint64) *raft.Log {
++	data, err := (&proto.RaftLog{Op: proto.Op_CREATE_STREAM, CreateStreamOp: &proto.CreateStreamOp{
++		Stream: &proto.Stream{Name: name, Subject: name, CreationTimestamp: 1, Partitions: []*proto.Partition{{
++			Stream: name, Subject: name, Replicas: []string{"a"}, Isr: []string{"a"}, Leader: "a"}}},
++	}}).Marshal()
++	require.NoError(t, err)
++	return &raft.Log{Index: index, Term: term, Type: raft.LogCommand, Data: data}
++}
++
++// Ensure entries recorded at startup are replayed as recovered and the last
++// one finishes replay, while an entry that isn't recorded (it replaced the
++// recorded tail) finishes replay before it's applied, as a new entry.
++func TestApplyReplaysOnlyRecordedEntries(t *testing.T) {
++	s, _ := newCommitSafetyServer(t)
++	s.recovery = recoveryState{active: true, recorded: true, until: 12,
++		entries: []recoveryEntry{{10, 1}, {11, 1}, {12, 1}}}
++
++	s.Apply(createStreamLog(t, "r1", 10, 1))
++	require.True(t, s.recovery.active)
++	require.True(t, s.metadata.GetPartition("r1", 0).recovered)
++
++	// Index 11 was overwritten in term 2: everything from it on is new.
++	s.Apply(createStreamLog(t, "n1", 11, 2))
++	require.False(t, s.recovery.active)
++	require.False(t, s.metadata.GetPartition("n1", 0).recovered)
++	require.False(t, s.metadata.GetPartition("r1", 0).recovered, "recovered partition not started")
++
++	// The last recorded entry finishes replay once applied.
++	s.recovery = recoveryState{active: true, recorded: true, until: 21,
++		entries: []recoveryEntry{{20, 1}, {21, 1}}}
++	s.Apply(createStreamLog(t, "r2", 20, 1))
++	require.True(t, s.recovery.active)
++	s.Apply(createStreamLog(t, "r3", 21, 1))
++	require.False(t, s.recovery.active)
++	require.False(t, s.metadata.GetPartition("r2", 0).recovered)
++	require.False(t, s.metadata.GetPartition("r3", 0).recovered)
++}
++
++// Ensure no snapshot is taken mid-replay (deletions are pending).
++func TestSnapshotRefusedDuringReplay(t *testing.T) {
++	s, _ := newCommitSafetyServer(t)
++	s.recovery.active = true
++	_, err := s.Snapshot()
++	require.Error(t, err)
++	s.recovery.active = false
++	_, err = s.Snapshot()
++	require.NoError(t, err)
++}
++
++// Ensure installing a snapshot again after a failed attempt (metadata lost or
++// partial) keeps the data of the snapshot's streams.
++func TestSnapshotInstallRetryKeepsData(t *testing.T) {
++	defer cleanupStorage(t)
++	config := getTestConfig("a", true, 5050)
++	s1 := runServerWithConfig(t, config)
++	defer s1.Stop()
++	getMetadataLeader(t, 10*time.Second, s1)
++	client, err := lift.Connect([]string{"localhost:5050"})
++	require.NoError(t, err)
++	require.NoError(t, client.CreateStream(context.Background(), "foo", "foo"))
++	_, err = client.Publish(context.Background(), "foo", []byte("m"), lift.AckPolicyAll())
++	require.NoError(t, err)
++	client.Close()
++
++	snap, err := s1.Snapshot()
++	require.NoError(t, err)
++	s1.fsmMu.Lock()
++	require.NoError(t, s1.metadata.Reset()) // As a failed attempt leaves it
++	require.NoError(t, s1.installSnapshot(snap.(*fsmSnapshot).MetadataSnapshot))
++	s1.fsmMu.Unlock()
++	require.Equal(t, int64(0), s1.metadata.GetPartition("foo", 0).log.NewestOffset())
++}
++
++// Ensure a restart removes stream da
+```
+
+**File**: `server/server.go` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ type authzEnforcer struct {
+ // RunServerWithConfig.
+ type Server struct {
+ 	started            int32  // Atomic: Start completed
+-	startupRaftIndex   uint64 // Atomic: last index of the local Raft log when the server started
++	startupRaftIndex   uint64 // Atomic: leader epochs this server may have led with state it no longer has (Raft log end at startup, raised by snapshot installs)
+ 	fencesMu           sync.Mutex
+ 	fences             map[fenceKey]struct{} // Leader epochs being fenced (see fenceRestartedLeader)
+ 	fenceSlots         chan struct{}         // Limits concurrent fence attempts
 ```
 
 ---
 
-### Incident Patch 3: `c5c35b1b` (2026-11-29)
-**Commit Message**: fix(server): shut down gracefully on SIGTERM
+### Incident Patch 3: `1d3cb9ad` (2026-11-29)
+**Commit Message**: fix(server): address restarted leader review findings
 
-Only SIGINT and SIGHUP were handled, so SIGTERM (what docker stop,
-Kubernetes and systemd send) got Go's default action: the process died
-without Server.Stop (no Raft shutdown, no stream close, no final HW
-checkpoint). Every container stop was an ungraceful kill.
+- Compare logs by (epoch, end), including this server's own epoch: a
+  member with more of an earlier epoch (or with a later epoch this server
+  lost entirely) has messages it lacks. Ignoring members without the
+  fenced epoch let a restarted leader bump over committed messages.
+- Wait for every ISR member to answer before deciding, for at most
+  replica.max.lag.time; the HW-past-end signal is unreliable after a
+  real crash (recovery clamps it, checkpoints lag).
+- After handing off, leave the ISR (while it keeps MinISR members) until
+  caught up, so a failover can't elect the server lacking messages.
+- Becoming leader lowers a HW past the log end and checkpoints it
+  (covers followers that took the leader's HW before fetching too).
+- Single-replica partitions aren't fenced; the startup index includes
+  the latest snapshot's; one fence per epoch with a cap on concurrent
+  attempts; shutdown handoff skips partitions being fenced; reports past
+  the leader's end are dropped rather than clamped; wait logs are
+  rate-limited.
+- Tests: decision table with epochs, bump with no loss, single replica,
+  catch-up after handoff; CHANGELOG
 
-- SIGTERM shuts down gracefully like SIGINT: exit status 0, or 1 if Stop
-  fails.
-- Stop runs in its own goroutine so the handler keeps reading signals: a
-  second SIGTERM/SIGINT while shutting down exits immediately with status
-  1 (previously further signals sat unread), and SIGHUP still works.
-- SIGHUP on a server without authorization configured no longer
-  dereferences a nil enforcer (it panicked).
-- Config.DisableSignalHandling (Go API only) lets applications that
-  embed the server and handle signals themselves keep the server from
-  installing its process-wide handlers.
-- k8s/entrypoint.sh execs liftbridge: bash running as PID 1 doesn't
-  forward SIGTERM, so pods waited for SIGKILL.
-- Deployment docs describe shutdown behavior.
-
-Tests re-execute the test binary as a server process (telemetry off,
-free ports) and assert exit status after SIGTERM/SIGINT, that a second
-SI
-
-**File**: `CHANGELOG.md` (modified, +13/-0)
+**File**: `CHANGELOG.md` (modified, +11/-8)
 ```diff
-@@ -14,6 +14,19 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
- ## Unreleased
- 
- ### Bug Fixes
-+- **Graceful shutdown on SIGTERM**: only SIGINT and SIGHUP were handled, so
-+  `docker stop`, Kubernetes and systemd (which send SIGTERM) killed the server
-+  without shutting it down. SIGTERM now shuts down gracefully like SIGINT, and
-+  a second SIGTERM or SIGINT while shutting down exits immediately with status
-+  1. The Kubernetes entrypoint script now `exec`s Liftbridge so it receives the
-+  signal (bash as PID 1 didn't forward it, and pods waited for SIGKILL).
-+  Applications embedding the server that handle signals themselves can set
-+  the new `Config.DisableSignalHandling` (Go API only) so the server installs
-+  no signal handlers; otherwise SIGTERM now stops the server and exits the
-+  process, as SIGINT already did.
-+- **SIGHUP without authorization no longer crashes the server**: it
-+  dereferenced the authorization enforcer, which only exists when TLS client
-+  authorization is configured.
- - **Shutdown races with the Raft FSM**: `Stop` closed every stream before
-   shutting down Raft, and didn't wait for Raft to stop before closing its log
-   store. Metadata changes could still be applied while (or after) streams were
+@@ -126,14 +126,17 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+   kept their old messages and diverged while the leader wrote different ones
+   at the same offsets, and ISR additions it requested before restarting could
+   still apply. Now a server never leads an epoch it may have led before it
+-  started: it asks the other ISR members for their end of that epoch and hands
+-  the partition off to the one with the most of it; if none has more, it lowers
+-  its high watermark to its log end (dropping what it lost) and leads in a new
+-  epoch, which its followers reconcile with. If it lost committed messages and
+-  an ISR member doesn't answer, it waits rather than lead without them.
+-  Followers also never count an offset past their leader's log end. Upgrading:
+-  stop every server first (a leader change to the same leader is now allowed),
+-  as for the fixes below.
++  started: it asks the other ISR members how far their logs go and hands the
++  partition off to the one with the longest log (then leaves the ISR until it
++  has caught up), or, if its own log is the longest, leads in a new epoch,
++  which its followers reconcile with. It waits for every ISR member to answer,
++  for at most `replica.max.lag.time`, before deciding (a member silent longer
++  would have been dropped from the ISR by a leader anyway); partitions without
++  other replicas aren't affected. A server becoming leader also lowers a high
++  watermark past its log end to the log end, and a leader no longer counts an
++  offset a follower reports past its own log end. Upgrading: stop every
++  server first (a leader change to the same leader is now allowed), as for
++  the fixes below.
+ - **Adding a replica back to the ISR can no longer lose committed messages**
+   ([#492](https://github.com/liftbridge-io/liftbridge/issues/492)): the
+   partition leader kept committing without the replica until its own server
 ```
 
-**File**: `documentation/deployment.md` (modified, +17/-0)
+**File**: `server/commitlog/commitlog.go` (modified, +2/-2)
 ```diff
-@@ -109,3 +109,20 @@ To tear down your local environment, run:
- ```shell
- $ make kind-down
- ```
-+
-+## Shutdown
-+
-+Liftbridge shuts down gracefully on `SIGTERM` (what `docker stop`, Kubernetes
-+and systemd send) and `SIGINT` (Ctrl-C): it stops accepting client requests,
-+shuts down its Raft node, closes its streams and exits with status 0, or 1 if
-+an error occurred while shutting down. A second `SIGTERM` or `SIGINT` while it
-+is shutting down makes it exit immediately with status 1.
-+
-+When running Liftbridge from a wrapper script, start it with `exec` so it
-+receives these signals (a shell running as PID 1 in a container doesn't forward
-+them). Under systemd, a shutdown that fails (exit status 1) marks the unit as
-+failed.
-+
-+Applications embedding the server that handle signals themselves can set
-+`Config.DisableSignalHandling` so the server doesn't install signal handlers,
-+and call `Stop` themselves.
-```
-
-**File**: `k8s/entrypoint.sh` (modified, +4/-2)
-```diff
-@@ -5,8 +5,10 @@ CLUSTER_NAME=${CLUSTER_NAME:=cluster}
- if [[ "$HOSTNAME" =~ -0$ ]] && [[ "$SKIP_SEED" != "true" ]];
- then
-   echo "Running in $HOSTNAME as a bootstrap seed..."
--  LIFTBRIDGE_HOST=$(hostname -i) liftbridge --data-dir=/data --config /etc/liftbridge.yaml --raft-bootstrap-seed --id="${CLUSTER_NAME}-$HOSTNAME"
-+  # exec so liftbridge is PID 1 and receives SIGTERM (bash as PID 1 doesn't
-+  # forward it, so the pod would wait for SIGKILL).
-+  LIFTBRIDGE_HOST=$(hostname -i) exec liftbridge --data-dir=/data --config /etc/liftbridge.yaml --raft-bootstrap-seed --id="${CLUSTER_NAME}-$HOSTNAME"
- else
-   echo "Running in $HOSTNAME..."
--  LIFTBRIDGE_HOST=$(hostname -i) liftbridge --data-dir=/data --config /etc/liftbridge.yaml --id="${CLUSTER_NAME}-$HOSTNAME"
-+  LIFTBRIDGE_HOST=$(hostname -i) exec liftbridge --data-dir=/data --config /etc/liftbridge.yaml --id="${CLUSTER_NAME}-$HOSTNAME"
- fi
-```
-
-**File**: `server/config.go` (modified, +7/-0)
-```diff
-@@ -393,6 +393,13 @@ type Config struct {
- 	CursorsStream        CursorsStreamConfig
- 	Groups               GroupsConfig
- 	Telemetry            TelemetryConfig
-+
-+	// DisableSignalHandling stops the server from installing its process-wide
-+	// signal handlers (SIGINT/SIGTERM: graceful shutdown then exit, SIGHUP:
-+	// reload authorization permissions). Applications embedding the server
-+	// that handle signals themselves should set it and call Stop. Not
-+	// settable from the configuration file.
-+	DisableSignalHandling bool
+@@ -454,8 +454,8 @@ func (l *commitLog) SetHighWatermark(hw int64) {
  }
  
- // NewDefaultConfig creates a new Config with default settings.
+ // OverrideHighWatermark sets the high watermark on the log using the given
+-// value, even if the value is less than the current HW. This is used for unit
+-// testing purposes.
++// value, even if the value is less than the current HW (e.g. to lower it to
++// the log end when a server becomes leader).
+ func (l *commitLog) OverrideHighWatermark(hw int64) {
+ 	l.mu.Lock()
+ 	l.hw = hw
 ```
 
-**File**: `server/server.go` (modified, +3/-1)
+**File**: `server/commitlog/interface.go` (modified, +2/-2)
 ```diff
-@@ -216,7 +216,9 @@ func (s *Server) Start() (err error) {
- 		return errors.Wrap(err, "failed to subscribe to partition notification subject")
- 	}
+@@ -46,8 +46,8 @@ type CommitLog interface {
+ 	SetHighWatermark(hw int64)
  
--	s.handleSignals()
-+	if !s.config.DisableSignalHandling {
-+		s.handleSignals()
-+	}
+ 	// OverrideHighWatermark sets the high watermark on the log using the given
+-	// value, even if the value is less than the current HW. This is used for
+-	// unit testing purposes.
++	// value, even if the value is less than the current HW (e.g. to lower it
++	// to the log end when a server becomes leader).
+ 	OverrideHighWatermark(hw int64)
  
- 	if err := s.startAPIServer(); err != nil {
- 		return errors.Wrap(err, "failed to start API server")
+ 	// HighWatermark returns the high watermark for the log.
 ```
 
-**File**: `server/signal.go` (modified, +25/-7)
+**File**: `server/fence.go` (modified, +114/-49)
 ```diff
-@@ -6,23 +6,42 @@ import (
- 	"syscall"
+@@ -10,6 +10,11 @@ import (
+ 	proto "github.com/liftbridge-io/liftbridge/server/protocol"
  )
  
--// handleSignals sets up a handler for SIGINT to do a graceful shutdown.
-+// handleSignals sets up handlers for SIGINT and SIGTERM, which shut the
-+// server down gracefully and exit the process, and SIGHUP, which reloads
-+// authorization permissions. A second SIGINT or SIGTERM while shutting down
-+// exits immediately. Disabled by Config.DisableSignalHandling.
- func (s *Server) handleSignals() {
- 	c := make(chan os.Signal, 1)
--	signal.Notify(c, os.Interrupt, syscall.SIGHUP)
-+	signal.Notify(c, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
- 	// Use a naked goroutine instead of startGoroutine because this stops the
- 	// server which would cause a deadlock.
- 	go func() {
-+		stopping := false
- 		for sig := range c {
- 			switch sig {
--			case os.Interrupt:
--				if err := s.Stop(); err != nil {
--					s.logger.Errorf("Error occurred shutting down server while handling interrupt: %v", err)
-+			case os.Interrupt, syscall.SIGTERM:
-+				if stopping {
-+					s.logger.Errorf("Received %s while shutting down, exiting immediately", sig)
- 					os.Exit(1)
- 				}
--				os.Exit(0)
-+				stopping = true
-+				s.logger.Infof("Received %s, shutting down gracefully", sig)
-+				// Stop in its own goroutine so this loop keeps handling
-+				// signals (a second one forces an exit, SIGHUP still works).
-+				go func() {
-+					if err := s.Stop(); err != nil {
-+						s.logger.Errorf("Error occurred shutting down server: %v", err)
-+						os.Exit(1)
-+					}
-+					os.Exit(0)
-+				}()
++// maxConcurrentFences limits how many fence attempts run at once (each makes
++// a Raft proposal), so a server restarting with many led partitions doesn't
++// flood the metadata leader.
++const maxConcurrentFences = 16
++
+ // fenceKey identifies a partition leader epoch being fenced by this server.
+ // Partition objects are replaced (resume, restore), so the fence looks the
+ // partition up each time.
+@@ -19,12 +24,24 @@ type fenceKey struct {
+ 	epoch     uint64
+ }
  
- 			case syscall.SIGHUP:
-+				// Authorization is only set up with TLS client authorization.
-+				if s.authzEnforcer == nil {
-+					s.logger.Warn("Received SIGHUP but authorization is not enabled, nothing to reload")
-+					continue
-+				}
- 				// Reload authz permissions from storage
- 				s.authzEnforcer.authzLock.Lock()
- 				// LoadPolicy, if fails, will likely throw panic
-@@ -35,7 +54,6 @@ func (s *Server) handleSignals() {
- 				}
- 				s.authzEnforcer.authzLock.Unlock()
- 				s.logger.Info("Reloaded authorization permissions successfully")
--
- 			}
++// logEnd is a position in a partition's log: the largest leader epoch at most
++// the fenced one, and that epoch's last offset. Entries of the same epoch at
++// the same offset are identical, so of two logs the one with the larger
++// (epoch, end) has every entry the other has up to its end, and more.
++type logEnd struct {
++	epoch uint64
++	end   int64
++}
++
++func (a logEnd) longerThan(b logEnd) bool {
++	return a.epoch > b.epoch || (a.epoch == b.epoch && a.end > b.end)
++}
++
+ // memberEnd is what an ISR member reported about the fenced epoch.
+ type memberEnd struct {
+ 	id       string
+-	answered bool // It answered with the epoch's end
+-	epoch    uint64
+-	end      int64
++	answered bool // It reported its log end
++	logEnd
+ }
+ 
+ // fenceAction is what fencing a restarted leader's epoch does next.
+@@ -36,44 +53,72 @@ const (
+ 	fenceBump                       // Lead in a new leader epoch
+ )
+ 
+-// decideFence decides how to fence leader epoch e, given this server's end of
+-// that epoch, whether its HW is past its log end (it lost messages it had
+-// committed), and what the other ISR members reported. A member that has the
+-// epoch with a longer end has messages this server lost: it takes over. If
+-// none does, this server leads in a new epoch, unless it lost committed
+-// messages and some member didn't answer (that member may have them).
+-func decideFence(e uint64, ownEnd int64, lostCommitted bool, members []memberEnd) (fenceAction, string) {
++// decideFence decides how to fence a leader epoch given this server's log end
++// and what the other ISR members reported. Committed messages are on every
++// ISR member, but writes aren't fsynced, so after a crash any of them may have
++// lost some: the longest log takes over (or this server, in a new epoch, if
++// it's the longest). While a member hasn't answered it may be the longest, so
++// it waits, unless waitedEnough: a member silent that long would have been
++// dropped from the ISR by a leader anyway.
++func decideFence(own logEnd, members []memberEnd, waitedEnough bool) (fenceAction, string) {
+ 	var (
+ 		best       string
+-		bestEnd    = ownEnd
++		bestEnd    = own
+ 		unanswered = false
+ 	)
+ 	for _, m := range members {
+ 		if !m.answered {
+ 			unanswered = true
+ 			continue
  		}
- 	}()
+-		if m.epoch == e && m.end > bestEnd {
+-			best, bestEnd = m.id, m.end
++		if m.longerThan(bestEnd) {
++			best, bestEnd = m.id, m.logEnd
+ 		}
+ 	}
++	if unanswered && !waitedEnough {
++		return fenceWait, ""
++	}
+ 	if best != "" {
+ 		return fenceHandOff, best
+ 	}
+-	if lostCommitted && unanswered {
+-		return fenceWait, ""
+-	}
+ 	return fenceBump, ""
+ }
+ 
++// startFence starts fencing the given leader epoch unless it's already being
++// fenced.
++func (s *Server) startFence(key fenceKey) {
++	s.fencesMu.Lock()
++	defer s.fencesMu.Unlock()
++	if s.fences == nil {
++		s.fences = make(map[fenceKey]struct{})
++		s.fenceSlots = make(chan struct{}, maxConcurrentFences)
++	}
++	if _, ok := s.fences[key]; ok {
++		return
++	}
++	s.fences[key] = struct{}{}
++	s.logger.Infof("Partition [stream=%s, partition=%d] may have been led by this server in epoch %d "+
++		"before it started; fencing that epoch before leading", key.stream, key.partition, key.epoch)
++	s.startGoroutine(func() {
++		s.fenceRestartedLeader(key)
++		s.fencesMu.Lock()
++		delete(s.fences, key)
++		s.fencesMu.Unlock()
++	})
++}
++
+ // fenceRestartedLeader fences a leader epoch this server may have led before
+ // it started (see partition.mustFence), so it never continues that term: it
+-// hands the leadership off to an ISR member whose log has more of the epoch,
+-// or moves to a new leader epoch (followers then reconcile with it). It
+-// retries until the partition's leader or epoch changes or the server stops.
++// hands the leadership off to the ISR member with the longest log, or moves to
++// a new leader epoch (followers then reconcile with it). It retries until the
++// partition's leader or epoch changes or the server stops.
+ func (s *Server) fenceRestartedLeader(key fenceKey) {
+-	self := s.config.Clustering.ServerID
+-	backoff := 100 * time.Millisecond
++	var (
++		self     = s.config.Clustering.ServerID
++		started  = time.Now()
++		backoff  = 100 * time.Millisecond
++		lastWarn time.Time
++	)
+ 	for {
+ 		select {
+ 		case <-s.shutdownCh:
+@@ -87,28 +132,37 @@ func (s *Server) fenceRestartedLeader(key fenceKey) {
+ 		if leader, epoch := p.GetLeader(); leader != self || epoch != key.epoch {
+ 			return //
 ```
 
-**File**: `server/signal_test.go` (added, +199/-0)
+**File**: `server/fence_test.go` (modified, +67/-44)
 ```diff
-@@ -0,0 +1,199 @@
-+//go:build !windows
-+
-+package server
-+
-+import (
-+	"fmt"
-+	"net"
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"strings"
-+	"sync"
-+	"syscall"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+const signalHelperEnv = "LIFTBRIDGE_SIGNAL_TEST_HELPER"
-+
-+// TestSignalHelperProcess isn't a real test: it's the server process the
-+// signal tests start (re-executing the test binary) and send signals to,
-+// since the handler exits the process.
-+func TestSignalHelperProcess(t *testing.T) {
-+	mode := os.Getenv(signalHelperEnv)
-+	if mode == "" {
-+		t.Skip("helper process for signal tests")
+@@ -15,47 +15,37 @@ import (
+ 	"github.com/liftbridge-io/liftbridge/server/commitlog"
+ )
+ 
+-// Ensure the fence hands a restarted leader's epoch to the member with the
+-// longest log of it, leads in a new epoch when nobody has more, and waits when
+-// this server lost committed messages and a member that may have them didn't
+-// answer.
++// Ensure the fence hands a restarted leader's epoch to the ISR member with the
++// longest log (comparing (epoch, end): a member with more of an earlier epoch
++// counts when this server has nothing of a later one), leads in a new epoch
++// when it's the longest, and waits for every member to answer unless it has
++// waited long enough.
+ func TestDecideFence(t *testing.T) {
++	m := func(id string, epoch uint64, end int64) memberEnd {
++		return memberEnd{id: id, answered: true, logEnd: logEnd{epoch, end}}
 +	}
-+	dataDir := os.Getenv(signalHelperEnv + "_DIR")
-+	natsPort := os.Getenv(signalHelperEnv + "_NATS_PORT")
-+
-+	natsConf := filepath.Join(dataDir, "nats.conf")
-+	if err := os.WriteFile(natsConf, []byte("port: "+natsPort+"\n"), 0o644); err != nil {
-+		fmt.Println("ERROR", err)
-+		os.Exit(3)
-+	}
-+	config := getTestConfig("a", true, 0)
-+	config.DataDir = filepath.Join(dataDir, "data")
-+	config.EmbeddedNATS = true
-+	config.EmbeddedNATSConfig = natsConf
-+	config.NATS.Servers = []string{"nats://127.0.0.1:" + natsPort}
-+	config.LogSilent = false
-+	config.Telemetry.Enabled = false
-+	config.DisableSignalHandling = mode == "no-signals"
-+
-+	server := New(config)
-+	if err := server.Start(); err != nil {
-+		fmt.Println("ERROR", err)
-+		os.Exit(3)
-+	}
-+	if mode == "slow-stop" {
-+		// A server goroutine that never exits keeps Stop waiting at its end.
-+		server.startGoroutine(func() { select {} })
-+	}
-+	fmt.Println("READY")
-+	select {}
-+}
-+
-+func freePort(t *testing.T) int {
-+	l, err := net.Listen("tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	defer l.Close()
-+	return l.Addr().(*net.TCPAddr).Port
-+}
-+
-+// lockedBuffer collects a process's output; safe to read while it's written.
-+type lockedBuffer struct {
-+	mu  sync.Mutex
-+	buf strings.Builder
-+}
-+
-+func (b *lockedBuffer) Write(p []byte) (int, error) {
-+	b.mu.Lock()
-+	defer b.mu.Unlock()
-+	return b.buf.Write(p)
-+}
-+
-+func (b *lockedBuffer) String() string {
-+	b.mu.Lock()
-+	defer b.mu.Unlock()
-+	return b.buf.String()
-+}
-+
-+type signalHelper struct {
-+	cmd    *exec.Cmd
-+	output *lockedBuffer
-+	done   chan struct{}
-+}
-+
-+// startSignalHelper starts the helper server process and waits until it's
-+// ready. The process is killed when the test ends if it's still running.
-+func startSignalHelper(t *testing.T, mode string) *signalHelper {
-+	cmd := exec.Command(os.Args[0], "-test.run=^TestSignalHelperProcess$", "-test.v",
-+		"-test.timeout=2m")
-+	cmd.Env = append(os.Environ(),
-+		signalHelperEnv+"="+mode,
-+		signalHelperEnv+"_DIR="+t.TempDir(),
-+		fmt.Sprintf("%s_NATS_PORT=%d", signalHelperEnv, freePort(t)),
-+	)
-+	h := &signalHelper{cmd: cmd, output: &lockedBuffer{}, done: make(chan struct{})}
-+	// With a non-file writer, Wait waits for output copying to finish, so no
-+	// output written before exit is lost.
-+	cmd.Stdout = h.output
-+	cmd.Stderr = h.output
-+	require.NoError(t, cmd.Start())
-+	go func() {
-+		cmd.Wait()
-+		close(h.done)
-+	}()
-+	t.Cleanup(func() {
-+		select {
-+		case <-h.done:
-+		default:
-+			cmd.Process.Kill()
-+			<-h.done
+ 	for _, tc := range []struct {
+-		name          string
+-		ownEnd        int64
+-		lostCommitted bool
+-		members       []memberEnd
+-		action        fenceAction
+-		candidate     string
++		name         string
++		own          logEnd
++		members      []memberEnd
++		waitedEnough bool
++		action       fenceAction
++		candidate    string
+ 	}{
+-		{"alone", 9, false, nil, fenceBump, ""},
+-		{"members shorter", 9, false, []memberEnd{
+-			{id: "b", answered: true, epoch: 5, end: 7},
+-			{id: "c", answered: true, epoch: 5, end: 9},
+-		}, fenceBump, ""},
+-		{"longest member takes over", 5, false, []memberEnd{
+-			{id: "b", answered: true, epoch: 5, end: 7},
+-			{id: "c", answered: true, epoch: 5, end: 9},
+-		}, fenceHandOff, "c"},
+-		{"member without the epoch doesn't count", 5, false, []memberEnd{
+-			{id: "b", answered: true, epoch: 3, end: 20},
+-		}, fenceBump, ""},
+-		{"unanswered member, nothing lost", 9, false, []memberEnd{
+-			{id: "b"},
+-		}, fenceBump, ""},
+-		{"lost committed, member unanswered", 5, true, []memberEnd{
+-			{id: "b"},
+-		}, fenceWait, ""},
+-		{"lost committed, longer member answered", 5, true, []memberEnd{
+-			{id: "b"},
+-			{id: "c", answered: true, epoch: 5, end: 8},
+-		}, fenceHandOff, "c"},
+-		{"lost committed, all answered shorter", 5, true, []memberEnd{
+-			{id: "b", answered: true, epoch: 5, end: 4},
+-		}, fenceBump, ""},
++		{"alone", logEnd{5, 9}, nil, false, fenceBump, ""},
++		{"members shorter", logEnd{5, 9}, []memberEnd{m("b", 5, 7), m("c", 5, 9)}, false, fenceBump, ""},
++		{"longest member takes over", logEnd{5, 5}, []memberEnd{m("b", 5, 7), m("c", 5, 9)}, false, fenceHandOff, "c"},
++		{"member with more of an earlier epoch", logEnd{3, 89}, []memberEnd{m("b", 3, 100)}, false, fenceHandOff, "b"},
++		{"member with a later epoch this server lost", logEnd{3, 89}, []memberEnd{m("b", 5, 80)}, false, fenceHandOff, "b"},
++		{"member with less of an earlier epoch", logEnd{5, 9}, []memberEnd{m("b", 3, 100)}, false, fenceBump, ""},
++		{"member without any epoch", logEnd{3, 9}, []memberEnd{m("b", 0, 20)}, false, fenceBump, ""},
++		{"unanswered member", logEnd{5, 9}, []memberEnd{{id: "b"}}, false, fenceWait, ""},
++		{"unanswered member, longer one answered", logEnd{5, 5}, []memberEnd{{id: "b"}, m("c", 5, 9)}, false, fenceWait, ""},
++		{"unanswered member, waited enough", logEnd{5, 9}, []memberEnd{{id: "b"}}, true, fenceBump, ""},
++		{"unanswered member, waited enough, longer answered", logEnd{5, 5}, []memberEnd{{id: "b"}, m("c", 5, 9)}, true, fenceHandOff, "c"},
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+-			action, candidate := decideFence(5, tc.ownEnd, tc.lostCommitted, tc.members)
++			action, candidate := decideFence(tc.own, tc.members, tc.waitedEnough)
+ 			require.Equal(t, tc.action, action)
+ 			require.Equal(t, tc.candidate, candidate)
+ 		})
+@@ -79,14 +69,13 @@ func TestLeaderBump(t *testing.T) {
+ 	require.True(t, ok)
+ 	requireLeader(t, p, "a", 10)
+ 
+-	// Electing the current leader on behalf of another leader isn't a bump.
+-	require.Error(t, m.checkChangeLeaderPreconditions(changeLeaderOp("a", "b", 10)))
++	// A bump for an earlier leader epoch is refused.
++	require.Error(t, m.checkChangeLeaderPreconditions(changeLeaderOp("a", "a", 5)))
+ }
+ 
+-// Ensure a single server restarted while leading a partition leads it again in
+-// a new leader epoch (it fences the epoch it may have led before) and takes
+-// writes.
+-func TestRestartedLeaderBumpsEpoch(t *testing.T) {
++// Ensure a single-replica partition (nobody to diverge from) isn't fenced: a
++// server restarted while leading it leads it again and takes writes.
++func TestRestartedSingleReplicaLeaderLeads(t *testing.T) {
+ 	defer cleanupStorage(t)
+ 	config := getTestConfig("a", true, 5050)
+ 	s1 := runServerWithConfig(t, config)
+@@ -107,7 +96,7 @@ func TestRestartedLeaderBumpsEpoch(t *testing.T) {
+ 		p := s1.metadata.GetPartition("foo", 0)
+ 		if p != nil && p.IsLeader() {
+ 			_, epoch := p.GetLeader()
+-			require.Greater(t, epoch, before, "led again in the same epoch")
++			require.Equal(t, before, epoch)
+ 			break
+ 		}
+ 		require.True(t, time.Now().Before(deadline), "restarted server never led again")
+@@ -132,7 
+```
+
+**File**: `server/handoff.go` (modified, +1/-1)
+```diff
+@@ -134,7 +134,7 @@ func (s *Server) handOffLedPartitions(ctx context.Context) bool {
+ 		if ctx.Err() != nil {
+ 			return false
+ 		}
+-		if leader, _ := p.GetLeader(); leader != self || p.IsPaused() || p.ISRSize() <= 1 {
++		if leader, _ := p.GetLeader(); leader != self || p.IsPaused() || p.ISRSize() <= 1 || p.isFencing() {
+ 			continue
+ 		}
+ 		candidate, epoch := p.handoffCandidate()
+```
+
+**File**: `server/partition.go` (modified, +28/-7)
+```diff
+@@ -849,13 +849,8 @@ func (p *partition) startLeadingOrFollowing() error {
+ 		if err := p.stopLeadingOrFollowing(); err != nil {
+ 			return err
+ 		}
+-		if p.fencingEpoch != p.LeaderEpoch {
+-			p.fencingEpoch = p.LeaderEpoch
+-			p.srv.logger.Infof("Partition %s was led by this server in epoch %d before it started, "+
+-				"fencing that epoch before leading", p, p.LeaderEpoch)
+-			key := fenceKey{stream: p.Stream, partition: p.Id, epoch: p.LeaderEpoch}
+-			p.srv.startGoroutine(func() { p.srv.fenceRestartedLeader(key) })
+-		}
++		p.fencingEpoch = p.LeaderEpoch
++		p.srv.startFence(fenceKey{stream: p.Stream, partition: p.Id, epoch: p.LeaderEpoch})
+ 		return nil
+ 	}
+ 	if p.Leader == p.srv.config.Clustering.ServerID {
+@@ -929,6 +924,18 @@ func (p *partition) becomeLeader(epoch uint64) error {
+ 		return errors.Wrap(err, "failed to update leader epoch on log")
+ 	}
+ 
++	// A HW past the log end (taken from the previous leader before fetching
++	// the messages, or kept across a crash that lost them) would make new
++	// messages at those offsets look committed before they are.
++	if newest := p.log.NewestOffset(); p.log.HighWatermark() > newest {
++		p.srv.logger.Warnf("Lowering HW of partition %s from %d to its log end %d on becoming leader",
++			p, p.log.HighWatermark(), newest)
++		p.log.OverrideHighWatermark(newest)
++		if err := p.log.CheckpointHW(); err != nil {
++			return errors.Wrap(err, "failed to checkpoint HW")
 +		}
-+	})
-+	h.waitOutput(t, "READY", 30*time.Second)
-+	return h
-+}
-+
-+// waitOutput waits until the helper's output contains s.
-+func (h *signalHelper) waitOutput(t *testing.T, s string, timeout time.Duration) {
-+	deadline := time.Now().Add(timeout)
-+	for !strings.Contains(h.output.String(), s) {
-+		select {
-+		case <-h.done:
-+			t.Fatalf("helper exited before printing %q:\n%s", s, h.output.String())
-+		default:
-+		}
-+		if time.Now().After(deadline) {
-+			t.Fatalf("helper didn't print %q within %s:\n%s", s, timeout, h.output.String())
-+		}
-+		time.Sleep(10 * time.Millisecond)
 +	}
-+}
 +
-+// waitExit waits for the helper to exit and returns its state.
-+func (h *signalHelper) waitExit(t *testing.T, timeout time.Duration) *os.ProcessState {
-+	select {
-+	case <-h.done:
-+		return h.cmd.ProcessState
-+	case <-time.After(timeout):
-+		t.Fatalf("helper didn't exit within %s:\n%s", timeout, h.output.String())
-+		return nil
+ 	// Start the term with this replica's offset at its log end and every
+ 	// other ISR member's unknown. Offsets from an earlier term (this server
+ 	// may have led before, and followers may have truncated since) must not
+@@ -2535,10 +2542,24 @@ func (p *partition) markPendingExpand(r *replicator, inSync bool) (epoch uint64,
+ // the entries that assigned them, so any epoch up to the local Raft log's last
+ // index at startup may have been. Leading it again would continue a term whose
+ // state (the log tail, pending ISR additions) may be gone.
++//
++// A partition with no other replica has nobody to diverge from and an ISR that
++// can't grow: it isn't fenced (becoming leader lowers its HW to its log end).
+ func (p *partition) mustFence(epoch uint64) bool {
++	if len(p.replicas) <= 1 {
++		return false
 +	}
+ 	return epoch <= atomic.LoadUint64(&p.srv.startupRaftIndex)
+ }
+ 
++// isFencing reports whether this server is fencing the epoch it leads the
++// partition in (see mustFence).
++func (p *partition) isFencing() bool {
++	p.mu.RLock()
++	defer p.mu.RUnlock()
++	return p.Leader == p.srv.config.Clustering.ServerID && p.fencingEpoch == p.LeaderEpoch && !p.isLeading
 +}
 +
-+// Ensure SIGTERM (what Docker, Kubernetes and systemd send) and SIGINT shut
-+// the server down gracefully: exit code 0, rather than being killed by the
-+// signal's default action.
-+func TestSignalGracefulShutdown(t *testing.T) {
-+	for _, sig := range []syscall.Signal{syscall.SIGTERM, syscall.SIGINT} {
-+		t.Run(sig.String(), func(t *testing.T) {
-+			h := startSignalHelper(t, "normal")
-+			require.NoError(t, h.cmd.Process.Signal(sig))
-+			state := h.waitExit(t, 30*time.Second)
-+			require.True(t, state.Exited(), "killed by signal instead of exiting:\n%s", h.output.String())
-+			require.Equal(t, 0, state.ExitCode(), h.output.String())
-+			require.Contains(t, h.output.String(), "shutting down gracefully")
-+		})
+ // epochEnd returns the largest leader epoch in the partition's log at most the
+ // given one and its last offset, or false if the partition has no log here.
+ func (p *partition) epochEnd(epoch uint64) (uint64, int64, bool) {
+```
+
+**File**: `server/raft.go` (modified, +5/-0)
+```diff
+@@ -488,12 +488,17 @@ func (s *Server) createRaftNode() (*raftNode, bool, error) {
+ 
+ 	// Leader epochs are Raft indices: any epoch up to here may have been led
+ 	// by this server before it started (see partition.mustFence).
++	// The log store may end below an installed snapshot's index (log
++	// compaction keeps its own last index), so take the larger.
+ 	lastIndex, err := logStore.LastIndex()
+ 	if err != nil {
+ 		tr.Close()
+ 		logStore.Close()
+ 		return nil, false, err
+ 	}
++	if metas, err := snapshots.List(); err == nil && len(metas) > 0 && metas[0].Index > lastIndex {
++		lastIndex = metas[0].Index
 +	}
-+}
-+
-+// Ensure a second SIGTERM while shutting down forces an immediate exit with a
-+// non-zero code, instead of waiting for a slow shutdown.
-+func TestSignalSecondSignalForcesExit(t *testing.T) {
-+	h := startS
+ 	atomic.StoreUint64(&s.startupRaftIndex, lastIndex)
+ 
+ 	// Instantiate the Raft node.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #499** (2026-11-29): fix(server): count replicas being added to the ISR when committing (@xe-nvdk)
-- **PR #496** (2026-11-29): chore(bench): reproducible benchmark matrix and baseline tooling (@xe-nvdk)
-- **PR #495** (2026-11-29): feat(server): hand off partition leadership on graceful shutdown (@xe-nvdk)
-- **PR #493** (2026-11-29): fix(server): keep committed messages on every electable replica (@xe-nvdk)
-- **PR #490** (2026-11-29): fix(server): reconcile followers with the leader through leader epochs (@xe-nvdk)
-- **PR #485** (2026-11-29): fix(commitlog): reconcile segment log and index after a crash (@xe-nvdk)
+- **PR #511** (2026-11-30): fix(server): wake idle followers when the HW advances (@xe-nvdk)
+- **PR #510** (2026-11-30): test(server): wait for the installed snapshot's index (@xe-nvdk)
+- **PR #509** (2026-11-30): fix(server): log warnings and errors during startup Raft replay (@xe-nvdk)
+- **PR #507** (2026-11-30): fix(commitlog): make cleaning safe against concurrent truncate and close (@xe-nvdk)
+- **PR #504** (2026-11-30): fix(server): start partitions after snapshot-covered restarts and installs (@xe-nvdk)
+- **PR #500** (2026-11-30): fix(server): never continue a leader epoch led before a restart (@xe-nvdk)
 
 ---
 
@@ -2903,13 +3032,13 @@ SI
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): keep follower truncation no worse than before in failure cases
+## X. commitlog): address clean/truncate review findings
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in liftbridge-io/liftbridge. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4259109a`: server): keep follower truncation no worse than before in failure cases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45c83fc0`: commitlog): address clean/truncate review findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2917,35 +3046,26 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  requests with its own log end, which could include uncommitted messages.
-  Requests now carry the requester's leader epoch, and only a server leading in
-  that epoch (or a later one) answers; anyone else stays silent, so a stale
-  server can't beat the real leader's answer either. Requests from replicas on
-  earlier versions are answered if leading, as before.
-- **A follower term that never reconciled with its leader ends by truncating
-  to the high watermark.** A follower that never reached its leader (and so
-  never truncated) could otherwise carry an uncommitted tail that diverges from
-  what that leader wrote into whatever comes next: leading, following a later
-  leader, or a restart. The partition truncates to its high watermark when such
-  a term ends, and a marker file in the partition directory makes a restart do
-  the same if the server stopped before that. This matches the previous
-  behavior for that case.
-  overlaps the next leader or follower term. Closing or deleting a partition
-  stops it and, if that succeeded, waits for all of its leader and follower
-  goroutines (including a term being stopped concurrently by a leader change)
-  before closing or deleting the log
+  log is still open and the segment is still part of it, unchanged since it
+  was rewritten, and stops if a truncation reached the high watermark it
+  compacts up to; retention changes the segment list under the lock; read
+  errors abort instead of truncating the copy; rolling a new segment is atomic
+  with truncation; and readers in a segment retention deletes move on instead
+  of failing. A truncation waits at most for one segment to be installed (its
+  renames and reopening its index). Compaction also no longer rewrites
+  segments it has nothing to remove from on every run.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  requests with its own log end, which could include uncommitted messages. Only
-  the leader for the requester's leader epoch answers now; others reply "not
-  leader". Replicas on earlier versions get the previous behavior.
-  overlaps the next leader or follower term, and partitions stop leading or
-  following before their log is closed or deleted. A follower appending to a
-  closed log during shutdown or stream deletion could panic.
+  log is still open and the segment still part of it, and stops if a
+  truncation reached the high watermark it compacts up to; retention changes
+  the segment list under the lock; read errors abort instead of truncating
+  the copy; rolling a new segment is atomic with truncation; and readers in a
+  segment retention deletes move on instead of failing. A truncation waits at
+  most for one segment to be installed.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4259109a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45c83fc0` are properly handled with clean fallback behavior.

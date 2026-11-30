@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-8NL5",
-    "timestamp": "2026-11-28T12:35:45.641Z",
-    "repository": "mswjs/msw",
-    "learningId": "learn-github-mswjs-msw",
-    "contentHash": "9d13aee3899d966511eb360304996cc3f8f8926fce9468ada745da469329afdb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-8WFR",
-    "timestamp": "2026-11-28T12:35:57.111Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "e082739e7aa4ff6876a254ab4204989fa4d5a1ce179ce142261e2f2f7d5e735f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-QWTT",
-    "timestamp": "2026-11-28T13:17:57.041Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "3a9795e0c180718a4016539b3b98eed212e486cdea92bbd233b7caa35e12fc5c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-RCCO",
     "timestamp": "2026-11-28T13:18:17.160Z",
     "repository": "gitroomhq/postiz-app",
@@ -7492,6 +7447,51 @@
     "contentHash": "1eda12a06d9371cee9835471c8e9be1e3238c9eb8db25b6aef75db4c1058fe93",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-PX1L",
+    "timestamp": "2026-11-30T10:04:33.801Z",
+    "repository": "google-t5/t5-small",
+    "learningId": "learn-huggingface-google-t5-t5-small",
+    "contentHash": "a10e4cd9b7ba731f2b803aa87a7a21531d2264e446246dd5405bd803f788dc8c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-Q545",
+    "timestamp": "2026-11-30T10:04:44.261Z",
+    "repository": "liftbridge-io/liftbridge",
+    "learningId": "learn-github-liftbridge-io-liftbridge",
+    "contentHash": "a65a321ec1ca4accac584be2620c01d6fe9a3891d09ea478f9b3c25fed4b7727",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-QABY",
+    "timestamp": "2026-11-30T10:04:51.022Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "9c608eb30491f99a4a17d7882d7f895f5bd3d9a7e209fc588aa2cecc515ead24",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

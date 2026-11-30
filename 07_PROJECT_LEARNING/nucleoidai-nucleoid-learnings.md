@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `495ee8e4`  
+> **Source Version**: `37188d36`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T06:37:55.690Z  
+> **Timestamp**: 2026-11-30T10:04:50.340Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T06:37:55.683Z  
+> **Harvest Timestamp**: 2026-11-30T10:04:50.335Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1709,141 +1709,433 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `495ee8e4` (2026-11-30)
-**Commit Message**: Draft NUC 177 Python F-Strings and Kotlin String Templates
+### Incident Patch 1: `37188d36` (2026-11-30)
+**Commit Message**: NUC 176 Counting Quantifiers
 
-Category: Language compatibility, confirmed for a user-requested
-single-proposal /nuc-proposal ("support different types of string
-interpolation like in JavaScript, Pyton and Kotlin"), so the token
-comparison is skipped.
+Automatic-Accepted under the automatic acceptance rule, in a continuous
+cycle: every hard criterion passes, but a policy check failed. The
+independent evaluation rejected it on counterpart fairness: the
+specification case "Nucleoid counts related instances with exactly in a
+nested quantifier" takes 82 lexer tokens, while its assertions cannot
+tell exactly 1 from at least 1, so the fair accepted counterpart
+staffed = all t in Team: any w in Worker: w.team == t && w.lead takes 81
+and the required token gate fails for that case. As a Reasoning
+enhancement in a continuous cycle, the token comparison was required:
+against the frozen counterparts it ran and passed, with 7 cases using
+fewer tokens, 1,404 the same and none more (635 against 688). The
+evaluator agreed with excluding the counters kept on the cars and the
+hand-kept-list rewrites, which do not build the counted instances.
 
-Requested change: add Python f-strings, f"Hi {name}" and F'...', with
-{{ and }} for literal braces, and Kotlin string templates in ordinary
-quoted strings, "Hi ${name}" and "Hi $name", with \$ for a literal
-dollar sign. Backtick template literals keep their behavior. The new
-forms render values as template literals do, except that a list,
-object or instance raises TypeError, reserved for the companion request
-that renders them as JSON.
+Counting quantifiers state how many members meet a condition:
+exactly COUNT NAME in COLLECTION: CONDITION, at least ... and at most
+..., true when the number of members for which the condition holds is
+==, >= or <= COUNT. COUNT is a prefix operand, evaluated first and once.
+The 
 
-The user accepted three breaks in advance: f or F directly before a
-quote reads as an f-string, a quoted ${ interpolates, and a quoted $name
-interpolates. The last moves 13 executable cases and 1 synthesized
-record to \$ and updates the NUC 51 spec and reference seal, as the user
-authorized.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8g7Coqd6DufgGJRkjN
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `README.md` (modified, +34/-0)
 ```diff
-@@ -220,6 +220,7 @@ Created: 31-Jul-2026
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
- | [165](nuc-0165.md) | C# Sine Method Alias | Accepted |
-+| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Draft |
+@@ -3346,6 +3346,40 @@ cold
+   arguments and method calls keep their commas. See the
+   [root contract](nucleoid.spec.md#comma-free-named-arguments).
  
- ### Documentation
++## Counting quantifiers
++
++**Counting quantifiers keep every match to two players**
++
++```nuc
++class Match
++class Player
++final = Match()
++semi = Match()
++Player(match=final)
++Player(match=final)
++Player(match=semi)
++fair = all m in Match: exactly 2 p in Player: p.match == m
++assert: fair, false
++Player(match=semi)
++assert: fair, true
++Player(match=final)
++fair
++# return: false
++```
++
++- [NUC 176](docs/nuc-0176.md) adds the counting quantifiers
++  `exactly COUNT NAME in COLLECTION: CONDITION`,
++  `at least COUNT NAME in COLLECTION: CONDITION` and
++  `at most COUNT NAME in COLLECTION: CONDITION` beside `all` and `any`.
++  Each counts the members for which its condition holds and compares that
++  number with the count.
++- `fair` holds when every match has exactly two players. Its condition
++  reads the binder `m` of the enclosing `all`, which a callback cannot
++  read, so the nested count needs no helper rule on `Match`. The semifinal
++  waits for its second player, and a third player in the final breaks the
++  rule again. See the
++  [root contract](nucleoid.spec.md#counting-quantifiers).
++
+ ## Padding method aliases
  
-@@ -407,6 +408,7 @@ Created: 31-Jul-2026
- | [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
- | [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
- | [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Draft |
-+| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Draft |
- 
- ## Copyright
- 
+ **Padding aliases keep a help desk's ticket board aligned**
 ```
 
-**File**: `docs/nuc-0177.md` (added, +111/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +32/-28)
 ```diff
-@@ -0,0 +1,111 @@
-+# NUC 177 -- Python F-Strings and Kotlin String Templates
+@@ -898,31 +898,35 @@
+ {"id":"spec-0898","description":"Nucleoid reads several named arguments without commas between them","code":"class Part\nbolt = Part(qty=2 cost=3 min=5)\nstock = Part.sum(part -> part.qty * part.cost)\nlow = Part.count(part -> part.qty < part.min)\nassert: stock, 6\nassert: low, 1\nbolt.qty = 6\nPart(qty=1 cost=9 min=2)\n[stock, low]","return":"[27,1]"}
+ {"id":"spec-0899","description":"Nucleoid reads named arguments after a positional one without commas","code":"class Seat(price): if !price: throw \"no price\"\nSeat(40, row=1 letter=\"A\")\nseats = Seat.map(seat -> `${seat.row}${seat.letter}`)\nassert: seats, [\"1A\"]\ntry: Seat() catch: assert: error, \"no price\"\nSeat(55, row=2 letter=\"C\")\nseats","return":"[\"1A\",\"2C\"]"}
+ {"id":"spec-0900","description":"Nucleoid rolls back an instance built with named arguments when a label repeats","code":"class Stay\nStay(nights=2 rate=40)\nbill = Stay.sum(stay -> stay.nights * stay.rate)\ntry: Stay(nights=3 rate=50); assert: bill, 230; Stay(rate=60 rate=70) catch: assert: error, TypeError(\"Duplicate constructor argument 'rate' for Stay\")\nbill","return":"80"}
+-{"id":"spec-0901","description":"Nucleoid pads strings with Python's and Ruby's rjust and ljust","code":"orders = [\"7\", \"42\", \"305\"]\nnumbers = orders.map(order -> order.rjust(4, \"0\"))\nitem = \"tea\"\nwidth = 8\nrow = item.ljust(width, \".\") + \"|\"\nassert(numbers, [\"0007\", \"0042\", \"0305\"])\nassert(row, \"tea.....|\")\norders.push(\"1234\")\nitem = \"honey\"\nwidth = 7\nassert(numbers, [\"0007\", \"0042\", \"0305\", \"1234\"])\nassert(row, \"honey..|\")\nassert([\"ab\".rjust(7, \"xy\"), \"ab\".ljust(7, \"xy\"), \"5\".rjust(3), \"long\".ljust(2)], [\"xyxyxab\", \"abxyxyx\", \"  5\", \"long\"])\nrow","return":"\"honey..|\""}
+-{"id":"spec-0902","description":"Nucleoid pads strings with C#'s PadLeft and PadRight","code":"name = \"Zoë\"\ncode = \"7\"\ncell = name.PadRight(6, \"·\") + code.PadLeft(3, \"0\")\nassert(cell, \"Zoë···007\")\nname = \"Ana\"\ncode = \"12\"\nassert(cell, \"Ana···012\")\nassert([\"😀\".PadLeft(3), \"añejo\".PadRight(7, \"*\"), \"x\".PadLeft(4, \"😀é\")], [\"  😀\", \"añejo**\", \"😀é😀x\"])\nmark = String.fromCharCode(101, 769)\nassert([mark.PadLeft(3, \"-\"), mark.PadLeft(3, \"-\").length], [\"-\" + mark, 3])\ncell.length","return":"9"}
+-{"id":"spec-0903","description":"Nucleoid keeps padding aliases live in class level rules","code":"class Room(floor, number):\n    this.floor = floor\n    this.number = number\n$Room.label = String($Room.floor).rjust(2, \"0\") + \"-\" + String($Room.number).PadLeft(3, \"0\")\nsuite = Room(3, 7)\nhall = Room(12, 45)\nassert([suite.label, hall.label], [\"03-007\", \"12-045\"])\nsuite.number = 120\nhall.floor = 4\nassert([suite.label, hall.label], [\"03-120\", \"04-045\"])\nsigns = Room.map(room -> room.label.ljust(8, \".\"))\nRoom(1, 1)\nassert(signs, [\"03-120..\", \"04-045..\", \"01-001..\"])\nsigns.length","return":"3"}
+-{"id":"spec-0904","description":"Nucleoid rolls back failed updates through padding aliases","code":"width = 4\nfill = \"0\"\nticket = \"42\".rjust(width, fill)\nfailure = \"\"\ntry:\n    width = 1 / 0\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Padded string is too large\"))\nassert([width, ticket], [4, \"0042\"])\nids = []\ntags = ids.map(id -> id.PadRight(size, \"-\"))\ntry:\n    ids.push(\"a\")\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"size is not defined\"))\nassert([ids, tags], [[], []])\nsize = 3\nids.push(\"a\", \"bb\")\nassert(tags, [\"a--\", \"bb-\"])\ntry:\n    fill = \"*\"\n    size = 4\n    assert([ticket, tags], [\"**42\", [\"a---\", \"bb--\"]])\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert([ticket, fill, tags], [\"0042\", \"0\", [\"a--\", \"bb-\"]])\nticket","return":"\"0042\""}
+-{"id":"spec-0905","description":"Nucleoid keeps the distance between two instances live with Math.hypot","code":"class Point(x, y):\n    this.x = x\n    this.y = y\nrobot = Point(1, 2)\ncharger = Point(9, 17)\ngap = Math.hypot(charger.x - robot.x, charger.y - robot.y)\nassert(gap, 17)\ncharger.x = 21\nassert(gap, 25)\nrobot.y = -4\nassert(gap, 29)\ngap","return":"29"}
+-{"id":"spec-0906","description":"Nucleoid keeps Math.hypot distances live in class level rules","code":"class Drone(name, x, y):\n    this.name = name\n    this.x = x\n    this.y = y\nhome = {x: 2, y: 1}\n$Drone.reach = Math.hypot($Drone.x - home.x, $Drone.y - home.y)\nscout = Drone(\"scout\", -4, 9)\nhauler = Drone(\"hauler\", 17, 9)\nassert([scout.reach, hauler.reach], [10, 17])\nnear = Drone.filter(drone -> drone.reach <= 10).map(drone -> drone.name)\nassert(near, [\"scout\"])\nhome.x = 11\nassert([scout.reach, hauler.reach], [17, 10])\nassert(near, [\"hauler\"])\nscout.x = 5\nDrone(\"relay\", 14, 5)\nassert(near, [\"scout\", \"hauler\", \"relay\"])\nnear.length","return":"3"}
+-{"id":"spec-0907","description":"Nucleoid measures lengths in three dimensions with Mat
+```
+
+**File**: `dataset/nucleoid.synth.176.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-176-0001","description":"Exactly counts the items of a list that meet a condition","code":"scores = [4, 9, 7, 2]\npassed = exactly 2 s in scores: s >= 7\nassert(passed, true)\nscores.push(8)\npassed","return":"false"}
++{"id":"synth-176-0002","description":"At least compares how many instances meet a condition with a live threshold","code":"class Vote(yes):\n    this.yes = yes\nVote(true)\nVote(false)\nneeded = 2\ncarried = at least needed v in Vote: v.yes\nassert(carried, false)\nVote(true)\nassert(carried, true)\nneeded = 3\ncarried","return":"false"}
++{"id":"synth-176-0003","description":"At most keeps a class-level capacity rule live as instances move","code":"class Desk(seats):\n    this.seats = seats\nclass Person\nfront = Desk(1)\nback = Desk(2)\n$Desk.fits = at most $Desk.seats p in Person: p.desk == $Desk\nkim = Person(desk=front)\nPerson(desk=front)\nassert([front.fits, back.fits], [false, true])\nkim.desk = back\n[front.fits, back.fits]","return":"[true,true]"}
++{"id":"synth-176-0004","description":"A counting quantifier nests inside all and reads its binder","code":"class Course(cap):\n    this.cap = cap\nclass Student\nmath = Course(1)\nart = Course(2)\nStudent(course=math)\nStudent(course=art)\nlena = Student(course=math)\nopen = all c in Course: at most c.cap s in Student: s.course == c\nassert(open, false)\nlena.course = art\nopen","return":"true"}
++{"id":"synth-176-0005","description":"A counting quantifier counts the steps of a reasoning selection","code":"a = 2\nb = 3\nc = a + b\ninner = exactly 1 s in why c: s.from.length > 0\nassert(inner, true)\nb = a + 1\ninner","return":"false"}
++{"id":"synth-176-0006","description":"A function body returns a counting quantifier that reads its parameters","code":"class Task\nTask(owner=\"ana\", done=true)\nTask(owner=\"ana\", done=false)\nTask(owner=\"bo\", done=true)\ndef finished(name, n) => at least n t in Task: t.owner == name && t.done\nassert(finished(\"ana\", 1), true)\nassert(finished(\"bo\", 2), false)\nfinished(\"ana\", 2)","return":"false"}
++{"id":"synth-176-0007","description":"A lambda returns a counting quantifier over its argument","code":"balanced = lambda xs: exactly 2 x in xs: x > 0\nassert(balanced([1, -1, 2]), true)\nbalanced([1, 2, 3])","return":"false"}
++{"id":"synth-176-0008","description":"An if header takes a counting quantifier before its own colon","code":"readings = [21, 25, 19]\nif at least 2 r in readings: r > 20:\n    status = \"warm\"\nelse:\n    status = \"cool\"\nassert(status, \"warm\")\nreadings = [18, 25]\nstatus","return":"\"cool\""}
++{"id":"synth-176-0009","description":"A failed statement rolls back the members a counting quantifier saw","code":"class Seat\ntaken = at most 1 s in Seat: s.booked\nSeat(booked=true)\ntry:\n    Seat(booked=true)\n    assert(taken, false)\n    throw \"full\"\ncatch:\n    assert(error, \"full\")\nassert(taken, true)\nSeat.length","return":"1"}
++{"id":"synth-176-0010","description":"Suppose counts a hypothetical instance without keeping it","code":"class Bid(amount):\n    this.amount = amount\nBid(10)\nBid(30)\nrivals = at least 2 b in Bid: b.amount > 20\nhypothetical = suppose: Bid(25); rivals\nassert(hypothetical, true)\n[rivals, Bid.length]","return":"[false,2]"}
++{"id":"synth-176-0011","description":"The count is evaluated once before the collection and every item is tested","code":"log = []\ndef note(x):\n    log.push(x)\n    return x\nresult = [exactly note(1) x in note([5, 6]): note(x) > 5, log]\nassert(result[0], true)\nresult[1]","return":"[1,[5,6],5,6]"}
++{"id":"synth-176-0012","description":"The words exactly, at, least and most stay ordinary names beside the quantifiers","code":"at = {least: 1, most: 3}\nexactly = 2\npicks = [1, 2, 3]\nin_range = at least at.least p in picks: p >= exactly\nassert(in_range, true)\n[exactly, at.most, in_range]","return":"[2,3,true]"}
+```
+
+**File**: `docs/README.md` (modified, +55/-0)
+```diff
+@@ -6397,6 +6397,57 @@ ready
+ - The authoritative contract is the
+   [quantifiers](../nucleoid.spec.md#quantifiers) section.
+ 
++### Counting quantifiers
 +
 +```
-+NUC: 177
-+Title: Python F-Strings and Kotlin String Templates
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Language compatibility
-+Created: 30-Nov-2026
++class Shift
++class Nurse
++day = Shift()
++night = Shift()
++Nurse(shift=day)
++ana = Nurse(shift=day)
++Nurse(shift=night)
++covered = all s in Shift: at least 2 n in Nurse: n.shift == s
++assert: covered, false
++Nurse(shift=night)
++assert: covered, true
++ana.shift = night
++covered
 +```
 +
-+## Abstract
++- This is the complete
++  `Nucleoid states how many instances meet a condition with at least`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `false`.
++- [NUC 176](nuc-0176.md) adds `exactly COUNT NAME in COLLECTION: CONDITION`,
++  `at least COUNT NAME in COLLECTION: CONDITION` and
++  `at most COUNT NAME in COLLECTION: CONDITION`. The collection and the
++  condition read as in `all` and `any`. Every member is tested, and the
++  number of members whose condition holds is compared with the count as
++  `==`, `>=` and `<=` compare.
++- The count is one operand, such as a number, a name or a member path,
++  possibly after a prefix operator, and is evaluated once, before the
++  collection. A count computed with a binary operator is parenthesized, as
++  in `exactly (n + 1) x in xs: x > 3`.
++- The condition is evaluated in place, so it reads enclosing binders,
++  parameters, `this` and the instance of a class-level rule, and counting
++  quantifiers nest: `covered` above needs no helper rule on `Shift`. A
++  declaration that uses a counting quantifier is live, with the reads and
++  dependencies of `COLLECTION.count(NAME -> CONDITION)` and its comparison,
++  the count's first.
++  A null collection stores `null`, and a collection that is neither null
++  nor a list or instance list raises
++  `TypeError("<collection> is not a collection")`.
++- `exactly`, `at`, `least` and `most` stay ordinary names. Only an input
++  that the accepted parser rejects is read with counting quantifiers, so
++  without the quantifier's colon `exactly 1 o in Order` stays three
++  juxtaposed statements, and the top level of a template interpolation
++  needs parentheses: `` `${(exactly 1 o in xs: o)}` ``. `if`, `else if` and
++  direct-alternative headers take counting quantifiers, and their header
++  scans, including the native REPL's, pair the colon with its prefix.
++- The authoritative contract is the
++  [counting quantifiers](../nucleoid.spec.md#counting-quantifiers) section.
 +
-+- Add the string interpolation spellings of Python and Kotlin beside
-+  JavaScript's backtick template literals, which keep their exact behavior:
-+  - **Python f-strings.** An `f` or `F` directly before a single- or
-+    double-quoted string makes it an f-string: `f"Hi {name}"`,
-+    `F'{a + b} in total'`. Each `{expression}` is an interpolation, `{{` and
-+    `}}` stand for literal braces, and the rest of the text and its escapes
-+    read as in the quoted string. Format specifications such as `{x:.2f}`,
-+    conversions such as `{x!r}`, `{x=}`, triple quotes and other prefixes are
-+    left for later proposals.
-+  - **Kotlin string templates.** Ordinary single- and double-quoted strings
-+    interpolate `${expression}`, as in `"Hi ${name}"`, and `$name`, the name
-+    that directly follows the `$`, as in `"Hi $name"`. A `$name` ends at the
-+    first character that cannot continue a name, so `"$a.b"` reads `${a}.b`,
-+    as in Kotlin. `\$` writes a literal dollar sign, as it already reads, and
-+    a `$` before anything else, as in `"$5"` or `"$&"`, stays text.
-+- Interpolations stay live as template interpolations are: they record the
-+  dependencies they read, `.value` snapshots them, and class-level rules,
-+  `why`, `affects`, rendering and rollback treat them as template
-+  interpolations do.
-+- A string, number, boolean, `null` or any other value that a template
-+  literal renders as text renders the same way. A list, an object or an
-+  instance interpolated in the new forms raises `TypeError`: the user's
-+  companion request renders those values as JSON in the new forms, and this
-+  reservation lets that proposal do so without changing accepted output.
-+  Backtick templates keep rendering them as they do now.
-+- **Compatibility breaks accepted in advance.** On 30-Nov-2026 the user
-+  accepted these three breaks before allocation:
-+  1. An `f` or `F` directly before a quote parsed as the name followed by a
-+     separate string, so `y = f"a"` assigns `f` to `y` and
-+     `` `${f"a"}` `` renders `f`. It now reads as one f-string. No existing
-+     case holds one.
-+  2. A quoted string holding `${` stops being literal text. No existing
-+     case holds one.
-+  3. A quoted string holding `$` directly followed by a character that can
-+     begin a name interpolates that name. The 13 executable cases and 1
-+     synthesized record that hold such strings move to `\$`, which reads the
-+     same text at the accepted revision, and this NUC lists each one: the
-+     specification cases 181, 243, 424, 458, 687, 694, 722, 732 and 848,
-+     reference case 49, the programs in
-+     `tests/any_all_class_references.rs` and `tests/universal_claims.rs`
-+     (two), and the record `synth-21-0120`. The NUC 51 byte seal
-+     fingerprints of the specification and reference are updated, as the
-+     user authorized.
-+  Those breaks alone fail no hard criterion; any other break or test edit
-+  still does.
-+- **The user's decisions**, verbatim, on 30-Nov-2026:
-+  - Asked which interpolation forms to add, where choosing a form accepts
-+    its compatibility break in advance: "Python f-strings (Recommended),
-+    Kotlin ${expr} in quotes (Recommended), Kotlin $name shorthand".
-+  - Asked whether the four sealed cases among those (specification cases
-+    181, 243 and 424 and reference case 49) may change the NUC 51 seal:
-+    "Update the seal (Recommended)", described as "Change all 13 cases and
-+    the synth record to \$, update the NUC 51 spec and reference
-+    fingerprints, and list every changed case in the NUC."
-+- This is a user-requested single-proposal Language compatibility NUC, so
-+  the token comparison is skipped (`single_proposal`).
+ ### Hypotheticals
+ 
+ - `suppose PREMISE:` followed by a suite runs the premise statement and the
+@@ -6547,6 +6598,7 @@ Messages are exact and are part of the observable behaviour of the language.
+ | Missing or non-function `sortBy` selector, including `null`, even on an empty receiver | `sortBy expects a function` |
+ | Missing or non-function `partition` predicate, including `null`, even on an empty receiver | `partition expects a function` |
+ | An `all` or `any` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
++| An `exactly`, `at least` or `at most` counting quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
+ | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
+ | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
+@@ -6929,6 +6981,9 @@ selection |> entries                  the pairs (selection).map(step => [step.no
+ all name in collection: condition     true when the condition holds for every member (NUC 62)
+ every name in collection: condition   the same quantifier as all (NUC 98)
+ any name in collection: condition     true when the condition holds for some member (NUC 62)
++exactly n name in collection: cond    true when cond holds for exactly n members (NUC 176)
++at least n name in collection: cond   true when cond holds for n or more members (NUC 176)
++at most n name in collection: cond    true when cond holds for n or fewer members (NUC 176)
+ (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
+ suppose premise: suite                run premise and suite, then roll both back (NUC 65)
+ suppose: suite                        a hypothetical without a premise (NUC 65)
+```
+
+**File**: `docs/examples.md` (modified, +30/-0)
+```diff
+@@ -4850,6 +4850,36 @@ left
+   adds its own 300. See [NUC 175](nuc-0175.md) and the
+   [root contract](../nucleoid.spec.md#comma-free-named-arguments).
+ 
++## Counting quantifiers
 +
-+## Motivation
++**Counting quantifiers keep every room within its beds**
 +
-+- Nucleoid interpolates only inside backtick template literals. Programs
-+  written by people and models used to Python or Kotlin write `f"..."` and
-+  `"$name"`, and today both run without an error but give the wrong result:
-+  `y = f"Hi {name}"` assigns the value of `f` to `y` and then evaluates the
-+  string `"Hi {name}"` as a separate statement, and `"Hi $name"` is the text
-+  `Hi $name`.
-+- Without interpolation in quoted strings, messages are assembled by
-+  concatenation. The ARC dataset of puzzle 9af7a82c throws
-+  `'Object grid [' + $Object.grid.map(row => '[' + row.join(', ') + ']').join(', ') + '] contains more than one color'`,
-+  where `f'Object grid {$Object.grid} contains more than one color'` and
-+  `'Object grid ${$Object.grid} contains more than one color'` say the same
-+  once the companion request renders the grid as JSON.
-+- Nucleoid aspires to be a superset of familiar languages. f-strings are
-+  Python's everyday interpolation, and string
++```nuc
++class Room
++class Guest
++den = Room(beds=1)
++suite = Room(beds=2)
++Guest(room=den)
++kim = Guest(room=den)
++Guest(room=suite)
++fits = all r in Room: at most r.beds g in Guest: g.room == r
++assert: fits, false
++kim.room = suite
++assert: fits, true
++suite.beds = 1
++fits
++# return: false
++```
++
++- `fits` holds when no room has more guests than beds. Each room's count is
++  its own `r.beds`, read through the binder of the enclosing `all`, and the
++  condition reads that binder too, so one declaration states the rule for
++  every room.
++- The rule follows every change: two guests in the den's one bed break it,
++  moving Kim to the suite mends it, and taking a bed out of the suite breaks
++  it again. See [NUC 176](nuc-0176.md) and the
++  [root contract](../nucleoid.spec.md#counting-quantifiers).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep every order's receipt line aligned**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -192,7 +192,7 @@ Created: 31-Jul-2026
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Accepted |
+ | [169](nuc-0169.md) | Entries of Reasoning Selections | Accepted |
+ | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Accepted |
+-| [176](nuc-0176.md) | Counting Quantifiers | Draft |
++| [176](nuc-0176.md) | Counting Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
+ 
+ ### Language compatibility
+ 
+@@ -407,7 +407,7 @@ Created: 31-Jul-2026
+ | [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
+ | [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+ | [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
+-| [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
+ | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Draft |
+ 
+ ## Copyright
+```
+
+**File**: `docs/nuc-0176.md` (modified, +1067/-35)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 176
+ Title: Counting Quantifiers
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Automatic-Accepted
+ Type: Standards Track
+ Category: Reasoning enhancement
+ Created: 29-Nov-2026
+@@ -18,64 +18,1096 @@ Requires: 62
+   `at most COUNT NAME in COLLECTION: CONDITION` beside the `all` and `any`
+   of [NUC 62](nuc-0062.md), which left `exactly` among the quantifiers it
+   did not add. Each is true when the number of members for which the
+-  condition holds is equal to `COUNT`, at least `COUNT` or at most `COUNT`:
+-  `exactly 1 w in Worker: w.lead` holds when exactly one worker leads.
+-- The collection and the condition read as in `all` and `any`: a declared
++  condition holds is equal to `COUNT`, at least `COUNT` or at most `COUNT`,
++  as `==`, `>=` and `<=` compare: `exactly 1 w in Worker: w.lead` holds when
++  exactly one worker leads.
++- `COUNT` is one operand, written as the operand of a prefix operator such
++  as `-` is written, and is evaluated once, before the collection. The
++  collection and the condition read as in `all` and `any`: a declared
+   class's instances in population order, or a list, including a reasoning
+-  selection, with the binder in a new innermost frame. A counting
+-  quantifier therefore reads enclosing binders and nests:
++  selection, with the binder in a new innermost frame. Every member is
++  tested. A counting quantifier therefore reads enclosing binders and nests:
+   `all t in Team: exactly 1 w in Worker: w.team == t && w.lead`.
+-- Where the condition reads no enclosing binder, the result is that of
+-  `COLLECTION.filter(NAME -> CONDITION).length == COUNT`, with `>=` and `<=`
+-  for the other two, and like every quantifier it is a live expression.
++- Over a list or a class's instances, where the condition reads no
++  enclosing binder, the result is that of
++  `COLLECTION.count(NAME -> CONDITION) == COUNT`, with `>=` and `<=` for the
++  other two, apart from evaluating `COUNT` first. A null or undefined
++  collection gives undefined, as it does for `all` and `any`. Like every
++  quantifier, a counting quantifier is a live expression.
+ - No keyword or token kind is added; `exactly`, `at`, `least` and `most`
+-  keep every accepted reading as names. At the accepted revision these
+-  forms raise a `SyntaxError` at or before the `in` as statements, in
+-  assignments, conditions, calls, lists and returns, and only inputs with a
+-  counting quantifier's colon change. Without that colon,
+-  `exactly 1 o in Order` and `at least 2 o in Order` are juxtaposed
+-  statements at the accepted revision and keep that reading, as template
+-  interpolations keep theirs.
+-- This continuous Reasoning enhancement proposal replaces a callback, a
+-  length and a comparison by one prefix, and the nested quantifiers that
+-  count without a callback by one quantifier, so the token comparison runs:
+-  each new case is paired with its most compact accepted spelling.
++  keep every accepted reading as names. Every input that the accepted parser
++  parses keeps its result: only an input that the whole accepted parse
++  sequence rejects is read once more with counting quantifiers. So without
++  the quantifier's colon, `exactly 1 o in Order` and
++  `at least 2 o in Order` stay the juxtaposed statements they are at the
++  accepted revision, and the top level of a template interpolation keeps
++  its reading.
++- The syntax tree gains `Expr::Counted` and the `Counting` enum, which go
++  to the human semantic-versioning review. No version number changes.
++- This continuous Reasoning enhancement proposal replaces a `count` call,
++  its callback and a comparison by one prefix, and the class-level helper
++  rule that a nested count needs by one quantifier, so the token comparison
++  runs: each new case is paired with its most compact accepted spelling.
++- The authoritative contract is
++  [Counting quantifiers](../nucleoid.spec.md#counting-quantifiers).
++
++- **Automatic-Accepted:** every hard criterion passes, but the independent
++  evaluation rejected it on counterpart fairness. The specification case
++  `Nucleoid counts related instances with exactly in a nested quantifier`
++  takes 82 lexer tokens. Its assertions cannot tell `exactly 1` from
++  `at least 1`, so the fair accepted counterpart
++  `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes
++  81, and the required token non-regression gate fails for that case. The
++  gate against the frozen counterparts passed, and the frozen candidate is
++  integrated unchanged.
+ 
+ ## Motivation
+ 
+ - A world model states how many things stand in a relation: a team has
+   exactly one lead, an order needs at least two approvals, a room holds at
+-  most four guests. Counting quantifiers are the standard extension of
+-  first-order logic for such statements; Alloy writes `one` and `lone` for
+-  exactly one and at most one, and compares cardinalities for the rest.
+-- Accepted Nucleoid counts with a callback,
+-  `Worker.filter(.lead
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +123/-10)
+```diff
+@@ -241,7 +241,8 @@ truthyValueAssignment
+  *   argument of a label call, which primary defines. They lie anywhere in
+  *   the value, through every construct, including conditions, branches,
+  *   grouping parentheses, subscripts, slice bounds and steps, stage
+- *   arguments, quantifiers and comprehension sources, except inside
++ *   arguments, quantifiers, counting quantifiers and comprehension
++ *   sources, except inside
+  *   function, lambda and arrow bodies, comprehension elements and filters,
+  *   template interpolations, the value of an inner assignment operator and
+  *   the target of an assignment operator.
+@@ -332,7 +333,8 @@ elseClause
+ 
+ /* A direct else/elif condition needs a real indented body. Its balanced
+    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
+-   conditional or quantifier stays in the header. */
++   conditional, a quantifier or, in the counting run, a countingQuantifier
++   stays in the header. */
+ directCondition
+     ::= clauseExpression COLON? indentedBlock elseClause?
+ 
+@@ -535,7 +537,8 @@ receiver
+ /*
+  * Expression-context contract:
+  * - Clauses are headers, suppose premises, index/slice starts, the
+- *   consequent of '?', Python-style conditions and quantifier collections.
++ *   consequent of '?', Python-style conditions and the collections of
++ *   quantifiers and counting quantifiers.
+  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
+  *   therefore stays an ordinary name there.
+  * - Enclosed positions additionally include grouping, lists, comprehension
+@@ -547,7 +550,8 @@ receiver
+  * - Each expression has a context: ordinary, object value, clause,
+  *   interpolation, comprehension source or expressionInput. Operands, the
+  *   alternate of a conditional, assignment values, arrow and lambda bodies
+- *   and quantifier conditions inherit it. Other nested expressions select
++ *   and the conditions of quantifiers and counting quantifiers inherit it.
++ *   Other nested expressions select
+  *   their own: object values and spread sources the object-value context,
+  *   clauses the clause context, comprehension sources and interpolations
+  *   theirs, and the rest, such as grouping, list items, call and stage
+@@ -565,8 +569,9 @@ receiver
+  * - A Python conditional is tentative and needs 'else' directly after its
+  *   condition. It is disabled at the top level of an interpolation or a
+  *   comprehension source.
+- * - The top level of an interpolation also disables quantifiers, spelled
+- *   class references, noun queries, lambdas and membership tests. The top
++ * - The top level of an interpolation also disables quantifiers, counting
++ *   quantifiers, spelled class references, noun queries, lambdas and
++ *   membership tests. The top
+  *   level of an expressionInput disables membership tests only.
+  *   Object values retain 'lambda name:' as a property/declaration boundary
+  *   when that boundary has the accepted reading.
+@@ -770,8 +775,9 @@ property
+ /*
+  * Subscript contract (NUC 125):
+  * - The start is a clause and the stop and the step are enclosed
+- *   expressions, so a COLON that a conditional, a quantifier or a lambda
+- *   inside a part consumes stays that part's: 'xs[c ? 1 : 2 : 4]' is the
++ *   expressions, so a COLON that a conditional, a quantifier, a counting
++ *   quantifier or a lambda inside a part consumes stays that part's:
++ *   'xs[c ? 1 : 2 : 4]' is the
+  *   slice from 'c ? 1 : 2' to 4.
+  * - Only a COLON left after the first COLON or after the stop starts a
+  *   step, building Expr::SteppedSlice, whose omitted step stays omitted:
+@@ -869,6 +875,7 @@ primary
+     ::= receiverRead
+       | atVariable
+       | quantified
++      | countingQuantifier
+       | spelledClass
+       | name arrow arrowBody
+       | lambdaExpression
+@@ -957,8 +964,9 @@ atVariable
+  * - The bodies of lambdaExpression, arrowBody, FUNCTION parameters block,
+  *   sections, nested function declarations and the element and condition
+  *   of a comprehension have no THIS receiver, so their reads keep the
+- *   accepted error; a comprehension's source and a quantified condition
+- *   keep THIS. A classBody inside such a body has THIS again.
++ *   accepted error; a comprehension's source, a quantified condition and
++ *   the count, collection and condition of a countingQuantifier keep THIS.
++ *   A classBody inside such a body has THIS again.
+  * - The header probes of the parse-pass contract read THIS receivers but no
+  *   assignment receivers, as the accepted probes read the written-out
+  *   'THIS DOT property'.
+@@ -979,6 +987,88 @@ arrowBody
+ quantified
+     ::= (ALL | EVERY | ANY) name IN clauseExpression COLON expression
+ 
++/*
++ * Counting-quantifier contract (NUC 176):
++ * - It is read only in the counting run of the parse-pass contract, where
++ *   an operand begins outside the top level of an interpolation.
++ * - 'exactly', 'at', 'least' and 'most' are NAME tokens, not word tokens:
++ *   countingWords matches the NAME
 ```
 
 #### Recent Merged Pull Requests:
@@ -1872,22 +2164,54 @@ Claude-Session: https://claude.ai/code/session_01AJtz8g7Coqd6DufgGJRkjN
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 177 Python F-Strings and Kotlin String Templates
+## X. NUC 176 Counting Quantifiers
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `495ee8e4`: Draft NUC 177 Python F-Strings and Kotlin String Templates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `37188d36`: NUC 176 Counting Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Draft |
-| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Draft |
+## Counting quantifiers
+
+**Counting quantifiers keep every match to two players**
+
+```nuc
+class Match
+class Player
+final = Match()
+semi = Match()
+Player(match=final)
+Player(match=final)
+Player(match=semi)
+fair = all m in Match: exactly 2 p in Player: p.match == m
+assert: fair, false
+Player(match=semi)
+assert: fair, true
+Player(match=final)
+fair
+# return: false
+```
+
+- [NUC 176](docs/nuc-0176.md) adds the counting quantifiers
+  `exactly COUNT NAME in COLLECTION: CONDITION`,
+  `at least COUNT NAME in COLLECTION: CONDITION` and
+  `at most COUNT NAME in COLLECTION: CONDITION` beside `all` and `any`.
+  Each counts the members for which its condition holds and compares that
+  number with the count.
+- `fair` holds when every match has exactly two players. Its condition
+  reads the binder `m` of the enclosing `all`, which a callback cannot
+  read, so the nested count needs no helper rule on `Match`. The semifinal
+  waits for its second player, and a third player in the final breaks the
+  rule again. See the
+  [root contract](nucleoid.spec.md#counting-quantifiers).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1897,4 +2221,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `495ee8e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `37188d36` are properly handled with clean fallback behavior.

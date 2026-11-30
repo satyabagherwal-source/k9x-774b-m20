@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T09:53:46.951Z",
+  "last_updated": "2026-11-30T10:04:57.831Z",
   "total_verified_learnings": 9161,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27855,
+  "total_items": 27859,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218529,7 +218529,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "6780c9dc725f185b0246967f0a698fefb7f0d01fc75c7788efbe6665d4bfb7a6",
+      "content_hash": "a10e4cd9b7ba731f2b803aa87a7a21531d2264e446246dd5405bd803f788dc8c",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "promoted_rules": [
@@ -218549,7 +218549,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T18:05:38.105Z",
+      "verified_at": "2026-11-30T10:04:33.498Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218566,9 +218566,9 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "repository": "google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "2fc469afbd023085c40fe8c974b58ba7ae3c467638147a2da73546c7d6361383",
+      "content_hash": "6c98da8851dee6c9a60db6b722adc379b9690463f8df1f1ef813c5350b06973a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T18:05:38.680Z"
+      "persisted_at": "2026-11-30T10:04:34.073Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -218602,9 +218602,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "repository": "hf-google-t5-t5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "33a5ca01425f8a1c0e9b2dbac8625de27286b10c3fdf8e1fe8638a9df6a48f4e",
+      "content_hash": "1b65e876db955dcba41bbba063a2c8f23973e089678c6beb1d007632ef037221",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T18:05:57.070Z"
+      "persisted_at": "2026-11-30T10:04:54.996Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -232051,8 +232051,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "495ee8e4",
-      "content_hash": "eda8c83fa1e9be0f3389f543ea0677609f3d7d1726bfb1d249a7ce400a500d29",
+      "source_version": "37188d36",
+      "content_hash": "9c608eb30491f99a4a17d7882d7f895f5bd3d9a7e209fc588aa2cecc515ead24",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232492,7 +232492,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T06:37:56.969Z",
+      "verified_at": "2026-11-30T10:04:50.713Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232534,10 +232534,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "495ee8e4",
-      "content_hash": "4d0e65f2f68871c167f0dddb99866b24a018d29d383b9315c9242613ed571d34",
+      "source_version": "37188d36",
+      "content_hash": "84c98f7ac0aa17fdaee43a3c872d9c0a4ef7f107be812a89ed67a902cf5944c0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:37:57.963Z"
+      "persisted_at": "2026-11-30T10:04:51.579Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -232546,10 +232546,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "495ee8e4",
-      "content_hash": "19b6698bb2be850f30c864bf5f21fcf9a0ad447c16ad40a24747920f579c8153",
+      "source_version": "37188d36",
+      "content_hash": "b0ef6827fbb0925d4a78097f901172e498f1bccfce7e3cdaff3bbc6b1abfe3dc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:37:58.257Z"
+      "persisted_at": "2026-11-30T10:04:51.810Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233762,9 +233762,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf4ecff15f6e07cde671054100e87c29803b71f86849f78eb7b0908ae8a3315b",
+      "content_hash": "3aeff62871c9b01804801a898673a32a3973acd78d1296c2de2fdb661292ddf8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:38:03.416Z"
+      "persisted_at": "2026-11-30T10:04:57.596Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -233774,9 +233774,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6fc57c5955f87c9026f12b9c94cc8a916c8ce66e04e6621486252a0a6ef5302",
+      "content_hash": "c67d9eaf5b9b791657577654b9c9d6bb22d269ae1b8cc7c7d23a883a687ab5c7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:38:03.705Z"
+      "persisted_at": "2026-11-30T10:04:57.831Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -377316,8 +377316,8 @@
       "slug": "liftbridge-io-liftbridge",
       "platform": "github",
       "source_url": "https://github.com/liftbridge-io/liftbridge",
-      "source_version": "125e9129",
-      "content_hash": "61104cfba8bf0684012b7bab8fbe234fb0e53b51c667aa56e8a427370fa46fc9",
+      "source_version": "91602663",
+      "content_hash": "a65a321ec1ca4accac584be2620c01d6fe9a3891d09ea478f9b3c25fed4b7727",
       "dossier_path": "07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md",
       "promoted_rules": [
@@ -377330,6 +377330,11 @@
           "number": 11294,
           "title": "keep follower truncation no worse than before in failure cases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11354,
+          "title": "address clean/truncate review findings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -377337,7 +377342,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T23:20:43.551Z",
+      "verified_at": "2026-11-30T10:04:43.982Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -377379,10 +377384,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-technical-construction-intelligence-liftbridge-io-liftb.md",
       "title": "Technical Construction Intelligence: liftbridge-io/liftbridge Core Invariants",
       "repository": "liftbridge-io/liftbridge",
-      "source_version": "125e9129",
-      "content_hash": "9d81ecffcf6e616ed04d2af0edd31560200d96ce9dbeabbbcc131674e3cac0a8",
+      "source_version": "91602663",
+      "content_hash": "52d462225766e0caa12a808b9e472ea4d984706936609ea606a3cbee12cd4edb",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T23:20:44.419Z"
+      "persisted_at": "2026-11-30T10:04:44.798Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-liftbridge-io-liftbridge": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-liftbridge-io-liftbridge",
@@ -377391,10 +377396,10 @@
       "relative_path": "08_VERIFICATION/liftbridge-io-liftbridge-verification-protocol-empirical-defect-shield-for-liftb.md",
       "title": "Verification Protocol: Empirical Defect Shield for liftbridge-io/liftbridge",
       "repository": "liftbridge-io/liftbridge",
-      "source_version": "125e9129",
-      "content_hash": "e93ead3fa2787788a02803489dcbdd90075127fd7229f857ce5f261e93f16f8c",
+      "source_version": "91602663",
+      "content_hash": "4b81754e85599bc6c59c41d7f0bd5135b2690664b6753d3dc67eef852b498cac",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T23:20:44.716Z"
+      "persisted_at": "2026-11-30T10:04:45.040Z"
     },
     "candidate_directive-server-don-t-start-a-partition-term-while-it-is-closing": {
       "item_id": "candidate_directive-server-don-t-start-a-partition-term-while-it-is-closing",
@@ -377416,9 +377421,9 @@
       "title": "Technical Construction Intelligence: liftbridge-io-liftbridge-learnings Core Invariants",
       "repository": "liftbridge-io-liftbridge-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3fec52bb0efef864032c77883694f9ab6df4b0592ab3734b8848a0f1cf12247",
+      "content_hash": "76ba3485c87f02af8b35f314bb949e6470466f827739d507c74041871ee586ee",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T23:20:48.988Z"
+      "persisted_at": "2026-11-30T10:04:56.150Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-liftbridge-io-liftbridge-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-liftbridge-io-liftbridge-learn",
@@ -377428,9 +377433,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for liftbridge-io-liftbridge-learnings",
       "repository": "liftbridge-io-liftbridge-learnings",
       "source_version": "HEAD",
-      "content_hash": "951064935fe1c35ffa39eeabe3cebfc33591a5603fda86230fc90742377fb6ff",
+      "content_hash": "9ebe8d10a0f4f267285915179eebd7158668afafc1cb39ac3c64bdb9b5ce2d66",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T23:20:49.244Z"
+      "persisted_at": "2026-11-30T10:04:56.380Z"
     },
     "rule-11183": {
       "learning_id": "rule-11183",
@@ -383630,6 +383635,56 @@
       "content_hash": "bae7ac18a8d89829689c169834eac4df1afa409db5942e24331567dac0271fb0",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T09:53:46.396Z"
+    },
+    "rule-11354": {
+      "learning_id": "rule-11354",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11354,
+      "title": "address clean/truncate review findings",
+      "source_url": "https://github.com/liftbridge-io/liftbridge",
+      "source_version": "91602663",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T10:04:43.982Z"
+    },
+    "candidate_directive-address-clean-truncate-review-findings": {
+      "item_id": "candidate_directive-address-clean-truncate-review-findings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q5BS-address-clean-truncate-review-findings.md",
+      "title": "address clean/truncate review findings",
+      "repository": "liftbridge-io/liftbridge",
+      "source_version": "91602663",
+      "content_hash": "4126c0d6abd383ddbf22dfa169a68e8b0829cd80bce3e8a448cd8215afaff2f0",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T10:04:44.540Z"
+    },
+    "candidate_directive-nuc-176-counting-quantifiers": {
+      "item_id": "candidate_directive-nuc-176-counting-quantifiers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QF88-nuc-176-counting-quantifiers.md",
+      "title": "NUC 176 Counting Quantifiers",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1af91288673cc1e5e12796befef6e1949ea4786f6ef621e25873f183b89ff0db",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T10:04:57.372Z"
+    },
+    "candidate_directive-commitlog-address-clean-truncate-review-findings": {
+      "item_id": "candidate_directive-commitlog-address-clean-truncate-review-findings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QE3V-commitlog-address-clean-truncate-review-findings.md",
+      "title": "commitlog): address clean/truncate review findings",
+      "repository": "liftbridge-io-liftbridge-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8c25707e012588a0c6dd863bd6c7d44351913605c7100d01a3d2ce68b158327b",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T10:04:55.918Z"
     }
   },
   "ai-builder-brain": {

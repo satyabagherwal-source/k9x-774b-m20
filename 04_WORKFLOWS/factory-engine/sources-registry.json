@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T09:53:42.927Z",
-    "lastVerified": "2026-11-30T09:53:42.927Z",
+    "lastChecked": "2026-11-30T10:04:54.539Z",
+    "lastVerified": "2026-11-30T10:04:54.539Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -237,22 +237,21 @@
     "lastVerified": "2026-11-30T01:11:36.392Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T09:08:10.400Z",
-    "lastVerified": "2026-11-30T09:08:10.400Z",
+    "lastChecked": "2026-11-30T10:04:50.335Z",
+    "lastVerified": "2026-11-30T10:04:50.335Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "eda8c83fa1e9be0f3389f543ea0677609f3d7d1726bfb1d249a7ce400a500d29",
-    "promotedRulesCount": 1,
+    "contentHash": "9c608eb30491f99a4a17d7882d7f895f5bd3d9a7e209fc588aa2cecc515ead24",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "495ee8e4"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1575,9 +1574,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-11-30T04:47:26.473Z",
+    "lastChecked": "2026-11-30T10:04:40.214Z",
     "revisionIdentifier": "23255461",
-    "lastVerified": "2026-11-30T04:47:26.473Z"
+    "lastVerified": "2026-11-30T10:04:40.214Z"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3016,5 +3015,60 @@
     "lastChecked": "2026-11-30T09:53:36.950Z",
     "revisionIdentifier": "7da1d48a",
     "lastVerified": "2026-11-30T09:53:36.950Z"
+  },
+  "svenstaro-miniserve": {
+    "name": "miniserve",
+    "officialUrl": "https://github.com/svenstaro/miniserve",
+    "lastChecked": "2026-11-30T10:04:30.185Z",
+    "revisionIdentifier": "7dae3bbd",
+    "lastVerified": "2026-11-30T10:04:30.185Z"
+  },
+  "hf-google-t5-t5-small": {
+    "name": "google-t5/t5-small",
+    "officialUrl": "https://huggingface.co/google-t5/t5-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T10:04:32.992Z",
+    "lastVerified": "2026-11-30T10:04:32.992Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-t5-t5-small",
+    "contentHash": "a10e4cd9b7ba731f2b803aa87a7a21531d2264e446246dd5405bd803f788dc8c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "founded-labs-react-native-reusables": {
+    "name": "react-native-reusables",
+    "officialUrl": "https://github.com/founded-labs/react-native-reusables",
+    "lastChecked": "2026-11-30T10:04:35.300Z",
+    "revisionIdentifier": "7df9e76c",
+    "lastVerified": "2026-11-30T10:04:35.300Z"
+  },
+  "liftbridge-io-liftbridge": {
+    "name": "liftbridge-io/liftbridge",
+    "officialUrl": "https://github.com/liftbridge-io/liftbridge",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T10:04:42.887Z",
+    "lastVerified": "2026-11-30T10:04:42.887Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-liftbridge-io-liftbridge",
+    "contentHash": "a65a321ec1ca4accac584be2620c01d6fe9a3891d09ea478f9b3c25fed4b7727",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "llphant-llphant": {
+    "name": "LLPhant",
+    "officialUrl": "https://github.com/LLPhant/LLPhant",
+    "lastChecked": "2026-11-30T10:04:42.630Z",
+    "revisionIdentifier": "9f03e7de",
+    "lastVerified": "2026-11-30T10:04:42.630Z"
   }
 }
