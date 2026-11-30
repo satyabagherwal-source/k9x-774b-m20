@@ -805,8 +805,8 @@
     "sourceUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
     "sourceVersion": "hf-compvis-stable-diffusion-v1-4",
     "license": "Open-Source",
-    "contentHash": "4d5becae93ceadb9090cd8f46f6507489f45af2db6a67de17bab615c7a3519fb",
-    "lastHarvestedAt": "2026-11-26T18:32:52.359Z",
+    "contentHash": "725fbd8dccd1239961aa6d88ef7308fd14c5e03caa40b5e8aa3675a24c7dde3f",
+    "lastHarvestedAt": "2026-11-30T10:56:16.168Z",
     "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4"
   },
   "hf-meta-llama-meta-llama-3-8b": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "37188d36",
+    "sourceVersion": "df6c4d34",
     "license": "Apache-2.0",
-    "contentHash": "9c608eb30491f99a4a17d7882d7f895f5bd3d9a7e209fc588aa2cecc515ead24",
-    "lastHarvestedAt": "2026-11-30T10:04:51.027Z",
+    "contentHash": "a988cfde7077a1c7abd91a68a180ceb8a346cd35dca047fef4f46498ff6f6d02",
+    "lastHarvestedAt": "2026-11-30T10:56:33.475Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "151572e0",
+    "sourceVersion": "056dde65",
     "license": "Apache-2.0",
-    "contentHash": "186c077641e1a5b48e32f26c4f518576bfd36dcf8f55dfdb4391c77fa7b42577",
-    "lastHarvestedAt": "2026-11-26T05:29:20.070Z",
+    "contentHash": "3f684184a87b1a4a2b51ff615b328bf1f2604851bd33b7b5f3ae4f40824846e4",
+    "lastHarvestedAt": "2026-11-30T10:56:31.075Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {

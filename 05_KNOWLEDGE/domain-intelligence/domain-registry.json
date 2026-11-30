@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T10:44:46.640Z",
+  "last_updated": "2026-11-30T10:56:41.455Z",
   "total_records": 3001,
   "domains": {
     "A": {
@@ -16764,8 +16764,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "c436fb35ca9402aa9d4798abf6b6fc7bc2a7b8c073a75f7ad74b92bb5b9139fb",
-      "created_at": "2026-11-29T19:38:01.153Z"
+      "content_hash": "607871ca42e58d3e233536f8c67a0029ef7a43f32af16c9e331edef2bdaa85de",
+      "created_at": "2026-11-30T10:56:34.127Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -16824,8 +16824,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "7313b0a0b014b8914c97ff61ab44805fc29dfd1684b2ff7484f52cc555c3fc71",
-      "created_at": "2026-11-29T19:38:06.580Z"
+      "content_hash": "6c7166453850bdffaf46cff7887471d3779b7b4f91667e198e0f34562812a32b",
+      "created_at": "2026-11-30T10:56:41.455Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -30566,8 +30566,8 @@
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "31913cbdd5992e2938d034983fcce6d3e25f0a57fa7026f1bcb1dd449a2f20b0",
-      "created_at": "2026-11-24T09:18:41.234Z"
+      "content_hash": "33c8cf6fa94ebf67f3d75fd23890f9d106ae931f8ce37156c41a29fbb242546b",
+      "created_at": "2026-11-30T10:56:31.782Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -30584,8 +30584,8 @@
       "title": "Content & Information Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-learnings-content-information-intelligence-risingwavel.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "5dad627a40786db81c95f734aa1904d1c4d36387c75ec8f2fad5da3891f70b69",
-      "created_at": "2026-11-24T09:18:46.039Z"
+      "content_hash": "06b56f8c406ebcb26225da4e244db72f0bb9b55f4de4899245dcf1ea63f491dc",
+      "created_at": "2026-11-30T10:56:39.335Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants",
@@ -32703,8 +32703,8 @@
       "title": "Research & Knowledge Intelligence: CompVis/stable-diffusion-v1-4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-research-knowledge-intelligence-compvis-stable-.md",
       "repository": "CompVis/stable-diffusion-v1-4",
-      "content_hash": "6cecd67f9c7c2a31b760203030151d9d7bb02aa6bfb949462c4b0830dbf3c151",
-      "created_at": "2026-11-26T18:32:52.599Z"
+      "content_hash": "926ad3e245f46680991b841f478b060e690c650d48aaf45ebf95c56baea8a965",
+      "created_at": "2026-11-30T10:56:16.493Z"
     },
     "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants",
@@ -32772,8 +32772,8 @@
       "title": "Research & Knowledge Intelligence: hf-compvis-stable-diffusion-v1-4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-learnings-research-knowledge-intelligence-hf-co.md",
       "repository": "hf-compvis-stable-diffusion-v1-4-learnings",
-      "content_hash": "ed8e618aaf80e58e69f604308e3dca5ad40d011dd555d92ba4fea32baf877bf9",
-      "created_at": "2026-11-26T18:33:06.032Z"
+      "content_hash": "1ef495a7b73f5f74d1cd0eca32ffd79c446d06ae37bfe10935c9eb1cb595fec0",
+      "created_at": "2026-11-30T10:56:37.909Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T10:25:04.750Z",
+  "updated_at": "2026-11-30T10:56:40.737Z",
   "stats": {
-    "total_discovered": 11647,
+    "total_discovered": 11649,
     "approved_pending_harvest": 11052,
     "harvested_count": 0,
-    "rejected_count": 595,
+    "rejected_count": 597,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11096,
+      "COMMUNITY_AND_EXPERT": 11098,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -252098,6 +252098,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
         "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-C586E7FA1257": {
+      "id": "SRC-C586E7FA1257",
+      "url": "http://meta-1:5690/",
+      "title": "http://meta-1:5690/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-30T10:56:38.610Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
+        "fileName": "risingwavelabs-risingwave-learnings.md"
+      }
+    },
+    "SRC-66A0B9949306": {
+      "id": "SRC-66A0B9949306",
+      "url": "http://localhost:9090/",
+      "title": "http://localhost:9090/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-30T10:56:40.737Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
+        "fileName": "nucleoidai-nucleoid-learnings.md"
       }
     }
   }

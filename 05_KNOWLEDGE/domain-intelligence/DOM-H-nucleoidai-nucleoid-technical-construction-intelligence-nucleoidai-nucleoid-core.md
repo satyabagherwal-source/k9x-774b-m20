@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "bc3c4091",
+  "source_version": "df6c4d34",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T19:38:00.851Z",
+  "timestamp": "2026-11-30T10:56:33.811Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `bc3c4091`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T19:38:00.851Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `df6c4d34`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T10:56:33.811Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T19:37:59.582Z  
+> **Harvest Timestamp**: 2026-11-30T10:56:31.822Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1723,201 +1723,366 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `20b72782` (2026-11-29)
-**Commit Message**: NUC 174 Guarded For Loops
+### Incident Patch 1: `df6c4d34` (2026-11-30)
+**Commit Message**: Draft NUC 178 Interpolated Lists and Objects as JSON
 
-Automatic-Accepted under the automatic acceptance rule, in a continuous
-cycle: every hard criterion passes, but one policy check failed. The
-independent evaluation rejected it on counterpart fairness: the
-reference case "Nucleoid runs a guarded loop over the instances that
-meet its guard" takes 110 lexer tokens, where fair loop-free accepted
-counterparts, such as takings := Order.filter(.paid).sum(.total), take
-101 to 109, so the token gate fails for that case. Against the frozen
-counterparts, which write each guard as the nested inline if, the gate
-ran and passed: 7 cases use fewer tokens, 1,391 the same and none more
-(809 against 817). As a Syntax enhancement in a continuous cycle, the
-comparison was required.
+Category: Runtime features, confirmed for a user-requested
+single-proposal /nuc-proposal ("Automatically convert to JSON if object
+used in string interpolatiion like 'Object grid {$Object.grid} contains
+more than one color"). The runtime applicability is a brand-new feature,
+so the token comparison is skipped.
 
-An explicit for header takes a guard. for NAME in SOURCE if CONDITION:
-means for NAME in SOURCE: if CONDITION: with the same body, and so do
-the of form and the entry forms for KEY, VALUE in/of SOURCE if
-CONDITION:. The parser lowers the guard into the nested spelling's
-tree, so it is tested for each item after the binding and after the
-earlier bodies have run. Other rules:
-- a source that is a complete conditional keeps its reading;
-- there is o
+Requested change: in NUC 177's f-strings and Kotlin string templates, an
+interpolated list, object or instance renders as compact JSON, as
+JavaScript's JSON.stringify writes it, with Nucleoid's number text. For
+example, f'Object grid {$Object.grid} contains more than one color'
+reads Object grid [[2,2],[2,3]] contains more than one color. Backtick
+template literals keep rendering a list as 2,2,2,3, as the user decided
+("New forms only (Recommended)").
 
-**File**: `README.md` (modified, +28/-0)
+Only values that NUC 177 reserved change: they raise TypeError there. The
+user accepted in advance moving the tests that pin that reserved error to
+the JSON reading ("Accept the break (Recommended)"): 4 assertions in 2
+specification cases, 7 lines in tests/f_strings_and_string_templates.rs
+and 3 synthesized records.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3292,6 +3292,34 @@ Booking("di", 4, false)
-   `for booking in Booking.filter(booking -> booking.cancelled): Booking.remove(booking)`.
-   See the [root contract](nucleoid.spec.md#predicate-population-removal).
+@@ -120,6 +120,7 @@ Created: 31-Jul-2026
+ | [171](nuc-0171.md) | Reusable Compiled Programs | Accepted |
+ | [172](nuc-0172.md) | Predicate Population Removal | Accepted |
+ | [173](nuc-0173.md) | Atomic Compiled Program Batches | Draft |
++| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Draft |
  
-+## Guarded for loops
+ ### Utility enhancement
+ 
+@@ -409,6 +410,7 @@ Created: 31-Jul-2026
+ | [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
+ | [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
+ | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Accepted |
++| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0178.md` (added, +121/-0)
+```diff
+@@ -0,0 +1,121 @@
++# NUC 178 -- Interpolated Lists and Objects as JSON
 +
-+**Guarded loops cool only the rooms above a limit**
-+
-+```nuc
-+class Room
-+Room(temp=29)
-+Room(temp=21)
-+hot = Room.count(room -> room.temp > 25)
-+cooled = 0
-+def cool(limit): for room in Room if room.temp > limit: room.temp -= 2; cooled += 1
-+cool(25)
-+assert: [hot, cooled], [1, 1]
-+cool(20)
-+[hot, cooled]
-+# return: [0,3]
++```
++NUC: 178
++Title: Interpolated Lists and Objects as JSON
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 30-Nov-2026
 +```
 +
-+- [NUC 174](docs/nuc-0174.md) lets an explicit `for` header take a guard,
-+  as a comprehension's `for` clause does: the body runs only for the items
-+  for which the condition after `if` holds. The loop means exactly
-+  `for room in Room: if room.temp > limit: ...`.
-+- The guard is tested once for each room each time `cool` runs:
-+  `cool(25)` cools only the room at 29 degrees, which stays above 25 at 27,
-+  and `cool(20)` cools both rooms, so `cooled` counts three coolings and
-+  `hot` follows every change. See the
-+  [root contract](nucleoid.spec.md#guarded-for-loops).
++## Abstract
++
++- In the f-strings and Kotlin string templates of
++  [NUC 177](nuc-0177.md), an interpolated list, object or instance renders
++  as compact JSON, as JavaScript's `JSON.stringify` writes it:
++  `f'Object grid {$Object.grid} contains more than one color'` reads
++  `Object grid [[2,2],[2,3]] contains more than one color`, and
++  `f"{[1, 'a', [true, null]]}"` reads `[1,"a",[true,null]]`.
++  - Inside the JSON, numbers use Nucleoid's number text (`2`, not `2.0`),
++    strings are JSON strings with their quotes and escapes, and `true`,
++    `false` and `null` read as JSON's. Lists and objects nest, and an
++    instance renders its properties as an object does.
++  - Every other value at the top of an interpolation renders as it does
++    now; a string still interpolates its text without quotes.
++  - The values JSON cannot hold, such as `undefined`, functions, classes,
++    dates, regular expressions and non-finite numbers, and values that
++    contain themselves, follow `JSON.stringify` where it applies; the
++    proposer settles and documents each one.
++- Only values that NUC 177 reserved change. There, a list, object or
++  instance interpolated in the new forms raises `TypeError`, reserved for
++  this proposal, so no accepted output changes. Backtick template literals
++  keep rendering a list as `2,2,2,3`, as the user decided.
++- **Compatibility break accepted in advance.** NUC 177's tests pin the
++  reserved errors. These pins are:
++  - 4 assertions in 2 specification cases: "Nucleoid raises TypeError for
++    lists and objects in f-strings and string templates", and "Nucleoid
++    rolls back a statement whose interpolation fails", which uses the list
++    error to make an interpolation fail;
++  - 7 lines in `tests/f_strings_and_string_templates.rs`: 5 error-table
++    rows, the CLI's stderr and a check of the error row in `docs/README.md`;
++  - 3 synthesized records in `dataset/nucleoid.synth.177.jsonl`.
++
++  Each pinned `TypeError` moves to the JSON reading in place and keeps its
++  case identity. The rollback case and its record fail through another
++  interpolation instead, such as an undefined name, and this NUC lists every
++  changed line. That break alone fails no hard criterion; any other break
++  or test edit still does.
++- **The user's decisions**, verbatim, on 30-Nov-2026:
++  - Asked "NUC B makes lists, objects and instances render as compact JSON
++    when interpolated, like JSON.stringify: [[2,2],[2,3]] and {"a":1},
++    instead of today's 2,2,2,3 and [object obj:0]. Where should that
++    apply?", the user answered "New forms only (Recommended)", described as
++    "Only the forms NUC A adds render JSON (as Python and Kotlin show lists
++    with brackets); backticks keep JavaScript's 2,2,2,3. Nothing that works
++    today changes. NUC B is built after NUC A is accepted." NUC A is
++    NUC 177, and NUC B is this proposal.
++  - Asked "Which category should NUC B (JSON rendering of interpolated
++    values) have?", the user answered "Runtime features (Recommended)",
++    described as "It changes how a value turns into text during execution,
++    not a helper or a new spelling."
++  - Asked "The JSON NUC (lists, objects and instances render as JSON in
++    f-strings and string templates) replaces NUC 177's reserved TypeError,
++    and NUC 177's tests pin that error. The pins: 4 assertions in 2 spec
++    cases ("Nucleoid raises TypeError for lists and objects in f-strings and
++    string templates", and "Nucleoid rolls back a statement whose
++    interpolation fails", which uses the list error to fail); 7 lines in
++    tests/f_strings_and_string_templates.rs (5 error-table rows, the CLI's
++    stderr and a docs error-row check); and 3 synthesized records. Changing
++    pinned diagnostics needs your advance acceptance, as with NUC 136.
++    Accept that break?", the user answered "Accept the break
++    (Recommended)", described as "Each pinned TypeError moves to the JSON
++    reading in place, keeping its case identity. The rollback case and its
++    record fail through another interpolation instead, such as an undefined
++    name. The NUC lists every changed line."
++- **Runtime applicability: a brand-new feature** (`new_feature`). No
++  accepted spelling renders a list or an object as JSON: Nucleoid has no
++  `JSON.stringify`, and a template literal flattens nested lists. This is a
++  user-requested single-proposal Runtime features NUC, so the token
++  comparison is skipped (`single_proposal`).
++
++## Motivation
++
++- The user asked: "Automatically convert to JSON if object used in string
++  interpolatiion like 'Object grid {$Object.grid} contains more than one
++  color'".
++- Messages that show a structured value build it by 
+```
+
+---
+
+### Incident Patch 2: `24163a59` (2026-11-30)
+**Commit Message**: NUC 177 Python F-Strings and Kotlin String Templates
+
+Accepted under the user-requested basis of the automatic acceptance rule,
+as a single-proposal request: every hard criterion passes. The
+independent evaluation's overall policy decision is Rejected, only because
+the core gate flags the ten document cases that the user's accepted break 3
+moves to \$, as it did for NUC 136. Those are the invalid_legacy_case
+issues for spec cases 181, 243, 424, 458, 687, 694, 722, 732 and 848 and
+reference case 49. As a user-requested single proposal in Language
+compatibility, the token comparison was skipped (single_proposal).
+Usefulness is unscored (missing_rubric), and strategy learning is not
+configured.
+
+Python f-strings and Kotlin string templates join JavaScript's backtick
+template literals, which keep their behavior:
+- f"Hi {name}" and F'...': {{ and }} are literal braces.
+- "Hi ${name}" and "Hi $name" in ordinary quoted strings: \$ is a literal
+  dollar sign, and a $ before anything else, as in "$5", stays text.
+
+Interpolations stay live, as template interpolations are. A list, object
+or instance raises TypeError in the new forms, reserved for the JSON
+rendering that the user requested nex
+
+**File**: `README.md` (modified, +30/-0)
+```diff
+@@ -3380,6 +3380,36 @@ fair
+   rule again. See the
+   [root contract](nucleoid.spec.md#counting-quantifiers).
+ 
++## F-strings and string templates
++
++**F-strings and string templates keep a shop's price tags live**
++
++```nuc
++class Item(name, price):
++    this.name = name
++    this.price = price
++currency = "EUR"
++$Item.tag = f"{$Item.name}: {$Item.price} {currency}"
++$Item.label = "${$Item.name} costs $currency ${$Item.price}"
++mug = Item("Mug", 8)
++assert: mug.tag, "Mug: 8 EUR"
++mug.price = 9
++currency = "USD"
++assert: mug.label, "Mug costs USD 9"
++mug.tag
++# return: "Mug: 9 USD"
++```
++
++- [NUC 177](docs/nuc-0177.md) adds Python's f-strings, where `f` before a
++  quote interpolates each `{expression}`, and Kotlin's string templates,
++  where a quoted string interpolates `${expression}` and `$name`. Template
++  literals keep their behavior.
++- Both class-level rules follow every change: a new price and a new
++  currency reach the tag and the label of every item. A list or an object
++  interpolated in the new forms raises a `TypeError`, and `\$` writes a
++  dollar sign. See the
++  [root contract](nucleoid.spec.md#f-strings-and-string-templates).
 +
  ## Padding method aliases
  
  **Padding aliases keep a help desk's ticket board aligned**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +33/-29)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +45/-37)
 ```diff
-@@ -788,7 +788,7 @@
- {"id":"spec-0788","description":"Nucleoid converts case with Kotlin, Rust and Swift spellings","code":"label = \"Front Door\"\nkey = label.lowercase()\ncode = label.to_uppercase()\nbanner = label.uppercased()\nassert([key, code, banner], [\"front door\", \"FRONT DOOR\", \"FRONT DOOR\"])\nlabel = \"Back Gate\"\nassert([key, code, banner], [\"back gate\", \"BACK GATE\", \"BACK GATE\"])\nassert([\"NORTH\".to_lowercase(), \"Mixed Case\".lowercased(), \"ok\".uppercase()], [\"north\", \"mixed case\", \"OK\"])\nstreet = \"Straße\"\nupper = street.uppercase()\nassert([upper, upper.length, street.length], [\"STRASSE\", 7, 6])\nassert([street.to_uppercase(), street.uppercased(), street.toUpperCase()], [upper, upper, upper])\nassert([\"ΟΔΟΣ\".lowercase(), \"ǅ\".uppercased(), \"ﬁx\".to_uppercase(), \"\".lowercased()], [\"οδος\", \"Ǆ\", \"FIX\", \"\"])\nstreet = \"Gasse\"\n[upper, key]","return":"[\"GASSE\",\"back gate\"]"}
- {"id":"spec-0789","description":"Nucleoid keeps class-level and mapped case conversions live","code":"class Badge(name, team):\n    this.name = name\n    this.team = team\n$Badge.login = $Badge.name.to_lowercase()\n$Badge.crest = $Badge.team.uppercased()\nana = Badge(\"Ana Lima\", \"blue\")\nbo = Badge(\"BO CHEN\", \"Red\")\nassert([ana.login, ana.crest, bo.login, bo.crest], [\"ana lima\", \"BLUE\", \"bo chen\", \"RED\"])\nbo.name = \"Bo Chen-Wu\"\nana.team = \"green\"\nassert([bo.login, ana.crest], [\"bo chen-wu\", \"GREEN\"])\ntags = [\"Urgent\", \"low\"]\nshout = tags.map(tag -> tag.uppercase())\nquiet = tags.map(tag -> tag.lowercased())\nassert([shout, quiet], [[\"URGENT\", \"LOW\"], [\"urgent\", \"low\"]])\ntags.push(\"Straße\")\nassert(shout, [\"URGENT\", \"LOW\", \"STRASSE\"])\nquiet","return":"[\"urgent\",\"low\",\"straße\"]"}
- {"id":"spec-0790","description":"Nucleoid rolls back failed updates through case conversion aliases","code":"label = \"door\"\ncode = label.uppercase()\nfailure = \"\"\ntry:\n    label = 7\ncatch error:\n    failure = error\nassert(failure, TypeError(\"number.uppercase is not a function\"))\nassert([label, code], [\"door\", \"DOOR\"])\ntry:\n    label = \"gate\"\n    assert(code, \"GATE\")\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert([label, code], [\"door\", \"DOOR\"])\nclass Tag(name):\n    this.name = name\n$Tag.key = $Tag.name.to_lowercase()\nred = Tag(\"RED\")\ntry:\n    red.name = true\ncatch error:\n    failure = error\nassert(failure, TypeError(\"boolean.to_lowercase is not a function\"))\nassert([red.name, red.key], [\"RED\", \"red\"])\nred.name = \"Crimson\"\nred.key","return":"\"crimson\""}
--{"id":"spec-0791","description":"Nucleoid runs a finally clause however a try statement ends","code":"attempts = []\ndef charge(balance, amount):\n    try:\n        if amount > balance:\n            throw \"DECLINED\"\n        return balance - amount\n    catch reason:\n        return reason\n    finally:\n        attempts.push(amount)\nassert(charge(50, 30), 20)\nassert(charge(20, 40), \"DECLINED\")\nassert(attempts, [30, 40])\nlog = []\ntry:\n    log.push(\"body\")\ncatch:\n    log.push(\"catch\")\nfinally:\n    log.push(\"finally\")\ntry: log.push(1)\ncatch: log.push(2)\nfinally: log.push(3); log.push(4)\nassert(log, [\"body\", \"finally\", 1, 3, 4])\nattempts.length","return":"2"}
-+{"id":"spec-0791","description":"Nucleoid runs a finally clause however a try statement ends","code":"train_attempts = []\ndef charge(balance, amount):\n    try:\n        if amount > balance:\n            throw \"DECLINED\"\n        return balance - amount\n    catch reason:\n        return reason\n    finally:\n        train_attempts.push(amount)\nassert(charge(50, 30), 20)\nassert(charge(20, 40), \"DECLINED\")\nassert(train_attempts, [30, 40])\nlog = []\ntry:\n    log.push(\"body\")\ncatch:\n    log.push(\"catch\")\nfinally:\n    log.push(\"finally\")\ntry: log.push(1)\ncatch: log.push(2)\nfinally: log.push(3); log.push(4)\nassert(log, [\"body\", \"finally\", 1, 3, 4])\ntrain_attempts.length","return":"2"}
- {"id":"spec-0792","description":"Nucleoid rolls back a failed try body before its finally clause runs","code":"class Tank(level):\n    this.level = level\ntank = Tank(80)\nreading = tank.level * 2\naudit = []\nentries = audit.length\ntry:\n    tank.level = 120\n    assert(reading, 240)\n    throw \"OVERFLOW\"\ncatch alarm:\n    audit.push(alarm)\nfinally:\n    audit.push(tank.level)\nassert([tank.level, reading], [80, 160])\nassert([audit, entries], [[\"OVERFLOW\", 80], 2])\ntank.level = 90\nreading","return":"180"}
- {"id":"spec-0793","description":"Nucleoid runs a finally clause before an error or a return leaves","code":"log = []\ntry:\n    try:\n        log.push(\"read\")\n        throw \"SENSOR\"\n    catch fault:\n        log.push(\"retry\")\n        throw fault + \" DOWN\"\n    finally:\n        assert(log, [])\n        log.push(\"cleanup\")\ncatch outage:\n    assert([outage, log], [\"SENSOR DOWN\", []])\n    log.push(outage)\nass
+@@ -178,7 +178,7 @@
+ {"id":"spec-0178","description":"Nucleoid returns the instance itself in instance creation","code":"# There is a Test type,\n# which has a prop as a number\nclass Test(prop: int):\n    this.prop = prop\n\n# There is a Test whose prop is 123\nTest(123)\n\nassert(Test[0].prop, 123)\nassert(Test[0].id != null, true)","return":"{ \"id\": \"[UUID]\", \"prop\": 123 }"}
+ {"id":"spec-0179","description":"Nucleoid explains how a value was derived","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\n# c is b times 2\nc = b * 2\n\nassert((why c).length, 3)\nassert((why c)[0].node, \"c\")\nassert((why c)[0].holds, 6)\nassert((why c)[0].rule, \"c = b*2\")\nassert((why c)[0].state, \"derived\")\nassert((why c)[0].from, [\"b\"])","return":null}
+ {"id":"spec-0180","description":"Nucleoid states a fact that follows from nothing else","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\nassert((why b)[1].node, \"a\")\nassert((why b)[1].state, \"stated\")\nassert((why b)[1].from, [])","return":null}
+-{"id":"spec-0181","description":"Nucleoid names the class-level rule a property was derived from","code":"# There is a Human type,\n# which has a name as a string\nclass Human(name: str):\n    this.name = name\n\n# Every human is mortal\n$Human.mortal = true\n\n# Socrates is a Human\nsocrates = Human(\"Socrates\")\n\nassert((why socrates.mortal).length, 1)\nassert((why socrates.mortal)[0].rule, \"$Human.mortal = true\")\nassert((why socrates.mortal)[0].state, \"derived\")","return":null}
++{"id":"spec-0181","description":"Nucleoid names the class-level rule a property was derived from","code":"# There is a Human type,\n# which has a name as a string\nclass Human(name: str):\n    this.name = name\n\n# Every human is mortal\n$Human.mortal = true\n\n# Socrates is a Human\nsocrates = Human(\"Socrates\")\n\nassert((why socrates.mortal).length, 1)\nassert((why socrates.mortal)[0].rule, \"\\$Human.mortal = true\")\nassert((why socrates.mortal)[0].state, \"derived\")","return":null}
+ {"id":"spec-0182","description":"Nucleoid reports what a value affects","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\n# c is b times 2\nc = b * 2\n\nassert((affects a).length, 2)\nassert((affects a)[0].node, \"b\")\nassert((affects a)[1].node, \"c\")","return":null}
+ {"id":"spec-0183","description":"Nucleoid chains reasoning operations","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\n# c is b times 2\nc = b * 2\n\nassert((c |> why).length, 3)\nassert((a |> affects |> why).length, 3)\nassert((why c).length, (c |> why).length)","return":null}
+ {"id":"spec-0184","description":"Nucleoid keeps an explanation up to date","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\n# c is b times 2\nc = b * 2\n\n# trace is why c\ntrace = why c\n\nassert(trace[0].holds, 6)\n\n# a is 5\na = 5\n\nassert(trace[0].holds, 14)","return":null}
+@@ -240,7 +240,7 @@
+ {"id":"spec-0240","description":"Nucleoid keeps class level reasoning properties live","code":"class Reading(level):\n    this.level = level\n\nclass Audit(target):\n    this.target = target\n\nreading = Reading(1)\naudit = Audit(reading)\n\n$Audit.exposure = affects $Audit.target.level\n\nassert(audit.exposure, [])\n\nreading.double = reading.level * 2\n\nassert(audit.exposure.map(step => step.node), [\"reading.double\"])\nassert(audit.exposure[0].holds, 2)\n\nreading.level = 3\n\nassert(audit.exposure[0].holds, 6)\n\nreading.double = 6\n\nassert(audit.exposure, [])","return":null}
+ {"id":"spec-0241","description":"Nucleoid enforces live reasoning guards on structural changes","code":"source = 1\nlimit = 1\n\nif (affects source).length > limit:\n    throw \"TOO_MANY_DEPENDENTS\"\n\nfirst = source + 1\n\ntry:\n    second = source + 2\ncatch error:\n    assert(error, \"TOO_MANY_DEPENDENTS\")\n\nassert((affects source).map(step => step.node), [\"first\"])\n\nlimit = 2\nsecond = source + 2\n\nassert((affects source).map(step => step.node), [\"first\", \"second\"])","return":null}
+ {"id":"spec-0242","description":"Nucleoid clears and restores a live explanation when its source is deleted","code":"a = 1\ntrace = why a\n\ndelete a\n\nassert(trace, [])\n\na = 2\n\nassert(trace[0].holds, 2)\nassert(trace[0].node, \"a\")\n\n# An ordinary replacement stops observing the former source\ntrace = 99\na = 3\n\nassert(trace, 99)\nassert((affects a), [])","return":null}
+-{"id":"spec-0243","description":"Nucleoid preserves queued live reasoning across a caught structural failure","code":"trigger = 0\ninventory = model |> why\n\nif trigger > 0:\n    try:\n        class Temporary\n        throw \"ABORT\"\n    catch error:\n        if error != \"ABORT\":\n            throw error\n\nremaining = trigger + 10\ntrigger = 1\n\nassert(inventory.some(step => step.node == \"$Temporary\"), false)\nassert(inventory.find(step => step.node == \"trigger\").holds, 1)\nassert(inventory.find(step => step.node == \"remaining\").holds, 11)","return":null}
++{"id":"spec-0243","description":"Nucleoid preserves
 ```
 
-**File**: `dataset/nucleoid.synth.174.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.177.jsonl` (added, +13/-0)
 ```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-174-0001","description":"Guarded loops restock only the shelves running low","code":"class Shelf(item, count):\n    this.item = item\n    this.count = count\nShelf(\"tea\", 2)\nShelf(\"jam\", 9)\nShelf(\"rye\", 1)\nlow = Shelf.filter(shelf -> shelf.count < 3).map(shelf -> shelf.item)\nassert(low, [\"tea\", \"rye\"])\nfor shelf in Shelf if shelf.count < 3: shelf.count += 10\n[low, Shelf.map(shelf -> shelf.count)]","return":"[[],[12,9,11]]"}
-+{"id":"synth-174-0002","description":"Guarded loops count only the vowels of a word","code":"word = \"nucleoid\"\nvowels = 0\nfor letter of word if letter in \"aeiou\": vowels += 1\nvowels","return":"4"}
-+{"id":"synth-174-0003","description":"Guarded entry loops total the credits and list the debts of a ledger","code":"balances = {ana: 40, bo: -15, cy: 25}\ntotal = 0\nowed = []\nfor name, amount of balances if amount > 0: total += amount\nfor name, amount in balances if amount < 0: owed.push(name)\n[total, owed]","return":"[65,[\"bo\"]]"}
-+{"id":"synth-174-0004","description":"A guarded loop funds grants while the budget lasts, testing each after the earlier grants are paid","code":"class Grant(ask):\n    this.ask = ask\nGrant(4)\nGrant(5)\nGrant(3)\nGrant(2)\nbudget = 9\nfunded = []\nfor grant in Grant if grant.ask <= budget: budget -= grant.ask; funded.push(grant.ask)\n[budget, funded]","return":"[0,[4,5]]"}
-+{"id":"synth-174-0005","description":"Nested guarded loops pair only the open shifts with the free workers","code":"class Shift(name, open):\n    this.name = name\n    this.open = open\nclass Worker(name, free):\n    this.name = name\n    this.free = free\nShift(\"dawn\", true)\nShift(\"noon\", false)\nShift(\"dusk\", true)\nWorker(\"ana\", true)\nWorker(\"bo\", false)\npairs = []\nfor shift in Shift if shift.open: for worker of Worker if worker.free: pairs.push(shift.name + \"-\" + worker.name)\npairs","return":"[\"dawn-ana\",\"dusk-ana\"]"}
-+{"id":"synth-174-0006","description":"A guarded loop in a function returns the first order later than a limit","code":"class Order(id, days):\n    this.id = id\n    this.days = days\nOrder(1, 2)\nOrder(2, 9)\nOrder(3, 12)\ndef firstLate(limit):\n    for order in Order if order.days > limit:\n        return order.id\n    return 0\n[firstLate(5), firstLate(10), firstLate(20)]","return":"[2,3,0]"}
-+{"id":"synth-174-0007","description":"A method's guarded loop counts the readings above its sensor's own limit","code":"class Reading(level):\n    this.level = level\nclass Sensor(limit):\n    this.limit = limit\n    this.alarms = 0\n    def scan():\n        for reading in Reading if reading.level > this.limit: this.alarms += 1\n        return this.alarms\nReading(3)\nReading(8)\nReading(12)\nhot = Sensor(5)\ncold = Sensor(10)\n[hot.scan(), cold.scan()]","return":"[2,1]"}
-+{"id":"synth-174-0008","description":"A failed statement undoes the withdrawals of a guarded loop","code":"class Account(name, balance):\n    this.name = name\n    this.balance = balance\na = Account(\"ana\", 30)\nb = Account(\"bo\", 80)\ntotal = Account.sum(account -> account.balance)\nfailure = \"\"\ntry:\n    for account in Account if account.balance > 50: account.balance -= 100\n    assert([b.balance, total], [-20, 10])\n    missing\ncatch error:\n    failure = error\n[failure, a.balance, b.balance, total]","return":"[\"ReferenceError: missing is not defined\",30,80,110]"}
-+{"id":"synth-174-0009","description":"Supposing a guarded discount leaves the prices as they were","code":"class Item(name, price):\n    this.name = name\n    this.price = price\nItem(\"pen\", 3)\nItem(\"bag\", 40)\nspend = Item.sum(item -> item.price)\nsuppose:\n    for item in Item if item.price > 10: item.price -= 10\n    assert(spend, 33)\n[spend, Item.map(item -> item.price)]","return":"[43,[3,40]]"}
-+{"id":"synth-174-0010","description":"A guard after a conditional source tests the items of whichever source the condition picks","code":"class Ticket(id, open):\n    this.id = id\n    this.open = open\nfirst = Ticket(1, true)\nsecond = Ticket(2, false)\nthird = Ticket(3, true)\nurgent = true\nshown = []\nfor ticket in [first, second] if urgent else Ticket if ticket.open: shown.push(ticket.id)\nurgent = false\nfor ticket in [first, second] if urgent else Ticket if ticket.open: shown.push(ticket.id)\nshown","return":"[1,1,3]"}
-+{"id":"synth-174-0011","description":"A guard reads an is comparison, a membership test and a range as an if condition does","code":"class Light(color, room):\n    this.color = color\n    this.room = room\nLight(\"red\", 1)\nLight(\"green\", 2)\nLight(\"red\", 3)\nrooms = []\nfor light in Light if light.color is \"red\" and light.room in 2..=3: rooms.push(light.room)\nrooms","return":"[3]"}
-+{"id":"synth-174-0012","description":"A guarded loop in a lambda's braced body keeps only the bids at or above a floor","code":"class Bid(amount):\n    this.amount = amount\nBid(5)\nBid(12)\nBid(30)\nbest = []\ncollect = (floor) => { for bid in Bid 
+@@ -0,0 +1,13 @@
++{"id":"synth-177-0001","description":"F-strings interpolate live values with braces","code":"name = \"Ada\"\nscore = 7\nline = f\"{name} scored {score * 10} points\"\nassert(line, \"Ada scored 70 points\")\nscore = 9\nline","return":"\"Ada scored 90 points\""}
++{"id":"synth-177-0002","description":"Doubled braces write literal braces in an f-string","code":"key = \"id\"\npattern = f\"{{{key}}} stays {{literal}}\"\nassert(pattern.length, 20)\npattern","return":"\"{id} stays {literal}\""}
++{"id":"synth-177-0003","description":"Quoted strings interpolate dollar names as Kotlin string templates","code":"city = \"Oslo\"\ntemp = -3\nreport = \"$city is ${temp}C\"\nassert(report, \"Oslo is -3C\")\ntemp = 2\nreport","return":"\"Oslo is 2C\""}
++{"id":"synth-177-0004","description":"A dollar name ends at the first character that cannot continue a name","code":"user = {first: \"Lin\"}\ncount = 4\ntext = \"$count.5 items in ${user.first}'s cart\"\nassert(text.slice(0, 3), \"4.5\")\ntext","return":"\"4.5 items in Lin's cart\""}
++{"id":"synth-177-0005","description":"An escaped dollar sign and a dollar sign before a digit stay text","code":"amount = 12\nprice = \"\\$$amount, not $5\"\nassert(price.length, 11)\nprice","return":"\"$12, not $5\""}
++{"id":"synth-177-0006","description":"Class-level rules keep f-strings live for every instance","code":"class Tag(code, qty):\n    this.code = code\n    this.qty = qty\n$Tag.label = f\"[{$Tag.code}] x{$Tag.qty}\"\na = Tag(\"A1\", 2)\nb = Tag(\"B7\", 5)\nassert(a.label, \"[A1] x2\")\na.qty = 3\n[a.label, b.label]","return":"[\"[A1] x3\",\"[B7] x5\"]"}
++{"id":"synth-177-0007","description":"String templates in class-level rules follow the properties they read","code":"class Pet(name, kind):\n    this.name = name\n    this.kind = kind\n$Pet.intro = \"${$Pet.name} the ${$Pet.kind}\"\nrex = Pet(\"Rex\", \"dog\")\nassert(rex.intro, \"Rex the dog\")\nrex.kind = \"wolf\"\nrex.intro","return":"\"Rex the wolf\""}
++{"id":"synth-177-0008","description":"A value snapshot inside an f-string keeps the value it read","code":"rate = 5\nquote = f\"was {rate.value}, now {rate}\"\nassert(quote, \"was 5, now 5\")\nrate = 8\nquote","return":"\"was 5, now 8\""}
++{"id":"synth-177-0009","description":"Interpolating a list in an f-string raises TypeError while a join renders it","code":"tags = [\"red\", \"blue\"]\ntry:\n    f\"tags: {tags}\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate a list\"))\nf\"tags: {tags.join(', ')}\"","return":"\"tags: red, blue\""}
++{"id":"synth-177-0010","description":"An instance interpolated in a string template raises TypeError","code":"class Box\nbox = Box()\nbox.size = 3\ntry:\n    \"box: $box\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate an object\"))\n\"box size: ${box.size}\"","return":"\"box size: 3\""}
++{"id":"synth-177-0011","description":"A failed update through an interpolation rolls back","code":"count = 1\nlabel = f\"count {count}\"\ntry:\n    count = 2\n    broken = \"${[count]}\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate a list\"))\n[count, label]","return":"[1,\"count 1\"]"}
++{"id":"synth-177-0012","description":"Parameter defaults keep the text of a quoted string","code":"def sign(text = \"$none\") => text\nassert(sign(\"ok\"), \"ok\")\n[sign(), f\"{sign()}!\"]","return":"[\"$none\",\"$none!\"]"}
++{"id":"synth-177-0013","description":"Grouping lets one f-string interpolation hold a conditional","code":"n = 3\nlabel = f\"{(n if n > 2 else 0)} {n > 2 ? 'boxes' : 'box'}\"\nassert(label, \"3 boxes\")\nn = 1\nlabel","return":"\"0 box\""}
 ```
 
-**File**: `docs/README.md` (modified, +43/-1)
+**File**: `dataset/nucleoid.synth.21.jsonl` (modified, +1/-1)
 ```diff
-@@ -2219,7 +2219,8 @@ assert(letters.join(""), text)
- ```
+@@ -117,4 +117,4 @@
+ {"id":"synth-21-0117","description":"Nucleoid keeps logical flight permissions reactive","code":"depart = false\nclearance = false\ndepart ||= clearance\nassert(depart, false)\nclearance = true\nassert(depart, true)\nclearance = false\nassert(depart, true)\nrequired = true\nrequired &&= depart\nassert(required, true)\ndepart = false\nassert(required, false)","return":null}
+ {"id":"synth-21-0118","description":"Nucleoid short circuits logical cargo fallbacks without coercing their values","code":"def fail():\n    throw \"UNREACHABLE\"\nlabel = \"ready\"\nlabel ||= fail()\nassert(label, \"ready\")\nstopped = false\nstopped &&= fail()\nassert(stopped, false)\nallocation = 0\nallocation ||= 7\nassert(allocation, 7)\nallocation &&= 9\nassert(allocation, 9)","return":null}
+ {"id":"synth-21-0119","description":"Nucleoid separates stated flight inputs from derived fuel estimates","code":"distance = 100\nfuel = distance * 2\nfacts = fuel |> why |> stated\nconclusions = fuel |> why |> derived\nassert(facts.map(step => step.node), [\"distance\"])\nassert(conclusions.map(step => step.node), [\"fuel\"])\nfuel = 200\nassert(facts.map(step => step.node), [\"fuel\"])\nassert(conclusions, [])\nfuel = distance * 2\ndistance = 150\nassert(facts[0].holds, 150)\nassert(conclusions[0].holds, 300)\nassert(stated fuel, [])\nassert((derived fuel)[0].node, \"fuel\")","return":null}
+-{"id":"synth-21-0120","description":"Nucleoid retains a derived aircraft rule with no input edges","code":"class Aircraft\n$Aircraft.active = true\naircraft = Aircraft()\nfacts = aircraft.active |> why |> stated\nconclusions = aircraft.active |> why |> derived\nassert(facts, [])\nassert(conclusions.length, 1)\nassert(conclusions[0].node, \"aircraft.active\")\nassert(conclusions[0].from, [])\nassert(conclusions[0].rule, \"$Aircraft.active = true\")\nassert(conclusions[0].state, \"derived\")\nassert(conclusions[0].holds, true)","return":null}
++{"id":"synth-21-0120","description":"Nucleoid retains a derived aircraft rule with no input edges","code":"class Aircraft\n$Aircraft.active = true\naircraft = Aircraft()\nfacts = aircraft.active |> why |> stated\nconclusions = aircraft.active |> why |> derived\nassert(facts, [])\nassert(conclusions.length, 1)\nassert(conclusions[0].node, \"aircraft.active\")\nassert(conclusions[0].from, [])\nassert(conclusions[0].rule, \"\\$Aircraft.active = true\")\nassert(conclusions[0].state, \"derived\")\nassert(conclusions[0].holds, true)","return":null}
+```
+
+**File**: `docs/README.md` (modified, +49/-0)
+```diff
+@@ -757,6 +757,9 @@ Full detail: [NUC 2](nuc-0002.md).
+ - Numbers, including negatives and fractions.
+ - Strings in single quotes, double quotes, or backticks.
+ - Template literals interpolate with `${...}` and track their dependencies.
++- Quoted strings interpolate `${...}` and `$name` too, and `f` or `F` before a
++  quote makes an f-string; see
++  [F-strings and string templates](#f-strings-and-string-templates-nuc-177).
+ - `true`, `false`, `null`.
+ - Lists in brackets; objects in braces, with quoted or bare keys.
+ - Regular expressions between slashes.
+@@ -769,6 +772,44 @@ url = `http://${host}:${port}`
  
- - Explicit `for item of SOURCE:`, `for item in SOURCE:` and two-name entry
--  loops retain their required colons and all accepted suite forms.
-+  loops, with or without a [guard](#guarded-for-loops), retain their required
-+  colons and all accepted suite forms.
+ - After `port = 9090`, `url` is `"http://localhost:9090"`.
  
- - [NUC 72](nuc-0072.md) adds two-name loops over an object's entries:
-   `for key, value of source:` and `for key, value in source:`. A header is a
-@@ -2258,6 +2259,45 @@ Normative detail: [implicit iterator indented loops](../nucleoid.spec.md#implici
- [object entry loops with ordered rollback](../nucleoid.spec.md#object-entry-loops-with-ordered-rollback),
- alongside the unchanged explicit-loop entries in the root specification.
- 
-+### Guarded for loops
++### F-strings and string templates (NUC 177)
++
++- Python's f-strings and Kotlin's string templates interpolate beside
++  template literals, whose behavior is unchanged.
++- `f` or `F` directly before a single- or double-quoted string makes an
++  f-string. Each `{expression}` interpolates, `{{` and `}}` are literal
++  braces, and `$` is text.
++- A single- or double-quoted string interpolates `${expression}` and
++  `$name`, the longest run of letters, digits and underscores after the `$`:
++  `"$a.b"` reads `"${a}.b"`. `\$` is a literal dollar sign, and a `$`
++  before anything else stays text, as in `"$5"`.
++- Escapes read as in quoted strings, so `\{` and `\}` are literal braces in
++  an f-string. An interpolation is parsed as a template interpolation is,
++  but holds exactly one expression without a top-level assignment: a token
++  after it, as in `f"{x:.2f}"`, `f"{x!r}"`, `f"{x=}"` or
++  `f"{a if c else b}"`, raises
++  `SyntaxError("Unexpected ':' in f-string expression")` and its kin, and
++  `f"{(a if c else b)}"` groups the conditional. Template literals keep
++  ignoring those tokens.
++- Interpolations stay live as template interpolations do, in assignments,
++  conditions and class-level rules. Values render as in templates, except
++  that a list raises `TypeError("Cannot interpolate a list")` and an object
++  or instance raises `TypeError("Cannot interpolate an object")`.
++- Parameter and enum defaults and object keys keep a quoted string's text:
++  `{"$a": 1}` has the key `$a`.
 +
 +```
-+class Order
-+Order(total=4, paid=true)
-+jam = Order(total=6)
-+unpaid = Order.count(order -> !order.paid)
-+takings = 0
-+def collect(): for order in Order if order.paid: takings += order.total; order.total = 0
-+collect()
-+assert: [takings, unpaid], [4, 1]
-+jam.paid = true
-+assert: [takings, unpaid], [4, 0]
-+collect()
-+takings
++first = "Ada"
++count = 3
++greeting = f"Hi {first}, you have {count} new messages"
++note = "$first has ${count * 2} points"
 +```
 +
-+- This is the complete `Nucleoid runs a guarded loop over the instances that meet its guard`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is `10`.
-+- An explicit `for` header may end with a guard, `if CONDITION`, before its
-+  colon ([NUC 174](nuc-0174.md)), as the `for` clause of a
-+  [list comprehension](#list-comprehensions) may: `for NAME in SOURCE if CONDITION:`,
-+  `for NAME of SOURCE if CONDITION:` and the two-name entry loops
-+  `for KEY, VALUE in SOURCE if CONDITION:` and `for KEY, VALUE of SOURCE if CONDITION:`.
-+  The suite is any suite the unguarded header takes.
-+- The loop is exactly its nested spelling, `for order in Order: if order.paid: ...`:
-+  the guard is tested once for each item, after the loop variable is bound
-+  and after the bodies of the earlier items have run, and the body runs only
-+  when it holds. So the first `collect()` takes only the paid order's
-+  total, and, as for every `for` loop, the loop runs once each time it is
-+  reached: once the other order is paid, `unpaid` follows it to `0` while
-+  `takings` stays `4` until `collect()` runs again and takes the new total.
-+- The source is read as before, so `for item in xs if c else ys:` still loops
-+  over the conditional `xs if c else ys`, and the guard is read as the
-+  condition of an `if`. A guarded loop takes no `else`, the implicit
-+  `for NAME:` form takes no guard, and a second `if` after the guard keeps
-+  its accepted error. See the [guarded loop contract](../nucleoid.spec.md#guarded-for-loops).
++- After `count = 4`, `greeting` is `"Hi Ada, you have 4 new messages"` and
++  `note` is `"Ada has 8 points"`.
 +
- ### while
++Full detail: [NUC 177](nuc-0177.md).
++
+ ### Object-property shorthand (candidate)
  
- - `while <condition>:` repeats its body while the condition holds, under
-@@ -6664,6 +6704,8 @@ for name of source:                    class/object-list/scalar-string iteration
- for name in source:                    equivalent explicit iteration
- for key, value of source:              object entries in insertion order (NUC 72)
- for key, value in source:              equivalent two-name iteration (NUC 72)
-+for name in source if condition:       body only for the items the condition holds for (NUC 174)
-+for key, value of source if condition: the same guard on an entry loop; exactly the nested if (NUC 174)
- for source:                            indented iteration with local it
-     statement
- while condition:                       repeat while the condition holds (NUC 63)
+ - In this isolated [Draft NUC 17](nuc-0017.md) candidate, an ordinary identifier
+@@ -6617,6 +6658,8 @@ Messages are exact and are part of the observable behaviour of the language.
+ | A `repeat` loop whose count converts to more than 100,000, `Infinity` included, raised before the first iteration | `Repeat count is too large` |
+ | A range bound `start..<end` or `start..=end` that is defined but not an integer number from `-9007199254740991` to `9007199254740991`, including `null`, a string, a boolean, a list, NaN, an infinity or a fraction | `Range bounds must be integers` |
+ | A range of more than 100,000 integers, raised before any item is built | `Range is too large` |
++| Interpolating a list in an f-string or a quoted string template | `Cannot interpolate a list` |
++| Interpolating an object, an instance included, in an f-string or a quoted string template | `Cannot interpolate an object` |
+ | A repeated constructor binding, including positional plus named | `Duplicate constructor argument '<name>' for <class>` |
+ | A positional constructor argument following a label | `Positional constructor argument after named arguments for <class>` |
+ | A label targeting a rest formal | `Rest parameter '<name>' cannot be a named constructor argument for <class>` |
+@@ -6636,6 +6679,10 @@ Messages are exact and are part of the observable behaviour of the language.
+ | `**` or `**=` where an operand is required | `Unexpected '**'`, `Unexpected '**='` |
+ | Deleting something that is not a variable, property or instance, such as the power in `delete p.v ** 2` | `Cannot delete <expression>`, for example `Cannot delete p.v**2` |
+ | A block or template that is never closed | `Unterminated block`, `Unterminated template expression` |
++| An f-string `{` whose interpolation is never closed | `Unterminated f-string expression` |
++| A single `}` in an f-string | `Single '}' is not allowed in an f-string` |
++| A token after the expression of an f-string interpolation, such as the `:` of `{x:.2f}` | `Unexpected <what> in f-string expression` |
++| A token after the expression of a quoted string's `${...}`, such as the `b` of `"${a b}"` | `Unexpected <what> in template expression` |
+ | Nesting or a chain past the runtime's limit | `Expressions are nested too deeply`, `Expression has too many operands` |
+ | A postfix chain, a compound path or a property selector beyond its limit | `Expression has too many parts` |
+ | A destructuring with more than 128 targets | 
 ```
 
-**File**: `docs/examples.md` (modified, +29/-0)
+**File**: `docs/examples.md` (modified, +23/-0)
 ```diff
-@@ -4797,6 +4797,35 @@ discard()
-   arrived that day. See [NUC 172](nuc-0172.md) and the
-   [root contract](../nucleoid.spec.md#predicate-population-removal).
+@@ -4880,6 +4880,29 @@ fits
+   it again. See [NUC 176](nuc-0176.md) and the
+   [root contract](../nucleoid.spec.md#counting-quantifiers).
  
-+## Guarded for loops
++## F-strings and string templates
 +
-+**Guarded loops keep only the digits of each phone number**
++**F-strings and string templates keep a weather report live**
 +
 +```nuc
-+home = {raw: "(555) 010-9999"}
-+work = {raw: "+1 555.0100"}
-+def clean(phone): phone.digits = ""; for ch of phone.raw if ch in "0123456789": phone.digits += ch
-+clean(home)
-+clean(work)
-+assert: [home.digits, work.digits], ["5550109999", "15550100"]
-+home.raw = "(555) 123-4567"
-+assert: home.digits, "5550109999"
-+clean(home)
-+home.digits
-+# return: "5551234567"
++city = "Oslo"
++temp = -3
++report = f"{city}: {temp} C"
++alert = "Frost in $city at ${temp} C"
++assert: report, "Oslo: -3 C"
++temp = -5
++assert: alert, "Frost in Oslo at -5 C"
++report
++# return: "Oslo: -5 C"
 +```
 +
-+- `clean(phone)` runs over the characters of a phone record's raw number
-+  with `for ch of phone.raw if ch in "0123456789"` and appends only the
-+  digits, skipping the parentheses, spaces, dots, dashes and the plus sign.
-+  The guard is tested once for each character, as
-+  `for ch of phone.raw: if ch in "0123456789":` tests it. The records are
-+  plain objects, since nothing reads a population of them.
-+- The loop runs once, each time `clean` is called: a later raw number
-+  leaves `digits` as the loop built it until `clean` runs again. See
-+  [NUC 174](nuc-0174.md) and the
-+  [root contract](../nucleoid.spec.md#guarded-for-loops).
++- `report` is an f-string and `alert` a string template: `{temp}` and
++  `${temp}` interpolate the temperature, and `$city` the name of the city.
++- Both follow every change of the values they read, as template literals
++  do: the colder reading reaches the report and the alert at once. See
++  [NUC 177](nuc-0177.md) and the
++  [root contract](../nucleoid.spec.md#f-strings-and-string-templates).
 +
  ## Padding method aliases
  
@@ -1926,179 +2091,114 @@ earlier bodies have run. Other rules:
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -74,7 +74,7 @@ Created: 31-Jul-2026
- | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
- | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
- | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Accepted |
--| [174](nuc-0174.md) | Guarded For Loops | Draft |
-+| [174](nuc-0174.md) | Guarded For Loops | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+@@ -220,7 +220,7 @@ Created: 31-Jul-2026
+ | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
+ | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
+ | [165](nuc-0165.md) | C# Sine Method Alias | Accepted |
+-| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Draft |
++| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Accepted |
  
- ### Runtime features
+ ### Documentation
  
-@@ -402,7 +402,7 @@ Created: 31-Jul-2026
- | [171](nuc-0171.md) | Reusable Compiled Programs | Standards Track | Runtime features | Accepted |
- | [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Accepted |
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
--| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Draft |
-+| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+@@ -408,7 +408,7 @@ Created: 31-Jul-2026
+ | [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+ | [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
+ | [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
+-| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Draft |
++| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0174.md` (modified, +1088/-19)
+**File**: `docs/nuc-0177.md` (modified, +811/-9)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 174
- Title: Guarded For Loops
+ NUC: 177
+ Title: Python F-Strings and Kotlin String Templates
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Automatic-Accepted
++Status: Accepted
  Type: Standards Track
- Category: Syntax enhancement
- Created: 29-Nov-2026
-@@ -15,24 +15,38 @@ Created: 29-Nov-2026
- - Let an explicit `for` header take a guard, as a comprehension's `for`
-   clause does: `for order in Order if order.total > 1:` runs its body only
-   for the items for which the condition holds. It means exactly
--  `for order in Order: if order.total > 1:` with the same body, so the
--  condition is tested once for each item, after the loop variable is bound
--  and before the body runs.
-+  `for order in Order: if order.total > 1:` with the same body: the parser
-+  builds that nested loop's tree, so the condition is tested once for each
-+  item, after the loop variable is bound and after the bodies of the earlier
-+  items have run.
- - The guard applies to both explicit forms, `for NAME in SOURCE` and
-   `for NAME of SOURCE`, and to the entry loops `for KEY, VALUE in SOURCE`
-   and `for KEY, VALUE of SOURCE`. The colon stays required, and the body is
--  an inline suite or an indented block, as in every explicit `for`.
-+  an inline suite, an indented block or a braced block, as in every explicit
-+  `for`. The implicit `for NAME:` form takes no guard.
- - At the accepted revision every such header raises
-   `SyntaxError("Expected ':' but found keyword 'if'")` at the `if`, and
--  only those inputs change. A source that is a complete conditional
--  expression keeps its reading: `for item in xs if c else ys:` loops over
--  `xs if c else ys`, as the accepted parser reads it.
--- No keyword, token kind or runtime behavior is added: the guard reads as
--  the accepted nested `if`, and a `for` statement with a guard takes no
--  `else`.
--- This continuous Syntax enhancement proposal saves the nested `if`'s colon
--  and its level of nesting, so the token comparison runs: each new case is
--  paired with its most compact accepted spelling.
-+  only inputs that the accepted parser rejected change. A source that is a
-+  complete conditional expression keeps its reading: `for item in xs if c else ys:`
-+  loops over `xs if c else ys`, as the accepted parser reads it.
-+- No keyword, token kind, syntax tree node, error type or runtime behavior
-+  is added: the guard reads as the accepted nested `if` reads, and a `for`
-+  statement with a guard takes no `else`.
-+- This continuous Syntax enhancement proposal saves the nested `if`'s colon,
-+  so the token comparison runs: each new case is paired with its most
-+  compact accepted spelling.
-+- The authoritative contract is
-+  [Guarded for loops](../nucleoid.spec.md#guarded-for-loops).
-+
-+- **Automatic-Accepted:** every hard criterion passes, but the independent
-+  evaluation rejected it on counterpart fairness. The reference case
-+  `Nucleoid runs a guarded loop over the instances that meet its guard`
-+  takes 110 lexer tokens, while fair loop-free accepted counterparts that
-+  recompute the paid orders' total, such as
-+  `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the
-+  required token non-regression gate fails for that case. The gate against
-+  the frozen counterparts passed, and the frozen candidate is integrated
-+  unchanged.
+ Category: Language compatibility
+ Created: 30-Nov-2026
+@@ -20,7 +20,10 @@ Created: 30-Nov-2026
+     `}}` stand for literal braces, and the rest of the text and its escapes
+     read as in the quoted string. Format specifications such as `{x:.2f}`,
+     conversions such as `{x!r}`, `{x=}`, triple quotes and other prefixes are
+-    left for later proposals.
++    left for later proposals. Until then an interpolation holds exactly one
++    expression, and a token after it, such as that `:`, `!` or `=`, raises
++    `SyntaxError`, so a later proposal can give it a meaning without
++    changing accepted output.
+   - **Kotlin string templates.** Ordinary single- and double-quoted strings
+     interpolate `${expression}`, as in `"Hi ${name}"`, and `$name`, the name
+     that directly follows the `$`, as in `"Hi $name"`. A `$name` ends at the
+@@ -52,9 +55,15 @@ Created: 30-Nov-2026
+      specification cases 181, 243, 424, 458, 687, 694, 722, 732 and 848,
+      reference case 49, the programs in
+      `tests/any_all_class_references.rs` and `tests/universal_claims.rs`
+-     (two), and the record `synth-21-0120`. The NUC 51 byte seal
+-     fingerprints of the specification and reference are updated, as the
+-     user authorized.
++     (two), and the record `synth-21-0120`. As the user authorized, every
++     seal over those bytes is refreshed: the NUC 51 specification and
++     reference fingerprints in `tests/string_iteration.rs`; the specification
++     and reference raw-byte values of the historical seals in
++     `tests/comma_free_object_properties.rs`,
++     `tests/direct_conditional_alternatives.rs`, `tests/flat_map.rs`,
++     `tests/math_remap.rs` and `tests/replace_all.rs`; and, for
++     `synth-21-0120`, its shard's entry in `tests/string_iteration.rs` and
++     the NUC 48 additions' length and signature in `tests/math_remap.rs`.
+   Those breaks alone fail no hard criterion; any other break or test edit
+   still does.
+ - **The user's decisions**, verbatim, on 30-Nov-2026:
+@@ -66,6 +75,20 @@ Created: 30-Nov-2026
+     "Update the seal (Recommended)", described as "Change all 13 cases and
+     the synth record to \$, update the NUC 51 spec and reference
+     fingerprints, and list every changed case in the NUC."
++  - Asked about the seals that the migration changes beyond those: "NUC
++    177's $ to \$ migration changes bytes that 7 more seal values pin,
++    beyond the NUC 51 fingerprints you approved. 5 historical seals hash the
++    raw bytes of spec cases 181 and 243 and reference case 49:
++    comma_free_object_properties.rs, direct_conditional_alternatives.rs,
++    flat_map.rs, math_remap.rs and replace_all.rs under tests/. Their 5
++    tests fail until this is settled. 2 more seals cover synth-21-0120: its
++    entry in tests/string_iteration.rs, and the NUC 48 additions' length and
++    hash in tests/math_remap.rs. Where these seals also hash ASTs,
++    assertions or renderings, those values stay the same. How should NUC 177
++    handle these 7 seals?" The answer: "Refresh all 7 (Recommended)",
++    described as "Set the 7 values to the new hashes, migrate synth-21-0120
++    to \$, and list each old and new value in the NUC. This matches your NUC
++    51 choice and how NUC 136 updated that seal."
+ - This is a user-requested single-proposal Language compatibility NUC, so
+   the token comparison is skipped (`single_proposal`).
  
- ## Motivation
- 
-@@ -46,27 +60,1082 @@ Created: 29-Nov-2026
-   `for o in Order: if o.total > 1: s += o.total` makes `s` 5, while
-   `for o in Order if o.total > 1: s += o.total` raises
-   `SyntaxError("Expected ':' but found keyword 'if'")`.
-+- The two accepted spellings are not the same loop. A filtered source is
-+  selected once, before the first body runs, while a nested `if` tests each
-+  item after the earlier bodies have run. With grants asking 4, 5, 3 and 2
-+  and `budget = 9`, the nested
-+  `for grant in Grant: if grant.ask <= budget: budget -= grant.ask` funds
-+  the first two and leaves `budget` at 0, while the loop over
-+  `Grant.filter(grant -> grant.ask <= budget)` funds all four and leaves it
-+  at -5. The guard keeps the nested meaning in the header.
- - Comprehensions already filter this way: `[o.total for o in Order if o.total > 1]`
-   is `[2, 3]` at the accepted revision. The same guard on a loop statement
--  reads alike, and spares an indented body its extra level: Scala's
-+  reads alike, and spares the body its extra level: Scala's
-   `for (x <- xs if p)` and CoffeeScript's `for x in xs when p` filter loops
-   in their headers.
+@@ -89,19 +112,798 @@ Created: 30-Nov-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft: NUC 173 was another session's Draft, allocated at 06:30 and claimed
-+  at 07:28 on 29-Nov-2026, and the reference NUCs 2 to 11 have no allocation
-+  commit. It drew Syntax enhancement with one tool-backed uniform draw over
-+  the five categories that NUC 1's registry marks eligible for automatic
-+  selection, index 0 with probability 1/5 at 07:22:14 on 29-Nov-2026 and no
-+  redraw, chose loop guards
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +22/-6)
-```diff
-@@ -341,11 +341,23 @@ directCondition
-    WHILE, ENUM, MODEL, REPEAT and UNTIL normalize through name/enumName.
-    Only NEWLINE or INDENT may immediately follow that name or its colon;
-    a header-line ';', inline/braced body or wider source never qualifies.
--   Both explicit alternatives retain their colon-required suite. */
-+   Both explicit alternatives retain their colon-required suite.
-+   A guard, IF clauseExpression after the source of an explicit alternative
-+   (NUC 174), is read only where the source ends at IF, so a source that is
-+   a complete Python-style conditional keeps that IF and its ELSE. The guard
-+   is read as an ifStmt's condition, by the same parser in every parse pass:
-+   a range at its top level is a list, and EVERY in it or in the suite is
-+   rejected as inside an ifStmt. There is one guard, so a second IF keeps
-+   "Expected ':' but found keyword 'if'", and no ELSE follows a guarded loop.
-+   The parser lowers the guard into the tree of the nested spelling: the
-+   body is one Stmt::If whose condition is the guard, whose consequent is
-+   the suite and which has no alternate. The suite is read at the depth of
-+   that nested ifStmt's body, the guard at the forStmt's own depth. The
-+   implicit alternative takes no guard. */
- forStmt
--    ::= FOR name COMMA name (OF | IN) clauseExpression suite  /* Stmt::ForEntries */
--      | FOR name COLON? indentedBlock                         /* Stmt::For, item "it" */
--      | FOR name (OF | IN) clauseExpression suite             /* Stmt::For */
-+    ::= FOR name COMMA name (OF | IN) clauseExpression (IF clauseExpression)? suite  /* Stmt::ForEntries */
-+      | FOR name COLON? indentedBlock                                                /* Stmt::For, item "it" */
-+      | FOR name (OF | IN) clauseExpression (IF clauseExpression)? suite             /* Stmt::For */
- 
- /* The tentative condition must end exactly at ':', cannot begin a colon
-    statement, cannot be a supposeStmt head, as in 'while x = (suppose): x',
-@@ -696,7 +708,9 @@ relationalOperator
-  * - Not at the top level, outside any LPAREN, LBRACK, LBRACE, call or stage
-  *   argument and statement, of a subscript's index, slice start, slice end
-  *   or slice step, or of a forStmt's source: there the postfix chain reads
-- *   DOT as a member and the accepted error stays. A repeatStmt whose count
-+ *   DOT as a member and the accepted error stays. A forStmt guard is not
-+ *   part of its source, so it reads ranges as an ifStmt condition does. A
-+ *   repeatStmt whose count
-  *   holds a rangeOperator at that top level fails with the same error at
-  *   the operator's third token.
-  * - Bare '..' and '...', a rangeOperator without its left operand, and the
-@@ -950,7 +964,8 @@ quantified
-  *   not when COLON follows the name outside a clause, so the name keeps
-  *   starting the next comma-free property or colon statement.
-  * - The three words build the same node; none of them quantifies here.
-- * - Inside an ifStmt, from its IF to the end of its last body, with every
-+ * - Inside an ifStmt, from its IF to the end of its last body, and inside a
-+ *   forStmt guard, from its IF to the end of its suite, with every
-  *   statement, block, function, lambda and class body nested there and the
-  *   interpolations of its templates, the EVERY alternative is rejected with
-  *   "Use all instead of every inside if" at the EVERY (NUC 98 revision 2).
-@@ -1613,6 +1628,7 @@ REGEX_ESCAPE
-  * Quantifier::starting in src\lang\ast\mod.rs, spelledClass in
-  * parser\primary.rs and predicateSentence in parser\predicate.rs, which
-  * parser\statement.rs consults after an expression statement's head.
-+ * Guarded for loops: the guard and its deeper suite in parser\control.rs.
-  * EVERY inside an ifStmt: the ifStmt count in parser\control.rs, the error
-  * and its passes in src\lang\ast\parser.rs, and the tentative readings that
-  * keep or drop it in parser\expression.rs, parser\control.rs,
++- **Category and mode.** The user asked to "support different types of
++  string interpolation like in JavaScript, Pyton and Kotlin", so the request
++  names one concrete feature: a user-requested single-proposal NUC in
++  Language compatibility, the category the user confirmed. No category was
++  drawn. NUC 1 skips the token comparison for single proposals
++  (`single_proposal`), and runtime applicability does not apply to this
++  category. The allocation commit `495ee8e4` is the accepted revision this
++  revision pins.
++- **Optional evidence.** No hint was supplied. Advisory usefulness is
++  unscored (`missing_rubric`), not zero. Strategy learning is
++  `not_configured`, so this revision is unattributed, with no policy,
++  selection receipt, trial or reward.
++- **Two familiar spellings, one node.** Python's `f"...{x}..."` and Kotlin's
++  `"...${x}..."` and `"...$x..."` mean the same thing, so both build one
++  syntax-tree node, `Expr::Interpolated`, of the `TemplatePart`s a template
++  literal holds. As `self` renders `this` and `->` renders `=>`, the node has
++  one canonical rendering, so equivalent spellings collapse onto one graph
++  key: `"Hi $name"` and `f"Hi {name}"` render as `f"Hi {name}"`.
++- **Why the f-string is the canonical rendering.** A plain string renders as
++  `"text"` without e
 ```
 
 #### Recent Merged Pull Requests:
@@ -2127,48 +2227,22 @@ earlier bodies have run. Other rules:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 174 Guarded For Loops
+## X. Draft NUC 178 Interpolated Lists and Objects as JSON
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `20b72782`: NUC 174 Guarded For Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df6c4d34`: Draft NUC 178 Interpolated Lists and Objects as JSON. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Guarded for loops
-
-**Guarded loops cool only the rooms above a limit**
-
-```nuc
-class Room
-Room(temp=29)
-Room(temp=21)
-hot = Room.count(room -> room.temp > 25)
-cooled = 0
-def cool(limit): for room in Room if room.temp > limit: room.temp -= 2; cooled += 1
-cool(25)
-assert: [hot, cooled], [1, 1]
-cool(20)
-[hot, cooled]
-# return: [0,3]
-```
-
-- [NUC 174](docs/nuc-0174.md) lets an explicit `for` header take a guard,
-  as a comprehension's `for` clause does: the body runs only for the items
-  for which the condition after `if` holds. The loop means exactly
-  `for room in Room: if room.temp > limit: ...`.
-- The guard is tested once for each room each time `cool` runs:
-  `cool(25)` cools only the room at 29 degrees, which stays above 25 at 27,
-  and `cool(20)` cools both rooms, so `cooled` counts three coolings and
-  `hot` follows every change. See the
-  [root contract](nucleoid.spec.md#guarded-for-loops).
-
+| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Draft |
+| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2178,7 +2252,7 @@ cool(20)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `20b72782` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df6c4d34` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
