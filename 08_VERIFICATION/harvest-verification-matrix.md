@@ -14777,3 +14777,7 @@
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T22:06:33.538Z` | `crosspaste-crosspaste-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CF919B8A` [Domain D] | Yes (`530ee836...`) |
 | `CYCLE-20261130-UJQA` | `2026-11-30T22:15:59.842Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`f77f8ae4...`) |
 | `CYCLE-20261130-UTCU` | `2026-11-30T22:16:12.318Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11447` | Yes (`5bd1042c...`) |
+| `CYCLE-20261130-6MI5` | `2026-11-30T22:25:23.309Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`062e26ee...`) |
+| `CYCLE-20261130-6O8X` | `2026-11-30T22:25:25.569Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11448` | Yes (`a7bffa47...`) |
+| `CYCLE-20261130-6WO0` | `2026-11-30T22:25:36.480Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11449` | Yes (`ac98a5cd...`) |
+| `CYCLE-20261130-6XY2` | `2026-11-30T22:25:38.138Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11450` | Yes (`7b3409d8...`) |

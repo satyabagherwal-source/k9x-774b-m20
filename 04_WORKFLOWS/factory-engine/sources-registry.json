@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-11-30T21:45:36.308Z",
+    "lastChecked": "2026-11-30T22:25:34.531Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-11-30T21:45:36.308Z"
+    "lastVerified": "2026-11-30T22:25:34.531Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T22:16:15.784Z",
-    "lastVerified": "2026-11-30T22:16:15.784Z",
+    "lastChecked": "2026-11-30T22:25:41.779Z",
+    "lastVerified": "2026-11-30T22:25:41.779Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -499,12 +499,12 @@
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-11-30T01:39:38.896Z",
-    "lastVerified": "2026-11-30T01:39:38.896Z",
+    "lastChecked": "2026-11-30T22:25:36.692Z",
+    "lastVerified": "2026-11-30T22:25:36.692Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "81d0162036e8e29fec1ad25adbffbcb1c86159527f55995d013bf1b9a44710bd",
+    "contentHash": "7b3409d8797987422fe8e391c2a77d7c9a6723ef5024f95ededd4be2b43e5726",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -892,9 +892,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-11-30T17:45:58.989Z",
+    "lastChecked": "2026-11-30T22:25:29.637Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-11-30T17:45:58.989Z"
+    "lastVerified": "2026-11-30T22:25:29.637Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1011,12 +1011,12 @@
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-30T02:54:44.675Z",
-    "lastVerified": "2026-11-30T02:54:44.675Z",
+    "lastChecked": "2026-11-30T22:25:35.017Z",
+    "lastVerified": "2026-11-30T22:25:35.017Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "922d18b91a6061841a9926d951063bb3f498600fe02f12aa8a4266f049ae64a2",
+    "contentHash": "ac98a5cd07486fd7136e57f7e354ee940344b91138853bce3fe13e30056e1d3e",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -6844,5 +6844,46 @@
     "lastChecked": "2026-11-30T22:16:01.677Z",
     "revisionIdentifier": "1ed56ba2",
     "lastVerified": "2026-11-30T22:16:01.677Z"
+  },
+  "codewhale-hq-codewhale": {
+    "name": "codewhale-hq/Codewhale",
+    "officialUrl": "https://github.com/codewhale-hq/Codewhale",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T22:25:24.087Z",
+    "lastVerified": "2026-11-30T22:25:24.087Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "a7bffa47c2ece00d298d4c79b0a3d7c8c155999bd44d96b4582989bca122a030",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
+    "name": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+    "officialUrl": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T22:25:22.453Z",
+    "lastVerified": "2026-11-30T22:25:22.453Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+    "contentHash": "062e26ee8b99dea39897aeb397a0ed4bf8f6698ff28bf2efb0726001f3312f8f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "touchlab-kampkit": {
+    "name": "KaMPKit",
+    "officialUrl": "https://github.com/touchlab/KaMPKit",
+    "lastChecked": "2026-11-30T22:25:24.668Z",
+    "revisionIdentifier": "4af02006",
+    "lastVerified": "2026-11-30T22:25:24.668Z"
   }
 }

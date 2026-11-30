@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T22:16:12.332Z",
+  "last_updated": "2026-11-30T22:25:38.152Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1880,14 +1880,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "content_hash": "67064cae352c35df3953b877a4fc8f6fd450ce8d3128dce5aa004ab9d74e7dda",
-      "verified_at": "2026-11-27T05:57:33.553Z",
+      "content_hash": "062e26ee8b99dea39897aeb397a0ed4bf8f6698ff28bf2efb0726001f3312f8f",
+      "verified_at": "2026-11-30T22:25:23.322Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T05:57:33.553Z"
+      "last_updated": "2026-11-30T22:25:23.322Z"
     },
     "ZHangZHengEric/Sage": {
       "repository": "ZHangZHengEric/Sage",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "c9c77c7241c049ed7caaa8e27eb31a59ba9b7a7a5e838b7e4ebc8a21ac164b52",
-      "verified_at": "2026-11-29T22:41:34.738Z",
+      "content_hash": "a7bffa47c2ece00d298d4c79b0a3d7c8c155999bd44d96b4582989bca122a030",
+      "verified_at": "2026-11-30T22:25:25.583Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T22:41:34.738Z"
+      "last_updated": "2026-11-30T22:25:25.583Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "81d0162036e8e29fec1ad25adbffbcb1c86159527f55995d013bf1b9a44710bd",
-      "verified_at": "2026-11-30T01:39:40.129Z",
+      "content_hash": "7b3409d8797987422fe8e391c2a77d7c9a6723ef5024f95ededd4be2b43e5726",
+      "verified_at": "2026-11-30T22:25:38.152Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T01:39:40.129Z"
+      "last_updated": "2026-11-30T22:25:38.152Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "922d18b91a6061841a9926d951063bb3f498600fe02f12aa8a4266f049ae64a2",
-      "verified_at": "2026-11-30T02:54:46.059Z",
+      "content_hash": "ac98a5cd07486fd7136e57f7e354ee940344b91138853bce3fe13e30056e1d3e",
+      "verified_at": "2026-11-30T22:25:36.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T02:54:46.059Z"
+      "last_updated": "2026-11-30T22:25:36.494Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",

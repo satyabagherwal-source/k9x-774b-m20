@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source**: github ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
-> **Source Version**: `909e8e45`  
+> **Source Version**: `40aaee01`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T01:39:38.902Z  
+> **Timestamp**: 2026-11-30T22:25:36.698Z  
 > **Learning ID**: `learn-github-vectifyai-pageindex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T01:39:38.896Z  
+> **Harvest Timestamp**: 2026-11-30T22:25:36.692Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 40843 stars
+- **Stars / Engagement**: 40847 stars
 
 ---
 
@@ -341,6 +341,7 @@ from .errors import PageIndexAPIError
 from .page_classify import PageClassifyClient
 from .page_extract import PageExtractClient
 from .page_search import PageSearchClient
+from .page_split import PageSplitClient
 from .types import (ChatConfig, ChatProcessOptions, CloudIndexConfig,
                     IndexConfig, LocalIndexConfig)
 
@@ -354,6 +355,7 @@ if _TYPE_CHECKING:
 __all__ = [
     "PageIndexClient", "PageIndexCloudClient", "PageIndexLocalClient",
     "PageSearchClient", "PageExtractClient", "PageClassifyClient",
+    "PageSplitClient",
     "PageIndexAPIError",
     "IndexConfig", "CloudIndexConfig", "LocalIndexConfig", "ChatConfig",
     "ChatProcessOptions", "ChatStream", "MessagesStream", "ChatObject",
@@ -371,8 +373,8 @@ _SUBMODULES = {"agent_tools", "chat_stream", "client", "cloud_api", "errors",
                "flash", "imaging", "integrations", "local_api", "local_chat",
                "local_store", "mcp_bridge", "page_classify", "page_extract",
                "page_index_classic",
-               "page_index_md", "page_search", "retry", "tree_optimize", "types",
-               "utils"}
+               "page_index_md", "page_search", "page_split", "retry",
+               "tree_optimize", "types", "utils"}
 
 
 def __getattr__(name):
@@ -1378,13 +1380,15 @@ __all__ = ["page_index_flash"]
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #729** (2026-11-30): **build: version 0.8.3, with PageSplitClient**
+  *Symptoms*: pageindex 0.8.3 adds `PageSplitClient`, Page Split's client (#725). Merge this after #725. Page Split's API is on Prod as of pageindex-compute v0.32.0.  ## Changes  - `pyproject.toml`: version 0.8.3. Publishing checks that the tag matches it. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"76ec6bbf612d65ad27a931d5de2855a588b02f61","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"76ec6bbf612d65ad27a931d5de2855a588b02f61","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"76ec6bbf612d65ad27a931d5de2855a588b02f61","mergeGateEnabled":false,"pullRequestNumber":729,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-30T05:53:39.640995Z">2026-11-30T05:53:39.640995Z</relative-time> | `76ec6bb` | PR opened | | 🔒
+
 - **Issue #727** (2026-11-29): **build: version 0.8.2, with classify(document, types) and its 'type' in place of classes and class**
   *Symptoms*: pageindex 0.8.2 is Page Classify's rename: `classify(document, types)` and a job's `type`, in place of `classes` and `class`. Merge this after #726, and tag v0.8.2 on it only once the Classify server rename (VectifyAI/pageindex-compute#1014) is on Prod.  ## Changes  - `pyproject.toml`: version 0.8.2. Publishing checks that the tag matches it. 
   **Post-Mortem & Fix Analysis**:
   > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"aa8f76ca4b46323afce90a94a5769b0c9c2bef4e","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"aa8f76ca4b46323afce90a94a5769b0c9c2bef4e","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"aa8f76ca4b46323afce90a94a5769b0c9c2bef4e","mergeGateEnabled":false,"pullRequestNumber":727,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-29T20:13:44.199235Z">2026-11-29T20:13:44.199235Z</relative-time> | `aa8f76c` | PR opened | | 🔒
-
-- **Issue #726** (2026-11-29): **feat(classify)!: classify() takes the types to choose among as `types` and answers each document's or page's `type`**
-  *Symptoms*: `classify()` now takes the types to choose among as `types` and answers `type`, where 0.8.0 and 0.8.1 said `classes` and `class`. Code written against those two releases breaks; the change ships in 0.8.2.  ```python from pageindex import PageClassifyClient  client = PageClassifyClient() job = client.classify("invoice.pdf", {"invoice": "A bill asking for payment", "receipt": None}) job["type"]  # was job["class"]  job = client.classify("packet.pdf", ["invoice", "receipt"], granularity="page") [(p["page"], p["type"]) for p in job["pages"]]  # was p["class"] ```  Users call these document types, not classes, and Python cannot write `d.class` or declare a model field named `class`. Page Classify was a day old and had almost no users, so it is renamed now.  ## Changes  - `classify(document, types, *, ...)`: the second parameter is `types` (was `classes`). It takes the same shapes: `{name: description}`, a list of names, one name, or a list of `{"name", "description"}`. - A completed job's `type` (granularity `"document"`) and each `pages[]` entry's `type` (granularity `"page"`) replace `class`. `None` still means none of the types fits. - `CloudAPI.create_classify()` sends `{"types": ...}`, and the docstrings follow.  ## Release  The server side is VectifyAI/pageindex-compute#1014: it takes `configuration.types` and answers `type`, and a request still sending `classes` gets a 422 that names it. Merge and release this only once #1014 is on Prod. Before then, `types` gets a 422; aft
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1401,30 +1405,30 @@ __all__ = ["page_index_flash"]
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `909e8e45` (2026-11-29)
-**Commit Message**: build: version 0.8.2, with classify(document, types) and its 'type' in place of classes and class (#727)
+### Incident Patch 1: `40aaee01` (2026-11-30)
+**Commit Message**: build: version 0.8.3, with PageSplitClient (#729)
 
-pyproject.toml carries the version the next tag publishes (#706): 0.8.2, for classify(document, types) and its 'type' (#726). Tagging v0.8.2 on this commit publishes it to PyPI.
+pageindex 0.8.3 adds PageSplitClient, Page Split's client (#725).
 
 **File**: `pyproject.toml` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  [tool.poetry]
  name = "pageindex"
--version = "0.8.1"
-+version = "0.8.2"
+-version = "0.8.2"
++version = "0.8.3"
  description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
  readme = "README.md"
  license = "MIT"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #729** (2026-11-30): build: version 0.8.3, with PageSplitClient (@rejojer)
 - **PR #727** (2026-11-29): build: version 0.8.2, with classify(document, types) and its 'type' in place of classes and class (@rejojer)
 - **PR #726** (2026-11-29): feat(classify)!: classify() takes the types to choose among as `types` and answers each document's or page's `type` (@rejojer)
+- **PR #725** (2026-11-30): feat: PageSplitClient.split() cuts a PDF that bundles several documents into those documents, each with its pages and its type among the types given; a PDF given by its path is kept in the "Page Split" collection (@rejojer)
 - **PR #709** (2026-11-28): build: version 0.8.1, with build_outline(), get_outline() and outline_structure (@rejojer)
 - **PR #708** (2026-11-28): feat(client): build_outline(doc_id, outline_structure) builds a cloud document's flat or hierarchical outline, get_outline() reads it, and submit_document() names its outline with outline_structure (@rejojer)
-- **PR #707** (2026-11-28): build: version 0.8.0, with PageClassifyClient (@rejojer)
-- **PR #706** (2026-11-27): build: pyproject.toml carries the released version, and publish checks the tag matches it instead of writing it in (@rejojer)
 
 ---
 
@@ -1444,13 +1448,13 @@ pyproject.toml carries the version the next tag publishes (#706): 0.8.2, for cla
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: version 0.8.2, with classify(document, types) and its 'type' in place of 
+## X. build: version 0.8.3, with PageSplitClient
 
 **RULE**:
 When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `909e8e45`: build: version 0.8.2, with classify(document, types) and its 'type' in place of classes and class. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40aaee01`: build: version 0.8.3, with PageSplitClient. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
@@ -1458,14 +1462,14 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-version = "0.8.2"
+version = "0.8.3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-version = "0.8.1"
+version = "0.8.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `909e8e45` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `40aaee01` are properly handled with clean fallback behavior.

@@ -14810,3 +14810,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-cf919b8a` | `project://crosspaste-crosspaste-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md` | 2026-11-30T22:06:33.538Z |
 | `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-11-30T22:15:59.847Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `aee794ba` | Multi-dimensional audit evidence | 2026-11-30T22:16:12.323Z |
+| `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-11-30T22:25:23.313Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `616b6f54` | Multi-dimensional audit evidence | 2026-11-30T22:25:25.574Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `8024cc88` | Multi-dimensional audit evidence | 2026-11-30T22:25:36.485Z |
+| `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `40aaee01` | Multi-dimensional audit evidence | 2026-11-30T22:25:38.143Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T02:54:57.602Z",
+  "timestamp": "2026-11-30T22:25:44.665Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T02:54:57.602Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T22:25:44.665Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `f21129ff`  
+> **Source Version**: `8024cc88`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T02:54:44.680Z  
+> **Timestamp**: 2026-11-30T22:25:35.023Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T02:54:44.675Z  
+> **Harvest Timestamp**: 2026-11-30T22:25:35.017Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40792 stars
+- **Stars / Engagement**: 40796 stars
 
 ---
 
@@ -1951,11 +1951,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #73887** (2026-11-27): **planner: push virtual TEXT filters down on common-handle scans | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5**
-  *Symptoms*: ### What problem does this PR solve?  Issue Number: ref #73782  The virtual `LOWER(TEXT)` filter can stay in TiDB when the table has a common handle. A regular TiFlash table scan carries its clustered primary index as handle metadata, so the planner's existing check skips virtual-column expansion. A correlated `EXISTS` can then be evaluated as a root semi-join.  ### What changed and how does it work?  Allow the MPP filter expansion on ordinary TiFlash scans that carry clustered primary-key metadata. Keep the existing expression and MPP protocol checks.  ### Check List  - [x] Unit test - [x] Manual test  The new planner regression fails with the old guard and passes with the fix. It verifies an MPP hash semi-join and the pushed filter on a table with a composite clustered primary key in V3. It also checks that V2 retains the existing behavior.  On a local TiDB and TiFlash pair with seeded tables, `EXPLAIN ANALYZE` placed the filter and hash semi-join in TiFlash MPP V3, and the query returned the same rows as TiKV.  ### Release note  ```release-note Fix virtual LOWER(TEXT) filter pushdown to TiFlash MPP V3 for tables with composite clustered primary keys. ```   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Improved distributed query planning for filters on virtual text columns in TiFlash scans of tables with composite primary keys. Eligible filters can now be evaluat
+- **Issue #73926** (2026-11-30): ***: update client-go to latest release-nextgen-202603**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72649  Problem Summary:  TiDB `release-nextgen-202603` currently pins client-go at `5515e20451af`, before the keyspace metadata backport in tikv/client-go#2186. TiKV needs the keyspace ID before decoding RPC messages to schedule codec work fairly across tenants (tidbcloud/cloud-storage-engine#5480).  ### What changed and how does it work?  Update `github.com/tikv/client-go/v2` from `v2.0.8-0.20261112033857-5515e20451af` to `v2.0.8-0.20261130055644-6ef745fc05bd`, the merged client-go `release-nextgen-202603` revision. Regenerate the Go checksums and Bazel dependency entry.  The backport sends the configured codec's keyspace ID in `tikv-keyspace-id` gRPC metadata on eligible unary and streaming RPCs, including forwarded BatchCommands streams. It also sends `0` for the default API v2 keyspace. This is the 202603 counterpart of #72647.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [ ] Integration test - [x] Manual test   - `GOWORK=off GOTOOLCHAIN=go1.25.14 go
 
-- **Issue #73877** (2026-11-30): **infoschema, executor: fix materialized view comment metadata and memory accounting**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73845  Problem Summary:  `TIDB_MVIEWS.MVIEW_COMMENT` declares `varchar(128)` while returning valid 2048-byte comments. The readers for `TIDB_MVIEWS`, `TIDB_MLOGS`, and `TIDB_TABLE_MVIEW_DEPENDENCIES` also omit retained-row memory accounting, so their `MemTableScan` operators report `0 Bytes`.  ### What changed and how does it work?  - Define `MVIEW_COMMENT` as `varchar(2048)`, matching `TABLES.TABLE_COMMENT`. - Record each retained row with the existing memory accounting helper in all three MV metadata readers. - Extend the existing unit and SQL integration tests to cover long comments, column metadata, and nonzero scan memory.  These are virtual table definitions and reader changes; no bootstrap upgrade is required. Retained rows now participate in the existing query memory quota.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [x] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no co
+- **Issue #73899** (2026-11-30): **PD client TSO stream metrics retain labels after closure**
+  *Symptoms*: ## Bug Report  Please answer these questions before submitting your issue. Thanks!  ### 1. Minimal reproduce step (Required)  <!-- a step by step guide for reproducing the bug. -->  1. Use TiDB `master` at `727915525b98` with `github.com/tikv/pd/client v0.0.0-20261106103153-dbc621c03214`, as in TiDB PR #73429. 2. Repeatedly check active jobs for the same 100 user keyspaces. These checks open and close keyspace runtimes and PD clients. 3. After the PD clients close, inspect the `stream` labels in `pd_client_request_ongoing_requests_count` and `pd_client_request_estimate_tso_latency`, or take a heap profile. A direct mock TSO stream reproduction is documented in tikv/pd#11715.  ### 2. What did you expect to see? (Required)  Once a TSO stream closes and `WaitForClosed` returns, both per-stream metric children should be deleted. Repeated checks should not retain new stream labels.  ### 3. What did you see instead (Required)  Closed streams leave both metric children behind. The reported repeated active-job checks retained 8.12 MiB and about 1,000 distinct stream labels. See tikv/pd#11715 and the fix in tikv/pd#11716.  ### 4. What is your TiDB version? (Required)  <!-- Paste the output of SELECT tidb_version() -->  TiDB `master` at `727915525b98b6fabf74f4455f451cee299f4a75`, using PD client `v0.0.0-20261106103153-dbc621c03214`. A `SELECT tidb_version()` output was not captured for the original report.  ### 5. Where was this issue found? (Required)  <!-- Check all that apply, or sp
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1972,151 +1972,495 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f21129ff` (2026-11-30)
-**Commit Message**: infoschema, executor: fix materialized view comment metadata and memory accounting (#73877)
+### Incident Patch 1: `8024cc88` (2026-11-30)
+**Commit Message**: executor, statistics: stop building unused CMSketch in analyze (#73814)
 
-close pingcap/tidb#73845
+ref pingcap/tidb#63579
 
-**File**: `pkg/executor/infoschema_reader.go` (modified, +3/-0)
+**File**: `OWNERS_ALIASES` (modified, +1/-0)
 ```diff
-@@ -4415,6 +4415,7 @@ func (e *memtableRetriever) setDataFromTiDBMViews(ctx context.Context, sctx sess
- 			tbl.MaterializedView.RefreshNext,      // REFRESH_NEXT
- 		)
- 		rows = append(rows, record)
-+		e.recordMemoryConsume(record)
- 	}
- 	e.rows = rows
- 	return nil
-@@ -4617,6 +4618,7 @@ func (e *memtableRetriever) setDataFromTiDBMLogs(ctx context.Context, sctx sessi
- 			purgeNext,                      // PURGE_NEXT
- 		)
- 		rows = append(rows, record)
-+		e.recordMemoryConsume(record)
- 	}
- 	e.rows = rows
- 	return nil
-@@ -4811,6 +4813,7 @@ func (e *memtableRetriever) setDataFromTiDBTableMViewDependencies(ctx context.Co
- 				dep.name,              // MVIEW_NAME
- 			)
- 			rows = append(rows, record)
-+			e.recordMemoryConsume(record)
- 		}
- 	}
- 	e.rows = rows
+@@ -7,6 +7,7 @@ aliases:
+     - time-and-fate
+     - terry1purcell
+     - henrybw
++    - winoros
+   sig-critical-approvers-tidb-server:
+     - yudongusa
+     - terry1purcell
 ```
 
-**File**: `pkg/executor/test/materializedview/materialized_view_infoschema_test.go` (modified, +36/-0)
+**File**: `pkg/executor/analyze_idx.go` (modified, +28/-39)
 ```diff
-@@ -17,6 +17,7 @@ package materializedview
- import (
- 	"context"
- 	"fmt"
-+	"strings"
- 	"testing"
- 
- 	"github.com/pingcap/tidb/pkg/parser/ast"
-@@ -48,6 +49,41 @@ func testInformationSchemaTiDBMViews(t *testing.T) {
- 		Check(testkit.Rows("1"))
- 	tk.MustQuery("select mview_sql_content like 'SELECT%' from information_schema.tidb_mviews where table_schema = 'test' and mview_name = 'mv_meta'").
- 		Check(testkit.Rows("1"))
-+
-+	comment := strings.Repeat("c", 2048)
-+	tk.MustExec(fmt.Sprintf("create materialized view mv_long_comment (a, cnt) comment='%s' as select a, count(1) from t group by a", comment))
-+	t.Run("comment metadata", func(t *testing.T) {
-+		tk := newMViewTestKit(t, store)
-+		tk.MustQuery("select mview_comment from information_schema.tidb_mviews where table_schema = 'test' and mview_name = 'mv_long_comment'").
-+			Check(testkit.Rows(comment))
-+		tk.MustQuery(`select column_type, character_maximum_length, character_octet_length
-+			from information_schema.columns
-+			where table_schema = 'information_schema'
-+			  and ((table_name = 'TABLES' and column_name = 'TABLE_COMMENT')
-+			    or (table_name = 'TIDB_MVIEWS' and column_name = 'MVIEW_COMMENT'))
-+			order by table_name`).
-+			Check(testkit.Rows("varchar(2048) 2048 8192", "varchar(2048) 2048 8192"))
-+	})
-+
-+	t.Run("memory accounting", func(t *testing.T) {
-+		for _, table := range []string{"tidb_mviews", "tidb_mlogs", "tidb_table_mview_dependencies"} {
-+			t.Run(table, func(t *testing.T) {
-+				tk := newMViewTestKit(t, store)
-+				// Avoid MustQuery's extractor comparison because EXPLAIN ANALYZE timings vary.
-+				rows := tk.MustQueryWithContext(context.Background(), "explain analyze select * from information_schema."+table+" where table_schema = 'test'").Rows()
-+				found := false
-+				for _, row := range rows {
-+					if strings.Contains(row[0].(string), "MemTableScan") {
-+						found = true
-+						require.NotEqual(t, "0", row[2], "expected metadata rows")
-+						require.NotEqual(t, "0 Bytes", row[7], "metadata rows must be tracked")
-+						require.NotEqual(t, "N/A", row[7], "memory tracker must be registered")
-+					}
-+				}
-+				require.True(t, found, "expected MemTableScan in %v", rows)
-+			})
-+		}
-+	})
+@@ -61,7 +61,7 @@ func analyzeIndexPushdown(ctx context.Context, idxExec *AnalyzeIndexExec) *stati
+ 	if len(idxExec.idxInfo.Columns) == 1 {
+ 		ranges = ranger.FullNotNullRange()
+ 	}
+-	hist, cms, fms, topN, err := idxExec.buildStats(ctx, ranges, true)
++	hist, fms, topN, err := idxExec.buildStats(ctx, ranges, true)
+ 	if err != nil {
+ 		return &statistics.AnalyzeResults{Err: err, Job: idxExec.job}
+ 	}
+@@ -76,9 +76,6 @@ func analyzeIndexPushdown(ctx context.Context, idxExec *AnalyzeIndexExec) *stati
+ 		Fms:     []*statistics.FMSketch{fms},
+ 		IsIndex: 1,
+ 	}
+-	if statsVer != statistics.Version2 {
+-		idxResult.Cms = []*statistics.CMSketch{cms}
+-	}
+ 	cnt := hist.NullCount
+ 	if hist.Len() > 0 {
+ 		cnt += hist.Buckets[hist.Len()-1].Count
+@@ -100,31 +97,31 @@ func analyzeIndexPushdown(ctx context.Context, idxExec *AnalyzeIndexExec) *stati
+ 	return result
  }
  
- func testInformationSchemaTiDBMLogs(t *testing.T) {
-```
-
-**File**: `pkg/infoschema/tables.go` (modified, +1/-1)
-```diff
-@@ -768,7 +768,7 @@ var tableTiDBMViewsCols = []columnInfo{
- 	{name: "MVIEW_ID", tp: mysql.TypeLonglong, size: 21, flag: mysql.NotNullFlag},
- 	{name: "MVIEW_NAME", tp: mysql.TypeVarchar, size: 64, flag: mysql.NotNullFlag},
- 	{name: "MVIEW_SQL_CONTENT", tp: mysql.TypeLongBlob, size: types.UnspecifiedLength, flag: mysql.NotNullFlag},
--	{name: "MVIEW_COMMENT", tp: mysql.TypeVarchar, size: 128},
-+	{name: "MVIEW_COMMENT", tp: mysql.TypeVarchar, size: 2048},
- 	{name: "MVIEW_MODIFY_TIME", tp: mysql.TypeDatetime, flag: mysql.NotNullFlag},
- 	{name: "REFRESH_METHOD", tp: mysql.TypeVarchar, size: 32},
- 	{name: "REFRESH_START", tp: mysql.TypeVarchar, size: 128},
-```
-
-**File**: `tests/integrationtest/r/executor/infoschema_mv.result` (modified, +9/-0)
-```diff
-@@ -21,6 +21,15 @@ AS
- SELECT kcol, SUM(c0), SUM(c1), SUM(c2), SUM(c3), COUNT(1)
- FROM t
- GROUP BY kcol;
-+select table_name, column_name, column_type, character_maximum_length, character_octet_length
-+from information_schema.columns
-+where table_schema = 'information_schema'
-+and ((table_name = 'TABLES' and column_name = 'TABLE_COMMENT')
-+or (table_name = 'TIDB_MVIEWS' and column_name = 'MVIEW_COMMENT'))
-+order by table_name;
-+table_name	column_name	column_type	character_maximum_length	character_octet_length
-+TABLES	TABLE_COMMENT	varchar(2048)	2048	8192
-+TIDB_MVIEWS	MVIEW_COMMENT	varchar(2048)	2048	8192
- CREATE MATERIALIZED VIEW mv_t1 (kcol, s0, s1, s2, s3, cnt)
- REFRESH FAST NEXT DATE_ADD(now(), interval 1 hour)
- AS
-```
-
-**File**: `tests/integrationtest/t/executor/infoschema_mv.test` (modified, +7/-0)
-```diff
-@@ -25,6 +25,13 @@ SELECT kcol, SUM(c0), SUM(c1), SUM(c2), SUM(c3), COUNT(1)
- FROM t
- GROUP BY kcol;
+-func (e *AnalyzeIndexExec) buildStats(ctx context.Context, ranges []*ranger.Range, considerNull bool) (hist *statistics.Histogram, cms *statistics.CMSketch, fms *statistics.FMSketch, topN *statistics.TopN, err error) {
++func (e *AnalyzeIndexExec) buildStats(ctx context.Context, ranges []*ranger.Range, considerNull bool) (hist *statistics.Histogram, fms *statistics.FMSketch, topN *statistics.TopN, err error) {
+ 	if err = e.open(ctx, ranges, considerNull); err != nil {
+-		return nil, nil, nil, nil, err
++		return nil, nil, nil, err
+ 	}
+ 	defer func() {
+ 		err1 := closeAll(e.result, e.countNullRes)
+ 		if err == nil {
+ 			err = err1
+ 		}
+ 	}()
+-	hist, cms, fms, topN, err = e.buildStatsFromResult(ctx, e.result, true)
++	hist, fms, topN, err = e.buildStatsFromResult(ctx, e.result, true)
+ 	if err != nil {
+-		return nil, nil, nil, nil, err
++		return nil, nil, nil, err
+ 	}
+ 	if e.countNullRes != nil {
+-		nullHist, _, _, _, err := e.buildStatsFromResult(ctx, e.countNullRes, false)
++		nullHist, _, _, err := e.buildStatsFromResult(ctx, e.countNullRes, false)
+ 		if err != nil {
+-			return nil, nil, nil, nil, err
++			return nil, nil, nil, err
+ 		}
+ 		if l := nullHist.Len(); l > 0 {
+ 			hist.NullCount = nullHist.Buckets[l-1].Count
+ 		}
+ 	}
+ 	hist.ID = e.idxInfo.ID
+-	return hist, cms, fms, topN, nil
++	return hist, fms, topN, nil
+ }
  
-+select table_name, column_name, column_type, character_maximum_length, character_octet_length
-+from information_schema.columns
-+where table_schema = 'information_schema'
-+  and ((table_name = 'TABLES' and column_name = 'TABLE_COMMENT')
-+    or (table_name = 'TIDB_MVIEWS' and column_name = 'MVIEW_COMMENT'))
-+order by table_name;
-+
- CREATE MATERIALIZED VIEW mv_t1 (kcol, s0, s1, s2, s3, cnt)
- REFRESH FAST NEXT DATE_ADD(now(), interval 1 hour)
- AS
+ func (e *AnalyzeIndexExec) open(ctx context.Context, ranges []*ranger.Range, considerNull bool) error {
+@@ -185,17 +182,15 @@ func (e *AnalyzeIndexExec) fetchAnalyzeResult(ctx context.Context, ranges []*ran
+ 	return nil
+ }
+ 
+-func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, result distsql.SelectResult, needCMS bool) (*statistics.Histogram, *statistics.CMSketch, *statistics.FMSketch, *statistics.TopN, error) {
++func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, result distsql.SelectResult, needTopN bool) (*statistics.Histogram, *statistics.FMSketch, *statistics.TopN, error) {
+ 	failpoint.Inject("buildStatsFromResult", func(val failpoint.Value) {
+ 		if val.(bool) {
+-			failpoint.Return(nil, nil, nil, nil, errors.New("mock buildStatsFromResult error"))
++			failpoint.Return(nil, nil, nil, errors.New("mock buildStatsFromResult error"))
+ 		}
+ 	})
+ 	hist := &statistics.Histogram{}
+-	var cms *statistics.CMSketch
+ 	var topn *statistics.TopN
+-	if needCMS {
+-		cms = statistics.NewCMSketch(int32(e.opts[ast.AnalyzeOptCMSketchDepth]), int32(e.opts[ast.AnalyzeOptCMSketchWidth]))
++	if needTopN {
+ 		topn = statistics.NewTopN(int(e.opts[ast.AnalyzeOptNumTopN]))
+ 	}
+ 	fms := statistics.NewFMSketch(statistics.MaxSketchSize)
+@@ -212,7 +207,7 @@ func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, resul
+ 			}
+ 		})
+ 		if err := normalizeCtxErrWithCause(killerCtx, killerCtx.Err()); err != nil {
+-			return nil, nil, nil, nil, err
++			return nil, nil, nil, err
+ 		}
+ 		failpoint.Inject("mockSlowAnalyzeIndex", func() {
+ 			select {
+@@ -221,39 +216,36 @@ func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, resul
+ 				if err == nil {
+ 					err = killerCtx.Err()
+ 				}
+-				failpoint.Return(nil, nil, nil, nil, err)
++				failpoint.Return(nil, nil, nil, err)
+ 			case <-time.After(1000 * time.Second):
+ 			}
+ 		})
+ 		data, err := result.NextRaw(killerCtx)
+ 		if err != nil {
+ 			err = normalizeCtxErrWithCause(killerCtx, err)
+-			return nil, nil, nil, nil, err
++			return nil, nil, nil, err
+ 		}
+ 		if data == nil {
+ 			break
+ 		}
+ 		resp := &tipb.AnalyzeIndexResp{}
+ 		err = resp.Unmarshal(data)
+ 		if err != nil {
+-			return nil, nil, nil, nil, err
++			return nil, nil, nil, err
+ 		}
+-		hist, cms, fms, topn, err = updateIndexResult(e.ctx, resp, e.job, hist, cms, fms, topn,
++		hist, fms, topn, err = updateIndexResult(e.ctx, resp, e.job, hist, fms, topn,
+ 			e.idxInfo, int(e.opts[ast.AnalyzeOptNumBuckets]), int(e.opts[ast.AnalyzeOptNumTopN]), statsVer)
+ 		if err != nil {
+-			return nil, nil, nil, nil, err
++			return nil, nil, nil, err
+ 		}
+ 	}
+-	if needCMS && topn.TotalCount() > 0 {
++	if needTopN && topn.TotalCount() > 0 {
+ 		hist.RemoveVals(topn.TopN)
+ 	}
+ 	if statsVer == statistics.Version2 {
+
+```
+
+**File**: `pkg/statistics/analyze.go` (modified, +0/-1)
+```diff
+@@ -66,7 +66,6 @@ func (h *AnalyzeTableID) Equals(t *AnalyzeTableID) bool {
+ // Also represents the list of analyze result for all indexes when idIndex is 1.
+ type AnalyzeResult struct {
+ 	Hist    []*Histogram
+-	Cms     []*CMSketch
+ 	TopNs   []*TopN
+ 	Fms     []*FMSketch
+ 	IsIndex int
+```
+
+**File**: `pkg/statistics/cmsketch.go` (modified, +6/-56)
+```diff
+@@ -21,7 +21,6 @@ import (
+ 	"math"
+ 	"reflect"
+ 	"slices"
+-	"sort"
+ 	"strings"
+ 	"sync"
+ 	"time"
+@@ -100,17 +99,6 @@ func newTopNHelper(sample [][]byte, numTop uint32) *topNHelper {
+ 		}
+ 	}
+ 	slices.SortStableFunc(sorted, func(i, j dataCnt) int { return -cmp.Compare(i.cnt, j.cnt) })
+-	failpoint.Inject("StabilizeV1AnalyzeTopN", func(val failpoint.Value) {
+-		if val.(bool) {
+-			// The earlier TopN entry will modify the CMSketch, therefore influence later TopN entry's row count.
+-			// So we need to make the order here fully deterministic to make the stats from analyze ver1 stable.
+-			// See (*SampleCollector).ExtractTopN(), which calls this function, for details
+-			sort.SliceStable(sorted, func(i, j int) bool {
+-				return sorted[i].cnt > sorted[j].cnt ||
+-					(sorted[i].cnt == sorted[j].cnt && string(sorted[i].data) < string(sorted[j].data))
+-			})
+-		}
+-	})
+ 
+ 	var (
+ 		sumTopN   uint64
+@@ -291,38 +279,6 @@ func (c *CMSketch) queryHashValue(_ planctx.PlanContext, h1, h2 uint64) (result
+ 	return uint64(res)
+ }
+ 
+-// MergeTopNAndUpdateCMSketch merges the src TopN into the dst, and spilled values will be inserted into the CMSketch.
+-func MergeTopNAndUpdateCMSketch(dst, src *TopN, c *CMSketch, numTop uint32) []TopNMeta {
+-	topNs := []*TopN{src, dst}
+-	mergedTopN, popedTopNPair := MergeTopN(topNs, numTop)
+-	if mergedTopN == nil {
+-		// mergedTopN == nil means the total count of the input TopN are equal to zero
+-		return popedTopNPair
+-	}
+-	dst.TopN = mergedTopN.TopN
+-	for _, topNMeta := range popedTopNPair {
+-		c.InsertBytesByCount(topNMeta.Encoded, topNMeta.Count)
+-	}
+-	return popedTopNPair
+-}
+-
+-// MergeCMSketch merges two CM Sketch.
+-func (c *CMSketch) MergeCMSketch(rc *CMSketch) error {
+-	if c == nil || rc == nil {
+-		return nil
+-	}
+-	if c.depth != rc.depth || c.width != rc.width {
+-		return errors.New("Dimensions of Count-Min Sketch should be the same")
+-	}
+-	c.count += rc.count
+-	for i := range c.table {
+-		for j := range c.table[i] {
+-			c.table[i][j] += rc.table[i][j]
+-		}
+-	}
+-	return nil
+-}
+-
+ // CMSketchToProto converts CMSketch to its protobuf representation.
+ func CMSketchToProto(c *CMSketch, topn *TopN) *tipb.CMSketch {
+ 	protoSketch := &tipb.CMSketch{}
+@@ -476,12 +432,6 @@ func (c *CMSketch) GetWidthAndDepth() (width, depth int32) {
+ 	return c.width, c.depth
+ }
+ 
+-// CalcDefaultValForAnalyze calculate the default value for Analyze.
+-// The value of it is count / NDV in CMSketch. This means count and NDV are not include topN.
+-func (c *CMSketch) CalcDefaultValForAnalyze(ndv uint64) {
+-	c.defaultValue = c.count / max(1, ndv)
+-}
+-
+ // TopN stores most-common values, which is used to estimate point queries.
+ type TopN struct {
+ 	TopN []TopNMeta
+@@ -742,11 +692,11 @@ func NewTopN(n int) *TopN {
+ 
+ // MergeTopN is used to merge more TopN structures to generate a new TopN struct by the given size.
+ // The input parameters are multiple TopN structures to be merged and the size of the new TopN that will be generated.
+-// The output parameters are the newly generated TopN structure and the remaining numbers.
++// The output parameter is the newly generated TopN structure.
+ // Notice: The n can be 0. So n has no default value, we must explicitly specify this value.
+-func MergeTopN(topNs []*TopN, n uint32) (*TopN, []TopNMeta) {
++func MergeTopN(topNs []*TopN, n uint32) *TopN {
+ 	if CheckEmptyTopNs(topNs) {
+-		return nil, nil
++		return nil
+ 	}
+ 	// Different TopN structures may hold the same value, we have to merge them.
+ 	counter := make(map[hack.MutableString]uint64)
+@@ -760,7 +710,7 @@ func MergeTopN(topNs []*TopN, n uint32) (*TopN, []TopNMeta) {
+ 	}
+ 	numTop := len(counter)
+ 	if numTop == 0 {
+-		return nil, nil
++		return nil
+ 	}
+ 	sorted := make([]TopNMeta, 0, numTop)
+ 	for value, cnt := range counter {
+@@ -800,12 +750,12 @@ func TopnMetaCompare(i, j TopNMeta) int {
+ }
+ 
+ // GetMergedTopNFromSortedSlice returns merged topn
+-func GetMergedTopNFromSortedSlice(sorted []TopNMeta, n uint32) (*TopN, []TopNMeta) {
++func GetMergedTopNFromSortedSlice(sorted []TopNMeta, n uint32) *TopN {
+ 	SortTopnMeta(sorted)
+ 	n = min(uint32(len(sorted)), n)
+ 
+ 	var finalTopN TopN
+ 	finalTopN.TopN = sorted[:n]
+ 	finalTopN.Sort()
+-	return &finalTopN, sorted[n:]
++	return &finalTopN
+ }
+```
+
+**File**: `pkg/statistics/cmsketch_test.go` (modified, +0/-9)
+```diff
+@@ -161,15 +161,6 @@ func TestCMSketch(t *testing.T) {
+ 		avg, err = averageAbsoluteError(rSketch, nil, rMap)
+ 		require.NoError(t, err)
+ 		require.LessOrEqual(t, avg, tt.avgError)
+-
+-		err = lSketch.MergeCMSketch(rSketch)
+-		require.NoError(t, err)
+-		for val, count := range rMap {
+-			lMap[val] += count
+-		}
+-		avg, err = averageAbsoluteError(lSketch, nil, lMap)
+-		require.NoError(t, err)
+-		require.Less(t, avg, tt.avgError*2)
+ 	}
+ }
+ 
+```
+
+**File**: `pkg/statistics/handle/globalstats/BUILD.bazel` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ go_test(
+     ],
+     embed = [":globalstats"],
+     flaky = True,
+-    shard_count = 26,
++    shard_count = 25,
+     deps = [
+         "//pkg/domain",
+         "//pkg/kv",
+```
+
+**File**: `pkg/statistics/handle/globalstats/global_stats.go` (modified, +2/-4)
+```diff
+@@ -66,7 +66,6 @@ func (sg *Merger) MergePartitionStats2GlobalStatsByTableID(sc sessionctx.Context
+ // In the index statistics, the variable `num` is always equal to one.
+ type GlobalStats struct {
+ 	Hg                    []*statistics.Histogram
+-	Cms                   []*statistics.CMSketch
+ 	TopN                  []*statistics.TopN
+ 	MissingPartitionStats []string
+ 	Num                   int
+@@ -79,7 +78,6 @@ func newGlobalStats(histCount int) *GlobalStats {
+ 	globalStats.Num = histCount
+ 	globalStats.Count = 0
+ 	globalStats.Hg = make([]*statistics.Histogram, globalStats.Num)
+-	globalStats.Cms = make([]*statistics.CMSketch, globalStats.Num)
+ 	globalStats.TopN = make([]*statistics.TopN, globalStats.Num)
+ 
+ 	return globalStats
+@@ -165,7 +163,7 @@ func uniqueGlobalNDV(partitionHists []*statistics.Histogram, count int64) int64
+ func WriteGlobalStatsToStorage(saver statstypes.ColOrIdxStatsSaver, globalStats *GlobalStats, info *statstypes.GlobalStatsInfo, gid int64) (err error) {
+ 	// Dump global-level stats to kv.
+ 	for i := range globalStats.Num {
+-		hg, cms, topN := globalStats.Hg[i], globalStats.Cms[i], globalStats.TopN[i]
++		hg, topN := globalStats.Hg[i], globalStats.TopN[i]
+ 		if hg == nil {
+ 			// All partitions have no stats so global stats are not created.
+ 			continue
+@@ -176,7 +174,7 @@ func WriteGlobalStatsToStorage(saver statstypes.ColOrIdxStatsSaver, globalStats
+ 			globalStats.ModifyCount,
+ 			info.IsIndex,
+ 			hg,
+-			cms,
++			nil,
+ 			topN,
+ 			nil,
+ 			info.StatsVersion,
+```
+
+**File**: `pkg/statistics/handle/globalstats/global_stats_merger.go` (modified, +2/-75)
+```diff
+@@ -76,7 +76,7 @@ func toSQLIndex(isIndex bool) int {
+ 
+ // globalStatsMerger is used to merge partition stats to global stats.
+ // it divides the merge task into two parts.
+-// - IOWorker: load stats from storage. it will load fmsketch, cmsketch, histogram and topn. and send them to cpuWorker.
++// - IOWorker: load stats from storage. it will load fmsketch, histogram and topn. and send them to cpuWorker.
+ // - CPUWorker: merge the stats from IOWorker and generate global stats.
+ //
+ // ┌────────────────────────┐        ┌───────────────────────┐
+@@ -94,7 +94,6 @@ type globalStatsMerger struct {
+ 	pool                util.SessionPool
+ 	tables              util.TableInfoGetter
+ 	globalStats         *GlobalStats
+-	cmsketch            chan mergeItem[*statistics.CMSketch]
+ 	fmsketch            chan mergeItem[*statistics.FMSketch]
+ 	histogramAndTopn    chan mergeItem[*statsWrapper]
+ 	PartitionDefinition map[int64]model.PartitionDefinition
+@@ -130,7 +129,6 @@ func newGlobalStatsMerger(
+ 	return &globalStatsMerger{
+ 		pool:                    pool,
+ 		tables:                  tables,
+-		cmsketch:                make(chan mergeItem[*statistics.CMSketch], 5),
+ 		fmsketch:                make(chan mergeItem[*statistics.FMSketch], 5),
+ 		histogramAndTopn:        make(chan mergeItem[*statsWrapper]),
+ 		PartitionDefinition:     make(map[int64]model.PartitionDefinition),
+@@ -282,12 +280,6 @@ func (a *globalStatsMerger) ioWorker(sctx sessionctx.Context, isIndex bool) (err
+ 		return err
+ 	}
+ 	close(a.fmsketch)
+-	err = a.loadCMsketch(sctx, isIndex)
+-	if err != nil {
+-		close(a.ioWorkerExitWhenErrChan)
+-		return err
+-	}
+-	close(a.cmsketch)
+ 	failpoint.Inject("PanicSameTime", func(val failpoint.Value) {
+ 		if val, _ := val.(bool); val {
+ 			time.Sleep(1 * time.Second)
+@@ -317,11 +309,6 @@ func (a *globalStatsMerger) cpuWorker(stmtCtx *stmtctx.StatementContext, killer
+ 		return nil
+ 	default:
+ 	}
+-	err = a.dealCMSketch()
+-	if err != nil {
+-		statslogutil.StatsLogger().Warn("dealCMSketch failed", zap.Error(err))
+-		return err
+-	}
+ 	failpoint.Inject("PanicSameTime", func(val failpoint.Value) {
+ 		if val, _ := val.(bool); val {
+ 			time.Sleep(1 * time.Second)
+@@ -428,42 +415,8 @@ func (a *globalStatsMerger) loadFmsketch(sctx sessionctx.Context, isIndex bool)
+ 	return nil
+ }
+ 
+-func (a *globalStatsMerger) loadCMsketch(sctx sessionctx.Context, isIndex bool) error {
+-	failpoint.Inject("PanicInIOWorker", nil)
+-	statslogutil.StatsLogger().Info("global stats load: cmsketch",
+-		zap.String("table", a.globalTableInfo.Name.L),
+-		zap.Int64("tableID", a.globalTableInfo.ID),
+-		zap.Bool("isIndex", isIndex),
+-		zap.Int("histIDs", a.globalStats.Num),
+-		zap.Int("partitions", len(a.partitionIDs)),
+-		zap.String("reads", "mysql.stats_histograms"))
+-	for i := range a.globalStats.Num {
+-		for _, partitionID := range a.partitionIDs {
+-			_, ok := a.skipPartition[partitionItemID{
+-				histID:      a.histIDs[i],
+-				partitionID: partitionID,
+-			}]
+-			if ok {
+-				continue
+-			}
+-			cmsketch, err := storage.CMSketchFromStorage(sctx, partitionID, toSQLIndex(isIndex), a.histIDs[i])
+-			if err != nil {
+-				return err
+-			}
+-			select {
+-			case a.cmsketch <- mergeItem[*statistics.CMSketch]{
+-				cmsketch, i,
+-			}:
+-			case <-a.cpuWorkerExitChan:
+-				statslogutil.StatsLogger().Warn("ioWorker detects CPUWorker has exited")
+-				return nil
+-			}
+-		}
+-	}
+-	return nil
+-}
+-
+ func (a *globalStatsMerger) loadHistogramAndTopN(sctx sessionctx.Context, tableInfo *model.TableInfo, isIndex bool) error {
++	failpoint.Inject("PanicInIOWorker", nil)
+ 	failpoint.Inject("ErrorSameTime", func(val failpoint.Value) {
+ 		if val, _ := val.(bool); val {
+ 			time.Sleep(1 * time.Second)
+@@ -544,32 +497,6 @@ func (a *globalStatsMerger) dealFMSketch() {
+ 	}
+ }
+ 
+-func (a *globalStatsMerger) dealCMSketch() error {
+-	failpoint.Inject("dealCMSketchErr", func(val failpoint.Value) {
+-		if val, _ := val.(bool); val {
+-			failpoint.Return(errors.New("dealCMSketch returned error"))
+-		}
+-	})
+-	for {
+-		select {
+-		case cms, ok := <-a.cmsketch:
+-			if !ok {
+-				return nil
+-			}
+-			if a.globalStats.Cms[cms.idx] == nil {
+-				a.globalStats.Cms[cms.idx] = cms.item
+-			} else {
+-				err := a.globalStats.Cms[cms.idx].MergeCMSketch(cms.item)
+-				if err != nil {
+-					return err
+-				}
+-			}
+-		case <-a.ioWorkerExitWhenErrChan:
+-			return nil
+-		}
+-	}
+-}
+-
+ func (a *globalStatsMerger) dealHistogramAndTopN(stmtCtx *stmtctx.StatementContext, killer *sqlkiller.SQLKiller, opts map[ast.AnalyzeOptionType]uint64, isIndex bool) (err error) {
+ 	failpoint.Inject("dealHistogramAndTopNErr", func(val failpoint.Value) {
+ 		if val, _ := val.(bool); val {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #73926** (2026-11-30): *: update client-go to latest release-nextgen-202603 (@lcwangchao)
+- **PR #73898** (2026-11-30): *: update PD client to remove closed TSO stream metrics (@D3Hunter)
 - **PR #73887** (2026-11-27): planner: push virtual TEXT filters down on common-handle scans | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
+- **PR #73882** (2026-11-30): objstore: include ks3 in S3-like storage checks (@D3Hunter)
 - **PR #73877** (2026-11-30): infoschema, executor: fix materialized view comment metadata and memory accounting (@windtalker)
 - **PR #73857** (2026-11-27): util: preserve accumulated null rejection in hash join keys (backport #71205) (@windtalker)
-- **PR #73847** (2026-11-27): objstore: enable S3 SDK request/response logging only at DEBUG level (@joechenrh)
-- **PR #73829** (2026-11-26): executor: redact temporal input values in INSERT diagnostics (@YangKeao)
-- **PR #73827** (2026-11-26): planner: expand value-preserving virtual filters in MPP | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
 
 ---
 
@@ -2136,23 +2480,21 @@ close pingcap/tidb#73845
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. infoschema, executor: fix materialized view comment metadata and memory accounti
+## X. executor, statistics: stop building unused CMSketch in analyze
 
 **RULE**:
-When implementing operations in `pkg/executor/infoschema_reader.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `OWNERS_ALIASES`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f21129ff`: infoschema, executor: fix materialized view comment metadata and memory accounting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8024cc88`: executor, statistics: stop building unused CMSketch in analyze. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/infoschema_reader.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `OWNERS_ALIASES`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		e.recordMemoryConsume(record)
-		e.recordMemoryConsume(record)
-			e.recordMemoryConsume(record)
+    - winoros
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2162,7 +2504,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f21129ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8024cc88` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

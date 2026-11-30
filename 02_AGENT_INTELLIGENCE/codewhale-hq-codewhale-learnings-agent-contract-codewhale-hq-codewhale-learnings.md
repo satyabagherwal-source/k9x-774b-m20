@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T16:55:33.514Z",
+  "timestamp": "2026-11-30T22:25:42.315Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-codewhale-hq-codewhale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [codewhale-hq-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T16:55:33.514Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T22:25:42.315Z`  
 > **Learning ID**: `LEARN-EVO-codewhale-hq-codewhale-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
-> **Source Version**: `54f552af`  
+> **Source Version**: `616b6f54`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T16:55:12.585Z  
+> **Timestamp**: 2026-11-30T22:25:24.093Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T16:55:12.576Z  
+> **Harvest Timestamp**: 2026-11-30T22:25:24.087Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41221 stars
+- **Stars / Engagement**: 41220 stars
 
 ---
 
@@ -1898,11 +1898,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7565** (2026-11-27): **fix(engine): preserve pasted summary headers during compaction**
-  *Symptoms*: ## What and why  Compaction could replace a real user message that began with the exact legacy summary header. This change uses checkpoint structure and provenance to choose what it can replace. A bare header follows the normal user-text retention budget. When a pasted header shares a message with a tool result, the result stays only if its matching call survives.  The next compaction replaces the previous verified checkpoint. A legacy checkpoint can be identified during restore when the saved system summary matches it. An older save with only a bare history row keeps that row as conversation text. Under pressure this can make compaction preserve the original history and report that it could not shrink it. The published era-based retention API keeps its existing behavior.  ## Where this came from  Closes #7562. Thanks for tracing the compaction-time deletion and separating it from the restore case.  ## How I tested it  - The baseline compaction path dropped the pasted text. The isolated harness used the production selection, replacement, and shrink checks and reported `test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s`. With a fixed summary response, two consecutive passes reduced the fixture from 2,429 to 809 and from 3,068 to 809 estimated tokens. The pasted text survived exactly once, each tool result kept its matching call, and the previous checkpoint was replaced. - The same harness covered an older bare TUI snapshot and a sna
+- **Issue #7597** (2026-11-30): **fix(tui): accept pasted custom context sizes**
+  *Symptoms*: ## What and why  The terminal drops bracketed paste in `/model` → Context → Custom. Route pasted text to the same input that handles typing and backspace. Paste appends to the current value, and Enter applies the existing numeric validation.  ## Where this came from  An independently found bug in the terminal model picker.  ## How I tested it  - `cargo fmt --all -- --check` and `git diff --check` passed. - `RUST_MIN_STACK=33554432 cargo test --locked -p codewhale-tui --lib tui::model_picker::` passed all 37 picker tests. The regression sends a bracketed paste through the TUI paste handler and presses Enter. - In a Linux terminal running `codewhale`, I pasted `100`, checked the range error, cleared the field, typed `2`, and pasted ` 72k` with a trailing newline. Enter saved the value as `272000`.  Selected lines from the terminal recording and saved configuration  ```text custom [100] 4,096 and 10,000,000 custom [272k] 272000 tokens deepseek-v4-pro = 272000 ```  ## Checklist  - [x] One focused change, started from `main` - [x] Formatting and targeted tests passed - [x] The commit body records the behavior change 
 
-- **Issue #7563** (2026-11-27): **fix(tui): open inline skill completion after CJK text**
-  *Symptoms*: ## What and why  An inline skill mention (`/my-review` or `$my-review` inside a message) only opens the skill completion popup when the `/` or `$` follows whitespace or an ASCII bracket or quote. Chinese and Japanese text has no spaces between words, so `请用$my` or `请用/my` shows nothing, while `please use $my` lists `$my-review`.  This is the same check #7258 relaxed for `@` file mentions. `is_inline_skill_mention_start` now also accepts a CJK character before the trigger, using the same `codewhale_tui_kit::translation::is_cjk`, so `（$my` and `看看，/my` open the popup too. A `/` after ASCII text, as in `path/my`, still doesn't open it.  One side effect: in `是/否`, the popup briefly lists every skill right after the `/` is typed and closes once `否` is typed, because skill names are ASCII and the partial no longer matches. Pressing Enter right after a trailing `/` picks a skill, which is what `please use /` already does.  ## Where this came from  Bug fix, a sister of #7258.  ## How I tested it  - Added `inline_skill_popup_opens_directly_after_cjk_text`. It covers `请用/my`, `请用$my`, `（$my` and `看看，/my`, and checks that `path/my` stays closed. Without the `is_cjk` line it fails on the first input with `left: []` against `right: ["/my-review"]`. - `cargo test -p codewhale-tui --lib` filtered to `inline_skill` (6), `slash` (88), `skill` (121) and `mention` (90): all pass. - `RUST_MIN_STACK=16777216 cargo test -p codewhale-tui --lib tui::`: 3998 passed. The 1 failure is `config_panel_gol
+- **Issue #7590** (2026-11-30): **fix(tui): show the actual transcript spacing options**
+  *Symptoms*: ## What and why  Transcript spacing currently advertises three choices for a two-choice picker. Give it a localized hint for `compact` and `spacious`.  ## Where this came from  Independent settings help fix, reproduced in the Linux TUI.  ## How I tested it  - `cargo test --locked -p codewhale-runtime --lib density_hints_match_selectable_values` passed. The test compares both density hints to their selectable values in all 15 shipped locales. - `cargo fmt --all -- --check` and `git diff --check` passed. - I built `ed0752ce8b03` on Linux and opened `/settings` in a 140×40 terminal. These are excerpts from the recorded frames.  ```text Appearance / Display   Transcript spacing         spacious      ‹ ›   compact | spacious  Edit Transcript spacing [transcript_spacing]      1. compact   ▸  2. spacious  Appearance / Composer   Composer density            comfortable   ‹ ›   compact | comfortable | spacious ```  ## Checklist  - [x] One focused change from current `main` - [x] Formatting and the new regression test pass - [x] Commit body records the user-visible behavior change 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1919,563 +1919,173 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a94b3c1d` (2026-11-28)
-**Commit Message**: Exercise the managed shell finalizer in both platform fixtures
+### Incident Patch 1: `27710bdf` (2026-11-30)
+**Commit Message**: Serialize the three real web-search Node host fixtures in nextest
 
-Update the Windows blocked-reader fixture and the failed-wait receipt fixture to call the integrated finalizer. Across the final source, 14 native Engine checks and three TUI store-switch checks passed on macOS. Full-range preflight, rustfmt and diff checks passed.
+The Windows shard timed out in a Host RPC at its five-second fixture budget. These three Node-launching tests were outside the established extension-host group. Use its single slot for cold startup contention.
 
-**File**: `crates/engine/src/tools/shell/tests.rs` (modified, +3/-4)
+Validated the sole new expression against all three Node-launching fixtures, checked the configured one-thread group, loaded nextest 0.9.146 configuration and ran git diff --check.
+
+**File**: `.config/nextest.toml` (modified, +1/-1)
 ```diff
-@@ -4447,8 +4447,7 @@ fn test_macos_provenance_not_triggered_on_unrelated_eperm() {
+@@ -80,7 +80,7 @@ test-group = 'fleet-manager-lifecycle'
+ # DSH preparation also launches the isolated host against the shared hermetic
+ # home. OCR/PDF consumers also launch real hosts outside extension_host's
+ # namespace. Keep their process lifecycle checks in this existing serial lane.
+-filter = '(package(codewhale-engine) | package(codewhale-tui) | package(codewhale-app-server)) & kind(lib) & (test(/^extension_host::/) | test(/^tools::image_ocr::host_tests::/) | test(/^tools::pdf::host_tests::/) | test(/^core::engine::.*extension/) | test(/^core::engine::tests::creator_/) | test(/^plugins::install::dsh::/) | test(/^plugins::tests::dsh_/) | test(/^runtime_api::tests::remote_pairing::/) | test(/^runtime_api::tests::command_catalog::/) | test(/^commands::contract::tests::plugin_adapter_dsh_preview_runs_from_live_runtime$/) | test(/^commands::groups::plugins::tests::dsh_import_reviews_without_installing_then_installs_the_exact_bundle$/)) | (package(codewhale-tui) & test(/plugin_change_/)) | (package(codewhale-app-server) & kind(lib) & (test(/^runtime_api::tests::dsh_package_preview_then_exact_install_over_http$/) | test(/^runtime_api::tests::creator_screen::/))) | binary(cucumber)'
++filter = '(package(codewhale-engine) | package(codewhale-tui) | package(codewhale-app-server)) & kind(lib) & (test(/^extension_host::/) | test(/^tools::image_ocr::host_tests::/) | test(/^tools::pdf::host_tests::/) | test(/^tools::web_search::host_tests::real_/) | test(/^core::engine::.*extension/) | test(/^core::engine::tests::creator_/) | test(/^plugins::install::dsh::/) | test(/^plugins::tests::dsh_/) | test(/^runtime_api::tests::remote_pairing::/) | test(/^runtime_api::tests::command_catalog::/) | test(/^commands::contract::tests::plugin_adapter_dsh_preview_runs_from_live_runtime$/) | test(/^commands::groups::plugins::tests::dsh_import_reviews_without_installing_then_installs_the_exact_bundle$/)) | (package(codewhale-tui) & test(/plugin_change_/)) | (package(codewhale-app-server) & kind(lib) & (test(/^runtime_api::tests::dsh_package_preview_then_exact_install_over_http$/) | test(/^runtime_api::tests::creator_screen::/))) | binary(cucumber)'
+ test-group = 'extension-host'
  
- // Regression test for #828: shell spawns an orphaned background subprocess
- // (simulating `nohup curl`) that keeps the pipe write-end open after the shell
--// exits. collect_output() must not block indefinitely — it kills the whole
--// process group first, allowing reader threads to get EOF and exit.
-+// exits. The readers must see EOF when the manager finishes the process group.
- #[cfg(unix)]
- #[test]
- fn test_orphaned_subprocess_does_not_block_collect_output() {
-@@ -4693,7 +4692,7 @@ fn killed_shell_does_not_wait_for_blocked_reader_threads() {
-     };
- 
-     let started = std::time::Instant::now();
--    shell.collect_output();
-+    shell.finish_child();
- 
-     assert!(
-         started.elapsed() < std::time::Duration::from_secs(1),
-@@ -5562,7 +5561,7 @@ fn failed_wait_retains_the_child_until_exit_is_observed() {
-     shell.child = Some(ShellChild::Pty(Box::new(child)));
-     shell.status = ShellStatus::Failed;
-     shell.wait_failed = true;
--    shell.collect_output();
-+    shell.finish_child();
-     manager.pin_job_receipt("pending-exit").unwrap();
-     manager.cleanup(Duration::ZERO);
-     assert_eq!(manager.unsettled_owned_job_count(), 1);
+ [[profile.default.overrides]]
 ```
 
 ---
 
-### Incident Patch 2: `84cc165a` (2026-11-28)
-**Commit Message**: Search the active thread workspace from Quick Open and Files
+### Incident Patch 2: `b2ea818f` (2026-11-30)
+**Commit Message**: fix(tui): accept pasted custom context sizes
 
-Route authenticated file discovery through the same recorded workspace as file reads. Preserve alias handling and contain suggestions to the resolved root. An unknown or unavailable conversation no longer falls back to unrelated files.
+Behaviour: the model picker dropped bracketed paste in Context > Custom -> paste appends to the custom input and Enter validates the resulting token count.
+Change-Id: Ic43d167cb8a35ffa8525a975c221f71e1b3d1027
 
-An installed Chrome walkthrough passed four steps on the local development build. Both conversation searches returned the nested match with HTTP 200. Three native file search tests passed, including authenticated selection of a second workspace, 404 and 409 responses. Release preflight passed.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/tui/src/tui/model_picker.rs` (modified, +32/-11)
 ```diff
-@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- Quick Open and the Files filter find nested files in the active conversation’s workspace.
- - Explicit Runtime shutdown stops the background shell jobs it owns, including jobs started before a thread's first turn. Their final status remains available to clients. Session store switches are refused while owned jobs are still active.
- - Terminal notifications now report queued sends only after acceptance and clear an earlier hotbar or permission-save failure when its retry succeeds. (#7464)
- 
-```
-
-**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +36/-0)
-```diff
-@@ -2692,6 +2692,42 @@ async fn workspace_file_search_auth_matching_and_bounds() -> Result<()> {
-             .await?;
-         assert_eq!(body, json!({"paths": expected}), "query={query:?}");
+@@ -1465,6 +1465,11 @@ impl ModelPickerView {
+         !model.trim().is_empty() && !model.trim().eq_ignore_ascii_case("auto")
      }
-+    let other_workspace = tmp.path().join("thread-workspace");
-+    fs::create_dir_all(other_workspace.join("subfolder"))?;
-+    fs::write(other_workspace.join("subfolder/thread-match.rs"), "")?;
-+    let thread: Value = client
-+        .post(format!("http://{addr}/v1/threads"))
-+        .bearer_auth("file-search-token")
-+        .json(&json!({ "workspace": other_workspace, "allow_shell": false }))
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    let thread_id = thread["id"].as_str().context("missing thread id")?;
-+    let scoped = |id: &str| {
-+        client
-+            .get(search_url(&[("query", "match"), ("thread_id", id)]))
-+            .bearer_auth("file-search-token")
-+    };
-+    let body: Value = scoped(thread_id)
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    assert_eq!(body, json!({ "paths": ["subfolder/thread-match.rs"] }));
-+    assert_eq!(
-+        scoped("missing-thread").send().await?.status(),
-+        StatusCode::NOT_FOUND
-+    );
-+    fs::rename(&other_workspace, tmp.path().join("moved-workspace"))?;
-+    let missing = scoped(thread_id).send().await?;
-+    assert_eq!(missing.status(), StatusCode::CONFLICT);
-+    assert_eq!(
-+        missing.json::<Value>().await?["error"]["code"],
-+        "thread_workspace_unavailable"
-+    );
-     for (limit, expected_count) in [(None, 20), (Some("1"), 1), (Some("100"), 100)] {
-         let mut url = search_url(&[("query", "bounded")]);
-         if let Some(limit) = limit {
-```
-
-**File**: `crates/app-server/src/runtime_api/workspace.rs` (modified, +32/-30)
-```diff
-@@ -69,6 +69,7 @@ pub(super) struct WorkspaceFileSearchQuery {
-     #[serde(default)]
-     query: String,
-     limit: Option<usize>,
-+    thread_id: Option<String>,
- }
  
- #[derive(Debug, Serialize)]
-@@ -90,48 +91,51 @@ pub(super) async fn workspace_file_search(
-     if !(1..=100).contains(&limit) {
-         return Err(ApiError::bad_request("limit must be between 1 and 100"));
-     }
-+    let workspace = scoped_workspace(&state, query.thread_id.as_deref()).await?;
-     if query.query.trim().is_empty() {
-         return Ok(Json(WorkspaceFileSearchResponse { paths: Vec::new() }));
-     }
--    let paths = tokio::task::spawn_blocking(move || {
--        collect_workspace_file_suggestions(&state.workspace, &query.query, limit)
-+    let paths = tokio::task::spawn_blocking(move || -> Result<_, ApiError> {
-+        let root = if query.thread_id.is_some() {
-+            workspace
-+        } else {
-+            workspace
-+                .canonicalize()
-+                .map_err(|_| ApiError::internal("workspace is unavailable"))?
-+        };
-+        Ok(collect_workspace_file_suggestions(
-+            &root,
-+            &query.query,
-+            limit,
-+        ))
-     })
-     .await
-     .map_err(|_| ApiError::internal("workspace file search failed"))??;
-     Ok(Json(WorkspaceFileSearchResponse { paths }))
- }
- 
--fn collect_workspace_file_suggestions(
--    root: &FsPath,
--    query: &str,
--    limit: usize,
--) -> Result<Vec<String>, ApiError> {
-+fn collect_workspace_file_suggestions(root: &FsPath, query: &str, limit: usize) -> Vec<String> {
-     use codewhale_runtime::working_set::{Workspace, rank_completion_candidates};
- 
--    let root = root
--        .canonicalize()
--        .map_err(|_| ApiError::internal("workspace is unavailable"))?;
--    let workspace = Workspace::with_cwd(root.clone(), None);
-+    let workspace = Workspace::with_cwd(root.to_owned(), None);
-     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(2);
-     // Reuse the composer's bounded discovery and ignore policy, without its
-     // divergent-cwd pass or symlink-directory traversal. No persistent index.
-     let candidates = workspace
-         .completion_discovery_candidates(20_000, &|| std::time::Instant::now() >= deadline);
--    Ok(
--        rank_completion_candidates(&candidates, query, candidates.len())
--            .into_iter()
--            .filter(|candidate| {
--                let path = FsPath::new(candidate);
--                path.components()
--                    .all(|component| matches!(component, std::path::Component::Normal(_)))
--                    && root
--                        .join(path)
--                        .canonicalize()
--                        .is_ok_and(|resolved| resolved.starts_with(&root) && resolved.is_file())
--            })
--            .take(limit)
--            .collect(),
--    )
-+    rank_completion_candidates(&candidates, query, candidates.len())
-+        .into_iter()
-+        .filter(|candidate| {
-+            let path = FsPath::new(candidate);
-+            path.components()
-+                .all(|component| matches!(component, std::path::Component::Normal(_)))
-+                && root
-+                    .join(path)
-+                    .canonicalize()
-+                    .is_ok_and(|resolved| resolved.starts_with(root) && resolved.is_file())
-+        })
-+        .take(limit)
-+        .collect()
- }
- 
- #[derive(Debug, Serialize)]
-@@ -1187,8 +1191,7 @@ mod tests {
-         ] {
-             std::fs::write(root.join(name), "not returned")?;
-         }
--        let paths = collect_workspace_file_suggestions(root, ".rs", 100)
--            .map_err(|error| anyhow::anyhow!(error.message))?;
-+        let paths = collect_workspace_file_suggestions(&root.canonicalize()?, ".rs", 100);
-         assert_eq!(paths, [".agents/guide.rs", "local.rs"]);
-         Ok(())
-     }
-@@ -1212,8 +1215,7 @@ mod tests {
-         symlink(&other, root.join(".agents"))?;
-         symlink(other.join("missing.rs"), root.join("broken.rs"))?;
-         symlink(&root, root.join("loop"))?;
--        let paths = collect_workspace_file_suggestions(&root, ".rs", 100)
--            .map_err(|error| anyhow::anyhow!(error.message))?;
-+        let paths = collect_workspace_file_suggestions(&root.canonicalize()?, ".rs", 100);
-         assert_eq!(paths, ["alias.rs", "inside.rs"]);
-         Ok(())
-     }
-```
-
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- Quick Open and the Files filter find nested files in the active conversation’s workspace.
- - Explicit Runtime shutdown stops the background shell jobs it owns, including jobs started before a thread's first turn. Their final status remains available to clients. Session store switches are refused while owned jobs are still active.
- - Terminal notifications now report queued sends only after acceptance and clear an earlier hotbar or permission-save failure when its retry succeeds. (#7464)
- 
-```
-
-**File**: `docs/RUNTIME_API.md` (modified, +21/-19)
-```diff
-@@ -114,9 +114,9 @@ does not add account/Computer ownership scopes to Engine-local device tokens.
- 
- `GET /v1/workspace/files/search?query=runtime&limit=20` returns
- `{"paths":["src/runtime.rs"]}` through the existing authenticated `/v1/*`
--router. It searches only the server's configured workspace, not a thread's
--workspace or the process's current directory. No workspace/path override is
--accepted. The response contains workspace-relative file paths with `/`
-+router. Pass `thread_id` to search the workspace recorded for that thread.
-+Omit it to search the server's configured workspace. The response contains
-+workspace-relative file paths with `/`
- separators, never file contents, absolute paths, or directories.
- 
- - `query` is a literal partial filename/path, without an `@` prefix, at most
-@@ -2642,12 +2642,11 @@ know about. Input is attributable by route: `input` is the client's writer,
-   exited; observe the exit through `output` (`running` / `exit_code`) rather
-   than the acknowledgement
- 
--Every call resolves the thread's recorded workspace again. An unknown thread
--is `404`; a workspace that is missing, replaced by a link or changed during
--resolution is `409` `thread_workspace_unavailable`; and an identity that is not
--one of this thread's live shells in that workspace (another thread's, another
--workspace's, a reset shell's, or one from before an Engine restart) is `404`
--`terminal_not_found`. The Engine never substitutes a shell with the same name.
-+Every call resolves the thread's recorded workspace again, including directory
-+aliases. An unknown thread returns `404`. A missing workspace or a path that
-+fails validation during resolution returns `409` `thread_workspace_unavailable`.
-+The Engine returns `404` `terminal_not_found` if the shell belongs to another
-+thread or workspace, has been reset, or predates the current Engine process. The Engine never substitutes a shell with the same name.
- 
- Reconnect and restart semantics:
- 
-@@ -3017,18 +3016,21 @@ thread deletion.
-   `memory`): show "not measured yet", never zero. An unknown thread is 404.
- 
- **Thread-scoped reads.** `GET /v1/git`, `/v1/changes`, `/v1/diff`,
--`/v1/workspace/diff`, `/v1/git/graph`, `/v1/workspace/files` and
--`/v1/workspace/files/read` accept an optional `thread_id`. With it, the route
-+`/v1/workspace/diff`, `/v1/git/graph`, `/v1/workspace/files`,
-+`/v1/workspace/files/search` and `/v1/workspace/files/read` accept an optional `thread_id`. With it, the route
- reads the workspace recorded on that thread (the runtime store's thread record
- is the only source) instead of the server's workspace, through the same
--confined paths. Without it the route behaves exactly as before. An unknown
--thread is 404; a recorded workspace that is not an absolute path, or that is
--missing, replaced by a link or changed during resolution is 409 with
--`error.code` `thread_workspace_unavailable`. Mutating git routes, file
--writes, `/v1/workspace/status` and file search stay on the server workspace.
--Clients must require the `thread_scoped_reads` capability on
--`GET /v1/runtime/info` before sending `thread_id`: older Engines reject the
--unknown query parameter.
-+confined paths. Omitting the parameter uses the server workspace. An unknown
-+thread returns 404. The Engine resolves the recorded absolute directory path,
-+including an alias selected when the thread was created. If the directory
-+is missing or the path fails validation during resolution, the Engine returns
-+409 with `error.code` `thread_workspace_unavailable`. Mutating git routes, file
-+writes and `/v1/workspace/status` stay on the server workspace.
-+Check the `thread_scoped_reads` capability on `GET /v1/runtime/info` before
-+sending `thread_id`. Engine 0.10.4 advertises the capability for other reads
-+and returns HTTP 400 for scoped file search. A client receiving
-+that response should show that search is unavailable for this conversation.
-+Retrying without the thread ID would search the server workspace.
- 
- **Status unavailable.** `GET /v1/workspace/status` and `GET /v1/git` report
- `status_unavailable: true` when `git status` could not be read (git failed to
-```
-
-**File**: `docs/zh_hans/RUNTIME_API.md` (modified, +13/-9)
-```diff
-@@ -103,8 +103,8 @@ Drive 保留现有 Runtime/控制权限，但不能铸造、列举或撤销设
- ### 工作区文件建议
- 
- `GET /v1/workspace/files/search?query=runtime&limit=20` 通过既有的、需认证的
--`/v1/*` 路由返回 `{"paths":["src/runtime.rs"]}`。它只搜索服务器配置的工作区，
--不搜索线程的工作区或进程的当前目录。不接受任何工作区/路径覆盖参数。
-+`/v1/*` 路由返回 `{"paths":["src/runtime.rs"]}`。传入 `thread_id` 时，搜索该线程记录的工作区。
-+省略该参数时，搜索服务器配置的工作区。
- 响应包含以 `/` 分隔的工作区相对文件路径，绝不包含文件内容、绝对路径或目录。
- 
- - `query` 是字面的文件名/路径片段，不带 `@` 前缀，最多 256 个 UTF-8 字节。缺失、
-@@ -1846,8 +1846,8 @@ token 但成本为 `0.0`。于 v0.8.10 加入（#564）。
-   `{ "terminal_id", "killed" }`，若它早已退出则 `killed: false`；通过
-   `output`（`running` / `exit_code`）观察退出，而不是看这次确认
- 
--每次调用都会重新解析线程记录的工作区。未知线程返回 `404`；缺失、被替换为链接
--或在解析期间发生变化的工作区返回 `409` `thread_workspace_unavailable`；
-+每次调用都会重新解析线程记录的工作区，包括目录别名。未知线程返回 `404`。
-+工作区缺失或路径在解析期间未通过验证时返回 `409` `thread_workspace_unavailable`。
- 不属于该线程在该工作区中的活动 shell 的标识（其他线程的、其他工作区的、
- 已重置的，或 Engine 重启之前的）返回 `404` `terminal_not_found`。
- Engine 从不以同名 shell 代替。
-@@ -2087,12 +2087,16 @@ POST 前保留预期指纹，并在响应及按键 GET 恢复时核对，之后
-   被解析出来的响应。
- 
- **线程范围的读取。** `GET /v1/git`、`/v1/changes`、`/v1/diff`、
--`/v1/workspace/diff`、`/v1/git/graph`、`/v1/workspace/files` 与
--`/v1/workspace/files/read` 接受可选的 `thread_id`。提供时，路由读取该线程记录的工作区
-+`/v1/workspace/diff`、`/v1/git/graph`、`/v1/workspace/files`、
-+`/v1/workspace/files/search` 与 `/v1/workspace/files/read` 接受可选的 `thread_id`。提供时，路由读取该线程记录的工作区
- （唯一来源是运行时存储中的线程记录），而不是服务器的工作区，并走同样的受限路径。
--不提供时行为与之前完全一致。未知线程返回 404；记录的工作区不是绝对路径、已不存在、被替换为链接或在解析期间发生变化时，
--返回 409，`error.code` 为 `thread_workspace_unavailable`。会修改内容的 git 路由、文件写入、
--`/v1/workspace/status` 与文件搜索仍使用服务器工作区。
-+省略该参数时使用服务器工作区。未知线程返回 404。Engine 解析线程记录的目录绝对路径，
-+包括创建线程时选定的目录别名。如果目录已不存在，或路径在解析期间未通过验证，
-+则返回 409，`error.code` 为 `thread_workspace_unavailable`。会修改内容的 git 路由、文件写入、
-+`/v1/workspace/status` 仍使用服务器工作区。
-+发送 `thread_id` 前，应检查 `GET /v1/runtime/info` 的 `thread_scoped_reads` 能力。
-+Engine 0.10.4 为其他读取操作声明了该能力，对线程内的文件搜索返回 HTTP 400。
-+客户端应提示当前对话的文件搜索不可用。省略线程 ID 重试会搜索服务器的工作区。
- 
- **Git**（工作区仓库操作，APPS-106）
- - `GET /v1/git` — 状态详情：`git_repo`、`branch`、`head`
-```
-
----
-
-### Incident Patch 3: `db8084f4` (2026-11-28)
-**Commit Message**: Close the core command frontier and require scoped built-in registrations
-
-Scan relocated leaf implementations against the immutable topology and assert the exact capabilities used by each migrated command. A host refusing a worker view or missing auto-review text cannot leave UI or permissions half changed. The concrete legacy registrar is unused and private to the TUI.
-
-Local gates passed: 129 focused TUI tests, all 46 portable command and 86 contract tests, 71 manifest tests, 7 navigation proof fixtures, the live 14-registration dependency proof, crate boundaries and preflight. Independent review resolved the two portable-host failure cases.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -101,6 +101,7 @@ Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness
- 
- ### Added
- 
-+- All built-in slash commands now declare their host capabilities. Workflow confirmation, lane cancellation and workspace hook approval use the same controls as before. (#6145)
- - **Serve the shared web app build from `codewhale web`:** `codewhale web` now serves a built `codewhale-app/apps/web/dist` directory when `CODEWHALE_WEB_DIST` points to a valid directory containing `index.html`, including `/plugin-host.html` (served with its own CSP: `sandbox allow-scripts`, `connect-src 'none'`, `frame-ancestors 'self'`), immutable `/static/*` hashed assets, bounded SPA route fallback, path-traversal/symlink refusal, and preserved auth-bootstrap cookie sessions; uses the embedded web client when unset and refuses to start when the directory is invalid. (#7237)
- - **DSH P1/P2 host shims, client frame allowlist, and seat table lockstep:** added `@deepseek-ai/dsh-agent` and `@deepseek-ai/dsh-app-boot` module singletons plus read-only/owner-scoped `sessionPersistence`, `storageDomain`, `invariants`, and `permissionPresets` services in the extension host (keeping all mutating/escalation paths fail-closed); admitted `@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-tools`, and `@deepseek-ai/dsh-credentials` in `DSH_FRAME_MODULES`, synced `DSH_SEAT_TABLE` (41 entries) with desktop DSH slot aliases, and listed `npm:`/`git:`/`dsh:` sources in the plugin install error hint (§280).
- - **Expanded DeepSeek Harness 0.2.2 host compatibility:** switched on the brokered `attachments` service, added pure-API exports (`ReasoningEffortId`, `KNOWN_SESSION_EVENT_TYPES`, `deriveEventMessage`, and streaming/message helpers) and plugin-scoped module shims (`@deepseek-ai/dsh-credentials`, `@deepseek-ai/dsh-settings` with read-only host `locale`, `@deepseek-ai/dsh-home-paths` and `@deepseek-ai/dsh-atomic-write` confined to the plugin `dataDir`, `@deepseek-ai/dsh-skill`, and `@deepseek-ai/dsh-typert-protocol`), and added `ctx.tools.guard` (deny-only), `subagents.getProvider('fork')`, command `invocation.agent.session`, `agentPresets`, `agentDefaultModel`, `sessionProjections`, `workspaceRegistry`, `typertGateway`, policy-guarded `web`, and read-only `tools/result` projection.
-```
-
-**File**: `crates/commands/src/constitution.rs` (modified, +2/-3)
-```diff
-@@ -1,6 +1,4 @@
--use codewhale_command_contract::constitution::{
--    CommandConstitutionContext, ConstitutionAction, ConstitutionLocale,
--};
-+use codewhale_command_contract::constitution::{ConstitutionAction, ConstitutionLocale};
- use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
- use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
- use codewhale_command_contract::model_setup::resolve_action;
-@@ -239,6 +237,7 @@ Common commands:
- #[cfg(test)]
- mod tests {
-     use super::*;
-+    use codewhale_command_contract::constitution::CommandConstitutionContext;
- 
-     struct MockConstitutionContext {
-         locale: ConstitutionLocale,
-```
-
-**File**: `crates/commands/src/fleet_lane/fleet.rs` (modified, +7/-2)
-```diff
-@@ -152,8 +152,13 @@ where
-             let Some(fleet_ctx) = contexts.take_fleet() else {
-                 return CommandResult::error("Command capability unavailable: fleet");
-             };
--            fleet_ctx.prepare_workers_view();
--            resolve_action(FleetAction::OpenWorkers, None)
-+            match A::try_from(FleetAction::OpenWorkers) {
-+                Ok(action) => {
-+                    fleet_ctx.prepare_workers_view();
-+                    CommandResult::action(action)
-+                }
-+                Err(reason) => CommandResult::error(reason.to_string()),
-+            }
-         }
-         "help" | "?" => {
-             let Some(fleet_ctx) = contexts.take_fleet() else {
-```
-
-**File**: `crates/commands/src/fleet_lane/mod.rs` (modified, +6/-1)
-```diff
-@@ -216,7 +216,12 @@ mod tests {
-         else {
-             panic!("expected contextual");
-         };
--        let rejected = reject_handler(CommandContexts::empty(), None);
-+        fleet.workers_prepared = false;
-+        let rejected = reject_handler(
-+            CommandContexts::empty().with_fleet(&mut fleet),
-+            Some("workers"),
-+        );
-+        assert!(!fleet.workers_prepared);
-         assert!(rejected.is_error);
-         assert!(rejected.action.is_none());
-         assert_eq!(
-```
-
-**File**: `crates/commands/src/hooks.rs` (modified, +2/-1)
-```diff
-@@ -1,7 +1,7 @@
- use std::collections::BTreeMap;
- 
- use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
--use codewhale_command_contract::hooks::{CommandHooksContext, HooksAction, HooksListSnapshot};
-+use codewhale_command_contract::hooks::{HooksAction, HooksListSnapshot};
- use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
- use codewhale_command_contract::model_setup::resolve_action;
- use codewhale_command_contract::outcome::CommandResult;
-@@ -229,6 +229,7 @@ fn render_list<A>(snapshot: &HooksListSnapshot) -> CommandResult<A> {
- #[cfg(test)]
- mod tests {
-     use super::*;
-+    use codewhale_command_contract::hooks::CommandHooksContext;
-     use codewhale_command_contract::hooks::ProjectHooksReview;
- 
-     #[derive(Default)]
-```
-
-**File**: `crates/commands/src/workflow.rs` (modified, +36/-17)
-```diff
-@@ -409,33 +409,52 @@ fn auto<A>(
-     if arg.map(str::trim).is_some_and(|value| !value.is_empty()) {
-         return CommandResult::error("Usage: /auto");
-     }
-+    let translations = || -> Result<_, String> {
-+        Ok((
-+            presentation.translate("auto_receipt_on", &[])?,
-+            presentation.translate("auto_receipt_plan_note", &[])?,
-+            presentation.translate("auto_receipt_broad_allows_paused", &[])?,
-+        ))
-+    };
-+    let (on, plan, paused) = match translations() {
-+        Ok(messages) => messages,
-+        Err(reason) => return CommandResult::error(reason),
-+    };
-     let receipt = match host.enable_auto_review() {
-         Ok(receipt) => receipt,
-         Err(reason) => return CommandResult::error(reason),
-     };
--    let mut messages = Vec::new();
--    for (show, key) in [
--        (true, "auto_receipt_on"),
--        (receipt.plan_mode, "auto_receipt_plan_note"),
--        (
--            receipt.broad_allows_paused,
--            "auto_receipt_broad_allows_paused",
--        ),
--    ] {
--        if show {
--            match presentation.translate(key, &[]) {
--                Ok(line) => messages.push(line),
--                Err(reason) => return CommandResult::error(reason),
--            }
--        }
--    }
--    CommandResult::message(messages.join(" "))
-+    let messages = [
-+        Some(on),
-+        receipt.plan_mode.then_some(plan),
-+        receipt.broad_allows_paused.then_some(paused),
-+    ];
-+    CommandResult::message(messages.into_iter().flatten().collect::<Vec<_>>().join(" "))
- }
- 
- #[cfg(test)]
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn auto_keeps_posture_when_a_receipt_translation_is_unavailable() {
-+        struct Host;
-+        impl CommandAutoReviewContext for Host {
-+            fn enable_auto_review(&mut self) -> Result<AutoReviewReceipt, String> {
-+                panic!("mutated before checking receipts")
-+            }
-+        }
-+        impl codewhale_command_contract::facets::CommandPresentationContext for Host {
-+            fn translate(&self, key: &str, _: &[(&str, &str)]) -> Result<String, String> {
-+                match key {
-+                    "auto_receipt_broad_allows_paused" => Err(key.into()),
-+                    _ => Ok(key.into()),
-+                }
-+            }
-+        }
-+        assert!(auto::<()>(&mut Host, &Host, None).is_error);
++    fn editing_custom_context(&self) -> bool {
++        self.focus == Pane::Context
++            && CONTEXT_CHOICES.get(self.selected_context_idx) == Some(&ContextChoice::Custom)
 +    }
 +
-     #[test]
-     fn workflows_cannot_dispatch_confirmation_or_saved_sources() {
-         struct EmptyWorkspace;
-```
-
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -101,6 +101,7 @@ Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness
- 
- ### Added
- 
-+- All built-in slash commands now declare their host capabilities. Workflow confirmation, lane cancellation and workspace hook approval use the same controls as before. (#6145)
- - **Serve the shared web app build from `codewhale web`:** `codewhale web` now serves a built `codewhale-app/apps/web/dist` directory when `CODEWHALE_WEB_DIST` points to a valid directory containing `index.html`, including `/plugin-host.html` (served with its own CSP: `sandbox allow-scripts`, `connect-src 'none'`, `frame-ancestors 'self'`), immutable `/static/*` hashed assets, bounded SPA route fallback, path-traversal/symlink refusal, and preserved auth-bootstrap cookie sessions; uses the embedded web client when unset and refuses to start when the directory is invalid. (#7237)
- - **DSH P1/P2 host shims, client frame allowlist, and seat table lockstep:** added `@deepseek-ai/dsh-agent` and `@deepseek-ai/dsh-app-boot` module singletons plus read-only/owner-scoped `sessionPersistence`, `storageDomain`, `invariants`, and `permissionPresets` services in the extension host (keeping all mutating/escalation paths fail-closed); admitted `@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-tools`, and `@deepseek-ai/dsh-credentials` in `DSH_FRAME_MODULES`, synced `DSH_SEAT_TABLE` (41 entries) with desktop DSH slot aliases, and listed `npm:`/`git:`/`dsh:` sources in the plugin install error hint (§280).
- - **Expanded DeepSeek Harness 0.2.2 host compatibility:** switched on the brokered `attachments` service, added pure-API exports (`ReasoningEffortId`, `KNOWN_SESSION_EVENT_TYPES`, `deriveEventMessage`, and streaming/message helpers) and plugin-scoped module shims (`@deepseek-ai/dsh-credentials`, `@deepseek-ai/dsh-settings` with read-only host `locale`, `@deepseek-ai/dsh-home-paths` and `@deepseek-ai/dsh-atomic-write` confined to the plugin `dataDir`, `@deepseek-ai/dsh-skill`, and `@deepseek-ai/dsh-typert-protocol`), and added `ctx.tools.guard` (deny-only), `subagents.getProvider('fork')`, command `invocation.agent.session`, `agentPresets`, `agentDefaultModel`, `sessionProjections`, `workspaceRegistry`, `typertGateway`, policy-guarded `web`, and read-only `tools/result` projection.
-```
-
-**File**: `crates/tui/src/commands/contract.rs` (modified, +2/-2)
-```diff
-@@ -120,7 +120,7 @@ use codewhale_net::network_policy::NetworkPolicy;
- /// (`scripts/check-command-migration-manifest.py`) reads this exact
- /// declaration by source regex and the Rust frontier tests assert it.
- #[cfg_attr(not(test), expect(dead_code))]
--pub(crate) const PENDING_GROUPS: &[&str] = &["core"];
-+pub(crate) const PENDING_GROUPS: &[&str] = &[];
- 
- // ---------------------------------------------------------------------------
- // Boundary-value mappings (D8)
-@@ -5817,7 +5817,7 @@ impl App {
-             navigation: NavigationAdapter { host: host.clone() },
-             voice_input: VoiceInputAdapter { host: host.clone() },
-             fleet: FleetAdapter { host: host.clone() },
--            lane: LaneAdapter { host:host.clone() },
-+            lane: LaneAdapter { host: host.clone() },
-             constitution: constitution::ConstitutionAdapter { host: host.clone() },
-             hooks: hooks::HooksAdapter { host },
+     fn selected_context_override(&self) -> Result<Option<u32>, String> {
+         match CONTEXT_CHOICES
+             .get(self.selected_context_idx)
+@@ -4917,9 +4922,7 @@ impl ModalView for ModelPickerView {
+                 ViewAction::None
+             }
+             KeyCode::Char(ch)
+-                if self.focus == Pane::Context
+-                    && CONTEXT_CHOICES.get(self.selected_context_idx)
+-                        == Some(&ContextChoice::Custom)
++                if self.editing_custom_context()
+                     && !key
+                         .modifiers
+                         .contains(crossterm::event::KeyModifiers::CONTROL)
+@@ -4930,10 +4933,7 @@ impl ModalView for ModelPickerView {
+                 ViewAction::None
+             }
+             KeyCode::Backspace
+-                if self.focus == Pane::Context
+-                    && CONTEXT_CHOICES.get(self.selected_context_idx)
+-                        == Some(&ContextChoice::Custom)
+-                    && !self.custom_context_input.is_empty() =>
++                if self.editing_custom_context() && !self.custom_context_input.is_empty() =>
+             {
+                 self.custom_context_input.pop();
+                 self.custom_context_error = None;
+@@ -4956,6 +4956,19 @@ impl ModalView for ModelPickerView {
          }
+     }
+ 
++    fn handle_paste(&mut self, text: &str) -> bool {
++        if !self.editing_custom_context() {
++            return false;
++        }
++        let text = text.trim();
++        if !text.is_empty() {
++            self.custom_context_input
++                .push_str(&text.replace(char::is_control, " "));
++            self.custom_context_error = None;
++        }
++        true
++    }
++
+     fn handle_mouse(&mut self, mouse: MouseEvent) -> ViewAction {
+         if let Some(action) = self.offer.mouse_action(self.locale, mouse) {
+             self.last_mouse_selected = None;
+@@ -8072,13 +8085,21 @@ api_key = "fixture-xai-key"
+         ));
+         assert!(picker.custom_context_error.is_some());
+ 
+-        picker.custom_context_input = "272k".to_string();
++        picker.custom_context_input.clear();
++        app.view_stack.push(picker);
++        crate::tui::paste::handle_paste(
++            &mut app,
++            crate::tui::paste::PasteSource::Terminal(" 272k\n"),
++        );
++        assert!(app.input.is_empty());
+         assert!(matches!(
+-            picker.handle_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE)),
+-            ViewAction::EmitAndClose(ViewEvent::ModelPickerApplied {
++            app.view_stack
++                .handle_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE))
++                .as_slice(),
++            [ViewEvent::ModelPickerApplied {
+                 context_window_override: Some(Some(272_000)),
+                 ..
+-            })
++            }]
+         ));
+     }
+ }
+```
+
+---
+
+### Incident Patch 3: `97b8f924` (2026-11-30)
+**Commit Message**: docs(tui): explain composer Vim editing
+
+Change-Id: Ic92e4725960d4140604b4d441bd216009295c9a8
+
+**File**: `docs/KEYBINDINGS.md` (modified, +10/-0)
+```diff
+@@ -92,6 +92,16 @@ distinctly; legacy terminals may report it as plain `Enter`. `Ctrl-J` always
+ inserts a newline. Supported `Ctrl-Enter` / `Cmd-Enter` behavior stays unchanged.
+ With multiline mode off, `Alt-Enter` and supported `Shift-Enter` insert newlines.
+ 
++### Vim editing
++
++Run `/config composer_vim_mode vim --save` to enable Vim editing. The composer
++starts in Normal mode. Press `i` to insert at the cursor or `a` to append after
++it. Press `Esc` to return to Normal mode, where `0` and `$` move to the start
++and end of the line and `x` deletes the character at the cursor.
++
++To restore the default keymap, enter Insert mode and run
++`/config composer_vim_mode normal --save`.
++
+ ### Selection semantics
+ 
+ Typing, pasting, `Backspace`, or `Delete` with an active selection replaces or
+```
+
+**File**: `docs/zh_hans/KEYBINDINGS.md` (modified, +8/-0)
+```diff
+@@ -81,6 +81,14 @@
+ 
+ 设置 `composer_multiline_mode = true` 后，`Enter` 插入换行，`Alt-Enter` 发送。终端能够区分 `Shift-Enter` 时，它也会发送；传统终端可能将它报告为普通 `Enter`。`Ctrl-J` 始终插入换行，受支持的 `Ctrl-Enter` / `Cmd-Enter` 行为保持不变。关闭多行模式时，`Alt-Enter` 和受支持的 `Shift-Enter` 插入换行。
+ 
++### Vim 编辑
++
++运行 `/config composer_vim_mode vim --save` 后，输入框进入 Vim 的普通模式。按 `i`
++在光标处开始插入，按 `a` 在光标后开始插入，按 `Esc` 返回普通模式。普通模式下，
++`0` 和 `$` 分别移到行首和行尾，`x` 删除光标处的字符。
++
++要恢复默认按键，可在插入模式下运行 `/config composer_vim_mode normal --save`。
++
+ ### 选择语义
+ 
+ 在存在活动选区时，输入、粘贴、`Backspace` 或 `Delete` 会替换或删除所选文本，与任何 GUI 编辑器一致。纯移动键（方向键、`Home`/`End`、单词移动）会折叠选区。当选区覆盖整个草稿时，删除或在其上输入会像 `Ctrl-U` 一样暂存被移出的文本，因此 `Ctrl-Z`（在空输入框上）或 `Alt-R` 的草稿恢复可以把它找回来。
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7565** (2026-11-27): fix(engine): preserve pasted summary headers during compaction (@NieZhuZhu)
-- **PR #7563** (2026-11-27): fix(tui): open inline skill completion after CJK text (@chuenchen309)
-- **PR #7561** (2026-11-25): fix(util,engine): resolve remaining R5 durability, grep timeout cancel, and bounded review read defects (@NieZhuZhu)
-- **PR #7560** (2026-11-25): chore(release): cut 0.10.5 (@Hmbown)
-- **PR #7559** (closed): docs(changelog): consolidate and deduplicate the 0.10.5 Unreleased notes (@Hmbown)
-- **PR #7558** (2026-11-24): feat(0.10.5): DSH 0.2.2 host services, per-plugin settings, telemetry honesty, and Wave 2 runtime (@Hmbown)
+- **PR #7597** (2026-11-30): fix(tui): accept pasted custom context sizes (@NieZhuZhu)
+- **PR #7596** (2026-11-30): docs(zh-hans): explain partial metrics reports (@Lanqiao-Luca)
+- **PR #7595** (2026-11-30): docs(zh-hans): explain saving a startup model (@NieZhuZhu)
+- **PR #7594** (2026-11-30): docs(zh-hans): explain the live terminal dock (@NieZhuZhu)
+- **PR #7593** (2026-11-30): List the terminal panel in /workbar help (@NieZhuZhu)
+- **PR #7592** (2026-11-30): docs(tui): explain composer Vim editing (@NieZhuZhu)
 
 ---
 
@@ -2495,36 +2105,31 @@ Local gates passed: 129 focused TUI tests, all 46 portable command and 86 contra
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Exercise the managed shell finalizer in both platform fixtures
+## X. Serialize the three real web-search Node host fixtures in nextest
 
 **RULE**:
-When implementing operations in `crates/engine/src/tools/shell/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.config/nextest.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a94b3c1d`: Exercise the managed shell finalizer in both platform fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27710bdf`: Serialize the three real web-search Node host fixtures in nextest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/tools/shell/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.config/nextest.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// exits. The readers must see EOF when the manager finishes the process group.
-    shell.finish_child();
-    shell.finish_child();
+filter = '(package(codewhale-engine) | package(codewhale-tui) | package(codewhale-app-server)) & kind(lib) & (test(/^extension_host::/) | test(/^tools::image_ocr::host_tests::/) | test(/^tools::pdf::host_tests::/) | test(/^tools::web_search::host_tests::real_/) | test(/^core::engine::.*extension/) | test(/^core::engine::tests::creator_/) | test(/^plugins::install::dsh::/) | test(/^plugins::tests::dsh_/) | test(/^runtime_api::tests::remote_pairing::/) | test(/^runtime_api::tests::command_catalog::/) | test(/^commands::contract::tests::plugin_adapter_dsh_preview_runs_from_live_runtime$/) | test(/^commands::groups::plugins::tests::dsh_import_reviews_without_installing_then_installs_the_exact_bundle$/)) | (package(codewhale-tui) & test(/plugin_change_/)) | (package(codewhale-app-server) & kind(lib) & (test(/^runtime_api::tests::dsh_package_preview_then_exact_install_over_http$/) | test(/^runtime_api::tests::creator_screen::/))) | binary(cucumber)'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// exits. collect_output() must not block indefinitely — it kills the whole
-// process group first, allowing reader threads to get EOF and exit.
-    shell.collect_output();
-    shell.collect_output();
+filter = '(package(codewhale-engine) | package(codewhale-tui) | package(codewhale-app-server)) & kind(lib) & (test(/^extension_host::/) | test(/^tools::image_ocr::host_tests::/) | test(/^tools::pdf::host_tests::/) | test(/^core::engine::.*extension/) | test(/^core::engine::tests::creator_/) | test(/^plugins::install::dsh::/) | test(/^plugins::tests::dsh_/) | test(/^runtime_api::tests::remote_pairing::/) | test(/^runtime_api::tests::command_catalog::/) | test(/^commands::contract::tests::plugin_adapter_dsh_preview_runs_from_live_runtime$/) | test(/^commands::groups::plugins::tests::dsh_import_reviews_without_installing_then_installs_the_exact_bundle$/)) | (package(codewhale-tui) & test(/plugin_change_/)) | (package(codewhale-app-server) & kind(lib) & (test(/^runtime_api::tests::dsh_package_preview_then_exact_install_over_http$/) | test(/^runtime_api::tests::creator_screen::/))) | binary(cucumber)'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a94b3c1d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27710bdf` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
