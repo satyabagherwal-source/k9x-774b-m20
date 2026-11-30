@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T05:35:32.908Z",
+  "last_updated": "2026-11-30T05:49:53.733Z",
   "total_records": 2993,
   "domains": {
     "A": {
@@ -9726,8 +9726,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2da08758d195cd76753014ea74eb15b5a9dc1df96a1d054f6d9107b1687a5e7f",
-      "created_at": "2026-11-30T05:35:32.908Z"
+      "content_hash": "acb2f5ab0cb42f28ac063fce781c68522e7d680d08069c061cf51939b2903467",
+      "created_at": "2026-11-30T05:49:53.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -9735,8 +9735,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-research-knowledge-intelligence-xiaomimi.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
-      "content_hash": "f73ac0a9ea35d1a90f9ae03ce29ab171003895047a08f7e36c004c66377754b8",
-      "created_at": "2026-11-26T14:22:05.646Z"
+      "content_hash": "1e799e88506fdc6a08db8ce18da6cfa58d3d6edf50c9840305a8a9ae6c8696fd",
+      "created_at": "2026-11-30T05:49:39.685Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants",
@@ -9804,8 +9804,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
-      "content_hash": "74c84f2477c25318686be93ef59e897df7e3f088f6a1f05385e5c173b87388c6",
-      "created_at": "2026-11-26T14:22:25.833Z"
+      "content_hash": "6186990f4b5413f983baf9b2012d560b73f9677c9f8159a32bbc5943c82a30be",
+      "created_at": "2026-11-30T05:49:52.633Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -25977,8 +25977,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "2cb95bd5093061b1946ab8df6114a4f2565931ddbb716fcabe25be19873e6eca",
-      "created_at": "2026-11-28T21:28:02.110Z"
+      "content_hash": "dd2473ff9b6b091261f078c8b1b594ba1495dc2153e475789c9fc937ce689d69",
+      "created_at": "2026-11-30T05:49:42.523Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -25986,8 +25986,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "de8ef94b7ed724135faaace605c91dae04ac4d54c8337c85f0f011ef8ac2fa88",
-      "created_at": "2026-11-28T21:28:21.154Z"
+      "content_hash": "ce63aa9d65cfd789fb8eac8ccb2c9b34b60f5ae0c7e52c683b4faa19f8c1fba1",
+      "created_at": "2026-11-30T05:49:51.687Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",

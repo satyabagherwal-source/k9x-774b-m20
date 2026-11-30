@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-7I52",
-    "timestamp": "2026-11-28T06:30:56.918Z",
-    "repository": "chroma-core/chroma",
-    "learningId": "learn-github-chroma-core-chroma",
-    "contentHash": "bad7e45d8bbe07b5c0be2342895bcc34a3a5d3671442e5935629e4aa7814d974",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-JO6L",
-    "timestamp": "2026-11-28T06:40:24.621Z",
-    "repository": "str4d/rage",
-    "learningId": "learn-github-str4d-rage",
-    "contentHash": "5f324e0160c15011d92fdf78f08df272d9f6945d2ea4cc46d399f45f3839e079",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-0DLP",
     "timestamp": "2026-11-28T06:53:24.061Z",
     "repository": "miso-belica/jusText",
@@ -7490,6 +7460,36 @@
     "repository": "infiniflow/infinity",
     "learningId": "learn-github-infiniflow-infinity",
     "contentHash": "bdd3d63e05125340e3626bbaa8e6db95debac1079db569ebddb757ee57046b11",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-M3RB",
+    "timestamp": "2026-11-30T05:49:39.335Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
+    "contentHash": "d974ea88f8ca0a949421ca393a374f73f6b661de272c59df790089724d350b78",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-M5PJ",
+    "timestamp": "2026-11-30T05:49:41.863Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "c98774415a67421ac0aacb0486a33a935e2c938e140a3b1e3fad30d2befc9c70",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T05:35:33.193Z",
+  "last_updated": "2026-11-30T05:49:54.034Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27789,
+  "total_items": 27792,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2da08758d195cd76753014ea74eb15b5a9dc1df96a1d054f6d9107b1687a5e7f",
+      "content_hash": "acb2f5ab0cb42f28ac063fce781c68522e7d680d08069c061cf51939b2903467",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T05:35:32.908Z"
+      "persisted_at": "2026-11-30T05:49:53.733Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3e2d563aa8dfdb6237dc26d628e123e4c1a22996d36847e052dd33b0af80bcd",
+      "content_hash": "dd64cf5078625cfebbeec6ea294225b3173cc58b2d6eb4eb4f876ff925bbc77b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T05:35:33.193Z"
+      "persisted_at": "2026-11-30T05:49:54.034Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -113746,9 +113746,9 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "f73ac0a9ea35d1a90f9ae03ce29ab171003895047a08f7e36c004c66377754b8",
+      "content_hash": "1e799e88506fdc6a08db8ce18da6cfa58d3d6edf50c9840305a8a9ae6c8696fd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T14:22:05.646Z"
+      "persisted_at": "2026-11-30T05:49:39.685Z"
     },
     "candidate_directive-release-v0-82-0-2311": {
       "item_id": "candidate_directive-release-v0-82-0-2311",
@@ -113842,9 +113842,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "74c84f2477c25318686be93ef59e897df7e3f088f6a1f05385e5c173b87388c6",
+      "content_hash": "6186990f4b5413f983baf9b2012d560b73f9677c9f8159a32bbc5943c82a30be",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T14:22:25.833Z"
+      "persisted_at": "2026-11-30T05:49:52.633Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -270301,8 +270301,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "f3edeb9b",
-      "content_hash": "83d223ebcd2bb39dd52f4ae33367a73bf138d22cd79b7a57a583bedaf08d766a",
+      "source_version": "988f5a44",
+      "content_hash": "c98774415a67421ac0aacb0486a33a935e2c938e140a3b1e3fad30d2befc9c70",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -270340,6 +270340,11 @@
           "number": 10741,
           "title": "make the crossterm_0_28 feature select only crossterm 0.28",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11333,
+          "title": "use a consistent scrollbar color in the table example",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270347,7 +270352,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:28:01.204Z",
+      "verified_at": "2026-11-30T05:49:41.519Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270389,10 +270394,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "f3edeb9b",
-      "content_hash": "2cb95bd5093061b1946ab8df6114a4f2565931ddbb716fcabe25be19873e6eca",
+      "source_version": "988f5a44",
+      "content_hash": "dd2473ff9b6b091261f078c8b1b594ba1495dc2153e475789c9fc937ce689d69",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:28:02.110Z"
+      "persisted_at": "2026-11-30T05:49:42.523Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -270401,10 +270406,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "f3edeb9b",
-      "content_hash": "c61802788363888667121291dbabdbfb0d310881611b6ef8639eb683a18668f8",
+      "source_version": "988f5a44",
+      "content_hash": "d348d651171ca7e7041c8e6fb5e1a73ef06f38a9bafe0c7c112ccd693150d7bb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:28:02.323Z"
+      "persisted_at": "2026-11-30T05:49:42.823Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -270478,9 +270483,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "de8ef94b7ed724135faaace605c91dae04ac4d54c8337c85f0f011ef8ac2fa88",
+      "content_hash": "ce63aa9d65cfd789fb8eac8ccb2c9b34b60f5ae0c7e52c683b4faa19f8c1fba1",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:28:21.154Z"
+      "persisted_at": "2026-11-30T05:49:51.687Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -270490,9 +270495,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f6a1f510f7db82d2a85c6fbcd06025f590d8d044a8f54bb4247cec3e8fe3561",
+      "content_hash": "9e83b0777b8292ed128cf67c851382003ba6c50a4f54ead421409abcacf7fd72",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:28:21.363Z"
+      "persisted_at": "2026-11-30T05:49:52.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -291115,7 +291120,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "68a72ae472a5882e4bd68c707a5ffe7b987933cd9e864b8976d8c1436873a717",
+      "content_hash": "d974ea88f8ca0a949421ca393a374f73f6b661de272c59df790089724d350b78",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "promoted_rules": [],
@@ -291124,7 +291129,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T14:22:05.136Z",
+      "verified_at": "2026-11-30T05:49:38.973Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -363287,13 +363292,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3YEQ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MEN5-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f0aa45163afa5329a3be8cdfe5abba563449c93704c074ff4eefa0fbd61e66e",
+      "content_hash": "4cf7a7d442d7292fa81e9b0a574d4f3f1e14d7bf3069a480d03e1c8546d35a8e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T05:35:32.600Z"
+      "persisted_at": "2026-11-30T05:49:53.447Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -382650,6 +382655,44 @@
       "content_hash": "75947010f1404be6e321738ee29baa9afe4e310aea60fab828c754a353c25ba7",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T05:35:31.242Z"
+    },
+    "rule-11333": {
+      "learning_id": "rule-11333",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11333,
+      "title": "use a consistent scrollbar color in the table example",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "988f5a44",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T05:49:41.520Z"
+    },
+    "candidate_directive-use-a-consistent-scrollbar-color-in-the-table-example": {
+      "item_id": "candidate_directive-use-a-consistent-scrollbar-color-in-the-table-example",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M5ZK-use-a-consistent-scrollbar-color-in-the-table-example.md",
+      "title": "use a consistent scrollbar color in the table example",
+      "repository": "ratatui/ratatui",
+      "source_version": "988f5a44",
+      "content_hash": "7d418073d1744f4aeb18dc4eff5e79c3d359b5d769ce7d3031acf95a9e200c3d",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-30T05:49:42.226Z"
+    },
+    "candidate_directive-examples-use-a-consistent-scrollbar-color-in-the-table-example": {
+      "item_id": "candidate_directive-examples-use-a-consistent-scrollbar-color-in-the-table-example",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MD26-examples-use-a-consistent-scrollbar-color-in-the-table-example.md",
+      "title": "examples): use a consistent scrollbar color in the table example",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9b11935327d4ffd2015db4336ba39664877a09c4f6202bc5a07eb01a9e3986a",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-30T05:49:51.391Z"
     }
   },
   "ai-builder-brain": {

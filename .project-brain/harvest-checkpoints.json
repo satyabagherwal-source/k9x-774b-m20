@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T05:35:26.061Z",
+  "last_updated": "2026-11-30T05:49:41.880Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -605,14 +605,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-      "content_hash": "68a72ae472a5882e4bd68c707a5ffe7b987933cd9e864b8976d8c1436873a717",
-      "verified_at": "2026-11-26T14:22:05.421Z",
+      "content_hash": "d974ea88f8ca0a949421ca393a374f73f6b661de272c59df790089724d350b78",
+      "verified_at": "2026-11-30T05:49:39.352Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T14:22:05.421Z"
+      "last_updated": "2026-11-30T05:49:39.352Z"
     },
     "inclusionAI/Ming-Image-0.1-Design": {
       "repository": "inclusionAI/Ming-Image-0.1-Design",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "83d223ebcd2bb39dd52f4ae33367a73bf138d22cd79b7a57a583bedaf08d766a",
-      "verified_at": "2026-11-28T21:28:01.588Z",
+      "content_hash": "c98774415a67421ac0aacb0486a33a935e2c938e140a3b1e3fad30d2befc9c70",
+      "verified_at": "2026-11-30T05:49:41.879Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:28:01.588Z"
+      "last_updated": "2026-11-30T05:49:41.879Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",

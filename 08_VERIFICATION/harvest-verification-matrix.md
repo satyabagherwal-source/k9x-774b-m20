@@ -14536,3 +14536,5 @@
 | `CYCLE-20261130-QM8E` | `2026-11-30T05:25:10.286Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11331` | Yes (`82e6b81e...`) |
 | `CYCLE-20261130-3H7H` | `2026-11-30T05:35:10.301Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`c6489077...`) |
 | `CYCLE-20261130-3TCS` | `2026-11-30T05:35:26.044Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11332` | Yes (`bdd3d63e...`) |
+| `CYCLE-20261130-M3RB` | `2026-11-30T05:49:39.335Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`d974ea88...`) |
+| `CYCLE-20261130-M5PJ` | `2026-11-30T05:49:41.863Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11333` | Yes (`c9877441...`) |

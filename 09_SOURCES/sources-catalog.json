@@ -495,8 +495,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
     "license": "Open-Source",
-    "contentHash": "68a72ae472a5882e4bd68c707a5ffe7b987933cd9e864b8976d8c1436873a717",
-    "lastHarvestedAt": "2026-11-26T14:22:05.406Z",
+    "contentHash": "d974ea88f8ca0a949421ca393a374f73f6b661de272c59df790089724d350b78",
+    "lastHarvestedAt": "2026-11-30T05:49:39.341Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b"
   },
   "hf-inclusionai-ming-image-0.1-design": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "f3edeb9b",
+    "sourceVersion": "988f5a44",
     "license": "MIT",
-    "contentHash": "83d223ebcd2bb39dd52f4ae33367a73bf138d22cd79b7a57a583bedaf08d766a",
-    "lastHarvestedAt": "2026-11-28T21:28:01.517Z",
+    "contentHash": "c98774415a67421ac0aacb0486a33a935e2c938e140a3b1e3fad30d2befc9c70",
+    "lastHarvestedAt": "2026-11-30T05:49:41.868Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
