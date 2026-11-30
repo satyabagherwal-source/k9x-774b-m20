@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-11-30T19:36:07.883Z",
+    "lastChecked": "2026-11-30T20:24:44.738Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-11-30T19:36:07.883Z"
+    "lastVerified": "2026-11-30T20:24:44.738Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T20:14:35.462Z",
-    "lastVerified": "2026-11-30T20:14:35.462Z",
+    "lastChecked": "2026-11-30T20:24:44.745Z",
+    "lastVerified": "2026-11-30T20:24:44.745Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -149,9 +149,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-11-30T00:57:36.727Z",
+    "lastChecked": "2026-11-30T20:24:37.257Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-11-30T00:57:36.727Z"
+    "lastVerified": "2026-11-30T20:24:37.257Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -1791,12 +1791,12 @@
     "lastVerified": "2026-11-30T05:14:44.164Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T15:44:11.987Z",
-    "lastVerified": "2026-11-30T15:44:11.987Z",
+    "lastChecked": "2026-11-30T20:24:39.801Z",
+    "lastVerified": "2026-11-30T20:24:39.801Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1805,7 +1805,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a01f35f3"
   },
   "paradedb-paradedb": {
     "name": "paradedb",
@@ -6276,5 +6277,43 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "bgreenwell-doxx": {
+    "name": "doxx",
+    "officialUrl": "https://github.com/bgreenwell/doxx",
+    "lastChecked": "2026-11-30T20:24:29.996Z",
+    "revisionIdentifier": "062819a1",
+    "lastVerified": "2026-11-30T20:24:29.996Z"
+  },
+  "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
+    "name": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "officialUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T20:24:32.565Z",
+    "lastVerified": "2026-11-30T20:24:32.565Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+    "contentHash": "657704435469341e3d9f93c1c062ba72a69778cc99f2e0774ab3ad0de2f73258",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "joreilly-peopleinspace": {
+    "name": "PeopleInSpace",
+    "officialUrl": "https://github.com/joreilly/PeopleInSpace",
+    "lastChecked": "2026-11-30T20:24:34.857Z",
+    "revisionIdentifier": "2db46a03",
+    "lastVerified": "2026-11-30T20:24:34.857Z"
+  },
+  "pathwaycom-serviette": {
+    "name": "serviette",
+    "officialUrl": "https://github.com/pathwaycom/serviette",
+    "lastChecked": "2026-11-30T20:24:42.222Z",
+    "revisionIdentifier": "53c6382b",
+    "lastVerified": "2026-11-30T20:24:42.222Z"
   }
 }
