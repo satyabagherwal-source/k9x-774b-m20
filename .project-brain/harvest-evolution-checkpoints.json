@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T09:20:45.493Z",
+  "last_updated": "2026-11-30T09:37:47.407Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-30T08:08:31.922Z",
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-11-29T04:11:03.766Z",
+      "processed_at": "2026-11-30T09:37:45.313Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2178,7 +2178,7 @@
       "staged_for_review": 1
     },
     "hf-baai-bge-m3-learnings.md": {
-      "processed_at": "2026-11-26T17:48:28.342Z",
+      "processed_at": "2026-11-30T09:37:44.651Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4111,9 +4111,14 @@
       "processed_at": "2026-11-30T07:26:43.910Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md": {
+      "processed_at": "2026-11-30T09:37:43.840Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6009,
-  "total_canonical_promoted": 631,
-  "total_staged_for_review": 4525
+  "total_dossiers_evaluated": 6012,
+  "total_canonical_promoted": 632,
+  "total_staged_for_review": 4526
 }

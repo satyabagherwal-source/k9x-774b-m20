@@ -22615,5 +22615,17 @@
     "qualityScore": 17130,
     "verifiedOrg": false,
     "discoveredAt": "2026-11-30T07:22:58.859Z"
+  },
+  {
+    "name": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+    "fullName": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+    "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: XingChen-AGI/Xing4.1-Preview-NVFP4 (228 likes, 241 downloads)",
+    "likes": 228,
+    "downloads": 241,
+    "qualityScore": 2521,
+    "discoveredAt": "2026-11-30T09:30:09.247Z"
   }
 ]

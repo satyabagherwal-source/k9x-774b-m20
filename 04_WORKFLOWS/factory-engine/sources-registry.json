@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T09:20:42.925Z",
-    "lastVerified": "2026-11-30T09:20:42.925Z",
+    "lastChecked": "2026-11-30T09:37:11.707Z",
+    "lastVerified": "2026-11-30T09:37:11.707Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T08:26:34.429Z",
-    "lastVerified": "2026-11-30T08:26:34.429Z",
+    "lastChecked": "2026-11-30T09:32:38.168Z",
+    "lastVerified": "2026-11-30T09:32:38.168Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1409,11 +1409,21 @@
     "lastVerified": "2026-11-30T04:25:57.907Z"
   },
   "cilium-cilium": {
-    "name": "cilium",
+    "name": "cilium/cilium",
     "officialUrl": "https://github.com/cilium/cilium",
-    "lastChecked": "2026-11-30T04:26:00.433Z",
-    "revisionIdentifier": "8cce3eb1",
-    "lastVerified": "2026-11-30T04:26:00.433Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T09:32:37.993Z",
+    "lastVerified": "2026-11-30T09:32:37.993Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "0114804ee23229976af162766b2abb0f1c04d87093f499b0523434effa304210",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -2886,5 +2896,60 @@
     "lastChecked": "2026-11-30T09:20:37.310Z",
     "revisionIdentifier": "4bb74f4c",
     "lastVerified": "2026-11-30T09:20:37.310Z"
+  },
+  "hf-baai-bge-m3": {
+    "name": "BAAI/bge-m3",
+    "officialUrl": "https://huggingface.co/BAAI/bge-m3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T09:32:25.667Z",
+    "lastVerified": "2026-11-30T09:32:25.667Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-m3",
+    "contentHash": "eb5eb7feb04bbb0fba2fb88c04ac566e9834f03579789111381d7a6b229864b1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gorhom-react-native-bottom-sheet": {
+    "name": "react-native-bottom-sheet",
+    "officialUrl": "https://github.com/gorhom/react-native-bottom-sheet",
+    "lastChecked": "2026-11-30T09:32:28.125Z",
+    "revisionIdentifier": "9bfbeb52",
+    "lastVerified": "2026-11-30T09:32:28.125Z"
+  },
+  "alibaba-sentinel-golang": {
+    "name": "sentinel-golang",
+    "officialUrl": "https://github.com/alibaba/sentinel-golang",
+    "lastChecked": "2026-11-30T09:32:30.645Z",
+    "revisionIdentifier": "f7a7f957",
+    "lastVerified": "2026-11-30T09:32:30.645Z"
+  },
+  "supervc-stack-vectorchord": {
+    "name": "VectorChord",
+    "officialUrl": "https://github.com/supervc-stack/VectorChord",
+    "lastChecked": "2026-11-30T09:32:35.638Z",
+    "revisionIdentifier": "0768657e",
+    "lastVerified": "2026-11-30T09:32:35.638Z"
+  },
+  "hf-xingchen-agi-xing4.1-preview-nvfp4": {
+    "name": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+    "officialUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T09:32:23.167Z",
+    "lastVerified": "2026-11-30T09:32:23.167Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
+    "contentHash": "a8a4475e91fd63db90f5b3542512d9758f644a318b388ff9a4c8600823fa3592",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

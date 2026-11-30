@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T09:20:39.477Z",
+  "last_updated": "2026-11-30T09:37:08.124Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -935,14 +935,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-m3",
-      "content_hash": "64bda7b38eedba6c667566fed7e8002fbdd9a7404bd084e059b36f2984245a23",
-      "verified_at": "2026-11-26T17:48:07.752Z",
+      "content_hash": "eb5eb7feb04bbb0fba2fb88c04ac566e9834f03579789111381d7a6b229864b1",
+      "verified_at": "2026-11-30T09:33:28.170Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T17:48:07.752Z"
+      "last_updated": "2026-11-30T09:33:28.170Z"
     },
     "Qwen/Qwen3-0.6B": {
       "repository": "Qwen/Qwen3-0.6B",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "3a45749fe18dc2bfdf86e7a3ebe2b994ccdf85b1fb655f31fbf43d929921c1ee",
-      "verified_at": "2026-11-29T04:10:59.623Z",
+      "content_hash": "0114804ee23229976af162766b2abb0f1c04d87093f499b0523434effa304210",
+      "verified_at": "2026-11-30T09:37:08.124Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T04:10:59.623Z"
+      "last_updated": "2026-11-30T09:37:08.124Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -20714,6 +20714,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-11-30T07:26:23.074Z"
+    },
+    "XingChen-AGI/Xing4.1-Preview-NVFP4": {
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
+      "content_hash": "a8a4475e91fd63db90f5b3542512d9758f644a318b388ff9a4c8600823fa3592",
+      "verified_at": "2026-11-30T09:32:51.348Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-11-30T09:32:51.348Z"
     }
   },
   "repos": {

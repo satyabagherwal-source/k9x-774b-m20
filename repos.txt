@@ -5506,3 +5506,7 @@ https://huggingface.co/ai-sage/GigaAM-v4
 # --- Automatically Discovered by AI Scout Engine [2026-11-30T07:26:16.582Z] ---
 # [AI-AGENTS] atuinsh/atuin (17130 score) - ✨ Shell history and AI agent sessions, searchable, resumable and synced across m
 https://github.com/atuinsh/atuin
+
+# --- Automatically Discovered by AI Scout Engine [2026-11-30T09:32:17.533Z] ---
+# [HUGGINGFACE-AI-MODELS] XingChen-AGI/Xing4.1-Preview-NVFP4 (2521 score) - Verified Hugging Face Model: XingChen-AGI/Xing4.1-Preview-NVFP4 (228 likes, 241 
+https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4

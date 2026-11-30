@@ -14577,3 +14577,7 @@
 | `CYCLE-20261130-PGVG` | `2026-11-30T09:08:13.612Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11349` | Yes (`02786848...`) |
 | `CYCLE-20261130-57NL` | `2026-11-30T09:20:28.161Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`5ebd3115...`) |
 | `CYCLE-20261130-5GDJ` | `2026-11-30T09:20:39.463Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11350` | Yes (`dea6527a...`) |
+| `CYCLE-20261130-L531` | `2026-11-30T09:32:51.325Z` | `XingChen-AGI/Xing4.1-Preview-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md` | Yes (`a8a4475e...`) |
+| `CYCLE-20261130-LXI4` | `2026-11-30T09:33:28.156Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`eb5eb7fe...`) |
+| `CYCLE-20261130-QN7Z` | `2026-11-30T09:37:08.111Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11351` | Yes (`0114804e...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T09:37:43.840Z` | `hf-xingchen-agi-xing4.1-preview-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-5C9992DA` [Domain D] | Yes (`6431be0a...`) |

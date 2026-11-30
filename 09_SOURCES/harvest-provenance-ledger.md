@@ -14610,3 +14610,7 @@ Every entry in this ledger must capture:
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `74a059d4` | Multi-dimensional audit evidence | 2026-11-30T09:08:13.617Z |
 | `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T09:20:28.165Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `66574bbc` | Multi-dimensional audit evidence | 2026-11-30T09:20:39.468Z |
+| `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4` | `https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4` | `hf-xingche` | Multi-dimensional audit evidence | 2026-11-30T09:32:51.331Z |
+| `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-11-30T09:33:28.161Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `c1bc1a54` | Multi-dimensional audit evidence | 2026-11-30T09:37:08.115Z |
+| `learn-dom-d-5c9992da` | `project://hf-xingchen-agi-xing4.1-preview-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md` | 2026-11-30T09:37:43.840Z |

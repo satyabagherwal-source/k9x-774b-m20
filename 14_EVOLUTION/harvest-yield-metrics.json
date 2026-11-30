@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T09:20:39.474Z",
-  "total_cycles_completed": 13820,
-  "total_learnings_persisted": 13820,
-  "total_rules_promoted": 12296,
+  "last_updated": "2026-11-30T09:37:08.121Z",
+  "total_cycles_completed": 13823,
+  "total_learnings_persisted": 13823,
+  "total_rules_promoted": 12297,
   "history": [
-    {
-      "timestamp": "2026-11-29T17:42:37.602Z",
-      "repository": "laion/clap-htsat-fused",
-      "learningId": "learn-huggingface-laion-clap-htsat-fused",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T17:42:39.733Z",
-      "repository": "astral-sh/ruff",
-      "learningId": "learn-github-astral-sh-ruff",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T17:56:46.817Z",
-      "repository": "adventists-ai/Sophon-Realtime-v1",
-      "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T18:10:59.756Z",
       "repository": "deepseek-ai/DeepSeek-V3.2",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-30T09:20:39.474Z",
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T09:32:51.343Z",
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T09:33:28.167Z",
+      "repository": "BAAI/bge-m3",
+      "learningId": "learn-huggingface-baai-bge-m3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T09:37:08.121Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
