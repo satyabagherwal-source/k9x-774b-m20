@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T14:22:09.019Z",
+  "last_updated": "2026-11-30T14:31:32.277Z",
   "total_verified_learnings": 9163,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27924,
+  "total_items": 27930,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112894,9 +112894,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "52889e8480bf90ca46024e7a74fa23c730f6c67b4f3960840dc4a7bb66d7d329",
+      "content_hash": "b2834ba6dbf72bb7dc3b62488595ae60a249643b64655ae8656ab99693c53094",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:43:50.541Z"
+      "persisted_at": "2026-11-30T14:31:30.715Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -213641,8 +213641,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "6bfc4fb5",
-      "content_hash": "2e537a736e3a66b3caa7c59f02937b45a250f1b4c59b8ffae9b38f82457007c7",
+      "source_version": "4cb8c8ae",
+      "content_hash": "bc1fd8f24d84085de271f97269ad7677f25be471e0d09926394434fc0fb5183a",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213755,6 +213755,11 @@
           "number": 11348,
           "title": "bump beautifulsoup4 in /ci",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11378,
+          "title": "bump semgrep in /scripts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213762,7 +213767,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T09:08:11.567Z",
+      "verified_at": "2026-11-30T14:31:24.746Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213804,10 +213809,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "6bfc4fb5",
-      "content_hash": "76646ac58ba4813e03851f74df9bec01fb279a10de84dd3ec89d722dd391f24d",
+      "source_version": "4cb8c8ae",
+      "content_hash": "a83fb8cda717af255d99db527dba3b3bb16b01f84f2549fe3d1a810ba3043763",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T09:08:12.312Z"
+      "persisted_at": "2026-11-30T14:31:25.506Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -213816,10 +213821,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "6bfc4fb5",
-      "content_hash": "bcb5d387c14ed432986e19f23d6dc0d5274494bbafe0a43ee8aa71732b2a8cb7",
+      "source_version": "4cb8c8ae",
+      "content_hash": "78dcec63adaa748aa5fcf78c50cd02507a7df09020845cfefbd1c313ffb3f199",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T09:08:12.544Z"
+      "persisted_at": "2026-11-30T14:31:25.722Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -227623,7 +227628,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "269cf778fa275e3f4d3f91743d823b9405b8e0a92e30b4e3aaf2e4fec0825f7f",
+      "content_hash": "5e0b83bbe6c0e26c3bd64d265b733912c1a603349f677f9ff78d8b5a50c11972",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "promoted_rules": [],
@@ -227632,7 +227637,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T21:26:02.963Z",
+      "verified_at": "2026-11-30T14:31:07.205Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227649,9 +227654,9 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "repository": "baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "0e644304a94f17949155e4d87f977342abd6810988cc1e0986170edf3781964f",
+      "content_hash": "e2df6f7e20ff2cd46293f0d24a275e668335c57459dcaeb78e75a641755c22eb",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T21:26:03.438Z"
+      "persisted_at": "2026-11-30T14:31:07.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants",
@@ -227661,9 +227666,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "repository": "hf-baidu-unlimited-ocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "689d1f924b1620caf47a55371d0211179498df7bda8781b91a121e8089e3b57b",
+      "content_hash": "98627e83c892d7e3a951986041b11f0f5676e8fd3410ed2ee85f0a011cd33eba",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T21:26:15.400Z"
+      "persisted_at": "2026-11-30T14:31:28.917Z"
     },
     "learn-huggingface-aleph-alpha-kolibri-1": {
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
@@ -241690,8 +241695,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "c0ddbd4a",
-      "content_hash": "86f3f3bb3e135ffa6529d038109425129d5137177b25cf62e9209f674a2867bf",
+      "source_version": "ad378523",
+      "content_hash": "f6bed50eb41c7e18481897e0c8547e9da678f2e6664bda33062afb4a39d6356a",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -241774,6 +241779,11 @@
           "number": 11201,
           "title": "no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileRepl",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11376,
+          "title": "Empirical Invariant Guard in error.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241781,7 +241791,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T04:43:38.135Z",
+      "verified_at": "2026-11-30T14:31:21.014Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241835,10 +241845,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "c0ddbd4a",
-      "content_hash": "165eeed5a773b13e8672dd0666a7a17c2c10a38fd313492fabef662abc8b5c3a",
+      "source_version": "ad378523",
+      "content_hash": "2b488e450101efc74b4758b79ddccd49fcb289508151e7a5f422fb9e930101f4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:43:39.095Z"
+      "persisted_at": "2026-11-30T14:31:21.984Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -279528,10 +279538,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "c7b96196",
-      "content_hash": "143f40acace26987deeff7799b3b4fa429e5c2521dd9b4cc496b4b018e6324f2",
+      "source_version": "ad378523",
+      "content_hash": "c01523756575a95f71df513d952efff7b3c762099a695e5910016e810be7b2be",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T06:22:09.344Z"
+      "persisted_at": "2026-11-30T14:31:21.767Z"
     },
     "rule-8954": {
       "learning_id": "rule-8954",
@@ -279603,9 +279613,9 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7a393ef3e51334c8033e87ef6abcbb2b862c8961b2eeadfbc1d2f585ca4ce90",
+      "content_hash": "2be8023252ce0c29c4b9ffb60f59f53a37c2966857e71b69902f1639fcb7a6b9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T06:22:13.683Z"
+      "persisted_at": "2026-11-30T14:31:30.507Z"
     },
     "rule-8955": {
       "learning_id": "rule-8955",
@@ -279779,9 +279789,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e6f83a18a17ebce226c06b73771515329b1a32a11c7c82c76c21765d556aa79",
+      "content_hash": "7cfd30785254f5381f3d8e256cba5392abd3e89335b15eaf3f14cb37357b6d3f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T09:08:18.830Z"
+      "persisted_at": "2026-11-30T14:31:32.074Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -279791,9 +279801,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "b97a2b075e166a57040079b38cc56bd6a3c4ca9ce3f069dfc37e467d9efc1ef2",
+      "content_hash": "e3d738f595d6ee4239ac6006f93ea67061dddf8bc3a1a76d4669bef66df01ffa",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T09:08:19.038Z"
+      "persisted_at": "2026-11-30T14:31:32.277Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -292504,8 +292514,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "de9ed800",
-      "content_hash": "92214b32eb0d90634096b9ba676a25530cf07daab043bdf32e82d0eacfe2d091",
+      "source_version": "304a377c",
+      "content_hash": "183f34b0df67406f53c552744e010d6dfdc45ec60c42d5def98799ea80f5b6a7",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -292553,6 +292563,11 @@
           "number": 11280,
           "title": "embedded page URLs and credit the map tiles",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11377,
+          "title": "Restore the default info color of alerts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292560,7 +292575,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T21:31:38.750Z",
+      "verified_at": "2026-11-30T14:31:23.025Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292602,10 +292617,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "repository": "sqlpage/SQLPage",
-      "source_version": "de9ed800",
-      "content_hash": "605065f8b4bef6af2085b6300d32432eee6d74c672a2fc9a2092bba200baeb8a",
+      "source_version": "304a377c",
+      "content_hash": "58ada7f0baf592dfdc10a4ceb6a420d334f76d9c4e89e91625e81557dadcdc20",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T21:31:39.704Z"
+      "persisted_at": "2026-11-30T14:31:23.799Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage",
@@ -292614,10 +292629,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "de9ed800",
-      "content_hash": "025e9ef2db7776c38107a7a826f154b50467d821c3422025962239cf30557dd4",
+      "source_version": "304a377c",
+      "content_hash": "0d3275663d9bc815460c19c7191b54f782a9082151d330042d6635382577e20b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T21:31:39.988Z"
+      "persisted_at": "2026-11-30T14:31:24.027Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -384644,6 +384659,84 @@
       "content_hash": "f7bc06d13c94788efbd2434d72297bec1296bf37e59f09187f31c80418c9abfe",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T14:22:08.423Z"
+    },
+    "rule-11376": {
+      "learning_id": "rule-11376",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11376,
+      "title": "Empirical Invariant Guard in error.go",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "ad378523",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T14:31:21.014Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-error-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-error-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-97FS-empirical-invariant-guard-in-error-go.md",
+      "title": "Empirical Invariant Guard in error.go",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce5019f06823d04c4f2b53dfe35da2ff17beee90312dd5834c5f6fed9e7b4667",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T14:31:30.283Z"
+    },
+    "rule-11377": {
+      "learning_id": "rule-11377",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11377,
+      "title": "Restore the default info color of alerts",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "304a377c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T14:31:23.025Z"
+    },
+    "candidate_directive-restore-the-default-info-color-of-alerts": {
+      "item_id": "candidate_directive-restore-the-default-info-color-of-alerts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-928Z-restore-the-default-info-color-of-alerts.md",
+      "title": "Restore the default info color of alerts",
+      "repository": "sqlpage/SQLPage",
+      "source_version": "304a377c",
+      "content_hash": "d9b69c9d210f5eaa35f9287308b3e3558951b558f686354a2becd286bb4211ee",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-30T14:31:23.556Z"
+    },
+    "rule-11378": {
+      "learning_id": "rule-11378",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11378,
+      "title": "bump semgrep in /scripts",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "4cb8c8ae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T14:31:24.746Z"
+    },
+    "candidate_directive-bump-semgrep-in-scripts": {
+      "item_id": "candidate_directive-bump-semgrep-in-scripts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-98NE-bump-semgrep-in-scripts.md",
+      "title": "bump semgrep in /scripts",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7239fd6d932ea79a97a34c6197ab95b1deab146791527ce26d647058bb62791a",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T14:31:31.850Z"
     }
   },
   "ai-builder-brain": {

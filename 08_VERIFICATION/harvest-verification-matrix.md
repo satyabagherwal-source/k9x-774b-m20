@@ -14633,3 +14633,7 @@
 | `CYCLE-20261130-WLQE` | `2026-11-30T14:21:42.278Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`86c321d8...`) |
 | `CYCLE-20261130-WTT0` | `2026-11-30T14:21:52.740Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`33d82152...`) |
 | `CYCLE-20261130-X04P` | `2026-11-30T14:22:00.937Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11375` | Yes (`0182bf0f...`) |
+| `CYCLE-20261130-8PUV` | `2026-11-30T14:31:07.495Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`5e0b83bb...`) |
+| `CYCLE-20261130-90HT` | `2026-11-30T14:31:21.281Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11376` | Yes (`f6bed50e...`) |
+| `CYCLE-20261130-921L` | `2026-11-30T14:31:23.289Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11377` | Yes (`183f34b0...`) |
+| `CYCLE-20261130-93DI` | `2026-11-30T14:31:25.014Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11378` | Yes (`bc1fd8f2...`) |

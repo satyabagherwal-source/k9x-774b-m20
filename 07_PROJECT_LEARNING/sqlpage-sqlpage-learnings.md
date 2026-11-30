@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source**: github ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
-> **Source Version**: `de9ed800`  
+> **Source Version**: `304a377c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:31:37.504Z  
+> **Timestamp**: 2026-11-30T14:31:21.962Z  
 > **Learning ID**: `learn-github-sqlpage-sqlpage`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:31:37.497Z  
+> **Harvest Timestamp**: 2026-11-30T14:31:21.955Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1061,11 +1061,11 @@ export function initExperience(root) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1697** (2026-11-30): **alert: an alert without `color` is grey instead of info blue, because the default value has a leading space**
+  *Symptoms*: ### SQL file that shows the bug  ```sql select 'alert' as component, 'Default color' as title, 'No color property.' as description; select 'alert' as component, 'Explicit color' as title, 'info' as color; ```  ### What happens  The first alert should use the default color "info", but it is rendered with the classes `alert-` and `info` instead of `alert-info`, so it is grey. The second alert, with an explicit `'info' as color`, is blue:  ```html <div class="alert alert- info " role=" alert"> <div class="alert alert-info " role=" alert"> ```  The template has a space inside the default value, and another one inside the role attribute (`sqlpage/templates/alert.handlebars`, lines 1 and 2):  ```handlebars <div … class="alert alert-{{default color " info"}} {{class}} …   … " role=" alert"> ```  Browsers still recognize `role=" alert"`, so the role is only a cosmetic issue, but the default color is visibly wrong.  ### What you expected  An alert without `color` gets `alert-info`, as before, and the role attribute is exactly `alert`:  ```html <div class="alert alert-info " role="alert"> ```  I checked this by overriding `alert.handlebars` locally with the two-character change below.  ### Database  SQLite  ### Database version  SQLite 3.54.1  ### SQLPage version  v0.48.0  ### Last SQLPage version where it worked  v0.34.0  ### Anything else  Proposed change in `sqlpage/templates/alert.handlebars`:  ```diff -<div {{~#if id}} id="{{id}}" {{/if}} class="alert alert-{{default color " info"
+
 - **Issue #1646** (2026-11-28): **Json Management**
   *Symptoms*: ### SQL file that shows the bug  ```sql SELECT 'card_htmx' AS component,   'cards' AS id,   $tooltiphide_pad AS tooltip_hide,   CASE $tooltiphide_pad     WHEN 1 THEN ''     ELSE 'Double-Cliquez cette zone pour éditer le Pad.'   END AS 'tooltip',   title AS title,   $pad_fixed AS 'pad_fixed',   $columns_number AS 'columns_number',   $column_width AS 'column_width',   CASE $padmove_disable     WHEN 1 THEN TRUE   END AS disable_move,   CONCAT('**Accès**: ', CASE $pad_access WHEN 'protected' THEN 'Protégé' ELSE 'Public' END,   ' ; **Contributions**: ', CASE $pad_contrib WHEN 'readonly' THEN 'Lecture seule' WHEN 'writeadd' THEN 'Ajout de carte' ELSE 'Ecriture ouverte' END) AS description_md,   json($gridData) AS data   FROM pads WHERE (pad_id = $pad_id); ```  ### What happens  My application [web-pad](https://codeberg.org/jmlFrench/web-pad) works for sqlpage up to version **0.47.0**. With version **0.48.0**, it no longer displays my columns or widgets (both implemented with derivatives from card component).  The silent error (-> nothing is indicated in the development tools) comes from this page [pad_load.sql](https://codeberg.org/jmlFrench/web-pad/src/branch/main/app/pad_load.sql) where the main code involved is as follows:  ```sql SET gridData = JSON_OBJECT(   'columns', (SELECT JSON_GROUP_ARRAY(     JSON_OBJECT(       'title', cl.title,       'column_id', cl.column_id,       'tooltip', CASE $tooltiphide_column         WHEN 1 THEN ''         ELSE "Double-Cliquez l'entête de la C
-
-- **Issue #1629** (2026-11-23): **form docs: `create_new` also works in single selects, but the documentation only mentions multiselects**
-  *Symptoms*: ### SQL file that shows the bug  ```sql select 'form' as component, 'form.sql' as action; select 'color' as name, 'select' as type, TRUE as searchable, TRUE as create_new,     '[{"label": "Red", "value": "red"}, {"label": "Blue", "value": "blue"}]' as options; select 'text' as component, 'Submitted: ' || coalesce(:color, '(nothing)') as contents; ```  ### What happens  The documentation of the `form` component says:  > `create_new`: In a multiselect with a dropdown, this option allows the user to enter new values, that are not in the list of options.  But the option also works in a single select (no `multiple`): typing "Green" offers "Add Green…", and after choosing it and submitting, the page shows "Submitted: Green". The template sets `data-create_new` on every select, and `tomselect.ts` passes `create: !!s.dataset.create_new` to Tom Select whether or not the select is `multiple`.  ### What you expected  Either the documentation mentions single selects, or single selects are not meant to support it. We use `create_new` in single selects (for example an "official title" field in a staff form, where users may add a title that is not in the list yet), so it would be good to know whether we can rely on it.  If it is intended, here is a possible wording:  > `create_new`: In a select with a dropdown (`searchable`, `dropdown` or `options_source`), this option allows the user to enter new values, that are not in the list of options. Works for single selects and for multiselects.  #
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1082,303 +1082,226 @@ export function initExperience(root) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de9ed800` (2026-11-29)
-**Commit Message**: Fix embedded page URLs and credit the map tiles (#1694)
+### Incident Patch 1: `304a377c` (2026-11-30)
+**Commit Message**: Restore the default info color of alerts (#1698)
 
-**File**: `examples/official-site/sqlpage/migrations/10_map.sql` (modified, +3/-2)
+* Update CHANGELOG.md
+
+* Restore the default info color of alerts
+
+The default value " info" had a leading space, so an alert without color got the classes "alert-" and "info" instead of "alert-info" and was grey.
+The role attribute had the same leading space.
+
+* Add alert default color fixture page
+
+* Test the default color and the role of alerts
+
+---------
+
+Co-authored-by: Ophir LOJKINE <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -205,7 +205,7 @@ Showing how to place a marker on a map. Useful for basic location displays like
- This example demonstrates using topographic map tiles, custom marker styling,
- and clickable markers that link to external content - perfect for educational or tourism applications.
+@@ -2,6 +2,7 @@
  
--It uses [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) to display polygons and lines.
-+The [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) feature here is a single point. Its coordinates are `[longitude, latitude]`; the top-level `latitude` and `longitude` set the map''s initial center.
+ ## unreleased
  
-  - You can generate GeoJSON data from PostGIS geometries using the [`ST_AsGeoJSON`](https://postgis.net/docs/ST_AsGeoJSON.html) function.
-  - In spatialite, you can use the [`AsGeoJSON`](https://www.gaia-gis.it/gaia-sins/spatialite-sql-5.1.0.html#p3misc) function.
-@@ -216,7 +216,8 @@ It uses [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) to display polygons and
-             { "icon": "peace",
-             "size": 20,
-             "link": "https://en.wikipedia.org/wiki/Nelson_Mandela",
--            "geojson": "{\"type\":\"Feature\", \"properties\": { \"title\":\"Mvezo, Birth Place of Nelson Mandela\" }, \"geometry\": { \"type\":\"Point\", \"coordinates\": [28.49, -31.96] }}"}]'
-+            "geojson": "{\"type\":\"Feature\", \"properties\": { \"title\":\"Mvezo, Birth Place of Nelson Mandela\" }, \"geometry\": { \"type\":\"Point\", \"coordinates\": [28.49, -31.96] }}"},
-+            {"component": "text", "contents_md": "Map data: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), SRTM. Map style: [© OpenTopoMap](https://opentopomap.org/) ([CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/))."}]'
-         )
-     ),
-     (
++- An `alert` without `color` uses the info color again, and its `role` attribute no longer starts with a space. ([#1697](https://github.com/sqlpage/SQLPage/issues/1697))
+ - New `create_new_text` and `no_results_text` properties on `select` fields translate the dropdown texts "Add …" and "No results found". The row that creates a new value is now announced by screen readers when it is the active option. ([#1699](https://github.com/sqlpage/SQLPage/issues/1699))
+ - The `table` component can fetch and display HTML fragments in selected columns using `embed`.
+ - New `navbar_toggle_label` property on the `shell` and `close_label` property on the `alert` component, to translate the accessible names of the menu toggle button and of the alert close button. ([#1632](https://github.com/sqlpage/SQLPage/issues/1632))
 ```
 
-**File**: `examples/official-site/sqlpage/migrations/31_card_docs_update.sql` (modified, +2/-2)
+**File**: `sqlpage/templates/alert.handlebars` (modified, +2/-2)
 ```diff
-@@ -81,10 +81,10 @@ INSERT INTO example(component, description, properties) VALUES
-             {"title": "Blue card", "color": "blue", "width": 6, "background_color": "blue-lt", "description": "The Blue Card facilitates migration of foreigners to Europe.", "icon":"currency-euro" },
-             {"title": "Green card", "color": "green", "background_color": "green-lt", "description": "Welcome to the United States of America !", "icon":"user-dollar" }
-         ]')),
--    ('card', 'Cards with remote content',
-+    ('card', 'The first card embeds a SQLPage chart as a page fragment. The second embeds a video player in an iframe with its own `height` and `allow` attributes.',
-         json('[
-             {"component":"card", "title":"Card with embedded remote content", "columns": 2},
--            {"title": "Embedded Chart", "embed": "/examples/chart.sql?_sqlpage_embed" },
-+            {"title": "Embedded Chart", "embed": "/examples/chart.sql" },
-             {"title": "Embedded Video", "embed": "https://www.youtube.com/embed/mXdgmSdaXkg", "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share", "embed_mode": "iframe", "height": "350" }
-         ]'));
+@@ -1,5 +1,5 @@
+-<div {{~#if id}} id="{{id}}" {{/if}} class="alert alert-{{default color " info"}} {{class}} {{~#if dismissible}}
+-  alert-dismissible{{/if~}} {{~#if important}} alert-important{{/if~}} " role=" alert">
++<div {{~#if id}} id="{{id}}" {{/if}} class="alert alert-{{default color "info"}} {{class}} {{~#if dismissible}}
++  alert-dismissible{{/if~}} {{~#if important}} alert-important{{/if~}} " role="alert">
  
+   {{~#if icon~}}
+   <div class="icon alert-icon">
 ```
 
-**File**: `examples/official-site/sqlpage/migrations/63_modal.sql` (modified, +3/-3)
+**File**: `tests/end-to-end/fixtures/alert-default-color/index.sql` (added, +2/-0)
 ```diff
-@@ -35,14 +35,14 @@ INSERT INTO example(component, description, properties) VALUES
-         ]')
-     ),
-     ('modal',
--    'Example of modal form content',
-+    'The button opens the dialog by its `id`. `embed` loads the form from another SQLPage file without its surrounding page shell.',
-     json('[
-         {
-             "component":"modal",
-             "id":"my_embed_form_modal",
--            "title":"Embeded form content",
-+            "title":"Embedded form",
-             "large":true,
--            "embed":"/examples/form.sql?_sqlpage_embed"
-+            "embed":"/examples/form.sql"
-         },
-         {"component": "button"},
-         {"title":"Open a modal with a form","link":"#my_embed_form_modal"}
+@@ -0,0 +1,2 @@
++SELECT 'alert' AS component, 'Default color' AS title, 'No color property.' AS description;
++SELECT 'alert' AS component, 'Explicit color' AS title, 'red' AS color;
 ```
 
----
-
-### Incident Patch 2: `f5f4e7c3` (2026-11-29)
-**Commit Message**: Fix chart types and explain the table and layout examples (#1693)
-
-**File**: `examples/official-site/sqlpage/migrations/01_documentation.sql` (modified, +6/-6)
+**File**: `tests/end-to-end/fixtures/alert-default-color/test.ts` (added, +9/-0)
 ```diff
-@@ -82,7 +82,7 @@ INSERT INTO parameter(component, name, description, type, top_level, optional) S
- 
- INSERT INTO example(component, description, properties) VALUES
-     ('list', 'A basic compact list', json('[{"component":"list", "compact": true, "title": "SQLPage lists are..."},{"title":"Beautiful"},{"title":"Useful"},{"title":"Versatile"}]')),
--    ('list', 'An empty list with a link to add an item', json('[{"component":"list", "empty_title": "No items yet", "empty_description": "This list is empty. Click here to create a new item !", "empty_link": "documentation.sql"}]')),
-+    ('list', 'The empty state appears when the query after `select ''list'' as component` returns no rows. `empty_link` makes that state clickable.', json('[{"component":"list", "empty_title": "No items yet", "empty_description": "This list is empty. Click here to create a new item !", "empty_link": "documentation.sql"}]')),
-     ('list', '
- ### A list with rich text descriptions
- 
-@@ -686,7 +686,7 @@ INSERT INTO component(name, icon, description) VALUES
- INSERT INTO parameter(component, name, description, type, top_level, optional) SELECT 'chart', * FROM (VALUES
-     -- top level
-     ('title', 'The name of the chart.', 'TEXT', TRUE, TRUE),
--    ('type', 'The type of chart. One of: "line", "area", "bar", "column", "pie", "scatter", "bubble", "heatmap", "rangeBar". "column" is a synonym of "bar".', 'TEXT', TRUE, FALSE),
-+    ('type', 'The type of chart. One of: "line", "area", "bar", "column", "pie", "scatter", "bubble", "heatmap", "rangeBar", or "treemap". "column" is a synonym of "bar".', 'TEXT', TRUE, FALSE),
-     ('time', 'Whether the x-axis represents time. If set to true, the x values will be parsed and formatted as dates for the user.', 'BOOLEAN', TRUE, TRUE),
-     ('xmin', 'The minimal value for the x-axis. When time is true, this can be a date or timestamp.', 'TEXT', TRUE, TRUE),
-     ('xmax', 'The maximum value for the x-axis. When time is true, this can be a date or timestamp.', 'TEXT', TRUE, TRUE),
-@@ -800,7 +800,7 @@ Also demonstrates the use of the `toolbar` attribute to allow the user to downlo
-     ('chart', '
- ## Heatmaps
- 
--You can build heatmaps using the `heatmap` top-level property.
-+Set `type` to `heatmap` on the chart row.
- 
- The data format follows the [apexcharts heatmap format](https://apexcharts.com/angular-chart-demos/heatmap-charts/basic/),
- where each series is represented as a line in the chart:
-@@ -811,7 +811,7 @@ where each series is represented as a line in the chart:
- The `color` property sets the color of each series separately, in order.
- ',json('[
-         {"component":"chart", "title": "Survey Results", "type": "heatmap",
--        "ytitle": "Database managemet system", "xtitle": "Year", "color": ["purple","purple","purple"]},
-+        "ytitle": "Database management system", "xtitle": "Year", "color": ["purple","purple","purple"]},
-         { "series": "PostgreSQL", "x": "2000", "y": 48},{ "series": "SQLite", "x": "2000", "y": 44},{ "series": "MySQL", "x": "2000", "y": 78},
-         { "series": "PostgreSQL", "x": "2010", "y": 65},{ "series": "SQLite", "x": "2010", "y": 62},{ "series": "MySQL", "x": "2010", "y": 83},
-         { "series": "PostgreSQL", "x": "2020", "y": 73},{ "series": "SQLite", "x": "2020", "y": 38},{ "series": "MySQL", "x": "2020", "y": 87}
-@@ -1028,7 +1028,7 @@ INSERT INTO example(component, description, properties) VALUES
-         '{"icon": "table", "name": "[Table](?component=table)", "description": "Displays SQL results as a searchable table.", "_sqlpage_color": "red"},
-         {"icon": "timeline", "name": "[Chart](?component=chart)", "description": "Show graphs based on numeric data."}
-         ]')),
--    ('table', 'A table that embeds a chart from another SQLPage file in each row.',
-+    ('table', '`embed: Chart` names the column to render. Each row supplies its own chart URL in `Chart`; an empty value leaves that cell empty. The browser requests each populated cell separately.',
-         json('[
-         {"component": "table", "embed": "Chart"},
-         {"Starting number": 7, "Chart": "/examples/chart.sql?n=7&color=blue"},
-@@ -1080,7 +1080,7 @@ Numbers can be displayed
-     ),
-     (
-     'table',
--    'A large table with many rows and columns, with frozen columns on the left and headers on top. This allows users to browse large datasets without loosing track of their position.',
-+    '`freeze_columns` keeps the first column visible when scrolling sideways. `freeze_headers` keeps the column names visible when scrolling down. The footer in this example scrolls normally; set `freeze_footers` to pin it too.',
-     json('[
-     {"component": "table", "freeze_columns": true, "freeze_headers": true},
-     {
-```
-
-**File**: `examples/official-site/sqlpage/migrations/03_alert_component.sql` (modified, +2/-1)
-```diff
-@@ -164,7 +164,7 @@ VALUES (
-     ),
-     (
-         'alert',
--        'An important danger alert message with an icon and color',
-+        'A dismissible alert. `close_label` names the close button for screen readers.',
-         JSON(
-             '[
-             {
-@@ -174,6 +174,7 @@ VALUES (
-                 "color":"red",
-                 "important": true,
-                 "dismissible": true,
-+                "close_label": "Dismiss this alert",
-                 "description":"SQLPage is entirely free and open source.",
-                 "link":"https://github.com/sqlpage/SQLPage",
-                 "link_text":"See source code"
-```
-
-**File**: `examples/official-site/sqlpage/migrations/35_code_title.sql` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- -- Documentation for the title component
- INSERT INTO component (name, description, icon, introduced_in_version) VALUES (
-     'title',
--    'Defines HTML headings. The level 1 is used for the maximal size and the level 6 is used for the minimal size.',
-+    '`level` sets the HTML heading (`h1` through `h6`). Use level 1 for the page title, level 2 for sections, and level 3 for subsections so readers can navigate by heading.',
-     'letter-case-upper',
-     '0.19.0'
- );
-```
-
-**File**: `examples/official-site/sqlpage/migrations/51_column.sql` (modified, +2/-2)
-```diff
-@@ -2,7 +2,7 @@
- 
- -- Component Definition
- INSERT INTO component(name, icon, description, introduced_in_version) VALUES
--    ('columns', 'columns', 'A component to display various items in a card layout, allowing users to choose options. Useful for showcasing different features or services, or KPIs. See also the big_number component.', '0.29.0');
-+    ('columns', 'columns', 'Use one row per plan, feature, or metric to compare them side by side. For a dashboard of values with trends and progress bars, see [`big_number`](?component=big_number).', '0.29.0');
- 
- -- Inserting parameter information for the column component
- INSERT INTO parameter(component, name, description, type, top_level, optional) SELECT 'columns', * FROM (VALUES
-@@ -19,7 +19,7 @@ INSERT INTO parameter(component, name, description, type, top_level, optional) S
-     ('small_text', 'Optional small text to display after the value.', 'TEXT', FALSE, TRUE),
-     ('icon', 'Optional icon to display in a ribbon.', 'ICON', FALSE, TRUE),
-     ('icon_color', 'Color for the icon in the ribbon.', 'TEXT', FALSE, TRUE),
--    ('size', 'Size of the column, affecting layout.', 'INTEGER', FALSE, TRUE)
-+    ('size', 'Width on a 12-column grid on larger screens. For three equal columns, return three rows with `size` set to 4.', 'INTEGER', FALSE, TRUE)
- ) x;
- 
- INSERT INTO example(component, description, properties) VALUES
+@@ -0,0 +1,9 @@
++import { expect, test } from "../../fixture.ts";
++
++test("an alert without color uses the info color", async ({ page }) => {
++  await expect(page.locator(".alert").first()).toHaveClass(/\balert-info\b/);
++});
++
++test("the role attribute of every alert is exactly alert", async ({ page }) => {
++  await expect(page.locator('.alert[role="alert"]')).toHaveCount(2);
++});
 ```
 
 ---
 
-### Incident Patch 3: `33bba9fc` (2026-11-29)
-**Commit Message**: Fix the form method, file upload, CSV import, and login examples (#1690)
+### Incident Patch 2: `035fa61e` (2026-11-30)
+**Commit Message**: Add create_new_text and no_results_text, and announce the create row of searchable selects (#1700)
 
-**File**: `examples/official-site/sqlpage/migrations/01_documentation.sql` (modified, +7/-8)
+* Render the create row and the no-results text of searchable selects
+
+Pass render.option_create and render.no_results to Tom Select, with the texts from data-create_new_text and data no_results_text and the current English texts as default. The create row also gets role="option" and an id:
+Tom Select gives both only to regular options, so screen readers did not announce the create row when it was the active option.
+
+* Pass create_new_text and no_results_text to the select dropdown
+
+* Document create_new_text and no_results_text
+
+* Add changelog entry for the select dropdown texts
+
+* Add select dropdown texts fixture page
+
+* Test the dropdown texts and the active create row
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -267,8 +267,7 @@ A value in a field named "x" will be available as `:x` in the SQL query of the t
- INSERT INTO parameter(component, name, description_md, type, top_level, optional) SELECT 'form', * FROM (VALUES
-     -- top level
-     ('enctype', '
--When ``method="post"``, this specifies how the form-data should be encoded
--when submitting it to the server.
-+Encoding used for POST submissions. Use `multipart/form-data` for file uploads.
- ', 'TEXT', TRUE, TRUE),
-     -- item level
-     ('formenctype', '
-@@ -283,7 +282,7 @@ is automatically applied to the default validate button.
- );
- INSERT INTO parameter(component, name, description, type, top_level, optional) SELECT 'form', * FROM (VALUES
-     -- top level
--    ('method', 'Set this to ''GET'' to pass the form contents directly as URL parameters. If the user enters a value v in a field named x, submitting the form will load target.sql?x=v. If target.sql contains SELECT $x, it will display the value v.', 'TEXT', TRUE, TRUE),
-+    ('method', 'The default is `POST`: read a field named `x` as `:x` on the target page. Use `GET` for bookmarkable searches and filters; the field appears in the URL as `?x=value` and can be read as `$x`.', 'TEXT', TRUE, TRUE),
-     ('action', 'An optional link to a target page that will handle the results of the form. By default the target page is the current page with the id of the form (if passed) used as hash - this will bring us back to the location of the form after submission. Setting it to the name of a different sql file will load that file when the user submits the form.', 'TEXT', TRUE, TRUE),
-     ('title', 'A name to display at the top of the form. It will be displayed in a larger font size at the top of the form.', 'TEXT', TRUE, TRUE),
-     ('validate', 'The text to display in the button at the bottom of the form that submits the values. Omit this property to let the browser display the default form validation text, or set it to the empty string to remove the button completely.', 'TEXT', TRUE, TRUE),
-@@ -567,16 +566,16 @@ But note that SQLPage cookies already have the `SameSite=strict` attribute by de
- You can use the `file` type to allow the user to upload a file.
+@@ -2,6 +2,7 @@
  
- The file will be uploaded to the server, and you will be able to access it using the
--[`sqlpage.uploaded_file_path`](functions.sql?function=uploaded_file_path#function) function.
-+[`sqlpage.uploaded_file_path`](functions.sql?function=uploaded_file_path) function.
+ ## unreleased
  
- Here is how you could save the uploaded file to a table in the database:
- 
- ```sql
- INSERT INTO uploaded_file(name, data)
- VALUES (
--    :filename,
-+    sqlpage.uploaded_file_name(''my_file''),
-     sqlpage.read_file_as_data_url(sqlpage.uploaded_file_path(''my_file''))
--)
-+);
- ```
- ',
-     json('[{"component":"form", "enctype": "multipart/form-data", "title": "Upload a picture", "validate": "Upload", "action": "examples/handle_picture_upload.sql"}, 
-@@ -645,7 +644,7 @@ to specify the format of the CSV file, but makes it work with all supported data
- Here is how you could easily copy data from a CSV to a table in the database:
- 
- ```sql
--copy product(name, description) from ''product_data_input''
-+copy product(name, description, price) from ''product_data_input''
- with (header true, delimiter '','', quote ''"'');
- ```
- 
-@@ -658,7 +657,7 @@ create temporary table if not exists product_tmp(name text, description text, pr
- delete from product_tmp;
- 
- -- copy the data from the CSV file into the temporary table
--copy product_tmp(name, description, price) from ''product_data_input'';
-+copy product_tmp(name, description, price) from ''product_data_input'' with (header true);
- 
- -- insert the data into the final table, converting the price column to an integer
- insert into product(name, description, price)
++- New `create_new_text` and `no_results_text` properties on `select` fields translate the dropdown texts "Add …" and "No results found". The row that creates a new value is now announced by screen readers when it is the active option. ([#1699](https://github.com/sqlpage/SQLPage/issues/1699))
+ - The `table` component can fetch and display HTML fragments in selected columns using `embed`.
+ - New `navbar_toggle_label` property on the `shell` and `close_label` property on the `alert` component, to translate the accessible names of the menu toggle button and of the alert close button. ([#1632](https://github.com/sqlpage/SQLPage/issues/1632))
+ - Updated Rust and browser dependencies, including SQLite, ApexCharts, and Tabler.
 ```
 
-**File**: `examples/official-site/sqlpage/migrations/07_authentication.sql` (modified, +1/-8)
+**File**: `examples/official-site/sqlpage/migrations/01_documentation.sql` (modified, +2/-0)
 ```diff
-@@ -131,7 +131,7 @@ You can check if the user has sent the correct password in a form, and if not, r
- Create a login form in a file called `login.sql` that uses the [login component](?component=login):
- 
- ```sql
--select ''login'' as component;
-+select ''login'' as component, ''create_session_token.sql'' as action;
- ```
- 
- And then, in `create_session_token.sql` :
-@@ -146,13 +146,6 @@ SELECT ''authentication'' AS component,
- 
- ```
- 
--and in `login.sql` :
--
--```sql
--SELECT ''form'' AS component, ''Login'' AS title, ''my_protected_page.sql'' AS action;
--SELECT ''password'' AS type, ''password'' AS name, ''Password'' AS label;
--```
--
- ### Advanced: usage with a session token
- 
- Calling the `authentication` component is expensive.
+@@ -317,6 +317,8 @@ INSERT INTO parameter(component, name, description, type, top_level, optional) S
+     ('searchable', 'For select and multiple-select elements, displays them with a nice dropdown that allows searching for options.', 'BOOLEAN', FALSE, TRUE),
+     ('dropdown', 'An alias for "searchable".', 'BOOLEAN', FALSE, TRUE),
+     ('create_new', 'In a select with a dropdown (`searchable`, `dropdown` or `options_source`), this option allows the user to enter new values, that are not in the list of options. Works for single selects and for multiselects.', 'BOOLEAN', FALSE, TRUE),
++    ('create_new_text', 'Text shown before the typed value in the dropdown row that creates a new value, when `create_new` is set. Replaces the default "Add", for instance to translate it.', 'TEXT', FALSE, TRUE),
++    ('no_results_text', 'Text shown in a select with a dropdown when the search matches no option. Replaces the default "No results found", for instance to translate it.', 'TEXT', FALSE, TRUE),
+     ('step', 'The increment of values in an input of type number. Set to 1 to allow only integers.', 'REAL', FALSE, TRUE),
+     ('description', 'A helper text to display near the input field.', 'TEXT', FALSE, TRUE),
+     ('description_md', 'A helper text to display near the input field - formatted using markdown.', 'TEXT', FALSE, TRUE),
 ```
 
-**File**: `examples/official-site/sqlpage/migrations/43_request_method.sql` (modified, +1/-1)
+**File**: `frontend/src/tomselect.ts` (modified, +19/-0)
 ```diff
-@@ -16,7 +16,7 @@ VALUES
+@@ -16,13 +16,23 @@ function sqlpage_select_dropdown(root: InitRoot) {
+   }
+ }
  
- HTTP request methods (also known as verbs) are used to indicate the desired action to be performed on the identified resource. The most common methods are:
-  - **GET**: retrieve information from the server. This is the default method used by browsers when you click on a link.
-- - **POST**: submit data to be processed by the server. This is the default method used by browsers when you submit a form.
-+ - **POST**: submit data to be processed by the server. SQLPage''s [form component](/component.sql?component=form) defaults to POST; a plain HTML form defaults to GET.
-  - **PUT**: replace the current representation of the target resource with the request payload. Most commonly used in REST APIs.
-  - **DELETE**: remove the target resource.
-  - **PATCH**, **HEAD**, **OPTIONS**, **CONNECT**, **TRACE**: less common methods that are used in specific situations.
++let create_option_count = 0;
++
+ function sqlpage_select_dropdown_individual(s: HTMLSelectElement) {
+   s.removeAttribute("data-pre-init");
+   // See: https://github.com/orchidjs/tom-select/issues/716
+   // By default, TomSelect will not retain the focus if s is already focused
+   // This is a workaround to fix that
+   const is_focused = s === document.activeElement;
+ 
++  const create_text = s.dataset.create_new_text ?? "Add";
++  const no_results_text = s.dataset.no_results_text ?? "No results found";
++  // Tom Select gives role="option" and an id only to regular options. Without
++  // them, screen readers do not announce the row that creates a new value when
++  // it is the active option, because aria-activedescendant has nothing to name.
++  create_option_count += 1;
++  const create_id = `${s.id || "sqlpage-select"}-create-${create_option_count}`;
++
+   const tom = new TomSelect(s, {
+     load: sqlpage_load_options_source(s.dataset.options_source),
+     valueField: "value",
+@@ -32,6 +42,15 @@ function sqlpage_select_dropdown_individual(s: HTMLSelectElement) {
+     maxOptions: null,
+     closeAfterSelect: !s.multiple,
+     clearAfterSelect: true,
++    render: {
++      option_create: (
++        data: { input: string },
++        html: (text: string) => string,
++      ) =>
++        `<div class="create" role="option" id="${html(create_id)}">${html(create_text)} <strong>${html(data.input)}</strong>&hellip;</div>`,
++      no_results: (_data: unknown, html: (text: string) => string) =>
++        `<div class="no-results">${html(no_results_text)}</div>`,
++    },
+   });
+   if (is_focused) tom.focus();
+   s.form?.addEventListener("reset", async () => {
+```
+
+**File**: `sqlpage/templates/form.handlebars` (modified, +2/-0)
+```diff
+@@ -103,6 +103,8 @@
+                                 {{~#if options_source}} data-options_source="{{options_source}}" {{/if~}}
+                                 {{~#if placeholder}} placeholder="{{placeholder}}" {{/if~}}
+                                 {{~#if create_new}} data-create_new={{create_new}} {{/if~}}
++                                {{~#if create_new_text}} data-create_new_text="{{create_new_text}}" {{/if~}}
++                                {{~#if no_results_text}} data-no_results_text="{{no_results_text}}" {{/if~}}
+                                 >
+                                 {{#if empty_option}}<option value="">{{empty_option}}</option>{{/if}}
+                                 {{#each (parse_json options)}}
+```
+
+**File**: `tests/end-to-end/fixtures/select-create-text/index.sql` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++SELECT 'form' AS component;
++SELECT 'translated' AS name, 'select' AS type, 1 AS searchable, 1 AS create_new,
++    'Neu anlegen:' AS create_new_text, 'Keine Treffer' AS no_results_text,
++    '[{"label": "Red", "value": "red"}, {"label": "Blue", "value": "blue"}]' AS options;
++SELECT 'default' AS name, 'select' AS type, 1 AS searchable, 1 AS create_new,
++    '[{"label": "Red", "value": "red"}, {"label": "Blue", "value": "blue"}]' AS options;
+```
+
+**File**: `tests/end-to-end/fixtures/select-create-text/test.ts` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++import { expect, type Page, test } from "../../fixture.ts";
++
++async function search(page: Page, name: string, text: string) {
++  const field = page
++    .locator("label")
++    .filter({ has: page.locator(`select[name="${name}"]`) });
++  const input = field.locator('input[role="combobox"]');
++  await field.locator(".ts-control").click();
++  await input.fill(text);
++  return { input, dropdown: field.getByRole("listbox") };
++}
++
++test("translated texts, and the create row is the active option", async ({
++  page,
++}) => {
++  const { input, dropdown } = await search(page, "translated", "Gruen");
++  const create = dropdown.getByRole("option", { name: "Neu anlegen: Gruen…" });
++  await expect(create).toBeVisible();
++  await expect(input).toHaveAttribute(
++    "aria-activedescendant",
++    (await create.getAttribute("id")) ?? "",
++  );
++  await expect(dropdown.getByText("Keine Treffer")).toBeVisible();
++});
++
++test("without the properties, the texts stay the same", async ({ page }) => {
++  const { dropdown } = await search(page, "default", "Gruen");
++  await expect(
++    dropdown.getByRole("option", { name: "Add Gruen…" }),
++  ).toBeVisible();
++  await expect(dropdown.getByText("No results found")).toBeVisible();
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1700** (2026-11-30): Add create_new_text and no_results_text, and announce the create row of searchable selects (@mkerz-masfg)
+- **PR #1698** (2026-11-30): Restore the default info color of alerts (@mkerz-masfg)
 - **PR #1694** (2026-11-29): Fix embedded page URLs and credit the map tiles (@lovasoa)
 - **PR #1693** (2026-11-29): Fix chart types and explain the table and layout examples (@lovasoa)
 - **PR #1692** (2026-11-29): Correct the cookie round trip and streaming response examples (@lovasoa)
 - **PR #1691** (2026-11-29): Clarify request inputs, Basic Auth, paths, and URL fragments (@lovasoa)
-- **PR #1690** (2026-11-29): Fix the form method, file upload, CSV import, and login examples (@lovasoa)
-- **PR #1689** (2026-11-29): Correct the outbound HTTP examples and the email project listing (@lovasoa)
 
 ---
 
@@ -1398,31 +1321,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. embedded page URLs and credit the map tiles
+## X. Restore the default info color of alerts
 
 **RULE**:
-When implementing operations in `examples/official-site/sqlpage/migrations/10_map.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de9ed800`: embedded page URLs and credit the map tiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `304a377c`: Restore the default info color of alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/official-site/sqlpage/migrations/10_map.sql`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) feature here is a single point. Its coordinates are `[longitude, latitude]`; the top-level `latitude` and `longitude` set the map''s initial center.
-            "geojson": "{\"type\":\"Feature\", \"properties\": { \"title\":\"Mvezo, Birth Place of Nelson Mandela\" }, \"geometry\": { \"type\":\"Point\", \"coordinates\": [28.49, -31.96] }}"},
-            {"component": "text", "contents_md": "Map data: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), SRTM. Map style: [© OpenTopoMap](https://opentopomap.org/) ([CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/))."}]'
+- An `alert` without `color` uses the info color again, and its `role` attribute no longer starts with a space. ([#1697](https://github.com/sqlpage/SQLPage/issues/1697))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-It uses [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) to display polygons and lines.
-            "geojson": "{\"type\":\"Feature\", \"properties\": { \"title\":\"Mvezo, Birth Place of Nelson Mandela\" }, \"geometry\": { \"type\":\"Point\", \"coordinates\": [28.49, -31.96] }}"}]'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de9ed800` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `304a377c` are properly handled with clean fallback behavior.

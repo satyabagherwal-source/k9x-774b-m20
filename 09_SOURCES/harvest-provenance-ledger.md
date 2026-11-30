@@ -14666,3 +14666,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-11-30T14:21:42.283Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `53c03a65` | Multi-dimensional audit evidence | 2026-11-30T14:21:52.745Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `014e45d5` | Multi-dimensional audit evidence | 2026-11-30T14:22:00.942Z |
+| `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-11-30T14:31:07.500Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `ad378523` | Multi-dimensional audit evidence | 2026-11-30T14:31:21.286Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `304a377c` | Multi-dimensional audit evidence | 2026-11-30T14:31:23.295Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `4cb8c8ae` | Multi-dimensional audit evidence | 2026-11-30T14:31:25.018Z |

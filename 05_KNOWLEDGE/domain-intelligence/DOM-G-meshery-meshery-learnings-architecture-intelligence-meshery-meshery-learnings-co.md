@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T06:22:13.305Z",
+  "timestamp": "2026-11-30T14:31:30.144Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T06:22:13.305Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T14:31:30.144Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery-meshery-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `c7b96196`  
+> **Source Version**: `ad378523`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T06:22:07.598Z  
+> **Timestamp**: 2026-11-30T14:31:19.998Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T06:22:07.453Z  
+> **Harvest Timestamp**: 2026-11-30T14:31:19.992Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12354 stars
+- **Stars / Engagement**: 12378 stars
 
 ---
 
@@ -832,11 +832,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24529** (2026-11-28): **fix(mesheryctl): allow istio-vet for Istio regardless of adapter location**
-  *Symptoms*: ## Intent  Address review on PR #24529: add a TestValidateMesh case for validate --adapter meshery-istio --spec istio-vet with no positional mesh, so the path where validate's PreRunE derives meshName from --adapter is covered. Uses a new sync.compose.golden fixture with Docker Compose adapter locations, allows that path's two sync requests, and resets meshName between cases. Test-only change.  ## What Changed  - `mesheryctl adapter validate --spec istio-vet` now decides support by checking whether the selected mesh is Istio (case-insensitive). It used to require the adapter URL to equal `meshery-istio:10000`. As a result, istio-vet now works when the Istio adapter runs at `localhost:10000` or behind a Kubernetes service name. Other meshes are still rejected with `only Istio supports istio-vet operation`. - `TestValidateMesh` adds three cases. The first runs istio-vet against an Istio adapter at a non-default location. The second checks that istio-vet is rejected for Linkerd and that no operation request is sent. The third runs `validate --adapter meshery-istio --spec istio-vet` with no positional mesh, so the mesh is resolved from `--adapter`. - To support these cases, the test table gains optional fields for the expected query, adapter and sync-call count. That last case uses a new `sync.compose.golden` fixture with Docker Compose adapter hostnames and expects two sync requests. The test also resets the package-level `meshName` between cases, and the rejection case has a ne
+- **Issue #24722** (2026-11-30): **fix(mesheryctl): reject whitespace-only token names**
+  *Symptoms*: ## Intent  Address pontusringblom's review on mesheryctl system token: document in the create and delete help text that token names are stored and matched exactly as typed including surrounding spaces, report empty or whitespace-only names accurately in the checkTokenName error, and add a regression test proving a whitespace-only token create leaves the meshconfig unchanged.  ## What Changed  - Reject empty and whitespace-only token names, and update the validation error to describe both cases. - Document that create stores token names exactly as typed and delete matches them exactly, including surrounding spaces. - Add regression coverage for blank-name validation and confirm a whitespace-only create leaves the meshconfig unchanged.  ## Risk Assessment  ✅ Low: The change is limited to token-name validation, help text, and executable regression coverage; the behavior matches the stated intent and introduces no material risk.  ## Testing  The focused regression tests passed. Live CLI runs confirmed the updated help and error text, unchanged config after whitespace-only create, and exact preservation and deletion of a name with surrounding spaces. Captured command output and config-state checks in the evidence artifact; no visual artifact applies to this CLI change.  - Live validation: ✅ go - 3 of 3 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | | Run create and delete help; both explain that token names preserve or 
 
-- **Issue #24515** (2026-11-28): **[Docs] Fix typos and table alignment in Providers and Docs Structure guides**
-  *Symptoms*: **Notes for Reviewers**  Fixes typos, phrasing, and a misaligned markdown table row across two documentation pages: - `docs/content/en/reference/extensibility/providers/index.md`:   - `Mehery UI` → `Meshery UI`   - Remove accidental leading spaces before `|/extension/\<your name here>|` in the extension points table   - `1. /logout - invalidating token` → `1. /logout - invalidate token` (consistent with `return valid token` / `return capabilities.json`) - `docs/content/en/project/contributing/contributing-docs-structure.md`:   - `Discoverying` → `Discovering`   - `securing the Meshery` → `securing Meshery`   - `all of Meshery adapters` → `all Meshery adapters`  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Corrected spelling and grammar in the documentation structure and provider extension guides.   * Fixed indentation in the extension-path table.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #24720** (2026-11-30): **[Docs] Fix invalid README markup and accessibility**
+  *Symptoms*: Fixes #24717.  **Notes for Reviewers**  - Repair unclosed/orphaned paragraphs and invalid heading nesting. - Replace invalid image `vertical-align` attributes with CSS and remove the duplicate width attribute. - Correct the Slack icon alt text and grammar.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## Validation - `git diff --check` - Targeted README assertions passed for paragraph balance, duplicate image attributes, invalid alignment attributes, and the reported text fixes.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Refreshed the README’s presentation of feature accordions, the MeshMate community section, badges, and supported platforms; listed platforms and support statuses are unchanged.   * Added a description of dry-run deployments.   * Removed the CLI description from a commented-out section.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,97 +853,274 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7b96196` (2026-11-28)
-**Commit Message**: Merge pull request #24238 from SachinyadavAug20/fix/system-dashboard-args-validation
+### Incident Patch 1: `66792736` (2026-11-30)
+**Commit Message**: Merge pull request #24200 from Swatantra-66/fix/registry-generate-nil-panic
 
-fix(mesheryctl): enforce exact positional argument validation in system dashboard
+[mesheryctl] Prevent nil pointer dereference and silent success in registry generate
 
-**File**: `mesheryctl/internal/cli/root/system/dashboard.go` (modified, +8/-1)
+**File**: `mesheryctl/internal/cli/root/registry/error.go` (modified, +18/-11)
 ```diff
-@@ -63,12 +63,19 @@ func newDashboardOptions() *dashboardOptions {
- 	}
+@@ -24,58 +24,65 @@ var (
+ 	ErrPurgeUnsafePathCode       = "mesheryctl-1252"
+ )
+ 
++func errString(err error) string {
++	if err == nil {
++		return ""
++	}
++	return err.Error()
++}
++
+ func ErrUpdateRegistry(err error, path string) error {
+-	return errors.New(ErrUpdateRegistryCode, errors.Alert, []string{"error updating registry at ", path}, []string{err.Error()}, []string{"Provided spreadsheet ID is incorrect", "Provided credential is incorrect"}, []string{"Ensure correct spreadsheet ID is provided", "Ensure correct credential is used"})
++	return errors.New(ErrUpdateRegistryCode, errors.Alert, []string{"error updating registry at ", path}, []string{errString(err)}, []string{"Provided spreadsheet ID is incorrect", "Provided credential is incorrect"}, []string{"Ensure correct spreadsheet ID is provided", "Ensure correct credential is used"})
  }
  
-+var dashboardUsageMsg = "Usage: mesheryctl system dashboard [flags]\nRun 'mesheryctl system dashboard --help' to see detailed help message"
-+
- var dashboardCmd = &cobra.Command{
- 	Use:   "dashboard",
- 	Short: "Open Meshery UI in browser.",
- 	Long: `Open Meshery UI in browser.
- 	Find more information at: https://docs.meshery.io/reference/mesheryctl/system/dashboard`,
--	Args: cobra.NoArgs,
-+	Args: func(_ *cobra.Command, args []string) error {
-+		if len(args) != 0 {
-+			return utils.ErrInvalidArgument(fmt.Errorf("unexpected argument(s)\n\n%s", dashboardUsageMsg))
-+		}
-+		return nil
-+	},
- 	Example: `
- // Open Meshery UI in browser
- mesheryctl system dashboard
+ func ErrGenerateModel(err error, modelName string) error {
+-	return errors.New(ErrGenerateModelCode, errors.Alert, []string{fmt.Sprintf("error generating model: %s", modelName)}, []string{fmt.Sprintf("Error generating model: %s\n %s", modelName, err.Error())}, []string{"Registrant used for the model is not supported", "Verify the model's source URL.", "Failed to create a local directory in the filesystem for this model."}, []string{"Ensure that each kind of registrant used is a supported kind.", "Ensure correct model source URL is provided and properly formatted.", "Ensure sufficient permissions to allow creation of model directory."})
++	return errors.New(ErrGenerateModelCode, errors.Alert, []string{fmt.Sprintf("error generating model: %s", modelName)}, []string{fmt.Sprintf("Error generating model: %s\n %s", modelName, errString(err))}, []string{"Registrant used for the model is not supported", "Verify the model's source URL.", "Failed to create a local directory in the filesystem for this model."}, []string{"Ensure that each kind of registrant used is a supported kind.", "Ensure correct model source URL is provided and properly formatted.", "Ensure sufficient permissions to allow creation of model directory."})
+ }
+ 
+ func ErrGenerateComponent(err error, modelName, compName string) error {
+-	return errors.New(ErrGenerateComponentCode, errors.Alert, []string{"Error generating component", fmt.Sprintf("component %s of model %s", compName, modelName)}, []string{err.Error()}, []string{}, []string{})
++	return errors.New(ErrGenerateComponentCode, errors.Alert, []string{"Error generating component", fmt.Sprintf("component %s of model %s", compName, modelName)}, []string{errString(err)}, []string{}, []string{})
+ }
+ 
+ func ErrUpdateModel(err error, modelName string) error {
+-	return errors.New(ErrUpdateModelCode, errors.Alert, []string{"error updating model ", modelName}, []string{err.Error()}, []string{"Model does not exist"}, []string{"Ensure existence of model, check for typo in model name"})
++	return errors.New(ErrUpdateModelCode, errors.Alert, []string{"error updating model ", modelName}, []string{errString(err)}, []string{"Model does not exist"}, []string{"Ensure existence of model, check for typo in model name"})
+ }
+ 
+ func ErrUpdateComponent(err error, modelName, compName string) error {
+-	return errors.New(ErrUpdateComponentCode, errors.Alert, []string{fmt.Sprintf("error updating component %s of model %s ", compName, modelName)}, []string{err.Error()}, []string{"Component does not exist", "Component definition is corrupted"}, []string{"Ensure existence of component, check for typo in component name", "Regenerate corrupted component"})
++	return errors.New(ErrUpdateComponentCode, errors.Alert, []string{fmt.Sprintf("error updating component %s of model %s ", compName, modelName)}, []string{errString(err)}, []string{"Component does not exist", "Component definition is corrupted"}, []string{"Ensure existence of component, check for typo in component name", "Regenerate corrupted component"})
+ }
+ 
+ func ErrParsingSheet(err error, obj string) error {
+-	return errors.New(ErrParsingSheetCode, errors.Alert, []string{fmt.Sprintf("error parsing %s sheet", obj)}, []string{fmt.Sprintf("while parsing the %s sheet encountered an error: %s", obj, err)}, []string{"provided sheet id for %s might be incorrect"}, []string{"ensure the sheet id is correct"})
++	return errors.New(ErrParsingSheetCode, errors.Alert, []string{fmt.Sprintf("error parsing %s sheet", obj)}, []string{fmt.Sprintf("while parsing the %s sheet encountered an error: %s", obj, errString(err))}, []string{"provided sheet id for %s might be incorrect"}, []string{"ensure the sheet id is correct"})
+ }
+ 
+ func ErrGenerationTimeout(duration time.Duration) error {
+ 	return errors.New(ErrGenerationTimeoutCode, errors.Alert, []string{fmt.Sprintf("model generation timed out after %v", duration)}, []string{fmt.Sprintf("The model generation process exceeded the maximum allowed time of %v", duration)}, []string{"The model source may be unresponsive", "Network connectivity issues", "Large number of components to generate"}, []string{"Try gen
 ```
 
-**File**: `mesheryctl/internal/cli/root/system/dashboard_test.go` (modified, +44/-0)
+**File**: `mesheryctl/internal/cli/root/registry/error_format_test.go` (modified, +42/-0)
 ```diff
-@@ -2,6 +2,7 @@ package system
+@@ -2,10 +2,12 @@ package registry
  
  import (
  	"errors"
 +	"fmt"
- 	"io"
- 	"net/http"
- 	"net/http/httptest"
-@@ -10,6 +11,7 @@ import (
+ 	"strings"
  	"testing"
  
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+ 	meshkiterrors "github.com/meshery/meshkit/errors"
 +	"github.com/stretchr/testify/assert"
  )
  
- // trackingBody wraps an io.ReadCloser to track when Close is called.
-@@ -136,3 +138,45 @@ func TestOpenMesheryUI(t *testing.T) {
+ // TestErrGenerateComponentFormat is a regression test for issue #22681: the
+@@ -36,3 +38,43 @@ func TestErrGenerateComponentFormat(t *testing.T) {
+ 		t.Errorf("short description %q still contains a literal format verb", sdesc)
+ 	}
+ }
++
++func TestRegistryErrors_NilErrorPanicGuards(t *testing.T) {
++	tests := []struct {
++		name string
++		fn   func() error
++	}{
++		{"ErrUpdateRegistry with nil error", func() error { return ErrUpdateRegistry(nil, "./models") }},
++		{"ErrGenerateModel with nil error", func() error { return ErrGenerateModel(nil, "my-model") }},
++		{"ErrGenerateComponent with nil error", func() error { return ErrGenerateComponent(nil, "my-model", "my-comp") }},
++		{"ErrUpdateModel with nil error", func() error { return ErrUpdateModel(nil, "my-model") }},
++		{"ErrUpdateComponent with nil error", func() error { return ErrUpdateComponent(nil, "my-model", "my-comp") }},
++		{"ErrParsingSheet with nil error", func() error { return ErrParsingSheet(nil, "models") }},
++		{"ErrParsingRelationship with nil error", func() error { return ErrParsingRelationship(nil, "my-model") }},
++		{"ErrPublish with nil error", func() error { return ErrPublish(nil, "website") }},
++		{"ErrModelGenerationFailed with nil error", func() error { return ErrModelGenerationFailed("my-model", nil) }},
++		{"ErrPurgeReadModelsDir with nil error", func() error { return ErrPurgeReadModelsDir(nil, "./models") }},
++		{"ErrPurgeRemove with nil error", func() error { return ErrPurgeRemove(nil, "./models/v1.0.0") }},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			assert.NotPanics(t, func() {
++				err := tt.fn()
++				assert.NotNil(t, err)
++			})
++		})
++	}
++}
++
++func TestErrUpdateRegistry_NilAndCustomErrors(t *testing.T) {
++	// Assert nil error does not panic and returns non-nil error
++	errNil := ErrUpdateRegistry(nil, "./models")
++	assert.NotNil(t, errNil)
++
++	// Assert custom error is captured
++	customErr := fmt.Errorf("request to Google Spreadsheet returned HTTP status 500")
++	errCustom := ErrUpdateRegistry(customErr, "./models")
++	assert.NotNil(t, errCustom)
++	assert.Contains(t, errCustom.Error(), "500")
++}
+```
+
+**File**: `mesheryctl/internal/cli/root/registry/generate.go` (modified, +18/-2)
+```diff
+@@ -203,8 +203,9 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
+ 			}
+ 
+ 			resp, err := srv.Spreadsheets.Get(spreadsheeetID).Fields().Do()
+-			if err != nil || resp.HTTPStatusCode != 200 {
+-				utils.Log.Error(ErrUpdateRegistry(err, outputLocation))
++			if err != nil || resp == nil || resp.HTTPStatusCode != 200 {
++				err = handleSpreadsheetResponseError(resp, err, outputLocation)
++				utils.Log.Error(err)
+ 				return err
+ 			}
+ 			fmt.Println("✅ Connected to spreadsheet successfully")
+@@ -254,6 +255,21 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
+ 	},
+ }
+ 
++// handleSpreadsheetResponseError processes Google Spreadsheet request failures,
++// ensuring non-nil errors, preserving request diagnostics, and wrapping them with ErrUpdateRegistry.
++func handleSpreadsheetResponseError(resp *sheets.Spreadsheet, err error, location string) error {
++	if err == nil {
++		if resp != nil {
++			err = fmt.Errorf("request to Google Spreadsheet returned HTTP status %d", resp.HTTPStatusCode)
++		} else {
++			err = fmt.Errorf("request to Google Spreadsheet returned empty response")
++		}
++	} else if resp != nil && resp.HTTPStatusCode != 0 {
++		err = fmt.Errorf("%w (HTTP status %d)", err, resp.HTTPStatusCode)
++	}
++	return ErrUpdateRegistry(err, location)
++}
++
+ func init() {
+ 	generateCmd.PersistentFlags().StringVar(&spreadsheeetID, "spreadsheet-id", "", "spreadsheet ID for the integration spreadsheet")
+ 	generateCmd.PersistentFlags().StringVar(&spreadsheeetCred, "spreadsheet-cred", "", "base64 encoded credential to download the spreadsheet")
+```
+
+**File**: `mesheryctl/internal/cli/root/registry/generate_test.go` (modified, +100/-0)
+```diff
+@@ -1,13 +1,17 @@
+ package registry
+ 
+ import (
++	"fmt"
+ 	"testing"
+ 	"time"
+ 
++	meshkiterrors "github.com/meshery/meshkit/errors"
+ 	meshkitRegistryUtils "github.com/meshery/meshkit/registry"
++	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+ 	"github.com/spf13/cobra"
+ 	"github.com/spf13/pflag"
+ 	"github.com/stretchr/testify/assert"
++	"google.golang.org/api/sheets/v4"
+ )
+ 
+ // resetGenerateFlags resets all flags to their default values
+@@ -371,3 +375,99 @@ func TestGenerateCmdArgs(t *testing.T) {
  		})
  	}
  }
 +
-+func TestDashboardCmdArgs(t *testing.T) {
-+	expectedUsage := "Usage: mesheryctl system dashboard [flags]\nRun 'mesheryctl system dashboard --help' to see detailed help message"
-+	expectedErr := utils.ErrInvalidArgument(fmt.Errorf("unexpected argument(s)\n\n%s", expectedUsage))
++func TestGenerateCmd_InvalidCredentials(t *testing.T) {
++	prevLog := utils.Log
++	t.Cleanup(func() { utils.Log = prevLog })
++	utils.SetupMeshkitLoggerTesting(t, false)
++
++	origCred := spreadsheeetCred
++	origID := spreadsheeetID
++	origCSVDir := csvDirectory
++	origOutputLocation := outputLocation
++	origRegistryLocation := registryLocation
++	defer func() {
++		spreadsheeetCred = origCred
++		spreadsheeetID = origID
++		csvDirectory = origCSVDir
++		outputLocation = origOutputLocation
++		registryLocation = origRegistryLocation
++	}()
++
++	spreadsheeetCred = "invalid-token"
++	spreadsheeetID = "some-id"
++	csvDirectory = ""
++
++	err := generateCmd.RunE(generateCmd, []string{})
++	assert.Error(t, err, "generateCmd.RunE must return an error when credentials are invalid")
++	assert.Contains(t, err.Error(), "Invalid JWT Token")
++}
++
++func TestHandleSpreadsheetResponseError(t *testing.T) {
++	const testLocation = "./models"
 +
 +	tests := []struct {
-+		Name          string
-+		Args          []string
-+		ExpectError   bool
-+		ExpectedError error
++		name         string
++		resp         *sheets.Spreadsheet
++		err          error
++		expectedCode string
++		containsDiag string
 +	}{
 +		{
-+			Name:        "valid with no positional arguments",
-+			Args:        []string{},
-+			ExpectError: false,
++			name:         "Direct network or request error preserved",
++			resp:         nil,
++			err:          fmt.Errorf("connection refused"),
++			expectedCode: ErrUpdateRegistryCode,
++			containsDiag: "connection refused",
 +		},
 +		{
-+			Name:          "invalid with unexpected positional argument",
-+			Args:          []string{"unexpected-arg"},
-+			ExpectError:   true,
-+			ExpectedError: expectedErr,
++			name: "Non-200 HTTP status code 403 preserved",
++			resp: func() *sheets.Spreadsheet {
++				r := &sheets.Spreadsheet{}
++				r.HTTPStatusCode = 403
++				return r
++			}(),
++			err:          nil,
++			expectedCode: ErrUpdateRegistryCode,
++			containsDiag: "HTTP status 403",
 +		},
 +		{
-+			Name:          "invalid with multiple unexpected positional arguments",
-+			Args:          []string{"arg1", "arg2"},
-+			ExpectError:   true,
-+			ExpectedError: expectedErr,
++			name: "Non-200 HTTP status code 404 preserved",
++			resp: func() *sheets.Spreadsheet {
++				r := &sheets.Spreadsheet{}
++				r.HTTPStatusCode = 404
++				return r
++			}(),
++			err:          nil,
++			expectedCode: ErrUpdateRegistryCode,
++			containsDiag: "HTTP status 404",
++		},
++		{
++			name:         "Nil response with nil error formats empty response diagnostic",
++			resp:         nil,
++			err:          nil,
++			expectedCode: ErrUpdateRegistryCode,
++			containsDiag: "empty response",
++		},
++		{
++			name: "Non-nil error with non-200 HTTP status code appends status",
++			resp: func() *sheets.Spreadsheet {
++				r := &sheets.Spreadsheet{}
++				r.HTTPStatusCode = 404
++				return r
++			}(),
++			err:          fmt.Errorf("spreadsheet not found on remote"),
++			expectedCode: ErrUpdateRegistryCode,
++			containsDiag: "spreadsheet not found on remote (HTTP status 404)",
 +		},
 +	}
 +
 +	for _, tt := range tests {
-+		t.Run(tt.Name, func(t *testing.T) {
-+			err := dashboardCmd.Args(dashboardCmd, tt.Args)
-+			if tt.ExpectError {
-+				assert.Error(t, err)
-+				utils.AssertMeshkitErrorsEqual(t, err, tt.ExpectedError)
-+			} else {
-+				assert.NoError(t, err)
-+			}
++		t.Run(tt.name, func(t *testing.T) {
++			resErr := handleSpreadsheetResponseError(tt.resp, tt.err, testLocation)
++			assert.Error(t, resErr)
++			assert.Equal(t, tt.expectedCode, meshkiterrors.GetCode(resErr))
++			assert.Contains(t, resErr.Error(), tt.containsDiag)
 +		})
 +	}
 +}
@@ -951,295 +1128,394 @@ fix(mesheryctl): enforce exact positional argument validation in system dashboar
 
 ---
 
-### Incident Patch 2: `fa9bf0b7` (2026-11-28)
-**Commit Message**: Merge upstream/master into fix/system-dashboard-args-validation
+### Incident Patch 2: `e707db4f` (2026-11-30)
+**Commit Message**: Merge branch 'master' into fix/registry-generate-nil-panic
 
-Signed-off-by: Sachin Chandra Yadav <[REDACTED_EMAIL]>
-
-**File**: `.github/scripts/fetch_meeting_minutes.sh` (modified, +5/-1)
+**File**: `docs/catalog/deployment/efb9258a-773e-4fce-8f62-a444299eaf1f.md` (added, +21/-0)
 ```diff
-@@ -6,7 +6,11 @@
- set -e
- 
- # DISCOURSE_URL should be provided as an environment variable
--DISCOURSE_URL="${DISCOURSE_URL:-http://discuss.meshery.io/}"
-+DISCOURSE_URL="${DISCOURSE_URL:-https://discuss.meshery.io}"
-+# Strip trailing slashes so path joins never produce double slashes (e.g. //t/...).
-+while [[ "$DISCOURSE_URL" == */ ]]; do
-+    DISCOURSE_URL="${DISCOURSE_URL%/}"
-+done
- TAG="meetings"
- ARCHIVE_DIR=".github/meetings/archive"
- 
-```
-
-**File**: `docs/assets/scss/_root-variables.scss` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
-   // Colors that will not change in the dark mode.
-   --brand-color-primary: #00d3a9;
-   --brand-color-secondary: #00b39f;
--  --brand-color-secondary-50: rbga(0, 179, 159, .5);
-+  --brand-color-secondary-50: rgba(0, 179, 159, 0.5);
-   --color-white: #fff;
-   // #EBC017;
-   // ////////////////////////////////////////////
-```
-
-**File**: `docs/assets/scss/_tabbed-menu.scss` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ section[class*="tabbed"] {
-   gap: 10px;
- 
-   &:hover {
--    color: #888;
-+    color: var(--color-secondary-dark);
-     background-color: var(--brand-color-secondary-50);
-   }
- }
-```
-
-**File**: `docs/catalog/deployment/4c7673f9-d20c-4936-8890-e1fb5dcfc43f.md` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- ---
- layout: item
--name: VoteSecure-Architecture
-+name: VoteSecure-K8s-Architecture
- publishedVersion: 0.0.1
- userId: 14c3375e-e728-4813-a842-bbcc2607d9f8
- userName: whoisphvl
-@@ -15,7 +15,7 @@ patternInfo: |
- patternCaveats: |
-   Configured%20as%20a%20single-tier%20request%20chain%20routing%20frontend%20and%20API%20traffic%20sequentially%20through%20the%20web%20proxy%20service.%20Requires%20valid%20Kubernetes%20Secrets%20for%20database%20credentials%20and%20TLS%20termination%20before%20production%20deployment.
- createdAt: 2026-11-21T02:25:43Z
--permalink: catalog/deployment/votesecure-architecture-4c7673f9-d20c-4936-8890-e1fb5dcfc43f.html
-+permalink: catalog/deployment/votesecure-k8s-architecture-4c7673f9-d20c-4936-8890-e1fb5dcfc43f.html
- URL: 'https://raw.githubusercontent.com/meshery/meshery.io/master/catalog/4c7673f9-d20c-4936-8890-e1fb5dcfc43f/0.0.1/design.yml'
- downloadLink: 4c7673f9-d20c-4936-8890-e1fb5dcfc43f/design.yml
- ---
+@@ -0,0 +1,21 @@
++---
++layout: item
++name: Atharva - WordPress Kubernetes Architecture
++publishedVersion: 0.0.4
++userId: 23499e29-f28a-49a8-a95b-a876859f2b5f
++userName: Atharva Dharmare
++userAvatarURL: https://avatars.githubusercontent.com/u/223110007?v=4
++type: deployment
++compatibility:
++    - kubernetes-secret-generator
++patternId: efb9258a-773e-4fce-8f62-a444299eaf1f
++image: /assets/images/logos/service-mesh-pattern.svg
++patternInfo: |
++  WordPress%20and%20MySQL%20Kubernetes%20architecture%20with%20Ingress%2C%20ConfigMap%2C%20Secret%2C%20PersistentVolumeClaim%2C%20and%20NetworkPolicy.
++patternCaveats: |
++  None.
++createdAt: 2026-11-30T08:05:01Z
++permalink: catalog/deployment/atharva-wordpress-kubernetes-architecture-efb9258a-773e-4fce-8f62-a444299eaf1f.html
++URL: 'https://raw.githubusercontent.com/meshery/meshery.io/master/catalog/efb9258a-773e-4fce-8f62-a444299eaf1f/0.0.4/design.yml'
++downloadLink: efb9258a-773e-4fce-8f62-a444299eaf1f/design.yml
++---
 \ No newline at end of file
 ```
 
-**File**: `docs/content/en/project/contributing/contributing-adapters.md` (modified, +1/-1)
+**File**: `docs/content/en/concepts/architecture/meshsync.md` (modified, +4/-6)
 ```diff
-@@ -7,7 +7,7 @@ categories: [contributing]
+@@ -80,11 +80,9 @@ In operator (broker) mode, MeshSync publishes resource events to the NATS subjec
+ When it starts, MeshSync serves two HTTP endpoints on port `11000`:
  
- Meshery Adapters are the Extension Points in Meshery's architecture. Their design, the process of creating a new adapter is documented in [Extensibility: Meshery Adapters]({{< ref "concepts/architecture/adapters.md" >}}).
+ - `GET /healthz` - liveness; always returns `200` while the process is alive.
+-- `GET /readyz` - readiness; returns `200` once MeshSync has established its connection to the Broker (broker mode), and `503` before that.
+-
+-{{% alert color="info" title="Readiness caveat" %}}
+-`/readyz` reflects that MeshSync has <strong>connected to the Broker</strong>, not that its informer caches have finished syncing. A <code>200</code> from <code>/readyz</code> therefore means "connected", not necessarily "cluster snapshot fully primed".
+-{{% /alert %}}
++- `GET /readyz` - startup readiness; see the
++  [Broker configuration guide]({{< ref "guides/infrastructure-management/configuring-operator-meshsync-broker.md#health-endpoints-and-probes" >}})
++  for its semantics.
  
--With the [Contributing Overview]({{< ref "project/contributing/_index.md" >}}) in mind, understand that development follows the usual fork-and-pull request workflow described here, see also GitHub Process. On forking GitHub deactivates all workflows. It is safe and good practice to activate them such that the code is validated on each push. This requires that branches filter for “on push” is set to ‘**’ to be triggered also on branches containing ‘/’  in their name.  The actions are parameterized using secrets (see Build & Release Strategy). The Docker image is only built and pushed to Docker Hub if a tag is pushed and the corresponding authentication information is configured.
-+With the [Contributing Overview]({{< ref "project/contributing/_index.md" >}}) in mind, understand that development follows the usual fork-and-pull request workflow described here, see also GitHub Process. On forking, GitHub deactivates all workflows. It is safe and good practice to activate them such that the code is validated on each push. This requires that branches filter for “on push” is set to ‘**’ to be triggered also on branches containing ‘/’  in their name.  The actions are parameterized using secrets (see Build & Release Strategy). The Docker image is only built and pushed to Docker Hub if a tag is pushed and the corresponding authentication information is configured.
+ # Scalability and Performance
  
- Each commit has to be signed off, see [Contributing Overview]({{< ref "project/contributing/_index.md" >}}).
+@@ -164,7 +162,7 @@ kubectl -n meshery rollout status deploy/meshery-meshsync
+ ```bash
+ kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000 &
+ curl -sS http://127.0.0.1:11000/healthz   # liveness: "ok"
+-curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz   # 200 once connected to Broker
++curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz   # 200 after initial Broker connection
+ ```
  
+ **Verify which Broker MeshSync is connected to:**
 ```
 
-**File**: `docs/content/en/project/contributing/contributing-docs-structure.md` (modified, +3/-3)
+**File**: `docs/content/en/guides/configuration-management/importing-models/index.md` (modified, +1/-1)
 ```diff
-@@ -77,7 +77,7 @@ A task page shows how to do a **single** thing, typically by giving a short sequ
+@@ -41,4 +41,4 @@ A URL must point at the file itself, not at a web page that shows it.
+     - **CSV Import**: step through uploading the model, component, and relationship CSV files. Each step offers a template to download.
+ 4. Click **Import**. The model appears in the **Models** list.
  
- - **Task Guides:** Step-by-step instructions for common tasks (deploying applications, managing resources).
- - **Configuration Management:** Designing infrastructure, managing configuration files.
--- **Lifecycle Management:** Discoverying, registering, configuring infrastructure
-+- **Lifecycle Management:** Discovering, registering, configuring infrastructure
-   - Discovery (MeshSync): Greenfield/Brownfield scenarios.
-   - Managing Connections: Registering, updating, and deleting connections.
-   - Managing Credentials: Registering, updating, and deleting credentials.
-@@ -90,7 +90,7 @@ Designed for platform engineers, operators, DevOps, and other advanced users who
- 
- - **Performance Optimization:** Resource usage analysis, profiling tools, tuning techniques.
- - **GitOps / DevOps & CI/CD**: Integrating Meshery with continuous integration and deployment pipelines.  
--- **Best Practices:** Recommendations for securing the Meshery, monitoring performance, managing versions.
-+- **Best Practices:** Recommendations for securing Meshery, monitoring performance, managing versions.
- - **Advanced Concepts:** Advanced Meshery concepts, features, and capabilities.
- - **Air-gapped Environments:** Deploying Meshery in air-gapped environments.
- - **Troubleshooting Guides:** Common errors, debugging, tips.  
-@@ -109,7 +109,7 @@ Meshery’s extensibility allows for seamless integration with existing systems
-   - **APIs:** Simple summary of Meshery's APIs.
-   - **Extension Points:** Providers, plugins, adapters, modules.
- - **Integrations:** Meshery Models. Integrating Meshery with different infrastructure and systems.
--- **Extensions:** List of all of Meshery adapters, plugins, and modules for different extension points.
-+- **Extensions:** List of all Meshery adapters, plugins, and modules for different extension points.
-   - **Adapters:** Integrating Meshery with different infrastructure and extended capabilities.
-   - **Plugins:** Extended capabilities for Meshery.
-   - **Remote Providers:** Remote providers for additional functionality.
+-<a href="./images/ImportModel.gif"><img alt="Import-Model" style="width:500px;height:auto;" src="./images/ImportModel.gif" /></a>
++<a href="./images/ImportModel.gif"><img alt="Import-Model" style="width:100%;max-width:600px;height:auto;" src="./images/ImportModel.gif" /></a>
 ```
 
-**File**: `docs/content/en/project/contributing/meshery-windows/index.md` (modified, +1/-1)
+**File**: `docs/content/en/guides/infrastructure-management/configuring-operator-meshsync-broker.md` (modified, +14/-4)
 ```diff
-@@ -178,7 +178,7 @@ You are now ready to [contribute]({{< ref "project/contributing/_index.md" >}})
+@@ -241,23 +241,33 @@ The `MeshSync` resource's `status` reports where MeshSync is publishing (`publis
+ MeshSync serves two HTTP endpoints on port `11000` from the moment the process starts:
  
- ## Using Hyper-V to install a linux VM
+ - `GET /healthz` - liveness. Returns `200` while the process is alive, even before (or without) a Broker connection.
+-- `GET /readyz` - readiness. Returns `503` until MeshSync has established its Broker connection, then `200`.
++- `GET /readyz` - startup readiness; see below for its semantics.
  
--Here is a link to install linux VM using Hyper-V: [https://wiki.ubuntu.com/Hyper-V](https://wiki.ubuntu.com/Hyper-V)
-+Here is a link to create a virtual machine using Hyper-V: [Create a virtual machine in Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-machine-in-hyper-v). Create a **Generation 2** VM, attach your Linux ISO at the **Installation Options** step, and, before its first boot, select **Microsoft UEFI Certificate Authority** as the Secure Boot template so the Linux installer can start.
+ ```bash
+ kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000 &
+ curl -sS http://127.0.0.1:11000/healthz
+ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz
+ ```
  
+-`/readyz` means "connected to the Broker", not "informer caches fully primed". Right after a restart, MeshSync can be ready while its cluster snapshot is still filling in.
++`/readyz` means "initial Broker connection established", not "currently
++connected to the Broker" or "informer caches fully primed". After the initial
++connection, NATS reconnects are handled independently. Use the connection's
++**Diagnostics** section and MeshSync/Meshery Server logs to check current
++Broker connectivity.
  
- ## Get the code
+ The operator-managed Deployment currently ships an exec-based liveness probe (it periodically runs `./meshery-meshsync -h`) and intentionally no readiness probe, since no Kubernetes Service routes traffic to MeshSync. If you run MeshSync under your own management (outside the Operator), wire HTTP probes to port `11000`: `/healthz` for liveness and, if you want Broker-connection state surfaced in pod conditions, `/readyz` for readiness.
+ 
+ The port is fixed at `11000` and is not configurable.
+ 
+ ### Broker connectivity at startup
+ 
+-Before opening its NATS connection, MeshSync verifies the Broker is reachable by polling the Broker's HTTP monitoring endpoint, `http://<broker-host>:8222/connz`, once per second for up to 5 minutes (each probe times out after 5 seconds). While this retry loop runs, `/readyz` reports `503`. If the Broker never becomes reachable, MeshSync exits with an error; in operator mode, Kubernetes restarts the pod with backoff, so a Broker that comes up late is tolerated.
++Before opening its NATS connection, MeshSync verifies the Broker is reachable
++by polling its HTTP monitoring endpoint,
++`http://<broker-host>:8222/connz`, once per second for up to 5 minutes (each
++probe times out after 5 seconds). While this initial retry loop runs, `/readyz`
++reports `503`. If the Broker never becomes reachable, MeshSync exits with an
++error; in operator mode, Kubernetes restarts the pod with backoff, so a Broker
++that comes up late is tolerated.
+ 
+ After a successful connection, reconnection is handled by the NATS client automatically (2-second reconnect intervals, up to 60 attempts). None of these timings are configurable.
+ 
+@@ -378,7 +388,7 @@ mesheryctl system check --operator
+ kubectl -n meshery get broker meshery-broker -o jsonpath='{.status.conditions}{"\n"}'
+ kubectl -n meshery get meshsync meshery-meshsync -o jsonpath='{.status.conditions}{"\n"}'
+ 
+-# MeshSync readiness (connected to Broker)
++# MeshSync startup readiness (after initial Broker connection)
+ kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000 &
+ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz
+ ```
 ```
 
-**File**: `docs/content/en/reference/extensibility/providers/index.md` (modified, +3/-3)
+**File**: `docs/content/en/guides/troubleshooting/meshery-operator-meshsync.md` (modified, +54/-2)
 ```diff
-@@ -326,13 +326,13 @@ Interwoven into Meshery’s web-based user interface are a variety of extension
- |navigator |Menu Items   |This is supposed to be a full page extension which will get a dedicated endpoint in the meshery UI. And will be listed in the meshery UI’s navigator/sidebar. Menu items may refer to full page extensions.   |
- |userPrefs   |Single Component   |This is supposed to be remote react components which will get placed in a pre-existing page and will not have a dedicated endpoint. As of now, the only place where this extension can be loaded is the “User Preference” section under meshery settings.   |
- |account   |Full Page   |Remote Reactjs components (or other) are placed in a pre-existing page and will have dedicated endpoint: `/extension/account`.   |
--|collaborator |Single Component|This is supposed to be remote react components which will get placed in a pre-existing page and will not have a dedicated endpoint. Currently, placed at the Header component of Mehery UI. Its work is to show active Meshery users under the same remote provider.|
--  |/extension/\<your name here>|Full Page|The Provider package is unzipped into Meshery server filesystem under `~/.meshery/provider/<provider-name>/<package-version>`.|
-+|collaborator |Single Component|This is supposed to be remote react components which will get placed in a pre-existing page and will not have a dedicated endpoint. Currently, placed at the Header component of Meshery UI. Its work is to show active Meshery users under the same remote provider.|
-+|/extension/\<your name here>|Full Page|The Provider package is unzipped into Meshery server filesystem under `~/.meshery/provider/<provider-name>/<package-version>`.|
+@@ -88,6 +88,56 @@ Some common failure situations that Meshery users might face are described below
+       - The Meshery Database is stale. Meshery Server's database is a cache of cluster state, and you can reset it from Meshery UI.
+       - MeshSync and Broker are orphaned: Meshery Operator is gone, but MeshSync and Broker are still running.
+       - **Broker unreachable / not authenticated (out-of-cluster Meshery):** the Broker is `ClusterIP`-only and unreachable, or Meshery is not presenting the NATS token. See [Out-of-Cluster Deployment](#out-of-cluster-deployment); the connection's [Diagnostics](#diagnostics-in-the-connection-detail-view) will report `broker_unreachable` with remediation.
++
++1. **Situation:** A MeshSync flush/resync operation fails because the Broker is
++   disconnected, or resources do not reappear after a successful flush.
++   1. **Probable causes:**
++      - The MeshSync handler is unavailable or the Broker is disconnected, so
++        Meshery Server cannot publish the resync request. In this case, the
++        cache is not flushed.
++      - A resync request was published and the cache flush succeeded, but
++        resources have not yet repopulated. Allow discovery time to complete
++        before triggering another resync.
++   2. **Diagnostics:**
++      - Open the Kubernetes connection's **Diagnostics** section in Meshery UI
++        and check the Operator, MeshSync, and Broker connectivity status.
++
++      - Inspect MeshSync logs:
++
++        ```bash
++        kubectl -n meshery logs deploy/meshery-meshsync
++        ```
++
++      - Check MeshSync startup readiness with `/readyz` (see the
++        [Broker configuration guide]({{< ref "guides/infrastructure-management/configuring-operator-meshsync-broker.md#health-endpoints-and-probes" >}})).
++        For current connectivity, check the connection's **Diagnostics**
++        section in Meshery and inspect MeshSync and Meshery Server logs:
++
++        ```bash
++        kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000
++        curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz
++        ```
++
++      - Inspect Meshery Server logs for Broker disconnection or resync
++        publication errors.
++
++   3. **Remediation and verification:**
++      - Restore Broker connectivity. For out-of-cluster deployments, verify
++        Broker reachability and NATS authentication as described in
++        [Out-of-Cluster Deployment](#out-of-cluster-deployment).
++      - Confirm current MeshSync and Broker connectivity in the connection's
++        **Diagnostics** section.
++      - If a previous flush succeeded but resources remain absent after
++        allowing discovery time, trigger a fresh discovery by restarting
++        MeshSync:
++
++        ```bash
++        kubectl -n meshery rollout restart deploy/meshery-meshsync
++        ```
++
++      - Allow discovery time to complete, then verify that cluster resources
++        reappear in Meshery.
++
+ 1. **Situation:** The `meshery-nats` (Broker) pod is in `CrashLoopBackOff` and never becomes ready.
+    1. **Probable cause:** Some Meshery Operator versions inject the NATS token into `nats.conf` **unquoted** (`token: $NATS_TOKEN`). When the generated token happens to look like a number, the NATS config parser rejects it and the pod crash-loops. Confirm with `kubectl logs -n meshery meshery-nats-0 -c nats` (look for a `variable reference for 'NATS_TOKEN' ... could not be parsed` error). The fix belongs in the Operator (quote it: `token: "$NATS_TOKEN"`); redeploying often generates a token that parses.
+ 1. **Situation:** The `meshery-operator` pod never becomes ready after connecting a cluster. Its `kube-rbac-proxy` container is in `ImagePullBackOff`, and/or its `manager` container crash-loops with `open /tmp/k8s-webhook-server/serving-certs/tls.crt: no such file or directory`.
+@@ -291,11 +341,13 @@ kubectl -n meshery set env deploy/meshery-meshsync DEBUG=true
+ ```bash
+ kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000 &
+ curl -sS http://127.0.0.1:11000/healthz    # liveness
+-curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz   # 200 == connected to Broker
++curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz
+ ```
  
- Remote Providers must fulfill the following endpoints:
+ {{% alert color="info" title="What readiness does and does not mean" %}}
+-<code>/readyz</code> returns <code>200</code> once MeshSync has connected to the Broker, <strong>not</strong> once its informer caches have finished priming. Immediately after a (re)start MeshSync may report ready while its cluster snapshot is still filling in. If Meshery shows a partial cluster right after a restart, give discovery a moment or trigger a fresh discovery with <code>kubectl -n meshery rollout restart deploy/meshery-meshsync</code>.
++For `/readyz` semantics and how to check current Broker connectivity, see the
++[Broker configuration guide]({{< ref "guides/infrastructure-management/configuring-operator-meshsync-broker.md#health
+```
+
+**File**: `docs/content/en/project/contributing/contributing-controllers-config.md` (modified, +10/-7)
+```diff
+@@ -419,11 +419,13 @@ rules govern it:
+   (`server/models/broker_supervisor.go`). Once the connection has been down for
+   `brokerStaleAfter` it re-reads the endpoint and token, and when either changed
+   it rebuilds the handler in place under `meshsyncMutex` with the inputs the
+-  original was built from, and stops the old one only once the replacement is
+-  attached; a rebuild that attaches nothing keeps the old handler and its
+-  supervisor, which retries on the next tick. A merely-down Broker (same
+-  endpoint and token), a token not provisioned yet, an endpoint that cannot be
+-  resolved (even alongside a new token), and a live connection are left alone.
++  original was built from, and stops the old one only once the replacement
++  reports `IsConnected()` after re-acquiring `meshsyncMutex`; a rebuild that
++  attaches nothing or whose replacement is disconnected at that recheck rolls
++  back to the old handler and its supervisor, which retries on the next tick.
++  A merely-down Broker (same endpoint and token), a token not provisioned yet,
++  an endpoint that cannot be resolved (even alongside a new token), and a live
++  connection are left alone.
+   A changed endpoint counts only if it answers a TCP dial (`brokerReachable`):
+   `GetPublicEndpoint` returns the first published candidate that answers and
+   falls back to the internal one when none does, so a down Broker reached
+@@ -605,8 +607,9 @@ Unit coverage that exists today:
+   rebuild (merely down, live connection, token not provisioned, no endpoint),
+   the outage clock resetting on reconnect, a removed handler ending its
+   supervisor, the real ticker driving a rebuild, a failed rebuild keeping the
+-  old handler and retrying, and a handler that fails to start closing its
+-  broker connection.
++  old handler and retrying, the live `IsConnected()` check deciding whether to
++  accept or roll back a replacement after re-acquiring `meshsyncMutex`, and a
++  handler that fails to start closing its broker connection.
+ - `server/models/operator_chart_version_test.go` - `operator.version` selecting
+   the operator Helm chart version, the layering it resolves through, and the
+   cases where a chart-version reconcile must not touch the cluster.
+```
+
+**File**: `docs/content/en/reference/mesheryctl/environment/list.md` (modified, +16/-5)
+```diff
+@@ -67,15 +67,26 @@ mesheryctl environment list --orgId [orgId] --pagesize [pagesize]
+ </div>
+ </pre> 
  
- 1. `/login` - return valid token
--1. `/logout` - invalidating token
-+1. `/logout` - invalidate token
- 1. `/capabilities` - return capabilities.json
++List environments as JSON for use in scripts
++<pre class='codeblock-pre'>
++<div class='codeblock'>
++<div class='clipboardjs'>
++mesheryctl environment list --orgId [orgId] --output-format json
++
++</div>
++</div>
++</pre> 
++
+ ## Options
  
- ## UI Extension Points
+ <pre class='codeblock-pre'>
+ <div class='codeblock'>
+-  -c, --count          (optional) Display count only
+-  -h, --help           help for list
+-      --orgId string   Organization ID
+-      --page int       (optional) Page number of paginated results (default 1)
+-      --pagesize int   (optional) Number of results per page (default 10)
++  -c, --count                  (optional) Display count only
++  -h, --help                   help for list
++      --orgId string           Organization ID
++  -o, --output-format string   (optional) format to display in [table|json|yaml] (default "table")
++      --page int               (optional) Page number of paginated results (default 1)
++      --pagesize int           (optional) Number of results per page (default 10)
+ 
+ </div>
+ </pre>
+```
+
+**File**: `docs/data/catalog/efb9258a-773e-4fce-8f62-a444299eaf1f/0.0.4/artifacthub-pkg.yml` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++version: 0.0.4
++name: atharva---wordpress-kubernetes-architecture
++displayName: Atharva - WordPress Kubernetes Architecture
++createdAt: "2026-11-30T08:05:01Z"
++description: WordPress and MySQL Kubernetes architecture with Ingress, ConfigMap, Secret, PersistentVolumeClaim, and NetworkPolicy.
++logoURL: https://raw.githubusercontent.com/meshery/meshery.io/0b8585231c6e2b3251d38f749259360491c9ee6b/assets/images/brand/meshery-logo.svg
++license: Apache-2.0
++homeURL: https://docs.meshery.io/concepts/logical/designs
++links:
++    - name: download
++      url: ../../catalog/efb9258a-773e-4fce-8f62-a444299eaf1f/0.0.4/design.yml
++    - name: Meshery Catalog
++      url: https://meshery.io/catalog
++readme: "None. \n ##h4 Caveats and Consideration \n"
++install: mesheryctl design import -f
++provider:
++    name: 23499e29-f28a-49a8-a95b-a876859f2b5f
++screenshots:
++    - title: Meshery Project
++      url: https://raw.githubusercontent.com/meshery/meshery.io/master/assets/images/logos/meshery-gradient.png
 ```
 
 ---
 
-### Incident Patch 3: `57daf4c8` (2026-11-28)
-**Commit Message**: Merge pull request #24499 from SachinyadavAug20/fix/24498-design-import-args-validation
+### Incident Patch 3: `f345aabf` (2026-11-30)
+**Commit Message**: fix(mesheryctl): clarify token name storage and error text
 
-fix(mesheryctl): reject positional arguments and trim file flag in design import
+Document that token names are stored and matched exactly as typed, including
+surrounding spaces, and report empty/whitespace-only names in the validation
+error. Add a regression test proving a whitespace-only create leaves the
+meshconfig untouched.
 
-**File**: `mesheryctl/internal/cli/root/design/import.go` (modified, +5/-0)
+Addresses review feedback on #24722.
+
+Signed-off-by: sapnasingh4852-source <[REDACTED_EMAIL]>
+
+**File**: `mesheryctl/internal/cli/root/system/token.go` (modified, +3/-3)
 ```diff
-@@ -23,6 +23,7 @@ import (
- 	"os"
- 	"path"
- 	"path/filepath"
-+	"strings"
- 
- 	"github.com/meshery/meshery/mesheryctl/internal/cli/root/config"
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
-@@ -60,6 +61,10 @@ mesheryctl design import -f design.yml -s "Kubernetes Manifest" -n design-name
+@@ -55,7 +55,7 @@ var tokenCmd = &cobra.Command{
+ func checkTokenName(n int) cobra.PositionalArgs {
+ 	return func(cmd *cobra.Command, args []string) error {
+ 		if len(args) != n || strings.TrimSpace(args[0]) == "" {
+-			return fmt.Errorf("token name is required in command, accepts %d arg(s), received %d or empty string", n, len(args))
++			return fmt.Errorf("token name is required in command, accepts %d arg(s), received %d or empty/whitespace-only string", n, len(args))
+ 		}
+ 		return nil
+ 	}
+@@ -64,7 +64,7 @@ func checkTokenName(n int) cobra.PositionalArgs {
+ var createTokenCmd = &cobra.Command{
+ 	Use:   "create <token-name>",
+ 	Short: "Create a token in your meshconfig",
+-	Long: `Create the token with provided token name (optionally token path) to your meshconfig tokens. The token name must not be empty or contain only whitespace.
++	Long: `Create the token with provided token name (optionally token path) to your meshconfig tokens. The token name must not be empty or contain only whitespace, and it is stored exactly as typed, so surrounding spaces become part of the name.
+ 	Find more information at: https://docs.meshery.io/reference/mesheryctl/system/token/create`,
+ 	Example: `
+ mesheryctl system token create my-token -f [token-path]
+@@ -102,7 +102,7 @@ mesheryctl system token create my-token -f [token-path] --set
+ var deleteTokenCmd = &cobra.Command{
+ 	Use:   "delete <token-name>",
+ 	Short: "Delete a token from your meshconfig",
+-	Long:  "Delete the token with provided token name from your meshconfig tokens. The token name must not be empty or contain only whitespace. A token that a context still uses cannot be deleted; set another token on that context first.",
++	Long:  "Delete the token with provided token name from your meshconfig tokens. The token name must not be empty or contain only whitespace, and it is matched exactly as stored, including surrounding spaces. A token that a context still uses cannot be deleted; set another token on that context first.",
+ 	Example: `
+ mesheryctl system token delete my-token
  	`,
- 	Args: func(_ *cobra.Command, args []string) error {
- 		const errMsg = "Usage: mesheryctl design import -f [file/URL] -s [source-type] -n [name]\n"
-+		if len(args) != 0 {
-+			return utils.ErrInvalidArgument(fmt.Errorf("design import does not accept positional arguments\n\n%s", errMsg))
-+		}
-+		file = strings.TrimSpace(file)
- 		if file == "" {
- 			utils.Log.Debug("File path not provided\n" + errMsg)
- 			return ErrDesignFileNotProvided()
 ```
 
-**File**: `mesheryctl/internal/cli/root/design/import_test.go` (modified, +67/-4)
+**File**: `mesheryctl/internal/cli/root/system/token_test.go` (modified, +38/-0)
 ```diff
-@@ -2,6 +2,7 @@ package design
- 
- import (
- 	"encoding/json"
-+	"fmt"
- 	"io"
- 	"net/http"
- 	"path/filepath"
-@@ -24,9 +25,10 @@ import (
- // assertions below fail if that error identity regresses.
- func Test_designImport_FlagValidation(t *testing.T) {
- 	tests := []struct {
--		name string
--		run  func(t *testing.T) error
--		want error
-+		name       string
-+		run        func(t *testing.T) error
-+		want       error
-+		wantSubstr string
- 	}{
- 		{
- 			name: "given invalid source type when design import then error is thrown",
-@@ -50,6 +52,57 @@ func Test_designImport_FlagValidation(t *testing.T) {
- 			},
- 			want: ErrDesignFileNotProvided(),
- 		},
-+		{
-+			name: "given whitespace file flag when design import then error is thrown",
-+			run: func(t *testing.T) error {
-+				previous := file
-+				file = "   "
-+				t.Cleanup(func() { file = previous })
-+
-+				return importCmd.Args(importCmd, nil)
-+			},
-+			want: ErrDesignFileNotProvided(),
-+		},
-+		{
-+			name: "given unexpected positional argument when design import then error is thrown",
-+			run: func(t *testing.T) error {
-+				previous := file
-+				file = "design.yaml"
-+				t.Cleanup(func() { file = previous })
-+
-+				return importCmd.Args(importCmd, []string{"unexpected-arg"})
-+			},
-+			wantSubstr: "design import does not accept positional arguments",
-+		},
-+		{
-+			name: "given multiple unexpected positional arguments when design import then error is thrown",
-+			run: func(t *testing.T) error {
-+				previous := file
-+				file = "design.yaml"
-+				t.Cleanup(func() { file = previous })
-+
-+				return importCmd.Args(importCmd, []string{"arg1", "arg2"})
-+			},
-+			wantSubstr: "design import does not accept positional arguments",
-+		},
-+		{
-+			name: "given valid file with surrounding whitespace when design import then whitespace is trimmed and succeeds",
-+			run: func(t *testing.T) error {
-+				previous := file
-+				file = "  design.yaml  "
-+				t.Cleanup(func() { file = previous })
-+
-+				err := importCmd.Args(importCmd, nil)
-+				if err != nil {
-+					return err
-+				}
-+				if file != "design.yaml" {
-+					return fmt.Errorf("expected trimmed file 'design.yaml', got %q", file)
-+				}
-+				return nil
-+			},
-+			want: nil,
-+		},
+@@ -45,6 +45,44 @@ func TestCheckTokenNameRejectsBlankName(t *testing.T) {
  	}
+ }
  
- 	for _, tt := range tests {
-@@ -59,8 +112,18 @@ func Test_designImport_FlagValidation(t *testing.T) {
- 			_ = utils.SetupMeshkitLoggerTesting(t, false)
- 
- 			err := tt.run(t)
-+			if tt.want == nil && tt.wantSubstr == "" {
-+				if err != nil {
-+					t.Fatalf("expected nil error, got %v", err)
-+				}
-+				return
-+			}
- 			if err == nil {
--				t.Fatalf("expected error %v, got nil", tt.want)
-+				t.Fatalf("expected error, got nil")
-+			}
-+			if tt.wantSubstr != "" {
-+				assert.Contains(t, err.Error(), tt.wantSubstr)
-+				return
- 			}
- 			if err.Error() != tt.want.Error() {
- 				t.Fatalf("error mismatch\n got: %v\nwant: %v", err, tt.want)
++func TestTokenCreateWhitespaceNameLeavesConfigUnchanged(t *testing.T) {
++	configPath := filepath.Join(t.TempDir(), "config.yaml")
++	original := `contexts:
++  local:
++    endpoint: http://localhost:9081
++    token: default
++current-context: local
++tokens:
++  - location: auth.json
++    name: default
++`
++	if err := os.WriteFile(configPath, []byte(original), 0o644); err != nil {
++		t.Fatal(err)
++	}
++
++	originalCfgFile := utils.CfgFile
++	originalDefaultConfigPath := utils.DefaultConfigPath
++	t.Cleanup(func() {
++		utils.CfgFile = originalCfgFile
++		utils.DefaultConfigPath = originalDefaultConfigPath
++		viper.Reset()
++		BreakupFunc()
++	})
++
++	utils.SetupCustomContextEnv(t, configPath)
++
++	b := utils.SetupMeshkitLoggerTesting(t, false)
++	SystemCmd.SetOut(b)
++	SystemCmd.SetArgs([]string{"token", "create", "   "})
++	err := SystemCmd.Execute()
++	require.Error(t, err)
++	assert.Contains(t, err.Error(), "token name is required")
++
++	after, readErr := os.ReadFile(configPath)
++	require.NoError(t, readErr)
++	assert.Equal(t, original, string(after), "whitespace-only create must leave the meshconfig unchanged")
++}
++
+ func TestTokenCreateCmd(t *testing.T) {
+ 	// get current directory
+ 	_, filename, _, ok := runtime.Caller(0)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24529** (2026-11-28): fix(mesheryctl): allow istio-vet for Istio regardless of adapter location (@dhruvdumra)
-- **PR #24515** (2026-11-28): [Docs] Fix typos and table alignment in Providers and Docs Structure guides (@ag6393163475-lab)
-- **PR #24514** (2026-11-27): [Docs] Trim whitespace in docs search query before loading search index (@ag6393163475-lab)
-- **PR #24508** (closed): fix(server): use rune-safe truncation in getFirst42Chars (@sapnasingh4852-source)
-- **PR #24507** (closed): fix(mesheryctl): standardise timestamp format in org/env/workspace list (@sapnasingh4852-source)
-- **PR #24504** (2026-11-28): [CI] Default DISCOURSE_URL to HTTPS and strip trailing slashes in fetch_meeting_minutes.sh (@ag6393163475-lab)
+- **PR #24722** (2026-11-30): fix(mesheryctl): reject whitespace-only token names (@sapnasingh4852-source)
+- **PR #24720** (2026-11-30): [Docs] Fix invalid README markup and accessibility (@AtharvaKulkarniIT)
+- **PR #24718** (closed): [Server] Prevent embedded MeshSync restart from reattaching handlers during Kubernetes disconnect (@Prakhar1Ojha)
+- **PR #24710** (closed): [Server] Add pageSize forwarding tests and handlers for nested Workspace resources (#24690) (@Prakhar1Ojha)
+- **PR #24703** (2026-11-30): [UI] Fix inverted fullscreen tooltip, mismatched action labels, and keyboard dismissal in YAMLDialog (#24702) (@Prakhar1Ojha)
+- **PR #24686** (2026-11-30): fix(ui): defensively guard event targets and file type detection in performance handlers (@madhavzanwar)
 
 ---
 
@@ -1259,38 +1535,44 @@ fix(mesheryctl): reject positional arguments and trim file flag in design import
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in dashboard.go
+## X. Empirical Invariant Guard in error.go
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/system/dashboard.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mesheryctl/internal/cli/root/registry/error.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7b96196`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66792736`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/system/dashboard.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/registry/error.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-var dashboardUsageMsg = "Usage: mesheryctl system dashboard [flags]\nRun 'mesheryctl system dashboard --help' to see detailed help message"
+func errString(err error) string {
+	if err == nil {
+		return ""
+	}
+	return err.Error()
+}
 
-	Args: func(_ *cobra.Command, args []string) error {
-		if len(args) != 0 {
-			return utils.ErrInvalidArgument(fmt.Errorf("unexpected argument(s)\n\n%s", dashboardUsageMsg))
-		}
-		return nil
-	},
+	return errors.New(ErrUpdateRegistryCode, errors.Alert, []string{"error updating registry at ", path}, []string{errString(err)}, []string{"Provided spreadsheet ID is incorrect", "Provided credential is incorrect"}, []string{"Ensure correct spreadsheet ID is provided", "Ensure correct credential is used"})
+	return errors.New(ErrGenerateModelCode, errors.Alert, []string{fmt.Sprintf("error generating model: %s", modelName)}, []string{fmt.Sprintf("Error generating model: %s\n %s", modelName, errString(err))}, []string{"Registrant used for the model is not supported", "Verify the model's source URL.", "Failed to create a local directory in the filesystem for this model."}, []string{"Ensure that each kind of registrant used is a supported kind.", "Ensure correct model source URL is provided and properly formatted.", "Ensure sufficient permissions to allow creation of model directory."})
+	return errors.New(ErrGenerateComponentCode, errors.Alert, []string{"Error generating component", fmt.Sprintf("component %s of model %s", compName, modelName)}, []string{errString(err)}, []string{}, []string{})
+	retu
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	Args: cobra.NoArgs,
+	return errors.New(ErrUpdateRegistryCode, errors.Alert, []string{"error updating registry at ", path}, []string{err.Error()}, []string{"Provided spreadsheet ID is incorrect", "Provided credential is incorrect"}, []string{"Ensure correct spreadsheet ID is provided", "Ensure correct credential is used"})
+	return errors.New(ErrGenerateModelCode, errors.Alert, []string{fmt.Sprintf("error generating model: %s", modelName)}, []string{fmt.Sprintf("Error generating model: %s\n %s", modelName, err.Error())}, []string{"Registrant used for the model is not supported", "Verify the model's source URL.", "Failed to create a local directory in the filesystem for this model."}, []string{"Ensure that each kind of registrant used is a supported kind.", "Ensure correct model source URL is provided and properly formatted.", "Ensure sufficient permissions to allow creation of model directory."})
+	return errors.New(ErrGenerateComponentCode, errors.Alert, []string{"Error generating component", fmt.Sprintf("component %s of model %s", compName, modelName)}, []string{err.Error()}, []string{}, []string{})
+	return errors.New(ErrUpdateModelCode, errors.Alert, []string{"error updating model ", modelName}, []str
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7b96196` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66792736` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

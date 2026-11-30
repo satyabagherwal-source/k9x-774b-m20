@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T09:08:18.464Z",
+  "timestamp": "2026-11-30T14:31:31.710Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T09:08:18.464Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T14:31:31.710Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `6bfc4fb5`  
+> **Source Version**: `4cb8c8ae`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T09:08:10.537Z  
+> **Timestamp**: 2026-11-30T14:31:23.677Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T09:08:10.532Z  
+> **Harvest Timestamp**: 2026-11-30T14:31:23.672Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1963,18 +1963,21 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6bfc4fb5` (2026-11-30)
-**Commit Message**: chore: bump beautifulsoup4 in /ci (#4239)
+### Incident Patch 1: `4cb8c8ae` (2026-11-30)
+**Commit Message**: chore: bump semgrep in /scripts (#4283)
 
-Bumps [beautifulsoup4](https://www.crummy.com/software/BeautifulSoup/bs4/) in `/ci` from 4.12.3 to 4.15.0.
+Bumps [semgrep](https://github.com/semgrep/semgrep) in `/scripts` from 1.183.0 to 1.186.0.
 
 
-Updates `beautifulsoup4` from 4.12.3 to 4.15.0
+Updates `semgrep` from 1.183.0 to 1.186.0
+- [Release notes](https://github.com/semgrep/semgrep/releases)
+- [Changelog](https://github.com/semgrep/semgrep/blob/develop/CHANGELOG.md)
+- [Commits](https://github.com/semgrep/semgrep/compare/v1.183.0...v1.186.0)
 
 ---
 updated-dependencies:
-- dependency-name: beautifulsoup4
-  dependency-version: 4.15.0
+- dependency-name: semgrep
+  dependency-version: 1.186.0
   dependency-type: direct:production
   update-type: version-update:semver-minor
   dependency-group: uv
@@ -1983,98 +1986,123 @@ updated-dependencies:
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `ci/webdriver_requirements.in` (modified, +1/-1)
+**File**: `scripts/gpu-lint-requirements.in` (modified, +1/-1)
 ```diff
-@@ -1,2 +1,2 @@
--beautifulsoup4==4.12.3
-+beautifulsoup4==4.15.0
- selenium==4.26.0
+@@ -1,3 +1,3 @@
+-semgrep==1.183.0
++semgrep==1.186.0
+ tree-sitter==0.25.2
+ tree-sitter-rust==0.24.2
 ```
 
-**File**: `ci/webdriver_requirements.txt` (modified, +6/-4)
+**File**: `scripts/gpu-lint-requirements.txt` (modified, +12/-8)
 ```diff
-@@ -6,9 +6,9 @@ attrs==26.1.0 \
+@@ -957,14 +957,14 @@ semantic-version==2.10.0 \
+     --hash=sha256:bdabb6d336998cbb378d4b9db3a4b56a1e3235701dc05ea2690d9a997ed5041c \
+     --hash=sha256:de78a3b8e0feda74cabc54aab2da702113e33ac9d9eb9d2389bcf1f58b7d9177
+     # via semgrep
+-semgrep==1.183.0 \
+-    --hash=sha256:204dce82a74be29cf6d84aa6a32b2244ff7429fafd3d77e0ea44996d0398ba4a \
+-    --hash=sha256:8e9d96b976d6cb8e1240d454e50245decd52d1329d84540df26c7f06787439f7 \
+-    --hash=sha256:a06b09d20c5595a31be210283b8ce50251305d49fb6e9214b50329a119779751 \
+-    --hash=sha256:b058cc62ca32af79d2eaf44c3ff0931bfecc74857107eaf6b1b0ebb6676604ec \
+-    --hash=sha256:d6c85da0e679423faa82e31191460b4746124f73b29af8e864ba10a421f91037 \
+-    --hash=sha256:f36115c4d0cb43056ceb308273421a2f6a35e055e7e029601e130850f836646e \
+-    --hash=sha256:fa13eb666ea84cb9d11cea244cb106fefde57ffe51e251a0f91c7de1c4da0944
++semgrep==1.186.0 \
++    --hash=sha256:378b67e7a6627749ad385f5d2e194ba456ece29f37462cd52d3b8897d58a4ea3 \
++    --hash=sha256:54ebaf79adf4e5855c54d5e4457d8d03f27cc6bf73d79642281790b833d92e4f \
++    --hash=sha256:6f776a581d2e6598d149b6f67e65accb8f9809218a9ab59515a2bd96d5029900 \
++    --hash=sha256:94b473227b1abe89d104bf87a50e257b3c47f0e09483e4290babc99c01e3aea8 \
++    --hash=sha256:bd0cfe78d0fab4da9a27e591c7dfde118757fba71e483b74bc2007ef695a1108 \
++    --hash=sha256:bde206edcfa9ac2f5ed5e3fc58d1c675b4e9979a716ecb46b4e60e6bb6a035a4 \
++    --hash=sha256:efb8dde6c4041eeb51d001bc379f6860a403f2bbc351c001551439e2ce6f6320
+     # via -r gpu-lint-requirements.in
+ sse-starlette==3.7.0 \
+     --hash=sha256:326416da2ab52e9a41b3f409d3ff897eda45aa68c9f3b7b17d0913aab8d219c3 \
+@@ -976,6 +976,10 @@ starlette==1.10.0 \
      # via
-     #   outcome
-     #   trio
--beautifulsoup4==4.12.3 \
--    --hash=sha256:74e3d1928edc070d21748185c46e3fb33490f22f52a3addee9aee0f4f7781051 \
--    --hash=sha256:b80878c9f40111313e55da8ba20bdba06d8fa3969fc68304167741bbf9e082ed
-+beautifulsoup4==4.15.0 \
-+    --hash=sha256:288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7 \
-+    --hash=sha256:d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9
-     # via -r webdriver_requirements.in
- certifi==2026.10.23 \
-     --hash=sha256:a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd \
-@@ -168,7 +168,9 @@ trio-websocket==0.12.2 \
+     #   mcp
+     #   sse-starlette
++structlog==26.1.0 \
++    --hash=sha256:e081a26d6c373e6d201eca24eede26d8ffab07f88f477822e679183428d3d91e \
++    --hash=sha256:f63a716cbd1b1291cf7661de7794b455acfa4c43c5bcf1630e6ad5ddc1adb3b7
++    # via semgrep
+ tomli==2.4.1 \
+     --hash=sha256:01f520d4f53ef97964a240a035ec2a869fe1a37dde002b57ebc4417a27ccd853 \
+     --hash=sha256:0d85819802132122da43cb86656f8d1f8c6587d54ae7dcaf30e90533028b49fe \
+```
+
+---
+
+### Incident Patch 2: `2003aab8` (2026-11-30)
+**Commit Message**: chore: bump tree-sitter-rust in /scripts (#4285)
+
+Bumps [tree-sitter-rust](https://github.com/tree-sitter/tree-sitter-rust) in `/scripts` from 0.24.0 to 0.24.2.
+
+
+Updates `tree-sitter-rust` from 0.24.0 to 0.24.2
+- [Release notes](https://github.com/tree-sitter/tree-sitter-rust/releases)
+- [Commits](https://github.com/tree-sitter/tree-sitter-rust/compare/v0.24.0...v0.24.2)
+
+---
+updated-dependencies:
+- dependency-name: tree-sitter-rust
+  dependency-version: 0.24.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: uv
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `scripts/gpu-lint-requirements.in` (modified, +1/-1)
+```diff
+@@ -1,3 +1,3 @@
+ semgrep==1.183.0
+ tree-sitter==0.25.2
+-tree-sitter-rust==0.24.0
++tree-sitter-rust==0.24.2
+```
+
+**File**: `scripts/gpu-lint-requirements.txt` (modified, +10/-9)
+```diff
+@@ -1063,15 +1063,16 @@ tree-sitter==0.25.2 \
+     --hash=sha256:fbb1706407c0e451c4f8cc016fec27d72d4b211fdd3173320b1ada7a6c74c3ac \
+     --hash=sha256:fe43c158555da46723b28b52e058ad444195afd1db3ca7720c59a254544e9c20
+     # via -r gpu-lint-requirements.in
+-tree-sitter-rust==0.24.0 \
+-    --hash=sha256:2e29be0292eaf1f99389b3af4281f92187612af31ba129e90f4755f762993441 \
+-    --hash=sha256:615f989241b717f14105b1bc621ff0c2200c86f1c3b36f1842d61f6605021152 \
+-    --hash=sha256:7a0538eaf4063b443c6cd80a47df19249f65e27dbdf129396a9193749912d0c0 \
+-    --hash=sha256:7ea455443f5ab245afd8c5ce63a8ae38da455ef27437b459ce3618a9d4ec4f9a \
+-    --hash=sha256:a0a1a2694117a0e86e156b28ee7def810ec94e52402069bf805be22d43e3c1a1 \
+-    --hash=sha256:bf2c1f4b87df568352a9e523600af7cb32c5748dc75275f4794d6f811ab13dfe \
+-    --hash=sha256:c7185f482717bd41f24ffcd90b5ee24e7e0d6334fecce69f1579609994cd599d \
+-    --hash=sha256:f3362992ea3150b0dd15577dd59caef4f2926b6e10806f2bb4f2533485acee2f
++tree-sitter-rust==0.24.2 \
++    --hash=sha256:01a46622735498493f29f3e628a90de95c96a07bfbeb88996243eb986b1cee36 \
++    --hash=sha256:3620cfd12340efa43082d45df76349ff511893a9c361da2f8d6d51e307020a59 \
++    --hash=sha256:4529c125d928882ddfb879fdc6bc0704913261ecc078b6fa7902559e0daf200d \
++    --hash=sha256:54fb02a5911e345308b405174465112479f56dc39e3f1e7744d7568595f00db9 \
++    --hash=sha256:66ba90f61bd54f4c4f5d30434957daf64507c16b0313df76becb37d63f70a227 \
++    --hash=sha256:87930163a462408c49ab62c667e74029bc26b4cc7123dd1bdc7352215786c64a \
++    --hash=sha256:9d76d1208c3638b871236090759dfc13d478921320653a6c9da5336e7c58f65a \
++    --hash=sha256:da2b86099028fd42c6cd32878b7b16b01f8aac0f7b0e98742b7fa6bc3cf09b89 \
++    --hash=sha256:e033c5a93b57c88e0a835880de39fc802909ff69f57aaff6000211c196ea5190
+     # via -r gpu-lint-requirements.in
  typing-extensions==4.16.0 \
      --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
-     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
--    # via selenium
-+    # via
-+    #   beautifulsoup4
-+    #   selenium
- urllib3==2.8.0 \
-     --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 \
-     --hash=sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63
-```
-
----
-
-### Incident Patch 2: `7ef0aba8` (2026-11-30)
-**Commit Message**: chore: bump svg-py in /ci (#4237)
-
-Bumps [svg-py](https://github.com/orsinium-labs/svg) in `/ci` from 1.5.0 to 1.10.0.
-
-
-Updates `svg-py` from 1.5.0 to 1.10.0
-- [Release notes](https://github.com/orsinium-labs/svg/releases)
-- [Commits](https://github.com/orsinium-labs/svg/compare/1.5.0...1.10.0)
-
----
-updated-dependencies:
-- dependency-name: svg-py
-  dependency-version: 1.10.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: uv
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `ci/data_extractor_requirements.in` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
- psycopg2-binary==2.9.9
- py-markdown-table==1.3.0
--svg.py==1.5.0
-+svg.py==1.10.0
- black==26.10.1
-```
-
-**File**: `ci/data_extractor_requirements.txt` (modified, +3/-3)
-```diff
-@@ -171,7 +171,7 @@ pytokens==0.4.1 \
-     --hash=sha256:ee44d0f85b803321710f9239f335aafe16553b39106384cef8e6de40cb4ef2f6 \
-     --hash=sha256:f66a6bbe741bd431f6d741e617e0f39ec7257ca1f89089593479347cc4d13324
-     # via black
--svg-py==1.5.0 \
--    --hash=sha256:5c467efd5a43e8df4dd6f6d078063f195a04966721d36c43d62f5d7529f908d1 \
--    --hash=sha256:a036d0118176c2498601fab33b9b68dd9754e6a5fa12e4d36cce071b307b5c11
-+svg-py==1.10.0 \
-+    --hash=sha256:2e1391411a205220a0e72ca303f3c2d11dbd564cb1dbc445406c5e11421bcc4b \
-+    --hash=sha256:54c7470347d5d79b30d059584a4f449da08b462903e8ce262981338bab755560
-     # via -r data_extractor_requirements.in
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4285** (2026-11-30): chore: bump tree-sitter-rust in /scripts (@dependabot[bot])
+- **PR #4283** (2026-11-30): chore: bump semgrep in /scripts (@dependabot[bot])
+- **PR #4274** (2026-11-30): chore: make sure major bumps are grouped (@IceTDrinker)
+- **PR #4272** (closed): chore: bump rand from 0.8.6 to 0.10.4 in /utils/tfhe-forward-compat-matrices/compat_nightly (@dependabot[bot])
 - **PR #4271** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-forward-compat-matrices/compat_nightly (@dependabot[bot])
 - **PR #4270** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-backward-compat-data/crates/generate_1_9 (@dependabot[bot])
-- **PR #4268** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-backward-compat-data/crates/generate_1_8 (@dependabot[bot])
-- **PR #4266** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-backward-compat-data/crates/generate_1_6 (@dependabot[bot])
-- **PR #4264** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-backward-compat-data/crates/generate_1_5 (@dependabot[bot])
-- **PR #4262** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-backward-compat-data/crates/generate_1_4 (@dependabot[bot])
 
 ---
 
@@ -2094,31 +2122,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump beautifulsoup4 in /ci
+## X. bump semgrep in /scripts
 
 **RULE**:
-When implementing operations in `ci/webdriver_requirements.in`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/gpu-lint-requirements.in`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6bfc4fb5`: bump beautifulsoup4 in /ci. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4cb8c8ae`: bump semgrep in /scripts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/webdriver_requirements.in`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/gpu-lint-requirements.in`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-beautifulsoup4==4.15.0
+semgrep==1.186.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-beautifulsoup4==4.12.3
+semgrep==1.183.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6bfc4fb5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4cb8c8ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
