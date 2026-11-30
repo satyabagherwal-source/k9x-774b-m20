@@ -14597,3 +14597,5 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ac8af120` | Multi-dimensional audit evidence | 2026-11-30T07:35:06.163Z |
 | `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-30T07:45:19.704Z |
 | `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `46d42fc3` | Multi-dimensional audit evidence | 2026-11-30T07:45:26.360Z |
+| `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-11-30T07:54:25.009Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `15183b35` | Multi-dimensional audit evidence | 2026-11-30T07:54:33.952Z |

@@ -14564,3 +14564,5 @@
 | `CYCLE-20261130-DPKF` | `2026-11-30T07:35:06.159Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11342` | Yes (`a5c58d42...`) |
 | `CYCLE-20261130-QUZ6` | `2026-11-30T07:45:19.698Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`ed50871d...`) |
 | `CYCLE-20261130-R043` | `2026-11-30T07:45:26.355Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11343` | Yes (`9b17dd25...`) |
+| `CYCLE-20261130-2JQK` | `2026-11-30T07:54:25.004Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`81bc4565...`) |
+| `CYCLE-20261130-2QN0` | `2026-11-30T07:54:33.948Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11344` | Yes (`6dfe6056...`) |

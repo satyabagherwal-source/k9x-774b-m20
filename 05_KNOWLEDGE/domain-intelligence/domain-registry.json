@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T07:45:34.666Z",
+  "last_updated": "2026-11-30T07:54:39.824Z",
   "total_records": 2998,
   "domains": {
     "A": {
@@ -11108,8 +11108,8 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-      "content_hash": "70571436a89a0128b2ef357a5b42dde85c10ccbc0fb5f9737592794366136c79",
-      "created_at": "2026-11-26T16:58:16.532Z"
+      "content_hash": "59496ba0351bc7488bd11128f5e6828b2448cf62922e14a3bbda441675206a78",
+      "created_at": "2026-11-30T07:54:25.259Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants",
@@ -11126,8 +11126,8 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
-      "content_hash": "1e41329acffb5c4419a682a1b9e226de15eb7a88e8cc85e79079fbaf0b828c96",
-      "created_at": "2026-11-26T16:58:35.679Z"
+      "content_hash": "1194799a25f8b9d4273935a4a353af28bbcfb51d4494c8effeb89afcd63e52c8",
+      "created_at": "2026-11-30T07:54:37.802Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria",
@@ -15921,8 +15921,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "0c67b21eb5985c5c226feb0de380aa0ad568247746ec5672432c2451eee2f498",
-      "created_at": "2026-11-29T21:59:38.756Z"
+      "content_hash": "59d22e86df3fd5e3765073ebf32e944719fe0d8046a545c1240194eae72d5b5f",
+      "created_at": "2026-11-30T07:54:34.449Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16032,8 +16032,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "fd1374692e2c1728cedb9eaf7b833d8306a61c84b2605f9700b7e28344b784a1",
-      "created_at": "2026-11-29T21:59:49.255Z"
+      "content_hash": "32e5297ee9d6bd4f06470da19a2d0bc6e4089485ee22211917ff46cb86ef2530",
+      "created_at": "2026-11-30T07:54:38.680Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -34128,8 +34128,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "41dba713c03781c6b7fe93fefc4c4749f9a1171b58811ac39de9221573a44210",
-      "created_at": "2026-11-30T05:14:54.138Z"
+      "content_hash": "44dc5b3e25cf86cc423735c5b8be6a0cc8ab92c386b505fb6402e12eee21751c",
+      "created_at": "2026-11-30T07:54:39.824Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

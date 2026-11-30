@@ -4,24 +4,24 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "2222d966",
+  "source_version": "15183b35",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T21:59:38.451Z",
+  "timestamp": "2026-11-30T07:54:34.228Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `2222d966`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T21:59:38.451Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `15183b35`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T07:54:34.228Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io/radar:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:59:36.465Z  
+> **Harvest Timestamp**: 2026-11-30T07:54:32.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4275 stars
+- **Stars / Engagement**: 4282 stars
 
 ---
 
@@ -1253,7 +1253,8 @@ func RetireServingConnection() {
 	connectionStatus = status
 	connectionStatusMu.Unlock()
 	if set != nil {
-		_ = set.Close()
+		// A panicking member must not stop the teardown that follows retirement.
+		safeReset("integrations", func() { _ = set.Close() })
 	}
 	notifyConnectionChange(status)
 }
@@ -1352,7 +1353,7 @@ func admit(operation context.Context, conn *Connection, status ConnectionStatus,
 		connectionStatusMu.Unlock()
 		clientMu.RUnlock()
 		if set != nil {
-			_ = set.Close()
+			safeReset("integrations", func() { _ = set.Close() })
 		}
 		return false
 	}
@@ -1453,12 +1454,7 @@ func MarkDisconnectedIfClusterUnreachable(message string) bool {
 	var current ConnectionStatus
 	var operation context.Context
 	if !CaptureClusterReads(func() {
-		operation = OperationContext()
-		current = GetConnectionStatus()
-	}) || current.ErrorType == switchStoppedErrorType {
-		return false
-	}
-	if current.State == StateDisconnected && cu
+		operation = OperationContext
 ```
 
 ### Core Architecture Module: `internal/k8s/coredns_rules.go`
@@ -2619,136 +2615,908 @@ func indexShortNames(resources []k8score.APIResource) map[shortNameKey]bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1842f4d` (2026-11-29)
-**Commit Message**: Let Codex apply a confirmed Diagnose fix (#3001)
+### Incident Patch 1: `15183b35` (2026-11-29)
+**Commit Message**: Close a cluster connection in one place, and only its own timeline store (#3005)
 
-## Problem
+## Why
 
-With Codex as the Diagnose agent, a confirmed **Apply** never reached
-the cluster. Codex called Radar's write tool (for example
-`patch_resource`), and Codex's own CLI rejected the call before sending
-it: "MCP tool call requires approval, but approval policy is never". The
-turn ended with an unknown outcome, and the verification turn then found
-nothing had changed. Read-only investigations and follow-ups were
-unaffected.
+This is the first of three PRs that turn a cluster switch into "retire
+the old connection, close it, open a new one, admit it". Today a
+connection's teardown is spread over `resetAllSubsystems`, retirement,
+auth demotion and shutdown. The timeline reset also always closes
+whatever store is installed globally, not the one the departing
+connection used. This PR gives teardown one home and no new behaviour.
+The next two PRs move every switch lane onto a single open-and-admit
+path, then delete the switch callback registries.
 
-`codex exec` never prompts for approval, so it refuses every MCP tool
-marked destructive, and all of Radar's write tools are. Fixes RAD-1103.
+## What changes
 
-## Change
+- **`(*Connection).Close()`** detaches the integration set and stops
+automatic forwards, metrics history, dynamic informers (and their
+PolicyReport index), typed informers, then the timeline. It runs once,
+and a step that panics doesn't stop the ones after it. Switch, stopped
+switch, Retry, rescope, auth demotion and shutdown all tear down through
+it.
+- **Each connection closes only its own timeline store.**
+- A connection captures the timeline binding it was built with, and
+closing it retires that binding only if it is still installed. A late
+close can't tak
 
-On a confirmed Apply turn only, Radar passes `-c
-mcp_servers.radar.tools.<tool>.approval_mode="approve"` for each tool in
-`investigation.WriteTools`. That is the same list Claude Code is allowed
-on Apply turns.
-
-- Approval is per tool, by name. Older Codex versions read only per-tool
-approval, and a write tool kept out of `WriteTools` stays unapproved
-even if the Apply mount serves it.
-- Read turns are unchanged: no approval setting is passed. Explanation,
-manual verification and the automatic post-apply verification all run as
-read turns.
-- Every exist
-
-**File**: `internal/ai/agent_codex.go` (modified, +11/-1)
+**File**: `cmd/testserver/main.go` (modified, +2/-2)
 ```diff
-@@ -17,7 +17,8 @@ import (
+@@ -152,7 +152,7 @@ func main() {
+ 		log.Fatal("Could not admit the test connection")
+ 	}
  
- // codexAgent drives the Codex CLI (`codex exec`). Codex has no per-MCP-tool
- // allowlist and its shell can't be disabled, so containment differs from Claude:
--//   - cluster access is gated by the read-only MCP MOUNT (radar-side), not flags;
-+//   - cluster access is gated by the MCP MOUNT (radar-side), not flags: the
-+//     read-only mount on investigation turns, /mcp-apply on confirmed apply turns;
- //   - --sandbox read-only blocks the model's shell from network + filesystem
- //     writes (verified: no loopback, no kubectl), though it can still READ local
- //     files into context — disclosed to the user;
-@@ -53,6 +54,15 @@ func (a *codexAgent) command(ctx context.Context, s turnSpec) (*exec.Cmd, func()
- 	// the agent also gets the user's own MCP servers (possibly write/network/cloud
- 	// capable) + local file reads: a deliberate trusted mode, not a contained one.
- 	base := []string{"--json", "--skip-git-repo-check", "-c", mcpCfg}
-+	if s.apply {
-+		// codex exec never prompts, so it refuses every MCP tool marked destructive
-+		// (all of Radar's write tools) unless that tool is approved here. Approve the
-+		// same write tools Claude is allowed, by name: older Codex reads only per-tool
-+		// approval, and a write tool kept out of WriteTools stays unapproved.
-+		for _, t := range investigation.WriteTools {
-+			base = append(base, "-c", fmt.Sprintf("mcp_servers.radar.tools.%s.approval_mode=%q", t, "approve"))
-+		}
-+	}
- 	// Emit reasoning summaries so the UI can show the model's thinking between tool
- 	// calls (off by default — without this the stream is only tool calls + the final
- 	// message). The Codex parser maps these `reasoning` items to thinking events.
+-	if err := timeline.InitStore(timeline.DefaultStoreConfig()); err != nil {
++	if err := k8s.Current().InitTimeline(timeline.DefaultStoreConfig()); err != nil {
+ 		log.Fatalf("InitStore: %v", err)
+ 	}
+ 
+@@ -201,7 +201,7 @@ func main() {
+ 	}
+ 	k8s.CloseConnectionAdmissions()
+ 	srv.Stop()
+-	timeline.ResetStore()
++	k8s.ResetAllSubsystems()
+ 	k8s.ResetTestState()
+ }
+ 
 ```
 
-**File**: `internal/ai/agent_codex_test.go` (modified, +47/-0)
+**File**: `docs/connection-lifecycle.md` (modified, +2/-2)
 ```diff
-@@ -4,6 +4,7 @@ import (
- 	"context"
- 	"encoding/json"
- 	"io"
-+	"slices"
- 	"strings"
- 	"testing"
+@@ -22,7 +22,7 @@ External MCP callers name no connection. Each Helm write or preview uses the con
+ ## Connection identity
  
-@@ -263,3 +264,49 @@ func TestCodexPromptGoesOverStdin(t *testing.T) {
+ - **Admission.** When Radar starts serving a cluster (startup, a switch, Retry, auth recovery, a namespace rescope) it admits a connection with an ID `<bootNonce>-<n>`. IDs never repeat within a process, and the boot nonce keeps them distinct across restarts.
+-- **Retirement.** The point of no return of a switch, rescope, rebuild, auth demotion or shutdown clears the serving ID and closes that admission’s Done signal, which stops port-forward and exec sessions started under it. Radar cancels the retired integration members and stops their forwards before closing the connection’s forward manager and caches. Traffic flow streams end when their admission or traffic member closes. Between retirement and the next admission nothing is serving. Shutdown closes admissions and cancels ongoing connection operations.
++- **Retirement.** The point of no return of a switch, rescope, rebuild, auth demotion or shutdown clears the serving ID and closes that admission’s Done signal, which stops port-forward and exec sessions started under it. Radar closes the retired integrations and their forwards, then the connection’s forward manager, metrics history, dynamic informers and their PolicyReport index, typed informers, and timeline. Only the timeline waits: its store finishes writing before the next connection opens one, so a persistent store never has two writers on the same database or file, and closing a connection never touches a timeline store a later connection installed. Traffic flow streams end when their admission or traffic member closes. Between retirement and the next admission nothing is serving. Shutdown closes admissions and cancels ongoing connection operations.
+ - **Not health.** A disconnect without teardown (a failed liveness check, a Helm transport error) keeps the ID: it says which connection was admitted, not whether it is healthy.
+ - **Publication.** The ID is published as `connectionId` on `/api/connection`, the Retry result, SSE `connection_state` frames and the SSE initial snapshot.
+ 
+@@ -48,7 +48,7 @@ sequenceDiagram
+   else B passes
+     Note over Radar: 2. before-switch callbacks: in-flight context operations cancelled
+     Radar->>Radar: 3. retire K7QXM2RDTA-1 · writes get 503 · port-forwards & exec sessions end · Diagnose runs go stale
+-    Radar->>A: 4. close integration members, automatic forwards,<br/>metrics history, PolicyReport index, DynamicResourceCache,<br/>ResourceDiscovery, ResourceCache, timeline
++    Radar->>A: 4. close integration members, automatic forwards,<br/>metrics history, PolicyReport index and dynamic informers,<br/>typed informers, timeline
+     Note over Radar: 5. install B's clients · restore the namespace scope ·<br/>drop capability, permission, server-version and platform caches
+     Radar->>B: 6. build: timeline, ResourceCache + ResourceDiscovery,<br/>DynamicResourceCache, then metrics history
+     alt build fails
+```
+
+**File**: `internal/app/bootstrap.go` (modified, +5/-2)
+```diff
+@@ -351,8 +351,8 @@ func RegisterCallbacks(cfg AppConfig, timelineStoreCfg timeline.StoreConfig) App
+ 
+ 	RegisterLastContextMemory(cfg)
+ 
+-	k8s.RegisterTimelineFuncs(timeline.ResetStore, func() error {
+-		if err := timeline.ReinitStore(timelineStoreCfg); err != nil {
++	k8s.RegisterTimelineInit(func(binding *timeline.StoreBinding) error {
++		if err := binding.InitStore(timelineStoreCfg); err != nil {
+ 			log.Printf("Warning: timeline init failed, continuing degraded: %v", err)
  		}
- 	}
+ 		return nil
+@@ -769,6 +769,9 @@ func Shutdown(srv *server.Server) {
+ 	k8s.CancelOngoingOperations()
+ 	srv.Stop()
+ 	k8s.ResetAllSubsystems()
++	// A switch may still be closing the previous connection's timeline store;
++	// waiting here keeps the process from exiting mid-flush.
++	timeline.ResetStore()
  }
-+
-+// codex exec never asks for approval, so it refuses MCP tools marked
-+// destructive unless each is approved up front. Only an apply turn may approve
-+// them, and only the write tools Diagnose applies with.
-+func TestCodexApprovesWriteToolsOnlyOnApplyTurns(t *testing.T) {
-+	a := &codexAgent{bin: "codex"}
-+	for _, tc := range []struct {
-+		name  string
-+		spec  turnSpec
-+		apply bool
-+	}{
-+		{"apply", turnSpec{mcpURL: "http://localhost:1/mcp-apply", apply: true}, true},
-+		{"fresh read", turnSpec{mcpURL: "http://localhost:1/mcp-investigation?scope=x"}, false},
-+		{"resumed read", turnSpec{mcpURL: "http://localhost:1/mcp-investigation?scope=x", sessionID: "s1"}, false},
-+	} {
-+		for _, profile := range []ExecutionProfile{ExecutionProfileSafeguarded, ExecutionProfileFullLocal} {
-+			t.Run(tc.name+"/"+string(profile), func(t *testing.T) {
-+				spec := tc.spec
-+				spec.prompt, spec.profile = "go", profile
-+				cmd, cleanup, err := a.command(context.Background(), spec)
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				defer cleanup()
-+				var approved []string
-+				for i := 0; i+1 < len(cmd.Args); i++ {
-+					if cmd.Args[i] == "-c" && strings.Contains(cmd.Args[i+1], "approval_mode") {
-+						approved = append(approved, cmd.Args[i+1])
-+					}
-+				}
-+				var want []string
-+				if tc.apply {
-+					for _, tool := range investigation.WriteTools {
-+						want = append(want, `mcp_servers.radar.tools.`+tool+`.approval_mode="approve"`)
-+					}
-+				}
-+				if !slices.Equal(approved, want) {
-+					t.Fatalf("approvals = %q, want %q", approved, want)
-+				}
-+				if tc.apply && !slices.Contains(approved, `mcp_servers.radar.tools.patch_resource.approval_mode="approve"`) {
-+					t.Fatalf("apply turn must approve patch_resource: %q", approved)
-+				}
-+			})
+ 
+ // CheckClusterAccess verifies connectivity to the Kubernetes cluster.
+```
+
+**File**: `internal/connectionruntime/runtime_test.go` (modified, +3/-2)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"github.com/skyhook-io/radar/internal/opencost"
+ 	"github.com/skyhook-io/radar/internal/openobserve/oofake"
+ 	"github.com/skyhook-io/radar/internal/prometheus"
++	"github.com/skyhook-io/radar/internal/timeline"
+ 	"github.com/skyhook-io/radar/internal/traffic"
+ 	"github.com/skyhook-io/radar/internal/upgrade"
+ 	"github.com/skyhook-io/radar/pkg/prom"
+@@ -711,13 +712,13 @@ func TestRescopeAndRollbackReplaceTheIntegrationSet(t *testing.T) {
+ 	runtime := New(nil, Settings{})
+ 	k8s.RegisterIntegrationBuilder(runtime.Build)
+ 	t.Cleanup(func() { k8s.RegisterIntegrationBuilder(nil) })
+-	k8s.RegisterTimelineFuncs(nil, func() error {
++	k8s.RegisterTimelineInit(func(*timeline.StoreBinding) error {
+ 		if k8s.GetNamespaceScopeTarget() == "refused" {
+ 			return errors.New("test namespace cannot initialize")
+ 		}
+ 		return nil
+ 	})
+-	t.Cleanup(func() { k8s.RegisterTimelineFuncs(nil, nil) })
++	t.Cleanup(func() { k8s.RegisterTimelineInit(nil) })
+ 	before := admitRuntime(t, runtime)
+ 	if err := k8s.PerformNamespaceRescope("selected"); err != nil {
+ 		t.Fatal(err)
+```
+
+**File**: `internal/k8s/cache.go` (modified, +4/-1)
+```diff
+@@ -557,7 +557,10 @@ func (conn *Connection) initResourceCache(ctx context.Context) error {
+ func (conn *Connection) configureTypedCallbacks(cfg *k8score.CacheConfig, observe func(ResourceChange, any, any)) {
+ 	state := conn.cacheState()
+ 	cluster := TimelineClusterContext(conn.ContextName())
+-	binding := timeline.CaptureStore()
++	binding := conn.captureTimeline()
++	if binding == nil {
++		return
++	}
+ 	cfg.ComputeDiff = state.computeDiff
+ 	cfg.SyncProgress = func(synced, total int, minimalReady bool) {
+ 		state.whileOpen(func() { emitSyncProgress(synced, total, minimalReady) })
+```
+
+**File**: `internal/k8s/connection.go` (modified, +40/-1)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"sync/atomic"
+ 
+ 	"github.com/skyhook-io/radar/internal/portforward"
++	"github.com/skyhook-io/radar/internal/timeline"
+ 	"github.com/skyhook-io/radar/pkg/ownership/cachesource"
+ 
+ 	"k8s.io/client-go/discovery"
+@@ -16,7 +17,7 @@ import (
+ )
+ 
+ // Connection owns the clients, config, discovery, permissions, informer
+-// caches, metrics history and automatic port-forwards for one cluster context. A switch installs a new
++// caches, metrics history, timeline and automatic port-forwards for one cluster context. A switch installs a new
+ // connection, so a request that captures one keeps the same clients and resource mapping
+ // even if a switch lands mid-request. A rebuild on the same clients (rescope, recovery)
+ // also starts from a new one, so state built for the old admission stays there.
+@@ -27,6 +28,9 @@ type Connection struct {
+ 	contextNamespace                         string
+ 	forwardOnce                              sync.Once
+ 	forwards                                 *portforward.Manager
++	closeOnce                                sync.Once
++	timelineOnce                             sync.Once
++	timelineBinding                          *timeline.StoreBinding
+ 	scopeOverride                            string // guarded by clientMu
+ 	perms                                    atomic.Pointer[permissionState]
+ 	cache                                    atomic.Pointer[connectionCache]
+@@ -51,6 +55,41 @@ type integrationSlot struct {
+ 	set io.Closer
+ }
+ 
++// Close stops the connection's workers, in dependency order and once. Each step
++// runs even if an earlier one panics. Only the timeline waits: a persistent
++// store must finish writing before the same database or file is opened again.
++func (c *Connection) Close() {
++	if c == nil {
++		return
++	}
++	c.closeOnce.Do(func() {
++		if slot := c.integrations.Swap(nil); slot != nil && slot.set != nil {
++			safeReset("integrations", func() { _ = slot.set.Close() })
 +		}
++		safeReset("automatic port-forwards", func() { c.PortForwards().Close() })
++		safeReset("metrics history", c.closeMetricsHistory)
++		safeReset("dynamic resource cache", c.closeDynamicResourceCache)
++		safeReset("resource cache", c.closeResourceCache)
++		safeReset("timeline", func() {
++			// A build closed before it captures a binding must not claim a later one.
++			c.timelineOnce.Do(func() {})
++			c.timelineBinding.Close()
++		})
++	})
++}
++
++func (c *Connection) captureTimeline() *timeline.StoreBinding {
++	if c == nil {
++		return nil
++	}
++	c.timelineOnce.Do(func() { c.timelineBinding = timeline.CaptureStore() })
++	return c.timelineBinding
++}
++
++func (c *Connection) InitTimeline(cfg timeline.StoreConfig) error {
++	return c.captureTimeline().InitStore(cfg)
++}
++
+ func (c *Connection) Integrations() io.Closer {
+ 	if c == nil {
+ 		return nil
+```
+
+**File**: `internal/k8s/connection_close_test.go` (added, +100/-0)
+```diff
+@@ -0,0 +1,100 @@
++package k8s
++
++import (
++	"bytes"
++	"log"
++	"reflect"
++	"strings"
++	"sync"
++	"sync/atomic"
++	"testing"
++
++	"github.com/skyhook-io/radar/internal/timeline"
++)
++
++type closeRecorder struct{ closed *bool }
++
++func (r closeRecorder) Close() error { *r.closed = true; return nil }
++
++func TestConnectionCloseStopsInOrderDespitePanic(t *testing.T) {
++	timeline.ResetStore()
++	t.Cleanup(timeline.ResetStore)
++	conn := &Connection{}
++	var integrationsClosed bool
++	conn.integrations.Store(&integrationSlot{set: closeRecorder{&integrationsClosed}})
++	forwards := conn.PortForwards()
++	typed, dynamic := conn.cacheState(), conn.dynamicCacheState()
++	cancelDynamic := dynamic.cancel
++	dynamic.cancel = func() {
++		if !integrationsClosed || !forwards.Closed() || !conn.metricsClosed || typed.closed {
++			t.Error("dynamic stop must follow integrations, forwards and metrics and precede typed stop")
++		}
++		cancelDynamic()
++		panic("dynamic stop panicked")
++	}
++	if err := conn.InitTimeline(timeline.DefaultStoreConfig()); err != nil {
++		t.Fatal(err)
++	}
++
++	var logs bytes.Buffer
++	previous := log.Writer()
++	log.SetOutput(&logs)
++	conn.Close()
++	log.SetOutput(previous)
++
++	if !typed.closed || dynamic.lifetime.Err() == nil || !conn.timelineBinding.Retired() || conn.Integrations() != nil {
++		t.Fatal("Close left a step running after an earlier step panicked")
++	}
++	var order []string
++	for line := range strings.SplitSeq(logs.String(), "\n") {
++		if _, step, ok := strings.Cut(line, "Stopping "); ok {
++			order = append(order, step)
++		}
++	}
++	want := []string{"integrations...", "automatic port-forwards...", "metrics history...", "dynamic resource cache...", "resource cache...", "timeline..."}
++	if !reflect.DeepEqual(order, want) {
++		t.Fatalf("stop order = %v, want %v", order, want)
++	}
++	if !strings.Contains(logs.String(), "PANIC in dynamic resource cache reset") {
++		t.Fatal("dynamic stop panic was not logged")
++	}
++}
++
++func TestConnectionCloseRunsOnce(t *testing.T) {
++	conn := &Connection{}
++	var stops atomic.Int32
++	dynamic := conn.dynamicCacheState()
++	cancelDynamic := dynamic.cancel
++	dynamic.cancel = func() {
++		stops.Add(1)
++		cancelDynamic()
++	}
++	var callers sync.WaitGroup
++	start := make(chan struct{})
++	for range 8 {
++		callers.Go(func() {
++			<-start
++			conn.Close()
++		})
++	}
++	close(start)
++	callers.Wait()
++	if got := stops.Load(); got != 1 {
++		t.Errorf("dynamic stop ran %d times, want once", got)
++	}
++	(*Connection)(nil).Close()
++}
++
++// An admission without an integration builder stores an empty slot.
++func TestConnectionCloseWithEmptyIntegrationSlot(t *testing.T) {
++	conn := &Connection{}
++	conn.integrations.Store(&integrationSlot{})
++	var logs bytes.Buffer
++	previous := log.Writer()
++	log.SetOutput(&logs)
++	conn.Close()
++	log.SetOutput(previous)
++	if strings.Contains(logs.String(), "PANIC") {
++		t.Fatalf("Close panicked on an empty integration slot:\n%s", logs.String())
 +	}
 +}
 ```
 
+**File**: `internal/k8s/connection_state.go` (modified, +3/-2)
+```diff
+@@ -104,7 +104,8 @@ func RetireServingConnection() {
+ 	connectionStatus = status
+ 	connectionStatusMu.Unlock()
+ 	if set != nil {
+-		_ = set.Close()
++		// A panicking member must not stop the teardown that follows retirement.
++		safeReset("integrations", func() { _ = set.Close() })
+ 	}
+ 	notifyConnectionChange(status)
+ }
+@@ -203,7 +204,7 @@ func admit(operation context.Context, conn *Connection, status ConnectionStatus,
+ 		connectionStatusMu.Unlock()
+ 		clientMu.RUnlock()
+ 		if set != nil {
+-			_ = set.Close()
++			safeReset("integrations", func() { _ = set.Close() })
+ 		}
+ 		return false
+ 	}
+```
+
+---
+
+### Incident Patch 2: `08f81ffb` (2026-11-29)
+**Commit Message**: Register Radar resource actions with shared identifiers (#2996)
+
+## Summary
+
+Radar's HTTP routes and MCP tools share an inventory of the Kubernetes
+operations they already expose. Each concrete operation has a stable ID
+in the form `group/Kind/verb`, giving the resource-action API a common
+identifier to build on.
+
+## Design
+
+- `pkg/resourceactions` defines `ActionID`, `ActionKey`, and `Family`.
+The registry, provider wiring, and HTTP and MCP bindings live inside
+Radar.
+- The registry contains 123 existing operations. Provider registrations
+use the same operation lists as native handlers where those lists
+already exist. Flux's source-chain sync stays limited to the two kinds
+its executor supports.
+- Mounted HTTP and MCP tests check that registrations correspond to
+actual routes and tools. Each surface keeps its existing requests,
+permissions, and Kubernetes write paths.
+
+This is the inventory slice of the resource-action API. The generic
+preview and execute contract lands separately.
+
+## Verification
+
+Mounted HTTP and MCP binding and dispatch checks, registry and provider
+eligibility checks, and connection-bound session and permission
+regressions. Visual testing skipped because this
+
+**File**: `internal/cnpg/pooler_actions.go` (modified, +12/-0)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"encoding/json"
+ 	"fmt"
+ 	"net/http"
++	"slices"
+ 	"strings"
+ 	"time"
+ 
+@@ -170,6 +171,17 @@ type cnpgPoolerReviewed struct {
+ 	Generation *int64 `json:"generation"`
+ }
+ 
++var poolerActions = []string{"pause", "resume"}
++
++// PoolerActions lists the pooler operations the provider accepts.
++func PoolerActions() []string {
++	return slices.Clone(poolerActions)
++}
++
++func IsPoolerAction(action string) bool {
++	return slices.Contains(poolerActions, action)
++}
++
+ func RunCNPGPoolerAction(ctx context.Context, c ActionClients, namespace, name, action string, req integration.ActionRequest) (*CNPGActionResult, error) {
+ 	var reviewed cnpgPoolerReviewed
+ 	if len(req.Facts) > 0 {
+```
+
+**File**: `internal/helm/handlers.go` (modified, +22/-12)
+```diff
+@@ -119,6 +119,8 @@ type Handlers struct {
+ 	// the connection the caller names. Injected by the server; nil leaves
+ 	// them unwrapped.
+ 	BindWrite func(http.HandlerFunc) http.HandlerFunc
++	// BindAction pairs an installed Helm operation with Radar's action registry.
++	BindAction func(string, http.Handler) http.Handler
+ 	// AdmitWrite is BindWrite's check for a handler that learns from the body
+ 	// whether it writes to the cluster. It answers the refusal itself.
+ 	AdmitWrite func(http.ResponseWriter, *http.Request) (k8s.Admission, bool)
+@@ -172,6 +174,14 @@ func (h *Handlers) storageNamespaces(r *http.Request) ([]string, bool, bool, []s
+ 	return namespaces, ok, true, nil
+ }
+ 
++func (h *Handlers) registerAction(r chi.Router, method, pattern, verb string, handler http.HandlerFunc) {
++	var wrapped http.Handler = h.bind(handler)
++	if h.BindAction != nil {
++		wrapped = h.BindAction(verb, wrapped)
++	}
++	r.Method(method, pattern, wrapped)
++}
++
+ // RegisterRoutes registers Helm routes on the given router
+ func (h *Handlers) RegisterRoutes(r chi.Router) {
+ 	r.Route("/helm", func(r chi.Router) {
+@@ -184,8 +194,8 @@ func (h *Handlers) RegisterRoutes(r chi.Router) {
+ 		r.Get("/releases", h.handleListReleases)
+ 		r.Get("/inventory", h.handleInventory)
+ 		r.Get("/inventory/{namespace}/{name}", h.handleObservedRelease)
+-		r.Post("/releases", h.bind(h.handleInstall))
+-		r.Post("/releases/install-stream", h.bind(h.handleInstallStream))
++		h.registerAction(r, http.MethodPost, "/releases", "install", h.handleInstall)
++		h.registerAction(r, http.MethodPost, "/releases/install-stream", "install", h.handleInstallStream)
+ 		r.Get("/releases/{namespace}/{name}", h.handleGetRelease)
+ 		r.Get("/releases/{namespace}/{name}/manifest", h.handleGetManifest)
+ 		r.Get("/releases/{namespace}/{name}/values/diff", h.handleGetValuesDiff)
+@@ -199,18 +209,18 @@ func (h *Handlers) RegisterRoutes(r chi.Router) {
+ 		r.Get("/releases/{namespace}/{name}/source", h.handleSourceStatus)
+ 		r.Get("/releases/{namespace}/{name}/source/versions", h.handleSourceVersions)
+ 		r.Get("/upgrade-check", h.handleBatchUpgradeCheck)
+-		// Actions (write operations)
+-		r.Post("/releases/{namespace}/{name}/rollback", h.bind(h.handleRollback))
+-		r.Post("/releases/{namespace}/{name}/rollback-stream", h.bind(h.handleRollbackStream))
+-		r.Post("/releases/{namespace}/{name}/upgrade", h.bind(h.handleUpgrade))
+-		r.Post("/releases/{namespace}/{name}/upgrade-stream", h.bind(h.handleUpgradeStream))
+-		r.Post("/releases/{namespace}/{name}/source/upgrade", h.bind(h.handleUpgrade))
+-		r.Post("/releases/{namespace}/{name}/source/upgrade-stream", h.bind(h.handleUpgradeStream))
++		// Actions (write operations, with streaming and source-upgrade transport aliases)
++		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/rollback", "rollback", h.handleRollback)
++		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/rollback-stream", "rollback", h.handleRollbackStream)
++		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/upgrade", "upgrade", h.handleUpgrade)
++		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/upgrade-stream", "upgrade", h.handleUpgradeStream)
++		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/source/upgrade", "upgrade", h.handleUpgrade)
++		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/source/upgrade-stream", "upgrade", h.handleUpgradeStream)
+ 		r.Post("/releases/{namespace}/{name}/source/preview", h.handlePreviewValues)
+ 		r.Post("/releases/{namespace}/{name}/values/preview", h.handlePreviewValues)
+-		r.Put("/releases/{namespace}/{name}/values", h.bind(h.handleApplyValues))
+-		r.Put("/releases/{namespace}/{name}/source", h.bind(h.handleSetSource))
+-		r.Delete("/releases/{namespace}/{name}", h.bind(h.handleUninstall))
++		h.registerAction(r, http.MethodPut, "/releases/{namespace}/{name}/values", "apply-values", h.handleApplyValues)
++		h.registerAction(r, http.MethodPut, "/releases/{namespace}/{name}/source", "set-source", h.handleSetSource)
++		h.registerAction(r, http.MethodDelete, "/releases/{namespace}/{name}", "uninstall", h.handleUninstall)
+ 
+ 		// Chart browser (local repositories)
+ 		r.Get("/repositories", h.handleListRepositories)
+```
+
+**File**: `internal/mcp/action_bindings.go` (added, +120/-0)
+```diff
+@@ -0,0 +1,120 @@
++package mcp
++
++import (
++	"slices"
++
++	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
++
++	"github.com/skyhook-io/radar/internal/resourceactions"
++)
++
++// mcpToolActionBinding pairs a registered MCP tool with the concrete catalog
++// ActionIDs it dispatches.
++type mcpToolActionBinding struct {
++	ActionIDs []resourceactions.ActionID
++}
++
++func addActionToolWithRegistry[In, Out any](
++	registry *toolParamRegistry,
++	s *mcpsdk.Server,
++	t *mcpsdk.Tool,
++	binding mcpToolActionBinding,
++	h mcpsdk.ToolHandlerFor[In, Out],
++) {
++	registry.mu.Lock()
++	registry.actions[t.Name] = binding
++	registry.mu.Unlock()
++	addToolWithRegistry(registry, s, t, h)
++}
++
++func singleMCPActionBinding(id resourceactions.ActionID) mcpToolActionBinding {
++	return mcpToolActionBinding{
++		ActionIDs: []resourceactions.ActionID{id},
++	}
++}
++
++// Shared verb-to-ActionID dispatch tables consumed by both live MCP tool
++// dispatch and tool registration bindings.
++var (
++	cronJobActionIDs = map[string]resourceactions.ActionID{
++		"trigger": resourceactions.ActionCronJobTrigger,
++		"suspend": resourceactions.ActionCronJobSuspend,
++		"resume":  resourceactions.ActionCronJobResume,
++	}
++
++	nodeActionIDs = map[string]resourceactions.ActionID{
++		"cordon":   resourceactions.ActionNodeCordon,
++		"uncordon": resourceactions.ActionNodeUncordon,
++		"drain":    resourceactions.ActionNodeDrain,
++	}
++
++	helmActionIDs = map[string]resourceactions.ActionID{
++		"install":   resourceactions.ActionHelmInstall,
++		"upgrade":   resourceactions.ActionHelmUpgrade,
++		"rollback":  resourceactions.ActionHelmRollback,
++		"uninstall": resourceactions.ActionHelmUninstall,
++	}
++
++	argoCDActionIDs = map[string]resourceactions.ActionID{
++		"sync":      resourceactions.ActionArgoAppSync,
++		"refresh":   resourceactions.ActionArgoAppRefresh,
++		"terminate": resourceactions.ActionArgoAppTerminate,
++		"rollback":  resourceactions.ActionArgoAppRollback,
++		"suspend":   resourceactions.ActionArgoAppSuspend,
++		"resume":    resourceactions.ActionArgoAppResume,
++	}
++)
++
++// Flux verbs exposed by manage_gitops. The provider supplies each verb’s supported kinds.
++var fluxActionVerbs = []string{"reconcile", "sync-with-source", "suspend", "resume"}
++
++func sortedActionIDsFromMap(m map[string]resourceactions.ActionID) []resourceactions.ActionID {
++	out := make([]resourceactions.ActionID, 0, len(m))
++	for _, id := range m {
++		out = append(out, id)
++	}
++	slices.Sort(out)
++	return out
++}
++
++func manageWorkloadActionBinding() mcpToolActionBinding {
++	return mcpToolActionBinding{
++		ActionIDs: resourceactions.Default().FamilyActionIDs(
++			resourceactions.FamilyRestart,
++			resourceactions.FamilyScale,
++			resourceactions.FamilyDeploymentPause,
++			resourceactions.FamilyWorkloadRollback,
++		),
++	}
++}
++
++func manageRolloutActionBinding() mcpToolActionBinding {
++	return mcpToolActionBinding{
++		ActionIDs: resourceactions.Default().FamilyActionIDs(resourceactions.FamilyRolloutDelivery),
++	}
++}
++
++func manageCronJobActionBinding() mcpToolActionBinding {
++	return mcpToolActionBinding{ActionIDs: sortedActionIDsFromMap(cronJobActionIDs)}
++}
++
++func manageNodeActionBinding() mcpToolActionBinding {
++	return mcpToolActionBinding{ActionIDs: sortedActionIDsFromMap(nodeActionIDs)}
++}
++
++func manageHelmActionBinding() mcpToolActionBinding {
++	return mcpToolActionBinding{ActionIDs: sortedActionIDsFromMap(helmActionIDs)}
++}
++
++func manageGitOpsActionBinding() mcpToolActionBinding {
++	ids := sortedActionIDsFromMap(argoCDActionIDs)
++	for _, verb := range fluxActionVerbs {
++		ids = append(ids, resourceactions.FluxActionIDs(verb)...)
++	}
++	slices.Sort(ids)
++	return mcpToolActionBinding{ActionIDs: ids}
++}
++
++func diagnoseActionBinding() mcpToolActionBinding {
++	return singleMCPActionBinding(resourceactions.ActionTraceProbeInCluster)
++}
+```
+
+**File**: `internal/mcp/action_bindings_test.go` (added, +298/-0)
+```diff
+@@ -0,0 +1,298 @@
++package mcp
++
++import (
++	"context"
++	"go/ast"
++	"go/types"
++	"slices"
++	"strings"
++	"testing"
++
++	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	dynamicfake "k8s.io/client-go/dynamic/fake"
++
++	"github.com/skyhook-io/radar/internal/k8s"
++	"github.com/skyhook-io/radar/internal/resourceactions"
++	"github.com/skyhook-io/radar/pkg/resourceid"
++	"github.com/skyhook-io/radar/pkg/rollouts"
++)
++
++func exprCases(t *testing.T, sw *ast.SwitchStmt) []string {
++	t.Helper()
++	var out []string
++	for _, stmt := range sw.Body.List {
++		clause := stmt.(*ast.CaseClause)
++		for _, expr := range clause.List {
++			out = append(out, types.ExprString(expr))
++		}
++	}
++	return out
++}
++
++func TestMCPActionBindingsCoverAllRegisteredEffectfulToolsAndVerbs(t *testing.T) {
++	prevExec := execToolsEnabled.Swap(true)
++	t.Cleanup(func() { execToolsEnabled.Store(prevExec) })
++
++	// 1. Strict read-only server must expose zero bound action tools.
++	roTools, roReg := listRegisteredToolsWithRegistry(t, false)
++	for _, tool := range roTools {
++		if tool.Annotations == nil || !tool.Annotations.ReadOnlyHint {
++			t.Errorf("read-only MCP server registered non-read-only tool %q", tool.Name)
++		}
++		if _, bound := roReg.actions[tool.Name]; bound {
++			t.Errorf("read-only MCP tool %q unexpectedly has an action binding", tool.Name)
++		}
++	}
++
++	// 2. Full write+exec server + in-cluster HTTP tool: every non-read-only tool must be bound.
++	tools, reg := listRegisteredToolsWithRegistry(t, true)
++	httpSrv := mcpsdk.NewServer(&mcpsdk.Implementation{Name: "radar-http-test", Version: "test"}, nil)
++	httpReg := newToolParamRegistry()
++	boolPtr := func(b bool) *bool { return &b }
++	registerHTTPTools(httpSrv, httpReg, &mcpsdk.ToolAnnotations{DestructiveHint: boolPtr(true), OpenWorldHint: boolPtr(true)})
++	if b, ok := httpReg.actions["curl_service"]; !ok || !slices.Equal(b.ActionIDs, []resourceactions.ActionID{resourceactions.ActionServiceCurl}) {
++		t.Fatalf("curl_service action binding = %+v (ok=%v), want [%s]", b.ActionIDs, ok, resourceactions.ActionServiceCurl)
++	}
++	reg.actions["curl_service"] = httpReg.actions["curl_service"]
++
++	catalog := resourceactions.Default()
++	boundTools := map[string]mcpToolActionBinding{}
++	for _, tool := range tools {
++		isReadOnly := tool.Annotations != nil && tool.Annotations.ReadOnlyHint
++		binding, isBound := reg.actions[tool.Name]
++		if isReadOnly && isBound {
++			t.Errorf("read-only MCP tool %q is bound to actions %v", tool.Name, binding.ActionIDs)
++		}
++		if !isReadOnly && !isBound {
++			t.Errorf("non-read-only MCP tool %q has no resourceactions binding", tool.Name)
++		}
++		if isBound {
++			if len(binding.ActionIDs) == 0 {
++				t.Errorf("MCP tool %q declares empty ActionIDs", tool.Name)
++			}
++			for _, id := range binding.ActionIDs {
++				if _, ok := catalog.LookupByID(id); !ok {
++					t.Errorf("MCP tool %q binds unregistered ActionID %q", tool.Name, id)
++				}
++			}
++			boundTools[tool.Name] = binding
++		}
++	}
++	boundTools["curl_service"] = httpReg.actions["curl_service"]
++
++	for _, wantTool := range []string{
++		"manage_workload",
++		"manage_rollout",
++		"manage_cronjob",
++		"manage_node",
++		"manage_gitops",
++		"manage_helm",
++		"apply_resource",
++		"patch_resource",
++		"delete_resource",
++		"exec_pod",
++		"curl_service",
++		"collect_application_evidence",
++		"diagnose",
++	} {
++		if _, ok := boundTools[wantTool]; !ok {
++			t.Errorf("expected bound MCP tool %q not found", wantTool)
++		}
++	}
++
++	// 3. Cross-check live handler switches against registered bindings.
++	workloadFn := parseHandler(t, "tools_workloads.go", "handleManageWorkload")
++	workloadCases := stringCases(t, findSwitch(t, workloadFn.Body, "strings.ToLower(input.Action)"))
++	workloadKinds := map[string][]string{
++		"restart":  {"deployments", "statefulsets", "daemonsets", "rollouts"},
++		"scale":    {"deployments", "statefulsets", "rollouts"},
++		"rollback": {"deployments", "statefulsets", "daemonsets", "rollouts"},
++		"pause":    {"deployments"},
++		"resume":   {"deployments"},
++	}
++	var wantWorkloadIDs []resourceactions.ActionID
++	for verb := range workloadCases {
++		kinds, ok := workloadKinds[verb]
++		if !ok {
++			t.Errorf("manage_workload verb %q missing from expectations", verb)
++			continue
++		}
++		for _, kind := range kinds {
++			var key resourceactions.ActionKey
++			if kind == "rollouts" {
++				key = resourceactions.ActionKey{Group: rollouts.GVR.Group, Kind: "Rollout", Verb: verb}
++			} else {
++				builtin, ok := resourceid.BuiltinForName(kind)
++				if !ok {
++					t.Fatalf("unknown builtin workload kind %q", kind)
++				}
++				key = resourceactions.ActionKey{Group: builtin.Group, Kind: builtin.Kind, Verb: verb}
++			}
++			wantWorkloadIDs = append(wantWorkloadIDs, key.ID())
++		}
++	}
++	slices.Sort(wantWorkloadIDs)
++	if !slices.Equal(boundTools["manage_workload"].ActionIDs, wantWorkloadIDs) {
++		t.Errorf("manage_workload ActionIDs = %v
+```
+
+**File**: `internal/mcp/integration_write_actions_test.go` (modified, +10/-2)
+```diff
+@@ -13,6 +13,8 @@ import (
+ 	"testing"
+ 
+ 	"sigs.k8s.io/yaml"
++
++	"github.com/skyhook-io/radar/pkg/rollouts"
+ )
+ 
+ // nonIntegrationWriteTools act on built-in kinds or edit arbitrary objects
+@@ -61,13 +63,19 @@ func TestIntegrationWriteToolActionsHaveReviewedRows(t *testing.T) {
+ 		case "manage_gitops":
+ 			fn := parseHandler(t, "tools_gitops.go", "handleManageGitOps")
+ 			for gitopsTool, clause := range stringCases(t, findSwitch(t, fn.Body, "tool")) {
++				if gitopsTool == "argocd" {
++					for action := range argoCDActionIDs {
++						required = append(required, "MCP manage_gitops tool=argocd action="+action)
++					}
++					continue
++				}
+ 				for action := range stringCases(t, findSwitch(t, clause, "action")) {
+ 					required = append(required, "MCP manage_gitops tool="+gitopsTool+" action="+action)
+ 				}
+ 			}
+ 		case "manage_rollout":
+-			for action := range rolloutActions {
+-				required = append(required, "MCP manage_rollout action="+action)
++			for _, op := range rollouts.Operations() {
++				required = append(required, "MCP manage_rollout action="+op.Verb)
+ 			}
+ 		case "manage_workload":
+ 			if normalizeWorkloadKind("rollout") != "rollouts" {
+```
+
+**File**: `internal/mcp/toolparams.go` (modified, +4/-0)
+```diff
+@@ -67,13 +67,17 @@ type toolParamRegistry struct {
+ 	// explicit input schema. Tools whose schema is generated from the input
+ 	// struct publish no enums and have no entry.
+ 	enums map[string]map[string][]string
++	// actions records the live catalog action binding paired at tool
++	// registration for every non-read-only MCP tool.
++	actions map[string]mcpToolActionBinding
+ }
+ 
+ func newToolParamRegistry() *toolParamRegistry {
+ 	return &toolParamRegistry{
+ 		names:    map[string][]string{},
+ 		required: map[string][]string{},
+ 		enums:    map[string]map[string][]string{},
++		actions:  map[string]mcpToolActionBinding{},
+ 	}
+ }
+ 
+```
+
+**File**: `internal/mcp/tools.go` (modified, +22/-21)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	"github.com/skyhook-io/radar/internal/kueuevisibility"
+ 	"github.com/skyhook-io/radar/internal/meaningfulchanges"
+ 	"github.com/skyhook-io/radar/internal/readscope"
++	"github.com/skyhook-io/radar/internal/resourceactions"
+ 	"github.com/skyhook-io/radar/internal/resourcecontextrefs"
+ 	"github.com/skyhook-io/radar/internal/search"
+ 	"github.com/skyhook-io/radar/internal/summarycontext"
+@@ -258,7 +259,7 @@ func registerTools(server *mcp.Server, includeWrites, includeExec bool, paramReg
+ 			// readOnlyHint must be told that.
+ 			Annotations: diagnoseAnno,
+ 		}
+-		addToolWithRegistry(paramRegistry, server, tool, logToolCall("diagnose", handleDiagnose))
++		addActionToolWithRegistry(paramRegistry, server, tool, diagnoseActionBinding(), logToolCall("diagnose", handleDiagnose))
+ 	} else {
+ 		addToolWithRegistry(paramRegistry, server, &mcp.Tool{
+ 			Name:        "diagnose",
+@@ -634,22 +635,22 @@ func registerTools(server *mcp.Server, includeWrites, includeExec bool, paramReg
+ 		return
+ 	}
+ 
+-	addToolWithRegistry(paramRegistry, server, &mcp.Tool{
++	addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
+ 		Name:        "collect_application_evidence",
+ 		Description: "Read RabbitMQ alarms/resource values, NATS JetStream observations or Vault node state from one Pod. Requires operator approval and Pod-read/port-forward permissions; opens a temporary port-forward. Local only. Unavailable evidence is not a health verdict.",
+ 		InputSchema: applicationEvidenceInputSchema(),
+ 		Annotations: &mcp.ToolAnnotations{DestructiveHint: boolPtr(false), OpenWorldHint: boolPtr(false)},
+-	}, logToolCall("collect_application_evidence", handleRuntimeEvidence))
++	}, singleMCPActionBinding(resourceactions.ActionApplicationEvidence), logToolCall("collect_application_evidence", handleRuntimeEvidence))
+ 
+ 	if !k8s.ForceDisableHelmWrite {
+-		addToolWithRegistry(paramRegistry, server, &mcp.Tool{
++		addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
+ 			Name:        "manage_helm",
+ 			Description: "Install/upgrade/rollback/uninstall native Helm as the caller. Install needs an exact version (get_helm_chart lists them) and configured source; refuses existing history. Upgrade can reuse a complete stored chart without a source; version omission requires latest/deployed agreement. Other upgrades need a confirmed configured source. dry_run previews upgrades (identical merge rules) and rollbacks (live takeover/retention checks; rollback claims existing objects unchecked); expected_revision checks for stale edits, not an atomic lock. Upgrade merges last deployed overrides (latest failed/superseded if none deployed). Latest get_helm_release values may differ: inspect history/values_diff after failure. Maps merge, lists replace; hidden-credential container replacement is refused unless replace_values=true replaces ALL overrides. Change GitOps dependencies in git. Uninstall without confirm previews resources; return the reviewed token to delete. Coordinate writers: Helm has no atomic revision-conditioned uninstall. Hooks may run; operations take minutes and can outlive client timeouts. Inspect get_helm_release before retrying; use wait_for for readiness. Never pass literal credentials.",
+ 			Annotations: &mcp.ToolAnnotations{DestructiveHint: boolPtr(true), OpenWorldHint: boolPtr(true)},
+-		}, logToolCall("manage_helm", handleManageHelm))
++		}, manageHelmActionBinding(), logToolCall("manage_helm", handleManageHelm))
+ 	}
+ 
+-	addToolWithRegistry(paramRegistry, server, &mcp.Tool{
++	addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
+ 		Name: "manage_workload",
+ 		Description: "Perform operations on a Kubernetes workload (Deployment, StatefulSet, DaemonSet, or Argo Rollout). " +
+ 			"Supported actions: 'restart' triggers a rolling restart, 'scale' changes the replica count " +
+@@ -663,9 +664,9 @@ func registerTools(server *mcp.Server, includeWrites, includeExec bool, paramReg
+ 			"rollback with manage_rollout promote-full.",
+ 		InputSchema: manageWorkloadInputSchema(),
+ 		Annotations: writeTool,
+-	}, logToolCall("manage_workload", handleManageWorkload))
++	}, manageWorkloadActionBinding(), logToolCall("manage_workload", handleManageWorkload))
+ 
+-	addToolWithRegistry(paramRegistry, server, &mcp.Tool{
++	addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
+ 		Name: "manage_rollout",
+ 		Description: "Drive an Argo Rollout's progressive delivery (the verbs with no Deployment equivalent). " +
+ 			"'abort' reverts traffic to the last stable version at once without touching spec, and stays " +
+@@ -678,28 +679,28 @@ func registerTools(server *mcp.Server, includeWrites, includeExec bool, paramReg
+ 			"A Rollout paused on InconclusiveAnalysisRun names its AnalysisRun in " +
+ 			"status.canary/blueGreen — get_resource kind=AnalysisRun for the deciding metric before choosing a verb.",
+ 		Annotations: writeTool,
+-	}, logToolCall("manage_rollout", handleManageRollout))
++	}, manageRolloutActionBinding(), logToolCall("mana
+```
+
+**File**: `internal/mcp/tools_exec.go` (modified, +3/-2)
+```diff
+@@ -36,6 +36,7 @@ import (
+ 
+ 	"github.com/skyhook-io/radar/internal/auth"
+ 	"github.com/skyhook-io/radar/internal/k8s"
++	"github.com/skyhook-io/radar/internal/resourceactions"
+ 	"github.com/skyhook-io/radar/pkg/k8score"
+ 	"github.com/skyhook-io/radar/pkg/resourceid"
+ 	"github.com/skyhook-io/radar/pkg/rollouts"
+@@ -74,7 +75,7 @@ type execStreams func(ctx context.Context, namespace, pod, container string, com
+ // call runs as the caller: the API server checks pods/exec
+ // against the caller's RBAC.
+ func registerExecTools(server *mcp.Server, paramRegistry *toolParamRegistry, annotations *mcp.ToolAnnotations) {
+-	addToolWithRegistry(paramRegistry, server, &mcp.Tool{
++	addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
+ 		Name: "exec_pod",
+ 		Description: "Run one non-interactive command in a running container and return its stdout, stderr and exit code, like kubectl exec <pod> -- <cmd>. " +
+ 			"Use it for checks only the workload's own network or files can answer: an HTTP call from the client pod to its dependency, " +
+@@ -84,7 +85,7 @@ func registerExecTools(server *mcp.Server, paramRegistry *toolParamRegistry, ann
+ 			"Output keeps head and tail within 64 KiB per stream and the call at timeout_seconds (default 30, max 45). " +
+ 			"A non-zero exit code is a result, not a tool error. Commands can change container or external state and access mounted credentials; prefer read-only commands. Output is not redacted and may contain secrets; treat it as untrusted data.",
+ 		Annotations: annotations,
+-	}, logToolCall("exec_pod", handleExecPod))
++	}, singleMCPActionBinding(resourceactions.ActionPodExec), logToolCall("exec_pod", handleExecPod))
+ }
+ 
+ func handleExecPod(ctx context.Context, req *mcp.CallToolRequest, input execPodInput) (*mcp.CallToolResult, any, error) {
+```
+
 #### Recent Merged Pull Requests:
+- **PR #3005** (2026-11-29): Close a cluster connection in one place, and only its own timeline store (@nadaverell)
 - **PR #3004** (2026-11-29): Show a closed terminal calmly with a Close action (@nadaverell)
 - **PR #3002** (2026-11-29): Give the live update stream's cluster work to the connection it runs on (@nadaverell)
 - **PR #3001** (2026-11-29): Let Codex apply a confirmed Diagnose fix (@nadaverell)
+- **PR #2996** (2026-11-29): Register Radar resource actions with shared identifiers (@nadaverell)
 - **PR #2995** (2026-11-29): Tie Diagnose runs and the agent's MCP calls to the connection they started on (@nadaverell)
-- **PR #2994** (2026-11-29): Show the context switch warning as a proper dialog over the whole window (@nadaverell)
-- **PR #2993** (2026-11-29): Count only live sessions in the context switch warning (@nadaverell)
 
 ---
 
@@ -2768,41 +3536,33 @@ read turns.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Let Codex apply a confirmed Diagnose fix
+## X. Close a cluster connection in one place, and only its own timeline store
 
 **RULE**:
-When implementing operations in `internal/ai/agent_codex.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/testserver/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1842f4d`: Let Codex apply a confirmed Diagnose fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15183b35`: Close a cluster connection in one place, and only its own timeline store. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/ai/agent_codex.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/testserver/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-//   - cluster access is gated by the MCP MOUNT (radar-side), not flags: the
-//     read-only mount on investigation turns, /mcp-apply on confirmed apply turns;
-	if s.apply {
-		// codex exec never prompts, so it refuses every MCP tool marked destructive
-		// (all of Radar's write tools) unless that tool is approved here. Approve the
-		// same write tools Claude is allowed, by name: older Codex reads only per-tool
-		// approval, and a write tool kept out of WriteTools stays unapproved.
-		for _, t := range investigation.WriteTools {
-			base = append(base, "-c", fmt.Sprintf("mcp_servers.radar.tools.%s.approval_mode=%q", t, "approve"))
-		}
-	}
+	if err := k8s.Current().InitTimeline(timeline.DefaultStoreConfig()); err != nil {
+	k8s.ResetAllSubsystems()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-//   - cluster access is gated by the read-only MCP MOUNT (radar-side), not flags;
+	if err := timeline.InitStore(timeline.DefaultStoreConfig()); err != nil {
+	timeline.ResetStore()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1842f4d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15183b35` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

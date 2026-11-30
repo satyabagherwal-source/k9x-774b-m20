@@ -645,8 +645,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "ce67b3b00cd98f3435ec91e9f3a0d5d080a95c14c5a2f315eef7d8febc60dc24",
-    "lastHarvestedAt": "2026-11-26T16:58:16.294Z",
+    "contentHash": "81bc4565f7a20a6ea831edb6110f05051612962bf0facc84a15e0cd1ed348a15",
+    "lastHarvestedAt": "2026-11-30T07:54:25.009Z",
     "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf"
   },
   "hf-canberkkkkkk-ema-lightning": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "2222d966",
+    "sourceVersion": "15183b35",
     "license": "Apache-2.0",
-    "contentHash": "91d16bc3ee2714427e1d0a11857ce9f8b111576a621296175ff354debbff66b7",
-    "lastHarvestedAt": "2026-11-29T21:59:38.067Z",
+    "contentHash": "6dfe6056748a63246947de732a469d8e65a132ae4657917b94cda41285d56588",
+    "lastHarvestedAt": "2026-11-30T07:54:33.952Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {

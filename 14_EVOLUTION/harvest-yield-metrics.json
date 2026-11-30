@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T07:45:26.367Z",
-  "total_cycles_completed": 13807,
-  "total_learnings_persisted": 13807,
-  "total_rules_promoted": 12289,
+  "last_updated": "2026-11-30T07:54:33.958Z",
+  "total_cycles_completed": 13809,
+  "total_learnings_persisted": 13809,
+  "total_rules_promoted": 12290,
   "history": [
-    {
-      "timestamp": "2026-11-29T16:27:08.813Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T16:37:01.737Z",
-      "repository": "thinkingmachines/Inkling-2-Small",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T16:37:09.213Z",
       "repository": "react/react-native",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T07:45:26.367Z",
       "repository": "i18next/react-i18next",
       "learningId": "learn-github-i18next-react-i18next",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:54:25.014Z",
+      "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+      "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:54:33.958Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

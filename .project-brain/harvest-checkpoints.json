@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T07:45:26.372Z",
+  "last_updated": "2026-11-30T07:54:33.961Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -800,14 +800,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "ce67b3b00cd98f3435ec91e9f3a0d5d080a95c14c5a2f315eef7d8febc60dc24",
-      "verified_at": "2026-11-26T16:58:16.309Z",
+      "content_hash": "81bc4565f7a20a6ea831edb6110f05051612962bf0facc84a15e0cd1ed348a15",
+      "verified_at": "2026-11-30T07:54:25.017Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:58:16.309Z"
+      "last_updated": "2026-11-30T07:54:25.017Z"
     },
     "canberkkkkkk/ema-lightning": {
       "repository": "canberkkkkkk/ema-lightning",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "91d16bc3ee2714427e1d0a11857ce9f8b111576a621296175ff354debbff66b7",
-      "verified_at": "2026-11-29T21:59:38.077Z",
+      "content_hash": "6dfe6056748a63246947de732a469d8e65a132ae4657917b94cda41285d56588",
+      "verified_at": "2026-11-30T07:54:33.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:59:38.077Z"
+      "last_updated": "2026-11-30T07:54:33.960Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
