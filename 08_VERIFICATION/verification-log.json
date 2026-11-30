@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-C09A",
-    "timestamp": "2026-11-28T07:58:25.870Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "48bf9b5bfaaa057e31549d0a84555a446fa1f38f39855977aab2a1dbfaab8652",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-WCX8",
-    "timestamp": "2026-11-28T08:14:15.404Z",
-    "repository": "iPlug2/iPlug2",
-    "learningId": "learn-github-iplug2-iplug2",
-    "contentHash": "fd4dc9d5386fb36612e8e20ac68da0f5b9669f50729c5bc2063b010dc9511bc5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-Z8TZ",
     "timestamp": "2026-11-28T08:16:30.071Z",
     "repository": "rollup/rollup",
@@ -7490,6 +7460,36 @@
     "repository": "Alissonerdx/BFS-Best-Face-Swap",
     "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
     "contentHash": "2c87aba9a4a7824935e54e60815bfa60154a7968cf91627d2336efe3320a6512",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-DSG4",
+    "timestamp": "2026-11-30T07:07:10.276Z",
+    "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "77105a54d869fae59e0dcd229e79d2a547af47cfa133ab78ab1642b28876d345",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-DSQN",
+    "timestamp": "2026-11-30T07:07:10.655Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "c11cbd584dbc6b6d4df44c8ed29815921bfa591f8ae124ad070a5ac52170a090",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

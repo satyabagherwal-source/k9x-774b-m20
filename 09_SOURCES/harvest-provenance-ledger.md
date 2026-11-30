@@ -14586,3 +14586,5 @@ Every entry in this ledger must capture:
 | `learn-github-openkruise-kruise` | `https://github.com/openkruise/kruise` | `4a40f56a` | Multi-dimensional audit evidence | 2026-11-30T06:48:00.710Z |
 | `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `15382be4` | Multi-dimensional audit evidence | 2026-11-30T06:48:05.440Z |
 | `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-11-30T06:58:13.679Z |
+| `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-11-30T07:07:10.281Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `e470f444` | Multi-dimensional audit evidence | 2026-11-30T07:07:10.660Z |

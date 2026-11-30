@@ -14553,3 +14553,5 @@
 | `CYCLE-20261130-P5FK` | `2026-11-30T06:48:00.704Z` | `openkruise/kruise` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11338` | Yes (`0f1d6af5...`) |
 | `CYCLE-20261130-P92Z` | `2026-11-30T06:48:05.435Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11339` | Yes (`f0ad9a56...`) |
 | `CYCLE-20261130-2AEI` | `2026-11-30T06:58:13.674Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`2c87aba9...`) |
+| `CYCLE-20261130-DSG4` | `2026-11-30T07:07:10.276Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`77105a54...`) |
+| `CYCLE-20261130-DSQN` | `2026-11-30T07:07:10.655Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | Yes (`c11cbd58...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T06:58:28.013Z",
+  "last_updated": "2026-11-30T07:07:24.806Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27807,
+  "total_items": 27809,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115066,9 +115066,9 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "78b0be5ded71da940c870f5c362f0c00f7032384c8e269909223f74d9272111b",
+      "content_hash": "ac86166949ac89b58ff0c308b257d219ad3c1220b377364b4a51cf4def1dddfa",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T15:50:06.987Z"
+      "persisted_at": "2026-11-30T07:07:10.556Z"
     },
     "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto": {
       "item_id": "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto",
@@ -240866,9 +240866,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e2b1570d2f83bd0888c55bf1d00beb3570450cd63dcf7b52daf45b073d69bfc",
+      "content_hash": "1a1f3aa0005fd2083bb9969e967965ff2474cc5cab11f5ec2efddc0e300a9e06",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T06:27:44.627Z"
+      "persisted_at": "2026-11-30T07:07:24.806Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -292135,7 +292135,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "2ea8c522e14c9fd87165a431c97dd187f35e33273af2c0fb10323f4d0653ea66",
+      "content_hash": "77105a54d869fae59e0dcd229e79d2a547af47cfa133ab78ab1642b28876d345",
       "dossier_path": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -292144,7 +292144,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T15:50:06.246Z",
+      "verified_at": "2026-11-30T07:07:09.956Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292161,9 +292161,9 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1db69428348266b42aa6d4c6acf7b8f6e446ad80870bff1abc8d7b8e8360b0a7",
+      "content_hash": "90e843490a3b403291e8df8e27095b719e2b4649fa12030e92dea43f7b007525",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T15:50:26.783Z"
+      "persisted_at": "2026-11-30T07:07:23.395Z"
     },
     "candidate_directive-move-the-calendar-widget-to-ratatui-calendar": {
       "item_id": "candidate_directive-move-the-calendar-widget-to-ratatui-calendar",
@@ -293268,8 +293268,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "d84edf4a",
-      "content_hash": "c350ed64d4e87e35649e193c9c63d55b8c9e2b124c241ef1f57d0230030175ca",
+      "source_version": "e470f444",
+      "content_hash": "c11cbd584dbc6b6d4df44c8ed29815921bfa591f8ae124ad070a5ac52170a090",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -293299,7 +293299,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:47:07.420Z",
+      "verified_at": "2026-11-30T07:07:10.379Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293315,10 +293315,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "d84edf4a",
-      "content_hash": "75f3a2d2753808ad805610cd9f82bacd06a840a82e861d2c99908fc0624e106f",
+      "source_version": "e470f444",
+      "content_hash": "8aea3b4067fef1c7ec5a675667712741b44e4a7718466cc5bc087845331fdc9d",
       "domain_letter": "F",
-      "persisted_at": "2026-11-28T22:47:08.123Z"
+      "persisted_at": "2026-11-30T07:07:11.209Z"
     },
     "rule-9158": {
       "learning_id": "rule-9158",
@@ -293354,9 +293354,9 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "05842a724f066bd5b23c7fb31dff530c47e1028ed7360cdf3073c6a3504e30d2",
+      "content_hash": "3dd3a4e34ff6f9051ae23958056183ac20eb6802ebda45b0f2be97a1112dd156",
       "domain_letter": "F",
-      "persisted_at": "2026-11-28T22:47:27.584Z"
+      "persisted_at": "2026-11-30T07:07:22.749Z"
     },
     "rule-9159": {
       "learning_id": "rule-9159",
@@ -297783,10 +297783,10 @@
       "relative_path": "08_VERIFICATION/o2sh-onefetch-verification-protocol-empirical-defect-shield-for-o2sh-onefetch.md",
       "title": "Verification Protocol: Empirical Defect Shield for o2sh/onefetch",
       "repository": "o2sh/onefetch",
-      "source_version": "d84edf4a",
-      "content_hash": "64e8ef53c025af223481c91179546a034a36bc97058fadc190c661751575c501",
+      "source_version": "e470f444",
+      "content_hash": "5b383039a18ebc705b424520a75bb406e48a267b5e93264e0f38094aa885c8b8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:47:08.341Z"
+      "persisted_at": "2026-11-30T07:07:11.417Z"
     },
     "learn-github-rustcrypto-hashes": {
       "learning_id": "learn-github-rustcrypto-hashes",
@@ -297894,9 +297894,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for o2sh-onefetch-learnings",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "2839acd0116e13f9613a4b3f4c6fc2eaca89d3902402284421e222a397ee519a",
+      "content_hash": "22ee8983c4f5caa4e036572c59f73a30ca6998698a491368270f9cf2e351ced3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:47:27.778Z"
+      "persisted_at": "2026-11-30T07:07:22.948Z"
     },
     "candidate_directive-sha2-refactor-riscv_zknh-backends": {
       "item_id": "candidate_directive-sha2-refactor-riscv_zknh-backends",
@@ -382920,6 +382920,30 @@
       "content_hash": "bea83b755cd5592874795a8dec1bfd1c32ed8561bdac1cce00e6e9a086ed5b26",
       "domain_letter": "B",
       "persisted_at": "2026-11-30T06:48:10.612Z"
+    },
+    "candidate_directive-explain-lines-of-code-count-in-faq": {
+      "item_id": "candidate_directive-explain-lines-of-code-count-in-faq",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DSZP-explain-lines-of-code-count-in-faq.md",
+      "title": "explain lines of code count in FAQ",
+      "repository": "o2sh/onefetch",
+      "source_version": "e470f444",
+      "content_hash": "ac67e6d1afa8bbf84b6e815c32f1aa8f4ba67a429925327239902571b6edde8f",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T07:07:10.990Z"
+    },
+    "candidate_directive-docs-explain-lines-of-code-count-in-faq": {
+      "item_id": "candidate_directive-docs-explain-lines-of-code-count-in-faq",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E1WH-docs-explain-lines-of-code-count-in-faq.md",
+      "title": "docs: explain lines of code count in FAQ",
+      "repository": "o2sh-onefetch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9cd03091187a312748d25fe0c8c39a10f3726b3a165a087b82abf653d4f4ca57",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T07:07:22.530Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T06:58:27.778Z",
+  "last_updated": "2026-11-30T07:07:24.806Z",
   "total_records": 2994,
   "domains": {
     "A": {
@@ -10588,8 +10588,8 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-uki.md",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "78b0be5ded71da940c870f5c362f0c00f7032384c8e269909223f74d9272111b",
-      "created_at": "2026-11-26T15:50:06.987Z"
+      "content_hash": "ac86166949ac89b58ff0c308b257d219ad3c1220b377364b4a51cf4def1dddfa",
+      "created_at": "2026-11-30T07:07:10.556Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria",
@@ -10648,8 +10648,8 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "1db69428348266b42aa6d4c6acf7b8f6e446ad80870bff1abc8d7b8e8360b0a7",
-      "created_at": "2026-11-26T15:50:26.783Z"
+      "content_hash": "90e843490a3b403291e8df8e27095b719e2b4649fa12030e92dea43f7b007525",
+      "created_at": "2026-11-30T07:07:23.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants",
@@ -18644,8 +18644,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "3e2b1570d2f83bd0888c55bf1d00beb3570450cd63dcf7b52daf45b073d69bfc",
-      "created_at": "2026-11-30T06:27:44.627Z"
+      "content_hash": "1a1f3aa0005fd2083bb9969e967965ff2474cc5cab11f5ec2efddc0e300a9e06",
+      "created_at": "2026-11-30T07:07:24.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -31178,8 +31178,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "75f3a2d2753808ad805610cd9f82bacd06a840a82e861d2c99908fc0624e106f",
-      "created_at": "2026-11-28T22:47:08.123Z"
+      "content_hash": "8aea3b4067fef1c7ec5a675667712741b44e4a7718466cc5bc087845331fdc9d",
+      "created_at": "2026-11-30T07:07:11.209Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -31229,8 +31229,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "05842a724f066bd5b23c7fb31dff530c47e1028ed7360cdf3073c6a3504e30d2",
-      "created_at": "2026-11-28T22:47:27.584Z"
+      "content_hash": "3dd3a4e34ff6f9051ae23958056183ac20eb6802ebda45b0f2be97a1112dd156",
+      "created_at": "2026-11-30T07:07:22.749Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
