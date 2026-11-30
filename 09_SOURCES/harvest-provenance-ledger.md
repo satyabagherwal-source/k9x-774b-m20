@@ -14614,3 +14614,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-11-30T09:33:28.161Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `c1bc1a54` | Multi-dimensional audit evidence | 2026-11-30T09:37:08.115Z |
 | `learn-dom-d-5c9992da` | `project://hf-xingchen-agi-xing4.1-preview-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md` | 2026-11-30T09:37:43.840Z |
+| `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T09:53:27.763Z |
+| `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `342728ca` | Multi-dimensional audit evidence | 2026-11-30T09:53:34.110Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `c1081562` | Multi-dimensional audit evidence | 2026-11-30T09:53:39.208Z |

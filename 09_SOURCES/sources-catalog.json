@@ -745,8 +745,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
     "sourceVersion": "hf-qwen-qwen3-0.6b",
     "license": "Open-Source",
-    "contentHash": "5cfe03d385f201a1bda33c7ac26bdb679fc1105160f82c80eda63296d23ca29e",
-    "lastHarvestedAt": "2026-11-26T17:56:54.471Z",
+    "contentHash": "3305a61ed9fd829293d746d3e92a9b696ba703f7c00ce160c780585055e399d6",
+    "lastHarvestedAt": "2026-11-30T09:53:27.763Z",
     "learningId": "learn-huggingface-qwen-qwen3-0-6b"
   },
   "hf-google-t5-t5-small": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "f710b6d8",
+    "sourceVersion": "c1081562",
     "license": "MIT",
-    "contentHash": "146b86cffff9da83c209c25b7a2e701ebf402f6ea6dff69726663148addfa130",
-    "lastHarvestedAt": "2026-11-26T22:38:58.635Z",
+    "contentHash": "1eda12a06d9371cee9835471c8e9be1e3238c9eb8db25b6aef75db4c1058fe93",
+    "lastHarvestedAt": "2026-11-30T09:53:39.208Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -4503,10 +4503,10 @@
     "repository": "BuilderIO/builder",
     "platform": "github",
     "sourceUrl": "https://github.com/BuilderIO/builder",
-    "sourceVersion": "2f243aae",
+    "sourceVersion": "342728ca",
     "license": "MIT",
-    "contentHash": "c6283b3c8b40915832c46a1310f471a59f7fe400f5c86bde034e25ecdcb2cf00",
-    "lastHarvestedAt": "2026-11-29T05:37:33.885Z",
+    "contentHash": "bd695f93f849c48e921ba791c7a37d932864a5611f3e148a8c99834b7dee4939",
+    "lastHarvestedAt": "2026-11-30T09:53:34.110Z",
     "learningId": "learn-github-builderio-builder"
   },
   "gocrane-crane": {

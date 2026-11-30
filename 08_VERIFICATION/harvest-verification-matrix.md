@@ -14581,3 +14581,6 @@
 | `CYCLE-20261130-LXI4` | `2026-11-30T09:33:28.156Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`eb5eb7fe...`) |
 | `CYCLE-20261130-QN7Z` | `2026-11-30T09:37:08.111Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11351` | Yes (`0114804e...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T09:37:43.840Z` | `hf-xingchen-agi-xing4.1-preview-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-5C9992DA` [Domain D] | Yes (`6431be0a...`) |
+| `CYCLE-20261130-BN4E` | `2026-11-30T09:53:27.758Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`3305a61e...`) |
+| `CYCLE-20261130-BS0Q` | `2026-11-30T09:53:34.106Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11352` | Yes (`bd695f93...`) |
+| `CYCLE-20261130-BVYB` | `2026-11-30T09:53:39.203Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11353` | Yes (`1eda12a0...`) |

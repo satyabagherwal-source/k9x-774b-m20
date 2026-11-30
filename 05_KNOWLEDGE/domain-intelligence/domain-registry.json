@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T09:37:46.884Z",
+  "last_updated": "2026-11-30T09:53:46.695Z",
   "total_records": 3001,
   "domains": {
     "A": {
@@ -11834,8 +11834,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-research-knowledge-intelligence-qwen-qwen3-0-6b-core-invarian.md",
       "repository": "Qwen/Qwen3-0.6B",
-      "content_hash": "58ac747d4226c3ef26b6a87a214f61a0edd8c430ccefa0095f0f79376c163686",
-      "created_at": "2026-11-26T17:56:54.762Z"
+      "content_hash": "3e8ce861aa8c9f71c8e9d8588a7f9fcb6e4284d7228f3c416a1371653e937816",
+      "created_at": "2026-11-30T09:53:28.173Z"
     },
     "DOM-D-7BD861BF": {
       "record_id": "DOM-D-7BD861BF",
@@ -11885,8 +11885,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-.md",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
-      "content_hash": "1239700cc9d315045431cef18d450cdda585a7416c180d5d02481078895182bd",
-      "created_at": "2026-11-26T17:57:12.346Z"
+      "content_hash": "e0b58a084afb899c6b02d9165c9d3894308f62235af4e69c9aff84046ea76d12",
+      "created_at": "2026-11-30T09:53:43.417Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant",
@@ -14691,8 +14691,8 @@
       "title": "Architecture Intelligence: BuilderIO/builder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-architecture-intelligence-builderio-builder-core-invariants.md",
       "repository": "BuilderIO/builder",
-      "content_hash": "9e9b8fc54353e00afe51eda5dba812481d31526c6218d013d3841cfcc18a3c09",
-      "created_at": "2026-11-29T05:37:34.512Z"
+      "content_hash": "3c521cace6482f8aa5d69d4d3239de0368cfd432da6db06407995117bf58825a",
+      "created_at": "2026-11-30T09:53:34.738Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants",
@@ -14760,8 +14760,8 @@
       "title": "Architecture Intelligence: builderio-builder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-learnings-architecture-intelligence-builderio-builder-learning.md",
       "repository": "builderio-builder-learnings",
-      "content_hash": "3f5146e14f358b42196a9e8520e7ab3248029e5f73acf8336fbb79e8bdd6b6b3",
-      "created_at": "2026-11-29T05:37:40.956Z"
+      "content_hash": "9710fabcd26c10f2c0254b8a9552d7a3c93fc9075a15db56dddce4f4d523f76a",
+      "created_at": "2026-11-30T09:53:44.515Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",
@@ -16350,8 +16350,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "300b42d41bb9a9eaba73f6f5ba6737f1e0d145c1f591cd5fea3cb09048674dd2",
-      "created_at": "2026-11-26T22:38:58.932Z"
+      "content_hash": "09afc6441306082bcabf3d388a11a0d22fd8bf88d05fe5de5b6ecc1e47b16720",
+      "created_at": "2026-11-30T09:53:39.777Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -20899,8 +20899,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "9fb09b474eeae05b194d21c532131bfe39e48b1944331a1e04d055b9095d909d",
-      "created_at": "2026-11-26T22:39:36.948Z"
+      "content_hash": "286ae584c0464f1ff803758a9f486dbb6871c8a7f235270aa3fa5ace9e5d2a9f",
+      "created_at": "2026-11-30T09:53:46.695Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",

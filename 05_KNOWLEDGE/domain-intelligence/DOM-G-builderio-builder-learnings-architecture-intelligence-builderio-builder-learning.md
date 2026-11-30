@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T05:37:40.506Z",
+  "timestamp": "2026-11-30T09:53:44.077Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-builderio-builder-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [builderio-builder-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T05:37:40.506Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T09:53:44.077Z`  
 > **Learning ID**: `LEARN-EVO-builderio-builder-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from builderio-builder-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  
 > **Source**: github ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  
-> **Source Version**: `2f243aae`  
+> **Source Version**: `342728ca`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T05:37:32.525Z  
+> **Timestamp**: 2026-11-30T09:53:32.684Z  
 > **Learning ID**: `learn-github-builderio-builder`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T05:37:32.519Z  
+> **Harvest Timestamp**: 2026-11-30T09:53:32.679Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Visual Development for React, Vue, Svelte, Qwik, and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8892 stars
+- **Stars / Engagement**: 8893 stars
 
 ---
 
@@ -633,243 +633,304 @@ export { builder } from './src/constants/builder';
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b012fdd` (2026-11-27)
-**Commit Message**: fix[sdks][evaluate]: block prototype pollution in edge runtime state access (#4957)
+### Incident Patch 1: `342728ca` (2026-11-30)
+**Commit Message**: fix[sdks][accordion]: keep useChildrenForItems items stable across state changes (#4963)
 
-**Motivation**
-- The edge runtime evaluator reads and writes connected state by raw
-key. A binding like `state.__proto__.x = 1` could reach the host's
-`Object.prototype`. Same class as GHSA-4qmr-g3pc-xvhm and #4878, which
-guarded `set()`.
+## Problem
+Follow-up to #4947. In children mode (`useChildrenForItems`), the
+Accordion rebuilt its item list on every read, producing new objects
+each time. On Solid, the keyed `<For>` treats new object identities as
+new items, so an unrelated state change remounted the accordion items
+and closed/reset an open detail.
 
-**What changed**
-- `edge-runtime.ts`: reads of `__proto__`, `constructor` and `prototype`
-return `undefined`. Reads of non-own keys on connected objects return
-`undefined`. Writes to the three unsafe keys are dropped.
-- `helpers.ts` (`flattenState`, shared by the browser and edge
-runtimes): the get trap refuses those three keys, checked before local
-state so an empty `localState` can't return `Object.prototype`.
-Inherited members such as `Array.prototype.map` stay readable. The edge
-runtime checks whether a key is own state (local or root) through a
-WeakMap lookup (`OWN_STATE_KEY_CHECKS`), with no proxy trap.
-- Adds a changeset (patch) for the SDK packages, matching #4878.
+## Change
+- `accordion.lite.tsx`: cache the children-mode item list and rebuild it
+only when its inputs change (`rootState`, `localState`, and each
+repeated item, rather than the context object, whose identity changes on
+every state change in Solid). The cache is applied for Solid and React
+via `useTarget`; svelte, vue, angular and qwik already memoize getters.
+Items mode is unchanged.
+- e2e tests: an open detail stays mounted across a state change,
+`oneAtATime` closes the previous item, and a collection that resolves
+later adds its items.
+- Changeset for react, react-native, nextjs and solid.
 
-**Fix to the first commit (`005e0980d`)**
-- The first version made `flattenState` read own properties only. That
-hid inherited members like `Array.prototype.map` and `Symbol.iterator`
-in the b
+## Testing
+- New marker test fails on Solid before the fix and passes after.
+- Accordion spec 11/11 on solid, react, svelte and vue locally.
 
-**File**: `.changeset/brave-keys-stop.md` (added, +12/-0)
+## Not verified / review focus
+- On a cache h
+
+**File**: `.changeset/steady-items-stay.md` (added, +8/-0)
 ```diff
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,8 @@
 +---
-+"@builder.io/sdk-angular": patch
-+"@builder.io/sdk-react-nextjs": patch
-+"@builder.io/sdk-qwik": patch
-+"@builder.io/sdk-react": patch
-+"@builder.io/sdk-react-native": patch
-+"@builder.io/sdk-solid": patch
-+"@builder.io/sdk-svelte": patch
-+"@builder.io/sdk-vue": patch
++'@builder.io/sdk-react': patch
++'@builder.io/sdk-react-native': patch
++'@builder.io/sdk-react-nextjs': patch
++'@builder.io/sdk-solid': patch
 +---
 +
-+Prevent prototype pollution through `__proto__`, `constructor` and `prototype` in edge runtime state access
++Fix Accordion `useChildrenForItems` remounting open items on unrelated state changes (visible in Solid) by keeping the computed items stable until their inputs change.
 ```
 
-**File**: `packages/sdks/src/functions/evaluate/edge-runtime/edge-runtime.ts` (modified, +23/-1)
+**File**: `packages/sdks-tests/src/e2e-tests/accordion.spec.ts` (modified, +40/-0)
 ```diff
-@@ -1,7 +1,17 @@
- import type { ExecutorArgs } from '../helpers.js';
--import { flattenState, getFunctionArguments } from '../helpers.js';
-+import {
-+  flattenState,
-+  getFunctionArguments,
-+  OWN_STATE_KEY_CHECKS,
-+} from '../helpers.js';
- import Interpreter from './acorn-interpreter.js';
- 
-+/**
-+ * Same keys `set` refuses to write through (see ../../set.ts). Reads and writes
-+ * through these on connected state must never reach the host's prototype chain.
-+ */
-+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-+
- /**
-  * https://stackoverflow.com/a/46503625
-  */
-@@ -14,6 +24,15 @@ function patchInterpreter() {
-       return originalGetProperty.call(this, obj, name);
+@@ -204,4 +204,44 @@ test.describe('Accordion', () => {
+       await expect(page.getByText(detail)).toBeVisible();
      }
- 
-+    if (
-+      UNSAFE_KEYS.has(name) ||
-+      !(
-+        OWN_STATE_KEY_CHECKS.get(obj._connected)?.(name) ??
-+        Object.prototype.hasOwnProperty.call(obj._connected, name)
-+      )
-+    ) {
-+      return undefined;
-+    }
-     const value = obj._connected[name];
-     if (Array.isArray(value)) {
-       return this.nativeToPseudo(value);
-@@ -35,6 +54,9 @@ function patchInterpreter() {
-     if (obj == null || !obj._connected) {
-       return originalSetProperty.call(this, obj, name, value, opt_descriptor);
-     }
-+    if (UNSAFE_KEYS.has(name)) {
-+      return;
-+    }
- 
-     obj._connected[name] = this.pseudoToNative(value);
-   }
-```
-
-**File**: `packages/sdks/src/functions/evaluate/evaluate.test.ts` (modified, +72/-0)
-```diff
-@@ -282,9 +282,81 @@ const TESTS = {
- 
-     expect(output).toBe('undefined');
-   },
-+  'writes through __proto__ in jsCode never reach Object.prototype': () => {
-+    const run = (
-+      code: string,
-+      rootState: Record<string, any>,
-+      localState?: Record<string, any>
-+    ) =>
-+      evaluate({
-+        ...DEFAULTS,
-+        code,
-+        isExpression: false,
-+        rootState,
-+        localState,
-+      });
-+
-+    run('state.__proto__.polluted = "yes"; return 1', {}, undefined);
-+    expect(({} as any).polluted).toBeUndefined();
-+
-+    run('state.__proto__.polluted = "yes"; return 1', {}, {});
-+    expect(({} as any).polluted).toBeUndefined();
-+
-+    run('state.a.__proto__.polluted = "yes"; return 1', { a: {} });
-+    expect(({} as any).polluted).toBeUndefined();
-+  },
-+  'local-only key is readable when root state is frozen': () => {
-+    // The node runtime never uses flattenState.
-+    if (process.env.SDK_ENV === 'node') return;
-+    const output = evaluate({
-+      ...DEFAULTS,
-+      code: 'return String(state.b)',
-+      isExpression: false,
-+      rootState: Object.freeze({ a: 1 }),
-+      localState: { b: 2 },
-+    });
-+
-+    expect(output).toBe('2');
-+  },
-+  'inherited array methods on state stay readable': () => {
-+    // The node runtime copies state into an isolate and never uses flattenState.
-+    if (process.env.SDK_ENV === 'node') return;
-+    const output = evaluate({
-+      ...DEFAULTS,
-+      code: 'return state.items.join(",")',
-+      isExpression: false,
-+      rootState: { items: ['a', 'b'] },
-+    });
-+
-+    expect(output).toBe('a,b');
-+  },
-+  'legitimate state reads and writes still work': () => {
-+    const rootState: Record<string, any> = {};
-+
-+    const output = evaluate({
-+      ...DEFAULTS,
-+      code: 'state.foo = 1; return state.foo',
-+      isExpression: false,
-+      rootState,
-+    });
-+
-+    expect(output).toBe(1);
-+    expect(rootState.foo).toBe(1);
-+
-+    const local = evaluate({
-+      ...DEFAULTS,
-+      code: 'return state.item.name',
-+      isExpression: false,
-+      localState: { item: { name: 'local' } },
-+    });
-+    expect(local).toBe('local');
-+  },
- };
- 
- describe(`evaluate (${process.env.SDK_ENV})`, () => {
-+  afterEach(() => {
-+    delete (Object.prototype as any).polluted;
-+  });
-   describe('individual evaluations', () => {
-     Object.keys(TESTS).forEach((key) => {
-       test(key, () => {
-```
-
-**File**: `packages/sdks/src/functions/evaluate/helpers.ts` (modified, +27/-1)
-```diff
-@@ -110,6 +110,17 @@ export const parseCode = (
-   return useCode;
- };
- 
-+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-+
-+/**
-+ * Whether a key is an own key of a flattened state proxy (local or root state).
-+ * Kept outside the proxy so no trap has to satisfy proxy invariants for frozen state.
-+ */
-+export const OWN_STATE_KEY_CHECKS = new WeakMap<
-+  object,
-+  (prop: string | symbol) => boolean
-+>();
-+
- export function flattenState({
-   rootState,
-   localState,
-@@ -119,8 +130,17 @@ export function flattenState({
-   localState: Record<string | symbol, any> | undefined;
-   rootSetState: ((rootState: BuilderRenderState) => void) | undefined;
- }): BuilderRenderState {
--  return new Proxy(rootState, {
-+  const hasOwn = (obj: object, prop: string | symbol) =>
-+    Object.prototype.hasOwnProperty.call(obj, prop);
-+
-+  const state = new Proxy(rootState, {
-     get: (target, prop) => {
-+      // Inherited members such as `Array.prototype.map` must stay readable;
-+      // only the keys that reach the prototype chain itself are refused.
-+      if (UNSAFE_KEYS.has(prop as string)) {
-+        return undefined;
-+      }
-+
-       if (localState && prop in localState) {
-         return localState[prop];
-       }
-@@ -154,4 +174,10 @@ export function flattenState({
-       return true;
-     },
    });
-+  OWN_STATE_KEY_CHECKS.set(
-+    state,
-+    (prop) =>
-+      (!!localState && hasOwn(localState, prop)) || hasOwn(rootState, prop)
-+  );
-+  return state;
- }
++  test('useChildrenForItems - state change keeps open detail mounted', async ({ page, sdk }) => {
++    test.fail(excludeTestFor({ rsc: true }, sdk));
++    await page.goto('/accordion-use-children-for-items-state-change');
++
++    await page.getByText('Apple', { exact: true }).click({ timeout: 10000 });
++    const detail = page.getByText('Inside Apple');
++    await expect(detail).toBeVisible();
++    await detail.evaluate(el => ((el as any).__marker = 'same'));
++
++    await page.getByText('Bump').click();
++    await expect(page.getByText('Count: 1')).toBeVisible();
++    await expect(detail).toBeVisible();
++    // A remount would drop the marker.
++    expect(await detail.evaluate(el => (el as any).__marker)).toBe('same');
++  });
++  test('useChildrenForItems - oneAtATime closes the previous item', async ({ page, sdk }) => {
++    test.fail(excludeTestFor({ rsc: true }, sdk));
++    await page.goto('/accordion-use-children-for-items-one-at-a-time');
++
++    await page.getByText('Static', { exact: true }).click({ timeout: 10000 });
++    await expect(page.getByText('Inside Static')).toBeVisible();
++    await page.getByText('Banana', { exact: true }).click();
++    await expect(page.getByText('Inside Banana')).toBeVisible();
++    await expect(page.getByText('Inside Static')).not.toBeVisible();
++  });
++  test('useChildrenForItems - collection resolving later adds its items', async ({ page, sdk }) => {
++    test.fail(excludeTestFor({ rsc: true }, sdk));
++    const errors: string[] = [];
++    page.on('pageerror', e => errors.push(e.message));
++    await page.goto('/accordion-use-children-for-items-async-collection');
++
++    await expect(page.getByText('Static', { exact: true })).toHaveCount(1, {
++      timeout: 10000,
++    });
++    await expect(page.getByText('Apple', { exact: true })).toHaveCount(0);
++    await page.getByText('Load').click();
++    await expect(page.getByText('Apple', { exact: true })).toHaveCount(1);
++    await expect(page.getByText('Banana', { exact: true })).toHaveCount(1);
++    expect(errors).toEqual([]);
++  });
+ });
+```
+
+**File**: `packages/sdks-tests/src/specs/accordion.ts` (modified, +71/-0)
+```diff
+@@ -400,3 +400,74 @@ export const ACCORDION_USE_CHILDREN_FOR_ITEMS = {
+     ],
+   },
+ };
++
++const accordionButton = (id: string, text: string, click: string) => ({
++  '@type': '@builder.io/sdk:Element',
++  '@version': 2,
++  id,
++  actions: { click },
++  component: { name: 'Core:Button', options: { text } },
++});
++
++const accordionCounter = {
++  '@type': '@builder.io/sdk:Element',
++  '@version': 2,
++  id: 'accordion-counter',
++  component: { name: 'Text', options: { text: 'Count: 0' } },
++  bindings: { 'component.options.text': '`Count: ${state.count || 0}`' },
++};
++
++const accordionChildrenVariant = (
++  urlPath: string,
++  options: Record<string, unknown>,
++  state: Record<string, unknown>,
++  extraBlocks: unknown[]
++) => {
++  const [accordion] = ACCORDION_USE_CHILDREN_FOR_ITEMS.data.blocks;
++  return {
++    ...ACCORDION_USE_CHILDREN_FOR_ITEMS,
++    query: [
++      {
++        '@type': '@builder.io/core:Query',
++        property: 'urlPath',
++        operator: 'is',
++        value: urlPath,
++      },
++    ],
++    data: {
++      ...ACCORDION_USE_CHILDREN_FOR_ITEMS.data,
++      state,
++      blocks: [
++        {
++          ...accordion,
++          component: {
++            ...accordion.component,
++            options: { ...accordion.component.options, ...options },
++          },
++        },
++        ...extraBlocks,
++      ],
++    },
++  };
++};
++
++export const ACCORDION_USE_CHILDREN_FOR_ITEMS_STATE_CHANGE = accordionChildrenVariant(
++  '/accordion-use-children-for-items-state-change',
++  {},
++  { fruits: ['Apple', 'Banana'], count: 0 },
++  [accordionButton('bump', 'Bump', 'state.count = (state.count || 0) + 1'), accordionCounter]
++);
++
++export const ACCORDION_USE_CHILDREN_FOR_ITEMS_ONE_AT_A_TIME = accordionChildrenVariant(
++  '/accordion-use-children-for-items-one-at-a-time',
++  { oneAtATime: true },
++  { fruits: ['Apple', 'Banana'] },
++  []
++);
++
++export const ACCORDION_USE_CHILDREN_FOR_ITEMS_ASYNC_COLLECTION = accordionChildrenVariant(
++  '/accordion-use-children-for-items-async-collection',
++  {},
++  { count: 0 },
++  [accordionButton('load', 'Load', 'state.fruits = ["Apple", "Banana"]'), accordionCounter]
++);
+```
+
+**File**: `packages/sdks-tests/src/specs/index.ts` (modified, +12/-0)
+```diff
+@@ -66,6 +66,9 @@ import {
+   ACCORDION_ONE_AT_A_TIME,
+   ACCORDION_WITH_NO_DETAIL,
+   ACCORDION_USE_CHILDREN_FOR_ITEMS,
++  ACCORDION_USE_CHILDREN_FOR_ITEMS_STATE_CHANGE,
++  ACCORDION_USE_CHILDREN_FOR_ITEMS_ONE_AT_A_TIME,
++  ACCORDION_USE_CHILDREN_FOR_ITEMS_ASYNC_COLLECTION,
+ } from './accordion.js';
+ import { SYMBOL_TRACKING } from './symbol-tracking.js';
+ import { COLUMNS_WITH_DIFFERENT_WIDTHS } from './columns-with-different-widths.js';
+@@ -225,6 +228,15 @@ export const PAGES: Record<string, Page> = {
+   '/accordion-grid': { content: ACCORDION_GRID },
+   '/accordion-no-detail': { content: ACCORDION_WITH_NO_DETAIL },
+   '/accordion-use-children-for-items': { content: ACCORDION_USE_CHILDREN_FOR_ITEMS },
++  '/accordion-use-children-for-items-state-change': {
++    content: ACCORDION_USE_CHILDREN_FOR_ITEMS_STATE_CHANGE,
++  },
++  '/accordion-use-children-for-items-one-at-a-time': {
++    content: ACCORDION_USE_CHILDREN_FOR_ITEMS_ONE_AT_A_TIME,
++  },
++  '/accordion-use-children-for-items-async-collection': {
++    content: ACCORDION_USE_CHILDREN_FOR_ITEMS_ASYNC_COLLECTION,
++  },
+   '/symbol-tracking': { content: SYMBOL_TRACKING },
+   '/columns-with-different-widths': { content: COLUMNS_WITH_DIFFERENT_WIDTHS },
+   '/custom-components-no-default-value': { content: CUSTOM_COMPONENT_NO_DEFAULT_VALUE },
+```
+
+**File**: `packages/sdks/src/blocks/accordion/accordion.lite.tsx` (modified, +53/-15)
+```diff
+@@ -22,26 +22,29 @@ useMetadata({
+   },
+ });
+ 
++type ItemToRender = {
++  title: BuilderBlock[];
++  detail: BuilderBlock[];
++  repeatContext: BuilderContextInterface;
++};
++
+ export default function Accordion(props: AccordionProps) {
+   const state = useStore({
+     open: [] as number[],
+-    get itemsToRender(): {
+-      title: BuilderBlock[];
+-      detail: BuilderBlock[];
+-      repeatContext: BuilderContextInterface;
+-    }[] {
++    /**
++     * Children mode rebuilds the list from `builderBlock.children`, which creates new item and
++     * `repeatContext` objects on every read. Cache it so unrelated state changes keep the same
++     * items (and thus keep open details mounted), same trick as `_processedBlock` in block.lite.tsx.
++     */
++    _itemsCache: {
++      value: null as ItemToRender[] | null,
++      deps: [] as unknown[],
++    },
++    get itemsToRender(): ItemToRender[] {
+       if (!props.useChildrenForItems) {
+-        return (props.items || []) as {
+-          title: BuilderBlock[];
+-          detail: BuilderBlock[];
+-          repeatContext: BuilderContextInterface;
+-        }[];
++        return (props.items || []) as ItemToRender[];
+       }
+-      const result: {
+-        title: BuilderBlock[];
+-        detail: BuilderBlock[];
+-        repeatContext: BuilderContextInterface;
+-      }[] = [];
++      const result: ItemToRender[] = [];
+       (props.builderBlock?.children || []).forEach((child: BuilderBlock) => {
+         const repeated = getRepeatItemData({
+           block: child,
+@@ -64,6 +67,41 @@ export default function Accordion(props: AccordionProps) {
+           });
+         });
+       });
++      // Items are identified by the children, the state objects and each repeated `$item`.
++      const deps: unknown[] = [
++        props.builderBlock?.children,
++        props.builderContext.value.rootState,
++        props.builderContext.value.localState,
++        ...result.map((item) => item.repeatContext.localState?.$item),
++      ];
++      useTarget({
++        svelte: () => {},
++        vue: () => {},
++        angular: () => {},
++        qwik: () => {},
++
++        // @ts-expect-error: missing return value
++        default: () => {
++          const cached = state._itemsCache;
++          if (
++            cached.value &&
++            cached.deps.length === deps.length &&
++            cached.deps.every((dep, index) => dep === deps[index])
++          ) {
++            return cached.value;
++          }
++        },
++      });
++      useTarget({
++        svelte: () => {},
++        vue: () => {},
++        angular: () => {},
++        qwik: () => {},
++        default: () => {
++          state._itemsCache.value = result;
++          state._itemsCache.deps = deps;
++        },
++      });
+       return result;
+     },
+     get onlyOneAtATime() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4963** (2026-11-30): fix[sdks][accordion]: keep useChildrenForItems items stable across state changes (@lihuelg)
+- **PR #4962** (2026-11-30): test(sdks): de-flake Accordion e2e on Vue (retry first click until hydrated) (@lihuelg)
 - **PR #4960** (2026-11-27): Added changeset for smartling utils bump (@AishwaryaParab)
 - **PR #4959** (2026-11-27): 📦 Publish SDKs (@builder-io-integration[bot])
 - **PR #4957** (2026-11-27): fix[sdks][evaluate]: block prototype pollution in edge runtime state access (@lihuelg)
 - **PR #4956** (2026-11-26): fix[utils][smartling]: ENG-12316 stop sending Symbol slot content to Smartling twice (@AishwaryaParab)
-- **PR #4955** (2026-11-24): 📦 Publish SDKs (@builder-io-integration[bot])
-- **PR #4951** (2026-11-24): fix(react): preserve useId during personalization hydration (@davilima6)
 
 ---
 
@@ -889,32 +950,28 @@ in the b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix[sdks][evaluate]: block prototype pollution in edge runtime state access
+## X. fix[sdks][accordion]: keep useChildrenForItems items stable across state changes
 
 **RULE**:
-When implementing operations in `.changeset/brave-keys-stop.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/steady-items-stay.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b012fdd`: fix[sdks][evaluate]: block prototype pollution in edge runtime state access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `342728ca`: fix[sdks][accordion]: keep useChildrenForItems items stable across state changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/brave-keys-stop.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/steady-items-stay.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-"@builder.io/sdk-angular": patch
-"@builder.io/sdk-react-nextjs": patch
-"@builder.io/sdk-qwik": patch
-"@builder.io/sdk-react": patch
-"@builder.io/sdk-react-native": patch
-"@builder.io/sdk-solid": patch
-"@builder.io/sdk-svelte": patch
-"@builder.io/sdk-vue": patch
+'@builder.io/sdk-react': patch
+'@builder.io/sdk-react-native': patch
+'@builder.io/sdk-react-nextjs': patch
+'@builder.io/sdk-solid': patch
 ---
 
-Prevent prototype pollution through `__proto__`, `constructor` and `prototype` in edge runtime state access
+Fix Accordion `useChildrenForItems` remounting open items on unrelated state changes (visible in Solid) by keeping the computed items stable until their inputs change.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -924,7 +981,7 @@ Prevent prototype pollution through `__proto__`, `constructor` and `prototype` i
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b012fdd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `342728ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

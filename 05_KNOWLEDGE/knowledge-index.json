@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T09:37:47.156Z",
+  "last_updated": "2026-11-30T09:53:46.951Z",
   "total_verified_learnings": 9161,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27850,
+  "total_items": 27855,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217855,7 +217855,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "5cfe03d385f201a1bda33c7ac26bdb679fc1105160f82c80eda63296d23ca29e",
+      "content_hash": "3305a61ed9fd829293d746d3e92a9b696ba703f7c00ce160c780585055e399d6",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "promoted_rules": [
@@ -217880,7 +217880,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T17:56:54.163Z",
+      "verified_at": "2026-11-30T09:53:27.450Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217897,9 +217897,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "58ac747d4226c3ef26b6a87a214f61a0edd8c430ccefa0095f0f79376c163686",
+      "content_hash": "3e8ce861aa8c9f71c8e9d8588a7f9fcb6e4284d7228f3c416a1371653e937816",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T17:56:54.762Z"
+      "persisted_at": "2026-11-30T09:53:28.173Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants",
@@ -217909,9 +217909,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1239700cc9d315045431cef18d450cdda585a7416c180d5d02481078895182bd",
+      "content_hash": "e0b58a084afb899c6b02d9165c9d3894308f62235af4e69c9aff84046ea76d12",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T17:57:12.346Z"
+      "persisted_at": "2026-11-30T09:53:43.417Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
@@ -227687,8 +227687,8 @@
       "slug": "builderio-builder",
       "platform": "github",
       "source_url": "https://github.com/BuilderIO/builder",
-      "source_version": "2f243aae",
-      "content_hash": "c6283b3c8b40915832c46a1310f471a59f7fe400f5c86bde034e25ecdcb2cf00",
+      "source_version": "342728ca",
+      "content_hash": "bd695f93f849c48e921ba791c7a37d932864a5611f3e148a8c99834b7dee4939",
       "dossier_path": "07_PROJECT_LEARNING/builderio-builder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/builderio-builder-learnings.md",
       "promoted_rules": [
@@ -227726,6 +227726,11 @@
           "number": 11209,
           "title": "fix[sdks][evaluate]: block prototype pollution in edge runtime state access",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11352,
+          "title": "fix[sdks][accordion]: keep useChildrenForItems items stable across state changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227733,7 +227738,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T05:37:33.551Z",
+      "verified_at": "2026-11-30T09:53:33.744Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227775,10 +227780,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-architecture-intelligence-builderio-builder-core-invariants.md",
       "title": "Architecture Intelligence: BuilderIO/builder Core Invariants",
       "repository": "BuilderIO/builder",
-      "source_version": "2f243aae",
-      "content_hash": "9e9b8fc54353e00afe51eda5dba812481d31526c6218d013d3841cfcc18a3c09",
+      "source_version": "342728ca",
+      "content_hash": "3c521cace6482f8aa5d69d4d3239de0368cfd432da6db06407995117bf58825a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T05:37:34.512Z"
+      "persisted_at": "2026-11-30T09:53:34.738Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder",
@@ -227787,10 +227792,10 @@
       "relative_path": "08_VERIFICATION/builderio-builder-verification-protocol-empirical-defect-shield-for-builderio-bu.md",
       "title": "Verification Protocol: Empirical Defect Shield for BuilderIO/builder",
       "repository": "BuilderIO/builder",
-      "source_version": "2f243aae",
-      "content_hash": "97cc51fc88aba1bbda855587b3003e18c018d675d636d8f4ec72e2ec572c92c3",
+      "source_version": "342728ca",
+      "content_hash": "b7d2f154e8aacf507fdf57771891b40ffa77fc45d597c7a49c306c257561bc23",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:37:34.804Z"
+      "persisted_at": "2026-11-30T09:53:34.983Z"
     },
     "learn-github-pixeltable-pixeltable": {
       "learning_id": "learn-github-pixeltable-pixeltable",
@@ -227967,9 +227972,9 @@
       "title": "Architecture Intelligence: builderio-builder-learnings Core Invariants",
       "repository": "builderio-builder-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f5146e14f358b42196a9e8520e7ab3248029e5f73acf8336fbb79e8bdd6b6b3",
+      "content_hash": "9710fabcd26c10f2c0254b8a9552d7a3c93fc9075a15db56dddce4f4d523f76a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T05:37:40.956Z"
+      "persisted_at": "2026-11-30T09:53:44.515Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder-learnings",
@@ -227979,9 +227984,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for builderio-builder-learnings",
       "repository": "builderio-builder-learnings",
       "source_version": "HEAD",
-      "content_hash": "af0558a21fc89f6b2df787b1a7e7ae52488d6c730072c3d4bf6ad27302297d00",
+      "content_hash": "d385a72e7c30262ae8e5f47d0e9db162fde2b755fbcb663d7fecf1634e48b334",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:37:41.188Z"
+      "persisted_at": "2026-11-30T09:53:44.767Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",
@@ -233425,8 +233430,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "f710b6d8",
-      "content_hash": "146b86cffff9da83c209c25b7a2e701ebf402f6ea6dff69726663148addfa130",
+      "source_version": "c1081562",
+      "content_hash": "1eda12a06d9371cee9835471c8e9be1e3238c9eb8db25b6aef75db4c1058fe93",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -233519,6 +233524,11 @@
           "number": 10752,
           "title": "save through a temp file of the save's own",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11353,
+          "title": "bump projectdiscovery/actions/goreleaser",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233526,7 +233536,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T22:38:58.388Z",
+      "verified_at": "2026-11-30T09:53:38.849Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233568,10 +233578,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "f710b6d8",
-      "content_hash": "300b42d41bb9a9eaba73f6f5ba6737f1e0d145c1f591cd5fea3cb09048674dd2",
+      "source_version": "c1081562",
+      "content_hash": "09afc6441306082bcabf3d388a11a0d22fd8bf88d05fe5de5b6ecc1e47b16720",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T22:38:58.932Z"
+      "persisted_at": "2026-11-30T09:53:39.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -233580,10 +233590,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "90b55382",
-      "content_hash": "7433d0fd19e6898c6218e0520569a3e2c865c89f4ecc3c18a754370a11dbc2f9",
+      "source_version": "c1081562",
+      "content_hash": "f1b530d1f6abcbb2083e80df8cd2caf136c0508a3929b7358bf70708c7b472ea",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T18:24:25.366Z"
+      "persisted_at": "2026-11-30T09:53:40.092Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -248905,9 +248915,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fb09b474eeae05b194d21c532131bfe39e48b1944331a1e04d055b9095d909d",
+      "content_hash": "286ae584c0464f1ff803758a9f486dbb6871c8a7f235270aa3fa5ace9e5d2a9f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T22:39:36.948Z"
+      "persisted_at": "2026-11-30T09:53:46.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -248917,9 +248927,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f4c79df42877aa2c7761704a675b3e003414cf60bddb90686627ac6e034d02b",
+      "content_hash": "27b0288dba3f3ed74f347800d593c8a1ef24824d4c0af6116f7ffc3d2a958f1f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T18:24:32.661Z"
+      "persisted_at": "2026-11-30T09:53:46.951Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -383556,6 +383566,70 @@
       "content_hash": "a9a6dd0d1a057159ee959cd6945f7654388bae2e85ae633cb39bf7bd8ae8eb9d",
       "domain_letter": "B",
       "persisted_at": "2026-11-30T09:37:46.567Z"
+    },
+    "rule-11352": {
+      "learning_id": "rule-11352",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11352,
+      "title": "fix[sdks][accordion]: keep useChildrenForItems items stable across state changes",
+      "source_url": "https://github.com/BuilderIO/builder",
+      "source_version": "342728ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T09:53:33.744Z"
+    },
+    "candidate_directive-fix-sdks-accordion-keep-usechildrenforitems-items-stable-across-state-changes": {
+      "item_id": "candidate_directive-fix-sdks-accordion-keep-usechildrenforitems-items-stable-across-state-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BZTF-fix-sdks-accordion-keep-usechildrenforitems-items-stable-across-state-changes.md",
+      "title": "fix[sdks][accordion]: keep useChildrenForItems items stable across state changes",
+      "repository": "builderio-builder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7df1600414b87a727228d445a62faee7512fe3c94209e36d5ecde0cd26bd3089",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T09:53:44.212Z"
+    },
+    "rule-11353": {
+      "learning_id": "rule-11353",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11353,
+      "title": "bump projectdiscovery/actions/goreleaser",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "c1081562",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T09:53:38.849Z"
+    },
+    "candidate_directive-bump-projectdiscovery-actions-goreleaser": {
+      "item_id": "candidate_directive-bump-projectdiscovery-actions-goreleaser",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BW7B-bump-projectdiscovery-actions-goreleaser.md",
+      "title": "bump projectdiscovery/actions/goreleaser",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "c1081562",
+      "content_hash": "8232e6d6a5968b0a710926bec529a8bf3ca7de9133495a6b5440673ed08f0d32",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T09:53:39.533Z"
+    },
+    "candidate_directive-deps-bump-projectdiscovery-actions-goreleaser": {
+      "item_id": "candidate_directive-deps-bump-projectdiscovery-actions-goreleaser",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C1HY-deps-bump-projectdiscovery-actions-goreleaser.md",
+      "title": "deps): bump projectdiscovery/actions/goreleaser",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bae7ac18a8d89829689c169834eac4df1afa409db5942e24331567dac0271fb0",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T09:53:46.396Z"
     }
   },
   "ai-builder-brain": {

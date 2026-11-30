@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T09:37:11.707Z",
-    "lastVerified": "2026-11-30T09:37:11.707Z",
+    "lastChecked": "2026-11-30T09:53:42.927Z",
+    "lastVerified": "2026-11-30T09:53:42.927Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-30T08:45:55.533Z",
+    "lastChecked": "2026-11-30T09:53:39.468Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-30T08:45:55.533Z"
+    "lastVerified": "2026-11-30T09:53:39.468Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1501,11 +1501,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
-    "lastChecked": "2026-11-30T04:36:16.066Z",
-    "revisionIdentifier": "f710b6d8",
-    "lastVerified": "2026-11-30T04:36:16.066Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T09:53:37.783Z",
+    "lastVerified": "2026-11-30T09:53:37.783Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "1eda12a06d9371cee9835471c8e9be1e3238c9eb8db25b6aef75db4c1058fe93",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -2951,5 +2961,60 @@
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "fujiapple852-trippy": {
+    "name": "trippy",
+    "officialUrl": "https://github.com/fujiapple852/trippy",
+    "lastChecked": "2026-11-30T09:53:24.307Z",
+    "revisionIdentifier": "938605ba",
+    "lastVerified": "2026-11-30T09:53:24.307Z"
+  },
+  "hf-qwen-qwen3-0.6b": {
+    "name": "Qwen/Qwen3-0.6B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T09:53:26.957Z",
+    "lastVerified": "2026-11-30T09:53:26.957Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+    "contentHash": "3305a61ed9fd829293d746d3e92a9b696ba703f7c00ce160c780585055e399d6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "builderio-builder": {
+    "name": "BuilderIO/builder",
+    "officialUrl": "https://github.com/BuilderIO/builder",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-11-30T09:53:32.679Z",
+    "lastVerified": "2026-11-30T09:53:32.679Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-builderio-builder",
+    "contentHash": "bd695f93f849c48e921ba791c7a37d932864a5611f3e148a8c99834b7dee4939",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "go-dev-frame-sponge": {
+    "name": "sponge",
+    "officialUrl": "https://github.com/go-dev-frame/sponge",
+    "lastChecked": "2026-11-30T09:53:31.845Z",
+    "revisionIdentifier": "beef9eec",
+    "lastVerified": "2026-11-30T09:53:31.845Z"
+  },
+  "parthsarthi03-raptor": {
+    "name": "raptor",
+    "officialUrl": "https://github.com/parthsarthi03/raptor",
+    "lastChecked": "2026-11-30T09:53:36.950Z",
+    "revisionIdentifier": "7da1d48a",
+    "lastVerified": "2026-11-30T09:53:36.950Z"
   }
 }
