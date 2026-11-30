@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T12:44:59.419Z",
-    "lastVerified": "2026-11-30T12:44:59.419Z",
+    "lastChecked": "2026-11-30T12:54:43.519Z",
+    "lastVerified": "2026-11-30T12:54:43.519Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -98,22 +98,21 @@
     "lastVerified": "2026-11-30T00:47:58.926Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T12:07:25.841Z",
-    "lastVerified": "2026-11-30T12:07:25.841Z",
+    "lastChecked": "2026-11-30T12:54:38.859Z",
+    "lastVerified": "2026-11-30T12:54:38.859Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "1e2450e5cc054d9aee3b417a64e9c092ad80258373e900c6de1ee0199005d47f",
+    "contentHash": "558e0e900fcf5d2965cb8d95f84c5d8cd855e2ac16fe78bc496069b78f5fb650",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "00998d00"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -747,11 +746,21 @@
     "lastVerified": "2026-11-30T02:26:03.520Z"
   },
   "rustls-rustls": {
-    "name": "rustls",
+    "name": "rustls/rustls",
     "officialUrl": "https://github.com/rustls/rustls",
-    "lastChecked": "2026-11-30T07:07:17.009Z",
-    "revisionIdentifier": "c6eba8c5",
-    "lastVerified": "2026-11-30T07:07:17.009Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T12:54:34.292Z",
+    "lastVerified": "2026-11-30T12:54:34.292Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "64e7b90774a7ccc294cb6f38d437c4be28927445f09dd02cbcdfbb5cbfc1d6db",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -3736,5 +3745,60 @@
     "lastChecked": "2026-11-30T12:44:56.879Z",
     "revisionIdentifier": "4c10ba4b",
     "lastVerified": "2026-11-30T12:44:56.879Z"
+  },
+  "spree-spree": {
+    "name": "spree/spree",
+    "officialUrl": "https://github.com/spree/spree",
+    "sourceType": "github",
+    "technology": "Ruby",
+    "lastChecked": "2026-11-30T12:54:19.406Z",
+    "lastVerified": "2026-11-30T12:54:19.406Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-spree-spree",
+    "contentHash": "91ad72079843797e9e18c7ee4b8c5cdfb0ac4b9aa3e281fd1204357a3232c039",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meta-llama-meta-llama-3-8b-instruct": {
+    "name": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "officialUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T12:54:23.194Z",
+    "lastVerified": "2026-11-30T12:54:23.194Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+    "contentHash": "4fd5ef50bc52aaafc4cc7a2f58a88a09af0f8c40fd2cdb2f177e6081e2954868",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zseven-w-openpencil": {
+    "name": "openpencil",
+    "officialUrl": "https://github.com/ZSeven-W/openpencil",
+    "lastChecked": "2026-11-30T12:54:25.702Z",
+    "revisionIdentifier": "638fd3b6",
+    "lastVerified": "2026-11-30T12:54:25.702Z"
+  },
+  "openyurtio-openyurt": {
+    "name": "openyurt",
+    "officialUrl": "https://github.com/openyurtio/openyurt",
+    "lastChecked": "2026-11-30T12:54:28.089Z",
+    "revisionIdentifier": "4840e2d1",
+    "lastVerified": "2026-11-30T12:54:28.089Z"
+  },
+  "cozodb-cozo": {
+    "name": "cozo",
+    "officialUrl": "https://github.com/cozodb/cozo",
+    "lastChecked": "2026-11-30T12:54:33.090Z",
+    "revisionIdentifier": "481af058",
+    "lastVerified": "2026-11-30T12:54:33.090Z"
   }
 }

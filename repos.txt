@@ -5510,3 +5510,7 @@ https://github.com/atuinsh/atuin
 # --- Automatically Discovered by AI Scout Engine [2026-11-30T09:32:17.533Z] ---
 # [HUGGINGFACE-AI-MODELS] XingChen-AGI/Xing4.1-Preview-NVFP4 (2521 score) - Verified Hugging Face Model: XingChen-AGI/Xing4.1-Preview-NVFP4 (228 likes, 241 
 https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4
+
+# --- Automatically Discovered by AI Scout Engine [2026-11-30T12:54:15.096Z] ---
+# [AI-AGENTS] spree/spree (9878 score) - Open Source Platform for DTC, B2B Commerce, Marketplaces & Omnichannel. REST API
+https://github.com/spree/spree

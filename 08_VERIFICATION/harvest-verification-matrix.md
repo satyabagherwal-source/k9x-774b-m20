@@ -14611,3 +14611,7 @@
 | `CYCLE-20261130-NDUW` | `2026-11-30T12:22:33.704Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11363` | Yes (`1915ccf7...`) |
 | `CYCLE-20261130-2RLH` | `2026-11-30T12:34:31.349Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`3a0f9bbb...`) |
 | `CYCLE-20261130-FZGV` | `2026-11-30T12:44:48.079Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`53290803...`) |
+| `CYCLE-20261130-S9FE` | `2026-11-30T12:54:20.858Z` | `spree/spree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11364` | Yes (`91ad7207...`) |
+| `CYCLE-20261130-SBPE` | `2026-11-30T12:54:23.810Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`4fd5ef50...`) |
+| `CYCLE-20261130-SKS0` | `2026-11-30T12:54:35.568Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11365` | Yes (`64e7b907...`) |
+| `CYCLE-20261130-SOAL` | `2026-11-30T12:54:40.125Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11366` | Yes (`558e0e90...`) |

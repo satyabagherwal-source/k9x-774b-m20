@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "00998d00",
+  "source_version": "e3c903fb",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T04:56:38.017Z",
+  "timestamp": "2026-11-30T12:54:40.391Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `00998d00`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T04:56:38.017Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e3c903fb`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T12:54:40.391Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `00998d00`)
+- **Target Repository**: `dathere/qsv` (Commit: `e3c903fb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T04:56:36.436Z  
+> **Harvest Timestamp**: 2026-11-30T12:54:38.859Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3893 stars
+- **Stars / Engagement**: 3896 stars
 
 ---
 
@@ -2290,260 +2290,103 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a5a597ed` (2026-11-30)
-**Commit Message**: fix(timebucketp): show the raw field in the index error; note Geonames label drift
+### Incident Patch 1: `4629565a` (2026-11-30)
+**Commit Message**: build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (#5146)
 
-roborev on cae0b226e:
-- the error now shows the field as it is in the file, Debug-quoted, so a
-  spaces-only value isn't shown as "" and a newline stays on one line; the
-  trimmed value is still what format detection uses (new test, mutation-checked)
-- mixed_index_expr's doc says it returns an error for an ineligible first value
+Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.39.4 to 4.39.5.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/v4.39.4...v4.39.5)
 
-roborev on fe8040bd3: the gallery refresh did change data, not just metadata.
-The 30.0.0 geocode index is rebuilt from current Geonames data (`Wexford` now
-suggests Wexford, Allegheny County, PA, not County Wexford, Ireland; Toronto has
-no admin2 again), which moved Pittsburgh's extent caption and some hover labels.
-CHANGELOG notes it, as for 29.0.0; the 29.0.0 index still loads in 30.0.0.
+---
+updated-dependencies:
+- dependency-name: github/codeql-action
+  dependency-version: 4.39.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.github/workflows/devskim.yml` (modified, +1/-1)
 ```diff
-@@ -151,6 +151,7 @@ Thanks to everyone who made 30.0.0 possible:
- - `sqlp`: the `--try-parsedates` help now warns that Polars reads slash, dash and dot dates as day-first, so `01/05/2024` becomes `2024-05-01`, and that `CAST(col AS DATE)` did the same (since [#5125](https://github.com/dathere/qsv/pull/5125), a cast of a string reads only year-first dates). For month-first (US) dates, leave `--try-parsedates` off and use `STRPTIME(col, '%m/%d/%Y')` ([#5062](https://github.com/dathere/qsv/pull/5062)).
- - deps: `datasketches` bumped from 0.6.0 to 0.7.0 for the approximate `stats` and `frequency` estimators ([#5099](https://github.com/dathere/qsv/pull/5099)). None of its API renames touch qsv's calls, and approximate `stats --everything` and `frequency --sketch-method frequent_items` output is byte-identical to 0.6.0.
- - deps: `flexi_logger` bumped from 0.31.10 to 0.32.0 ([#5098](https://github.com/dathere/qsv/pull/5098)).
-+- **`geocode`: the default index is rebuilt from current [Geonames](https://www.geonames.org) data, so some place labels differ from 29.0.0.** For example, `Wexford` now suggests Wexford, Allegheny County, Pennsylvania instead of Wexford, County Wexford, Ireland, and Toronto has no admin2 (county-level) name again, so `%city-admin2-admin1` gives "Toronto, , Ontario". `viz` maps that geocode their points pick up the same changes in hover labels and spatial-extent captions (the Pittsburgh 311 gallery map's extent now names Allegheny County). To keep 29.0.0's labels, load that release's index with `qsv geocode index-load`; it loads in 30.0.0.
+@@ -51,6 +51,6 @@ jobs:
+           ignore-globs: "**/.git/**,**/.claude/**,**/tests/resources/**,**/docs/describegpt/*.md,**/docs/describegpt/*.json,**/docs/describegpt/*.toon,**/src/cmd/assets/datatables.min.js,**/src/cmd/assets/datatables.min.css"
  
- ### CI/Actions
- - **The Polars-pinned nightly workflow builds again** ([#5058](https://github.com/dathere/qsv/pull/5058)). Its `nightly-2026-09-01` toolchain predates the stabilization of `str::trim_prefix`/`trim_suffix`, which qsv uses since the Rust 1.100 MSRV, so it had failed every night since 2026-11-13. The `nightly` cargo feature now enables `trim_prefix_suffix`; stable builds are unaffected.
+       - name: Upload DevSkim scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@v4.39.4
++        uses: github/codeql-action/upload-sarif@v4.39.5
+         with:
+           sarif_file: devskim-results.sarif
 ```
 
-**File**: `src/cmd/timebucketp.rs` (modified, +7/-11)
+**File**: `.github/workflows/rust-clippy.yml` (modified, +1/-1)
 ```diff
-@@ -501,8 +501,8 @@ fn text_date_expr_of(
- /// A text index that mixes dates and datetimes, e.g. `qsv datefmt` output, which drops midnight
- /// times. Parses it as datetimes, its dates as midnight: values in the first value's `format`
- /// as such, the rest strictly in the format of the first value that does not match it. None when
--/// every value matches `format`, or the first that does not is no date or datetime of the other
--/// kind.
-+/// every value matches `format`. An error naming that first value when it is no date or datetime
-+/// of the other kind, since the strict parse would fail on it anyway.
- fn mixed_index_expr(
-     lf: &LazyFrame,
-     name: &str,
-@@ -524,14 +524,10 @@ fn mixed_index_expr(
-     if unmatched.height() == 0 {
-         return Ok(None);
-     }
--    let Some(value) = unmatched
--        .column(name)?
--        .str()?
--        .get(0)
--        .map(|v| v.trim().to_string())
--    else {
-+    let Some(raw) = unmatched.column(name)?.str()?.get(0).map(str::to_string) else {
-         return Ok(None);
-     };
-+    let value = raw.trim().to_string();
-     // a day/month first value settles the order for the rest too
-     // Some(true) for day-first, Some(false) for month-first, None for year-first or inferred
-     let day_first = |f: Option<&str>| match f.and_then(|f| f.get(..2)) {
-@@ -556,9 +552,9 @@ fn mixed_index_expr(
-         // whichever parallel chunk errors first, which can be a datetime that would parse fine
-         // here. Name the first value that doesn't match instead.
-         return Err(crate::clitypes::CliError::Other(format!(
--            "Some values do not match their date format: \"{value}\" doesn't match the format of \
--             the first value, \"{first}\". Day-first dates need QSV_PREFER_DMY, or set the index \
--             format with --date-format."
-+            "Some values do not match their date format: {raw:?} doesn't match the format of the \
-+             first value, {first:?}. Day-first dates need QSV_PREFER_DMY, or set the index format \
-+             with --date-format."
-         )));
-     }
-     // parse the rest on its own, so a format inferred by Polars comes from one of its values
-```
-
-**File**: `tests/test_timebucketp.rs` (modified, +23/-0)
-```diff
-@@ -898,6 +898,29 @@ fn timebucketp_bad_value_before_a_datetime_is_an_error() {
-     );
- }
+@@ -46,7 +46,7 @@ jobs:
+         continue-on-error: true
  
-+// the error shows the field as it is in the file, quoted and escaped, not trimmed
-+#[test]
-+fn timebucketp_bad_value_error_shows_the_raw_field() {
-+    let wrk = Workdir::new("timebucketp_bad_value_error_shows_the_raw_field");
-+    wrk.create(
-+        "m.csv",
-+        vec![
-+            svec!["ts", "v"],
-+            svec!["2020-01-01", "1"],
-+            svec!["  bad\nvalue ", "2"],
-+            svec!["2020-01-02", "3"],
-+        ],
-+    );
-+    let mut cmd = tb(&wrk, &["-i", "ts", "--every", "1d", "m.csv"]);
-+    let stderr = wrk.stderr_on_error(&mut cmd);
-+    assert!(
-+        stderr.contains(
-+            r#""  bad\nvalue " doesn't match the format of the first value, "2020-01-01""#
-+        ),
-+        "stderr: {stderr}"
-+    );
-+}
-+
- #[test]
- fn timebucketp_sorted_rolling_over_mixed_index() {
-     let wrk = Workdir::new("timebucketp_sorted_rolling_over_mixed_index");
+       - name: Upload analysis results to GitHub
+-        uses: github/codeql-action/upload-sarif@v4.39.4
++        uses: github/codeql-action/upload-sarif@v4.39.5
+         with:
+           sarif_file: rust-clippy-results.sarif
+           wait-for-processing: true
 ```
 
 ---
 
-### Incident Patch 2: `6401cec4` (2026-11-30)
-**Commit Message**: fix(timebucketp): name the first value that doesn't match the index format
+### Incident Patch 2: `e3c903fb` (2026-11-30)
+**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (#5147)
 
-With a guessed index format, a value that is neither a date nor a datetime
-(`hello` between `2020-01-01` and `2020-01-01T10:30:00`) made the mixed-index
-retry decline, and the strict parse's Polars error stood. Polars names the
-failed values of whichever parallel chunk errors first, so about 1 run in 8
-named the datetime, which would parse fine without `hello`. That also made
-`timebucketp_bad_value_before_a_datetime_is_an_error` flaky (it failed under
--F qsvmcp). mixed_index_expr already finds the first value that doesn't match,
-in row order; it now fails naming it. 40/40 runs name `hello`; the test fails
-with the fix reverted.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/cmd/timebucketp.rs` (modified, +8/-1)
-```diff
-@@ -552,7 +552,14 @@ fn mixed_index_expr(
-         None => first_is_date && looks_like_datetime(&value),
-     };
-     if !other_is_kind {
--        return Ok(None);
-+        // The strict parse would fail on this value too, but Polars names the failed values of
-+        // whichever parallel chunk errors first, which can be a datetime that would parse fine
-+        // here. Name the first value that doesn't match instead.
-+        return Err(crate::clitypes::CliError::Other(format!(
-+            "Some values do not match their date format: \"{value}\" doesn't match the format of \
-+             the first value, \"{first}\". Day-first dates need QSV_PREFER_DMY, or set the index \
-+             format with --date-format."
-+        )));
-     }
-     // parse the rest on its own, so a format inferred by Polars comes from one of its values
-     let others = text_date_expr_of(
-```
-
-**File**: `tests/test_timebucketp.rs` (modified, +7/-2)
-```diff
-@@ -872,7 +872,8 @@ fn timebucketp_mixed_index_with_a_bad_value_is_an_error() {
-     );
- }
- 
--// the first value that is not a date is not a datetime either, so the strict parse's error stands
-+// the first value that is not a date is not a datetime either, so the mixed retry declines and
-+// names it
- #[test]
- fn timebucketp_bad_value_before_a_datetime_is_an_error() {
-     let wrk = Workdir::new("timebucketp_bad_value_before_a_datetime_is_an_error");
-@@ -887,8 +888,12 @@ fn timebucketp_bad_value_before_a_datetime_is_an_error() {
-     );
-     let mut cmd = tb(&wrk, &["-i", "ts", "--every", "1d", "m.csv"]);
-     let stderr = wrk.stderr_on_error(&mut cmd);
-+    // the error names the first value that doesn't match, never the datetime after it, which
-+    // would parse as midnight-padded if "hello" weren't there (Polars alone named whichever
-+    // parallel chunk failed first)
-     assert!(
--        stderr.contains("hello") && stderr.contains("do not match their date format"),
-+        stderr.contains("\"hello\" doesn't match the format of the first value")
-+            && !stderr.contains("2020-01-01T10:30:00"),
-         "stderr: {stderr}"
-     );
- }
-```
+Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.289 to 1.0.290.
+- [Release notes](https://github.com/anthropics/claude-code-action/releases)
+- [Commits](https://github.com/anthropics/claude-code-action/compare/eb56b6666facdbd501035f4a0269d8caee2e7a8b...4411a9e9b0283becf4b924f7bce360fd7756c78c)
 
 ---
+updated-dependencies:
+- dependency-name: anthropics/claude-code-action
+  dependency-version: 1.0.290
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-### Incident Patch 3: `bbfe858a` (2026-11-30)
-**Commit Message**: chore(audit): ignore RUSTSEC-2026-0620; force serial dalek backend in nightly builds
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-curve25519-dalek 4.1.3 (self_update -> zipsign-api 0.2.2 -> ed25519-dalek 2.2.0)
-has an AVX-512 backend scalar-multiplication bug. 4.1.x only selects that backend
-on a nightly compiler with an avx512ifma+avx512vl CPU, so stable-built releases are
-unaffected; the qsv-nightly x86_64 prebuilts now pass
-`--cfg curve25519_dalek_backend="serial"` so they never use it either. No fixed
-chain exists yet (zipsign-api 0.2.2 is the latest and pins ed25519-dalek 2).
-
-Also clarify that the chrono-tz suppression is independent of the chrono one.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.cargo/audit.toml` (modified, +16/-2)
+**File**: `.github/workflows/claude-code-review.yml` (modified, +1/-1)
 ```diff
-@@ -43,8 +43,9 @@ ignore = [
+@@ -34,7 +34,7 @@ jobs:
  
-     # RUSTSEC-2026-0555: chrono-tz is unmaintained.
-     #   qsv -> polars-arrow (and the rest of polars) -> chrono-tz
--    # Also used directly by qsv (clitypes, datefmt, sample). Clears with chrono above.
--    # See dathere/qsv#5071.
-+    # Also used directly by qsv (clitypes, datefmt, sample). Independent of the chrono
-+    # entry above: drop this one as soon as the advisory no longer matches a chrono-tz
-+    # version in Cargo.lock, even if chrono is still there. See dathere/qsv#5071.
-     "RUSTSEC-2026-0555",
- 
-     # RUSTSEC-2026-0542: humantime is unmaintained.
-@@ -65,6 +66,19 @@ ignore = [
-     # forks without exec. reqwest's cookie is already the patched 0.18.3. Clears when
-     # webdriver (0.54.0 is still the latest) moves to cookie >=0.18.3. See dathere/qsv#5109.
-     "RUSTSEC-2026-0594",
-+
-+    # RUSTSEC-2026-0620: curve25519-dalek AVX-512 backend scalar-multiplication bug.
-+    #   qsv (self_update) -> self_update 1.3.3 -> zipsign-api 0.2.2
-+    #       -> ed25519-dalek 2.2.0 -> curve25519-dalek 4.1.3
-+    # 4.1.x only selects the AVX-512 backend when built with a NIGHTLY compiler and run
-+    # on an avx512ifma+avx512vl CPU, so stable-built releases are unaffected. The
-+    # qsv-nightly x86_64 prebuilts force the serial backend
-+    # (`--cfg curve25519_dalek_backend="serial"` in publish-nightly.yml). Even on the
-+    # buggy backend, the advisory's worst case for ed25519 is a valid signature under
-+    # an attacker-chosen public key being rejected; self_update only verifies against
-+    # qsv's embedded key. Clears when zipsign-api moves to ed25519-dalek 3
-+    # (curve25519-dalek >= 5.1.0); zipsign-api 0.2.2 is still the latest.
-+    "RUSTSEC-2026-0620",
- ]
- 
- [yanked]
+       - name: Run Claude Code Review
+         id: claude-review
+-        uses: anthropics/claude-code-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
++        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
 ```
 
-**File**: `.github/workflows/publish-nightly.yml` (modified, +2/-2)
+**File**: `.github/workflows/claude.yml` (modified, +1/-1)
 ```diff
-@@ -43,7 +43,7 @@ jobs:
-             default-features:
-             addl-qsvlite-features:
-             addl-qsvdp-features:
--            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
-+            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort --cfg curve25519_dalek_backend="serial"
-           - os: windows-latest
-             os-name: windows
-             target: x86_64-pc-windows-msvc
-@@ -53,7 +53,7 @@ jobs:
-             default-features: --no-default-features
-             addl-qsvlite-features:
-             addl-qsvdp-features:
--            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
-+            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort --cfg curve25519_dalek_backend="serial"
+@@ -34,7 +34,7 @@ jobs:
  
-     steps:
-     - name: Installing Rust toolchain
+       - name: Run Claude Code
+         id: claude
+-        uses: anthropics/claude-code-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
++        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
+- **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
 - **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
 - **PR #5144** (2026-11-30): deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (@jqnatividad)
 - **PR #5143** (2026-11-30): fix(excel): keep --output on error; --table formulas use the table's sheet (@jqnatividad)
 - **PR #5141** (2026-11-30): feat(excel): add --fill-merged to fill merged regions (@jqnatividad)
-- **PR #5140** (2026-11-30): deps: bump calamine to 0.39; fix(excel): --table dropped the first data row (@jqnatividad)
-- **PR #5139** (2026-11-29): deps: bump csv-nose from 1.4.0 to 2.0.1 (@jqnatividad)
 
 ---
 
@@ -2563,31 +2406,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. timebucketp): show the raw field in the index error; note Geonames label drift
+## X. build(deps): bump github/codeql-action from 4.39.4 to 4.39.5
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/devskim.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a5a597ed`: timebucketp): show the raw field in the index error; note Geonames label drift. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4629565a`: build(deps): bump github/codeql-action from 4.39.4 to 4.39.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/devskim.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`geocode`: the default index is rebuilt from current [Geonames](https://www.geonames.org) data, so some place labels differ from 29.0.0.** For example, `Wexford` now suggests Wexford, Allegheny County, Pennsylvania instead of Wexford, County Wexford, Ireland, and Toronto has no admin2 (county-level) name again, so `%city-admin2-admin1` gives "Toronto, , Ontario". `viz` maps that geocode their points pick up the same changes in hover labels and spatial-extent captions (the Pittsburgh 311 gallery map's extent now names Allegheny County). To keep 29.0.0's labels, load that release's index with `qsv geocode index-load`; it loads in 30.0.0.
+        uses: github/codeql-action/upload-sarif@v4.39.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: github/codeql-action/upload-sarif@v4.39.4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a5a597ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4629565a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

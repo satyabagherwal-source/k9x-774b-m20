@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T12:22:38.546Z",
+  "updated_at": "2026-11-30T12:54:44.281Z",
   "stats": {
-    "total_discovered": 11650,
-    "approved_pending_harvest": 11053,
+    "total_discovered": 11657,
+    "approved_pending_harvest": 11060,
     "harvested_count": 0,
     "rejected_count": 597,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11099,
+      "COMMUNITY_AND_EXPERT": 11106,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -252150,6 +252150,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
         "fileName": "clastix-kamaji-learnings.md"
+      }
+    },
+    "SRC-26795B8D8C6F": {
+      "id": "SRC-26795B8D8C6F",
+      "url": "https://github.com/spree/spree",
+      "title": "https://github.com/spree/spree",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T12:54:43.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/spree-spree-learnings.md",
+        "fileName": "spree-spree-learnings.md"
+      }
+    },
+    "SRC-051C6EF0FB02": {
+      "id": "SRC-051C6EF0FB02",
+      "url": "https://your-store.com/",
+      "title": "https://your-store.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T12:54:43.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/spree-spree-learnings.md",
+        "fileName": "spree-spree-learnings.md"
+      }
+    },
+    "SRC-A243C5735C74": {
+      "id": "SRC-A243C5735C74",
+      "url": "https://example.com/webhooks/orders",
+      "title": "https://example.com/webhooks/orders",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T12:54:43.936Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/spree-spree-learnings.md",
+        "fileName": "spree-spree-learnings.md"
+      }
+    },
+    "SRC-685E36F83912": {
+      "id": "SRC-685E36F83912",
+      "url": "https://preview.thegentlemansgroomroom.com/",
+      "title": "https://preview.thegentlemansgroomroom.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T12:54:44.021Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/spree-spree-learnings.md",
+        "fileName": "spree-spree-learnings.md"
+      }
+    },
+    "SRC-C7CAB953D98F": {
+      "id": "SRC-C7CAB953D98F",
+      "url": "https://github.com/user-attachments/assets/b331fddf-7d34-4d8d-bdd9-08440f0b12ba",
+      "title": "https://github.com/user-attachments/assets/b331fddf-7d34-4d8d-bdd9-08440f0b12ba",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T12:54:44.101Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/spree-spree-learnings.md",
+        "fileName": "spree-spree-learnings.md"
+      }
+    },
+    "SRC-1CB25DC99728": {
+      "id": "SRC-1CB25DC99728",
+      "url": "https://github.com/user-attachments/assets/12550f9e-11d6-4ca4-b7ff-6d9bb18437f8",
+      "title": "https://github.com/user-attachments/assets/12550f9e-11d6-4ca4-b7ff-6d9bb18437f8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T12:54:44.185Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/spree-spree-learnings.md",
+        "fileName": "spree-spree-learnings.md"
+      }
+    },
+    "SRC-EC78C774E801": {
+      "id": "SRC-EC78C774E801",
+      "url": "https://github.com/user-attachments/assets/b585db15-8960-4529-8f0b-a65ca1c65f63",
+      "title": "https://github.com/user-attachments/assets/b585db15-8960-4529-8f0b-a65ca1c65f63",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T12:54:44.281Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/spree-spree-learnings.md",
+        "fileName": "spree-spree-learnings.md"
       }
     }
   }

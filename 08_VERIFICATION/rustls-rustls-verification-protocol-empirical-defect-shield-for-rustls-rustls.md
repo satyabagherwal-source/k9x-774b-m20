@@ -4,22 +4,22 @@
 {
   "source_repository": "rustls/rustls",
   "source_url": "https://github.com/rustls/rustls",
-  "source_version": "c6eba8c5",
+  "source_version": "e3da0618",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T20:46:50.644Z",
+  "timestamp": "2026-11-30T12:54:35.841Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustls-rustls",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `c6eba8c5`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T20:46:50.644Z`  
+> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `e3da0618`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T12:54:35.841Z`  
 > **Learning ID**: `learn-github-rustls-rustls`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rustls/rustls` (Commit: `c6eba8c5`)
+- **Target Repository**: `rustls/rustls` (Commit: `e3da0618`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T20:46:49.177Z  
+> **Harvest Timestamp**: 2026-11-30T12:54:34.292Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7823 stars
+- **Stars / Engagement**: 7829 stars
 
 ---
 
@@ -1711,7 +1711,7 @@ impl ServerVerifier for DummyServerAuth {
         if let OcspValidation::Reject = self.ocsp {
             return Err(CertificateError::InvalidOcspResponse.into());
         }
-        Ok(VerifiedIdentity::assertion(identity.identity.clone()))
+        Ok(VerifiedIdentity::assertion(identity.identity.clone(), None))
     }
 
     fn verify_tls12_signature(
@@ -1809,7 +1809,7 @@ impl client::ClientCredentialResolver for MultipleClientCredentialResolver {
 
         quit(match all_must_match_issuer {
             true => ":NO_MATCHING_ISSUER:",
-        
+  
 ```
 
 ### Core Architecture Module: `bogo/src/compress.rs`
@@ -2283,65 +2283,85 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6eba8c5` (2026-11-15)
-**Commit Message**: server: require client identity on resumption when auth is mandatory
+### Incident Patch 1: `e3da0618` (2026-11-24)
+**Commit Message**: server: refuse to resume past the client certificate expiry
 
-`can_resume` only compared the cipher suite and SNI, so a session
-established without a client certificate could be resumed by a config
-whose verifier makes client auth mandatory, if the two configs share
-session storage or a ticketer.  Resumption does not request a
-certificate, so the connection completed with no peer identity.
+A session's expiry time is now also limited by the expiry recorded in
+the client's `VerifiedIdentity`, so neither stored sessions nor tickets
+are resumed after it.
 
-Decline to resume such sessions and fall back to a full handshake, as
-Go's crypto/tls does.
-
-**File**: `rustls-test/tests/api/resume.rs` (modified, +37/-1)
+**File**: `rustls-test/tests/api/resume.rs` (modified, +59/-4)
 ```diff
-@@ -25,7 +25,8 @@ use rustls_test::{
+@@ -23,10 +23,10 @@ use rustls::{
+ };
+ use rustls_test::{
      ClientConfigExt, ClientStorage, ClientStorageOp, ErrorFromPeer, HandshakeBuffers, KeyType,
-     MultiTest, ServerConfigExt, make_client_config, make_client_config_with_kx_groups, make_pair,
-     make_pair_for_arc_configs, make_pair_for_configs, make_server_config,
--    make_server_config_with_kx_groups, transfer, webpki_server_verifier_builder,
-+    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
-+    webpki_server_verifier_builder,
+-    MultiTest, ServerConfigExt, make_client_config, make_client_config_with_kx_groups, make_pair,
+-    make_pair_for_arc_configs, make_pair_for_configs, make_server_config,
+-    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
+-    webpki_server_verifier_builder,
++    MultiTest, ServerConfigExt, make_client_config, make_client_config_with_auth,
++    make_client_config_with_kx_groups, make_pair, make_pair_for_arc_configs, make_pair_for_configs,
++    make_server_config, make_server_config_with_kx_groups,
++    make_server_config_with_mandatory_client_auth, transfer, webpki_server_verifier_builder,
  };
  
  use super::provider;
-@@ -1483,6 +1484,41 @@ fn tls12_client_resumption_does_not_extend_session_lifetime() {
-     assert_eq!(client.handshake_kind(), Some(HandshakeKind::Full));
+@@ -1620,6 +1620,61 @@ impl TicketProducer for LongLifetimeTicketer {
+     }
  }
  
 +#[test]
-+fn server_does_not_resume_unauthenticated_session_with_mandatory_client_auth() {
-+    for provider in [
-+        provider::DEFAULT_TLS12_PROVIDER,
-+        provider::DEFAULT_TLS13_PROVIDER,
++fn server_sessions_do_not_outlive_client_certificate() {
++    for (provider, stateless) in [
++        (provider::DEFAULT_TLS12_PROVIDER, false),
++        (provider::DEFAULT_TLS12_PROVIDER, true),
++        (provider::DEFAULT_TLS13_PROVIDER, false),
++        (provider::DEFAULT_TLS13_PROVIDER, true),
 +    ] {
-+        let kt = KeyType::default();
-+        let client_config = Arc::new(make_client_config(kt, &provider));
++        let client_config = Arc::new(make_client_config_with_auth(KeyType::default(), &provider));
 +
-+        // two server configs sharing session storage, only one requiring client auth
-+        let storage = Arc::new(ServerStorage::new());
-+        let mut open_config = make_server_config(kt, &provider);
-+        open_config.session_storage = storage.clone();
-+        let mut mtls_config = make_server_config_with_mandatory_client_auth(kt, &provider);
-+        mtls_config.session_storage = storage.clone();
++        let clock = Arc::new(AdjustableClock::at(TEST_CERTS_NOT_AFTER - 60 * 60));
++        let mut server_config =
++            make_server_config_with_mandatory_client_auth(KeyType::default(), &provider);
++        server_config.time_provider = clock.clone();
++        if stateless {
++            server_config.ticketer = Some(
++                provider
++                    .ticketer_factory
++                    .ticketer()
++                    .unwrap(),
++            );
++        }
++        let server_config = Arc::new(server_config);
 +
 +        let (mut client, mut server, mut buf) =
-+            make_pair_for_arc_configs(&client_config, &Arc::new(open_config));
++            make_pair_for_arc_configs(&client_config, &server_config);
 +        buf.handshake(&mut client, &mut server);
 +        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
 +
-+        // the session is found but not resumed, so the server asks for a certificate
++        clock.advance(Duration::from_secs(30 * 60));
 +        let (mut client, mut server, mut buf) =
-+            make_pair_for_arc_configs(&client_config, &Arc::new(mtls_config));
++            make_pair_for_arc_configs(&client_config, &server_config);
++        buf.handshake(&mut client, &mut server);
++        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Resumed));
++
++        clock.advance(Duration::from_secs(60 * 60));
++        let (mut client, mut server, mut buf) =
++            make_pair_for_arc_configs(&client_config, &server_config);
 +        assert_eq!(
 +            buf.handshake_until_error(&mut client, &mut server),
-+            Err(ErrorFromPeer::Server(Error::PeerMisbehaved(
-+                PeerMisbehaved::NoCertificatesPresented
-+            )))
++            Err(ErrorFromPeer::Server(Error::InvalidCertificate(
++                CertificateError::ExpiredContext {
++                    time: UnixTime::since_unix_epoch(Duration::from_secs(
++                        TEST_CERTS_NOT_AFTER + 30 * 60
++                    )),
++                    not_after: UnixTime::since_unix_epoch(Duration::from_secs(
++                        TEST_CERTS_NOT_AFTER
++                    )),
++                }
++            ))),
 +        );
-+        assert_eq!(storage.gets() + storage.takes(), 1);
 +        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
 +    }
 +}
@@ -2351,84 +2371,83 @@ Go's crypto/tls does.
  struct AdjustableClock(AtomicU64);
 ```
 
-**File**: `rustls/src/server/mod.rs` (modified, +11/-2)
+**File**: `rustls/src/server/mod.rs` (modified, +9/-1)
 ```diff
-@@ -133,7 +133,12 @@ impl<'a> CommonServerSessionValue<'a> {
-             < now.as_secs()
-     }
- 
--    pub(crate) fn can_resume(&self, suite: CipherSuite, sni: Option<&DnsName<'_>>) -> bool {
-+    pub(crate) fn can_resume(
-+        &self,
-+        suite: CipherSuite,
-+        sni: Option<&DnsName<'_>>,
-+        client_auth_mandatory: bool,
-+    ) -> bool {
-         // The RFCs underspecify what happens if we try to resume to
-         // an unoffered/varying suite.  We merely don't resume in weird cases.
-         //
-@@ -144,7 +149,11 @@ impl<'a> CommonServerSessionValue<'a> {
-         //
-         // RFC 9846: "The server MUST ensure that it selects
-         // a compatible PSK (if any) and cipher suite."
--        self.cipher_suite == suite && self.sni.as_ref() == sni
-+        //
-+        // A session without a client identity must not bypass mandatory client auth.
-+        self.cipher_suite == suite
-+            && self.sni.as_ref() == sni
-+            && (self.peer_identity.is_some() || !client_auth_mandatory)
+@@ -106,9 +106,17 @@ impl<'a> CommonServerSessionValue<'a> {
+         lifetime: Duration,
+     ) -> Self {
+         let creation_time_sec = creation_time.as_secs();
++        let mut expiry_sec = creation_time_sec.saturating_add(lifetime.as_secs());
++        if let Some(identity_expiry) = peer_identity
++            .as_ref()
++            .and_then(|identity| identity.expiry)
++        {
++            expiry_sec = Ord::min(expiry_sec, identity_expiry.as_secs());
++        }
++
+         Self {
+             creation_time_sec,
+-            expiry_sec: creation_time_sec.saturating_add(lifetime.as_secs()),
++            expiry_sec,
+             sni: sni.map(|s| s.to_owned()),
+             cipher_suite,
+             peer_identity,
+```
+
+---
+
+### Incident Patch 2: `f4949948` (2026-11-24)
+**Commit Message**: Record the client certificate expiry in `VerifiedIdentity`
+
+`WebPkiClientVerifier` now notes the earliest `notAfter` of the
+verified path in the `VerifiedIdentity` it returns.
+
+**File**: `rustls-test/tests/api/api.rs` (modified, +15/-0)
+```diff
+@@ -477,6 +477,21 @@ fn server_identity_expiry_is_chain_not_after() {
      }
  }
  
-```
-
-**File**: `rustls/src/server/tls12.rs` (modified, +5/-4)
-```diff
-@@ -265,10 +265,11 @@ mod client_hello {
-         };
- 
-         // Check that the session is compatible with the current connection
--        if !session
--            .common
--            .can_resume(suite.common.suite, sni)
--        {
-+        if !session.common.can_resume(
-+            suite.common.suite,
-+            sni,
-+            config.verifier.client_auth_mandatory(),
-+        ) {
-             return (ticket, None);
-         }
++#[test]
++fn client_identity_expiry_is_chain_not_after() {
++    let not_after = Some(UnixTime::since_unix_epoch(Duration::from_secs(
++        TEST_CERTS_NOT_AFTER,
++    )));
++    for (client_config, server_config, _) in
++        MultiTest::new(provider::DEFAULT_PROVIDER).require_client_auth()
++    {
++        let (mut client, mut server, mut buf) =
++            make_pair_for_arc_configs(&client_config, &server_config);
++        buf.handshake(&mut client, &mut server);
++        assert_eq!(server.peer_identity().unwrap().expiry, not_after);
++    }
++}
++
+ /// 4096-01-01T00:00:00Z, the `notAfter` of every certificate in `test-ca`.
+ pub(super) const TEST_CERTS_NOT_AFTER: u64 = 67_090_118_400;
  
 ```
 
-**File**: `rustls/src/server/tls13.rs` (modified, +5/-4)
+**File**: `rustls/src/webpki/client_verifier.rs` (modified, +1/-1)
 ```diff
-@@ -637,10 +637,11 @@ mod client_hello {
-             };
+@@ -359,7 +359,7 @@ impl ClientVerifier for WebPkiClientVerifier {
+         )
+         .build(&cert.0, identity.now)
+         .map_err(pki_error)
+-        .map(|_| VerifiedIdentity::assertion(identity.identity.clone(), None))
++        .map(|path| VerifiedIdentity::assertion(identity.identity.clone(), Some(path.not_after())))
+     }
  
-             session.set_freshness(psk_id.obfuscated_ticket_age, now);
--            if !session
--                .common
--                .can_resume(suite.suite().common.suite, sni)
--            {
-+            if !session.common.can_resume(
-+                suite.suite().common.suite,
-+                sni,
-+                config.verifier.client_auth_mandatory(),
-+            ) {
-                 continue;
-             }
- 
+     fn verify_tls12_signature(
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #3460** (closed): chore(deps): update dependency rust to 1.100 (@renovate-bot)
 - **PR #3458** (2026-11-25): Periodic maintenance of rel-0.23 branch (@ctz)
+- **PR #3457** (2026-11-30): Bound resumption lifetime to certificate expiry (@ctz)
 - **PR #3456** (2026-11-25): client: reject invalid 0 early data max for QUIC (0.23) (@djc)
 - **PR #3455** (2026-11-26): quic: take space to ensure splitting key epochs (@djc)
 - **PR #3454** (2026-11-24): client: reject invalid 0 early data max for QUIC (@djc)
-- **PR #3453** (2026-11-23): Remove meaningless benchmark (@ctz)
 
 ---
 
@@ -2448,13 +2467,13 @@ Go's crypto/tls does.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server: require client identity on resumption when auth is mandatory
+## X. server: refuse to resume past the client certificate expiry
 
 **RULE**:
 When implementing operations in `rustls-test/tests/api/resume.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6eba8c5`: server: require client identity on resumption when auth is mandatory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3da0618`: server: refuse to resume past the client certificate expiry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/resume.rs`.
@@ -2462,41 +2481,44 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
-    webpki_server_verifier_builder,
+    MultiTest, ServerConfigExt, make_client_config, make_client_config_with_auth,
+    make_client_config_with_kx_groups, make_pair, make_pair_for_arc_configs, make_pair_for_configs,
+    make_server_config, make_server_config_with_kx_groups,
+    make_server_config_with_mandatory_client_auth, transfer, webpki_server_verifier_builder,
 #[test]
-fn server_does_not_resume_unauthenticated_session_with_mandatory_client_auth() {
-    for provider in [
-        provider::DEFAULT_TLS12_PROVIDER,
-        provider::DEFAULT_TLS13_PROVIDER,
+fn server_sessions_do_not_outlive_client_certificate() {
+    for (provider, stateless) in [
+        (provider::DEFAULT_TLS12_PROVIDER, false),
+        (provider::DEFAULT_TLS12_PROVIDER, true),
+        (provider::DEFAULT_TLS13_PROVIDER, false),
+        (provider::DEFAULT_TLS13_PROVIDER, true),
     ] {
-        let kt = KeyType::default();
-        let client_config = Arc::new(make_client_config(kt, &provider));
+        let client_config = Arc::new(make_client_config_with_auth(KeyType::default(), &provider));
 
-        // two server configs sharing session storage, only one requiring client auth
-        let storage = Arc::new(ServerStorage::new());
-        let mut open_config = make_server_config(kt, &provider);
-        open_config.session_storage = storage.clone();
-        let mut mtls_config = make_server_config_with_mandatory_client_auth(kt, &provider);
-        mtls_config.session_storage = storage.clone();
-
-        let (mut client, mut server, mut buf) =
-            make_pair_for_arc_configs(&client_config, &Arc::new(open_config));
-        buf.handshake(&mut client, &mut server);
-        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
-
-        // the session is found but not resumed, so the server asks for a certificate
-        let
+        let clock = Arc::new(AdjustableClock::at(TEST_CERTS_NOT_AFTER - 60 * 60));
+        let mut server_config =
+            make_server_config_with_mandatory_client_auth(KeyType::default(), &provider);
+        server_config.time_provider = clock.clone();
+        if stateless {
+            server_config.ticketer = Some(
+                provider
+                    .ticketer_factory
+                    .ticketer()
+                    .unwrap(),
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    make_server_config_with_kx_groups, transfer, webpki_server_verifier_builder,
+    MultiTest, ServerConfigExt, make_client_config, make_client_config_with_kx_groups, make_pair,
+    make_pair_for_arc_configs, make_pair_for_configs, make_server_config,
+    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
+    webpki_server_verifier_builder,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6eba8c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3da0618` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T12:45:02.972Z",
-  "total_verified_learnings": 9161,
+  "last_updated": "2026-11-30T12:54:47.053Z",
+  "total_verified_learnings": 9162,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27883,
+  "total_items": 27897,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "00998d00",
-      "content_hash": "9de05d0dfb5332b455e7a37c78a5df591d5dd281a661a78324c04d7b7feed811",
+      "source_version": "e3c903fb",
+      "content_hash": "1424e9c9f0777131159e0ed6c5e4c264be2cb0aa8424e5277157194d082ecd88",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T04:56:38.435Z"
+      "persisted_at": "2026-11-30T12:54:40.802Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -221049,8 +221049,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "00998d00",
-      "content_hash": "1e2450e5cc054d9aee3b417a64e9c092ad80258373e900c6de1ee0199005d47f",
+      "source_version": "e3c903fb",
+      "content_hash": "558e0e900fcf5d2965cb8d95f84c5d8cd855e2ac16fe78bc496069b78f5fb650",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221373,6 +221373,11 @@
           "number": 11329,
           "title": "show the raw field in the index error; note Geonames label drift",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11366,
+          "title": "build(deps): bump github/codeql-action from 4.39.4 to 4.39.5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221380,7 +221385,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T04:56:37.461Z",
+      "verified_at": "2026-11-30T12:54:39.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222602,10 +222607,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "00998d00",
-      "content_hash": "5986204f0ad2de2bc62fa86ed6f8f50072706fd9156406559b7c398694d6246c",
+      "source_version": "e3c903fb",
+      "content_hash": "a2648e2ea0e94ea001894dc8ee5afd3b342f6c394d65e79e0caf540f90826377",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T04:56:38.228Z"
+      "persisted_at": "2026-11-30T12:54:40.600Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -223828,7 +223833,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
       "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "c458ee42b7aeddd6b3844e9da7678b109f869ae92938915ceb615fde66c01dbf",
+      "content_hash": "4fd5ef50bc52aaafc4cc7a2f58a88a09af0f8c40fd2cdb2f177e6081e2954868",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -223837,7 +223842,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T20:04:15.856Z",
+      "verified_at": "2026-11-30T12:54:23.528Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223854,9 +223859,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
       "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "7086a43e820bf49ebef2fc7db36232c40b2d414d7a9f7ee924f963a7c6a2546b",
+      "content_hash": "d64d9c19f5a0a444b68d7c065e4af3a194bd42637b4bb8f7bde744d9fad69ae9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T20:04:16.527Z"
+      "persisted_at": "2026-11-30T12:54:24.069Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learnings",
@@ -223866,9 +223871,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a76e28f56892eaa9136c76ff2fc2b7ca2c6d2365e0370312b0977535e93eded",
+      "content_hash": "afbef55e1e4d3702ad1cad31da513d23e68d2f966abe8194dd09f033fc6ea482",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T20:04:40.623Z"
+      "persisted_at": "2026-11-30T12:54:45.662Z"
     },
     "learn-huggingface-zai-org-glm-5-2": {
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
@@ -265738,8 +265743,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "c6eba8c5",
-      "content_hash": "523b95cd7351973c6af5cd36b4aba70ae30273d0d80ca73211b3e7da31ab1889",
+      "source_version": "e3da0618",
+      "content_hash": "64e7b90774a7ccc294cb6f38d437c4be28927445f09dd02cbcdfbb5cbfc1d6db",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -265797,6 +265802,11 @@
           "number": 11275,
           "title": "require client identity on resumption when auth is mandatory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11365,
+          "title": "refuse to resume past the client certificate expiry",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265804,7 +265814,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T20:46:50.148Z",
+      "verified_at": "2026-11-30T12:54:35.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265846,10 +265856,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "c6eba8c5",
-      "content_hash": "d27f36bd7f3ff34b1884ca1f168cb272431aef09138e6d852d390f76e5531970",
+      "source_version": "e3da0618",
+      "content_hash": "568ecbcdcc5d4cb323c4218a5eb15ead7b0f084c2387db87ec6bf29d26de6177",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T20:46:50.841Z"
+      "persisted_at": "2026-11-30T12:54:36.076Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -265858,10 +265868,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "c6eba8c5",
-      "content_hash": "e4c4bb0d16588c5972d1c3935257b1b74a70d461c45553634654801a2a6a7ff5",
+      "source_version": "e3da0618",
+      "content_hash": "3b7a492b4406a0747357d74a9e175dc92f18bf2599f562e979966fb5b9db0f91",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:46:51.031Z"
+      "persisted_at": "2026-11-30T12:54:36.284Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -265921,9 +265931,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e2b203317e5e293063bb743a07d21e3de2c6075cf3655e3a7368540ad4ac742",
+      "content_hash": "b7502762501c8455dbe297fd1cc2487452dce378cdf2923fad5b8cfc42f02cf2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T20:46:56.788Z"
+      "persisted_at": "2026-11-30T12:54:46.862Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -265933,9 +265943,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "3aba38912fecd683263bc6aa742e7bcd0655b57b2c8858685ff6328b412424ec",
+      "content_hash": "cffb651d3b2ff3a70bcb6330f9a84c2e09c51dc203bc9a691b6e1a5aaa1bc132",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:46:56.980Z"
+      "persisted_at": "2026-11-30T12:54:47.053Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -384036,6 +384046,201 @@
       "content_hash": "607a5d217f49e2de0339e687379618fc785de3e3ca354edbd7bb916acee80cb9",
       "domain_letter": "L",
       "persisted_at": "2026-11-30T12:22:38.929Z"
+    },
+    "learn-github-spree-spree": {
+      "learning_id": "learn-github-spree-spree",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "spree/spree",
+      "repository": "spree/spree",
+      "slug": "spree-spree",
+      "platform": "github",
+      "source_url": "https://github.com/spree/spree",
+      "source_version": "4354d35c",
+      "content_hash": "91ad72079843797e9e18c7ee4b8c5cdfb0ac4b9aa3e281fd1204357a3232c039",
+      "dossier_path": "07_PROJECT_LEARNING/spree-spree-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/spree-spree-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11364,
+          "title": "Released a short line's units from incoming when an over-shipment closes the ord",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-11-30T12:54:20.575Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11364": {
+      "learning_id": "rule-11364",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11364,
+      "title": "Released a short line's units from incoming when an over-shipment closes the ord",
+      "source_url": "https://github.com/spree/spree",
+      "source_version": "4354d35c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T12:54:20.575Z"
+    },
+    "candidate_directive-released-a-short-line-s-units-from-incoming-when-an-over-shipment-closes-the-ord": {
+      "item_id": "candidate_directive-released-a-short-line-s-units-from-incoming-when-an-over-shipment-closes-the-ord",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SRR3-released-a-short-line-s-units-from-incoming-when-an-over-shipment-closes-the-ord.md",
+      "title": "Released a short line's units from incoming when an over-shipment closes the ord",
+      "repository": "spree-spree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2b02f457fc9771cfc5f2958505cd6e08ad398ee0978de6f6ae77327d4b84d727",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T12:54:44.608Z"
+    },
+    "domain_intelligence-architecture-intelligence-spree-spree-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-spree-spree-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-spree-spree-architecture-intelligence-spree-spree-core-invariants.md",
+      "title": "Architecture Intelligence: spree/spree Core Invariants",
+      "repository": "spree/spree",
+      "source_version": "4354d35c",
+      "content_hash": "2d42bb03b858009d7c5ba704ae3b75e5bc5783651043804d9c1d2fb2261f7f77",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T12:54:21.339Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-spree-spree": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-spree-spree",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-spree-spree-adr-subsystem-boundary-modular-decoupling-in-spree-spree.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in spree/spree",
+      "repository": "spree/spree",
+      "source_version": "4354d35c",
+      "content_hash": "0e4eb4dce7237a94ba470f11436f53e87ec98e610be003a5825f5165b55c2ab9",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T12:54:21.556Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-spree-spree": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-spree-spree",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/spree-spree-verification-protocol-empirical-defect-shield-for-spree-spree.md",
+      "title": "Verification Protocol: Empirical Defect Shield for spree/spree",
+      "repository": "spree/spree",
+      "source_version": "4354d35c",
+      "content_hash": "c3a8b6d7bcaa2dc87ebafd1508846d39b79feb364cac79e48170b37d5607b16b",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T12:54:21.745Z"
+    },
+    "rule-11365": {
+      "learning_id": "rule-11365",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11365,
+      "title": "refuse to resume past the client certificate expiry",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "e3da0618",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T12:54:35.306Z"
+    },
+    "candidate_directive-refuse-to-resume-past-the-client-certificate-expiry": {
+      "item_id": "candidate_directive-refuse-to-resume-past-the-client-certificate-expiry",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SKZH-refuse-to-resume-past-the-client-certificate-expiry.md",
+      "title": "refuse to resume past the client certificate expiry",
+      "repository": "rustls/rustls",
+      "source_version": "e3da0618",
+      "content_hash": "df44ab6ae410eb141f10c735f1e7ca9ecab9ddedba2564d540a740732a80c415",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T12:54:35.841Z"
+    },
+    "rule-11366": {
+      "learning_id": "rule-11366",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11366,
+      "title": "build(deps): bump github/codeql-action from 4.39.4 to 4.39.5",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "e3c903fb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T12:54:39.876Z"
+    },
+    "candidate_directive-build-deps-bump-github-codeql-action-from-4-39-4-to-4-39-5": {
+      "item_id": "candidate_directive-build-deps-bump-github-codeql-action-from-4-39-4-to-4-39-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SOHW-build-deps-bump-github-codeql-action-from-4-39-4-to-4-39-5.md",
+      "title": "build(deps): bump github/codeql-action from 4.39.4 to 4.39.5",
+      "repository": "dathere/qsv",
+      "source_version": "e3c903fb",
+      "content_hash": "905ed587c9c4dd57f38d8efffe0d7c86460786f65fb3abc4b22c0afc66095380",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T12:54:40.392Z"
+    },
+    "domain_intelligence-architecture-intelligence-spree-spree-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-spree-spree-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-spree-spree-learnings-architecture-intelligence-spree-spree-learnings-core-invar.md",
+      "title": "Architecture Intelligence: spree-spree-learnings Core Invariants",
+      "repository": "spree-spree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1165179be208d3b38cc21b4198261f9b5225761a03e50af1f954391adb29ee4a",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T12:54:44.824Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-spree-spree-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-spree-spree-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-spree-spree-learnings-adr-subsystem-boundary-modular-decoupling-in-spree-spree-l.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in spree-spree-learnings",
+      "repository": "spree-spree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0e5f97eefe4357911cfc3d280274193efdb7f8c6932768972f07da376e3cb703",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T12:54:45.024Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-spree-spree-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-spree-spree-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/spree-spree-learnings-verification-protocol-empirical-defect-shield-for-spree-sp.md",
+      "title": "Verification Protocol: Empirical Defect Shield for spree-spree-learnings",
+      "repository": "spree-spree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c669b8e6906d158013e768ddec0140422417fe20497275699b04acb6c9b84b7c",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T12:54:45.202Z"
+    },
+    "candidate_directive-server-refuse-to-resume-past-the-client-certificate-expiry": {
+      "item_id": "candidate_directive-server-refuse-to-resume-past-the-client-certificate-expiry",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-STBX-server-refuse-to-resume-past-the-client-certificate-expiry.md",
+      "title": "server: refuse to resume past the client certificate expiry",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ccaa7da9d73bd2dcab53613aeba70338eb9833f254eee4643956efd89040b17",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T12:54:46.656Z"
     }
   },
   "ai-builder-brain": {

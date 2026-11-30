@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T12:45:02.681Z",
-  "total_records": 3004,
+  "last_updated": "2026-11-30T12:54:46.862Z",
+  "total_records": 3006,
   "domains": {
     "A": {
       "total": 29,
@@ -1319,7 +1319,7 @@
       ]
     },
     "G": {
-      "total": 507,
+      "total": 509,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1827,7 +1827,9 @@
         "domain_intelligence-architecture-intelligence-sxyazi-yazi-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-learnings-core-invarian",
         "domain_intelligence-architecture-intelligence-fallow-rs-fallow-core-invariants",
-        "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-spree-spree-core-invariants",
+        "domain_intelligence-architecture-intelligence-spree-spree-learnings-core-invariants"
       ]
     },
     "H": {
@@ -13061,8 +13063,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "5986204f0ad2de2bc62fa86ed6f8f50072706fd9156406559b7c398694d6246c",
-      "created_at": "2026-11-30T04:56:38.228Z"
+      "content_hash": "a2648e2ea0e94ea001894dc8ee5afd3b342f6c394d65e79e0caf540f90826377",
+      "created_at": "2026-11-30T12:54:40.600Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13538,8 +13540,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-research-knowledge-intelligence-meta-llam.md",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-      "content_hash": "7086a43e820bf49ebef2fc7db36232c40b2d414d7a9f7ee924f963a7c6a2546b",
-      "created_at": "2026-11-26T20:04:16.527Z"
+      "content_hash": "d64d9c19f5a0a444b68d7c065e4af3a194bd42637b4bb8f7bde744d9fad69ae9",
+      "created_at": "2026-11-30T12:54:24.069Z"
     },
     "DOM-J-B241A1ED": {
       "record_id": "DOM-J-B241A1ED",
@@ -13595,8 +13597,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-learnings-research-knowledge-intelligence.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
-      "content_hash": "3a76e28f56892eaa9136c76ff2fc2b7ca2c6d2365e0370312b0977535e93eded",
-      "created_at": "2026-11-26T20:04:40.623Z"
+      "content_hash": "afbef55e1e4d3702ad1cad31da513d23e68d2f966abe8194dd09f033fc6ea482",
+      "created_at": "2026-11-30T12:54:45.662Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants",
@@ -25262,8 +25264,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "d27f36bd7f3ff34b1884ca1f168cb272431aef09138e6d852d390f76e5531970",
-      "created_at": "2026-11-29T20:46:50.841Z"
+      "content_hash": "568ecbcdcc5d4cb323c4218a5eb15ead7b0f084c2387db87ec6bf29d26de6177",
+      "created_at": "2026-11-30T12:54:36.076Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25280,8 +25282,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "8e2b203317e5e293063bb743a07d21e3de2c6075cf3655e3a7368540ad4ac742",
-      "created_at": "2026-11-29T20:46:56.788Z"
+      "content_hash": "b7502762501c8455dbe297fd1cc2487452dce378cdf2923fad5b8cfc42f02cf2",
+      "created_at": "2026-11-30T12:54:46.862Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -51332,6 +51334,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-30T11:57:25.124Z"
+    },
+    "domain_intelligence-architecture-intelligence-spree-spree-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-spree-spree-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: spree/spree Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-spree-spree-architecture-intelligence-spree-spree-core-invariants.md",
+      "repository": "spree/spree",
+      "content_hash": "2d42bb03b858009d7c5ba704ae3b75e5bc5783651043804d9c1d2fb2261f7f77",
+      "created_at": "2026-11-30T12:54:21.339Z"
+    },
+    "domain_intelligence-architecture-intelligence-spree-spree-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-spree-spree-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: spree-spree-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-spree-spree-learnings-architecture-intelligence-spree-spree-learnings-core-invar.md",
+      "repository": "spree-spree-learnings",
+      "content_hash": "1165179be208d3b38cc21b4198261f9b5225761a03e50af1f954391adb29ee4a",
+      "created_at": "2026-11-30T12:54:44.824Z"
     }
   }
 }

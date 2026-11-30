@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T12:44:48.092Z",
-  "total_cycles_completed": 13852,
-  "total_learnings_persisted": 13852,
-  "total_rules_promoted": 12309,
+  "last_updated": "2026-11-30T12:54:40.136Z",
+  "total_cycles_completed": 13856,
+  "total_learnings_persisted": 13856,
+  "total_rules_promoted": 12312,
   "history": [
-    {
-      "timestamp": "2026-11-29T20:37:37.828Z",
-      "repository": "sensenova/SenseNova-Loop-9B",
-      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T20:37:40.013Z",
-      "repository": "rtk-ai/rtk",
-      "learningId": "learn-github-rtk-ai-rtk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T20:46:38.277Z",
-      "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-      "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T20:46:39.729Z",
-      "repository": "sxyazi/yazi",
-      "learningId": "learn-github-sxyazi-yazi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T20:46:50.402Z",
       "repository": "rustls/rustls",
@@ -1403,6 +1375,34 @@
       "repository": "openai/gpt-oss-120b",
       "learningId": "learn-huggingface-openai-gpt-oss-120b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T12:54:20.869Z",
+      "repository": "spree/spree",
+      "learningId": "learn-github-spree-spree",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T12:54:23.820Z",
+      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T12:54:35.579Z",
+      "repository": "rustls/rustls",
+      "learningId": "learn-github-rustls-rustls",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T12:54:40.136Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

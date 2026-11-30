@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-SREB",
-    "timestamp": "2026-11-28T16:35:20.627Z",
-    "repository": "sweetpad-dev/sweetpad",
-    "learningId": "learn-github-sweetpad-dev-sweetpad",
-    "contentHash": "b73e4e1c6129b55855128e342348ceeb774366dd25dea3b67c87454fbcc9c2b7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-SU20",
-    "timestamp": "2026-11-28T16:35:24.072Z",
-    "repository": "SeekStorm/SeekStorm",
-    "learningId": "learn-github-seekstorm-seekstorm",
-    "contentHash": "74a16c8d8c334986fca61545ff07cbd93fc0ad4c53aaf0363395e4dbe2f0dcc8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-OUPQ",
-    "timestamp": "2026-11-28T17:00:17.918Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "3467d9736c4f985c6fdcd16873c2c6016ca062e27d03aa36f20bb55b91825578",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-182I",
-    "timestamp": "2026-11-28T17:09:55.098Z",
-    "repository": "fastify/fastify",
-    "learningId": "learn-github-fastify-fastify",
-    "contentHash": "a8842084266e4d34e166d1de7c943ce5627140301a77cfd264780cf4645f4687",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-19YT",
     "timestamp": "2026-11-28T17:09:57.557Z",
     "repository": "callstack/react-native-builder-bob",
@@ -7492,6 +7432,66 @@
     "contentHash": "532908036ea0a39b0f2373a784431b61ebe88df22d6faa3677fb4f54f6c5fb31",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-S9FE",
+    "timestamp": "2026-11-30T12:54:20.858Z",
+    "repository": "spree/spree",
+    "learningId": "learn-github-spree-spree",
+    "contentHash": "91ad72079843797e9e18c7ee4b8c5cdfb0ac4b9aa3e281fd1204357a3232c039",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-SBPE",
+    "timestamp": "2026-11-30T12:54:23.810Z",
+    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+    "contentHash": "4fd5ef50bc52aaafc4cc7a2f58a88a09af0f8c40fd2cdb2f177e6081e2954868",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-SKS0",
+    "timestamp": "2026-11-30T12:54:35.568Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "64e7b90774a7ccc294cb6f38d437c4be28927445f09dd02cbcdfbb5cbfc1d6db",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-SOAL",
+    "timestamp": "2026-11-30T12:54:40.125Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "558e0e900fcf5d2965cb8d95f84c5d8cd855e2ac16fe78bc496069b78f5fb650",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

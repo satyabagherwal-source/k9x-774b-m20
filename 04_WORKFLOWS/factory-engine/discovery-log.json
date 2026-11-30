@@ -22627,5 +22627,20 @@
     "downloads": 241,
     "qualityScore": 2521,
     "discoveredAt": "2026-11-30T09:30:09.247Z"
+  },
+  {
+    "name": "spree",
+    "fullName": "spree/spree",
+    "url": "https://github.com/spree/spree",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Open Source Platform for DTC, B2B Commerce, Marketplaces & Omnichannel. REST APIs, TypeScript SDKs, and production-ready Next.js storefront. Self-host it. Own your data. No vendor lock-in. Zero platform fees.",
+    "stars": 15861,
+    "forks": 5324,
+    "openIssues": 234,
+    "language": "Ruby",
+    "qualityScore": 9878,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-11-30T12:50:32.406Z"
   }
 ]

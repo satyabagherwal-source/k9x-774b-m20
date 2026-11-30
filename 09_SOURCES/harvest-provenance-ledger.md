@@ -14644,3 +14644,7 @@ Every entry in this ledger must capture:
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `c0e5c9b8` | Multi-dimensional audit evidence | 2026-11-30T12:22:33.710Z |
 | `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-11-30T12:34:31.354Z |
 | `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-11-30T12:44:48.085Z |
+| `learn-github-spree-spree` | `https://github.com/spree/spree` | `4354d35c` | Multi-dimensional audit evidence | 2026-11-30T12:54:20.863Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-11-30T12:54:23.815Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `e3da0618` | Multi-dimensional audit evidence | 2026-11-30T12:54:35.573Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e3c903fb` | Multi-dimensional audit evidence | 2026-11-30T12:54:40.130Z |
