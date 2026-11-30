@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-C3LK",
-    "timestamp": "2026-11-28T02:22:34.808Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "b51af69772ffc5e33e062ce373dab1dc372bfe73d11fc2500d85f4faaaa640de",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-N0KI",
-    "timestamp": "2026-11-28T02:31:04.098Z",
-    "repository": "kubearmor/KubeArmor",
-    "learningId": "learn-github-kubearmor-kubearmor",
-    "contentHash": "14a249e5bbb1be25de3cb4bd1ab5877f41bee27c877fd459722f099a48ba0604",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-N1BT",
     "timestamp": "2026-11-28T02:31:05.081Z",
     "repository": "cheeriojs/dom-serializer",
@@ -7490,6 +7460,36 @@
     "repository": "VectifyAI/PageIndex",
     "learningId": "learn-github-vectifyai-pageindex",
     "contentHash": "81d0162036e8e29fec1ad25adbffbcb1c86159527f55995d013bf1b9a44710bd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-01G5",
+    "timestamp": "2026-11-30T01:48:32.981Z",
+    "repository": "Qwen/Qwen3.8-27B",
+    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+    "contentHash": "a333978697e6b843f73a6186a44304a42f3ef62d96e5cbc5b085c3ec0dc3e8d3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-07P7",
+    "timestamp": "2026-11-30T01:48:41.083Z",
+    "repository": "expo/expo",
+    "learningId": "learn-github-expo-expo",
+    "contentHash": "fd564d0ddcc535823829033cb8eaccfe9ef3b92dc26c94acf033c1a5773cd8fc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

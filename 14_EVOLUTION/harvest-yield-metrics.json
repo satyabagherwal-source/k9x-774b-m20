@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T01:39:40.126Z",
-  "total_cycles_completed": 13732,
-  "total_learnings_persisted": 13732,
-  "total_rules_promoted": 12253,
+  "last_updated": "2026-11-30T01:48:41.093Z",
+  "total_cycles_completed": 13734,
+  "total_learnings_persisted": 13734,
+  "total_rules_promoted": 12254,
   "history": [
-    {
-      "timestamp": "2026-11-29T05:46:18.655Z",
-      "repository": "nezhahq/nezha",
-      "learningId": "learn-github-nezhahq-nezha",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T05:54:21.906Z",
-      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T06:03:04.090Z",
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T01:39:40.126Z",
       "repository": "VectifyAI/PageIndex",
       "learningId": "learn-github-vectifyai-pageindex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T01:48:32.991Z",
+      "repository": "Qwen/Qwen3.8-27B",
+      "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T01:48:41.093Z",
+      "repository": "expo/expo",
+      "learningId": "learn-github-expo-expo",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

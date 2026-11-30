@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T01:39:45.762Z",
+  "last_updated": "2026-11-30T01:48:46.977Z",
   "total_records": 2989,
   "domains": {
     "A": {
@@ -10460,8 +10460,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "e7588058de6d02035795f8eec7486effad31d4adb24b91e778ac83925b027b6f",
-      "created_at": "2026-11-28T22:26:48.931Z"
+      "content_hash": "7b978eca03d281eece7a0b1fc19b3c9ef706076b7080a608a9fffd18d6b68bbe",
+      "created_at": "2026-11-30T01:48:41.574Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -10487,8 +10487,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "9ec8a5969563c125b763228a2baab9530ed958af381c1c0c4b94cbe9596275fe",
-      "created_at": "2026-11-28T22:26:59.613Z"
+      "content_hash": "9d68e081345b7647bf0fa58806cbaedd271e9d962e5a738ff8ad4d6981c27797",
+      "created_at": "2026-11-30T01:48:45.810Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -27976,8 +27976,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c246b9cd0796d5400acf5a920fac73ba3e59d3c25b4a54df0049d7f1d7a1e34c",
-      "created_at": "2026-11-30T01:20:36.246Z"
+      "content_hash": "f5052a2cc0d686839b793ed7dec73d6fecf3cc13d2e8e1693e558b461009f96c",
+      "created_at": "2026-11-30T01:48:46.977Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -29843,8 +29843,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invari.md",
       "repository": "Qwen/Qwen3.8-27B",
-      "content_hash": "2487a4f1e17cc81d06eab262194f742b03b0f87a48efeae73d08534db24b6170",
-      "created_at": "2026-11-29T22:50:40.910Z"
+      "content_hash": "cb5646a82c1c7844e20f1f50f28402fcc82f2ab9de7c4b5044c3fc8ecd76df23",
+      "created_at": "2026-11-30T01:48:33.224Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants",
@@ -29861,8 +29861,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8-27.md",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
-      "content_hash": "20a0199078f223437c3d2585eb5fcd57c99b5bde2834473f2a85508654dee67c",
-      "created_at": "2026-11-29T22:50:55.094Z"
+      "content_hash": "fcee8231094e0f46c4328c4b517bbc7627b1d126389653acabcda1e204b28479",
+      "created_at": "2026-11-30T01:48:44.938Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",

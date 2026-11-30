@@ -14488,3 +14488,5 @@
 | `CYCLE-20261130-OB9I` | `2026-11-30T01:39:25.830Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`9caaa684...`) |
 | `CYCLE-20261130-OGS0` | `2026-11-30T01:39:32.976Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11310` | Yes (`0259d960...`) |
 | `CYCLE-20261130-OMAD` | `2026-11-30T01:39:40.117Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11311` | Yes (`81d01620...`) |
+| `CYCLE-20261130-01G5` | `2026-11-30T01:48:32.981Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`a3339786...`) |
+| `CYCLE-20261130-07P7` | `2026-11-30T01:48:41.083Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11312` | Yes (`fd564d0d...`) |

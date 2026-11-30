@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T01:39:45.977Z",
+  "last_updated": "2026-11-30T01:48:47.188Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27732,
+  "total_items": 27734,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "864c7dcd00dee4451cf1ad4532f9dec0f73a8034350e24e0891e3c2c271e838f",
+      "content_hash": "434534df00037e212303c723c3d917145aba5d87499a6c3b10a438a05986a3e3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:20:36.442Z"
+      "persisted_at": "2026-11-30T01:48:47.188Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114837,10 +114837,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "572d2607",
-      "content_hash": "e7588058de6d02035795f8eec7486effad31d4adb24b91e778ac83925b027b6f",
+      "source_version": "8563ac6a",
+      "content_hash": "7b978eca03d281eece7a0b1fc19b3c9ef706076b7080a608a9fffd18d6b68bbe",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T22:26:48.931Z"
+      "persisted_at": "2026-11-30T01:48:41.574Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114849,10 +114849,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "572d2607",
-      "content_hash": "f4cf12591ddef3f3f1ab764c6f316519031f30fe1a63f2d7020d6054e65cd77a",
+      "source_version": "8563ac6a",
+      "content_hash": "320593bd3302a66c7eaf22be54ce8cdcd574cf56cd7d30e267192647569a5c8a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:26:49.152Z"
+      "persisted_at": "2026-11-30T01:48:41.796Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114898,9 +114898,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ec8a5969563c125b763228a2baab9530ed958af381c1c0c4b94cbe9596275fe",
+      "content_hash": "9d68e081345b7647bf0fa58806cbaedd271e9d962e5a738ff8ad4d6981c27797",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T22:26:59.613Z"
+      "persisted_at": "2026-11-30T01:48:45.810Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114910,9 +114910,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa8ea28361480c5593f6c4c5803c682245582a524406a3cba31a98b5d6a15d64",
+      "content_hash": "280bb410c68614d54d4c05461ccd391e5d4a91a026d0a5ecca2fbbe3a9809250",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:26:59.832Z"
+      "persisted_at": "2026-11-30T01:48:46.035Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -277173,8 +277173,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "572d2607",
-      "content_hash": "0b674362dc121c9da4873c3cc6e01e3c2f341773089bcca11fa8584af9c8f0bc",
+      "source_version": "8563ac6a",
+      "content_hash": "fd564d0ddcc535823829033cb8eaccfe9ef3b92dc26c94acf033c1a5773cd8fc",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -277207,6 +277207,11 @@
           "number": 11162,
           "title": "[file-system][ios] Fix crash on first background-session transfer",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11312,
+          "title": "[jsi][iOS] Fix data race in blocking execute result handoff",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277214,7 +277219,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:26:48.186Z",
+      "verified_at": "2026-11-30T01:48:40.826Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279411,9 +279416,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c246b9cd0796d5400acf5a920fac73ba3e59d3c25b4a54df0049d7f1d7a1e34c",
+      "content_hash": "f5052a2cc0d686839b793ed7dec73d6fecf3cc13d2e8e1693e558b461009f96c",
       "domain_letter": "A",
-      "persisted_at": "2026-11-30T01:20:36.246Z"
+      "persisted_at": "2026-11-30T01:48:46.977Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -287368,7 +287373,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "7a7b708c090b810c73ce2c6bc6f5eaf432915d347f03a0116f803dd70cf8c1a9",
+      "content_hash": "a333978697e6b843f73a6186a44304a42f3ef62d96e5cbc5b085c3ec0dc3e8d3",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "promoted_rules": [],
@@ -287377,7 +287382,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T22:50:40.367Z",
+      "verified_at": "2026-11-30T01:48:32.692Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287394,9 +287399,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "repository": "Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "2487a4f1e17cc81d06eab262194f742b03b0f87a48efeae73d08534db24b6170",
+      "content_hash": "cb5646a82c1c7844e20f1f50f28402fcc82f2ab9de7c4b5044c3fc8ecd76df23",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T22:50:40.910Z"
+      "persisted_at": "2026-11-30T01:48:33.224Z"
     },
     "rule-9071": {
       "learning_id": "rule-9071",
@@ -287496,9 +287501,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "20a0199078f223437c3d2585eb5fcd57c99b5bde2834473f2a85508654dee67c",
+      "content_hash": "fcee8231094e0f46c4328c4b517bbc7627b1d126389653acabcda1e204b28479",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T22:50:55.094Z"
+      "persisted_at": "2026-11-30T01:48:44.938Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -376926,13 +376931,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-03I7-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0C2S-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0627b825ab99262c842602fa2034483b4a2fc6ae0aaf2d056d9591d0e8574086",
+      "content_hash": "87fe86aaef2fba58056db81f6948c3b1626233328701a2715908a54e8149db0d",
       "domain_letter": "A",
-      "persisted_at": "2026-11-30T01:20:36.031Z"
+      "persisted_at": "2026-11-30T01:48:46.757Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",
@@ -381819,6 +381824,32 @@
       "content_hash": "aebdddc7ff0b81066ce0be83352e26b427a6e35af39027fc8bf483bb87a8431f",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T01:39:45.558Z"
+    },
+    "rule-11312": {
+      "learning_id": "rule-11312",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11312,
+      "title": "[jsi][iOS] Fix data race in blocking execute result handoff",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "8563ac6a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T01:48:40.826Z"
+    },
+    "candidate_directive-jsi-ios-fix-data-race-in-blocking-execute-result-handoff": {
+      "item_id": "candidate_directive-jsi-ios-fix-data-race-in-blocking-execute-result-handoff",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0B6B-jsi-ios-fix-data-race-in-blocking-execute-result-handoff.md",
+      "title": "[jsi][iOS] Fix data race in blocking execute result handoff",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "113db363dbcda5b8a42e5590e77c08fbd7ad87a35e8bf7fdfb3ccbc91ad54c96",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T01:48:45.587Z"
     }
   },
   "ai-builder-brain": {

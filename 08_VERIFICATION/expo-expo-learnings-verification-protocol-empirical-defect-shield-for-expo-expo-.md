@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T22:26:59.235Z",
+  "timestamp": "2026-11-30T01:48:45.437Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-expo-expo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [expo-expo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T22:26:59.235Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T01:48:45.437Z`  
 > **Learning ID**: `LEARN-EVO-expo-expo-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source**: github ([https://github.com/expo/expo](https://github.com/expo/expo))  
-> **Source Version**: `572d2607`  
+> **Source Version**: `8563ac6a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T22:26:47.152Z  
+> **Timestamp**: 2026-11-30T01:48:39.818Z  
 > **Learning ID**: `learn-github-expo-expo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:26:47.149Z  
+> **Harvest Timestamp**: 2026-11-30T01:48:39.815Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 53847 stars
+- **Stars / Engagement**: 53872 stars
 
 ---
 
@@ -699,706 +699,652 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `572d2607` (2026-11-28)
-**Commit Message**: [file-system][ios] Fix crash on first background-session transfer (#54441)
+### Incident Patch 1: `cba0d484` (2026-11-28)
+**Commit Message**: [jsi][iOS] Fix data race in blocking execute result handoff (#54438)
 
-## Why
-
-The first upload or download on a background `URLSession` crashes the
-app on iOS with `EXC_BREAKPOINT` in `_dispatch_assert_queue_fail`. The
-session setup looks up `FileSystemBackgroundSessionHandler` through
-`ExpoAppDelegateSubscriberRepository.getSubscriberOfType(_:)`, which is
-`@MainActor`, from a module queue, and the Swift runtime's isolation
-check traps.
-
-Fixes #54432 and #54360.
-
-Crashing stack (expo-file-system 58.0.15, iOS 27.2.1, TestFlight build,
-`UploadTask.uploadAsync()` with the default `sessionType`):
-
-```
-0  libdispatch.dylib     _dispatch_assert_queue_fail
-1  libdispatch.dylib     dispatch_assert_queue
-2  libswift_Concurrency  _swift_task_checkIsolatedSwift
-3  libswift_Concurrency  swift_task_isCurrentExecutorWithFlagsImpl
-4  ExpoModulesCore       closure #1 in static ExpoAppDelegateSubscriberRepository.getSubscriberOfType<A>(_:)
-...
-8  ExpoFileSystem        NetworkTaskSessionManager.createBackgroundSession()
-9  ExpoFileSystem        NetworkTaskSessionManager.backgroundSession.getter
-10 ExpoFileSystem        NetworkTaskSessionManager.session(for:)
-11 ExpoFileSystem        FileSystem
-
-**File**: `.changeset/file-system-background-session-off-main.md` (added, +5/-0)
+**File**: `.changeset/ios-jsi-fix-thread-waiter-race.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'expo-file-system': patch
++'expo-modules-jsi': patch
 +---
 +
-+[iOS] Fix a crash on the first transfer that uses a background session: `UploadTask`, `File.upload()` and the legacy `downloadAsync`, `uploadAsync`, `createUploadTask` and `createDownloadResumable`.
++[iOS] Fix data race when delivering results across threads in blocking `execute` and `JavaScriptCallback.invokeBlocking` calls.
 ```
 
-**File**: `packages/expo-file-system/ios/ExpoFileSystem/FileSystemBackgroundSessionHandler.swift` (modified, +21/-0)
+**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Runtime/JavaScriptRuntimeScheduler.swift` (modified, +57/-44)
 ```diff
-@@ -16,6 +16,27 @@ public final class FileSystemBackgroundSessionHandler: ExpoAppDelegateSubscriber
-   private let sessionsLock = NSLock()
-   private var sessionIdentifiers: Set<String> = []
- 
-+  // `ExpoAppDelegateSubscriberRepository` is `@MainActor`, but URLSession setup also runs on module
-+  // queues (`UploadTask.start`, the legacy `uploadAsync` / `downloadAsync`), where looking the handler
-+  // up there trips the Swift runtime's isolation check. The repository registers every subscriber on
-+  // the main thread at launch, so the handler records itself then and callers on any thread read it
-+  // here. What they call on it off the main thread, `registerSession`, is lock-protected.
-+  private static let currentLock = NSLock()
-+  private static var _current: FileSystemBackgroundSessionHandler?
-+
-+  static var current: FileSystemBackgroundSessionHandler? {
-+    currentLock.lock()
-+    defer { currentLock.unlock() }
-+    return _current
-+  }
-+
-+  @objc
-+  public func subscriberDidRegister() {
-+    Self.currentLock.lock()
-+    defer { Self.currentLock.unlock() }
-+    Self._current = self
-+  }
-+
-   func registerSession(_ identifier: String) {
-     sessionsLock.lock()
-     defer { sessionsLock.unlock() }
-```
-
-**File**: `packages/expo-file-system/ios/ExpoFileSystem/FileSystemDownloadTask.swift` (modified, +5/-6)
-```diff
-@@ -66,9 +66,9 @@ final class NetworkTaskSessionDispatcher: NSObject, URLSessionDataDelegate, URLS
- 
-   private var delegates: [String: NetworkTaskDelegate] = [:]
-   private let lock = NSLock()
--  private lazy var sessionHandler = ExpoAppDelegateSubscriberRepository.getSubscriberOfType(
--    FileSystemBackgroundSessionHandler.self
--  )
-+  private var sessionHandler: FileSystemBackgroundSessionHandler? {
-+    FileSystemBackgroundSessionHandler.current
-+  }
- 
-   func register(
-     delegate: NetworkTaskDelegate,
-@@ -219,8 +219,7 @@ final class NetworkTaskSessionManager {
-     configuration.sessionSendsLaunchEvents = true
-     configuration.isDiscretionary = false
-     let session = URLSession(configuration: configuration, delegate: dispatcher, delegateQueue: .main)
--    ExpoAppDelegateSubscriberRepository.getSubscriberOfType(FileSystemBackgroundSessionHandler.self)?
--      .registerSession(Self.backgroundSessionIdentifier)
-+    FileSystemBackgroundSessionHandler.current?.registerSession(Self.backgroundSessionIdentifier)
-     return session
-   }
- 
-@@ -280,7 +279,7 @@ class FileSystemDownloadTask: SharedObject {
-   private func registerBackgroundCompletion(in session: URLSession, options: DownloadTaskOptions?) {
-     guard options?.deferBackgroundSessionCompletion == true,
-       let identifier = session.configuration.identifier else { return }
--    backgroundSessionHandler = ExpoAppDelegateSubscriberRepository.getSubscriberOfType(FileSystemBackgroundSessionHandler.self)
-+    backgroundSessionHandler = FileSystemBackgroundSessionHandler.current
-     backgroundSessionHandler?.registerDownload(self, forSessionIdentifier: identifier)
-   }
- 
-```
-
-**File**: `packages/expo-file-system/ios/ExpoFileSystem/FileSystemLegacyModule.swift` (modified, +1/-2)
-```diff
-@@ -17,8 +17,7 @@ public final class FileSystemLegacyModule: Module {
-   private lazy var backgroundSession: URLSession = {
-     let session = createUrlSession(type: .background, delegate: sessionTaskDispatcher)
-     if let identifier = session.configuration.identifier {
--      ExpoAppDelegateSubscriberRepository.getSubscriberOfType(FileSystemBackgroundSessionHandler.self)?
--        .registerSession(identifier)
-+      FileSystemBackgroundSessionHandler.current?.registerSession(identifier)
+@@ -126,9 +126,8 @@ extension JavaScriptRuntime {
+       guard mayBeAlive else {
+         throw JavaScriptCallback.RuntimeLostError()
+       }
+-      let result = NonisolatedUnsafeVar<Result<R, any Error>>()
+-      let waiter = ThreadWaiter()
+-      pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(result, waiter)] in
++      let waiter = ThreadWaiter<R>()
++      pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(waiter)] in
+         completion.finish(
+           Result {
+             try JavaScriptActor.assumeIsolated {
+@@ -138,10 +137,7 @@ extension JavaScriptRuntime {
+           }
+         )
+       }
+-      waiter.wait(until: {
+-        result.value != nil
+-      })
+-      return try result.value.get()
++      return try waiter.wait().get()
      }
-     return session
-   }()
-```
-
-**File**: `packages/expo-file-system/ios/Tests/test_FileSystemBackgroundSessionHandler.swift` (modified, +15/-0)
-```diff
-@@ -1,6 +1,7 @@
- // Copyright 2026-present 650 Industries. All rights reserved.
  
- #if os(iOS) || os(tvOS)
-+import ExpoModulesCore
- import Testing
- import UIKit
+     @inline(__always)
+@@ -176,9 +172,8 @@ extension JavaScriptRuntime {
+       guard mayBeAlive else {
+         throw JavaScriptCallback.RuntimeLostError()
+       }
+-      let result = NonisolatedUnsafeVar<Result<R, any Error>>()
+       let runInline = isOnJavaScriptThread()
+-      let waiter = ThreadWaiter()
++      let waiter = ThreadWaiter<R>()
  
-@@ -50,6 +51,20 @@ struct FileSystemBackgroundSessionHandlerTests {
-     #expect(calls == 1)
+       func run(_ completion: BlockingCompletion<R>) {
+         Task.immediate_polyfill(priority: .high) { @JavaScriptActor in
+@@ -191,16 +186,13 @@ extension JavaScriptRuntime {
+         }
+       }
+       if runInline {
+-        run(BlockingCompletion(result, waiter))
++        run(BlockingCompletion(waiter))
+       } else {
+-        pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(result, waiter)] in
++        pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(waiter)] in
+           run(completion)
+         }
+       }
+-      waiter.wait(until: {
+-        result.value != nil
+-      })
+-      return try result.value.get()
++      return try waiter.wait().get()
+     }
+ 
+     internal func execute<R: Sendable>(_ closure: @escaping @JavaScriptActor () async throws -> R) async throws
+@@ -320,15 +312,11 @@ extension JavaScriptRuntime {
+       guard mayBeAlive else {
+         throw JavaScriptCallback.RuntimeLostError()
+       }
+-      let result = NonisolatedUnsafeVar<Result<R, any Error>>()
+-      let waiter = ThreadWaiter()
+-      pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(result, waiter)] in
++      let waiter = ThreadWaiter<R>()
++      pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(waiter)] in
+         completion.finish(Result { try JavaScriptActor.assumeIsolated { try body(try self.liveRuntime()) } })
+       }
+-      waiter.wait(until: {
+-        result.value != nil
+-      })
+-      return try result.value.get()
++      return try waiter.wait().get()
+     }
+ 
+     @inline(__always)
+@@ -390,19 +378,16 @@ extension JavaScriptRuntime {
+ /// scheduler is gone), `deinit` delivers ``JavaScriptCallback/RuntimeLostError`` and the caller does
+ /// not wait forever.
+ private final class BlockingCompletion<R: Sendable>: @unchecked Sendable {
+-  private let result: NonisolatedUnsafeVar<Result<R, any Error>>
+-  private let waiter: ThreadWaiter
++  private let waiter: ThreadWaiter<R>
+   private var isFinished = false
+ 
+-  init(_ result: NonisolatedUnsafeVar<Result<R, any Error>>, _ waiter: ThreadWaiter) {
+-    self.result = result
++  init(_ waiter: ThreadWaiter<R>) {
+     self.waiter = waiter
    }
  
-+  #if os(iOS)
+   func finish(_ value: Result<R, any Error>) {
+     isFinished = true
+-    result.value = value
+-    waiter.wake()
++    waiter.wake(with: value)
+   }
+ 
+   deinit {
+@@ -430,22 +415,22 @@ private final class ContinuationCompletion<R: Sendable>: @unchecked Sendable {
+   }
+ }
+ 
+-/// Blocks the thread that creates it in ``wait(until:)`` until another thread calls ``wake()``.
+-private final class ThreadWaiter: @unchecked Sendable {
++/// Blocks the thread that creates it in ``wait()`` until another thread delivers a result with ``wake(with:)``.
++private final class ThreadWaiter<R: Sendable>: @unchecked Sendable {
+   private enum Sleep {
+     case runLoop(CFRunLoop, CFRunLoopSource, CFRunLoopMode)
+     case semaphore(DispatchSemaphore)
+   }
+ 
+-  private static let spinNanoseconds: UInt64 = 20_000
++  private static var spinNanoseconds: UInt64 { 20_000 }
+ 
+-  private let isWoken = OSAllocatedUnfairLock(initialState: false)
++  private let result = OSAllocatedUnfairLock<Result<R, any Error>?>(initialState: nil)
+   private let sleep: Sleep
+ 
+   init() {
+     // A thread inside its run loop, such as the main thread or the JavaScript thread, keeps running
+     // it during the wait, in the same mode: the work the caller waits for may be delivered through
+-    // it. A source signaled by `wake()` makes the run loop return when the task is done. Other
++    // it. A source signaled by `wake(with:)` makes the run loop return when the task is done. Other
+     // threads, such as dispatch workers, have nothing to run, so they wait on a semaphore.
+     let runLoop: CFRunLoop = CFRunLoopGetCurrent()
+ 
+```
+
+**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Utilities/NonisolatedUnsafeVar.swift` (removed, +0/-11)
+```diff
+@@ -1,11 +0,0 @@
+-/// Unsafe wrapper to make non-Sendable types shareable across concurrency domains without compiler enforcement.
+-/// Use with extreme caution as it bypasses Swift's concurrency safety checks.
+-internal final class NonisolatedUnsafeVar<VarType>: Sendable {
+-  nonisolated(unsafe) var value: VarType! = nil
+-
+-  init() {}
+-
+-  init(_ value: VarType) {
+-    self.value = value
+-  }
+-}
+```
+
+**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Utilities/UncheckedSendable.swift` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ /// Immutable wrapper that makes a non-Sendable value capturable by a `@Sendable` closure without compiler enforcement.
+-/// Unlike `NonisolatedUnsafeVar`, it is a struct, so wrapping a value doesn't allocate.
++/// It is a struct, so wrapping a value doesn't allocate.
+ ///
+ /// Use it instead of a `nonisolated(unsafe) let` local captured by such a closure: Swift 6.2 still reports
+ /// "sending '...' risks causing data races" for those, while a capture of a `Sendable` value passes on every version.
+```
+
+**File**: `packages/expo-modules-jsi/apple/Tests/JavaScriptRuntimeTests.swift` (modified, +37/-0)
+```diff
+@@ -374,6 +374,43 @@ struct JavaScriptRuntimeTests {
+     #expect(elapsed < .milliseconds(500))
+   }
+ 
 +  @Test
-+  @MainActor
-+  func testCreatesBackgroundSessionOffTheMainThread() async {
-+    // `UploadTask.start` creates the background session on the module queue. A lookup in the
-+    // `@MainActor` subscriber repository there traps, but only when a subscriber is registered.
-+    ExpoAppDelegateSubscriberRepository.registerSubscriber(FileSystemBackgroundSessionHandler())
-+    let identifier = await Task.detached {
-+      NetworkTaskSessionManager.shared.session(for: .background).configuration.identifier
-+    }.value
-+    #expect(identifier == NetworkTaskSessionManager.backgroundSessionIdentifier)
++  func `execute sync from run loop thread pumps run loop while waiting`() async throws {
++    let testRuntime = await TestRuntimeScheduler().makeRuntime()
++    let runtime = testRuntime.runtime
++    let pumped = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Bool, any Error>) in
++      let thread = Thread {
++        nonisolated(unsafe) let runLoop = CFRunLoopGetCurrent()!
++        let mode = CFRunLoopMode.defaultMode!
++        let didPump = InlineRunFlag()
++        CFRunLoopPerformBlock(runLoop, mode.rawValue) {
++          defer { CFRunLoopStop(runLoop) }
++          do {
++            let value: Int = try runtime.execute { @JavaScriptActor in
++              // Schedule work on the caller's run loop while the caller is blocked inside `execute`.
++              let pumpedWhileWaiting = DispatchSemaphore(value: 0)
++              CFRunLoopPerformBlock(runLoop, CFRunLoopMode.defaultMode.rawValue) {
++                didPump.value = true
++                pumpedWhileWaiting.signal()
++              }
++              CFRunLoopWakeUp(runLoop)
++              // Returns only after the caller ran the block, so the result does not depend on timing.
++              _ = pumpedWhileWaiting.wait(timeout: .now() + 5)
++              return 42
++            }
++            #expect(value == 42)
++            continuation.resume(returning: didPump.value)
++          } catch {
++            continuation.resume(throwing: error)
++          }
++        }
++        CFRunLoopRunInMode(mode, 10, false)
++      }
++      thread.start()
++    }
++    #expect(pumped == true)
 +  }
-+  #endif
 +
+   // MARK: - Host objects
+ 
    @Test
-   @MainActor
-   func testLegacySingletonCompletesAtOnce() {
 ```
 
 ---
 
-### Incident Patch 2: `0fd39d56` (2026-11-27)
-**Commit Message**: [router] Vendor `Slot` and remove the `@radix-ui/react-slot` dependency (#54383)
+### Incident Patch 2: `c8843b8a` (2026-11-28)
+**Commit Message**: [jsi][iOS] Fix CppError memory leak when catching JS errors (#54437)
+
+**File**: `.changeset/ios-jsi-fix-cpp-error-leak.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'expo-modules-jsi': patch
++---
++
++[iOS] Fix a memory leak when catching JavaScript errors from Swift.
+```
+
+**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI-Cxx/include/CppError.h` (modified, +44/-33)
+```diff
+@@ -1,7 +1,8 @@
+ #pragma once
+ 
++#include <cassert>
+ #include <exception>
+-#include <memory>
++#include <optional>
+ #include <swift/bridging>
+ 
+ #include "IRuntimeCompat.h"
+@@ -22,8 +23,8 @@ namespace jsi = facebook::jsi;
+  Each thread maintains its own error state using thread-local storage, making
+  this class safe to use across multiple threads without synchronization overhead.
+  */
+-// Marked unchecked Sendable because instances live in thread-local storage and
+-// ownership is transferred by move — they are never shared across threads.
++// Marked unchecked Sendable because the pending `jsi::JSError` lives in thread-local storage
++// and ownership is transferred by move — instances are never shared across threads.
+ // `jsi::JSError` itself is not Sendable, so Swift cannot verify this automatically.
+ class SWIFT_UNCHECKED_SENDABLE CppError {
+ public:
+@@ -37,17 +38,6 @@ class SWIFT_UNCHECKED_SENDABLE CppError {
+    */
+   jsi::JSError jsError;
+ 
+-  /**
+-   Moves the wrapped `jsi::JSError` out of this `CppError` and deletes `this`.
+-   The caller takes ownership of the returned error. After this call, the
+-   `CppError` pointer is invalid and must not be used.
+-   */
+-  jsi::JSError release() {
+-    jsi::JSError error = std::move(jsError);
+-    delete this;
+-    return error;
+-  }
+-
+   /**
+    Returns the error message of the wrapped `jsi::JSError`.
+    Renamed to `_message` in Swift so that an extension can expose a clean
+@@ -69,8 +59,9 @@ class SWIFT_UNCHECKED_SENDABLE CppError {
+ 
+   /**
+    Executes a C++ callable and catches any C++ exceptions that are thrown.
+-   Caught exceptions are stored in thread-local storage and can be retrieved
+-   using `getCurrent()`. The function returns `nullptr` when an exception occurs.
++   Caught exceptions are stored in thread-local storage and can be checked with
++   `hasCurrent()` and retrieved using `takeCurrent()`. The function returns
++   `nullptr` when an exception occurs.
+ 
+    Takes a forwarding reference to a C++ callable (e.g. a lambda) rather than an
+    Objective-C block. Every caller passes a pure C++ body, so no Swift closure
+@@ -104,38 +95,58 @@ class SWIFT_UNCHECKED_SENDABLE CppError {
+   }
+ 
+   /**
+-   Retrieves the current thread's error and transfers ownership to the caller.
+-   After calling this method, the thread-local error state is reset to `nullptr`,
+-   and the caller becomes responsible for deleting the returned pointer.
++   Returns whether the current thread has a pending error.
+    */
+-  inline static CppError* getCurrent() {
+-    return _current.release();
++  inline static bool hasCurrent() noexcept {
++    return _current.has_value();
++  }
++
++  /**
++   Moves the current thread's pending error out and clears the thread-local slot.
++   Must only be called when `hasCurrent()` is `true`.
++   */
++  inline static CppError takeCurrent() {
++    assert(_current.has_value());
++    CppError error(std::move(*_current));
++    _current.reset();
++    return error;
++  }
++
++  /**
++   Drains the current thread's pending error (if any) and rethrows its `jsi::JSError`.
++   */
++  inline static void rethrowCurrent() {
++    if (_current.has_value()) {
++      jsi::JSError error = std::move(*_current);
++      _current.reset();
++      throw std::move(error);
++    }
+   }
+ 
+   /**
+    Sets the current thread's error from a pre-built `jsi::JSError`.
+    Called from Swift when a host function closure throws a JavaScriptThrowable error.
+    */
+   inline static void setCurrent(jsi::JSError jsError) {
+-    _current = std::make_unique<CppError>(std::move(jsError));
++    _current.emplace(std::move(jsError));
+   }
+ 
+   /**
+    Re-publishes an existing `CppError` into the current thread's slot. Used from Swift
+    to relay a `CppError` that was caught from a `throw` (and thus already drained from
+-   the slot by `getCurrent`) so the original `jsi::JSError` — including its stack, code
++   the slot by `takeCurrent`) so the original `jsi::JSError` — including its stack, code
+    and custom properties — can be rethrown into JavaScript.
+    */
+   inline static void setCurrent(CppError cppError) {
+-    _current = std::make_unique<CppError>(std::move(cppError));
++    _current.emplace(std::move(cppError.jsError));
+   }
+ 
+   /**
+    Sets the current thread's error by creating a `jsi::JSError` from the given message.
+    Called from Swift when a host function closure throws a plain error.
+    */
+   inline static void setCurrent(jsi::IRuntime &runtime, const std::string &message) {
+-    _current = std::make_unique<CppError>(jsi::JSError(runtime, message));
++    _current.emplace(runtime, message);
+   }
+ 
+ private:
+@@ -146,21 +157,21 @@ class SWIFT_UNCHECKED_SENDABLE CppError {
+   inline static void storeCaughtException(jsi::IRuntime &runtime) {
+     try {
+       throw;
+-    } catch (jsi::JSError e) {
+-      _current = std::make_unique<CppError>(std::move(e));
++    } catch (jsi::JSError &e) {
++      _current.emplace(std::move(e));
+     } catch (const std::exception &e) {
+-      _current = 
+```
+
+**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI-Cxx/include/HostObject.h` (modified, +2/-6)
+```diff
+@@ -27,9 +27,7 @@ class JSI_EXPORT HostObject : public jsi::HostObject {
+     // If the Swift getter stored a pending error, rethrow its JSError directly
+     // to preserve all properties (message, code, stack, etc.).
+     if (_callbacks.get(name, result)) {
+-      if (auto *error = CppError::getCurrent()) {
+-        throw error->release();
+-      }
++      CppError::rethrowCurrent();
+     }
+     return result;
+   }
+@@ -40,9 +38,7 @@ class JSI_EXPORT HostObject : public jsi::HostObject {
+     // For writable host objects, a throwing Swift setter routes its error through
+     // `CppError`'s thread-local slot, which we drain and rethrow here.
+     if (_callbacks.set(runtime, name, value)) {
+-      if (auto *error = CppError::getCurrent()) {
+-        throw error->release();
+-      }
++      CppError::rethrowCurrent();
+     }
+   }
+ 
+```
+
+**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI-Cxx/include/JSIUtils.h` (modified, +2/-4)
+```diff
+@@ -226,9 +226,7 @@ inline jsi::Function createHostFunction(jsi::IRuntime &runtime, const jsi::PropN
+     // If the Swift closure stored a pending error, rethrow its JSError directly
+     // to preserve all properties (message, code, stack, etc.).
+     if (closurePtr->call(thisValue, args, count, result)) {
+-      if (auto *error = CppError::getCurrent()) {
+-        throw error->release();
+-      }
++      CppError::rethrowCurrent();
+     }
+     return result;
+   });
+@@ -358,7 +356,7 @@ inline jsi::Value callFunction(jsi::IRuntime &runtime, const jsi::Function &func
+ 
+ /**
+  Calls `function` and moves its result into `result`. Returns `false` when the call throws, so the caller reads
+- the error from `CppError::getCurrent()` only then.
++ the error from `CppError::takeCurrent()` only then.
+  */
+ inline bool callFunctionInto(jsi::IRuntime &runtime, const jsi::Function &function, const jsi::Value *_Nullable args, size_t count, jsi::Value *_Nonnull result) {
+   return expo::CppError::tryCatchSucceeded(runtime, [&] {
+```
+
+**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Utilities/ErrorHandling.swift` (modified, +2/-2)
+```diff
+@@ -3,8 +3,8 @@ internal import jsi
+ 
+ /// Gets the recently thrown `expo.CppError` that was not handled by Swift yet.
+ private func getCurrentCppError() -> expo.CppError? {
+-  if let current = expo.CppError.getCurrent() {
+-    return current.move()
++  if expo.CppError.hasCurrent() {
++    return expo.CppError.takeCurrent()
+   }
+   return nil
+ }
+```
+
+**File**: `packages/expo-modules-jsi/apple/Tests/JavaScriptErrorTests.swift` (modified, +30/-0)
+```diff
+@@ -1,5 +1,6 @@
+ // Copyright 2025-present 650 Industries. All rights reserved.
+ 
++import Darwin
+ import ExpoModulesJSI
+ import Testing
+ 
+@@ -254,6 +255,35 @@ struct JavaScriptErrorTests {
+     #expect(result[0].getString() == "outer boom")
+     #expect(result[1].getString() == "ERR_OUTER")
+   }
++
++  @Test
++  func `catching JS errors in Swift does not leak CppError allocations`() throws {
++    let thrower = try runtime.eval("const e = new Error('boom'); (() => { throw e; })").getFunction()
++
++    for _ in 0..<100 {
++      _ = try? thrower.call()
++    }
++    runtime.collectGarbage()
++
++    let iterations = 10_000
++    var leakedBlocks = UInt32.max
++    for _ in 0..<3 {
++      var before = malloc_statistics_t()
++      malloc_zone_statistics(malloc_default_zone(), &before)
++      for _ in 0..<iterations {
++        _ = try? thrower.call()
++      }
++      runtime.collectGarbage()
++      var after = malloc_statistics_t()
++      malloc_zone_statistics(malloc_default_zone(), &after)
++      let delta = after.blocks_in_use > before.blocks_in_use ? after.blocks_in_use - before.blocks_in_use : 0
++      leakedBlocks = min(leakedBlocks, delta)
++    }
++    #expect(
++      leakedBlocks < iterations / 4,
++      "Leaked at least \(leakedBlocks) blocks in each round of \(iterations) caught JS errors"
++    )
++  }
+ }
+ 
+ // MARK: - Test error types
+```
+
+---
+
+### Incident Patch 3: `1949bd59` (2026-11-29)
+**Commit Message**: [expo-location] Build expo-location from a checked-in Package.swift (#54367)
 
 ## Why
 
-`expo-router` depends on `@radix-ui/react-slot` for 1 export: `Slot`.
-`Link`, `TabTrigger`, and the RSC client use `Slot` to pass props and a
-ref to a child component through `asChild`.
-
-Linear: ENG-29369.
+Apps that use Expo's SwiftPM plugin cannot build `expo-location` from a
+checked-in `Package.swift`. The package has none. Its `spm.config.json`
+still selects source files with `pattern` globs.
 
 ## How
 
-This pull request adds a local `Slot` in `src/ui/RadixSlot.tsx` and
-removes the direct dependency.
+This pull request follows the `expo-background-task` conversion.
 
-The local `Slot` is a trimmed port of `@radix-ui/react-slot@1.2.4` and
-`@radix-ui/react-compose-refs@1.1.2`. It keeps the behavior that the 3
-call sites use:
+- The 7 Objective-C files move to `ios/ExpoLocationObjC/`. Their 7
+headers move to `ios/ExpoLocationObjC/include/ExpoLocation/`. The file
+contents do not change. The imports already use `<ExpoLocation/...>`, so
+they resolve in CocoaPods and in SwiftPM.
+- `Package.swift` has two targets: `ExpoLocation` (Swift, path `ios`)
+and `ExpoLocationObjC` (Objective-C, public headers in `include`). Both
+depend on `ExpoModulesCoreHeaders`.
+- `LocationModule.swift` and `LocationUtils.swift` import
+`ExpoLocationObjC` behind `#if canImport`. These are the only Swift
+files that use the Objective-C classes.
+- `spm.config.json` drops `pattern`, `headerPattern`, `path` and
+`includeDirectories`. The Objective-C target is renamed to
+`ExpoLocationObjC` to match the manifest.
+- The podspec does not change. Its `**/*.{h,m,swift}` glob still finds
+the moved fi
 
-- It unwraps a lazy child with `use`, as Slot 1.2.4 does.
-- It clones 1 valid child with the merged props and a composed ref. It
-does not set a ref on a `Fragment`.
-- It throws on more than 1 child, and it returns `null` for a child that
-is not an element.
-- Props merge: event handlers run child first, then slot, and return the
-child's result. `style` merges with the child last. `className` joins
-with the slot first. Other child props win.
-- Ref merge: it supports the React 19 callback ref cleanup. When a
-callback ref returns a cleanup, the composed cleanup runs it and sets
-the other refs to `null`.
-
-The port removes:
-
-- The ref
-
-**File**: `.changeset/expo-router-vendor-react-slot.md` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+---
-+'expo-router': patch
-+---
-+
-+[Internal] Vendor the `@radix-ui/react-slot` dependency.
-+
-+`asChild` on `Link` and `TabTrigger` no longer supports a Radix `Slottable` child. Before, when your app and `expo-router` resolved the same `@radix-ui/react-slot` instance, the props and the ref went to the child of `Slottable`. Now they go to `Slottable` itself. Pass the target element as the direct child instead.
-```
-
-**File**: `packages/expo-router/package.json` (modified, +0/-1)
-```diff
-@@ -296,7 +296,6 @@
-     "@expo/log-box": "workspace:^",
-     "@expo/metro-runtime": "workspace:^",
-     "@expo/schema-utils": "workspace:^",
--    "@radix-ui/react-slot": "^1.2.0",
-     "@radix-ui/react-tabs": "^1.1.12",
-     "@react-native/normalize-colors": "0.89.0-rc.3",
-     "client-only": "^0.0.1",
-```
-
-**File**: `packages/expo-router/src/rsc/router/client.ts` (modified, +1/-1)
-```diff
-@@ -10,7 +10,6 @@
- 
- 'use client';
- 
--import { Slot as ReactSlot } from '@radix-ui/react-slot';
- import {
-   startTransition,
-   useCallback,
-@@ -41,6 +40,7 @@ import type { LinkProps as ClassicLinkProps, LinkComponent } from '../../link/Li
- import { resolveHref } from '../../link/href';
- import { useInteropClassName, useHrefAttrs } from '../../link/useLinkHooks';
- import type { Href } from '../../types.js';
-+import { Slot as ReactSlot } from '../../ui/RadixSlot';
- import useLatestCallback from '../../utils/useLatestCallback';
- import { PARAM_KEY_SKIP, getComponentIds, getInputString } from './common.js';
- import type { RouteProps } from './common.js';
-```
-
-**File**: `packages/expo-router/src/ui/RadixSlot.tsx` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+/**
-+ * Copyright (c) 2022 WorkOS
-+ *
-+ * This source code is licensed under the MIT license.
-+ *
-+ * https://www.npmjs.com/package/@radix-ui/react-slot/v/1.2.4
-+ * https://www.npmjs.com/package/@radix-ui/react-compose-refs/v/1.1.2
-+ */
-+
-+import { Children, Fragment, cloneElement, isValidElement, use } from 'react';
-+import type { HTMLAttributes, ReactNode, Ref, RefCallback } from 'react';
-+
-+export interface SlotProps extends HTMLAttributes<HTMLElement> {
-+  children?: ReactNode;
-+}
-+
-+type ChildProps = Record<string, unknown> & { ref?: Ref<HTMLElement> };
-+
-+function isLazyChild(child: ReactNode): child is ReactNode & { _payload: PromiseLike<ReactNode> } {
-+  return (
-+    typeof child === 'object' &&
-+    child !== null &&
-+    '$$typeof' in child &&
-+    child.$$typeof === Symbol.for('react.lazy') &&
-+    '_payload' in child &&
-+    typeof child._payload === 'object' &&
-+    child._payload !== null &&
-+    'then' in child._payload
-+  );
-+}
-+
-+export function Slot({ children, ref, ...slotProps }: SlotProps & { ref?: Ref<HTMLElement> }) {
-+  const child = isLazyChild(children) ? use(children._payload) : children;
-+
-+  if (isValidElement<ChildProps>(child)) {
-+    const props = mergeProps(slotProps, child.props);
-+    if (child.type !== Fragment) {
-+      props.ref = ref ? composeRefs(ref, child.props.ref) : child.props.ref;
-+    }
-+    return cloneElement(child, props);
-+  }
-+
-+  return Children.count(child) > 1 ? Children.only(null) : null;
-+}
-+
-+function mergeProps(slotProps: Record<string, unknown>, childProps: ChildProps) {
-+  const overrideProps = { ...childProps };
-+  for (const propName in childProps) {
-+    const slotValue = slotProps[propName];
-+    const childValue = childProps[propName];
-+
-+    if (/^on[A-Z]/.test(propName)) {
-+      if (typeof slotValue === 'function' && typeof childValue === 'function') {
-+        overrideProps[propName] = (...args: unknown[]) => {
-+          const result = childValue(...args);
-+          slotValue(...args);
-+          return result;
-+        };
-+      } else if (slotValue) {
-+        overrideProps[propName] = slotValue;
-+      }
-+    } else if (propName === 'style') {
-+      // Props are `unknown`, so cast to spread. Spreading an absent style adds nothing.
-+      overrideProps.style = { ...(slotValue as object), ...(childValue as object) };
-+    } else if (propName === 'className') {
-+      overrideProps.className = [slotValue, childValue].filter(Boolean).join(' ');
-+    }
-+  }
-+  return { ...slotProps, ...overrideProps };
-+}
-+
-+function setRef<T>(ref: Ref<T> | undefined, value: T | null) {
-+  if (typeof ref === 'function') {
-+    return ref(value);
-+  }
-+  if (ref != null) {
-+    ref.current = value;
-+  }
-+}
-+
-+function composeRefs<T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> {
-+  return (node) => {
-+    const cleanups = refs.map((ref) => setRef(ref, node));
-+    if (cleanups.some((cleanup) => typeof cleanup === 'function')) {
-+      return () => {
-+        cleanups.forEach((cleanup, index) => {
-+          if (typeof cleanup === 'function') {
-+            cleanup();
-+          } else {
-+            setRef(refs[index], null);
-+          }
-+        });
-+      };
-+    }
-+    return undefined;
-+  };
-+}
-```
-
-**File**: `packages/expo-router/src/ui/Slot.tsx` (modified, +4/-3)
-```diff
-@@ -1,4 +1,3 @@
--import { Slot as RUISlot } from '@radix-ui/react-slot';
- import React, {
-   forwardRef,
-   useMemo,
-@@ -8,6 +7,8 @@ import React, {
- } from 'react';
- import { StyleSheet, type ViewProps } from 'react-native';
- 
-+import { Slot as RUISlot, type SlotProps } from './RadixSlot';
-+
- /**
-  * RadixUI has special logic to handle the merging of `style` and `className` props.
-  * On the web styles are not allowed so Radix does not handle this scenario.
-@@ -21,8 +22,8 @@ import { StyleSheet, type ViewProps } from 'react-native';
-  * @param Component
-  * @returns
-  */
--function ShimSlotForReactNative(Component: typeof RUISlot): typeof RUISlot {
--  return forwardRef(function RNSlotHOC({ style, ...props }, ref) {
-+function ShimSlotForReactNative(Component: typeof RUISlot) {
-+  return forwardRef<HTMLElement, SlotProps>(function RNSlotHOC({ style, ...props }, ref) {
-     const flattenedStyle = useMemo(() => StyleSheet.flatten(style), [style]);
-     if (process.env.NODE_ENV !== 'production') {
-       if (React.isValidElement(props.children)) {
-```
-
-**File**: `packages/expo-router/src/ui/TabTrigger.tsx` (modified, +3/-2)
-```diff
-@@ -1,4 +1,3 @@
--import { Slot } from '@radix-ui/react-slot';
- import type { ReactNode, ReactElement, ComponentProps } from 'react';
- import { use, useCallback } from 'react';
- import type { View, PressableProps } from 'react-native';
-@@ -13,6 +12,7 @@ import { stripGroupSegmentsFromPath } from '../matchers';
- import type { TabNavigationState } from '../react-navigation/native';
- import type { Href } from '../types';
- import { useNavigatorContext } from '../views/Navigator';
-+import { Slot } from './RadixSlot';
- import { TabNavigatorStatesContext, TabTriggerMapContext } from './TabContext';
- import { buildTabAction, type TriggerMap } from './common';
- 
-@@ -56,7 +56,8 @@ export type TabTriggerSlotProps = PressablePropsWithoutFunctionChildren &
-     href?: string;
-   };
- 
--const TabTriggerSlot = Slot as React.ForwardRefExoticComponent<TabTriggerSlotProps>;
-+// Slot forwards these React Native props and refs to its child.
-+const TabTriggerSlot = Slot as React.ComponentType<TabTriggerSlotProps>;
- 
- /**
-  * Creates a trigger to navigate to a tab. When used as child of `TabList`, its
-```
-
-**File**: `packages/expo-router/src/ui/__tests__/RadixSlot.test.web.tsx` (added, +261/-0)
-```diff
-@@ -0,0 +1,261 @@
-+/** @jest-environment jsdom */
-+import { act, fireEvent, render, screen } from '@testing-library/react';
-+import { createRef, Suspense } from 'react';
-+import type { ComponentType, ReactNode } from 'react';
-+
-+import { Slot } from '../RadixSlot';
-+
-+afterEach(() => jest.restoreAllMocks());
-+
-+describe('prop merging', () => {
-+  it('calls the child handler first and returns its result', () => {
-+    type ProbeProps = { children?: ReactNode; onSelect?: (value: string) => string };
-+    const renderProbe = jest.fn((_props: ProbeProps) => null);
-+    const Probe = (props: ProbeProps) => renderProbe(props);
-+    // Slot forwards handler arguments unchanged, including custom component arguments.
-+    const ProbeSlot = Slot as ComponentType<ProbeProps>;
-+    const calls: string[] = [];
-+    const slotHandler = jest.fn(() => {
-+      calls.push('slot');
-+      return 'slot-result';
-+    });
-+    const childHandler = jest.fn(() => {
-+      calls.push('child');
-+      return 'child-result';
-+    });
-+
-+    render(
-+      <ProbeSlot onSelect={slotHandler}>
-+        <Probe onSelect={childHandler} />
-+      </ProbeSlot>
-+    );
-+
-+    // The first argument of the first render is the merged props object.
-+    const result = renderProbe.mock.calls[0]?.[0].onSelect?.('x');
-+    expect(calls).toEqual(['child', 'slot']);
-+    expect(childHandler).toHaveBeenCalledWith('x');
-+    expect(slotHandler).toHaveBeenCalledWith('x');
-+    expect(result).toBe('child-result');
-+  });
-+
-+  it('uses the slot handler when the child omits it', () => {
-+    const onClick = jest.fn();
-+    render(
-+      <Slot onClick={onClick}>
-+        <button data-testid="child" />
-+      </Slot>
-+    );
-+
-+    fireEvent.click(screen.getByTestId('child'));
-+    expect(onClick).toHaveBeenCalledTimes(1);
-+  });
-+
-+  it('uses the slot handler when the child handler is undefined', () => {
-+    const onClick = jest.fn();
-+    render(
-+      <Slot onClick={onClick}>
-+        <button data-testid="child" onClick={undefined} />
-+      </Slot>
-+    );
-+
-+    fireEvent.click(screen.getByTestId('child'));
-+    expect(onClick).toHaveBeenCalledTimes(1);
-+  });
-+
-+  it('keeps the child handler when the slot omits it', () => {
-+    const onClick = jest.fn();
-+    render(
-+      <Slot>
-+        <button data-testid="child" onClick={onClick} />
-+      </Slot>
-+    );
-+
-+    fireEvent.click(screen.getByTestId('child'));
-+    expect(onClick).toHaveBeenCalledTimes(1);
-+  });
-+
-+  it('merges style with the child style taking precedence', () => {
-+    render(
-+      <Slot style={{ color: 'red', padding: '1px' }}>
-+        <div data-testid="child" style={{ color: 'blue' }} />
-+      </Slot>
-+    );
-+
-+    const child = screen.getByTestId('child');
-+    expect(child.style.color).toBe('blue');
-+    expect(child.style.padding).toBe('1px');
-+  });
-+
-+  it('joins class names with the slot class first', () => {
-+    render(
-+      <Slot className="slot">
-+        <div data-testid="child" className="child" />
-+      </Slot>
-+    );
-+
-+    expect(screen.getByTestId('child').className).toBe('slot child');
-+  });
-+
-+  it('keeps the child class when the slot omits it', () => {
-+    render(
-+      <Slot>
-+        <div data-testid="child" className="child" />
-+      </Slot>
-+    );
-+
-+    expect(screen.getByTestId('child').className).toBe('child');
-+  });
-+
-+  it('gives ordinary child props precedence', () => {
-+    render(
-+      <Slot id="slot">
-+        <div data-testid="child" id="child" />
-+      </Slot>
-+    );
-+
-+    expect(screen.getByTestId('child').id).toBe('child');
-+  });
-+
-+  it('passes slot-only props to the child', () => {
-+    render(
-+      <Slot title="slot title" style={{ padding: '1px' }} className="slot">
-+        <div data-testid="child" />
-+      </Slot>
-+    );
-+
-+    const child = screen.getByTestId('child');
-+    expect(child.title).toBe('slot title');
-+    expect(child.style.padding).toBe('1px');
-+    expect(child.className).toBe('slot');
-+  });
-+});
-+
-+describe('refs', () => {
-+  it('attaches the slot and child refs to the same node', () => {
-+    const slotRef = createRef<HTMLElement>();
-+    const childRef = jest.fn();
-+    render(
-+      <Slot ref={slotRef}>
-+        <div data-testid="child" ref={childRef} />
-+      </Slot>
-+    );
-+
-+    const child = screen.getByTestId('child');
-+    expect(slotRef.current).toBe(child);
-+    expect(childRef).toHaveBeenCalledWith(child);
-+  });
-+
-+  it('clears both refs on unmount when neither returns a cleanup', () => {
-+    const slotRef = createRef<HTMLElement>();
-+    const childRef = jest.fn();
-+    const { unmount } = render(
-+      <Slot ref={slotRef}>
-+        <div ref={childRef} />
-+      </Slot>
-+    );
-+
-+    unmount();
-+
-+    expect(slotRef.current).toBeNull();
-+    expect(childRef).toHaveBeenLastCalledWith(null);
-+  });
-+
-+  it('runs the ref cleanup and clears the object ref on unmount', () => {
-+    const slotRef = createRef<HTMLElement>();
-+    const cleanup = jest.fn();
-+    const childRef = je
-```
-
-**File**: `packages/expo-router/src/ui/__tests__/TabTrigger.test.ios.tsx` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+import { fireEvent, screen } from '@testing-library/react-native';
-+import { View } from 'react-native';
-+
-+import { TabList, TabSlot, TabTrigger, Tabs } from '..';
-+import { renderRouter } from '../../testing-library';
-+import { Pressable } from '../../views/Pressable';
-+
-+it('switches tabs and calls the asChild press handler', async () => {
-+  const onPress = jest.fn();
-+  await renderRouter(
-+    {
-+      _layout: () => (
-+        <Tabs>
-+          <TabList>
-+            <TabTrigger name="apple" href="/apple" />
-+            <TabTrigger asChild name="orange" href="/orange">
-+              <Pressable testID="orange-trigger" onPress={onPress} />
-+            </TabTrigger>
-+          </TabList>
-+          <TabSlot />
-+        </Tabs>
-+      ),
-+      apple: () => <View />,
-+      orange: () => <View />,
-+    },
-+    { initialUrl: '/apple' }
-+  );
-+
-+  await fireEvent.press(screen.getByTestId('orange-trigger'));
-+
-+  expect(onPress).toHaveBeenCalledTimes(1);
-+  expect(screen).toHaveSegments(['orange']);
-+});
-+
-+it('forwards the href and merges style on an asChild view', async () => {
-+  await renderRouter(
-+    {
-+      _layout: () => (
-+        <Tabs>
-+          <TabList>
-+            <TabTrigger name="apple" href="/apple" />
-+            <TabTrigger asChild name="orange" href="/orange">
-+              <View testID="orange-trigger" style={{ padding: 4 }} />
-+            </TabTrigger>
-+          </TabList>
-+          <TabSlot />
-+        </Tabs>
-+      ),
-+      apple: () => <View />,
-+      orange: () => <View />,
-+    },
-+    { initialUrl: '/apple' }
-+  );
-+
-+  const trigger = screen.getByTestId('orange-trigger');
-+  expect(trigger.props.href).toBe('/orange');
-+  expect(trigger.props.style).toEqual({
-+    flexDirection: 'row',
-+    justifyContent: 'space-between',
-+    padding: 4,
-+  });
-+});
-```
-
----
-
-### Incident Patch 3: `74790c9e` (2026-11-27)
-**Commit Message**: [task-manager][android] Fix NullPointerException in TaskService.executeTask when the headless app loader is null (#54355)
-
-## Why
-
-`TaskService.executeTask` crashes with a `NullPointerException` when a
-task event arrives while the app is not loaded and the headless app
-loader is unavailable. When the app's task manager is not registered
-yet, `executeTask` queues the event and calls
-`getHeadlessAppLoader().loadApp(...)`. `getHeadlessAppLoader()` returns
-`null` when `mContextRef.get()` is `null` or when no
-`react-native-headless` loader is registered, and the call is not
-guarded.
-
-Fixes #54356. First reported in #46589 (closed by the bot for a missing
-repro, not fixed). It still crashes a production app on
-`expo-task-manager@57.0.16`; the same unguarded call is in `57.0.24` and
-on `main`:
-
-```
-java.lang.RuntimeException: java.lang.NullPointerException
-  at android.app.job.JobServiceEngine$JobHandler.handleMessage (JobServiceEngine.java:197)
-Caused by java.lang.NullPointerException:
-  at expo.modules.taskManager.TaskService.executeTask (TaskService.java:426)
-  at expo.modules.taskManager.Task.execute (Task.java:58)
-  at expo.modules.location.taskConsumers.LocationTaskConsumer.executeT
-
-**File**: `.changeset/task-manager-null-headless-loader.md` (added, +5/-0)
+**File**: `.changeset/expo-location-checked-in-manifest.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'expo-task-manager': patch
++'expo-location': patch
 +---
 +
-+[Android] Fix a `NullPointerException` in `TaskService.executeTask` when a task event (for example a background location update delivered by `JobScheduler`) arrives while the app is not loaded and the headless app loader is unavailable. The event now stays queued instead of crashing the app.
++[iOS] Add a checked-in Package.swift so that the Expo SwiftPM plugin builds the module directly from it.
 ```
 
-**File**: `packages/expo-task-manager/android/src/main/java/expo/modules/taskmanager/TaskService.java` (modified, +10/-1)
+**File**: `packages/expo-location/Package.swift` (added, +38/-0)
 ```diff
-@@ -427,7 +427,16 @@ public void executeTask(TaskInterface task, Bundle data, Error error, TaskExecut
-     }
-     mTasksAndEventsRepository.putEventForAppScopeKey(appScopeKey, body);
- 
--    getHeadlessAppLoader().loadApp(mContextRef.get(),
-+    // getHeadlessAppLoader() returns null when the service has no context or the
-+    // "react-native-headless" loader is not registered. Keep the event queued:
-+    // it is executed once the app's task manager registers.
-+    HeadlessAppLoader appLoader = getHeadlessAppLoader();
-+    if (appLoader == null) {
-+      Log.w(TAG, "Headless app loader is not available, the task event for '" + appScopeKey + "' stays queued.");
-+      return;
-+    }
+@@ -0,0 +1,38 @@
++// swift-tools-version: 6.2
++import PackageDescription
 +
-+    appLoader.loadApp(mContextRef.get(),
-       new HeadlessAppLoader.Params(appScopeKey, task.getAppUrl()),
-       () -> {
-       },
++// Expo's SwiftPM plugin builds this manifest through a symlink to this directory at
++// `<app>/ios/build/generated/autolinking/expo/direct/expo-location`. Relative package paths
++// such as `../ExpoModulesCoreHeaders` resolve against that symlink, not against this directory.
++let package = Package(
++  name: "expo-location",
++  platforms: [
++    .iOS("16.4")
++  ],
++  products: [
++    .library(name: "ExpoLocation", targets: ["ExpoLocation", "ExpoLocationObjC"])
++  ],
++  dependencies: [
++    .package(path: "../ExpoModulesCoreHeaders")
++  ],
++  targets: [
++    .target(
++      name: "ExpoLocation",
++      dependencies: [
++        "ExpoLocationObjC",
++        .product(name: "ExpoModulesCoreHeaders", package: "ExpoModulesCoreHeaders")
++      ],
++      path: "ios",
++      exclude: ["ExpoLocation.podspec", "ExpoLocationObjC", "Tests"]
++    ),
++    .target(
++      name: "ExpoLocationObjC",
++      dependencies: [
++        .product(name: "ExpoModulesCoreHeaders", package: "ExpoModulesCoreHeaders")
++      ],
++      path: "ios/ExpoLocationObjC",
++      publicHeadersPath: "include"
++    )
++  ],
++  swiftLanguageModes: [.v5]
++)
+```
+
+**File**: `packages/expo-location/ios/LocationModule.swift` (modified, +3/-0)
+```diff
+@@ -5,6 +5,9 @@ import CoreLocation
+ import CoreMotion
+ #endif
+ import ExpoModulesCore
++#if canImport(ExpoLocationObjC)
++import ExpoLocationObjC
++#endif
+ 
+ private let EVENT_LOCATION_CHANGED = "Expo.locationChanged"
+ private let EVENT_HEADING_CHANGED = "Expo.headingChanged"
+```
+
+**File**: `packages/expo-location/ios/LocationUtils.swift` (modified, +3/-0)
+```diff
+@@ -1,6 +1,9 @@
+ // Copyright 2023-present 650 Industries. All rights reserved.
+ 
+ import ExpoModulesCore
++#if canImport(ExpoLocationObjC)
++import ExpoLocationObjC
++#endif
+ 
+ /**
+  Converts iOS heading accuracy to Android system.
+```
+
+**File**: `packages/expo-location/spm.config.json` (modified, +4/-9)
+```diff
+@@ -11,29 +11,24 @@
+         "Hermes",
+         "expo-modules-core/ExpoModulesCore"
+       ],
++      "swiftLanguageVersions": ["5"],
+       "targets": [
+         {
+           "type": "objc",
+-          "name": "ExpoLocation_ios_objc",
++          "name": "ExpoLocationObjC",
+           "moduleName": "ExpoLocation",
+-          "path": "ios",
+-          "pattern": "**/*.m",
+-          "headerPattern": "**/*.h",
+           "dependencies": ["ReactNativeDependencies", "React", "Hermes"],
+-          "linkedFrameworks": ["Foundation", "UIKit"],
+-          "includeDirectories": ["."]
++          "linkedFrameworks": ["Foundation", "UIKit"]
+         },
+         {
+           "type": "swift",
+           "name": "ExpoLocation",
+-          "path": "ios",
+-          "pattern": "**/*.swift",
+           "dependencies": [
+             "ReactNativeDependencies",
+             "React",
+             "Hermes",
+             "expo-modules-core/ExpoModulesCore",
+-            "ExpoLocation_ios_objc"
++            "ExpoLocationObjC"
+           ],
+           "linkedFrameworks": ["Foundation", "UIKit"]
+         }
+```
+
+**File**: `packages/expo/scripts/spm/__tests__/real-manifests.test.js` (modified, +1/-0)
+```diff
+@@ -51,6 +51,7 @@ const DIRECT_MANIFESTS = [
+   ['expo-linking', 'ExpoLinking', CORE_ONLY],
+   ['expo-live-photo', 'ExpoLivePhoto', CORE_ONLY],
+   ['expo-local-authentication', 'ExpoLocalAuthentication', CORE_ONLY],
++  ['expo-location', 'ExpoLocation', CORE_ONLY],
+   ['expo-mail-composer', 'ExpoMailComposer', CORE_ONLY],
+   ['expo-mesh-gradient', 'ExpoMeshGradient', CORE_ONLY],
+   ['expo-network', 'ExpoNetwork', CORE_ONLY],
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #54483** (2026-11-29): [jsi][core][iOS] Pass the runtime to async host functions and remove `VoidFunctionClosure` (@tsapeta)
+- **PR #54482** (2026-11-29): [docs] Say Expo Go in the stores supports the latest SDK (@kadikraman)
+- **PR #54479** (2026-11-29): [ai][test-core][iOS] Run the `expo-ai` native tests on `TestAppContext` (@tsapeta)
+- **PR #54465** (closed): [core][iOS] Compare event names by byte count and `memcmp` (@tsapeta)
 - **PR #54457** (closed): [ui][ios] Show custom symbols in Button's systemImage (@ali-abdelqawy)
-- **PR #54441** (2026-11-28): [file-system][ios] Fix crash on first background-session transfer (@apptekstudios)
-- **PR #54435** (2026-11-28): [docs] Sync upstream reference content (EAS CLI reference) (@expo-bot)
-- **PR #54427** (2026-11-27): [ui] Fix the package name in a changeset (@tsapeta)
-- **PR #54423** (2026-11-27): [tools][internal-scripts] Skip native prebuilds in canary releases (@tsapeta)
-- **PR #54385** (2026-11-27): [jsi][iOS] Speed up dictionary decoding and avoid key string clones (@tsapeta)
+- **PR #54452** (closed): [tools] Build a checked-in Package.swift product that depends on a sibling product (@chrfalch)
 
 ---
 
@@ -1418,25 +1364,25 @@ Caused by java.lang.NullPointerException:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [file-system][ios] Fix crash on first background-session transfer
+## X. [jsi][iOS] Fix data race in blocking execute result handoff
 
 **RULE**:
-When implementing operations in `.changeset/file-system-background-session-off-main.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/ios-jsi-fix-thread-waiter-race.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `572d2607`: [file-system][ios] Fix crash on first background-session transfer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cba0d484`: [jsi][iOS] Fix data race in blocking execute result handoff. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/file-system-background-session-off-main.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/ios-jsi-fix-thread-waiter-race.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'expo-file-system': patch
+'expo-modules-jsi': patch
 ---
 
-[iOS] Fix a crash on the first transfer that uses a background session: `UploadTask`, `File.upload()` and the legacy `downloadAsync`, `uploadAsync`, `createUploadTask` and `createDownloadResumable`.
+[iOS] Fix data race when delivering results across threads in blocking `execute` and `JavaScriptCallback.invokeBlocking` calls.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1446,7 +1392,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `572d2607` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cba0d484` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

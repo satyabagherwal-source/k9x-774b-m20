@@ -205,8 +205,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "sourceVersion": "hf-qwen-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "7a7b708c090b810c73ce2c6bc6f5eaf432915d347f03a0116f803dd70cf8c1a9",
-    "lastHarvestedAt": "2026-11-29T22:50:40.663Z",
+    "contentHash": "a333978697e6b843f73a6186a44304a42f3ef62d96e5cbc5b085c3ec0dc3e8d3",
+    "lastHarvestedAt": "2026-11-30T01:48:32.985Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-27b"
   },
   "hf-black-forest-labs-flux.1-dev": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "572d2607",
+    "sourceVersion": "8563ac6a",
     "license": "MIT",
-    "contentHash": "0b674362dc121c9da4873c3cc6e01e3c2f341773089bcca11fa8584af9c8f0bc",
-    "lastHarvestedAt": "2026-11-28T22:26:48.456Z",
+    "contentHash": "fd564d0ddcc535823829033cb8eaccfe9ef3b92dc26c94acf033c1a5773cd8fc",
+    "lastHarvestedAt": "2026-11-30T01:48:41.088Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
