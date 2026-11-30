@@ -955,8 +955,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-20b",
     "sourceVersion": "hf-openai-gpt-oss-20b",
     "license": "Open-Source",
-    "contentHash": "afb529aec08857d58f3b34f0d86584daf1a999d1e3179e8e7a7c817804540fa9",
-    "lastHarvestedAt": "2026-11-26T20:22:50.941Z",
+    "contentHash": "10c2850e102055ce87cfd7d8448fb1adaddf8fa9ddfca6dc9ef063a44e245880",
+    "lastHarvestedAt": "2026-11-30T13:15:29.092Z",
     "learningId": "learn-huggingface-openai-gpt-oss-20b"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {

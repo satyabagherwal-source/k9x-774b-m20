@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T13:04:33.989Z",
+  "last_updated": "2026-11-30T13:15:44.127Z",
   "total_records": 3006,
   "domains": {
     "A": {
@@ -8821,8 +8821,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "1bf3ebb1222be05771b5341def12c974954ac50e9c20151372c64bd62dd5b76b",
-      "created_at": "2026-11-30T12:34:44.423Z"
+      "content_hash": "3251d4edb0dc167d3234abe4792c537a306ae6f1715e7f4ebb1e4257627259c9",
+      "created_at": "2026-11-30T13:15:42.443Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -33020,8 +33020,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-research-knowledge-intelligence-openai-gpt-oss-20b-core-in.md",
       "repository": "openai/gpt-oss-20b",
-      "content_hash": "a3e37713ad7fed8a9705f532560b7eee126cd45f8964d19a94a297e8304de097",
-      "created_at": "2026-11-26T20:22:51.219Z"
+      "content_hash": "16ff07aac2270e2c5213f8d2428660e36ed1359d12cbd987e3b5fa47b92646ef",
+      "created_at": "2026-11-30T13:15:29.430Z"
     },
     "DOM-D-AE671E2B": {
       "record_id": "DOM-D-AE671E2B",
@@ -33071,8 +33071,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-learnings-research-knowledge-intelligence-hf-openai-gpt-os.md",
       "repository": "hf-openai-gpt-oss-20b-learnings",
-      "content_hash": "7913c4bfde76b08a101028feacc7cfbccc3ebb4528b450561568738720978885",
-      "created_at": "2026-11-26T20:23:10.966Z"
+      "content_hash": "9bb448b5860d30169f031c2713579a7b63c7d2d5036b59ac977b0035ca4e53c1",
+      "created_at": "2026-11-30T13:15:41.172Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants",
@@ -34136,8 +34136,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "3ae570b9a89e957cbb3429feac3912e66b5eb5e7e8058b464dd0b46d23e5c847",
-      "created_at": "2026-11-30T12:34:45.910Z"
+      "content_hash": "9ae8fbae109a2837f5e1ebac9ed77a6855a26f785b26b6e633dd4e846df91795",
+      "created_at": "2026-11-30T13:15:44.127Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

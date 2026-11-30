@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T13:04:28.260Z",
-  "total_cycles_completed": 13859,
-  "total_learnings_persisted": 13859,
+  "last_updated": "2026-11-30T13:15:29.099Z",
+  "total_cycles_completed": 13860,
+  "total_learnings_persisted": 13860,
   "total_rules_promoted": 12314,
   "history": [
-    {
-      "timestamp": "2026-11-29T21:07:33.034Z",
-      "repository": "apple/FastFrames-L",
-      "learningId": "learn-huggingface-apple-fastframes-l",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T21:07:34.646Z",
       "repository": "lapce/lapce",
@@ -1403,6 +1396,13 @@
       "repository": "czy0729/Bangumi",
       "learningId": "learn-github-czy0729-bangumi",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T13:15:29.099Z",
+      "repository": "openai/gpt-oss-20b",
+      "learningId": "learn-huggingface-openai-gpt-oss-20b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

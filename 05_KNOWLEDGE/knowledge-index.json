@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T13:04:34.182Z",
+  "last_updated": "2026-11-30T13:15:44.663Z",
   "total_verified_learnings": 9162,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "573a006d226274080ada420b19cffaf2e5de1ac5339b6404d42b3c72607e180e",
+      "content_hash": "a5c595608b9c7cda1137028c922338fad70e479d8d0854adb292f1d69ba6cabd",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T12:34:46.165Z"
+      "persisted_at": "2026-11-30T13:15:44.416Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "db3f5aa5837b40170c3f3168634e3210128e856bb7e360c4ae2131811622d2a5",
+      "content_hash": "f077e3a0d0403dbcbb81997ac6346bd84f210098887b89273d9969b421e081ee",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T12:34:46.385Z"
+      "persisted_at": "2026-11-30T13:15:44.663Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bf3ebb1222be05771b5341def12c974954ac50e9c20151372c64bd62dd5b76b",
+      "content_hash": "3251d4edb0dc167d3234abe4792c537a306ae6f1715e7f4ebb1e4257627259c9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T12:34:44.423Z"
+      "persisted_at": "2026-11-30T13:15:42.443Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9e1396d7043899bb49000632d49a249c586abe74c697c91d86fad658c6fc966",
+      "content_hash": "2c35281313e5746fe8d853cf4bdec5be0463d0d2acc70e9cf70a3cee9d0a5021",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T12:34:44.659Z"
+      "persisted_at": "2026-11-30T13:15:42.720Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -224733,7 +224733,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "afb529aec08857d58f3b34f0d86584daf1a999d1e3179e8e7a7c817804540fa9",
+      "content_hash": "10c2850e102055ce87cfd7d8448fb1adaddf8fa9ddfca6dc9ef063a44e245880",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "promoted_rules": [
@@ -224758,7 +224758,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T20:22:50.589Z",
+      "verified_at": "2026-11-30T13:15:28.726Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299385,9 +299385,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "repository": "openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "a3e37713ad7fed8a9705f532560b7eee126cd45f8964d19a94a297e8304de097",
+      "content_hash": "16ff07aac2270e2c5213f8d2428660e36ed1359d12cbd987e3b5fa47b92646ef",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T20:22:51.219Z"
+      "persisted_at": "2026-11-30T13:15:29.430Z"
     },
     "rule-9283": {
       "learning_id": "rule-9283",
@@ -299423,9 +299423,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-20b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7913c4bfde76b08a101028feacc7cfbccc3ebb4528b450561568738720978885",
+      "content_hash": "9bb448b5860d30169f031c2713579a7b63c7d2d5036b59ac977b0035ca4e53c1",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T20:23:10.966Z"
+      "persisted_at": "2026-11-30T13:15:41.172Z"
     },
     "rule-9284": {
       "learning_id": "rule-9284",
@@ -303103,9 +303103,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ae570b9a89e957cbb3429feac3912e66b5eb5e7e8058b464dd0b46d23e5c847",
+      "content_hash": "9ae8fbae109a2837f5e1ebac9ed77a6855a26f785b26b6e633dd4e846df91795",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T12:34:45.910Z"
+      "persisted_at": "2026-11-30T13:15:44.127Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -365036,13 +365036,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-32LE-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JRDU-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f86289f1099ca432ccda8a5a07b34cae88dde10d35c13d6a94e2f19e2de539b5",
+      "content_hash": "f74f0cfb7dfdfb780d02f5782ce36ce03cd3f4a28d0d9f52dded1bb9b39fea18",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T12:34:45.603Z"
+      "persisted_at": "2026-11-30T13:15:43.842Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -382476,13 +382476,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-31FS-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JQ2P-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2cb43619e0c570b8516f5702606b947c178b82912b6aa01a7d325621fd7b794b",
+      "content_hash": "0ec5466f7f40b47f4eff899e715447c2f7ba3765a0853ecb2a46cb3fdbfdc65d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T12:34:44.105Z"
+      "persisted_at": "2026-11-30T13:15:42.146Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",

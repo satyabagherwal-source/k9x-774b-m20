@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T13:04:31.753Z",
-    "lastVerified": "2026-11-30T13:04:31.753Z",
+    "lastChecked": "2026-11-30T13:15:40.563Z",
+    "lastVerified": "2026-11-30T13:15:40.563Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -240,8 +240,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T12:34:42.694Z",
-    "lastVerified": "2026-11-30T12:34:42.694Z",
+    "lastChecked": "2026-11-30T13:15:40.552Z",
+    "lastVerified": "2026-11-30T13:15:40.552Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -872,9 +872,9 @@
   "provablehq-snarkos": {
     "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
-    "lastChecked": "2026-11-30T07:26:32.275Z",
+    "lastChecked": "2026-11-30T13:15:35.574Z",
     "revisionIdentifier": "aa0282b2",
-    "lastVerified": "2026-11-30T07:26:32.275Z"
+    "lastVerified": "2026-11-30T13:15:35.574Z"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -3865,5 +3865,50 @@
     "lastChecked": "2026-11-30T13:04:29.509Z",
     "revisionIdentifier": "43ab94ca",
     "lastVerified": "2026-11-30T13:04:29.509Z"
+  },
+  "telemt-telemt": {
+    "name": "telemt",
+    "officialUrl": "https://github.com/telemt/telemt",
+    "lastChecked": "2026-11-30T13:15:25.530Z",
+    "revisionIdentifier": "dac7aeee",
+    "lastVerified": "2026-11-30T13:15:25.530Z"
+  },
+  "hf-openai-gpt-oss-20b": {
+    "name": "openai/gpt-oss-20b",
+    "officialUrl": "https://huggingface.co/openai/gpt-oss-20b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T13:15:28.149Z",
+    "lastVerified": "2026-11-30T13:15:28.149Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-gpt-oss-20b",
+    "contentHash": "10c2850e102055ce87cfd7d8448fb1adaddf8fa9ddfca6dc9ef063a44e245880",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jpush-aurora-imui": {
+    "name": "aurora-imui",
+    "officialUrl": "https://github.com/jpush/aurora-imui",
+    "lastChecked": "2026-11-30T13:15:30.726Z",
+    "revisionIdentifier": "fb74b792",
+    "lastVerified": "2026-11-30T13:15:30.726Z"
+  },
+  "aquasecurity-trivy": {
+    "name": "trivy",
+    "officialUrl": "https://github.com/aquasecurity/trivy",
+    "lastChecked": "2026-11-30T13:15:33.066Z",
+    "revisionIdentifier": "e7c77205",
+    "lastVerified": "2026-11-30T13:15:33.066Z"
+  },
+  "amrdeveloper-gql": {
+    "name": "GQL",
+    "officialUrl": "https://github.com/AmrDeveloper/GQL",
+    "lastChecked": "2026-11-30T13:15:38.037Z",
+    "revisionIdentifier": "3a76cfee",
+    "lastVerified": "2026-11-30T13:15:38.037Z"
   }
 }

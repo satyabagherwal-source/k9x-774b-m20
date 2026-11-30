@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-LA9T",
-    "timestamp": "2026-11-28T17:25:31.073Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "56943b34ee4b09d20cd9338eb915da0ce861b11626eeaabb7aa221c55ca486ea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-WEP9",
     "timestamp": "2026-11-28T17:34:10.029Z",
     "repository": "max-sixty/worktrunk",
@@ -7492,6 +7477,21 @@
     "contentHash": "512cece218fb84c9149012a2b76c3e9bd04a9fcf3063b8ee6c584a77d0921b0c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-JFZZ",
+    "timestamp": "2026-11-30T13:15:29.087Z",
+    "repository": "openai/gpt-oss-20b",
+    "learningId": "learn-huggingface-openai-gpt-oss-20b",
+    "contentHash": "10c2850e102055ce87cfd7d8448fb1adaddf8fa9ddfca6dc9ef063a44e245880",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
