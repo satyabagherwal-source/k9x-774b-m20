@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T13:43:48.557Z",
+  "last_updated": "2026-11-30T13:52:19.773Z",
   "total_records": 3008,
   "domains": {
     "A": {
@@ -8823,8 +8823,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "af2b87e40ff5a771a14c2a43a6757bc0a64170cdbbe3084936fb0d02ea167796",
-      "created_at": "2026-11-30T13:34:05.367Z"
+      "content_hash": "93c69efbd143bd7d00e2675fc74e5ec9bde0fca5d33bcd958e8333592e7fa9a3",
+      "created_at": "2026-11-30T13:52:18.608Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -14120,8 +14120,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mixtral-8x7B-Instruct-v0.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-research-knowledge-intelligence-mistrala.md",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "content_hash": "5d69a18c7dbdfc9c35b9506185a6843c7400b210719301c23675c0cacf17a2d7",
-      "created_at": "2026-11-26T20:59:31.765Z"
+      "content_hash": "6236501c223c66d09405c346e6cfa4e0c60f06f30a4ef078ee2d3a1841f70cfa",
+      "created_at": "2026-11-30T13:52:06.149Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants",
@@ -14198,8 +14198,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings",
-      "content_hash": "3d6ee046eb56c4a7677098c18df280c7286b72c77cf48a6f8f75e31415472f7d",
-      "created_at": "2026-11-26T20:59:47.707Z"
+      "content_hash": "05c521fb3d903ce1fd56658825c07bca808c29f382e0cf31edbf5e609f1c8899",
+      "created_at": "2026-11-30T13:52:17.597Z"
     },
     "DOM-K-F74DEC74": {
       "record_id": "DOM-K-F74DEC74",
@@ -34138,8 +34138,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "9ae8fbae109a2837f5e1ebac9ed77a6855a26f785b26b6e633dd4e846df91795",
-      "created_at": "2026-11-30T13:15:44.127Z"
+      "content_hash": "112282118cc38c6d64889a718abeb834f9a6480bd4c63d7af08a2555ec3fb059",
+      "created_at": "2026-11-30T13:52:19.773Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

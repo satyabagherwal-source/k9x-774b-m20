@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T13:43:39.884Z",
+  "last_updated": "2026-11-30T13:52:05.920Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1295,14 +1295,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-      "content_hash": "893dbb835f4ae2f976779e07862a20dd1f102ea67ed0ba1bce6724b2285d4489",
-      "verified_at": "2026-11-26T20:59:31.449Z",
+      "content_hash": "37e2463de75317091ce9663754efe8932f90a32a27469fc903cd75d300275bb6",
+      "verified_at": "2026-11-30T13:52:05.920Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T20:59:31.449Z"
+      "last_updated": "2026-11-30T13:52:05.920Z"
     },
     "deepseek-ai/DeepSeek-V3": {
       "repository": "deepseek-ai/DeepSeek-V3",

@@ -14628,3 +14628,4 @@
 | `CYCLE-20261130-J020` | `2026-11-30T13:43:08.040Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11372` | Yes (`e5461da0...`) |
 | `CYCLE-20261130-J1XR` | `2026-11-30T13:43:10.479Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11373` | Yes (`c3dbfb51...`) |
 | `CYCLE-20261130-JOM7` | `2026-11-30T13:43:39.871Z` | `meta-llama/Llama-2-7b-chat-hf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md` | Yes (`cacdfcf5...`) |
+| `CYCLE-20261130-UJ2S` | `2026-11-30T13:52:05.908Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`37e2463d...`) |
