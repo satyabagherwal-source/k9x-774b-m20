@@ -785,8 +785,8 @@
     "sourceUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
     "sourceVersion": "hf-timm-mobilenetv3_small_100.lamb_in1k",
     "license": "Open-Source",
-    "contentHash": "1cd4aa796b5befa6755b8e54b344e92fa84b0f673ba0b2a75f19baf556d7fe42",
-    "lastHarvestedAt": "2026-11-26T18:24:11.847Z",
+    "contentHash": "03f981ad0d0d90883a8f6a9ebbf00c30233f5ad30a1b15020b11d6c1f1eadf41",
+    "lastHarvestedAt": "2026-11-30T10:44:32.791Z",
     "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k"
   },
   "hf-amazon-chronos-2": {

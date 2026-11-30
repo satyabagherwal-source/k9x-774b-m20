@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T10:35:01.178Z",
-    "lastVerified": "2026-11-30T10:35:01.178Z",
+    "lastChecked": "2026-11-30T10:44:44.248Z",
+    "lastVerified": "2026-11-30T10:44:44.248Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-30T09:53:39.468Z",
+    "lastChecked": "2026-11-30T10:44:44.242Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-30T09:53:39.468Z"
+    "lastVerified": "2026-11-30T10:44:44.242Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1750,9 +1750,9 @@
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "lastChecked": "2026-11-30T05:14:46.650Z",
+    "lastChecked": "2026-11-30T10:44:39.228Z",
     "revisionIdentifier": "aa0282b2",
-    "lastVerified": "2026-11-30T05:14:46.650Z"
+    "lastVerified": "2026-11-30T10:44:39.228Z"
   },
   "paradedb-paradedb": {
     "name": "paradedb",
@@ -3170,5 +3170,50 @@
     "lastChecked": "2026-11-30T10:34:58.579Z",
     "revisionIdentifier": "338fd687",
     "lastVerified": "2026-11-30T10:34:58.579Z"
+  },
+  "chmln-sd": {
+    "name": "sd",
+    "officialUrl": "https://github.com/chmln/sd",
+    "lastChecked": "2026-11-30T10:44:29.186Z",
+    "revisionIdentifier": "44febdf8",
+    "lastVerified": "2026-11-30T10:44:29.186Z"
+  },
+  "hf-timm-mobilenetv3_small_100.lamb_in1k": {
+    "name": "timm/mobilenetv3_small_100.lamb_in1k",
+    "officialUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T10:44:32.002Z",
+    "lastVerified": "2026-11-30T10:44:32.002Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+    "contentHash": "03f981ad0d0d90883a8f6a9ebbf00c30233f5ad30a1b15020b11d6c1f1eadf41",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-mmkv": {
+    "name": "react-native-mmkv",
+    "officialUrl": "https://github.com/margelo/react-native-mmkv",
+    "lastChecked": "2026-11-30T10:44:34.313Z",
+    "revisionIdentifier": "7780ab11",
+    "lastVerified": "2026-11-30T10:44:34.313Z"
+  },
+  "krakend-krakend-ce": {
+    "name": "krakend-ce",
+    "officialUrl": "https://github.com/krakend/krakend-ce",
+    "lastChecked": "2026-11-30T10:44:36.686Z",
+    "revisionIdentifier": "b3e2f3e3",
+    "lastVerified": "2026-11-30T10:44:36.686Z"
+  },
+  "pixeltable-pixeltable": {
+    "name": "pixeltable",
+    "officialUrl": "https://github.com/pixeltable/pixeltable",
+    "lastChecked": "2026-11-30T10:44:41.756Z",
+    "revisionIdentifier": "704c8dc3",
+    "lastVerified": "2026-11-30T10:44:41.756Z"
   }
 }
