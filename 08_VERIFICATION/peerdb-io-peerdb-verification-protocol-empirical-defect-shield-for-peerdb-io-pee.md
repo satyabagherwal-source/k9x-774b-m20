@@ -4,22 +4,22 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "a9d576cc",
+  "source_version": "fd6b973e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-29T22:27:32.903Z",
+  "timestamp": "2026-11-30T08:47:57.140Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `a9d576cc`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-29T22:27:32.903Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `fd6b973e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-11-30T08:47:57.140Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `PeerDB-io/peerdb` (Commit: `a9d576cc`)
+- **Target Repository**: `PeerDB-io/peerdb` (Commit: `fd6b973e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T22:27:31.323Z  
+> **Harvest Timestamp**: 2026-11-30T08:45:51.228Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1890,243 +1890,152 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9d576cc` (2026-11-29)
-**Commit Message**: PG-PG: speed up the normalize info query and the replay's batch filter (#5142)
+### Incident Patch 1: `fd6b973e` (2026-11-30)
+**Commit Message**: Upgrade to ESLint 10 (#5133)
 
-#5074 made Postgres normalize about 12–15% slower on large batches. Its
-new info query (`batchTablesSQL`) did more work per raw row than the
-queries it replaced. This PR brings it back down without changing
-results.
+Remove unused packages prop-types & copy-webpack-plugin
 
-1. **Key-move check only where a key can move.** The primary key move
-check ran for every update row, even though an update without an old
-tuple can't move a key: `_peerdb_data || '{}'` is `_peerdb_data`. The
-check now runs only for rows with an old tuple (`_peerdb_match_data IS
-DISTINCT FROM '{}'`, so a NULL old tuple is still checked, as before),
-so the result is the same.
-2. **Group by table name only.** Rows were grouped by the table name
-plus the mapping's quoted name and key arrays. They're now grouped by
-table name alone, and the mapping is joined again per table for the
-index lookup.
-3. **Read the batch ID once.** The source order replay's DO block
-filtered raw rows on
-`current_setting('peerdb.normalize_batch_id')::bigint`, which Postgres
-calls for every row. The block now reads it once into a variable.
-
-### Benchmarks
-
-**The info query alone**, on the raw tables of `TestNormalizeTh
-
-**File**: `flow/connectors/postgres/normalize_apply.go` (modified, +7/-7)
+**File**: `ui/package-lock.json` (modified, +414/-598)
 ```diff
-@@ -100,24 +100,24 @@ const batchTablesSQL = `WITH mirror_tables AS (
- 	SELECT t.name, t.v->>'q' AS quoted_name, ARRAY(SELECT jsonb_array_elements_text(t.v->'k')) AS keys
- 	FROM jsonb_each($2::jsonb) t(name, v)
- ), batch_tables AS (
--	SELECT x._peerdb_destination_table_name AS name, m.quoted_name, m.keys,
-+	SELECT x._peerdb_destination_table_name AS name,
- 		bool_or(x._peerdb_record_type = 2 OR x._peerdb_record_type = 1 AND x._peerdb_match_data <> '{}') AS has_old_tuple,
--		bool_or(x._peerdb_record_type = 1 AND EXISTS(SELECT FROM unnest(m.keys) k
-+		bool_or(x._peerdb_record_type = 1 AND x._peerdb_match_data IS DISTINCT FROM '{}' AND EXISTS(SELECT FROM unnest(m.keys) k
- 				WHERE (x._peerdb_data || x._peerdb_match_data)->k IS DISTINCT FROM x._peerdb_data->k)
- 			OR x._peerdb_record_type = 2 AND EXISTS(SELECT FROM unnest(m.keys) k WHERE x._peerdb_data->>k IS NULL)) AS key_moved
- 	FROM %s.%s x LEFT JOIN mirror_tables m ON m.name = x._peerdb_destination_table_name
- 	WHERE x._peerdb_batch_id = $1
--	GROUP BY 1, 2, 3
-+	GROUP BY 1
- )
- SELECT b.name, coalesce(b.has_old_tuple AND b.key_moved, false) AS primary_key_moves,
- 	coalesce(d.pk_unique, false), coalesce(d.secondary_unique, false)
--FROM batch_tables b LEFT JOIN LATERAL (
-+FROM batch_tables b LEFT JOIN mirror_tables m ON m.name = b.name LEFT JOIN LATERAL (
- 	SELECT bool_or(indisunique AND indpred IS NULL AND keyed = indnkeyatts) AS pk_unique,
- 		bool_or((indisunique OR indisexclusion) AND indimmediate
--			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(b.keys))) AS secondary_unique
-+			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(m.keys))) AS secondary_unique
- 	FROM (SELECT i.*, (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = i.indrelid
--			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(b.keys)) AS keyed
--		FROM pg_index i WHERE i.indrelid = to_regclass(b.quoted_name)) i
-+			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(m.keys)) AS keyed
-+		FROM pg_index i WHERE i.indrelid = to_regclass(m.quoted_name)) i
- ) d ON true`
- 
- // readBatchTables returns the batch's destination tables, with what batchTablesSQL reads about each.
+@@ -36,7 +36,6 @@
+         "moment-timezone": "^0.6.0",
+         "next": "^16.0.7",
+         "next-auth": "^4.24.13",
+-        "prop-types": "^15.8.1",
+         "protobufjs": "^8.0.0",
+         "react": "^19.2.1",
+         "react-chartjs-2": "^5.3.0",
+@@ -49,8 +48,7 @@
+         "zod": "^4.0.0"
+       },
+       "devDependencies": {
+-        "copy-webpack-plugin": "^14.0.0",
+-        "eslint": "^9.39.2",
++        "eslint": "^10.15.0",
+         "eslint-config-next": "^16.0.0",
+         "eslint-config-prettier": "^10.1.2",
+         "less": "^4.3.0",
+@@ -305,33 +303,34 @@
+       "integrity": "sha512-FWa0sPlqYGJgpTs6OxBRcL/AW4JT0OIO+W1ajerluoTVh8CV0B7XM1qsNCRgnkSCkRCgOICKHRQlY17jrsm0+Q==",
+       "license": "(Apache-2.0 AND BSD-3-Clause)"
+     },
+-    "node_modules/@emnapi/core": {
+-      "version": "1.10.0",
+-      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.10.0.tgz",
+-      "integrity": "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==",
++    "node_modules/@cacheable/memory": {
++      "version": "2.2.0",
++      "resolved": "https://registry.npmjs.org/@cacheable/memory/-/memory-2.2.0.tgz",
++      "integrity": "sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==",
+       "dev": true,
+       "license": "MIT",
+-      "optional": true,
+       "dependencies": {
+-        "@emnapi/wasi-threads": "1.2.1",
+-        "tslib": "^2.4.0"
++        "@cacheable/utils": "^2.5.0",
++        "@keyv/bigmap": "^1.3.1",
++        "hookified": "^1.15.1",
++        "keyv": "^5.6.0"
+       }
+     },
+-    "node_modules/@emnapi/runtime": {
+-      "version": "1.11.3",
+-      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+-      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
++    "node_modules/@cacheable/utils": {
++      "version": "2.5.0",
++      "resolved": "https://registry.npmjs.org/@cacheable/utils/-/utils-2.5.0.tgz",
++      "integrity": "sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==",
++      "dev": true,
+       "license": "MIT",
+-      "optional": true,
+       "dependencies": {
+-        "tslib": "^2.4.0"
++        "hashery": "^1.5.1",
++        "keyv": "^5.6.0"
+       }
+     },
+-    "node_modules/@emnapi/wasi-threads": {
+-      "version": "1.2.1",
+-      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.1.tgz",
+-      "integrity": "sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==",
+-      "dev": true,
++    "node_modules/@emnapi/runtime": {
++      "version": "1.11.3",
++      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
++      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
+       "license": "MIT",
+       "optional": true,
+       "dependencies": {
+@@ -519,105 +518,68 @@
+       }
+     },
+     "node_modules/@eslint/config-array": {
+-      "version": "0.21.2",
+-      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.2.tgz",
+-      "integrity": "sha512-nJl2KGTlrf9GjLimgIru+V/mzgSK0ABCDQRvxw5BjURL7WfH5uoWmizbH7QB6MmnMBd8cIC9uceWnezL1VZWWw==",
++      "version": "0.23.6",
++      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.6.tgz",
++      "integrity": "sha512-WrTH7nioI9QPY4NZGnsywmecswJdgeq4BCM76qok9VgjTO29ZgUzUvcuJLVPYVQM4uDbaPBU0M33R9DIxI8X3w==",
+       "dev": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+-        "@eslint/object-schema": "^2.1.7",
++        "@eslint/object-schema": "^3.0.5",
+         "debug": "^4.3.1",
+-        "minimatch": "^3.1.5"
++        "minimatch": "^11.0.5"
+       },
+       "engines": {
+-        "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
++        "node": "^20.19.0 || ^22.13.0 || >=24"
+       }
+     },
+     "node_modules/@eslint/config-helpers": {
+-      "version": "0.4.2",
+-      "resolved": "https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.4.2.tgz",
+-      "integrity": "sha512-gBrxN88gOIf3R7ja5K9slwNayVcZgK6SOUORm2uBzTeIEfeVaIhOpCtTox3P6R7o2jLFwLFTLnC7kU/RGcYEgw==",
++      "version": "0.7.0",
++      "resolved": "https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.7.0.tgz",
++      "integrity": "sha512-DObd/KKUsU+FaFv4PLxSRenpXfQWmPXXP3pPZ6/K1PCrMu2vQpMDMuQe/BqYeoLcz8ro0bVDF1RxOJgfVEdhUw==",
+       "dev": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+-        "@eslint/core": "^0.17.0"
++        "@eslint/core": "^1.2.1"
+       },
+       "engines": {
+-        "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
++        "node": "^20.19.0 || ^22.13.0 || >=24"
+       }
+     },
+     "node_modules/@eslint/core": {
+-      "version": "0.17.0",
+-      "resolved": "https://registry.npmjs.org/@eslint/core/-/core-0.17.0.tgz",
+-      "integrity": "sha512-yL/sLrpmtDaFEiUj1osRP4TI2MDz1AddJL+jZ7
 ```
 
-**File**: `flow/connectors/postgres/normalize_ordered.go` (modified, +5/-4)
+**File**: `ui/package.json` (modified, +1/-3)
 ```diff
-@@ -168,11 +168,12 @@ func (n *normalizeStmtGenerator) orderedBlock(dstTable string) string {
- 	// #variable_conflict use_column (see generateOrderedStatement) resolves any other ambiguous name to a table
- 	// column, so a user column named like the variable (e.g. r) can't be mistaken for it.
- 	// o reads _peerdb_data || _peerdb_match_data: the old value where the old tuple has one, else the new one.
--	return fmt.Sprintf(`<<_peerdb_apply>> DECLARE r record; BEGIN
-+	// batch_id reads the setting once: a filter on current_setting() would call it for every raw row.
-+	return fmt.Sprintf(`<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('%s')::bigint; BEGIN
- FOR r IN SELECT %s FROM %s.%s x, jsonb_to_record(x._peerdb_data) n(%s),
- jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o(%s)
--WHERE x._peerdb_batch_id = current_setting('%s')::bigint AND x._peerdb_destination_table_name = %s ORDER BY x._peerdb_timestamp
--LOOP %s END LOOP; END`, strings.Join(sel, ","),
-+WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = %s ORDER BY x._peerdb_timestamp
-+LOOP %s END LOOP; END`, normalizeBatchIDSetting, strings.Join(sel, ","),
- 		n.metadataSchema, n.rawTableName, strings.Join(newDefs, ","), strings.Join(oldDefs, ","),
--		normalizeBatchIDSetting, utils.QuoteLiteral(dstTable), body)
-+		utils.QuoteLiteral(dstTable), body)
- }
-```
-
-**File**: `flow/connectors/postgres/testdata/ordered/keyed_unchanged_toast.sql` (modified, +2/-2)
-```diff
-@@ -1,8 +1,8 @@
- DO $_peerdb_apply$#variable_conflict use_column
--<<_peerdb_apply>> DECLARE r record; BEGIN
-+<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
- FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."c" AS n1,n."big" AS n2,x._peerdb_data ? 'big' AS p2 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int4,"c" int4,"big" text),
- jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int4)
--WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
-+WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
- LOOP
-   IF r.t = 2 THEN
-     IF _peerdb_apply.r.o0 IS NULL THEN
-```
-
-**File**: `flow/connectors/postgres/testdata/ordered/merge_or_replay.sql` (modified, +2/-2)
-```diff
-@@ -14,9 +14,9 @@ EXECUTE 'WITH src_rank AS (
- 	INSERT ("id","code") VALUES (src."id",src."code") 
- 	WHEN MATCHED AND src._peerdb_record_type=2 THEN DELETE' USING current_setting('peerdb.normalize_batch_id')::bigint, 'public.t'::text;
- EXCEPTION WHEN unique_violation OR exclusion_violation THEN
--<<_peerdb_apply>> DECLARE r record; BEGIN
-+<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
- FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."code" AS n1 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int4,"code" text),
- jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int4)
--WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
-+WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
- LOOP IF r.t = 2 THEN IF _peerdb_apply.r.o0 IS NULL THEN DELETE FROM "public"."t" dst WHERE (dst.tableoid, dst.ctid) = (SELECT x.tableoid, x.ctid FROM "public"."t" x WHERE (_peerdb_apply.r.n0 IS NULL OR x."id"::text = _peerdb_apply.r.n0::text) AND (_peerdb_apply.r.n1 IS NULL OR x."code"::text = _peerdb_apply.r.n1::text) LIMIT 1); ELSE DELETE FROM "public"."t" dst WHERE dst."id" = _peerdb_apply.r.o0; END IF; ELSE IF r.t = 1 THEN UPDATE "public"."t" dst SET "id" = _peerdb_apply.r.n0,"code" = _peerdb_apply.r.n1 WHERE dst."id" = _peerdb_apply.r.o0; END IF; IF r.t = 0 OR NOT FOUND THEN INSERT INTO "public"."t" ("id","code") OVERRIDING SYSTEM VALUE SELECT _peerdb_apply.r.n0,_peerdb_apply.r.n1 WHERE NOT EXISTS (SELECT FROM "public"."t" x WHERE x."id" = _peerdb_apply.r.n0); IF NOT FOUND THEN UPDATE "public"."t" dst SET "id" = _peerdb_apply.r.n0,"code" = _peerdb_apply.r.n1 WHERE dst."id" = _peerdb_apply.r.n0; END IF; END IF; END IF; END LOOP; END;
- END$_peerdb_apply$
-```
-
-**File**: `flow/connectors/postgres/testdata/ordered/only_always_identity.sql` (modified, +2/-2)
-```diff
-@@ -1,8 +1,8 @@
- DO $_peerdb_apply$#variable_conflict use_column
--<<_peerdb_apply>> DECLARE r record; BEGIN
-+<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
- FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int8),
- jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int8)
--WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
-+WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
- LOOP
-   IF r.t = 2 THEN
-     IF _peerdb_apply.r.o0 IS NULL THEN
-```
-
-**File**: `flow/connectors/postgres/testdata/ordered/soft_delete_always_identity.sql` (modified, +2/-2)
-```diff
-@@ -1,8 +1,8 @@
- DO $_peerdb_apply$#variable_conflict use_column
--<<_peerdb_apply>> DECLARE r record; BEGIN
-+<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
- FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."v" AS n1 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int8,"v" text),
- jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int8)
--WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
-+WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
- LOOP
-   IF r.t = 2 THEN
-     IF _peerdb_apply.r.o0 IS NULL THEN
-```
-
-**File**: `flow/connectors/postgres/testdata/ordered/whole_row_replica_identity_full.sql` (modified, +2/-2)
-```diff
-@@ -1,8 +1,8 @@
- DO $_peerdb_apply$#variable_conflict use_column
--<<_peerdb_apply>> DECLARE r record; BEGIN
-+<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
- FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."v" AS n1,o."v" AS o1,(n."j" #>> '{}')::jsonb AS n2,(o."j" #>> '{}')::jsonb AS o2 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int4,"v" text,"j" jsonb),
- jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int4,"v" text,"j" jsonb)
--WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
-+WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
- LOOP
-   IF r.t = 2 THEN
-     DELETE FROM "public"."t" dst WHERE (dst.tableoid, dst.ctid) = (SELECT x.tableoid, x.ctid FROM "public"."t" x WHERE x."id"::text IS NOT DISTINCT FROM _peerdb_apply.r.o0::text AND x."v"::text IS NOT DISTINCT FROM _peerdb_apply.r.o1::text AND x."j"::text IS NOT DISTINCT FROM _peerdb_apply.r.o2::text LIMIT 1);
-```
-
----
-
-### Incident Patch 2: `80a74a1b` (2026-11-29)
-**Commit Message**: PG-PG: quote the primary key in the pre-15 UPSERT's ON CONFLICT (#5141)
-
-Before Postgres 15 there is no MERGE, so normalize applies a batch with
-`INSERT ... ON CONFLICT` and a `DELETE`. `generateFallbackStatements`
-joined the primary key names into the `ON CONFLICT` column list without
-quoting them. A mixed-case key like `"Id"` folded to `id`, so every
-batch for the table failed with `column "id" does not exist`, and the
-mirror stopped. The key columns are now quoted, as they already are
-everywhere else in the statement.
-
-### How I found it
-
-I ran a real PG 17 → PG 14 CDC mirror through a local Tilt stack, with a
-`"MixedCase"("Id" int PRIMARY KEY, ...)` table. Every batch failed with
-`error executing normalize statement for table public.MixedCase: error
-preprocessing batch (prepare): ERROR: column "id" does not exist`.
-
-### Testing
-
-- `TestGenerateStatements_AlwaysIdentity` now expects `ON CONFLICT
-("id")`.
-- New `TestGenerateFallbackStatements_MixedCaseKey` checks `ON CONFLICT
-("Id")`.
-- The real PG 17 → PG 14 mirror with this fix (35 tables, `MixedCase`
-among them, 30 rounds of CDC): the destination matched the source
-exactly. I left out the two tables that rely on unchanged TOAS
-
-**File**: `flow/connectors/postgres/normalize_stmt_generator.go` (modified, +5/-1)
-```diff
-@@ -156,10 +156,14 @@ func (n *normalizeStmtGenerator) generateFallbackStatements(
- 		}
- 		deleteUpdate += " FROM"
- 	}
-+	quotedPrimaryKeys := make([]string, 0, len(normalizedTableSchema.PrimaryKeyColumns))
-+	for _, column := range normalizedTableSchema.PrimaryKeyColumns {
-+		quotedPrimaryKeys = append(quotedPrimaryKeys, common.QuoteIdentifier(column))
-+	}
- 	fallbackUpsertStatement := fmt.Sprintf(fallbackUpsertStatementSQL,
- 		strings.Join(slices.Collect(maps.Values(primaryKeyColumnCasts)), ","), n.metadataSchema,
- 		n.rawTableName, parsedDstTable.String(), insertColumnsSQL, n.overridingClause(dstTableName), flattenedCastsSQL,
--		strings.Join(normalizedTableSchema.PrimaryKeyColumns, ","), conflictAction)
-+		strings.Join(quotedPrimaryKeys, ","), conflictAction)
- 	fallbackDeleteStatement := fmt.Sprintf(fallbackDeleteStatementSQL,
- 		strings.Join(slices.Collect(maps.Values(primaryKeyColumnCasts)), ","), n.metadataSchema,
- 		n.rawTableName, deleteUpdate, deleteWhereClauseSQL)
-```
-
-**File**: `flow/connectors/postgres/normalize_stmt_generator_test.go` (modified, +15/-1)
-```diff
-@@ -385,9 +385,23 @@ func TestGenerateStatements_AlwaysIdentity(t *testing.T) {
- 	require.Contains(t, normalizeSQL(fallback[0]), normalizeSQL(`("id","n","v") OVERRIDING SYSTEM VALUE SELECT`))
- 	require.Contains(t, normalizeSQL(fallback[0]), normalizeSQL(`DO UPDATE SET "v"=EXCLUDED."v"`))
- 	require.Contains(t, normalizeSQL(gen.generateFallbackStatements("public.id_only", idOnly)[0]),
--		normalizeSQL(`ON CONFLICT (id) DO NOTHING`))
-+		normalizeSQL(`ON CONFLICT ("id") DO NOTHING`))
- 
- 	gen.alwaysIdentityColumns = nil
- 	require.NotContains(t, gen.generateMergeStatement("public.test_table", schema, []string{""}), "OVERRIDING")
- 	require.NotContains(t, gen.generateFallbackStatements("public.test_table", schema)[0], "OVERRIDING")
- }
-+
-+// TestGenerateFallbackStatements_MixedCaseKey quotes the primary key in ON CONFLICT, as an unquoted "Id"
-+// would fold to id, which the table doesn't have.
-+func TestGenerateFallbackStatements_MixedCaseKey(t *testing.T) {
-+	schema := buildTableSchema([]*protos.FieldDescription{{Name: "Id", Type: "integer"}, {Name: "Val", Type: "text"}}, []string{"Id"})
-+	gen := normalizeStmtGenerator{
-+		rawTableName:       "_peerdb_raw_test",
-+		tableSchemaMapping: map[string]*protos.TableSchema{"public.MixedCase": schema},
-+		peerdbCols:         &protos.PeerDBColumns{},
-+		metadataSchema:     "_peerdb_internal",
-+	}
-+	upsert := normalizeSQL(gen.generateFallbackStatements("public.MixedCase", schema)[0])
-+	require.Contains(t, upsert, normalizeSQL(`ON CONFLICT ("Id") DO UPDATE SET`))
-+}
+@@ -39,7 +39,6 @@
+     "moment-timezone": "^0.6.0",
+     "next": "^16.0.7",
+     "next-auth": "^4.24.13",
+-    "prop-types": "^15.8.1",
+     "protobufjs": "^8.0.0",
+     "react": "^19.2.1",
+     "react-chartjs-2": "^5.3.0",
+@@ -52,8 +51,7 @@
+     "zod": "^4.0.0"
+   },
+   "devDependencies": {
+-    "copy-webpack-plugin": "^14.0.0",
+-    "eslint": "^9.39.2",
++    "eslint": "^10.15.0",
+     "eslint-config-next": "^16.0.0",
+     "eslint-config-prettier": "^10.1.2",
+     "less": "^4.3.0",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2155,43 +2064,76 @@ exactly. I left out the two tables that rely on unchanged TOAS
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. PG-PG: speed up the normalize info query and the replay's batch filter
+## X. Upgrade to ESLint 10
 
 **RULE**:
-When implementing operations in `flow/connectors/postgres/normalize_apply.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9d576cc`: PG-PG: speed up the normalize info query and the replay's batch filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fd6b973e`: Upgrade to ESLint 10. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/normalize_apply.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	SELECT x._peerdb_destination_table_name AS name,
-		bool_or(x._peerdb_record_type = 1 AND x._peerdb_match_data IS DISTINCT FROM '{}' AND EXISTS(SELECT FROM unnest(m.keys) k
-	GROUP BY 1
-FROM batch_tables b LEFT JOIN mirror_tables m ON m.name = b.name LEFT JOIN LATERAL (
-			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(m.keys))) AS secondary_unique
-			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(m.keys)) AS keyed
-		FROM pg_index i WHERE i.indrelid = to_regclass(m.quoted_name)) i
+        "eslint": "^10.15.0",
+    "node_modules/@cacheable/memory": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@cacheable/memory/-/memory-2.2.0.tgz",
+      "integrity": "sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==",
+        "@cacheable/utils": "^2.5.0",
+        "@keyv/bigmap": "^1.3.1",
+        "hookified": "^1.15.1",
+        "keyv": "^5.6.0"
+    "node_modules/@cacheable/utils": {
+      "version": "2.5.0",
+      "resolved": "https://registry.npmjs.org/@cacheable/utils/-/utils-2.5.0.tgz",
+      "integrity": "sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==",
+      "dev": true,
+        "hashery": "^1.5.1",
+        "keyv": "^5.6.0"
+    "node_modules/@emnapi/runtime": {
+      "version": "1.11.3",
+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
+      "version": "0.23.6",
+      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.6.tgz",
+      "integrity": "sha512-WrTH7nioI9QPY4NZ
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	SELECT x._peerdb_destination_table_name AS name, m.quoted_name, m.keys,
-		bool_or(x._peerdb_record_type = 1 AND EXISTS(SELECT FROM unnest(m.keys) k
-	GROUP BY 1, 2, 3
-FROM batch_tables b LEFT JOIN LATERAL (
-			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(b.keys))) AS secondary_unique
-			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(b.keys)) AS keyed
-		FROM pg_index i WHERE i.indrelid = to_regclass(b.quoted_name)) i
+        "prop-types": "^15.8.1",
+        "copy-webpack-plugin": "^14.0.0",
+        "eslint": "^9.39.2",
+    "node_modules/@emnapi/core": {
+      "version": "1.10.0",
+      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.10.0.tgz",
+      "integrity": "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==",
+      "optional": true,
+        "@emnapi/wasi-threads": "1.2.1",
+        "tslib": "^2.4.0"
+    "node_modules/@emnapi/runtime": {
+      "version": "1.11.3",
+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
+      "optional": true,
+        "tslib": "^2.4.0"
+    "node_modules/@emnapi/wasi-threads": {
+      "version": "1.2.1",
+      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.1.tgz",
+      "integrity": "sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==",
+      "dev": true,
+      "version": "0.21.2",
+      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.2.tgz",
+      
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9d576cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fd6b973e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

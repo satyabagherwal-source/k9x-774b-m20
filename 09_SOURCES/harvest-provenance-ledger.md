@@ -14603,3 +14603,5 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `6a55ed0f` | Multi-dimensional audit evidence | 2026-11-30T08:26:46.345Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `98b20975` | Multi-dimensional audit evidence | 2026-11-30T08:26:52.710Z |
 | `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-11-30T08:27:34.078Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `fd6b973e` | Multi-dimensional audit evidence | 2026-11-30T08:47:56.889Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-11-30T08:51:59.973Z |

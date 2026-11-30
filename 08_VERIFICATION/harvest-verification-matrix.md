@@ -14570,3 +14570,5 @@
 | `CYCLE-20261130-85OK` | `2026-11-30T08:26:46.340Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11345` | Yes (`ef790ce4...`) |
 | `CYCLE-20261130-8ALD` | `2026-11-30T08:26:52.705Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11346` | Yes (`8bd1c670...`) |
 | `CYCLE-20261130-96IH` | `2026-11-30T08:27:34.073Z` | `Cloudflare/clef-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md` | Yes (`8b29759d...`) |
+| `CYCLE-20261130-ZE1G` | `2026-11-30T08:47:56.884Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11347` | Yes (`5de5b660...`) |
+| `CYCLE-20261130-4LLT` | `2026-11-30T08:51:59.969Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`be97e6c9...`) |

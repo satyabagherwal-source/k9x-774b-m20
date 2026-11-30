@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-2FZK",
-    "timestamp": "2026-11-28T10:10:57.776Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "b9df1da4baa9e880918788e3f84232b533f106d0ec2c83a46b61c4cc7fe87ac5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-YTGJ",
-    "timestamp": "2026-11-28T10:36:08.227Z",
-    "repository": "astral-sh/ruff",
-    "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "2cd47d059cc530c1784dc9d884b65c745f66ecfa6ef65139330d46d01cb2cb7a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-YVF8",
     "timestamp": "2026-11-28T10:36:10.772Z",
     "repository": "QwikDev/qwik",
@@ -7490,6 +7460,36 @@
     "repository": "Cloudflare/clef-flash",
     "learningId": "learn-huggingface-cloudflare-clef-flash",
     "contentHash": "8b29759d1ae16d2ec65eeae4e6a3d4e89a8718a1515f10783264e5dd976d4280",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-ZE1G",
+    "timestamp": "2026-11-30T08:47:56.884Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "5de5b660eaf9b389a9c11856cb155f17eebb87d7e5a4812fe71ca0a3ab172972",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-4LLT",
+    "timestamp": "2026-11-30T08:51:59.969Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+    "contentHash": "be97e6c9f51cfc3270ab689706164ac66a778bb1b4647c425f35b53a4528d95a",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

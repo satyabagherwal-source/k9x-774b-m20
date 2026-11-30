@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T08:27:37.229Z",
-    "lastVerified": "2026-11-30T08:27:37.229Z",
+    "lastChecked": "2026-11-30T08:52:02.949Z",
+    "lastVerified": "2026-11-30T08:52:02.949Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-30T07:45:30.751Z",
+    "lastChecked": "2026-11-30T08:45:55.533Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-30T07:45:30.751Z"
+    "lastVerified": "2026-11-30T08:45:55.533Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1245,9 +1245,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-11-30T03:54:29.177Z",
+    "lastChecked": "2026-11-30T08:45:50.533Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-11-30T03:54:29.177Z"
+    "lastVerified": "2026-11-30T08:45:50.533Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2711,5 +2711,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mfontanini-presenterm": {
+    "name": "presenterm",
+    "officialUrl": "https://github.com/mfontanini/presenterm",
+    "lastChecked": "2026-11-30T08:45:40.547Z",
+    "revisionIdentifier": "aa667f91",
+    "lastVerified": "2026-11-30T08:45:40.547Z"
+  },
+  "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
+    "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T08:45:43.024Z",
+    "lastVerified": "2026-11-30T08:45:43.024Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+    "contentHash": "be97e6c9f51cfc3270ab689706164ac66a778bb1b4647c425f35b53a4528d95a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "berty-berty": {
+    "name": "berty",
+    "officialUrl": "https://github.com/berty/berty",
+    "lastChecked": "2026-11-30T08:45:45.533Z",
+    "revisionIdentifier": "f4cd43b2",
+    "lastVerified": "2026-11-30T08:45:45.533Z"
+  },
+  "peerdb-io-peerdb": {
+    "name": "PeerDB-io/peerdb",
+    "officialUrl": "https://github.com/PeerDB-io/peerdb",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T08:45:51.228Z",
+    "lastVerified": "2026-11-30T08:45:51.228Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "5de5b660eaf9b389a9c11856cb155f17eebb87d7e5a4812fe71ca0a3ab172972",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "featureform-featureform": {
+    "name": "featureform",
+    "officialUrl": "https://github.com/featureform/featureform",
+    "lastChecked": "2026-11-30T08:45:53.076Z",
+    "revisionIdentifier": "dc8b9fca",
+    "lastVerified": "2026-11-30T08:45:53.076Z"
   }
 }
