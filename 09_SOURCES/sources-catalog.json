@@ -525,8 +525,8 @@
     "sourceUrl": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
     "sourceVersion": "hf-akatz-ai-minimax-h3-character-swap-lora",
     "license": "Open-Source",
-    "contentHash": "76c56319cb52f506f79b364fe1e9aa1b81c0e173162ef7d8e77b6d7a31b6b6dd",
-    "lastHarvestedAt": "2026-11-26T14:53:21.864Z",
+    "contentHash": "03a43b29e651a0886181586dbf4c7284ff14ef350a1a36d3bfb62c736b6f2853",
+    "lastHarvestedAt": "2026-11-30T06:18:22.343Z",
     "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "6d007132",
+    "sourceVersion": "ad12135d",
     "license": "Apache-2.0",
-    "contentHash": "2eaa572194eceb9d4d209f4013f5849e6e8f379a7d7c97596bd0c3d37d480266",
-    "lastHarvestedAt": "2026-11-26T12:59:30.899Z",
+    "contentHash": "020188a41ace231d3e92178e74ff454a1b9deea60c4cc01f995a7070799bdec9",
+    "lastHarvestedAt": "2026-11-30T06:18:32.736Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "662f2bed",
+    "sourceVersion": "91ebea8f",
     "license": "Apache-2.0",
-    "contentHash": "eba6cf0d21a1b17852dcba038b30d43802e18ee026ca2a09f552765bd5cf2e71",
-    "lastHarvestedAt": "2026-11-28T21:59:44.906Z",
+    "contentHash": "480bf721af5f756b4a2bd042d715c6e7e7ad24018179bf23f227a4759bd3c1e0",
+    "lastHarvestedAt": "2026-11-30T06:18:25.301Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {

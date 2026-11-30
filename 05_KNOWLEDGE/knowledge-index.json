@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T06:09:29.229Z",
+  "last_updated": "2026-11-30T06:18:41.320Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27795,
+  "total_items": 27797,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -34113,14 +34113,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 1692,
       "title": "build(deps): bump github/codeql-action/upload-sarif",
-      "source_url": "https://github.com/moby/buildkit",
-      "source_version": "ad25d4b2",
+      "source_url": "https://github.com/karmada-io/karmada",
+      "source_version": "ad12135d",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-27T22:05:17.010Z"
+      "verified_at": "2026-11-30T06:18:32.459Z"
     },
     "rule-1693": {
       "learning_id": "rule-1693",
@@ -114238,9 +114238,9 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "43fba84a01ddf0a9b716f9db58724688703ed61ddd2c9fe1d741eb365fafc252",
+      "content_hash": "fafcce81d54e3def85549b357aaac066896262e313e085536fa477b140538791",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T14:53:22.134Z"
+      "persisted_at": "2026-11-30T06:18:22.600Z"
     },
     "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash": {
       "item_id": "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash",
@@ -114298,9 +114298,9 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7a6eb2d8451ef2c0d9d5c826d86c981533cce4683fd98536f83a483553b6851",
+      "content_hash": "583666068bc686b3a17d6e25fe47c78f00dbe9a55481351da9081d3bfee34316",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T14:53:35.624Z"
+      "persisted_at": "2026-11-30T06:18:38.398Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -248918,8 +248918,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "662f2bed",
-      "content_hash": "eba6cf0d21a1b17852dcba038b30d43802e18ee026ca2a09f552765bd5cf2e71",
+      "source_version": "91ebea8f",
+      "content_hash": "480bf721af5f756b4a2bd042d715c6e7e7ad24018179bf23f227a4759bd3c1e0",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -248967,6 +248967,11 @@
           "number": 11155,
           "title": "certificate password handling in --cert.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11335,
+          "title": "Re-enable integration test for unix socket.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248974,7 +248979,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:59:44.576Z",
+      "verified_at": "2026-11-30T06:18:25.017Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249028,10 +249033,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "662f2bed",
-      "content_hash": "8f81e35a5c79ed7b957f825c1db8fd9667d6f073e43c3902f0ef9aded22e7268",
+      "source_version": "91ebea8f",
+      "content_hash": "5f05ffe65acf9a741b6909fdca8245239b647ab4c58871a9b895121aef5e4feb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:59:45.838Z"
+      "persisted_at": "2026-11-30T06:18:26.039Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -249053,9 +249058,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "a60848efa9deaa4c776ca1ece986dd0e8279cc85f7b1ee9029865685ead45741",
+      "content_hash": "abfbcc5226f4198d73b1ee30dee78d702a8f4b914642501c2ed8104f69a8f30c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:59:55.984Z"
+      "persisted_at": "2026-11-30T06:18:37.913Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -270812,11 +270817,16 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "6d007132",
-      "content_hash": "2eaa572194eceb9d4d209f4013f5849e6e8f379a7d7c97596bd0c3d37d480266",
+      "source_version": "ad12135d",
+      "content_hash": "020188a41ace231d3e92178e74ff454a1b9deea60c4cc01f995a7070799bdec9",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
+        {
+          "number": 1692,
+          "title": "build(deps): bump github/codeql-action/upload-sarif",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8830,
           "title": "build(deps): bump azure/setup-helm from 5.0.1 to 5.1.0",
@@ -270853,7 +270863,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T12:59:30.641Z",
+      "verified_at": "2026-11-30T06:18:32.459Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270895,10 +270905,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "a17d6e0a",
-      "content_hash": "5baaf281ccaf9046461604564fadb035f04a4808806795665de95d77de0372e5",
+      "source_version": "ad12135d",
+      "content_hash": "1eede9d6ed79c16bc8f458023aef2ed8fc14cb5d1878015031c1ca12d731177f",
       "domain_letter": "I",
-      "persisted_at": "2026-11-17T01:34:01.646Z"
+      "persisted_at": "2026-11-30T06:18:33.222Z"
     },
     "agent_contract-agent-contract-karmada-io-karmada-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-karmada-io-karmada-autonomous-specialist-persona",
@@ -270907,10 +270917,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "6d007132",
-      "content_hash": "ed49c5729b20648f6be3d9df20ad9bbb7d7eff4379474cc4d5329f45336370e8",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-26T12:59:31.552Z"
+      "source_version": "ad12135d",
+      "content_hash": "ed2c2d752fb57a4bc2af5e5109b8281733525d4cf870b617809621c78d2d4f96",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-30T06:18:33.445Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -270919,10 +270929,10 @@
       "relative_path": "08_VERIFICATION/karmada-io-karmada-verification-protocol-empirical-defect-shield-for-karmada-io-.md",
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io/karmada",
       "repository": "karmada-io/karmada",
-      "source_version": "6d007132",
-      "content_hash": "5d28909adbbce4ae2e0bf10e4f8043c867f6d210a63f064145cf87e5d3d713f7",
+      "source_version": "ad12135d",
+      "content_hash": "bcaecfaf798a5fa94b1a9032b73ede35b010ec2daabe82413a90bf3cbdf7987a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:59:31.749Z"
+      "persisted_at": "2026-11-30T06:18:33.646Z"
     },
     "rule-8831": {
       "learning_id": "rule-8831",
@@ -270958,9 +270968,9 @@
       "title": "Content & Information Intelligence: karmada-io-karmada-learnings Core Invariants",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "eaf4e083b9c98c724fada83bcae1a8daa067e304a095f5d258edd3d1813d0585",
+      "content_hash": "d65aef7753516a3493759f57c0d074b2bf80576048558da5e0b9fae66100fc2f",
       "domain_letter": "I",
-      "persisted_at": "2026-11-17T01:34:13.578Z"
+      "persisted_at": "2026-11-30T06:18:40.890Z"
     },
     "agent_contract-agent-contract-karmada-io-karmada-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-karmada-io-karmada-learnings-autonomous-specialist-persona",
@@ -270970,9 +270980,9 @@
       "title": "Agent Contract: karmada-io-karmada-learnings Autonomous Specialist Persona",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a5ccd4d7830e829e218b1c6989c3b1dc519861789d243f44a9d7c5d0b894976",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-26T12:59:40.945Z"
+      "content_hash": "f6c131634ef8bfd0662b24f7573a16eaf72a53f0112c8ffe17d2d3a356642238",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-30T06:18:41.123Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings",
@@ -270982,9 +270992,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io-karmada-learnings",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "06faae12ec7ed64a749e125ecc9f28d46c9ee8f4178b0c7242cb44497609ddc6",
+      "content_hash": "c5501006c26bcf9ab6ef1036cde98830f6ad79e9c40b4bb6f5f12a480b52dcb6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:59:41.104Z"
+      "persisted_at": "2026-11-30T06:18:41.320Z"
     },
     "learn-github-digitalbazaar-pyld": {
       "learning_id": "learn-github-digitalbazaar-pyld",
@@ -291537,7 +291547,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "76c56319cb52f506f79b364fe1e9aa1b81c0e173162ef7d8e77b6d7a31b6b6dd",
+      "content_hash": "03a43b29e651a0886181586dbf4c7284ff14ef350a1a36d3bfb62c736b6f2853",
       "dossier_path": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "promoted_rules": [],
@@ -291546,7 +291556,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T14:53:21.516Z",
+      "verified_at": "2026-11-30T06:18:22.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292632,10 +292642,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "662f2bed",
-      "content_hash": "0336bd49aa4e6071a9819aeb57880edd13faf171bd8063bc606c74c614330cd5",
+      "source_version": "91ebea8f",
+      "content_hash": "26ce834900cf2c3d466a834fbcd5598a559d91e9e775258fbb54d52992125905",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:59:45.568Z"
+      "persisted_at": "2026-11-30T06:18:25.802Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -292683,9 +292693,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ec37c56141aad7afd677b3228364045d1b2795a78566ae7cb54601fec693f2a",
+      "content_hash": "80a5e7386b45326f180058882f8e5ba34d7426161be19070ee9fcfd6b429b3dd",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:59:55.688Z"
+      "persisted_at": "2026-11-30T06:18:37.682Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -335856,13 +335866,13 @@
       "item_id": "candidate_directive-build-deps-bump-github-codeql-action-upload-sarif",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5CBP-build-deps-bump-github-codeql-action-upload-sarif.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NFDL-build-deps-bump-github-codeql-action-upload-sarif.md",
       "title": "build(deps): bump github/codeql-action/upload-sarif",
-      "repository": "moby-buildkit-learnings",
+      "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "39afc294579fdc8f6a7af473231957bed1c941d11629bfe99af6bb38b45796b0",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-27T22:05:22.984Z"
+      "content_hash": "1a20ad025298c5227538a4074cfcdaa0ecc93a55ce4652388008731952d4b578",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-30T06:18:40.666Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -382736,6 +382746,32 @@
       "content_hash": "2655a54ac16043dbb9988fc5e8025cc77815fd1622aed851b509e9d17a129265",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T06:00:17.098Z"
+    },
+    "rule-11335": {
+      "learning_id": "rule-11335",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11335,
+      "title": "Re-enable integration test for unix socket.",
+      "source_url": "https://github.com/Orange-OpenSource/hurl",
+      "source_version": "91ebea8f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T06:18:25.017Z"
+    },
+    "candidate_directive-re-enable-integration-test-for-unix-socket": {
+      "item_id": "candidate_directive-re-enable-integration-test-for-unix-socket",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NCWD-re-enable-integration-test-for-unix-socket.md",
+      "title": "Re-enable integration test for unix socket.",
+      "repository": "orange-opensource-hurl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "34d3fb42c17a75d030b63614f365379f69f8d59a5f151932b38d016bd7b931a8",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T06:18:37.458Z"
     }
   },
   "ai-builder-brain": {

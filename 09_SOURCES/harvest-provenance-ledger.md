@@ -14575,3 +14575,6 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `169b8306` | Multi-dimensional audit evidence | 2026-11-30T06:00:07.316Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-11-30T06:09:07.091Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `4cdf625c` | Multi-dimensional audit evidence | 2026-11-30T06:09:22.669Z |
+| `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-11-30T06:18:22.343Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `91ebea8f` | Multi-dimensional audit evidence | 2026-11-30T06:18:25.301Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `ad12135d` | Multi-dimensional audit evidence | 2026-11-30T06:18:32.736Z |

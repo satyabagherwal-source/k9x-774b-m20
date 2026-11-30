@@ -14542,3 +14542,6 @@
 | `CYCLE-20261130-ZKB1` | `2026-11-30T06:00:07.309Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11334` | Yes (`e649644f...`) |
 | `CYCLE-20261130-B4ST` | `2026-11-30T06:09:07.085Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`1624905c...`) |
 | `CYCLE-20261130-BGTJ` | `2026-11-30T06:09:22.663Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9888` | Yes (`0488f8e9...`) |
+| `CYCLE-20261130-N18H` | `2026-11-30T06:18:22.337Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`03a43b29...`) |
+| `CYCLE-20261130-N3IO` | `2026-11-30T06:18:25.296Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11335` | Yes (`480bf721...`) |
+| `CYCLE-20261130-N998` | `2026-11-30T06:18:32.732Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 1692` | Yes (`020188a4...`) |

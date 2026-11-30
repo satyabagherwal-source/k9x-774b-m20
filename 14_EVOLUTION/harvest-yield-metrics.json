@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T06:09:22.675Z",
-  "total_cycles_completed": 13785,
-  "total_learnings_persisted": 13785,
-  "total_rules_promoted": 12278,
+  "last_updated": "2026-11-30T06:18:32.742Z",
+  "total_cycles_completed": 13788,
+  "total_learnings_persisted": 13788,
+  "total_rules_promoted": 12280,
   "history": [
-    {
-      "timestamp": "2026-11-29T14:06:56.009Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T14:37:08.533Z",
-      "repository": "LoyalAI/Underdog-Woof",
-      "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T14:37:12.895Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T14:37:25.628Z",
       "repository": "lioensky/VCPToolBox",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-30T06:09:22.675Z",
       "repository": "Ontos-AI/knowhere",
       "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T06:18:22.349Z",
+      "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+      "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T06:18:25.306Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T06:18:32.742Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

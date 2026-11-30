@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T06:09:28.969Z",
+  "last_updated": "2026-11-30T06:18:40.890Z",
   "total_records": 2993,
   "domains": {
     "A": {
@@ -10089,8 +10089,8 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-research-knowledge-intelligence-akatz.md",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
-      "content_hash": "43fba84a01ddf0a9b716f9db58724688703ed61ddd2c9fe1d741eb365fafc252",
-      "created_at": "2026-11-26T14:53:22.134Z"
+      "content_hash": "fafcce81d54e3def85549b357aaac066896262e313e085536fa477b140538791",
+      "created_at": "2026-11-30T06:18:22.600Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants",
@@ -10149,8 +10149,8 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-learnings-research-knowledge-intellig.md",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
-      "content_hash": "f7a6eb2d8451ef2c0d9d5c826d86c981533cce4683fd98536f83a483553b6851",
-      "created_at": "2026-11-26T14:53:35.624Z"
+      "content_hash": "583666068bc686b3a17d6e25fe47c78f00dbe9a55481351da9081d3bfee34316",
+      "created_at": "2026-11-30T06:18:38.398Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -26100,8 +26100,8 @@
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "5baaf281ccaf9046461604564fadb035f04a4808806795665de95d77de0372e5",
-      "created_at": "2026-11-17T01:34:01.646Z"
+      "content_hash": "1eede9d6ed79c16bc8f458023aef2ed8fc14cb5d1878015031c1ca12d731177f",
+      "created_at": "2026-11-30T06:18:33.222Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -26109,8 +26109,8 @@
       "title": "Content & Information Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-learnings-content-information-intelligence-karmada-io-karmada.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "eaf4e083b9c98c724fada83bcae1a8daa067e304a095f5d258edd3d1813d0585",
-      "created_at": "2026-11-17T01:34:13.578Z"
+      "content_hash": "d65aef7753516a3493759f57c0d074b2bf80576048558da5e0b9fae66100fc2f",
+      "created_at": "2026-11-30T06:18:40.890Z"
     },
     "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants",
@@ -30952,8 +30952,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "0336bd49aa4e6071a9819aeb57880edd13faf171bd8063bc606c74c614330cd5",
-      "created_at": "2026-11-28T21:59:45.568Z"
+      "content_hash": "26ce834900cf2c3d466a834fbcd5598a559d91e9e775258fbb54d52992125905",
+      "created_at": "2026-11-30T06:18:25.802Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -30970,8 +30970,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "0ec37c56141aad7afd677b3228364045d1b2795a78566ae7cb54601fec693f2a",
-      "created_at": "2026-11-28T21:59:55.688Z"
+      "content_hash": "80a5e7386b45326f180058882f8e5ba34d7426161be19070ee9fcfd6b429b3dd",
+      "created_at": "2026-11-30T06:18:37.682Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",

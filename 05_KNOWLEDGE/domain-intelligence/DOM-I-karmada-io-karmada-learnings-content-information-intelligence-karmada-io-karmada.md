@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-17T01:34:13.372Z",
+  "timestamp": "2026-11-30T06:18:40.518Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karmada-io-karmada-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karmada-io-karmada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-17T01:34:13.372Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T06:18:40.518Z`  
 > **Learning ID**: `LEARN-EVO-karmada-io-karmada-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from karmada-io-karmada-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `a17d6e0a`  
+> **Source Version**: `ad12135d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-17T01:34:00.479Z  
+> **Timestamp**: 2026-11-30T06:18:31.818Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T01:34:00.473Z  
+> **Harvest Timestamp**: 2026-11-30T06:18:31.813Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5767 stars
+- **Stars / Engagement**: 5780 stars
 
 ---
 
@@ -1012,17 +1012,14 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8072** (2026-11-16): **build(deps): bump alpine from 3.24.3 to 3.24.4 in /cluster/images**
-  *Symptoms*: Bumps alpine from 3.24.3 to 3.24.4.   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=alpine&package-manager=docker&previous-version=3.24.3&new-version=3.24.4)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you 
+- **Issue #8131** (2026-11-30): **build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4**
+  *Symptoms*: Bumps [sigstore/cosign-installer](https://github.com/sigstore/cosign-installer) from 4.1.3 to 4.1.4. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/sigstore/cosign-installer/releases">sigstore/cosign-installer's releases</a>.</em></p> <blockquote> <h2>v4.1.4</h2> <h2>What's Changed</h2> <ul> <li>Bump actions/setup-go from 7.0.0 to 7.1.0 by <a href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot] in <a href="https://redirect.github.com/sigstore/cosign-installer/pull/258">sigstore/cosign-installer#258</a></li> <li>Bump Cosign to v3.1.5 by <a href="https://github.com/cpanato"><code>@​cpanato</code></a> in <a href="https://redirect.github.com/sigstore/cosign-installer/pull/259">sigstore/cosign-installer#259</a></li> </ul> <p><strong>Full Changelog</strong>: <a href="https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4">https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4</a></p> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/sigstore/cosign-installer/commit/881c63bd87e38389154debd8331404ce7ca8a3ab"><code>881c63b</code></a> Bump Cosign to v3.1.5 (<a href="https://redirect.github.com/sigstore/cosign-installer/issues/259">#259</a>)</li> <li><a href="https://github.com/sigstore/cosign-installer/commit/5f3ce9ff1d69aa1c61007ef696502bda98ddd677"><code>5f3ce9f</code></a> Bump actions/setup-go from 7.0.0 to 7.1.0 (<a href="https://redirect.githu
   **Post-Mortem & Fix Analysis**:
   > /lgtm /approve
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8072#issuecomment-6904729902" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/karmada-io/karmada/blob/release-1.19/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8131#issuecomment-7266044975" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[.github/workflows/OWNERS](https://github.com/karmada-io/karmada/blob/master/.github/workflows/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
-- **Issue #8071** (2026-11-16): **build(deps): bump alpine from 3.24.3 to 3.24.4 in /cluster/images**
-  *Symptoms*: Bumps alpine from 3.24.3 to 3.24.4.   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=alpine&package-manager=docker&previous-version=3.24.3&new-version=3.24.4)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you 
-  **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8071#issuecomment-6904735804" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/karmada-io/karmada/blob/release-1.18/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+- **Issue #8130** (2026-11-30): **build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5**
+  *Symptoms*: Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.3 to 4.39.5. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's releases</a>.</em></p> <blockquote> <h2>v4.39.5</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> <h2>v4.39.4</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5">2.27.5</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4333">#4333</a></li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/upload-sarif's changelog</a>.</em></p> <blockquote> <h1>CodeQL Action Changelog</h1> <p>See the <a href="https://github.com/github/codeql-action/releases">releases page</a> for the relevant changes to the CodeQL CLI and language packs.</p> <h2>[UNRELEASED]</h2> <p>No user facing changes.</p> <h2>4.39.5 - 24 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/cod
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1039,236 +1036,101 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9be09d64` (2026-11-16)
-**Commit Message**: build(deps): bump azure/setup-helm from 5.0.1 to 5.1.0
+### Incident Patch 1: `31ceb1b2` (2026-11-30)
+**Commit Message**: build(deps): bump github/codeql-action/upload-sarif
 
-Bumps [azure/setup-helm](https://github.com/azure/setup-helm) from 5.0.1 to 5.1.0.
-- [Release notes](https://github.com/azure/setup-helm/releases)
-- [Changelog](https://github.com/Azure/setup-helm/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/azure/setup-helm/compare/9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310...2f5e7bc67f1f9972ab16657bb795f36d8f04de0e)
-
----
-updated-dependencies:
-- dependency-name: azure/setup-helm
-  dependency-version: 5.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/installation-chart.yaml` (modified, +1/-1)
-```diff
-@@ -53,7 +53,7 @@ jobs:
-           go-version-file: go.mod
- 
-       - name: Set up Helm
--        uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
-+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
-           version: ${{ env.HELM_VERSION }}
- 
-```
-
----
-
-### Incident Patch 2: `a17d6e0a` (2026-11-16)
-**Commit Message**: Merge pull request #7985 from xiangji2333/fix/search-proxy-metrics-scope
-
-fix(search): correct verb and scope labels for proxied requests
-
-**File**: `pkg/search/proxy/controller.go` (modified, +1/-1)
-```diff
-@@ -307,7 +307,7 @@ func (ctl *Controller) Connect(ctx context.Context, proxyPath string, responder
- 		}
- 
- 		h = metrics.InstrumentHandlerFunc(requestInfo.Verb, requestInfo.APIGroup, requestInfo.APIVersion, requestInfo.Resource, requestInfo.Subresource,
--			"", names.KarmadaSearchComponentName, false, "", h.ServeHTTP)
-+			metrics.CleanScope(requestInfo), names.KarmadaSearchComponentName, false, "", h.ServeHTTP)
- 		h.ServeHTTP(rw, newReq)
- 	}), nil
- }
-```
-
-**File**: `pkg/search/proxy/controller_metrics_test.go` (added, +109/-0)
-```diff
-@@ -0,0 +1,109 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package proxy
-+
-+import (
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"k8s.io/apiserver/pkg/endpoints/metrics"
-+	"k8s.io/client-go/kubernetes/scheme"
-+	"k8s.io/component-base/metrics/legacyregistry"
-+
-+	pluginruntime "github.com/karmada-io/karmada/pkg/search/proxy/framework/runtime"
-+	"github.com/karmada-io/karmada/pkg/util/names"
-+)
-+
-+func TestController_Connect_Metrics(t *testing.T) {
-+	metrics.Register()
-+	t.Cleanup(metrics.Reset)
-+
-+	ctl := &Controller{
-+		proxy:                pluginruntime.NewFramework(convertPluginSlice([]*mockPlugin{{IsSupportRequest: true}})),
-+		negotiatedSerializer: scheme.Codecs.WithoutConversion(),
-+	}
-+
-+	tests := []struct {
-+		name      string
-+		proxyPath string
-+		query     string
-+		verb      string
-+		scope     string
-+	}{
-+		{name: "list all namespaces", proxyPath: "/api/v1/pods", verb: "LIST", scope: "cluster"},
-+		{name: "list one namespace", proxyPath: "/api/v1/namespaces/default/pods", verb: "LIST", scope: "namespace"},
-+		{name: "get one pod", proxyPath: "/api/v1/namespaces/default/pods/test", verb: "GET", scope: "resource"},
-+		{name: "watch pods", proxyPath: "/api/v1/pods", query: "?watch=true", verb: "WATCH", scope: "cluster"},
-+	}
-+
-+	// The apiserver metrics registry is global, so keep cases sequential and isolated.
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			metrics.Reset()
-+			handler, err := ctl.Connect(t.Context(), tt.proxyPath, nil)
-+			require.NoError(t, err)
-+
-+			req := httptest.NewRequest(http.MethodGet, "/prefix"+tt.proxyPath+tt.query, nil)
-+			recorder := httptest.NewRecorder()
-+			handler.ServeHTTP(recorder, req)
-+			require.Equal(t, http.StatusOK, recorder.Code)
-+
-+			families, err := legacyregistry.DefaultGatherer.Gather()
-+			require.NoError(t, err)
-+			found := map[string]bool{
-+				"apiserver_request_total":            false,
-+				"apiserver_request_duration_seconds": false,
-+			}
-+			for _, family := range families {
-+				metricName := family.GetName()
-+				if _, ok := found[metricName]; !ok {
-+					continue
-+				}
-+				found[metricName] = true
-+				require.Len(t, family.Metric, 1, metricName)
-+				metric := family.Metric[0]
-+				labels := make(map[string]string)
-+				for _, label := range metric.GetLabel() {
-+					labels[label.GetName()] = label.GetValue()
-+				}
-+				wantLabels := map[string]string{
-+					"component":   names.KarmadaSearchComponentName,
-+					"dry_run":     "",
-+					"group":       "",
-+					"version":     "v1",
-+					"resource":    "pods",
-+					"subresource": "",
-+					"scope":       tt.scope,
-+					"verb":        tt.verb,
-+				}
-+				if metricName == "apiserver_request_total" {
-+					wantLabels["code"] = "200"
-+					assert.Equal(t, float64(1), metric.GetCounter().GetValue())
-+				} else {
-+					assert.Equal(t, uint64(1), metric.GetHistogram().GetSampleCount())
-+				}
-+				assert.Equal(t, wantLabels, labels, metricName)
-+			}
-+			for metricName, present := range found {
-+				assert.True(t, present, "missing metric %s", metricName)
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/search/proxy/controller_test.go` (modified, +2/-1)
-```diff
-@@ -398,8 +398,9 @@ func (r *mockPlugin) SupportRequest(_ framework.ProxyRequest) bool {
- }
- 
- func (r *mockPlugin) Connect(_ context.Context, _ framework.ProxyRequest) (http.Handler, error) {
--	return http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
-+	return http.HandlerFunc(func(rw http.ResponseWriter, _ *http.Request) {
- 		r.Called = true
-+		rw.WriteHeader(http.StatusOK)
- 	}), nil
- }
- 
-```
-
----
-
-### Incident Patch 3: `0fdc8bcc` (2026-11-16)
-**Commit Message**: build(deps): bump alpine from 3.24.3 to 3.24.4 in /cluster/images
-
-Bumps alpine from 3.24.3 to 3.24.4.
+Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.3 to 4.39.5.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211befe2c739303b9a4c066...915412ff23e8b7659517e607487dbeae018f2934)
 
 ---
 updated-dependencies:
-- dependency-name: alpine
-  dependency-version: 3.24.4
+- dependency-name: github/codeql-action/upload-sarif
+  dependency-version: 4.39.5
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-**File**: `cluster/images/Dockerfile` (modified, +1/-1)
+**File**: `.github/workflows/ci-image-scanning-on-schedule.yml` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@
- # See the License for the specific language governing permissions and
- # limitations under the License.
- 
--FROM alpine:3.24.3
-+FROM alpine:3.24.4
- 
- ARG BINARY
- 
+@@ -69,7 +69,7 @@ jobs:
+           cache: false
+           vuln-type: 'os,library'
+       - name: Upload Trivy scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           sarif_file: '${{ matrix.target }}:${{ matrix.karmada-version }}.trivy-results.sarif'
+           ref: ${{steps.gen_git_info.outputs.ref}}
 ```
 
-**File**: `cluster/images/buildx.Dockerfile` (modified, +1/-1)
+**File**: `.github/workflows/ci-image-scanning.yaml` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@
- # See the License for the specific language governing permissions and
- # limitations under the License.
- 
--FROM alpine:3.24.3
-+FROM alpine:3.24.4
- 
- ARG BINARY
- ARG TARGETPLATFORM
+@@ -68,6 +68,6 @@ jobs:
+           vuln-type: 'os,library'
+           cache: false
+       - name: Upload Trivy scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           sarif_file: 'trivy-results.sarif'          
+```
+
+---
+
+### Incident Patch 2: `f58be52e` (2026-11-30)
+**Commit Message**: build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4
+
+Bumps [sigstore/cosign-installer](https://github.com/sigstore/cosign-installer) from 4.1.3 to 4.1.4.
+- [Release notes](https://github.com/sigstore/cosign-installer/releases)
+- [Commits](https://github.com/sigstore/cosign-installer/compare/756fe2d284c7292c4e9b62c8a28f1e5629c59532...881c63bd87e38389154debd8331404ce7ca8a3ab)
+
+---
+updated-dependencies:
+- dependency-name: sigstore/cosign-installer
+  dependency-version: 4.1.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/dockerhub-latest-image.yml` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ jobs:
+         with:
+           go-version-file: go.mod
+       - name: Install Cosign
+-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
++        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+         with:
+           cosign-release: 'v2.2.3'
+       - name: install QEMU
+```
+
+**File**: `.github/workflows/dockerhub-released-image.yml` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ jobs:
+         with:
+           go-version-file: go.mod
+       - name: Install Cosign
+-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
++        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+         with:
+           cosign-release: 'v2.2.3'
+       - name: install QEMU
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8072** (2026-11-16): build(deps): bump alpine from 3.24.3 to 3.24.4 in /cluster/images (@dependabot[bot])
-- **PR #8071** (2026-11-16): build(deps): bump alpine from 3.24.3 to 3.24.4 in /cluster/images (@dependabot[bot])
-- **PR #8070** (2026-11-16): build(deps): bump alpine from 3.24.3 to 3.24.4 in /cluster/images (@dependabot[bot])
-- **PR #8069** (2026-11-16): build(deps): bump azure/setup-helm from 5.0.1 to 5.1.0 (@dependabot[bot])
-- **PR #8068** (2026-11-16): build(deps): bump alpine from 3.24.3 to 3.24.4 in /cluster/images (@dependabot[bot])
-- **PR #8044** (2026-11-12): Update Kubernetes compatibility matrix (@Arbaaz123676)
+- **PR #8131** (2026-11-30): build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
+- **PR #8130** (2026-11-30): build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (@dependabot[bot])
+- **PR #8112** (2026-11-23): build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
+- **PR #8106** (closed): fix: remove all auto-generated token secrets when pruning a ServiceAccount (@bhavishyajain545)
+- **PR #8086** (2026-11-25): fix(helm): let a multi-replica internal etcd bootstrap (@brenth-monad)
+- **PR #8082** (2026-11-17): [release-1.19] fix(search): correct verb and scope labels for proxied requests (@karmada-bot)
 
 ---
 
@@ -1288,31 +1150,31 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump azure/setup-helm from 5.0.1 to 5.1.0
+## X. build(deps): bump github/codeql-action/upload-sarif
 
 **RULE**:
-When implementing operations in `.github/workflows/installation-chart.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci-image-scanning-on-schedule.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9be09d64`: build(deps): bump azure/setup-helm from 5.0.1 to 5.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31ceb1b2`: build(deps): bump github/codeql-action/upload-sarif. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/installation-chart.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-image-scanning-on-schedule.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9be09d64` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31ceb1b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

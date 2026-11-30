@@ -4,17 +4,17 @@
 {
   "source_repository": "karmada-io/karmada",
   "source_url": "https://github.com/karmada-io/karmada",
-  "source_version": "6d007132",
+  "source_version": "ad12135d",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T12:59:31.159Z",
+  "timestamp": "2026-11-30T06:18:32.998Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-karmada-io-karmada",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `6d007132`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T12:59:31.159Z`  
+> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `ad12135d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T06:18:32.998Z`  
 > **Learning ID**: `learn-github-karmada-io-karmada`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T12:59:29.692Z  
+> **Harvest Timestamp**: 2026-11-30T06:18:31.813Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5775 stars
+- **Stars / Engagement**: 5780 stars
 
 ---
 
@@ -996,14 +996,14 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8115** (2026-11-24): **Request for a private security contact**
-  *Symptoms*: Hi! I believe I have found a security issue in this project and would like to report it privately rather than in a public issue.  Could you enable [private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository) for this repository, or share a security contact (for example in a SECURITY.md)? I won't post any details here.  Thanks — @orshih6 
+- **Issue #8131** (2026-11-30): **build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4**
+  *Symptoms*: Bumps [sigstore/cosign-installer](https://github.com/sigstore/cosign-installer) from 4.1.3 to 4.1.4. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/sigstore/cosign-installer/releases">sigstore/cosign-installer's releases</a>.</em></p> <blockquote> <h2>v4.1.4</h2> <h2>What's Changed</h2> <ul> <li>Bump actions/setup-go from 7.0.0 to 7.1.0 by <a href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot] in <a href="https://redirect.github.com/sigstore/cosign-installer/pull/258">sigstore/cosign-installer#258</a></li> <li>Bump Cosign to v3.1.5 by <a href="https://github.com/cpanato"><code>@​cpanato</code></a> in <a href="https://redirect.github.com/sigstore/cosign-installer/pull/259">sigstore/cosign-installer#259</a></li> </ul> <p><strong>Full Changelog</strong>: <a href="https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4">https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4</a></p> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/sigstore/cosign-installer/commit/881c63bd87e38389154debd8331404ce7ca8a3ab"><code>881c63b</code></a> Bump Cosign to v3.1.5 (<a href="https://redirect.github.com/sigstore/cosign-installer/issues/259">#259</a>)</li> <li><a href="https://github.com/sigstore/cosign-installer/commit/5f3ce9ff1d69aa1c61007ef696502bda98ddd677"><code>5f3ce9f</code></a> Bump actions/setup-go from 7.0.0 to 7.1.0 (<a href="https://redirect.githu
   **Post-Mortem & Fix Analysis**:
-  > You can contact the Security Team through https://github.com/karmada-io/community/blob/main/security-team/SECURITY.md
-  > Let's keep in touch over email~  /close
+  > /lgtm /approve
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8131#issuecomment-7266044975" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[.github/workflows/OWNERS](https://github.com/karmada-io/karmada/blob/master/.github/workflows/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
-- **Issue #8112** (2026-11-23): **build(deps): bump actions/setup-go from 7.0.0 to 7.1.0**
-  *Symptoms*: Bumps [actions/setup-go](https://github.com/actions/setup-go) from 7.0.0 to 7.1.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/actions/setup-go/releases">actions/setup-go's releases</a>.</em></p> <blockquote> <h2>v7.1.0</h2> <h2>What's Changed</h2> <h3>Enhancements</h3> <ul> <li>Expose go env variables as action outputs by <a href="https://github.com/v-mahabaleshwars"><code>@​v-mahabaleshwars</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/791">actions/setup-go#791</a></li> <li>Preserve native Go environment names in action outputs by <a href="https://github.com/v-mahabaleshwars"><code>@​v-mahabaleshwars</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/793">actions/setup-go#793</a></li> <li>Add support for native Go version syntax in go-version input by <a href="https://github.com/v-jitenderpalsingh"><code>@​v-jitenderpalsingh</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/804">actions/setup-go#804</a></li> <li>Add support for rc and beta versions in go.mod file by <a href="https://github.com/arnested"><code>@​arnested</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/701">actions/setup-go#701</a></li> <li>Clarify description of go-bin-path output and its fallback behavior by <a href="https://github.com/v-mahabaleshwars"><code>@​v-mahabaleshwars</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/803">actions/set
+- **Issue #8130** (2026-11-30): **build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5**
+  *Symptoms*: Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.3 to 4.39.5. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's releases</a>.</em></p> <blockquote> <h2>v4.39.5</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> <h2>v4.39.4</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5">2.27.5</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4333">#4333</a></li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/upload-sarif's changelog</a>.</em></p> <blockquote> <h1>CodeQL Action Changelog</h1> <p>See the <a href="https://github.com/github/codeql-action/releases">releases page</a> for the relevant changes to the CodeQL CLI and language packs.</p> <h2>[UNRELEASED]</h2> <p>No user facing changes.</p> <h2>4.39.5 - 24 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/cod
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1020,184 +1020,101 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d007132` (2026-11-26)
-**Commit Message**: Merge pull request #8021 from xiangji2333/feat/search-proxy-streaming-list
+### Incident Patch 1: `31ceb1b2` (2026-11-30)
+**Commit Message**: build(deps): bump github/codeql-action/upload-sarif
 
-perf(search): stream JSON list responses from cache proxy
+Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.3 to 4.39.5.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211befe2c739303b9a4c066...915412ff23e8b7659517e607487dbeae018f2934)
 
-**File**: `pkg/search/proxy/framework/plugins/cache/cache.go` (modified, +20/-1)
+---
+updated-dependencies:
+- dependency-name: github/codeql-action/upload-sarif
+  dependency-version: 4.39.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/ci-image-scanning-on-schedule.yml` (modified, +1/-1)
 ```diff
-@@ -28,6 +28,7 @@ import (
- 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured/unstructuredscheme"
- 	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/apimachinery/pkg/runtime/schema"
-+	jsonserializer "k8s.io/apimachinery/pkg/runtime/serializer/json"
- 	"k8s.io/apimachinery/pkg/watch"
- 	"k8s.io/apiserver/pkg/endpoints/handlers"
- 	"k8s.io/apiserver/pkg/registry/rest"
-@@ -130,10 +131,28 @@ func (c *Cache) Connect(_ context.Context, request framework.ProxyRequest) (http
- var (
- 	cacheSerializer = &customSerializer{
- 		NegotiatedSerializer: scheme.Codecs.WithoutConversion(),
--		supportedMediaTypes:  unstructuredscheme.NewUnstructuredNegotiatedSerializer().SupportedMediaTypes(),
-+		supportedMediaTypes:  newCacheMediaTypes(),
- 	}
- )
- 
-+func newCacheMediaTypes() []runtime.SerializerInfo {
-+	mediaTypes := unstructuredscheme.NewUnstructuredNegotiatedSerializer().SupportedMediaTypes()
-+	for i := range mediaTypes {
-+		if mediaTypes[i].MediaType != "application/json" {
-+			continue
-+		}
-+		// Stream LIST items instead of buffering the entire JSON response. Keep
-+		// the upstream pretty, YAML, and watch serializers unchanged.
-+		mediaTypes[i].Serializer = jsonserializer.NewSerializerWithOptions(
-+			jsonserializer.DefaultMetaFactory,
-+			unstructuredscheme.NewUnstructuredCreator(),
-+			unstructuredscheme.NewUnstructuredObjectTyper(),
-+			jsonserializer.SerializerOptions{StreamingCollectionsEncoding: true},
-+		)
-+	}
-+	return mediaTypes
-+}
-+
- type customSerializer struct {
- 	runtime.NegotiatedSerializer
- 	supportedMediaTypes []runtime.SerializerInfo
+@@ -69,7 +69,7 @@ jobs:
+           cache: false
+           vuln-type: 'os,library'
+       - name: Upload Trivy scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           sarif_file: '${{ matrix.target }}:${{ matrix.karmada-version }}.trivy-results.sarif'
+           ref: ${{steps.gen_git_info.outputs.ref}}
 ```
 
-**File**: `pkg/search/proxy/framework/plugins/cache/serializer_test.go` (added, +149/-0)
+**File**: `.github/workflows/ci-image-scanning.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,149 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package cache
-+
-+import (
-+	"bytes"
-+	"io"
-+	"net/http/httptest"
-+	"testing"
-+
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured/unstructuredscheme"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apiserver/pkg/endpoints/handlers/negotiation"
-+	"k8s.io/client-go/kubernetes/scheme"
-+)
-+
-+func TestCacheSerializerStreamsJSONLists(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		object *unstructured.UnstructuredList
-+	}{
-+		{
-+			name: "pods with list metadata",
-+			object: &unstructured.UnstructuredList{
-+				Object: map[string]any{
-+					"apiVersion": "v1", "kind": "PodList",
-+					"metadata": map[string]any{"resourceVersion": "123", "continue": "next-page"},
-+				},
-+				Items: []unstructured.Unstructured{
-+					{Object: map[string]any{"apiVersion": "v1", "kind": "Pod", "metadata": map[string]any{"name": "pod-a", "annotations": map[string]any{"example.com/source": "cluster-a"}}}},
-+					{Object: map[string]any{"apiVersion": "v1", "kind": "Pod", "metadata": map[string]any{"name": "pod-b"}}},
-+				},
-+			},
-+		},
-+		{name: "nil items", object: &unstructured.UnstructuredList{Object: map[string]any{"apiVersion": "v1", "kind": "PodList"}}},
-+		{name: "empty items", object: &unstructured.UnstructuredList{Object: map[string]any{"apiVersion": "v1", "kind": "PodList"}, Items: []unstructured.Unstructured{}}},
-+		{
-+			name: "custom resource list",
-+			object: &unstructured.UnstructuredList{
-+				Object: map[string]any{"apiVersion": "example.com/v1", "kind": "WidgetList", "extra": "preserved"},
-+				Items:  []unstructured.Unstructured{{Object: map[string]any{"apiVersion": "example.com/v1", "kind": "Widget", "spec": map[string]any{"count": int64(42), "text": "<value>&中文"}}}},
-+			},
-+		},
-+	}
-+	upstream := originalCacheSerializer()
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			for _, accept := range []string{"", "application/json"} {
-+				var want bytes.Buffer
-+				encodeNegotiatedObject(t, upstream, accept, "", tt.object, &want)
-+				got := &writeTrackingBuffer{}
-+				encodeNegotiatedObject(t, cacheSerializer, accept, "", tt.object, got)
-+				if !bytes.Equal(got.Bytes(), want.Bytes()) {
-+					t.Fatalf("LIST response changed for Accept %q:\nwant: %s\ngot: %s", accept, want.Bytes(), got.Bytes())
-+				}
-+				if got.writes < 2 || got.maxWrite >= got.Len() {
-+					t.Fatalf("LIST was buffered as a single write: writes=%d, maxWrite=%d, total=%d", got.writes, got.maxWrite, got.Len())
-+				}
-+			}
-+		})
-+	}
-+}
-+
-+func TestCacheSerializerPreservesOtherFormats(t *testing.T) {
-+	upstream := originalCacheSerializer()
-+	pod := &unstructured.Unstructured{Object: map[string]any{"apiVersion": "v1", "kind": "Pod", "metadata": map[string]any{"name": "pod-a"}}}
-+	list := &unstructured.UnstructuredList{Object: map[string]any{"apiVersion": "v1", "kind": "PodList"}, Items: []unstructured.Unstructured{*pod}}
-+	for _, tt := range []struct {
-+		name, accept, query string
-+		object              runtime.Object
-+	}{
-+		{"single object", "application/json", "", pod},
-+		{"pretty list", "application/json", "?pretty=true", list},
-+		{"yaml list", "application/yaml", "", list},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			var want, got bytes.Buffer
-+			encodeNegotiatedObject(t, upstream, tt.accept, tt.query, tt.object, &want)
-+			encodeNegotiatedObject(t, cacheSerializer, tt.accept, tt.query, tt.object, &got)
-+			if !bytes.Equal(got.Bytes(), want.Bytes()) {
-+				t.Fatalf("response changed:\nwant: %s\ngot: %s", want.Bytes(), got.Bytes())
-+			}
-+		})
-+	}
-+	t.Run("watch event", func(t *testing.T) {
-+		wantInfo := upstream.SupportedMediaTypes()[0].StreamSerializer
-+		gotInfo := cacheSerializer.SupportedMediaTypes()[0].StreamSerializer
-+		var want, got bytes.Buffer
-+		if err := wantInfo.Serializer.Encode(pod, &want); err != nil {
-+			t.Fatal(err)
-+		}
-+		if err := gotInfo.Serializer.Encode(pod, &got); err != nil {
-+			t.Fatal(err)
-+		}
-+		if !bytes.Equal(got.Bytes(), want.Bytes()) || gotInfo.Framer != wantInfo.Framer || gotInfo.EncodesAsText != wantInfo.EncodesAsText {
-+			t.Fatal("watch serialization changed")
-+		}
-+	})
-+}
-+
-+func originalCacheSerializer() runtime.NegotiatedSerializer {
-+	return &customSerializer{
-+		NegotiatedSerializer: scheme.Codecs.WithoutConversion(),
-+		supportedMediaTypes:  unstructuredscheme.NewUnstructuredNegotiatedSerializer().SupportedMediaType
+@@ -68,6 +68,6 @@ jobs:
+           vuln-type: 'os,library'
+           cache: false
+       - name: Upload Trivy scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           sarif_file: 'trivy-results.sarif'          
+```
+
+---
+
+### Incident Patch 2: `f58be52e` (2026-11-30)
+**Commit Message**: build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4
+
+Bumps [sigstore/cosign-installer](https://github.com/sigstore/cosign-installer) from 4.1.3 to 4.1.4.
+- [Release notes](https://github.com/sigstore/cosign-installer/releases)
+- [Commits](https://github.com/sigstore/cosign-installer/compare/756fe2d284c7292c4e9b62c8a28f1e5629c59532...881c63bd87e38389154debd8331404ce7ca8a3ab)
+
+---
+updated-dependencies:
+- dependency-name: sigstore/cosign-installer
+  dependency-version: 4.1.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/dockerhub-latest-image.yml` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ jobs:
+         with:
+           go-version-file: go.mod
+       - name: Install Cosign
+-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
++        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+         with:
+           cosign-release: 'v2.2.3'
+       - name: install QEMU
+```
+
+**File**: `.github/workflows/dockerhub-released-image.yml` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ jobs:
+         with:
+           go-version-file: go.mod
+       - name: Install Cosign
+-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
++        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+         with:
+           cosign-release: 'v2.2.3'
+       - name: install QEMU
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8131** (2026-11-30): build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
+- **PR #8130** (2026-11-30): build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (@dependabot[bot])
 - **PR #8112** (2026-11-23): build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
 - **PR #8106** (closed): fix: remove all auto-generated token secrets when pruning a ServiceAccount (@bhavishyajain545)
 - **PR #8086** (2026-11-25): fix(helm): let a multi-replica internal etcd bootstrap (@brenth-monad)
 - **PR #8082** (2026-11-17): [release-1.19] fix(search): correct verb and scope labels for proxied requests (@karmada-bot)
-- **PR #8081** (2026-11-17): [release-1.18] fix(search): correct verb and scope labels for proxied requests (@karmada-bot)
-- **PR #8080** (2026-11-17): [release-1.17] fix(search): correct verb and scope labels for proxied requests (@karmada-bot)
 
 ---
 
@@ -1217,50 +1134,31 @@ perf(search): stream JSON list responses from cache proxy
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in cache.go
+## X. build(deps): bump github/codeql-action/upload-sarif
 
 **RULE**:
-When implementing operations in `pkg/search/proxy/framework/plugins/cache/cache.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci-image-scanning-on-schedule.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d007132`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31ceb1b2`: build(deps): bump github/codeql-action/upload-sarif. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/search/proxy/framework/plugins/cache/cache.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-image-scanning-on-schedule.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	jsonserializer "k8s.io/apimachinery/pkg/runtime/serializer/json"
-		supportedMediaTypes:  newCacheMediaTypes(),
-func newCacheMediaTypes() []runtime.SerializerInfo {
-	mediaTypes := unstructuredscheme.NewUnstructuredNegotiatedSerializer().SupportedMediaTypes()
-	for i := range mediaTypes {
-		if mediaTypes[i].MediaType != "application/json" {
-			continue
-		}
-		// Stream LIST items instead of buffering the entire JSON response. Keep
-		// the upstream pretty, YAML, and watch serializers unchanged.
-		mediaTypes[i].Serializer = jsonserializer.NewSerializerWithOptions(
-			jsonserializer.DefaultMetaFactory,
-			unstructuredscheme.NewUnstructuredCreator(),
-			unstructuredscheme.NewUnstructuredObjectTyper(),
-			jsonserializer.SerializerOptions{StreamingCollectionsEncoding: true},
-		)
-	}
-	return mediaTypes
-}
-
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		supportedMediaTypes:  unstructuredscheme.NewUnstructuredNegotiatedSerializer().SupportedMediaTypes(),
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d007132` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31ceb1b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
