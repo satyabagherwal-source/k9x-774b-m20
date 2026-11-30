@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T17:56:23.698Z",
+  "last_updated": "2026-11-30T18:07:01.668Z",
   "total_records": 3018,
   "domains": {
     "A": {
@@ -10384,8 +10384,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "52d8f91b0f9504634d5bfceb3e3a8b8f28df31be05c2b3e1db0cc12716cd6509",
-      "created_at": "2026-11-30T13:24:52.310Z"
+      "content_hash": "f469ffa13433dc7f50ac0af2c66fff9cea77aa2112b1f374fc43a5675a253345",
+      "created_at": "2026-11-30T18:06:55.321Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10462,8 +10462,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "49d9760426e2bfd049424dfa7e3244eab377352ba4d4b9474cf355152e236760",
-      "created_at": "2026-11-30T07:35:10.704Z"
+      "content_hash": "0ac900fb604a324c9b86db4e402030333eb236e71d5367eb4eb3e956e381b2fc",
+      "created_at": "2026-11-30T18:07:00.178Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -12409,8 +12409,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "4c1c4c34d660e841ef3dd1bf47e6a8f6380e00d41da134c541de91c5f1dd3e6e",
-      "created_at": "2026-11-30T12:45:02.681Z"
+      "content_hash": "cab6c401e459eb26a2ed12f2e937cb2b0e495e35f8270373326ed01513bca6a8",
+      "created_at": "2026-11-30T18:07:01.668Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16772,8 +16772,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-research-knowledge-intelligence-google-gemma-4-31b-it-c.md",
       "repository": "google/gemma-4-31B-it",
-      "content_hash": "660c56969bfa9a40fb2be0ed763875bb1eb341f6bc365c01380f8c18b09fda0f",
-      "created_at": "2026-11-27T01:37:03.606Z"
+      "content_hash": "15a8676c801259b891c0b8ba2281b835dfba68984a2684d4707aa0d252eef68e",
+      "created_at": "2026-11-30T18:06:42.732Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -16832,8 +16832,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-learnings-research-knowledge-intelligence-hf-google-gem.md",
       "repository": "hf-google-gemma-4-31b-it-learnings",
-      "content_hash": "d4b69b6b90e94b1730163b7f43b3dd8875f2a12762c0ab2d2cbfcbfcaf5dd8e1",
-      "created_at": "2026-11-27T01:37:22.621Z"
+      "content_hash": "8567158482ef2334a533b13d6f4745df028c4191082fc82fb6ca4e5ef7a5edae",
+      "created_at": "2026-11-30T18:06:59.101Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",

@@ -14728,3 +14728,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-11-30T17:56:02.436Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `8ed2dde8` | Multi-dimensional audit evidence | 2026-11-30T17:56:11.850Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `a01f35f3` | Multi-dimensional audit evidence | 2026-11-30T17:56:15.614Z |
+| `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T18:06:42.342Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ec4703bd` | Multi-dimensional audit evidence | 2026-11-30T18:06:54.620Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "6c2d033c",
+  "source_version": "ec4703bd",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T13:24:52.099Z",
+  "timestamp": "2026-11-30T18:06:55.019Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `6c2d033c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T13:24:52.099Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `ec4703bd`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T18:06:55.019Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `6c2d033c`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `ec4703bd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T13:24:50.632Z  
+> **Harvest Timestamp**: 2026-11-30T18:06:52.878Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,14 +1749,16 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6471** (2026-11-30): **perf(ops): add Plumtree eager/lazy broadcast tree pruning for UPDATE fan-out**
-  *Symptoms*: ## Summary  Adds a Plumtree-style `(eager_peers, lazy_peers)` overlay on top of Freenet's co-host broadcast mesh so redundant UPDATE fan-out links automatically demote to delayed `OfferState` (`IHAVE`) announcements and repair themselves on misses or link drops.  - **Wire format and version gating**: Appends `UpdateMsg::BroadcastPrune` (index 8) and `UpdateMsg::BroadcastGraft` (index 9) behind `PLUMTREE_MIN_VERSION = (0, 2, 169)` (`PLUMTREE_SHIPPED_IN = None`, fail-closed on unknown/pre-floor peers, also requiring `supports_hash_before_stream`). Existing `UpdateMsg` variants `0..=7` stay byte-identical. - **Delta-only broadcast tree (`operations/update/broadcast_tree.rs`)**: Stores only the bounded `lazy_peers` delta over `NeighborHostingManager` using `BTreeMap`/`BTreeSet`/`LruCache` and injectable `TimeSource` timestamps. Preserves `#5147` `CoveredPeers` on `eager_targets` only and enforces `MIN_EAGER_PEERS = 1` over the full connected co-host set at prune acceptance, disconnect, and hosting retraction/snapshot replacement. - **Lazy `OfferState` pacing and CRDT-guarded graft healing**: Schedules coalesced delayed `OfferState` announcements (250ms delay, oldest-`due_at` ordering, 16/peer pending and 16/s per-peer rate pacing, 5s expiry fail-open to eager) in a `BackgroundTaskMonitor`-registered `run_lazy_offer_flusher` task separate from `StreamOfferRegistry`. On `OfferResponse::WantState`, runs a metered CRDT convergence guard (`peer_summary == our_summary` or empty `comput
+- **Issue #6474** (2026-11-30): **build: sync main to 0.2.169 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.169** (freenet 0.2.169, fdev 0.3.331).  release.yml ships the soaked commit plus a version bump on `release/v0.2.169`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
   **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: One INFO finding, no merge-blocking issues  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 17  I read the full diff outside `broadcast_tree.rs`. I read about 1,200 of that file's 4,193 lines plus a keyword scan of the rest. I did not read the rest of its production code or its test bodies, so the missing-edge-case-test and fix-without-regression-test checks rest on the visible parts and the test names only.  #### Warnings None found.  - **Spawns:** the three `GlobalExecutor::spawn` sites in `broadcast.rs` and `broadcast_tree.rs` are short-lived, permit-bounded work, so fire-and-forget is acceptable. The lifetime task `run_lazy_offer_flusher` is registered with `BackgroundTaskMonitor` in `op_state_manager.rs`. - **`.unwrap()`:** every `.unwrap()` the grep found in the diff is in test code. The one production `.expect("ContractInstanceId is always 32 bytes")` in `ContractIdKey::from` c
-  > ## Multi-Perspective Review Summary  - **HEAD reviewed**: `d48e2a4f2e26124a3fcb5b6624f25d34ea4a0876` - **Risk tier**: `Full` (wire format variants on `UpdateMsg`, async broadcast fan-out/concurrency, tree liveness/routing, rate-limiting/DoS surface) - **Review lenses run**:   1. Blind `research` Lens 1: Wire compatibility, version gating, and dispatch   2. Blind `research` Lens 2: Concurrency, lock ordering, tree liveness, and DST determinism   3. Blind `research` Lens 3: Security bounds, amplification, rules compliance, and test rigor   4. External cross-model pass: `codex review --base origin/main`   5. Two fresh blind verification passes after edits (final pass on exact HEAD `d48e2a4f2`: 0 blocking findings, 1 minor non-blocking note)  ### Findings Caught and Addressed  - **Blocking (all fixed)**:   - Eliminated nested locks (`BroadcastTreeManager::state` -> `ConnectionManager`) in `partition_targets` and `repair_contracts` by resolving `supports_plumtree` and connected co-hosts out
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This PR syncs version numbers after the 0.2.169 release. It bumps `freenet` to 0.2.169 and `fdev` to 0.3.331, and updates the binstall `pkg-url` and the internal dependency version to match. The two lockfiles are updated to match. The `apps/freenet-ping/Cargo.lock` diff also adds a `zstd` dependency entry to the `freenet` package, which looks like a lockfile re-sync.  - **Source and tests:** The diff has no source or test changes, so the testing rules don't apply and no regression test is needed. - **Title and commit:** The commit subject `build: sync main to 0.2.169 after release` uses a valid conventional-commit prefix and is under 72 characters. - **PR description:** I couldn't check the PR description sections (Problem, Solution, Testing, Fixes) because the description isn't among the provided inputs.  <!-- warning-count: 0 -->  --- *Rule review agains
 
-- **Issue #6469** (2026-11-30): **fix(server): bound WS slow readers and add dashboard framing headers**
-  *Symptoms*: ## Summary  Hardens the HTTP dashboard and WebSocket client API layer in `crates/core`:  - **Anti-framing headers on dashboard and shell pages** (`server/home_page.rs`, `server/client_api.rs`): Wraps all four dashboard HTML routes (`/`, `/peer/{address}`, `/routing`, `/contract/{key}`) with `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, and `X-Content-Type-Options: nosniff`, and appends `frame-ancestors 'none'` to `SHELL_PAGE_CSP`. - **Bounded per-connection response channels and non-blocking eviction** (`server.rs`, `server/client_api.rs`, `server/path_handlers.rs`, `client_events/websocket.rs`): Replaces unbounded `HostCallbackResult` channels with bounded queues (`CLIENT_RESPONSE_CHANNEL_CAPACITY = 1024`, `ONE_SHOT_CALLBACK_CAPACITY = 4`) and non-blocking `try_send`. Slow WebSocket readers whose queue fills are evicted immediately via a per-connection `CancellationToken`; non-`Disconnect` zombie requests for evicted clients are dropped while `Disconnect` still forwards for cleanup. Aborted HTTP `NewConnection` handshakes continue without returning `Err(NodeUnavailable)`. - **Outbound WebSocket send timeouts** (`client_events/websocket.rs`): Bounds all outbound WebSocket writes with `WS_SEND_TIMEOUT` (30s per frame), `WS_STREAM_TIMEOUT` (300s per multi-chunk response), and `WS_CLOSE_TIMEOUT` (5s for close frames and teardown), while preserving the `4401` (`app grant revoked`) close frame when grant revocation interrupts a send. - **StreamChunk r
+- **Issue #6473** (2026-11-30): **chore(release): raise code-hash-first and Plumtree floors to 0.2.170**
+  *Symptoms*: ## Summary  `v0.2.169` is shipping from `023ddfb5036f60a872fe5eb34bc59e420de26631`, prior to `#6468` (code-hash-first GET/PUT) and `#6471` (Plumtree broadcast tree). This PR updates both wire floors on `main` from `(0, 2, 169)` to `(0, 2, 170)` so:  1. `0.2.170+` peers fail closed against `0.2.169` peers (which do not carry `#6468` or `#6471` wire variants). 2. `release-sync.yml`'s `build: sync main to 0.2.169 after release` merge-back PR passes `code_hash_first_floor_tracks_the_shipping_release` and `plumtree_floor_tracks_the_shipping_release` cleanly.  ## Changes  - `crates/core/src/node/network_bridge/p2p_protoc.rs`: raise `CODE_HASH_FIRST_MIN_VERSION` and `PLUMTREE_MIN_VERSION` to `(0, 2, 170)` (both `*_SHIPPED_IN` remain `None`). - `crates/core/src/ring/connection_manager.rs`: raise both `LAST_RELEASE_WITHOUT_VARIANTS` pins to `(0, 2, 169)`, assert `(0, 2, 169)` fails closed for `supports_plumtree`, and derive the Plumtree override test floor from `PLUMTREE_MIN_VERSION`. - `crates/core/src/operations/{get,put}/op_ctx_task.rs`, `crates/core/src/operations/update/broadcast_tree.rs`: derive pre-floor peer versions as `floor - 1` (`0.2.169`) instead of hardcoding `0.2.168`. - `docs/RELEASING.md`: update `CODE_HASH_FIRST_MIN_VERSION` and `PLUMTREE_MIN_VERSION` entries to `(0, 2, 170)`.  [AI-assisted - Gemini]
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 6  No rule violations detected.  - **Version tests:** The updated tests derive their pre-floor and override versions from `CODE_HASH_FIRST_MIN_VERSION` and `PLUMTREE_MIN_VERSION`. A later floor bump won't leave stale hardcoded versions behind. - **Guard tests:** The `LAST_RELEASE_WITHOUT_VARIANTS` guard tests moved to `(0, 2, 169)`, which matches the new floor of `(0, 2, 170)`. They still assert that the floor sits strictly above the last release without the variants. - **Docs:** `docs/RELEASING.md` is updated to match the new floors. I found no stale `0.2.169` floor references left in `.claude/rules/`. - **Commit and PR title:** `chore(release): …` follows conventional commits. - **Regression test:** This is a `chore:` PR, so no regression test is required. - **PR description:** The description wasn't among my inputs, s
+  > ### Consolidated Review Summary (`943814a1ee71329770c98b1303a7d9146b6e5d1f`, Risk Tier: `Full`)  - **Lenses run**:   1. Blind Wire Compatibility & Mixed-Version Interop reviewer (`e48f36eaf`)   2. Blind Release Pipeline & Version-Tracker Invariants reviewer (`e48f36eaf`)   3. Blind Tests, Edge Cases & Rules reviewer (`e48f36eaf`)   4. External model pass: `codex review --base origin/main` (`e48f36eaf`, clean, 0 findings)   5. Fresh blind verification pass on exact HEAD `943814a1ee71329770c98b1303a7d9146b6e5d1f` after addressing non-blocking polish items  - **Blocking findings**: 0 across all passes. - **Non-blocking findings addressed**:   - Commit subject length (73 chars -> trimmed to 68 chars) and added rationale body (`v0.2.169` ships from `023ddfb50` prior to `#6468` and `#6471`).   - Derived `override_floor = (floor.0, floor.1, floor.2 + 1)` and `below_override = floor` in `connection_manager.rs::supports_plumtree_gate_discriminates_by_version` so future floor bumps cannot silent
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,579 +1775,1423 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e3e9e8c` (2026-11-30)
-**Commit Message**: fix(server): bound WS slow readers and add dashboard framing headers (#6469)
+### Incident Patch 1: `ec4703bd` (2026-11-30)
+**Commit Message**: build: sync main to 0.2.169 after release (#6474)
 
-**File**: `crates/core/src/client_events.rs` (modified, +15/-19)
+Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -2191,20 +2191,16 @@ async fn process_open_request(
-             ClientRequest::Close => {
-                 return Err(Error::Disconnected);
-             }
--            // `Authenticate` DOES reach this dispatch in production (unlike
--            // `Disconnect`, which the websocket layer intercepts and returns
--            // early on) — `websocket.rs` captures the token into
--            // `auth_token` at the connection level and then forwards the
--            // request through to here (see `websocket.rs` around the
--            // `if let ClientRequest::Authenticate { token } = &req` check,
--            // just before `request_sender.send(...)`). Its effect already
--            // happened; no dispatch response is expected or awaited by the
--            // client. An earlier version of this catch-all folded
--            // `Authenticate` into the "unsupported" error path below,
--            // which meant every authentication returned an error to the
--            // client — and against a stdlib client older than the fix in
--            // freenet-stdlib#94, any `Err` response rejects ALL of that
--            // connection's in-flight requests. Keep this arm silent.
-+            // `Authenticate` can still reach this dispatch from legacy/stdlib
-+            // clients (unlike `Disconnect`, which the websocket layer
-+            // intercepts and returns early on). Connection `auth_token` and
-+            // `origin_contract` are bound once at WebSocket upgrade (never
-+            // overwritten by an unverified in-band `Authenticate` frame), and
-+            // no dispatch response is expected or awaited by the client. An
-+            // earlier version of this catch-all folded `Authenticate` into the
-+            // "unsupported" error path below, which broke stdlib clients older
-+            // than freenet-stdlib#94 (any `Err` response rejects all in-flight
-+            // requests on that connection). Keep this arm silent.
-             ClientRequest::Authenticate { .. } => {
-                 return Ok(None);
-             }
-@@ -2529,12 +2525,12 @@ mod unsupported_request_tests {
-     /// of this fix: `ClientRequest::Authenticate` MUST stay silent
-     /// (`Ok(None)`), not become an error. `Authenticate` DOES reach
-     /// `process_open_request` in production (`websocket.rs` forwards it
--    /// through after capturing the token — see the comment on the
-+    /// through without mutating connection identity; see the comment on the
-     /// `ClientRequest::Authenticate` arm above), so an earlier revision that
-     /// folded it into the "unsupported operation" catch-all made every
-     /// client authentication return an error. Against a stdlib client older
-     /// than the fix in freenet-stdlib#94, any `Err` response rejects ALL of
--    /// that connection's in-flight requests — so this one arm being wrong
-+    /// that connection's in-flight requests -- so this one arm being wrong
-     /// broke every hosted-mode connection, not just Authenticate itself.
-     #[tokio::test(flavor = "current_thread")]
-     async fn authenticate_returns_ok_none_not_error() {
-@@ -2551,9 +2547,9 @@ mod unsupported_request_tests {
+@@ -1899,7 +1899,7 @@ dependencies = [
  
-         assert!(
-             matches!(result, Ok(None)),
--            "Authenticate's effect already happened at the websocket layer; \
--             process_open_request must return Ok(None) (no dispatch \
--             response expected), not an error. Got: {result:?}"
-+            "in-band Authenticate is a compatibility no-op (connection identity \
-+             is bound at WebSocket upgrade); process_open_request must return \
-+             Ok(None), not an error. Got: {result:?}"
-         );
-     }
+ [[package]]
+ name = "fdev"
+-version = "0.3.330"
++version = "0.3.331"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -2078,7 +2078,7 @@ dependencies = [
  
+ [[package]]
+ name = "freenet"
+-version = "0.2.168"
++version = "0.2.169"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
 ```
 
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +1661/-154)
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +2/-1)
 ```diff
-@@ -318,7 +318,7 @@ use freenet_stdlib::{
-     },
-     prelude::*,
- };
--use futures::{FutureExt, SinkExt, StreamExt, future::BoxFuture, stream::SplitSink};
-+use futures::{FutureExt, SinkExt, StreamExt, future::BoxFuture};
- use headers::Header;
- use serde::Deserialize;
- use tokio::sync::mpsc;
-@@ -644,6 +644,10 @@ fn is_client_disconnect_error(error: &anyhow::Error) -> bool {
-         || error_msg.contains("broken pipe")
-         || error_msg.contains("connection refused")
-         || error_msg.contains("not connected")
-+        || error_msg.contains("websocket send timed out")
-+        || error_msg.contains("response channel closed")
-+        || error_msg.contains("client evicted as slow reader")
-+        || error_msg.contains("app grant revoked")
-     {
-         return true;
+@@ -1715,7 +1715,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.168"
++version = "0.2.169"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
+@@ -1816,6 +1816,7 @@ dependencies = [
+  "xz2",
+  "zeroize",
+  "zip",
++ "zstd",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "freenet"
+-version = "0.2.168"
++version = "0.2.169"
+ edition = "2024"
+ rust-version = "1.85"
+ publish = true
+```
+
+**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fdev"
+-version = "0.3.330"
++version = "0.3.331"
+ edition = "2024"
+ rust-version = "1.85"
+ publish = true
+@@ -14,12 +14,12 @@ readme = "README.md"
+ # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
+ # would expand to the fdev crate version and 404. release.yml rewrites the
+ # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
+-pkg-url = "{ repo }/releases/download/v0.2.168/fdev-{ target }.tar.gz"
++pkg-url = "{ repo }/releases/download/v0.2.169/fdev-{ target }.tar.gz"
+ pkg-fmt = "tgz"
+ bin-dir = "fdev"
+ 
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+-pkg-url = "{ repo }/releases/download/v0.2.168/fdev-{ target }.zip"
++pkg-url = "{ repo }/releases/download/v0.2.169/fdev-{ target }.zip"
+ pkg-fmt = "zip"
+ bin-dir = "fdev.exe"
+ 
+@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
+ hex = { workspace = true }
+ 
+ # internal
+-freenet = { path = "../core", version = "0.2.168", features = ["testing"] }
++freenet = { path = "../core", version = "0.2.169", features = ["testing"] }
+ freenet-stdlib = { workspace = true }
+ 
+ [dev-dependencies]
+```
+
+---
+
+### Incident Patch 2: `8441c4c3` (2026-11-30)
+**Commit Message**: fix(updater): atomic Unix swap, Windows backup fallback, wizard upgrade (#6472)
+
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +25/-2)
+```diff
+@@ -4326,15 +4326,38 @@ echo "RC=$?"
+         });
+         let backup = crate::commands::update::binary_backup_path(&exe);
+         std::fs::write(&backup, b"previous").unwrap();
+-        restore_binary_after_stop(&exe, tmp.path());
++        restore_binary_after_stop(&exe, tmp.path(), None);
+         assert_eq!(std::fs::read(&exe).unwrap(), b"previous");
+         assert!(!backup.exists());
+ 
+         // Binary in place (the stop came before or after the renames): keep it.
+         std::fs::write(&backup, b"older").unwrap();
+-        restore_binary_after_stop(&exe, tmp.path());
++        restore_binary_after_stop(&exe, tmp.path(), None);
+         assert_eq!(std::fs::read(&exe).unwrap(), b"previous");
+         assert_eq!(std::fs::read(&backup).unwrap(), b"older");
++
++        // When a stale rotated backup AND a newer primary freenet.old coexist,
++        // matching `expected_before` restores the exact pre-update binary even
++        // if timestamps are older or equal.
++        std::fs::remove_file(&exe).unwrap();
++        let rotated = tmp.path().join("freenet.old.4242");
++        std::fs::write(&rotated, b"stale-rotated-v1").unwrap();
++        std::fs::write(&backup, b"current-v2-before-stop").unwrap();
++        filetime::set_file_mtime(&backup, filetime::FileTime::from_unix_time(1000, 0)).unwrap();
++        filetime::set_file_mtime(&rotated, filetime::FileTime::from_unix_time(2000, 0)).unwrap();
++        let v2_hash = blake3::hash(b"current-v2-before-stop");
++        restore_binary_after_stop(&exe, tmp.path(), Some(v2_hash));
++        assert_eq!(std::fs::read(&exe).unwrap(), b"current-v2-before-stop");
++        assert!(!backup.exists());
++        assert_eq!(std::fs::read(&rotated).unwrap(), b"stale-rotated-v1");
++
++        // Without a hash, newest mtime wins (and rotated wins on equal mtime).
++        std::fs::remove_file(&exe).unwrap();
++        std::fs::write(&backup, b"older-primary").unwrap();
++        filetime::set_file_mtime(&backup, filetime::FileTime::from_unix_time(2000, 0)).unwrap();
++        restore_binary_after_stop(&exe, tmp.path(), None);
++        assert_eq!(std::fs::read(&exe).unwrap(), b"stale-rotated-v1");
++        assert!(!rotated.exists());
      }
-@@ -662,9 +666,29 @@ impl std::ops::Deref for WebSocketRequest {
-     }
+ 
+     #[test]
+```
+
+**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +52/-13)
+```diff
+@@ -913,7 +913,7 @@ pub(super) fn spawn_update_command_until(
+     match wait_until(child, stop_now) {
+         BoundedWait::Finished(result) => BoundedUpdate::Finished(result),
+         BoundedWait::Stopped => {
+-            restore_binary_after_stop(exe_path, log_dir);
++            restore_binary_after_stop(exe_path, log_dir, before);
+             BoundedUpdate::Stopped {
+                 replaced: binary_changed(before, binary_identity(exe_path)),
+             }
+@@ -985,26 +985,65 @@ pub(super) fn wait_until(
  }
  
-+struct ResponseChannel {
-+    tx: mpsc::Sender<HostCallbackResult>,
-+    evict: Option<tokio_util::sync::CancellationToken>,
-+}
-+
-+impl ResponseChannel {
-+    fn new(
-+        tx: mpsc::Sender<HostCallbackResult>,
-+        evict: Option<tokio_util::sync::CancellationToken>,
-+    ) -> Self {
-+        Self { tx, evict }
+ /// After stopping `freenet update` mid-run: if it was stopped between
+-/// `replace_binary`'s two renames, there is no binary at `exe_path` and the
+-/// replaced one sits at its backup path. Put it back.
+-pub(super) fn restore_binary_after_stop(exe_path: &Path, log_dir: &Path) {
+-    let backup = super::super::update::binary_backup_path(exe_path);
+-    if exe_path.exists() || !backup.exists() {
++/// `replace_binary`'s two renames (Windows, or an older Unix binary), there is
++/// no binary at `exe_path` and the replaced one sits at a backup path
++/// (`freenet.old` or a rotated `freenet.old.<pid>`).
++///
++/// When `expected_before` is provided (the blake3 digest captured before
++/// spawning `freenet update`), candidates matching that digest are tried first
++/// so stale backups from earlier updates cannot shadow the just-moved binary.
++pub(super) fn restore_binary_after_stop(
++    exe_path: &Path,
++    log_dir: &Path,
++    expected_before: Option<blake3::Hash>,
++) {
++    if exe_path.exists() {
+         return;
+     }
+-    match std::fs::rename(&backup, exe_path) {
+-        Ok(()) => log_wrapper_event(
+-            log_dir,
+-            "Stopped update had moved the binary aside; restored it",
+-        ),
+-        Err(e) => log_wrapper_event(
++    let mut candidates = super::super::update::find_binary_backup_candidates(exe_path);
++    if candidates.is_empty() {
++        return;
 +    }
-+
-+    fn evict(self) {
-+        if let Some(tok) = self.evict {
-+            tok.cancel();
++    if let Some(target_hash) = expected_before {
++        // Stable partition: hash-matching backups first, preserving mtime order.
++        let mut matched = Vec::new();
++        let mut rest = Vec::new();
++        for path in candidates {
++            if binary_identity(&path) == Some(target_hash) {
++                matched.push(path);
++            } else {
++                rest.push(path);
++            }
++        }
++        matched.extend(rest);
++        candidates = matched;
++    }
++    let mut first_err = None;
++    for backup in &candidates {
++        match std::fs::rename(backup, exe_path) {
++            Ok(()) => {
++                log_wrapper_event(
++                    log_dir,
++                    "Stopped update had moved the binary aside; restored it",
++                );
++                return;
++            }
++            Err(e) => {
++                if first_err.is_none() {
++                    first_err = Some((backup, e));
++                }
++            }
 +        }
 +    }
-+}
-+
- pub struct WebSocketProxy {
-     proxy_server_request: mpsc::Receiver<ClientConnection>,
--    response_channels: HashMap<ClientId, mpsc::UnboundedSender<HostCallbackResult>>,
-+    response_channels: HashMap<ClientId, ResponseChannel>,
-     /// Abort guard for the detached `axum::serve` server task(s) and the
-     /// token-cleanup loop spawned by `serve_client_api_in_impl`. Held here so
-     /// that when the node tears down its client-events task (which owns this
-@@ -738,12 +762,13 @@ impl WebSocketProxy {
- 
-     /// Sets up a subscription notification channel and builds the `OpenRequest`.
-     ///
--    /// Returns `None` if the client has already disconnected (response channel
--    /// closed or missing). Returning `None` instead of an error prevents
--    /// transient disconnects from killing `client_fn` (#3479).
-+    /// Returns `None` if the client has already disconnected or its bounded
-+    /// response queue is full (slow reader). Returning `None` instead of an
-+    /// error prevents transient disconnects or slow readers from killing
-+    /// `client_fn` (#3479).
-     #[allow(clippy::too_many_arguments)]
-     fn setup_subscription(
--        &self,
-+        &mut self,
-         client_id: ClientId,
-         key: String,
-         req: Box<ClientRequest<'static>>,
-@@ -755,16 +780,27 @@ impl WebSocketProxy {
-         let (tx, rx) =
-             tokio::sync::mpsc::channel(crate::contract::SUBSCRIBER_NOTIFICATION_CHANNEL_SIZE);
-         let ch = self.response_channels.get(&client_id)?;
--        if ch
--            .send(HostCallbackResult::SubscriptionChannel {
--                key,
--                id: client_id,
--                callback: rx,
--            })
--            .is_err()
--        {
--            tracing::debug!(%client_id, "Client channel closed during subscription setup");
--            return None;
-+        match ch.tx.try_send(HostCallbackResult::SubscriptionChannel {
-+            key,
-+            id: client_id,
-+            callback: rx,
-+        }) {
-+            Ok(()) => {}
-+            Err(mpsc::error::TrySendError::Full(_)) => {
-+                tracing::warn!(
-+                    %client_id,
-+                    "Dropping slow WebSocket client: response queue full during subscription setup"
-+                );
-+                if let Some(entry) = self.response_channels.remove(&client_id) {
-+                    entry.evict();
-+                }
-+                return None;
-+            }
-+            Err(mpsc::error::TrySendError::Closed(_)) => {
-+                tracing::debug!(%client_id, "Client channel closed during subscription setup");
-+                self.response_channels.remove(&client_id);
-+                return None;
-+            }
-         }
-         Some(
-             OpenRequest::new(client_id, req)
-@@ -781,20 +817,26 @@ impl WebSocketProxy {
-         msg: ClientConnection,
-     ) -> Result<Option<OpenRequest<'_>>, ClientError> {
-         match msg {
--            ClientConnection::NewConnection { callbacks, .. } => {
-+            ClientConnection::NewConnection {
-+                callbacks, evict, ..
-+            } => {
-                 let cli_id = ClientId::next();
-                 if callbacks
--                    .send(HostCallbackResult::NewId { id: cli_id })
-+                    .try_send(HostCallbackResult::NewId { id: cli_id })
-                     .is_err()
-                 {
-+                    if let Some(tok) = evict {
-+                        tok.cancel();
-+                    }
-                     // Client disconnected before ID assignment -- normal under load (#3479).
-                     tracing::debug!(
-                         %cli_id,
--                      
-```
-
-**File**: `crates/core/src/server.rs` (modified, +17/-1)
-```diff
-@@ -68,12 +68,28 @@ impl ApiVersion {
++    if let Some((backup, e)) = first_err {
++        log_wrapper_event(
+             log_dir,
+             &format!(
+                 "CRITICAL: stopped update left no binary at {}; the previous one is at {}: {e}",
+                 exe_path.display(),
+                 backup.display()
+             ),
+-        ),
++        );
      }
  }
  
-+/// Capacity of the bounded per-connection response channel carrying
-+/// [`HostCallbackResult`]s from the node event loop to a client handler.
+```
+
+**File**: `crates/core/src/bin/commands/setup_wizard.rs` (modified, +651/-11)
+```diff
+@@ -17,21 +17,327 @@ pub mod installer;
+ // of only on Windows where this project's `cargo test` doesn't run.
+ pub mod ui;
+ 
++use freenet::simulation::{RealTime, TimeSource};
++use semver::Version;
++use std::io::Read;
++use std::path::{Path, PathBuf};
++use std::process::{Command, Stdio};
++use std::time::Duration;
++
++/// Maximum time to wait for an already-installed binary's `--version` probe
++/// before giving up and falling back to existing behavior.
++#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
++const VERSION_PROBE_TIMEOUT: Duration = Duration::from_secs(5);
++
++/// Maximum stdout bytes read from an installed binary's `--version` probe.
++#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
++const MAX_VERSION_PROBE_STDOUT: u64 = 64 * 1024;
++
++/// Poll interval while waiting for the `--version` probe child process to exit.
++#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
++const VERSION_PROBE_POLL_INTERVAL: Duration = Duration::from_millis(25);
++
++/// Maximum retries for transient Linux `ETXTBSY` when spawning a freshly
++/// written executable during version probing (matches `update.rs` / `service.rs`).
++#[cfg(unix)]
++#[allow(dead_code)]
++const VERSION_PROBE_ETXTBSY_MAX_RETRIES: u32 = 50;
++
++/// Base backoff between `ETXTBSY` spawn retries (jittered +-20%).
++#[cfg(unix)]
++#[allow(dead_code)]
++const VERSION_PROBE_ETXTBSY_RETRY_BASE: Duration = Duration::from_millis(20);
++
++/// Number of replacement attempts in `upgrade_installed_binary` to tolerate
++/// transient Windows AV or exiting-process file locks.
++#[cfg(target_os = "windows")]
++const UPGRADE_REPLACE_MAX_ATTEMPTS: usize = 3;
++
++/// Base backoff between Windows binary replacement retries (jittered +-20%).
++#[cfg(target_os = "windows")]
++const UPGRADE_REPLACE_RETRY_BASE: Duration = Duration::from_millis(500);
++
++/// Apply +-20% random jitter via [`freenet::config::GlobalRng`] to a retry
++/// backoff duration.
++#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
++fn jittered_retry_delay(base: Duration) -> Duration {
++    let factor = freenet::config::GlobalRng::random_range(0.8_f64..=1.2_f64);
++    base.mul_f64(factor)
++}
++
++/// Extract the executable path from a Windows `HKCU\...\Run\Freenet` value such
++/// as `"C:\Users\Alice\AppData\Local\Freenet\bin\freenet.exe" service run-wrapper`.
++#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
++pub(crate) fn parse_run_key_exe_path(raw: &str) -> Option<PathBuf> {
++    let trimmed = raw.trim();
++    if trimmed.is_empty() {
++        return None;
++    }
++    let exe_str = if let Some(after_quote) = trimmed.strip_prefix('"') {
++        let end = after_quote.find('"')?;
++        &after_quote[..end]
++    } else {
++        trimmed.split_whitespace().next()?
++    };
++    if exe_str.is_empty() {
++        None
++    } else {
++        Some(PathBuf::from(exe_str))
++    }
++}
++
++/// Resolve the canonical `%LOCALAPPDATA%\Freenet\bin\freenet.exe` upgrade
++/// target when running outside the install directory.
 +///
-+/// Sized at 1024 to absorb legitimate client startup bursts (for example,
-+/// `DEFAULT_PER_USER_OP_BURST = 500` where each subscribed/delegate request
-+/// enqueues both a `SubscriptionChannel` and a `Result`, totaling up to 1000
-+/// messages) while staying bounded below `ClientEventsCombinator`'s 2048-slot
-+/// channel. When full, the proxy evicts the stalled client via non-blocking
-+/// `try_send` rather than blocking the event loop.
-+pub(crate) const CLIENT_RESPONSE_CHANNEL_CAPACITY: usize = 1024;
-+
- #[derive(Debug)]
- #[allow(clippy::large_enum_variant)]
- pub(crate) enum ClientConnection {
-     NewConnection {
--        callbacks: tokio::sync::mpsc::UnboundedSender<HostCallbackResult>,
-+        callbacks: tokio::sync::mpsc::Sender<HostCallbackResult>,
-         assigned_token: Option<(AuthToken, ContractInstanceId)>,
-+        /// Optional cancellation signal cancelled by the proxy if this client
-+        /// is evicted (for example, a slow reader whose bounded response queue
-+        /// filled), so the connection task terminates immediately rather than
-+        /// waiting for buffered callbacks to drain.
-+        evict: Option<tokio_util::sync::CancellationToken>,
-     },
-     Request {
-         client_id: ClientId,
-```
-
-**File**: `crates/core/src/server/client_api.rs` (modified, +245/-19)
-```diff
-@@ -42,7 +42,7 @@ use super::{
- /// and notifications can never show on mobile (where the page-level
- /// `Notification` constructor is unsupported). `worker-src 'self'` is the
- /// minimal directive that permits the same-origin worker.
--const SHELL_PAGE_CSP: &str = "default-src 'none'; script-src 'unsafe-inline'; frame-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' ws: wss:; worker-src 'self'";
-+const SHELL_PAGE_CSP: &str = "default-src 'none'; script-src 'unsafe-inline'; frame-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' ws: wss:; worker-src 'self'; frame-ancestors 'none'";
- 
- /// The notification service worker, served at `/freenet-notify-sw.js`. See the
- /// file header for why a service worker is required: mobile browsers reject the
-@@ -290,7 +290,7 @@ fn insert_origin_contract_with_cap(
- pub struct HttpClientApi {
-     pub(crate) origin_contracts: OriginContractMap,
-     proxy_server_request: mpsc::Receiver<ClientConnection>,
--    response_channels: HashMap<ClientId, mpsc::UnboundedSender<HostCallbackResult>>,
-+    response_channels: HashMap<ClientId, mpsc::Sender<HostCallbackResult>>,
-     /// Per-node route to the executor for the hosted-mode export endpoint
-     /// (P3-live of #4381). Shared (same `Arc`) with the router's `Extension`;
-     /// the node fills it at startup via `set_op_manager`.
-@@ -1288,11 +1288,26 @@ impl ClientEventsProxy for HttpClientApi {
-                     ClientConnection::NewConnection {
-                         callbacks,
-                         assigned_token,
-+                        evict,
-                     } => {
-                         let cli_id = ClientId::next();
--                        callbacks
--                            .send(HostCallbackResult::NewId { id: cli_id })
--                            .map_err(|_e| ErrorKind::NodeUnavailable)?;
-+                        if callbacks
-+                            .try_send(HostCallbackResult::NewId { id: cli_id })
-+                            .is_err()
-+                        {
-+                            // HTTP client aborted before ID assignment. Skip registration
-+                            // and continue rather than returning an error, so transient
-+                            // aborts cannot trip `MAX_CONSECUTIVE_TRANSIENT_ERRORS` and
-+                            // terminate the HTTP proxy slot (#3479).
-+                            if let Some(tok) = evict {
-+                                tok.cancel();
-+                            }
-+                            tracing::debug!(
-+                                %cli_id,
-+                                "NewConnection callback closed or full -- HTTP client disconnected before ID assignment"
-+                            );
-+                            continue;
-+                        }
-                         if let Some((assigned_token, contract)) = assigned_token {
-                             let origin = OriginContract::new(contract, cli_id);
-                             insert_origin_contract(
-@@ -1361,11 +1376,23 @@ impl ClientEventsProxy for HttpClientApi {
-                     .map_err(|err| matches!(err.kind(), ErrorKind::Disconnect))
-                     .err()
-                     .unwrap_or(false);
--                if ch.send(HostCallbackResult::Result { id, result }).is_ok() && !should_rm {
--                    // still alive connection, keep it
--                    self.response_channels.insert(id, ch);
--                } else {
--                    tracing::info!("dropped connection to client #{id}");
-+                match ch.try_send(HostCallbackResult::Result { id, result }) {
-+                    Ok(()) if !should_rm => {
-+                        // still alive connection, keep it
-+                        self.response_channels.insert(id, ch);
-+                    }
-+                    Ok(()) => {
-+                        tracing::info!("dropped connection to client #{id}");
-+                    }
-+                    Err(tokio::sync::mpsc::error::TrySendError::Full(_)) => {
-+                        tracing::warn!(
-+                            client_id = %id,
-+                            "Dropping slow HTTP client whose response queue is full"
-+                        );
-+                    }
-+                    Err(tokio::sync::mpsc::error::TrySendError::Closed(_)) => {
-+                        tracing::info!("dropped connection to client #{id}");
-+                    }
-                 }
-             } else {
-                 tracing::warn!("client: {id} not found");
-@@ -1464,10 +1491,11 @@ mod tests {
-         const N: usize = 25;
-         let mut keep_open = vec![];
-         for _ in 0..N {
--            let (cb_tx, mut cb_rx) = mpsc::unbounded_channel();
-+            let (cb_tx, mut cb_rx) = mpsc::channel(4);
-             tx.send(ClientConnection::NewConnection {
-                 callbacks: cb_tx,
-                 assigned_token: None,
-+                evict: None,
-  
-```
-
-**File**: `crates/core/src/server/home_page.rs` (modified, +86/-4)
-```diff
-@@ -98,6 +98,29 @@ pub(super) const RABBIT_SVG_PATH: &str = concat!(
-     "C336.189 206.817 360.536 207.763 375.000 209.596",
- );
- 
-+/// Wrap a dashboard HTML page with anti-framing and MIME-sniffing headers so
-+/// the local/hosted status UI (including the secret import modal) cannot be
-+/// embedded in a cross-origin iframe.
-+fn dashboard_html_response(body: String) -> impl IntoResponse {
-+    (
-+        [
-+            (
-+                axum::http::header::X_FRAME_OPTIONS,
-+                axum::http::HeaderValue::from_static("DENY"),
-+            ),
-+            (
-+                axum::http::header::CONTENT_SECURITY_POLICY,
-+                axum::http::HeaderValue::from_static("frame-ancestors 'none'"),
-+            ),
-+            (
-+                axum::http::header::X_CONTENT_TYPE_OPTIONS,
-+                axum::http::HeaderValue::from_static("nosniff"),
-+            ),
-+        ],
-+        Html(body),
-+    )
++/// Returns `None` if already inside the install directory, if no canonical
++/// binary path is available, or if `HKCU\...\Run\Freenet` explicitly points to
++/// a different custom install path (so we never silently hijack or downgrade a
++/// custom installation).
++#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
++fn resolve_canonical_upgrade_target(
++    in_install_dir: bool,
++    canonical_exe: Option<&Path>,
++    registered_run_exe: Option<&Path>,
++    paths_eq: impl Fn(&Path, &Path) -> bool,
++) -> Option<PathBuf> {
++    if in_install_dir {
++        return None;
++    }
++    let canonical = canonical_exe?;
++    if let Some(registered) = registered_run_exe {
++        if !paths_eq(registered, canonical) {
++            return None;
++        }
++    }
++    Some(canonical.to_path_buf())
 +}
 +
- /// Handler for `GET /` — returns a self-contained HTML dashboard.
- ///
- /// The hosted-mode flag is read tolerantly: a composition without it is not a
-@@ -107,24 +130,24 @@ pub(super) async fn homepage(
-     hosted_mode: Option<axum::Extension<crate::server::HostedMode>>,
- ) -> impl IntoResponse {
-     let hosted = hosted_mode.is_some_and(|axum::Extension(h)| h.0);
--    Html(homepage_html_for(network_status::get_snapshot(), hosted))
-+    dashboard_html_response(homepage_html_for(network_status::get_snapshot(), hosted))
++/// Parse a semver version from `freenet --version` stdout.
++///
++/// Accepts the canonical `Freenet version: <semver> (...)` output via
++/// [`super::update::parse_reported_freenet_version`], and falls back to older
++/// single-line `freenet <semver>` clap output.
++#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
++fn parse_installed_version_output(stdout: &str) -> Option<Version> {
++    if let Some(version) = super::update::parse_reported_freenet_version(stdout) {
++        return Some(version);
++    }
++
++    let mut found: Option<Version> = None;
++    for line in stdout.lines() {
++        let trimmed = line.trim();
++        let Some(rest) = trimmed
++            .strip_prefix("freenet ")
++            .or_else(|| trimmed.strip_prefix("Freenet "))
++        else {
++            continue;
++        };
++        let Some(token) = rest.split_whitespace().next() else {
++            continue;
++        };
++        let version_str = super::auto_update::version_from_tag(token);
++        let Ok(ver) = Version::parse(version_str) else {
++            continue;
++        };
++        if found.is_some() {
++            return None;
++        }
++        found = Some(ver);
++    }
++    found
++}
++
++/// 
+```
+
+**File**: `crates/core/src/bin/commands/setup_wizard/detection.rs` (modified, +21/-2)
+```diff
+@@ -15,7 +15,7 @@ pub fn is_installed() -> bool {
  }
  
- /// Handler for `GET /peer/{address}` — returns a detail page for a single peer.
- pub(super) async fn peer_detail(Path(address): Path<String>) -> impl IntoResponse {
--    Html(peer_detail_html(&address))
-+    dashboard_html_response(peer_detail_html(&address))
+ /// Check if the current exe is in the canonical install directory.
+-fn is_in_install_dir() -> bool {
++pub fn is_in_install_dir() -> bool {
+     let current_exe = match std::env::current_exe() {
+         Ok(p) => p,
+         Err(_) => return false,
+@@ -36,6 +36,16 @@ fn is_in_install_dir() -> bool {
+     paths_equivalent(exe_dir, &install_dir)
  }
  
- /// Handler for `GET /routing` — the network-wide routing model page.
- pub(super) async fn routing() -> impl IntoResponse {
--    Html(routing_html())
-+    dashboard_html_response(routing_html())
++/// Return the executable path registered in `HKCU\...\Run\Freenet`, if present.
++pub fn registered_run_exe() -> Option<std::path::PathBuf> {
++    let raw = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER)
++        .open_subkey(r"Software\Microsoft\Windows\CurrentVersion\Run")
++        .ok()?
++        .get_value::<String, _>("Freenet")
++        .ok()?;
++    super::parse_run_key_exe_path(&raw)
++}
++
+ /// Check if Freenet autostart is registered (registry Run key or legacy scheduled task).
+ fn is_service_registered() -> bool {
+     // Check registry Run key (new mechanism)
+@@ -49,10 +59,14 @@ fn is_service_registered() -> bool {
+     }
+ 
+     // Fallback: check legacy scheduled task
++    use std::os::windows::process::CommandExt;
++    const CREATE_NO_WINDOW: u32 = 0x08000000;
+     std::process::Command::new("schtasks")
+         .args(["/query", "/tn", "Freenet"])
++        .stdin(std::process::Stdio::null())
+         .stdout(std::process::Stdio::null())
+         .stderr(std::process::Stdio::null())
++        .creation_flags(CREATE_NO_WINDOW)
+         .status()
+         .map(|s| s.success())
+         .unwrap_or(false)
+@@ -63,9 +77,14 @@ pub fn get_install_dir() -> Option<std::path::PathBuf> {
+     dirs::data_local_dir().map(|d| d.join("Freenet").join("bin"))
  }
  
- /// Per-contract detail page (#5369). Accepts either the full `ContractKey`
- /// encoding or the `ContractInstanceId`, because the dashboard's own cards key
- /// on different ones and an operator pasting either should land somewhere.
- pub(super) async fn contract_detail(Path(key): Path<String>) -> impl IntoResponse {
--    Html(contract_detail_html(&key))
-+    dashboard_html_response(contract_detail_html(&key))
++/// Get the canonical installed executable path: `%LOCALAPPDATA%\Freenet\bin\freenet.exe`
++pub fn get_installed_exe() -> Option<std::path::PathBuf> {
++    get_install_dir().map(|d| d.join("freenet.exe"))
++}
++
+ /// Compare two paths case-insensitively (Windows convention).
+ /// Attempts to canonicalize both paths first to resolve symlinks and `..\`.
+-fn paths_equivalent(a: &std::path::Path, b: &std::path::Path) -> bool {
++pub fn paths_equivalent(a: &std::path::Path, b: &std::path::Path) -> bool {
+     let a_canon = a.canonicalize().unwrap_or_else(|_| a.to_path_buf());
+     let b_canon = b.canonicalize().unwrap_or_else(|_| b.to_path_buf());
+ 
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +808/-42)
+```diff
+@@ -2351,7 +2351,7 @@ fn validate_extract_path(dest_dir: &Path, dest_dir_canonical: &Path, path: &Path
+ /// `freenet --version`, tolerating leading lines, an optional `v` prefix, and
+ /// trailing lines such as `Build timestamp: ...`. Rejects ambiguous output
+ /// containing multiple `Freenet version:` lines.
+-fn parse_reported_freenet_version(stdout: &str) -> Option<Version> {
++pub(crate) fn parse_reported_freenet_version(stdout: &str) -> Option<Version> {
+     let mut found: Option<Version> = None;
+     for line in stdout.lines() {
+         if let Some(rest) = line.trim_start().strip_prefix("Freenet version:") {
+@@ -3239,50 +3239,438 @@ fn ensure_service_file_updated(_binary_path: &Path, _quiet: bool) -> Result<()>
+     Ok(())
  }
  
- #[cfg(test)]
-@@ -6193,4 +6216,63 @@ mod tests {
-         let html = build_ban_list_card(&None);
-         assert!(html.is_empty());
+-/// Where [`replace_binary`] moves the binary it replaces before moving the new
+-/// one in. Between those two renames there is no binary at `dest`, so a
+-/// supervisor that kills `freenet update` there puts this one back (the run
+-/// wrapper's crash-loop update, #6152).
++/// Normalize a file's parent directory path, treating a bare relative filename's
++/// empty parent (`""`) as `"."`.
++fn normalized_parent(path: &Path) -> Result<&Path> {
++    let parent = path
++        .parent()
++        .context("Destination path has no parent directory")?;
++    if parent.as_os_str().is_empty() {
++        Ok(Path::new("."))
++    } else {
++        Ok(parent)
++    }
++}
++
++/// Compare file names using the platform's path-casing semantics (ASCII
++/// case-insensitive on Windows NTFS, exact on Unix).
++fn backup_name_eq(a: &str, b: &str) -> bool {
++    #[cfg(windows)]
++    {
++        a.eq_ignore_ascii_case(b)
++    }
++    #[cfg(not(windows))]
++    {
++        a == b
++    }
++}
++
++/// Strip a filename prefix using platform path-casing semantics.
++fn strip_backup_name_prefix<'a>(name: &'a str, prefix: &str) -> Option<&'a str> {
++    #[cfg(windows)]
++    {
++        if name.len() >= prefix.len()
++            && name.is_char_boundary(prefix.len())
++            && name[..prefix.len()].eq_ignore_ascii_case(prefix)
++        {
++            Some(&name[prefix.len()..])
++        } else {
++            None
++        }
++    }
++    #[cfg(not(windows))]
++    {
++        name.strip_prefix(prefix)
++    }
++}
++
++/// Returns true only when `path` definitely does not exist (`ErrorKind::NotFound`).
++///
++/// On Windows, a delete-pending file (`STATUS_DELETE_PENDING`) returns
++/// `PermissionDenied` from `symlink_metadata`, not `NotFound`; treating any
++/// error as "slot free" would pick an un-renamable delete-pending path.
++#[cfg_attr(unix, allow(dead_code))]
++fn path_is_free(path: &Path) -> bool {
++    matches!(fs::symlink_metadata(path), Err(e) if e.kind() == io::ErrorKind::NotFound)
++}
++
++/// Primary backup path used when a platform requires moving `dest` aside before
++/// installing the replacement (Windows). Between those two renames there is no
++/// binary at `dest`, so a supervisor that kills `freenet update` there puts the
++/// moved-aside binary back (the run wrapper's crash-loop update, #6152).
+ pub(crate) fn binary_backup_path(dest: &Path) -> PathBuf {
+     dest.with_extension("old")
+ }
+ 
+-fn replace_binary(new_binary: &Path, dest: &Path) -> Result<()> {
+-    let backup_path = binary_backup_path(dest);
+-    let parent_dir = dest
+-        .parent()
+-        .context("Destination path has no parent directory")?;
++/// Returns true if `candidate` is either the primary [`binary_backup_path`] for
++/// `dest` (`freenet.old`) or a rotated unique fallback backup
++/// (`freenet.old.<pid>` / `freenet.old.<pid>.<seq>`) in the same directory.
++pub(crate) fn is_binary_backup_file(dest: &Path, candidate: &Path) -> bool {
++    let Ok(dest_parent) = normalized_parent(dest) else {
++        return false;
++    };
++    let Ok(cand_parent) = normalized_parent(candidate) else {
++        return false;
++    };
++    if cand_parent != dest_parent {
++        return false;
++    }
++    let Some(dest_name) = dest.file_name().and_then(|n| n.to_str()) else {
++        return false;
++    };
++    let Some(cand_name) = candidate.file_name().and_then(|n| n.to_str()) else {
++        return false;
++    };
++    if backup_name_eq(cand_name, dest_name) {
++        return false;
++    }
++    let backup = binary_backup_path(dest);
++    let Some(base_name) = backup.file_name().and_then(|n| n.to_str()) else {
++        return false;
++    };
++    if backup_name_eq(cand_name, base_name) {
++        return true;
++    }
++    let Some(suffix) =
++        strip_backup_name_prefix(cand_name, base_name).and_then(|s| s.strip_prefix('.'))
++    else {
++        return false;
++    };
++    !suffix.is_empty()
++        && !suffix.starts_with('.')
++        && !suffix.ends_with('.')
++        && !suffix.contains("..")
++        && suffix.bytes().all(|b| b.is_ascii_digit() || b == b'.')
++}
++
++/// Find existing backup files for `dest` in priority order for crash recovery:
++/// newest modification time first, then rotated fallback backups
++/// (`freenet.old.<pid>*`) ahead of `freenet
+```
+
+---
+
+### Incident Patch 3: `5949d934` (2026-11-30)
+**Commit Message**: fix(core): harden request dedup, WASM caches, and AOF/log pruning (#6470)
+
+**File**: `crates/core/src/client_events.rs` (modified, +252/-6)
+```diff
+@@ -364,6 +364,11 @@ async fn report_op_init_error(
+         },
+     };
+ 
++    // Clean up request router BEFORE sending the error response so a client
++    // retrying immediately on receipt cannot coalesce onto this failed
++    // transaction and receive stale errors or hang (diagnostic report 8TSMXY).
++    op_manager.completed(tx);
++
+     let error_response = Err(error_kind.into());
+ 
+     if let Err(e) = op_manager.result_router_tx.try_send((tx, error_response)) {
+@@ -374,12 +379,61 @@ async fn report_op_init_error(
+              (channel full or closed)"
+         );
+     }
++}
+ 
+-    // Clean up request router so subsequent requests for the same resource
+-    // create a fresh operation instead of reusing this failed transaction.
+-    // Without this, the resource→transaction mapping persists and new clients
+-    // get stale cached errors indefinitely (see diagnostic report 8TSMXY).
+-    op_manager.completed(tx);
++/// RAII cleanup guard for a newly created `RequestRouter` entry.
++///
++/// Armed only when `route_request` returned `should_start_operation == true`
++/// (this caller owns the new transaction). If an intermediate fallible step
++/// such as `waiting_for_transaction_result` returns early with `?` or the task
++/// is dropped before the operation driver is spawned, dropping the guard calls
++/// `op_manager.completed(tx)` so the resource does not remain pinned in
++/// `RequestRouter::resource_to_transaction`.
++struct PendingRouteGuard<'a> {
++    op_manager: &'a OpManager,
++    tx: crate::message::Transaction,
++    armed: bool,
++}
++
++impl<'a> PendingRouteGuard<'a> {
++    fn new(op_manager: &'a OpManager, tx: crate::message::Transaction, armed: bool) -> Self {
++        Self {
++            op_manager,
++            tx,
++            armed,
++        }
++    }
++
++    fn disarm(&mut self) {
++        self.armed = false;
++    }
++}
++
++impl Drop for PendingRouteGuard<'_> {
++    fn drop(&mut self) {
++        if self.armed {
++            self.op_manager.completed(self.tx);
++            // Also publish a terminal error for any concurrent waiter that may
++            // have coalesced onto `self.tx` while we were suspended in
++            // `waiting_for_transaction_result` or before spawning the driver.
++            // On the `?` error path from `waiting_for_transaction_result`, our
++            // own client was never registered in SessionActor, so this cannot
++            // double-deliver to the originating client.
++            let err: HostResult = Err(ErrorKind::OperationError {
++                cause: std::borrow::Cow::Borrowed(
++                    "operation aborted before starting; retry request",
++                ),
++            }
++            .into());
++            if let Err(send_err) = self.op_manager.result_router_tx.try_send((self.tx, err)) {
++                tracing::debug!(
++                    tx = %self.tx,
++                    error = %send_err,
++                    "Failed to publish aborted-route error to result router"
++                );
++            }
++        }
++    }
+ }
+ 
+ /// Process client events.
+@@ -1070,6 +1124,16 @@ async fn process_open_request(
+                                     Error::Node(format!("Request routing failed: {}", e))
+                                 })?;
+ 
++                            // Guard the new dedup entry until start_client_update
++                            // takes ownership (or report_op_init_error cleans it up).
++                            // If waiting_for_transaction_result fails with `?` or this
++                            // future is cancelled, Drop removes the orphaned entry.
++                            let mut route_guard = PendingRouteGuard::new(
++                                &op_manager,
++                                transaction_id,
++                                should_start_operation,
++                            );
++
+                             // Always register this client for the result
+                             op_manager
+                                 .ch_outbound
+@@ -1114,8 +1178,19 @@ async fn process_open_request(
+                                 )
+                                 .await
+                                 {
+-                                    Ok(_) => {}
++                                    Ok(_) => {
++                                        // The spawned driver now owns calling
++                                        // `op_manager.completed(transaction_id)`.
++                                        route_guard.disarm();
++                                    }
+                                     Err(err) => {
++                                        // `report_op_init_error` calls
++                                        // `op_manager.completed(transaction_id)`
++                                        // before publishing the error. Disarm
++                                        // after it completes so a future
++                                        // suspension point inside it still has
+```
+
+**File**: `crates/core/src/node/request_router.rs` (modified, +111/-6)
+```diff
+@@ -394,8 +394,12 @@ impl RequestRouter {
+                 // No existing operation - create new transaction atomically
+                 let new_tx = self.create_transaction_for_request(&request);
+ 
+-                // Insert the resource -> transaction mapping
+-                entry.insert(new_tx);
++                // Keep the `resource_to_transaction` shard write lock held while
++                // inserting the reverse mapping and waiters list, matching
++                // `Entry::Occupied`'s lock order and closing the TOCTOU window
++                // where a racing caller could observe `new_tx` before
++                // `transaction_to_resource` is populated and treat it as completed.
++                let _entry_guard = entry.insert(new_tx);
+ 
+                 // Insert reverse mapping for O(1) cleanup
+                 self.state
+@@ -407,6 +411,8 @@ impl RequestRouter {
+                     .transaction_waiters
+                     .insert(new_tx, vec![(client_id, request_id)]);
+ 
++                drop(_entry_guard);
++
+                 info!(
+                     transaction = %new_tx,
+                     resource = ?resource,
+@@ -447,10 +453,23 @@ impl RequestRouter {
+     /// This method is idempotent - calling it multiple times for the same transaction
+     /// is safe and has no effect after the first call.
+     pub fn complete_operation(&self, tx: Transaction) {
+-        // Use reverse mapping for O(1) lookup instead of O(n) iteration
+-        if let Some((_, resource)) = self.state.transaction_to_resource.remove(&tx) {
+-            // Remove the resource -> transaction mapping
+-            self.state.resource_to_transaction.remove(&resource);
++        // Look up the resource via the reverse map first, then remove the
++        // forward mapping conditionally (`remove_if`) BEFORE deleting the
++        // reverse entry. Using `remove_if(..., *current_tx == tx)` ensures a
++        // delayed completion of an older transaction can never clobber a newer
++        // transaction's entry for the same resource, and removing the forward
++        // entry first closes the TOCTOU window with concurrent `route_request`.
++        let resource = self
++            .state
++            .transaction_to_resource
++            .get(&tx)
++            .map(|r| r.value().clone());
++
++        if let Some(resource) = resource {
++            self.state
++                .resource_to_transaction
++                .remove_if(&resource, |_, current_tx| *current_tx == tx);
++            self.state.transaction_to_resource.remove(&tx);
+ 
+             debug!(
+                 transaction = %tx,
+@@ -1272,4 +1291,90 @@ mod tests {
+             tx2
+         );
      }
 +
++    /// Completing an older transaction whose `resource_to_transaction` slot was
++    /// already overwritten by a newer transaction must NOT clobber the newer
++    /// transaction's mapping.
 +    #[tokio::test]
-+    async fn dashboard_html_routes_set_anti_framing_headers() {
-+        use axum::http::header::{
-+            CONTENT_SECURITY_POLICY, CONTENT_TYPE, X_CONTENT_TYPE_OPTIONS, X_FRAME_OPTIONS,
++    async fn complete_operation_does_not_clobber_newer_transaction_for_same_resource() {
++        let router = RequestRouter::new();
++        let instance_id = create_test_instance_id();
++
++        let (tx1, started1) = router
++            .route_request(DeduplicatedRequest::Get {
++                key: instance_id,
++                return_contract_code: true,
++                subscribe: false,
++                blocking_subscribe: false,
++                client_id: ClientId::next(),
++                request_id: RequestId::new(),
++            })
++            .await
++            .unwrap();
++        assert!(started1);
++
++        let resource = RequestResource::Get {
++            key: instance_id,
++            return_contract_code: true,
++            subscribe: false,
 +        };
 +
-+        let responses = [
-+            ("/", homepage(None).await.into_response()),
-+            (
-+                "/peer/127.0.0.1:31337",
-+                peer_detail(Path("127.0.0.1:31337".into()))
-+                    .await
-+                    .into_response(),
-+            ),
-+            ("/routing", routing().await.into_response()),
-+            (
-+                "/contract/test-key",
-+                contract_detail(Path("test-key".into()))
-+                    .await
-+                    .into_response(),
-+            ),
-+        ];
++        // Suppose a newer tx2 now owns `resource` in resource_to_transaction
++        // while tx1's reverse entry is still present when complete_operation(tx1)
++        // runs (for example, a racing replacement).
++        let tx2 = Transaction::new::<crate::operations::get::GetMsg>();
++        let client2 = ClientId::next();
++        let req2 = RequestId::new();
++        router
++            .state
++            .resource_to_transaction
++            .insert(resource.clone(), tx2);
++        router
++            .state
++            .transaction_to_resource
++            .insert(tx2, resource.clone());
++        router
++            .state
++            .transaction_waiters
++            .insert(tx2, vec![(client2, req2)]);
 +
-+        for (route, resp) in responses {
-+            assert_eq!(
-+                resp.headers()
-+                    .get(X_FRAME_OPTIONS)
-+                    .and_then(|v| v.to_str().ok()),
-+                Some("DENY"),
-+                "{route} must set X-Frame-Options: DENY"
-+            );
-+            let csp = resp
-+                .headers()
-+                .get(CONTENT_SECURITY_POLICY)
-+                .and_then(|v| v.to_str().ok())
-+                .unwrap_or("");
-+            assert!(
-+                csp.contains("frame-ancestors 'none'"),
-+                "{route} must set CSP frame-ancestors 'none' (got {csp:?})"
-+            );
-+            assert_eq!(
-+                resp.headers()
-+                    .get(X_CONTENT_TYPE_OPTIONS)
-+                    .and_then(|v| v.to_str().ok()),
-+                Some("nosniff"),
-+                "{route} must set X-Content-Type-Options: nosniff"
-+            );
-+            let ct = resp
-+                .headers()
-+                .get(CONTENT_TYPE)
-+                .and_then(|v| v.to_str().ok())
-+                .unwrap_or("");
-+            assert!(
-+                ct.starts_with("text/html"),
-+                "{route} must preserve text/html content-type (got {ct:?})"
-+            );
-+        }
-+    }
- }
++        router.complete_operation(tx1);
++
++        assert_eq!(
++            router
++                .state
++                .resource_to_transaction
++                .get(&resource)
++                .map(|r| *r),
++            Some(tx2),
++            "complete_operation(tx1) must not remove newer tx2 from resource_to_transaction"
++        );
++        assert!(
++            !router.state.transaction_to_resource.contains_key(&tx1),
++            "tx1 reverse entry must still be cleaned up"
++        );
++        assert!(
++            !router.state.transaction_waiters.contains_ke
 ```
 
-**File**: `crates/core/src/server/path_handlers.rs` (modified, +23/-15)
+**File**: `crates/core/src/operations/update/op_ctx_task.rs` (modified, +39/-8)
 ```diff
-@@ -1189,6 +1189,12 @@ impl Drop for DisconnectOnDrop {
+@@ -652,10 +652,16 @@ fn deliver_outcome(op_manager: &OpManager, client_tx: Transaction, outcome: Driv
+         );
+     }
+ 
++    // Clean up request router dedup, completed set, and live tx tracker BEFORE
++    // publishing the client result. Publishing first opens a race where a client
++    // receives UpdateResponse and immediately sends another UPDATE that coalesces
++    // onto the already-finished transaction and hangs forever.
++    op_manager.completed(client_tx);
++
+     match outcome {
+         DriverOutcome::Publish(result) => {
+             // send_client_result handles both result_router_tx.try_send AND
+-            // NodeEvent::TransactionCompleted — fixing the legacy bug where
++            // NodeEvent::TransactionCompleted, fixing the legacy bug where
+             // Path B (remote-target) skipped TransactionCompleted.
+             op_manager.send_client_result(client_tx, result);
+         }
+@@ -672,8 +678,6 @@ fn deliver_outcome(op_manager: &OpManager, client_tx: Transaction, outcome: Driv
+             op_manager.send_client_result(client_tx, synthesized);
+         }
+     }
+-    // Clean up: request router dedup, completed set, live tx tracker.
+-    op_manager.completed(client_tx);
+ }
+ 
+ // ── Relay UPDATE drivers (non-streaming) ─────────────────────────────────────
+@@ -3627,15 +3631,42 @@ mod tests {
+         );
+     }
+ 
+-    /// Guard: the driver must call `op_manager.completed(client_tx)` for
+-    /// request router dedup cleanup.
++    /// Guard: `deliver_outcome` must call `op_manager.completed(client_tx)`
++    /// BEFORE every `op_manager.send_client_result(...)` call so a client
++    /// receiving its UPDATE response cannot coalesce its next UPDATE onto the
++    /// finished tx. Uses `production_source` + `extract_fn_body` + statement-
++    /// position line scanning so comments or test text cannot satisfy the pin.
+     #[test]
+     fn driver_calls_completed() {
+-        let src = include_str!("op_ctx_task.rs");
++        let prod = production_source(include_str!("op_ctx_task.rs"));
++        let deliver_body = extract_fn_body(prod, "fn deliver_outcome(");
++        let mut completed_line = None;
++        let mut publish_lines = Vec::new();
++        for (idx, raw_line) in deliver_body.lines().enumerate() {
++            let line = raw_line.trim();
++            if line.starts_with("//") {
++                continue;
++            }
++            if line.starts_with("op_manager.completed(") {
++                completed_line.get_or_insert(idx);
++            }
++            if line.starts_with("op_manager.send_client_result(") {
++                publish_lines.push(idx);
++            }
++        }
++        let completed_line =
++            completed_line.expect("deliver_outcome must call op_manager.completed()");
+         assert!(
+-            src.contains("op_manager.completed("),
+-            "driver must call op_manager.completed() for cleanup"
++            !publish_lines.is_empty(),
++            "deliver_outcome must call op_manager.send_client_result()"
+         );
++        for publish_line in publish_lines {
++            assert!(
++                completed_line < publish_line,
++                "deliver_outcome must call op_manager.completed() (line {completed_line}) \
++                 before every op_manager.send_client_result() (line {publish_line})"
++            );
++        }
+     }
+ 
+     /// Guard: the driver must call `update_contract` to preserve all side
+```
+
+**File**: `crates/core/src/tracing/aof.rs` (modified, +205/-35)
+```diff
+@@ -133,6 +133,11 @@ pub(super) struct LogFile {
+     num_recs: usize,
+ }
+ 
++/// Upper bound for a single AOF event record payload (64 MiB). Prevents a
++/// corrupted 4-byte length header (up to `u32::MAX` = 4 GiB) from triggering
++/// an unbounded allocation before `read_exact` hits EOF.
++const MAX_AOF_RECORD_SIZE: u32 = 64 * 1024 * 1024;
++
+ impl LogFile {
+     pub async fn open<P: AsRef<Path>>(path: P) -> Result<Self, Error> {
+         let base_path = path.as_ref().to_path_buf();
+@@ -325,16 +330,21 @@ impl LogFile {
+                 Err(e) => return Err(e),
+                 Ok(_) => {}
+             }
+-            let length = DefaultEndian::read_u32(&header[..4]) as u64;
+-            let record_end = pos_before + EVENT_LOG_HEADER_SIZE as u64 + length;
+-            if record_end > total_len {
++            let length = DefaultEndian::read_u32(&header[..4]);
++            let record_end = pos_before
++                .checked_add(EVENT_LOG_HEADER_SIZE as u64)
++                .and_then(|v| v.checked_add(u64::from(length)));
++            let Some(record_end) = record_end
++                .filter(|&end| length > 0 && length <= MAX_AOF_RECORD_SIZE && end <= total_len)
++            else {
+                 tracing::warn!(
+                     file = %segment_path.display(),
+                     last_good = last_good_offset,
+-                    "partial record detected at end of segment; truncating to last complete record"
++                    length,
++                    "corrupt or partial record detected at end of segment; truncating to last complete record"
+                 );
+                 break;
+-            }
++            };
+             reader.seek(io::SeekFrom::Start(record_end)).await?;
+             last_good_offset = record_end;
+             num_records += 1;
+@@ -382,18 +392,16 @@ impl LogFile {
+             }
+             self.update_recs(self.num_writes);
+             self.num_writes = 0;
+-        }
+ 
+-        // Rotate when the active segment is full. We trim the on-disk record
+-        // window inside `rotate_segment`, after the new segment is opened, so
+-        // the active file is always non-null when persist_log returns.
+-        let active_full = self
+-            .segments
+-            .back()
+-            .map(|s| s.record_count >= self.max_records_per_segment)
+-            .unwrap_or(false);
+-        if active_full {
+-            if let Err(err) = self.rotate_segment().await {
++            // Rotate on batch-flush boundaries when the active segment is full.
++            // Gating rotation to batch flushes avoids a per-event sync_all +
++            // open retry storm if rotation fails persistently (e.g. disk full).
++            let active_full = self
++                .segments
++                .back()
++                .map(|s| s.record_count >= self.max_records_per_segment)
++                .unwrap_or(false);
++            if active_full && let Err(err) = self.rotate_segment().await {
+                 tracing::error!("Failed rotating event log segment: {err}");
+             }
+         }
+@@ -425,12 +433,15 @@ impl LogFile {
+             None => 0,
+         };
+ 
+-        if let Some(reader) = self.file.take() {
+-            let file = reader.into_inner();
+-            if let Err(e) = file.sync_all().await {
++        // Sync the active segment without detaching `self.file`, then open the
++        // new segment BEFORE swapping `self.file`. If opening the next segment
++        // fails (disk full, permission error, etc.), `self.file` stays wired
++        // to the previous segment so subsequent writes return cleanly rather
++        // than panicking on `None`.
++        if let Some(reader) = self.file.as_ref() {
++            if let Err(e) = reader.get_ref().sync_all().await {
+                 tracing::warn!(error = %e, "failed to fsync active segment before rotate");
+             }
+-            // Drop closes the file.
+         }
+ 
+         let next_path = Self::segment_path(&self.base_path, next_index);
+@@ -476,14 +487,9 @@ impl LogFile {
+     /// untouched legacy log) followed by every segment in age order.
+     pub async fn read_all_events(event_log_path: &Path) -> anyhow::Result<Vec<NetLogMessage>> {
+         let _guard = FILE_LOCK.lock().await;
+-        let new_records_ts = NEW_RECORDS_TS
++        let new_records_ts: Option<i64> = NEW_RECORDS_TS
+             .get()
+-            .map(|ts| {
+-                ts.duration_since(std::time::UNIX_EPOCH)
+-                    .expect("should be older than unix epoch")
+-                    .as_secs() as i64
+-            })
+-            .unwrap_or(0);
++            .map(|ts| chrono::DateTime::<chrono::Utc>::from(*ts).timestamp());
+ 
+         let indices = Self::scan_segment_indices(event_log_path)?;
+         let mut buffers: Vec<Vec<u8>> = Vec::new();
+@@ -527,7 +533,7 @@ impl LogFile {
+                 match bincode::deserialize::<NetLogMessage>(&buf) {
+                     Ok(record) => {
+                         let record_ts = record.datetime.time
+```
+
+**File**: `crates/core/src/tracing/tracer.rs` (modified, +82/-7)
+```diff
+@@ -250,6 +250,19 @@ fn parse_log_dir_max_bytes(raw: Option<&str>) -> u64 {
      }
  }
  
-+/// Capacity for one-shot internal HTTP helper callback channels
-+/// (`is_locally_known` and `ensure_contract_cached`). Each helper performs a
-+/// single `NewId` handshake followed by one `Result`, so 4 slots give ample
-+/// headroom while keeping the channel bounded.
-+const ONE_SHOT_CALLBACK_CAPACITY: usize = 4;
++/// Compute the age-retention cutoff safely even when the system clock is unset
++/// or near the platform's minimum `SystemTime` (for example, embedded devices
++/// or uninitialized Windows RTC before NTP sync). Returning `None` on
++/// underflow skips the age pass without panicking (and without clamping to a
++/// future timestamp like `UNIX_EPOCH` that would delete pre-epoch logs) while
++/// still letting the byte-cap pass bound log disk usage.
++fn retention_cutoff(
++    now: std::time::SystemTime,
++    retention: std::time::Duration,
++) -> Option<std::time::SystemTime> {
++    now.checked_sub(retention)
++}
 +
- /// Whether the local node already has `instance_id` in its contract store /
- /// hosting cache, or holds an active subscription to it.
+ /// Prune the log directory. The single pruning authority for the two
+ /// rolling appenders (see the `max_log_files` note in `init_tracer`).
  ///
-@@ -1241,11 +1247,12 @@ pub(super) async fn is_locally_known(
- ) -> bool {
-     use freenet_stdlib::client_api::{NodeDiagnosticsConfig, NodeQuery, QueryResponse};
+@@ -259,7 +272,7 @@ fn cleanup_old_logs(log_dir: &std::path::Path) {
+     use std::time::{Duration, SystemTime};
  
--    let (response_sender, mut response_recv) = mpsc::unbounded_channel();
-+    let (response_sender, mut response_recv) = mpsc::channel(ONE_SHOT_CALLBACK_CAPACITY);
-     if request_sender
-         .send(ClientConnection::NewConnection {
-             callbacks: response_sender,
-             assigned_token: None,
-+            evict: None,
-         })
-         .await
-         .is_err()
-@@ -1615,11 +1622,12 @@ pub(super) async fn ensure_contract_cached(
-     assigned_token: Option<(AuthToken, ContractInstanceId)>,
-     cache: &WebappCache,
- ) -> Result<(), WebSocketApiError> {
--    let (response_sender, mut response_recv) = mpsc::unbounded_channel();
-+    let (response_sender, mut response_recv) = mpsc::channel(ONE_SHOT_CALLBACK_CAPACITY);
-     request_sender
-         .send(ClientConnection::NewConnection {
-             callbacks: response_sender,
-             assigned_token,
-+            evict: None,
-         })
-         .await
-         .map_err(|err| WebSocketApiError::NodeError {
-@@ -4303,7 +4311,7 @@ mod tests {
-         let _callbacks = match new_conn {
-             ClientConnection::NewConnection { callbacks, .. } => {
-                 callbacks
--                    .send(HostCallbackResult::NewId {
-+                    .try_send(HostCallbackResult::NewId {
-                         id: crate::client_events::ClientId::next(),
-                     })
-                     .expect("callback receiver live for query NewId");
-@@ -4695,7 +4703,7 @@ mod tests {
+     let retention = Duration::from_secs(LOG_RETENTION_HOURS * 3600);
+-    let cutoff = SystemTime::now() - retention;
++    let cutoff = retention_cutoff(SystemTime::now(), retention);
+     let max_bytes = parse_log_dir_max_bytes(log_dir_max_bytes_env().as_deref());
+ 
+     let Ok(entries) = std::fs::read_dir(log_dir) else {
+@@ -393,7 +406,7 @@ fn live_file_indices(files: &[LogFile]) -> Vec<usize> {
+ /// the GC gains nothing and the node loses the rest of that hour's logs.
+ /// It would reintroduce precisely the bug this function exists to fix.
+ /// Do not add one.
+-fn prune_log_files(mut files: Vec<LogFile>, cutoff: std::time::SystemTime, max_bytes: u64) {
++fn prune_log_files(mut files: Vec<LogFile>, cutoff: Option<std::time::SystemTime>, max_bytes: u64) {
+     // Sorting is load-bearing, not cosmetic: `live_file_indices` reads
+     // the live file off the END of each family's run, and the size pass
+     // walks this order to delete oldest-first. `cleanup_old_logs` feeds
+@@ -416,11 +429,11 @@ fn prune_log_files(mut files: Vec<LogFile>, cutoff: std::time::SystemTime, max_b
+     // Computed once, on the full set, and honoured by both passes below.
+     let live = live_file_indices(&files);
+ 
+-    // Pass 1 — age.
++    // Pass 1: age (skipped when `cutoff` is `None`, e.g. clock underflow).
+     let mut retained: Vec<usize> = Vec::with_capacity(files.len());
+     let mut retained_bytes: u64 = 0;
+     for (idx, file) in files.iter().enumerate() {
+-        if !live.contains(&idx) && file.modified < cutoff {
++        if !live.contains(&idx) && cutoff.is_some_and(|c| file.modified < c) {
+             if let Err(e) = std::fs::remove_file(&file.path) {
+                 eprintln!(
+                     "Failed to remove old log file {}: {}",
+@@ -1630,10 +1643,9 @@ mod cleanup_tests {
+         }
+     }
+ 
+-    /// Run only the size pass, by giving the age pass a cutoff nothing
+-    /// can be older than.
++    /// Run only the size pass, by skipping the age pass (`cutoff = None`).
+     fn size_pass_only(files: Vec<LogFile>, max_bytes: u64) {
+-        prune_log_files(files, SystemTime::UNIX_EPOCH, max_bytes);
++        prune_log_files(files, None, max_bytes);
+     }
+ 
+     /// Regression for issue #4251: when log volume blows past the
+@@ -2453,4 +2465,67 @@ mod cleanup_tests {
+         assert!(!middle.exists(), "middle file must be pruned by the loop");
+         assert!(live.exists(), "live (newest) file must be preserved");
+     }
++
++    #[test]
++    fn retention_cutoff_does_not_panic_when_clock_is_near_unix_epoch() {
++        use super::{LOG_RETENTION_HOURS, retention_cutoff};
++
++        let retention = Duration::from_secs(LOG_RETENTION_HOURS * 3600);
++        let near_epoch = SystemTime::UNIX_EPOCH + Duration::from_secs(60);
++
++        // Must not panic when now < UNIX_EPOCH + retention or when subtraction
++        // underflows SystemTime's minimum representable timestamp.
++        let cutoff = retention_cutoff(near_epoch, retention);
++        assert!(cutoff.is_none_or(|c| c <= SystemTime::UNIX_EPOCH));
++        assert_eq!(
++            retention_cutoff(near_epoch, Duration::MAX),
++            None,
++            "underflowing subtraction must return None without panicking"
++        );
++
++        // Normal clock subtracts retention accurately.
++        let normal = SystemTime::UNIX_EPOCH + retention + Duration::from_secs(1234);
++        assert_eq!(
++            retention_cutoff(normal, retention),
++            Some(SystemTime::UNIX_EPOCH + Duration::from_secs(1234))
++        );
++
++        // Passing `None` (underflow) to prune_log_files skips the age pass
++        // even for pre-epoch files while still enforcing the byte cap.
++        let dir = tempfile::tempdir().unwrap();
++        let older = dir.path().join("freenet.1970-01-01-00.log");
++        let live = dir.path().join("freenet.1970-01-01-01.log");
++        let older_ts = SystemTime::UNIX_EPOCH
++            .checked_sub(Duration::from_secs(3600))
++            .unwrap_or(SystemTime::UNIX_EPOCH);
++        write_wi
+```
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_verdicts.rs` (modified, +214/-17)
+```diff
+@@ -33,15 +33,30 @@ const EVICTION_DIVISOR: usize = 64;
+ #[cfg(test)]
+ pub(crate) const VERDICT_ENTRY_MAX_BYTES: usize = 32
+     + std::mem::size_of::<Instant>()
+-    + std::mem::size_of::<CompileRefusal>()
++    + std::mem::size_of::<CachedVerdict>()
+     + super::compile_limits::MAX_DIAGNOSTIC_BYTES;
+ /// Most bytes the cache holds at its entry capacity.
+ #[cfg(test)]
+ pub(crate) const VERDICT_CACHE_MAX_BYTES: usize = VERDICT_CAPACITY * VERDICT_ENTRY_MAX_BYTES;
+ 
++/// Tolerance (1 MiB) when matching a cached `OverMemory` verdict against the
++/// current worker memory cap. Prevents routine ~4 KiB `RssAnon` fluctuations
++/// from missing the cache and re-spawning a compile worker on every repeat.
++#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
++pub(crate) const OVER_MEMORY_CAP_JITTER: u64 = 1 << 20;
++
++#[derive(Clone, Debug)]
++enum CachedVerdict {
++    Permanent(CompileRefusal),
++    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
++    OverMemory {
++        max_cap_bytes: u64,
++    },
++}
++
+ pub(crate) struct CompileVerdictCache {
+     time: DynTimeSource,
+-    entries: DashMap<[u8; 32], (CompileRefusal, Instant)>,
++    entries: DashMap<[u8; 32], (CachedVerdict, Instant)>,
+     ttl: Duration,
+     capacity: usize,
+     /// Digest of the limits this cache's entries were recorded under; part of
+@@ -96,42 +111,113 @@ impl CompileVerdictCache {
+         self.reported.insert(key)
+     }
+ 
+-    /// The remembered refusal for `hash`, if one is held and not expired.
++    /// The remembered permanent refusal for `hash`, if one is held and not expired.
+     pub(crate) fn get(&self, hash: &[u8; 32]) -> Option<CompileRefusal> {
+         let hash = &self.key(hash);
+         let now = self.time.now();
+-        let hit = self
+-            .entries
+-            .get(hash)
+-            .map(|e| (e.0.clone(), e.1))
+-            .filter(|(_, expires)| *expires > now);
+-        match hit {
+-            Some((refusal, _)) => Some(refusal),
+-            None => {
++        let entry = self.entries.get(hash).map(|e| (e.0.clone(), e.1));
++        match entry {
++            Some((CachedVerdict::Permanent(refusal), expires)) if expires > now => Some(refusal),
++            Some((CachedVerdict::OverMemory { .. }, expires)) if expires > now => None,
++            Some(_) => {
+                 // Drop an expired entry so it does not occupy capacity.
+                 self.entries
+                     .remove_if(hash, |_, (_, expires)| *expires <= now);
+                 None
+             }
++            None => None,
++        }
++    }
++
++    /// Whether `hash` has an unexpired `OverMemory` refusal covering `cap_bytes`.
++    ///
++    /// Monotone with jitter tolerance: a module that ran out of memory at
++    /// `max_cap_bytes` is also refused at any smaller cap and at any cap within
++    /// [`OVER_MEMORY_CAP_JITTER`] above `max_cap_bytes`. A genuinely larger cap
++    /// misses so the worker can re-judge under the extra headroom.
++    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
++    pub(crate) fn get_over_memory(
++        &self,
++        hash: &[u8; 32],
++        cap_bytes: u64,
++    ) -> Option<CompileRefusal> {
++        let hash = &self.key(hash);
++        let now = self.time.now();
++        let entry = self.entries.get(hash).map(|e| (e.0.clone(), e.1));
++        match entry {
++            Some((CachedVerdict::OverMemory { max_cap_bytes }, expires)) if expires > now => {
++                (cap_bytes <= max_cap_bytes.saturating_add(OVER_MEMORY_CAP_JITTER))
++                    .then_some(CompileRefusal::OverMemory)
++            }
++            Some((CachedVerdict::Permanent(refusal), expires)) if expires > now => Some(refusal),
++            Some(_) => {
++                self.entries
++                    .remove_if(hash, |_, (_, expires)| *expires <= now);
++                None
++            }
++            None => None,
+         }
+     }
+ 
+     /// Remember `refusal` for `hash`. Does not extend an existing live entry.
+     pub(crate) fn insert(&self, hash: [u8; 32], refusal: CompileRefusal) {
++        debug_assert!(
++            !matches!(refusal, CompileRefusal::OverMemory),
++            "use insert_over_memory for cap-dependent OverMemory refusals"
++        );
+         let hash = self.key(&hash);
+         let now = self.time.now();
+-        if self.entries.len() >= self.capacity {
++        if self.entries.len() >= self.capacity && !self.entries.contains_key(&hash) {
+             self.evict_oldest(now);
+         }
+         let expires = now + self.ttl;
+         self.entries
+             .entry(hash)
+             .and_modify(|e| {
+                 if e.1 <= now {
+-                    *e = (refusal.clone(), expires);
++                    *e = (CachedVerdict::Permanent(refusal.clone()), expires);
++                } else if matches!(e.0, CachedVerdict::OverMemory { .. }) {
++                    // Upgrade cap-dependent OverMemory to permanent refusal
++                    // without extending expiry.
++                    
+```
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/isolation.rs` (modified, +24/-22)
+```diff
+@@ -395,18 +395,15 @@ impl Isolation {
+         }
+     }
+ 
+-    /// The verdict cache key. A memory refusal depends on the cap the worker was
+-    /// granted (which follows the node's headroom), so its key includes the cap in
+-    /// bytes; every other refusal is independent of it.
+-    fn worker_key(&self, input_hash: &[u8; 32], cap: Option<u64>) -> [u8; 32] {
++    /// The verdict cache key for worker refusals. `OverMemory` verdicts track
++    /// their highest refused cap inside [`CompileVerdictCache`] directly so
++    /// small RSS fluctuations and smaller caps still hit the cache without
++    /// baking exact byte caps into the key hash.
++    fn worker_key(&self, input_hash: &[u8; 32]) -> [u8; 32] {
+         let mut h = blake3::Hasher::new();
+         h.update(b"compile-worker-verdict");
+         h.update(&self.0.caps_digest);
+         h.update(input_hash);
+-        if let Some(cap) = cap {
+-            h.update(b"data-cap");
+-            h.update(&cap.to_le_bytes());
+-        }
+         *h.finalize().as_bytes()
+     }
+ 
+@@ -476,17 +473,24 @@ impl Isolation {
+             self.start_dry_run(*input_hash, code);
+             return Ok(Ticket::none());
+         }
+-        let key = self.worker_key(input_hash, None);
++        let key = self.worker_key(input_hash);
+         if let Some(refusal) = verdicts.get(&key) {
+             inner.metrics.count_cached_refusal(&refusal);
+             return Err(WasmError::CompileRefused(refusal));
+         }
+-        // A remembered memory refusal at the cap this compile would get.
+-        if let Some(cap) = inner.budget.peek_worker_cap() {
+-            if let Some(refusal) = verdicts.get(&self.worker_key(input_hash, Some(cap))) {
+-                inner.metrics.count_cached_refusal(&refusal);
+-                return Err(WasmError::CompileRefused(refusal));
+-            }
++        // A remembered memory refusal covering the cap this compile would get
++        // (same cap, smaller cap, or within RSS jitter tolerance). When
++        // headroom is currently below `data_floor` (`peek_worker_cap` is None),
++        // check against `policy.data_ceiling` so a module already refused at
++        // the maximum grantable cap is served from cache immediately instead
++        // of blocking on the budget or tripping the global breaker.
++        let cap_hint = inner
++            .budget
++            .peek_worker_cap()
++            .unwrap_or(inner.policy.data_ceiling);
++        if let Some(refusal) = verdicts.get_over_memory(&key, cap_hint) {
++            inner.metrics.count_cached_refusal(&refusal);
++            return Err(WasmError::CompileRefused(refusal));
+         }
+         if self.in_backoff(input_hash) {
+             inner.metrics.count(Outcome::BackoffSkip);
+@@ -522,8 +526,7 @@ impl Isolation {
+             .record(inner.time.now().duration_since(wait_from).as_millis() as u64);
+ 
+         let caps = self.caps_for(&reservation);
+-        let memory_key = self.worker_key(input_hash, Some(caps.data_bytes));
+-        if let Some(refusal) = verdicts.get(&memory_key) {
++        if let Some(refusal) = verdicts.get_over_memory(&key, caps.data_bytes) {
+             drop(reservation);
+             inner.metrics.count_cached_refusal(&refusal);
+             return Err(WasmError::CompileRefused(refusal));
+@@ -543,12 +546,11 @@ impl Isolation {
+                     reason = %refusal,
+                     "compile check refused this module"
+                 );
+-                let key = if matches!(refusal, CompileRefusal::OverMemory) {
+-                    memory_key
++                if matches!(refusal, CompileRefusal::OverMemory) {
++                    verdicts.insert_over_memory(key, caps.data_bytes);
+                 } else {
+-                    key
+-                };
+-                verdicts.insert(key, refusal.clone());
++                    verdicts.insert(key, refusal.clone());
++                }
+                 Err(WasmError::CompileRefused(refusal))
+             }
+             Judged::Transient { message, .. } => Err(WasmError::Compile(message.into())),
+```
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/tests.rs` (modified, +42/-5)
+```diff
+@@ -959,13 +959,15 @@ mod process {
+         assert_eq!(i.backoff_len_for_tests(), 0);
+     }
+ 
+-    /// A refusal for memory is only valid at the cap it was made at.
++    /// A memory refusal covers the granted cap, smaller caps, and routine
++    /// 4 KiB RSS jitter, while a genuinely larger cap triggers a fresh judgement.
+     #[test]
+     fn a_memory_refusal_is_remembered_per_granted_cap() {
+-        let rss = Arc::new(std::sync::atomic::AtomicU64::new(0));
++        let rss = Arc::new(std::sync::atomic::AtomicU64::new(600 * MIB));
+         let rss2 = rss.clone();
+         let mut p = small_policy();
+         p.data_floor = 200 * MIB;
++        p.data_ceiling = 512 * MIB;
+         let (i, m) = iso_on(
+             CompileIsolationMode::Enforce,
+             false,
+@@ -989,10 +991,12 @@ mod process {
+                 "expected OverMemory"
+             );
          };
-         let callbacks = expect_fetch_pair_holding_callbacks(&mut rx, instance_id).await;
-         callbacks
--            .send(HostCallbackResult::Result {
-+            .try_send(HostCallbackResult::Result {
-                 id: crate::client_events::ClientId::next(),
-                 result: Ok(HostResponse::ContractResponse(ContractResponse::NotFound {
-                     instance_id,
-@@ -4775,7 +4783,7 @@ mod tests {
-         };
-         let callbacks = expect_fetch_pair_holding_callbacks(&mut rx, instance_id).await;
-         callbacks
--            .send(HostCallbackResult::Result {
-+            .try_send(HostCallbackResult::Result {
-                 id: crate::client_events::ClientId::next(),
-                 result: Ok(HostResponse::ContractResponse(
-                     ContractResponse::GetResponse {
-@@ -4882,7 +4890,7 @@ mod tests {
-              request must issue its own GET",
++        // First refusal at node_rss = 600 MiB (~321 MiB cap).
+         over(
+             i.admit(&hash(&code), &code, CodeKind::Contract, &v)
+                 .map(drop),
          );
-         callbacks
--            .send(HostCallbackResult::Result {
-+            .try_send(HostCallbackResult::Result {
-                 id: crate::client_events::ClientId::next(),
-                 result: Ok(HostResponse::ContractResponse(ContractResponse::NotFound {
-                     instance_id,
-@@ -5812,7 +5820,7 @@ mod tests {
-         };
-         let callbacks = expect_fetch_pair_holding_callbacks(&mut rx, instance_id).await;
-         callbacks
--            .send(HostCallbackResult::Result {
-+            .try_send(HostCallbackResult::Result {
-                 id: crate::client_events::ClientId::next(),
-                 result: Ok(HostResponse::ContractResponse(
-                     ContractResponse::GetResponse {
-@@ -6705,7 +6713,7 @@ mod tests {
-             other => panic!("local-known query must open with NewConnection, got: {other:?}"),
-         };
-         callbacks
--            .send(HostCallbackResult::NewId {
-+            .try_send(HostCallbackResult::NewId {
-                 id: crate::client_events::ClientId::next(),
-             })
-             .expect("callback receiver live for query NewId");
-@@ -6744,7 +6752,7 @@ mod tests {
-         let query_id = client_id;
-         // The reply rides the SAME `callbacks` sender the handler reads.
-         callbacks
--            .send(HostCallbackResult::Result {
-+            .try_send(HostCallbackResult::Result {
-                 id: query_id,
-                 result: Ok(HostResponse::QueryResponse(QueryResponse::NodeDiagnostics(
-                     build_reply(query_id),
-@@ -6822,7 +6830,7 @@ mod tests {
-     async fn expect_fetch_pair_holding_callbacks(
-         rx: &mut tokio::sync::mpsc::Receiver<ClientConnection>,
-         instance_id: ContractInstanceId,
--    ) -> tokio::sync::mpsc::UnboundedSender<HostCallbackResult> {
-+    ) -> tokio::sync::mpsc::Sender<HostCallbackResult> {
-         let new_conn = t
++        // Same cap hits the cache.
+         over(
+             i.admit(&hash(&code), &code, CodeKind::Contract, &v)
+                 .map(drop),
+@@ -1002,17 +1006,50 @@ mod process {
+             1,
+             "same cap: from the cache"
+         );
+-        // The node's memory moves, so the grant is smaller: a fresh judgement.
++        assert_eq!(count(&m, Outcome::CachedOverMemory), 1);
++        // Routine 4 KiB RSS drop (cap +4 KiB) still hits the cache.
++        rss.store(600 * MIB - 4096, std::sync::atomic::Ordering::SeqCst);
++        over(
++            i.admit(&hash(&code), &code, CodeKind::Contract, &v)
++                .map(drop),
++        );
++        assert_eq!(
++            count(&m, Outcome::OverMemory),
++            1,
++            "4 KiB RSS jitter must still hit the verdict cache"
++        );
++        assert_eq!(count(&m, Outcome::CachedOverMemory), 2);
++        // Higher RSS (smaller cap, ~221 MiB) still hits the cache.
+         rss.store(700 * MIB, std::sync::atomic::Ordering::SeqCst);
+         over(
+             i.admit(&hash(&code), &code, CodeKind::Contract, &v)
+                 .map(drop),
+         );
+         assert_eq!(
+             count(&m, Outcome::OverMemory),
+-            2,
+-            "another cap: asked again"
++            1,
++            "smaller cap cannot fix OverMemory and must hit the cache"
++        );
++        assert_eq!(count(&m, Outcome::CachedOverMemory), 3);
++        // Genuinely lower RSS (cap rises to data_ceiling = 512 MiB) triggers a fresh judgement.
++        rss.store(0, std::sync::atomic::Ordering::SeqCst);
++        over(
++            i.admit(&hash(&code), &code, CodeKind::Contract, &v)
++                .map(drop),
++        );
++        assert_eq!(count(&m, Outcome::OverMemory), 2, "larger cap: asked again");
++        assert_eq!(count(&m, Outcome::CachedOverMemory), 3);
++        // Once OverMemory is cached at data_ceiling (512 MiB), even if host
++        // headroom drops below data_floor (peek_worker_cap() == None), the
++        // cached refusal is served immediately without tripping the breaker.
++        rss.store(GIB, std::sync::atomic::Ordering::SeqCst);
++        over(
++            i.admit(&hash(&code), &code, CodeKind::Contract, &v)
++                .map(drop),
+         );
++        assert_eq!(count(&m, Outcome::OverMemory), 2);
++        assert_eq!(count(&m, Outcome::CachedOverMemory), 4);
++        assert_eq!(count(&m, Outcome::Busy), 0);
+     }
+ 
+     /// A worker that cannot install a limit it was asked for (here a hard limit
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6474** (2026-11-30): build: sync main to 0.2.169 after release (@sanity)
+- **PR #6473** (2026-11-30): chore(release): raise code-hash-first and Plumtree floors to 0.2.170 (@sanity)
+- **PR #6472** (2026-11-30): fix(updater): atomic Unix swap, Windows backup fallback, wizard upgrade (@sanity)
 - **PR #6471** (2026-11-30): perf(ops): add Plumtree eager/lazy broadcast tree pruning for UPDATE fan-out (@sanity)
+- **PR #6470** (2026-11-30): fix(core): harden request dedup, WASM caches, and AOF/log pruning (@sanity)
 - **PR #6469** (2026-11-30): fix(server): bound WS slow readers and add dashboard framing headers (@sanity)
-- **PR #6468** (2026-11-30): perf(ops): code-hash-first GET and PUT to avoid redundant WASM transfers (#5707) (@sanity)
-- **PR #6467** (2026-11-30): fix(core): bound rate limiter, origin_contracts, and bincode decoding (@sanity)
-- **PR #6466** (2026-11-30): test: keep two streamed-payload simulations large on the wire under zstd (@sanity)
-- **PR #6465** (2026-11-30): feat(bandwidth): live upload cap and transfer totals on local dashboard (@sanity)
 
 ---
 
@@ -2365,61 +3211,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): bound WS slow readers and add dashboard framing headers
+## X. build: sync main to 0.2.169 after release
 
 **RULE**:
-When implementing operations in `crates/core/src/client_events.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e3e9e8c`: server): bound WS slow readers and add dashboard framing headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec4703bd`: build: sync main to 0.2.169 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/client_events.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // `Authenticate` can still reach this dispatch from legacy/stdlib
-            // clients (unlike `Disconnect`, which the websocket layer
-            // intercepts and returns early on). Connection `auth_token` and
-            // `origin_contract` are bound once at WebSocket upgrade (never
-            // overwritten by an unverified in-band `Authenticate` frame), and
-            // no dispatch response is expected or awaited by the client. An
-            // earlier version of this catch-all folded `Authenticate` into the
-            // "unsupported" error path below, which broke stdlib clients older
-            // than freenet-stdlib#94 (any `Err` response rejects all in-flight
-            // requests on that connection). Keep this arm silent.
-    /// through without mutating connection identity; see the comment on the
-    /// that connection's in-flight requests -- so this one arm being wrong
-            "in-band Authenticate is a compatibility no-op (connection identity \
-             is bound at WebSocket upgrade); process_open_request must return \
-             Ok(None), not an error. Got: {result:?}"
+version = "0.3.331"
+version = "0.2.169"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            // `Authenticate` DOES reach this dispatch in production (unlike
-            // `Disconnect`, which the websocket layer intercepts and returns
-            // early on) — `websocket.rs` captures the token into
-            // `auth_token` at the connection level and then forwards the
-            // request through to here (see `websocket.rs` around the
-            // `if let ClientRequest::Authenticate { token } = &req` check,
-            // just before `request_sender.send(...)`). Its effect already
-            // happened; no dispatch response is expected or awaited by the
-            // client. An earlier version of this catch-all folded
-            // `Authenticate` into the "unsupported" error path below,
-            // which meant every authentication returned an error to the
-            // client — and against a stdlib client older than the fix in
-            // freenet-stdlib#94, any `Err` response rejects ALL of that
-            // connection's in-flight requests. Keep this arm silent.
-    /// through after capturing the token — see the comment on the
-    /// that connection's in-flight requests — so this one arm being wrong
-            "Authenticate's effect alr
+version = "0.3.330"
+version = "0.2.168"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e3e9e8c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec4703bd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

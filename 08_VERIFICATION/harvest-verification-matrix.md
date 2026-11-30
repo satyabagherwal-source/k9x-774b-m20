@@ -14695,3 +14695,5 @@
 | `CYCLE-20261130-K8OV` | `2026-11-30T17:56:02.431Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`0fe974c2...`) |
 | `CYCLE-20261130-KFYD` | `2026-11-30T17:56:11.845Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11406` | Yes (`f3642b2b...`) |
 | `CYCLE-20261130-KIUW` | `2026-11-30T17:56:15.608Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11388` | Yes (`057bf330...`) |
+| `CYCLE-20261130-XYG0` | `2026-11-30T18:06:42.336Z` | `google/gemma-4-31B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md` | Yes (`8e5ead32...`) |
+| `CYCLE-20261130-Y7X3` | `2026-11-30T18:06:54.615Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11407` | Yes (`9355f785...`) |

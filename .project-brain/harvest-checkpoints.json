@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T17:56:15.625Z",
+  "last_updated": "2026-11-30T18:06:54.632Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1640,14 +1640,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-31b-it",
-      "content_hash": "14425045483d3a054daf1675fd9915795b76d6ee2e7e4635289246a82595db13",
-      "verified_at": "2026-11-27T01:37:03.297Z",
+      "content_hash": "8e5ead32b212775ab2e3e0905e0c8446c9d1d23cd5c763a83fc1db554709197c",
+      "verified_at": "2026-11-30T18:06:42.353Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T01:37:03.297Z"
+      "last_updated": "2026-11-30T18:06:42.353Z"
     },
     "BAAI/bge-base-en-v1.5": {
       "repository": "BAAI/bge-base-en-v1.5",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "faaff62a898b12a7ad53f7e051841b6085e1cb28d4234a612f74c3ff2e5f26a6",
-      "verified_at": "2026-11-30T13:24:51.860Z",
+      "content_hash": "9355f7854fddb5807a8c84d20e35fe850388d30826a725625cd12db190220a22",
+      "verified_at": "2026-11-30T18:06:54.631Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T13:24:51.860Z"
+      "last_updated": "2026-11-30T18:06:54.631Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
