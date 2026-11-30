@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T01:11:41.681Z",
+  "last_updated": "2026-11-30T01:20:36.442Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "be42bba987b06c4fb569aea5a5d7340cd18be1ed8d430d7059bd66b920476faa",
+      "content_hash": "864c7dcd00dee4451cf1ad4532f9dec0f73a8034350e24e0891e3c2c271e838f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:08:38.232Z"
+      "persisted_at": "2026-11-30T01:20:36.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "25f74c11711eb2bb0c39b3b0d1396d82b3c277cd24bb57ef7a08f43e0bfd3893",
+      "content_hash": "b75db9fe973fc8e24986101ed5619cb7e1571de3a957167f17eaf19e7d22ef96",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T01:11:41.455Z"
+      "persisted_at": "2026-11-30T01:20:35.129Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5af8a07f2411f93dc8d90829ae771df6dbe1885578caed8e59ba61f799c66ff4",
+      "content_hash": "e8f9fb08828a74f17a6b8aef897267a4963ef6b7f93c58e729480bdbdf96dd91",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:11:41.681Z"
+      "persisted_at": "2026-11-30T01:20:35.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -279386,9 +279386,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8440e91b4da1c3dca2b92b084504573d217b37f7afa4721cf87995710a073c22",
+      "content_hash": "c246b9cd0796d5400acf5a920fac73ba3e59d3c25b4a54df0049d7f1d7a1e34c",
       "domain_letter": "A",
-      "persisted_at": "2026-11-30T00:08:37.923Z"
+      "persisted_at": "2026-11-30T01:20:36.246Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -286912,7 +286912,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
       "source_version": "hf-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "814a52a6ce1061a56cbaff2f707667e1e408e6a127ecda8fc9326fe16eb302ee",
+      "content_hash": "62ebf4d93ccd7d2284a4b79ac75838acbc93530904f8df965f722e46eec5283d",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md",
       "promoted_rules": [
@@ -286932,7 +286932,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T22:18:27.120Z",
+      "verified_at": "2026-11-30T01:20:22.150Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286949,9 +286949,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
       "source_version": "hf-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "0ae4d99db93a13cc086ac96f227a01268acea9e5ee6ffbbe4306132c78b11f4a",
+      "content_hash": "df521eed185164fa34e4d821aa0e84799c4a1556800c317ac9180d3181a59ffd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-18T10:08:39.404Z"
+      "persisted_at": "2026-11-30T01:20:22.655Z"
     },
     "rule-9063": {
       "learning_id": "rule-9063",
@@ -287063,9 +287063,9 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "044b8ef6b71b162a7b33bba243ab6dfbf5847b99d66a3938106137aba91b4373",
+      "content_hash": "3d67ef0b3880b28161ca9a3a313e03e6a3d2f8b0abd52272d9f92ebefd72e686",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T22:18:40.588Z"
+      "persisted_at": "2026-11-30T01:20:34.347Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -363157,13 +363157,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OMUS-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-02NH-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa78f243b50202a847460ac377f6d215e4d86c3bd7e522528ab37884e1de1278",
+      "content_hash": "01b4a23c68130966831d0a47f451295b4d9be12b13c6825f78cd57ce54503c38",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T01:11:41.239Z"
+      "persisted_at": "2026-11-30T01:20:34.928Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -376901,13 +376901,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FJC4-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-03I7-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a31fa6b19235a11a56a70733b3001b1276b710d2eb938dbd08a78cee6acfc1e2",
+      "content_hash": "0627b825ab99262c842602fa2034483b4a2fc6ae0aaf2d056d9591d0e8574086",
       "domain_letter": "A",
-      "persisted_at": "2026-11-30T00:08:37.540Z"
+      "persisted_at": "2026-11-30T01:20:36.031Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",

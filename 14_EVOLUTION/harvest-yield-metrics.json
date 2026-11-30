@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T01:11:33.732Z",
-  "total_cycles_completed": 13724,
-  "total_learnings_persisted": 13724,
+  "last_updated": "2026-11-30T01:20:22.425Z",
+  "total_cycles_completed": 13725,
+  "total_learnings_persisted": 13725,
   "total_rules_promoted": 12248,
   "history": [
-    {
-      "timestamp": "2026-11-29T05:10:47.993Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T05:19:28.366Z",
       "repository": "pyannote/speaker-diarization-3.1",
@@ -1403,6 +1396,13 @@
       "repository": "storybookjs/storybook",
       "learningId": "learn-github-storybookjs-storybook",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T01:20:22.425Z",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

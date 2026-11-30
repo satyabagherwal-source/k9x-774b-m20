@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T01:11:33.735Z",
+  "last_updated": "2026-11-30T01:20:22.428Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -81,14 +81,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "814a52a6ce1061a56cbaff2f707667e1e408e6a127ecda8fc9326fe16eb302ee",
-      "verified_at": "2026-11-29T22:18:27.449Z",
+      "content_hash": "62ebf4d93ccd7d2284a4b79ac75838acbc93530904f8df965f722e46eec5283d",
+      "verified_at": "2026-11-30T01:20:22.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T22:18:27.449Z"
+      "last_updated": "2026-11-30T01:20:22.427Z"
     },
     "cross-encoder/ms-marco-MiniLM-L6-v2": {
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",

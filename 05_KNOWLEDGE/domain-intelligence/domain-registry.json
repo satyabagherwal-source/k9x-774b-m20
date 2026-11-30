@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T01:11:41.455Z",
+  "last_updated": "2026-11-30T01:20:36.246Z",
   "total_records": 2989,
   "domains": {
     "A": {
@@ -9722,8 +9722,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "25f74c11711eb2bb0c39b3b0d1396d82b3c277cd24bb57ef7a08f43e0bfd3893",
-      "created_at": "2026-11-30T01:11:41.455Z"
+      "content_hash": "b75db9fe973fc8e24986101ed5619cb7e1571de3a957167f17eaf19e7d22ef96",
+      "created_at": "2026-11-30T01:20:35.129Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -27976,8 +27976,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8440e91b4da1c3dca2b92b084504573d217b37f7afa4721cf87995710a073c22",
-      "created_at": "2026-11-30T00:08:37.923Z"
+      "content_hash": "c246b9cd0796d5400acf5a920fac73ba3e59d3c25b4a54df0049d7f1d7a1e34c",
+      "created_at": "2026-11-30T01:20:36.246Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -29729,8 +29729,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-research-knowledge-intelligence-senten.md",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
-      "content_hash": "78831bd3fb6bd5b836c2ac04b5badb244c150e9be781f31f5b140c80fe58ad1c",
-      "created_at": "2026-11-29T22:18:27.701Z"
+      "content_hash": "df521eed185164fa34e4d821aa0e84799c4a1556800c317ac9180d3181a59ffd",
+      "created_at": "2026-11-30T01:20:22.655Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants",
@@ -29747,8 +29747,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-learnings-research-knowledge-intellige.md",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
-      "content_hash": "044b8ef6b71b162a7b33bba243ab6dfbf5847b99d66a3938106137aba91b4373",
-      "created_at": "2026-11-29T22:18:40.588Z"
+      "content_hash": "3d67ef0b3880b28161ca9a3a313e03e6a3d2f8b0abd52272d9f92ebefd72e686",
+      "created_at": "2026-11-30T01:20:34.347Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
