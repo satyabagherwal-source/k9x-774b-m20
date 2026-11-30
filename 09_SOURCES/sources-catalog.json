@@ -1075,8 +1075,8 @@
     "sourceUrl": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
     "sourceVersion": "hf-venastine-research-xing4.0-29b-a4b-gguf",
     "license": "Open-Source",
-    "contentHash": "f9058470b8df4203aefb271e2782ea45389979504026eee63a519b7546bd507e",
-    "lastHarvestedAt": "2026-11-26T22:38:47.743Z",
+    "contentHash": "0156847b7e4ed27c12808bc7854ef05c5ad9402375e1ace57f1f3b5ea970e591",
+    "lastHarvestedAt": "2026-11-30T15:18:45.557Z",
     "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf"
   },
   "hf-naiveai-naive-n0.5-flash": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "972a0bbc",
+    "sourceVersion": "ab1c43f9",
     "license": "Apache-2.0",
-    "contentHash": "bb0fc444b48f94d097005e10188cb6006aadb6a51207f1d7de907b8536672b9d",
-    "lastHarvestedAt": "2026-11-30T14:40:48.222Z",
+    "contentHash": "a2d50a0c9e1d7b7cd7d2d3b8463f9905b2fb3fba1e4951a9254cae48c8b19ddb",
+    "lastHarvestedAt": "2026-11-30T15:19:02.903Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "af75ded1",
+    "sourceVersion": "2bebbebc",
     "license": "BSD-3-Clause",
-    "contentHash": "5687858735615cb87469ad2ef4e560c9987f574335f258ef9e2f975f639db063",
-    "lastHarvestedAt": "2026-11-30T10:21:08.779Z",
+    "contentHash": "b89e00bf06a218e647f3aef4c611e391e41f8329cdd5164b9a62c901e36cf782",
+    "lastHarvestedAt": "2026-11-30T15:18:58.830Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -5213,10 +5213,10 @@
     "repository": "goss-org/goss",
     "platform": "github",
     "sourceUrl": "https://github.com/goss-org/goss",
-    "sourceVersion": "dcd065d9",
+    "sourceVersion": "4a57a5f9",
     "license": "Apache-2.0",
-    "contentHash": "1144e7f3e407024341eec1da2cbb1c493a084dc7a13118eb5875782339c92bf7",
-    "lastHarvestedAt": "2026-11-02T16:47:46.807Z",
+    "contentHash": "2fc344936d1f5b4f60eab9c846f84e2a76682edc6c570700eabef0e561217b3d",
+    "lastHarvestedAt": "2026-11-30T15:18:56.951Z",
     "learningId": "learn-github-goss-org-goss"
   },
   "starrocks-starrocks": {

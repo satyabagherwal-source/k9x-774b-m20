@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T15:09:33.577Z",
+  "last_updated": "2026-11-30T15:19:02.956Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1415,14 +1415,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "content_hash": "f9058470b8df4203aefb271e2782ea45389979504026eee63a519b7546bd507e",
-      "verified_at": "2026-11-26T22:38:47.756Z",
+      "content_hash": "0156847b7e4ed27c12808bc7854ef05c5ad9402375e1ace57f1f3b5ea970e591",
+      "verified_at": "2026-11-30T15:18:45.565Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T22:38:47.756Z"
+      "last_updated": "2026-11-30T15:18:45.565Z"
     },
     "NaiveAI/Naive-N0.5-Flash": {
       "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "bb0fc444b48f94d097005e10188cb6006aadb6a51207f1d7de907b8536672b9d",
-      "verified_at": "2026-11-30T14:40:48.230Z",
+      "content_hash": "a2d50a0c9e1d7b7cd7d2d3b8463f9905b2fb3fba1e4951a9254cae48c8b19ddb",
+      "verified_at": "2026-11-30T15:19:02.956Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T14:40:48.230Z"
+      "last_updated": "2026-11-30T15:19:02.956Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "5687858735615cb87469ad2ef4e560c9987f574335f258ef9e2f975f639db063",
-      "verified_at": "2026-11-30T10:21:08.789Z",
+      "content_hash": "b89e00bf06a218e647f3aef4c611e391e41f8329cdd5164b9a62c901e36cf782",
+      "verified_at": "2026-11-30T15:18:58.837Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T10:21:08.789Z"
+      "last_updated": "2026-11-30T15:18:58.837Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -7941,14 +7941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goss-org-goss",
-      "content_hash": "1144e7f3e407024341eec1da2cbb1c493a084dc7a13118eb5875782339c92bf7",
-      "verified_at": "2026-11-02T16:47:46.816Z",
+      "content_hash": "2fc344936d1f5b4f60eab9c846f84e2a76682edc6c570700eabef0e561217b3d",
+      "verified_at": "2026-11-30T15:18:56.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-02T16:47:46.816Z"
+      "last_updated": "2026-11-30T15:18:56.960Z"
     },
     "StarRocks/starrocks": {
       "repository": "StarRocks/starrocks",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T15:09:45.791Z",
+  "last_updated": "2026-11-30T15:19:09.209Z",
   "directives": [
     {
       "id": "CD-001",
@@ -84445,6 +84445,57 @@
       "source_repo": "rqlite-rqlite",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DE2F0E-update-readme-md.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-YGL8",
+      "directive_title": "build(deps): bump github/codeql-action from 4.39.1 to 4.39.3",
+      "source_repo": "goss-org-goss-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YGL8-build-deps-bump-github-codeql-action-from-4-39-1-to-4-39-3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YHEH",
+      "directive_title": "k8s-operator/sessionrecording/spdy: remove dead error check in test helper",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YHEH-k8s-operator-sessionrecording-spdy-remove-dead-error-check-in-test-helper.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-YCRX",
+      "directive_title": "NUC 178 Interpolated Lists and Objects as JSON",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "ab1c43f9",
+      "staged_file": "11_INBOX/candidate-directives/CD-YCRX-nuc-178-interpolated-lists-and-objects-as-json.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-2B81EB",
+      "directive_title": "build(deps): bump github/codeql-action from 4.39.1 to 4.39.3",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goss-org-goss",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2B81EB-build-deps-bump-github-codeql-action-fro.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-583417",
+      "directive_title": "k8s-operator/sessionrecording/spdy: remove dead error check in test helper",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-583417-k8s-operator-sessionrecording-spdy-remov.md",
       "staged_date": "2026-11-30"
     }
   ]

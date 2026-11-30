@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T15:09:46.080Z",
-  "total_records": 3009,
+  "last_updated": "2026-11-30T15:19:09.433Z",
+  "total_records": 3011,
   "domains": {
     "A": {
       "total": 29,
@@ -1320,7 +1320,7 @@
       ]
     },
     "G": {
-      "total": 509,
+      "total": 511,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1830,7 +1830,9 @@
         "domain_intelligence-architecture-intelligence-fallow-rs-fallow-core-invariants",
         "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-spree-spree-core-invariants",
-        "domain_intelligence-architecture-intelligence-spree-spree-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-spree-spree-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-goss-org-goss-core-invariants",
+        "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants"
       ]
     },
     "H": {
@@ -8896,8 +8898,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "4a04abd84c048a56647b5839bb2201b6e57bc2ec83e31cf2ed20416f17ed56d0",
-      "created_at": "2026-11-30T10:21:09.412Z"
+      "content_hash": "39c8d8ac618ad8fbc31bac525e9a51f13ab80661c8e877eda6d382774b7db0cc",
+      "created_at": "2026-11-30T15:18:59.307Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -13923,8 +13925,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "839d591c8aa940bbfbcd3871ee53af8ba4ee38d2763acfcb052935b7d0f72091",
-      "created_at": "2026-11-30T10:25:05.510Z"
+      "content_hash": "76e5c656160ae15aca519fbefd40f2e016d799367f99462eaa3f9ee8237875f8",
+      "created_at": "2026-11-30T15:19:09.433Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -15236,8 +15238,8 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-research-knowledge-intelligence-venas.md",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "2b9007b08f8d6e52ef71a4f6f6a15be0514d89b1e9730fc4249b3ada0fef44e2",
-      "created_at": "2026-11-26T22:38:47.980Z"
+      "content_hash": "98c26b159da8fa6bf230c423d29851a7817edd1ae9728f2b9b4a83ee4ef8a370",
+      "created_at": "2026-11-30T15:18:45.807Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants",
@@ -15296,8 +15298,8 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "bae6d41fbe849d026fd3e2258212ce8c213b5144e32a8c87c3c9fb578121d2e6",
-      "created_at": "2026-11-26T22:39:07.195Z"
+      "content_hash": "a1d24f98eb20e5750faa5933f53a3f1b18fe296066c66accbfd8348862ea5a99",
+      "created_at": "2026-11-30T15:19:06.815Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -16772,8 +16774,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "607871ca42e58d3e233536f8c67a0029ef7a43f32af16c9e331edef2bdaa85de",
-      "created_at": "2026-11-30T10:56:34.127Z"
+      "content_hash": "601107cd05becd09b94e4079dcbd892db8163ea11df52736f15ba817a6754923",
+      "created_at": "2026-11-30T15:19:03.432Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -51415,6 +51417,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-30T14:41:21.482Z"
+    },
+    "domain_intelligence-architecture-intelligence-goss-org-goss-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-goss-org-goss-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: goss-org/goss Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-architecture-intelligence-goss-org-goss-core-invariants.md",
+      "repository": "goss-org/goss",
+      "content_hash": "46e62915abfd0ccc44312cc59666ddf737f36ff4116475b02cec9d2a2f5634ba",
+      "created_at": "2026-11-30T15:18:57.476Z"
+    },
+    "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: goss-org-goss-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-learnings-architecture-intelligence-goss-org-goss-learnings-core-i.md",
+      "repository": "goss-org-goss-learnings",
+      "content_hash": "f968d9ec4b44df4407bb511f9d8fd9855f48781d06384b6a7916762bec1b945f",
+      "created_at": "2026-11-30T15:19:08.382Z"
     }
   }
 }

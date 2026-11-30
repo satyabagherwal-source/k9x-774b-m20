@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T15:09:45.386Z",
+  "updated_at": "2026-11-30T15:19:07.832Z",
   "stats": {
-    "total_discovered": 11760,
-    "approved_pending_harvest": 11160,
+    "total_discovered": 11768,
+    "approved_pending_harvest": 11168,
     "harvested_count": 0,
     "rejected_count": 600,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11192,
+      "COMMUNITY_AND_EXPERT": 11200,
       "OFFICIAL_DOCUMENTATION": 321,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -254549,6 +254549,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
         "fileName": "rqlite-rqlite-learnings.md"
+      }
+    },
+    "SRC-2AB960F08B30": {
+      "id": "SRC-2AB960F08B30",
+      "url": "https://github.com/goss-org/goss",
+      "title": "https://github.com/goss-org/goss",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T15:19:07.123Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
+        "fileName": "goss-org-goss-learnings.md"
+      }
+    },
+    "SRC-5CC47ADDFBD7": {
+      "id": "SRC-5CC47ADDFBD7",
+      "url": "https://golang.org/pkg/os/exec",
+      "title": "https://golang.org/pkg/os/exec",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T15:19:07.208Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
+        "fileName": "goss-org-goss-learnings.md"
+      }
+    },
+    "SRC-6B78BDF6CD67": {
+      "id": "SRC-6B78BDF6CD67",
+      "url": "https://github.com/goss-org/goss/releases/download/v0.4.10/goss-linux-arm64.sha256",
+      "title": "https://github.com/goss-org/goss/releases/download/v0.4.10/goss-linux-arm64.sha256",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T15:19:07.292Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
+        "fileName": "goss-org-goss-learnings.md"
+      }
+    },
+    "SRC-CB41E2C22F82": {
+      "id": "SRC-CB41E2C22F82",
+      "url": "https://github.com/goss-org/goss/releases/download/v0.4.10/goss_0.4.10_SHA256SUMS",
+      "title": "https://github.com/goss-org/goss/releases/download/v0.4.10/goss_0.4.10_SHA256SUMS",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T15:19:07.376Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
+        "fileName": "goss-org-goss-learnings.md"
+      }
+    },
+    "SRC-6397BAC133F2": {
+      "id": "SRC-6397BAC133F2",
+      "url": "https://github.com/github/codeql-action/compare/v4.39.1...v4.39.3",
+      "title": "https://github.com/github/codeql-action/compare/v4.39.1...v4.39.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T15:19:07.583Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
+        "fileName": "goss-org-goss-learnings.md"
+      }
+    },
+    "SRC-47CD49D12A5C": {
+      "id": "SRC-47CD49D12A5C",
+      "url": "https://github.com/zensical/zensical",
+      "title": "https://github.com/zensical/zensical",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T15:19:07.663Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
+        "fileName": "goss-org-goss-learnings.md"
+      }
+    },
+    "SRC-DA4D2014AE97": {
+      "id": "SRC-DA4D2014AE97",
+      "url": "https://github.com/zensical/zensical/releases",
+      "title": "https://github.com/zensical/zensical/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T15:19:07.749Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
+        "fileName": "goss-org-goss-learnings.md"
+      }
+    },
+    "SRC-A228C27FC2EC": {
+      "id": "SRC-A228C27FC2EC",
+      "url": "https://github.com/zensical/zensical/compare/v0.0.73...v0.1.3",
+      "title": "https://github.com/zensical/zensical/compare/v0.0.73...v0.1.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T15:19:07.832Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
+        "fileName": "goss-org-goss-learnings.md"
       }
     }
   }

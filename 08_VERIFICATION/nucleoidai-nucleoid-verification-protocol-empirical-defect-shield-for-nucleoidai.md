@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "39087039",
+  "source_version": "ab1c43f9",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T11:42:16.165Z",
+  "timestamp": "2026-11-30T15:19:03.216Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `39087039`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T11:42:16.165Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `ab1c43f9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T15:19:03.216Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `39087039`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `ab1c43f9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T11:42:14.189Z  
+> **Harvest Timestamp**: 2026-11-30T15:19:02.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1720,139 +1720,328 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a043ebf` (2026-11-30)
-**Commit Message**: Clear build caches after single-proposal NUC rounds
+### Incident Patch 1: `ab1c43f9` (2026-11-30)
+**Commit Message**: NUC 178 Interpolated Lists and Objects as JSON
 
-A single-proposal /nuc-proposal round, including one that /arc-purposal
-requests, now ends by deleting the Cargo target directories the session
-created (each marked by CACHEDIR.TAG), without asking, right after its
-outcome commit is pushed. It keeps the primary checkout's target, other
-sessions' build output, worktrees, baselines, reports, receipts and
-strategy checkpoints, and a Blocked or paused NUC's caches. Continuous
-cycles are unchanged.
+Accepted under the user-requested basis of the automatic acceptance rule,
+as a single-proposal request: every hard criterion passes. The
+independent evaluation's overall policy decision is Rejected, only because
+the core gate flags spec-0910 and spec-0911, the reserved-TypeError pins
+the user accepted moving (invalid_legacy_case and changed_assertions on
+each). As a user-requested single proposal in Runtime features, with
+runtime applicability new_feature, which the evaluator verified, the
+token comparison was skipped (single_proposal). Usefulness is unscored
+(missing_rubric), and strategy learning is not configured.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8gHSDA6hN36KaTo41t
+In NUC 177's f-strings and quoted string templates, an interpolated
+list, object or instance renders as compact JSON, as JSON.stringify writes
+it, with Nucleoid's number text:
+f'Object grid {$Object.grid} contains more than one color' reads
+Object grid [[2,2],[2,3]] contains more than one color.
+- Strings inside are JSON strings, and instances render id first, then
+  their properties in stored order.
+- undefined, functions and classes are null in a list and left out of an
+  object; NaN and the infinities are null, and -0
 
-**File**: `.claude/CLAUDE.md` (modified, +1/-1)
+**File**: `README.md` (modified, +25/-2)
 ```diff
-@@ -17,7 +17,7 @@ not a replacement for the policies it links to.
- | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
- | [documents.instructions.md](rules/documents.instructions.md) | Authoritative specification, executable documents, the W3C EBNF grammars `docs/nucleoid.ebnf` and `arc/arc.ebnf`, and dataset synchronization |
- | [versions.instructions.md](rules/versions.instructions.md) | Human-owned version numbers; no AI version changes |
--| [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, and `NUC <number> <Title>` outcome commit messages |
-+| [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
- | [rust-improvement.instructions.md](rules/rust-improvement.instructions.md) | Focused Rust improvements and the required post-change agent |
- | [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
+@@ -3406,10 +3406,33 @@ mug.tag
+   literals keep their behavior.
+ - Both class-level rules follow every change: a new price and a new
+   currency reach the tag and the label of every item. A list or an object
+-  interpolated in the new forms raises a `TypeError`, and `\$` writes a
+-  dollar sign. See the
++  interpolated in the new forms renders as JSON, as the next section shows,
++  and `\$` writes a dollar sign. See the
+   [root contract](nucleoid.spec.md#f-strings-and-string-templates).
  
++## Interpolated lists and objects as JSON
++
++**JSON interpolations show a board's grid in its summary**
++
++```nuc
++class Board(grid):
++    this.grid = grid
++$Board.summary = f"Board {$Board.grid} has {$Board.grid.length} rows"
++board = Board([[0, 1], [1, 0]])
++assert: board.summary, "Board [[0,1],[1,0]] has 2 rows"
++board.grid.push([1, 1])
++board.summary
++# return: "Board [[0,1],[1,0],[1,1]] has 3 rows"
++```
++
++- [NUC 178](docs/nuc-0178.md) renders a list, an object or an instance
++  interpolated in an f-string or a string template as compact JSON, as
++  JavaScript's `JSON.stringify` writes it, so the rows of a grid keep their
++  brackets. Template literals keep rendering a list as `0,1,1,0`.
++- The summary follows the grid in place: pushing a row reaches it at once,
++  as any read of the grid would. See the
++  [root contract](nucleoid.spec.md#interpolated-lists-and-objects-as-json).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep a help desk's ticket board aligned**
 ```
 
-**File**: `.claude/rules/proposals.instructions.md` (modified, +18/-1)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +36/-30)
 ```diff
-@@ -483,7 +483,9 @@ proposal/evaluation pair.
- `/nuc-proposal` defaults to continuous mode for open-ended requests. A request
- for one specific NUC, concrete feature, or particular revision uses
- single-proposal mode: finish its preparation, independent evaluation, and
--outcome recording, then stop unless the user explicitly requests continuation.
-+outcome recording,
-+[clear the session's build caches](#clear-build-caches-after-a-single-round-caller-only),
-+then stop unless the user explicitly requests continuation.
- Follow the [execution-mode rule](../skills/nuc-proposal/SKILL.md#choose-execution-mode-caller-only),
- including through `/nuc-evaluate`. Do not run the token non-regression gate
- for a single-proposal request: that means skipping token comparison,
-@@ -516,3 +518,18 @@ a user stop.
- This is an agent-session policy for Claude Code and Copilot, not a filesystem
- watcher or GitHub Actions trigger. Do not claim that an edit outside an agent
- session launched an agent.
-+
-+## Clear build caches after a single round (caller only)
-+
-+A single-proposal round, including one that `/arc-purposal` requests, ends by
-+clearing the Cargo build caches the session used, without asking the user,
-+who authorizes it in advance. Right after the round's outcome commit is
-+pushed, the caller deletes every Cargo target directory the session created,
-+each marked by its `CACHEDIR.TAG`, and reports each one with the space it
-+freed. It keeps the primary checkout's `target`, other sessions' build output,
-+anything still in use, the caches of a Blocked or paused NUC, and everything
-+that is not build output, such as worktrees, baselines, reports, receipts and
-+strategy checkpoints. Continuous cycles do not clear caches under this rule.
-+The
-+[nuc-proposal skill](../skills/nuc-proposal/SKILL.md#clear-build-caches-after-a-single-round-caller-only)
-+has the steps.
+@@ -907,34 +907,40 @@
+ {"id":"spec-0907","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+ {"id":"spec-0908","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
+ {"id":"spec-0909","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
+-{"id":"spec-0910","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\ntry:\n    f\"tags: {tags}\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate a list\"))\n\ntry:\n    \"point: $point\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate an object\"))\n\ntry:\n    f\"box: {box}\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate an object\"))\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
+-{"id":"spec-0911","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${[total]}\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate a list\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
++{"id":"spec-0910","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
++{"id":"spec-0911","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
+ {"id":"spec-0912","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\${x}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\${eur}\"], 2)","return":null}
+-{"id":"spec-0913","description":"Nucleoid pads strings with Python's and Ruby's rjust and ljust","code":"orders = [\"7\", \"42\", \"305\"]\nnumbers = orders.map(order -> order.rjust(4, \"0\"))\nitem = \"tea\"\nwidth = 8\nrow = item.ljust(width, \".\") + \"|\"\nassert(numbers, [\"0007\", \"0042\", \"0305\"])\nassert(row, \"tea.....|\")\norders.push(\"1234\")\nitem = \"honey\"\nwidth = 7\nassert(numbers, [\"0007\", \"0042\", \"0305\", \"1234\"])\nassert(row, \"honey..|\")\nassert([\"ab\".rjust(7, \"xy\"), \"ab\".ljust(7, \"xy\"), \"5\".rjust(3), \"long\".ljust(2)], [\"xyxyxab\", \"abxyxyx\", \"  5\", \"long\"])\nrow","return":"\"honey..|\""}
+-{"id":"spec-0914","description":"Nucleoid pads strings with C#'s PadLeft and PadRight","code":"name = \"Zoë\"\ncode = \"7\"\ncell = name.PadRight(6, \"·\") + code.PadLeft(3, \"0\")\nassert(cell, \"Zoë···007\")\nname = \"Ana\"\ncode = \"12\"\nassert(cell, \"Ana···012\")\nassert([\"😀\".PadLeft(3), \"añejo\".PadRight(7, \"*\"), \"x\".PadLeft(4, \"😀é\")], [\"  😀\", \"añejo**\", \"😀é😀x\"])\nmark = String.fromCharCode(101, 769)\nassert([mark.PadLeft(3, \"-\"), mark.PadLeft(3, \"-\").length], [\"-\" + mark, 3])\ncell.length","return":"9"}
+-{"id":"spec-0915","description":"Nucleoid keeps padding aliases live in class level rules","code":"class Room(floor, number):\n  
 ```
 
-**File**: `.claude/skills/nuc-evaluate/SKILL.md` (modified, +3/-1)
+**File**: `dataset/nucleoid.synth.177.jsonl` (modified, +3/-3)
 ```diff
-@@ -331,7 +331,9 @@ the caller owns retaining that checkpoint (or old head for a legitimate skip).
- The caller preserves the proposal request's
- [execution mode](../nuc-proposal/SKILL.md#choose-execution-mode-caller-only).
- A single-proposal request does not enter a continuous cycle: finish its normal
--evaluation and outcome recording, then stop without starting another proposal
-+evaluation and outcome recording,
-+[clear the session's build caches](../nuc-proposal/SKILL.md#clear-build-caches-after-a-single-round-caller-only),
-+then stop without starting another proposal
- or running the token non-regression gate (token comparison). Independent
- behavior/integrity, accepted-corpus baseline, compatibility, and development
- checks still apply.
+@@ -6,8 +6,8 @@
+ {"id":"synth-177-0006","description":"Class-level rules keep f-strings live for every instance","code":"class Tag(code, qty):\n    this.code = code\n    this.qty = qty\n$Tag.label = f\"[{$Tag.code}] x{$Tag.qty}\"\na = Tag(\"A1\", 2)\nb = Tag(\"B7\", 5)\nassert(a.label, \"[A1] x2\")\na.qty = 3\n[a.label, b.label]","return":"[\"[A1] x3\",\"[B7] x5\"]"}
+ {"id":"synth-177-0007","description":"String templates in class-level rules follow the properties they read","code":"class Pet(name, kind):\n    this.name = name\n    this.kind = kind\n$Pet.intro = \"${$Pet.name} the ${$Pet.kind}\"\nrex = Pet(\"Rex\", \"dog\")\nassert(rex.intro, \"Rex the dog\")\nrex.kind = \"wolf\"\nrex.intro","return":"\"Rex the wolf\""}
+ {"id":"synth-177-0008","description":"A value snapshot inside an f-string keeps the value it read","code":"rate = 5\nquote = f\"was {rate.value}, now {rate}\"\nassert(quote, \"was 5, now 5\")\nrate = 8\nquote","return":"\"was 5, now 8\""}
+-{"id":"synth-177-0009","description":"Interpolating a list in an f-string raises TypeError while a join renders it","code":"tags = [\"red\", \"blue\"]\ntry:\n    f\"tags: {tags}\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate a list\"))\nf\"tags: {tags.join(', ')}\"","return":"\"tags: red, blue\""}
+-{"id":"synth-177-0010","description":"An instance interpolated in a string template raises TypeError","code":"class Box\nbox = Box()\nbox.size = 3\ntry:\n    \"box: $box\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate an object\"))\n\"box size: ${box.size}\"","return":"\"box size: 3\""}
+-{"id":"synth-177-0011","description":"A failed update through an interpolation rolls back","code":"count = 1\nlabel = f\"count {count}\"\ntry:\n    count = 2\n    broken = \"${[count]}\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate a list\"))\n[count, label]","return":"[1,\"count 1\"]"}
++{"id":"synth-177-0009","description":"Interpolating a list in an f-string renders it as JSON while a join renders it as text","code":"tags = [\"red\", \"blue\"]\nassert(f\"tags: {tags}\", 'tags: [\"red\",\"blue\"]')\nf\"tags: {tags.join(', ')}\"","return":"\"tags: red, blue\""}
++{"id":"synth-177-0010","description":"An instance interpolated in a string template renders as JSON","code":"class Box\nbox = Box()\nbox.size = 3\nassert(\"box: $box\", 'box: {\"id\":\"box\",\"size\":3}')\n\"box size: ${box.size}\"","return":"\"box size: 3\""}
++{"id":"synth-177-0011","description":"A failed update through an interpolation rolls back","code":"count = 1\nlabel = f\"count {count}\"\ntry:\n    count = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n[count, label]","return":"[1,\"count 1\"]"}
+ {"id":"synth-177-0012","description":"Parameter defaults keep the text of a quoted string","code":"def sign(text = \"$none\") => text\nassert(sign(\"ok\"), \"ok\")\n[sign(), f\"{sign()}!\"]","return":"[\"$none\",\"$none!\"]"}
+ {"id":"synth-177-0013","description":"Grouping lets one f-string interpolation hold a conditional","code":"n = 3\nlabel = f\"{(n if n > 2 else 0)} {n > 2 ? 'boxes' : 'box'}\"\nassert(label, \"3 boxes\")\nn = 1\nlabel","return":"\"0 box\""}
 ```
 
-**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +32/-2)
+**File**: `dataset/nucleoid.synth.178.jsonl` (added, +14/-0)
 ```diff
-@@ -64,6 +64,10 @@ repeats it:
-    `NUC <number> <Title>`, that holds the final proposal along with its code
-    changes when it is accepted, and push it right after, under the
-    [outcome commit rule](#name-outcome-commits-caller-only).
-+8. **Clear the build caches.** In single-proposal mode, once that push
-+   succeeds, delete the Cargo build output the session created, without
-+   asking, under the
-+   [cache rule](#clear-build-caches-after-a-single-round-caller-only).
+@@ -0,0 +1,14 @@
++{"id":"synth-178-0001","description":"An f-string shows a grid's rows as JSON where a template literal flattens them","code":"grid = [[2, 2], [2, 3]]\nassert(`Object grid ${grid}`, \"Object grid 2,2,2,3\")\nf'Object grid {grid} contains more than one color'","return":"\"Object grid [[2,2],[2,3]] contains more than one color\""}
++{"id":"synth-178-0002","description":"A string template renders an object literal with its keys in their own order","code":"point = {y: 2, x: 1}\nassert(\"$point\", '{\"y\":2,\"x\":1}')\n\"at ${ {x: point.x, y: point.y} }\"","return":"\"at {\\\"x\\\":1,\\\"y\\\":2}\""}
++{"id":"synth-178-0003","description":"An interpolated instance renders as JSON with its id first","code":"class Player(name, score):\n    this.name = name\n    this.score = score\nana = Player(\"Ana\", 7)\nana.team = \"red\"\nassert(f\"{ana}\", '{\"id\":\"ana\",\"name\":\"Ana\",\"score\":7,\"team\":\"red\"}')\nf\"{ana.name} has {ana.score}\"","return":"\"Ana has 7\""}
++{"id":"synth-178-0004","description":"Strings inside interpolated JSON keep JSON's quotes and escapes","code":"lines = [\"a \\\"b\\\"\", \"c\\nd\"]\nassert(f\"{lines}\", '[\"a \\\\\"b\\\\\"\",\"c\\\\nd\"]')\nlines.length","return":"2"}
++{"id":"synth-178-0005","description":"Undefined values and functions become null in a JSON list and leave a JSON object","code":"def twice(x) => x * 2\nblank = {}\nassert(f\"{[blank.none, twice, 1]}\", '[null,null,1]')\nf\"{ {a: blank.none, f: twice, b: 2} }\"","return":"\"{\\\"b\\\":2}\""}
++{"id":"synth-178-0006","description":"Non-finite numbers render as null and negative zero as zero in interpolated JSON","code":"ratios = [1 / 0, 0 / 0, -0, 0.5]\nassert(f\"{ratios}\", '[null,null,0,0.5]')\nf\"{ratios.length} ratios\"","return":"\"4 ratios\""}
++{"id":"synth-178-0007","description":"Dates render as their toJSON text and regular expressions as empty objects in interpolated JSON","code":"log = {at: Date(0), rule: /x+/}\nassert(f\"{log}\", '{\"at\":\"1970-01-01T00:00:00.000Z\",\"rule\":{}}')\nf\"{log.rule}\"","return":"\"/x+/\""}
++{"id":"synth-178-0008","description":"An f-string over a list follows the items pushed to it","code":"queue = [\"a\"]\nshown = f\"queue: {queue}\"\nqueue.push(\"b\")\nassert(shown, 'queue: [\"a\",\"b\"]')\nqueue.length","return":"2"}
++{"id":"synth-178-0009","description":"A string template over an instance follows its property changes","code":"class Lamp(on):\n    this.on = on\nlamp = Lamp(false)\nstate = \"lamp: $lamp\"\nlamp.on = true\nassert(state, 'lamp: {\"id\":\"lamp\",\"on\":true}')\nlamp.on","return":"true"}
++{"id":"synth-178-0010","description":"A JSON interpolation of a class population follows new instances","code":"class Task(title):\n    this.title = title\nfirst = Task(\"plan\")\nboard = f\"{Task.list().map(task -> task.title)} of {Task.length}\"\nsecond = Task(\"build\")\nassert(board, '[\"plan\",\"build\"] of 2')\nTask.length","return":"2"}
++{"id":"synth-178-0011","description":"A class-level rule renders its instance as JSON without the property it declares","code":"class Cell(color):\n    this.color = color\n$Cell.json = f\"{$Cell}\"\ncell = Cell(3)\nassert(cell.json, '{\"id\":\"cell\",\"color\":3}')\ncell.color = 4\ncell.json","return":"\"{\\\"id\\\":\\\"cell\\\",\\\"color\\\":4}\""}
++{"id":"synth-178-0012","description":"An instance that holds itself raises TypeError in an f-string","code":"class Link\nnode = Link()\nnode.next = node\ntry:\n    f\"{node}\"\ncatch error:\n    assert(error, TypeError(\"Converting circular structure to JSON\"))\nf\"{[node.next == node]}\"","return":"\"[true]\""}
++{"id":"synth-178-0013","description":"A template literal keeps rendering a nested list as text beside an f-string","code":"xs = [1, [2, 3]]\nassert(`${xs}`, \"1,2,3\")\nf\"{xs}\"","return":"\"[1,[2,3]]\""}
++{"id":"synth-178-0014","description":"A failed JSON interpolation rolls back its statement","code":"class Node\na = Node()\na.me = a\ncount = 1\ntry:\n    count = 2\n    text = f\"{a}\"\ncatch error:\n    assert(error, TypeError(\"Converting circular structure to JSON\"))\ncount","return":"1"}
+```
+
+**File**: `docs/README.md` (modified, +40/-4)
+```diff
+@@ -793,8 +793,8 @@ url = `http://${host}:${port}`
+   ignoring those tokens.
+ - Interpolations stay live as template interpolations do, in assignments,
+   conditions and class-level rules. Values render as in templates, except
+-  that a list raises `TypeError("Cannot interpolate a list")` and an object
+-  or instance raises `TypeError("Cannot interpolate an object")`.
++  that a list, an object or an instance renders as JSON; see
++  [Interpolated lists and objects as JSON](#interpolated-lists-and-objects-as-json-nuc-178).
+ - Parameter and enum defaults and object keys keep a quoted string's text:
+   `{"$a": 1}` has the key `$a`.
  
- - Pull again right before each commit and each push. When a pull brings in
-   the drafted number, keep the other session's NUC and renumber the draft to
-@@ -169,8 +173,9 @@ Every task that works on an allocated NUC, in either mode, keeps it claimed:
- `/nuc-proposal` defaults to continuous mode for open-ended proposal requests.
- If the user requests one specific NUC by number or path, one concrete feature,
- or a particular revision, use single-proposal mode instead. Complete that
--proposal's preparation, independent evaluation, and outcome recording, then
--stop; do not select or start another proposal unless the user explicitly
-+proposal's preparation, independent evaluation, and outcome recording,
-+[clear the session's build caches](#clear-build-caches-after-a-single-round-caller-only),
-+then stop; do not select or start another proposal unless the user explicitly
- requests continuation.
+@@ -810,6 +810,42 @@ note = "$first has ${count * 2} points"
  
- Preserve this mode through evaluation, including coordination through
-@@ -525,6 +530,31 @@ commit, and verify its file list. Preserve existing accepted NUC text and
- unrelated staged and unstaged work. Proposal and evaluation agents must not
- perform this caller-owned commit.
+ Full detail: [NUC 177](nuc-0177.md).
  
-+## Clear build caches after a single round (caller only)
++### Interpolated lists and objects as JSON (NUC 178)
 +
-+A single-proposal round, including one that `/arc-purposal` requests, ends by
-+clearing the Cargo build caches the session used. The user authorizes this in
-+advance, so do it without asking.
++- In an f-string or a quoted string template, an interpolated list, object
++  or instance renders as compact JSON, as JavaScript's `JSON.stringify`
++  writes it: `f"{[[2, 2], [2, 3]]}"` is `"[[2,2],[2,3]]"`. Template
++  literals keep rendering `2,2,2,3` and `[object o]`, and every other value
++  renders as before, so a string interpolates its text without quotes.
++- Inside the JSON, numbers read as in templates, `2` and not `2.0`, strings
++  are JSON strings with `JSON.stringify`'s escapes, and an object keeps its
++  own key order. An instance renders `id` first, then its properties in the
++  order they were first stored.
++- `undefined`, functions and classes are `null` in a list and left out of an
++  object, NaN and the infinities are `null`, `-0` is `0`, a date is the
++  string of its `toJSON()` and a regular expression is `{}`.
++- The string reads every entry it shows, as an object spread does, so a
++  pushed item or a changed, added or deleted property reaches it. A
++  declaration's rendering leaves out the property it assigns.
++- An object that contains itself raises
++  `TypeError("Converting circular structure to JSON")`, and lists and
++  objects nested more than 192 deep raise
++  `TypeError("Maximum expression depth exceeded")`.
 +
-+- **When:** right after the round's outcome commit is pushed, or once another
-+  session has taken the NUC over or recorded its outcome first. A Blocked or
-+  paused NUC keeps its caches, since resuming it continues from them.
-+- **What to clear:** every Cargo target directory the session created, marked
-+  by the `CACHEDIR.TAG` that Cargo writes at its root: those of the
-+  candidate, baseline, proposer, improver, evaluator, probe and integration
-+  builds, in the session workspace or in the session's worktrees. Clear each
-+  one only when no build or process still uses it.
-+- **What to keep:** the primary checkout's `target`, which other sessions
-+  share and whose binaries the REPL and the ARC solver use; other sessions'
-+  build output; everything that is not build output, such as worktrees and
-+  their sources (a rejected candidate stays isolated there), baselines,
-+  reports, receipts, rubrics, assessments and strategy checkpoints; and the
-+  Cargo registry and the toolchains.
-+- **Report:** list each cleared directory with the space it freed, and any
-+  that could not be cleared, in the final report.
++```
++grid = [[2, 2], [2, 3]]
++item = {name: "pen", tags: ["blue"]}
++message = f"Object grid {grid} contains more than one color"
++summary = "Item: $item"
++```
 +
-+Continuous cycles do not clear caches under this rule.
++- `message` is `"Object grid [[2,2],[2,3]] contains more than one color"`
++  and `summary` is `'Item: {"name":"pen","tags":["blue"]}'`. After
++  `item.tags.push("red")`, `summary` is
++  `'Item: {"name":"pen","tags":["blue","red"]}'`.
 +
- ## Continue with the next NUC (caller only)
++Full detail: [NUC 178](nuc-0178.md).
++
+ ### Object-property shorthand (candidate)
  
- This section applies only in continuous mode. A single-proposal request stops
+ - In this isolated [Draft NUC 17](nuc-0017.md) candidate, an ordinary identifier
+@@ -6658,8 +6694,8 @@ Messages are exact and are part of the observable behaviour of the language.
+ | A `repeat` loop whose count converts to more than 100,000, `Infinity` included, raised before the first iteration | `Repeat count is too large` |
+ | A range bound `start..<end` or `start..=end` that is defined but not an integer number from `-9007199254740991` to `9007199254740991`, including `null`, a string, a boolean, a list, NaN, an infinity or a fraction | `Range bounds must be integers` |
+ | A range of more than 100,000 integers, raised before any item is built | `Range is too large` |
+-| Interpolating a list in an f-string or a quoted string template | `Cannot interpolate a list` |
+-| Interpolating an object, an instance included, in an f-string or a quoted string template | `Cannot interpolate an object` |
++| A circular list or object in an f-string or a quoted string template, such as an instance that holds itself | `Converting circular structure to JSON` |
++| A list or object in an f-string or a quoted string template nested inside 192 other lists and objects | `Maximum expression depth exceeded` |
+ | A repeated constructor binding, including positional plus named | `Duplicate constructor argument '<name>' for <class>` |
+ | A positional constructor argument following a label | `Positional constructor argument after named arguments for <class>` |
+ | A label targeting a rest formal | `Rest parameter '<name>' cannot be a named constructor argument for <class>` |
+```
+
+**File**: `docs/examples.md` (modified, +20/-0)
+```diff
+@@ -4903,6 +4903,26 @@ report
+   [NUC 177](nuc-0177.md) and the
+   [root contract](../nucleoid.spec.md#f-strings-and-string-templates).
+ 
++## Interpolated lists and objects as JSON
++
++**JSON interpolations keep a stock report live**
++
++```nuc
++stock = {apples: 3, pears: 0}
++report = f"Stock: {stock}"
++assert: report, 'Stock: {"apples":3,"pears":0}'
++stock.pears = 5
++stock.plums = 2
++report
++# return: "Stock: {\"apples\":3,\"pears\":5,\"plums\":2}"
++```
++
++- `{stock}` renders the object as compact JSON, its keys in their own
++  order, as JavaScript's `JSON.stringify` writes it.
++- The report reads every entry it shows, so a changed count and a new
++  fruit reach it at once. See [NUC 178](nuc-0178.md) and the
++  [root contract](../nucleoid.spec.md#interpolated-lists-and-objects-as-json).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep every order's receipt line aligned**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -120,7 +120,7 @@ Created: 31-Jul-2026
+ | [171](nuc-0171.md) | Reusable Compiled Programs | Accepted |
+ | [172](nuc-0172.md) | Predicate Population Removal | Accepted |
+ | [173](nuc-0173.md) | Atomic Compiled Program Batches | Draft |
+-| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Draft |
++| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
+ 
+ ### Utility enhancement
+ 
+@@ -411,7 +411,7 @@ Created: 31-Jul-2026
+ | [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
+ | [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
+ | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Accepted |
+-| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Draft |
++| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Accepted |
+ | [179](nuc-0179.md) | Transitive Property Paths | Standards Track | Reasoning enhancement | Draft |
+ 
+ ## Copyright
+```
+
+**File**: `docs/nuc-0178.md` (modified, +867/-11)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 178
+ Title: Interpolated Lists and Objects as JSON
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 30-Nov-2026
+@@ -21,13 +21,19 @@ Created: 30-Nov-2026
+   - Inside the JSON, numbers use Nucleoid's number text (`2`, not `2.0`),
+     strings are JSON strings with their quotes and escapes, and `true`,
+     `false` and `null` read as JSON's. Lists and objects nest, and an
+-    instance renders its properties as an object does.
++    instance renders its properties as an object does, `id` first, in the
++    order `for key, value of` visits them.
+   - Every other value at the top of an interpolation renders as it does
+     now; a string still interpolates its text without quotes.
+-  - The values JSON cannot hold, such as `undefined`, functions, classes,
+-    dates, regular expressions and non-finite numbers, and values that
+-    contain themselves, follow `JSON.stringify` where it applies; the
+-    proposer settles and documents each one.
++  - The values JSON cannot hold follow `JSON.stringify`: `undefined`,
++    functions and classes are `null` in a list and left out of an object,
++    NaN and the infinities are `null`, `-0` is `0`, a date is the string of
++    its `toJSON()` and a regular expression is `{}`. An object that contains
++    itself raises `TypeError("Converting circular structure to JSON")`, and
++    lists and objects nested more than 192 deep raise
++    `TypeError("Maximum expression depth exceeded")`.
++  - The string reads what it shows, as an object spread reads what it
++    copies, so it follows pushes, property changes and populations.
+ - Only values that NUC 177 reserved change. There, a list, object or
+   instance interpolated in the new forms raises `TypeError`, reserved for
+   this proposal, so no accepted output changes. Backtick template literals
+@@ -46,7 +52,15 @@ Created: 30-Nov-2026
+   case identity. The rollback case and its record fail through another
+   interpolation instead, such as an undefined name, and this NUC lists every
+   changed line. That break alone fails no hard criterion; any other break
+-  or test edit still does.
++  or test edit still does. [Compatibility](#compatibility) lists each
++  changed line, old and new.
++- **Three tests adapted, as the user accepted.** The new cases contradict
++  three existing tests: NUC 177's corpus audit and placement check, and
++  NUC 81's entry-observation invariant. As the user decided, NUC 177's
++  audit also admits this NUC's case titles, its placement check reads
++  relative order, and NUC 81's invariant exempts this NUC's cases, with its
++  count moving from 1411 to 1420. [Compatibility](#compatibility) lists
++  each changed line.
+ - **The user's decisions**, verbatim, on 30-Nov-2026:
+   - Asked "NUC B makes lists, objects and instances render as compact JSON
+     when interpolated, like JSON.stringify: [[2,2],[2,3]] and {"a":1},
+@@ -74,6 +88,19 @@ Created: 30-Nov-2026
+     reading in place, keeping its case identity. The rollback case and its
+     record fail through another interpolation instead, such as an undefined
+     name. The NUC lists every changed line."
++  - Asked "NUC 178 (JSON rendering) fails 3 existing tests. Everything else
++    passes: 4,640 tests run. (1) NUC 177's corpus audit allows only NUC
++    177's own cases to contain an f-string; every NUC 178 case needs one, so
++    this audit can't pass unedited. (2) NUC 177's placement test requires
++    NUC 157's first case right after NUC 177's last, and NUC 178's cases go
++    there. (3) NUC 81's invariant says no document case outside NUC 81
++    records an object-spread 'entries' observation, and NUC 178 reuses that
++    observation to keep a rendered object's JSON live. How should NUC 178
++    handle these tests?", the user answered "Adapt all three
++    (Recommended)", described as "NUC 177's audit also admits NUC 178's case
++    titles. Its placement check becomes relative order, as NUC 175's and
++    176's are. NUC 81's invariant exempts NUC 178's cases, with counts 1411
++    to 1420. The NUC lists every changed line."
+ - **Runtime applicability: a brand-new feature** (`new_feature`). No
+   accepted spelling renders a list or an object as JSON: Nucleoid has no
+   `JSON.stringify`, and a template literal flattens nested lists. This is a
+@@ -99,19 +126,848 @@ Created: 30-Nov-2026
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The user asked for one concrete feature, so this is
++  a user-requested single-proposal NUC in Runtime features, the category the
++  user confirmed; no category was drawn. NUC 1 skips the token comparison
++  for single proposals (`single_proposal`). The allocation commit
++  `df6c4d34` is the accepted revision this revision pins.
++- **Runtime applicability: `new_feature`.** No accepted spelling renders a
++  list or an object as JSON. Nucleoid has no `JSON.stringify`, a template
++  literal fl
 ```
 
 #### Recent Merged Pull Requests:
@@ -1881,31 +2070,56 @@ Claude-Session: https://claude.ai/code/session_01AJtz8gHSDA6hN36KaTo41t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Clear build caches after single-proposal NUC rounds
+## X. NUC 178 Interpolated Lists and Objects as JSON
 
 **RULE**:
-When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a043ebf`: Clear build caches after single-proposal NUC rounds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab1c43f9`: NUC 178 Interpolated Lists and Objects as JSON. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
+  interpolated in the new forms renders as JSON, as the next section shows,
+  and `\$` writes a dollar sign. See the
+## Interpolated lists and objects as JSON
+
+**JSON interpolations show a board's grid in its summary**
+
+```nuc
+class Board(grid):
+    this.grid = grid
+$Board.summary = f"Board {$Board.grid} has {$Board.grid.length} rows"
+board = Board([[0, 1], [1, 0]])
+assert: board.summary, "Board [[0,1],[1,0]] has 2 rows"
+board.grid.push([1, 1])
+board.summary
+# return: "Board [[0,1],[1,0],[1,1]] has 3 rows"
+```
+
+- [NUC 178](docs/nuc-0178.md) renders a list, an object or an instance
+  interpolated in an f-string or a string template as compact JSON, as
+  JavaScript's `JSON.stringify` writes it, so the rows of a grid keep their
+  brackets. Template literals keep rendering a list as `0,1,1,0`.
+- The summary follows the grid in place: pushing a row reaches it at once,
+  as any read of the grid would. See the
+  [root contract](nucleoid.spec.md#interpolated-lists-and-objects-as-json).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, and `NUC <number> <Title>` outcome commit messages |
+  interpolated in the new forms raises a `TypeError`, and `\$` writes a
+  dollar sign. See the
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a043ebf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab1c43f9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

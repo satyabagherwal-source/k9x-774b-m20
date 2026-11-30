@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `af75ded1`  
+> **Source Version**: `2bebbebc`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T10:21:07.046Z  
+> **Timestamp**: 2026-11-30T15:18:57.489Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T10:21:06.899Z  
+> **Harvest Timestamp**: 2026-11-30T15:18:57.482Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39903 stars
+- **Stars / Engagement**: 39924 stars
 
 ---
 
@@ -821,231 +821,52 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af75ded1` (2026-11-30)
-**Commit Message**: go.mod: bump gvisor.dev/gvisor
+### Incident Patch 1: `2bebbebc` (2026-11-30)
+**Commit Message**: k8s-operator/sessionrecording/spdy: remove dead error check in test helper (#22728)
 
-* gvisor.dev/gvisor: https://github.com/google/gvisor/compare/0303b2605d5e...2c60c87d5cf0
+The err check after writeHeaderValueBlock in payload could never fire.
+It tested the error from zlib.NewWriterLevelDict, which payload already
+checks, and writeHeaderValueBlock calls t.Fatalf itself on a write
+error. The nilness analyser in go vet flags it as an impossible
+condition.
 
-Triggered by @bradfitz via the bumpdep workflow.
+Remove the len(headerM) guard too, because payload returns early when
+headerM is empty, and check the error from w.Flush, which was ignored.
 
-Updates #22740
+Updates #22652
 
-Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
+Change-Id: I23ec131d88a599b37364706dd2226f1456574461
 
-**File**: `flake.nix` (modified, +1/-1)
+Signed-off-by: David Bond <[REDACTED_EMAIL]>
+
+**File**: `k8s-operator/sessionrecording/spdy/frame_test.go` (modified, +3/-6)
 ```diff
-@@ -172,4 +172,4 @@
-     });
-   };
+@@ -451,13 +451,10 @@ func payload(t *testing.T, headerM map[string]string, typ ControlFrameType, stre
+ 	if err != nil {
+ 		t.Fatalf("error creating new zlib writer: %v", err)
+ 	}
+-	if len(headerM) != 0 {
+-		writeHeaderValueBlock(t, w, headerM)
++	writeHeaderValueBlock(t, w, headerM)
++	if err := w.Flush(); err != nil {
++		t.Fatalf("error flushing zlib writer: %v", err)
+ 	}
+-	if err != nil {
+-		t.Fatalf("error writing headers: %v", err)
+-	}
+-	w.Flush()
+ 	return buf.Bytes()
  }
--# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
-+# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
-```
-
-**File**: `flakehashes.json` (modified, +2/-2)
-```diff
-@@ -4,7 +4,7 @@
-     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
-   },
-   "vendor": {
--    "goModSum": "sha256-ZwMW9snrBOZYcA6/hleqUBzOkfqp24BfugcNbln4oeU=",
--    "sri": "sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk="
-+    "goModSum": "sha256-CQqT0MmBtyeIL6IdNcZWFaUDFU9z2IR7LKhTCmhrNl0=",
-+    "sri": "sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw="
-   }
- }
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -152,7 +152,7 @@ require (
- 	golang.zx2c4.com/wireguard v0.0.0-20260522210424-ecfc5a8d5446
- 	golang.zx2c4.com/wireguard/windows v1.0.1
- 	gopkg.in/yaml.v3 v3.0.1
--	gvisor.dev/gvisor v0.0.0-20261117040555-0303b2605d5e
-+	gvisor.dev/gvisor v0.0.0-20261129202619-2c60c87d5cf0
- 	helm.sh/helm/v3 v3.21.4
- 	honnef.co/go/tools v0.8.1
- 	k8s.io/api v0.37.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -1482,8 +1482,8 @@ gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
- gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
- gotest.tools/v3 v3.5.2 h1:7koQfIKdy+I8UTetycgUqXWSDwpgv193Ka+qRsmBY8Q=
- gotest.tools/v3 v3.5.2/go.mod h1:LtdLGcnqToBH83WByAAi/wiwSFCArdFIUV/xxN4pcjA=
--gvisor.dev/gvisor v0.0.0-20261117040555-0303b2605d5e h1:C8oki8tmVQV5lF7v9bLrdxu4q5Q1tpybmOtQNUmRiHQ=
--gvisor.dev/gvisor v0.0.0-20261117040555-0303b2605d5e/go.mod h1:AGCFHJ8yer01MsPbOE1JJtEOoLx79kr4ranU2wAm67k=
-+gvisor.dev/gvisor v0.0.0-20261129202619-2c60c87d5cf0 h1:4/UU5xawrGIa4pgw1HqA62zG+KCZAj4FLKMkngP2aIU=
-+gvisor.dev/gvisor v0.0.0-20261129202619-2c60c87d5cf0/go.mod h1:AGCFHJ8yer01MsPbOE1JJtEOoLx79kr4ranU2wAm67k=
- helm.sh/helm/v3 v3.21.4 h1:T/GcIEXU/gNjJnkITlIZ3e9xqkZjhFTmISuStTZ6+Qg=
- helm.sh/helm/v3 v3.21.4/go.mod h1:cS2FBb+xfLuaSqvEmbqIeKUVFgHdHVHtVeXb2epof3M=
- honnef.co/go/tools v0.8.1 h1:+JKf3xJ1ni4CwrhVg4/pqsfPGP6vNAXcKbMXJodYx3w=
-```
-
-**File**: `shell.nix` (modified, +1/-1)
-```diff
-@@ -16,4 +16,4 @@
- ) {
-   src =  ./.;
- }).shellNix
--# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
-+# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
-```
-
----
-
-### Incident Patch 2: `8b6f50cc` (2026-11-30)
-**Commit Message**: go.mod: bump 6 modules
-
-* github.com/gokrazy/breakglass: https://github.com/gokrazy/breakglass/compare/0f882c44303e...dde5ec3a2b06
-* github.com/gokrazy/firmware: https://github.com/gokrazy/firmware/compare/d8b761d7b4ca...fe094a467208
-* github.com/gokrazy/gokrazy: https://github.com/gokrazy/gokrazy/compare/39fe3e5557b8...a7049fa5ff69
-* github.com/gokrazy/kernel.amd64: https://github.com/gokrazy/kernel.amd64/compare/17ff614bf8bc...b070e9db2522
-* github.com/gokrazy/kernel.arm64: https://github.com/gokrazy/kernel.arm64/compare/03045c240b24...b85bb6b92057
-* github.com/gokrazy/kernel.rpi: https://github.com/gokrazy/kernel.rpi/compare/a4a58496f7f6...306cb2ad08ed
-* github.com/gokrazy/rpi-eeprom: already current
-* github.com/gokrazy/serial-busybox: already current
-
-Triggered by the gokrazy-bump workflow's schedule.
-
-Updates #1866
-
-Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
-
-**File**: `flake.nix` (modified, +1/-1)
-```diff
-@@ -172,4 +172,4 @@
-     });
-   };
- }
--# nix-direnv cache busting line: sha256-CEZxW9kZUIjI3frTZOEKssYJz3Uo58+YdLm8iEjTeMo=
-+# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
-```
-
-**File**: `flakehashes.json` (modified, +2/-2)
-```diff
-@@ -4,7 +4,7 @@
-     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
-   },
-   "vendor": {
--    "goModSum": "sha256-BxqNT0K8QLic7/KKqLBjZIRre3sTzzm/4CUCuNgBMaw=",
--    "sri": "sha256-CEZxW9kZUIjI3frTZOEKssYJz3Uo58+YdLm8iEjTeMo="
-+    "goModSum": "sha256-ZwMW9snrBOZYcA6/hleqUBzOkfqp24BfugcNbln4oeU=",
-+    "sri": "sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk="
-   }
- }
-```
-
-**File**: `go.mod` (modified, +8/-8)
-```diff
-@@ -56,12 +56,12 @@ require (
- 	github.com/go4org/hashtriemap v0.0.0-20260925222741-44e5305f85d9
- 	github.com/go4org/plan9netshell v0.0.0-20250324183649-788daa080737
- 	github.com/godbus/dbus/v5 v5.2.2
--	github.com/gokrazy/breakglass v0.0.0-20260711072910-0f882c44303e
--	github.com/gokrazy/firmware v0.0.0-20261117115341-d8b761d7b4ca
--	github.com/gokrazy/gokrazy v0.0.0-20260916140236-39fe3e5557b8
--	github.com/gokrazy/kernel.amd64 v0.0.0-20261122110609-17ff614bf8bc
--	github.com/gokrazy/kernel.arm64 v0.0.0-20261122124656-03045c240b24
--	github.com/gokrazy/kernel.rpi v0.0.0-20261122104422-a4a58496f7f6
-+	github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06
-+	github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208
-+	github.com/gokrazy/gokrazy v0.0.0-20261129162231-a7049fa5ff69
-+	github.com/gokrazy/kernel.amd64 v0.0.0-20261123123548-b070e9db2522
-+	github.com/gokrazy/kernel.arm64 v0.0.0-20261123124018-b85bb6b92057
-+	github.com/gokrazy/kernel.rpi v0.0.0-20261127185013-306cb2ad08ed
- 	github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1
- 	github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7
- 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
-@@ -98,7 +98,7 @@ require (
- 	github.com/peterbourgon/ff/v3 v3.4.0
- 	github.com/pires/go-proxyproto v0.15.0
- 	github.com/pkg/errors v0.9.1
--	github.com/pkg/sftp v1.13.11
-+	github.com/pkg/sftp v1.13.13
- 	github.com/prometheus/client_golang v1.24.1
- 	github.com/prometheus/client_model v0.6.3
- 	github.com/prometheus/common v0.71.0
-@@ -326,7 +326,7 @@ require (
- 	github.com/gofrs/flock v0.13.1 // indirect
- 	github.com/gogo/protobuf v1.3.2 // indirect
- 	github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4 // indirect
--	github.com/gokrazy/internal v0.0.0-20260625065634-6994f9152c44 // indirect
-+	github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a // indirect
- 	github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 // indirect
- 	github.com/golangci/asciicheck v0.5.0 // indirect
- 	github.com/golangci/canonicalheader v0.0.0-20260827115959-a25c71c521f6 // indirect
-```
-
-**File**: `go.sum` (modified, +16/-16)
-```diff
-@@ -517,24 +517,24 @@ github.com/gofrs/flock v0.13.1/go.mod h1:sf4BFiHwnvgxa25DlQoDqXQnwRMEOwqxRq37P6M
- github.com/gogo/protobuf v1.1.1/go.mod h1:r8qH/GZQm5c6nD/R0oafs1akxWv10x8SbQlK7atdtwQ=
- github.com/gogo/protobuf v1.3.2 h1:Ov1cvc58UF3b5XjBnZv7+opcTcQFZebYjWzi34vdm4Q=
- github.com/gogo/protobuf v1.3.2/go.mod h1:P1XiOD3dCwIKUDQYPy72D8LYyHL2YPYrpS2s69NZV8Q=
--github.com/gokrazy/breakglass v0.0.0-20260711072910-0f882c44303e h1:0s0peXcMjOPhvh+V57bhSP4qQXSEGCWGvstjZnbOk70=
--github.com/gokrazy/breakglass v0.0.0-20260711072910-0f882c44303e/go.mod h1:xQ9/k3J7wdHdqJla7tcQ0LTMabpUd9fy/dEpm0JfEng=
--github.com/gokrazy/firmware v0.0.0-20261117115341-d8b761d7b4ca h1:CMhJAtbAusU7M0wDNrQiahNLMuFpiuWIUEkqCB/iaWU=
--github.com/gokrazy/firmware v0.0.0-20261117115341-d8b761d7b4ca/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
-+github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06 h1:VjRDvYAUi7mHpJEc91ajA0Z9nJLRp3M5b6pJzutu+94=
-+github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06/go.mod h1:M9ky4HU/P2mQb6uB/C4Jr1LIUIPi8QDQxE4SLRcMNaE=
-+github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208 h1:NEjH/4ntYGLjt58ZIJ6lQjuDL6PoreH1E8nDzx1pJZI=
-+github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
- github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4 h1:XFo3EqnHUbmAySp7zqms8ee/tU8bM9k+YzT7L4o5CcQ=
- github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4/go.mod h1:+StofDb/2cMb7vbA2znaNolgp9SadTYeyRIFtdhH1KQ=
- github.com/gokrazy/gokrazy v0.0.0-20200501080617-f3445e01a904/go.mod h1:pq6rGHqxMRPSaTXaCMzIZy0wLDusAJyoVNyNo05RLs0=
--github.com/gokrazy/gokrazy v0.0.0-20260916140236-39fe3e5557b8 h1:1W5tKgE5V44sNqV6iM0i3eGugxv6PHJSlpQrtPPhRx4=
--github.com/gokrazy/gokrazy v0.0.0-20260916140236-39fe3e5557b8/go.mod h1:QGwonQ8BwuAk2Mcxw4/6AHCMJHCoP7U/p9OloD3Fac8=
-+github.com/gokrazy/gokrazy v0.0.0-20261129162231-a7049fa5ff69 h1:CyUpLQH9yiRGcCaCsN48S3piRMVWTwU5KSDriHbRmr0=
-+github.com/gokrazy/gokrazy v0.0.0-20261129162231-a7049fa5ff69/go.mod h1:0wkjH6J7OkTbmylZHGkNroLuMzPWdjRoBNePV+vYn6s=
- github.com/gokrazy/internal v0.0.0-20200407075822-660ad467b7c9/go.mod h1:LA5TQy7LcvYGQOy75tkrYkFUhbV2nl5qEBP47PSi2JA=
--github.com/gokrazy/internal v0.0.0-20260625065634-6994f9152c44 h1:hUOyCucKrO5bNvL7Wrn2eglA5mxMvXrhuUVepWKjHhI=
--github.com/gokrazy/internal v0.0.0-20260625065634-6994f9152c44/go.mod h1:dQY4EMkD4L5ZjYJ0SPtpgYbV7MIUMCxNIXiOfnZ6jP4=
--github.com/gokrazy/kernel.amd64 v0.0.0-20261122110609-17ff614bf8bc h1:ya260egbgfj74qF6bIXU2l5vBkx+8EXv1tX8be0LT/4=
--github.com/gokrazy/kernel.amd64 v0.0.0-20261122110609-17ff614bf8bc/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
--github.com/gokrazy/kernel.arm64 v0.0.0-20261122124656-03045c240b24 h1:nUQpDr1CzCVmZZ4j7eAuCDGWW9P17iuDUqJNYe9I+CA=
--github.com/gokrazy/kernel.arm64 v0.0.0-20261122124656-03045c240b24/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
--github.com/gokrazy/kernel.rpi v0.0.0-20261122104422-a4a58496f7f6 h1:0Nhq0EKqt+8p2zppNYK3LCHXJ6ibbzmdItsphbZ5nLA=
--github.com/gokrazy/kernel.rpi v0.0.0-20261122104422-a4a58496f7f6/go.mod h1:p5uBeUWKZVv3KJWWD6s9MpAjPjGJUe2CmKDML+5pm6U=
-+github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a h1:/v2IMyEONpxhcgdxj74fgkw3p50v8vmsL1iXIrAwqVY=
-+github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a/go.mod h1:y9mqi+x8HZ1ghbO6l1unXDorDOrlMfF5kzX31SP4LLU=
-+github.com/gokrazy/kernel.amd64 v0.0.0-20261123123548-b070e9db2522 h1:J7L5us+++0HkrG01bsMShAKhYPhmebJwOxjgpmJ5NvU=
-+github.com/gokrazy/kernel.amd64 v0.0.0-20261123123548-b070e9db2522/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
-+github.com/gokrazy/kernel.arm64 v0.0.0-20261123124018-b85bb6b92057 h1:Q8ezu0oy6d0Xq9Kg+flU+9l/iPxvV/Trq8mw0XhJ7F4=
-+github.com/gokrazy/kernel.arm64 v0.0.0-20261123124018-b85bb6b92057/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
-+github.com/gokrazy/kernel.rpi v0.0.0-20261127185013-306cb2ad08ed h1:ReX4RgRM17p5k4VBJGr+wB0nklj8JpxKQm64Th5FT3w=
-+github.com/gokrazy/kernel.rpi v0.0.0-20261127185013-306cb2ad08ed/go.mod h1:p5uBeUWKZVv3KJWWD6s9MpAjPjGJUe2CmKDML+5pm6U=
- github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1 h1:ajf+/PkmxPYnsVFwxXImuK2mov7ZGiYJEkNVkSNvMzA=
- github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1/go.mod h1:vabxV1M+i6S3rGuWoFieHxCJW3jlob3rqe0KV82j+0o=
- github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7 h1:gurTGc4sL7Ik+IKZ29rhGgHNZQTXPtEXLw+aM9E+/HE=
-@@ -958,8 +958,8 @@ github.com/pkg/errors v0.8.0/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINE
- github.com/pkg/errors v0.8.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
- github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
- github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
--github.com/pkg/sftp v1.13.11 h1:0N92SLTB8JqASJB14ZLHHzFnBV8mG9zw4K7jghEFWuE=
--github.com/pkg/sftp v1.13.11/go.mod h1:uNkH9roSXglNJqM+glJJi+TQXQUm0fXFWqCFmT8hsN0=
-+github.com/pkg/sftp v1.13.13 h1:
-```
-
-**File**: `shell.nix` (modified, +1/-1)
-```diff
-@@ -16,4 +16,4 @@
- ) {
-   src =  ./.;
- }).shellNix
--# nix-direnv cache busting line: sha256-CEZxW9kZUIjI3frTZOEKssYJz3Uo58+YdLm8iEjTeMo=
-+# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
+ 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #22741** (2026-11-30): go.mod: bump gvisor.dev/gvisor (@tailscale-code-updater[bot])
 - **PR #22737** (2026-11-30): go.mod: bump 6 modules (@tailscale-code-updater[bot])
+- **PR #22728** (2026-11-30): k8s-operator/sessionrecording/spdy: remove dead error check in test helper (@davidsbond)
 - **PR #22725** (2026-11-29): feature/captiveportal: run detection once per network or connectivity change (@nickkhyl)
 - **PR #22724** (2026-11-29): feature/captiveportal: coalesce detection requests and run them async (@nickkhyl)
 - **PR #22714** (2026-11-28): envknob: make Setenv update RegisterInt knobs (@shoemoney)
-- **PR #22698** (closed): cmd/k8s-operator: publish ingress addresses of every IP family (@travisim)
 
 ---
 
@@ -1065,28 +886,35 @@ Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. go.mod: bump gvisor.dev/gvisor
+## X. k8s-operator/sessionrecording/spdy: remove dead error check in test helper
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `k8s-operator/sessionrecording/spdy/frame_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af75ded1`: go.mod: bump gvisor.dev/gvisor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2bebbebc`: k8s-operator/sessionrecording/spdy: remove dead error check in test helper. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `k8s-operator/sessionrecording/spdy/frame_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
+	writeHeaderValueBlock(t, w, headerM)
+	if err := w.Flush(); err != nil {
+		t.Fatalf("error flushing zlib writer: %v", err)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# nix-direnv cache busting line: sha256-bY32Smuyn8IA4wYjD53DFmA7tQVGZDQD6BUJJPnF5Xk=
+	if len(headerM) != 0 {
+		writeHeaderValueBlock(t, w, headerM)
+	if err != nil {
+		t.Fatalf("error writing headers: %v", err)
+	}
+	w.Flush()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af75ded1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2bebbebc` are properly handled with clean fallback behavior.

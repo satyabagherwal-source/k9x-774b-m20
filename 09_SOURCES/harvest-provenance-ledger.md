@@ -14683,3 +14683,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-11-30T15:09:19.721Z |
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `ed233d9b` | Multi-dimensional audit evidence | 2026-11-30T15:09:21.564Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `7733cc6d` | Multi-dimensional audit evidence | 2026-11-30T15:09:33.566Z |
+| `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-11-30T15:18:45.557Z |
+| `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `4a57a5f9` | Multi-dimensional audit evidence | 2026-11-30T15:18:56.951Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `2bebbebc` | Multi-dimensional audit evidence | 2026-11-30T15:18:58.830Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ab1c43f9` | Multi-dimensional audit evidence | 2026-11-30T15:19:02.903Z |

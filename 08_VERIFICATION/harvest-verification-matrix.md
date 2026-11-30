@@ -14650,3 +14650,7 @@
 | `CYCLE-20261130-LUJO` | `2026-11-30T15:09:19.716Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`4216a30f...`) |
 | `CYCLE-20261130-LVYV` | `2026-11-30T15:09:21.559Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`18808fae...`) |
 | `CYCLE-20261130-M589` | `2026-11-30T15:09:33.561Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2926` | Yes (`23aadeac...`) |
+| `CYCLE-20261130-XZ5C` | `2026-11-30T15:18:45.552Z` | `Venastine-Research/Xing4.0-29B-A4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md` | Yes (`0156847b...`) |
+| `CYCLE-20261130-Y7XU` | `2026-11-30T15:18:56.946Z` | `goss-org/goss` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11384` | Yes (`2fc34493...`) |
+| `CYCLE-20261130-Y9E0` | `2026-11-30T15:18:58.824Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11385` | Yes (`b89e00bf...`) |
+| `CYCLE-20261130-YCJ6` | `2026-11-30T15:19:02.898Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a2d50a0c...`) |
