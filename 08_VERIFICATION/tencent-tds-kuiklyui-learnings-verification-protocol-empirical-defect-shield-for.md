@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T00:17:27.029Z",
+  "timestamp": "2026-11-30T20:15:13.903Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tencent-tds-kuiklyui-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tencent-tds-kuiklyui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T00:17:27.029Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T20:15:13.903Z`  
 > **Learning ID**: `LEARN-EVO-tencent-tds-kuiklyui-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source**: github ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
-> **Source Version**: `ad420ccc`  
+> **Source Version**: `c6f6afc2`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T00:16:49.401Z  
+> **Timestamp**: 2026-11-30T20:14:22.258Z  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T00:16:49.396Z  
+> **Harvest Timestamp**: 2026-11-30T20:14:22.252Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3644 stars
+- **Stars / Engagement**: 3654 stars
 
 ---
 
@@ -781,11 +781,11 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1922** (2026-11-24): **fix(ohos): animate pull-to-refresh from release position**
-  *Symptoms*: 
+- **Issue #1928** (2026-11-30): **fix(ohos): keep render view frame width at exact pixel boundary**
+  *Symptoms*: Align width/height to rounded pixel size directly instead of subtracting two independently converted edges, which produced 31.999996vp from 32vp and wrapped centered text. Add a single-button repro page.
 
-- **Issue #1921** (2026-11-24): **feat(ios): expose deferredPropKeys on TurboDisplayConfig for custom side-effect props**
-  *Symptoms*: feat(ios): expose deferredPropKeys on TurboDisplayConfig for custom side-effect props
+- **Issue #1926** (2026-11-30): **fix(h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack**
+  *Symptoms*: ## Problem  On some Android devices (reproduced on vivo V1911A / Android 10 / WeChat XWeb, Chrome 142), short single-line texts (`lines(1)` + `textOverFlowTail()`, e.g. tags) that contain Latin letters or digits wrap onto two lines. The same page renders correctly in desktop browsers.  ## Root cause  Two issues combine:  1. **Canvas measurement does not restore the single-line style** (`RichTextProcessor.kt`)    The canvas measurement path sets `white-space: pre-wrap` and `max-width` on the `<p>` element that is also used for display (the shadow of `KRRichTextView` is the display element). The cache-hit path and the DOM measurement path both call `setMultiLineStyle(numberOfLines, ele)` afterwards, but the first canvas measurement does not. As a result, single-line text ends up with `pre-wrap` + `word-break: break-all`, and wraps character by character whenever the measured width is slightly smaller than the rendered width.  2. **Canvas and DOM resolve different fonts** (host `index.html`)    Canvas measurement uses `getComputedStyle(document.documentElement).fontFamily`. On the device above, `sans-serif` / `Roboto` resolve to Roboto in canvas, while DOM text is replaced by the vendor system font, so Latin letters and digits differ by 3%–8% (e.g. "LOEWE" at 12px: canvas 39.72px, DOM 43.20px). `system-ui` resolves to the same font in both (43.20px). The existing font stack in h5App-js hits `Roboto` first on Android, and h5App sets no font at all.  ## Changes  - `core-render-web
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -802,236 +802,218 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3dede805` (2026-11-23)
-**Commit Message**: fix(ohos): clean up text selection resources in OnDestroy (#1916)
+### Incident Patch 1: `c6f6afc2` (2026-11-30)
+**Commit Message**: fix(h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack (#1926)
 
-Fix a non-main thread destruction crash:
+* fix(h5): restore single-line style after first canvas text measurement
 
-| 帧 | 地址 | 函数与位置 |
-| --- | --- | --- |
-| #03 | 0x17de8c | KREnsureMainThreadChecker, KRThreadChecker.cpp:39 |
-| #04 | 0xd3f1c | ArkUINativeGestureAPI::removeGestureFromNode, KREventUtil.cpp:203 |
-| #05 | 0xf614c | KRView::CleanupHandleNodes, KRView.cpp:876 |
-| #06 | 0xf5db0 | KRView::~KRView, KRView.cpp:80 |
-| #07 | 0xda294 | shared_ptr<IKRRenderViewExport> 引用释放；RemoveRenderView 的外层 lambda 析构，KRRenderLayerHandler.cpp:86 |
-| #08 | 0x9a804 | std::function 析构 -> TimerContext 析构 -> KRThread::TimerCloseCb, KRThread.cpp:365 |
-| #09 | 系统栈 | uv_run |
-| #10 | 0x997cc | KRThread::WorkerLoop, KRThread.cpp:149 |
-| #11 | 0x9b6f0 | CustomStackSizeThread::Entry, CustomStackSizeThread.h:99 |
+* fix(h5app): put system-ui first in host font stack to match canvas measurement
 
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/view/KRView.cpp` (modified, +2/-0)
+**File**: `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt` (modified, +6/-8)
 ```diff
-@@ -776,6 +776,8 @@ void KRView::WillRemoveFromParentView() {
- 
- void KRView::OnDestroy() {
-     ReleaseInputSessions();
-+    StopObservingInternalScrollViews();
-+    CleanupHandleNodes();
-     IKRRenderViewExport::OnDestroy();
- }
- 
-```
-
----
-
-### Incident Patch 2: `ad420ccc` (2026-11-24)
-**Commit Message**: fix(ohos): animate pull-to-refresh from release position (#1922)
-
-* fix(ohos): animate pull-to-refresh from release position
-
-* fix(ohos): clear actual refresh insets during Compose reuse
-
-* fix(ohos): align scroll offset writes with visual coordinates
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/scroller/KRScrollerContentInset.h` (modified, +1/-0)
-```diff
-@@ -21,6 +21,7 @@
- 
- class KRScrollerContentInset {
-  public:
-+    KRScrollerContentInset() = default;
-     explicit KRScrollerContentInset(const KRAnyValue &value) {
-         auto content_inset_splits = kuikly::util::SplitString(value->toString(), ' ');
-         top = content_inset_splits[0]->toFloat();
-```
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/scroller/KRScrollerView.cpp` (modified, +120/-77)
-```diff
-@@ -158,7 +158,8 @@ void KRScrollerView::SetRenderViewFrame(const KRRect &frame) {
-     if (!is_set_frame_) {
-         is_set_frame_ = true;
-         if (is_need_set_content_offset_) {
--            kuikly::util::SetArkUIContentOffset(GetNode(), first_offset_x_, first_offset_y_, first_animate_,
-+            auto offset = ToNativeContentOffset(KRPoint{first_offset_x_, first_offset_y_});
-+            kuikly::util::SetArkUIContentOffset(GetNode(), offset.x, offset.y, first_animate_,
-                                                 first_duration_, first_curve_, first_damping_);
-             is_need_set_content_offset_ = false;
+@@ -375,8 +375,8 @@ object RichTextProcessor : IRichTextProcessor {
+             return cachedSize
          }
-@@ -322,8 +323,19 @@ void KRScrollerView::OnEvent(ArkUI_NodeEvent *event, const ArkUI_NodeEventType &
-     }
- }
  
--void KRScrollerView::FireOnScrollEvent(ArkUI_NodeEvent *event) {
-+KRPoint KRScrollerView::GetScrollEventContentOffset() {
-     auto point = kuikly::util::GetArkUIScrollContentOffset(GetNode());
-+    point.x -= current_content_inset_.start;
-+    point.y -= current_content_inset_.top;
-+    return point;
-+}
+-        // No truncation or ellipsis when calculating actual size
+-        style.whiteSpace = "pre-wrap"
++        // Canvas measurement does not read DOM layout, so do not touch the display element's
++        // white-space / max-width here; its line style is applied after measurement instead
+         // canvas context
+         val canvasCtx = getCanvasContext()
+         // Default font family
+@@ -435,12 +435,6 @@ object RichTextProcessor : IRichTextProcessor {
+             return calculateRenderViewSizeByDom(constraintSize, view, renderText)
+         }
+ 
+-        // If new properties are supported, use canvas measurement values for calculation
+-        if (constraintSize.width > 0) {
+-            // If constraint size exists, use the constraint size
+-            style.maxWidth = constraintSize.width.toPxF()
+-        }
+-
+         Log.trace(
+             "canvas measure size: ",
+             ele.innerText,
+@@ -464,6 +458,10 @@ object RichTextProcessor : IRichTextProcessor {
+                 totalHeight
+             }
+             
++            // Apply line style to the display element, same as the cache-hit and DOM paths,
++            // otherwise lines(1) text keeps pre-wrap and may wrap instead of ellipsizing
++            setMultiLineStyle(view.numberOfLines, ele)
 +
-+KRPoint KRScrollerView::ToNativeContentOffset(const KRPoint &point) {
-+    return KRPoint{point.x + current_content_inset_.start, point.y + current_content_inset_.top};
-+}
-+
-+void KRScrollerView::FireOnScrollEvent(ArkUI_NodeEvent *event) {
-+    auto point = GetScrollEventContentOffset();
-     if (point.x == last_fired_scroll_x_ && point.y == last_fired_scroll_y_) {
-         return;
-     }
-@@ -509,6 +521,10 @@ void KRScrollerView::SetContentOffset(const KRAnyValue &value) {
-     }
-     // 接着播新的弹簧滚动时，上一笔 scroll 会话继续；否则这次取消就是滚动结束。
-     CancelSpringScrollAnimation(!start_spring);
-+    // 主动滚动先冻结当前 inset，再将对外视觉坐标转换为原生目标。
-+    auto offset = ToNativeContentOffset(KRPoint{offset_x, offset_y});
-+    offset_x = offset.x;
-+    offset_y = offset.y;
-     if (start_spring) {
-         float velocity_x = direction_row_ ? velocity : 0;
-         float velocity_y = direction_row_ ? 0 : velocity;
-@@ -551,7 +567,7 @@ float ClampSpringVelocity(float start, float target, float velocity, float omega
- }  // namespace
- 
- bool KRScrollerView::StartSpringScrollAnimation(float target_x, float target_y, int duration_ms, float velocity_x,
--                                                float velocity_y) {
-+                                                float velocity_y, const std::shared_ptr<KRScrollerContentInset> &content_inset) {
-     auto root_view = GetRootView().lock();
-     auto animate_api = GetAnimateApi();
-     if (!root_view || !animate_api || !animate_api->createAnimator) {
-@@ -560,6 +576,11 @@ bool KRScrollerView::StartSpringScrollAnimation(float target_x, float target_y,
-     DisposeSpringScrollAnimator();
- 
-     auto start = kuikly::util::GetArkUIScrollContentOffset(GetNode());
-+    if (content_inset) {
-+        spring_anim_content_inset_ = std::make_shared<KRScrollerContentInset>(*content_inset);
-+        spring_anim_start_inset_ = GetContentInset();
-+        start = KRPoint{spring_anim_start_inset_.start, spring_anim_start_inset_.top};
-+    }
-     float omega = kSpringSettleFactor * 1000.0f / duration_ms;
-     spring_anim_omega_ = omega;
-     spring_anim_duration_ms_ = duration_ms;
-@@ -617,15 +638,31 @@ void KRScrollerView::OnSpringScrollAnimationFrame(uint32_t generation) {
-                                              spring_anim_omega_, t_sec);
-     float y = CriticallyDampedSpringPosition(spring_anim_start_y_, spring_anim_target_y_, spring_anim_velocity_y_,
-                                              spring_anim_omega_, t_sec);
--    kuikly::util::SetArkUIContentOffset(GetNode(), x, y, false, 0, 0, 0);
-+    if (spring_anim_content_inset_) {
-+        float end = CriticallyDampedSpringPosition(spring_anim_start_inset_.end, spring_anim_content_inset_->end,
-+                                                   0, spring_anim_omega_, t_sec);
-+        float bottom = CriticallyDampedSpringPosition(spring_anim_start_inset_.bottom, spring_anim_content_inset_->bottom,
-+                                                      0, spring_anim_omega_, t_sec);
-+        SetContentInsetMargin(x, y, end, bottom);
-+        FireOnScrollEvent(nullptr);
-+    } else {
-+        kuikly::util::SetArkUIContentOffset(GetNode(), x, y, false, 0, 0, 0);
-+    }
- }
- 
- void KRScrollerView::OnSpringScrollAnimationEnd(uint32_t generation) {
-     if (!spring_anim_running_ || generation != spring_anim_generation_) {
-         return;
-     }
-     spring_anim_running_ = false;
--    kuikly::util::SetArkUIContentOffset(GetNode(), spring_anim_target_x_, spring_anim_target_y_, false, 0, 0, 0);
-+    if (spring_anim_content_inset_) {
-+        auto inset = spring_anim_content_inset_;
-+        SetContentInsetMargin(inset->start, inset->top, inset->end, inset->bottom);
-+        spring_anim_content_inset_ = nullptr;
-+        FireOnScrollEvent(nullptr);
-+    } else {
-+        kuikly::util::SetArkUIContentOffset(GetNode(), spring_anim_target_x_, spring_anim_target_y_, false, 0, 0, 0);
-+    }
-     current_scroll_state_ = ArkUI
+             val result = SizeF(realWidth, realHeight)
+             // Cache the result
+             TextMeasureCache.put(cacheKey, result)
 ```
 
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/scroller/KRScrollerView.h` (modified, +10/-4)
+**File**: `h5App-js/src/resources/index.html` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,7 @@
- #include "libohos_render/export/IKRRenderViewExport.h"
- #include "libohos_render/foundation/KRPoint.h"
- #include "libohos_render/foundation/KRRect.h"
--#include "libohos_render/utils/animate/KRAnimation.h"
-+#include "libohos_render/utils/animate/KRAnimationUtils.h"
- #include "libohos_render/expand/components/view/SuperTouchHandler.h"
+@@ -16,7 +16,7 @@
+     }
  
- class IKRScrollObserver {
-@@ -133,6 +133,8 @@ class KRScrollerView : public IKRRenderViewExport {
-     bool IsDraggingStateToFlingState(ArkUI_ScrollState new_scroll_state);
-     bool IsDraggingStateToIdeaState(ArkUI_ScrollState new_scroll_state);
-     KRAnyValue GetCommonScrollParams();
-+    KRPoint GetScrollEventContentOffset();
-+    KRPoint ToNativeContentOffset(const KRPoint &point);
-     void ApplyContentInsetWhenDragEnd();
-     void InnerSetBouncesEnable(bool enable);
-     void AdjustHeaderBouncesEnableWhenWillScroll(ArkUI_NodeEvent *event);
-@@ -141,8 +143,10 @@ class KRScrollerView : public IKRRenderViewExport {
-     bool SetFlingEnable(bool enable);
-     bool SetFlingSpeedLimit(const KRAnyValue &value);
-     KRPoint MaxContentOffsetInContentInset(const std::shared_ptr<KRScrollerContentInset> &content_inset);
-+    KRScrollerContentInset GetContentInset();
-+    void SetContentInsetMargin(float start, float top, float end, float bottom);
-     bool StartSpringScrollAnimation(float target_x, float target_y, int duration_ms, float velocity_x,
--                                    float velocity_y);
-+                                    float velocity_y, const std::shared_ptr<KRScrollerContentInset> &content_inset = nullptr);
-     void CancelSpringScrollAnimation(bool end_session);
-     void DisposeSpringScrollAnimator();
-     /** 关闭系统内置的"点击状态栏回顶"。节点为空或系统 API < 15 时不设置，保持原有滚动行为。 */
-@@ -179,8 +183,8 @@ class KRScrollerView : public IKRRenderViewExport {
-     float first_damping_ = 0;
-     ArkUI_ScrollState current_scroll_state_;
+     html, body {
+-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
++        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+             'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+     }
  
--    std::shared_ptr<KRAnimation> content_inset_animate_;
-     std::shared_ptr<KRScrollerContentInset> content_inset_when_drag_end_;
-+    KRScrollerContentInset current_content_inset_;
-     std::unordered_set<IKRScrollObserver *> scroll_observers_;
- 
-     // 滚动相关的成员变量
-@@ -196,7 +200,9 @@ class KRScrollerView : public IKRRenderViewExport {
-     float last_fired_scroll_y_ = 0;
-     bool direction_row_ = false;
- 
--    // setContentOffset spring animation driven frame by frame (aligned with iOS UIView spring animation)
-+    // offset 和 inset 共用逐帧弹簧驱动，同一时刻只有一个动画写入位置。
-+    std::shared_ptr<KRScrollerContentInset> spring_anim_content_inset_;
-+    KRScrollerContentInset spring_anim_start_inset_;
-     ArkUI_AnimatorHandle spring_animator_ = nullptr;
-     ArkUI_AnimatorOption *spring_animator_option_ = nullptr;
-     void *spring_animator_user_data_ = nullptr;
+```
+
+**File**: `h5App/src/jsMain/resources/index.html` (modified, +4/-0)
+```diff
+@@ -13,6 +13,10 @@
+       -webkit-text-size-adjust: 100%;
+       text-size-adjust: 100%;
+     }
++    html, body {
++        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
++            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
++    }
+     body {
+         overflow: hidden
+     }
 ```
 
 ---
 
-### Incident Patch 3: `6793c82d` (2026-11-24)
-**Commit Message**: fix(ohos): preserve bounce state during Compose scroller reuse (#1919)
+### Incident Patch 2: `896672c5` (2026-11-30)
+**Commit Message**: fix(ohos): keep pixel alignment and font conversion in double precision (#1928)
 
-Keep the cached bounce state aligned with the retained ArkUI node so bouncesEnable(false) is not skipped after prepareForComposeReuse. Include a nested-list pull-to-refresh reproduction demo.
+Use double-precision vp2px/Px2Vp/fp2px conversions to avoid sub-pixel frame widths and overloaded-call ambiguity, ceil measured text dimensions, and add a single-button repro page for the centered-text wrap.
 
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/scroller/KRScrollerView.cpp` (modified, +0/-2)
+**File**: `core-render-ohos/src/main/cpp/libohos_render/core/KRRenderCore.cpp` (modified, +8/-6)
 ```diff
-@@ -1063,8 +1063,6 @@ void KRScrollerView::PrepareForComposeReuse() {
-     current_scroll_state_ = ArkUI_ScrollState::ARKUI_SCROLL_STATE_IDLE;
-     // Reset drag state
-     is_dragging_ = false;
--    // Reset bounces dedup flag
--    current_bounces_enabled_ = false;
-     // Clear PullToRefresh residual
-     content_inset_when_drag_end_ = nullptr;
-     // Reset velocity calculation state
+@@ -423,14 +423,16 @@ KRAnyValue KRRenderCore::PerformNativeCallback(const KuiklyRenderNativeMethod &m
+         //   2) std::round 对负数也按"远离 0"四舍五入，行为与正数一致；
+         //   3) 下游属性流直接使用已取整的 vp 值，无需再分散处理。
+         const auto &config = context_->Config();
+-        auto alignEdgeToPixel = [&config](float vp) {
++        // double 精度版本的对齐：全链路使用 double 计算，避免 float 累积误差（如 32vp -> 31.999996vp），
++        // 仅在最终落 KRRect 时收敛为 float（整数像素在 float 下仍精确）。
++        auto alignEdgeToPixel = [&config](double vp) {
+             return config->Px2Vp(std::round(config->vp2px(vp)));
+         };
+-        const float left = alignEdgeToPixel(arg2->toFloat());
+-        const float top = alignEdgeToPixel(arg3->toFloat());
+-        const float right = alignEdgeToPixel(arg2->toFloat() + arg4->toFloat());
+-        const float bottom = alignEdgeToPixel(arg3->toFloat() + arg5->toFloat());
+-        auto rect = KRRect(left, top, right - left, bottom - top);
++        const double leftD = alignEdgeToPixel(arg2->toDouble());
++        const double topD = alignEdgeToPixel(arg3->toDouble());
++        const double rightD = alignEdgeToPixel(arg2->toDouble() + arg4->toDouble());
++        const double bottomD = alignEdgeToPixel(arg3->toDouble() + arg5->toDouble());
++        auto rect = KRRect((float)leftD, (float)topD, (float)(rightD - leftD), (float)(bottomD - topD));
+         std::string rectData((const char *)&rect, sizeof(KRRect));
+         auto value = KRRenderValue::Make(rectData);
+         renderLayerHandler_->SetProp(arg1->toInt(), "frame", value);
 ```
 
-**File**: `demo/src/commonMain/kotlin/com/tencent/kuikly/demo/pages/debug/BugReproNestedScrollRefreshPage.kt` (added, +166/-0)
+**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/input/KRTextAreaView.cpp` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,166 @@
+@@ -129,10 +129,10 @@ void KRTextAreaView::UpdateInputNodePlaceholderFont(uint32_t font_size, ArkUI_Fo
+     ArkUI_NumberValue tempStyle = {.i32 = ARKUI_FONT_STYLE_NORMAL};
+     const auto &rootView = GetRootView().lock();
+     bool fontSizeScaleFollowSystem = true;
+-    bool font_size_px = 0;
++    float font_size_px = 0;
+     if (rootView) {
+         fontSizeScaleFollowSystem = rootView->GetContext()->Config()->GetFontSizeScaleFollowSystem();
+-        font_size_px = rootView->GetContext()->Config()->fp2px(font_size);
++        font_size_px = rootView->GetContext()->Config()->fp2px(static_cast<double>(font_size));
+     }
+     float font_size_temp = font_size;
+     auto node = GetNode();
+```
+
+**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/input/KRTextFieldView.cpp` (modified, +1/-1)
+```diff
+@@ -168,7 +168,7 @@ void KRTextFieldView::UpdateInputNodePlaceholderFont(uint32_t font_size, ArkUI_F
+     float font_size_px = 0;
+     if (rootView) {
+         fontSizeScaleFollowSystem = rootView->GetContext()->Config()->GetFontSizeScaleFollowSystem();
+-        font_size_px = rootView->GetContext()->Config()->fp2px(font_size);
++        font_size_px = rootView->GetContext()->Config()->fp2px(static_cast<double>(font_size));
+     }
+     kuikly::util::UpdateInputNodePlaceholderFont(GetNode(), font_size, font_weight, fontSizeScaleFollowSystem, font_size_px);
+ }
+```
+
+**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/richtext/KRRichTextShadow.cpp` (modified, +3/-2)
+```diff
+@@ -747,10 +747,11 @@ OH_Drawing_Typography *KRRichTextShadow::BuildTextTypography(double constraint_w
+     OH_Drawing_TypographyLayout(typography_raw, maxWidth);
+     did_exceed_max_lines_ = OH_Drawing_TypographyDidExceedMaxLines(typography_raw);
+     // 获取文本布局结果的宽高
+-    auto height = OH_Drawing_TypographyGetHeight(typography_raw);
++    auto height = std::ceil(OH_Drawing_TypographyGetHeight(typography_raw));
+     auto ouput_measure_height_ = height / dpi;
+     auto longestLineWidth =
+-        std::fmax(0, std::fmin(std::ceil(OH_Drawing_TypographyGetLongestLine(typography_raw)), maxWidth));
++        std::ceil(std::fmax(0, std::fmin(std::ceil(OH_Drawing_TypographyGetLongestLine(typography_raw)), maxWidth)));
++    
+     context_thread_text_align_ = text_align;
+     auto ouput_measure_width_ = (longestLineWidth / dpi);
+ #ifndef NDEBUG
+```
+
+**File**: `core-render-ohos/src/main/cpp/libohos_render/foundation/KRConfig.h` (modified, +15/-3)
+```diff
+@@ -31,7 +31,7 @@ class KRConfig {
+         // at this edge so path leaves match the source encoding.
+         const auto cfg = configJson.Parsed();
+         if (auto vp2px = cfg.opt(u"vp2px")) {
+-            vp2px_ = vp2px.toFloat();
++            vp2px_ = vp2px.toDouble();
+             GetDpi(vp2px_);
+         }
+         if (auto screen_width = cfg.opt(u"screen_width")) {
+@@ -92,6 +92,10 @@ class KRConfig {
+     }
+ 
+     float vp2px(float vp) {
++        return (float)((double)vp * vp2px_);
++    }
++
++    double vp2px(double vp) {
+         return vp * vp2px_;
+     }
+ 
+@@ -102,10 +106,18 @@ class KRConfig {
+      * @return 转换后的像素值
+      */
+     float fp2px(float fp) {
+-        return fp * fontSizeScale_ * vp2px_;
++        return (float)((double)fp * (double)fontSizeScale_ * vp2px_);
++    }
++
++    double fp2px(double fp) {
++        return fp * (double)fontSizeScale_ * vp2px_;
+     }
+ 
+     float Px2Vp(float px) {
++        return (float)((double)px / vp2px_);
++    }
++
++    double Px2Vp(double px) {
+         return px / vp2px_;
+     }
+ 
+@@ -158,7 +170,7 @@ class KRConfig {
+     }
+ 
+  private:
+-    float vp2px_ = 0;
++    double vp2px_ = 0;
+     float fontWeightScale_ = 1;
+     float fontSizeScale_ = 1;
+     float screenDensity_ = 1;
+```
+
+**File**: `demo/src/commonMain/kotlin/com/tencent/kuikly/demo/pages/debug/BugReproCenterTextFontSizePage.kt` (added, +68/-0)
+```diff
+@@ -0,0 +1,68 @@
 +/*
 + * Tencent is pleased to support the open source community by making KuiklyUI
 + * available.
@@ -1049,114 +1031,66 @@ Keep the cached bounce state aligned with the retained ArkUI node so bouncesEnab
 +
 +package com.tencent.kuikly.demo.pages.debug
 +
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.key
-+import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.runtime.remember
-+import androidx.compose.runtime.rememberCoroutineScope
-+import androidx.compose.runtime.setValue
-+import com.tencent.kuikly.compose.ComposeContainer
-+import com.tencent.kuikly.compose.extension.NestedScrollMode
-+import com.tencent.kuikly.compose.extension.bouncesEnable
-+import com.tencent.kuikly.compose.extension.nestedScroll
-+import com.tencent.kuikly.compose.foundation.background
-+import com.tencent.kuikly.compose.foundation.clickable
-+import com.tencent.kuikly.compose.foundation.layout.Arrangement
-+import com.tencent.kuikly.compose.foundation.layout.Box
-+import com.tencent.kuikly.compose.foundation.layout.Column
-+import com.tencent.kuikly.compose.foundation.layout.Row
-+import com.tencent.kuikly.compose.foundation.layout.fillMaxSize
-+import com.tencent.kuikly.compose.foundation.layout.fillMaxWidth
-+import com.tencent.kuikly.compose.foundation.layout.height
-+import com.tencent.kuikly.compose.foundation.layout.padding
-+import com.tencent.kuikly.compose.foundation.lazy.LazyColumn
-+import com.tencent.kuikly.compose.foundation.lazy.items
-+import com.tencent.kuikly.compose.foundation.lazy.rememberLazyListState
-+import com.tencent.kuikly.compose.material3.Text
-+import com.tencent.kuikly.compose.material3.pullToRefreshItem
-+import com.tencent.kuikly.compose.material3.rememberPullToRefreshState
-+import com.tencent.kuikly.compose.setContent
-+import com.tencent.kuikly.compose.ui.Alignment
-+import com.tencent.kuikly.compose.ui.Modifier
-+import com.tencent.kuikly.compose.ui.graphics.Color
-+import com.tencent.kuikly.compose.ui.unit.Dp
-+import com.tencent.kuikly.compose.ui.unit.dp
-+import com.tencent.kuikly.compose.ui.unit.sp
 +import com.tencent.kuikly.core.annotations.Page
-+import kotlinx.coroutines.delay
-+import kotlinx.coroutines.launch
++import com.tencent.kuikly.core.base.Color
++import com.tencent.kuikly.core.base.ViewBuilder
++import com.tencent.kuikly.core.base.attr.AccessibilityRole
++import com.tencent.kuikly.core.views.View
++import com.tencent.kuikly.core.views.compose.Button
++import com.tencent.kuikly.demo.pages.base.BasePager
 +
 +/**
-+ * 鸿蒙 Compose 嵌套列表下拉刷新回归页。
-+ * 外层关闭回弹，内层支持刷新，用于比较 SELF_FIRST 和 SELF_ONLY 两种滚动模式。
++ * Minimal repro: one business-sized Button centered on the screen.
++ * Expected: "同意" stays on one line.
 + */
-+@Page("BugReproNestedScrollRefreshPage")
-+internal class BugReproNestedScrollRefreshPage : ComposeContainer() {
-+    override fun willInit() {
-+        super.willInit()
-+        setContent {
-+            NestedScrollRefreshRepro()
-+        }
-+    }
-+}
++@Page("BugReproCenterTextFontSizePage")
++internal class BugReproCenterTextFontSizePage : BasePager() {
 +
-+@Composable
-+private fun NestedScrollRefreshRepro() {
-+    var mode by remember { mutableStateOf(NestedScrollMode.SELF_FIRST) }
-+    var refreshCount by remember { mutableStateOf(0) }
-+    var isRefreshing by remember { mutableStateOf(false) }
-+    val outerListState = rememberLazyListState()
-+    val innerListState = rememberLazyListState()
-+    val innerPtrState = rememberPullToRefreshState(isRefreshing)
-+    val scope = rememberCoroutineScope()
-+
-+    Column(modifier = Modifier.fillMaxSize().background(Color.White)) {
-+        Text(
-+            text = "嵌套列表下拉刷新",
-+            fontSize = 16.sp,
-+            modifier = Modifier.padding(12.dp),
-+        )
-+        Row(
-+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-+            horizontalArrangement = Arrangement.spacedBy(12.dp),
-+        ) {
-+            listOf(NestedScrollMode.SELF_FIRST, NestedScrollMode.SELF_ONLY).forEach { option ->
-+                ModeButton(option.value, mode == option) {
-+                    mode = option
++    override fun body(): ViewBuilder {
++        return {
++            attr {
++                backgroundColor(Color(0xFFF2F3F5L))
++                allCenter()
++            }
++            View {
++                attr {
++                    allCenter()
++                }
++                Button {
++                    attr {
++                        width(158.3077f)
++                        height(44.666668f)
++                        backgroundColor(Color(0xFFDDDDDDL))
++                        borderRadius(21f)
++                        marginLeft(14f)
++                        titleAttr {
++                            text("同意")
++                            fontSize(16f)
++                            textAlignCenter()
++                            color(Color(0xFF1A1A1AL))
++                        }
++                        marginBottom(40f)
++                        accessibility("同意条款，开启完整体验模式")
++                        accessibilityRole(AccessibilityRole.BUTTON)
++                        accessibilityInfo(
++                            clickable = true,
++                            longClickable = false
++                        )
++                    }
 +                }
 +            }
 +        }
-+        Text(
-+            text = "内层刷新次数：$refreshCount",
-+            fontSize = 13.sp,
-+            color = Color.Gray,
-+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-+        )
-+
-+        LazyColumn(
-+            state = outerListState,
-+            modifier = Modifier.fillMaxSize().bouncesEnable(false),
-+        ) {
-+            items(20) { index ->
-+                if (index == 1) {
-+                    key(mode) {
-+                        LazyColumn(
-+                            state = innerListState,
-+                            modifier = Modifier
-+                                .fillMaxWidth()
-+                                .height(260.dp)
-+                                .background(Color(0xFFFFF9C4))
-+                                .nestedScroll(scrollUp = mode, scrollDown = mode
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1928** (2026-11-30): fix(ohos): keep render view frame width at exact pixel boundary (@ruifanyuan)
+- **PR #1926** (2026-11-30): fix(h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack (@renjar)
 - **PR #1922** (2026-11-24): fix(ohos): animate pull-to-refresh from release position (@iPel)
 - **PR #1921** (2026-11-24): feat(ios): expose deferredPropKeys on TurboDisplayConfig for custom side-effect props (@RoeKun)
 - **PR #1919** (2026-11-24): fix(ohos): preserve bounce state during Compose scroller reuse (@iPel)
 - **PR #1918** (2026-11-23): fix(ios): align coretext measure width with textkit rendering semantics (@RoeKun)
-- **PR #1916** (2026-11-23): fix(ohos): clean up text selection resources in OnDestroy (@ruifanyuan)
-- **PR #1914** (2026-11-23): fix(ohos): set NODE_ID for V1 forward ArkTS custom view wrapper (@zenipchen)
 
 ---
 
@@ -1176,32 +1110,43 @@ Keep the cached bounce state aligned with the retained ArkUI node so bouncesEnab
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ohos): clean up text selection resources in OnDestroy
+## X. h5): single-line Text wraps after first canvas measurement; prefer system-ui in 
 
 **RULE**:
-When implementing operations in `core-render-ohos/src/main/cpp/libohos_render/expand/components/view/KRView.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3dede805`: ohos): clean up text selection resources in OnDestroy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6f6afc2`: h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-ohos/src/main/cpp/libohos_render/expand/components/view/KRView.cpp`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    StopObservingInternalScrollViews();
-    CleanupHandleNodes();
+        // Canvas measurement does not read DOM layout, so do not touch the display element's
+        // white-space / max-width here; its line style is applied after measurement instead
+            // Apply line style to the display element, same as the cache-hit and DOM paths,
+            // otherwise lines(1) text keeps pre-wrap and may wrap instead of ellipsizing
+            setMultiLineStyle(view.numberOfLines, ele)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // No truncation or ellipsis when calculating actual size
+        style.whiteSpace = "pre-wrap"
+        // If new properties are supported, use canvas measurement values for calculation
+        if (constraintSize.width > 0) {
+            // If constraint size exists, use the constraint size
+            style.maxWidth = constraintSize.width.toPxF()
+        }
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3dede805` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6f6afc2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

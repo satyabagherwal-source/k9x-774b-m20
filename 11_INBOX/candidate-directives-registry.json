@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T20:04:03.553Z",
+  "last_updated": "2026-11-30T20:15:18.381Z",
   "directives": [
     {
       "id": "CD-001",
@@ -85532,6 +85532,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8B3321-util-winutil-cmd-tailscaled-log-and-repo.md",
       "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-I6GY",
+      "directive_title": "single-line Text wraps after first canvas measurement; prefer system-ui in",
+      "source_repo": "Tencent-TDS/KuiklyUI",
+      "source_commit": "c6f6afc2",
+      "staged_file": "11_INBOX/candidate-directives/CD-I6GY-single-line-text-wraps-after-first-canvas-measurement-prefer-system-ui-in.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ICDQ",
+      "directive_title": "never expand empty dropIds into peer soft-deletes",
+      "source_repo": "tickernelz/opencode-mem",
+      "source_commit": "d37f14f7",
+      "staged_file": "11_INBOX/candidate-directives/CD-ICDQ-never-expand-empty-dropids-into-peer-soft-deletes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-J8UV",
+      "directive_title": "h5): single-line Text wraps after first canvas measurement; prefer system-ui in",
+      "source_repo": "tencent-tds-kuiklyui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J8UV-h5-single-line-text-wraps-after-first-canvas-measurement-prefer-system-ui-in.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-JC69",
+      "directive_title": "dreaming): never expand empty dropIds into peer soft-deletes",
+      "source_repo": "tickernelz-opencode-mem-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JC69-dreaming-never-expand-empty-dropids-into-peer-soft-deletes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
     }
   ]
 }

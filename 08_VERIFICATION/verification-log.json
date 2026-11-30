@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-DXIL",
-    "timestamp": "2026-11-29T01:15:41.421Z",
-    "repository": "StarTrail-org/LEANN",
-    "learningId": "learn-github-startrail-org-leann",
-    "contentHash": "8caab0b6e0af9af9e5a427135c51628eb44581c31847de315382255d9216fdae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-P8M2",
-    "timestamp": "2026-11-29T01:24:29.018Z",
-    "repository": "LiquidAI/LFM3-Omni-2B",
-    "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
-    "contentHash": "c1e0f2783fa4d21eeca7c4d96cc5223e98030b898fdf82b5b2afbe9ae4a82488",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-PA7L",
-    "timestamp": "2026-11-29T01:24:31.089Z",
-    "repository": "pimalaya/himalaya",
-    "learningId": "learn-github-pimalaya-himalaya",
-    "contentHash": "08f98ab034f09724504e693b19e29360c20457d283295bee8ec63a365b226f60",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-1YDF",
     "timestamp": "2026-11-29T01:34:22.275Z",
     "repository": "thinkingmachines/TML-d24-varloop-research",
@@ -7490,6 +7445,51 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "learningId": "learn-github-open-source-legal-opencontracts",
     "contentHash": "6a3a165c72d6f52cbcb9d87c4a1575e1a4680312051a7fc53a83dece5cb249ae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-HZQ8",
+    "timestamp": "2026-11-30T20:14:15.584Z",
+    "repository": "unsloth/embeddinggemma-2-GGUF",
+    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+    "contentHash": "3d39efbd093b83ab6a730065c9c1eeeb0417f74f97113fc59395cc6b21462ee8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-I65R",
+    "timestamp": "2026-11-30T20:14:23.919Z",
+    "repository": "Tencent-TDS/KuiklyUI",
+    "learningId": "learn-github-tencent-tds-kuiklyui",
+    "contentHash": "d7fa0455d939f89e426690039a4ba992fb36751bfb6987bd1b5eb7cdaced72cb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-IC3H",
+    "timestamp": "2026-11-30T20:14:31.613Z",
+    "repository": "tickernelz/opencode-mem",
+    "learningId": "learn-github-tickernelz-opencode-mem",
+    "contentHash": "b7f8019095b2d4af7d97c2cf7a2d309987193b2446b825a1287b31c21dba7d4c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

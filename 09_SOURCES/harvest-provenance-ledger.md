@@ -14769,3 +14769,7 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `66574bbc` | Multi-dimensional audit evidence | 2026-11-30T20:03:49.635Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `d4f3bdd0` | Multi-dimensional audit evidence | 2026-11-30T20:03:53.388Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `529dad69` | Multi-dimensional audit evidence | 2026-11-30T20:03:55.980Z |
+| `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-30T20:14:15.590Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `c6f6afc2` | Multi-dimensional audit evidence | 2026-11-30T20:14:23.925Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `d37f14f7` | Multi-dimensional audit evidence | 2026-11-30T20:14:31.619Z |
+| `learn-dom-h-cb00eab7` | `project://tencent-tds-kuiklyui` | `c6f6afc2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md` | 2026-11-30T20:15:13.526Z |

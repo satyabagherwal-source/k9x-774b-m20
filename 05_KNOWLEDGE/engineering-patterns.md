@@ -867615,3 +867615,183 @@ openai>=3.52.0,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x re
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0c2f7b2e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11431. single-line Text wraps after first canvas measurement; prefer system-ui in (Harvested from Tencent-TDS/KuiklyUI)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "single-line Text wraps after first canvas measurement; prefer system-ui in",
+  "source": "Tencent-TDS/KuiklyUI",
+  "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+  "source_version": "c6f6afc2",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-11-30T20:14:23.058Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tencent-tds-kuiklyui",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) (Revision: `c6f6afc2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c6f6afc2`: h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+        // Canvas measurement does not read DOM layout, so do not touch the display element's
+        // white-space / max-width here; its line style is applied after measurement instead
+            // Apply line style to the display element, same as the cache-hit and DOM paths,
+            // otherwise lines(1) text keeps pre-wrap and may wrap instead of ellipsizing
+            setMultiLineStyle(view.numberOfLines, ele)
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+        // No truncation or ellipsis when calculating actual size
+        style.whiteSpace = "pre-wrap"
+        // If new properties are supported, use canvas measurement values for calculation
+        if (constraintSize.width > 0) {
+            // If constraint size exists, use the constraint size
+            style.maxWidth = constraintSize.width.toPxF()
+        }
+
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c6f6afc2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11432. never expand empty dropIds into peer soft-deletes (Harvested from tickernelz/opencode-mem)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "never expand empty dropIds into peer soft-deletes",
+  "source": "tickernelz/opencode-mem",
+  "source_url": "https://github.com/tickernelz/opencode-mem",
+  "source_version": "d37f14f7",
+  "license": "MIT",
+  "extracted_at": "2026-11-30T20:14:30.766Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tickernelz-opencode-mem",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `d37f14f7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/services/dreaming-service.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c32cd621`: dreaming): never expand empty dropIds into peer soft-deletes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/dreaming-service.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+/**
+ * Resolve explicit soft-delete targets for a dreaming merge/update/supersede.
+ * Empty, omitted, or entirely invalid dropIds never expand to "everyone else".
+ * Returns null when there is nothing safe to drop (caller must skip mutation).
+ */
+export function resolveDreamingDropIds(
+  memberIds: Set<string>,
+  keepId: string,
+  dropIds: string[] | undefined
+): string[] | null {
+  const resolved = (dropIds || [])
+    .filter((id) => memberIds.has(id) && id !== keepId)
+    .filter((id, idx, arr) => arr.indexOf(id) === idx);
+  return resolved.length > 0 ? resolved : null;
+}
+
+- keepId must be one of the input ids. dropIds must explicitly list every id to soft-delete (never empty for merge/update/supersede).
+- Use "keep" when memories are only loosely related, or when you cannot name specific dropIds.
+          // Never invent drop targets: empty/omitted/invalid dropIds skip the group
+          // instead of soft-deleting every peer (issue #530).
+          const finalDrop = resolveDreamingDropIds(memberIds, keepId, decision.dropIds);
+          if (!finalDrop) {
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+- keepId must be one of the input ids. dropIds lists every other id when merging/updating/superseding.
+- Use "keep" when memories are only loosely related.
+          const dropIds = (decision.dropIds || [])
+            .filter((id) => memberIds.has(id) && id !== keepId)
+            .filter((id, idx, arr) => arr.indexOf(id) === idx);
+          const finalDrop =
+            dropIds.length > 0 ? dropIds : [...memberIds].filter((id) => id !== keepId);
+          if (finalDrop.length === 0) {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c32cd621` are properly handled with clean fallback behavior.

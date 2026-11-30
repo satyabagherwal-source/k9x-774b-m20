@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source**: github ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
-> **Source Version**: `e38c8744`  
+> **Source Version**: `d37f14f7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T18:17:36.676Z  
+> **Timestamp**: 2026-11-30T20:14:29.927Z  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T18:17:36.560Z  
+> **Harvest Timestamp**: 2026-11-30T20:14:29.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1887 stars
+- **Stars / Engagement**: 1905 stars
 
 ---
 
@@ -692,12 +692,20 @@ export function formatTagsForEmbedding(tags: string[]): string {
   return `Topics: ${tags.join(", ")}`;
 }
 
+const CJK_BOUNDARY_RE =
+  /([\u4e00-\u9fff\u3400-\u4dbf])([^\s\u4e00-\u9fff\u3400-\u4dbf\u3000-\u303f\uff00-\uffef])/g;
+const NON_CJK_BOUNDARY_RE =
+  /([^\s\u4e00-\u9fff\u3400-\u4dbf\u3000-\u303f\uff00-\uffef])([\u4e00-\u9fff\u3400-\u4dbf])/g;
+const QUERY_TOKEN_SPLIT_RE = /[\s,._/\-\u3000-\u303f\uff00-\uffef“”‘’]+/;
+
 /** Split free text into lowercase tokens for keyword / hybrid search. */
 export function tokenizeQueryText(text: string | undefined | null): string[] {
   if (!text) return [];
   return text
     .toLowerCase()
-    .split(/[\s,._/-]+/)
+    .replace(CJK_BOUNDARY_RE, "$1 $2")
+    .replace(NON_CJK_BOUNDARY_RE, "$1 $2")
+    .split(QUERY_TOKEN_SPLIT_RE)
     .map((token) => token.trim())
     .filter((token) => token.length > 1)
     .slice(0, 16);
@@ -1104,984 +1112,730 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a755b1da` (2026-11-24)
-**Commit Message**: fix(embedding): isolate Windows local ONNX in a Node subprocess (#521)
+### Incident Patch 1: `c32cd621` (2026-11-29)
+**Commit Message**: fix(dreaming): never expand empty dropIds into peer soft-deletes (#531)
 
-* fix(embedding): isolate Windows local ONNX in a Node subprocess
+Empty, omitted, or entirely invalid dropIds skipped the intended list and
+deleted every other group member. Require explicit drop targets and skip
+the decision instead (#530).
 
-Bun hosts segfault when onnxruntime-node loads in-process on Windows
-(#518). Run the transformers/ORT pipeline in a Node child over JSON-line
-IPC and SIGKILL it on dispose so NAPI finalizers never run in OpenCode.
-
-* fix(embedding): harden Windows ONNX subprocess isolation
-
-Add start mutex, spawn error handling, request timeouts, package-root
-cwd/NODE_PATH, Bun-child fallback when Node is missing, stdout filtering,
-and one-shot re-warmup after a worker crash so #518 stays host-safe.
-
-* fix(embedding): harden worker discovery for OpenCode hosts
-
-Resolve the embedding worker via import.meta.path/dirname when url is
-empty (#210), search standard Node/Bun install paths beyond PATH, walk
-up to the package root for node_modules, and SIGKILL a wedged child on
-request timeout.
-
-* fix(embedding): run Windows ONNX worker via OpenCode BUN_BE_BUN
-
-When Node/Bun are not on PATH, re-exec process.execPath with BUN_BE_BUN=1
-so a Bun --compile host (OpenCode standalone) acts as the Bun CLI and
-runs the embedding worker without a separate runtime install (#518).
-
-**File**: `README.md` (modified, +3/-0)
+**File**: `src/services/dreaming-service.ts` (modified, +22/-8)
 ```diff
-@@ -476,6 +476,8 @@ Changing `embeddingModel`, dimensions, pooling, or task prefixes can require re-
+@@ -15,6 +15,22 @@ import { tryAcquireDreamingLock } from "./dreaming-lock.js";
  
- Remote embeddings bypass the local ONNX runtime on supported hosts. The plugin still needs the local database binding listed under [Prerequisites](#prerequisites).
+ export const DREAMING_MAX_GROUP_SIZE = 5;
  
-+**Windows + OpenCode/Bun:** Local embeddings run `onnxruntime-node` in a **subprocess** (never inside the OpenCode host) so Bun↔ORT NAPI segfaults cannot take down `opencode serve` ([#518](https://github.com/tickernelz/opencode-mem/issues/518), [oven-sh/bun#28008](https://github.com/oven-sh/bun/issues/28008)). Runtime order: Node.js → Bun on PATH → the OpenCode binary itself via `BUN_BE_BUN=1` (Bun ≥ 1.2.16; no separate Node install required). Or set `embeddingApiUrl` + `embeddingApiKey` for remote embeddings. Override with `OPENCODE_MEM_EMBEDDING_SUBPROCESS=0` (in-process, not recommended on Windows) or `=1` (force subprocess on other OSes). The parent `SIGKILL`s the worker on dispose/idle/timeout and re-spawns after a worker crash.
++/**
++ * Resolve explicit soft-delete targets for a dreaming merge/update/supersede.
++ * Empty, omitted, or entirely invalid dropIds never expand to "everyone else".
++ * Returns null when there is nothing safe to drop (caller must skip mutation).
++ */
++export function resolveDreamingDropIds(
++  memberIds: Set<string>,
++  keepId: string,
++  dropIds: string[] | undefined
++): string[] | null {
++  const resolved = (dropIds || [])
++    .filter((id) => memberIds.has(id) && id !== keepId)
++    .filter((id, idx, arr) => arr.indexOf(id) === idx);
++  return resolved.length > 0 ? resolved : null;
++}
 +
- On supported platforms, `opencode-mem` pins `onnxruntime-node@1.31.1` (Ort::Env teardown fix from `1.24.1` / #225) and loads transformers through a CJS resolve shim so OpenCode nested installs keep that binding. Transformers is resolved to an absolute path before that shim is installed so OpenCode's Bun `--compile` host does not fail with `Cannot find module '@huggingface/transformers' from ''`. After upgrading, clear OpenCode's nested plugin cache (`~/.cache/opencode/packages/opencode-mem@*`) and reinstall.
+ export interface DreamingNearDupGroup {
+   representative: {
+     id: string;
+@@ -409,8 +425,8 @@ Rules:
+ - Prefer the newest correct fact when one clearly supersedes another.
+ - Merged/updated content MUST retain important details, including why something failed when present.
+ - Do NOT invent facts. Do NOT drop unique constraints, commands, paths, or error messages.
+-- keepId must be one of the input ids. dropIds lists every other id when merging/updating/superseding.
+-- Use "keep" when memories are only loosely related.
++- keepId must be one of the input ids. dropIds must explicitly list every id to soft-delete (never empty for merge/update/supersede).
++- Use "keep" when memories are only loosely related, or when you cannot name specific dropIds.
  
- ### Memory Scope
-@@ -768,6 +770,7 @@ Troubleshooting:
+ Return JSON matching the schema.
+ 
+@@ -535,13 +551,11 @@ export class DreamingService {
+             decision.keepId && memberIds.has(decision.keepId)
+               ? decision.keepId
+               : group.representative.id;
+-          const dropIds = (decision.dropIds || [])
+-            .filter((id) => memberIds.has(id) && id !== keepId)
+-            .filter((id, idx, arr) => arr.indexOf(id) === idx);
+-          const finalDrop =
+-            dropIds.length > 0 ? dropIds : [...memberIds].filter((id) => id !== keepId);
++          // Never invent drop targets: empty/omitted/invalid dropIds skip the group
++          // instead of soft-deleting every peer (issue #530).
++          const finalDrop = resolveDreamingDropIds(memberIds, keepId, decision.dropIds);
+ 
+-          if (finalDrop.length === 0) {
++          if (!finalDrop) {
+             result.groupsSkipped++;
+             continue;
+           }
+```
+
+**File**: `tests/dreaming-prompt.test.ts` (modified, +30/-1)
+```diff
+@@ -6,7 +6,11 @@ import {
+   normalizeDreamingTrashRetentionDays,
+ } from "../src/config.js";
+ import { mergeBoth, applyProjectBoost } from "../src/services/memory-recall.js";
+-import { buildMergePrompt, type DreamingNearDupGroup } from "../src/services/dreaming-service.js";
++import {
++  buildMergePrompt,
++  resolveDreamingDropIds,
++  type DreamingNearDupGroup,
++} from "../src/services/dreaming-service.js";
+ 
+ describe("dreaming config helpers", () => {
+   it("normalizes dreaming numeric knobs", () => {
+@@ -48,6 +52,31 @@ describe("dreaming prompt actions", () => {
+     expect(prompt).toContain("update");
+     expect(prompt).toContain("flag");
+     expect(prompt).toContain("keep");
++    expect(prompt).toContain("never empty");
++  });
++});
++
++describe("resolveDreamingDropIds (issue #530)", () => {
++  const members = new Set(["A", "B", "C"]);
++
++  it("returns null for empty dropIds", () => {
++    expect(resolveDreamingDropIds(members, "A", [])).toBeNull();
++  });
++
++  it("returns null when dropIds is omitted", () => {
++    expect(resolveDreamingDropIds(members, "A", undefined)).toBeNull();
++  });
++
++  it("returns null when every dropId is invalid", () => {
++    expect(resolveDreamingDropIds(members, "A", ["A", "Z", "missing"])).toBeNull();
++  });
++
++  it("keeps only valid peers and preserves unlisted members", () => {
++    expect(resolveDreamingDropIds(members, "A", ["B", "B", "Z"])).toEqual(["B"]);
++  });
++
++  it("accepts a full explicit drop list", () => {
++    expect(resolveDreamingDropIds(members, "A", ["B", "C"])).toEqual(["B", "C"]);
+   });
+ });
+ 
+```
+
+**File**: `tests/dreaming-run.test.ts` (modified, +132/-0)
+```diff
+@@ -450,6 +450,138 @@ console.log(JSON.stringify({ decision, calls }));
+     expect(parsed.calls).toEqual([{ variant: "low" }, { variant: null }]);
+   });
+ 
++  it("skips update when dropIds is empty instead of soft-deleting peers (issue #530)", () => {
++    const storageDir = mkdtempSync(join(tmpdir(), "dream-empty-drop-"));
++    tempDirs.push(storageDir);
++    const vecA = JSON.stringify([1, 0, 0, 0]);
++    const vecB = JSON.stringify([0.99, 0.01, 0, 0]);
++    const vecC = JSON.stringify([0.98, 0.02, 0, 0]);
++    const result = runFixture(`
++import { mock } from "bun:test";
++import { mkdirSync } from "node:fs";
++
++const storagePath = ${JSON.stringify(storageDir)};
++mkdirSync(storagePath, { recursive: true });
++
++const softDeleteCalls = [];
++
++mock.module(${JSON.stringify(configUrl)}, () => ({
++  CONFIG: {
++    storagePath,
++    opencodeProvider: "openai",
++    opencodeModel: "gpt-test",
++    dreaming: {
++      enabled: true,
++      maxGroupsPerRun: 5,
++      relatedThreshold: 0.5,
++      crossProject: false,
++      trashRetentionDays: 30,
++      intervalHours: 24,
++    },
++    memory: { defaultScope: "project" },
++  },
++}));
++mock.module(${JSON.stringify(loggerUrl)}, () => ({
++  log: () => {},
++  safeLog: () => {},
++  serializeError: (e) => ({ error: String(e) }),
++}));
++mock.module(${JSON.stringify(readyUrl)}, () => ({
++  ensureTursoReady: async () => {},
++}));
++mock.module(${JSON.stringify(dreamingLockUrl)}, () => ({
++  tryAcquireDreamingLock: () => () => {},
++}));
++mock.module(${JSON.stringify(embeddingUrl)}, () => ({
++  embeddingService: {
++    warmup: async () => {},
++    embedWithTimeout: async () => new Float32Array([1, 0, 0, 0]),
++  },
++}));
++mock.module(${JSON.stringify(shardManagerUrl)}, () => ({
++  tursoShardManager: {
++    getAllShards: async (kind) =>
++      kind === "project" ? [{ id: "p1", dbPath: "/tmp/p1.db" }] : [],
++  },
++}));
++mock.module(${JSON.stringify(connectionManagerUrl)}, () => ({
++  tursoConnectionManager: {
++    getConnection: async () => ({}),
++  },
++}));
++mock.module(${JSON.stringify(vectorUtilsUrl)}, () => ({
++  parseExtractedVector: (json) => new Float32Array(JSON.parse(String(json))),
++  formatTagsForEmbedding: (t) => t,
++}));
++mock.module(${JSON.stringify(vectorSearchUrl)}, () => ({
++  tursoVectorSearch: {
++    getAllMemoriesWithExtractedVectors: async () => [
++      {
++        id: "A",
++        content: "schedule audit for Friday",
++        container_tag: "proj_x",
++        created_at: 1,
++        is_pinned: 0,
++        vector_json: ${JSON.stringify(vecA)},
++      },
++      {
++        id: "B",
++        content: "audit completed with findings",
++        container_tag: "proj_x",
++        created_at: 2,
++        is_pinned: 0,
++        vector_json: ${JSON.stringify(vecB)},
++      },
++      {
++        id: "C",
++        content: "audit follow-up notes",
++        container_tag: "proj_x",
++        created_at: 3,
++        is_pinned: 0,
++        vector_json: ${JSON.stringify(vecC)},
++      },
++    ],
++    getMemoryById: async () => null,
++    softDeleteVector: async (_db, id) => {
++      softDeleteCalls.push(id);
++      return true;
++    },
++    patchMemoryMetadata: async () => true,
++  },
++}));
++mock.module(${JSON.stringify(opencodeProviderUrl)}, () => ({
++  getV2Client: () => ({ session: {} }),
++  generateStructuredOutput: async () => ({
++    action: "update",
++    keepId: "A",
++    dropIds: [],
++    content: "Audit completed; see B for the detailed findings.",
++  }),
++}));
++
++const { DreamingService } = await import(${JSON.stringify(dreamingServiceUrl)});
++const service = new DreamingService();
++const out = await service.run();
++console.log(JSON.stringify({ out, softDeleteCalls }));
++`);
++    expect(result.stderr).toBe("");
++    expect(result.exitCode).toBe(0);
++    const parsed = result.parsed as {
++      out: {
++        groupsConsidered: number;
++        groupsMerged: number;
++        groupsSkipped: number;
++        memoriesSoftDeleted: number;
++      };
++      softDeleteCalls: string[];
++    };
++    expect(parsed.out.groupsConsidered).toBeGreaterThanOrEqual(1);
++    expect(parsed.out.groupsMerged).toBe(0);
++    expect(parsed.out.groupsSkipped).toBeGreaterThanOrEqual(1);
++    expect(parsed.out.memoriesSoftDeleted).toBe(0);
++    expect(parsed.softDeleteCalls).toEqual([]);
++  });
++
+   it("throws when already running", () => {
+     const storageDir = mkdtempSync(join(tmpdir(), "dream-busy-"));
+     tempDirs.push(storageDir);
+```
+
+---
+
+### Incident Patch 2: `353d7e85` (2026-11-29)
+**Commit Message**: feat(ai): add LLMTR memory provider preset (#529)
+
+Add an optional llmtr preset on the existing OpenAI Chat Completions
+transport, with endpoint and model defaults, LLMTR_API_KEY fallback,
+factory wiring, docs in all README languages, and tests matching the
+other gateway presets.
+
+Co-authored-by: knowhy <[REDACTED_EMAIL]>
+
+**File**: `.github/i18n/README.ar.md` (modified, +7/-1)
+```diff
+@@ -664,6 +664,12 @@ memory({ mode: "import", inputPath: "./memories.json" });
+   "memoryApiKey": "env://ONOMEO_API_KEY",
+   ```
+   عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://onomeo.com`.
++- `llmtr`: إعداد مسبق لـ OpenAI-compatible Chat Completions لـ [LLMTR](https://llmtr.com). `memoryApiUrl` و`memoryModel` اختياريان: الافتراضي `https://llmtr.com/v1` و`qwen/qwen3.8-flash`. إذا حُذف `memoryApiKey`، يُستخدم `LLMTR_API_KEY` من البيئة (أنشئ مفتاحًا من https://llmtr.com/dashboard/keys؛ قائمة النماذج: `GET https://llmtr.com/v1/models`). مثال:
++  ```jsonc
++  "memoryProvider": "llmtr",
++  "memoryApiKey": "env://LLMTR_API_KEY",
++  ```
++  عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://llmtr.com`.
+ 
+ استكشاف الأخطاء:
+ 
+@@ -707,7 +713,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
+ - إذا أبلغ الالتقاط التلقائي أن مزودًا غير متصل، أكّد اسم المزود بـ `opencode providers list` وأعد ذلك المزود في opencode أولًا.
+ - إذا أعاد وكيل أو مزود مخصص نصًا عاديًا بدل مخرجات منظمة/أدوات، اختر نموذجًا/مزودًا آخر أو استخدم أحد أوضاع المزود اليدوية أعلاه.
+ - للنماذج التي ترفض `temperature`، أضف `"memoryTemperature": false` عند استخدام إعداد API اليدوي.
+-- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo`.
++- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr`.
+ - لـ `opencodeProvider` / `opencodeModel` (مثل DeepSeek V4 thinking)، ما زال OpenCode يرسل `tool_choice` مفروضًا للمخرجات المنظمة. يعطّل opencode-mem التفكير على الوكيل الداخلي `opencode-mem-structured` (ويعيده في `chat.params` بعد دمج المتغير) حتى يكتمل الالتقاط التلقائي وتعلّم الملف. وكيل الدردشة التفاعلي لديك دون تغيير. إذا فشل الالتقاط ما زال بخطأ تفكير/`tool_choice`، اختر نموذجًا غير تفكير لـ `opencodeModel` أو أعد رجوعًا يدويًا كاملًا (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** يستخدم الالتقاط التلقائي OpenCode مع مزودك `anthropic` المصادق. غالبًا ما يتكرر `format: json_schema` المفروض مع Claude-auth، لذا يستخدم opencode-mem مسار **نص-JSON** يحافظ على المصادقة لـ `opencodeProvider: "anthropic"` (بدون أدوات `StructuredOutput` مفروضة؛ تُحلَّل الرد بـ Zod). ما زال مراقب الخطوات يجهض الجلسات الداخلية الجامحة بعد خطوتين. إذا فشل الالتقاط ما زال، أعد رجوع Anthropic بمفتاح API يدوي كامل (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — لا يمكن إعادة استخدام Claude Pro/Max OAuth خارج OpenCode.
+ - **المنصات غير المدعومة:** Intel Mac (`darwin/x64`) غير مدعوم — `@tursodatabase/database` وإصدارات `onnxruntime-node` الثابتة (المثبّت `1.31.1`) لا توفّر ربطًا أصليًا لـ x64. استخدم Apple Silicon أو Linux أو Windows، أو نقطة نهاية تضمين بعيدة عبر `embeddingApiUrl` + `embeddingApiKey`. MLX غير مدعوم.
+```
+
+**File**: `.github/i18n/README.de.md` (modified, +7/-1)
+```diff
+@@ -666,6 +666,12 @@ Manuelle `memoryProvider`-Modi:
+   "memoryApiKey": "env://ONOMEO_API_KEY",
+   ```
+   Wenn dieser Provider gewählt ist, werden Auto-Capture- / Profil-Prompts, Modellantworten und relevanter Gesprächskontext an `https://onomeo.com` übertragen.
++- `llmtr`: OpenAI-kompatibles Chat-Completions-Preset für [LLMTR](https://llmtr.com). `memoryApiUrl` und `memoryModel` sind optional: sie defaulten auf `https://llmtr.com/v1` und `qwen/qwen3.8-flash`. Fehlt `memoryApiKey`, wird `LLMTR_API_KEY` aus der Umgebung verwendet (Key erstellen unter https://llmtr.com/dashboard/keys; Modellliste: `GET https://llmtr.com/v1/models`). Beispiel:
++  ```jsonc
++  "memoryProvider": "llmtr",
++  "memoryApiKey": "env://LLMTR_API_KEY",
++  ```
++  Wenn dieser Provider gewählt ist, werden Auto-Capture- / Profil-Prompts, Modellantworten und relevanter Gesprächskontext an `https://llmtr.com` übertragen.
+ 
+ Fehlerbehebung:
+ 
+@@ -709,7 +715,7 @@ Fehlerbehebung:
+ - Meldet Auto-Capture, dass ein Provider nicht verbunden ist, den Provider-Namen mit `opencode providers list` bestätigen und diesen Provider zuerst in opencode konfigurieren.
+ - Gibt ein Proxy oder Custom-Provider Klartext statt strukturierter/Tool-Ausgabe zurück, ein anderes Modell/einen anderen Provider wählen oder einen der manuellen Provider-Modi oben nutzen.
+ - Für Modelle, die `temperature` ablehnen, bei manueller API-Konfiguration `"memoryTemperature": false` hinzufügen.
+-- Für Modelle, die erzwungene Tool-Calls ablehnen (`tool_choice: "required"`, z. B. manche Thinking-Modi), bei `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` `"forceToolChoice": false` hinzufügen.
++- Für Modelle, die erzwungene Tool-Calls ablehnen (`tool_choice: "required"`, z. B. manche Thinking-Modi), bei `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` `"forceToolChoice": false` hinzufügen.
+ - Bei `opencodeProvider` / `opencodeModel` (z. B. DeepSeek V4 Thinking) sendet OpenCode weiterhin erzwungenes `tool_choice` für strukturierte Ausgabe. opencode-mem deaktiviert Thinking auf dem internen Agenten `opencode-mem-structured` (und wendet das in `chat.params` nach Variant-Merge erneut an), damit Auto-Capture und Profil-Lernen abschließen können. Dein interaktiver Chat-Agent bleibt unverändert. Scheitert Capture weiterhin mit einem Thinking-/`tool_choice`-Fehler, für `opencodeModel` ein Non-Thinking-Modell wählen oder einen vollständigen manuellen Fallback konfigurieren (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** Auto-Capture nutzt OpenCode mit deinem authentifizierten `anthropic`-Provider. Erzwungenes `format: json_schema` loopt oft mit Claude-Auth, daher nutzt opencode-mem einen Auth-erhaltenden **Text-JSON**-Pfad für `opencodeProvider: "anthropic"` (keine erzwungenen `StructuredOutput`-Tools; Antwort wird mit Zod geparst). Ein Step-Watchdog bricht runaway interne Sitzungen nach 2 Schritten weiterhin ab. Scheitert Capture weiterhin, einen vollständigen manuellen Anthropic-API-Key-Fallback konfigurieren (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth lässt sich außerhalb von OpenCode nicht wiederverwenden.
+ - **Nicht unterstützte Plattformen:** Intel Mac (`darwin/x64`) wird nicht unterstützt — `@tursodatabase/database` und feste `onnxruntime-node`-Releases (gepinnt `1.31.1`) liefern kein natives x64-Binding. Apple Silicon, Linux oder Windows nutzen, oder einen Remote-Embedding-Endpoint über `embeddingApiUrl` + `embeddingApiKey`. MLX wird nicht unterstützt.
+```
+
+**File**: `.github/i18n/README.fr.md` (modified, +7/-1)
+```diff
+@@ -599,6 +599,12 @@ Modes manuels de `memoryProvider` :
+   "memoryApiKey": "env://ONOMEO_API_KEY",
+   ```
+   Quand ce fournisseur est choisi, les prompts d'auto-capture / de profil, les réponses du modèle et le contexte de conversation pertinent sont transmis à `https://onomeo.com`.
++- `llmtr` : préréglage Chat Completions compatible OpenAI pour [LLMTR](https://llmtr.com). `memoryApiUrl` et `memoryModel` sont optionnels: ils valent par défaut `https://llmtr.com/v1` et `qwen/qwen3.8-flash`. Si `memoryApiKey` est omis, `LLMTR_API_KEY` de l'environnement est utilisée (créez une clé sur https://llmtr.com/dashboard/keys ; liste des modèles : `GET https://llmtr.com/v1/models`). Exemple :
++  ```jsonc
++  "memoryProvider": "llmtr",
++  "memoryApiKey": "env://LLMTR_API_KEY",
++  ```
++  Quand ce fournisseur est choisi, les prompts d'auto-capture / de profil, les réponses du modèle et le contexte de conversation pertinent sont transmis à `https://llmtr.com`.
+ 
+ Dépannage :
+ 
+@@ -611,7 +617,7 @@ Dépannage :
+ - Si l'auto-capture rapporte qu'un fournisseur n'est pas connecté, confirmez le nom du fournisseur avec `opencode providers list` et configurez d'abord ce fournisseur dans opencode.
+ - Si un proxy ou un fournisseur personnalisé renvoie du texte brut au lieu d'une sortie structurée/par outil, choisissez un autre modèle/fournisseur ou utilisez l'un des modes de fournisseur manuels ci-dessus.
+ - Pour les modèles qui rejettent `temperature`, ajoutez `"memoryTemperature": false` avec la configuration API manuelle.
+-- Pour les modèles qui rejettent les appels d'outils forcés (`tool_choice: "required"`, p. ex. certains modes de réflexion), ajoutez `"forceToolChoice": false` avec `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo`.
++- Pour les modèles qui rejettent les appels d'outils forcés (`tool_choice: "required"`, p. ex. certains modes de réflexion), ajoutez `"forceToolChoice": false` avec `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr`.
+ - Pour `opencodeProvider` / `opencodeModel` (p. ex. DeepSeek V4 thinking), OpenCode envoie toujours un `tool_choice` forcé pour la sortie structurée. opencode-mem désactive la réflexion sur l'agent interne `opencode-mem-structured` (et la ré-applique dans `chat.params` après fusion de variante) pour que l'auto-capture et l'apprentissage du profil puissent aboutir. Votre agent de chat interactif est inchangé. Si la capture échoue encore avec une erreur de réflexion/`tool_choice`, choisissez un modèle sans réflexion pour `opencodeModel` ou configurez un repli manuel complet (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code :** l'auto-capture utilise OpenCode avec votre fournisseur `anthropic` authentifié. Le `format: json_schema` forcé boucle souvent avec Claude-auth, si bien qu'opencode-mem utilise un chemin **texte-JSON** préservant l'authentification pour `opencodeProvider: "anthropic"` (pas d'outils `StructuredOutput` forcés ; la réponse est analysée avec Zod). Un watchdog d'étape interrompt toujours les sessions internes emballées après 2 étapes. Si la capture échoue encore, configurez un repli manuel complet à clé API Anthropic (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — l'OAuth Claude Pro/Max ne peut pas être réutilisé hors d'OpenCode.
+ - **Plateformes non prises en charge :** les Mac Intel (`darwin/x64`) ne sont pas pris en charge — `@tursodatabase/database` et les releases figées d'`onnxruntime-node` (`1.31.1` épinglée) ne livrent pas de binding natif x64. Utilisez Apple Silicon, Linux ou Windows, ou un endpoint d'embedding distant via `embeddingApiUrl` + `embeddingApiKey`. MLX n'est pas pris en charge.
+```
+
+**File**: `.github/i18n/README.nl.md` (modified, +7/-1)
+```diff
+@@ -670,6 +670,12 @@ Handmatige `memoryProvider`-modi:
+   "memoryApiKey": "env://ONOMEO_API_KEY",
+   ```
+   Wanneer deze provider is geselecteerd, worden auto-capture- / profielprompts, modelantwoorden en relevante conversatiecontext verzonden naar `https://onomeo.com`.
++- `llmtr`: OpenAI-compatibel Chat Completions-preset voor [LLMTR](https://llmtr.com). `memoryApiUrl` en `memoryModel` zijn optioneel: ze defaulten naar `https://llmtr.com/v1` en `qwen/qwen3.8-flash`. Als `memoryApiKey` wordt weggelaten, wordt `LLMTR_API_KEY` uit de omgeving gebruikt (maak een key aan via https://llmtr.com/dashboard/keys; modellijst: `GET https://llmtr.com/v1/models`). Voorbeeld:
++  ```jsonc
++  "memoryProvider": "llmtr",
++  "memoryApiKey": "env://LLMTR_API_KEY",
++  ```
++  Wanneer deze provider is geselecteerd, worden auto-capture- / profielprompts, modelantwoorden en relevante conversatiecontext verzonden naar `https://llmtr.com`.
+ 
+ Probleemoplossing:
+ 
+@@ -713,7 +719,7 @@ Probleemoplossing:
+ - Als auto-capture meldt dat een provider niet verbonden is, bevestig de providernaam met `opencode providers list` en configureer die provider eerst in opencode.
+ - Als een proxy of custom provider platte tekst teruggeeft in plaats van structured/tool-output, kies een ander model/provider of gebruik een van de handmatige providermodi hierboven.
+ - Voor modellen die `temperature` weigeren, voeg `"memoryTemperature": false` toe bij handmatige API-configuratie.
+-- Voor modellen die geforceerde tool calls weigeren (`tool_choice: "required"`, bijv. sommige thinking-modi), voeg `"forceToolChoice": false` toe bij `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo`.
++- Voor modellen die geforceerde tool calls weigeren (`tool_choice: "required"`, bijv. sommige thinking-modi), voeg `"forceToolChoice": false` toe bij `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr`.
+ - Voor `opencodeProvider` / `opencodeModel` (bijv. DeepSeek V4 thinking) stuurt OpenCode nog steeds geforceerde `tool_choice` voor structured output. opencode-mem schakelt thinking uit op de interne `opencode-mem-structured`-agent (en past dat opnieuw toe in `chat.params` na variant-merge) zodat auto-capture en profiel-leren kunnen voltooien. Je interactieve chatagent blijft ongewijzigd. Als capture nog steeds faalt met een thinking/`tool_choice`-fout, kies een non-thinking model voor `opencodeModel` of configureer een complete handmatige fallback (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** auto-capture gebruikt OpenCode met je geauthenticeerde `anthropic`-provider. Geforceerde `format: json_schema` loopt vaak vast met Claude-auth, dus opencode-mem gebruikt een auth-behoudend **text-JSON**-pad voor `opencodeProvider: "anthropic"` (geen geforceerde `StructuredOutput`-tools; antwoord wordt met Zod geparsed). Een step-watchdog breekt runaway interne sessies nog steeds af na 2 stappen. Als capture nog steeds faalt, configureer een complete handmatige Anthropic API-key-fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth kan niet buiten OpenCode worden hergebruikt.
+ - **Niet-ondersteunde platforms:** Intel Mac (`darwin/x64`) wordt niet ondersteund — `@tursodatabase/database` en vaste `onnxruntime-node`-releases (vastgezet `1.31.1`) leveren geen x64 native binding. Gebruik Apple Silicon, Linux of Windows, of een remote embedding-endpoint via `embeddingApiUrl` + `embeddingApiKey`. MLX wordt niet ondersteund.
+```
+
+**File**: `.github/i18n/README.tr.md` (modified, +7/-1)
+```diff
+@@ -668,6 +668,12 @@ Manuel `memoryProvider` modları:
+   "memoryApiKey": "env://ONOMEO_API_KEY",
+   ```
+   Bu sağlayıcı seçildiğinde otomatik yakalama / profil prompt’ları, model yanıtları ve ilgili konuşma bağlamı `https://onomeo.com` adresine iletilir.
++- `llmtr`: [LLMTR](https://llmtr.com) için OpenAI uyumlu Chat Completions ön ayarı. `memoryApiUrl` ve `memoryModel` isteğe bağlıdır: varsayılanları `https://llmtr.com/v1` ve `qwen/qwen3.8-flash`’tir. `memoryApiKey` atlanırsa ortamdan `LLMTR_API_KEY` kullanılır (anahtar oluşturma: https://llmtr.com/dashboard/keys; model listesi: `GET https://llmtr.com/v1/models`). Örnek:
++  ```jsonc
++  "memoryProvider": "llmtr",
++  "memoryApiKey": "env://LLMTR_API_KEY",
++  ```
++  Bu sağlayıcı seçildiğinde otomatik yakalama / profil prompt’ları, model yanıtları ve ilgili konuşma bağlamı `https://llmtr.com` adresine iletilir.
+ 
+ Sorun giderme:
+ 
+@@ -714,7 +720,7 @@ Sorun giderme:
+ - Otomatik yakalama bir sağlayıcının bağlı olmadığını bildirirse, sağlayıcı adını `opencode providers list` ile doğrulayın ve önce o sağlayıcıyı opencode’da yapılandırın.
+ - Bir proxy veya özel sağlayıcı yapılandırılmış/araç çıktısı yerine düz metin döndürürse, başka bir model/sağlayıcı seçin veya yukarıdaki manuel sağlayıcı modlarından birini kullanın.
+ - `temperature` reddeden modeller için manuel API yapılandırması kullanırken `"memoryTemperature": false` ekleyin.
+-- Zorlanmış araç çağrılarını (`tool_choice: "required"`, örn. bazı düşünme modları) reddeden modeller için `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` kullanırken `"forceToolChoice": false` ekleyin.
++- Zorlanmış araç çağrılarını (`tool_choice: "required"`, örn. bazı düşünme modları) reddeden modeller için `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` kullanırken `"forceToolChoice": false` ekleyin.
+ - `opencodeProvider` / `opencodeModel` için (örn. DeepSeek V4 thinking), OpenCode yapılandırılmış çıktı için hâlâ zorlanmış `tool_choice` gönderir. opencode-mem dahili `opencode-mem-structured` ajanında düşünmeyi devre dışı bırakır (ve varyant birleştirmesinden sonra bunu `chat.params` içinde yeniden uygular); böylece otomatik yakalama ve profil öğrenme tamamlanabilir. Etkileşimli sohbet ajanınız değişmez. Yakalama hâlâ bir thinking/`tool_choice` hatasıyla başarısız olursa, `opencodeModel` için düşünmeyen bir model seçin veya eksiksiz bir manuel yedek yapılandırın (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** otomatik yakalama, kimlik doğrulanmış `anthropic` sağlayıcınızla OpenCode kullanır. Zorlanmış `format: json_schema` Claude-auth ile sık sık döngüye girer; bu nedenle opencode-mem `opencodeProvider: "anthropic"` için kimlik doğrulamayı koruyan bir **metin-JSON** yolu kullanır (zorlanmış `StructuredOutput` araçları yok; yanıt Zod ile ayrıştırılır). Bir adım watchdog’u hâlâ 2 adımdan sonra kaçak dahili oturumları iptal eder. Yakalama hâlâ başarısız olursa, eksiksiz bir manuel Anthropic API anahtarı yedeği yapılandırın (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth OpenCode dışında yeniden kullanılamaz.
+ - **Desteklenmeyen platformlar:** Intel Mac (`darwin/x64`) desteklenmez — `@tursodatabase/database` ve sabit `onnxruntime-node` sürümleri (sabitlenmiş `1.31.1`) x64 yerel bağlayıcı yayınlamaz. Apple Silicon, Linux veya Windows kullanın; ya da `embeddingApiUrl` + `embeddingApiKey` ile uzak bir embedding uç noktası. MLX desteklenmez.
+```
+
+**File**: `.github/i18n/README.zh.md` (modified, +7/-1)
+```diff
+@@ -639,6 +639,12 @@ memory({ mode: "import", inputPath: "./memories.json" });
+   "memoryApiKey": "env://ONOMEO_API_KEY",
+   ```
+   选择此提供商时，自动捕获 / 画像提示、模型响应与相关对话上下文会传输到 `https://onomeo.com`。
++- `llmtr`：面向 [LLMTR](https://llmtr.com) 的 OpenAI 兼容 Chat Completions 预设。`memoryApiUrl` 与 `memoryModel` 可选，它们默认为 `https://llmtr.com/v1` 与 `qwen/qwen3.8-flash`。若省略 `memoryApiKey`，则使用环境中的 `LLMTR_API_KEY`（在 https://llmtr.com/dashboard/keys 创建密钥；模型列表：`GET https://llmtr.com/v1/models`）。示例：
++  ```jsonc
++  "memoryProvider": "llmtr",
++  "memoryApiKey": "env://LLMTR_API_KEY",
++  ```
++  选择此提供商时，自动捕获 / 画像提示、模型响应与相关对话上下文会传输到 `https://llmtr.com`。
+ 
+ 故障排除：
+ 
+@@ -651,7 +657,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
+ - 若自动捕获报告提供商未连接，请用 `opencode providers list` 确认提供商名称，并先在 opencode 中配置该提供商。
+ - 若代理或自定义提供商返回纯文本而非结构化/工具输出，请选择另一模型/提供商，或使用上方手动提供商模式之一。
+ - 对于拒绝 `temperature` 的模型，在使用手动 API 配置时添加 `"memoryTemperature": false`。
+-- 对于拒绝强制工具调用（`tool_choice: "required"`，例如某些思考模式）的模型，在使用 `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` 时添加 `"forceToolChoice": false`。
++- 对于拒绝强制工具调用（`tool_choice: "required"`，例如某些思考模式）的模型，在使用 `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` 时添加 `"forceToolChoice": false`。
+ - 对于 `opencodeProvider` / `opencodeModel`（例如 DeepSeek V4 thinking），OpenCode 仍会为结构化输出发送强制的 `tool_choice`。opencode-mem 在内部 `opencode-mem-structured` 代理上禁用思考（并在变体合并后在 `chat.params` 中重新应用），以便自动捕获与画像学习可以完成。你的交互式聊天代理不变。若捕获仍因 thinking/`tool_choice` 错误失败，请为 `opencodeModel` 选择非思考模型，或配置完整的手动回退（`memoryModel` + `memoryApiUrl`）。
+ - **`opencode-claude-auth` / Claude Code：** 自动捕获使用带有你已认证 `anthropic` 提供商的 OpenCode。强制的 `format: json_schema` 常与 Claude-auth 循环，因此 opencode-mem 对 `opencodeProvider: "anthropic"` 使用保留认证的 **text-JSON** 路径（无强制 `StructuredOutput` 工具；用 Zod 解析回复）。步骤看门狗仍会在 2 步后中止失控的内部会话。若捕获仍失败，请配置完整的手动 Anthropic API 密钥回退（`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`）— Claude Pro/Max OAuth 无法在 OpenCode 外重用。
+ - **不支持的平台：** 不支持 Intel Mac（`darwin/x64`） — `@tursodatabase/database` 与固定版本的 `onnxruntime-node` 发行版（固定 `1.31.1`）不提供 x64 原生绑定。请使用 Apple Silicon、Linux 或 Windows，或通过 `embeddingApiUrl` + `embeddingApiKey` 使用远程嵌入端点。不支持 MLX。
+```
+
+**File**: `README.md` (modified, +7/-1)
+```diff
+@@ -735,6 +735,12 @@ Manual `memoryProvider` modes:
+   "memoryApiKey": "env://ONOMEO_API_KEY",
+   ```
+   When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://onomeo.com`.
++- `llmtr`: OpenAI-compatible Chat Completions preset for [LLMTR](https://llmtr.com). `memoryApiUrl` and `memoryModel` are optional: they default to `https://llmtr.com/v1` and `qwen/qwen3.8-flash`. If `memoryApiKey` is omitted, `LLMTR_API_KEY` from the environment is used (create a key at https://llmtr.com/dashboard/keys; model list: `GET https://llmtr.com/v1/models`). Example:
++  ```jsonc
++  "memoryProvider": "llmtr",
++  "memoryApiKey": "env://LLMTR_API_KEY",
++  ```
++  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://llmtr.com`.
+ 
+ Troubleshooting:
+ 
+@@ -778,7 +784,7 @@ Troubleshooting:
+ - If auto-capture reports that a provider is not connected, confirm the provider name with `opencode providers list` and configure that provider in opencode first.
+ - If a proxy or custom provider returns plain text instead of structured/tool output, choose another model/provider or use one of the manual provider modes above.
+ - For models that reject `temperature`, add `"memoryTemperature": false` when using manual API configuration.
+-- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo`.
++- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr`.
  - For `opencodeProvider` / `opencodeModel` (e.g. DeepSeek V4 thinking), OpenCode still sends forced `tool_choice` for structured output. opencode-mem disables thinking on the internal `opencode-mem-structured` agent (and re-applies that in `chat.params` after variant merge) so auto-capture and profile learning can complete. Your interactive chat agent is unchanged. If capture still fails with a thinking/`tool_choice` error, pick a non-thinking model for `opencodeModel` or configure a complete manual fallback (`memoryModel` + `memoryApiUrl`).
  - **`opencode-claude-auth` / Claude Code:** auto-capture uses OpenCode with your authenticated `anthropic` provider. Forced `format: json_schema` often loops with Claude-auth, so opencode-mem uses an auth-preserving **text-JSON** path for `opencodeProvider: "anthropic"` (no forced `StructuredOutput` tools; reply is parsed with Zod). A step watchdog still aborts runaway internal sessions after 2 steps. If capture still fails, configure a complete manual Anthropic API-key fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth cannot be reused outside OpenCode.
  - **Unsupported platforms:** If the plugin fails to load a native binding, check the [native database requirements](#prerequisites). For containers that use musl, use a glibc-based Linux image. MLX is not supported.
-+- **Windows segfault in `onnxruntime_binding.node`:** Local embeddings run ORT in a subprocess (#518), using Node, Bun, or the OpenCode binary (`BUN_BE_BUN=1`). If that still fails, configure remote embeddings (`embeddingApiUrl` + `embeddingApiKey`).
- 
- ## Public Subpath Exports
- 
 ```
 
-**File**: `src/services/embedding-subprocess.ts` (added, +442/-0)
+**File**: `opencode-mem.example.jsonc` (modified, +13/-3)
 ```diff
-@@ -0,0 +1,442 @@
-+/**
-+ * Parent-side handle for the local-ONNX embedding subprocess (#518).
-+ *
-+ * Spawns a Node (preferred) or Bun child that runs `embedding-worker` so
-+ * `onnxruntime-node` never loads in the OpenCode/Bun host. Dispose uses
-+ * SIGKILL so ORT's NAPI finalizer cannot crash the host on Windows.
-+ */
-+
-+import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
-+import { createInterface } from "node:readline";
-+import { fileURLToPath } from "node:url";
-+import { existsSync } from "node:fs";
-+import { homedir } from "node:os";
-+import { basename, dirname, join } from "node:path";
-+import { log, safeLog } from "./logger.js";
-+import {
-+  parseWorkerResponse,
-+  type EmbeddingWorkerRequest,
-+  type EmbeddingWorkerResponse,
-+} from "./embedding-worker-protocol.js";
-+
-+export type EmbeddingSubprocessWarmup = {
-+  model: string;
-+  cacheDir: string;
-+  pooling: string;
-+  dtype?: string;
-+};
-+
-+type Pending = {
-+  resolve: (value: EmbeddingWorkerResponse) => void;
-+  reject: (error: Error) => void;
-+  timer: ReturnType<typeof setTimeout>;
-+};
-+
-+type PluginImportMeta = ImportMeta & {
-+  path?: string;
-+  dirname?: string;
-+  dir?: string;
-+};
-+
-+const DEFAULT_REQUEST_TIMEOUT_MS = 60_000;
-+
-+function which(cmd: string): string | null {
-+  const pathEnv = process.env.PATH ?? process.env.Path ?? "";
-+  const ext =
-+    process.platform === "win32"
-+      ? (process.env.PATHEXT ?? ".EXE;.CMD;.BAT").split(";").filter(Boolean)
-+      : [""];
-+  const sep = process.platform === "win32" ? ";" : ":";
-+  for (const dir of pathEnv.split(sep)) {
-+    if (!dir) continue;
-+    for (const e of ext) {
-+      const candidate = join(dir, `${cmd}${e}`);
-+      if (existsSync(candidate)) return candidate;
-+    }
-+  }
-+  return null;
-+}
-+
-+/** PATH plus well-known install locations (OpenCode sandboxes often omit PATH entries). */
-+export function resolveRuntimeCandidates(cmd: "node" | "bun"): string[] {
-+  const found: string[] = [];
-+  const seen = new Set<string>();
-+  const add = (path: string | null | undefined) => {
-+    if (!path || seen.has(path) || !existsSync(path)) return;
-+    seen.add(path);
-+    found.push(path);
-+  };
-+
-+  add(which(cmd));
-+
-+  const home = homedir();
-+  const local = process.env.LOCALAPPDATA;
-+  const pf = process.env.ProgramFiles ?? "C:\\Program Files";
-+  const pf86 = process.env["ProgramFiles(x86)"] ?? "C:\\Program Files (x86)";
-+
-+  if (cmd === "node") {
-+    if (process.platform === "win32") {
-+      add(join(pf, "nodejs", "node.exe"));
-+      add(join(pf86, "nodejs", "node.exe"));
-+      if (local) add(join(local, "Programs", "nodejs", "node.exe"));
-+    } else {
-+      add("/usr/local/bin/node");
-+      add("/usr/bin/node");
-+      add(join(home, ".nvm", "current", "bin", "node"));
-+    }
-+  } else {
-+    if (process.platform === "win32") {
-+      add(join(home, ".bun", "bin", "bun.exe"));
-+      if (local) add(join(local, "bun", "bin", "bun.exe"));
-+    } else {
-+      add(join(home, ".bun", "bin", "bun"));
-+      add("/usr/local/bin/bun");
-+    }
-+  }
-+
-+  return found;
-+}
-+
-+function isBunOrNodeExecutable(path: string): boolean {
-+  const name = basename(path).toLowerCase();
-+  return name === "bun" || name === "bun.exe" || name === "node" || name === "node.exe";
-+}
-+
-+export type EmbeddingWorkerRuntime = {
-+  /** Executable to spawn (node, bun, or a bun --compile host such as opencode.exe). */
-+  command: string;
-+  /** Extra argv before the worker script path. */
-+  args: string[];
-+  /** Extra env for the child (merged over process.env). */
-+  env: Record<string, string>;
-+};
-+
-+/**
-+ * Prefer Node so ORT runs outside Bun's NAPI host (#518). Fall back to a Bun
-+ * *subprocess* (still isolated from the OpenCode host) when Node is missing —
-+ * a child segfault kills only the worker, not `opencode serve`.
-+ *
-+ * When only a Bun `--compile` host is available (typical OpenCode standalone
-+ * install with no Node/Bun on PATH), re-exec `process.execPath` with
-+ * `BUN_BE_BUN=1` so the child acts as the Bun CLI and can run our worker
-+ * script (Bun ≥ 1.2.16; OpenCode 2.3.x ships Bun 1.4.x).
-+ */
-+export function resolveEmbeddingWorkerRuntime(): EmbeddingWorkerRuntime | null {
-+  const node = resolveRuntimeCandidates("node")[0];
-+  if (node) return { command: node, args: [], env: {} };
-+
-+  const bun = resolveRuntimeCandidates("bun")[0];
-+  if (bun) return { command: bun, args: [], env: {} };
-+
-+  if (typeof process.versions.bun === "string" && process.execPath) {
-+    // OpenCode.exe / other bun --compile hosts: ignore the bundled entrypoint
-+    // and run our worker as plain `bun <script>`.
-+    return {
-+      command: process.execPath,
-+      args: [],
-+      env: { BUN_BE_BUN: "1" },
-+    };
-+  }
-+
-+  if (typeof process.versions.node === "string" && isBunOrNodeExecutable(process.execPath)) {
-+    return { command: process.execPath, args: [], env: {} };
-+  }
-+
-+  return null;
-+}
-+
-+/** Directories that may contain the sibling embedding-worker script
-```
-
-**File**: `src/services/embedding-worker-protocol.ts` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+/**
-+ * JSON-line IPC between the embedding parent and the local-ONNX subprocess.
-+ *
-+ * On Windows, loading `onnxruntime-node` inside the OpenCode/Bun host segfaults
-+ * (#518 / oven-sh/bun#28008). The parent keeps the protocol; the child alone
-+ * loads transformers + ORT and is SIGKILL'd on dispose so NAPI finalizers
-+ * never run in the host address space.
-+ */
-+
-+export type EmbeddingWorkerWarmupRequest = {
-+  id: number;
-+  type: "warmup";
-+  model: string;
-+  cacheDir: string;
-+  pooling: string;
-+  dtype?: string;
-+};
-+
-+export type EmbeddingWorkerEmbedRequest = {
-+  id: number;
-+  type: "embed";
-+  text: string;
-+  pooling: string;
-+};
-+
-+export type EmbeddingWorkerDisposeRequest = {
-+  id: number;
-+  type: "dispose";
-+};
-+
-+export type EmbeddingWorkerRequest =
-+  EmbeddingWorkerWarmupRequest | EmbeddingWorkerEmbedRequest | EmbeddingWorkerDisposeRequest;
-+
-+export type EmbeddingWorkerOkResponse = {
-+  id: number;
-+  ok: true;
-+  vector?: number[];
-+};
-+
-+export type EmbeddingWorkerErrorResponse = {
-+  id: number;
-+  ok: false;
-+  error: string;
-+};
-+
-+export type EmbeddingWorkerResponse = EmbeddingWorkerOkResponse | EmbeddingWorkerErrorResponse;
-+
-+export function parseWorkerResponse(line: string): EmbeddingWorkerResponse {
-+  const parsed = JSON.parse(line) as EmbeddingWorkerResponse;
-+  if (typeof parsed?.id !== "number" || typeof parsed?.ok !== "boolean") {
-+    throw new Error(`embedding-worker: invalid response: ${line.slice(0, 200)}`);
-+  }
-+  return parsed;
-+}
-```
-
-**File**: `src/services/embedding-worker.ts` (added, +170/-0)
-```diff
-@@ -0,0 +1,170 @@
-+/**
-+ * Local-ONNX embedding worker process.
-+ *
-+ * Run with `OPENCODE_MEM_EMBEDDING_WORKER=1` (or as `import.meta.main`). Loads
-+ * `@huggingface/transformers` / `onnxruntime-node` only in this address space.
-+ * The parent SIGKILLs us on shutdown so ORT's NAPI finalizer never runs in the
-+ * OpenCode/Bun host (#518).
-+ */
-+
-+import { createInterface } from "node:readline";
-+import { join } from "node:path";
-+import {
-+  prepareOnnxruntimeForTransformers,
-+  formatOnnxruntimeInitError,
-+} from "./onnxruntime-resolve.js";
-+import { createRuntimeRequire } from "./runtime-require.js";
-+import {
-+  getTransformersPackageSpecifier,
-+  resolveTransformersCjsEntry,
-+} from "./transformers-resolve.js";
-+import type {
-+  EmbeddingWorkerRequest,
-+  EmbeddingWorkerResponse,
-+} from "./embedding-worker-protocol.js";
-+
-+const requireFromHere = createRuntimeRequire(import.meta);
-+
-+type Pipe = {
-+  (text: string, opts: { pooling: string; normalize: boolean }): Promise<{ data: Float32Array }>;
-+  dispose?: () => Promise<void>;
-+};
-+
-+let pipe: Pipe | null = null;
-+
-+function send(response: EmbeddingWorkerResponse): void {
-+  process.stdout.write(`${JSON.stringify(response)}\n`);
-+}
-+
-+// Keep stdout reserved for JSON-line IPC; route casual logs to stderr.
-+console.log = (...args: unknown[]) => {
-+  process.stderr.write(`${args.map(String).join(" ")}\n`);
-+};
-+console.info = console.log;
-+console.debug = console.log;
-+
-+async function loadPipeline(model: string, cacheDir: string, dtype?: string): Promise<Pipe> {
-+  const transformersSpecifier = getTransformersPackageSpecifier();
-+  const meta = import.meta as ImportMeta & { path?: string; dirname?: string; dir?: string };
-+  const transformersEntry = resolveTransformersCjsEntry({
-+    requireFn: requireFromHere,
-+    specifier: transformersSpecifier,
-+    startPaths: [meta.url, meta.path, meta.dirname, meta.dir, process.cwd()],
-+  });
-+
-+  prepareOnnxruntimeForTransformers();
-+  const mod = requireFromHere(transformersEntry) as typeof import("@huggingface/transformers");
-+  mod.env.allowLocalModels = true;
-+  mod.env.allowRemoteModels = true;
-+  mod.env.cacheDir = cacheDir;
-+  try {
-+    (mod.env as any).backends.onnx.wasm.numThreads = 1;
-+  } catch {
-+    // Optional; wasm settings may be absent under the node ORT backend.
-+  }
-+
-+  // Parent resolves dtype (config / cache probe) before spawn.
-+  const created = await mod.pipeline("feature-extraction", model, {
-+    ...(dtype ? { dtype: dtype as "fp32" | "fp16" | "q8" | "auto" } : {}),
-+  });
-+  return created as unknown as Pipe;
-+}
-+
-+async function handle(request: EmbeddingWorkerRequest): Promise<void> {
-+  try {
-+    switch (request.type) {
-+      case "warmup": {
-+        if (pipe?.dispose) {
-+          try {
-+            await pipe.dispose();
-+          } catch {
-+            // Replace the previous pipeline even if dispose fails.
-+          }
-+        }
-+        pipe = await loadPipeline(
-+          request.model,
-+          request.cacheDir || join(process.cwd(), ".cache"),
-+          request.dtype
-+        );
-+        send({ id: request.id, ok: true });
-+        return;
-+      }
-+      case "embed": {
-+        if (!pipe) {
-+          send({ id: request.id, ok: false, error: "embedding-worker: not warmed up" });
-+          return;
-+        }
-+        const output = await pipe(request.text, {
-+          pooling: request.pooling,
-+          normalize: true,
-+        });
-+        send({ id: request.id, ok: true, vector: Array.from(output.data) });
-+        return;
-+      }
-+      case "dispose": {
-+        const current = pipe;
-+        pipe = null;
-+        if (current?.dispose) {
-+          try {
-+            await current.dispose();
-+          } catch {
-+            // Parent will SIGKILL us; best-effort dispose only.
-+          }
-+        }
-+        send({ id: request.id, ok: true });
-+        return;
-+      }
-+      default: {
-+        const unknown = request as { id?: number };
-+        send({
-+          id: typeof unknown.id === "number" ? unknown.id : -1,
-+          ok: false,
-+          error: "embedding-worker: unknown request type",
-+        });
-+      }
-+    }
-+  } catch (error) {
-+    const rewritten = formatOnnxruntimeInitError(error);
-+    send({
-+      id: request.id,
-+      ok: false,
-+      error: rewritten.message,
-+    });
-+  }
-+}
-+
-+export async function runEmbeddingWorker(): Promise<void> {
-+  const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
-+  for await (const line of rl) {
-+    const trimmed = line.trim();
-+    if (!trimmed) continue;
-+    let request: EmbeddingWorkerRequest;
-+    try {
-+      request = JSON.parse(trimmed) as EmbeddingWorkerRequest;
-+    } catch (error) {
-+      send({
-+        id: -1,
-+        ok: false,
-+        error: `embedding-worker: invalid JSON: ${error instanceof Error ? error.message : String(error)}`,
-+      });
-+      continue;
-+    }
-+    await handle(request);
-+  }
-+}
-+
-+const isWorkerMain =
-+  process.env.OPENCODE_ME
-```
-
-**File**: `src/services/embedding.ts` (modified, +65/-2)
-```diff
-@@ -11,6 +11,7 @@ import {
-   getTransformersPackageSpecifier,
-   resolveTransformersCjsEntry,
- } from "./transformers-resolve.js";
-+import { EmbeddingSubprocessClient, shouldUseEmbeddingSubprocess } from "./embedding-subprocess.js";
+@@ -221,8 +221,8 @@
+   // Faster opencode failover: also lower "opencodeTimeoutMs" (default 90000).
+   // "autoCaptureProviderOrder": "external-first",
  
- const requireFromHere = createRuntimeRequire(import.meta);
+-  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "uberllm" | "aigrow" | "teamorouter"
+-  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "uberllm" | "aigrow" | "onomeo"
++  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "uberllm" | "aigrow" | "teamorouter" | "onomeo"
++  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "uberllm" | "aigrow" | "llmtr";
+   // Note: "openai-chat" is a generic OpenAI API-compatible mode.
+   // Any service that follows the OpenAI Chat Completions API can use it via custom "memoryApiUrl".
+   "memoryProvider": "openai-chat",
+@@ -381,6 +381,16 @@
+   //   // When selected, auto-capture/profile prompts, responses, and relevant
+   //   // conversation context are sent to onomeo.com.
+   //   // "memoryModel": "deepseek-v4.1-flash"
++  // LLMTR (OpenAI-compatible Chat Completions preset, with session support):
++  //   "memoryProvider": "llmtr"
++  //   "memoryApiKey": "env://LLMTR_API_KEY"
++  //   // memoryApiUrl and memoryModel are optional; they default to
++  //   // https://llmtr.com/v1 and "qwen/qwen3.8-flash".
++  //   // Create a key at https://llmtr.com/dashboard/keys (model list:
++  //   // GET https://llmtr.com/v1/models).
++  //   // When selected, auto-capture/profile prompts, responses, and relevant
++  //   // conversation context are sent to llmtr.com.
++  //   // "memoryModel": "qwen/qwen3.8-flash"
  
-@@ -344,6 +345,7 @@ export async function fetchRemoteEmbeddingWithRetry(
+   // Groq (OpenAI-compatible, use openai-chat provider):
+   //   "memoryProvider": "openai-chat"
+@@ -411,7 +421,7 @@
+   "memoryTemperature": 0.3,
  
- export class EmbeddingService {
-   private pipe: any = null;
-+  private subprocess: EmbeddingSubprocessClient | null = null;
-   private initPromise: Promise<void> | null = null;
-   public isWarmedUp: boolean = false;
-   /** Set when warmup fails permanently; prevents "initializing forever" (#184). */
-@@ -356,6 +358,8 @@ export class EmbeddingService {
-   private pendingDispose: string | null = null;
-   /** Bumped by dispose so a slow initialize cannot resurrect a released pipeline. */
-   private generation = 0;
-+  /** Windows hosts keep local ONNX in a Node child (#518); elsewhere in-process. */
-+  private readonly useSubprocess = shouldUseEmbeddingSubprocess();
+   // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / uberllm / aigrow / teamorouter (tool_choice: "required"). Default true.
+-  // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / uberllm / aigrow / onomeo (tool_choice: "required"). Default true.
++  // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / uberllm / aigrow / llmtr (tool_choice: "required"). Default true.
+   // Some thinking/reasoning models reject forced tool choice — set false to fall back to "auto":
+   // "forceToolChoice": false,
  
-   static getInstance(): EmbeddingService {
-     if (!(globalThis as any)[GLOBAL_EMBEDDING_KEY]) {
-@@ -395,9 +399,21 @@ export class EmbeddingService {
-     this.generation++;
-     const pipe = this.pipe;
-     this.pipe = null;
-+    const subprocess = this.subprocess;
-+    this.subprocess = null;
-     this.isWarmedUp = false;
-     this.initPromise = null;
-     this.initError = null;
-+    // Windows/Bun: SIGKILL the child so ORT's NAPI finalizer never runs in-host (#518).
-+    if (subprocess) {
-+      subprocess.dispose(reason);
-+      safeLog("Embedding model released", {
-+        reason,
-+        model: CONFIG.embeddingModel,
-+        via: "subprocess",
-+      });
-+      return;
-+    }
-     if (pipe?.dispose) {
-       try {
-         await pipe.dispose();
-@@ -432,8 +448,6 @@ export class EmbeddingService {
- 
-       // Local model path
-       const generation = this.generation;
--      const { pipeline } = await ensureTransformersLoaded();
--      // Explicit config wins; otherwise auto-resolve from model declaration / cache (#393).
-       const dtype = CONFIG.embeddingDtype ?? resolveLocalOnnxDtype(CONFIG.embeddingModel);
-       if (dtype) {
-         log("Resolved local ONNX dtype for embedding warmup", {
-@@ -442,6 +456,35 @@ export class EmbeddingService {
-           source: CONFIG.embeddingDtype ? "config" : "auto",
-         });
-       }
-+
-+      if (this.useSubprocess) {
-+        // Keep onnxruntime-node out of the OpenCode/Bun host on Windows (#518).
-+        void progressCallback;
-+        const client = new EmbeddingSubprocessClient();
-+        await client.warmup({
-+          model: CONFIG.embeddingModel,
-+          cacheDir: join(CONFIG.storagePath, ".cache"),
-+          pooling: CONFIG.embeddingPooling,
-+          ...(dtype ? { dtype } : {}),
-+        });
-+        if (generation !== this.generation) {
-+          client.dispose("stale-generation");
-+          return;
-+        }
-+        this.subprocess = client;
-+        this.isWarmedUp = true;
-+        this.initError = null;
-+        this.scheduleIdleDispose();
-+        log("Embedding model warmed up", {
-+          model: CONFIG.embeddingModel,
-+          pooling: CONFIG.embeddingPooling,
-+          dtype: dtype ?? null,
-+          via: "subprocess",
-+        });
-+        return;
-+      }
-+
-+      const { pipeline } = await ensureTransformersLoaded();
-       const pipe = await pipeline("feature-extraction", CONFIG.embeddingModel, {
-         ...(dtype ? { dtype } : {}),
-         progress_callback: progressCallback,
-@@ -495,6 +538,26 @@ export class EmbeddingService {
-       if (CONFIG.embeddingApiUrl && CONFIG.embeddingApiKey) {
-         const data: any = await fetchRemoteEmbeddingWithRetry(fetch, input);
-         result = new Float32Array(data.data[0].embedding);
-+      } else if (this.subprocess) {
-+        const subprocess = this.subprocess;
-+        try {
-+          result = await subprocess.embed(input, CONFIG.embeddingPooling);
-+        } catch (error) {
-+          // Worker may have been SIGKILL'd / segfaulted; drop sticky warmup and
-+          // re-spawn once so a single child death does not poison the host (#518).
-+          if (subprocess.isReady) throw error;
-+          subprocess.dispose("worker-exit");
-+          if (this.subprocess === subprocess) this.subprocess = null;
-+          this.isWarmedUp = false;
-+          this.initPromise = null;
-+          this.initError = null;
-+          await this.warmup();
-+          const restarted: EmbeddingSubprocessClient | null = this.subprocess;
-+          if (!restarted) {
-+            throw error instanceof Error ? error : new Error(String(error));
-+          }
-+          result = await restarted.embed(input, CONFIG.embeddingPooling);
-+        }
-       } else {
-         const pipe = this.pipe;
-         if (!pipe) {
-```
-
-**File**: `tests/embedding-subprocess.test.ts` (added, +163/-0)
-```diff
-@@ -0,0 +1,163 @@
-+import { afterEach, describe, expect, it } from "bun:test";
-+import { join } from "node:path";
-+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
-+import { tmpdir } from "node:os";
-+import {
-+  collectEmbeddingWorkerDirs,
-+  EmbeddingSubprocessClient,
-+  resolveEmbeddingWorkerPackageRoot,
-+  resolveEmbeddingWorkerRuntime,
-+  resolveEmbeddingWorkerScript,
-+  shouldUseEmbeddingSubprocess,
-+} from "../src/services/embedding-subprocess.js";
-+import { parseWorkerResponse } from "../src/services/embedding-worker-protocol.js";
-+
-+const originalSubprocessEnv = process.env.OPENCODE_MEM_EMBEDDING_SUBPROCESS;
-+const originalPlatform = process.platform;
-+
-+afterEach(() => {
-+  if (originalSubprocessEnv === undefined) {
-+    delete process.env.OPENCODE_MEM_EMBEDDING_SUBPROCESS;
-+  } else {
-+    process.env.OPENCODE_MEM_EMBEDDING_SUBPROCESS = originalSubprocessEnv;
-+  }
-+  Object.defineProperty(process, "platform", { value: originalPlatform });
-+});
-+
-+describe("shouldUseEmbeddingSubprocess", () => {
-+  it("defaults to true on win32 and false elsewhere", () => {
-+    delete process.env.OPENCODE_MEM_EMBEDDING_SUBPROCESS;
-+    Object.defineProperty(process, "platform", { value: "win32" });
-+    expect(shouldUseEmbeddingSubprocess()).toBe(true);
-+    Object.defineProperty(process, "platform", { value: "darwin" });
-+    expect(shouldUseEmbeddingSubprocess()).toBe(false);
-+  });
-+
-+  it("honours OPENCODE_MEM_EMBEDDING_SUBPROCESS overrides", () => {
-+    process.env.OPENCODE_MEM_EMBEDDING_SUBPROCESS = "1";
-+    Object.defineProperty(process, "platform", { value: "darwin" });
-+    expect(shouldUseEmbeddingSubprocess()).toBe(true);
-+    process.env.OPENCODE_MEM_EMBEDDING_SUBPROCESS = "0";
-+    Object.defineProperty(process, "platform", { value: "win32" });
-+    expect(shouldUseEmbeddingSubprocess()).toBe(false);
-+  });
-+});
-+
-+describe("resolveEmbeddingWorkerRuntime", () => {
-+  it("falls back to process.execPath with BUN_BE_BUN when no node/bun on PATH", () => {
-+    // Under bun test we always have a bun-capable execPath.
-+    const runtime = resolveEmbeddingWorkerRuntime();
-+    expect(runtime).not.toBeNull();
-+    expect(runtime!.command.length).toBeGreaterThan(0);
-+    // Prefer real node/bun when present; otherwise OpenCode-style self re-exec.
-+    if (runtime!.env.BUN_BE_BUN === "1") {
-+      expect(runtime!.command).toBe(process.execPath);
-+    }
-+  });
-+});
-+
-+describe("EmbeddingSubprocessClient readiness", () => {
-+  it("rejects embed before warmup and after worker exit", async () => {
-+    const runtime = resolveEmbeddingWorkerRuntime();
-+    if (!runtime) return;
-+
-+    const client = new EmbeddingSubprocessClient({
-+      runtime,
-+      scriptPath: join(import.meta.dir, "fixtures", "embedding-worker-fake.mjs"),
-+      requestTimeoutMs: 5_000,
-+    });
-+
-+    expect(client.isReady).toBe(false);
-+    await expect(client.embed("x", "mean")).rejects.toThrow(/not warmed up/);
-+
-+    await client.warmup({ model: "fake", cacheDir: "/tmp", pooling: "mean" });
-+    expect(client.isReady).toBe(true);
-+    expect(Array.from(await client.embed("ab", "mean"))).toEqual([2, 3, 4]);
-+
-+    client.dispose("test-exit");
-+    expect(client.isReady).toBe(false);
-+  });
-+});
-+
-+describe("parseWorkerResponse", () => {
-+  it("accepts ok and error payloads", () => {
-+    expect(parseWorkerResponse(JSON.stringify({ id: 1, ok: true, vector: [1, 2] }))).toEqual({
-+      id: 1,
-+      ok: true,
-+      vector: [1, 2],
-+    });
-+    expect(parseWorkerResponse(JSON.stringify({ id: 2, ok: false, error: "boom" }))).toEqual({
-+      id: 2,
-+      ok: false,
-+      error: "boom",
-+    });
-+  });
-+});
-+
-+describe("resolveEmbeddingWorkerScript anchors", () => {
-+  it("finds the worker via import.meta.path when url is unusable", () => {
-+    const root = mkdtempSync(join(tmpdir(), "opencode-mem-worker-"));
-+    const services = join(root, "dist", "services");
-+    mkdirSync(services, { recursive: true });
-+    writeFileSync(join(root, "package.json"), JSON.stringify({ name: "opencode-mem" }));
-+    const worker = join(services, "embedding-worker.js");
-+    writeFileSync(worker, "export {}\n");
-+
-+    const resolved = resolveEmbeddingWorkerScript({
-+      url: "",
-+      path: join(services, "embedding-subprocess.js"),
-+    } as ImportMeta & { path?: string });
-+    expect(resolved).toBe(worker);
-+    expect(resolveEmbeddingWorkerPackageRoot(resolved)).toBe(root);
-+  });
-+
-+  it("collects dirs without throwing on a bad import.meta.url", () => {
-+    const dirs = collectEmbeddingWorkerDirs({
-+      url: "not-a-file-url",
-+      path: "/tmp/opencode-mem/dist/services/embedding-subprocess.js",
-+    } as ImportMeta & { path?: string });
-+    expect(
-+      dirs.some((dir) => dir.includes("dist/services") || dir.includes("dist\\services"))
-+    ).toBe(true);
-+  });
-+});
-+
-+describe("EmbeddingSubprocessClient with fake worker", () => {
-+  it("warms up, embeds, and SIGKILLs on dispose", async () => {
-+    const runtime = resol
-```
-
-**File**: `tests/fixtures/embedding-worker-fake.mjs` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+/**
-+ * Fake embedding worker for subprocess IPC tests. Speaks the same JSON-line
-+ * protocol as src/services/embedding-worker.ts without loading ONNX.
-+ */
-+import { createInterface } from "node:readline";
-+
-+const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
-+let warmed = false;
-+
-+function send(payload) {
-+  process.stdout.write(`${JSON.stringify(payload)}\n`);
-+}
-+
-+for await (const line of rl) {
-+  const trimmed = line.trim();
-+  if (!trimmed) continue;
-+  let request;
-+  try {
-+    request = JSON.parse(trimmed);
-+  } catch (error) {
-+    send({ id: -1, ok: false, error: String(error) });
-+    continue;
-+  }
-+  if (request.type === "warmup") {
-+    warmed = true;
-+    send({ id: request.id, ok: true });
-+    continue;
-+  }
-+  if (request.type === "embed") {
-+    if (!warmed) {
-+      send({ id: request.id, ok: false, error: "not warmed up" });
-+      continue;
-+    }
-+    const n = Math.max(1, Number(request.text?.length ?? 1));
-+    send({ id: request.id, ok: true, vector: [n, n + 1, n + 2] });
-+    continue;
-+  }
-+  if (request.type === "dispose") {
-+    warmed = false;
-+    send({ id: request.id, ok: true });
-+    continue;
-+  }
-+  send({ id: request.id ?? -1, ok: false, error: "unknown type" });
-+}
 ```
 
 ---
 
-### Incident Patch 2: `79630340` (2026-11-24)
-**Commit Message**: fix(web): allow tag migration when only external provider is ready (#520)
+### Incident Patch 3: `01cb68c0` (2026-11-29)
+**Commit Message**: feat(ai): add onomeo memory provider preset (#526)
 
-The model picker blocked Start Migration on OpenCode-model readiness
-alone, even though the batch API accepts an external memoryModel +
-memoryApiUrl channel. Expose readyForMigration from the catalog API and
-gate the dialog on that instead.
+新增 onomeo 记忆服务商预设：默认端点与模型、ONOMEO_API_KEY 读取、多语言说明和测试。
 
-**File**: `src/index.ts` (modified, +3/-2)
+Co-authored-by: Owaid0723666 <[REDACTED_EMAIL]>
+
+**File**: `.github/i18n/README.ar.md` (modified, +7/-1)
 ```diff
-@@ -415,8 +415,9 @@ export const OpenCodeMemPlugin: Plugin = async (ctx: PluginInput) => {
+@@ -658,6 +658,12 @@ memory({ mode: "import", inputPath: "./memories.json" });
+   "memoryApiKey": "env://TEAMOROUTER_API_KEY",
+   ```
+   عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://api.teamorouter.com`.
++- `onomeo`: إعداد مسبق لـ OpenAI-compatible Chat Completions لـ [onomeo](https://onomeo.com). `memoryApiUrl` و`memoryModel` اختياريان: الافتراضي `https://onomeo.com/v1` و`deepseek-v4.1-flash`. إذا حُذف `memoryApiKey`، يُستخدم `ONOMEO_API_KEY` من البيئة (أنشئ مفتاحًا من https://onomeo.com/dashboard؛ توثيق API: https://onomeo.com/integrations). مثال:
++  ```jsonc
++  "memoryProvider": "onomeo",
++  "memoryApiKey": "env://ONOMEO_API_KEY",
++  ```
++  عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://onomeo.com`.
  
-   await configureOpencodeHostTransport(ctx);
+ استكشاف الأخطاء:
  
--  // Re-reads the provider directory into the connectivity snapshot. Errors
--  // are logged and the previous snapshot retained. The host registers
-+  // Re-reads the provider directory into the connectivity snapshot. On success
-+  // the snapshot is replaced; on failure the configured opencodeProvider is
-+  // seeded so structured-output is still attempted. The host registers
-   // user-config providers after plugin setup (provider.updated/model.updated),
-   // so this runs again on those events and on connectivity-gate misses.
-   const refreshConnectedProviders = async (): Promise<void> => {
+@@ -701,7 +707,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
+ - إذا أبلغ الالتقاط التلقائي أن مزودًا غير متصل، أكّد اسم المزود بـ `opencode providers list` وأعد ذلك المزود في opencode أولًا.
+ - إذا أعاد وكيل أو مزود مخصص نصًا عاديًا بدل مخرجات منظمة/أدوات، اختر نموذجًا/مزودًا آخر أو استخدم أحد أوضاع المزود اليدوية أعلاه.
+ - للنماذج التي ترفض `temperature`، أضف `"memoryTemperature": false` عند استخدام إعداد API اليدوي.
+-- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter`.
++- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo`.
+ - لـ `opencodeProvider` / `opencodeModel` (مثل DeepSeek V4 thinking)، ما زال OpenCode يرسل `tool_choice` مفروضًا للمخرجات المنظمة. يعطّل opencode-mem التفكير على الوكيل الداخلي `opencode-mem-structured` (ويعيده في `chat.params` بعد دمج المتغير) حتى يكتمل الالتقاط التلقائي وتعلّم الملف. وكيل الدردشة التفاعلي لديك دون تغيير. إذا فشل الالتقاط ما زال بخطأ تفكير/`tool_choice`، اختر نموذجًا غير تفكير لـ `opencodeModel` أو أعد رجوعًا يدويًا كاملًا (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** يستخدم الالتقاط التلقائي OpenCode مع مزودك `anthropic` المصادق. غالبًا ما يتكرر `format: json_schema` المفروض مع Claude-auth، لذا يستخدم opencode-mem مسار **نص-JSON** يحافظ على المصادقة لـ `opencodeProvider: "anthropic"` (بدون أدوات `StructuredOutput` مفروضة؛ تُحلَّل الرد بـ Zod). ما زال مراقب الخطوات يجهض الجلسات الداخلية الجامحة بعد خطوتين. إذا فشل الالتقاط ما زال، أعد رجوع Anthropic بمفتاح API يدوي كامل (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — لا يمكن إعادة استخدام Claude Pro/Max OAuth خارج OpenCode.
+ - **المنصات غير المدعومة:** Intel Mac (`darwin/x64`) غير مدعوم — `@tursodatabase/database` وإصدارات `onnxruntime-node` الثابتة (المثبّت `1.31.1`) لا توفّر ربطًا أصليًا لـ x64. استخدم Apple Silicon أو Linux أو Windows، أو نقطة نهاية تضمين بعيدة عبر `embeddingApiUrl` + `embeddingApiKey`. MLX غير مدعوم.
 ```
 
-**File**: `src/services/api-handlers.ts` (modified, +18/-6)
+**File**: `.github/i18n/README.de.md` (modified, +7/-1)
 ```diff
-@@ -1710,8 +1710,12 @@ export async function handleGetTagMigrationProgress(): Promise<ApiResponse<Migra
- }
+@@ -660,6 +660,12 @@ Manuelle `memoryProvider`-Modi:
+   "memoryApiKey": "env://TEAMOROUTER_API_KEY",
+   ```
+   Wenn dieser Provider gewählt ist, werden Auto-Capture- / Profil-Prompts, Modellantworten und relevanter Gesprächskontext an `https://api.teamorouter.com` übertragen.
++- `onomeo`: OpenAI-kompatibles Chat-Completions-Preset für [onomeo](https://onomeo.com). `memoryApiUrl` und `memoryModel` sind optional: sie defaulten auf `https://onomeo.com/v1` und `deepseek-v4.1-flash`. Fehlt `memoryApiKey`, wird `ONOMEO_API_KEY` aus der Umgebung verwendet (Key erstellen unter https://onomeo.com/dashboard; API-Doku: https://onomeo.com/integrations). Beispiel:
++  ```jsonc
++  "memoryProvider": "onomeo",
++  "memoryApiKey": "env://ONOMEO_API_KEY",
++  ```
++  Wenn dieser Provider gewählt ist, werden Auto-Capture- / Profil-Prompts, Modellantworten und relevanter Gesprächskontext an `https://onomeo.com` übertragen.
  
- export interface TagMigrationModelStatus {
--  /** True when the migration path can run without a live session (inherit cannot). */
-+  /** True when the OpenCode path can run without a live session (inherit cannot). */
-   configured: boolean;
-+  /** True when memoryModel + memoryApiUrl are set (external tag-migration channel). */
-+  externalConfigured: boolean;
-+  /** True when either the OpenCode or external channel can run tag migration. */
-+  readyForMigration: boolean;
-   providerID: string | null;
-   modelID: string | null;
- }
-@@ -1735,14 +1739,22 @@ export type ProviderDirectoryEntry = {
-   models: Array<{ id: string; name: string }>;
- };
+ Fehlerbehebung:
  
--export async function handleGetTagMigrationModel(
--  loadDirectory?: () => Promise<ProviderDirectoryEntry[]>
--): Promise<ApiResponse<TagMigrationModelCatalog>> {
--  const status: TagMigrationModelStatus = {
--    configured: isOpencodeTagMigrationConfigured(),
-+function tagMigrationModelStatus(): TagMigrationModelStatus {
-+  const configured = isOpencodeTagMigrationConfigured();
-+  const externalConfigured = isExternalTagMigrationConfigured();
-+  return {
-+    configured,
-+    externalConfigured,
-+    readyForMigration: configured || externalConfigured,
-     providerID: CONFIG.opencodeProvider ?? null,
-     modelID: CONFIG.opencodeModel ?? null,
-   };
-+}
-+
-+export async function handleGetTagMigrationModel(
-+  loadDirectory?: () => Promise<ProviderDirectoryEntry[]>
-+): Promise<ApiResponse<TagMigrationModelCatalog>> {
-+  const status = tagMigrationModelStatus();
- 
-   try {
-     const { loadOpencodeProvider } = await import("./ai/opencode-provider-loader.js");
+@@ -703,7 +709,7 @@ Fehlerbehebung:
+ - Meldet Auto-Capture, dass ein Provider nicht verbunden ist, den Provider-Namen mit `opencode providers list` bestätigen und diesen Provider zuerst in opencode konfigurieren.
+ - Gibt ein Proxy oder Custom-Provider Klartext statt strukturierter/Tool-Ausgabe zurück, ein anderes Modell/einen anderen Provider wählen oder einen der manuellen Provider-Modi oben nutzen.
+ - Für Modelle, die `temperature` ablehnen, bei manueller API-Konfiguration `"memoryTemperature": false` hinzufügen.
+-- Für Modelle, die erzwungene Tool-Calls ablehnen (`tool_choice: "required"`, z. B. manche Thinking-Modi), bei `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` `"forceToolChoice": false` hinzufügen.
++- Für Modelle, die erzwungene Tool-Calls ablehnen (`tool_choice: "required"`, z. B. manche Thinking-Modi), bei `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` `"forceToolChoice": false` hinzufügen.
+ - Bei `opencodeProvider` / `opencodeModel` (z. B. DeepSeek V4 Thinking) sendet OpenCode weiterhin erzwungenes `tool_choice` für strukturierte Ausgabe. opencode-mem deaktiviert Thinking auf dem internen Agenten `opencode-mem-structured` (und wendet das in `chat.params` nach Variant-Merge erneut an), damit Auto-Capture und Profil-Lernen abschließen können. Dein interaktiver Chat-Agent bleibt unverändert. Scheitert Capture weiterhin mit einem Thinking-/`tool_choice`-Fehler, für `opencodeModel` ein Non-Thinking-Modell wählen oder einen vollständigen manuellen Fallback konfigurieren (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** Auto-Capture nutzt OpenCode mit deinem authentifizierten `anthropic`-Provider. Erzwungenes `format: json_schema` loopt oft mit Claude-Auth, daher nutzt opencode-mem einen Auth-erhaltenden **Text-JSON**-Pfad für `opencodeProvider: "anthropic"` (keine erzwungenen `StructuredOutput`-Tools; Antwort wird mit Zod geparst). Ein Step-Watchdog bricht runaway interne Sitzungen nach 2 Schritten weiterhin ab. Scheitert Capture weiterhin, einen vollständigen manuellen Anthropic-API-Key-Fallback konfigurieren (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth lässt sich außerhalb von OpenCode nicht wiederverwenden.
+ - **Nicht unterstützte Plattformen:** Intel Mac (`darwin/x64`) wird nicht unterstützt — `@tursodatabase/database` und feste `onnxruntime-node`-Releases (gepinnt `1.31.1`) liefern kein natives x64-Binding. Apple Silicon, Linux oder Windows nutzen, oder einen Remote-Embedding-Endpoint über `embeddingApiUrl` + `embeddingApiKey`. MLX wird nicht unterstützt.
 ```
 
-**File**: `web/sim/config-model-provider.json` (modified, +2/-0)
+**File**: `.github/i18n/README.fr.md` (modified, +7/-1)
 ```diff
-@@ -3,6 +3,8 @@
-   "data": {
-     "available": true,
-     "configured": false,
-+    "externalConfigured": false,
-+    "readyForMigration": false,
-     "providerID": "opencode",
-     "modelID": "inherit",
-     "providers": [
+@@ -593,6 +593,12 @@ Modes manuels de `memoryProvider` :
+   "memoryApiKey": "env://TEAMOROUTER_API_KEY",
+   ```
+   Quand ce fournisseur est choisi, les prompts d'auto-capture / de profil, les réponses du modèle et le contexte de conversation pertinent sont transmis à `https://api.teamorouter.com`.
++- `onomeo` : préréglage Chat Completions compatible OpenAI pour [onomeo](https://onomeo.com). `memoryApiUrl` et `memoryModel` sont optionnels: ils valent par défaut `https://onomeo.com/v1` et `deepseek-v4.1-flash`. Si `memoryApiKey` est omis, `ONOMEO_API_KEY` de l'environnement est utilisée (créez une clé sur https://onomeo.com/dashboard ; docs API : https://onomeo.com/integrations). Exemple :
++  ```jsonc
++  "memoryProvider": "onomeo",
++  "memoryApiKey": "env://ONOMEO_API_KEY",
++  ```
++  Quand ce fournisseur est choisi, les prompts d'auto-capture / de profil, les réponses du modèle et le contexte de conversation pertinent sont transmis à `https://onomeo.com`.
+ 
+ Dépannage :
+ 
+@@ -605,7 +611,7 @@ Dépannage :
+ - Si l'auto-capture rapporte qu'un fournisseur n'est pas connecté, confirmez le nom du fournisseur avec `opencode providers list` et configurez d'abord ce fournisseur dans opencode.
+ - Si un proxy ou un fournisseur personnalisé renvoie du texte brut au lieu d'une sortie structurée/par outil, choisissez un autre modèle/fournisseur ou utilisez l'un des modes de fournisseur manuels ci-dessus.
+ - Pour les modèles qui rejettent `temperature`, ajoutez `"memoryTemperature": false` avec la configuration API manuelle.
+-- Pour les modèles qui rejettent les appels d'outils forcés (`tool_choice: "required"`, p. ex. certains modes de réflexion), ajoutez `"forceToolChoice": false` avec `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter`.
++- Pour les modèles qui rejettent les appels d'outils forcés (`tool_choice: "required"`, p. ex. certains modes de réflexion), ajoutez `"forceToolChoice": false` avec `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo`.
+ - Pour `opencodeProvider` / `opencodeModel` (p. ex. DeepSeek V4 thinking), OpenCode envoie toujours un `tool_choice` forcé pour la sortie structurée. opencode-mem désactive la réflexion sur l'agent interne `opencode-mem-structured` (et la ré-applique dans `chat.params` après fusion de variante) pour que l'auto-capture et l'apprentissage du profil puissent aboutir. Votre agent de chat interactif est inchangé. Si la capture échoue encore avec une erreur de réflexion/`tool_choice`, choisissez un modèle sans réflexion pour `opencodeModel` ou configurez un repli manuel complet (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code :** l'auto-capture utilise OpenCode avec votre fournisseur `anthropic` authentifié. Le `format: json_schema` forcé boucle souvent avec Claude-auth, si bien qu'opencode-mem utilise un chemin **texte-JSON** préservant l'authentification pour `opencodeProvider: "anthropic"` (pas d'outils `StructuredOutput` forcés ; la réponse est analysée avec Zod). Un watchdog d'étape interrompt toujours les sessions internes emballées après 2 étapes. Si la capture échoue encore, configurez un repli manuel complet à clé API Anthropic (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — l'OAuth Claude Pro/Max ne peut pas être réutilisé hors d'OpenCode.
+ - **Plateformes non prises en charge :** les Mac Intel (`darwin/x64`) ne sont pas pris en charge — `@tursodatabase/database` et les releases figées d'`onnxruntime-node` (`1.31.1` épinglée) ne livrent pas de binding natif x64. Utilisez Apple Silicon, Linux ou Windows, ou un endpoint d'embedding distant via `embeddingApiUrl` + `embeddingApiKey`. MLX n'est pas pris en charge.
 ```
 
-**File**: `web/src/lib/components/explorer/ModelPicker.svelte` (modified, +17/-2)
+**File**: `.github/i18n/README.nl.md` (modified, +7/-1)
 ```diff
-@@ -11,12 +11,16 @@
-     idPrefix?: string;
-     disabled?: boolean;
-     configured?: boolean;
-+    /** True when OpenCode or the external memory provider can run tag migration. */
-+    readyForMigration?: boolean;
-   };
+@@ -664,6 +664,12 @@ Handmatige `memoryProvider`-modi:
+   "memoryApiKey": "env://TEAMOROUTER_API_KEY",
+   ```
+   Wanneer deze provider is geselecteerd, worden auto-capture- / profielprompts, modelantwoorden en relevante conversatiecontext verzonden naar `https://api.teamorouter.com`.
++- `onomeo`: OpenAI-compatibel Chat Completions-preset voor [onomeo](https://onomeo.com). `memoryApiUrl` en `memoryModel` zijn optioneel: ze defaulten naar `https://onomeo.com/v1` en `deepseek-v4.1-flash`. Als `memoryApiKey` wordt weggelaten, wordt `ONOMEO_API_KEY` uit de omgeving gebruikt (maak een key aan via https://onomeo.com/dashboard; API-docs: https://onomeo.com/integrations). Voorbeeld:
++  ```jsonc
++  "memoryProvider": "onomeo",
++  "memoryApiKey": "env://ONOMEO_API_KEY",
++  ```
++  Wanneer deze provider is geselecteerd, worden auto-capture- / profielprompts, modelantwoorden en relevante conversatiecontext verzonden naar `https://onomeo.com`.
  
-   type ModelCatalog = {
-     available: boolean;
-     reason?: string;
-     configured: boolean;
-+    externalConfigured?: boolean;
-+    readyForMigration?: boolean;
-     providerID: string | null;
-     modelID: string | null;
-     providers: Array<{
-@@ -27,7 +31,12 @@
-     }>;
-   };
+ Probleemoplossing:
  
--  let { idPrefix = "model", disabled = false, configured = $bindable(false) }: Props = $props();
-+  let {
-+    idPrefix = "model",
-+    disabled = false,
-+    configured = $bindable(false),
-+    readyForMigration = $bindable(false),
-+  }: Props = $props();
- 
-   const i18n = useI18n();
-   let catalog = $state<ModelCatalog | null>(null);
-@@ -53,15 +62,21 @@
-         available: false,
-         reason: result.error ?? "",
-         configured: false,
-+        externalConfigured: false,
-+        readyForMigration: false,
-         providerID: null,
-         modelID: null,
-         providers: [],
-       };
-       configured = false;
-+      readyForMigration = false;
-       return;
-     }
-     catalog = result.data;
-     configured = result.data.configured;
-+    readyForMigration =
-+      result.data.readyForMigration ??
-+      (result.data.configured || Boolean(result.data.externalConfigured));
-     const data = result.data;
-     const provider = data.providers.find((entry) => entry.id === data.providerID);
-     if (provider) {
-@@ -147,7 +162,7 @@
-     </p>
-   {/if}
- 
--  {#if catalog && !catalog.configured}
-+  {#if catalog && !(catalog.readyForMigration ?? catalog.configured)}
-     <p class="text-xs text-muted-foreground">{i18n.t("migration-model-required")}</p>
-   {/if}
- </div>
+@@ -707,7 +713,7 @@ Probleemoplossing:
+ - Als auto-capture meldt dat een provider niet verbonden is, bevestig de providernaam met `opencode providers list` en configureer die provider eerst in opencode.
+ - Als een proxy of custom provider platte tekst teruggeeft in plaats van structured/tool-output, kies een ander model/provider of gebruik een van de handmatige providermodi hierboven.
+ - Voor modellen die `temperature` weigeren, voeg `"memoryTemperature": false` toe bij handmatige API-configuratie.
+-- Voor modellen die geforceerde tool calls weigeren (`tool_choice: "required"`, bijv. sommige thinking-modi), voeg `"forceToolChoice": false` toe bij `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter`.
++- Voor modellen die geforceerde tool calls weigeren (`tool_choice: "required"`, bijv. sommige thinking-modi), voeg `"forceToolChoice": false` toe bij `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo`.
+ - Voor `opencodeProvider` / `opencodeModel` (bijv. DeepSeek V4 thinking) stuurt OpenCode nog steeds geforceerde `tool_choice` voor structured output. opencode-mem schakelt thinking uit op de interne `opencode-mem-structured`-agent (en past dat opnieuw toe in `chat.params` na variant-merge) zodat auto-capture en profiel-leren kunnen voltooien. Je interactieve chatagent blijft ongewijzigd. Als capture nog steeds faalt met een thinking/`tool_choice`-fout, kies een non-thinking model voor `opencodeModel` of configureer een complete handmatige fallback (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** auto-capture gebruikt OpenCode met je geauthenticeerde `anthropic`-provider. Geforceerde `format: json_schema` loopt vaak vast met Claude-auth, dus opencode-mem gebruikt een auth-behoudend **text-JSON**-pad voor `opencodeProvider: "anthropic"` (geen geforceerde `StructuredOutput`-tools; antwoord wordt met Zod geparsed). Een step-watchdog breekt runaway interne sessies nog steeds af na 2 stappen. Als capture nog steeds faalt, configureer een complete handmatige Anthropic API-key-fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth kan niet buiten OpenCode worden hergebruikt.
+ - **Niet-ondersteunde platforms:** Intel Mac (`darwin/x64`) wordt niet ondersteund — `@tursodatabase/database` en vaste `onnxruntime-node`-releases (vastgezet `1.31.1`) leveren geen x64 native binding. Gebruik Apple Silicon, Linux of Windows, of een remote embedding-endpoint via `embeddingApiUrl` + `embeddingApiKey`. MLX wordt niet ondersteund.
 ```
 
-**File**: `web/src/lib/components/explorer/TagMigrationDialog.svelte` (modified, +3/-3)
+**File**: `.github/i18n/README.tr.md` (modified, +7/-1)
 ```diff
-@@ -20,7 +20,7 @@
-   let running = $state(false);
-   let status = $state("");
-   let progress = $state(0);
--  let modelConfigured = $state(false);
-+  let readyForMigration = $state(false);
+@@ -662,6 +662,12 @@ Manuel `memoryProvider` modları:
+   "memoryApiKey": "env://TEAMOROUTER_API_KEY",
+   ```
+   Bu sağlayıcı seçildiğinde otomatik yakalama / profil prompt’ları, model yanıtları ve ilgili konuşma bağlamı `https://api.teamorouter.com` adresine iletilir.
++- `onomeo`: [onomeo](https://onomeo.com) için OpenAI uyumlu Chat Completions ön ayarı. `memoryApiUrl` ve `memoryModel` isteğe bağlıdır: varsayılanları `https://onomeo.com/v1` ve `deepseek-v4.1-flash`’tir. `memoryApiKey` atlanırsa ortamdan `ONOMEO_API_KEY` kullanılır (anahtar oluşturma: https://onomeo.com/dashboard; API belgeleri: https://onomeo.com/integrations). Örnek:
++  ```jsonc
++  "memoryProvider": "onomeo",
++  "memoryApiKey": "env://ONOMEO_API_KEY",
++  ```
++  Bu sağlayıcı seçildiğinde otomatik yakalama / profil prompt’ları, model yanıtları ve ilgili konuşma bağlamı `https://onomeo.com` adresine iletilir.
  
-   $effect(() => {
-     if (open && !running) {
-@@ -125,7 +125,7 @@
-       ></div>
-     </div>
+ Sorun giderme:
  
--    <ModelPicker idPrefix="migration-model" disabled={running} bind:configured={modelConfigured} />
-+    <ModelPicker idPrefix="migration-model" disabled={running} bind:readyForMigration />
- 
-     <p class="text-xs text-muted-foreground">{i18n.t("migration-note")}</p>
-   </div>
-@@ -134,7 +134,7 @@
-       <DialogActions
-         onCancel={() => handleOpenChange(false)}
-         primaryLabel={i18n.t("btn-start-migration")}
--        primaryDisabled={!modelConfigured}
-+        primaryDisabled={!readyForMigration}
-         onPrimary={() => void runTagMigration()}
-       />
-     {/if}
+@@ -708,7 +714,7 @@ Sorun giderme:
+ - Otomatik yakalama bir sağlayıcının bağlı olmadığını bildirirse, sağlayıcı adını `opencode providers list` ile doğrulayın ve önce o sağlayıcıyı opencode’da yapılandırın.
+ - Bir proxy veya özel sağlayıcı yapılandırılmış/araç çıktısı yerine düz metin döndürürse, başka bir model/sağlayıcı seçin veya yukarıdaki manuel sağlayıcı modlarından birini kullanın.
+ - `temperature` reddeden modeller için manuel API yapılandırması kullanırken `"memoryTemperature": false` ekleyin.
+-- Zorlanmış araç çağrılarını (`tool_choice: "required"`, örn. bazı düşünme modları) reddeden modeller için `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` kullanırken `"forceToolChoice": false` ekleyin.
++- Zorlanmış araç çağrılarını (`tool_choice: "required"`, örn. bazı düşünme modları) reddeden modeller için `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` kullanırken `"forceToolChoice": false` ekleyin.
+ - `opencodeProvider` / `opencodeModel` için (örn. DeepSeek V4 thinking), OpenCode yapılandırılmış çıktı için hâlâ zorlanmış `tool_choice` gönderir. opencode-mem dahili `opencode-mem-structured` ajanında düşünmeyi devre dışı bırakır (ve varyant birleştirmesinden sonra bunu `chat.params` içinde yeniden uygular); böylece otomatik yakalama ve profil öğrenme tamamlanabilir. Etkileşimli sohbet ajanınız değişmez. Yakalama hâlâ bir thinking/`tool_choice` hatasıyla başarısız olursa, `opencodeModel` için düşünmeyen bir model seçin veya eksiksiz bir manuel yedek yapılandırın (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** otomatik yakalama, kimlik doğrulanmış `anthropic` sağlayıcınızla OpenCode kullanır. Zorlanmış `format: json_schema` Claude-auth ile sık sık döngüye girer; bu nedenle opencode-mem `opencodeProvider: "anthropic"` için kimlik doğrulamayı koruyan bir **metin-JSON** yolu kullanır (zorlanmış `StructuredOutput` araçları yok; yanıt Zod ile ayrıştırılır). Bir adım watchdog’u hâlâ 2 adımdan sonra kaçak dahili oturumları iptal eder. Yakalama hâlâ başarısız olursa, eksiksiz bir manuel Anthropic API anahtarı yedeği yapılandırın (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth OpenCode dışında yeniden kullanılamaz.
+ - **Desteklenmeyen platformlar:** Intel Mac (`darwin/x64`) desteklenmez — `@tursodatabase/database` ve sabit `onnxruntime-node` sürümleri (sabitlenmiş `1.31.1`) x64 yerel bağlayıcı yayınlamaz. Apple Silicon, Linux veya Windows kullanın; ya da `embeddingApiUrl` + `embeddingApiKey` ile uzak bir embedding uç noktası. MLX desteklenmez.
 ```
 
-**File**: `web/vite-plugins/opencode-mem-sim.ts` (modified, +4/-0)
+**File**: `.github/i18n/README.zh.md` (modified, +7/-1)
 ```diff
-@@ -56,6 +56,8 @@ type MarkdownStatus = {
- type ModelProviderCatalog = {
-   available: boolean;
-   configured: boolean;
-+  externalConfigured?: boolean;
-+  readyForMigration?: boolean;
-   providerID: string | null;
-   modelID: string | null;
-   providers: Array<{
-@@ -242,6 +244,8 @@ export function opencodeMemSimPlugin(simRoot: string): Plugin {
-                 modelProvider.providerID = providerID;
-                 modelProvider.modelID = modelID;
-                 modelProvider.configured = modelID !== "inherit";
-+                modelProvider.readyForMigration =
-+                  modelProvider.configured || Boolean(modelProvider.externalConfigured);
-                 sendJson(res, 200, {
-                   success: true,
-                   data: { writtenTo: "sim", providerID, modelID, requiresReload: false },
+@@ -633,6 +633,12 @@ memory({ mode: "import", inputPath: "./memories.json" });
+   "memoryApiKey": "env://TEAMOROUTER_API_KEY",
+   ```
+   选择此提供商时，自动捕获 / 画像提示、模型响应与相关对话上下文会传输到 `https://api.teamorouter.com`。
++- `onomeo`：面向 [onomeo](https://onomeo.com) 的 OpenAI 兼容 Chat Completions 预设。`memoryApiUrl` 与 `memoryModel` 可选，它们默认为 `https://onomeo.com/v1` 与 `deepseek-v4.1-flash`。若省略 `memoryApiKey`，则使用环境中的 `ONOMEO_API_KEY`（在 https://onomeo.com/dashboard 创建密钥；API 文档：https://onomeo.com/integrations）。示例：
++  ```jsonc
++  "memoryProvider": "onomeo",
++  "memoryApiKey": "env://ONOMEO_API_KEY",
++  ```
++  选择此提供商时，自动捕获 / 画像提示、模型响应与相关对话上下文会传输到 `https://onomeo.com`。
+ 
+ 故障排除：
+ 
+@@ -645,7 +651,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
+ - 若自动捕获报告提供商未连接，请用 `opencode providers list` 确认提供商名称，并先在 opencode 中配置该提供商。
+ - 若代理或自定义提供商返回纯文本而非结构化/工具输出，请选择另一模型/提供商，或使用上方手动提供商模式之一。
+ - 对于拒绝 `temperature` 的模型，在使用手动 API 配置时添加 `"memoryTemperature": false`。
+-- 对于拒绝强制工具调用（`tool_choice: "required"`，例如某些思考模式）的模型，在使用 `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` 时添加 `"forceToolChoice": false`。
++- 对于拒绝强制工具调用（`tool_choice: "required"`，例如某些思考模式）的模型，在使用 `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` 时添加 `"forceToolChoice": false`。
+ - 对于 `opencodeProvider` / `opencodeModel`（例如 DeepSeek V4 thinking），OpenCode 仍会为结构化输出发送强制的 `tool_choice`。opencode-mem 在内部 `opencode-mem-structured` 代理上禁用思考（并在变体合并后在 `chat.params` 中重新应用），以便自动捕获与画像学习可以完成。你的交互式聊天代理不变。若捕获仍因 thinking/`tool_choice` 错误失败，请为 `opencodeModel` 选择非思考模型，或配置完整的手动回退（`memoryModel` + `memoryApiUrl`）。
+ - **`opencode-claude-auth` / Claude Code：** 自动捕获使用带有你已认证 `anthropic` 提供商的 OpenCode。强制的 `format: json_schema` 常与 Claude-auth 循环，因此 opencode-mem 对 `opencodeProvider: "anthropic"` 使用保留认证的 **text-JSON** 路径（无强制 `StructuredOutput` 工具；用 Zod 解析回复）。步骤看门狗仍会在 2 步后中止失控的内部会话。若捕获仍失败，请配置完整的手动 Anthropic API 密钥回退（`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`）— Claude Pro/Max OAuth 无法在 OpenCode 外重用。
+ - **不支持的平台：** 不支持 Intel Mac（`darwin/x64`） — `@tursodatabase/database` 与固定版本的 `onnxruntime-node` 发行版（固定 `1.31.1`）不提供 x64 原生绑定。请使用 Apple Silicon、Linux 或 Windows，或通过 `embeddingApiUrl` + `embeddingApiKey` 使用远程嵌入端点。不支持 MLX。
 ```
 
----
-
-### Incident Patch 3: `ffd6a2cf` (2026-11-24)
-**Commit Message**: fix(provider): keep configured provider connected when directory is unavailable (#513)
-
-* fix(provider): keep configured provider connected when directory is unavailable
-
-Some plugin contexts (notably the V2 host) do not expose the provider directory, so refreshing the connectivity snapshot throws and ensureProviderConnected() denies providers that are actually configured. Fall back to the explicitly configured opencodeProvider so internal structured-output calls are still attempted; an invalid provider id still fails on the call and falls back to the external API.
-
-* fix(provider): load connectivity fallback via opencode provider loader
-
-Use loadOpencodeProvider in the directory-unavailable catch path so
-setConnectedProviders updates the same module instance that
-ensureProviderConnected reads.
-
----------
-
-Co-authored-by: EyJunge1 <[REDACTED_EMAIL]>
-
-**File**: `src/index.ts` (modified, +10/-0)
+**File**: `README.md` (modified, +7/-1)
 ```diff
-@@ -435,6 +435,16 @@ export const OpenCodeMemPlugin: Plugin = async (ctx: PluginInput) => {
-       }
-     } catch (error) {
-       log("Failed to refresh opencode provider state", { error: String(error) });
-+      // The host provider directory may be unavailable (e.g. a plugin context
-+      // without `ctx.provider`). Keep the explicitly configured provider
-+      // connected so structured-output calls are attempted instead of being
-+      // denied by the connectivity gate; a bad provider id still fails loudly
-+      // on the call itself and falls back to the external API.
-+      // Use the loader so we hit the same module instance as ensureProviderConnected.
-+      if (CONFIG.opencodeProvider) {
-+        const { setConnectedProviders } = await loadOpencodeProvider();
-+        setConnectedProviders([CONFIG.opencodeProvider]);
-+      }
-     }
-   };
+@@ -729,6 +729,12 @@ Manual `memoryProvider` modes:
+   "memoryApiKey": "env://TEAMOROUTER_API_KEY",
+   ```
+   When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://api.teamorouter.com`.
++- `onomeo`: OpenAI-compatible Chat Completions preset for [onomeo](https://onomeo.com). `memoryApiUrl` and `memoryModel` are optional: they default to `https://onomeo.com/v1` and `deepseek-v4.1-flash`. If `memoryApiKey` is omitted, `ONOMEO_API_KEY` from the environment is used (create a key at https://onomeo.com/dashboard; API docs: https://onomeo.com/integrations). Example:
++  ```jsonc
++  "memoryProvider": "onomeo",
++  "memoryApiKey": "env://ONOMEO_API_KEY",
++  ```
++  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://onomeo.com`.
+ 
+ Troubleshooting:
+ 
+@@ -772,7 +778,7 @@ Troubleshooting:
+ - If auto-capture reports that a provider is not connected, confirm the provider name with `opencode providers list` and configure that provider in opencode first.
+ - If a proxy or custom provider returns plain text instead of structured/tool output, choose another model/provider or use one of the manual provider modes above.
+ - For models that reject `temperature`, add `"memoryTemperature": false` when using manual API configuration.
+-- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter`.
++- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo`.
+ - For `opencodeProvider` / `opencodeModel` (e.g. DeepSeek V4 thinking), OpenCode still sends forced `tool_choice` for structured output. opencode-mem disables thinking on the internal `opencode-mem-structured` agent (and re-applies that in `chat.params` after variant merge) so auto-capture and profile learning can complete. Your interactive chat agent is unchanged. If capture still fails with a thinking/`tool_choice` error, pick a non-thinking model for `opencodeModel` or configure a complete manual fallback (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** auto-capture uses OpenCode with your authenticated `anthropic` provider. Forced `format: json_schema` often loops with Claude-auth, so opencode-mem uses an auth-preserving **text-JSON** path for `opencodeProvider: "anthropic"` (no forced `StructuredOutput` tools; reply is parsed with Zod). A step watchdog still aborts runaway internal sessions after 2 steps. If capture still fails, configure a complete manual Anthropic API-key fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth cannot be reused outside OpenCode.
+ - **Unsupported platforms:** If the plugin fails to load a native binding, check the [native database requirements](#prerequisites). For containers that use musl, use a glibc-based Linux image. MLX is not supported.
+```
+
+**File**: `opencode-mem.example.jsonc` (modified, +11/-0)
+```diff
+@@ -222,6 +222,7 @@
+   // "autoCaptureProviderOrder": "external-first",
+ 
+   // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "uberllm" | "aigrow" | "teamorouter"
++  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "uberllm" | "aigrow" | "onomeo"
+   // Note: "openai-chat" is a generic OpenAI API-compatible mode.
+   // Any service that follows the OpenAI Chat Completions API can use it via custom "memoryApiUrl".
+   "memoryProvider": "openai-chat",
+@@ -371,6 +372,15 @@
+   //   // When selected, auto-capture/profile prompts, responses, and relevant
+   //   // conversation context are sent to api.teamorouter.com.
+   //   // "memoryModel": "deepseek-v4-flash"
++  // onomeo (OpenAI-compatible Chat Completions preset, with session support):
++  //   "memoryProvider": "onomeo"
++  //   "memoryApiKey": "env://ONOMEO_API_KEY"
++  //   // memoryApiUrl and memoryModel are optional; they default to
++  //   // https://onomeo.com/v1 and "deepseek-v4.1-flash".
++  //   // Create a key at https://onomeo.com/dashboard (docs: https://onomeo.com/integrations).
++  //   // When selected, auto-capture/profile prompts, responses, and relevant
++  //   // conversation context are sent to onomeo.com.
++  //   // "memoryModel": "deepseek-v4.1-flash"
+ 
+   // Groq (OpenAI-compatible, use openai-chat provider):
+   //   "memoryProvider": "openai-chat"
+@@ -401,6 +411,7 @@
+   "memoryTemperature": 0.3,
+ 
+   // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / uberllm / aigrow / teamorouter (tool_choice: "required"). Default true.
++  // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / uberllm / aigrow / onomeo (tool_choice: "required"). Default true.
+   // Some thinking/reasoning models reject forced tool choice — set false to fall back to "auto":
+   // "forceToolChoice": false,
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #522** (2026-11-24): chore(release): release v2.44.0 (@EyJunge1)
-- **PR #521** (2026-11-24): fix(embedding): isolate Windows local ONNX in a Node subprocess (@EyJunge1)
-- **PR #520** (2026-11-24): fix(web): allow tag migration when only external provider is ready (@EyJunge1)
-- **PR #519** (2026-11-24): chore(deps-dev): bump the minor-and-patch group across 2 directories with 3 updates (@dependabot[bot])
-- **PR #517** (2026-11-24): docs: clarify native database platform requirements (@cloudgpuapp)
-- **PR #516** (2026-11-24): feat(ai): add AIGROW memory provider preset (@guglielmo-io)
+- **PR #533** (2026-11-29): chore(deps): bump packages to latest stable except TypeScript 6 (@EyJunge1)
+- **PR #532** (2026-11-29): feat(embedding): make local ONNX stack optional for remote-only installs (@EyJunge1)
+- **PR #531** (2026-11-29): fix(dreaming): never expand empty dropIds into peer soft-deletes (@EyJunge1)
+- **PR #529** (2026-11-29): feat(ai): add LLMTR memory provider preset (@knowhycodata)
+- **PR #528** (2026-11-29): fix(recall): preserve semantic recall scores and project config in V2 (@brixtonpham)
+- **PR #527** (2026-11-29): chore: rename UberLLM to MartLLM (@al-global-tech)
 
 ---
 
@@ -2101,30 +1855,56 @@ Co-authored-by: EyJunge1 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. embedding): isolate Windows local ONNX in a Node subprocess
+## X. dreaming): never expand empty dropIds into peer soft-deletes
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/services/dreaming-service.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a755b1da`: embedding): isolate Windows local ONNX in a Node subprocess. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c32cd621`: dreaming): never expand empty dropIds into peer soft-deletes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/dreaming-service.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-**Windows + OpenCode/Bun:** Local embeddings run `onnxruntime-node` in a **subprocess** (never inside the OpenCode host) so Bun↔ORT NAPI segfaults cannot take down `opencode serve` ([#518](https://github.com/tickernelz/opencode-mem/issues/518), [oven-sh/bun#28008](https://github.com/oven-sh/bun/issues/28008)). Runtime order: Node.js → Bun on PATH → the OpenCode binary itself via `BUN_BE_BUN=1` (Bun ≥ 1.2.16; no separate Node install required). Or set `embeddingApiUrl` + `embeddingApiKey` for remote embeddings. Override with `OPENCODE_MEM_EMBEDDING_SUBPROCESS=0` (in-process, not recommended on Windows) or `=1` (force subprocess on other OSes). The parent `SIGKILL`s the worker on dispose/idle/timeout and re-spawns after a worker crash.
+/**
+ * Resolve explicit soft-delete targets for a dreaming merge/update/supersede.
+ * Empty, omitted, or entirely invalid dropIds never expand to "everyone else".
+ * Returns null when there is nothing safe to drop (caller must skip mutation).
+ */
+export function resolveDreamingDropIds(
+  memberIds: Set<string>,
+  keepId: string,
+  dropIds: string[] | undefined
+): string[] | null {
+  const resolved = (dropIds || [])
+    .filter((id) => memberIds.has(id) && id !== keepId)
+    .filter((id, idx, arr) => arr.indexOf(id) === idx);
+  return resolved.length > 0 ? resolved : null;
+}
 
-- **Windows segfault in `onnxruntime_binding.node`:** Local embeddings run ORT in a subprocess (#518), using Node, Bun, or the OpenCode binary (`BUN_BE_BUN=1`). If that still fails, configure remote embeddings (`embeddingApiUrl` + `embeddingApiKey`).
+- keepId must be one of the input ids. dropIds must explicitly list every id to soft-delete (never empty for merge/update/supersede).
+- Use "keep" when memories are only loosely related, or when you cannot name specific dropIds.
+          // Never invent drop targets: empty/omitted/invalid dropIds skip the group
+          // instead of soft-deleting every peer (issue #530).
+          const finalDrop = resolveDreamingDropIds(memberIds, keepId, decision.dropIds);
+          if (!finalDrop) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- keepId must be one of the input ids. dropIds lists every other id when merging/updating/superseding.
+- Use "keep" when memories are only loosely related.
+          const dropIds = (decision.dropIds || [])
+            .filter((id) => memberIds.has(id) && id !== keepId)
+            .filter((id, idx, arr) => arr.indexOf(id) === idx);
+          const finalDrop =
+            dropIds.length > 0 ? dropIds : [...memberIds].filter((id) => id !== keepId);
+          if (finalDrop.length === 0) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a755b1da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c32cd621` are properly handled with clean fallback behavior.

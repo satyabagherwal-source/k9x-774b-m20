@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T20:04:04.204Z",
+  "last_updated": "2026-11-30T20:15:19.155Z",
   "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28069,
+  "total_items": 28077,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238613,7 +238613,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "501d5554a13523c3df52aa443b637a5adc6ab5c049dd367fdc243770e3d8b181",
+      "content_hash": "3d39efbd093b83ab6a730065c9c1eeeb0417f74f97113fc59395cc6b21462ee8",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "promoted_rules": [],
@@ -238622,7 +238622,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T03:43:47.924Z",
+      "verified_at": "2026-11-30T20:14:15.151Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238639,9 +238639,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "repository": "unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "d871cc4caf00d60e6afac56b859f2171369679936148426798c3d776da648e56",
+      "content_hash": "e4d42640f1416fbc1744fc2fcb71044ea0b3110114e9c389b1d39d2f3b1cd5fb",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:43:48.486Z"
+      "persisted_at": "2026-11-30T20:14:15.917Z"
     },
     "learn-github-apache-arrow": {
       "learning_id": "learn-github-apache-arrow",
@@ -238968,9 +238968,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f32af9639c62ea962a941f670b01e6c2bca2c94db3eed99d7b46df2a312522be",
+      "content_hash": "a1041ac843ae57cef472495f77400933f9de52b01229c50f246b0bc27af529bb",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:44:06.567Z"
+      "persisted_at": "2026-11-30T20:14:36.065Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -245833,8 +245833,8 @@
       "slug": "tencent-tds-kuiklyui",
       "platform": "github",
       "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-      "source_version": "ad420ccc",
-      "content_hash": "93ea459773837cfba859aa15913b00897b9349ad4f8d45f33241e4b2cb426236",
+      "source_version": "c6f6afc2",
+      "content_hash": "d7fa0455d939f89e426690039a4ba992fb36751bfb6987bd1b5eb7cdaced72cb",
       "dossier_path": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "promoted_rules": [
@@ -245857,6 +245857,11 @@
           "number": 10396,
           "title": "clean up text selection resources in OnDestroy",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11431,
+          "title": "single-line Text wraps after first canvas measurement; prefer system-ui in",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245864,7 +245869,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T00:16:50.320Z",
+      "verified_at": "2026-11-30T20:14:23.527Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245904,10 +245909,10 @@
       "relative_path": "08_VERIFICATION/tencent-tds-kuiklyui-verification-protocol-empirical-defect-shield-for-tencent-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for Tencent-TDS/KuiklyUI",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "ad420ccc",
-      "content_hash": "a26646323f1547259d9bdc806bcf615c8fb819aa9b4cefbad1c8eab2f9742b15",
+      "source_version": "c6f6afc2",
+      "content_hash": "6fb6ca749a9eafd19cbdd78a36601de80bf8ed6e3f087d4b147ff9ef8492aa14",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T00:16:51.151Z"
+      "persisted_at": "2026-11-30T20:14:25.045Z"
     },
     "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts": {
       "item_id": "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts",
@@ -245989,9 +245994,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tencent-tds-kuiklyui-learnings",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "142afbbd2576e1f22e57cd25fe5d517a7e1e6f5f484f6a1bd4184facf15d2a45",
+      "content_hash": "750cacdbf4d4e10e9c7bc93f35b19720180711bb1422be0febc87b1301c201d0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T00:17:27.583Z"
+      "persisted_at": "2026-11-30T20:15:14.803Z"
     },
     "learn-huggingface-fishaudio-drama-3": {
       "learning_id": "learn-huggingface-fishaudio-drama-3",
@@ -282378,8 +282383,8 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "e38c8744",
-      "content_hash": "5bea62554e4a7cb684f41783a57f650220b58938b0a1c4f64a48ee036af82325",
+      "source_version": "d37f14f7",
+      "content_hash": "b7f8019095b2d4af7d97c2cf7a2d309987193b2446b825a1287b31c21dba7d4c",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
@@ -282397,6 +282402,11 @@
           "number": 10328,
           "title": "isolate Windows local ONNX in a Node subprocess",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11432,
+          "title": "never expand empty dropIds into peer soft-deletes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282404,7 +282414,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T18:17:37.605Z",
+      "verified_at": "2026-11-30T20:14:31.212Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282446,10 +282456,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "e38c8744",
-      "content_hash": "ce9b7f6049df3e1a45644e2d0e4aa7f28dd0057e48f96125197c916404b0eb3a",
+      "source_version": "d37f14f7",
+      "content_hash": "0bde3d4838641cad33f8ac957549c7f13b4af8673016022afcd2583ae52f8ed5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T18:17:38.271Z"
+      "persisted_at": "2026-11-30T20:14:32.318Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -282458,10 +282468,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "e38c8744",
-      "content_hash": "fc1b633dc625df89a458abbf3ced05d145ec99760d2c5766906eb8a3738ce0fe",
+      "source_version": "d37f14f7",
+      "content_hash": "458bb1e47676c08f921c730d3280bd221f3a6895fc3d059b15f1c14e7764e69a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T18:17:38.455Z"
+      "persisted_at": "2026-11-30T20:14:32.668Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -282507,9 +282517,9 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "repository": "tickernelz-opencode-mem-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd920ad649107f84ae12d22065f5acb59fc61fdeed6fa9cd1df117a8bac98508",
+      "content_hash": "bbf4608f9952b8123658cdd9a4023f0a0fe4654321f4f06e91066159d9690a6f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T18:17:41.873Z"
+      "persisted_at": "2026-11-30T20:15:18.751Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem-learni",
@@ -282519,9 +282529,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz-opencode-mem-learnings",
       "repository": "tickernelz-opencode-mem-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd41e9511c2046aeec3836980118d1318fb85c8975c2b034ffa4a53a17962e14",
+      "content_hash": "06a2d47cef715df65f84737dea439db783273ee878a40a38bc4784282fd9f7b0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T18:17:42.056Z"
+      "persisted_at": "2026-11-30T20:15:19.155Z"
     },
     "candidate_directive-synthesize-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-synthesize-add-min-count-privacy-threshold-default-5",
@@ -386803,6 +386813,106 @@
       "content_hash": "e1fca06f6e8a2092996d9d0259fc6ce928a66a51d63c8650ec86072afb9ebe3d",
       "domain_letter": "J",
       "persisted_at": "2026-11-30T20:03:56.966Z"
+    },
+    "rule-11431": {
+      "learning_id": "rule-11431",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11431,
+      "title": "single-line Text wraps after first canvas measurement; prefer system-ui in",
+      "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+      "source_version": "c6f6afc2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T20:14:23.527Z"
+    },
+    "candidate_directive-single-line-text-wraps-after-first-canvas-measurement-prefer-system-ui-in": {
+      "item_id": "candidate_directive-single-line-text-wraps-after-first-canvas-measurement-prefer-system-ui-in",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I6GY-single-line-text-wraps-after-first-canvas-measurement-prefer-system-ui-in.md",
+      "title": "single-line Text wraps after first canvas measurement; prefer system-ui in",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "source_version": "c6f6afc2",
+      "content_hash": "866a1304cd8ecc6d0442e946a27fa70f65631079c3e300c3f8a3efe860e2cd86",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:14:24.323Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tencent-tds-kuiklyui-technical-construction-intelligence-tencent-tds-kuiklyui-co.md",
+      "title": "Technical Construction Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "source_version": "c6f6afc2",
+      "content_hash": "4840c54b0e5e264a818bf1a2ae182ef14a3e6c97dd519bba2be13a24ded9bb98",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:14:24.724Z"
+    },
+    "rule-11432": {
+      "learning_id": "rule-11432",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11432,
+      "title": "never expand empty dropIds into peer soft-deletes",
+      "source_url": "https://github.com/tickernelz/opencode-mem",
+      "source_version": "d37f14f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T20:14:31.212Z"
+    },
+    "candidate_directive-never-expand-empty-dropids-into-peer-soft-deletes": {
+      "item_id": "candidate_directive-never-expand-empty-dropids-into-peer-soft-deletes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ICDQ-never-expand-empty-dropids-into-peer-soft-deletes.md",
+      "title": "never expand empty dropIds into peer soft-deletes",
+      "repository": "tickernelz/opencode-mem",
+      "source_version": "d37f14f7",
+      "content_hash": "9d2d31ce7f6e7da0f259c61f9282d40c1576c7f36bfe16775838c7c6c374fb97",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:14:31.986Z"
+    },
+    "candidate_directive-h5-single-line-text-wraps-after-first-canvas-measurement-prefer-system-ui-in": {
+      "item_id": "candidate_directive-h5-single-line-text-wraps-after-first-canvas-measurement-prefer-system-ui-in",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J8UV-h5-single-line-text-wraps-after-first-canvas-measurement-prefer-system-ui-in.md",
+      "title": "h5): single-line Text wraps after first canvas measurement; prefer system-ui in",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "363406831261a257c767d6f72f8c9aa2f23981bfc0a75d90b65a2367d309a4b8",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:15:14.072Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-learnings-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tencent-tds-kuiklyui-learnings-technical-construction-intelligence-tencent-tds-k.md",
+      "title": "Technical Construction Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00ed196604374fb1e6fbf0a0fbfa1033ffa3a2179058fc61848c4968dd22b5ce",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:15:14.450Z"
+    },
+    "candidate_directive-dreaming-never-expand-empty-dropids-into-peer-soft-deletes": {
+      "item_id": "candidate_directive-dreaming-never-expand-empty-dropids-into-peer-soft-deletes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JC69-dreaming-never-expand-empty-dropids-into-peer-soft-deletes.md",
+      "title": "dreaming): never expand empty dropIds into peer soft-deletes",
+      "repository": "tickernelz-opencode-mem-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88e340cf50460ecfcd3fa74bc51ac93dd98b3301c7460401747070a9ba95d199",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:15:18.381Z"
     }
   },
   "ai-builder-brain": {

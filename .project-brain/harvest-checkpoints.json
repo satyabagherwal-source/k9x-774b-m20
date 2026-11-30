@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T20:03:55.991Z",
+  "last_updated": "2026-11-30T20:14:31.630Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -845,14 +845,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "501d5554a13523c3df52aa443b637a5adc6ab5c049dd367fdc243770e3d8b181",
-      "verified_at": "2026-11-27T03:43:48.243Z",
+      "content_hash": "3d39efbd093b83ab6a730065c9c1eeeb0417f74f97113fc59395cc6b21462ee8",
+      "verified_at": "2026-11-30T20:14:15.601Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T03:43:48.243Z"
+      "last_updated": "2026-11-30T20:14:15.601Z"
     },
     "Cloudflare/clef": {
       "repository": "Cloudflare/clef",
@@ -2198,14 +2198,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tickernelz-opencode-mem",
-      "content_hash": "5bea62554e4a7cb684f41783a57f650220b58938b0a1c4f64a48ee036af82325",
-      "verified_at": "2026-11-24T18:17:37.850Z",
+      "content_hash": "b7f8019095b2d4af7d97c2cf7a2d309987193b2446b825a1287b31c21dba7d4c",
+      "verified_at": "2026-11-30T20:14:31.630Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T18:17:37.850Z"
+      "last_updated": "2026-11-30T20:14:31.630Z"
     },
     "autotrust/JEV-35B-NVFP4": {
       "repository": "autotrust/JEV-35B-NVFP4",
@@ -10896,14 +10896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tencent-tds-kuiklyui",
-      "content_hash": "93ea459773837cfba859aa15913b00897b9349ad4f8d45f33241e4b2cb426236",
-      "verified_at": "2026-11-25T00:16:50.559Z",
+      "content_hash": "d7fa0455d939f89e426690039a4ba992fb36751bfb6987bd1b5eb7cdaced72cb",
+      "verified_at": "2026-11-30T20:14:23.988Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T00:16:50.559Z"
+      "last_updated": "2026-11-30T20:14:23.988Z"
     },
     "SeaQL/sea-orm": {
       "repository": "SeaQL/sea-orm",

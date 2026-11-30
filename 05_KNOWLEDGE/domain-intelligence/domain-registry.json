@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T20:04:03.877Z",
-  "total_records": 3021,
+  "last_updated": "2026-11-30T20:15:18.751Z",
+  "total_records": 3024,
   "domains": {
     "A": {
       "total": 29,
@@ -1843,7 +1843,7 @@
       ]
     },
     "H": {
-      "total": 741,
+      "total": 744,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2585,7 +2585,10 @@
         "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-core-invariants",
         "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria",
         "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants",
+        "DOM-H-CB00EAB7",
+        "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-learnings-core-invarian"
       ]
     },
     "I": {
@@ -17990,8 +17993,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-research-knowledge-intelligence-unsloth-embeddi.md",
       "repository": "unsloth/embeddinggemma-2-GGUF",
-      "content_hash": "d871cc4caf00d60e6afac56b859f2171369679936148426798c3d776da648e56",
-      "created_at": "2026-11-27T03:43:48.486Z"
+      "content_hash": "e4d42640f1416fbc1744fc2fcb71044ea0b3110114e9c389b1d39d2f3b1cd5fb",
+      "created_at": "2026-11-30T20:14:15.917Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants",
@@ -18068,8 +18071,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-learnings-research-knowledge-intelligence-hf-un.md",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
-      "content_hash": "f32af9639c62ea962a941f670b01e6c2bca2c94db3eed99d7b46df2a312522be",
-      "created_at": "2026-11-27T03:44:06.567Z"
+      "content_hash": "a1041ac843ae57cef472495f77400933f9de52b01229c50f246b0bc27af529bb",
+      "created_at": "2026-11-30T20:14:36.065Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -28794,8 +28797,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "ce9b7f6049df3e1a45644e2d0e4aa7f28dd0057e48f96125197c916404b0eb3a",
-      "created_at": "2026-11-24T18:17:38.271Z"
+      "content_hash": "0bde3d4838641cad33f8ac957549c7f13b4af8673016022afcd2583ae52f8ed5",
+      "created_at": "2026-11-30T20:14:32.318Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -28812,8 +28815,8 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-learnings-technical-construction-intelligence-tickernelz.md",
       "repository": "tickernelz-opencode-mem-learnings",
-      "content_hash": "bd920ad649107f84ae12d22065f5acb59fc61fdeed6fa9cd1df117a8bac98508",
-      "created_at": "2026-11-24T18:17:41.873Z"
+      "content_hash": "bbf4608f9952b8123658cdd9a4023f0a0fe4654321f4f06e91066159d9690a6f",
+      "created_at": "2026-11-30T20:15:18.751Z"
     },
     "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants",
@@ -51634,6 +51637,72 @@
       "repository": "hf-ccore-inkling-2-mini-3d-coder-learnings",
       "content_hash": "36dc6576fa06c449b8ee3d8f44366d73250f66fc3153bf7f06664566465eca2a",
       "created_at": "2026-11-30T19:25:42.472Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tencent-tds-kuiklyui-technical-construction-intelligence-tencent-tds-kuiklyui-co.md",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "content_hash": "4840c54b0e5e264a818bf1a2ae182ef14a3e6c97dd519bba2be13a24ded9bb98",
+      "created_at": "2026-11-30T20:14:24.724Z"
+    },
+    "DOM-H-CB00EAB7": {
+      "record_id": "DOM-H-CB00EAB7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "F",
+          "id": "design",
+          "name": "Design Intelligence"
+        }
+      ],
+      "title": "h5): single-line Text wraps after first canvas measurement; prefer system-ui in",
+      "content": "When implementing operations in `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "c2a7f6cd0911d4d67fa8bef835005adb0216b5249626b752a75f32df2f62a7a1",
+      "summary": "Prevents defects observed in production commit `c6f6afc2`: h5): single-line Text wraps after first canvas measurement; prefer system-ui in h -> When implementing operations in `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTe",
+      "provenance": {
+        "source_uri": "project://tencent-tds-kuiklyui/tencent-tds-kuiklyui-learnings.md",
+        "source_version": "c6f6afc2",
+        "observed_at": "2026-11-30T20:14:22.258Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tencent-tds-kuiklyui)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tencent-tds-kuiklyui"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "F"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T20:15:13.457Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tencent-tds-kuiklyui-learnings-technical-construction-intelligence-tencent-tds-k.md",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "content_hash": "00ed196604374fb1e6fbf0a0fbfa1033ffa3a2179058fc61848c4968dd22b5ce",
+      "created_at": "2026-11-30T20:15:14.450Z"
     }
   }
 }

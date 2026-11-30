@@ -14736,3 +14736,7 @@
 | `CYCLE-20261130-4KQL` | `2026-11-30T20:03:49.629Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11350` | Yes (`ed7abe02...`) |
 | `CYCLE-20261130-4NMU` | `2026-11-30T20:03:53.382Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11429` | Yes (`fc945fcb...`) |
 | `CYCLE-20261130-4PMU` | `2026-11-30T20:03:55.974Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11430` | Yes (`6a3a165c...`) |
+| `CYCLE-20261130-HZQ8` | `2026-11-30T20:14:15.584Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`3d39efbd...`) |
+| `CYCLE-20261130-I65R` | `2026-11-30T20:14:23.919Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11431` | Yes (`d7fa0455...`) |
+| `CYCLE-20261130-IC3H` | `2026-11-30T20:14:31.613Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11432` | Yes (`b7f80190...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T20:15:13.526Z` | `tencent-tds-kuiklyui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CB00EAB7` [Domain H] | Yes (`c2a7f6cd...`) |
