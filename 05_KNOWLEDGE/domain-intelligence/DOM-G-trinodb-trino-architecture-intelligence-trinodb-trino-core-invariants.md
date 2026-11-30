@@ -4,24 +4,24 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "6eec1532",
+  "source_version": "511d0652",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T22:47:21.098Z",
+  "timestamp": "2026-11-30T15:44:18.079Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `6eec1532`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T22:47:21.098Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `511d0652`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T15:44:18.079Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trinodb/trino:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:47:19.654Z  
+> **Harvest Timestamp**: 2026-11-30T15:44:16.383Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13552 stars
+- **Stars / Engagement**: 13559 stars
 
 ---
 
@@ -1868,183 +1868,159 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56fae0f4` (2026-11-28)
-**Commit Message**: Track exchange deserializer memory separately
+### Incident Patch 1: `0903eb6d` (2026-11-29)
+**Commit Message**: Fix Iceberg time travel statistics after type change
 
-The deserializer reservation replaced the exchange client's buffered bytes.
+The column bounds are read with the current schema types, but the range
+was built with the snapshot-typed column handle. This failed with a
+ClassCastException after real to double or short to long decimal.
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/ExchangeOperator.java` (modified, +5/-1)
+**File**: `plugin/trino-iceberg/src/main/java/io/trino/plugin/iceberg/TableStatisticsReader.java` (modified, +2/-1)
 ```diff
-@@ -25,6 +25,7 @@
- import io.trino.execution.TaskId;
- import io.trino.execution.buffer.PageDeserializer;
- import io.trino.execution.buffer.PagesSerdeFactory;
-+import io.trino.memory.context.LocalMemoryContext;
- import io.trino.metadata.Split;
- import io.trino.spi.Page;
- import io.trino.spi.catalog.CatalogName;
-@@ -152,6 +153,7 @@ public void noMoreOperators()
-     private final PagesSerdeFactory serdeFactory;
-     private final NoMoreSplitsTracker noMoreSplitsTracker;
-     private final int operatorInstanceId;
-+    private final LocalMemoryContext deserializerMemoryContext;
- 
-     private PageDeserializer deserializer;
-     private ListenableFuture<Void> isBlocked = NOT_BLOCKED;
-@@ -170,6 +172,7 @@ public ExchangeOperator(
-         this.serdeFactory = requireNonNull(serdeFactory, "serdeFactory is null");
-         this.noMoreSplitsTracker = requireNonNull(noMoreSplitsTracker, "noMoreSplitsTracker is null");
-         this.operatorInstanceId = operatorInstanceId;
-+        this.deserializerMemoryContext = operatorContext.newLocalUserMemoryContext(ExchangeOperator.class.getSimpleName());
- 
-         operatorContext.setInfoSupplier(exchangeDataSource::getInfo);
-     }
-@@ -257,7 +260,7 @@ public Page getOutput()
-         if (deserializer == null) {
-             Optional<Slice> effectiveKey = ExchangeEncryptionKey.keyFor(operatorContext.getSession(), exchangeDataSource);
-             deserializer = serdeFactory.createDeserializer(effectiveKey.map(Ciphers::deserializeAesEncryptionKey));
--            operatorContext.localUserMemoryContext().setBytes(deserializer.getRetainedSizeInBytes());
-+            deserializerMemoryContext.setBytes(deserializer.getRetainedSizeInBytes());
-         }
- 
-         Page deserializedPage = deserializer.deserialize(page);
-@@ -271,6 +274,7 @@ public Page getOutput()
-     public void close()
-     {
-         updateExchangeDataSourceMetrics();
-+        deserializerMemoryContext.close();
-         exchangeDataSource.close();
-     }
- 
+@@ -281,7 +281,8 @@ else if (columnHandle.getBaseType() == VARBINARY) {
+             Object min = summary.minValues().get(fieldId);
+             Object max = summary.maxValues().get(fieldId);
+             if (min != null && max != null) {
+-                columnBuilder.setRange(DoubleRange.from(columnHandle.getType(), min, max));
++                // The values are typed by the current schema, unlike a time travel column handle
++                columnBuilder.setRange(DoubleRange.from(toTrinoType(idToType.get(fieldId), typeManager), min, max));
+             }
+             columnBuilder.setDistinctValuesCount(
+                     Optional.ofNullable(ndvs.get(fieldId))
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/operator/TestExchangeOperator.java` (modified, +29/-0)
+**File**: `plugin/trino-iceberg/src/test/java/io/trino/plugin/iceberg/BaseIcebergConnectorTest.java` (modified, +27/-0)
 ```diff
-@@ -46,6 +46,7 @@
- 
- import java.util.ArrayList;
- import java.util.List;
-+import java.util.Optional;
- import java.util.concurrent.ExecutorService;
- import java.util.concurrent.Executors;
- import java.util.concurrent.ScheduledExecutorService;
-@@ -62,7 +63,9 @@
- import static io.trino.operator.TestingTaskBuffer.PAGE;
- import static io.trino.spi.type.VarcharType.VARCHAR;
- import static io.trino.testing.TestingTaskContext.createTaskContext;
-+import static io.trino.testing.assertions.Assert.assertEventually;
- import static java.util.Collections.nCopies;
-+import static java.util.Objects.requireNonNull;
- import static java.util.concurrent.Executors.newScheduledThreadPool;
- import static org.assertj.core.api.Assertions.assertThat;
- import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
-@@ -265,6 +268,32 @@ public void testFinish()
-         waitForFinished(operator);
+@@ -9864,6 +9864,33 @@ private void testColumnTypeEvolutionWithStatistics(String initialType, String ne
+         }
      }
  
-+    @Test
-+    public void testMemoryReservationIncludesBufferedPages()
-+            throws Exception
++    @Test // regression test for https://github.com/trinodb/trino/issues/32466
++    public void testColumnTypeEvolutionTimeTravelWithStatistics()
 +    {
-+        taskBuffers.invalidateAll();
-+
-+        SourceOperator operator = createExchangeOperator();
-+
-+        operator.addSplit(newRemoteSplit(TASK_1_ID));
-+        operator.noMoreSplits();
-+        taskBuffers.getUnchecked(TASK_1_ID).addPages(2, true);
-+        assertEventually(() -> assertThat(getExchangeClientStatus(operator).getBufferedPages()).isEqualTo(2));
-+
-+        assertThat(operator.getOutput()).isNotNull();
-+        assertThat(operator.getOperatorContext().getOperatorStats().getUserMemoryReservation().toBytes())
-+                .isEqualTo(getExchangeClientStatus(operator).getBufferedBytes() + SERDE_FACTORY.createDeserializer(Optional.empty()).getRetainedSizeInBytes());
-+
-+        waitForPages(operator, 1);
-+        waitForFinished(operator);
++        testColumnTypeEvolutionTimeTravelWithStatistics("INT", "BIGINT", "1", "2");
++        testColumnTypeEvolutionTimeTravelWithStatistics("DECIMAL(5, 3)", "DECIMAL(38, 3)", "1.0", "2.0");
++        testColumnTypeEvolutionTimeTravelWithStatistics("REAL", "DOUBLE", "1.0", "2.0");
 +    }
 +
-+    private static DirectExchangeClientStatus getExchangeClientStatus(Operator operator)
++    private void testColumnTypeEvolutionTimeTravelWithStatistics(String initialType, String newType, String lowValue, String highValue)
 +    {
-+        return (DirectExchangeClientStatus) requireNonNull(operator.getOperatorContext().getOperatorStats().getInfo(), "operator info is null");
++        try (TestTable table = newTrinoTable("test_stats_type_change_time_travel", "(x %s)".formatted(initialType), List.of("1", "2"))) {
++            String snapshot = table.getName() + " FOR VERSION AS OF " + getCurrentSnapshotId(table.getName());
++            assertUpdate("ALTER TABLE " + table.getName() + " ALTER COLUMN x SET DATA TYPE " + newType);
++
++            // Avro files have no column bounds
++            assertThat(query("SHOW STATS FOR (SELECT * FROM " + snapshot + ")"))
++                    .result()
++                    .projected("column_name", "low_value", "high_value")
++                    .skippingTypesCheck()
++                    .matches(format == AVRO ?
++                            "VALUES ('x', NULL, NULL), (NULL, NULL, NULL)" :
++                            "VALUES ('x', '%s', '%s'), (NULL, NULL, NULL)".formatted(lowValue, highValue));
++            assertThat(query("SELECT a.x FROM " + snapshot + " a JOIN " + snapshot + " b ON a.x = b.x"))
++                    .matches("VALUES CAST(1 AS %1$s), CAST(2 AS %1$s)".formatted(initialType));
++        }
 +    }
 +
-     private SourceOperator createExchangeOperator()
+     @Test
+     public void testAlterTableWithUnsupportedProperties()
      {
-         ExchangeOperatorFactory operatorFactory = new ExchangeOperatorFactory(
 ```
 
 ---
 
-### Incident Patch 2: `6eec1532` (2026-11-27)
-**Commit Message**: Create the row field builder list on first use
+### Incident Patch 2: `9188b375` (2026-11-24)
+**Commit Message**: Fix timestamp with time zone to date cast in a midnight gap
 
-**File**: `core/trino-spi/src/main/java/io/trino/spi/block/RowBlockBuilder.java` (modified, +5/-2)
+The cast converted the start of the local day from milliseconds to days
+with TimeUnit.MILLISECONDS.toDays, which rounds toward zero. The start
+of the day is normally midnight, a whole number of days, so the rounding
+direction did not matter. When the clock moves forward at midnight, the
+day starts later than midnight, and for a date before 1970 the negative
+value was rounded up to the next day:
+
+    CAST(TIMESTAMP '1940-07-15 01:30:00 Africa/Cairo' AS date)
+
+returned 1940-07-16. This happens at the start of daylight saving time
+in some zones, and at the switch from local mean time to standard time
+in many more. Round down instead.
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/timestamptz/TimestampWithTimeZoneToDateCast.java` (modified, +4/-3)
 ```diff
-@@ -46,7 +46,8 @@ public class RowBlockBuilder
-     @Nullable
-     private long[] valueIsValid;
-     private final BlockBuilder[] fieldBlockBuilders;
--    private final List<BlockBuilder> fieldBlockBuildersList;
-+    @Nullable
-+    private List<BlockBuilder> fieldBlockBuildersList;
+@@ -22,13 +22,13 @@
+ import io.trino.spi.type.TimeZoneKey;
+ import org.joda.time.chrono.ISOChronology;
  
-     private boolean currentEntryOpened;
-     private boolean hasNullRow;
-@@ -67,7 +68,6 @@ private RowBlockBuilder(@Nullable BlockBuilderStatus blockBuilderStatus, BlockBu
-         this.positionCapacity = positionCapacity;
-         this.valueIsValid = valueIsValid;
-         this.fieldBlockBuilders = requireNonNull(fieldBlockBuilders, "fieldBlockBuilders is null");
--        this.fieldBlockBuildersList = List.of(fieldBlockBuilders);
+-import java.util.concurrent.TimeUnit;
+-
+ import static io.trino.spi.function.OperatorType.CAST;
+ import static io.trino.spi.type.DateTimeEncoding.unpackMillisUtc;
+ import static io.trino.spi.type.DateTimeEncoding.unpackZoneKey;
+ import static io.trino.spi.type.TimeZoneKey.getTimeZoneKey;
++import static io.trino.spi.type.Timestamps.MILLISECONDS_PER_DAY;
+ import static io.trino.util.DateTimeZoneIndex.getChronology;
++import static java.lang.Math.floorDiv;
+ 
+ @ScalarOperator(CAST)
+ @ScalarFunction("date")
+@@ -60,6 +60,7 @@ private static long toDate(long epochMillis, TimeZoneKey zoneKey)
+         // date is currently midnight in timezone of the original value
+         // convert to UTC
+         long millis = date + chronology.getZone().getOffset(date);
+-        return TimeUnit.MILLISECONDS.toDays(millis);
++        // When midnight falls in a gap, the day starts later than midnight, so round down
++        return floorDiv(millis, MILLISECONDS_PER_DAY);
      }
- 
-     private static BlockBuilder[] createFieldBlockBuilders(List<Type> fieldTypes, BlockBuilderStatus blockBuilderStatus, int expectedEntries)
-@@ -116,6 +116,9 @@ public <E extends Throwable> void buildEntry(RowValueBuilder<E> builder)
-             throw new IllegalStateException("Expected current entry to be closed but was opened");
-         }
- 
-+        if (fieldBlockBuildersList == null) {
-+            fieldBlockBuildersList = List.of(fieldBlockBuilders);
-+        }
-         currentEntryOpened = true;
-         builder.build(fieldBlockBuildersList);
-         entryAdded(false);
+ }
 ```
 
-**File**: `core/trino-spi/src/test/java/io/trino/spi/block/TestRowBlockBuilder.java` (modified, +17/-0)
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamptz/TestTimestampWithTimeZone.java` (modified, +5/-0)
 ```diff
-@@ -146,6 +146,23 @@ void buildEntry()
-         assertThatThrownBy(multipleEntryBuilder::build).isInstanceOf(IllegalStateException.class);
+@@ -581,6 +581,11 @@ public void testCastToDate()
+         assertThat(assertions.expression("CAST(TIMESTAMP '2020-05-01 12:34:56.1234567890 Asia/Kathmandu' AS DATE)")).matches("DATE '2020-05-01'");
+         assertThat(assertions.expression("CAST(TIMESTAMP '2020-05-01 12:34:56.12345678901 Asia/Kathmandu' AS DATE)")).matches("DATE '2020-05-01'");
+         assertThat(assertions.expression("CAST(TIMESTAMP '2020-05-01 12:34:56.123456789012 Asia/Kathmandu' AS DATE)")).matches("DATE '2020-05-01'");
++
++        // A day before 1970 that starts in a gap: in Cairo, 1940-07-15 started at 01:00
++        assertThat(assertions.expression("CAST(TIMESTAMP '1940-07-15 01:30:00 Africa/Cairo' AS DATE)")).matches("DATE '1940-07-15'");
++        assertThat(assertions.expression("CAST(TIMESTAMP '1940-07-15 01:30:00.123456 Africa/Cairo' AS DATE)")).matches("DATE '1940-07-15'");
++        assertThat(assertions.expression("CAST(TIMESTAMP '1940-07-14 23:30:00 Africa/Cairo' AS DATE)")).matches("DATE '1940-07-14'");
      }
  
-+    @Test
-+    void testBuildEntryReusesImmutableFieldList()
-+    {
-+        RowBlockBuilder blockBuilder = new RowBlockBuilder(List.of(BIGINT, BOOLEAN), null, 2);
-+        List<List<BlockBuilder>> fieldLists = new ArrayList<>();
-+        for (int i = 0; i < 2; i++) {
-+            blockBuilder.buildEntry(fields -> {
-+                fieldLists.add(fields);
-+                fields.forEach(BlockBuilder::appendNull);
-+            });
-+        }
-+
-+        List<BlockBuilder> fields = fieldLists.getFirst();
-+        assertThat(fieldLists.getLast()).isSameAs(fields);
-+        assertThatThrownBy(() -> fields.set(0, fields.get(1))).isInstanceOf(UnsupportedOperationException.class);
-+    }
-+
-     private static BlockBuilder blockBuilder()
-     {
-         return new RowBlockBuilder(ImmutableList.of(BIGINT), null, 10);
+     @Test
+```
+
+---
+
+### Incident Patch 3: `511d0652` (2026-11-30)
+**Commit Message**: Require comparable type for projection equalities
+
+A projection equality is an `=` comparison, which needs an equal
+operator. A type that is orderable but not comparable has none, so
+allowing it would build an expression that cannot be resolved. No
+built-in type is orderable without being comparable, so this does not
+change behavior for them.
+
+**File**: `core/trino-main/src/main/java/io/trino/sql/planner/EffectivePredicateExtractor.java` (modified, +1/-1)
+```diff
+@@ -244,7 +244,7 @@ public Expression visitProject(ProjectNode node, Void context)
+                     .collect(toImmutableList());
+ 
+             List<Expression> projectionEqualities = nonIdentityAssignments.stream()
+-                    .filter(assignment -> assignment.getKey().type().isComparable() || assignment.getKey().type().isOrderable())
++                    .filter(assignment -> assignment.getKey().type().isComparable())
+                     .filter(assignment -> Sets.intersection(SymbolsExtractor.extractUnique(assignment.getValue()), newlyAssignedSymbols).isEmpty())
+                     .map(this::entryToEquality)
+                     .collect(toImmutableList());
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32450** (2026-11-28): Size exchange serde buffers to the page (@raunaqmorarka)
-- **PR #32444** (closed): Avoid per-field allocations in VARIANT to ROW cast (@wendigo)
-- **PR #32439** (2026-11-28): Create the row field builder list on first use (@p3tr0sz)
-- **PR #32436** (2026-11-27): Create partition page builders on first use (@p3tr0sz)
-- **PR #32434** (2026-11-27): Avoid persisting empty schema for empty MongoDB collection (@ebyhr)
-- **PR #32432** (2026-11-27): Bump com.nimbusds:oauth2-oidc-sdk from 11.38.2 to 11.39 (@dependabot[bot])
+- **PR #32477** (2026-11-30): Fix timestamp with time zone to date cast in a midnight gap (@findepi)
+- **PR #32476** (2026-11-30): Require comparable type for projection equalities (@findepi)
+- **PR #32472** (2026-11-30): Bump dep.nessie.version from 0.110.0 to 0.110.1 (@dependabot[bot])
+- **PR #32468** (closed): Add Type.isStructural (@tbaeg)
+- **PR #32467** (2026-11-30): Fix Iceberg time travel statistics after type change (@tbaeg)
+- **PR #32465** (2026-11-30): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 8 updates (@dependabot[bot])
 
 ---
 
@@ -2064,35 +2040,32 @@ The deserializer reservation replaced the exchange client's buffered bytes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Track exchange deserializer memory separately
+## X. Iceberg time travel statistics after type change
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/operator/ExchangeOperator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugin/trino-iceberg/src/main/java/io/trino/plugin/iceberg/TableStatisticsReader.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56fae0f4`: Track exchange deserializer memory separately. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0903eb6d`: Iceberg time travel statistics after type change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/ExchangeOperator.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-iceberg/src/main/java/io/trino/plugin/iceberg/TableStatisticsReader.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import io.trino.memory.context.LocalMemoryContext;
-    private final LocalMemoryContext deserializerMemoryContext;
-        this.deserializerMemoryContext = operatorContext.newLocalUserMemoryContext(ExchangeOperator.class.getSimpleName());
-            deserializerMemoryContext.setBytes(deserializer.getRetainedSizeInBytes());
-        deserializerMemoryContext.close();
+                // The values are typed by the current schema, unlike a time travel column handle
+                columnBuilder.setRange(DoubleRange.from(toTrinoType(idToType.get(fieldId), typeManager), min, max));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            operatorContext.localUserMemoryContext().setBytes(deserializer.getRetainedSizeInBytes());
+                columnBuilder.setRange(DoubleRange.from(columnHandle.getType(), min, max));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56fae0f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0903eb6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-FJ2G",
-    "timestamp": "2026-11-28T20:36:59.848Z",
-    "repository": "slatedb/slatedb",
-    "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "36c077ebe2eb2a8f8351a974d76e55dc5107465f3e02f605faa37bd766cb26fb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-RZP2",
-    "timestamp": "2026-11-28T20:46:41.270Z",
-    "repository": "orcarouter/OrcaCyber-Nano-1.0",
-    "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-    "contentHash": "20b45dc9ea2d509e97b593d0b36e25c45ce11faf4e7fa1191208132132336121",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-S68S",
-    "timestamp": "2026-11-28T20:46:49.756Z",
-    "repository": "lingyired/status-trio",
-    "learningId": "learn-github-lingyired-status-trio",
-    "contentHash": "598993ba48cd5cd63b6c77871d4a2620c12e25801fbebf5983f5b0aa6f9f3e86",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-8KAG",
-    "timestamp": "2026-11-28T20:59:34.456Z",
-    "repository": "RecursiveSI/flint",
-    "learningId": "learn-huggingface-recursivesi-flint",
-    "contentHash": "e3e43ff8a62c7ee00ea9ee5f593a3f48c5498e38df951b65fd595c37f193562b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-8LG3",
     "timestamp": "2026-11-28T20:59:35.955Z",
     "repository": "Kuddev/pebrel",
@@ -7490,6 +7430,66 @@
     "repository": "arangodb/arangodb",
     "learningId": "learn-github-arangodb-arangodb",
     "contentHash": "3671ea8cbf1b58fd481bd8a1323d523eb9d50b0757b8b5c67edc17018c7c7ccc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-UF7E",
+    "timestamp": "2026-11-30T15:43:59.354Z",
+    "repository": "openai/clip-vit-base-patch32",
+    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+    "contentHash": "171843be6fba95f7c88821498f822502af071fc6cfe7b13d5750b4a6dd7640e4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-UJ3S",
+    "timestamp": "2026-11-30T15:44:04.408Z",
+    "repository": "nezhahq/nezha",
+    "learningId": "learn-github-nezhahq-nezha",
+    "contentHash": "63bff3811012cb322b12566de43aabd42e5ccac137878b84d521573bffcf915a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-UQ05",
+    "timestamp": "2026-11-30T15:44:13.349Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "9d323795a6baefba629c1a224966073051601f39c81d9864bcb893c81ed67352",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-UTF7",
+    "timestamp": "2026-11-30T15:44:17.779Z",
+    "repository": "trinodb/trino",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "57f718e3f779ceb82751102ce7624090b0ad9a512e73eafaae538f5cdcfc24ce",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

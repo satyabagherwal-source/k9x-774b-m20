@@ -14657,3 +14657,7 @@
 | `CYCLE-20261130-AGQS` | `2026-11-30T15:28:28.228Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`e468a00e...`) |
 | `CYCLE-20261130-ASG7` | `2026-11-30T15:28:43.399Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11386` | Yes (`3671ea8c...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T15:29:21.950Z` | `arangodb-arangodb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-BAA30567` [Domain L] | Yes (`653597eb...`) |
+| `CYCLE-20261130-UF7E` | `2026-11-30T15:43:59.354Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | Yes (`171843be...`) |
+| `CYCLE-20261130-UJ3S` | `2026-11-30T15:44:04.408Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11387` | Yes (`63bff381...`) |
+| `CYCLE-20261130-UQ05` | `2026-11-30T15:44:13.349Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11388` | Yes (`9d323795...`) |
+| `CYCLE-20261130-UTF7` | `2026-11-30T15:44:17.779Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11389` | Yes (`57f718e3...`) |

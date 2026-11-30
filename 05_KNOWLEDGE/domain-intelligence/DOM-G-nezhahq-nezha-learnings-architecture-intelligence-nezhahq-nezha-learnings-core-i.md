@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T05:46:29.368Z",
+  "timestamp": "2026-11-30T15:44:22.565Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nezhahq-nezha-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nezhahq-nezha-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T05:46:29.368Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T15:44:22.565Z`  
 > **Learning ID**: `LEARN-EVO-nezhahq-nezha-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nezhahq-nezha-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source**: github ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
-> **Source Version**: `583b95cc`  
+> **Source Version**: `abd6e301`  
 > **License**: WTFPL  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T05:46:17.355Z  
+> **Timestamp**: 2026-11-30T15:44:02.990Z  
 > **Learning ID**: `learn-github-nezhahq-nezha`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T05:46:17.349Z  
+> **Harvest Timestamp**: 2026-11-30T15:44:02.985Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10440 stars
+- **Stars / Engagement**: 10443 stars
 
 ---
 
@@ -986,11 +986,11 @@ func (w *GinCustomWriter) WriteHeader(code int) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1255** (2026-11-29): **fix(auth): explain logins refused by the same-origin check / 登录被同源检查拒绝时给出明确提示**
+  *Symptoms*: 关联 PR：文档 nezhahq/nezhahq.github.io#178  ## 背景 从 v2.6.0 起，密码登录会检查浏览器请求的 `Origin` 是否与面板收到的 `Host` 一致。如果反向代理、CDN 或隧道改写了 Host，或者丢掉了端口（例如 Nginx 的 `$host` 遇到非标准端口），即使密码正确也无法登录。接口返回的却是通用的 `ApiErrorUnauthorized`，管理后台显示「用户名或密码错误」，用户会误以为是密码问题，进而重置密码或反复尝试。  ## 改动 - 新增 `loginSameOrigin()`，只用于密码登录：Origin 所用 scheme 的默认端口视为不带端口，`https` 时 `example.com:443` 等同于 `example.com`，`http` 时 `:80` 同理。scheme 只取自 Origin，其他端口或 scheme 组合不会因此被放行。Debug 模式下 WebSocket 使用的 `checkSameOrigin()` 不变，仍按 host:port 精确比较。 - `authenticator()` 中，登录只因 Origin 与 Host 不一致被拒时，返回专用错误并在请求上下文中做标记；`unauthorized()` 识别到标记后，返回一条可翻译的提示，指向反向代理的 Host 转发。以下情况仍返回 `ApiErrorUnauthorized`：密码错误、用户不存在、禁止密码登录、`Sec-Fetch-Site: cross-site`。 - 服务端日志只记录 Origin 和 Host 的 host 部分：用 `%q` 输出，各自截断到 255 字节，不含路径和凭据。登录接口无需认证即可访问，所以这条日志全局限流，每分钟最多一行。 - 翻译：`template.pot` 追加新的 msgid；en_US、zh_CN、zh_TW 追加译文并重新编译 `.mo`，其他语言在翻译前显示英文原文。只追加这一条，没有整体重新生成模板，以免带入大量与本 PR 无关的变动。  管理后台中的新提示（截图使用演示账号和地址，通过一个把 Host 改写为上游地址的代理复现）：  ![登录被同源检查拒绝时的新提示](https://raw.githubusercontent.com/AkkiaS7/nezha/571f2b6dee3178d00f55a15dd45cfeea03abec5e/login-origin-mismatch/zh-CN.png)  ## 兼容性 - HTTP 状态码不变，仍为 200 + `success: false`。登录成功路径、跨站拒绝、密码校验和 WAF 计数都不变；Origin 不一致原本就不计入 WAF，现在仍不计入。 - 前端无需改动：管理后台登录时，只有收到 `ApiErrorUnauthorized` 或 `Unauthorized` 才显示「用户名或密码错误」，其他错误文案直接 toast 显示，因此现有管理后台即可显示新提示。展示页前端不调用登录接口。  ## 测试 新增 `cmd/dashboard/controller/login_origin_test.go`： - `TestLoginHandlerResponses`：取 `jwt.New(initParams())` 的 `LoginHandler`，按 `routers()` 的方式挂在 `/api/v1` 请求体限长之后发送 HTTP 请求，覆盖 1
+
 - **Issue #1254** (2026-11-28): **fix: omit blank probe errors from service notifications**
   *Symptoms*: Addresses the empty Error field reported in #1239.  Service notifications now use a separate localized message when the probe returns no error text. Reports carrying a diagnostic still keep the original message, including when the aggregate service state is Good. The notification conditions and status calculation are unaffected.  ### Verification  - The new English and Chinese recovery assertions failed on the original source and passed with the patch. A probe diagnostic still appears in the notification. - Verified the updated compiled catalogs retain their previous translations and include the new message. - Ran the full Windows Go package suite with CGO enabled and built the dashboard.
-
-- **Issue #1252** (2026-11-27): **feat(backup): encrypted dashboard backups to S3-compatible storage, with restore / 面板加密备份到 S3 兼容存储，并支持恢复**
-  *Symptoms*: 关联 PR：管理后台 nezhahq/admin-frontend#222，文档 nezhahq/nezhahq.github.io#176。  ## 功能 面板内置备份与恢复： - **备份**：管理员可以在后台手动或定时备份面板数据。备份在面板运行时直接生成，不需要停服务；生成后加密并上传到 S3 兼容存储（AWS S3、Cloudflare R2、MinIO 等），也可以在后台下载。 - **恢复**：可以选择存储中的备份，也可以上传 `.nzbak` 文件；全新的面板在未配置备份时也能通过上传恢复。恢复前自动生成一份“恢复前备份”，启动失败时自动回滚。  备份只覆盖面板本身（数据库和 `config.yaml`），不包括 TSDB 和部署相关的文件（compose、反向代理配置等）。  ## 阅读顺序 PR 较大（约 4 成是测试），建议按以下顺序阅读： 1. **文件格式与加密**：`pkg/backup/format.go`、`keys.go`、`archive.go`。 2. **备份**：`pkg/backup/manager.go`（配置、密码、备份、保留份数清理、列表）、`settings.go`、`storage*.go`、`s3store/`。 3. **恢复**：`pkg/backup/restore.go`（预检、执行）、`boot.go`（启动时换入与回滚）。 4. **接入**：`cmd/dashboard/controller/backup.go`（接口、重新验证身份、错误翻译）、`cmd/dashboard/main.go` 与 `restore_startup.go`（启动顺序）、`service/singleton/backup.go`。  ## 设计 - **一致性快照**：运行中用 `VACUUM INTO` 生成 SQLite 快照并做 `integrity_check`，与 `config.yaml` 一起打包为 tar.gz。 - **加密**：设置备份密码时生成一对 X25519 密钥（age）。私钥用备份密码经 scrypt（`logN=18`）封装后保存，服务端只用公钥加密，所以定时备份不需要密码。恢复密钥（原始私钥）只展示一次，可以代替密码。忘记密码又没有恢复密钥时，备份无法恢复。 - **文件格式 `.nzbak`**：`NZBAK1\n` + 明文 header（名称、时间、触发方式、版本、密钥指纹、被封装的私钥）+ age 密文（manifest、数据库、配置）。manifest 重复 header 的字段，并带 HMAC 用于校验来源。 - **存储**：抽象为 `Storage` 接口，首个实现是 S3 兼容存储（minio-go）。本地只在数据目录下临时生成，上传后删除，Docker 部署不需要新增挂载。endpoint 只接受 https。 - **定时与保留**：6 段 cron（与计划任务相同）；保留份数只清理定时备份。下载由面板代理，不使用预签名 URL。 - **设置**：保存在数据目录下单独的 `backup.yaml`（权限 0600，带格式版本），不写入 `config.yaml`，也不随备份恢复。S3 字段可以用 `NZ_BACKUP_S3_*` 环境变量覆盖。 - **恢复流程**：   1. **预检**：按“名称 + sha256”绑定选中的备份，解密并校验 manifest、来源、版本、数据库完整性，以及是否有管理员账号，然后暂存。返回的一次性 tok
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1007,438 +1007,402 @@ func (w *GinCustomWriter) WriteHeader(code int) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f60f3bfa` (2026-11-28)
-**Commit Message**: security: notification group batch delete could remove other users' new groups
+### Incident Patch 1: `6a41a983` (2026-11-29)
+**Commit Message**: fix(auth): explain logins refused by the same-origin check (#1255)
 
-The fix of GHSA-wx5f-wmgm-ghf4 missed /batch-delete/notification-group:
-it still checked ownership on a SELECT outside the transaction and then
-deleted every requested ID. Delete, and drop from memory, only the
-groups the caller may remove, read inside the deleting transaction.
+- Return a translatable hint pointing at the reverse proxy's Host forwarding when a password login is refused only because Origin and Host differ; wrong passwords, cross-site requests and opaque Origins keep ApiErrorUnauthorized.
+- Treat the default port of the Origin's scheme as absent in checkSameOrigin, which now guards both the password login and the WebSocket upgrade.
+- Log the host parts of Origin and Host, throttled to one line per minute.
 
-Reported by @joostgrunwald (GHSA-rx7f-phgv-7w2g).
-
-Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
-
-**File**: `cmd/dashboard/controller/batch_delete_fresh_rows_test.go` (modified, +4/-1)
-```diff
-@@ -22,7 +22,7 @@ func TestBatchDeleteNeverRemovesOtherUsersFreshRows(t *testing.T) {
- 	setupCoverPATFixture(t)
- 	require.NoError(t, singleton.DB.AutoMigrate(
- 		&model.Notification{}, &model.NotificationGroupNotification{}, &model.NAT{},
--		&model.AlertRule{}, &model.ServerGroup{}, &model.ServerGroupServer{}, &model.Transfer{},
-+		&model.AlertRule{}, &model.ServerGroup{}, &model.NotificationGroup{}, &model.ServerGroupServer{}, &model.Transfer{},
- 	))
- 	originalNAT := singleton.NATShared
- 	singleton.NATShared = singleton.NewNATClass()
-@@ -61,6 +61,9 @@ func TestBatchDeleteNeverRemovesOtherUsersFreshRows(t *testing.T) {
- 		{"server-group", func(id, owner uint64) any {
- 			return &model.ServerGroup{Common: model.Common{ID: id, UserID: owner}, Name: "g"}
- 		}, batchDeleteServerGroup, true, false},
-+		{"notification-group", func(id, owner uint64) any {
-+			return &model.NotificationGroup{Common: model.Common{ID: id, UserID: owner}, Name: "ng"}
-+		}, batchDeleteNotificationGroup, true, false},
- 		{"server", func(id, owner uint64) any {
- 			return &model.Server{Common: model.Common{ID: id, UserID: owner}, Name: "srv", UUID: "uuid-" + strconv.FormatUint(id, 10)}
- 		}, batchDeleteServer, false, true},
-```
-
-**File**: `cmd/dashboard/controller/notification_group.go` (modified, +12/-3)
-```diff
-@@ -229,11 +229,20 @@ func batchDeleteNotificationGroup(c *gin.Context) (any, error) {
- 		}
- 	}
- 
-+	// Only the caller's rows: see deletableRowIDs. This endpoint was missed
-+	// by the fix of GHSA-wx5f-wmgm-ghf4; the SELECT above cannot see a group
-+	// committed after it, so an unscoped DELETE removed other users' new
-+	// groups (GHSA-rx7f-phgv-7w2g).
-+	var deleted []uint64
- 	err := singleton.DB.Transaction(func(tx *gorm.DB) error {
--		if err := tx.Unscoped().Delete(&model.NotificationGroup{}, "id in (?)", ngn).Error; err != nil {
-+		var err error
-+		if deleted, err = deletableRowIDs(tx, c, &model.NotificationGroup{}, ngn); err != nil || len(deleted) == 0 {
- 			return err
- 		}
--		if err := tx.Unscoped().Delete(&model.NotificationGroupNotification{}, "notification_group_id in (?)", ngn).Error; err != nil {
-+		if err := tx.Unscoped().Delete(&model.NotificationGroup{}, "id in (?)", deleted).Error; err != nil {
-+			return err
-+		}
-+		if err := tx.Unscoped().Delete(&model.NotificationGroupNotification{}, "notification_group_id in (?)", deleted).Error; err != nil {
- 			return err
- 		}
- 		return nil
-@@ -243,6 +252,6 @@ func batchDeleteNotificationGroup(c *gin.Context) (any, error) {
- 		return nil, newGormError("%v", err)
- 	}
- 
--	singleton.NotificationShared.DeleteGroup(ngn)
-+	singleton.NotificationShared.DeleteGroup(deleted)
- 	return nil, nil
- }
-```
-
----
-
-### Incident Patch 2: `c95fef5c` (2026-11-28)
-**Commit Message**: fix: omit blank probe errors from service notifications (#1254)
-
-* fix: omit blank probe errors from service notifications
-
-* fix(i18n): drop the stray space in the Tamil service notification status
-
-"[ %s]" rendered notifications as "[ Good]".
-
-Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: lanqing431 <[REDACTED_EMAIL]>
 Co-authored-by: naiba <[REDACTED_EMAIL]>
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `pkg/i18n/template.pot` (modified, +5/-0)
+**File**: `cmd/dashboard/controller/jwt.go` (modified, +9/-2)
 ```diff
-@@ -269,6 +269,11 @@ msgstr ""
- msgid "[Latency] %s %2f < %2f, Reporter: %s"
- msgstr ""
- 
-+#: service/singleton/servicesentinel.go:1125
-+#, c-format
-+msgid "[%s] %s Reporter: %s"
-+msgstr ""
-+
- #: service/singleton/servicesentinel.go:501
- #, c-format
- msgid "[%s] %s Reporter: %s, Error: %s"
-```
-
-**File**: `pkg/i18n/translations/de_DE/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -277,6 +277,11 @@ msgstr "[Latency] %s %2f > %2f, Reporter: %s"
- msgid "[Latency] %s %2f < %2f, Reporter: %s"
- msgstr "[Latency] %s %2f < %2f, Reporter: %s"
- 
-+#: service/singleton/servicesentinel.go:1125
-+#, c-format
-+msgid "[%s] %s Reporter: %s"
-+msgstr "[%s] %s Reporter: %s"
-+
- #: service/singleton/servicesentinel.go:501
- #, c-format
- msgid "[%s] %s Reporter: %s, Error: %s"
-```
-
-**File**: `pkg/i18n/translations/en_US/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -272,6 +272,11 @@ msgstr "[Latency] %s %2f > %2f, Reporter: %s"
- msgid "[Latency] %s %2f < %2f, Reporter: %s"
- msgstr "[Latency] %s %2f < %2f, Reporter: %s"
- 
-+#: service/singleton/servicesentinel.go:1125
-+#, c-format
-+msgid "[%s] %s Reporter: %s"
-+msgstr "[%s] %s Reporter: %s"
-+
- #: service/singleton/servicesentinel.go:501
- #, c-format
- msgid "[%s] %s Reporter: %s, Error: %s"
-```
-
-**File**: `pkg/i18n/translations/es_ES/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -276,6 +276,11 @@ msgstr "[Latencia] %s %2f > %2f, Reportado por: %s"
- msgid "[Latency] %s %2f < %2f, Reporter: %s"
- msgstr "[Latencia] %s %2f < %2f, Reportado por: %s"
- 
-+#: service/singleton/servicesentinel.go:1125
-+#, c-format
-+msgid "[%s] %s Reporter: %s"
-+msgstr "[%s] %s Reportado por: %s"
-+
- #: service/singleton/servicesentinel.go:501
- #, c-format
- msgid "[%s] %s Reporter: %s, Error: %s"
-```
-
-**File**: `pkg/i18n/translations/pt_BR/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -277,6 +277,11 @@ msgstr "[Latência] %s %2f > %2f, Reportado por: %s"
- msgid "[Latency] %s %2f < %2f, Reporter: %s"
- msgstr "[Latência] %s %2f < %2f, Reportado por: %s"
- 
-+#: service/singleton/servicesentinel.go:1125
-+#, c-format
-+msgid "[%s] %s Reporter: %s"
-+msgstr "[%s] %s Reportado por: %s"
-+
- #: service/singleton/servicesentinel.go:501
- #, c-format
- msgid "[%s] %s Reporter: %s, Error: %s"
-```
-
-**File**: `pkg/i18n/translations/ru_RU/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -274,6 +274,11 @@ msgstr "[Задержка] %s %2f > %2f, Источник: %s"
- msgid "[Latency] %s %2f < %2f, Reporter: %s"
- msgstr "[Задержка] %s %2f < %2f, Источник: %s"
- 
-+#: service/singleton/servicesentinel.go:1125
-+#, c-format
-+msgid "[%s] %s Reporter: %s"
-+msgstr "[%s] %s Источник: %s"
-+
- #: service/singleton/servicesentinel.go:501
- #, c-format
- msgid "[%s] %s Reporter: %s, Error: %s"
-```
-
-**File**: `pkg/i18n/translations/ta_IN/LC_MESSAGES/nezha.po` (modified, +6/-1)
-```diff
-@@ -272,10 +272,15 @@ msgstr "[தாமதம்] %s %2f> %2f, நிருபர்: %s"
- msgid "[Latency] %s %2f < %2f, Reporter: %s"
- msgstr "[தாமதம்] %s %2f < %2f, நிருபர்: %s"
- 
-+#: service/singleton/servicesentinel.go:1125
-+#, c-format
-+msgid "[%s] %s Reporter: %s"
-+msgstr "[%s] %s நிருபர்: %s"
-+
- #: service/singleton/servicesentinel.go:501
- #, c-format
- msgid "[%s] %s Reporter: %s, Error: %s"
--msgstr "[ %s] %s நிருபர்: %s, பிழை: %s"
-+msgstr "[%s] %s நிருபர்: %s, பிழை: %s"
- 
- #: service/singleton/servicesentinel.go:544
- #, c-format
-```
-
-**File**: `pkg/i18n/translations/zh_CN/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -271,6 +271,11 @@ msgstr "[延迟告警] %s %2f > %2f，报告服务: %s"
- msgid "[Latency] %s %2f < %2f, Reporter: %s"
- msgstr "[延迟告警] %s %2f < %2f，报告服务: %s"
- 
-+#: service/singleton/servicesentinel.go:1125
-+#, c-format
-+msgid "[%s] %s Reporter: %s"
-+msgstr "[%s] %s 报告服务：%s"
-+
- #: service/singleton/servicesentinel.go:501
- #, c-format
- msgid "[%s] %s Reporter: %s, Error: %s"
-```
-
----
-
-### Incident Patch 3: `abe83f43` (2026-11-28)
-**Commit Message**: fix(auth): make the login cookie HttpOnly and Secure over HTTPS
-
-gin-jwt only supports a fixed Secure flag, so the dashboard writes the
-nz-jwt cookie itself on login, refresh and OAuth2 callback: HttpOnly
-always (no frontend reads it, they ask /api/v1/profile) and Secure when
-the request came over HTTPS, directly or through a proxy that sets
-X-Forwarded-Proto. nz-csrf and nz-o2s use the same HTTPS detection.
-
-Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
-
-**File**: `cmd/dashboard/controller/csrf.go` (modified, +1/-1)
-```diff
-@@ -76,7 +76,7 @@ func setCSRFCookie(c *gin.Context) {
- 	// writeOauth2StateCookie. On plain HTTP (e.g. intranet deployments) a
- 	// Secure cookie would be dropped by the browser, breaking the
- 	// double-submit pair, so we must not force it unconditionally.
--	secure := c.Request.URL.Scheme == "https" || c.Request.TLS != nil
-+	secure := requestIsHTTPS(c)
- 	c.SetSameSite(http.SameSiteStrictMode)
- 	c.SetCookie(csrfCookieName, token, 0, "/", "", secure, false)
- }
-```
-
-**File**: `cmd/dashboard/controller/jwt.go` (modified, +7/-12)
-```diff
-@@ -65,16 +65,15 @@ func initParams() *jwt.GinJWTMiddleware {
- 	return &jwt.GinJWTMiddleware{
- 		Realm:      singleton.Conf.SiteName,
- 		Key:        []byte(singleton.Conf.JWTSecretKey),
--		CookieName: "nz-jwt",
--		SendCookie: true,
-+		CookieName: sessionCookieName,
-+		// The cookie is written by setSessionCookie (per-request Secure,
-+		// HttpOnly); gin-jwt only supports a fixed Secure flag.
-+		SendCookie: false,
- 		// Pin the signing algorithm so a future library default change (or an
- 		// `alg: none` confusion attempt) cannot weaken token validation.
- 		SigningAlgorithm: "HS256",
- 		// Lax keeps OAuth callback redirects (top-level GET navigations from
- 		// the provider domain) working while blocking cross-site POST CSRF.
--		// HttpOnly/Secure are intentionally left default: the frontend reads
--		// `!!document.cookie` for login-state display and many deployments
--		// terminate TLS at a proxy upstream — both warrant a separate change.
- 		CookieSameSite: http.SameSiteLaxMode,
- 		Timeout:        time.Hour * time.Duration(singleton.Conf.JWTTimeout),
- 		MaxRefresh:     time.Hour * time.Duration(singleton.Conf.JWTTimeout),
-@@ -93,6 +92,7 @@ func initParams() *jwt.GinJWTMiddleware {
- 		TimeFunc:      time.Now,
- 
- 		LoginResponse: func(c *gin.Context, code int, token string, expire time.Time) {
-+			setSessionCookie(c, token)
- 			setCSRFCookie(c)
- 			c.JSON(http.StatusOK, model.CommonResponse[model.LoginResponse]{
- 				Success: true,
-@@ -287,6 +287,7 @@ func refreshResponse(c *gin.Context, code int, token string, expire time.Time) {
- 				"last_used_at": time.Now(),
- 			}).Error
- 	}
-+	setSessionCookie(c, token)
- 	setCSRFCookie(c)
- 	c.JSON(http.StatusOK, model.CommonResponse[model.LoginResponse]{
- 		Success: true,
-@@ -319,13 +320,7 @@ func logout(c *gin.Context) (any, error) {
- 			return nil, newGormError("%v", err)
+@@ -212,9 +212,12 @@ func jwtSessionStillLive(tx *gorm.DB, keyID string, userID uint64) bool {
+ func authenticator() func(c *gin.Context) (any, error) {
+ 	return func(c *gin.Context) (any, error) {
+ 		var loginVals model.LoginRequest
+-		if !checkSameOrigin(c.Request) || c.GetHeader("Sec-Fetch-Site") == "cross-site" {
++		if c.GetHeader("Sec-Fetch-Site") == "cross-site" {
+ 			return nil, jwt.ErrFailedAuthentication
  		}
- 	}
--	// Mirror the attributes gin-jwt used when it set the cookie (host-only,
--	// Path=/, SameSite=Lax), otherwise the browser keeps the original.
--	// Secure follows the request, like nz-csrf and nz-o2s: forcing it on a
--	// plain-HTTP deployment would make the browser ignore this deletion.
--	secure := c.Request.URL.Scheme == "https" || c.Request.TLS != nil
--	c.SetSameSite(http.SameSiteLaxMode)
--	c.SetCookie("nz-jwt", "", -1, "/", "", secure, false)
-+	clearSessionCookie(c)
- 	return nil, nil
- }
- 
-```
-
-**File**: `cmd/dashboard/controller/oauth2.go` (modified, +2/-2)
-```diff
-@@ -123,7 +123,7 @@ func oauth2redirect(c *gin.Context) (*model.Oauth2LoginResponse, error) {
- // cookie, only the dashboard's callback handler does, so HTTP-only access
- // is strictly an XSS-hardening win.
- func writeOauth2StateCookie(c *gin.Context, stateKey string) {
--	secure := c.Request.URL.Scheme == "https" || c.Request.TLS != nil
-+	secure := requestIsHTTPS(c)
- 	c.SetCookie("nz-o2s", stateKey, 60*5, "", "", secure, true)
- }
- 
-@@ -272,7 +272,7 @@ func oauth2callback(jwtConfig *jwt.GinJWTMiddleware) func(c *gin.Context) (any,
- 			return nil, err
++		if !checkSameOrigin(c.Request) {
++			return nil, refuseLoginOriginMismatch(c)
++		}
+ 		if c.ContentType() != "application/json" {
+ 			return nil, jwt.ErrMissingLoginValues
  		}
+@@ -262,9 +265,13 @@ func authorizator() func(data any, c *gin.Context) bool {
  
--		jwtConfig.SetCookie(c, tokenString)
-+		setSessionCookie(c, tokenString)
- 		setCSRFCookie(c)
- 		c.Redirect(http.StatusFound, utils.IfOr(state.Action == model.RTypeBind, "/dashboard/profile?oauth2=true", "/dashboard/login?oauth2=true"))
- 
+ func unauthorized() func(c *gin.Context, code int, message string) {
+ 	return func(c *gin.Context, code int, message string) {
++		errMsg := "ApiErrorUnauthorized"
++		if c.GetBool(ctxKeyLoginOriginMismatch) {
++			errMsg = loginOriginMismatchMessage()
++		}
+ 		c.JSON(http.StatusOK, model.CommonResponse[any]{
+ 			Success: false,
+-			Error:   "ApiErrorUnauthorized",
++			Error:   errMsg,
+ 		})
+ 	}
+ }
 ```
 
-**File**: `cmd/dashboard/controller/session_cookie.go` (added, +42/-0)
+**File**: `cmd/dashboard/controller/login_origin.go` (added, +84/-0)
 ```diff
-@@ -0,0 +1,42 @@
+@@ -0,0 +1,84 @@
 +package controller
 +
 +import (
++	"errors"
++	"log"
 +	"net/http"
++	"net/url"
++	"sync/atomic"
 +	"time"
 +
++	jwt "github.com/appleboy/gin-jwt/v2"
 +	"github.com/gin-gonic/gin"
 +
 +	"github.com/nezhahq/nezha/service/singleton"
 +)
 +
-+// sessionCookieName is the login cookie (gin-jwt reads it via TokenLookup).
-+const sessionCookieName = "nz-jwt"
++// errLoginOriginMismatch is returned by the authenticator when the browser's
++// Origin does not name the Host the dashboard received. That is almost always
++// a reverse proxy that rewrites Host (or drops its port), not a wrong
++// password, so the login response says so instead of "incorrect password".
++var errLoginOriginMismatch = errors.New("login request origin does not match host")
 +
-+// requestIsHTTPS reports whether the browser reached the dashboard over
-+// HTTPS: directly (the dashboard terminates TLS) or through a TLS
-+// terminating proxy that sets X-Forwarded-Proto (Caddy does by default,
-+// nginx needs proxy_set_header X-Forwarded-Proto $scheme). The header is
-+// client controlled, but it is only used to add Secure to the client's own
-+// cookies, which a forged value can only break for that client.
-+func requestIsHTTPS(c *gin.Context) bool {
-+	return c.Request.TLS != nil || c.Request.URL.Scheme == "https" ||
-+		c.Request.Header.Get("X-Forwarded-Proto") == "https"
++// ctxKeyLoginOriginMismatch marks a login refused by the same-origin check, so
++// that unauthorized() can tell it apart from a failed credential check.
++const ctxKeyLoginOriginMismatch = "nz-login-origin-mismatch"
++
++const (
++	loginOriginLogInterval = time.Minute
++	loginOriginLogMaxHost  = 255
++)
++
++// lastLoginOriginLog throttles the server log line: the login route is
++// reachable without authentication, so every refused request must not write
++// one.
++var lastLoginOriginLog atomic.Int64
++
++func loginOriginMismatchMessage() string {
++	return singleton.Localizer.T("Login was refused because the request Origin does not match the Host received by the dashboard. If you use a reverse proxy, make sure it forwards the original Host header, including the port.")
 +}
 +
-+// setSessionCookie writes the login cookie. gin-jwt can only use a fixed
-+// Secure flag, which would break plain-HTTP deployments or leave HTTPS ones
-+// without it, so its own cookie writing is off (SendCookie: false) and
-+// login, refresh and OAuth2 callbacks write the cookie here. HttpOnly: no
-+// frontend reads it; they ask /api/v1/profile for the login state.
-+func setSessionCookie(c *gin.Context, token string) {
-+	c.SetSameSite(http.SameSiteLaxMode)
-+	maxAge := int((time.Hour * time.Duration(singleton.Conf.JWTTimeout)).Seconds())
-+	c.SetCookie(sessionCookieName, token, maxAge, "/", "", requestIsHTTPS(c), true)
++func originHost(r *http.Request) string {
++	origin := r.Header["Origin"]
++	if len(origin) == 0 {
++		return ""
++	}
++	u, err := url.Parse(origin[0])
++	if err != nil {
++		return ""
++	}
++	return u.Host
 +}
 +
-+// clearSessionCookie deletes the login cookie with the attributes it was
-+// written with.
-+func clearSessionCookie(c *gin.Context) {
-+	c.SetSameSite(http.SameSiteLaxMode)
-+	c.SetCookie(sessionCookieName, "", -1, "/", "", requestIsHTTPS(c), true)
++func boundedLogHost(host string) string {
++	if len(host) > loginOriginLogMaxHost {
++		return host[:loginOriginLogMaxHost] + "..."
++	}
++	return host
++}
++
++// logLoginOriginMismatch writes the host parts of Origin and Host, at most once
++// per loginOriginLogInterval. Neither carries credentials.
++func logLoginOriginMismatch(r *http.Request) {
++	now := time.Now().UnixNano()
++	last := lastLoginOriginLog.Load()
++	if now-last < int64(loginOriginLogInterval) || !lastLoginOriginLog.CompareAndSwap(last, now) {
++		return
++	}
++	// #nosec G706 -- both values are printed with %q, which escapes CR/LF and
++	// other control characters, and are length-bounded by boundedLogHost.
++	log.Printf("NEZHA>> login refused: request Origin host %q does not match Host %q; check that the reverse proxy forwards the original Host header, including the port",
++		boundedLogHost(originHost(r)), boundedLogHost(r.Host))
++}
++
++func refuseLoginOriginMismatch(c *gin.Context) error {
++	// An opaque Origin such as "null" (sandboxed frames, some privacy tools)
++	// names no host, so it cannot be a proxy rewriting Host; the reverse-proxy
++	// hint would mislead, so keep the generic error for it.
++	if originHost(c.Request) == "" {
++		return jwt.ErrFailedAuthentication
++	}
++	c.Set(ctxKeyLoginOriginMismatch, true)
++	logLoginOriginMismatch(c.Request)
++	return errLoginOriginMismatch
 +}
 ```
 
-**File**: `cmd/dashboard/controller/session_cookie_attributes_test.go` (added, +47/-0)
+**File**: `cmd/dashboard/controller/login_origin_test.go` (added, +280/-0)
 ```diff
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,280 @@
 +package controller
 +
 +import (
++	"bytes"
++	"encoding/json"
++	"log"
 +	"net/http"
 +	"net/http/httptest"
 +	"strings"
 +	"testing"
 +
++	jwt "github.com/appleboy/gin-jwt/v2"
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
++	"golang.org/x/crypto/bcrypt"
++
++	"github.com/nezhahq/nezha/model"
++	"github.com/nezhahq/nezha/pkg/i18n"
++	"github.com/nezhahq/nezha/service/singleton"
 +)
 +
-+// The login cookie carries the session: scripts must not read it (no
-+// frontend does; they ask /api/v1/profile), and it must only travel over
-+// HTTPS when the dashboard is reached over HTTPS, including behind a TLS
-+// terminating proxy (X-Forwarded-Proto). Plain HTTP deployments still work.
-+func TestSessionCookieIsHttpOnlyAndSecureOverHTTPS(t *testing.T) {
-+	env := newBackupTestEnv(t)
-+	login := func(forwardedProto string) *http.Cookie {
-+		req := httptest.NewRequest(http.MethodPost, "http://example.com/api/v1/login",
-+			strings.NewReader(`{"username":"root","password":"`+mockBackupLoginPassword+`"}`))
-+		req.Header.Set("Content-Type", "application/json")
-+		if forwardedProto != "" {
-+			req.Header.Set("X-Forwarded-Proto", forwardedProto)
-+		}
-+		rec := httptest.NewRecorder()
-+		env.router.ServeHTTP(rec, req)
-+		require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
-+		for _, c := range rec.Result().Cookies() {
-+			if c.Name == "nz-jwt" {
-+				return c
-+			}
-+		}
-+		t.Fatalf("login set no nz-jwt cookie: %v", rec.Result().Header["Set-Cookie"])
-+		return nil
++func TestCheckSameOriginDefaultPorts(t *testing.T) {
++	cases := []struct {
++		host, origin string
++		want         bool
++	}{
++		{"panel.example.com", "", true},
++		{"panel.example.com", "https://panel.example.com", true},
++		{"PANEL.example.com", "https://panel.EXAMPLE.com", true},
++		{"panel.example.com:443", "https://panel.example.com", true},
++		{"panel.example.com", "https://panel.example.com:443", true},
++		{"panel.example.com:80", "http://panel.example.com", true},
++		{"panel.example.com", "http://panel.example.com:80", true},
++		{"[2001:db8::1]:443", "https://[2001:db8::1]", true},
++		{"panel.example.com:8443", "https://panel.example.com:8443", true},
++		// The default port belongs to the Origin's scheme only.
++		{"panel.example.com:80", "https://panel.example.com", false},
++		{"panel.example.com:443", "http://panel.example.com", false},
++		{"panel.example.com", "https://panel.example.com:8443", false},
++		{"127.0.0.1:8008", "https://panel.example.com", false},
++		{"panel.example.com", "https://other.example.com", false},
++		{"panel.example.com", "null", false},
 +	}
-+
-+	plain := login("")
-+	require.True(t, plain.HttpOnly, "nz-jwt must be HttpOnly")
-+	require.False(t, plain.Secure, "plain HTTP deployments must keep working")
-+	require.Equal(t, http.SameSiteLaxMode, plain.SameSite)
-+	require.Equal(t, "/", plain.Path)
-+	require.Positive(t, plain.MaxAge)
-+
-+	proxied := login("https")
-+	require.True(t, proxied.HttpOnly)
-+	require.True(t, proxied.Secure, "behind a TLS terminating proxy the cookie must be Secure")
++	for _, tc := range cases {
++		r := httptest.NewRequest(http.MethodPost, "/api/v1/login", nil)
++		r.Host = tc.host
++		if tc.origin != "" {
++			r.Header.Set("Origin", tc.origin)
++		}
++		assert.Equal(t, tc.want, checkSameOrigin(r), "Host %q, Origin %q", tc.host, tc.origin)
++	}
 +}
++
++// The WebSocket upgrade must accept exactly the origins the password login
++// accepts; otherwise a Host with the default port logs in but every live-data,
++// terminal and file-manager connection is refused with 403.
++func TestWebSocketOriginMatchesLogin(t *testing.T) {
++	cleanup := setupJWTSessionTest(t)
++	defer cleanup()
++	oldDebug := singleton.Conf.Debug
++	// Restore before cleanup() resets singleton.Conf (defers run in reverse).
++	defer func() { singleton.Conf.Debug = oldDebug; InitUpgrader() }()
++
++	cases := []struct {
++		host, origin string
++		want         bool
++	}{
++		{"panel.example.com", "https://panel.example.com", true},
++		{"panel.example.com:443", "https://panel.example.com", true},
++		{"panel.example.com", "https://panel.example.com:443", true},
++		{"panel.example.com:80", "https://panel.example.com", false},
++		{"panel.example.com", "https://other.example.com", false},
++		{"panel.example.com", "null", false},
++	}
++	for _, debug := range []bool{false, true} {
++		singleton.Conf.Debug = debug
++		InitUpgrader()
++		for _, tc := range cases {
++			r := httptest.NewRequest(http.MethodGet, "/api/v1/ws/server", nil)
++			r.Host = tc.host
++			r.Header.Set("Origin", tc.origin)
++			r.Header.Set("Connection", "Upgrade")
++			r.Header.Set("Upgrade", "websocket")
++			r.Header.Set("Sec-WebSocket-Version", "13")
++			r.Header.Set("Sec-WebSocket-Key", "dGhlIHNhbXBsZSBub25jZQ==")
++			w := httptest.NewRecorder()
++			_, err := upgrader.Upgrade(w, r, nil)
++			require.Error(t, err, "the recorder cannot be hijacked")
++			originAllowed := w.Code != http.StatusForbidden
++			assert.Equal(t, tc.want, originAllowed, "debug %v, Host %q, Origin %q", debug, tc.host, tc.origin)
++			assert.Equal(t, tc.want, checkSameOrigin(r), "the password login applies the same rule")
++		}
++	}
++}
++
++func TestHostWithoutDefaultPort(t *testing.T) {
++	assert.Equal(t, "example.com", hostWithoutDefaultPort("https", "example.com:443"))
++	assert.Equal(t, "example.com", hostWithoutDefaultPort("HTTP", "example.com:80"))
++	assert.Equal(t, "example.com:80", hostWithoutDefaultPort("https", "example.com:80"))
++	assert.Equal(t, "[::1]", hostWithoutDefaultPort("https", "[::1]:443"))
++	assert.Equal(t, "example.com:443", hostWithoutDefaultPort("ws", "example.com:443"))
++	assert.Equal(t, "example.com", hostWithoutDefaultPort("https", "example.com"))
++}
++
++type loginAttempt struct {
++	host, origin, secFetchSite, password string
++}
++
++// newLoginRouter registers the login route the way routers() does: the
++// LoginHandler of the JWT middleware built from initParams(), behind the
++// /api/v1 body limit. The real-IP middleware is replaced by a fixed address.
++func newLoginRouter(t *testing.T) *gin.Engine {
++	t.Helper()
++	singleton.Conf.JWTSecretKey = jwtSessionTestMasterKey
++	pw, err := bcrypt.GenerateFromPassword([]byte("correct horse"), bcrypt.MinCost)
++	require.NoError(t, err)
++	require.NoError(t, singleton.DB.Model(&model.User{}).Where("id = ?", 100).Update("password", string(pw)).Error)
++
++	mw, err := jwt.New(initParams())
++	require.NoError(t, err)
++	gin.SetMode(gin.TestMode)
++	r := gin.New()
++	api := r.Group("api/v1", func(c *gin.Context) {
++		c.Set(model.CtxKeyRealIPS
+```
+
+**File**: `cmd/dashboard/controller/ws.go` (modified, +33/-2)
+```diff
+@@ -25,7 +25,11 @@ import (
+ var upgrader *websocket.Upgrader
+ 
+ func InitUpgrader() {
+-	var checkOrigin func(r *http.Request) bool
++	// Use checkSameOrigin instead of gorilla's built-in exact host:port check,
++	// so WebSocket accepts exactly the origins the password login accepts;
++	// otherwise a Host carrying the default port could log in while every
++	// live-data, terminal and file-manager connection got 403.
++	checkOrigin := checkSameOrigin
+ 
+ 	// Allow CORS from loopback addresses in debug mode
+ 	if singleton.Conf.Debug {
+@@ -85,6 +89,33 @@ func equalASCIIFold(s, t string) bool {
+ 	return s == t
+ }
+ 
++// hostWithoutDefaultPort drops the port from host when it is the default port
++// of scheme, so "example.com:443" and "example.com" compare equal for https.
++// The scheme always comes from the Origin, so this never matches a different
++// scheme or a non-default port.
++func hostWithoutDefaultPort(scheme, host string) string {
++	var defaultPort string
++	switch strings.ToLower(scheme) {
++	case "https":
++		defaultPort = "443"
++	case "http":
++		defaultPort = "80"
++	default:
++		return host
++	}
++	h, port, err := net.SplitHostPort(host)
++	if err != nil || port != defaultPort {
++		return host
++	}
++	if strings.Contains(h, ":") {
++		return "[" + h + "]"
++	}
++	return h
++}
++
++// checkSameOrigin guards both the password login and the WebSocket upgrade.
++// It treats the default port of the Origin's scheme as absent on both sides,
++// so Host "example.com:443" matches Origin "https://example.com".
+ func checkSameOrigin(r *http.Request) bool {
+ 	origin := r.Header["Origin"]
+ 	if len(origin) == 0 {
+@@ -94,7 +125,7 @@ func checkSameOrigin(r *http.Request) bool {
+ 	if err != nil {
+ 		return false
+ 	}
+-	return equalASCIIFold(u.Host, r.Host)
++	return equalASCIIFold(hostWithoutDefaultPort(u.Scheme, u.Host), hostWithoutDefaultPort(u.Scheme, r.Host))
+ }
+ 
+ // Websocket server stream
+```
+
+**File**: `pkg/i18n/template.pot` (modified, +7/-0)
+```diff
+@@ -315,3 +315,10 @@ msgstr ""
+ #: service/singleton/user.go:60
+ msgid "user id not specified"
+ msgstr ""
++
++#: cmd/dashboard/controller/login_origin.go:39
++msgid ""
++"Login was refused because the request Origin does not match the Host "
++"received by the dashboard. If you use a reverse proxy, make sure it forwards "
++"the original Host header, including the port."
++msgstr ""
+```
+
+**File**: `pkg/i18n/translations/en_US/LC_MESSAGES/nezha.po` (modified, +10/-0)
+```diff
+@@ -320,3 +320,13 @@ msgstr "Down"
+ #: service/singleton/user.go:60
+ msgid "user id not specified"
+ msgstr "user id not specified"
++
++#: cmd/dashboard/controller/login_origin.go:39
++msgid ""
++"Login was refused because the request Origin does not match the Host "
++"received by the dashboard. If you use a reverse proxy, make sure it forwards "
++"the original Host header, including the port."
++msgstr ""
++"Login was refused because the request Origin does not match the Host "
++"received by the dashboard. If you use a reverse proxy, make sure it forwards "
++"the original Host header, including the port."
+```
+
+**File**: `pkg/i18n/translations/zh_CN/LC_MESSAGES/nezha.po` (modified, +9/-0)
+```diff
+@@ -318,3 +318,12 @@ msgstr "故障"
+ #: service/singleton/user.go:60
+ msgid "user id not specified"
+ msgstr "用户 ID 未指定"
++
++#: cmd/dashboard/controller/login_origin.go:39
++msgid ""
++"Login was refused because the request Origin does not match the Host "
++"received by the dashboard. If you use a reverse proxy, make sure it forwards "
++"the original Host header, including the port."
++msgstr ""
++"登录被拒绝：请求的 Origin 与面板收到的 Host 不一致。如果使用了反向代理，请确"
++"认它原样转发了浏览器的 Host 请求头（包括端口）。"
+```
+
+**File**: `pkg/i18n/translations/zh_TW/LC_MESSAGES/nezha.po` (modified, +9/-0)
+```diff
+@@ -318,3 +318,12 @@ msgstr "故障"
+ #: service/singleton/user.go:60
+ msgid "user id not specified"
+ msgstr "使用者 ID 未指定"
++
++#: cmd/dashboard/controller/login_origin.go:39
++msgid ""
++"Login was refused because the request Origin does not match the Host "
++"received by the dashboard. If you use a reverse proxy, make sure it forwards "
++"the original Host header, including the port."
++msgstr ""
++"登入被拒絕：請求的 Origin 與面板收到的 Host 不一致。如果使用了反向代理，請確"
++"認它原樣轉發了瀏覽器的 Host 請求標頭（包括連接埠）。"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1255** (2026-11-29): fix(auth): explain logins refused by the same-origin check / 登录被同源检查拒绝时给出明确提示 (@AkkiaS7)
 - **PR #1254** (2026-11-28): fix: omit blank probe errors from service notifications (@lanqing431)
 - **PR #1252** (2026-11-27): feat(backup): encrypted dashboard backups to S3-compatible storage, with restore / 面板加密备份到 S3 兼容存储，并支持恢复 (@AkkiaS7)
 - **PR #1245** (closed): perf(dashboard): 压缩并缓存静态资源，为轮询接口增加 ETag (@CyL-Cly)
 - **PR #1243** (2026-10-16): feat(server): online session history with configurable stats window (7-3650 days) (@Sam5440)
 - **PR #1242** (2026-10-01): fix(alerts): evaluate fresh reports and order notification delivery (@cantoblanco)
-- **PR #1241** (2026-10-01): fix(nat): strip only dashboard-issued Authorization credentials at NAT ingress (@xvkong233)
 
 ---
 
@@ -1458,34 +1422,40 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security: notification group batch delete could remove other users' new groups
+## X. auth): explain logins refused by the same-origin check
 
 **RULE**:
-When implementing operations in `cmd/dashboard/controller/batch_delete_fresh_rows_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/dashboard/controller/jwt.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f60f3bfa`: security: notification group batch delete could remove other users' new groups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a41a983`: auth): explain logins refused by the same-origin check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/batch_delete_fresh_rows_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/jwt.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		&model.AlertRule{}, &model.ServerGroup{}, &model.NotificationGroup{}, &model.ServerGroupServer{}, &model.Transfer{},
-		{"notification-group", func(id, owner uint64) any {
-			return &model.NotificationGroup{Common: model.Common{ID: id, UserID: owner}, Name: "ng"}
-		}, batchDeleteNotificationGroup, true, false},
+		if c.GetHeader("Sec-Fetch-Site") == "cross-site" {
+		if !checkSameOrigin(c.Request) {
+			return nil, refuseLoginOriginMismatch(c)
+		}
+		errMsg := "ApiErrorUnauthorized"
+		if c.GetBool(ctxKeyLoginOriginMismatch) {
+			errMsg = loginOriginMismatchMessage()
+		}
+			Error:   errMsg,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		&model.AlertRule{}, &model.ServerGroup{}, &model.ServerGroupServer{}, &model.Transfer{},
+		if !checkSameOrigin(c.Request) || c.GetHeader("Sec-Fetch-Site") == "cross-site" {
+			Error:   "ApiErrorUnauthorized",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f60f3bfa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a41a983` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

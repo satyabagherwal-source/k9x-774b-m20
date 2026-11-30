@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T15:29:25.690Z",
+  "last_updated": "2026-11-30T15:44:25.496Z",
   "total_records": 3012,
   "domains": {
     "A": {
@@ -9118,8 +9118,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "9ed3ac2e2881d0f04a307504eef37afd24f725e1bc0bd17a3bc58e08f8c2c153",
-      "created_at": "2026-11-27T07:48:57.003Z"
+      "content_hash": "5a2e8c2954b4f439d27db4053c933c3b6b631d507c6fbce1cd66036c0629d345",
+      "created_at": "2026-11-30T15:44:13.962Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -15387,8 +15387,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-base-patch32 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-research-knowledge-intelligence-openai-clip-vit-.md",
       "repository": "openai/clip-vit-base-patch32",
-      "content_hash": "a0277c1e67915669951baee6537c5a151d3a73fd4daeb7617bf2b53325e6aa05",
-      "created_at": "2026-11-26T22:59:47.975Z"
+      "content_hash": "2e2f026367857a211c8dca97d19ab8955747b6ccea7a9cfb75cda97b67433155",
+      "created_at": "2026-11-30T15:43:59.653Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants",
@@ -15447,8 +15447,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-base-patch32-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openai-clip-vit-base-patch32-learnings",
-      "content_hash": "590cf6ad6b340ccabfe1dfc4df20db3bcdc2e2b147ac2a3b4ae2a1de83d7ece5",
-      "created_at": "2026-11-26T23:00:06.652Z"
+      "content_hash": "1af43e5b8b2deab4f8282629266b389a52ee0c31e9469e1c34f2f12ae8064147",
+      "created_at": "2026-11-30T15:44:23.881Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants",
@@ -17270,8 +17270,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "a9c14ab5e0c7ebb8e2079e9705117789847ba561d0278e3c288d5c699d7de838",
-      "created_at": "2026-11-28T22:47:21.291Z"
+      "content_hash": "f672416fab047f06e12d2600252021806eb567d8be716c4741e66497f76e9bee",
+      "created_at": "2026-11-30T15:44:18.359Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24534,8 +24534,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "b5ab838852220f55e5ac58a268cabc57644e09f43b259baebe918eca463803d0",
-      "created_at": "2026-11-27T03:35:27.228Z"
+      "content_hash": "3305978dff0c5d82e380281c0243a44dc67e6b77a22f6df6a177f86cf0964e5b",
+      "created_at": "2026-11-30T15:44:25.496Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -33419,8 +33419,8 @@
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "repository": "nezhahq/nezha",
-      "content_hash": "838edbf9ff28890d09e74eeeb496b820d7c9f86187fcaf7c9af7c61113590993",
-      "created_at": "2026-11-29T05:46:19.145Z"
+      "content_hash": "ab59683040f4a66e4d5cd8f9800b78ee83ba5c4817bce53770d8b1776e150f33",
+      "created_at": "2026-11-30T15:44:04.960Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants",
@@ -33428,8 +33428,8 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-learnings-architecture-intelligence-nezhahq-nezha-learnings-core-i.md",
       "repository": "nezhahq-nezha-learnings",
-      "content_hash": "b54adbf8702cbeaacdbdf84283295359e3af2a932a5686726e08104ce5386782",
-      "created_at": "2026-11-29T05:46:29.740Z"
+      "content_hash": "167f483f4fac137afe15eb0982e1ced1acc4d25c7128d3767657f5a8462aa044",
+      "created_at": "2026-11-30T15:44:23.046Z"
     },
     "DOM-L-03EC8831": {
       "record_id": "DOM-L-03EC8831",

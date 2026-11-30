@@ -14690,3 +14690,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-11-30T15:28:28.233Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `d8bd2ec2` | Multi-dimensional audit evidence | 2026-11-30T15:28:43.403Z |
 | `learn-dom-l-baa30567` | `project://arangodb-arangodb` | `d8bd2ec2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/arangodb-arangodb-learnings.md` | 2026-11-30T15:29:21.950Z |
+| `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-11-30T15:43:59.359Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `abd6e301` | Multi-dimensional audit evidence | 2026-11-30T15:44:04.413Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `a01f35f3` | Multi-dimensional audit evidence | 2026-11-30T15:44:13.353Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `511d0652` | Multi-dimensional audit evidence | 2026-11-30T15:44:17.783Z |
