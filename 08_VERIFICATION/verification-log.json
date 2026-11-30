@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-35SR",
-    "timestamp": "2026-11-28T22:47:20.859Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "165d411edf6209ddffaf18f31281aa0b81ff39a3ee162c4872ff0d255c3e5c65",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-37E6",
-    "timestamp": "2026-11-28T22:47:22.926Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "b2d56dadbde500899e962389bce7c31879716ff5c71e67282e7afb9a88804afb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-KZT1",
     "timestamp": "2026-11-28T23:01:12.901Z",
     "repository": "inclusionAI/LingSante-3.1-air-VL",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "9355f7854fddb5807a8c84d20e35fe850388d30826a725625cd12db190220a22",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-9YYO",
+    "timestamp": "2026-11-30T18:16:02.880Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+    "contentHash": "acf6afd302c4eeaa7c1196d983db435e59d2edde0e9f73365c99ce496f0ee0ca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-A6AU",
+    "timestamp": "2026-11-30T18:16:12.390Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "909032bb054091ea60c363f1d3a4c7f938782fe1a8134c66966aa645dd6bf3f4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

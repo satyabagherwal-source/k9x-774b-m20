@@ -14730,3 +14730,5 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `a01f35f3` | Multi-dimensional audit evidence | 2026-11-30T17:56:15.614Z |
 | `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T18:06:42.342Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ec4703bd` | Multi-dimensional audit evidence | 2026-11-30T18:06:54.620Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-11-30T18:16:02.886Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `60a51746` | Multi-dimensional audit evidence | 2026-11-30T18:16:12.395Z |

@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-11-30T17:36:38.922Z",
+    "lastChecked": "2026-11-30T18:16:14.738Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-11-30T17:36:38.922Z"
+    "lastVerified": "2026-11-30T18:16:14.739Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T18:06:58.469Z",
-    "lastVerified": "2026-11-30T18:06:58.469Z",
+    "lastChecked": "2026-11-30T18:16:15.824Z",
+    "lastVerified": "2026-11-30T18:16:15.824Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1028,9 +1028,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-11-30T13:33:57.963Z",
+    "lastChecked": "2026-11-30T18:16:09.595Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-11-30T13:33:57.963Z"
+    "lastVerified": "2026-11-30T18:16:09.595Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -5513,5 +5513,60 @@
     "lastChecked": "2026-11-30T18:06:48.035Z",
     "revisionIdentifier": "f432041f",
     "lastVerified": "2026-11-30T18:06:48.035Z"
+  },
+  "pauljuliusmartinez-jless": {
+    "name": "jless",
+    "officialUrl": "https://github.com/PaulJuliusMartinez/jless",
+    "lastChecked": "2026-11-30T18:15:59.632Z",
+    "revisionIdentifier": "e6cdef71",
+    "lastVerified": "2026-11-30T18:15:59.632Z"
+  },
+  "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
+    "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T18:16:02.130Z",
+    "lastVerified": "2026-11-30T18:16:02.130Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+    "contentHash": "acf6afd302c4eeaa7c1196d983db435e59d2edde0e9f73365c99ce496f0ee0ca",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kotest-kotest": {
+    "name": "kotest",
+    "officialUrl": "https://github.com/kotest/kotest",
+    "lastChecked": "2026-11-30T18:16:04.785Z",
+    "revisionIdentifier": "5c90b2af",
+    "lastVerified": "2026-11-30T18:16:04.785Z"
+  },
+  "open-policy-agent-opa": {
+    "name": "open-policy-agent/opa",
+    "officialUrl": "https://github.com/open-policy-agent/opa",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T18:16:11.069Z",
+    "lastVerified": "2026-11-30T18:16:11.069Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "909032bb054091ea60c363f1d3a4c7f938782fe1a8134c66966aa645dd6bf3f4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mariadb-server": {
+    "name": "server",
+    "officialUrl": "https://github.com/MariaDB/server",
+    "lastChecked": "2026-11-30T18:16:12.138Z",
+    "revisionIdentifier": "a452de5f",
+    "lastVerified": "2026-11-30T18:16:12.138Z"
   }
 }

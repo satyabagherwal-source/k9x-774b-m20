@@ -1265,8 +1265,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "ad0769d69a676a523c153172be186280b952bbdd0a003be4208422eb1aa0153e",
-    "lastHarvestedAt": "2026-11-27T01:46:31.348Z",
+    "contentHash": "acf6afd302c4eeaa7c1196d983db435e59d2edde0e9f73365c99ce496f0ee0ca",
+    "lastHarvestedAt": "2026-11-30T18:16:02.886Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2"
   },
   "autonomous-ai-openharness": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "58d46831",
+    "sourceVersion": "60a51746",
     "license": "Apache-2.0",
-    "contentHash": "aa54f581bedfb07b3fe040e5c9f9d618ec932c991701b4fc04f0411a3c22c711",
-    "lastHarvestedAt": "2026-11-27T17:01:47.947Z",
+    "contentHash": "909032bb054091ea60c363f1d3a4c7f938782fe1a8134c66966aa645dd6bf3f4",
+    "lastHarvestedAt": "2026-11-30T18:16:12.395Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T18:06:54.632Z",
+  "last_updated": "2026-11-30T18:16:12.404Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1670,14 +1670,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "ad0769d69a676a523c153172be186280b952bbdd0a003be4208422eb1aa0153e",
-      "verified_at": "2026-11-27T01:46:31.366Z",
+      "content_hash": "acf6afd302c4eeaa7c1196d983db435e59d2edde0e9f73365c99ce496f0ee0ca",
+      "verified_at": "2026-11-30T18:16:02.894Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T01:46:31.366Z"
+      "last_updated": "2026-11-30T18:16:02.894Z"
     },
     "Bingsu/adetailer": {
       "repository": "Bingsu/adetailer",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "aa54f581bedfb07b3fe040e5c9f9d618ec932c991701b4fc04f0411a3c22c711",
-      "verified_at": "2026-11-27T17:01:47.992Z",
+      "content_hash": "909032bb054091ea60c363f1d3a4c7f938782fe1a8134c66966aa645dd6bf3f4",
+      "verified_at": "2026-11-30T18:16:12.403Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T17:01:47.992Z"
+      "last_updated": "2026-11-30T18:16:12.403Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",
