@@ -14797,3 +14797,6 @@
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T23:05:21.939Z` | `hf-ibm-granite-granite-docling-v2-2b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E5BDF5B1` [Domain D] | Yes (`93ea37c0...`) |
 | `CYCLE-20261130-XYG5` | `2026-11-30T23:14:38.117Z` | `autotrust/AutoTrust-Decider-Pro-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md` | Yes (`2e5ceb4b...`) |
 | `CYCLE-20261130-XZZS` | `2026-11-30T23:14:40.120Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md` | Yes (`1cf56ac4...`) |
+| `CYCLE-20261130-BHJM` | `2026-11-30T23:25:09.394Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`f3952ec1...`) |
+| `CYCLE-20261130-BJNE` | `2026-11-30T23:25:12.122Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11458` | Yes (`22d5fb42...`) |
+| `CYCLE-20261130-BQBZ` | `2026-11-30T23:25:20.783Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11459` | Yes (`0409c0d9...`) |

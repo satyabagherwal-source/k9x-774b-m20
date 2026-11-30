@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T23:14:49.466Z",
+  "updated_at": "2026-11-30T23:25:28.820Z",
   "stats": {
-    "total_discovered": 11924,
-    "approved_pending_harvest": 11323,
+    "total_discovered": 11936,
+    "approved_pending_harvest": 11335,
     "harvested_count": 0,
     "rejected_count": 601,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11351,
+      "COMMUNITY_AND_EXPERT": 11358,
       "OFFICIAL_DOCUMENTATION": 324,
-      "STANDARDS_AND_SPECIFICATIONS": 170,
+      "STANDARDS_AND_SPECIFICATIONS": 171,
       "ENGINEERING_BLOGS": 7,
-      "SECURITY_ADVISORIES": 61,
+      "SECURITY_ADVISORIES": 65,
       "LEGAL_AND_REGULATORY": 2,
       "RESEARCH_AND_ACADEMIA": 9
     }
@@ -258150,6 +258150,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
         "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-C54944AC30EE": {
+      "id": "SRC-C54944AC30EE",
+      "url": "https://www.docker.com/",
+      "title": "https://www.docker.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:27.516Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-AE28BC9A668C": {
+      "id": "SRC-AE28BC9A668C",
+      "url": "https://github.com/creack/pty",
+      "title": "https://github.com/creack/pty",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:27.631Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-550619720B21": {
+      "id": "SRC-550619720B21",
+      "url": "https://www.bis.doc.gov/",
+      "title": "https://www.bis.doc.gov/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:27.763Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-BFC2BCBDA37A": {
+      "id": "SRC-BFC2BCBDA37A",
+      "url": "https://www.apache.org/dev/crypto.html",
+      "title": "https://www.apache.org/dev/crypto.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:27.871Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-D685955C4F1A": {
+      "id": "SRC-D685955C4F1A",
+      "url": "https://go-review.googlesource.com/c/go/+/264159",
+      "title": "https://go-review.googlesource.com/c/go/+/264159",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:27.981Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-1581B0FC15DE": {
+      "id": "SRC-1581B0FC15DE",
+      "url": "https://example.loft.host/",
+      "title": "https://example.loft.host/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:28.093Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-E08A2C6C0E73": {
+      "id": "SRC-E08A2C6C0E73",
+      "url": "https://127.0.0.1:8443/",
+      "title": "https://127.0.0.1:8443/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:28.204Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-BA2A3027369D": {
+      "id": "SRC-BA2A3027369D",
+      "url": "https://www.rfc-editor.org/rfc/rfc1423",
+      "title": "IETF RFC 1423",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:28.364Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-9861A88EF2C4": {
+      "id": "SRC-9861A88EF2C4",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82399",
+      "title": "Vulnerability Advisory CVE-2026-82399",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:28.492Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-4A2039CBD028": {
+      "id": "SRC-4A2039CBD028",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86003",
+      "title": "Vulnerability Advisory CVE-2026-86003",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:28.599Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-BB0E7DEC493C": {
+      "id": "SRC-BB0E7DEC493C",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73499",
+      "title": "Vulnerability Advisory CVE-2026-73499",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:28.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-E8DB98C44F18": {
+      "id": "SRC-E8DB98C44F18",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73500",
+      "title": "Vulnerability Advisory CVE-2026-73500",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T23:25:28.820Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
+        "fileName": "loft-sh-vcluster-learnings.md"
       }
     }
   }

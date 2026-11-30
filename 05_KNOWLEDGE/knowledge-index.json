@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T23:14:51.859Z",
+  "last_updated": "2026-11-30T23:25:30.067Z",
   "total_verified_learnings": 9167,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28151,
+  "total_items": 28157,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224077,8 +224077,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "f38b446f",
-      "content_hash": "7ea87ea70ed02ee8d8db0000a01d070694ca124867769e331e7ac07f23a757d3",
+      "source_version": "b3dffdaa",
+      "content_hash": "0409c0d93d4c33b2d9905965954cc7210fda52157a8db93bad58e80883f54a9b",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -224116,6 +224116,11 @@
           "number": 10971,
           "title": "add opt-in autoscaling of the coredns deployment",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11459,
+          "title": "bump coredns and etcd, move docker load balancer to moby client",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224123,7 +224128,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T21:47:51.670Z",
+      "verified_at": "2026-11-30T23:25:20.445Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224165,10 +224170,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "f38b446f",
-      "content_hash": "2630c7764eaef09d77b4ac7d591aeb5f3d5ab4a3383b2aea5b311167eade1f86",
+      "source_version": "b3dffdaa",
+      "content_hash": "2eeae1055d4248d2beecf10964903918ce3267e2e418ebc3ba248edd9f4ef216",
       "domain_letter": "L",
-      "persisted_at": "2026-11-27T21:47:52.461Z"
+      "persisted_at": "2026-11-30T23:25:21.475Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -224177,10 +224182,10 @@
       "relative_path": "08_VERIFICATION/loft-sh-vcluster-verification-protocol-empirical-defect-shield-for-loft-sh-vclus.md",
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh/vcluster",
       "repository": "loft-sh/vcluster",
-      "source_version": "f38b446f",
-      "content_hash": "52d05a01dae1dec9f99df877939b480f70cfcd23b2f3860622078f2e6b988acb",
+      "source_version": "b3dffdaa",
+      "content_hash": "1537c837d754d9f4139d60c20e4a8efc24e635b978b747a0cd0f5f5823530876",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:47:52.854Z"
+      "persisted_at": "2026-11-30T23:25:22.008Z"
     },
     "learn-github-neuron-core-neuron-ai": {
       "learning_id": "learn-github-neuron-core-neuron-ai",
@@ -224322,9 +224327,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffcccd784205aa70c1ef3a3922e893effc416ab5788438f396871ba094ba4bb7",
+      "content_hash": "a38d156e053d0885b310ef7fe293255c8dfa577cf9b7f066ec100dc990c45ffa",
       "domain_letter": "L",
-      "persisted_at": "2026-11-27T21:48:00.529Z"
+      "persisted_at": "2026-11-30T23:25:29.498Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -224334,9 +224339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "c52c34e65c94150df83fc46e45534adabecc66a435e5dfbf6258e422fb3b2105",
+      "content_hash": "303693abeea66d234d2a8c023e76a8f5797941b3f125bb563dede26f0029a636",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:48:00.952Z"
+      "persisted_at": "2026-11-30T23:25:30.067Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -237149,8 +237154,8 @@
       "slug": "tokio-rs-tokio",
       "platform": "github",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "0dfdc6ac",
-      "content_hash": "12fe2a3c541e994cf66b9333b17de0aa22cb4eca4b8fb2698784c92b1ef34c4a",
+      "source_version": "bc38d827",
+      "content_hash": "22d5fb4263187e8dd52bd7d8acb592eb84d67bdfd9cd1868b85e090b6e01b0bc",
       "dossier_path": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "promoted_rules": [
@@ -237198,6 +237203,11 @@
           "number": 11091,
           "title": "return self-pipe errors instead of aborting",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11458,
+          "title": "avoid fractional deadline oversleep",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237205,7 +237215,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T10:50:02.217Z",
+      "verified_at": "2026-11-30T23:25:11.788Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237247,10 +237257,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "repository": "tokio-rs/tokio",
-      "source_version": "0dfdc6ac",
-      "content_hash": "91c34e68ccc680bb54f6b3371ec8e4cf1b690028073954832ebbc42626157b9b",
+      "source_version": "bc38d827",
+      "content_hash": "54e0ab19294df6a15b9d716b28ad6c8e4d2194398b0ce4c57fa07360b3883be8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T10:50:02.943Z"
+      "persisted_at": "2026-11-30T23:25:12.792Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio",
@@ -237259,10 +237269,10 @@
       "relative_path": "08_VERIFICATION/tokio-rs-tokio-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio.md",
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs/tokio",
       "repository": "tokio-rs/tokio",
-      "source_version": "0dfdc6ac",
-      "content_hash": "f7d813dc3c04e3824e74f20377dbe70ec574439fe02b9679f0e7d888b37601c9",
+      "source_version": "bc38d827",
+      "content_hash": "3271ebc5dbf29ca351521bd3d6195fa394c37b843bb782b89292ac397bb2c881",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T10:50:03.130Z"
+      "persisted_at": "2026-11-30T23:25:13.095Z"
     },
     "learn-github-starrocks-starrocks": {
       "learning_id": "learn-github-starrocks-starrocks",
@@ -237507,9 +237517,9 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "2205a3f1094f6026be4e9976159c6908e0720da7f4d545a2e36e5f4deada8183",
+      "content_hash": "f0494d203ea5a25b806b5cf4845b2dd84ba6d6701f21377186df1017cd6ba3db",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T11:00:08.161Z"
+      "persisted_at": "2026-11-30T23:25:25.915Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings",
@@ -237519,9 +237529,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs-tokio-learnings",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "b450e74059488edde5dc05ce5c015a0b4dd359935cfda9754ae5fe1516b4c80c",
+      "content_hash": "c4e1716c9bdb1a021119e9dde8f3c4d647a7bbf073b368aca1ab3f353312ca85",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:00:08.410Z"
+      "persisted_at": "2026-11-30T23:25:26.199Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant",
@@ -244935,7 +244945,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b",
-      "content_hash": "36e09dcb3efe2390641cc9232c92c15dbc7d349c52b05b3f2b0ef88b7dcbf82a",
+      "content_hash": "f3952ec1aa3f4e7b7998e5080cb900d1316b5c835be9013921efb8d72e9d890d",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md",
       "promoted_rules": [],
@@ -244944,7 +244954,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T06:54:51.269Z",
+      "verified_at": "2026-11-30T23:25:09.036Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244961,9 +244971,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b",
-      "content_hash": "c99912f7b2367a034d88175ec886929cb949097314c98cab30731f430dd12a70",
+      "content_hash": "1ef637207c32befa315c76080b6cc238a4c2a667cc99b906769ebc6506fc7e1f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T06:54:51.753Z"
+      "persisted_at": "2026-11-30T23:25:09.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-35b-a3b-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-35b-a3b-learnings-core-",
@@ -244973,9 +244983,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ce5767c2fc104ad0d7d6fc187525f86991c50e1883147c26f7c0f16e72d3a3c",
+      "content_hash": "324f04add3b8b830197b67e42941baf89eb79cf947a529473174fbb7a951f6fb",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T06:55:10.120Z"
+      "persisted_at": "2026-11-30T23:25:26.845Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",
@@ -370135,10 +370145,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "f38b446f",
-      "content_hash": "73a1ba6dac08a3245dfe08ea7c20885c908f9a9b6bc40959ceea0c22e872d482",
+      "source_version": "b3dffdaa",
+      "content_hash": "d8aa6a9b99889cc3858a1fead0278c59d6fd1a9853224cf35427f6f57c68920a",
       "domain_letter": "L",
-      "persisted_at": "2026-11-27T21:47:52.674Z"
+      "persisted_at": "2026-11-30T23:25:21.757Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -370186,9 +370196,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "40d37420a10c4f333edb6b00fed01034b114536438aa9dd39f1a5bc0e73aa22e",
+      "content_hash": "f7e50f0e342857666542c952dee5f4e971cde3ca312e71ade73704d38e7daaed",
       "domain_letter": "L",
-      "persisted_at": "2026-11-27T21:48:00.747Z"
+      "persisted_at": "2026-11-30T23:25:29.802Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -388006,6 +388016,82 @@
       "content_hash": "a01e4f1f5c621a2ef12f2d6e19f6c69906eac5654417e01e4668542c7cd64ea7",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T23:14:49.789Z"
+    },
+    "rule-11458": {
+      "learning_id": "rule-11458",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11458,
+      "title": "avoid fractional deadline oversleep",
+      "source_url": "https://github.com/tokio-rs/tokio",
+      "source_version": "bc38d827",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T23:25:11.788Z"
+    },
+    "candidate_directive-avoid-fractional-deadline-oversleep": {
+      "item_id": "candidate_directive-avoid-fractional-deadline-oversleep",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BJX7-avoid-fractional-deadline-oversleep.md",
+      "title": "avoid fractional deadline oversleep",
+      "repository": "tokio-rs/tokio",
+      "source_version": "bc38d827",
+      "content_hash": "0d5ce074dab89a4f47a611d3643698f660ce6ad169ad5eb8e05ecbccb254ad7a",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T23:25:12.482Z"
+    },
+    "rule-11459": {
+      "learning_id": "rule-11459",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11459,
+      "title": "bump coredns and etcd, move docker load balancer to moby client",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "b3dffdaa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T23:25:20.445Z"
+    },
+    "candidate_directive-bump-coredns-and-etcd-move-docker-load-balancer-to-moby-client": {
+      "item_id": "candidate_directive-bump-coredns-and-etcd-move-docker-load-balancer-to-moby-client",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BQLZ-bump-coredns-and-etcd-move-docker-load-balancer-to-moby-client.md",
+      "title": "bump coredns and etcd, move docker load balancer to moby client",
+      "repository": "loft-sh/vcluster",
+      "source_version": "b3dffdaa",
+      "content_hash": "093494f5174dec6863f62eb31b2026939a2f976d524a72ef5c213397d5c4103f",
+      "domain_letter": "L",
+      "persisted_at": "2026-11-30T23:25:21.151Z"
+    },
+    "candidate_directive-time-avoid-fractional-deadline-oversleep": {
+      "item_id": "candidate_directive-time-avoid-fractional-deadline-oversleep",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BU1K-time-avoid-fractional-deadline-oversleep.md",
+      "title": "time: avoid fractional deadline oversleep",
+      "repository": "tokio-rs-tokio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1764d87e1a03f275995cb274f94a165a2354dfb70ffcb177a7a3d36cf73261c4",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T23:25:25.599Z"
+    },
+    "candidate_directive-deps-bump-coredns-and-etcd-move-docker-load-balancer-to-moby-client": {
+      "item_id": "candidate_directive-deps-bump-coredns-and-etcd-move-docker-load-balancer-to-moby-client",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BWTX-deps-bump-coredns-and-etcd-move-docker-load-balancer-to-moby-client.md",
+      "title": "deps): bump coredns and etcd, move docker load balancer to moby client",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad6605f82ac4570db2f3474a88a81538e8bd2165eb97148c01f609ade7db8f1f",
+      "domain_letter": "L",
+      "persisted_at": "2026-11-30T23:25:29.212Z"
     }
   },
   "ai-builder-brain": {

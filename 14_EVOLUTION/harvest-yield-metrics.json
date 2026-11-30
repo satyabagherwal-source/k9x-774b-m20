@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T23:14:40.181Z",
-  "total_cycles_completed": 14027,
-  "total_learnings_persisted": 14027,
-  "total_rules_promoted": 12410,
+  "last_updated": "2026-11-30T23:25:20.795Z",
+  "total_cycles_completed": 14030,
+  "total_learnings_persisted": 14030,
+  "total_rules_promoted": 12412,
   "history": [
-    {
-      "timestamp": "2026-11-30T10:04:44.272Z",
-      "repository": "liftbridge-io/liftbridge",
-      "learningId": "learn-github-liftbridge-io-liftbridge",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T10:04:51.083Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T10:21:08.785Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T10:24:59.818Z",
       "repository": "amazon/chronos-2",
@@ -1403,6 +1382,27 @@
       "repository": "astral-sh/ruff",
       "learningId": "learn-github-astral-sh-ruff",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T23:25:09.406Z",
+      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T23:25:12.134Z",
+      "repository": "tokio-rs/tokio",
+      "learningId": "learn-github-tokio-rs-tokio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T23:25:20.795Z",
+      "repository": "loft-sh/vcluster",
+      "learningId": "learn-github-loft-sh-vcluster",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

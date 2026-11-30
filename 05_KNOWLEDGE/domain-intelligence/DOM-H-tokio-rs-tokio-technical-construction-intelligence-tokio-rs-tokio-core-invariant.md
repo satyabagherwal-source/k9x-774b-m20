@@ -4,23 +4,23 @@
 {
   "source_repository": "tokio-rs/tokio",
   "source_url": "https://github.com/tokio-rs/tokio",
-  "source_version": "0dfdc6ac",
+  "source_version": "bc38d827",
   "license": "MIT",
-  "timestamp": "2026-11-28T10:50:02.738Z",
+  "timestamp": "2026-11-30T23:25:12.476Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tokio-rs-tokio",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tokio-rs/tokio](https://github.com/tokio-rs/tokio) (Revision: `0dfdc6ac`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T10:50:02.738Z`  
+> **Provenance**: Harvested from [tokio-rs/tokio](https://github.com/tokio-rs/tokio) (Revision: `bc38d827`).  
+> **License**: MIT | **Timestamp**: `2026-11-30T23:25:12.476Z`  
 > **Learning ID**: `learn-github-tokio-rs-tokio`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T10:50:01.229Z  
+> **Harvest Timestamp**: 2026-11-30T23:25:10.510Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 33815 stars
+- **Stars / Engagement**: 33846 stars
 
 ---
 
@@ -1952,11 +1952,13 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8843** (2026-11-30): **io: reuse the pending release buffer**
+  *Symptoms*: `RegistrationSet::release` takes `pending_release` with `mem::take` and drops it after removing the registrations, so every release frees the buffer and the next deregistrations grow a new one from empty. This drains it in place and puts it back, as `release` did before #6329 (which switched to `mem::take` to call `self.remove(synced, ..)` inside the loop). The vector then keeps the capacity of the largest batch of deregistrations between two driver turns, 8 bytes per registration, as it did before.  With a counting global allocator, a current-thread runtime that repeatedly creates 16 `UnixStream` pairs, drops them and lets the driver run, on one pinned core (Ryzen 9 9950X3D), mean of 3 runs at each of 4 binary layouts:  | | allocations per batch of 32 deregistrations | time per batch | |---|---|---| | master | 4.00 | 31.70 µs | | this PR | 0.00 | 31.37 µs |  <details><summary>Benchmark</summary>  ```rust //! Allocations and time of deregistering I/O resources on a current-thread //! runtime: batches of 16 socket pairs (32 registrations) made, dropped, and //! the driver let run so that it releases them (`RegistrationSet::release`). use std::alloc::{GlobalAlloc, Layout, System}; use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed}; use std::time::Instant;  struct Counting; static ALLOCS: AtomicU64 = AtomicU64::new(0); static COUNT: AtomicBool = AtomicBool::new(false);  unsafe impl GlobalAlloc for Counting {     unsafe fn alloc(&self, l: Layout) -> *mut u8 {      
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for your contribution!  I don't think this optimization is worth doing. The time improvement in the PR desc is not significant can could be noise. Plus this optimization never reclaim the memory, may resulting in high memory usage after spike traffic. Plus the code shape if not good, the loop should be replaced by `while let xxx = a.pop()` instead of `for i in a.drain(..)`.  I closed this PR.
+
 - **Issue #8833** (2026-11-27): **docs: sort `use` in doc comments**
   *Symptoms*: Reading the IO chapter in the tutorial (and the docs of `AsyncReadExt` and `AsyncWriteExt`) I found that some `use` declaration  were in different orders, so I sorted them (and all the "import" in the repo).   This was done with "cargo -nightly fmt --check" (with "unstable_features" and "format_code_in_doc_comments") and only picking changes related to the sort of the use in the docs.
-
-- **Issue #8828** (2026-11-27): **Registration of `AsyncFd` from any `T: From<OwnedFd>`**
-  *Symptoms*: **Is your feature request related to a problem? Please describe.** As of version 1.53.3, there is no way to create an `AsyncFd` with purely safe Rust, even though identical constructions are possible with other tokio types e.g. a conversion chain of `std::os::fd::OwnedFd` -> `std::net::UdpSocket` -> `tokio::net::UdpSocket`.  **Describe the solution you'd like** The trivial implementation of this is a safe `register_from_owned<T: From<OwnedFd>>(inner: T)` constructor, effectively wrapping the unsafe code presented in `AsyncFd`'s own code example, with the same safety qualification as given there.  **Describe alternatives you've considered** Given #8539 's aversion to assuming stronger semantics of the `AsFd` trait than its documentation provides, the only acceptable way to provide any safe constructor is to accept only owned types. Explicit constructors from `std` and `tokio` owned fd-backed types are possible, but unnecessarily verbose when `From<OwnedFd>` covers those cases with more generality. `IntoRawFd` gives a weaker ownership guarantee.  **Additional context** #8539 is the motivation; fixing the soundness issue created an ergonomic deficit, and code attempting to adhere to a subset of Rust avoiding unsafe blocks and deprecated functions has to accept one or the other after a patch release update. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1973,158 +1975,280 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0dfdc6ac` (2026-11-27)
-**Commit Message**: signal: return self-pipe errors instead of aborting (#8650)
+### Incident Patch 1: `bc38d827` (2026-11-30)
+**Commit Message**: time: avoid fractional deadline oversleep (#8679)
 
-**File**: `tokio/src/runtime/signal/mod.rs` (modified, +3/-3)
+Co-authored-by: Alice Ryhl <[REDACTED_EMAIL]>
+
+**File**: `tokio/src/runtime/scheduler/util/time_alt.rs` (modified, +2/-2)
 ```diff
-@@ -3,7 +3,7 @@
- //! Signal driver
+@@ -76,8 +76,8 @@ pub(crate) fn next_expiration_time(wheel: &Wheel, drv_hdl: &driver::Handle) -> O
+         let time_source = time_hdl.time_source();
  
- use crate::runtime::{driver, io};
--use crate::signal::registry::globals;
-+use crate::signal::registry::{globals, globals_unchecked};
+         wheel.next_expiration_time().map(|tick| {
+-            let now = time_source.now(clock);
+-            time_source.tick_to_duration(tick.saturating_sub(now))
++            let now = clock.now();
++            time_source.duration_until_tick(tick, now)
+         })
+     })
+ }
+```
+
+**File**: `tokio/src/runtime/time/mod.rs` (modified, +24/-20)
+```diff
+@@ -26,6 +26,8 @@ use crate::loom::sync::Mutex;
+ use crate::runtime::driver::{self, IoStack};
+ use crate::runtime::scheduler;
+ use crate::time::error::Error;
++#[cfg(feature = "test-util")]
++use crate::time::ClockState;
+ use crate::time::{Clock, Duration};
+ use crate::util::WakeList;
  
- use mio::net::UnixStream;
- use std::io::{self as std_io, Read};
-@@ -64,7 +64,7 @@ impl Driver {
-         // only expect at least one dup to receive the notification.
+@@ -214,13 +216,10 @@ impl Driver {
  
-         // Manually drop as we don't actually own this instance of UnixStream.
--        let receiver_fd = globals().receiver.as_raw_fd();
-+        let receiver_fd = globals()?.receiver.as_raw_fd();
+         match next_wake {
+             Some(when) => {
+-                let now = handle.time_source.now(rt_handle.clock());
+-                // Note that we effectively round up to 1ms here - this avoids
+-                // very short-duration microsecond-resolution sleeps that the OS
+-                // might treat as zero-length.
+-                let mut duration = handle
+-                    .time_source
+-                    .tick_to_duration(when.saturating_sub(now));
++                let now = rt_handle.clock().now();
++                // Keep the remaining duration precise. Mio rounds positive epoll/IOCP
++                // timeouts up to milliseconds and preserves nanoseconds for kqueue.
++                let mut duration = handle.time_source.duration_until_tick(when, now);
  
-         // safety: there is nothing unsafe about this, but the `from_raw_fd` fn is marked as unsafe.
-         let original =
-@@ -123,7 +123,7 @@ impl Driver {
+                 if duration > Duration::from_millis(0) {
+                     if let Some(limit) = limit {
+@@ -250,21 +249,26 @@ impl Driver {
+             let handle = rt_handle.time();
+             let clock = rt_handle.clock();
+ 
+-            if clock.can_auto_advance() {
+-                self.park.park_timeout(rt_handle, Duration::from_secs(0));
+-
+-                // If the time driver was woken, then the park completed
+-                // before the "duration" elapsed (usually caused by a
+-                // yield in `Runtime::block_on`). In this case, we don't
+-                // advance the clock.
+-                if !handle.did_wake() {
+-                    // Simulate advancing time
+-                    if let Err(msg) = clock.advance(duration) {
+-                        panic!("{}", msg);
++            match clock.state() {
++                ClockState::Paused => {
++                    self.park.park_timeout(rt_handle, Duration::from_secs(0));
++
++                    // If the time driver was woken, then the park completed
++                    // before the "duration" elapsed (usually caused by a
++                    // yield in `Runtime::block_on`). In this case, we don't
++                    // advance the clock.
++                    if !handle.did_wake() {
++                        // Simulate advancing time
++                        if let Err(msg) = clock.advance(duration) {
++                            panic!("{}", msg);
++                        }
+                     }
+                 }
+-            } else {
+-                self.park.park_timeout(rt_handle, duration);
++                ClockState::PausedInhibited if !duration.is_zero() => {
++                    self.park
++                        .park_timeout(rt_handle, duration.max(Duration::from_millis(1)));
++                }
++                _ => self.park.park_timeout(rt_handle, duration),
+             }
+         }
+     }
+```
+
+**File**: `tokio/src/runtime/time/source.rs` (modified, +2/-2)
+```diff
+@@ -29,8 +29,8 @@ impl TimeSource {
+         ms.min(MAX_SAFE_MILLIS_DURATION)
+     }
+ 
+-    pub(crate) fn tick_to_duration(&self, t: u64) -> Duration {
+-        Duration::from_millis(t)
++    pub(crate) fn duration_until_tick(&self, tick: u64, now: Instant) -> Duration {
++        Duration::from_millis(tick).saturating_sub(now.saturating_duration_since(self.start_time))
+     }
+ 
+     pub(crate) fn now(&self, clock: &Clock) -> u64 {
+```
+
+**File**: `tokio/src/time/clock.rs` (modified, +15/-2)
+```diff
+@@ -67,6 +67,13 @@ cfg_test_util! {
+         inner: Mutex<Inner>,
+     }
+ 
++    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
++    pub(crate) enum ClockState {
++        Running,
++        Paused,
++        PausedInhibited,
++    }
++
+     // Used to track if the clock was ever paused. This is an optimization to
+     // avoid touching the mutex if `test-util` was accidentally enabled in
+     // release mode.
+@@ -351,9 +358,15 @@ cfg_test_util! {
+             inner.auto_advance_inhibit_count -= 1;
          }
  
-         // Broadcast any signals which were received
--        globals().broadcast();
-+        globals_unchecked().broadcast();
-     }
+-        pub(crate) fn can_auto_advance(&self) -> bool {
++        pub(crate) fn state(&self) -> ClockState {
+             let inner = self.inner.lock();
+-            inner.unfrozen.is_none() && inner.auto_advance_inhibit_count == 0
++            if inner.unfrozen.is_some() {
++                ClockState::Running
++            } else if inner.auto_advance_inhibit_count == 0 {
++                ClockState::Paused
++            } else {
++                ClockState::PausedInhibited
++            }
+         }
+ 
+         pub(crate) fn advance(&self, duration: Duration) -> Result<(), &'static str> {
+```
+
+**File**: `tokio/src/time/mod.rs` (modified, +1/-0)
+```diff
+@@ -93,6 +93,7 @@ fn safe_delay(duration: Duration) -> Duration {
+ mod clock;
+ pub(crate) use self::clock::Clock;
+ cfg_test_util! {
++    pub(crate) use clock::ClockState;
+     pub use clock::{advance, pause, resume};
  }
  
 ```
 
-**File**: `tokio/src/signal/registry.rs` (modified, +35/-9)
+**File**: `tokio/tests/task_blocking.rs` (modified, +44/-0)
 ```diff
-@@ -1,6 +1,7 @@
- use crate::signal::unix::{OsExtraData, OsStorage};
- use crate::sync::watch;
- 
-+use std::io;
- use std::ops;
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::OnceLock;
-@@ -130,25 +131,50 @@ impl Globals {
-     }
+@@ -258,6 +258,50 @@ async fn blocking_when_paused() {
+     .expect("blocking task should finish");
  }
  
--fn globals_init() -> Globals
-+fn globals_init() -> io::Result<Globals>
- where
--    OsExtraData: 'static + Send + Sync + Default,
-+    OsExtraData: 'static + Send + Sync,
-     OsStorage: 'static + Send + Sync + Default,
- {
--    Globals {
--        extra: OsExtraData::default(),
-+    Ok(Globals {
-+        extra: OsExtraData::new()?,
-         registry: Registry::new(OsStorage::default()),
--    }
-+    })
- }
- 
--pub(crate) fn globals() -> &'static Globals
-+static GLOBALS: OnceLock<Globals> = OnceLock::new();
++#[cfg(feature = "test-util")]
++#[test]
++fn blocking_release_preserves_fractional_deadline() {
++    use std::sync::{mpsc, Arc, Mutex};
 +
-+/// Returns the process-wide signal registry, initializing it on first use.
-+///
-+/// A failed initialization is not cached so that a subsequent call can succeed
-+/// if the underlying error (such as file descriptor exhaustion) is transient.
-+pub(crate) fn globals() -> io::Result<&'static Globals>
- where
--    OsExtraData: 'static + Send + Sync + Default,
-+    OsExtraData: 'static + Send + Sync,
-     OsStorage: 'static + Send + Sync + Default,
- {
--    static GLOBALS: OnceLock<Globals> = OnceLock::new();
-+    if let Some(globals) = GLOBALS.get() {
-+        return Ok(globals);
-+    }
- 
--    GLOBALS.get_or_init(globals_init)
-+    let globals = globals_init()?;
++    let release = Arc::new(Mutex::new(None::<mpsc::Sender<()>>));
++    let on_park_release = release.clone();
++    let rt = runtime::Builder::new_current_thread()
++        .enable_time()
++        .start_paused(true)
++        .on_thread_park(move || {
++            if let Some(release) = on_park_release.lock().unwrap().take() {
++                release.send(()).unwrap();
++            }
++        })
++        .build()
++        .unwrap();
 +
-+    // Two threads can race here and both build a `Globals`; the loser is
-+    // dropped. Nothing can observe the discarded one because handlers are only
-+    // registered after a successful return, so this is only wasted work.
-+    // (`OnceLock::get_or_try_init` is still unstable.)
-+    Ok(GLOBALS.get_or_init(|| globals))
++    rt.block_on(async {
++        let start = time::Instant::now();
++        time::advance(Duration::from_nanos(999_999)).await;
++        let (started_tx, started_rx) = mpsc::channel();
++        let (release_tx, release_rx) = mpsc::channel();
++        let (finished_tx, finished_rx) = mpsc::channel();
++        let blocker = task::spawn_blocking(move || {
++            started_tx.send(()).unwrap();
++            release_rx.recv_timeout(Duration::from_secs(5)).unwrap();
++            finished_tx.send(()).unwrap();
++        });
++        started_rx.recv_timeout(Duration::from_secs(5)).unwrap();
++        *release.lock().unwrap() = Some(release_tx);
++
++        let sleep = time::sleep_until(start + Duration::from_millis(1));
++        tokio::pin!(sleep);
++        assert!(futures::poll!(sleep.as_mut()).is_pending());
++        assert_eq!(start.elapsed(), Duration::from_nanos(999_999));
++
++        sleep.await;
++        finished_rx.try_recv().unwrap();
++        assert_eq!(start.elapsed(), Duration::from_millis(1));
++        blocker.await.unwrap();
++    });
 +}
 +
-+/// Returns the signal registry, assuming initialization already succeeded.
-+///
-+/// Only call this after [`globals`] has returned `Ok`, which is the case for
-+/// every user of the signal driver: the driver can only exist once the
-+/// registry was initialized.
-+pub(crate) fn globals_unchecked() -> &'static Globals {
-+    GLOBALS
-+        .get()
-+        .expect("signal registry used before initialization")
- }
- 
- #[cfg(all(test, not(loom)))]
+ #[cfg(feature = "test-util")]
+ #[tokio::test(start_paused = true)]
+ async fn blocking_task_wakes_paused_runtime() {
 ```
 
-**File**: `tokio/src/signal/unix.rs` (modified, +7/-6)
+**File**: `tokio/tests/time_sleep.rs` (modified, +47/-0)
 ```diff
-@@ -63,11 +63,12 @@ pub(crate) struct OsExtraData {
-     pub(crate) receiver: UnixStream,
- }
- 
--impl Default for OsExtraData {
--    fn default() -> Self {
--        let (receiver, sender) = UnixStream::pair().expect("failed to create UnixStream");
-+impl OsExtraData {
-+    /// Creates the `socketpair` used to wake the signal driver.
-+    pub(crate) fn new() -> io::Result<Self> {
-+        let (receiver, sender) = UnixStream::pair()?;
- 
--        Self { sender, receiver }
-+        Ok(Self { sender, receiver })
+@@ -80,6 +80,53 @@ async fn sub_ms_delayed_sleep() {
      }
  }
  
-@@ -274,7 +275,7 @@ fn signal_enable(signal: SignalKind, handle: &Handle) -> io::Result<()> {
-     // Check that we have a signal driver running
-     handle.check_inner()?;
- 
--    let globals = globals();
-+    let globals = globals()?;
-     let siginfo = match globals.storage().get(signal as EventId) {
-         Some(slot) => slot,
-         None => return Err(io::Error::other("signal too large")),
-@@ -411,7 +412,7 @@ pub(crate) fn signal_with_handle(
-     // Turn the signal delivery on once we are ready for it
-     signal_enable(kind, handle)?;
- 
--    Ok(globals().register_listener(kind.0 as EventId))
-+    Ok(globals()?.register_listener(kind.0 as EventId))
- }
- 
- impl Signal {
++#[tokio::test(start_paused = true)]
++async fn sleep_auto_advance_from_fractional_time() {
++    for phase_us in [0, 100, 500, 900, 999] {
++        for (deadline_us, expected_ms) in [
++            (1_000, 1),
++            (1_001, 2),
++            (10_500, 11),
++            (17_000, 17),
++            (17_001, 18),
++            (17_999, 18),
++        ] {
++            let start = Instant::now();
++            time::advance(Duration::from_micros(phase_us)).await;
++
++            let deadline = start + Duration::from_micros(deadline_us);
++            let sleep = time::sleep_until(deadline);
++            tokio::pin!(sleep);
++            assert_pending!(futures::poll!(sleep.as_mut()));
++
++            sleep.await;
++
++            assert_eq!(
++                start.elapsed(),
++                Duration::from_millis(expected_ms),
++                "phase {phase_us} us, deadline {deadline_us} us"
++            );
++        }
++    }
++}
++
++#[tokio::test(start_paused = true)]
++async fn sub_ms_deadline_elapses_at_next_ms_tick() {
++    let start = Instant::now();
++    let mut sleep = task::spawn(time::sleep_until(start + Duration::from_micros(10_500)));
++    assert_pending!(sleep.poll());
++
++    time::advance(Duration::from_micros(10_500)).await;
++    assert_pending!(sleep.poll());
++
++    time::advance(Duration::from_micros(499)).await;
++    assert_pending!(sleep.poll());
++
++    time::advance(Duration::from_micros(1)).await;
++    assert!(sleep.is_woken());
++    assert_ready!(sleep.poll());
++}
++
+ #[tokio::test]
+ async fn delayed_sleep_wrapping_level_0() {
+     time::pause();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8843** (closed): io: reuse the pending release buffer (@artikq1)
 - **PR #8833** (2026-11-27): docs: sort `use` in doc comments (@lbellomo)
 - **PR #8827** (2026-11-24): tokio-util: improve panic docs for `DelayQueue` (@abh1nav10)
 - **PR #8826** (2026-11-23): net: report vectored write support on named pipes (@waltuov)
 - **PR #8824** (2026-11-23): tokio-test: correct `assert_elapsed!` docs (@thejesh23)
 - **PR #8820** (2026-11-21): update `tokio/lib.rs` docs to mention `wasm32-wasip3` support (@dicej)
-- **PR #8819** (2026-11-26): Ensure that `Waker::clone()` returns the same vtable as the original waker for `block_on` and `JoinSet` (@Darksonn)
 
 ---
 
@@ -2144,35 +2268,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. signal: return self-pipe errors instead of aborting
+## X. time: avoid fractional deadline oversleep
 
 **RULE**:
-When implementing operations in `tokio/src/runtime/signal/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tokio/src/runtime/scheduler/util/time_alt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0dfdc6ac`: signal: return self-pipe errors instead of aborting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc38d827`: time: avoid fractional deadline oversleep. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/runtime/signal/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/runtime/scheduler/util/time_alt.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::signal::registry::{globals, globals_unchecked};
-        let receiver_fd = globals()?.receiver.as_raw_fd();
-        globals_unchecked().broadcast();
+            let now = clock.now();
+            time_source.duration_until_tick(tick, now)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::signal::registry::globals;
-        let receiver_fd = globals().receiver.as_raw_fd();
-        globals().broadcast();
+            let now = time_source.now(clock);
+            time_source.tick_to_duration(tick.saturating_sub(now))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0dfdc6ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc38d827` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

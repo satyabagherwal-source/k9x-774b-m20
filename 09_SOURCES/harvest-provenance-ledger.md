@@ -14830,3 +14830,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-e5bdf5b1` | `project://hf-ibm-granite-granite-docling-v2-2b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | 2026-11-30T23:05:21.939Z |
 | `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-30T23:14:38.123Z |
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `1ae938b5` | Multi-dimensional audit evidence | 2026-11-30T23:14:40.125Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-11-30T23:25:09.399Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `bc38d827` | Multi-dimensional audit evidence | 2026-11-30T23:25:12.127Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `b3dffdaa` | Multi-dimensional audit evidence | 2026-11-30T23:25:20.789Z |
