@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T19:01:44.050Z",
+  "timestamp": "2026-11-30T16:58:37.375Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ydb-platform-ydb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ydb-platform-ydb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T19:01:44.050Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T16:58:37.375Z`  
 > **Learning ID**: `LEARN-EVO-ydb-platform-ydb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform-ydb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `4f5b8781`  
+> **Source Version**: `7304e211`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T19:01:00.852Z  
+> **Timestamp**: 2026-11-30T16:58:31.872Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T19:01:00.844Z  
+> **Harvest Timestamp**: 2026-11-30T16:58:31.866Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2093,806 +2093,802 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6732a16f` (2026-11-23)
-**Commit Message**: Fix durable cleanup of stale incremental restore records (#60222)
+### Incident Patch 1: `c6301068` (2026-11-30)
+**Commit Message**: fix possible use-after-free in RequestDrainInfo (#60903)
 
-**File**: `ydb/core/tx/schemeshard/schemeshard__init.cpp` (modified, +204/-14)
+**File**: `ydb/core/cms/api_adapters.cpp` (modified, +80/-53)
 ```diff
-@@ -4,6 +4,7 @@
- #include "schemeshard_impl.h"
- #include "schemeshard_pq_helpers.h"  // for PQGroupReserve
+@@ -685,7 +685,7 @@ class TCreateMaintenanceTask
+                 } else if (action.has_cordon_action()) {
+                     ConvertAction(action.cordon_action(), *cmsRequest.AddActions());
+                     const auto nodeId = action.cordon_action().scope().node_id();
+-                    NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId));
++                    NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId), actionNo);
+                     PendingHiveActions.insert(actionNo);
+                 } else {
+                     Y_ABORT("unreachable");
+@@ -725,7 +725,7 @@ class TCreateMaintenanceTask
+         }
+         const auto status = ev->Get()->Record.GetStatus();
+         if (status != NKikimrProto::OK) {
+-            Reply(Ydb::StatusIds::GENERIC_ERROR, "Cordon failed");
++            return Reply(Ydb::StatusIds::GENERIC_ERROR, "Cordon failed");
+         }
+         CheckPendingHiveActions();
+     }
+@@ -1088,37 +1088,51 @@ class TDropMaintenanceTask
+         ++Requests;
+     }
  
-+#include <ydb/core/base/path.h>
- #include <ydb/core/protos/flat_scheme_op.pb.h>
- #include <ydb/core/protos/table_metrics_settings.pb.h>
- #include <ydb/core/protos/fs_settings.pb.h>
-@@ -6168,10 +6169,7 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-                             for (ui64 localId : protoOp.GetFailedShardLocalIds()) {
-                                 tableOp.FailedShards.insert(TShardIdx(ssTablet, localId));
-                             }
--                            const bool isComplete = !tableOp.ExpectedShards.empty()
--                                && (tableOp.CompletedShards.size() + tableOp.FailedShards.size()
--                                    == tableOp.ExpectedShards.size())
--                                && !tableOp.HasFailures();
-+                            const bool isComplete = tableOp.AllShardsComplete() && !tableOp.HasFailures();
-                             if (isComplete) {
-                                 state.CompletedOperations.insert(subOpId);
-                             } else {
-@@ -6210,8 +6208,11 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-             }
+-    void MaybeDropPermissionsInCms() {
++    void UndoHiveAction(const NKikimrCms::TAction& action) {
++        if (action.GetType() == NKikimrCms::TAction::DRAIN_NODE ||
++            action.GetType() == NKikimrCms::TAction::CORDON_NODE)
++        {
++            const ui32 nodeId = FromString(action.GetHost());
++            NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId, false));
++            ++Requests;
++        }
++    }
++
++    void MaybeContinueDrop() {
+         if (Requests > 0) {
+             return;
          }
  
--        // Read incremental restore operations
-+        // Read incremental restore operations. Reset on each init attempt:
-+        // a previous attempt may have rolled back deletes after a page fault.
-         {
-+            Self->PersistedIncrementalRestoreOps.clear();
-+            Self->PersistedIncrementalRestoreItems.clear();
-             auto rowset = db.Table<Schema::IncrementalRestoreOperations>().Select();
-             if (!rowset.IsReady()) {
-                 return false;
-@@ -6225,7 +6226,19 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-                 Y_ABORT_UNLESS(op.ParseFromString(serializedOp));
++        // Re-read: the scheduled request could have been granted more permissions before it was rejected
++        auto cmsState = GetCmsState();
++        auto it = cmsState->MaintenanceTasks.find(GetTaskUid());
++        if (it == cmsState->MaintenanceTasks.end()) {
++            return Reply(Ydb::StatusIds::SUCCESS);
++        }
++
++        if (DropScheduledRequest) {
++            DropScheduledRequest = false;
++            if (cmsState->ScheduledRequests.contains(it->second.RequestId)) {
++                DropRequest(it->second);
++                return;
++            }
++        }
++
++        if (it->second.Permissions.empty()) {
++            return Reply(Ydb::StatusIds::SUCCESS);
++        }
++
+         auto cmsRequest = MakeHolder<TEvCms::TEvManagePermissionRequest>();
+         cmsRequest->Record.SetUser(User);
+         cmsRequest->Record.SetCommand(NKikimrCms::TManagePermissionRequest::REJECT);
+-        cmsRequest->Record.MutablePermissions()->Assign(Permissions.begin(), Permissions.end());
++        for (const auto& id : it->second.Permissions) {
++            cmsRequest->Record.AddPermissions(id);
++        }
  
-                 TOperationId opId(txId, 0);
-+                bool removed = false;
-+                if (!RemoveStaleIncrementalRestoreOp(db, opId, op, removed, ctx)) {
-+                    return false;
+         Send(CmsActorId, std::move(cmsRequest));
+         ++Requests;
+     }
+ 
+-    void DropPermissions(const TTaskInfo& task) {
+-        Permissions.assign(task.Permissions.begin(), task.Permissions.end());
+-
+-        for (const auto& id : Permissions) {
+-            const auto& permission = GetCmsState()->Permissions.at(id);
+-            if (permission.Action.GetType() == NKikimrCms::TAction::DRAIN_NODE ||
+-                permission.Action.GetType() == NKikimrCms::TAction::CORDON_NODE) 
+-            {
+-                const ui32 nodeId = FromString(permission.Action.GetHost());
+-                NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId, false));
+-                ++Requests;
+-            }
+-        }
+-
+-        MaybeDropPermissionsInCms();
+-    }
+-
+ public:
+     TDropMaintenanceTask(TEvCms::TEvDropMaintenanceTaskRequest::TPtr& ev, const TActorId& cmsActorId, TCmsStatePtr cmsState = nullptr)
+         : TBase(ev, cmsActorId, cmsState)
+@@ -1136,13 +1150,19 @@ class TDropMaintenanceTask
+ 
+         const auto& task = it->second;
+         User = task.Owner;
+-        if (cmsState->ScheduledRequests.contains(task.RequestId)) {
+-            DropRequest(task);
+-        } else {
+-            DropPermissions(task);
++        for (const auto& id : task.Permissions) {
++            UndoHiveAction(cmsState->Permissions.at(id).Action);
++        }
++        // Hive actions are sent for all actions when the task is created, including the ones still pending
++        if (auto rit = cmsState->ScheduledRequests.find(task.RequestId); rit != cmsState->ScheduledRequests.end()) {
++            for (const auto& action : rit->second.Request.GetActions()) {
++                UndoHiveAction(action);
++            }
++            DropScheduledRequest = true;
+         }
+ 
+         Become(&TThis::StateWork);
++        MaybeContinueDrop();
+     }
+ 
+     const TString& GetTaskUid() const {
+@@ -1151,41 +1171,54 @@ class TDropMaintenanceTask
+ 
+     STFUNC(StateWork) {
+         switch (ev->GetTypeRewrite()) {
+-            hFunc(TEvCms::TEvManageRequestResponse, HandleDropRequest);
+-            hFunc(TEvCms::TEvManagePermissionResponse, Handle<TEvCms::TEvManagePermissionResponse>);
++            hFunc(TEvCms::TE
+```
+
+**File**: `ydb/core/cms/cms_maintenance_api_ut.cpp` (modified, +63/-0)
+```diff
+@@ -8,6 +8,8 @@
+ #include <util/generic/algorithm.h>
+ #include <util/random/fast.h>
+ 
++#include <set>
++
+ namespace NKikimr::NCmsTest {
+ 
+ using namespace Ydb::Maintenance;
+@@ -498,6 +500,67 @@ Y_UNIT_TEST_SUITE(TMaintenanceApiTest) {
+         env.CheckMaintenanceTaskDrop("task-1", Ydb::StatusIds::SUCCESS);
+     }
+ 
++    Y_UNIT_TEST(TestCordonActionFailed) {
++        TCmsTestEnv env(8);
++
++        auto observer = env.AddObserver([&](auto&& ev) {
++            if (ev->Type == TEvHive::EvSetDown) {
++                auto reply = std::make_unique<TEvHive::TEvSetDownReply>();
++                reply->Record.SetStatus(NKikimrProto::ERROR);
++                env.Send(new IEventHandle(ev->Sender, env.GetSender(), reply.release(), 0, ev->Cookie), 0);
++            }
++        });
++
++        env.CheckMaintenanceTaskCreate("task-1", Ydb::StatusIds::GENERIC_ERROR,
++            MakeActionGroup(
++                MakeCordonAction(env.GetNodeId(1))
++            )
++        );
++
++        // A failed cordon must not create the task in CMS
++        env.SimulateSleep(TDuration::Seconds(1));
++        env.CheckMaintenanceTaskGet("task-1", Ydb::StatusIds::BAD_REQUEST);
++    }
++
++    Y_UNIT_TEST(DropUndoesHiveActionsOfPendingActions) {
++        TCmsTestEnv env(8);
++
++        std::set<ui32> drainedNodes;
++        std::set<ui32> upNodes;
++        auto observer = env.AddObserver([&](auto&& ev) {
++            if (ev->Type == TEvHive::EvDrainNode) {
++                drainedNodes.insert(ev->template Get<TEvHive::TEvDrainNode>()->Record.GetNodeID());
++                env.Send(new IEventHandle(ev->Sender, env.GetSender(), new TEvHive::TEvDrainNodeAck(), 0, ev->Cookie), 0);
++            }
++            if (ev->Type == TEvHive::EvSetDown) {
++                const auto& record = ev->template Get<TEvHive::TEvSetDown>()->Record;
++                UNIT_ASSERT(!record.GetDown());
++                upNodes.insert(record.GetNodeId());
++                env.Send(new IEventHandle(ev->Sender, env.GetSender(), new TEvHive::TEvSetDownReply(), 0, ev->Cookie), 0);
++            }
++        });
++
++        auto createResult = env.CheckMaintenanceTaskCreate("task-1", Ydb::StatusIds::SUCCESS,
++            Ydb::Maintenance::AVAILABILITY_MODE_FORCE,
++            /* maxInflightActions = */ 1u,
++            MakeActionGroup(MakeDrainAction(env.GetNodeId(1))),
++            MakeActionGroup(MakeDrainAction(env.GetNodeId(2)))
++        );
++
++        // max_inflight_actions does not limit Hive: both nodes are drained, but only one action is granted
++        UNIT_ASSERT(drainedNodes == (std::set<ui32>{env.GetNodeId(1), env.GetNodeId(2)}));
++        std::multiset<Ydb::Maintenance::ActionState::ActionStatus> statuses;
++        for (const auto& group : createResult.action_group_states()) {
++            statuses.insert(group.action_states(0).status());
++        }
++        UNIT_ASSERT_VALUES_EQUAL(statuses.count(ActionState::ACTION_STATUS_PERFORMED), 1);
++        UNIT_ASSERT_VALUES_EQUAL(statuses.count(ActionState::ACTION_STATUS_PENDING), 1);
++
++        env.CheckMaintenanceTaskDrop("task-1", Ydb::StatusIds::SUCCESS);
++        UNIT_ASSERT_VALUES_EQUAL(upNodes.size(), 2);
++        UNIT_ASSERT(upNodes == drainedNodes);
++    }
++
+     Y_UNIT_TEST(MaxInflightActionsBlocksRefresh) {
+         TCmsTestEnv env(8);
+ 
+```
+
+**File**: `ydb/core/mind/hive/drain.cpp` (modified, +1/-2)
+```diff
+@@ -390,8 +390,7 @@ void THive::Handle(TEvHive::TEvRequestDrainInfo::TPtr& ev) {
+     auto* node = FindNode(nodeId);
+     auto tenantHive = GetPipeToTenantHive(node);
+     if (tenantHive) {
+-        auto sender = ev->Sender;
+-        NTabletPipe::SendData(sender, *tenantHive, std::move(ev)->Get());
++        NTabletPipe::SendData(ev->Sender, *tenantHive, ev->Release().Release(), ev->Cookie);
+         return;
+     }
+     auto response = std::make_unique<TEvHive::TEvResponseDrainInfo>();
+```
+
+**File**: `ydb/core/mind/hive/tenants_ut.cpp` (modified, +195/-0)
+```diff
+@@ -221,6 +221,201 @@ Y_UNIT_TEST_SUITE(THiveTestWithTenants) {
+         checkCounter(0);
+     }
+ 
++    Y_UNIT_TEST(TestCordonMultipleNodes) {
++        TPortManager pm;
++        Tests::TServerSettings serverSettings(pm.GetPort(2134));
++        serverSettings.SetDomainName("Root")
++            .SetNodeCount(1)
++            .SetDynamicNodeCount(2)
++            .SetUseRealThreads(true)
++            .AddStoragePoolType("ssd");
++
++        Tests::TServer::TPtr server = new Tests::TServer(serverSettings);
++
++        auto& runtime = *server->GetRuntime();
++        auto cms = CreateTestBootstrapper(runtime, CreateTestTabletInfo(MakeCmsID(), TTabletTypes::Cms), &NCms::CreateCms);
++        runtime.EnableScheduleForActor(cms);
++        if (ENABLE_DETAILED_HIVE_LOG) {
++            runtime.SetLogPriority(NKikimrServices::HIVE, NActors::NLog::PRI_TRACE);
++            runtime.SetLogPriority(NKikimrServices::CMS, NActors::NLog::PRI_TRACE);
++        }
++        const auto sender = runtime.AllocateEdgeActor();
++        const ui64 hiveTablet = Tests::ChangeStateStorage(Tests::Hive, serverSettings.Domain);
++
++        Tests::TTenants tenants(server);
++
++        {
++            Ydb::Cms::CreateDatabaseRequest request;
++            request.set_path("/Root/db1");
++            auto* resources = request.mutable_resources();
++            auto* storage = resources->add_storage_units();
++            storage->set_unit_kind("ssd");
++            storage->set_count(1);
++            tenants.CreateTenant(request, 2, TDuration::Minutes(1));
++        }
++
++        ui64 tenantHiveTablet;
++        {
++            auto request = std::make_unique<NSchemeCache::TSchemeCacheNavigate>();
++            auto& entry = request->ResultSet.emplace_back();
++            entry.Path = SplitPath("/Root/db1");
++            entry.Operation = NSchemeCache::TSchemeCacheNavigate::EOp::OpPath;
++            runtime.Send(new IEventHandle(
++                MakeSchemeCacheID(),
++                sender,
++                new TEvTxProxySchemeCache::TEvNavigateKeySet(request.release())),
++                0);
++
++            TAutoPtr<IEventHandle> handle;
++            auto reply = runtime.GrabEdgeEventRethrow<TEvTxProxySchemeCache::TEvNavigateKeySetResult>(handle);
++            auto& resultEntry = reply->Request->ResultSet.front();
++            UNIT_ASSERT_C(resultEntry.Status == NSchemeCache::TSchemeCacheNavigate::EStatus::Ok,
++                    "SchemeCache navigate for /Root/db1 failed with status " << static_cast<int>(resultEntry.Status));
++            UNIT_ASSERT(resultEntry.DomainInfo);
++            tenantHiveTablet = resultEntry.DomainInfo->Params.GetHive();
++            UNIT_ASSERT(tenantHiveTablet != 0);
++        }
++
++        auto checkCounter = [&](ui64 value) {
++            static constexpr int MAX_RETRIES = 10;
++            int i = 0;
++            while (true) {
++                auto rootCounter = GetSimpleCounter(runtime, hiveTablet, NHive::COUNTER_NODES_DOWN);
++                auto tenantCounter = GetSimpleCounter(runtime, tenantHiveTablet, NHive::COUNTER_NODES_DOWN);
++                if (rootCounter == value && tenantCounter == value) {
++                    return;
 +                }
-+                if (removed) {
-+                    if (!rowset.Next()) {
-+                        return false;
-+                    }
++                if (++i == MAX_RETRIES) {
++                    UNIT_ASSERT_VALUES_EQUAL(rootCounter, value);
++                    UNIT_ASSERT_VALUES_EQUAL(tenantCounter, value);
++                    return;
++                }
++                Sleep(TDuration::MilliSeconds(100));
++            }
++        };
++
++        // Each Hive reply is matched to its action by cookie, so all of them must carry it through the tenant hive
++        {
++            Ydb::Maintenance::CreateMaintenanceTaskRequest request;
++            request.mutable_task_options()->set_availability_mode(Ydb::Maintenance::AVAILABILITY_MODE_WEAK);
++            request.mutable_task_options()->set_task_uid("cordon-task");
++            for (const auto nodeIdx : tenants.List("/Root/db1")) {
++                auto* cordon = request.add_action_groups()->add_actions()->mutable_cordon_action();
++                cordon->mutable_scope()->set_node_id(runtime.GetNodeId(nodeIdx));
++            }
++            UNIT_ASSERT_VALUES_EQUAL(request.action_groups_size(), 2);
++
++            auto ev = std::make_unique<NCms::TEvCms::TEvCreateMaintenanceTaskRequest>();
++            ev->Record.SetUserSID("test-user");
++            *ev->Record.MutableRequest() = std::move(request);
++            runtime.SendToPipe(MakeCmsID(), sender, ev.release(), 0, GetPipeConfigWithRetries());
++            TAutoPtr<IEventHandle> handle;
++            auto reply = runtime.GrabEdgeEventRethrow<NCms::TEvCms::TEvMaintenanceTaskResponse>(handle, TDuration::Seconds(30));
++            UNIT_ASSERT_C(reply, "No reply to CreateMaintenanceTask");
++            Cerr << "Cordon result: " << reply->Record.ShortDebugString() << Endl;
++            UNIT_ASSERT_VALUES_EQUAL(reply->Record.GetStatus(), Ydb::StatusIds::SUCCESS);
++        }
++
++        checkCounter(2);
++
++        {
++         
+```
+
+**File**: `ydb/core/mind/hive/tx__set_down.cpp` (modified, +3/-3)
+```diff
+@@ -25,8 +25,8 @@ bool TTxSetDown::SetDown(NIceDb::TNiceDb& db) {
+         if (Forward) {
+             auto tenantHive = Self->GetPipeToTenantHive(node);
+             if (tenantHive) {
+-                SideEffects.Callback([source = Source, tablet = *tenantHive, node = NodeId, down = Down] {
+-                    NTabletPipe::SendData(source, tablet, new TEvHive::TEvSetDown(node, down));
++                SideEffects.Callback([source = Source, tablet = *tenantHive, node = NodeId, down = Down, cookie = Cookie] {
++                    NTabletPipe::SendData(source, tablet, new TEvHive::TEvSetDown(node, down), cookie);
+                 });
+             } else {
+                 SideEffects.Send(Source, new TEvHive::TEvSetDownReply(), 0, Cookie);
+@@ -51,7 +51,7 @@ bool TTxSetDown::Execute(TTransactionContext& txc, const TActorContext&) {
+     if (!SetDown(db)) {
+         auto reply = std::make_unique<TEvHive::TEvSetDownReply>();
+         reply->Record.SetStatus(NKikimrProto::ERROR);
+-        SideEffects.Send(Source, reply.release());
++        SideEffects.Send(Source, reply.release(), 0, Cookie);
+     }
+     return true;
+ }
+```
+
+---
+
+### Incident Patch 2: `41a9ab30` (2026-11-30)
+**Commit Message**: Show YDB mutation errors in the Skipper UI and logs (#61302)
+
+**File**: `ydb/apps/bridge_skipper/.agents/skills/ydb-skipper-dev/SKILL.md` (modified, +1/-1)
+```diff
+@@ -102,7 +102,7 @@ These rules describe the C++ controller in `ydb/apps/bridge_skipper`. Preserve t
+ 4. **Connectivity.** Lost requires settled outside reports that all show config-quorum participation without node quorum, and no self report claiming node quorum. Binding reports remain usable for positive participation, self-quorum and survivor-visibility checks, not negative loss claims. This is controller policy, not a freshness guarantee from distconf. Persistently binding reports can prevent automatic detection of silent loss (measurement M1 open). Mutation routing retains the queried URI and requires that receiving endpoint's own valid report to show node quorum for every surviving config-quorum pile. A different endpoint in the same pile, or the forwarded reporter node ID, cannot substitute for that provenance. Known gap: a `NOT_SYNCHRONIZED` pile whose participation is unknown is treated as participating by the decision but is not a required survivor in the receiver check (`domain/mutation.cpp:107`); the server rejects such a partial disconnect, so the cost is delayed failover, not a wrong commit.
+ 5. **Participation and candidates.** Assess `PRIMARY`, `PROMOTED`, `SYNCHRONIZED` and stage-2 `NOT_SYNCHRONIZED`; stage 2 is inferred from `in_config_quorum` in any valid report or from a fresh BSC part (`in_data_quorum` is decoded but unused). Unknown participation yields verdict Unknown and, when nothing is Down, decision UNKNOWN; it does not hold back a batch for other confirmed-Down piles. Keep a primary that is not Down, regardless of its verdict. If it is Down, prefer an eligible `PROMOTED`, then the name-ordered eligible `SYNCHRONIZED` pile. Eligibility is Healthy, or, with no fresh BSC-mode reply from a verified current endpoint anywhere, self quorum (binding report allowed), its own fresh non-truncated fallback reply, and no fallback RED/GREY group part attributed to the candidate by any current responder. A missing own reply blocks eligibility; there is no additional candidate confirmation window. This is an explicit policy assumption, not proof of full disk health; real-cluster qualification (M3) remains open. With BSC available, candidate fallback evidence is not a separate veto. `SUSPENDED` piles get a verdict but never participate; a Lost `SUSPENDED` pile is the first-checked blocker `SUSPENDED_PILE_LOST`.
+ 6. **Scheduling.** Bound every RPC with operation and client deadlines. Schedule state, connectivity and SelfCheck independently; a pending call must not block other observations. An endpoint/method slot remains occupied until its future settles, even after its deadline; there is no actor watchdog. Config validation enforces `state_poll + read_timeout < evidence_ttl` and `selfcheck_op + 2 + round_interval < evidence_ttl`.
+-7. **Guarded mutations.** Persist the pending update before sending; a state-file write failure blocks all dispatch (`STATE_WRITE_FAILED`). At generation G, allow only the identical guarded update or a replacement retaining every pending entry and adding only `DISCONNECTED` targets. Reevaluate before resending; identical retries after an ambiguous result back off exponentially (`mutation client timeout · 2ⁿ`), capped at five minutes. A permitted superset replacement resets resend state and does not inherit that delay. A pre-distconf `NotAppliedHere` result (`UNAVAILABLE`, `PRECONDITION_FAILED`) permits trying another endpoint at once. Never change the pending primary at G or treat matching state as invocation proof. A newer coherent generation resolves the old guard; SUCCESS and ABORTED both raise the high-water mark to G+1. A Rejected result (`BAD_REQUEST`, `UNAUTHORIZED`) retains the durable pending record because earlier attempts may still commit, and stops Auto at that generation in the current process (process-local latch). Restart preserves the same-generation overlay restriction and resends the identical record once. Token files are re-read before updates and after UNAUTHORIZED replies, so ordinary rotation needs no restart. Rotation does not clear a rejected mutation's Auto stop: fix the rejection's cause and restart, or observe a newer generation, retaining the pending overlay restriction. Every other status, including `INTERNAL_ERROR`, is Ambiguous; the server's error text is logged only, never parsed. No guard provides fencing across divergent histories.
++7. **Guarded mutations.** Persist the pending update before sending; a state-file write failure blocks all dispatch (`STATE_WRITE_FAILED`). At generation G, allow only the identical guarded update or a replacement retaining every pending entry and adding only `DISCONNECTED` targets. Reevaluate before resending; identical retries after an ambiguous result back off exponentially (`mutation client timeout · 2ⁿ`), capped at five minutes. A permitted superset replacement resets resend state and does not inherit that delay. A pre-distconf `NotAppliedHere` result (`UNAVAILABLE`, `PRECONDITION_FAILED`) permits tryin
+```
+
+**File**: `ydb/apps/bridge_skipper/docs/monitoring.md` (modified, +3/-2)
+```diff
+@@ -31,14 +31,15 @@ the browser's IANA zone with date-specific DST offsets.
+ | `cards[]` | Canonical JSON/HTML projection in exact-name alphabetical order: state, compact current/last-known assessments, incident, evidence TTL/expiry, endpoint URI references and per-action availability/reasons. |
+ | `mode_text`, `decision_text`, `state_age_text`, `loop_age_text` | Shared initial HTML/live-page wording. Policy consumers use the typed mode, decision and numeric ages. |
+ | `dispatch_refusal`, `auto_activation_text` | A refusal message (or null) when rejected failover blocks sends at the current or last observed generation, and the canonical Auto activation explanation. Observation expiry does not clear the refusal. The headline and Auto dialog explain that enabling Auto cannot bypass this latch; lifecycle-only rejection does not set this global warning. |
++| `operation_message`, `operation_error` | Operator-facing attempt summary and error highlighting. A non-successful RPC shows its status and available issue text alongside the outcome. |
+ | `operation_details` | Shared pending record, latest attempt and next-retry object displayed by both initial HTML and the enhanced page. |
+ | `endpoints[]` | Exact URI/pile identity, state/evidence ages, per-reply SelfCheck mode, truncation, redacted notes/errors. |
+ | `piles[]` | Controller assessments/reasons, confirmation and per-reporter connectivity. A missing assessment does not imply health or non-participation. |
+ | `last_known_piles[]` | Retained raw assessments/connectivity used by cards whose current assessment is absent or Unknown. Current raw records remain in `piles[]`; cards do not clone either raw record. |
+ | `decision` | Kind/reason/blocker and nullable exact guarded failover plan/CLI command. |
+ | `pending_mutation` | Durable expected generation/update/kind/origin plus current-boot uncertainty. Requested states never replace observed card roles. |
+ | `state_write_error`, `save_warning` | Persistence failure and explicit save/restart warning; dispatch stays blocked until persistence succeeds. |
+-| `last_mutation`, `retry_at`, `retry_message` | Latest current-boot send/outcome and guarded Auto retry scheduling. Manual never automatically retries. |
++| `last_mutation`, `retry_at`, `retry_message` | Latest current-boot send/outcome, redacted SDK issues and guarded Auto retry scheduling. Manual never automatically retries. |
+ | `history`, `logs` | Bounded excerpts with cursor, coverage and whole-stream retention metadata; full retained reads are available through their respective routes. The default state/HTML log excerpt is Info+. |
+ 
+ Pending attempt counts and first/last send times remain available until the
+@@ -232,7 +233,7 @@ plans and updates are native JSON objects and an absent plan is JSON null.
+ | `configured_endpoint_ignored` | Warning: `endpoint`, `pile`; the configured pile is absent, inactive or disconnected in the selected view |
+ | `decision` | `kind`, `reason`, `plan`; one info record per change of any of them |
+ | `mutation_sent` | `invocation_id`, `expected_generation`, `endpoint`, `update` |
+-| `mutation_outcome` | `invocation_id`, `expected_generation`, `endpoint`, exact `status`, `outcome`, redacted `issues` |
++| `mutation_outcome` | Info on success, Error otherwise. `invocation_id`, `expected_generation`, `endpoint`, exact `status`, `outcome`, redacted `issues` |
+ | `pending_mutation` | `action` (set/cleared), `expected_generation`, `update` |
+ | `rpc_result` | Debug only: `category=sdk`, `method`, `endpoint`, `sequence`, exact `status`, redacted `issues` |
+ | `state_write_failed`, `mutation_rejected` | Errors with `category` `state_write` and `sdk` |
+```
+
+**File**: `ydb/apps/bridge_skipper/docs/operations.md` (modified, +2/-0)
+```diff
+@@ -366,6 +366,8 @@ All updates remain guarded at their decision generation.
+ | `BAD_REQUEST` or `UNAUTHORIZED` / `REJECTED` | Keep pending: only this invocation was refused before distconf; earlier ambiguous or superseded attempts may still commit. Rejected failover latches all sends at G; rejected lifecycle latches lifecycle sends only, and the retained lifecycle record blocks incompatible failover work. The latch is process-local and resolves at a fresh coherent newer generation. |
+ | `INTERNAL_ERROR`, timeout, transport/client errors or other status / `AMBIGUOUS` | Keep pending. Auto may resend an identical failover no earlier than the mutation client deadline (`mutation_operation_timeout_seconds` + 2 s) after the last send, doubling after each ambiguous outcome up to 5 minutes; `last_mutation.ambiguous_resends` counts them. Manual never retries automatically or applies this backoff; another handoff needs local settlement and a new review. |
+ 
++After Execute, the operation status, history and Logs show the SDK error for a failed RPC. A quorum issue returned with `INTERNAL_ERROR` still has outcome `AMBIGUOUS`. Check the observed generation and pile roles before reviewing another attempt.
++
+ A coherent selected view above pending G clears it automatically. After restart,
+ Auto permits one immediate identical failover resend, subject to a current valid
+ Ready plan; restored Manual still needs a new review. A failed
+```
+
+**File**: `ydb/apps/bridge_skipper/http/page.cpp` (modified, +3/-2)
+```diff
+@@ -530,6 +530,7 @@ constexpr TStringBuf Javascript = R"js(
+         text($('#decision-reason'),state.decision.reason);
+         text($('#pending-status'),state.pending_mutation?state.pending_mutation.message+' '+(state.retry_message||''):'');
+         text($('#operation-status'),state.operation_message||'');
++        $('#operation-status').className=state.operation_error?'error':'metadata';
+         $('#operation-details').hidden=!state.last_mutation&&!state.pending_mutation;
+         text($('#operation-json'),jsonText(state.operation_details));
+         text($('#save-warning'),state.save_warning||'');
+@@ -767,7 +768,7 @@ constexpr TStringBuf Javascript = R"js(
+                 const data=await post('/api/operations',{
+                     plan_id:executing.plan.plan_id,request_id:requestId()
+                 });
+-                status('Request handed off as '+data.operation_id+'. It may still complete.');
++                status('Submitted request '+data.operation_id+'.');
+                 if(stillCurrent()){
+                     text($('#review-status'),'Handed off as '+data.operation_id+'. This is not RPC success or observed completion.');
+                     ++reviewGeneration;
+@@ -1069,7 +1070,7 @@ TString RenderPage(const TSkipperSnapshot& snapshot, TMonotonic now, TInstant wa
+     html << "</p><p class=\"metadata\" id=\"decision-reason\">" << Escape(snapshot.Decision.Reason)
+         << "</p><p id=\"pending-status\" class=\"metadata\">" << (state["pending_mutation"].IsNull() ? TString()
+             : Escape(state["pending_mutation"]["message"].GetString() + " " + state["retry_message"].GetString()))
+-        << "</p><p id=\"operation-status\" class=\"metadata\">" << Escape(state["operation_message"].GetString())
++        << "</p><p id=\"operation-status\" role=\"status\" class=\"" << (state["operation_error"].GetBoolean() ? "error" : "metadata") << "\">" << Escape(state["operation_message"].GetString())
+         << "</p><details id=\"operation-details\"" << (state["last_mutation"].IsNull() && state["pending_mutation"].IsNull() ? " hidden" : "")
+         << "><summary>Exact request and attempt status</summary><pre id=\"operation-json\" class=\"exact-update\">"
+         << Escape(NJson::WriteJson(state["operation_details"], true, true)) << "</pre></details><div class=\"strip-actions\"><span class=\"action-wrap\" id=\"review-failover-action\""
+```
+
+**File**: `ydb/apps/bridge_skipper/http/state_json.cpp` (modified, +10/-0)
+```diff
+@@ -185,6 +185,7 @@ TJson Invocation(const TMutationInvocation& invocation, const TSkipperSnapshot&
+         : Timestamp(invocation.SentAt, snapshot, now, wallNow);
+     result["kind"] = ToString(invocation.Kind);
+     result["origin"] = ToString(invocation.Origin);
++    result["issues"] = Diagnostic(invocation.Issues);
+     result["status"] = invocation.Status ? TJson(*invocation.Status) : Null();
+     result["outcome"] = invocation.Outcome ? TJson(ToString(*invocation.Outcome)) : Null();
+     result["ambiguous_resends"] = invocation.AmbiguousResends;
+@@ -371,6 +372,7 @@ NJson::TJsonValue BuildPresentation(const TSkipperSnapshot& snapshot, TMonotonic
+     result["operation_details"]["last_attempt"] = result["last_mutation"];
+     result["operation_details"]["next_retry_at"] = result["retry_at"];
+     result["operation_message"] = Null();
++    result["operation_error"] = false;
+     if (pending && snapshot.LastMutation && !matchingPendingAttempt) {
+         result["operation_message"] = "Current pending update does not match the latest recorded attempt. See attempt details; earlier requests may still complete.";
+     } else if (snapshot.LastMutation) {
+@@ -395,6 +397,14 @@ NJson::TJsonValue BuildPresentation(const TSkipperSnapshot& snapshot, TMonotonic
+                     message = "Outcome unknown; request may still complete.";
+                     break;
+             }
++            if (*invocation.Outcome != EMutationOutcome::Success && invocation.Status) {
++                TString diagnostic = ToString(invocation.Kind) + " RPC returned " + *invocation.Status;
++                if (!invocation.Issues.empty()) {
++                    diagnostic += ": " + invocation.Issues;
++                }
++                message = diagnostic + " · " + message;
++                result["operation_error"] = true;
++            }
+         }
+         if (observed && observed->Generation > invocation.Plan.ExpectedGeneration) {
+             message += " A newer generation was observed; matching state does not prove this invocation caused the change.";
+```
+
+**File**: `ydb/apps/bridge_skipper/http/ut/http_ut.cpp` (modified, +16/-0)
+```diff
+@@ -259,6 +259,22 @@ Y_UNIT_TEST_SUITE(TReadOnlyHttp) {
+         }
+     }
+ 
++    Y_UNIT_TEST(QuorumIssueIsVisibleAlongsideAmbiguousOutcome) {
++        auto snapshot = Full();
++        snapshot.LastMutation->Status = "INTERNAL_ERROR";
++        snapshot.LastMutation->Outcome = EMutationOutcome::Ambiguous;
++        snapshot.LastMutation->Issues = "No quorum for pile <b>";
++        const auto now = TMonotonic::Seconds(100);
++        const auto wall = TInstant::Seconds(100);
++        const auto state = BuildPresentation(snapshot, now, wall);
++        UNIT_ASSERT(state["operation_error"].GetBoolean());
++        const auto& message = state["operation_message"].GetString();
++        UNIT_ASSERT_STRING_CONTAINS(message, "INTERNAL_ERROR: No quorum for pile <b>");
++        UNIT_ASSERT_STRING_CONTAINS(message, "may still complete");
++        const auto page = RenderPage(snapshot, now, wall);
++        UNIT_ASSERT_VALUES_EQUAL(ElementText(page, "id=\"operation-status\" role=\"status\" class=\"error\">"), message);
++    }
++
+     Y_UNIT_TEST(CurrentBootUnsentPendingDoesNotInventARestartDispatch) {
+         auto snapshot = Full();
+         snapshot.LastMutation.reset();
+```
+
+**File**: `ydb/apps/bridge_skipper/runtime/diagnostics.cpp` (modified, +9/-0)
+```diff
+@@ -99,6 +99,12 @@ TString LogSummary(const TString& message) {
+             summary += part.GetString();
+         }
+     }
++    if (structured["event"].GetString() == "mutation_outcome" && structured["status"].GetString() != "SUCCESS") {
++        summary += " · " + structured["status"].GetString();
++        if (!structured["issues"].GetString().empty()) {
++            summary += ": " + structured["issues"].GetString();
++        }
++    }
+     return summary;
+ }
+ 
+@@ -137,6 +143,9 @@ TString HistorySummary(const NJson::TJsonValue& row) {
+         summary = "Requested " + (row["kind"].IsString() ? row["kind"].GetString() : TString("operation"));
+     } else if (type == "operation_outcome") {
+         summary = row["outcome"].IsString() ? row["outcome"].GetString() : TString("Request outcome");
++        if (!row["issues"].GetString().empty() && row["outcome"].GetString() != "SUCCESS") {
++            summary += " · " + row["issues"].GetString();
++        }
+     } else if (type == "view") {
+         summary = "Observed state";
+     } else {
+```
+
+**File**: `ydb/apps/bridge_skipper/runtime/skipper.cpp` (modified, +4/-1)
+```diff
+@@ -1006,16 +1006,19 @@ class TSkipperActor final : public NActors::TActorBootstrapped<TSkipperActor> {
+         if (LastMutation && LastMutation->Id == sequence) {
+             LastMutation->SentAt = result.Rpc.SentAt;
+             LastMutation->Status = result.Rpc.Status;
++            LastMutation->Issues = result.Rpc.Issues;
+             LastMutation->Outcome = outcome;
+         }
+-        YDB_LOG_INFO_CTX_COMP(*NActors::TlsActivationContext, SkipperLogComponent, "Mutation completed",
++        const auto priority = outcome == EMutationOutcome::Success ? NActors::NLog::PRI_INFO : NActors::NLog::PRI_ERROR;
++        YDB_LOG_CTX_COMP(*NActors::TlsActivationContext, priority, SkipperLogComponent, "Mutation completed",
+             {"event", "mutation_outcome"}, {"invocation_id", sequence},
+             {"expected_generation", plan.ExpectedGeneration}, {"endpoint", plan.Endpoint},
+             {"status", result.Rpc.Status}, {"outcome", ToString(outcome)}, {"issues", result.Rpc.Issues});
+         const auto id = BootId + ":operation:" + ::ToString(sequence);
+         auto operation = Options.Diagnostics->ReadOperation(id).value_or(PlanJson(plan));
+         operation["status"] = result.Rpc.Status;
+         operation["outcome"] = ToString(outcome);
++        operation["issues"] = result.Rpc.Issues;
+         operation["finished_at"] = NActors::TActivationContext::Now().ToString();
+         operation["may_still_complete"] = outcome == EMutationOutcome::Ambiguous;
+         Options.Diagnostics->Operation(id, operation, false);
+```
+
+---
+
+### Incident Patch 3: `be354e5e` (2026-11-30)
+**Commit Message**: EXT-2702 Fix maintenance status being reset (#61023)
+
+**File**: `ydb/core/cms/sentinel.cpp` (modified, +14/-2)
+```diff
+@@ -191,7 +191,8 @@ EPDiskStatus TPDiskStatusComputer::Compute(EPDiskStatus current, TString& reason
+ }
+ 
+ EMaintenanceStatus::E TPDiskStatusComputer::ComputeMaintenanceStatus(EMaintenanceStatus::E current) const {
+-    if (current == EMaintenanceStatus::NOT_SET) {
++    // NOT_SET status to set means that CMS does not manage the maintenance status
++    if (current == EMaintenanceStatus::NOT_SET || MaintenanceStatus == EMaintenanceStatus::NOT_SET) {
+         return current;
+     }
+ 
+@@ -238,6 +239,17 @@ void TPDiskStatusComputer::SetMaintenanceStatus(EMaintenanceStatus::E status) {
+     MaintenanceStatus = status;
+ }
+ 
++void TPDiskStatusComputer::ResetMaintenanceStatus(bool managed) {
++    // CMS manages the maintenance status only if that is what VDisks are evicted with. Otherwise it leaves the status
++    // as is, but still withdraws the request it made before the eviction mode was changed.
++    const bool requested = MaintenanceStatus == EMaintenanceStatus::LONG_TERM_MAINTENANCE_PLANNED;
++    if (managed || requested) {
++        MaintenanceStatus = EMaintenanceStatus::NO_REQUEST;
++    } else {
++        MaintenanceStatus = EMaintenanceStatus::NOT_SET;
++    }
++}
++
+ /// TPDiskStatus
+ 
+ TPDiskStatus::TPDiskStatus(
+@@ -1222,7 +1234,7 @@ class TSentinel: public TActorBootstrapped<TSentinel> {
+             bool hasGoodState = NKikimrBlobStorage::TPDiskState::Normal == info.GetState();
+ 
+             info.ResetForcedStatus();
+-            info.SetMaintenanceStatus(EMaintenanceStatus::NO_REQUEST);
++            info.ResetMaintenanceStatus(Config.EvictVDisksStatus == EEvictVDisksStatus::Maintenance);
+ 
+             if (it->second.HasFaultyMarker()) {
+                 switch (Config.EvictVDisksStatus) {
+```
+
+**File**: `ydb/core/cms/sentinel_impl.h` (modified, +1/-0)
+```diff
+@@ -41,6 +41,7 @@ class TPDiskStatusComputer {
+     bool IsInitialDeploymentGracePeriod() const;
+ 
+     void SetMaintenanceStatus(EMaintenanceStatus::E status);
++    void ResetMaintenanceStatus(bool managed);
+ 
+ private:
+     const ui32& DefaultStateLimit;
+```
+
+**File**: `ydb/core/cms/sentinel_ut.cpp` (modified, +115/-0)
+```diff
+@@ -1330,6 +1330,121 @@ Y_UNIT_TEST_SUITE(TSentinelTests) {
+         logObserverHolder.Remove();
+         UNIT_ASSERT_C(maintenanceOnlyReasonSeen, "Maintenance-only status changes must have a meaningful reason");
+     }
++
++    // CMS does not manage the maintenance status unless that is what VDisks are evicted with
++    void CheckMaintenanceStatusIsNotManaged(NKikimrCms::TCmsConfig::TSentinelConfig::EEvictVDisksStatus evictVDisksStatus) {
++        NKikimrCms::TCmsConfig cmsConfig;
++        cmsConfig.MutableSentinelConfig()->SetEvictVDisksStatus(evictVDisksStatus);
++        TTestEnv env(8, 4, cmsConfig);
++
++        // maintenance is requested directly in BSC
++        const TPDiskID id1 = env.PDiskId(0, 0);
++        const TPDiskID id2 = env.PDiskId(1, 0);
++        env.SetBscMaintenanceStatus(id1, EMaintenanceStatus::LONG_TERM_MAINTENANCE_PLANNED);
++        env.SetBscMaintenanceStatus(id2, EMaintenanceStatus::NO_NEW_VDISKS);
++
++        ui32 driveStatusUpdates = 0;
++        auto observerHolder = env.AddObserver<TEvBlobStorage::TEvControllerConfigRequest>([&](TEvBlobStorage::TEvControllerConfigRequest::TPtr& event) {
++            if (event->Sender != env.GetSentinelActor()) {
++                return;
++            }
++            for (const auto& command : event->Get()->Record.GetRequest().GetCommand()) {
++                if (!command.HasUpdateDriveStatus()) {
 +                    continue;
 +                }
-                 Self->LongIncrementalRestoreOps[opId] = op;
-+                Self->PersistedIncrementalRestoreOps[ui64(txId)] = TPathId(
-+                    op.GetBackupCollectionPathId().GetOwnerId(), op.GetBackupCollectionPathId().GetLocalId());
- 
-                 if (op.HasBackupCollectionPathId()) {
-                     // Skip path-state re-locking for terminal restores: leaving paths in
-@@ -6301,11 +6314,15 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-                 ui64 waitTxId = irow.GetValueOrDefault<Schema::IncrementalRestoreItem::WaitTxId>(0);
-                 ui64 srcTableLocal = irow.GetValueOrDefault<Schema::IncrementalRestoreItem::SrcTablePathId>(0);
- 
-+                Self->PersistedIncrementalRestoreItems[originalOpId].insert(itemSeq);
-                 auto stateIt = Self->IncrementalRestoreStates.find(originalOpId);
-                 if (stateIt == Self->IncrementalRestoreStates.end()) {
--                    // Orphan row (state already forgotten / cleaned up). Drop.
--                    db.Table<Schema::IncrementalRestoreItem>()
--                        .Key(originalOpId, itemSeq).Delete();
-+                    // A legacy orphan may still have a live child. Keep its
-+                    // durable association so another reboot cannot mistake the
-+                    // parent for abandoned work after losing this evidence.
-+                    if (waitTxId == 0 || !Self->Operations.contains(TTxId(waitTxId))) {
-+                        Self->PersistRemoveIncrementalRestoreItem(db, originalOpId, itemSeq);
-+                    }
-                     if (!irow.Next()) return false;
-                     continue;
-                 }
-@@ -6329,8 +6346,7 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-                     Self->TxIdToIncrementalRestore[TTxId(waitTxId)] = originalOpId;
-                 } else {
-                     // Sub-op didn't survive reboot. Drop; re-entry will re-enqueue.
--                    db.Table<Schema::IncrementalRestoreItem>()
--                        .Key(originalOpId, itemSeq).Delete();
-+                    Self->PersistRemoveIncrementalRestoreItem(db, originalOpId, itemSeq);
-                 }
- 
-                 if (!irow.Next()) return false;
-@@ -6669,6 +6685,172 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-         return true;
-     }
- 
-+    // Validate before rebuilding any path locks. Removing the obsolete header,
-+    // rather than just skipping a bad path, also makes the repaired database safe
-+    // for readers which do not have this recovery check.
-+  
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard__operation_drop_backup_collection.cpp` (modified, +29/-115)
-```diff
-@@ -131,57 +131,43 @@ TTxTransaction CreateTableDropTransaction(const TPath& tablePath) {
-     return tableDropTx;
- }
- 
--// TODO: replace UGLY scan
- void CleanupIncrementalRestoreState(const TPathId& backupCollectionPathId, TOperationContext& context, NIceDb::TNiceDb& db) {
--    YDB_LOG_INFO_CTX(context.Ctx, "CleanupIncrementalRestoreState for backup collection",
--        {"pathId", backupCollectionPathId},
--        {"schemeshard", context.SS->TabletID()},
--    );
--
--    TVector<ui64> statesToCleanup;
--
--    for (auto it = context.SS->IncrementalRestoreStates.begin(); it != context.SS->IncrementalRestoreStates.end(); ++it) {
--        if (it->second.BackupCollectionPathId == backupCollectionPathId) {
--            statesToCleanup.push_back(it->first);
-+    THashSet<ui64> operationsToCleanup;
-+    for (const auto& [opId, state] : context.SS->IncrementalRestoreStates) {
-+        if (state.BackupCollectionPathId == backupCollectionPathId) {
-+            operationsToCleanup.insert(opId);
-         }
-     }
- 
--    for (const auto& stateId : statesToCleanup) {
--        // Prefix-scan per opId, then delete tracked + untracked rows for that op.
--        // The state-tracked CleanupIncrementalRestoreItems only deletes rows whose
--        // seq is in the in-memory PendingItems/InFlightItems set; without the
--        // prefix scan, rows that slipped tracking (e.g. mid-flight reboot, partial
--        // rehydration) linger on disk until the next reboot self-heals them.
--        auto irow = db.Table<Schema::IncrementalRestoreItem>().Range(stateId).Select();
--        if (irow.IsReady()) {
--            while (!irow.EndOfSet()) {
--                const ui32 itemSeq = irow.GetValue<Schema::IncrementalRestoreItem::ItemSeq>();
--                db.Table<Schema::IncrementalRestoreItem>().Key(stateId, itemSeq).Delete();
--                if (!irow.Next()) {
--                    break;
--                }
--            }
-+    // Include retained history and legacy headers without a state. This
-+    // inventory survives finalization and is rebuilt from durable rows on init.
-+    for (const auto& [opId, collectionPathId] : context.SS->PersistedIncrementalRestoreOps) {
-+        if (collectionPathId == backupCollectionPathId) {
-+            operationsToCleanup.insert(opId);
-         }
--
--        auto* state = context.SS->IncrementalRestoreStates.FindPtr(stateId);
--        context.SS->CleanupIncrementalRestoreItems(stateId, db, state);
--        context.SS->IncrementalRestoreStates.erase(stateId);
--        db.Table<Schema::IncrementalRestoreState>().Key(stateId).Delete();
-     }
- 
--    for (auto opIt = context.SS->IncrementalRestoreOperationToState.begin();
--         opIt != context.SS->IncrementalRestoreOperationToState.end();) {
--        if (std::find(statesToCleanup.begin(), statesToCleanup.end(), opIt->second) != statesToCleanup.end()) {
--            auto toErase = opIt;
--            ++opIt;
-+    for (ui64 opId : operationsToCleanup) {
-+        context.SS->CleanupIncrementalRestoreItems(opId, db,
-+            context.SS->IncrementalRestoreStates.FindPtr(opId));
-+        context.SS->IncrementalRestoreStates.erase(opId);
-+        context.SS->LongIncrementalRestoreOps.erase(TOperationId(opId, 0));
-+        db.Table<Schema::IncrementalRestoreState>().Key(opId).Delete();
-+        context.SS->PersistRemoveLongIncrementalRestoreOp(db, opId);
++                ++driveStatusUpdates;
++                UNIT_ASSERT_VALUES_EQUAL_C(command.GetUpdateDriveStatus().GetMaintenanceStatus(), EMaintenanceStatus::NOT_SET,
++                    "Sentinel must not touch the maintenance status it does not manage");
++            }
++        });
++
++        // Sentinel learns the maintenance status of a PDisk upon discovering the PDisk; that was when it used to
++        // reset the status
++        env.RestartSentinel();
++        env.SetPDiskState({id1}, NKikimrBlobStorage::TPDiskState::Normal);
++        env.SimulateSleep(TDuration::Seconds(1));
++        UNIT_ASSERT_VALUES_EQUAL(driveStatusUpdates, 0);
++
++        // drive status is changed without touching the maintenance status
++        env.SetPDiskState({id1}, ErrorStates[0], EPDiskStatus::INACTIVE);
++        env.SetPDiskState({id2}, ErrorStates[0], EPDiskStatus::INACTIVE);
++        UNIT_ASSERT(driveStatusUpdates > 0);
++
++        // and so it is with the faulty marker
++        env.SetNodeFaulty(id1.NodeId, true);
++        env.SetNodeFaulty(id2.NodeId, true);
++        env.SetPDiskState({id1}, ErrorStates[0]);
++        env.SimulateSleep(TDuration::Seconds(1));
++
++        observerHolder.Remove();
 +    }
-+    for (auto it = context.SS->IncrementalRestoreOperationToState.begin();
-+         it != context.SS->IncrementalRestoreOperationToState.end();) {
-+        if (operationsToCleanup.contains(it->second)) {
-+            const auto toErase = it++;
-             context.SS->IncrementalRestoreOperationToState.erase(toErase);
-         } else {
--            ++opIt;
-+            ++it;
-         }
-     }
- 
--    YDB_LOG_INFO_CTX(context.Ctx, "CleanupIncrementalRestoreState: Cleaned up incremental restore states",
--        {"count", statesToCleanup.size()},
-+    YDB_LOG_INFO_CTX(context.Ctx, "CleanupIncrementalRestoreState: removed incremental restore operations",
-+        {"count", operationsToCleanup.size()},
-+        {"pathId", backupCollectionPathId},
-         {"schemeshard", context.SS->TabletID()},
-     );
- }
-@@ -221,14 +207,15 @@ class TPropose : public TSubOperationState {
- 
-         NIceDb::TNiceDb db(context.GetDB());
- 
-+        // Exact-key deletes cannot page-fault. Cleanup and the collection drop
-+        // commit together without reads in this non-retryable callback.
-+        CleanupIncrementalRestoreState(pathId, context, db);
 +
-         Y_ABORT_UNLESS(!pathPtr->Dropped());
-         pathPtr->SetDropped(step, OperationId.GetTxId());
-         context.SS->PersistDropStep(db, pathId, step, OperationId);
-         context.SS->PersistRemoveBackupCollection(db, pathId);
- 
--        // Clean up incremental restore state for this backup collection
--        CleanupIncrementalRestoreState(pathId, context, db);
--
-         auto domainInfo = context.SS->ResolveDomainInfo(pathId);
-         domainInfo->DecPaths
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_impl.cpp` (modified, +7/-0)
-```diff
-@@ -5399,6 +5399,13 @@ void TSchemeShard::PersistLongIncrementalRestoreOp(NIceDb::TNiceDb& db, const NK
-         .Key(op.GetTxId())
-         .Update(
-             NIceDb::TUpdate<Schema::IncrementalRestoreOperations::Operation>(data));
-+    PersistedIncrementalRestoreOps[op.GetTxId()] = TPathId(
-+        op.GetBackupCollectionPathId().GetOwnerId(), op.GetBackupCollectionPathId().GetLocalId());
-+}
++    Y_UNIT_TEST(MaintenanceStatusNotManaged) {
++        CheckMaintenanceStatusIsNotManaged(NKikimrCms::TCmsConfig::TSentinelConfig::FAULTY);
++        CheckMaintenanceStatusIsNotManaged(NKikimrCms::TCmsConfig::TSentinelConfig::DISABLED);
++    }
 +
-+void TSchemeShard::PersistRemoveLongIncrementalRestoreOp(NIceDb::TNiceDb& db, ui64 operationId) {
-+    db.Table<Schema::IncrementalRestoreOperations>().Key(operationId).Delete();
-+    PersistedIncrementalRestoreOps.erase(operationId);
- }
- 
- TTabletId TSchemeShard::GetGlobalHive() const {
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_impl.h` (modified, +9/-0)
-```diff
-@@ -363,6 +363,12 @@ class TSchemeShard
-     struct TTxDatabaseFreezeDone;
-     THashMap<TPathId, TPathDbRef> OwnDbRefs; // path's own type info record ref
-     THashMap<TOperationId, NKikimrSchemeOp::TLongIncrementalRestoreOp> LongIncrementalRestoreOps;
-+    // Inventory of durable rows, independent of active restore bookkeeping.
-+    // Completed headers remain until FORGET/DROP; legacy items may have no state.
-+    // Rebuilt on init and maintained by the persistence helpers below, so DROP
-+    // can remove all owned records without reads in its plan callback.
-+    THashMap<ui64, TPathId> PersistedIncrementalRestoreOps;
-+    THashMap<ui64, THashSet<ui32>> PersistedIncrementalRestoreItems;
- 
-     // Simplified state tracking for sequential incremental restore
- 
-@@ -1097,6 +1103,9 @@ class TSchemeShard
-     void PersistRemoveTestShardSet(NIceDb::TNiceDb& db, TPathId pathId);
- 
-     void PersistLongIncrementalRestoreOp(NIceDb::TNiceDb& db, const NKikimrSchemeOp::TLongIncrementalRestoreOp& op);
-+    void PersistRemoveLongIncrementalRestoreOp(NIceDb::TNiceDb& db, ui64 operationId);
-+    void PersistIncrementalRestoreItem(NIceDb::TNiceDb& db, ui64 operationId, const TIncrementalRestoreState::TItem& item);
-+    void PersistRemoveIncrementalRestoreItem(NIceDb::TNiceDb& db, ui64 operationId, ui32 itemSeq);
- 
-     // Secret
-     void PersistSecret(NIceDb::TNiceDb& db, TPathId pathId, const TSecretInfo& secretInfo);
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_incremental_restore_scan.cpp` (modified, +36/-33)
-```diff
-@@ -383,12 +383,7 @@ class TSchemeShard::TTxProgressIncrementalRestore : public NTabletFlatExecutor::
- 
-             if (isPathA) {
-                 const auto& tableOp = tableOpIt->second;
--                const size_t recordedShards =
--                    tableOp.CompletedShards.size() + tableOp.FailedShards.size();
--                const bool allShardsReported = recordedShards >= tableOp.ExpectedShards.size()
--                    && !tableOp.ExpectedShards.empty();
--
--                if (!allShardsReported) {
-+                if (!tableOp.AllShardsComplete()) {
-                     stillInProgress.insert(opId);
-                     continue;
-                 }
-@@ -420,8 +415,7 @@ class TSchemeShard::TTxProgressIncrementalRestore : public NTabletFlatExecutor::
-                     const ui32 itemSeq = seqIt->second;
-                     state.WaitTxIdToItemSeq.erase(seqIt);
-                     state.InFlightItems.erase(itemSeq);
--                    db.Table<Schema::IncrementalRestoreItem>()
--                        .Key(OperationId, itemSeq).Delete();
-+                    Self->PersistRemoveIncrementalRestoreItem(db, OperationId, itemSeq);
-                 }
-                 // Keep dispatch state alive for failed sub-ops so retry can re-issue requests.
-                 if (!failed) {
-@@ -441,7 +435,7 @@ class TSchemeShard::TTxProgressIncrementalRestore : public NTabletFlatExecutor::
-                             const auto& tableOp = tableOpIt->second;
-                             const size_t recordedShards =
-                                 tableOp.CompletedShards.size() + tableOp.FailedShards.size();
--                            if (recordedShards < tableOp.ExpectedShards.size()) {
-+                            if (!tableOp.ExpectedShards.empty() && !tableOp.AllShardsComplete()) {
-                                 YDB_LOG_WARN_CTX(ctx, "Sub-op exited Operations with incomplete shard results recorded; treating as failure",
-                                     {"opId", opId},
-                                     {"recordedShards", recordedShards},
-@@ -473,8 +467,7 @@ class TSchemeShard::TTxProgressIncrementalRestore : public NTabletFlatExecutor::
-                         const ui32 itemSeq = seqIt->second;
-                         state.WaitTxIdToItemSeq.erase(seqIt);
-                         state.InFlightItems.erase(itemSeq);
--                        db.Table<Schema::IncrementalRestoreItem>()
--                            .Key(OperationId, itemSeq).Delete();
-+                        Self->PersistRemoveIncrementalRestoreItem(db, OperationId, itemSeq);
-                     }
-                     Self->TxIdToIncrementalRestore.erase(txId);
-                 }
-@@ -1452,13 +1445,7 @@ void TSchemeShard::EnqueueIncrementalRestoreItem(
-     item.WaitTxId = ui64(InvalidTxId);
-     item.PendingRequest = request.Release();
- 
--    db.Table<Schema::IncrementalRestoreItem>()
--        .Key(originalOpId, item.ItemSeq)
--        .Update(
--            NIceDb::TUpdate<Schema::IncrementalRestoreItem::ItemKind>(static_cast<ui32>(kind)),
--            NIceDb::TUpdate<Schema::IncrementalRestoreItem::TablePathId>(tablePathId.LocalPathId),
--            NIceDb::TUpdate<Schema::IncrementalRestoreItem::WaitTxId>(ui64(InvalidTxId)),
--            NIceDb::TUpdate<Schema::IncrementalRestoreItem::SrcTablePathId>(srcTablePathId.LocalPathId));
-+    PersistIncrementalRestoreItem(db, originalOpId, item);
- 
-     state.PendingItems.push_back(std::move(item));
- 
-@@ -1474,24 +1461,42 @@ void TSchemeShard::EnqueueIncrementalRestoreItem(
-         originalOpId);
- }
- 
-+void TSchemeShard::PersistIncrementalRestoreItem(
-+    NIceDb::TNiceDb& db, ui64 operationId, const TIncrementalRestoreState::TItem& item)
-+{
-+    db.Table<Schema::IncrementalRestoreItem>()
-+        .Key(operationId, item.ItemSeq)
-+        .Update(
-+            NIceDb::TUpdate<Schema::IncrementalRestoreItem::ItemKind>(static_cast<ui32>(item.Kind)),
-+            NIceDb::TUpdate<Schema::IncrementalRestoreItem::TablePathId>(item.TablePathId.LocalPathId),
-+            NIceDb::TUpdate<Schema::IncrementalRestoreItem::WaitTxId>(item.WaitTxId),
-+            NIceDb::TUpdate<Schema::IncrementalRestoreItem::SrcTablePathId>(item.SrcTablePathId.LocalPathId));
-+    PersistedIncrementalRestoreItems[operationId].insert(item.ItemSeq);
-+}
-+
-+void TSchemeShard::PersistRemoveIncrementalRestoreItem(NIceDb::TNiceDb& db, ui64 operationId, ui32 itemSeq) {
-+    db.Table<Schema::IncrementalRestoreItem>().Key(operationId, itemSeq).Delete();
-+    auto it = PersistedIncrementalRestoreItems.find(operationId);
-+    if (it != PersistedIncrementalRestoreItems.end()) {
-+        it->second.erase(itemSeq);
-+        if (it->second.empty()) {
-+            PersistedIncrementalRestoreItems.erase(it);
++    // at least one request has been made, and all of them are for the status expected
++    void CheckMaintenanceRequested(const TVector<EMaintenanceStatus::E>& requested, EMaintenanceStatus::E expected) {
++        UNIT_ASSERT_C(!requested.empty(), "Maintenance status " << expected << " has not been requested");
++        for (const auto status : requested) {
++            UNIT_ASSERT_VALUES_EQUAL(status, expected);
 +        }
 +    }
-+}
 +
- void TSchemeShard::CleanupIncrementalRestoreItems(
-     ui64 originalOpId,
-     NIceDb::TNiceDb& db,
-     TIncrementalRestoreState* state)
- {
--    THashSet<ui32> knownSeqs;
--    if (state) {
--        for 
++    Y_UNIT_TEST(MaintenanceStatusResetAfterRestart) {
++        NKikimrCms::TCmsConfig cmsConfig;
++        cmsConfig.MutableSentinelConfig()->SetEvictVDisksStatus(NKikimrCms::TCmsConfig::TSentinelConfig::MAINTENANCE);
++        TTestEnv env(8, 4, cmsConfig);
++
++        const TPDiskID id = env.PDiskId(0, 0);
++
++        TVector<EMaintenanceStatus::E> requested;
++        auto observerHolder = env.ObserveMaintenanceRequests(id, requested);
++
++        // BSC has the status while the node has no marker: either someone else has set it, or CMS was restarted before
++        // it withdrew its own request. CMS manages the status when VDisks are evicted with it, so the status is reset
++        // in both cases.
++        env.SetBscMaintenanceStatus(id, EMaintenanceStatus::LONG_TERM_MAINTENANCE_PLANNED);
++        env.RestartSentinel();
++        env.SetPDiskState({id}, NKikimrBlobStorage::TPDiskState::Normal);
++        env.SimulateSleep(TDuration::Seconds(1));
++        CheckMaintenanceRequested(requested, EMaintenanceStatus::NO_REQUEST);
++
++        observerHolder.Remove();
++    }
++
++    Y_UNIT_TEST(MaintenanceStatusWithdrawnIfEvictionModeChanged) {
++        NKikimrCms::TCmsConfig cmsConfig;
++        cmsConfig.MutableSentinelConfig()->SetEvictVDisksStatus(NKikimrCms::TCmsConfig::TSentinelConfig::MAINTENANCE);
++        TTestEnv env(8, 4, cmsConfig);
++
++        const TPDiskID id = env.PDiskId(0, 0);
++
++        TVector<EMaintenanceStatus::E> requested;
++        auto observerHolder = env.ObserveMaintenanceRequests(id, requested);
++
++        // CMS requests maintenance for the PDisks of the node with the faulty marker
++        env.SetNodeFaulty(id.NodeId, true);
++     
 ```
 
-**File**: `ydb/core/tx/schemeshard/schemeshard_info_types.h` (modified, +10/-2)
+**File**: `ydb/core/cms/sentinel_ut_helpers.h` (modified, +54/-2)
 ```diff
-@@ -4423,8 +4423,16 @@ struct TIncrementalRestoreState {
-         explicit TTableOperationState(const TOperationId& opId) : OperationId(opId) {}
+@@ -65,12 +65,64 @@ class TTestEnv: public TCmsTestEnv {
  
-         bool AllShardsComplete() const {
--            return CompletedShards.size() + FailedShards.size() == ExpectedShards.size() &&
--                    !ExpectedShards.empty();
-+            if (ExpectedShards.empty()) {
-+                return false;
+     void WaitForSentinelBoot() {
+         TDispatchOptions options;
+-        options.FinalEvents.emplace_back(TEvSentinel::TEvConfigUpdated::EventType);
+-        options.FinalEvents.emplace_back(TEvSentinel::TEvStateUpdated::EventType);
++        options.FinalEvents.emplace_back([this](IEventHandle& ev) {
++            return ev.GetRecipientRewrite() == Sentinel
++                && ev.GetTypeRewrite() == TEvSentinel::TEvConfigUpdated::EventType;
++        });
++        options.FinalEvents.emplace_back([this](IEventHandle& ev) {
++            return ev.GetRecipientRewrite() == Sentinel
++                && ev.GetTypeRewrite() == TEvSentinel::TEvStateUpdated::EventType;
++        });
+         UNIT_ASSERT(DispatchEvents(options));
+     }
+ 
+ public:
++    void RestartSentinel() {
++        Send(new IEventHandle(Sentinel, TActorId(), new TEvents::TEvPoisonPill));
++        WaitFor("Sentinel termination", [this] { return !FindActor(Sentinel); }, TDuration::Seconds(1));
++        EnableScheduleForActor(Sentinel, false);
++
++        Sentinel = Register(CreateSentinel(State));
++        EnableScheduleForActor(Sentinel, true);
++        WaitForSentinelBoot();
++    }
++
++    void SetEvictVDisksStatus(EEvictVDisksStatus status) {
++        State->Config.SentinelConfig.EvictVDisksStatus = status;
++    }
++
++    void SetBscMaintenanceStatus(const TPDiskID& id, EMaintenanceStatus::E status) {
++        TGuard<TMutex> guard(TFakeNodeWhiteboardService::Mutex);
++        auto* config = TFakeNodeWhiteboardService::Config.MutableResponse()->MutableStatus(0)->MutableBaseConfig();
++        for (auto& pdisk : *config->MutablePDisk()) {
++            if (pdisk.GetNodeId() == id.NodeId && pdisk.GetPDiskId() == id.DiskId) {
++                pdisk.SetMaintenanceStatus(status);
++                return;
 +            }
-+            // Unexpected or overlapping replies cannot replace a missing expected shard.
-+            for (const auto& shard : ExpectedShards) {
-+                if (!CompletedShards.contains(shard) && !FailedShards.contains(shard)) {
-+                    return false;
++        }
++        UNIT_FAIL("Target PDisk is missing from BSC config");
++    }
++
++    // collects maintenance statuses Sentinel asks BSC to set for the PDisk
++    auto ObserveMaintenanceRequests(const TPDiskID& id, TVector<EMaintenanceStatus::E>& requested) {
++        return AddObserver<TEvBlobStorage::TEvControllerConfigRequest>([this, id, &requested](TEvBlobStorage::TEvControllerConfigRequest::TPtr& event) {
++            if (event->Sender != Sentinel) {
++                return;
++            }
++            for (const auto& command : event->Get()->Record.GetRequest().GetCommand()) {
++                if (!command.HasUpdateDriveStatus()) {
++                    continue;
++                }
++                const auto& update = command.GetUpdateDriveStatus();
++                if (update.GetHostKey().GetNodeId() == id.NodeId
++                        && update.GetPDiskId() == id.DiskId
++                        && update.GetMaintenanceStatus() != EMaintenanceStatus::NOT_SET) {
++                    requested.push_back(update.GetMaintenanceStatus());
 +                }
 +            }
-+            return true;
-         }
- 
-         bool HasFailures() const {
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_restore_incremental__forget.cpp` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ struct TSchemeShard::TIncrementalRestore::TTxForget: public NTabletFlatExecutor:
-         );
- 
-         // Clean up IncrementalRestoreOperations table
--        db.Table<Schema::IncrementalRestoreOperations>().Key(restoreId).Delete();
-+        Self->PersistRemoveLongIncrementalRestoreOp(db, restoreId);
-         YDB_LOG_INFO(GetLogPrefix() << "Cleaned up IncrementalRestoreOperations for operation",
-             {"restoreId", restoreId},
-         );
-```
-
-**File**: `ydb/core/tx/schemeshard/ut_incremental_restore_reboots/ut_incremental_restore_reboots.cpp` (modified, +2/-0)
-```diff
-@@ -81,6 +81,8 @@ Y_UNIT_TEST_SUITE(TIncrementalRestoreWithRebootsTests) {
-             UNIT_ASSERT_C(!ss->FindTx(TOperationId(TTxId(rejectedId), 0)),
-                 "Rejected proposal left an orphan TxState");
-             UNIT_ASSERT(!ss->LongIncrementalRestoreOps.contains(TOperationId(TTxId(rejectedId), 0)));
-+            UNIT_ASSERT(!ss->PersistedIncrementalRestoreOps.contains(rejectedId));
-+            UNIT_ASSERT(!ss->PersistedIncrementalRestoreItems.contains(rejectedId));
-             return true;
-         });
-     }
-```
-
----
-
-### Incident Patch 2: `ec786cbf` (2026-11-23)
-**Commit Message**: YDBBUGS-1040 Retry transient S3 failures in backup compatibility tests (#60587)
-
-**File**: `ydb/tests/compatibility/s3_backups/test_export_import_s3.py` (modified, +6/-0)
-```diff
-@@ -18,6 +18,10 @@
- from ydb.topic import TopicClient
- 
- 
-+# Allow the server to retry transient requests to the S3 mock.
-+S3_REQUEST_RETRIES = 10
-+
-+
- class TestExportImportS3(MixedClusterFixture):
-     class SchemeObject(Enum):
-         TABLE = 0
-@@ -48,6 +52,7 @@ def setup(self):
-             .with_access_key(s3_access_key)
-             .with_secret_key(s3_secret_key)
-             .with_bucket(s3_bucket)
-+            .with_number_of_retries(S3_REQUEST_RETRIES)
-         )
- 
-         extra_feature_flags = ["enable_export_auto_dropping"]
-@@ -222,6 +227,7 @@ def _import_check(self, scheme_objects=[scheme_object.name for scheme_object in
-             .with_access_key(s3_access_key)
-             .with_secret_key(s3_secret_key)
-             .with_bucket(s3_bucket)
-+            .with_number_of_retries(S3_REQUEST_RETRIES)
-         )
-         for num in range(1, 6):
-             if "TABLE" in scheme_objects:
-```
-
----
-
-### Incident Patch 3: `38caa072` (2026-11-23)
-**Commit Message**: [Disable PG] Gate built-in PostgreSQL types and expressions in KQP SQL (#60314)
-
-**File**: `ydb/core/kqp/common/pg_policy/pg_policy.cpp` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+#include "pg_policy.h"
-+
-+#include <yql/essentials/core/services/yql_transform_pipeline.h>
-+#include <yql/essentials/core/type_ann/type_ann_expr.h>
-+#include <yql/essentials/core/yql_expr_optimize.h>
-+
-+#include <util/generic/hash_set.h>
-+
-+namespace NKikimr::NKqp {
-+namespace {
-+
-+class TPgTypeVisitor: public NYql::TDefaultTypeAnnotationVisitor {
-+public:
-+    bool ContainsPg(const NYql::TTypeAnnotationNode& type) {
-+        type.Accept(*this);
-+        return HasPg;
++        });
 +    }
 +
-+private:
-+    void Visit(const NYql::TPgExprType&) final {
-+        HasPg = true;
-+    }
-+
-+#define VISIT_COMPOSITE_TYPE(Type) \
-+    void Visit(const NYql::T##Type##ExprType& type) final { \
-+        if (!HasPg && Visited.insert(&type).second) { \
-+            TDefaultTypeAnnotationVisitor::Visit(type); \
-+        } \
-+    }
-+
-+    VISIT_COMPOSITE_TYPE(Multi)
-+    VISIT_COMPOSITE_TYPE(Tuple)
-+    VISIT_COMPOSITE_TYPE(Struct)
-+    VISIT_COMPOSITE_TYPE(Item)
-+    VISIT_COMPOSITE_TYPE(List)
-+    VISIT_COMPOSITE_TYPE(Stream)
-+    VISIT_COMPOSITE_TYPE(Flow)
-+    VISIT_COMPOSITE_TYPE(Optional)
-+    VISIT_COMPOSITE_TYPE(Callable)
-+    VISIT_COMPOSITE_TYPE(Type)
-+    VISIT_COMPOSITE_TYPE(Dict)
-+    VISIT_COMPOSITE_TYPE(Tagged)
-+    VISIT_COMPOSITE_TYPE(Variant)
-+    VISIT_COMPOSITE_TYPE(Block)
-+    VISIT_COMPOSITE_TYPE(Scalar)
-+    VISIT_COMPOSITE_TYPE(Linear)
-+    VISIT_COMPOSITE_TYPE(DynamicLinear)
-+
-+#undef VISIT_COMPOSITE_TYPE
-+
-+    THashSet<const NYql::TTypeAnnotationNode*> Visited;
-+    bool HasPg = false;
-+};
-+
-+bool IsPgValue(const NYql::TTypeAnnotationNode& type) {
-+    const auto* item = &type;
-+    while (item->GetKind() == NYql::ETypeAnnotationKind::Optional) {
-+        item = item->Cast<NYql::TOptionalExprType>()->GetItemType();
-+    }
-+    return item->GetKind() == NYql::ETypeAnnotationKind::Pg;
-+}
-+
-+bool IsExpandedType(const NYql::TExprNode& node, const NYql::TExprContext& ctx) {
-+    const auto* type = node.GetTypeAnn().Get();
-+    if (!type || type->GetKind() != NYql::ETypeAnnotationKind::Type) {
-+        return false;
-+    }
-+    const auto it = ctx.TypeAsNodeCache.find(type->Cast<NYql::TTypeExprType>()->GetType());
-+    return it != ctx.TypeAsNodeCache.end() && it->second.Get() == &node;
-+}
-+
-+void AddPgCompatibilityIssue(const NYql::TExprNode& node, NYql::TExprContext& ctx, NYql::EYqlIssueCode code) {
-+    ctx.AddError(NYql::YqlIssue(ctx.GetPosition(node.Pos()), code, "PostgreSQL compatibility is disabled"));
-+}
-+
-+class TKqpTypeAnnCallableTransformer: public NYql::IGraphTransformer {
-+public:
-+    explicit TKqpTypeAnnCallableTransformer(NYql::TTypeAnnotationContext& types)
-+        : Inner_(NYql::CreateExtCallableTypeAnnotationTransformer(types))
-+    {
-+    }
-+
-+    TStatus Transform(NYql::TExprNode::TPtr input, NYql::TExprNode::TPtr& output, NYql::TExprContext& ctx) final {
-+        const auto name = input->Content();
-+        const bool pgType = input->IsCallable("PgType");
-+        // YQL rewrites can emit FromPg as an identity on native values.
-+        const bool convertsPg = input->IsCallable("FromPg") && input->ChildrenSize() == 1 && input->Head().GetTypeAnn() &&
-+                                input->Head().GetTypeAnn()->GetKind() == NYql::ETypeAnnotationKind::Pg;
-+        if (input->IsCallable() && (convertsPg || (!pgType && IsPgCallable(name)))) {
-+            output = input;
-+            AddPgCompatibilityIssue(*input, ctx, NYql::TIssuesIds::KIKIMR_BAD_REQUEST);
-+            return TStatus::Error;
-+        }
-+
-+        auto status = Inner_->Transform(input, output, ctx);
-+        // PgType only resolves type metadata. ExpandType can emit it for unused input columns.
-+        if (pgType && (status != TStatus::Ok || !IsExpandedType(*input, ctx))) {
-+            AddPgCompatibilityIssue(*input, ctx, NYql::TIssuesIds::KIKIMR_BAD_REQUEST);
-+            return TStatus::Error;
-+        }
-+        if (status == TStatus::Ok && output && output->GetTypeAnn()) {
-+            const auto& type = *output->GetTypeAnn();
-+            // An initial read contains the full row. Composite value types
-+            // are checked after unused fields have been pruned.
-+            if (IsPgValue(type) || (name == "ParseType" && TPgTypeVisitor().ContainsPg(type))) {
-+                AddPgCompatibilityIssue(*output, ctx, NYql::TIssuesIds::KIKIMR_UNSUPPORTED);
-+                return TStatus::Error;
-+            }
-+        }
-+        return status;
-+    }
-+
-+    NThreading::TFuture<void> GetAsyncFuture(const NYql::TExprNode& input) final {
-+        return Inner_->GetAsyncFuture(input);
-+    }
-+
-+    TStatus ApplyAsyncChanges(NYql::TExprNode::TPtr input, NYql::TExprNode::TPtr& output, NYql::TExprContext& ctx) final {
-+        return Inner_->ApplyAsyncChanges(input, output, ctx);
-+    }
-+
-+    void Rewind() final {
-+        Inner_->Rewind();
-+    }
-+
-+    TStatistics GetStatistics() const final {
-+        return Inner_->GetStatistics();
-+    }
-+
-+private:
-+    TAutoPtr<NYql::IGraphTransformer> Inner_;
-+};
-+
-+} // na
-```
-
-**File**: `ydb/core/kqp/common/pg_policy/pg_policy.h` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+#pragma once
-+
-+#include <yql/essentials/core/yql_type_annotation.h>
-+
-+#include <util/generic/strbuf.h>
-+
-+namespace NKikimr::NKqp {
-+
-+bool IsPgCallable(TStringBuf name);
-+
-+bool ValidateOptimizedKqpPgTypes(const NYql::TExprNode::TPtr& root, NYql::TExprContext& ctx);
-+
-+NYql::TTypeAnnCallableFactory CreateKqpTypeAnnCallableFactory(NYql::TTypeAnnotationContext& types, bool disablePgCompatibility);
-+bool InstantAnnotateKqpTypes(NYql::TExprNode::TPtr& root, NYql::TExprContext& ctx, NYql::TTypeAnnotationContext& types, bool disablePgCompatibility);
-+
-+} // namespace NKikimr::NKqp
-```
-
-**File**: `ydb/core/kqp/common/pg_policy/ya.make` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+LIBRARY()
-+
-+SRCS(
-+    pg_policy.cpp
-+)
-+
-+PEERDIR(
-+    yql/essentials/core
-+    yql/essentials/core/services
-+    yql/essentials/core/type_ann
-+)
-+
-+YQL_LAST_ABI_VERSION()
-+
-+END()
-```
-
-**File**: `ydb/core/kqp/host/kqp_host.cpp` (modified, +9/-5)
-```diff
-@@ -1,5 +1,7 @@
- #include <ydb/library/yql/providers/ydb_external/common/provider_names.h>
- #include "kqp_host_impl.h"
-+
-+#include <ydb/core/kqp/common/pg_policy/pg_policy.h>
- #include <ydb/core/kqp/tracing/kqp_compile_trace_transformer.h>
- #include "kqp_statement_rewrite.h"
- 
-@@ -1937,7 +1939,7 @@ class TKqpHost : public IKqpHost {
-             return nullptr;
-         }
- 
--        auto transformer = TTransformationPipeline(TypesCtx)
-+        auto transformer = TTransformationPipeline(TypesCtx, CreateKqpTypeAnnCallableFactory(*TypesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .AddPreTypeAnnotation()
-             .Add(TSecretValueExprTransformer::Sync(SessionCtx->QueryPtr()), "SecretValueExpr")
-@@ -2230,7 +2232,9 @@ class TKqpHost : public IKqpHost {
-             TypesCtx->StreamLookupJoin = Config->GetEnableDqSourceStreamLookupJoin();
-         }
- 
--        InitPgProvider();
-+        if (!Config->FeatureFlags.GetDisablePgCompatibility()) {
-+            InitPgProvider();
-+        }
- 
-         TypesCtx->UdfResolver = CreateSimpleUdfResolver(FuncRegistry);
-         TypesCtx->TimeProvider = TAppData::TimeProvider;
-@@ -2296,7 +2300,7 @@ class TKqpHost : public IKqpHost {
-             return CreateCompileTraceEnd(getTrace, name, &passes);
-         };
- 
--        YqlTransformer = TTransformationPipeline(TypesCtx)
-+        YqlTransformer = TTransformationPipeline(TypesCtx, CreateKqpTypeAnnCallableFactory(*TypesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(TLogExprTransformer::Sync("YqlTransformer", NYql::NLog::EComponent::ProviderKqp,
-                 NYql::NLog::ELevel::TRACE), "LogYqlTransform")
-@@ -2367,7 +2371,7 @@ class TKqpHost : public IKqpHost {
-                 false
-             );
- 
--        YqlTransformerNewRBO = TTransformationPipeline(TypesCtx)
-+        YqlTransformerNewRBO = TTransformationPipeline(TypesCtx, CreateKqpTypeAnnCallableFactory(*TypesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(TLogExprTransformer::Sync("YqlTransformerNewRBO", NYql::NLog::EComponent::ProviderKqp,
-                 NYql::NLog::ELevel::TRACE), "LogYqlTransformNewRBO")
-@@ -2395,7 +2399,7 @@ class TKqpHost : public IKqpHost {
-             .Add(endTrace("Prepare physical query"), "TraceEndPreparePhysicalQuery")
-             .Build();
- 
--        DataQueryAstTransformer = TTransformationPipeline(TypesCtx)
-+        DataQueryAstTransformer = TTransformationPipeline(TypesCtx, CreateKqpTypeAnnCallableFactory(*TypesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .AddIntentDeterminationTransformer()
-             .AddTableMetadataLoaderTransformer()
-```
-
-**File**: `ydb/core/kqp/host/kqp_runner.cpp` (modified, +11/-6)
-```diff
-@@ -1,4 +1,6 @@
- #include "kqp_host_impl.h"
-+
-+#include <ydb/core/kqp/common/pg_policy/pg_policy.h>
- #include <ydb/core/kqp/tracing/kqp_compile_trace_transformer.h>
- #include <ydb/core/kqp/tracing/kqp_compile_trace.h>
- 
-@@ -98,6 +100,9 @@ class TCompilePhysicalQueryTransformer : public TSyncTransformerBase {
- 
-         if (!TransformerFinished) {
-             TransformerFinished = true;
-+            if (Config->FeatureFlags.GetDisablePgCompatibility() && !ValidateOptimizedKqpPgTypes(input, ctx)) {
-+                return TStatus::Error;
-+            }
-             auto& preparedQuery = *TransformCtx.QueryCtx->PreparingQuery;
-             TKqpPhysicalQuery physicalQuery(input);
- 
-@@ -375,7 +380,7 @@ class TKqpRunner : public IKqpRunner {
- 
-         sessionCtx->SetInternalTypeAnnTransformer(CreateKqpTypeAnnotationTransformer(Cluster, sessionCtx->TablesPtr(), Config));
- 
--        auto physicalOptimizePipeline = TTransformationPipeline(typesCtx)
-+        auto physicalOptimizePipeline = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(Log("PhysicalOptimize"), "LogPhysicalOptimize")
-             .AddPreTypeAnnotation()
-@@ -405,7 +410,7 @@ class TKqpRunner : public IKqpRunner {
-             .Add(CreateKqpCheckPhysicalQueryTransformer(OptimizeCtx), "CheckKqlPhysicalQuery")
-             .Build(false));
- 
--        auto physicalBuildTxsTransformer = CreateKqpQueryBlocksTransformer(TTransformationPipeline(typesCtx)
-+        auto physicalBuildTxsTransformer = CreateKqpQueryBlocksTransformer(TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(Log("PhysicalBuildTxs"), "LogPhysicalBuildTxs")
-             .AddTypeAnnotationTransformer()
-@@ -419,7 +424,7 @@ class TKqpRunner : public IKqpRunner {
-                 "BuildPhysicalTxs")
-             .Build(false));
- 
--        auto physicalBuildQueryTransformer = TTransformationPipeline(typesCtx)
-+        auto physicalBuildQueryTransformer = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(Log("PhysicalBuildQuery"), "LogPhysicalBuildQuery")
-             .AddTypeAnnotationTransformer()
-@@ -429,7 +434,7 @@ class TKqpRunner : public IKqpRunner {
-             .Add(CreateKqpStatisticsTransformer(OptimizeCtx, *typesCtx, Config, Pctx), "Statistics")
-             .Build(false);
- 
--        auto physicalPeepholeTransformer = TTransformationPipeline(typesCtx)
-+        auto physicalPeepholeTransformer = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(Log("PhysicalPeephole"), "LogPhysicalPeephole")
-             .AddTypeAnnotationTransformer()
-@@ -477,7 +482,7 @@ class TKqpRunner : public IKqpRunner {
-             auto newRBOPreparedExplainTransformer = traced(CreateKqpRBOExplainPreparedTransformer(
-                 Gateway, Cluster, TransformCtx, &funcRegistry, *typesCtx, OptimizeCtx), "Build explain plan");
- 
--            auto rboKqpTypeAnnTransformer = TTransformationPipeline(typesCtx)
-+            auto rboKqpTypeAnnTransformer = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-                 .Add(TAutoPtr<IGraphTransformer>(new TRboGcTransformer()), "GC")
-                 .Add(Log("RBOTypeAnnotator"), "LogRBOTypeAnnotator")
-                 .AddTypeAnnotationTransformer()
-@@ -492,7 +497,7 @@ class TKqpRunner : public IKqpRunner {
-             //    .Add(CreateKqpStatisticsTransformer(OptimizeCtx, *typesCtx, Config, Pctx), "Statistics")
-             //    .Build(false);
- 
--            auto newRBOPhysicalOptimizeTransformer = TTransformationPipeline(typesCtx)
-+            auto newRBOPhysicalOptimizeTransformer = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-                 .AddServiceTransformers()
-                 .Add(Log("NewRBOPhysicalOptimize"), "LogNewRBOPhysicalOptimize")
-                 .Add(CreateCompileTraceBegin(getTrace, TCompileTraceLevels::Phase, "Optimize query",
-```
-
-**File**: `ydb/core/kqp/host/kqp_statement_rewrite.cpp` (modified, +3/-1)
-```diff
-@@ -1,5 +1,6 @@
- #include "kqp_statement_rewrite.h"
- 
-+#include <ydb/core/kqp/common/pg_policy/pg_policy.h>
- #include <ydb/core/kqp/host/kqp_host_impl.h>
- #include <ydb/core/kqp/opt/kqp_opt.h>
- #include <ydb/core/kqp/provider/rewrite_io_utils.h>
-@@ -160,7 +161,8 @@ TPrepareRewriteInfo PrepareCreateTableAs(
- 
-     sessionCtx->SetInternalTypeAnnTransformer(NOpt::CreateKqpTypeAnnotationTransformer(cluster, sessionCtx->TablesPtr(), sessionCtx->ConfigPtr()));
- 
--    auto typeTransformer = NYql::TTransformationPipeline(&typeCtx)
-+    auto typeTransformer = NYql::TTransformationPipeline(
-+        &typeCtx, CreateKqpTypeAnnCallableFactory(typeCtx, sessionCtx->Config().FeatureFlags.GetDisablePgCompatibility()))
-         .AddServiceTransformers()
-         .AddExpressionEvaluation(funcRegistry)
-         .AddPreTypeAnnotation()
-```
-
-**File**: `ydb/core/kqp/host/ya.make` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ PEERDIR(
-     ydb/core/base
-     ydb/core/kqp/common
-     ydb/core/kqp/common/compile_cache
-+    ydb/core/kqp/common/pg_policy
-     ydb/core/kqp/common/simple
-     ydb/core/kqp/federated_query
-     ydb/core/kqp/gateway/utils
-```
-
-**File**: `ydb/core/kqp/provider/ya.make` (modified, +1/-0)
-```diff
-@@ -32,6 +32,7 @@ PEERDIR(
-     ydb/core/base
-     ydb/core/docapi
-     ydb/core/external_sources
-+    ydb/core/kqp/common/pg_policy
-     ydb/core/kqp/common/simple
-     ydb/core/kqp/expr_nodes
-     ydb/core/kqp/opt/cbo
+     void UpdateConfig() {
+         Send(new IEventHandle(Sentinel, TActorId(), new TEvSentinel::TEvUpdateConfig));
+         TDispatchOptions options;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #60622** (2026-11-23): Set ownership of some tests to Enginiring (@iddqdex)
-- **PR #60617** (2026-11-23): EXT-2565: StateStorage quorum for NODATA (#54018) (@robdrynkin)
-- **PR #60615** (2026-11-23): support GetExportCredentials in compute api (@yegorskii)
-- **PR #60593** (2026-11-23): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #60590** (2026-11-23): StateStorage: cover self-heal command lifetime through completion (@Evgenik2)
-- **PR #60587** (2026-11-23): YDBBUGS-1040 Retry transient S3 failures in backup compatibility tests (@stanislav-shchetinin)
+- **PR #61360** (2026-11-30): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61345** (2026-11-30): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #61342** (2026-11-30): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61335** (closed): refactor cdc : rename heartbeat mode to partitioning mode and stop creating CdcAggregator (@rgnlax)
+- **PR #61323** (2026-11-30): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61316** (closed): Fix JsonDocument defaults in SHOW CREATE TABLE (@dahbka-lis)
 
 ---
 
@@ -2912,61 +2908,82 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. durable cleanup of stale incremental restore records
+## X. possible use-after-free in RequestDrainInfo
 
 **RULE**:
-When implementing operations in `ydb/core/tx/schemeshard/schemeshard__init.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/cms/api_adapters.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6732a16f`: durable cleanup of stale incremental restore records. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6301068`: possible use-after-free in RequestDrainInfo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/tx/schemeshard/schemeshard__init.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/cms/api_adapters.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <ydb/core/base/path.h>
-                            const bool isComplete = tableOp.AllShardsComplete() && !tableOp.HasFailures();
-        // Read incremental restore operations. Reset on each init attempt:
-        // a previous attempt may have rolled back deletes after a page fault.
-            Self->PersistedIncrementalRestoreOps.clear();
-            Self->PersistedIncrementalRestoreItems.clear();
-                bool removed = false;
-                if (!RemoveStaleIncrementalRestoreOp(db, opId, op, removed, ctx)) {
-                    return false;
-                }
-                if (removed) {
-                    if (!rowset.Next()) {
-                        return false;
-                    }
-                    continue;
-                }
-                Self->PersistedIncrementalRestoreOps[ui64(txId)] = TPathId(
-                    op.GetBackupCollectionPathId().GetOwnerId(), op.GetBackupCollectionPathId().GetLocalId());
-                Self->PersistedIncrementalRestoreItems[originalOpId].insert(itemSeq);
-                    // A legacy orphan may still have a live child. Keep its
-                    // durable association so another reboot cannot mistake the
-   
+                    NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId), actionNo);
+            return Reply(Ydb::StatusIds::GENERIC_ERROR, "Cordon failed");
+    void UndoHiveAction(const NKikimrCms::TAction& action) {
+        if (action.GetType() == NKikimrCms::TAction::DRAIN_NODE ||
+            action.GetType() == NKikimrCms::TAction::CORDON_NODE)
+        {
+            const ui32 nodeId = FromString(action.GetHost());
+            NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId, false));
+            ++Requests;
+        }
+    }
+
+    void MaybeContinueDrop() {
+        // Re-read: the scheduled request could have been granted more permissions before it was rejected
+        auto cmsState = GetCmsState();
+        auto it = cmsState->MaintenanceTasks.find(GetTaskUid());
+        if (it == cmsState->MaintenanceTasks.end()) {
+            return Reply(Ydb::StatusIds::SUCCESS);
+        }
+
+        if (DropScheduledRequest) {
+            DropScheduledRequest = false;
+            if (cmsState->ScheduledRequests.contains(it->second.RequestId)) {
+                DropRequest(it->second);
+                return;
+            }
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-                            const bool isComplete = !tableOp.ExpectedShards.empty()
-                                && (tableOp.CompletedShards.size() + tableOp.FailedShards.size()
-                                    == tableOp.ExpectedShards.size())
-                                && !tableOp.HasFailures();
-        // Read incremental restore operations
-                    // Orphan row (state already forgotten / cleaned up). Drop.
-                    db.Table<Schema::IncrementalRestoreItem>()
-                        .Key(originalOpId, itemSeq).Delete();
-                    db.Table<Schema::IncrementalRestoreItem>()
-                        .Key(originalOpId, itemSeq).Delete();
+                    NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId));
+            Reply(Ydb::StatusIds::GENERIC_ERROR, "Cordon failed");
+    void MaybeDropPermissionsInCms() {
+        cmsRequest->Record.MutablePermissions()->Assign(Permissions.begin(), Permissions.end());
+    void DropPermissions(const TTaskInfo& task) {
+        Permissions.assign(task.Permissions.begin(), task.Permissions.end());
+
+        for (const auto& id : Permissions) {
+            const auto& permission = GetCmsState()->Permissions.at(id);
+            if (permission.Action.GetType() == NKikimrCms::TAction::DRAIN_NODE ||
+                permission.Action.GetType() == NKikimrCms::TAction::CORDON_NODE) 
+            {
+                const ui32 nodeId = FromString(permission.Action.GetHost());
+                NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId, false));
+                ++Requests;
+            }
+        }
+
+        MaybeDropPermissionsInCms();
+    }
+
+        if (cmsState->ScheduledRequests.contains(task.RequestId)) {
+            DropRequest(task);
+        } else {
+            DropPermissions(task);
+            hFunc(TEvCms::TEvMana
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6732a16f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6301068` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

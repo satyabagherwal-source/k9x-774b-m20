@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-11-30T16:16:22.439Z",
+    "lastChecked": "2026-11-30T16:58:28.358Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-11-30T16:16:22.439Z"
+    "lastVerified": "2026-11-30T16:58:28.358Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T16:49:19.229Z",
-    "lastVerified": "2026-11-30T16:49:19.229Z",
+    "lastChecked": "2026-11-30T16:58:36.529Z",
+    "lastVerified": "2026-11-30T16:58:36.529Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -509,9 +509,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-11-30T12:07:20.830Z",
+    "lastChecked": "2026-11-30T16:58:23.359Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-11-30T12:07:20.830Z"
+    "lastVerified": "2026-11-30T16:58:23.359Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -5067,6 +5067,61 @@
     "contentHash": "b228897d092d1e415c26700b6e7d2196e91626b8c6e73b0df3c9cec4ba1b1797",
     "promotedRulesCount": 1,
     "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ataraxy-labs-sem": {
+    "name": "sem",
+    "officialUrl": "https://github.com/Ataraxy-Labs/sem",
+    "lastChecked": "2026-11-30T16:58:13.380Z",
+    "revisionIdentifier": "099315b0",
+    "lastVerified": "2026-11-30T16:58:13.380Z"
+  },
+  "hf-nomic-ai-nomic-embed-text-v1.5": {
+    "name": "nomic-ai/nomic-embed-text-v1.5",
+    "officialUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T16:58:15.889Z",
+    "lastVerified": "2026-11-30T16:58:15.889Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "91fb13a6daea9a231cd9419b82e2250ecb1d63ea2b0c40ddb6aa4e2a0d198721",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "brianegan-flutter_architecture_samples": {
+    "name": "flutter_architecture_samples",
+    "officialUrl": "https://github.com/brianegan/flutter_architecture_samples",
+    "lastChecked": "2026-11-30T16:58:18.341Z",
+    "revisionIdentifier": "d898d132",
+    "lastVerified": "2026-11-30T16:58:18.341Z"
+  },
+  "kcl-lang-kcl": {
+    "name": "kcl",
+    "officialUrl": "https://github.com/kcl-lang/kcl",
+    "lastChecked": "2026-11-30T16:58:20.863Z",
+    "revisionIdentifier": "05194abb",
+    "lastVerified": "2026-11-30T16:58:20.863Z"
+  },
+  "ydb-platform-ydb": {
+    "name": "ydb-platform/ydb",
+    "officialUrl": "https://github.com/ydb-platform/ydb",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-11-30T16:58:31.866Z",
+    "lastVerified": "2026-11-30T16:58:31.866Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "f7fc8a17185d62d392942685f321c90f0bf16c47e7c6b62045af830b250fe4f8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

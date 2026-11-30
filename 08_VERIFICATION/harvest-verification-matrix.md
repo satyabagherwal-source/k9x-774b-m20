@@ -14680,3 +14680,5 @@
 | `CYCLE-20261130-69Q9` | `2026-11-30T16:49:11.361Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11398` | Yes (`c1571b83...`) |
 | `CYCLE-20261130-6CK8` | `2026-11-30T16:49:15.032Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11399` | Yes (`b228897d...`) |
 | `CYCLE-20261130-6D47` | `2026-11-30T16:49:15.751Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`95c6ed8c...`) |
+| `CYCLE-20261130-I4PE` | `2026-11-30T16:58:24.722Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`91fb13a6...`) |
+| `CYCLE-20261130-IB6T` | `2026-11-30T16:58:33.125Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11400` | Yes (`f7fc8a17...`) |

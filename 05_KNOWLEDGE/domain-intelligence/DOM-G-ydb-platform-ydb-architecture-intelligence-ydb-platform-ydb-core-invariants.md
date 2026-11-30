@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "47aa000c",
+  "source_version": "7304e211",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T23:57:25.454Z",
+  "timestamp": "2026-11-30T16:58:33.394Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `47aa000c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T23:57:25.454Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `7304e211`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T16:58:33.394Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:57:23.844Z  
+> **Harvest Timestamp**: 2026-11-30T16:58:31.866Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2079,45 +2079,802 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47aa000c` (2026-11-29)
-**Commit Message**: Update muted_ya for relwithdebinfo main
+### Incident Patch 1: `c6301068` (2026-11-30)
+**Commit Message**: fix possible use-after-free in RequestDrainInfo (#60903)
 
-**File**: `.github/config/muted_ya.txt` (modified, +1/-0)
+**File**: `ydb/core/cms/api_adapters.cpp` (modified, +80/-53)
 ```diff
-@@ -3,6 +3,7 @@ ydb/core/blobstorage/ddisk/ut_large TPersistentBufferBenchmark.Zero4KiBFill32GiB
- ydb/core/blobstorage/ddisk/ut_large unittest.[*/*] chunk
- ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.CurrentKeyOverwrittenBeforeIndexUpdate
- ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.KeepDoesNotTouchMovingRecord
-+ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.KeepFlagsDoNotNeedAnotherPass
- ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.MoveDataCanceledByYellowStop
- ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.MoveDataGroupIdMismatch
- ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.RecordTouchedOnOverwrite
+@@ -685,7 +685,7 @@ class TCreateMaintenanceTask
+                 } else if (action.has_cordon_action()) {
+                     ConvertAction(action.cordon_action(), *cmsRequest.AddActions());
+                     const auto nodeId = action.cordon_action().scope().node_id();
+-                    NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId));
++                    NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId), actionNo);
+                     PendingHiveActions.insert(actionNo);
+                 } else {
+                     Y_ABORT("unreachable");
+@@ -725,7 +725,7 @@ class TCreateMaintenanceTask
+         }
+         const auto status = ev->Get()->Record.GetStatus();
+         if (status != NKikimrProto::OK) {
+-            Reply(Ydb::StatusIds::GENERIC_ERROR, "Cordon failed");
++            return Reply(Ydb::StatusIds::GENERIC_ERROR, "Cordon failed");
+         }
+         CheckPendingHiveActions();
+     }
+@@ -1088,37 +1088,51 @@ class TDropMaintenanceTask
+         ++Requests;
+     }
+ 
+-    void MaybeDropPermissionsInCms() {
++    void UndoHiveAction(const NKikimrCms::TAction& action) {
++        if (action.GetType() == NKikimrCms::TAction::DRAIN_NODE ||
++            action.GetType() == NKikimrCms::TAction::CORDON_NODE)
++        {
++            const ui32 nodeId = FromString(action.GetHost());
++            NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId, false));
++            ++Requests;
++        }
++    }
++
++    void MaybeContinueDrop() {
+         if (Requests > 0) {
+             return;
+         }
+ 
++        // Re-read: the scheduled request could have been granted more permissions before it was rejected
++        auto cmsState = GetCmsState();
++        auto it = cmsState->MaintenanceTasks.find(GetTaskUid());
++        if (it == cmsState->MaintenanceTasks.end()) {
++            return Reply(Ydb::StatusIds::SUCCESS);
++        }
++
++        if (DropScheduledRequest) {
++            DropScheduledRequest = false;
++            if (cmsState->ScheduledRequests.contains(it->second.RequestId)) {
++                DropRequest(it->second);
++                return;
++            }
++        }
++
++        if (it->second.Permissions.empty()) {
++            return Reply(Ydb::StatusIds::SUCCESS);
++        }
++
+         auto cmsRequest = MakeHolder<TEvCms::TEvManagePermissionRequest>();
+         cmsRequest->Record.SetUser(User);
+         cmsRequest->Record.SetCommand(NKikimrCms::TManagePermissionRequest::REJECT);
+-        cmsRequest->Record.MutablePermissions()->Assign(Permissions.begin(), Permissions.end());
++        for (const auto& id : it->second.Permissions) {
++            cmsRequest->Record.AddPermissions(id);
++        }
+ 
+         Send(CmsActorId, std::move(cmsRequest));
+         ++Requests;
+     }
+ 
+-    void DropPermissions(const TTaskInfo& task) {
+-        Permissions.assign(task.Permissions.begin(), task.Permissions.end());
+-
+-        for (const auto& id : Permissions) {
+-            const auto& permission = GetCmsState()->Permissions.at(id);
+-            if (permission.Action.GetType() == NKikimrCms::TAction::DRAIN_NODE ||
+-                permission.Action.GetType() == NKikimrCms::TAction::CORDON_NODE) 
+-            {
+-                const ui32 nodeId = FromString(permission.Action.GetHost());
+-                NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId, false));
+-                ++Requests;
+-            }
+-        }
+-
+-        MaybeDropPermissionsInCms();
+-    }
+-
+ public:
+     TDropMaintenanceTask(TEvCms::TEvDropMaintenanceTaskRequest::TPtr& ev, const TActorId& cmsActorId, TCmsStatePtr cmsState = nullptr)
+         : TBase(ev, cmsActorId, cmsState)
+@@ -1136,13 +1150,19 @@ class TDropMaintenanceTask
+ 
+         const auto& task = it->second;
+         User = task.Owner;
+-        if (cmsState->ScheduledRequests.contains(task.RequestId)) {
+-            DropRequest(task);
+-        } else {
+-            DropPermissions(task);
++        for (const auto& id : task.Permissions) {
++            UndoHiveAction(cmsState->Permissions.at(id).Action);
++        }
++        // Hive actions are sent for all actions when the task is created, including the ones still pending
++        if (auto rit = cmsState->ScheduledRequests.find(task.RequestId); rit != cmsState->ScheduledRequests.end()) {
++            for (const auto& action : rit->second.Request.GetActions()) {
++                UndoHiveAction(action);
++            }
++            DropScheduledRequest = true;
+         }
+ 
+         Become(&TThis::StateWork);
++        MaybeContinueDrop();
+     }
+ 
+     const TString& GetTaskUid() const {
+@@ -1151,41 +1171,54 @@ class TDropMaintenanceTask
+ 
+     STFUNC(StateWork) {
+         switch (ev->GetTypeRewrite()) {
+-            hFunc(TEvCms::TEvManageRequestResponse, HandleDropRequest);
+-            hFunc(TEvCms::TEvManagePermissionResponse, Handle<TEvCms::TEvManagePermissionResponse>);
++            hFunc(TEvCms::TE
+```
+
+**File**: `ydb/core/cms/cms_maintenance_api_ut.cpp` (modified, +63/-0)
+```diff
+@@ -8,6 +8,8 @@
+ #include <util/generic/algorithm.h>
+ #include <util/random/fast.h>
+ 
++#include <set>
++
+ namespace NKikimr::NCmsTest {
+ 
+ using namespace Ydb::Maintenance;
+@@ -498,6 +500,67 @@ Y_UNIT_TEST_SUITE(TMaintenanceApiTest) {
+         env.CheckMaintenanceTaskDrop("task-1", Ydb::StatusIds::SUCCESS);
+     }
+ 
++    Y_UNIT_TEST(TestCordonActionFailed) {
++        TCmsTestEnv env(8);
++
++        auto observer = env.AddObserver([&](auto&& ev) {
++            if (ev->Type == TEvHive::EvSetDown) {
++                auto reply = std::make_unique<TEvHive::TEvSetDownReply>();
++                reply->Record.SetStatus(NKikimrProto::ERROR);
++                env.Send(new IEventHandle(ev->Sender, env.GetSender(), reply.release(), 0, ev->Cookie), 0);
++            }
++        });
++
++        env.CheckMaintenanceTaskCreate("task-1", Ydb::StatusIds::GENERIC_ERROR,
++            MakeActionGroup(
++                MakeCordonAction(env.GetNodeId(1))
++            )
++        );
++
++        // A failed cordon must not create the task in CMS
++        env.SimulateSleep(TDuration::Seconds(1));
++        env.CheckMaintenanceTaskGet("task-1", Ydb::StatusIds::BAD_REQUEST);
++    }
++
++    Y_UNIT_TEST(DropUndoesHiveActionsOfPendingActions) {
++        TCmsTestEnv env(8);
++
++        std::set<ui32> drainedNodes;
++        std::set<ui32> upNodes;
++        auto observer = env.AddObserver([&](auto&& ev) {
++            if (ev->Type == TEvHive::EvDrainNode) {
++                drainedNodes.insert(ev->template Get<TEvHive::TEvDrainNode>()->Record.GetNodeID());
++                env.Send(new IEventHandle(ev->Sender, env.GetSender(), new TEvHive::TEvDrainNodeAck(), 0, ev->Cookie), 0);
++            }
++            if (ev->Type == TEvHive::EvSetDown) {
++                const auto& record = ev->template Get<TEvHive::TEvSetDown>()->Record;
++                UNIT_ASSERT(!record.GetDown());
++                upNodes.insert(record.GetNodeId());
++                env.Send(new IEventHandle(ev->Sender, env.GetSender(), new TEvHive::TEvSetDownReply(), 0, ev->Cookie), 0);
++            }
++        });
++
++        auto createResult = env.CheckMaintenanceTaskCreate("task-1", Ydb::StatusIds::SUCCESS,
++            Ydb::Maintenance::AVAILABILITY_MODE_FORCE,
++            /* maxInflightActions = */ 1u,
++            MakeActionGroup(MakeDrainAction(env.GetNodeId(1))),
++            MakeActionGroup(MakeDrainAction(env.GetNodeId(2)))
++        );
++
++        // max_inflight_actions does not limit Hive: both nodes are drained, but only one action is granted
++        UNIT_ASSERT(drainedNodes == (std::set<ui32>{env.GetNodeId(1), env.GetNodeId(2)}));
++        std::multiset<Ydb::Maintenance::ActionState::ActionStatus> statuses;
++        for (const auto& group : createResult.action_group_states()) {
++            statuses.insert(group.action_states(0).status());
++        }
++        UNIT_ASSERT_VALUES_EQUAL(statuses.count(ActionState::ACTION_STATUS_PERFORMED), 1);
++        UNIT_ASSERT_VALUES_EQUAL(statuses.count(ActionState::ACTION_STATUS_PENDING), 1);
++
++        env.CheckMaintenanceTaskDrop("task-1", Ydb::StatusIds::SUCCESS);
++        UNIT_ASSERT_VALUES_EQUAL(upNodes.size(), 2);
++        UNIT_ASSERT(upNodes == drainedNodes);
++    }
++
+     Y_UNIT_TEST(MaxInflightActionsBlocksRefresh) {
+         TCmsTestEnv env(8);
+ 
+```
+
+**File**: `ydb/core/mind/hive/drain.cpp` (modified, +1/-2)
+```diff
+@@ -390,8 +390,7 @@ void THive::Handle(TEvHive::TEvRequestDrainInfo::TPtr& ev) {
+     auto* node = FindNode(nodeId);
+     auto tenantHive = GetPipeToTenantHive(node);
+     if (tenantHive) {
+-        auto sender = ev->Sender;
+-        NTabletPipe::SendData(sender, *tenantHive, std::move(ev)->Get());
++        NTabletPipe::SendData(ev->Sender, *tenantHive, ev->Release().Release(), ev->Cookie);
+         return;
+     }
+     auto response = std::make_unique<TEvHive::TEvResponseDrainInfo>();
+```
+
+**File**: `ydb/core/mind/hive/tenants_ut.cpp` (modified, +195/-0)
+```diff
+@@ -221,6 +221,201 @@ Y_UNIT_TEST_SUITE(THiveTestWithTenants) {
+         checkCounter(0);
+     }
+ 
++    Y_UNIT_TEST(TestCordonMultipleNodes) {
++        TPortManager pm;
++        Tests::TServerSettings serverSettings(pm.GetPort(2134));
++        serverSettings.SetDomainName("Root")
++            .SetNodeCount(1)
++            .SetDynamicNodeCount(2)
++            .SetUseRealThreads(true)
++            .AddStoragePoolType("ssd");
++
++        Tests::TServer::TPtr server = new Tests::TServer(serverSettings);
++
++        auto& runtime = *server->GetRuntime();
++        auto cms = CreateTestBootstrapper(runtime, CreateTestTabletInfo(MakeCmsID(), TTabletTypes::Cms), &NCms::CreateCms);
++        runtime.EnableScheduleForActor(cms);
++        if (ENABLE_DETAILED_HIVE_LOG) {
++            runtime.SetLogPriority(NKikimrServices::HIVE, NActors::NLog::PRI_TRACE);
++            runtime.SetLogPriority(NKikimrServices::CMS, NActors::NLog::PRI_TRACE);
++        }
++        const auto sender = runtime.AllocateEdgeActor();
++        const ui64 hiveTablet = Tests::ChangeStateStorage(Tests::Hive, serverSettings.Domain);
++
++        Tests::TTenants tenants(server);
++
++        {
++            Ydb::Cms::CreateDatabaseRequest request;
++            request.set_path("/Root/db1");
++            auto* resources = request.mutable_resources();
++            auto* storage = resources->add_storage_units();
++            storage->set_unit_kind("ssd");
++            storage->set_count(1);
++            tenants.CreateTenant(request, 2, TDuration::Minutes(1));
++        }
++
++        ui64 tenantHiveTablet;
++        {
++            auto request = std::make_unique<NSchemeCache::TSchemeCacheNavigate>();
++            auto& entry = request->ResultSet.emplace_back();
++            entry.Path = SplitPath("/Root/db1");
++            entry.Operation = NSchemeCache::TSchemeCacheNavigate::EOp::OpPath;
++            runtime.Send(new IEventHandle(
++                MakeSchemeCacheID(),
++                sender,
++                new TEvTxProxySchemeCache::TEvNavigateKeySet(request.release())),
++                0);
++
++            TAutoPtr<IEventHandle> handle;
++            auto reply = runtime.GrabEdgeEventRethrow<TEvTxProxySchemeCache::TEvNavigateKeySetResult>(handle);
++            auto& resultEntry = reply->Request->ResultSet.front();
++            UNIT_ASSERT_C(resultEntry.Status == NSchemeCache::TSchemeCacheNavigate::EStatus::Ok,
++                    "SchemeCache navigate for /Root/db1 failed with status " << static_cast<int>(resultEntry.Status));
++            UNIT_ASSERT(resultEntry.DomainInfo);
++            tenantHiveTablet = resultEntry.DomainInfo->Params.GetHive();
++            UNIT_ASSERT(tenantHiveTablet != 0);
++        }
++
++        auto checkCounter = [&](ui64 value) {
++            static constexpr int MAX_RETRIES = 10;
++            int i = 0;
++            while (true) {
++                auto rootCounter = GetSimpleCounter(runtime, hiveTablet, NHive::COUNTER_NODES_DOWN);
++                auto tenantCounter = GetSimpleCounter(runtime, tenantHiveTablet, NHive::COUNTER_NODES_DOWN);
++                if (rootCounter == value && tenantCounter == value) {
++                    return;
++                }
++                if (++i == MAX_RETRIES) {
++                    UNIT_ASSERT_VALUES_EQUAL(rootCounter, value);
++                    UNIT_ASSERT_VALUES_EQUAL(tenantCounter, value);
++                    return;
++                }
++                Sleep(TDuration::MilliSeconds(100));
++            }
++        };
++
++        // Each Hive reply is matched to its action by cookie, so all of them must carry it through the tenant hive
++        {
++            Ydb::Maintenance::CreateMaintenanceTaskRequest request;
++            request.mutable_task_options()->set_availability_mode(Ydb::Maintenance::AVAILABILITY_MODE_WEAK);
++            request.mutable_task_options()->set_task_uid("cordon-task");
++            for (const auto nodeIdx : tenants.List("/Root/db1")) {
++                auto* cordon = request.add_action_groups()->add_actions()->mutable_cordon_action();
++                cordon->mutable_scope()->set_node_id(runtime.GetNodeId(nodeIdx));
++            }
++            UNIT_ASSERT_VALUES_EQUAL(request.action_groups_size(), 2);
++
++            auto ev = std::make_unique<NCms::TEvCms::TEvCreateMaintenanceTaskRequest>();
++            ev->Record.SetUserSID("test-user");
++            *ev->Record.MutableRequest() = std::move(request);
++            runtime.SendToPipe(MakeCmsID(), sender, ev.release(), 0, GetPipeConfigWithRetries());
++            TAutoPtr<IEventHandle> handle;
++            auto reply = runtime.GrabEdgeEventRethrow<NCms::TEvCms::TEvMaintenanceTaskResponse>(handle, TDuration::Seconds(30));
++            UNIT_ASSERT_C(reply, "No reply to CreateMaintenanceTask");
++            Cerr << "Cordon result: " << reply->Record.ShortDebugString() << Endl;
++            UNIT_ASSERT_VALUES_EQUAL(reply->Record.GetStatus(), Ydb::StatusIds::SUCCESS);
++        }
++
++        checkCounter(2);
++
++        {
++         
+```
+
+**File**: `ydb/core/mind/hive/tx__set_down.cpp` (modified, +3/-3)
+```diff
+@@ -25,8 +25,8 @@ bool TTxSetDown::SetDown(NIceDb::TNiceDb& db) {
+         if (Forward) {
+             auto tenantHive = Self->GetPipeToTenantHive(node);
+             if (tenantHive) {
+-                SideEffects.Callback([source = Source, tablet = *tenantHive, node = NodeId, down = Down] {
+-                    NTabletPipe::SendData(source, tablet, new TEvHive::TEvSetDown(node, down));
++                SideEffects.Callback([source = Source, tablet = *tenantHive, node = NodeId, down = Down, cookie = Cookie] {
++                    NTabletPipe::SendData(source, tablet, new TEvHive::TEvSetDown(node, down), cookie);
+                 });
+             } else {
+                 SideEffects.Send(Source, new TEvHive::TEvSetDownReply(), 0, Cookie);
+@@ -51,7 +51,7 @@ bool TTxSetDown::Execute(TTransactionContext& txc, const TActorContext&) {
+     if (!SetDown(db)) {
+         auto reply = std::make_unique<TEvHive::TEvSetDownReply>();
+         reply->Record.SetStatus(NKikimrProto::ERROR);
+-        SideEffects.Send(Source, reply.release());
++        SideEffects.Send(Source, reply.release(), 0, Cookie);
+     }
+     return true;
+ }
 ```
 
 ---
 
-### Incident Patch 2: `07b76349` (2026-11-29)
-**Commit Message**: Update muted_ya for release-asan main
+### Incident Patch 2: `41a9ab30` (2026-11-30)
+**Commit Message**: Show YDB mutation errors in the Skipper UI and logs (#61302)
 
-**File**: `.github/config/muted_ya_asan.txt` (modified, +1/-0)
+**File**: `ydb/apps/bridge_skipper/.agents/skills/ydb-skipper-dev/SKILL.md` (modified, +1/-1)
 ```diff
-@@ -657,6 +657,7 @@ ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tp
- ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tpch[7]
- ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tpch[8]
- ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tpch[9]
-+ydb/tests/functional/ydb_cli test_ydb_config_migration.py.TestConfigRolloutPreview.test_review_tenant_overrides
- ydb/tests/olap/s3_import test_simple_table.py.TestSimpleTable.test_drop_table_during_export
- ydb/tests/olap/s3_import test_simple_table.py.TestSimpleTable.test_rename_table_during_export
- ydb/tests/stress/oltp_workload/tests/soak py3test.sole chunk
+@@ -102,7 +102,7 @@ These rules describe the C++ controller in `ydb/apps/bridge_skipper`. Preserve t
+ 4. **Connectivity.** Lost requires settled outside reports that all show config-quorum participation without node quorum, and no self report claiming node quorum. Binding reports remain usable for positive participation, self-quorum and survivor-visibility checks, not negative loss claims. This is controller policy, not a freshness guarantee from distconf. Persistently binding reports can prevent automatic detection of silent loss (measurement M1 open). Mutation routing retains the queried URI and requires that receiving endpoint's own valid report to show node quorum for every surviving config-quorum pile. A different endpoint in the same pile, or the forwarded reporter node ID, cannot substitute for that provenance. Known gap: a `NOT_SYNCHRONIZED` pile whose participation is unknown is treated as participating by the decision but is not a required survivor in the receiver check (`domain/mutation.cpp:107`); the server rejects such a partial disconnect, so the cost is delayed failover, not a wrong commit.
+ 5. **Participation and candidates.** Assess `PRIMARY`, `PROMOTED`, `SYNCHRONIZED` and stage-2 `NOT_SYNCHRONIZED`; stage 2 is inferred from `in_config_quorum` in any valid report or from a fresh BSC part (`in_data_quorum` is decoded but unused). Unknown participation yields verdict Unknown and, when nothing is Down, decision UNKNOWN; it does not hold back a batch for other confirmed-Down piles. Keep a primary that is not Down, regardless of its verdict. If it is Down, prefer an eligible `PROMOTED`, then the name-ordered eligible `SYNCHRONIZED` pile. Eligibility is Healthy, or, with no fresh BSC-mode reply from a verified current endpoint anywhere, self quorum (binding report allowed), its own fresh non-truncated fallback reply, and no fallback RED/GREY group part attributed to the candidate by any current responder. A missing own reply blocks eligibility; there is no additional candidate confirmation window. This is an explicit policy assumption, not proof of full disk health; real-cluster qualification (M3) remains open. With BSC available, candidate fallback evidence is not a separate veto. `SUSPENDED` piles get a verdict but never participate; a Lost `SUSPENDED` pile is the first-checked blocker `SUSPENDED_PILE_LOST`.
+ 6. **Scheduling.** Bound every RPC with operation and client deadlines. Schedule state, connectivity and SelfCheck independently; a pending call must not block other observations. An endpoint/method slot remains occupied until its future settles, even after its deadline; there is no actor watchdog. Config validation enforces `state_poll + read_timeout < evidence_ttl` and `selfcheck_op + 2 + round_interval < evidence_ttl`.
+-7. **Guarded mutations.** Persist the pending update before sending; a state-file write failure blocks all dispatch (`STATE_WRITE_FAILED`). At generation G, allow only the identical guarded update or a replacement retaining every pending entry and adding only `DISCONNECTED` targets. Reevaluate before resending; identical retries after an ambiguous result back off exponentially (`mutation client timeout · 2ⁿ`), capped at five minutes. A permitted superset replacement resets resend state and does not inherit that delay. A pre-distconf `NotAppliedHere` result (`UNAVAILABLE`, `PRECONDITION_FAILED`) permits trying another endpoint at once. Never change the pending primary at G or treat matching state as invocation proof. A newer coherent generation resolves the old guard; SUCCESS and ABORTED both raise the high-water mark to G+1. A Rejected result (`BAD_REQUEST`, `UNAUTHORIZED`) retains the durable pending record because earlier attempts may still commit, and stops Auto at that generation in the current process (process-local latch). Restart preserves the same-generation overlay restriction and resends the identical record once. Token files are re-read before updates and after UNAUTHORIZED replies, so ordinary rotation needs no restart. Rotation does not clear a rejected mutation's Auto stop: fix the rejection's cause and restart, or observe a newer generation, retaining the pending overlay restriction. Every other status, including `INTERNAL_ERROR`, is Ambiguous; the server's error text is logged only, never parsed. No guard provides fencing across divergent histories.
++7. **Guarded mutations.** Persist the pending update before sending; a state-file write failure blocks all dispatch (`STATE_WRITE_FAILED`). At generation G, allow only the identical guarded update or a replacement retaining every pending entry and adding only `DISCONNECTED` targets. Reevaluate before resending; identical retries after an ambiguous result back off exponentially (`mutation client timeout · 2ⁿ`), capped at five minutes. A permitted superset replacement resets resend state and does not inherit that delay. A pre-distconf `NotAppliedHere` result (`UNAVAILABLE`, `PRECONDITION_FAILED`) permits tryin
+```
+
+**File**: `ydb/apps/bridge_skipper/docs/monitoring.md` (modified, +3/-2)
+```diff
+@@ -31,14 +31,15 @@ the browser's IANA zone with date-specific DST offsets.
+ | `cards[]` | Canonical JSON/HTML projection in exact-name alphabetical order: state, compact current/last-known assessments, incident, evidence TTL/expiry, endpoint URI references and per-action availability/reasons. |
+ | `mode_text`, `decision_text`, `state_age_text`, `loop_age_text` | Shared initial HTML/live-page wording. Policy consumers use the typed mode, decision and numeric ages. |
+ | `dispatch_refusal`, `auto_activation_text` | A refusal message (or null) when rejected failover blocks sends at the current or last observed generation, and the canonical Auto activation explanation. Observation expiry does not clear the refusal. The headline and Auto dialog explain that enabling Auto cannot bypass this latch; lifecycle-only rejection does not set this global warning. |
++| `operation_message`, `operation_error` | Operator-facing attempt summary and error highlighting. A non-successful RPC shows its status and available issue text alongside the outcome. |
+ | `operation_details` | Shared pending record, latest attempt and next-retry object displayed by both initial HTML and the enhanced page. |
+ | `endpoints[]` | Exact URI/pile identity, state/evidence ages, per-reply SelfCheck mode, truncation, redacted notes/errors. |
+ | `piles[]` | Controller assessments/reasons, confirmation and per-reporter connectivity. A missing assessment does not imply health or non-participation. |
+ | `last_known_piles[]` | Retained raw assessments/connectivity used by cards whose current assessment is absent or Unknown. Current raw records remain in `piles[]`; cards do not clone either raw record. |
+ | `decision` | Kind/reason/blocker and nullable exact guarded failover plan/CLI command. |
+ | `pending_mutation` | Durable expected generation/update/kind/origin plus current-boot uncertainty. Requested states never replace observed card roles. |
+ | `state_write_error`, `save_warning` | Persistence failure and explicit save/restart warning; dispatch stays blocked until persistence succeeds. |
+-| `last_mutation`, `retry_at`, `retry_message` | Latest current-boot send/outcome and guarded Auto retry scheduling. Manual never automatically retries. |
++| `last_mutation`, `retry_at`, `retry_message` | Latest current-boot send/outcome, redacted SDK issues and guarded Auto retry scheduling. Manual never automatically retries. |
+ | `history`, `logs` | Bounded excerpts with cursor, coverage and whole-stream retention metadata; full retained reads are available through their respective routes. The default state/HTML log excerpt is Info+. |
+ 
+ Pending attempt counts and first/last send times remain available until the
+@@ -232,7 +233,7 @@ plans and updates are native JSON objects and an absent plan is JSON null.
+ | `configured_endpoint_ignored` | Warning: `endpoint`, `pile`; the configured pile is absent, inactive or disconnected in the selected view |
+ | `decision` | `kind`, `reason`, `plan`; one info record per change of any of them |
+ | `mutation_sent` | `invocation_id`, `expected_generation`, `endpoint`, `update` |
+-| `mutation_outcome` | `invocation_id`, `expected_generation`, `endpoint`, exact `status`, `outcome`, redacted `issues` |
++| `mutation_outcome` | Info on success, Error otherwise. `invocation_id`, `expected_generation`, `endpoint`, exact `status`, `outcome`, redacted `issues` |
+ | `pending_mutation` | `action` (set/cleared), `expected_generation`, `update` |
+ | `rpc_result` | Debug only: `category=sdk`, `method`, `endpoint`, `sequence`, exact `status`, redacted `issues` |
+ | `state_write_failed`, `mutation_rejected` | Errors with `category` `state_write` and `sdk` |
+```
+
+**File**: `ydb/apps/bridge_skipper/docs/operations.md` (modified, +2/-0)
+```diff
+@@ -366,6 +366,8 @@ All updates remain guarded at their decision generation.
+ | `BAD_REQUEST` or `UNAUTHORIZED` / `REJECTED` | Keep pending: only this invocation was refused before distconf; earlier ambiguous or superseded attempts may still commit. Rejected failover latches all sends at G; rejected lifecycle latches lifecycle sends only, and the retained lifecycle record blocks incompatible failover work. The latch is process-local and resolves at a fresh coherent newer generation. |
+ | `INTERNAL_ERROR`, timeout, transport/client errors or other status / `AMBIGUOUS` | Keep pending. Auto may resend an identical failover no earlier than the mutation client deadline (`mutation_operation_timeout_seconds` + 2 s) after the last send, doubling after each ambiguous outcome up to 5 minutes; `last_mutation.ambiguous_resends` counts them. Manual never retries automatically or applies this backoff; another handoff needs local settlement and a new review. |
+ 
++After Execute, the operation status, history and Logs show the SDK error for a failed RPC. A quorum issue returned with `INTERNAL_ERROR` still has outcome `AMBIGUOUS`. Check the observed generation and pile roles before reviewing another attempt.
++
+ A coherent selected view above pending G clears it automatically. After restart,
+ Auto permits one immediate identical failover resend, subject to a current valid
+ Ready plan; restored Manual still needs a new review. A failed
+```
+
+**File**: `ydb/apps/bridge_skipper/http/page.cpp` (modified, +3/-2)
+```diff
+@@ -530,6 +530,7 @@ constexpr TStringBuf Javascript = R"js(
+         text($('#decision-reason'),state.decision.reason);
+         text($('#pending-status'),state.pending_mutation?state.pending_mutation.message+' '+(state.retry_message||''):'');
+         text($('#operation-status'),state.operation_message||'');
++        $('#operation-status').className=state.operation_error?'error':'metadata';
+         $('#operation-details').hidden=!state.last_mutation&&!state.pending_mutation;
+         text($('#operation-json'),jsonText(state.operation_details));
+         text($('#save-warning'),state.save_warning||'');
+@@ -767,7 +768,7 @@ constexpr TStringBuf Javascript = R"js(
+                 const data=await post('/api/operations',{
+                     plan_id:executing.plan.plan_id,request_id:requestId()
+                 });
+-                status('Request handed off as '+data.operation_id+'. It may still complete.');
++                status('Submitted request '+data.operation_id+'.');
+                 if(stillCurrent()){
+                     text($('#review-status'),'Handed off as '+data.operation_id+'. This is not RPC success or observed completion.');
+                     ++reviewGeneration;
+@@ -1069,7 +1070,7 @@ TString RenderPage(const TSkipperSnapshot& snapshot, TMonotonic now, TInstant wa
+     html << "</p><p class=\"metadata\" id=\"decision-reason\">" << Escape(snapshot.Decision.Reason)
+         << "</p><p id=\"pending-status\" class=\"metadata\">" << (state["pending_mutation"].IsNull() ? TString()
+             : Escape(state["pending_mutation"]["message"].GetString() + " " + state["retry_message"].GetString()))
+-        << "</p><p id=\"operation-status\" class=\"metadata\">" << Escape(state["operation_message"].GetString())
++        << "</p><p id=\"operation-status\" role=\"status\" class=\"" << (state["operation_error"].GetBoolean() ? "error" : "metadata") << "\">" << Escape(state["operation_message"].GetString())
+         << "</p><details id=\"operation-details\"" << (state["last_mutation"].IsNull() && state["pending_mutation"].IsNull() ? " hidden" : "")
+         << "><summary>Exact request and attempt status</summary><pre id=\"operation-json\" class=\"exact-update\">"
+         << Escape(NJson::WriteJson(state["operation_details"], true, true)) << "</pre></details><div class=\"strip-actions\"><span class=\"action-wrap\" id=\"review-failover-action\""
+```
+
+**File**: `ydb/apps/bridge_skipper/http/state_json.cpp` (modified, +10/-0)
+```diff
+@@ -185,6 +185,7 @@ TJson Invocation(const TMutationInvocation& invocation, const TSkipperSnapshot&
+         : Timestamp(invocation.SentAt, snapshot, now, wallNow);
+     result["kind"] = ToString(invocation.Kind);
+     result["origin"] = ToString(invocation.Origin);
++    result["issues"] = Diagnostic(invocation.Issues);
+     result["status"] = invocation.Status ? TJson(*invocation.Status) : Null();
+     result["outcome"] = invocation.Outcome ? TJson(ToString(*invocation.Outcome)) : Null();
+     result["ambiguous_resends"] = invocation.AmbiguousResends;
+@@ -371,6 +372,7 @@ NJson::TJsonValue BuildPresentation(const TSkipperSnapshot& snapshot, TMonotonic
+     result["operation_details"]["last_attempt"] = result["last_mutation"];
+     result["operation_details"]["next_retry_at"] = result["retry_at"];
+     result["operation_message"] = Null();
++    result["operation_error"] = false;
+     if (pending && snapshot.LastMutation && !matchingPendingAttempt) {
+         result["operation_message"] = "Current pending update does not match the latest recorded attempt. See attempt details; earlier requests may still complete.";
+     } else if (snapshot.LastMutation) {
+@@ -395,6 +397,14 @@ NJson::TJsonValue BuildPresentation(const TSkipperSnapshot& snapshot, TMonotonic
+                     message = "Outcome unknown; request may still complete.";
+                     break;
+             }
++            if (*invocation.Outcome != EMutationOutcome::Success && invocation.Status) {
++                TString diagnostic = ToString(invocation.Kind) + " RPC returned " + *invocation.Status;
++                if (!invocation.Issues.empty()) {
++                    diagnostic += ": " + invocation.Issues;
++                }
++                message = diagnostic + " · " + message;
++                result["operation_error"] = true;
++            }
+         }
+         if (observed && observed->Generation > invocation.Plan.ExpectedGeneration) {
+             message += " A newer generation was observed; matching state does not prove this invocation caused the change.";
+```
+
+**File**: `ydb/apps/bridge_skipper/http/ut/http_ut.cpp` (modified, +16/-0)
+```diff
+@@ -259,6 +259,22 @@ Y_UNIT_TEST_SUITE(TReadOnlyHttp) {
+         }
+     }
+ 
++    Y_UNIT_TEST(QuorumIssueIsVisibleAlongsideAmbiguousOutcome) {
++        auto snapshot = Full();
++        snapshot.LastMutation->Status = "INTERNAL_ERROR";
++        snapshot.LastMutation->Outcome = EMutationOutcome::Ambiguous;
++        snapshot.LastMutation->Issues = "No quorum for pile <b>";
++        const auto now = TMonotonic::Seconds(100);
++        const auto wall = TInstant::Seconds(100);
++        const auto state = BuildPresentation(snapshot, now, wall);
++        UNIT_ASSERT(state["operation_error"].GetBoolean());
++        const auto& message = state["operation_message"].GetString();
++        UNIT_ASSERT_STRING_CONTAINS(message, "INTERNAL_ERROR: No quorum for pile <b>");
++        UNIT_ASSERT_STRING_CONTAINS(message, "may still complete");
++        const auto page = RenderPage(snapshot, now, wall);
++        UNIT_ASSERT_VALUES_EQUAL(ElementText(page, "id=\"operation-status\" role=\"status\" class=\"error\">"), message);
++    }
++
+     Y_UNIT_TEST(CurrentBootUnsentPendingDoesNotInventARestartDispatch) {
+         auto snapshot = Full();
+         snapshot.LastMutation.reset();
+```
+
+**File**: `ydb/apps/bridge_skipper/runtime/diagnostics.cpp` (modified, +9/-0)
+```diff
+@@ -99,6 +99,12 @@ TString LogSummary(const TString& message) {
+             summary += part.GetString();
+         }
+     }
++    if (structured["event"].GetString() == "mutation_outcome" && structured["status"].GetString() != "SUCCESS") {
++        summary += " · " + structured["status"].GetString();
++        if (!structured["issues"].GetString().empty()) {
++            summary += ": " + structured["issues"].GetString();
++        }
++    }
+     return summary;
+ }
+ 
+@@ -137,6 +143,9 @@ TString HistorySummary(const NJson::TJsonValue& row) {
+         summary = "Requested " + (row["kind"].IsString() ? row["kind"].GetString() : TString("operation"));
+     } else if (type == "operation_outcome") {
+         summary = row["outcome"].IsString() ? row["outcome"].GetString() : TString("Request outcome");
++        if (!row["issues"].GetString().empty() && row["outcome"].GetString() != "SUCCESS") {
++            summary += " · " + row["issues"].GetString();
++        }
+     } else if (type == "view") {
+         summary = "Observed state";
+     } else {
+```
+
+**File**: `ydb/apps/bridge_skipper/runtime/skipper.cpp` (modified, +4/-1)
+```diff
+@@ -1006,16 +1006,19 @@ class TSkipperActor final : public NActors::TActorBootstrapped<TSkipperActor> {
+         if (LastMutation && LastMutation->Id == sequence) {
+             LastMutation->SentAt = result.Rpc.SentAt;
+             LastMutation->Status = result.Rpc.Status;
++            LastMutation->Issues = result.Rpc.Issues;
+             LastMutation->Outcome = outcome;
+         }
+-        YDB_LOG_INFO_CTX_COMP(*NActors::TlsActivationContext, SkipperLogComponent, "Mutation completed",
++        const auto priority = outcome == EMutationOutcome::Success ? NActors::NLog::PRI_INFO : NActors::NLog::PRI_ERROR;
++        YDB_LOG_CTX_COMP(*NActors::TlsActivationContext, priority, SkipperLogComponent, "Mutation completed",
+             {"event", "mutation_outcome"}, {"invocation_id", sequence},
+             {"expected_generation", plan.ExpectedGeneration}, {"endpoint", plan.Endpoint},
+             {"status", result.Rpc.Status}, {"outcome", ToString(outcome)}, {"issues", result.Rpc.Issues});
+         const auto id = BootId + ":operation:" + ::ToString(sequence);
+         auto operation = Options.Diagnostics->ReadOperation(id).value_or(PlanJson(plan));
+         operation["status"] = result.Rpc.Status;
+         operation["outcome"] = ToString(outcome);
++        operation["issues"] = result.Rpc.Issues;
+         operation["finished_at"] = NActors::TActivationContext::Now().ToString();
+         operation["may_still_complete"] = outcome == EMutationOutcome::Ambiguous;
+         Options.Diagnostics->Operation(id, operation, false);
+```
+
+---
+
+### Incident Patch 3: `be354e5e` (2026-11-30)
+**Commit Message**: EXT-2702 Fix maintenance status being reset (#61023)
+
+**File**: `ydb/core/cms/sentinel.cpp` (modified, +14/-2)
+```diff
+@@ -191,7 +191,8 @@ EPDiskStatus TPDiskStatusComputer::Compute(EPDiskStatus current, TString& reason
+ }
+ 
+ EMaintenanceStatus::E TPDiskStatusComputer::ComputeMaintenanceStatus(EMaintenanceStatus::E current) const {
+-    if (current == EMaintenanceStatus::NOT_SET) {
++    // NOT_SET status to set means that CMS does not manage the maintenance status
++    if (current == EMaintenanceStatus::NOT_SET || MaintenanceStatus == EMaintenanceStatus::NOT_SET) {
+         return current;
+     }
+ 
+@@ -238,6 +239,17 @@ void TPDiskStatusComputer::SetMaintenanceStatus(EMaintenanceStatus::E status) {
+     MaintenanceStatus = status;
+ }
+ 
++void TPDiskStatusComputer::ResetMaintenanceStatus(bool managed) {
++    // CMS manages the maintenance status only if that is what VDisks are evicted with. Otherwise it leaves the status
++    // as is, but still withdraws the request it made before the eviction mode was changed.
++    const bool requested = MaintenanceStatus == EMaintenanceStatus::LONG_TERM_MAINTENANCE_PLANNED;
++    if (managed || requested) {
++        MaintenanceStatus = EMaintenanceStatus::NO_REQUEST;
++    } else {
++        MaintenanceStatus = EMaintenanceStatus::NOT_SET;
++    }
++}
++
+ /// TPDiskStatus
+ 
+ TPDiskStatus::TPDiskStatus(
+@@ -1222,7 +1234,7 @@ class TSentinel: public TActorBootstrapped<TSentinel> {
+             bool hasGoodState = NKikimrBlobStorage::TPDiskState::Normal == info.GetState();
+ 
+             info.ResetForcedStatus();
+-            info.SetMaintenanceStatus(EMaintenanceStatus::NO_REQUEST);
++            info.ResetMaintenanceStatus(Config.EvictVDisksStatus == EEvictVDisksStatus::Maintenance);
+ 
+             if (it->second.HasFaultyMarker()) {
+                 switch (Config.EvictVDisksStatus) {
+```
+
+**File**: `ydb/core/cms/sentinel_impl.h` (modified, +1/-0)
+```diff
+@@ -41,6 +41,7 @@ class TPDiskStatusComputer {
+     bool IsInitialDeploymentGracePeriod() const;
+ 
+     void SetMaintenanceStatus(EMaintenanceStatus::E status);
++    void ResetMaintenanceStatus(bool managed);
+ 
+ private:
+     const ui32& DefaultStateLimit;
+```
+
+**File**: `ydb/core/cms/sentinel_ut.cpp` (modified, +115/-0)
+```diff
+@@ -1330,6 +1330,121 @@ Y_UNIT_TEST_SUITE(TSentinelTests) {
+         logObserverHolder.Remove();
+         UNIT_ASSERT_C(maintenanceOnlyReasonSeen, "Maintenance-only status changes must have a meaningful reason");
+     }
++
++    // CMS does not manage the maintenance status unless that is what VDisks are evicted with
++    void CheckMaintenanceStatusIsNotManaged(NKikimrCms::TCmsConfig::TSentinelConfig::EEvictVDisksStatus evictVDisksStatus) {
++        NKikimrCms::TCmsConfig cmsConfig;
++        cmsConfig.MutableSentinelConfig()->SetEvictVDisksStatus(evictVDisksStatus);
++        TTestEnv env(8, 4, cmsConfig);
++
++        // maintenance is requested directly in BSC
++        const TPDiskID id1 = env.PDiskId(0, 0);
++        const TPDiskID id2 = env.PDiskId(1, 0);
++        env.SetBscMaintenanceStatus(id1, EMaintenanceStatus::LONG_TERM_MAINTENANCE_PLANNED);
++        env.SetBscMaintenanceStatus(id2, EMaintenanceStatus::NO_NEW_VDISKS);
++
++        ui32 driveStatusUpdates = 0;
++        auto observerHolder = env.AddObserver<TEvBlobStorage::TEvControllerConfigRequest>([&](TEvBlobStorage::TEvControllerConfigRequest::TPtr& event) {
++            if (event->Sender != env.GetSentinelActor()) {
++                return;
++            }
++            for (const auto& command : event->Get()->Record.GetRequest().GetCommand()) {
++                if (!command.HasUpdateDriveStatus()) {
++                    continue;
++                }
++                ++driveStatusUpdates;
++                UNIT_ASSERT_VALUES_EQUAL_C(command.GetUpdateDriveStatus().GetMaintenanceStatus(), EMaintenanceStatus::NOT_SET,
++                    "Sentinel must not touch the maintenance status it does not manage");
++            }
++        });
++
++        // Sentinel learns the maintenance status of a PDisk upon discovering the PDisk; that was when it used to
++        // reset the status
++        env.RestartSentinel();
++        env.SetPDiskState({id1}, NKikimrBlobStorage::TPDiskState::Normal);
++        env.SimulateSleep(TDuration::Seconds(1));
++        UNIT_ASSERT_VALUES_EQUAL(driveStatusUpdates, 0);
++
++        // drive status is changed without touching the maintenance status
++        env.SetPDiskState({id1}, ErrorStates[0], EPDiskStatus::INACTIVE);
++        env.SetPDiskState({id2}, ErrorStates[0], EPDiskStatus::INACTIVE);
++        UNIT_ASSERT(driveStatusUpdates > 0);
++
++        // and so it is with the faulty marker
++        env.SetNodeFaulty(id1.NodeId, true);
++        env.SetNodeFaulty(id2.NodeId, true);
++        env.SetPDiskState({id1}, ErrorStates[0]);
++        env.SimulateSleep(TDuration::Seconds(1));
++
++        observerHolder.Remove();
++    }
++
++    Y_UNIT_TEST(MaintenanceStatusNotManaged) {
++        CheckMaintenanceStatusIsNotManaged(NKikimrCms::TCmsConfig::TSentinelConfig::FAULTY);
++        CheckMaintenanceStatusIsNotManaged(NKikimrCms::TCmsConfig::TSentinelConfig::DISABLED);
++    }
++
++    // at least one request has been made, and all of them are for the status expected
++    void CheckMaintenanceRequested(const TVector<EMaintenanceStatus::E>& requested, EMaintenanceStatus::E expected) {
++        UNIT_ASSERT_C(!requested.empty(), "Maintenance status " << expected << " has not been requested");
++        for (const auto status : requested) {
++            UNIT_ASSERT_VALUES_EQUAL(status, expected);
++        }
++    }
++
++    Y_UNIT_TEST(MaintenanceStatusResetAfterRestart) {
++        NKikimrCms::TCmsConfig cmsConfig;
++        cmsConfig.MutableSentinelConfig()->SetEvictVDisksStatus(NKikimrCms::TCmsConfig::TSentinelConfig::MAINTENANCE);
++        TTestEnv env(8, 4, cmsConfig);
++
++        const TPDiskID id = env.PDiskId(0, 0);
++
++        TVector<EMaintenanceStatus::E> requested;
++        auto observerHolder = env.ObserveMaintenanceRequests(id, requested);
++
++        // BSC has the status while the node has no marker: either someone else has set it, or CMS was restarted before
++        // it withdrew its own request. CMS manages the status when VDisks are evicted with it, so the status is reset
++        // in both cases.
++        env.SetBscMaintenanceStatus(id, EMaintenanceStatus::LONG_TERM_MAINTENANCE_PLANNED);
++        env.RestartSentinel();
++        env.SetPDiskState({id}, NKikimrBlobStorage::TPDiskState::Normal);
++        env.SimulateSleep(TDuration::Seconds(1));
++        CheckMaintenanceRequested(requested, EMaintenanceStatus::NO_REQUEST);
++
++        observerHolder.Remove();
++    }
++
++    Y_UNIT_TEST(MaintenanceStatusWithdrawnIfEvictionModeChanged) {
++        NKikimrCms::TCmsConfig cmsConfig;
++        cmsConfig.MutableSentinelConfig()->SetEvictVDisksStatus(NKikimrCms::TCmsConfig::TSentinelConfig::MAINTENANCE);
++        TTestEnv env(8, 4, cmsConfig);
++
++        const TPDiskID id = env.PDiskId(0, 0);
++
++        TVector<EMaintenanceStatus::E> requested;
++        auto observerHolder = env.ObserveMaintenanceRequests(id, requested);
++
++        // CMS requests maintenance for the PDisks of the node with the faulty marker
++        env.SetNodeFaulty(id.NodeId, true);
++     
+```
+
+**File**: `ydb/core/cms/sentinel_ut_helpers.h` (modified, +54/-2)
+```diff
+@@ -65,12 +65,64 @@ class TTestEnv: public TCmsTestEnv {
+ 
+     void WaitForSentinelBoot() {
+         TDispatchOptions options;
+-        options.FinalEvents.emplace_back(TEvSentinel::TEvConfigUpdated::EventType);
+-        options.FinalEvents.emplace_back(TEvSentinel::TEvStateUpdated::EventType);
++        options.FinalEvents.emplace_back([this](IEventHandle& ev) {
++            return ev.GetRecipientRewrite() == Sentinel
++                && ev.GetTypeRewrite() == TEvSentinel::TEvConfigUpdated::EventType;
++        });
++        options.FinalEvents.emplace_back([this](IEventHandle& ev) {
++            return ev.GetRecipientRewrite() == Sentinel
++                && ev.GetTypeRewrite() == TEvSentinel::TEvStateUpdated::EventType;
++        });
+         UNIT_ASSERT(DispatchEvents(options));
+     }
+ 
+ public:
++    void RestartSentinel() {
++        Send(new IEventHandle(Sentinel, TActorId(), new TEvents::TEvPoisonPill));
++        WaitFor("Sentinel termination", [this] { return !FindActor(Sentinel); }, TDuration::Seconds(1));
++        EnableScheduleForActor(Sentinel, false);
++
++        Sentinel = Register(CreateSentinel(State));
++        EnableScheduleForActor(Sentinel, true);
++        WaitForSentinelBoot();
++    }
++
++    void SetEvictVDisksStatus(EEvictVDisksStatus status) {
++        State->Config.SentinelConfig.EvictVDisksStatus = status;
++    }
++
++    void SetBscMaintenanceStatus(const TPDiskID& id, EMaintenanceStatus::E status) {
++        TGuard<TMutex> guard(TFakeNodeWhiteboardService::Mutex);
++        auto* config = TFakeNodeWhiteboardService::Config.MutableResponse()->MutableStatus(0)->MutableBaseConfig();
++        for (auto& pdisk : *config->MutablePDisk()) {
++            if (pdisk.GetNodeId() == id.NodeId && pdisk.GetPDiskId() == id.DiskId) {
++                pdisk.SetMaintenanceStatus(status);
++                return;
++            }
++        }
++        UNIT_FAIL("Target PDisk is missing from BSC config");
++    }
++
++    // collects maintenance statuses Sentinel asks BSC to set for the PDisk
++    auto ObserveMaintenanceRequests(const TPDiskID& id, TVector<EMaintenanceStatus::E>& requested) {
++        return AddObserver<TEvBlobStorage::TEvControllerConfigRequest>([this, id, &requested](TEvBlobStorage::TEvControllerConfigRequest::TPtr& event) {
++            if (event->Sender != Sentinel) {
++                return;
++            }
++            for (const auto& command : event->Get()->Record.GetRequest().GetCommand()) {
++                if (!command.HasUpdateDriveStatus()) {
++                    continue;
++                }
++                const auto& update = command.GetUpdateDriveStatus();
++                if (update.GetHostKey().GetNodeId() == id.NodeId
++                        && update.GetPDiskId() == id.DiskId
++                        && update.GetMaintenanceStatus() != EMaintenanceStatus::NOT_SET) {
++                    requested.push_back(update.GetMaintenanceStatus());
++                }
++            }
++        });
++    }
++
+     void UpdateConfig() {
+         Send(new IEventHandle(Sentinel, TActorId(), new TEvSentinel::TEvUpdateConfig));
+         TDispatchOptions options;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61199** (2026-11-29): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #61194** (2026-11-29): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61190** (2026-11-29): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61187** (2026-11-29): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61184** (2026-11-29): docs: update CREATE TABLE syntax and examples (@fomichev3000)
-- **PR #61181** (2026-11-29): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61360** (2026-11-30): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61345** (2026-11-30): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #61342** (2026-11-30): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61335** (closed): refactor cdc : rename heartbeat mode to partitioning mode and stop creating CdcAggregator (@rgnlax)
+- **PR #61323** (2026-11-30): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61316** (closed): Fix JsonDocument defaults in SHOW CREATE TABLE (@dahbka-lis)
 
 ---
 
@@ -2137,31 +2894,82 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update muted_ya for relwithdebinfo main
+## X. possible use-after-free in RequestDrainInfo
 
 **RULE**:
-When implementing operations in `.github/config/muted_ya.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/cms/api_adapters.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47aa000c`: Update muted_ya for relwithdebinfo main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6301068`: possible use-after-free in RequestDrainInfo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/config/muted_ya.txt`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/cms/api_adapters.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.KeepFlagsDoNotNeedAnotherPass
+                    NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId), actionNo);
+            return Reply(Ydb::StatusIds::GENERIC_ERROR, "Cordon failed");
+    void UndoHiveAction(const NKikimrCms::TAction& action) {
+        if (action.GetType() == NKikimrCms::TAction::DRAIN_NODE ||
+            action.GetType() == NKikimrCms::TAction::CORDON_NODE)
+        {
+            const ui32 nodeId = FromString(action.GetHost());
+            NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId, false));
+            ++Requests;
+        }
+    }
+
+    void MaybeContinueDrop() {
+        // Re-read: the scheduled request could have been granted more permissions before it was rejected
+        auto cmsState = GetCmsState();
+        auto it = cmsState->MaintenanceTasks.find(GetTaskUid());
+        if (it == cmsState->MaintenanceTasks.end()) {
+            return Reply(Ydb::StatusIds::SUCCESS);
+        }
+
+        if (DropScheduledRequest) {
+            DropScheduledRequest = false;
+            if (cmsState->ScheduledRequests.contains(it->second.RequestId)) {
+                DropRequest(it->second);
+                return;
+            }
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId));
+            Reply(Ydb::StatusIds::GENERIC_ERROR, "Cordon failed");
+    void MaybeDropPermissionsInCms() {
+        cmsRequest->Record.MutablePermissions()->Assign(Permissions.begin(), Permissions.end());
+    void DropPermissions(const TTaskInfo& task) {
+        Permissions.assign(task.Permissions.begin(), task.Permissions.end());
+
+        for (const auto& id : Permissions) {
+            const auto& permission = GetCmsState()->Permissions.at(id);
+            if (permission.Action.GetType() == NKikimrCms::TAction::DRAIN_NODE ||
+                permission.Action.GetType() == NKikimrCms::TAction::CORDON_NODE) 
+            {
+                const ui32 nodeId = FromString(permission.Action.GetHost());
+                NTabletPipe::SendData(SelfId(), HivePipe(SelfId()), new TEvHive::TEvSetDown(nodeId, false));
+                ++Requests;
+            }
+        }
+
+        MaybeDropPermissionsInCms();
+    }
+
+        if (cmsState->ScheduledRequests.contains(task.RequestId)) {
+            DropRequest(task);
+        } else {
+            DropPermissions(task);
+            hFunc(TEvCms::TEvMana
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47aa000c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6301068` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

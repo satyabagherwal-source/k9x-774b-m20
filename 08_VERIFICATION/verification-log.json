@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-PEUT",
-    "timestamp": "2026-11-28T22:08:39.797Z",
-    "repository": "asciinema/asciinema",
-    "learningId": "learn-github-asciinema-asciinema",
-    "contentHash": "46d8909cc32277fe0ac6cb2e97d523d00a3f679dd84d94e9da1c34ffed39df92",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-PJ0T",
-    "timestamp": "2026-11-28T22:08:45.197Z",
-    "repository": "appwrite/appwrite",
-    "learningId": "learn-github-appwrite-appwrite",
-    "contentHash": "822a5634c082debcc7579a39cc8658caf3f285fe4f55ccb9b34ba1550ec8cd09",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-PPL1",
     "timestamp": "2026-11-28T22:08:53.701Z",
     "repository": "apache/shardingsphere",
@@ -7492,6 +7462,36 @@
     "contentHash": "95c6ed8c38ad4e613ed13a63c476619c946d202612352218b433e8350bc40701",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-I4PE",
+    "timestamp": "2026-11-30T16:58:24.722Z",
+    "repository": "nomic-ai/nomic-embed-text-v1.5",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "91fb13a6daea9a231cd9419b82e2250ecb1d63ea2b0c40ddb6aa4e2a0d198721",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-IB6T",
+    "timestamp": "2026-11-30T16:58:33.125Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "f7fc8a17185d62d392942685f321c90f0bf16c47e7c6b62045af830b250fe4f8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

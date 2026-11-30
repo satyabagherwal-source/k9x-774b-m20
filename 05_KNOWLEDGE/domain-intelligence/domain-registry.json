@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T16:49:21.862Z",
+  "last_updated": "2026-11-30T16:58:38.821Z",
   "total_records": 3018,
   "domains": {
     "A": {
@@ -15809,8 +15809,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "8a3ffd9402050464763950291c291e8c0fbc93c24087f4b67a461eab246d708a",
-      "created_at": "2026-11-30T12:45:01.281Z"
+      "content_hash": "db4efa089493826ee19258765f90e0ae07353a162e0af944967cb60ef05d0dd0",
+      "created_at": "2026-11-30T16:58:38.821Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -16175,8 +16175,8 @@
       "title": "Research & Knowledge Intelligence: nomic-ai/nomic-embed-text-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nomic-ai-nomic-embed-text-v1-5-research-knowledge-intelligence-nomic-ai-nomic.md",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
-      "content_hash": "dbe043c9d72fc97c867c5db8a94abad60e267b9d8356f636bb544981aa8cae92",
-      "created_at": "2026-11-27T00:15:55.880Z"
+      "content_hash": "acb37a0a5f5022cd4ba45e8b9bcbbe004b07cee77abe4f997ab272d073954535",
+      "created_at": "2026-11-30T16:58:24.978Z"
     },
     "DOM-D-BFA5A06D": {
       "record_id": "DOM-D-BFA5A06D",
@@ -16226,8 +16226,8 @@
       "title": "Research & Knowledge Intelligence: hf-nomic-ai-nomic-embed-text-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nomic-ai-nomic-embed-text-v1-5-learnings-research-knowledge-intelligence-hf-n.md",
       "repository": "hf-nomic-ai-nomic-embed-text-v1.5-learnings",
-      "content_hash": "02c4a31b666517358b815540ca6707e8b027d92d8dda7794c5bbf5bcf80bc9fb",
-      "created_at": "2026-11-27T00:16:07.543Z"
+      "content_hash": "1d48f883994394b3be8e5be4b59d58c422e0a7dc5fad50aebedc4036d5534214",
+      "created_at": "2026-11-30T16:58:36.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-26b-a4b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-26b-a4b-it-core-invariants",
@@ -41527,8 +41527,8 @@
       "title": "Architecture Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ydb-platform-ydb-architecture-intelligence-ydb-platform-ydb-core-invariants.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "aea5b6a633ec7692b25f9929534df198db08240e86c73dc9aa2f8f39ab40ea54",
-      "created_at": "2026-11-29T23:57:25.688Z"
+      "content_hash": "ba98912ef7f4e5ed3d669720076e5d5d98af5a017c2247115fd36dd680373709",
+      "created_at": "2026-11-30T16:58:33.606Z"
     },
     "DOM-I-B48272D1": {
       "record_id": "DOM-I-B48272D1",
@@ -41570,8 +41570,8 @@
       "title": "Architecture Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ydb-platform-ydb-learnings-architecture-intelligence-ydb-platform-ydb-learnings-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "6fdc975f69dc8e9b2530a57b5ea99ac2b4924340ced8989e4d4ebfcff31b60f4",
-      "created_at": "2026-11-23T19:01:44.468Z"
+      "content_hash": "8f5a41b77a44964d6a26021398174be037c22a0c03f9df347bed72bf2616704e",
+      "created_at": "2026-11-30T16:58:37.730Z"
     },
     "domain_intelligence-product-intelligence-kube-rs-kube-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-kube-rs-kube-core-invariants",
