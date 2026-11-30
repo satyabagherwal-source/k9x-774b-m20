@@ -14756,3 +14756,5 @@
 | `CYCLE-20261130-CR7W` | `2026-11-30T21:06:10.508Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`33577827...`) |
 | `CYCLE-20261130-CXRP` | `2026-11-30T21:06:18.997Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11438` | Yes (`c181c3da...`) |
 | `CYCLE-20261130-D383` | `2026-11-30T21:06:26.067Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11439` | Yes (`985f16c3...`) |
+| `CYCLE-20261130-QM00` | `2026-11-30T21:16:56.928Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`4e2c11e4...`) |
+| `CYCLE-20261130-QVBR` | `2026-11-30T21:17:09.015Z` | `smallstep/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`8307a9c2...`) |

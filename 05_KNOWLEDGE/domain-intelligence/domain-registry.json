@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T21:06:32.223Z",
+  "last_updated": "2026-11-30T21:17:16.760Z",
   "total_records": 3027,
   "domains": {
     "A": {
@@ -9760,8 +9760,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c2b4afd845a10f9ca7ae23e2c342cf0e63eaed79bcd24edf6165739c4303f4cd",
-      "created_at": "2026-11-30T19:36:09.757Z"
+      "content_hash": "c6d092e51de1bdbe3b9a05c12d7107139c3e4c312808b68781ee22026d8d4746",
+      "created_at": "2026-11-30T21:17:16.760Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18521,8 +18521,8 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-research-knowledge-intellig.md",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "content_hash": "98352a841824a59790acbae32ea28883d1b8718edcb1f15ca8bff68f1a4479e3",
-      "created_at": "2026-11-27T04:53:53.396Z"
+      "content_hash": "46e4e527e72d302eed39a81a986df98bf50f1ceb5885a38ee1ea1dd36aeece2c",
+      "created_at": "2026-11-30T21:16:57.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-",
@@ -18530,8 +18530,8 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-research-knowledg.md",
       "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
-      "content_hash": "dfb6418cd8d6762202846cd497b5e2787627fcff8f622b442707f180d9e60d26",
-      "created_at": "2026-11-27T04:54:11.875Z"
+      "content_hash": "f14f97410b67474e10bbb1c67294067b84ac5ddc6364a22e54d492de3c686679",
+      "created_at": "2026-11-30T21:17:13.462Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-core-invariants",
@@ -32348,8 +32348,8 @@
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "repository": "smallstep/cli",
-      "content_hash": "4c0b0dacadc6636d10760cbe3277952dab8a869f9bdb7d7b2bacb6be528e8c8e",
-      "created_at": "2026-11-26T01:53:36.210Z"
+      "content_hash": "787a3669eacf7785bb63ff43961a2a9980a0427634af080707c6a9a43465241e",
+      "created_at": "2026-11-30T21:17:09.710Z"
     },
     "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants",
@@ -32357,8 +32357,8 @@
       "title": "Technical Construction Intelligence: smallstep-cli-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-learnings-technical-construction-intelligence-smallstep-cli-learni.md",
       "repository": "smallstep-cli-learnings",
-      "content_hash": "989089506ebe7fbb546c6d82e9c5c1539fa911af704508afe1369f2490d2fa32",
-      "created_at": "2026-11-26T01:53:43.750Z"
+      "content_hash": "5d091fe716c8e7f3045f9b368e8c57fec6fc7fa0b8943542159bd8c37e4c3c7b",
+      "created_at": "2026-11-30T21:17:15.250Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants",

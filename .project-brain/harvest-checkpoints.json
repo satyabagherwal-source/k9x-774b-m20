@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T21:06:26.081Z",
+  "last_updated": "2026-11-30T21:17:09.032Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -275,14 +275,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "6da1ef7eaf63f662b379e14ae3f225839833b95aa3c686b9a594ee7d7666c695",
-      "verified_at": "2026-11-27T04:53:53.186Z",
+      "content_hash": "4e2c11e41dd9d78bea291dc329775c69ada9818c00c67e3a0dc5baeb7c74990b",
+      "verified_at": "2026-11-30T21:16:56.944Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T04:53:53.186Z"
+      "last_updated": "2026-11-30T21:16:56.944Z"
     },
     "deepseek-ai/DeepSeek-R1": {
       "repository": "deepseek-ai/DeepSeek-R1",
@@ -3561,14 +3561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-smallstep-cli",
-      "content_hash": "c8630a36ed8a084512c4e348a9ad97b9a399fb2d805e8fd8d896050ab4fa3229",
-      "verified_at": "2026-11-26T01:53:35.804Z",
+      "content_hash": "8307a9c26c0402a0407c2ef7a755ce7b8a4b5fda00b8685576e145f696d9785e",
+      "verified_at": "2026-11-30T21:17:09.031Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T01:53:35.804Z"
+      "last_updated": "2026-11-30T21:17:09.031Z"
     },
     "Ontos-AI/knowhere": {
       "repository": "Ontos-AI/knowhere",

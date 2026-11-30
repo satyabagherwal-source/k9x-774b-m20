@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T21:06:26.078Z",
-  "total_cycles_completed": 13990,
-  "total_learnings_persisted": 13990,
-  "total_rules_promoted": 12390,
+  "last_updated": "2026-11-30T21:17:09.028Z",
+  "total_cycles_completed": 13992,
+  "total_learnings_persisted": 13992,
+  "total_rules_promoted": 12391,
   "history": [
-    {
-      "timestamp": "2026-11-30T06:37:57.321Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T06:47:50.901Z",
-      "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T06:47:51.991Z",
       "repository": "ClementTsang/bottom",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T21:06:26.078Z",
       "repository": "kividbio/kividb",
       "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T21:16:56.941Z",
+      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T21:17:09.028Z",
+      "repository": "smallstep/cli",
+      "learningId": "learn-github-smallstep-cli",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
