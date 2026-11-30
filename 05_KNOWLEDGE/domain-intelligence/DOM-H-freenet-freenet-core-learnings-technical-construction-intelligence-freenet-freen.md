@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T21:16:44.727Z",
+  "timestamp": "2026-11-30T07:35:10.389Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T21:16:44.727Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T07:35:10.389Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `2b377f36`  
+> **Source Version**: `ac8af120`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:16:38.073Z  
+> **Timestamp**: 2026-11-30T07:35:05.032Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:16:38.067Z  
+> **Harvest Timestamp**: 2026-11-30T07:35:05.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1766,11 +1766,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6458** (2026-11-29): **perf(ring,broadcast): lower non-gateway max_connections to 64 and coalesce rapid broadcasts**
-  *Symptoms*: ## Summary  Phase 2 bandwidth reduction PR 2: tightens regular peer connection degree to the small-world regime and coalesces rapid bursts of same-contract state-change broadcasts.  ### 1. Small-world connection cap (`200 -> 64`) for regular peers - Lower `Ring::DEFAULT_MAX_CONNECTIONS` from `200` to `64` while adding `Ring::DEFAULT_GATEWAY_MAX_CONNECTIONS = 200` so gateways retain full bootstrap and routing diversity. - Add a `config.toml` / `config.json` migration in `ConfigArgs::build_with_gateway_sources`:   - Non-gateway peers whose saved config holds the pre-`0.2.169` default (`200`) automatically migrate to `64` (unless overridden via CLI/env or incompatible with a higher `min-number-of-connections`).   - Gateways keep `200` by default (including minimal configs omitting `max-number-of-connections`), while an explicit persisted `max-number-of-connections = 64` on a gateway is preserved across bare restarts.   - Default `max_connections` clamps up to `min_connections` in both `ConfigArgs` and `ConnectionManager::new` so `min_connections > max_connections` never inverts. - Keep `quic_shadow_memory_ceiling()` sized to `DEFAULT_GATEWAY_MAX_CONNECTIONS`, make `ConnectionLimit::log(is_gateway)` role-aware, and update CLI `--help` text and unit tests.  ### 2. Leading-edge per-contract `BroadcastCoalescer` - Add `BroadcastCoalescer` in `crates/core/src/node/network_bridge/p2p_protoc/broadcast_coalescer.rs`, driven synchronously by `P2pConnManager`'s event loop via `zombie_swee
+- **Issue #6467** (2026-11-30): **fix(core): bound rate limiter, origin_contracts, and bincode decoding**
+  *Symptoms*: ## Summary  Hardens three core resource-bounding surfaces in `crates/core`:  ### 1. Hosted-mode `UserOpRateLimiter` (`crates/core/src/client_events/user_op_rate_limit.rs`) - Enforces a hard ceiling (`max_tracked_users`) on both `op_buckets` and `last_export` via atomic slot reservations (`SlotGuard`) with shared overflow fallback limiters (`OverflowTokenBucket` and `overflow_last_export`) when active entries cannot be evicted. - Adds a 1-second unproductive-sweep cooldown (`UNPRODUCTIVE_SWEEP_COOLDOWN`) and `try_lock` serialization so saturated or near-saturated maps cannot trigger per-request O(n) scans. - Makes `TokenBucket::evictability` read-only and keeps `last_refill` / `last_access` monotonic so stale timestamps cannot rewind refill clocks. - Preserves export cooldowns and overflow op token depletion across overflow-to-dedicated promotions without allocating pinned slots for rejected requests.  ### 2. `OriginContractMap` lifecycle and cleanup (`crates/core/src/server/client_api.rs`, `v1.rs`, `v2.rs`, `path_handlers.rs`, `server.rs`, `client_events/websocket.rs`) - Defers shell-page auth token registration (and issuance audit logging) until after `contract_home` succeeds, preventing failed contract fetches from leaving unused tokens in `origin_contracts`. - Enforces `MAX_ORIGIN_CONTRACTS` (10,000) with 90% low-water-mark LRU eviction under striped per-map admission locks and refreshes `last_accessed` when a WebSocket authenticates with a token. - Replaces `initial_count
 
-- **Issue #6457** (2026-11-29): **fix(telemetry): read the node's peer id at emit time**
-  *Symptoms*: ## Problem  A non-gateway node does not know its external address at startup, so its telemetry peer id (`NodeConfig::local_peer_id_string()`) falls back to the listener address (`0.0.0.0:<port>` / `[::]:<port>`). That string was computed once at startup and handed by value to the `TelemetryReporter` and to the long-running standalone emitters (shadow RTT/demand, reference ping, iface tx, payload/outbound mix, join_versions). It was never refreshed after the node joined.  So every one of those events from a leaf node carried the listener address for the life of the process. `Location::from_address` of an unspecified IP hashes only the port, so the location shown next to it is meaningless. In a census of collector logs on 2026-11-27, all 824 non-gateway peers seen in both forms appeared under two different ids and locations, which made cross-referencing a peer's events by peer id unreliable and briefly looked like a location mismatch during a PUT investigation.  ## Approach  - New per-node `TelemetryPeerId` handle (`tracing/telemetry.rs`) that builds the id at emit time from a shared address cell, falling back to the listener address until one is known. `PeerId` Display format is unchanged, so the collector and dashboard parse it as before. - `ConnectionManager` writes the cell at every write of `own_addr` (`try_set_own_addr`, `set_own_addr`, `apply_observed_address`, and the two test helpers), under the existing `own_addr` lock. The cell lock is a leaf: nothing takes `own_addr
+- **Issue #6466** (2026-11-30): **test: keep two streamed-payload simulations large on the wire under zstd**
+  *Symptoms*: ## Problem  The v0.2.169 release CI failed two simulations, deterministically, on the release commit (version bumped to 0.2.169): `test_heal_of_a_streamed_state_does_not_block_the_event_loop` (premise: anti-entropy emitted a heal) and `test_quic_data_path_cut_mid_transfer_falls_back_to_udp`. Both pass at 0.2.168. With the crate at 0.2.169 and `WIRE_ZSTD_MIN_VERSION` temporarily raised to 0.2.170, both pass, so turning on wire zstd (#6455) is the trigger.  Instrumented runs on the same seed at both versions: - Heal test: the gateway sends the 1 MiB UPDATE inline to the subscriber while it is crashed. At 0.2.168 that goes out as a stream, which fails while the node is down; the node stays stale and anti-entropy heals it. At 0.2.169 the periodic state compresses to a few KB, the reliable UDP layer retransmits it until the node recovers, and the node applies it directly ("RequestUpdate succeeded, state changed"). Nothing is left to heal. That is the better outcome; only the test's premise is lost. - QUIC cut test: the path goes dark after 384 KiB. At 0.2.169 the stream is sent as `StreamZstd`, a few KB, so the cut is never reached and no fallback happens. The compressed-then-fallback path is covered by `stream_zstd_delivers_on_quic_and_falls_back_uncompressed_to_udp`.  Neither is a defect in the code.  ## Approach  Both tests need a payload that stays large on the wire, so both now use incompressible bytes from a locally seeded `StdRng` (it does not draw from `GlobalRng`, so the 
+  **Post-Mortem & Fix Analysis**:
+  > Review (Light tier, test-only): Codex read the diff and found no defects. The diagnosis behind it (instrumented same-seed runs at 0.2.168 and 0.2.169) was done by a separate investigator; both tests were verified locally at both versions.
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 1  The PR only touches test code in `crates/core/tests/simulation_integration.rs`. It adds an `incompressible_bytes` helper and uses it in two simulation tests, so their payloads stay large on the wire under zstd. The commit title uses the `test:` prefix and follows the git-workflow rule.  #### Warnings None.  #### Info - `crates/core/tests/simulation_integration.rs:22498-22507` — The new helper builds a local `rand::rngs::StdRng::seed_from_u64(...)` instead of using `GlobalRng::fill_bytes()`. `testing.md` says to use `GlobalRng` when randomness is needed. The doc comment justifies the choice: drawing from `GlobalRng` would shift the random stream for the rest of the run. The generator is seeded, so it is deterministic, and it uses neither `thread_rng` nor `rand::random`. This is acceptable, and the stated reason is a good one. If the projec
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1787,734 +1790,646 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de3b2013` (2026-11-29)
-**Commit Message**: fix(telemetry): read the node's peer id at emit time (#6457)
+### Incident Patch 1: `ac8af120` (2026-11-30)
+**Commit Message**: fix(core): bound rate limiter, origin_contracts, and bincode decoding (#6467)
 
-**File**: `crates/core/src/node.rs` (modified, +22/-10)
+**File**: `crates/core/src/client_events/user_op_rate_limit.rs` (modified, +928/-177)
 ```diff
-@@ -373,6 +373,12 @@ pub struct NodeConfig {
-     pub network_listener_port: u16,
-     /// Our own external socket address, if known (set for gateways, learned for peers).
-     pub(crate) own_addr: Option<SocketAddr>,
-+    /// External address learned after startup, shared with this node's
-+    /// `ConnectionManager` (which writes it) and with every telemetry emitter
-+    /// holding a [`TelemetryPeerId`](crate::tracing::telemetry::TelemetryPeerId)
-+    /// (which read it per emission). Not serialized: it is runtime state.
-+    #[serde(skip)]
-+    pub(crate) telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
-     pub(crate) config: Arc<Config>,
-     /// At least one gateway is required for joining the network.
-     /// Not necessary if this is an initial node.
-@@ -674,17 +680,22 @@ impl NodeConfig {
-         })
-     }
+@@ -40,8 +40,11 @@
+ //! refill `elapsed * rate` tokens (capped at `capacity`) on each acquire, then
+ //! admit iff at least one whole token is available.
  
--    /// This node's own peer id as a telemetry attribution string
--    /// (public key + best-effort address). The address portion falls
--    /// back to the listener address for non-gateway nodes until
--    /// external-address discovery — a refresh path is tracked in
--    /// #4294. Shared by the telemetry reporter and the shadow-RTT /
--    /// reference-ping emitters so the two constructions can't drift.
--    pub(crate) fn local_peer_id_string(&self) -> String {
--        let addr = self.own_addr.unwrap_or_else(|| {
-+    /// This node's own peer id as a telemetry attribution handle
-+    /// (public key + address). The address starts as the configured
-+    /// external address, or the listener address for a non-gateway node
-+    /// that has not joined yet, and follows the address `ConnectionManager`
-+    /// learns from then on: emitters call `get()` at emit time instead of
-+    /// caching a string. Shared by the telemetry reporter and the
-+    /// shadow-RTT / reference-ping emitters so the constructions can't drift.
-+    pub(crate) fn local_peer_id(&self) -> crate::tracing::telemetry::TelemetryPeerId {
-+        let fallback = self.own_addr.unwrap_or_else(|| {
-             std::net::SocketAddr::new(self.network_listener_ip, self.network_listener_port)
-         });
--        PeerId::new(self.key_pair.public().clone(), addr).to_string()
-+        crate::tracing::telemetry::TelemetryPeerId::new(
-+            self.key_pair.public().clone(),
-+            fallback,
-+            self.telemetry_learned_addr.clone(),
-+        )
-     }
+-use std::sync::{Arc, Mutex};
++use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
++use std::sync::{Arc, Mutex, TryLockError};
++use std::time::Duration;
  
-     pub async fn new(config: Config) -> anyhow::Result<NodeConfig> {
-@@ -953,6 +964,7 @@ impl NodeConfig {
-             key_pair: config.transport_keypair().clone(),
-             gateways,
-             own_addr: config.peer_id.clone().map(|p| p.socket_addr()),
-+            telemetry_learned_addr: Default::default(),
-             network_listener_ip: config.network_api.address,
-             network_listener_port: config.network_api.port,
-             location,
-@@ -1173,7 +1185,7 @@ impl NodeConfig {
-             // empty peer_id and cannot be correlated to a sender in
-             // the collector (#4345 observability gap).
-             if let Some(telemetry) =
--                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id_string())
-+                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id())
-             {
-                 registers.push(Box::new(telemetry));
-             }
-```
-
-**File**: `crates/core/src/node/network_bridge/broadcast_payload_mix.rs` (modified, +2/-2)
-```diff
-@@ -1701,7 +1701,7 @@ fn rollup_window_secs(elapsed: Duration) -> u64 {
- /// a decision, and nothing on the hot path ever reads them at all.
- pub(crate) fn spawn_payload_mix_aggregator(
-     mix: std::sync::Arc<PayloadMix>,
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     monitor: &BackgroundTaskMonitor,
- ) {
-     let handle = tokio::spawn(async move {
-@@ -1717,7 +1717,7 @@ pub(crate) fn spawn_payload_mix_aggregator(
-             let now = tokio::time::Instant::now();
-             let elapsed = now.saturating_duration_since(last_rollup);
-             last_rollup = now;
--            emit_payload_mix_rollup(&mix, &local_peer_id, rollup_window_secs(elapsed));
-+            emit_payload_mix_rollup(&mix, &local_peer_id.get(), rollup_window_secs(elapsed));
-         }
-     });
-     monitor.register("broadcast_payload_mix_aggregator", handle);
-```
-
-**File**: `crates/core/src/node/network_bridge/outbound_message_mix.rs` (modified, +2/-2)
-```diff
-@@ -1523,7 +1523,7 @@ fn emit_outbound_mix_rollup(mix: &OutboundMix, local_peer_id: &str, window_secs:
- /// Observation only — nothing reads these counters to make a decision.
- pub(crate) fn spawn_outbound_mix_aggregator(
-     mix: std::sync::Arc<OutboundMix>,
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     monitor: &BackgroundTaskMonitor,
- ) {
-     let handle = tokio::spawn(async move {
-@@ -1536,7 +1536,7 @@ pub(crate) fn spawn_outbound_mix_aggregator(
-             let now = tokio::time::Instant::now();
-             let elapsed = now.saturating_duration_since(last_rollup);
-             last_rollup = now;
--            emit_outbound_mix_rollup(&mix, &local_peer_id, rollup_window_secs(elapsed));
-+            emit_outbound_mix_rollup(&mix, &local_peer_id.get(), rollup_window_secs(elapsed));
-         }
-     });
-     monitor.register("outbound_message_mix_aggregator", handle);
-```
-
-**File**: `crates/core/src/node/p2p_impl.rs` (modified, +17/-14)
-```diff
-@@ -966,14 +966,12 @@ impl NodeP2P {
-         // match the *format* used by other OTLP events (set elsewhere
-         // from `KnownPeerKeyLocation::Display`).
-         //
--        // Caveat: for non-gateway nodes the external `own_addr` is
--        // not known at build time, so we fall back to the listener
--        // address (typically `0.0.0.0:<port>`). Other OTLP events
--        // emitted later read the up-to-date `Ring::own_location()`,
--        // so cross-correlation with the rest of the event stream by
--        // peer_id alone works for gateways but is best-effort for
--        // leaf nodes until they learn their external address. Phase
--        // 1.5 accepts this; a refresh path is tracked in #4294.
-+        // A non-gateway node does not know its external `own_addr` at
-+        // build time, so the id starts with the listener address
-+        // (typically `0.0.0.0:<port>`). The emitters hold a
-+        // `TelemetryPeerId` handle and read it per emission, so once
-+        // `ConnectionManager` learns the external address the id
-+        // follows it.
-         //
-         // Gate on telemetry being enabled AND reference-ping being
-         // explicitly opted in: when telemetry is off
-@@ -1003,7 +1001,12 @@ impl NodeP2P {
-         let iface_tx_enabled = config.config.telemetry.enabled
-             && !config.config.telemetry.is_test_environment
-             && config.config.telemetry.iface_tx_enabled;
--        let local_peer_id = config.local_peer_id_string();
-+        // A handle, not a string: a non-gateway node learns its external
-+        // address only after joining, and the long-running emitters below read
-+        // the current id on every emission. The one-shot startup events
-+        // (`auto_update_state`, `quic_breaker_start`) take a snapshot, which is
-+        // the id the node had when they fired.
-+        let local_peer_id = config.local_peer_id();
-         // Cloned up front: `local_peer_id` is moved into the iface-tx spawn
-         // below, but the payload-mix aggregator is spawned later (it needs
-         // `op_manager`, which does not exist yet).
-@@ -1084,7 +1087,7 @@ impl NodeP2P {
-         if let Some(state) = super::network_status::auto_update_state() {
-             crate::tracing::telemetry::send_standalone_event_with_peer_id(
-                 "auto_update_state",
--                &config.local_peer_id_string(),
-+                &config.local_peer_id().get(),
-                 state,
-             );
-         }
-@@ -1093,7 +1096,7 @@ impl NodeP2P {
-         // neighbours. Only with telemetry on, since it exists to be uploaded.
-         crate::transport::join_versions::spawn_join_versions_reporter_if_enabled(
-             &config.config.telemetry,
--            config.local_peer_id_string(),
-+            config.local_peer_id(),
-             op_manager.ring.connection_manager.clone(),
-             &background_task_monitor,
-         );
-@@ -1117,7 +1120,7 @@ impl NodeP2P {
-         if let Some(report) = crate::transport::quic::breaker::take_start_report() {
-             crate::tracing::telemetry::send_standalone_event_with_peer_id(
-                 "quic_breaker_start",
--                &config.local_peer_id_string(),
-+                &config.local_peer_id().get(),
-                 report.to_json(),
-             );
-         }
-@@ -1256,7 +1259,7 @@ mod tests {
-         );
-         assert!(
-             squeezed.contains(
--                "send_standalone_event_with_peer_id(\"auto_update_state\",&config.local_peer_id_string(),state,)"
-+                "send_standalone_event_with_peer_id(\"auto_update_state\",&config.local_peer_id().get(),state,)"
-             ),
-             "build must send it as the `auto_update_state` event with that state"
-         );
-@@ -1295,7 +1298,7 @@ mod tests {
-                 .as_str(),
-         );
-         let sent = at(
--            "send_standalone_event_with_peer_id(\"quic_breaker_start\",&config.local_peer_id_string(),report.to_json(),)",
-+            "send_standalone_event_with_peer_id(\"quic_breaker_start\",&config.local_peer_id().get(),report.to_json(),)",
-         );
-         assert!(breaker_ran < taken && taken < sent);
-     }
-```
-
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +43/-0)
-```diff
-@@ -518,6 +518,10 @@ pub(crate) struct ConnectionManager {
-     own_location: Arc<AtomicU64>,
-     /// Our own socket address, set once we know it (e.g., from gateway observation).
-     own_addr: Arc<Mutex<Option<SocketAddr>>>,
-+    /// Mirror of `own_addr` that telemetry emitters read at emit time (see
-+    /// `TelemetryPeerId`). Written under the `own_addr` lock at every write of
-+    /// `own_addr`. Per node, shared with that node's `NodeConfig`.
-+    telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
-     /// Whether `own_location` was set from an observed address, as opposed to
-     /// configuration (#6378).
-     location_from_observation: Arc<std::sync::atomic::AtomicBool>,
-@@ -794,6 +798,8 @@ impl ConnectionManager {
-         // Set after init (rather than threading through init's many call sites):
-         // None for all the test-helper constructions, Some(floor) only when a
-         // sim opted into the migration cascade.
-+        cm.telemetry_learned_addr = config.telemetry_learned_addr.clone();
-+        *cm.telemetry_learned_addr.write() = config.own_addr;
-         cm.subscribe_hint_floor_override = config.subscribe_hint_floor_override;
-         cm.summary_first_put_floor_override = config.summary_first_put_floor_override;
-         cm.hash_first_summaries_floor_override = config.hash_first_summaries_floor_override;
-@@ -858,6 +864,7 @@ impl ConnectionManager {
-             topology_manager,
-             own_location: own_location.into(),
-             own_addr: Arc::new(Mutex::new(own_addr)),
-+            telemetry_learned_addr: Arc::new(parking_lot::RwLock::new(own_addr)),
-             location_from_observation: Arc::new(std::sync::atomic::AtomicBool::new(false)),
-             is_gateway,
-             // Default off; `new(config)` overrides from config after init.
-@@ -2473,6 +2480,7 @@ impl ConnectionManager {
-         let mut own_addr = self.own_addr.lock();
-         if own_addr.is_none() {
-             *own_addr = Some(addr);
-+            *self.telemetry_learned_addr.write() = Some(addr);
-             crate::node::network_status::set_external_address(addr);
-             tracing::info!(
-                 addr = %addr,
-@@ -2515,6 +2523,7 @@ impl ConnectionManager {
-             let mut own_addr = self.own_addr.lock();
-             let old = *own_addr;
-             *own_addr = Some(addr);
-+            *self.telemetry_learned_addr.write() = Some(addr);
-             crate::node::network_status::set_external_address(addr);
-             old
-         };
-@@ -2606,6 +2615,7 @@ impl ConnectionManager {
-         // Same atomicity discipline as `set_own_addr`: hold the lock across
-         // the mirror write.
-         *own_addr = Some(addr);
-+        *self.telemetry_learned_addr.write() = Some(addr);
-         crate::node::network_status::set_external_address(addr);
-         let before = self.get_stored_location();
-         let new_location = Location::from_address(&addr);
-@@ -2658,12 +2668,14 @@ impl ConnectionManager {
-     #[cfg(test)]
-     pub(crate) fn set_own_addr_local_for_test(&self, addr: SocketAddr) {
-         *self.own_addr.lock() = Some(addr);
-+        *self.telemetry_learned_addr.write() = Some(addr);
-     }
++use dashmap::mapref::entry::Entry;
+ use tokio::time::Instant;
  
-     /// Forgets this node's address, as for a fresh joiner (test-only).
-     #[cfg(test)]
-     pub(crate) fn clear_own_addr_for_test(&self) {
-         *self.own_addr.lock() = None;
-+        *self.telemetry_learned_addr.write() = None;
-     }
+ use crate::wasm_runtime::UserId;
+@@ -104,11 +107,150 @@ const MAX_TRACKED_USERS: usize = 100_000;
+ /// insert regardless of how fast fresh tokens churn.
+ const EVICTION_HYSTERESIS_DIVISOR: usize = 10;
  
-     pub fn prune_alive_connection(&self, addr: SocketAddr) -> Option<Location> {
-@@ -6755,6 +6767,37 @@ mod tests {
-         }
-     }
- 
-+    /// Every production write of `own_addr` must also update the telemetry
-+    /// address cell, or telemetry from that node keeps the old (listener)
-+    /// address in its peer id. Covers all three writers: `try_set_own_addr`
-+    /// (first learn), `set_own_addr` (explicit change) and
-+    /// `apply_observed_address` (the path a peer normally learns its address
-+    /// on). Dropping the cell write from any one of them fails this test.
-+    #[test]
-+    fn every_own_addr_write_updates_the_telemetry_cell() {
-+        let first: SocketAddr = "203.0.113.7:41000".parse().unwrap();
-+        let changed: SocketAddr = "198.51.100.9:42000".parse().unwrap();
-+        let observed: SocketAddr = "192.0.2.33:43000".parse().unwrap();
+-/// Given a cap, the post-eviction target size (low-water-mark): `cap - cap/10`,
+-/// floored at 1. A single sweep evicts down to this, leaving headroom so the
+-/// next ≈cap/10 inserts skip the scan entirely.
++/// Minimum delay between unproductive eviction sweeps (sweeps that could not
++/// reclaim down to [`eviction_low_water_mark`]). Prevents an actor who fills
++/// the map with non-evictable entries from triggering an O(n) scan on every
++/// subsequent fresh token.
++const UNPRODUCTIVE_SWEEP_COOLDOWN: Duration = Duration::from_secs(1);
 +
-+        let cm = make_connection_manager(None, 1, 10, false);
-+        assert_eq!(*cm.telemetry_learned_addr.read(), None);
-+        {
-+            let _global = crate::node::network_status::TEST_GLOBAL_STATE_LOCK
-+                .lock()
-+                .unwrap_or_else(|p| p.into_inner());
-+            cm.try_set_own_addr(first);
-+            assert_eq!(*cm.telemetry_learned_addr.read(), Some(first));
-+            // GLOBAL-ADDR-WRITE-OK: holds TEST_GLOBAL_STATE_LOCK (#4918).
-+            cm.set_own_addr(changed);
-+            assert_eq!(*cm.telemetry_learned_addr.read(), Some(changed));
-+        }
-+        assert!(matches!(
-+            observe(&cm, observed),
-+  
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +174/-24)
-```diff
-@@ -44,6 +44,77 @@ use crate::transport::TRANSPORT_METRICS;
- 
- use super::{EventKind, NetEventLog, NetEventRegister, NetLogMessage};
- 
-+/// Shared cell holding the external address this node has learned, written by
-+/// `ConnectionManager` whenever its own address is set or changed and read by
-+/// every [`TelemetryPeerId`] derived from the same `NodeConfig`. Per node, never
-+/// a process global: simulations run many nodes in one process.
-+pub(crate) type TelemetryAddrCell = Arc<parking_lot::RwLock<Option<std::net::SocketAddr>>>;
-+
-+/// This node's own peer id as a telemetry attribution string
-+/// (`{public key}@{address}`), read at EMIT time.
-+///
-+/// A non-gateway node does not know its external address at startup, so the
-+/// address falls back to the listener address (`0.0.0.0:<port>`) until the
-+/// node joins and learns it. A string computed once at startup would tag every
-+/// event from such a node with the listener address forever, and
-+/// `Location::from_address` of an unspecified IP hashes only the port, so the
-+/// location derived from it is meaningless. Cloning is cheap and all clones see
-+/// the same updates.
-+///
-+/// One-shot startup events (`auto_update_state`, `quic_breaker_start`) fire
-+/// before the node can have joined, so they carry the listener-address id; that
-+/// is the id the node had when they happened.
-+#[derive(Clone, Debug)]
-+pub struct TelemetryPeerId(PeerIdSource);
-+
-+#[derive(Clone, Debug)]
-+enum PeerIdSource {
-+    Live {
-+        key: crate::transport::TransportPublicKey,
-+        fallback_addr: std::net::SocketAddr,
-+        learned_addr: TelemetryAddrCell,
-+    },
-+    #[cfg(test)]
-+    Fixed(Arc<str>),
++/// Given a cap, the post-eviction target size (low-water-mark): `cap - max(1, cap/10)`.
++/// A single sweep evicts down to this, leaving headroom of at least 1 slot (and
++/// ~10% for large caps) so subsequent inserts skip the scan.
+ fn eviction_low_water_mark(cap: usize) -> usize {
+-    cap.saturating_sub(cap / EVICTION_HYSTERESIS_DIVISOR).max(1)
++    cap.saturating_sub((cap / EVICTION_HYSTERESIS_DIVISOR).max(1))
 +}
 +
-+impl TelemetryPeerId {
-+    pub(crate) fn new(
-+        key: crate::transport::TransportPublicKey,
-+        fallback_addr: std::net::SocketAddr,
-+        learned_addr: TelemetryAddrCell,
-+    ) -> Self {
-+        Self(PeerIdSource::Live {
-+            key,
-+            fallback_addr,
-+            learned_addr,
-+        })
++/// Shared fallback token bucket used when `op_buckets` is saturated at its hard
++/// cap and cannot evict idle entries. Lazily initializes its refill timestamp
++/// on first acquire so injected clocks in tests never skew against construction
++/// time.
++struct OverflowTokenBucket {
++    capacity: f64,
++    refill_per_sec: f64,
++    /// Set to `true` on the first overflow acquire so normal non-overflow
++    /// bucket creation skips locking `state`.
++    used: AtomicBool,
++    state: Mutex<Option<BucketState>>,
++}
++
++impl OverflowTokenBucket {
++    fn new(capacity: u64, refill_per_sec: u64) -> Self {
++        Self {
++            capacity: capacity as f64,
++            refill_per_sec: refill_per_sec as f64,
++            used: AtomicBool::new(false),
++            state: Mutex::new(None),
++        }
 +    }
 +
-+    /// A handle that always returns `id`.
-+    #[cfg(test)]
-+    pub(crate) fn fixed(id: &str) -> Self {
-+        Self(PeerIdSource::Fixed(Arc::from(id)))
++    /// Read-only snapshot of tokens available in the overflow bucket at `now`.
++    /// Returns `capacity` when overflow has never been used or has refilled to
++    /// full, so newly promoted per-user buckets inherit any active overflow
++    /// depletion without affecting normal operation.
++    fn current_tokens(&self, now: Instant) -> f64 {
++        if !self.used.load(Ordering::Acquire) {
++            return self.capacity;
++        }
++        let guard = self.state.lock().unwrap_or_else(|p| p.into_inner());
++        let Some(state) = guard.as_ref() else {
++            return self.capacity;
++        };
++        let elapsed = now.saturating_duration_since(state.last_refill);
++        if self.refill_per_sec > 0.0 {
++            (state.tokens + elapsed.as_secs_f64() * self.refill_per_sec).min(self.capacity)
++        } else {
++            state.tokens
++        }
 +    }
 +
-+    /// The current id. Same `Display` format as `PeerId`, which the collector
-+    /// and dashboard parse.
-+    pub fn get(&self) -> String {
-+        match &self.0 {
-+            PeerIdSource::Live {
-+                key,
-+                fallback_addr,
-+                learned_addr,
-+            } => {
-+                let addr = (*learned_addr.read()).unwrap_or(*fallback_addr);
-+                crate::node::PeerId::new(key.clone(), addr).to_string()
++    fn try_acquire(&self, now: Instant) -> bool {
++        let mut guard = self.state.lock().unwrap_or_else(|p| p.into_inner());
++        let state = guard.get_or_insert_with(|| BucketState {
++            tokens: self.capacity,
++            last_refill: now,
++            last_access: now,
++        });
++        let elapsed = now.saturating_duration_since(state.last_refill);
++        if now > state.last_refill {
++            state.last_refill = now;
++        }
++        if now > state.last_access {
++            state.last_access = now;
++        }
++        if self.refill_per_sec > 0.0 {
++            state.tokens =
++                (state.tokens + elapsed.as_secs_f64() * self.refill_per_sec).min(self.capacity);
++        }
++        let admitted = if state.tokens >= 1.0 {
++            state.tokens -= 1.0;
++            true
++        } else {
++            false
++        };
++        self.used.store(true, Ordering::Release);
++        admitted
++    }
++}
++
++/// Releases accumulated slot decrements on drop so sweep slot accounting stays
++/// unwind-safe while still avoiding mid-sweep refill interference.
++struct ReleaseSlotsOnDrop<'a> {
++    slots: &'a AtomicUsize,
++    removed: usize,
++}
++
++impl Drop for ReleaseSlotsOnDrop<'_> {
++    fn drop(&mut self) {
++        if self.removed > 0 {
++            self.slots.fetch_sub(self.removed, Ordering::Release);
++        }
++    }
++}
++
++/// Per-map eviction sweep state, guarded by a mutex so concurrent new-user
++/// arrivals never stampede into parallel O(n) scans.
++#[derive(Default)]
++struct SweepState {
++    /// Timestamp of the last sweep that could not reclaim down to the low-water
++    /// mark. Suppresses further sweeps for [`UNPRODUCTIVE_SWEEP_COOLDOWN`].
++    la
+```
+
+**File**: `crates/core/src/client_events/websocket.rs` (modified, +6/-2)
+```diff
+@@ -1451,8 +1451,12 @@ async fn websocket_commands(
+         let (auth_and_instance, token_check) = if let Some(token) = auth_token.as_ref() {
+             // Tokens are credentials: never log them (`AuthToken`'s Debug is
+             // redacted, and nothing here prints the raw value).
+-            let grant = if let Some(entry) = origin_contracts.get(token) {
+-                let origin = entry.value();
++            let grant = if let Some(mut entry) = origin_contracts.get_mut(token) {
++                let origin = entry.value_mut();
++                // Real-clock WebSocket/HTTP gateway boundary (matches
++                // `OriginContract::last_accessed: tokio::time::Instant` and
++                // `server.rs` token cleanup; outside DST simulation).
++                origin.last_accessed = tokio::time::Instant::now();
+                 tracing::trace!(contract_id = ?origin.contract_id, "Found token in origin_contracts map");
+                 Ok(origin.contract_id)
+             } else {
+```
+
+**File**: `crates/core/src/conformance/bundle.rs` (modified, +262/-2)
+```diff
+@@ -12,10 +12,13 @@
+ //! self-describing file. Keeping them separate means the on-disk schema can change
+ //! without breaking every corpus anyone has archived.
+ 
++use std::io::Read;
+ use std::path::Path;
+ use std::sync::Arc;
+ 
++use bincode::Options;
+ use freenet_stdlib::prelude::ContractInstanceId;
++use serde::de::{self, Deserializer, SeqAccess, Visitor};
+ use serde::{Deserialize, Serialize};
+ 
+ use super::generator::Corpus;
+@@ -27,6 +30,126 @@ pub const BUNDLE_SCHEMA_VERSION: u16 = 1;
+ /// rather than as a confusing deserialization error deep in bincode.
+ const BUNDLE_MAGIC: &[u8; 8] = b"FRNTCNF1";
+ 
++/// Maximum accepted encoded byte size of a conformance replay bundle.
++pub const MAX_BUNDLE_BYTES: usize = 256 * 1024 * 1024;
++
++/// Maximum number of elements permitted in any single collection field of a
++/// [`ReplayBundle`]. Prevents a compact crafted bundle from triggering massive
++/// host allocations via forged bincode sequence counts.
++pub const MAX_BUNDLE_ENTRIES: usize = 100_000;
++
++/// Cap on initial `Vec::with_capacity` preallocation during bundle decoding so
++/// a truncated payload claiming a large sequence length cannot reserve large
++/// host buffers before hitting EOF.
++const MAX_VEC_PREALLOC: usize = 1024;
++
++/// Deserializes a `Vec<u8>` via `deserialize_byte_buf` rather than serde's
++/// default `deserialize_seq`. In bincode 1.3 the wire format is identical
++/// (`u64` fixint length followed by raw bytes), but `deserialize_byte_buf`
++/// checks `SizeLimit` BEFORE allocating whereas `deserialize_seq` allows serde
++/// to preallocate up to 1 MiB on a forged length prefix before hitting EOF.
++struct ByteBufSeed(Vec<u8>);
++
++impl<'de> Deserialize<'de> for ByteBufSeed {
++    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
++    where
++        D: Deserializer<'de>,
++    {
++        struct ByteBufVisitor;
++        impl<'de> Visitor<'de> for ByteBufVisitor {
++            type Value = Vec<u8>;
++
++            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++                f.write_str("a byte buffer")
 +            }
-+            #[cfg(test)]
-+            PeerIdSource::Fixed(id) => id.to_string(),
++
++            fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E> {
++                Ok(v.to_vec())
++            }
++
++            fn visit_byte_buf<E>(self, v: Vec<u8>) -> Result<Self::Value, E> {
++                Ok(v)
++            }
 +        }
++        deserializer.deserialize_byte_buf(ByteBufVisitor).map(Self)
 +    }
 +}
 +
- /// Global telemetry sender for standalone event emission from contexts
- /// that don't have access to a `NetEventRegister` (e.g., background tasks
- /// like subscription renewal and interest sweep).
-@@ -814,11 +885,10 @@ pub struct TelemetryReporter {
-     /// without a `NetLogMessage` carrying one (timeouts, transfer
-     /// events, transport snapshots). Without it those events carry an
-     /// empty `peer_id` and cannot be attributed to a sender in the
--    /// collector (#4345 observability gap). The address portion is
--    /// best-effort for non-gateway nodes (listener fallback until
--    /// external-address discovery — same caveat as the shadow-RTT
--    /// events, see `p2p_impl.rs` and #4294).
--    local_peer_id: String,
-+    /// collector (#4345 observability gap). Read at emit time, so the
-+    /// address portion follows the node's external address once it is
-+    /// learned (listener fallback only until then).
-+    local_peer_id: TelemetryPeerId,
- }
- 
- #[allow(dead_code)]
-@@ -1008,7 +1078,7 @@ impl TelemetryReporter {
-     /// or in a test build/harness (`cfg(test)` / running under a cargo
-     /// `deps/` harness — see `running_under_cargo_test` and
-     /// `telemetry_suppression_reason`).
--    pub fn new(config: &TelemetryConfig, local_peer_id: String) -> Option<Self> {
-+    pub fn new(config: &TelemetryConfig, local_peer_id: TelemetryPeerId) -> Option<Self> {
-         // The suppression decision lives in the pure `telemetry_suppression_reason`
-         // so it can be unit-tested for both a production release binary (must NOT
-         // suppress) and every test/sim path (must suppress). See that function for
-@@ -1180,7 +1250,7 @@ impl NetEventRegister for TelemetryReporter {
-         let sender = self.sender.clone();
-         let metrics = self.metrics.clone();
-         let op_type = op_type.to_string();
--        let local_peer_id = self.local_peer_id.clone();
-+        let local_peer_id = self.local_peer_id.get();
-         async move {
-             let event = TelemetryEvent {
-                 timestamp: current_timestamp_ms(),
-@@ -1217,7 +1287,7 @@ struct TelemetryWorker {
-     /// Receiver for per-transfer telemetry events from transport layer
-     transfer_event_receiver: mps
++fn deserialize_byte_vec<'de, D>(deserializer: D) -> Result<Vec<u8>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    ByteBufSeed::deserialize(deserializer).map(|b| b.0)
++}
++
++fn deserialize_opt_byte_vec<'de, D>(deserializer: D) -> Result<Option<Vec<u8>>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    Option::<ByteBufSeed>::deserialize(deserializer).map(|opt| opt.map(|b| b.0))
++}
++
++fn deserialize_bounded_vec<'de, D, T>(deserializer: D) -> Result<Vec<T>, D::Error>
++where
++    D: Deserializer<'de>,
++    T: Deserialize<'de>,
++{
++    struct BoundedVecVisitor<T>(std::marker::PhantomData<T>);
++
++    impl<'de, T: Deserialize<'de>> Visitor<'de> for BoundedVecVisitor<T> {
++        type Value = Vec<T>;
++
++        fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++            write!(f, "a sequence of at most {MAX_BUNDLE_ENTRIES} entries")
++        }
++
++        fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
++        where
++            A: SeqAccess<'de>,
++        {
++            if let Some(hint) = seq.size_hint()
++                && hint > MAX_BUNDLE_ENTRIES
++            {
++                return Err(de::Error::custom(format!(
++                    "bundle sequence declares {hint} entries, exceeding limit of \
++                     {MAX_BUNDLE_ENTRIES}"
++                )));
++            }
++            let initial_cap = seq.size_hint().unwrap_or(0).min(MAX_VEC_PREALLOC);
++            let mut out = Vec::with_capacity(initial_cap);
++            while let Some(item) = seq.next_element()? {
++                if out.len() >= MAX_BUNDLE_ENTRIES {
++                    return Err(de::Error::custom(format!(
++                        "bundle sequence exceeds limit of {MAX_BUNDLE_ENTRIES} entries"
++                    )));
++                }
++                out.push(item);
++            }
++            Ok(out)
++        }
++    }
++
++    deserializer.deserialize_seq(BoundedVecVisitor(std::marker::PhantomData))
++}
++
++fn deserialize_bounded_byte_vecs<'de, D>(deserializer: D) -> Result<Vec<Vec<u8>>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    deserialize_bounded_vec::<D, ByteBufSeed>(deserializer)
++        .map(|items| items.into_iter().map(|b| b.0).collect())
++}
++
++fn deserialize_bounded_related<'de, D>(
++    deserializer: D,
++) -> Result<Vec<(ContractInstanceId, Vec<u8>)>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    deserialize_bounded_vec::<D, (ContractInstanceId, ByteBufSeed)>(deserializer)
++        .map(|items| items.into_iter().map(|(id, b)| (id, b.0)).collect())
++}
++
+ #[derive(
 ```
 
-**File**: `crates/core/src/transport/join_versions.rs` (modified, +4/-4)
+**File**: `crates/core/src/contract/executor.rs` (modified, +10/-0)
 ```diff
-@@ -396,7 +396,7 @@ fn take_join_versions(
- /// environment: the event exists to be uploaded, and nothing else reads it.
- pub(crate) fn spawn_join_versions_reporter_if_enabled(
-     telemetry: &crate::config::TelemetryConfig,
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     connection_manager: ConnectionManager,
-     monitor: &BackgroundTaskMonitor,
- ) -> bool {
-@@ -408,7 +408,7 @@ pub(crate) fn spawn_join_versions_reporter_if_enabled(
- }
- 
- fn spawn_join_versions_reporter(
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     connection_manager: ConnectionManager,
-     monitor: &BackgroundTaskMonitor,
- ) {
-@@ -427,7 +427,7 @@ fn spawn_join_versions_reporter(
-             );
-             crate::tracing::telemetry::send_standalone_event_with_peer_id(
-                 "join_versions",
--                &local_peer_id,
-+                &local_peer_id.get(),
-                 event,
-             );
-         }
-@@ -459,7 +459,7 @@ mod tests {
-             let monitor = BackgroundTaskMonitor::new();
-             let spawned = spawn_join_versions_reporter_if_enabled(
-                 &telemetry,
--                "peer".to_string(),
-+                crate::tracing::telemetry::TelemetryPeerId::fixed("peer"),
-                 ConnectionManager::test_default(),
-                 &monitor,
-             );
-```
-
-**File**: `crates/core/src/transport/reference_ping.rs` (modified, +12/-4)
-```diff
-@@ -84,7 +84,7 @@ const QUERY_NAME: &str = "freenet.org";
- /// error, response timeout, malformed response) are absorbed: the
- /// sample is skipped and the next tick proceeds.
- pub(crate) fn spawn_reference_ping(
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     target: SocketAddr,
-     monitor: &crate::node::background_task_monitor::BackgroundTaskMonitor,
- ) {
-@@ -124,7 +124,11 @@ pub(crate) fn spawn_reference_ping(
-     monitor.register("reference_ping", handle);
- }
- 
--async fn run_probe_loop(local_peer_id: String, target: SocketAddr, socket: DefaultSocket) {
-+async fn run_probe_loop(
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-+    target: SocketAddr,
-+    socket: DefaultSocket,
-+) {
-     let stats = RollingRttStats::new(RealTime::new());
-     let mut ticker = tokio::time::interval(PROBE_INTERVAL);
-     ticker.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
-@@ -154,7 +158,7 @@ async fn run_probe_loop(local_peer_id: String, target: SocketAddr, socket: Defau
-         // SHADOW_ROLLUP_WINDOW_SECS to keep central telemetry volume down.
-         window.record(sample_for_outcome(&outcome, &stats));
-         if window.is_full() {
--            emit_reference_ping_rollup(&local_peer_id, target, &window);
-+            emit_reference_ping_rollup(&local_peer_id.get(), target, &window);
-             window = RefPingWindow::default();
-         }
-     }
-@@ -711,7 +715,11 @@ mod tests {
-         let silent_addr = silent.local_addr().unwrap();
- 
-         let monitor = BackgroundTaskMonitor::new();
--        spawn_reference_ping("test-peer".to_string(), silent_addr, &monitor);
-+        spawn_reference_ping(
-+            crate::tracing::telemetry::TelemetryPeerId::fixed("test-peer"),
-+            silent_addr,
-+            &monitor,
-+        );
- 
-         // Advance past several probe + timeout cycles. Each probe is
-         // PROBE_INTERVAL(1s) + RESPONSE_TIMEOUT(1s) = 2s; advance 5s
-```
-
----
-
-### Incident Patch 2: `dac55f90` (2026-11-29)
-**Commit Message**: perf(transport): add version-gated zstd wire compression for NetMessage and QUIC streams (#6455)
-
-**File**: `.claude/rules/transport.md` (modified, +3/-3)
-```diff
-@@ -530,9 +530,9 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC-native
- The upgrade driver builds a `QuicPath` and sends control frames on it. Data goes on it by "QUIC send route" below.
- 
- **Frame header** (one message per uni stream: 18-byte header, metadata, payload, end)
--- `FrameHeader::decode` refuses, never panics: unknown version or kind; `total_len` 0 or > `MAX_STREAM_TOTAL_BYTES` (Short, Stream); Control 0 or > `MAX_CONTROL_BYTES` (4 KiB); fewer than 18 bytes.
--- Also refused: `metadata_len` > `MAX_METADATA_BYTES` (1120; larger metadata is left out, as on UDP); metadata or nonzero `stream_id` on Short/Control; a Stream id not caller-named.
--- The sender builds headers through the same checks. A new kind or field needs a new version, sent only to a peer that said it reads it.
-+- `FrameHeader::decode` refuses, never panics: unknown version or kind; `total_len` 0 or > `MAX_STREAM_TOTAL_BYTES` (Short, Stream, StreamZstd; StreamZstd also requires `total_len > 8`); Control 0 or > `MAX_CONTROL_BYTES` (4 KiB); fewer than 18 bytes.
-+- Also refused: `metadata_len` > `MAX_METADATA_BYTES` (1120; larger metadata is left out, as on UDP); metadata or nonzero `stream_id` on Short/Control; a Stream/StreamZstd id not caller-named.
-+- The sender builds headers through the same checks. New header fields need a new version; a new kind (`StreamZstd`, kind 3) is refused as `UnknownKind` by older peers and must be version-gated (`WIRE_ZSTD_MIN_VERSION`).
- 
- **Sending** (`send_short_bounded` / `send_stream_bounded` / `send_stream_chunks_bounded` / `send_control_bounded`)
- - Sent is NOT delivered: a refusal or a drop for a full channel can read as success at the sender.
-```
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -2202,6 +2202,7 @@ dependencies = [
-  "xz2",
-  "zeroize",
-  "zip",
-+ "zstd",
- ]
- 
- [[package]]
-```
-
-**File**: `Cargo.toml` (modified, +1/-0)
-```diff
-@@ -72,6 +72,7 @@ notify = "8"
- tar = "0.4"
- tempfile = "3"
- xz2 = "0.1"
-+zstd = "0.13"
- 
- # Serialization
- flatbuffers = "25.9"
-```
-
-**File**: `crates/core/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -115,6 +115,7 @@ rayon = { workspace = true, optional = true }
- # PUT time must run regardless of which WASM execution backend is compiled in.
- wasmparser = { workspace = true }
- xz2 = { workspace = true }
-+zstd = { workspace = true }
- # `blocking` named explicitly (not just inherited via feature unification from
- # opentelemetry-http) because tracing::otel constructs reqwest::blocking::Client.
- reqwest = { workspace = true, features = ["blocking"] }
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +27/-0)
-```diff
-@@ -3490,6 +3490,33 @@ mod tests {
-                 "QUIC loss gate: bytes a round trip must acknowledge or lose before its \
-                  loss share is sampled (quic::recycle::loss_gate), a threshold, not memory",
+@@ -3554,6 +3554,16 @@ mod tests {
+                  request (server::client_api::bandwidth_limit), transient per-request bound, \
+                  not a node cache budget",
              ),
 +            (
-+                "WIRE_ZSTD_MIN_BYTES",
-+                "minimum payload length before attempting zstd wire compression \
-+                 (transport::wire_compression), a threshold, not memory",
++                "MAX_CONTRACT_RESULT_BYTES",
++                "per-call transient deserialization ceiling on a single contract WASM \
++                 export return (wasm_runtime::contract), not a resident cache",
 +            ),
 +            (
-+                "WIRE_ZSTD_MIN_SAVINGS_BYTES",
-+                "minimum byte savings required to emit a zstd wire frame \
-+                 (transport::wire_compression), a threshold, not memory",
-+            ),
-+            (
-+                "STREAM_DECOMPRESS_SCRATCH_BYTES",
-+                "64 KiB per-stream scratch buffer inside ZstdStreamDecompressor while an \
-+                 active StreamZstd is reading (transport::wire_compression), bounded by \
-+                 MAX_UNI_STREAMS and accounted under per-stream receive overhead",
-+            ),
-+            (
-+                "STREAM_ZSTD_LEN_PREFIX_BYTES",
-+                "8-byte big-endian uncompressed length prefix on QUIC StreamZstd frames \
-+                 (transport::wire_compression), a wire header size, not memory",
-+            ),
-+            (
-+                "MAX_ZSTD_PENDING_BYTES",
-+                "per-stream cap on out-of-order compressed chunks inside \
-+                 ZstdStreamDecompressor (transport::wire_compression), charged directly to \
-+                 InboundStreamBudget alongside the stream's uncompressed length",
++                "MAX_BUNDLE_BYTES",
++                "per-file transient decode ceiling for offline conformance replay bundles \
++                 (conformance::bundle), not a resident node cache",
 +            ),
          ];
  
          // WHAT THE SUM ACTUALLY CONSUMED, not what its source text mentions.
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +44/-1)
+**File**: `crates/core/src/server.rs` (modified, +154/-24)
 ```diff
-@@ -3894,6 +3894,31 @@ async fn handle_peer_channel_message(
-                     record_at(conn.remote_addr(), NativeWireEvent::NativeFieldsDropped);
-                 }
-             }
-+            let serialized = match serialized {
-+                Ok(bytes)
-+                    if crate::transport::wire_compression::version_supports_wire_zstd(
-+                        conn.remote_version(),
-+                    ) =>
-+                {
-+                    match crate::transport::wire_compression::maybe_compress_net_message_async(
-+                        bytes,
-+                    )
-+                    .await
-+                    {
-+                        Ok(wire) => Ok(wire),
-+                        Err(err) => {
-+                            if let Some(contract) = broadcast_contract {
-+                                propagation.record(
-+                                    &contract,
-+                                    crate::operations::update::propagation_stats::PropagationEvent::WireSendFailed,
-+                                );
-+                            }
-+                            return Err(TransportError::Other(anyhow::Error::from(err)));
-+                        }
-+                    }
-+                }
-+                other => other,
-+            };
-             let sent =
-                 send_serialized_message(conn, serialized, broadcast_contract, propagation).await;
-             match sent {
-@@ -4272,7 +4297,24 @@ async fn peer_connection_listener(
-             },
-             msg = conn.recv() => {
-                 match msg {
--                    Ok(msg) => match native_wire.decode(|| decode_msg(&msg)) {
-+                    Ok(msg) => {
-+                        let decoded = match crate::transport::wire_compression::maybe_decompress_net_message_async(
-+                            msg,
-+                            crate::transport::peer_connection::streaming::MAX_STREAM_TOTAL_BYTES as usize,
-+                        )
-+                        .await
-+                        {
-+                            Ok(plain) => native_wire.decode(|| decode_msg(&plain)),
-+                            Err(err) => {
-+                                tracing::warn!(
-+                                    from = %remote_addr,
-+                                    error = %err,
-+                                    "[CONN_LIFECYCLE] Wire zstd NetMessage decompression failed"
-+                                );
-+                                Err(ConnectionError::Serialization(None))
-+                            }
-+                        };
-+                        match decoded {
-                         Ok(net_message) => {
-                             let tx = *net_message.id();
-                             tracing::debug!(
-@@ -4343,6 +4385,7 @@ async fn peer_connection_listener(
-                             .await;
-                             return;
-                         }
-+                    }
-                     },
-                     Err(error) if !error.closes_connection() => {
-                         // Transient send failure from internal sends (ACKs, etc.) that
-```
-
-**File**: `crates/core/src/transport.rs` (modified, +1/-0)
-```diff
-@@ -257,6 +257,7 @@ pub(crate) type DefaultSocket = UdpSocket;
- mod sent_packet_tracker;
- mod symmetric_message;
- pub(crate) mod token_bucket;
-+pub(crate) mod wire_compression;
+@@ -788,6 +788,42 @@ async fn private_network_filter(
+     next.run(req).await
+ }
  
- // Re-export LEDBAT stats for telemetry
- pub use ledbat::LedbatStats;
++/// Removes authentication tokens from `origin_contracts` whose `last_accessed`
++/// age at `now` is at least `token_ttl`. Returns the exact number of removed
++/// entries. Safe under concurrent insertions: uses `saturating_duration_since`
++/// (an entry inserted concurrently after `now` was sampled has elapsed `0`) and
++/// counts removals inside `retain` rather than subtracting map lengths.
++fn cleanup_expired_origin_contracts(
++    origin_contracts: &OriginContractMap,
++    token_ttl: Duration,
++    now: Instant,
++) -> usize {
++    let mut removed_count = 0usize;
++    origin_contracts.retain(|token, origin| {
++        let elapsed = now.saturating_duration_since(origin.last_accessed);
++        let should_keep = elapsed < token_ttl;
++
++        if !should_keep {
++            removed_count += 1;
++            tracing::info!(
++                ?token,
++                contract_id = ?origin.contract_id,
++                client_id = ?origin.client_id,
++                elapsed_hours = elapsed.as_secs() / 3600,
++                "Removing expired authentication token"
++            );
++        }
++
++        should_keep
++    });
++    removed_count
++}
++
++/// Upper bound on `token_cleanup_interval_seconds` (1 year) so an extreme
++/// misconfiguration like `u64::MAX` cannot overflow `Instant + Duration`
++/// inside `tokio::time::interval`.
++const MAX_TOKEN_CLEANUP_INTERVAL_SECS: u64 = 365 * 24 * 3600;
++
+ /// Spawns a background task that periodically removes expired authentication tokens.
+ ///
+ /// Tokens that haven't been used for the specified TTL duration will be removed from the map.
+@@ -796,14 +832,27 @@ async fn private_network_filter(
+ /// # Arguments
+ /// * `origin_contracts` - The shared map of authentication tokens
+ /// * `token_ttl_seconds` - How long tokens remain valid without activity (in seconds)
+-/// * `cleanup_interval_seconds` - How often to run the cleanup task (in seconds)
++/// * `cleanup_interval_seconds` - How often to run the cleanup task (in seconds; clamped to `1..=1 year`)
+ fn spawn_token_cleanup_task(
+     origin_contracts: OriginContractMap,
+     token_ttl_seconds: u64,
+     cleanup_interval_seconds: u64,
+ ) -> tokio::task::AbortHandle {
+     let token_ttl = Duration::from_secs(token_ttl_seconds);
+-    let cleanup_interval = Duration::from_secs(cleanup_interval_seconds);
++    let effective_interval_secs = if cleanup_interval_seconds == 0 {
++        tracing::warn!("token_cleanup_interval_seconds was 0; clamping to 1 second");
++        1
++    } else if cleanup_interval_seconds > MAX_TOKEN_CLEANUP_INTERVAL_SECS {
++        tracing::warn!(
++            configured = cleanup_interval_seconds,
++            clamped = MAX_TOKEN_CLEANUP_INTERVAL_SECS,
++            "token_cleanup_interval_seconds exceeded maximum; clamping to 1 year"
++        );
++        MAX_TOKEN_CLEANUP_INTERVAL_SECS
++    } else {
++        cleanup_interval_seconds
++    };
++    let cleanup_interval = Duration::from_secs(effective_interval_secs);
+ 
+     GlobalExecutor::spawn(async move {
+         let mut interval = tokio::time::interval(cleanup_interval);
+@@ -812,29 +861,8 @@ fn spawn_token_cleanup_task(
+         loop {
+             interval.tick().await;
+ 
+-            // Clean up expired tokens
+             let now = Instant::now();
+-            let initial_count = origin_contracts.len();
+-
+-            // Remove tokens that haven't been accessed in token_ttl
+-            origin_contracts.retain(|token, origin| {
+-                let elapsed = now.duration_since(origin.last_accessed);
+-                let should_keep = elapsed < token_ttl;
+-
+-                if !should_keep {
+-                    tracing::info!(
+-                        ?token,
+-                        contract_id = ?origin.contract_id,
+-                        client_id = ?origin.client_id,
+-                        elapsed_hours = elapsed.as_secs() / 3600,
+-                        "Removing expired authentication token"
+-                    );
+-                }
+-
+-                should_keep
+-            });
+-
+-            let removed_count = initial_count - origin_contracts.len();
++            let removed_count = cleanup_expired_origin_contracts(&origin_contracts, token_ttl, now);
+             if removed_count > 0 {
+                 tracing::debug!(
+                     removed_count,
+@@ -1595,4 +1623,106 @@ mod tests {
+         }
+         panic!("unterminated call to {call_prefix}");
+     }
++
++    #[tokio::test(start_paused = true)]
++    async fn cleanup_expired_origin_contracts_handles_future_timestamps_and_exact_count() {
++        let map: OriginContractMap = Arc::new(DashMap::new());
++        let t0 = Instant::now();
++        let contract = ContractInstanceId::new([7u8; 32]);
++
++        let expired_tok = AuthToken::generate();
++        let mut expired = OriginContract::new(contract, ClientId::next());
++        expired.last_accessed = t0;
++        map.insert(expired_tok.clone(), ex
 ```
 
-**File**: `crates/core/src/transport/peer_connection.rs` (modified, +11/-1)
+**File**: `crates/core/src/server/client_api.rs` (modified, +406/-33)
 ```diff
-@@ -1132,7 +1132,14 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-     fn take_quic_short(&mut self, short: super::quic::path::InboundShort) -> Vec<u8> {
-         let bytes = self.dispatch.take_short(short, &self.inbound_budget);
-         self.note_quic_delivery(|| {
--            let decoded = bincode::deserialize::<crate::message::NetMessage>(&bytes).is_ok();
-+            let decoded = crate::transport::wire_compression::maybe_decompress_net_message(
-+                &bytes,
-+                streaming::MAX_STREAM_TOTAL_BYTES as usize,
-+            )
-+            .ok()
-+            .is_some_and(|plain| {
-+                bincode::deserialize::<crate::message::NetMessage>(&plain).is_ok()
-+            });
-             format!(
-                 "received a short on the path, {} B, {}",
-                 bytes.len(),
-@@ -3773,6 +3780,8 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-         progress: Option<std::sync::Arc<dyn super::StreamProgressObserver>>,
-     ) {
-         let udp = self.udp_stream_sender();
-+        let allow_zstd =
-+            crate::transport::wire_compression::version_supports_wire_zstd(self.remote_version());
-         let task = match self.quic_data_route() {
-             Some(route) => GlobalExecutor::spawn(
-                 quic_send::send_stream_on_path(
-@@ -3783,6 +3792,7 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-                     completion_tx,
-                     progress,
-                     udp,
-+                    allow_zstd,
-                 )
-                 .instrument(span!(tracing::Level::DEBUG, "outbound_stream")),
-             ),
+@@ -216,6 +216,76 @@ impl OriginContract {
+ /// Maps authentication tokens to origin contract metadata.
+ pub type OriginContractMap = Arc<DashMap<AuthToken, OriginContract>>;
+ 
++/// Hard ceiling on entries retained in [`OriginContractMap`]. Prevents
++/// unbounded memory growth over the 24-hour token TTL if a client repeatedly
++/// requests contract shell pages.
++pub(crate) const MAX_ORIGIN_CONTRACTS: usize = 10_000;
++
++/// Striped per-map admission locks (keyed by `Arc::as_ptr` of the
++/// [`OriginContractMap`]) so concurrent shell loads against the same node
++/// enforce [`MAX_ORIGIN_CONTRACTS`] without a `len()` TOCTOU overshoot, while
++/// independent nodes/tests do not contend on a single global mutex.
++const ORIGIN_CONTRACT_LOCK_STRIPES: usize = 16;
++static ORIGIN_CONTRACT_INSERT_LOCKS: [std::sync::Mutex<()>; ORIGIN_CONTRACT_LOCK_STRIPES] =
++    [const { std::sync::Mutex::new(()) }; ORIGIN_CONTRACT_LOCK_STRIPES];
++
++fn origin_contract_stripe(map: &OriginContractMap) -> &'static std::sync::Mutex<()> {
++    // Mix pointer bits (Arc allocations are aligned) to spread across stripes.
++    let addr = Arc::as_ptr(map) as usize;
++    let idx = (addr ^ (addr >> 6) ^ (addr >> 12)) % ORIGIN_CONTRACT_LOCK_STRIPES;
++    &ORIGIN_CONTRACT_INSERT_LOCKS[idx]
++}
++
++/// Insert an entry into `origin_contracts`, evicting the least-recently-accessed
++/// entries down to a 90% low-water mark whenever the map reaches
++/// [`MAX_ORIGIN_CONTRACTS`].
++pub(crate) fn insert_origin_contract(
++    origin_contracts: &OriginContractMap,
++    token: AuthToken,
++    origin: OriginContract,
++) {
++    insert_origin_contract_with_cap(origin_contracts, token, origin, MAX_ORIGIN_CONTRACTS);
++}
++
++fn insert_origin_contract_with_cap(
++    origin_contracts: &OriginContractMap,
++    token: AuthToken,
++    origin: OriginContract,
++    max_entries: usize,
++) {
++    let cap = max_entries.max(1);
++    let _guard = origin_contract_stripe(origin_contracts)
++        .lock()
++        .unwrap_or_else(|p| p.into_inner());
++    let len = origin_contracts.len();
++    if len >= cap && !origin_contracts.contains_key(&token) {
++        let lwm = cap.saturating_sub((cap / 10).max(1));
++        let target_removals = len - lwm;
++        let mut entries: Vec<(AuthToken, Instant)> = origin_contracts
++            .iter()
++            .map(|entry| (entry.key().clone(), entry.value().last_accessed))
++            .collect();
++        entries.sort_by_key(|(_, last_accessed)| *last_accessed);
++        let mut evicted = 0usize;
++        for (oldest_token, _) in entries.into_iter().take(target_removals) {
++            if origin_contracts.remove(&oldest_token).is_some() {
++                evicted += 1;
++            }
++        }
++        tracing::warn!(
++            evicted,
++            remaining = origin_contracts.len(),
++            cap,
++            "origin_contracts reached capacity; evicted least-recently-accessed shell auth tokens"
++        );
++    }
++    origin_contracts.insert(token, origin);
++    debug_assert!(
++        origin_contracts.len() <= cap,
++        "origin_contracts exceeded cap {cap} under stripe lock"
++    );
++}
++
+ /// Handles HTTP client requests for contract access and interaction.
+ pub struct HttpClientApi {
+     pub(crate) origin_contracts: OriginContractMap,
+@@ -528,6 +598,7 @@ async fn web_home(
+     hosted_mode: bool,
+     source_addr: Option<std::net::SocketAddr>,
+     host_trusted: bool,
++    origin_contracts: Option<&OriginContractMap>,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     // Check if this is the sandboxed iframe requesting its content
+     let is_sandbox = query_string
+@@ -559,6 +630,7 @@ async fn web_home(
+         hosted_mode,
+         source_addr,
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
+@@ -570,7 +642,7 @@ async fn web_home(
+ /// Shared by `web_home` (root document loads, `sub_path = None`) and the
+ /// deep-link branch of `web_subpages` (`sub_path = Some(path)` so a
+ /// reloaded/bookmarked sub-page URL renders the shell pointed at that
+-/// page instead of 404ing or being flattened to the contract root — see
++/// page instead of 404ing or being flattened to the contract root; see
+ /// freenet/freenet-core#3841). Both must issue the SAME credentials and
+ /// headers; factoring it here keeps the deep-link path from drifting out
+ /// of sync with the root path (e.g. forgetting the cookie or the CSP).
+@@ -588,6 +660,7 @@ async fn render_shell_response(
+     source_addr: Option<std::net::SocketAddr>,
+     // Result of [`request_host_trusted`] for this request.
+     host_trusted: bool,
++    origin_contracts: Option<&OriginContractMap>,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     use headers::{Header, HeaderMapExt};
+ 
+@@ -599,38 +672,9 @@ async fn render_shell_response(
+         return Ok(untrusted_host_response());
+     }
+ 
+-    // Shell page: generate auth token, serve iframe wrapper with CSP
++    // Shell page: generate auth token, serve iframe wrapper with C
+```
+
+**File**: `crates/core/src/server/client_api/v1.rs` (modified, +4/-0)
+```diff
+@@ -72,6 +72,7 @@ async fn web_home_v1(
+     extensions: axum::http::Extensions,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     let host_trusted = request_host_trusted(&headers, &extensions);
++    let origin_contracts = extensions.get::<OriginContractMap>();
+     web_home(
+         key,
+         rs,
+@@ -84,6 +85,7 @@ async fn web_home_v1(
+             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+             .map(|ci| ci.0),
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
+@@ -100,6 +102,7 @@ async fn web_subpages_v1(
+     extensions: axum::http::Extensions,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     let host_trusted = request_host_trusted(&headers, &extensions);
++    let origin_contracts = extensions.get::<OriginContractMap>();
+     web_subpages(
+         key,
+         last_path,
+@@ -113,6 +116,7 @@ async fn web_subpages_v1(
+             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+             .map(|ci| ci.0),
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
+```
+
+**File**: `crates/core/src/server/client_api/v2.rs` (modified, +4/-0)
+```diff
+@@ -43,6 +43,7 @@ async fn web_home_v2(
+     extensions: axum::http::Extensions,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     let host_trusted = request_host_trusted(&headers, &extensions);
++    let origin_contracts = extensions.get::<OriginContractMap>();
+     web_home(
+         key,
+         rs,
+@@ -55,6 +56,7 @@ async fn web_home_v2(
+             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+             .map(|ci| ci.0),
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
+@@ -71,6 +73,7 @@ async fn web_subpages_v2(
+     extensions: axum::http::Extensions,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     let host_trusted = request_host_trusted(&headers, &extensions);
++    let origin_contracts = extensions.get::<OriginContractMap>();
+     web_subpages(
+         key,
+         last_path,
+@@ -84,6 +87,7 @@ async fn web_subpages_v2(
+             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+             .map(|ci| ci.0),
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6458** (2026-11-29): perf(ring,broadcast): lower non-gateway max_connections to 64 and coalesce rapid broadcasts (@sanity)
-- **PR #6457** (2026-11-29): fix(telemetry): read the node's peer id at emit time (@sanity)
-- **PR #6455** (2026-11-29): perf(transport): add version-gated zstd wire compression for NetMessage and QUIC streams (@sanity)
-- **PR #6454** (2026-11-29): build: sync main to 0.2.168 after release (@sanity)
-- **PR #6447** (2026-11-29): fix(core): thread explicit originator_loopback provenance and validate ObservedAddress (@sanity)
-- **PR #6446** (2026-11-29): chore(release): ship anti-entropy digest and hash-before-stream in 0.2.168 (@sanity)
+- **PR #6467** (2026-11-30): fix(core): bound rate limiter, origin_contracts, and bincode decoding (@sanity)
+- **PR #6466** (2026-11-30): test: keep two streamed-payload simulations large on the wire under zstd (@sanity)
+- **PR #6465** (2026-11-30): feat(bandwidth): live upload cap and transfer totals on local dashboard (@sanity)
+- **PR #6464** (2026-11-30): chore(release): record that 0.2.169 ships wire zstd (@sanity)
+- **PR #6463** (2026-11-30): perf(hosting): proactive idle-contract TTL eviction with closer co-host quorum (@sanity)
+- **PR #6462** (2026-11-30): fix(put): resolve related-contract state from the node's own store or its own fetch (@sanity)
 
 ---
 
@@ -2534,58 +2449,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. telemetry): read the node's peer id at emit time
+## X. core): bound rate limiter, origin_contracts, and bincode decoding
 
 **RULE**:
-When implementing operations in `crates/core/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/client_events/user_op_rate_limit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de3b2013`: telemetry): read the node's peer id at emit time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac8af120`: core): bound rate limiter, origin_contracts, and bincode decoding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/client_events/user_op_rate_limit.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// External address learned after startup, shared with this node's
-    /// `ConnectionManager` (which writes it) and with every telemetry emitter
-    /// holding a [`TelemetryPeerId`](crate::tracing::telemetry::TelemetryPeerId)
-    /// (which read it per emission). Not serialized: it is runtime state.
-    #[serde(skip)]
-    pub(crate) telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
-    /// This node's own peer id as a telemetry attribution handle
-    /// (public key + address). The address starts as the configured
-    /// external address, or the listener address for a non-gateway node
-    /// that has not joined yet, and follows the address `ConnectionManager`
-    /// learns from then on: emitters call `get()` at emit time instead of
-    /// caching a string. Shared by the telemetry reporter and the
-    /// shadow-RTT / reference-ping emitters so the constructions can't drift.
-    pub(crate) fn local_peer_id(&self) -> crate::tracing::telemetry::TelemetryPeerId {
-        let fallback = self.own_addr.unwrap_or_else(|| {
-        crate::tracing::telemetry::TelemetryPeerId::new(
-            self.key_pair.public().clone(),
-            fallback,
-            sel
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex, TryLockError};
+use std::time::Duration;
+use dashmap::mapref::entry::Entry;
+/// Minimum delay between unproductive eviction sweeps (sweeps that could not
+/// reclaim down to [`eviction_low_water_mark`]). Prevents an actor who fills
+/// the map with non-evictable entries from triggering an O(n) scan on every
+/// subsequent fresh token.
+const UNPRODUCTIVE_SWEEP_COOLDOWN: Duration = Duration::from_secs(1);
+
+/// Given a cap, the post-eviction target size (low-water-mark): `cap - max(1, cap/10)`.
+/// A single sweep evicts down to this, leaving headroom of at least 1 slot (and
+/// ~10% for large caps) so subsequent inserts skip the scan.
+    cap.saturating_sub((cap / EVICTION_HYSTERESIS_DIVISOR).max(1))
+}
+
+/// Shared fallback token bucket used when `op_buckets` is saturated at its hard
+/// cap and cannot evict idle entries. Lazily initializes its refill timestamp
+/// on first acquire so injected clocks in tests never skew against construction
+/// time.
+struct OverflowTokenBucket {
+    capacity: f64,
+    refill_per_sec: f64,
+    /// Set to `true` on the first overflow acquire so normal non-ov
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// This node's own peer id as a telemetry attribution string
-    /// (public key + best-effort address). The address portion falls
-    /// back to the listener address for non-gateway nodes until
-    /// external-address discovery — a refresh path is tracked in
-    /// #4294. Shared by the telemetry reporter and the shadow-RTT /
-    /// reference-ping emitters so the two constructions can't drift.
-    pub(crate) fn local_peer_id_string(&self) -> String {
-        let addr = self.own_addr.unwrap_or_else(|| {
-        PeerId::new(self.key_pair.public().clone(), addr).to_string()
-                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id_string())
+use std::sync::{Arc, Mutex};
+/// Given a cap, the post-eviction target size (low-water-mark): `cap - cap/10`,
+/// floored at 1. A single sweep evicts down to this, leaving headroom so the
+/// next ≈cap/10 inserts skip the scan entirely.
+    cap.saturating_sub(cap / EVICTION_HYSTERESIS_DIVISOR).max(1)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de3b2013` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac8af120` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

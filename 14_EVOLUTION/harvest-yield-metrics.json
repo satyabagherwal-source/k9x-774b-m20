@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T07:26:39.912Z",
-  "total_cycles_completed": 13803,
-  "total_learnings_persisted": 13803,
-  "total_rules_promoted": 12287,
+  "last_updated": "2026-11-30T07:35:06.168Z",
+  "total_cycles_completed": 13805,
+  "total_learnings_persisted": 13805,
+  "total_rules_promoted": 12288,
   "history": [
-    {
-      "timestamp": "2026-11-29T16:07:11.597Z",
-      "repository": "flux-iac/tofu-controller",
-      "learningId": "learn-github-flux-iac-tofu-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T16:07:15.394Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T16:26:50.806Z",
       "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T07:26:39.912Z",
       "repository": "lioensky/VCPToolBox",
       "learningId": "learn-github-lioensky-vcptoolbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:34:53.023Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:35:06.168Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

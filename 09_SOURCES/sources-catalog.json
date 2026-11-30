@@ -615,8 +615,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "94fe316a94829ae4bd2b9c8bd72bb9b7625477505ff141578e63c7dfe7c662d5",
-    "lastHarvestedAt": "2026-11-26T16:30:42.633Z",
+    "contentHash": "66d7261317364d017e2da6f417f59f8ac6226373b3d5ff5074c36078ba8c7113",
+    "lastHarvestedAt": "2026-11-30T07:34:53.019Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf"
   },
   "hf-facebook-sam3": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "5e3351a8",
+    "sourceVersion": "ac8af120",
     "license": "NOASSERTION",
-    "contentHash": "d67ca46b7101dc63e741127887e1371c051607ecaec18039d19c181fde0bccd1",
-    "lastHarvestedAt": "2026-11-30T02:54:48.327Z",
+    "contentHash": "a5c58d4219c1780006d40d896c6d03345bb0e175ff4f298576f596f09b190a43",
+    "lastHarvestedAt": "2026-11-30T07:35:06.163Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {

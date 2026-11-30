@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-MU9B",
-    "timestamp": "2026-11-28T09:30:50.159Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "5f85d2d7d9574853d685faed3425fbe341d088aa1872313a9dce70fa95b35ad5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-MUHG",
-    "timestamp": "2026-11-28T09:30:50.452Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "c93be4f1886ab7cc7475fcec1d7c9fbaaaebac83e14e8f5bb1cb8227fdf9d216",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-QARO",
     "timestamp": "2026-11-28T09:33:31.524Z",
     "repository": "TanStack/router",
@@ -7490,6 +7460,36 @@
     "repository": "lioensky/VCPToolBox",
     "learningId": "learn-github-lioensky-vcptoolbox",
     "contentHash": "7f262d9f08cc21f6c710f49fd96f1f28b304b8e2a4ed157118d44060d7e31fe1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-DFFB",
+    "timestamp": "2026-11-30T07:34:53.015Z",
+    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+    "contentHash": "66d7261317364d017e2da6f417f59f8ac6226373b3d5ff5074c36078ba8c7113",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-DPKF",
+    "timestamp": "2026-11-30T07:35:06.159Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "a5c58d4219c1780006d40d896c6d03345bb0e175ff4f298576f596f09b190a43",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

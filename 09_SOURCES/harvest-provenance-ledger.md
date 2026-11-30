@@ -14593,3 +14593,5 @@ Every entry in this ledger must capture:
 | `learn-github-atuinsh-atuin` | `https://github.com/atuinsh/atuin` | `35ca2396` | Multi-dimensional audit evidence | 2026-11-30T07:26:23.063Z |
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-11-30T07:26:25.721Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `c0e0f1ef` | Multi-dimensional audit evidence | 2026-11-30T07:26:39.905Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-11-30T07:34:53.019Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ac8af120` | Multi-dimensional audit evidence | 2026-11-30T07:35:06.163Z |

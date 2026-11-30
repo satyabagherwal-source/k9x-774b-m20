@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T07:26:47.785Z",
+  "last_updated": "2026-11-30T07:35:11.776Z",
   "total_records": 2998,
   "domains": {
     "A": {
@@ -8813,8 +8813,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "9dfc5709cc2c7a67f7285f55b8d8b2200e76ff5f8596c9f2516e75c461031db8",
-      "created_at": "2026-11-30T06:00:20.135Z"
+      "content_hash": "139ebfcafeb1526b62dadbfa9211bf791430a02304faa0b3567b1e4c5067dd2b",
+      "created_at": "2026-11-30T07:35:11.776Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10364,8 +10364,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "84829d3e220ead0fb264a3e04447533a0c713c82e0fe55b7c28c3cf88d1fba4c",
-      "created_at": "2026-11-30T02:54:48.909Z"
+      "content_hash": "95e59721b8fd6389734ab081a833e294df2a4f2ee2d61744771d8ea32033df7c",
+      "created_at": "2026-11-30T07:35:06.638Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10442,8 +10442,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "5aba1708d4c27a9f5d2fe3b7a816518c05a9c859436a3b5e93211682b16df5e6",
-      "created_at": "2026-11-29T21:16:45.097Z"
+      "content_hash": "49d9760426e2bfd049424dfa7e3244eab377352ba4d4b9474cf355152e236760",
+      "created_at": "2026-11-30T07:35:10.704Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -10820,8 +10820,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-research-knowledge-intelligence-i.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-      "content_hash": "0087153f558b0265bafa789d2dbd0a85e0099a7059fbe43f15a1e5a572922993",
-      "created_at": "2026-11-26T16:30:42.970Z"
+      "content_hash": "acaf955217e5bd7caabc45f46428344f32f050df7e1db87f075cfa597a60d062",
+      "created_at": "2026-11-30T07:34:53.252Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants",
@@ -10907,8 +10907,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-learnings-research-knowledge-inte.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
-      "content_hash": "67795143e25be3f3406a8d9218dc71a5d898aacececafd242d3eba259aaff3a7",
-      "created_at": "2026-11-26T16:31:03.438Z"
+      "content_hash": "6f620f89ec3564b5082014eebc0f9b57833fdcc48af8c49a3e903125852bf606",
+      "created_at": "2026-11-30T07:35:09.990Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants",

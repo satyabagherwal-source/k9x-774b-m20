@@ -14560,3 +14560,5 @@
 | `CYCLE-20261130-2HXU` | `2026-11-30T07:26:23.058Z` | `atuinsh/atuin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11341` | Yes (`1094e584...`) |
 | `CYCLE-20261130-2JZN` | `2026-11-30T07:26:25.715Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`b5a5845c...`) |
 | `CYCLE-20261130-2UXO` | `2026-11-30T07:26:39.900Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9125` | Yes (`7f262d9f...`) |
+| `CYCLE-20261130-DFFB` | `2026-11-30T07:34:53.015Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`66d72613...`) |
+| `CYCLE-20261130-DPKF` | `2026-11-30T07:35:06.159Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11342` | Yes (`a5c58d42...`) |

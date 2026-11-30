@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "5e3351a8",
+  "source_version": "ac8af120",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T02:54:48.654Z",
+  "timestamp": "2026-11-30T07:35:06.402Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `5e3351a8`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T02:54:48.654Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `ac8af120`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T07:35:06.402Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T02:54:46.891Z  
+> **Harvest Timestamp**: 2026-11-30T07:35:05.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6463** (2026-11-30): **perf(hosting): proactive idle-contract TTL eviction with closer co-host quorum**
-  *Symptoms*: ## Summary  Adds proactive idle-contract TTL eviction for zero-subscriber contracts so transit and relay peers (especially gateways) stop accumulating stale contracts that generate unbounded `InterestSync`, `NeighborHosting`, and `UPDATE` fan-out traffic, while keeping the closest home replicas durable.  - **Idle-TTL policy (`HostingCache::evict_idle_ttl_confirmed`)**:   - Sheds contracts with `(local, downstream) == (0, 0)` subscribers, expired local-client renewal lease, and idle age `>= 24h` (`IDLE_CONTRACT_TTL`) even when under byte and resident-overhead budgets, running after `refresh_interest_bytes()` and before `evict_over_budget()` so over-budget peers shed confirmed-replicated idle contracts first.   - Enforces a 15-minute post-startup grace (`IDLE_EVICTION_STARTUP_GRACE`, 3x `INTEREST_HEARTBEAT_INTERVAL`) and a 64-contract per-sweep cap (`MAX_IDLE_EVICTIONS_PER_SWEEP`), evicting oldest-idle first with deterministic ascending key-byte tiebreak. - **Replica safety & strict total order (`NeighborHostingManager::contracts_with_closer_co_host_quorum`, `is_strictly_closer_peer`)**:   - Requires at least `MIN_CLOSER_CO_HOSTS_FOR_IDLE_EVICTION = 2` strictly closer connected neighbors advertising the contract, using address-derived `own_location().location()` (matching routing and neighbors' `Location::from_address`) and exact `Distance::cmp` (`f64::total_cmp`) with `pub_key` tiebreak so two peers can never mutually count each other as closer across wrap-around or 1-ULP boun
+- **Issue #6467** (2026-11-30): **fix(core): bound rate limiter, origin_contracts, and bincode decoding**
+  *Symptoms*: ## Summary  Hardens three core resource-bounding surfaces in `crates/core`:  ### 1. Hosted-mode `UserOpRateLimiter` (`crates/core/src/client_events/user_op_rate_limit.rs`) - Enforces a hard ceiling (`max_tracked_users`) on both `op_buckets` and `last_export` via atomic slot reservations (`SlotGuard`) with shared overflow fallback limiters (`OverflowTokenBucket` and `overflow_last_export`) when active entries cannot be evicted. - Adds a 1-second unproductive-sweep cooldown (`UNPRODUCTIVE_SWEEP_COOLDOWN`) and `try_lock` serialization so saturated or near-saturated maps cannot trigger per-request O(n) scans. - Makes `TokenBucket::evictability` read-only and keeps `last_refill` / `last_access` monotonic so stale timestamps cannot rewind refill clocks. - Preserves export cooldowns and overflow op token depletion across overflow-to-dedicated promotions without allocating pinned slots for rejected requests.  ### 2. `OriginContractMap` lifecycle and cleanup (`crates/core/src/server/client_api.rs`, `v1.rs`, `v2.rs`, `path_handlers.rs`, `server.rs`, `client_events/websocket.rs`) - Defers shell-page auth token registration (and issuance audit logging) until after `contract_home` succeeds, preventing failed contract fetches from leaving unused tokens in `origin_contracts`. - Enforces `MAX_ORIGIN_CONTRACTS` (10,000) with 90% low-water-mark LRU eviction under striped per-map admission locks and refreshes `last_accessed` when a WebSocket authenticates with a token. - Replaces `initial_count
 
-- **Issue #6462** (2026-11-30): **fix(put): resolve related-contract state from the node's own store or its own fetch**
-  *Symptoms*: ## Problem  Contracts can depend on related contracts: `validate_state` asks for them, and the node supplies their states. In network mode, the node now takes those states only from its own store or from a fetch it makes itself, never from related states carried with a PUT or UPDATE request. Queued-operation replay and corrupted-state recovery follow the same rule.  That changes how a relayed PUT behaves at a hop that does not hold the related contract, so this PR also adjusts PUT routing and hosting to keep PUTs succeeding and hosting placement intact.  ## Approach  - **Validation inputs.** Every validation goes through `fetch_related_for_validation`, which resolves related states from the local store or the node's own sub-op GET (followed by a store re-read). A request's related map reaches the executor only as `update_state` merge input, and the merged result is validated against the node's own copies. Local mode (`OperationMode::Local`, no peers) is unchanged and still uses the caller's map; `contracts.md` says so. - **Relayed PUT, middle hop.** A hop without the related contract skips its store, forwards at once and keeps only the key. After the downstream reports success it starts one ordinary GET of the contract (single-flight per key), so it ends up hosting the contract through the existing GET cache, deferred related fetch and host formation (hosting invariant 4: every hop on the route may host). - **Relayed PUT, chain end and storer arms.** The hop where the chain e
+- **Issue #6466** (2026-11-30): **test: keep two streamed-payload simulations large on the wire under zstd**
+  *Symptoms*: ## Problem  The v0.2.169 release CI failed two simulations, deterministically, on the release commit (version bumped to 0.2.169): `test_heal_of_a_streamed_state_does_not_block_the_event_loop` (premise: anti-entropy emitted a heal) and `test_quic_data_path_cut_mid_transfer_falls_back_to_udp`. Both pass at 0.2.168. With the crate at 0.2.169 and `WIRE_ZSTD_MIN_VERSION` temporarily raised to 0.2.170, both pass, so turning on wire zstd (#6455) is the trigger.  Instrumented runs on the same seed at both versions: - Heal test: the gateway sends the 1 MiB UPDATE inline to the subscriber while it is crashed. At 0.2.168 that goes out as a stream, which fails while the node is down; the node stays stale and anti-entropy heals it. At 0.2.169 the periodic state compresses to a few KB, the reliable UDP layer retransmits it until the node recovers, and the node applies it directly ("RequestUpdate succeeded, state changed"). Nothing is left to heal. That is the better outcome; only the test's premise is lost. - QUIC cut test: the path goes dark after 384 KiB. At 0.2.169 the stream is sent as `StreamZstd`, a few KB, so the cut is never reached and no fallback happens. The compressed-then-fallback path is covered by `stream_zstd_delivers_on_quic_and_falls_back_uncompressed_to_udp`.  Neither is a defect in the code.  ## Approach  Both tests need a payload that stays large on the wire, so both now use incompressible bytes from a locally seeded `StdRng` (it does not draw from `GlobalRng`, so the 
+  **Post-Mortem & Fix Analysis**:
+  > Review (Light tier, test-only): Codex read the diff and found no defects. The diagnosis behind it (instrumented same-seed runs at 0.2.168 and 0.2.169) was done by a separate investigator; both tests were verified locally at both versions.
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 1  The PR only touches test code in `crates/core/tests/simulation_integration.rs`. It adds an `incompressible_bytes` helper and uses it in two simulation tests, so their payloads stay large on the wire under zstd. The commit title uses the `test:` prefix and follows the git-workflow rule.  #### Warnings None.  #### Info - `crates/core/tests/simulation_integration.rs:22498-22507` — The new helper builds a local `rand::rngs::StdRng::seed_from_u64(...)` instead of using `GlobalRng::fill_bytes()`. `testing.md` says to use `GlobalRng` when randomness is needed. The doc comment justifies the choice: drawing from `GlobalRng` would shift the random stream for the rest of the run. The generator is seeded, so it is deterministic, and it uses neither `thread_rng` nor `rand::random`. This is acceptable, and the stated reason is a good one. If the projec
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,543 +1776,646 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `61802d7f` (2026-11-30)
-**Commit Message**: fix(put): resolve related-contract state from the node's own store or its own fetch (#6462)
+### Incident Patch 1: `ac8af120` (2026-11-30)
+**Commit Message**: fix(core): bound rate limiter, origin_contracts, and bincode decoding (#6467)
 
-**File**: `.claude/rules/contracts.md` (modified, +46/-2)
+**File**: `crates/core/src/client_events/user_op_rate_limit.rs` (modified, +928/-177)
 ```diff
-@@ -657,6 +657,28 @@ MUST:
-     parked by `deferral_id`), and the resume re-reads CURRENT state, so
-     concurrent same-key deferrals reconcile via the contract's CRDT merge
-     exactly as two concurrent same-key UPDATEs would — no lost update.
+@@ -40,8 +40,11 @@
+ //! refill `elapsed * rate` tokens (capped at `capacity`) on each acquire, then
+ //! admit iff at least one whole token is available.
+ 
+-use std::sync::{Arc, Mutex};
++use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
++use std::sync::{Arc, Mutex, TryLockError};
++use std::time::Duration;
+ 
++use dashmap::mapref::entry::Entry;
+ use tokio::time::Instant;
+ 
+ use crate::wasm_runtime::UserId;
+@@ -104,11 +107,150 @@ const MAX_TRACKED_USERS: usize = 100_000;
+ /// insert regardless of how fast fresh tokens churn.
+ const EVICTION_HYSTERESIS_DIVISOR: usize = 10;
+ 
+-/// Given a cap, the post-eviction target size (low-water-mark): `cap - cap/10`,
+-/// floored at 1. A single sweep evicts down to this, leaving headroom so the
+-/// next ≈cap/10 inserts skip the scan entirely.
++/// Minimum delay between unproductive eviction sweeps (sweeps that could not
++/// reclaim down to [`eviction_low_water_mark`]). Prevents an actor who fills
++/// the map with non-evictable entries from triggering an O(n) scan on every
++/// subsequent fresh token.
++const UNPRODUCTIVE_SWEEP_COOLDOWN: Duration = Duration::from_secs(1);
 +
-+  * RELAYED PUT vs RELAYED UPDATE needing related state. Both fetch only
-+    what THIS node resolves (its store, or its own sub-op GET) and neither
-+    applies a peer-supplied related map to validation. They differ in
-+    shape: a relayed UPDATE defers on the node's own fetch and applies the
-+    result in place (`refuse_related_deferral == false`), because it has no
-+    downstream forward to protect and a contract already hosted here. A
-+    relayed PUT refuses the deferral (`PutOrigin::RelayedPutStore`): the
-+    hop skips its first store and forwards at once, keeping only the key;
-+    after the downstream reports success it starts one ordinary GET of the
-+    contract (`RelayPutTerminusStore::get_after_success`). At the chain's
-+    end, and wherever such a hop would answer as the storer (a lost
-+    forward, an overloaded or wrong-key next hop), it fetches and stores
-+    synchronously before answering, and answers a retryable cause if it
-+    cannot. Every
-+    related-contract fetch for other work, deferral or hop, draws on one
-+    node-wide cap (`contract/related_fetch.rs`): a per-source share
-+    (IPv4 address / IPv6 /64) for fetches caused by a peer's PUT, a
-+    reserve (`LOCAL_RESERVE`) only the node's own client's PUT/UPDATE may
-+    use, one GET per related id shared by concurrent callers, and a slot
-+    held until its GET ends. A deferral does not know which peer caused it,
-+    so it counts as unattributed unless the event ran on the client lane.
- ```
- 
- ### WHEN a contract's validate_state returns RequestRelated
-@@ -665,17 +687,31 @@ MUST:
- The fetch_related_for_validation helper handles this:
-   1. Reject empty request, self-reference, >10 contracts
-   2. Dedup requested IDs
--  3. Try local lookup first (lookup_key + state_store.get); on
-+  3. Try the local store first (lookup_key + state_store.get); on
-      miss, escalate via fetch_related_via_network → start_sub_op_get
-      when op_manager is wired (production Executor<Runtime>).
-      op_manager == None paths (mock executors, local-only test
-      harnesses) surface MissingRelated synchronously as before.
-+     In network mode, caller-supplied related states are never used
-+     for validation, whether they came from a peer or from this node's
-+     own client: the first validate_state call sees an empty map, and
-+     the states for the second call come only from the local store or
-+     this node's own fetch (`resolve_related_verified`). A fetched
-+     state is a store re-read: the sub-op GET stores the contract
-+     before it answers, and an id absent from the store after a
-+     successful fetch is MissingRelated. (OperationMode::Local, the
-+     `fetch_related_for_validation_network` helper in contract_ops.rs,
-+     has no peers and still validates with the map its caller passes.)
-   4. Re-call validate_state with populated RelatedContracts
-   5. If second call returns RequestRelated → error (depth>1)
- 
--This helper is used in:
-+The network-mode helper is used in:
-   - bridged_upsert_contract_state (new PUT validation)
-   - bridged_upsert_contract_state (post-merge validation)
-+  - replay_queued_ops (queued UPDATEs replayed after initialization;
-+    deferring mode, so related state not held locally drops the
-+    operation with a warning)
-+and the Local-mode helper (`fetch_related_for_validation_network`) in:
-   - perform_contract_put (existing contract merge validation)
-   - get_updated_state (post-update validation)
-   - verify_and_store_contract (depth=1 simplified)
-@@ -688,6 +724,14 @@ appends RelatedState entries to the update slice, and re-attempts
- the merge. Depth-1 limit applies to both branches (a second
- RequestRelated/requires after the retry is rejected). See
- PR #4006 / #4008 / freenet/mail#80.
++/// Given a cap, the post-eviction target size (low-water-mark): `cap - max(1, cap/10)`.
++/// A single sweep evicts down to this, leaving headroom of at least 1 slot (and
++/// ~10% for large caps) so subsequent inserts skip the scan.
+ fn eviction_low_water_mark(cap: usize) -> usize {
+-    cap.saturating_sub(cap / EVICTION_HYSTERESIS_DIVISOR).max(1)
++    cap.saturating_sub((cap / EVICTION_HYSTERESIS_DIVISOR).max(1))
++}
 +
-+Corrupted-state recovery (a failed merge of a full incoming state) replaces
-+the stored state only on a definite verdict from `classify_local_for_recovery`:
-+`Invalid` (including a guest-side `validate_state` error on the stored bytes).
-+Related state for that check is resolved from the local store only and never
-+fetched. An unresolved `RequestRelated`, a malformed request, a depth>1 request,
-+or a host timeout / scheduler overload is `Unknown`, and the merge error is
-+returned without replacing anything.
- ```
- 
- ### Abuse prevention
-```
-
-**File**: `.claude/rules/operations.md` (modified, +5/-0)
-```diff
-@@ -307,6 +307,11 @@ streaming PUT ends as `exhausted_attempt_is_local_success` decides, which is
- never a success when the last attempt was undelivered. A relay further along
- that stored and then hears the cause from its next hop reports success
- upstream (it holds a copy), and an overload reply labels no route failure.
-+The chain's end answers the same way (`PUT_RELATED_UNAVAILABLE_CAUSE`, handled
-+everywhere `PUT_RELAY_OVERLOADED_CAUSE` is, via `is_retryable_put_cause`) when
-+the contract needs related state it could not fetch before the driver's
-+absolute deadline (taken at driver entry, 40 s): a plain error there would end
-+the client's PUT while other hops hold copies.
- The node's own PUT whose client-lane store is refused fails at once with
- `ContractQueueFull`. No path reports success without a stored copy.
- 
-```
-
-**File**: `crates/core/src/contract.rs` (modified, +557/-59)
-```diff
-@@ -26,6 +26,7 @@ pub(crate) use fair_queue::Priority;
- pub(crate) use fair_queue::{FairQueueStats, global_stats as fair_queue_stats};
- pub(crate) mod governance;
- mod handler;
-+pub(crate) mod related_fetch;
- mod state_size_metrics;
- pub mod storages;
- pub(crate) mod user_input;
-@@ -43,9 +44,9 @@ pub use executor::mock_runtime::{clear_crdt_contracts, is_crdt_contract, registe
- pub(crate) use handler::{
-     BundleKeyKind, ClientResponsesReceiver, ClientResponsesSender, ContractHandler,
-     ContractHandlerChannel, ContractHandlerEvent, ImportBundle, ImportTargetScope,
--    NetworkContractHandler, RedactedToken, SenderHalve, SessionMessage, StashedResponder,
--    StoreResponse, WaitingResolution, WaitingTransaction, client_responses_channel,
--    contract_handler_channel,
-+    NetworkContractHandler, PutOrigin, RedactedToken, SenderHalve, SessionMessage,
-+    StashedResponder, StoreResponse, WaitingResolution, WaitingTransaction,
-+    client_responses_channel, contract_handler_channel,
-     in_memory::{
-         MemoryContractHandler, MockWasmContractHandler, MockWasmHandlerBuilder,
-         SimulationContractHandler, SimulationHandlerBuilder,
-@@ -176,13 +177,16 @@ const MAX_DELEGATE_DRAIN_BATCH: usize = 16;
- /// Upper bound on the OFF-LOOP related-contract fetch. The fetch runs in a
- /// spawned waiter task (NOT on the serial `contract_handling` loop), so it does
- /// not block other contract ops — there is therefore no reason to cut it shorter
--/// than the GET sub-op's own budget. `start_sub_op_get` self-terminates at
--/// `OPERATION_TTL` (60s); this is that budget plus a small margin so the GET's
--/// own outcome (including a successful late Found) wins over this backstop. An
-+/// than one GET attempt. Each attempt of `start_sub_op_get` is bounded by
-+/// `OPERATION_TTL` (60s), but the whole GET can run longer (retries, stream
-+/// assembly); this is one attempt plus a small margin, so a GET that answers
-+/// within its first attempt (including a late Found) wins over this backstop.
-+/// The related-fetch slot is held until the GET itself ends
-+/// (`related_fetch::run_get`), not until this deadline. An
- /// earlier 10s value (inherited from the inline-fetch era, where a shorter cap
- /// kept the loop from stalling) prematurely failed slow-but-successful related
- /// GETs on lossy/cross-node paths — the exact #4391 / freenet-mail scenario.
--const DEFERRED_RELATED_FETCH_TIMEOUT: std::time::Duration =
-+pub(crate) const DEFERRED_RELATED_FETCH_TIMEOUT: std::time::Duration =
-     std::time::Duration::from_secs(crate::config::OPERATION_TTL.as_secs() + 2);
- 
- /// Maximum number of PUT/UPDATE operations that may have an in-flight
-@@ -477,6 +481,10 @@ struct DeferralCtx {
-     /// loop here (#4531 / #4381 P5). Separate from `resume_tx` because the export
-     /// resume carries an executor + precomputed bytes, not an upsert to re-run.
-     export_resume_tx: tokio::sync::mpsc::UnboundedSender<ExportResume>,
-+    /// The event being handled came from this node's own client (the
-+    /// `ClientLocal` lane). Set by the loop before each event, and read to
-+    /// decide which related-fetch slots the event's deferral may take.
-+    event_is_client_local: bool,
- }
- 
- impl DeferralCtx {
-@@ -489,6 +497,18 @@ impl DeferralCtx {
-             stashed: std::collections::HashMap::new(),
-             next_deferral_id: 0,
-             export_resume_tx,
-+            event_is_client_local: false,
++/// Shared fallback token bucket used when `op_buckets` is saturated at its hard
++/// cap and cannot evict idle entries. Lazily initializes its refill timestamp
++/// on first acquire so injected clocks in tests never skew against construction
++/// time.
++struct OverflowTokenBucket {
++    capacity: f64,
++    refill_per_sec: f64,
++    /// Set to `true` on the first overflow acquire so normal non-overflow
++    /// bucket creation skips locking `state`.
++    used: AtomicBool,
++    state: Mutex<Option<BucketState>>,
++}
++
++impl OverflowTokenBucket {
++    fn new(capacity: u64, refill_per_sec: u64) -> Self {
++        Self {
++            capacity: capacity as f64,
++            refill_per_sec: refill_per_sec as f64,
++            used: AtomicBool::new(false),
++            state: Mutex::new(None),
 +        }
 +    }
 +
-+    /// Which related-fetch slots the event being handled may take: the
-+    /// reserve is for the node's own client only. A deferral does not know
-+    /// which peer caused it, so every other event is unattributed.
-+    fn fetch_class(&self) -> related_fetch::FetchClass {
-+        if self.event_is_client_local {
-+            related_fetch::FetchClass::Local
-+        } else {
-+            related_fetch::FetchClass::Unattributed
-         }
-     }
- 
-@@ -529,21 +549,16 @@ pub(crate) fn set_off_loop_fetch_override(stub: Option<OffLoopFetchStub>) {
-     *OFF_LOOP_FETCH_OVERRIDE.lock().unwrap() = stub;
- }
- 
--/// Map a sub-op GET outcome to a related-contract fetch result: `Found` yields
--/// the fetched state; `NotFound`/`Infra` map to `MissingRelated` for `id`.
--/// Factored out so the mapping is unit-testable without an `OpManager`.
--fn map_sub_op_outcome(
--    outcome: crate::operations::get::op_ctx_task::SubOpGetOutcome,
--    id: ContractInstanceId,
--) -> Result<WrappedState, ExecutorError> {
--    use crate::operations::get::op_ctx_task::SubOpGetOutcome;
--    match outcome {
--        SubOpGetOutcome::Found(get_result) => {
--            Ok(WrappedState::from(get_result.state.as_ref().to_vec()))
--        }
--        SubOpGetOutcome::NotFound(_) | SubOpGetOutcome::Infra(_) => {
--            Err(ExecutorError::missing_related(id))
--        }
-+/// Take the per-deferral slot of `class`. `Ok(None)` when there is no
-+/// `OpManager` (nothing to count against); `Err(())` when the class's limit
-+/// is reached.
-+fn take_deferr
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +27/-0)
-```diff
-@@ -42,6 +42,7 @@ pub(crate) mod mock_wasm_runtime;
- #[cfg(test)]
- mod pool_tests;
- pub(super) mod runtime;
-+pub(crate) use runtime::MAX_RELATED_CONTRACTS_PER_REQUEST;
- 
- /// Notification sent when a subscribed contract's state changes.
- ///
-@@ -706,6 +707,32 @@ impl ExecutorError {
-         }
-     }
- 
-+    /// Returns true if this error is the typed `MissingRelated` request error:
-+    /// related contract state the operation needs is not available here.
-+    pub fn is_missing_related(&self) -> bool {
-+        matches!(
-+            &self.inner,
-+            Either::Left(req)
-+                if matches!(
-+                    req.as_ref(),
-+                    RequestError::ContractError(StdContractError::MissingRelated { .. })
-+                )
-+        )
-+    }
-+
-+    /// The id named by a typed `MissingRelated` request error, if this is one.
-+    pub(crate) fn missing_related_id(&self) -> Option<ContractInstanceId> {
-+        let Either::Left(req) = &self.inner else {
-+            return None;
++    /// Read-only snapshot of tokens available in the overflow bucket at `now`.
++    /// Returns `capacity` when overflow has never been used or has refilled to
++    /// full, so newly promoted per-user buckets inherit any active overflow
++    /// depletion without affecting normal operation.
++    fn current_tokens(&self, now: Instant) -> f64 {
++        if !self.used.load(Ordering::Acquire) {
++            return self.capacity;
++        }
++        let guard = self.state.lock().unwrap_or_else(|p| p.into_inner());
++        let Some(state) = guard.as_ref() else {
++            return self.capacity;
 +        };
-+        if let RequestError::ContractError(StdContractError::MissingRelated { key }) = req.as_ref()
-+        {
-+            Some(*key)
++        let elapsed = now.saturating_duration_since(state.last_refill);
++        if self.refill_per_sec > 0.0 {
++            (state.tokens + elapsed.as_secs_f64() * self.refill_per_sec).min(self.capacity)
 +        } else {
-+            None
++            state.tokens
 +        }
 +    }
 +
-     /// Returns true if this error is the typed [`ExportTooLarge`] marker (a
-     /// hosted-mode export rejected for exceeding the per-user export bound).
-     /// The hosted-export HTTP handler gates a 413 response on this. See #4381 P5.
++    fn try_acquire(&self, now: Instant) -> bool {
++        let mut guard = self.state.lock().unwrap_or_else(|p| p.into_inner());
++        let state = guard.get_or_insert_with(|| BucketState {
++            tokens: self.capacity,
++            last_refill: now,
++            last_access: now,
++        });
++        let elapsed = now.saturating_duration_since(state.last_refill);
++        if now > state.last_refill {
++            state.last_refill = now;
++        }
++        if now > state.last_access {
++            state.last_access = now;
++        }
++        if self.refill_per_sec > 0.0 {
++            state.tokens =
++                (state.tokens + elapsed.as_secs_f64() * self.refill_per_sec).min(self.capacity);
++        }
++        let admitted = if state.tokens >= 1.0 {
++            state.tokens -= 1.0;
++            true
++        } else {
++            false
++        };
++        self.used.store(true, Ordering::Release);
++        admitted
++    }
++}
++
++/// Releases accumulated slot decrements on drop so sweep slot accounting stays
++/// unwind-safe while still avoiding mid-sweep refill interference.
++struct ReleaseSlotsOnDrop<'a> {
++    slots: &'a AtomicUsize,
++    removed: usize,
++}
++
++impl Drop for ReleaseSlotsOnDrop<'_> {
++    fn drop(&mut self) {
++        if self.removed > 0 {
++            self.slots.fetch_sub(self.removed, Ordering::Release);
++        }
++    }
++}
++
++/// Per-map eviction sweep state, guarded by a mutex so concurrent new-user
++/// arrivals never stampede into parallel O(n) scans.
++#[derive(Default)]
++struct SweepState {
++    /// Timestamp of the last sweep that could not reclaim down to the low-water
++    /// mark. Suppresses further sweeps for [`UNPRODUCTIVE_SWEEP_COOLDOWN`].
++    la
 ```
 
-**File**: `crates/core/src/contract/executor/mock_wasm_runtime.rs` (modified, +130/-1)
+**File**: `crates/core/src/client_events/websocket.rs` (modified, +6/-2)
 ```diff
-@@ -28,6 +28,45 @@ pub(crate) enum ValidateOverride {
-     /// the calling thread until then, the way a long contract WASM call holds
-     /// the contract loop.
-     Block(std::sync::Arc<BlockingGate>),
-+    /// Return `RequestRelated(ids)` while no related state is populated; once
-+    /// populated, `Valid` exactly when `valid` holds for the bytes of the first
-+    /// populated related state, else `Invalid`. Models a contract whose
-+    /// validity depends on another contract's state.
-+    ValidWhenRelated {
-+        ids: Vec<ContractInstanceId>,
-+        valid: fn(&[u8]) -> bool,
-+    },
-+    /// Like `RequestRelated(ids)`, additionally recording how many related
-+    /// states each `validate_state` call was given.
-+    RequestRelatedRecording {
-+        ids: Vec<ContractInstanceId>,
-+        seen: std::sync::Arc<std::sync::Mutex<Vec<usize>>>,
-+    },
-+    /// The host's compute deadline fires during `validate_state`
-+    /// (`ContractExecError::MaxComputeTimeExceeded`) for states the predicate
-+    /// accepts; other states are `Valid`.
-+    HostTimeoutWhen(fn(&[u8]) -> bool),
-+    /// The guest's `validate_state` returns an error (a deserialization
-+    /// failure) for states the predicate accepts; other states are `Valid`.
-+    GuestErrorWhen(fn(&[u8]) -> bool),
-+    /// Like `ValidWhenRelated`, but `valid` also sees the state being
-+    /// validated: `Valid` exactly when `valid(state, first related state)`.
-+    ValidWhenStateAndRelated {
-+        ids: Vec<ContractInstanceId>,
-+        valid: fn(&[u8], &[u8]) -> bool,
-+    },
-+    /// `validate_state` fails with `error()` for states the predicate accepts;
-+    /// other states are `Valid`.
-+    ErrorWhen {
-+        when: fn(&[u8]) -> bool,
-+        error: fn() -> crate::wasm_runtime::ContractError,
-+    },
-+    /// `RequestRelated(ids)` while no related state is populated; once one is,
-+    /// `validate_state` fails with `error()`.
-+    RequestRelatedThenError {
-+        ids: Vec<ContractInstanceId>,
-+        error: fn() -> crate::wasm_runtime::ContractError,
-+    },
- }
+@@ -1451,8 +1451,12 @@ async fn websocket_commands(
+         let (auth_and_instance, token_check) = if let Some(token) = auth_token.as_ref() {
+             // Tokens are credentials: never log them (`AuthToken`'s Debug is
+             // redacted, and nothing here prints the raw value).
+-            let grant = if let Some(entry) = origin_contracts.get(token) {
+-                let origin = entry.value();
++            let grant = if let Some(mut entry) = origin_contracts.get_mut(token) {
++                let origin = entry.value_mut();
++                // Real-clock WebSocket/HTTP gateway boundary (matches
++                // `OriginContract::last_accessed: tokio::time::Instant` and
++                // `server.rs` token cleanup; outside DST simulation).
++                origin.last_accessed = tokio::time::Instant::now();
+                 tracing::trace!(contract_id = ?origin.contract_id, "Found token in origin_contracts map");
+                 Ok(origin.contract_id)
+             } else {
+```
+
+**File**: `crates/core/src/conformance/bundle.rs` (modified, +262/-2)
+```diff
+@@ -12,10 +12,13 @@
+ //! self-describing file. Keeping them separate means the on-disk schema can change
+ //! without breaking every corpus anyone has archived.
  
- /// A synchronous gate for [`ValidateOverride::Block`].
-@@ -174,6 +213,28 @@ pub(crate) mod sim_hooks {
-         std::sync::Mutex::new(None);
-     static NONCE: AtomicU64 = AtomicU64::new(1);
++use std::io::Read;
+ use std::path::Path;
+ use std::sync::Arc;
  
-+    /// Contracts whose `validate_state` asks for one related contract and is
-+    /// `Valid` once that contract's (non-empty) state is supplied. Keyed by the
-+    /// contract's instance id, so a test arms it with ids no other simulation
-+    /// in the process uses.
-+    pub(crate) static RELATED_REQUIREMENTS: std::sync::Mutex<
-+        Option<HashMap<ContractInstanceId, ContractInstanceId>>,
-+    > = std::sync::Mutex::new(None);
++use bincode::Options;
+ use freenet_stdlib::prelude::ContractInstanceId;
++use serde::de::{self, Deserializer, SeqAccess, Visitor};
+ use serde::{Deserialize, Serialize};
+ 
+ use super::generator::Corpus;
+@@ -27,6 +30,126 @@ pub const BUNDLE_SCHEMA_VERSION: u16 = 1;
+ /// rather than as a confusing deserialization error deep in bincode.
+ const BUNDLE_MAGIC: &[u8; 8] = b"FRNTCNF1";
+ 
++/// Maximum accepted encoded byte size of a conformance replay bundle.
++pub const MAX_BUNDLE_BYTES: usize = 256 * 1024 * 1024;
 +
-+    /// The `validate_state` override for `key` if a test armed one.
-+    pub(crate) fn related_requirement(key: &ContractInstanceId) -> Option<ValidateOverride> {
-+        let related = RELATED_REQUIREMENTS
-+            .lock()
-+            .unwrap()
-+            .as_ref()?
-+            .get(key)
-+            .copied()?;
-+        Some(ValidateOverride::ValidWhenRelated {
-+            ids: vec![related],
-+            valid: |bytes| !bytes.is_empty(),
-+        })
++/// Maximum number of elements permitted in any single collection field of a
++/// [`ReplayBundle`]. Prevents a compact crafted bundle from triggering massive
++/// host allocations via forged bincode sequence counts.
++pub const MAX_BUNDLE_ENTRIES: usize = 100_000;
++
++/// Cap on initial `Vec::with_capacity` preallocation during bundle decoding so
++/// a truncated payload claiming a large sequence length cannot reserve large
++/// host buffers before hitting EOF.
++const MAX_VEC_PREALLOC: usize = 1024;
++
++/// Deserializes a `Vec<u8>` via `deserialize_byte_buf` rather than serde's
++/// default `deserialize_seq`. In bincode 1.3 the wire format is identical
++/// (`u64` fixint length followed by raw bytes), but `deserialize_byte_buf`
++/// checks `SizeLimit` BEFORE allocating whereas `deserialize_seq` allows serde
++/// to preallocate up to 1 MiB on a forged length prefix before hitting EOF.
++struct ByteBufSeed(Vec<u8>);
++
++impl<'de> Deserialize<'de> for ByteBufSeed {
++    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
++    where
++        D: Deserializer<'de>,
++    {
++        struct ByteBufVisitor;
++        impl<'de> Visitor<'de> for ByteBufVisitor {
++            type Value = Vec<u8>;
++
++            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++                f.write_str("a byte buffer")
++            }
++
++            fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E> {
++                Ok(v.to_vec())
++            }
++
++            fn visit_byte_buf<E>(self, v: Vec<u8>) -> Result<Self::Value, E> {
++                Ok(v)
++            }
++        }
++        deserializer.deserialize_byte_buf(ByteBufVisitor).map(Self)
++    }
++}
++
++fn deserialize_byte_vec<'de, D>(deserializer: D) -> Result<Vec<u8>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    ByteBufSeed::deserialize(deserializer).map(|b| b.0)
++}
++
++fn deserialize_opt_byte_vec<'de, D>(deserializer: D) -> Result<Option<Vec<u8>>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    Option::<ByteBufSeed>::deserialize(deserializer).map(|opt| opt.map(|b| b.0))
++}
++
++fn deserialize_bounded_vec<'de, D, T>(deserializer: D) -> Result<Vec<T>, D::Error>
++where
++    D: Deserializer<'de>,
++    T: Deserialize<'de>,
++{
++    struct BoundedVecVisitor<T>(std::marker::PhantomData<T>);
++
++    impl<'de, T: Deserialize<'de>> Visitor<'de> for BoundedVecVisitor<T> {
++        type Value = Vec<T>;
++
++        fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++            write!(f, "a sequence of at most {MAX_BUNDLE_ENTRIES} entries")
++        }
++
++        fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
++        where
++            A: SeqAccess<'de>,
++        {
++            if let Some(hint) = seq.size_hint()
++                && hint > MAX_BUNDLE_ENTRIES
++            {
++                return Err(de::Error::custom(format!(
++                    "bundle sequence declares {hint} entries, exceeding limit of \
++                     {MAX_BUNDLE_ENTRIES}"
++                )));
++            }
++            let initial_cap = seq.size_hint().unwrap_or(0).min(MAX_VEC_PREALLOC);
++            let mut out = Vec::with_capacity(initial_cap);
++            while let Some(item) = seq.next_element()? {
++                if out.len() >= MAX_BUNDLE_ENTRIES {
++                    return Err(de::Error::custom(format!(
++                        "bundle sequence exceeds limit of {MAX_BUNDLE_ENTRIES} entries"
++                    )));
++                }
++                out.push(item);
++            }
++            Ok(out)
++        }
 +    }
 +
-     /// Count the call and return the non-settling override for `key` if the
-     /// hook selects it. A no-op (one atomic load) while disarmed.
-     pub(crate) fn on_update_state(key: &ContractInstanceId) -> Option<UpdateOverride> {
-@@ -508,7 +569,10 @@ impl ContractRuntimeInterface for MockWasmRuntime {
-         related: &RelatedContracts<'_>,
-     ) -> crate::wasm_runtime::RuntimeResult<ValidateResult> {
-         let instance_id = key.id();
--        if let Some(override_behavior) = self.validate_overrides.get(instance_id).cloned() {
-+        let armed = self.validate_overrides.get(instance_id).cloned();
-+        #[cfg(any(test, feature = "testing"))]
-+        let armed = armed.or_else(|| sim_hooks::related_requirement(instance_id));
-+        if let Some(override_behavior) = armed {
-             return Ok(match override_behavior {
-                 ValidateOverride::RequestRelated(ids) => {
-                     // First call (related empty) → RequestRelated.
-@@ -544,6 +608,71 @@ impl ContractRuntimeInterface for MockWasmRuntime {
-                     gate.wait();
-                     ValidateResult::Valid
-                 }
-+                ValidateOverride::ValidWhenRelated { ids, valid } => {
-+                    let owned = related.clone().into_owned();
-+                    let first = owned.states().find_map(|(_, s)| s.as_ref());
-+                    match first {
-+                        None => ValidateResult::RequestRelated(ids),
-+                        Some(s) if valid(s.as_ref()) => ValidateResult::Valid,
-+                        Some(_) => ValidateResult::Invalid,
-+                    }
-+                }
-+                ValidateOverride::RequestRelatedRecording { ids, seen } => {
-+                    let owned = related.clone().into_owned();
-+                    let n =
++    deserializer.deserialize_seq(BoundedVecVisitor(std::marker::PhantomData))
++}
++
++fn deserialize_bounded_byte_vecs<'de, D>(deserializer: D) -> Result<Vec<Vec<u8>>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    deserialize_bounded_vec::<D, ByteBufSeed>(deserializer)
++        .map(|items| items.into_iter().map(|b| b.0).collect())
++}
++
++fn deserialize_bounded_related<'de, D>(
++    deserializer: D,
++) -> Result<Vec<(ContractInstanceId, Vec<u8>)>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    deserialize_bounded_vec::<D, (ContractInstanceId, ByteBufSeed)>(deserializer)
++        .map(|items| items.into_iter().map(|(id, b)| (id, b.0)).collect())
++}
++
+ #[derive(
 ```
 
-**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +13/-6)
+**File**: `crates/core/src/contract/executor.rs` (modified, +10/-0)
 ```diff
-@@ -1107,16 +1107,23 @@ async fn v1_put_defer_related_rolls_back_wasm_and_init_tracker_and_allows_resume
-         "DeferRelated must not leave an orphan params row"
-     );
+@@ -3554,6 +3554,16 @@ mod tests {
+                  request (server::client_api::bandwidth_limit), transient per-request bound, \
+                  not a node cache budget",
+             ),
++            (
++                "MAX_CONTRACT_RESULT_BYTES",
++                "per-call transient deserialization ceiling on a single contract WASM \
++                 export return (wasm_runtime::contract), not a resident cache",
++            ),
++            (
++                "MAX_BUNDLE_BYTES",
++                "per-file transient decode ceiling for offline conformance replay bundles \
++                 (conformance::bundle), not a resident node cache",
++            ),
+         ];
  
--    // Resuming with the fetched related state must now succeed cleanly.
--    let related = RelatedContracts::from(std::collections::HashMap::from([(
--        missing_related_id,
--        Some(State::from(vec![0xAAu8; 4])),
--    )]));
-+    // The deferred fetch stores the related contract in this node's own
-+    // store; validation reads related state from there, never from a map
-+    // supplied with the request. Resuming after that must succeed cleanly.
-+    executor
-+        .upsert_contract_state(
-+            test_contract(b"missing_related_contract").key(),
-+            Either::Left(WrappedState::new(vec![0xAAu8; 4])),
-+            RelatedContracts::default(),
-+            Some(test_contract(b"missing_related_contract")),
-+        )
-+        .await
-+        .expect("the fetched related contract is stored locally");
-     let resumed = executor
-         .upsert_contract_state_deferrable(
-             key,
-             Either::Left(WrappedState::new(vec![6u8; 16])),
--            related,
-+            RelatedContracts::default(),
-             Some(contract),
-         )
-         .await
+         // WHAT THE SUM ACTUALLY CONSUMED, not what its source text mentions.
 ```
 
-**File**: `crates/core/src/contract/executor/pool_tests/related_contract_tests.rs` (modified, +991/-33)
+**File**: `crates/core/src/server.rs` (modified, +154/-24)
 ```diff
-@@ -706,6 +706,9 @@ async fn test_update_missing_related_escalates_to_network_when_stubbed() {
-             br#"{"network_fetched":true}"#.to_vec(),
-         ))
-     })));
-+    // The sub-op GET stores the contract before it answers; validation reads
-+    // the store, so the stub must model that store write.
-+    crate::contract::executor::runtime::set_test_fetch_cache(vec![related_contract.clone()]);
- 
-     let delta = StateDelta::from(br#"{"v":1}"#.to_vec());
-     let result = executor
-@@ -1107,15 +1110,11 @@ async fn test_update_state_requires_related_self_reference_rejected() {
+@@ -788,6 +788,42 @@ async fn private_network_filter(
+     next.run(req).await
  }
  
- // =========================================================================
--// Test (#4391 round-3.1 P2): in DEFERRABLE mode, a contract that re-requests
--// an already-SUPPLIED related contract MUST NOT trigger an inline network
--// fetch on the serial loop. The supplied state must resolve locally; a
--// misbehaving re-request hits the depth>1 cap — never `fetch_related_via_network`.
--//
--// Regression for the gap where the deferrable local-only check counted a
--// caller-supplied (but not state_store-persisted) related as "local" and fell
--// through to the join_all/network path, which checks ONLY state_store and so
--// escalated to an inline network GET — bypassing the one-deferral cap.
-+// Test (#4391 round-3.1 P2): in DEFERRABLE mode a related contract that is not
-+// in the local store is DEFERRED, never inline-fetched, even when the caller
-+// supplied bytes for it. Related state given to `validate_state` comes only
-+// from this node's store or its own fetch (the deferral resume re-reads the
-+// store), so a supplied-but-unstored state is simply "not held".
- // =========================================================================
++/// Removes authentication tokens from `origin_contracts` whose `last_accessed`
++/// age at `now` is at least `token_ttl`. Returns the exact number of removed
++/// entries. Safe under concurrent insertions: uses `saturating_duration_since`
++/// (an entry inserted concurrently after `now` was sampled has elapsed `0`) and
++/// counts removals inside `retain` rather than subtracting map lengths.
++fn cleanup_expired_origin_contracts(
++    origin_contracts: &OriginContractMap,
++    token_ttl: Duration,
++    now: Instant,
++) -> usize {
++    let mut removed_count = 0usize;
++    origin_contracts.retain(|token, origin| {
++        let elapsed = now.saturating_duration_since(origin.last_accessed);
++        let should_keep = elapsed < token_ttl;
++
++        if !should_keep {
++            removed_count += 1;
++            tracing::info!(
++                ?token,
++                contract_id = ?origin.contract_id,
++                client_id = ?origin.client_id,
++                elapsed_hours = elapsed.as_secs() / 3600,
++                "Removing expired authentication token"
++            );
++        }
++
++        should_keep
++    });
++    removed_count
++}
++
++/// Upper bound on `token_cleanup_interval_seconds` (1 year) so an extreme
++/// misconfiguration like `u64::MAX` cannot overflow `Instant + Duration`
++/// inside `tokio::time::interval`.
++const MAX_TOKEN_CLEANUP_INTERVAL_SECS: u64 = 365 * 24 * 3600;
++
+ /// Spawns a background task that periodically removes expired authentication tokens.
+ ///
+ /// Tokens that haven't been used for the specified TTL duration will be removed from the map.
+@@ -796,14 +832,27 @@ async fn private_network_filter(
+ /// # Arguments
+ /// * `origin_contracts` - The shared map of authentication tokens
+ /// * `token_ttl_seconds` - How long tokens remain valid without activity (in seconds)
+-/// * `cleanup_interval_seconds` - How often to run the cleanup task (in seconds)
++/// * `cleanup_interval_seconds` - How often to run the cleanup task (in seconds; clamped to `1..=1 year`)
+ fn spawn_token_cleanup_task(
+     origin_contracts: OriginContractMap,
+     token_ttl_seconds: u64,
+     cleanup_interval_seconds: u64,
+ ) -> tokio::task::AbortHandle {
+     let token_ttl = Duration::from_secs(token_ttl_seconds);
+-    let cleanup_interval = Duration::from_secs(cleanup_interval_seconds);
++    let effective_interval_secs = if cleanup_interval_seconds == 0 {
++        tracing::warn!("token_cleanup_interval_seconds was 0; clamping to 1 second");
++        1
++    } else if cleanup_interval_seconds > MAX_TOKEN_CLEANUP_INTERVAL_SECS {
++        tracing::warn!(
++            configured = cleanup_interval_seconds,
++            clamped = MAX_TOKEN_CLEANUP_INTERVAL_SECS,
++            "token_cleanup_interval_seconds exceeded maximum; clamping to 1 year"
++        );
++        MAX_TOKEN_CLEANUP_INTERVAL_SECS
++    } else {
++        cleanup_interval_seconds
++    };
++    let cleanup_interval = Duration::from_secs(effective_interval_secs);
  
- #[tokio::test(flavor = "current_thread")]
-@@ -1125,7 +1124,6 @@ async fn deferrable_supplied_related_never_inline_fetches() {
+     GlobalExecutor::spawn(async move {
+         let mut interval = tokio::time::interval(cleanup_interval);
+@@ -812,29 +861,8 @@ fn spawn_token_cleanup_task(
+         loop {
+             interval.tick().await;
  
-     let mut executor = create_executor().await;
- 
--    // PUT the main contract A with an initial state.
-     let contract_a = make_contract(b"defer_supplied_a");
-     let key_a = contract_a.key();
-     executor
-@@ -1138,30 +1136,27 @@ async fn deferrable_supplied_related_never_inline_fetches() {
-         .await
-         .expect("initial PUT for A");
- 
--    // A ALWAYS re-requests related B, even after B is supplied — this drives the
--    // re-request-on-resume path. B is NOT in the state_store (never PUT).
-+    // A requests related B. B is NOT in the state_store (never PUT).
-     let id_b = *make_contract(b"defer_supplied_b").key().id();
-     executor.runtime.validate_overrides.insert(
-         *key_a.id(),
-         ValidateOverride::AlwaysRequestRelated(vec![id_b]),
-     );
- 
--    // Supply B's state via the caller-provided related map (NOT persisted).
-+    // Caller-supplied bytes for B (not persisted).
-     let mut supplied: std::collections::HashMap<ContractInstanceId, Option<State<'static>>> =
-         std::collections::HashMap::new();
-     supplied.insert(id_b, Some(State::from(br#"{"b":"supplied"}"#.to_vec())));
-     let related_with_b = RelatedContracts::from(supplied);
- 
--    // PANIC if the inline network fetch ever fires for the supplied id — the
--    // whole point is that deferrable mode resolves B locally and never escalates.
-+    // PANIC if the inline network fetch ever fires: deferrable mode never escalates.
-     let calls: Rc<RefCell<usize>> = Rc::new(RefCell::new(0));
-     let calls_inner = calls.clone();
-     crate::contract::executor::runtime::set_test_network_fetch_override(Some(Rc::new(move |id| {
-         *calls_inner.borrow_mut() += 1;
--        panic!("deferrable mode must NOT inline-fetch a supplied related (id={id})");
-+        panic!("deferrable mode must NOT inline-fetch a related (id={id})");
-     })));
- 
--    // Drive the DEFERRABLE path (the serial-loop entry point).
-     let result = executor
-         .upsert_contract_state_deferrable(
-             key_a,
-@@ -1173,27 +1168,14 @@ async fn deferrable_supplied_related_never_inline_fetches() {
- 
-     crate::contract::executor::runtime::set_test_network_fetch_override(None);
- 
--    // The network override must NEVER have fired.
-     assert_eq!(
-         *calls.borrow(),
-         0,
--        "deferrable mode must resolve a supplied related locally, never inline-fetch"
-+        "deferrable mode must never inline-fetch a related contract"
-     );
+-            // Clean up expired tokens
+             let now = Instant::now();
+-            let initial_count = origin_contracts.len();
 -
--    // B was supplied (resolved locally), so the second validate runs and
--    // AlwaysRequestRelated returns RequestRelated again → depth>1 reject, which
--    // surfaces as a plain executor `Err` (NOT a DeferRelated — the supplied
--    // related was resolved, so it must not be deferred again; and NOT a network
--    // result, since no inline fetch ran). The critical assertion is the calls==0
--    // above; this just confirms the outcome shape.
-     match result {
--        Err(_) => {} // depth>1 rejection — expected, no inline fetch
--        Ok(UpsertOutcome::DeferRelated(missing)) => {
--            panic!("a SUPPLIED related m
+-            // Remove tokens that haven't been accessed in token_ttl
+-            origin_contracts.retain(|token, origin| {
+-                let elapsed = now.duration_since(origin.last_accessed);
+-                let should_keep = elapsed < token_ttl;
+-
+-                if !should_keep {
+-                    tracing::info!(
+-                        ?token,
+-                        contract_id = ?origin.contract_id,
+-                        client_id = ?origin.client_id,
+-                        elapsed_hours = elapsed.as_secs() / 3600,
+-                        "Removing expired authentication token"
+-                    );
+-                }
+-
+-                should_keep
+-            });
+-
+-            let removed_count = initial_count - origin_contracts.len();
++            let removed_count = cleanup_expired_origin_contracts(&origin_contracts, token_ttl, now);
+             if removed_count > 0 {
+                 tracing::debug!(
+                     removed_count,
+@@ -1595,4 +1623,106 @@ mod tests {
+         }
+         panic!("unterminated call to {call_prefix}");
+     }
++
++    #[tokio::test(start_paused = true)]
++    async fn cleanup_expired_origin_contracts_handles_future_timestamps_and_exact_count() {
++        let map: OriginContractMap = Arc::new(DashMap::new());
++        let t0 = Instant::now();
++        let contract = ContractInstanceId::new([7u8; 32]);
++
++        let expired_tok = AuthToken::generate();
++        let mut expired = OriginContract::new(contract, ClientId::next());
++        expired.last_accessed = t0;
++        map.insert(expired_tok.clone(), ex
 ```
 
-**File**: `crates/core/src/contract/executor/pool_tests/update_validates_tests.rs` (modified, +17/-4)
+**File**: `crates/core/src/server/client_api.rs` (modified, +406/-33)
 ```diff
-@@ -291,14 +291,27 @@ async fn an_invalid_incoming_state_is_rejected_when_the_stored_state_changed() {
- #[tokio::test(flavor = "current_thread")]
- async fn a_stored_state_needing_related_contracts_is_not_trusted() {
-     let (mut executor, key) = executor_with_stored_state("uv_related_gate", true).await;
--    let needed = ContractInstanceId::new([5; 32]);
-+    // The related contract is held in this node's own store, so the full path
-+    // can resolve it from there.
-+    let related = container("uv_related_gate_dep");
-+    let related_key = related.key();
-+    executor
-+        .upsert_contract_state(
-+            related_key,
-+            Either::Left(WrappedState::new(vec![1])),
-+            RelatedContracts::default(),
-+            Some(related),
-+        )
-+        .await
-+        .expect("the related contract is stored");
-+    let needed = *related_key.id();
-     executor
-         .runtime
-         .validate_overrides
-         .insert(*key.id(), ValidateOverride::RequestRelated(vec![needed]));
+@@ -216,6 +216,76 @@ impl OriginContract {
+ /// Maps authentication tokens to origin contract metadata.
+ pub type OriginContractMap = Arc<DashMap<AuthToken, OriginContract>>;
  
--    // The caller supplies the related state. Were it passed to the check, the
--    // stored state would validate and be trusted.
-+    // The caller supplies related state as well. Were it passed to the check,
-+    // the stored state would validate and be trusted.
-     let supplied = RelatedContracts::from(std::collections::HashMap::from([(
-         needed,
-         Some(State::from(vec![1])),
-@@ -547,7 +560,7 @@ fn the_skips_are_wired_to_the_trust_check() {
-         "post-update validate skip and the verdict record"
-     );
-     assert!(
--        body.contains("let local_valid = trusted_stored || self .runtime .validate_state(&key, &params, &current_state"),
-+        body.contains("let verdict = if trusted_stored { LocalVerdict::Valid } else { self.classify_local_for_recovery(&key, &params, &current_state)"),
-         "merge-error path must not validate a trusted stored state"
-     );
-     assert_eq!(
++/// Hard ceiling on entries retained in [`OriginContractMap`]. Prevents
++/// unbounded memory growth over the 24-hour token TTL if a client repeatedly
++/// requests contract shell pages.
++pub(crate) const MAX_ORIGIN_CONTRACTS: usize = 10_000;
++
++/// Striped per-map admission locks (keyed by `Arc::as_ptr` of the
++/// [`OriginContractMap`]) so concurrent shell loads against the same node
++/// enforce [`MAX_ORIGIN_CONTRACTS`] without a `len()` TOCTOU overshoot, while
++/// independent nodes/tests do not contend on a single global mutex.
++const ORIGIN_CONTRACT_LOCK_STRIPES: usize = 16;
++static ORIGIN_CONTRACT_INSERT_LOCKS: [std::sync::Mutex<()>; ORIGIN_CONTRACT_LOCK_STRIPES] =
++    [const { std::sync::Mutex::new(()) }; ORIGIN_CONTRACT_LOCK_STRIPES];
++
++fn origin_contract_stripe(map: &OriginContractMap) -> &'static std::sync::Mutex<()> {
++    // Mix pointer bits (Arc allocations are aligned) to spread across stripes.
++    let addr = Arc::as_ptr(map) as usize;
++    let idx = (addr ^ (addr >> 6) ^ (addr >> 12)) % ORIGIN_CONTRACT_LOCK_STRIPES;
++    &ORIGIN_CONTRACT_INSERT_LOCKS[idx]
++}
++
++/// Insert an entry into `origin_contracts`, evicting the least-recently-accessed
++/// entries down to a 90% low-water mark whenever the map reaches
++/// [`MAX_ORIGIN_CONTRACTS`].
++pub(crate) fn insert_origin_contract(
++    origin_contracts: &OriginContractMap,
++    token: AuthToken,
++    origin: OriginContract,
++) {
++    insert_origin_contract_with_cap(origin_contracts, token, origin, MAX_ORIGIN_CONTRACTS);
++}
++
++fn insert_origin_contract_with_cap(
++    origin_contracts: &OriginContractMap,
++    token: AuthToken,
++    origin: OriginContract,
++    max_entries: usize,
++) {
++    let cap = max_entries.max(1);
++    let _guard = origin_contract_stripe(origin_contracts)
++        .lock()
++        .unwrap_or_else(|p| p.into_inner());
++    let len = origin_contracts.len();
++    if len >= cap && !origin_contracts.contains_key(&token) {
++        let lwm = cap.saturating_sub((cap / 10).max(1));
++        let target_removals = len - lwm;
++        let mut entries: Vec<(AuthToken, Instant)> = origin_contracts
++            .iter()
++            .map(|entry| (entry.key().clone(), entry.value().last_accessed))
++            .collect();
++        entries.sort_by_key(|(_, last_accessed)| *last_accessed);
++        let mut evicted = 0usize;
++        for (oldest_token, _) in entries.into_iter().take(target_removals) {
++            if origin_contracts.remove(&oldest_token).is_some() {
++                evicted += 1;
++            }
++        }
++        tracing::warn!(
++            evicted,
++            remaining = origin_contracts.len(),
++            cap,
++            "origin_contracts reached capacity; evicted least-recently-accessed shell auth tokens"
++        );
++    }
++    origin_contracts.insert(token, origin);
++    debug_assert!(
++        origin_contracts.len() <= cap,
++        "origin_contracts exceeded cap {cap} under stripe lock"
++    );
++}
++
+ /// Handles HTTP client requests for contract access and interaction.
+ pub struct HttpClientApi {
+     pub(crate) origin_contracts: OriginContractMap,
+@@ -528,6 +598,7 @@ async fn web_home(
+     hosted_mode: bool,
+     source_addr: Option<std::net::SocketAddr>,
+     host_trusted: bool,
++    origin_contracts: Option<&OriginContractMap>,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     // Check if this is the sandboxed iframe requesting its content
+     let is_sandbox = query_string
+@@ -559,6 +630,7 @@ async fn web_home(
+         hosted_mode,
+         source_addr,
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
+@@ -570,7 +642,7 @@ async fn web_home(
+ /// Shared by `web_home` (root document loads, `sub_path = None`) and the
+ /// deep-link branch of `web_subpages` (`sub_path = Some(path)` so a
+ /// reloaded/bookmarked sub-page URL renders the shell pointed at that
+-/// page instead of 404ing or being flattened to the contract root — see
++/// page instead of 404ing or being flattened to the contract root; see
+ /// freenet/freenet-core#3841). Both must issue the SAME credentials and
+ /// headers; factoring it here keeps the deep-link path from drifting out
+ /// of sync with the root path (e.g. forgetting the cookie or the CSP).
+@@ -588,6 +660,7 @@ async fn render_shell_response(
+     source_addr: Option<std::net::SocketAddr>,
+     // Result of [`request_host_trusted`] for this request.
+     host_trusted: bool,
++    origin_contracts: Option<&OriginContractMap>,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     use headers::{Header, HeaderMapExt};
+ 
+@@ -599,38 +672,9 @@ async fn render_shell_response(
+         return Ok(untrusted_host_response());
+     }
+ 
+-    // Shell page: generate auth token, serve iframe wrapper with CSP
++    // Shell page: generate auth token, serve iframe wrapper with C
+```
+
+**File**: `crates/core/src/server/client_api/v1.rs` (modified, +4/-0)
+```diff
+@@ -72,6 +72,7 @@ async fn web_home_v1(
+     extensions: axum::http::Extensions,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     let host_trusted = request_host_trusted(&headers, &extensions);
++    let origin_contracts = extensions.get::<OriginContractMap>();
+     web_home(
+         key,
+         rs,
+@@ -84,6 +85,7 @@ async fn web_home_v1(
+             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+             .map(|ci| ci.0),
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
+@@ -100,6 +102,7 @@ async fn web_subpages_v1(
+     extensions: axum::http::Extensions,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     let host_trusted = request_host_trusted(&headers, &extensions);
++    let origin_contracts = extensions.get::<OriginContractMap>();
+     web_subpages(
+         key,
+         last_path,
+@@ -113,6 +116,7 @@ async fn web_subpages_v1(
+             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+             .map(|ci| ci.0),
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
+```
+
+**File**: `crates/core/src/server/client_api/v2.rs` (modified, +4/-0)
+```diff
+@@ -43,6 +43,7 @@ async fn web_home_v2(
+     extensions: axum::http::Extensions,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     let host_trusted = request_host_trusted(&headers, &extensions);
++    let origin_contracts = extensions.get::<OriginContractMap>();
+     web_home(
+         key,
+         rs,
+@@ -55,6 +56,7 @@ async fn web_home_v2(
+             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+             .map(|ci| ci.0),
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
+@@ -71,6 +73,7 @@ async fn web_subpages_v2(
+     extensions: axum::http::Extensions,
+ ) -> Result<axum::response::Response, WebSocketApiError> {
+     let host_trusted = request_host_trusted(&headers, &extensions);
++    let origin_contracts = extensions.get::<OriginContractMap>();
+     web_subpages(
+         key,
+         last_path,
+@@ -84,6 +87,7 @@ async fn web_subpages_v2(
+             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+             .map(|ci| ci.0),
+         host_trusted,
++        origin_contracts,
+     )
+     .await
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6467** (2026-11-30): fix(core): bound rate limiter, origin_contracts, and bincode decoding (@sanity)
+- **PR #6466** (2026-11-30): test: keep two streamed-payload simulations large on the wire under zstd (@sanity)
+- **PR #6465** (2026-11-30): feat(bandwidth): live upload cap and transfer totals on local dashboard (@sanity)
+- **PR #6464** (2026-11-30): chore(release): record that 0.2.169 ships wire zstd (@sanity)
 - **PR #6463** (2026-11-30): perf(hosting): proactive idle-contract TTL eviction with closer co-host quorum (@sanity)
 - **PR #6462** (2026-11-30): fix(put): resolve related-contract state from the node's own store or its own fetch (@sanity)
-- **PR #6461** (2026-11-30): test: stop wake-up tests failing when the first fire draws early (@sanity)
-- **PR #6459** (2026-11-29): perf(broadcast): lower OfferState IHAVE threshold to 8 KiB with O(1) BLAKE3 cache (@sanity)
-- **PR #6458** (2026-11-29): perf(ring,broadcast): lower non-gateway max_connections to 64 and coalesce rapid broadcasts (@sanity)
-- **PR #6457** (2026-11-29): fix(telemetry): read the node's peer id at emit time (@sanity)
 
 ---
 
@@ -2329,50 +2435,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. put): resolve related-contract state from the node's own store or its own fetch
+## X. core): bound rate limiter, origin_contracts, and bincode decoding
 
 **RULE**:
-When implementing operations in `.claude/rules/contracts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/client_events/user_op_rate_limit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `61802d7f`: put): resolve related-contract state from the node's own store or its own fetch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac8af120`: core): bound rate limiter, origin_contracts, and bincode decoding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/contracts.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/client_events/user_op_rate_limit.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex, TryLockError};
+use std::time::Duration;
+use dashmap::mapref::entry::Entry;
+/// Minimum delay between unproductive eviction sweeps (sweeps that could not
+/// reclaim down to [`eviction_low_water_mark`]). Prevents an actor who fills
+/// the map with non-evictable entries from triggering an O(n) scan on every
+/// subsequent fresh token.
+const UNPRODUCTIVE_SWEEP_COOLDOWN: Duration = Duration::from_secs(1);
 
-  * RELAYED PUT vs RELAYED UPDATE needing related state. Both fetch only
-    what THIS node resolves (its store, or its own sub-op GET) and neither
-    applies a peer-supplied related map to validation. They differ in
-    shape: a relayed UPDATE defers on the node's own fetch and applies the
-    result in place (`refuse_related_deferral == false`), because it has no
-    downstream forward to protect and a contract already hosted here. A
-    relayed PUT refuses the deferral (`PutOrigin::RelayedPutStore`): the
-    hop skips its first store and forwards at once, keeping only the key;
-    after the downstream reports success it starts one ordinary GET of the
-    contract (`RelayPutTerminusStore::get_after_success`). At the chain's
-    end, and wherever such a hop would answer as the storer (a lost
-    forward, an overloaded or wrong-key next hop), it fetches and stores
-    synchronously before answering, and answers a retryable cause if it
-    cannot. Every
-    related-contract fetch for other work, deferral or hop, draws on one
-    node-wide cap (`contract/related_fetch.rs`): a per-source share
-    (IPv4 address / IPv6 /64) for fetches caused by a peer's PUT, a
-    reserve (`LOCAL_RE
+/// Given a cap, the post-eviction target size (low-water-mark): `cap - max(1, cap/10)`.
+/// A single sweep evicts down to this, leaving headroom of at least 1 slot (and
+/// ~10% for large caps) so subsequent inserts skip the scan.
+    cap.saturating_sub((cap / EVICTION_HYSTERESIS_DIVISOR).max(1))
+}
+
+/// Shared fallback token bucket used when `op_buckets` is saturated at its hard
+/// cap and cannot evict idle entries. Lazily initializes its refill timestamp
+/// on first acquire so injected clocks in tests never skew against construction
+/// time.
+struct OverflowTokenBucket {
+    capacity: f64,
+    refill_per_sec: f64,
+    /// Set to `true` on the first overflow acquire so normal non-ov
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  3. Try local lookup first (lookup_key + state_store.get); on
-This helper is used in:
+use std::sync::{Arc, Mutex};
+/// Given a cap, the post-eviction target size (low-water-mark): `cap - cap/10`,
+/// floored at 1. A single sweep evicts down to this, leaving headroom so the
+/// next ≈cap/10 inserts skip the scan entirely.
+    cap.saturating_sub(cap / EVICTION_HYSTERESIS_DIVISOR).max(1)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `61802d7f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac8af120` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
