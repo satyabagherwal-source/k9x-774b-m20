@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T11:15:48.517Z",
-  "total_cycles_completed": 13839,
-  "total_learnings_persisted": 13839,
-  "total_rules_promoted": 12304,
+  "last_updated": "2026-11-30T11:31:02.395Z",
+  "total_cycles_completed": 13841,
+  "total_learnings_persisted": 13841,
+  "total_rules_promoted": 12305,
   "history": [
-    {
-      "timestamp": "2026-11-29T19:20:47.477Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T19:37:43.667Z",
-      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T19:38:00.486Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1389,20 @@
       "repository": "meta-llama/Meta-Llama-3-8B",
       "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T11:30:47.750Z",
+      "repository": "openai/whisper-large-v3",
+      "learningId": "learn-huggingface-openai-whisper-large-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T11:31:02.395Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

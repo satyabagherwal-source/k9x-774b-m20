@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T11:16:02.160Z",
+  "last_updated": "2026-11-30T11:31:09.091Z",
   "directives": [
     {
       "id": "CD-001",
@@ -56980,14 +56980,14 @@
     },
     {
       "id": "CD-T4T6",
-      "directive_title": "!: require 'image' when 'autocreate' is enabled",
-      "source_repo": "okteto/okteto",
-      "source_commit": "18603d50",
-      "staged_file": "11_INBOX/candidate-directives/CD-T4T6-require-image-when-autocreate-is-enabled.md",
+      "directive_title": "norms for agent-authored PRs and reviews",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "bdc127dc",
+      "staged_file": "11_INBOX/candidate-directives/CD-T4T6-norms-for-agent-authored-prs-and-reviews.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-24",
-      "domain_letter": "I"
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
     },
     {
       "id": "CD-REV-F94CF5",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-9TYI",
+      "id": "CD-T9R1",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9TYI-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-T9R1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
@@ -83788,6 +83788,26 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-678A5D-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-T8MI",
+      "directive_title": "guide-changes: norms for agent-authored PRs and reviews",
+      "source_repo": "materializeinc-materialize-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T8MI-guide-changes-norms-for-agent-authored-prs-and-reviews.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-0EA984",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0EA984-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-11-30"
     }
   ]

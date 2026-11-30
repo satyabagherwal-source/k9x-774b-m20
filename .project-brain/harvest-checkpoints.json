@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T11:15:48.521Z",
+  "last_updated": "2026-11-30T11:31:02.399Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1085,14 +1085,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-whisper-large-v3",
-      "content_hash": "01d3b680b535fb0420fee712f7afc016bb9cf726d5621a6b282143917f181a1c",
-      "verified_at": "2026-11-26T18:58:46.438Z",
+      "content_hash": "113048754ca477aaac2bba17fa0d5cc3ea880eb32596368caefe6ecf063ac7db",
+      "verified_at": "2026-11-30T11:30:47.753Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T18:58:46.438Z"
+      "last_updated": "2026-11-30T11:30:47.753Z"
     },
     "black-forest-labs/FLUX.1-schnell": {
       "repository": "black-forest-labs/FLUX.1-schnell",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "9f12f8c3d04434390b0fb6d54a1e8f3afbab73dc379f6e5e9b61a40c9c257c94",
-      "verified_at": "2026-11-29T18:38:40.638Z",
+      "content_hash": "453350f713130e4027baff6ee0c4c2c35f7ee291c77c041c55e5d1e0bc69306e",
+      "verified_at": "2026-11-30T11:31:02.398Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T18:38:40.638Z"
+      "last_updated": "2026-11-30T11:31:02.398Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",

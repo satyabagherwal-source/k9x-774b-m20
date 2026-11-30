@@ -14630,3 +14630,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-11-30T11:06:28.532Z |
 | `learn-github-nativewind-nativewind` | `https://github.com/nativewind/nativewind` | `3a3765fb` | Multi-dimensional audit evidence | 2026-11-30T11:06:35.364Z |
 | `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-11-30T11:15:48.511Z |
+| `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-11-30T11:30:47.744Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `bdc127dc` | Multi-dimensional audit evidence | 2026-11-30T11:31:02.389Z |

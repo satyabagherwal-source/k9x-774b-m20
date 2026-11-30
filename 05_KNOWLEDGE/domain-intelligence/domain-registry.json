@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T11:16:02.465Z",
+  "last_updated": "2026-11-30T11:31:09.350Z",
   "total_records": 3003,
   "domains": {
     "A": {
@@ -9736,8 +9736,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fa57cae535bb1f64ba9bd3645dfd73a9f28f3b4580b39b74aa42018c27722155",
-      "created_at": "2026-11-30T11:16:02.465Z"
+      "content_hash": "578d1a7776fd9d39dc6772cf056cadda65de2f30f042a4bc3c5e2f75400e7c35",
+      "created_at": "2026-11-30T11:31:09.350Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -15068,8 +15068,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "d6c82b9b37d3850f422896695992f213b981a579b9f5483509308005eb87303b",
-      "created_at": "2026-11-29T18:38:41.084Z"
+      "content_hash": "fcf3cdf70a6d2d827bcfe38521ec9169f0a56cba3315ae4eb595684248402dac",
+      "created_at": "2026-11-30T11:31:02.984Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -23053,8 +23053,8 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-learnings-architecture-intelligence-materializeinc-ma.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "3b0338e6ba313f03a6b21603d46ed7480f7419514252bfc3caa88d238cab3e0f",
-      "created_at": "2026-11-29T18:38:47.971Z"
+      "content_hash": "7ffc433f7676424a6be517eafc6ea89b66924c4cbb8f90055a8f30db739c0ebb",
+      "created_at": "2026-11-30T11:31:07.960Z"
     },
     "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants",
@@ -32801,8 +32801,8 @@
       "title": "Research & Knowledge Intelligence: openai/whisper-large-v3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-research-knowledge-intelligence-openai-whisper-large-.md",
       "repository": "openai/whisper-large-v3",
-      "content_hash": "38ffb23632208d840df63c94436cbb054a2e198bb1607afdace7057d59b8bffc",
-      "created_at": "2026-11-26T18:58:46.661Z"
+      "content_hash": "f665fa4901abffbe5a92f82a8f9f0a0ca5dc3f37453eca388a261cb56f7ad736",
+      "created_at": "2026-11-30T11:30:48.035Z"
     },
     "DOM-D-30CF6F55": {
       "record_id": "DOM-D-30CF6F55",
@@ -32852,8 +32852,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-learnings-research-knowledge-intelligence-hf-openai-w.md",
       "repository": "hf-openai-whisper-large-v3-learnings",
-      "content_hash": "095bb0a48c1b9333db4aebe6c0d120d7914028e2348c66221e6d6f1c0b44717d",
-      "created_at": "2026-11-26T18:59:07.569Z"
+      "content_hash": "877d2b50f996df3acad5adceeca98410fc657faec94dd21f3617ff92c1ef1a7a",
+      "created_at": "2026-11-30T11:31:06.770Z"
     },
     "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants",
