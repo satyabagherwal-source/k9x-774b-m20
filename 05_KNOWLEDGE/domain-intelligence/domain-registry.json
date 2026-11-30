@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T12:34:45.910Z",
+  "last_updated": "2026-11-30T12:45:02.681Z",
   "total_records": 3004,
   "domains": {
     "A": {
@@ -12395,8 +12395,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "6bb95b075e87a20be037b0d6673eb5b1f4780042aa1233ad9efd5f9eec498581",
-      "created_at": "2026-11-30T12:22:40.791Z"
+      "content_hash": "4c1c4c34d660e841ef3dd1bf47e6a8f6380e00d41da134c541de91c5f1dd3e6e",
+      "created_at": "2026-11-30T12:45:02.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -13409,8 +13409,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-research-knowledge-intelligence-openai-gpt-oss-120b-core-.md",
       "repository": "openai/gpt-oss-120b",
-      "content_hash": "5dd3b4bb51898e0c532a069b295681cad05e076f8195f6cb7b193ae10f89728f",
-      "created_at": "2026-11-26T19:54:59.416Z"
+      "content_hash": "11f236ae587e3de362ae29683dc37f1f50a0f38beeac3069a75bed8bcaa37dae",
+      "created_at": "2026-11-30T12:44:48.425Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants",
@@ -13520,8 +13520,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-learnings-research-knowledge-intelligence-hf-openai-gpt-o.md",
       "repository": "hf-openai-gpt-oss-120b-learnings",
-      "content_hash": "31f44f06dc0bc18e11086c2e65143bbf52644b4a5c383657670a609511876bc6",
-      "created_at": "2026-11-26T19:55:11.069Z"
+      "content_hash": "b24470f52ad1cc798533476f33a6f3a2f629b257bf432d729dcba33c0b2f5d8f",
+      "created_at": "2026-11-30T12:45:00.007Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",
@@ -15795,8 +15795,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "1b0ceb799953faa2e84c4b62ade95b8e9a71ace0272004fd9d48320c6cc4ef6d",
-      "created_at": "2026-11-30T11:06:42.524Z"
+      "content_hash": "8a3ffd9402050464763950291c291e8c0fbc93c24087f4b67a461eab246d708a",
+      "created_at": "2026-11-30T12:45:01.281Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

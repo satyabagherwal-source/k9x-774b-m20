@@ -14610,3 +14610,4 @@
 | `CYCLE-20261130-N69T` | `2026-11-30T12:22:23.873Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`3b4619f6...`) |
 | `CYCLE-20261130-NDUW` | `2026-11-30T12:22:33.704Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11363` | Yes (`1915ccf7...`) |
 | `CYCLE-20261130-2RLH` | `2026-11-30T12:34:31.349Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`3a0f9bbb...`) |
+| `CYCLE-20261130-FZGV` | `2026-11-30T12:44:48.079Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`53290803...`) |

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-SMVZ",
-    "timestamp": "2026-11-28T16:35:14.783Z",
-    "repository": "lapce/lapce",
-    "learningId": "learn-github-lapce-lapce",
-    "contentHash": "8ae8389478fde431518433113ccfdf0373c14b584fa4c54226572d3887d06c30",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-SREB",
     "timestamp": "2026-11-28T16:35:20.627Z",
     "repository": "sweetpad-dev/sweetpad",
@@ -7490,6 +7475,21 @@
     "repository": "Tongyi-MAI/Z-Image-Turbo",
     "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
     "contentHash": "3a0f9bbba699b8cb06cb73ac7974064117736fd0308ab746a44c261279bc54a2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-FZGV",
+    "timestamp": "2026-11-30T12:44:48.079Z",
+    "repository": "openai/gpt-oss-120b",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "532908036ea0a39b0f2373a784431b61ebe88df22d6faa3677fb4f54f6c5fb31",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
