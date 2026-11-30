@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-0ACI",
-    "timestamp": "2026-11-28T01:45:24.066Z",
-    "repository": "kamgurgul/cpu-info",
-    "learningId": "learn-github-kamgurgul-cpu-info",
-    "contentHash": "9361a6f1ebf609a3f699d3092e35e88223341ee3c4b1d5d91b2cd27fe83389b7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-CEEP",
     "timestamp": "2026-11-28T01:54:49.201Z",
     "repository": "Xudong-Huang/may",
@@ -7492,6 +7477,21 @@
     "contentHash": "6e47c1dd4a8b9aaeb477156f22f97afd7bb812f46bc7abf744fc74dcabc01226",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-6FZP",
+    "timestamp": "2026-11-30T00:57:32.533Z",
+    "repository": "Edge0/Audio8-ASR-Infinite",
+    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+    "contentHash": "83bbbe1347f23930e0fdb1a08e909fc6f5b8079d2806b27606fc72871ca1bc3c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

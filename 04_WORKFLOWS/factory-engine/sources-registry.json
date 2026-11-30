@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T00:48:09.479Z",
-    "lastVerified": "2026-11-30T00:48:09.479Z",
+    "lastChecked": "2026-11-30T00:57:44.257Z",
+    "lastVerified": "2026-11-30T00:57:44.257Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -113,5 +113,64 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sxyazi-yazi": {
+    "name": "yazi",
+    "officialUrl": "https://github.com/sxyazi/yazi",
+    "lastChecked": "2026-11-30T00:57:29.261Z",
+    "revisionIdentifier": "a7293f97",
+    "lastVerified": "2026-11-30T00:57:29.261Z"
+  },
+  "hf-edge0-audio8-asr-infinite": {
+    "name": "Edge0/Audio8-ASR-Infinite",
+    "officialUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T00:57:31.814Z",
+    "lastVerified": "2026-11-30T00:57:31.814Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+    "contentHash": "83bbbe1347f23930e0fdb1a08e909fc6f5b8079d2806b27606fc72871ca1bc3c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "justjavac-free-programming-books-zh_cn": {
+    "name": "free-programming-books-zh_CN",
+    "officialUrl": "https://github.com/justjavac/free-programming-books-zh_CN",
+    "lastChecked": "2026-11-30T00:57:34.362Z",
+    "revisionIdentifier": "cc1108ac",
+    "lastVerified": "2026-11-30T00:57:34.362Z"
+  },
+  "bitnami-sealed-secrets": {
+    "name": "sealed-secrets",
+    "officialUrl": "https://github.com/bitnami/sealed-secrets",
+    "lastChecked": "2026-11-30T00:57:36.727Z",
+    "revisionIdentifier": "53625dfe",
+    "lastVerified": "2026-11-30T00:57:36.727Z"
+  },
+  "microsoft-security-101": {
+    "name": "Security-101",
+    "officialUrl": "https://github.com/microsoft/Security-101",
+    "lastChecked": "2026-11-30T00:57:39.221Z",
+    "revisionIdentifier": "b0a31ff7",
+    "lastVerified": "2026-11-30T00:57:39.221Z"
+  },
+  "meilisearch-meilisearch": {
+    "name": "meilisearch",
+    "officialUrl": "https://github.com/meilisearch/meilisearch",
+    "lastChecked": "2026-11-30T00:57:41.730Z",
+    "revisionIdentifier": "9fb6a904",
+    "lastVerified": "2026-11-30T00:57:41.730Z"
+  },
+  "synalinks-synalinks-skills": {
+    "name": "synalinks-skills",
+    "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
+    "lastChecked": "2026-11-30T00:57:44.252Z",
+    "revisionIdentifier": "17532841",
+    "lastVerified": "2026-11-30T00:57:44.252Z"
   }
 }

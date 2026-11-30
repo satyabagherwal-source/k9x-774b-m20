@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T00:48:06.104Z",
+  "last_updated": "2026-11-30T00:57:32.547Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -52,14 +52,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-edge0-audio8-asr-infinite",
-      "content_hash": "34af788bbcc8617b4c4acf0b86bb5365154cbf030f85ddb9ef3b3480250d6c80",
-      "verified_at": "2026-11-29T21:59:27.660Z",
+      "content_hash": "83bbbe1347f23930e0fdb1a08e909fc6f5b8079d2806b27606fc72871ca1bc3c",
+      "verified_at": "2026-11-30T00:57:32.547Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:59:27.660Z"
+      "last_updated": "2026-11-30T00:57:32.547Z"
     },
     "abenzerps/Qwen-Image-2.1-Uncensored-GGUF": {
       "repository": "abenzerps/Qwen-Image-2.1-Uncensored-GGUF",

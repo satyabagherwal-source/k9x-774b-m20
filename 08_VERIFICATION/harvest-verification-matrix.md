@@ -14477,3 +14477,4 @@
 | `CYCLE-20261130-U453` | `2026-11-30T00:47:57.303Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11304` | Yes (`d72f3f33...`) |
 | `CYCLE-20261130-UAX6` | `2026-11-30T00:48:06.090Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11305` | Yes (`6e47c1dd...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T00:48:38.164Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-49FAA372` [Domain H] | Yes (`d91c6075...`) |
+| `CYCLE-20261130-6FZP` | `2026-11-30T00:57:32.533Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`83bbbe13...`) |
