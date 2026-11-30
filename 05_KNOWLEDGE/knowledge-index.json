@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T20:35:43.643Z",
+  "last_updated": "2026-11-30T20:45:11.747Z",
   "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28080,
+  "total_items": 28084,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219288,8 +219288,8 @@
       "slug": "nginx-kubernetes-ingress",
       "platform": "github",
       "source_url": "https://github.com/nginx/kubernetes-ingress",
-      "source_version": "28009b62",
-      "content_hash": "de3f46102453dac28d7b191002623f44919b09444008ad8a3ba1aa2c21650cb6",
+      "source_version": "c3d6774a",
+      "content_hash": "c748c3ba28f7a0cce788120cd0b8935dae1c243045c4519f32056f14ed8164a8",
       "dossier_path": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "promoted_rules": [
@@ -219357,6 +219357,11 @@
           "number": 10954,
           "title": "Only create ClusterRoleBinding when rbac.clusterrole.create=true",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11434,
+          "title": "remove libcurl from dockerfile",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219364,7 +219369,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T19:18:16.890Z",
+      "verified_at": "2026-11-30T20:44:59.117Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219418,10 +219423,10 @@
       "relative_path": "08_VERIFICATION/nginx-kubernetes-ingress-verification-protocol-empirical-defect-shield-for-nginx.md",
       "title": "Verification Protocol: Empirical Defect Shield for nginx/kubernetes-ingress",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "28009b62",
-      "content_hash": "c596b628e8b21497ca168718ac114cd82eec3b7bdf4822a8da34e00d8f812775",
+      "source_version": "c3d6774a",
+      "content_hash": "23ba0084f78400d687419bcbc19b5444aa78131e3b39fdb947a4967ebb4d0679",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T19:18:18.086Z"
+      "persisted_at": "2026-11-30T20:45:00.115Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria",
@@ -219479,9 +219484,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nginx-kubernetes-ingress-learnings",
       "repository": "nginx-kubernetes-ingress-learnings",
       "source_version": "HEAD",
-      "content_hash": "43b65549d2b6667ff224a46d5fb79bad4a47875e1da557745cbec5579b986b3d",
+      "content_hash": "8897b856c7cadfb149dc16de513377fb696a65909ac4df58271c2bffd28f51d1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T19:18:23.362Z"
+      "persisted_at": "2026-11-30T20:45:10.401Z"
     },
     "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k": {
       "learning_id": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
@@ -237976,8 +237981,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "5260361d",
-      "content_hash": "cbc5f78aad5158f1b2d9279985fa77013d85ff238eaefe68f608269e47437c90",
+      "source_version": "ae59fc21",
+      "content_hash": "e11402f53dc57ff109725d9942556a6fd6aec08c2b83929d46674e0ae3cd3cd5",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -238040,6 +238045,11 @@
           "number": 11033,
           "title": "Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11435,
+          "title": "Compare rows instead of counts in upsert and dedup tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238047,7 +238057,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T04:21:13.546Z",
+      "verified_at": "2026-11-30T20:45:04.430Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238101,10 +238111,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "5260361d",
-      "content_hash": "930f7affac5b4961f628312cc07d48f2df22d76aff4e427ba4d82626f91b05e2",
+      "source_version": "ae59fc21",
+      "content_hash": "9ca9b42dd39fce390dbcd9ffe023e4857bc03f34488c4fd0c25dd7272936c48b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T04:21:14.483Z"
+      "persisted_at": "2026-11-30T20:45:05.421Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -239817,7 +239827,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "8123072c0a3e8da5656d884d5135d4c31f7a990985b20b2b496970426aac9eef",
+      "content_hash": "9ce33d9fb4184776d88be9b782edf2310faf4fde5f38d1cd3b0e8f1e97485907",
       "dossier_path": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "promoted_rules": [],
@@ -239826,7 +239836,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T04:18:16.033Z",
+      "verified_at": "2026-11-30T20:44:49.544Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239843,9 +239853,9 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "repository": "Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "603a1f3ea5bbc114481390d168d9a08fc6391d1260420059d7f72a90c480ae2e",
+      "content_hash": "743c9e68b5206098c5a1526538424050800c6164458aff0e8ff8e6a95ccabd9d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T04:18:16.566Z"
+      "persisted_at": "2026-11-30T20:44:50.090Z"
     },
     "learn-github-hashicorp-terraform": {
       "learning_id": "learn-github-hashicorp-terraform",
@@ -239993,9 +240003,9 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "repository": "hf-cactus-compute-whistle-learnings",
       "source_version": "HEAD",
-      "content_hash": "238314adcaf9ecc2e6225db8c136faa3ac562bd31e86a6c370f688933e18ae59",
+      "content_hash": "52680a675489d8bffee80d9d64886047e51ce5128cbf072d8aeca16dfe476530",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T04:18:36.865Z"
+      "persisted_at": "2026-11-30T20:45:08.603Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -266015,10 +266025,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "28009b62",
-      "content_hash": "c0dd4e820738a8e38c382c517b0aae4f4698372dca9e8caf927cae2c303d4f50",
+      "source_version": "c3d6774a",
+      "content_hash": "c0de76680c8c7e0b47345dacb5498019112dae7dde7bf05e190fea77203853c0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T19:18:17.809Z"
+      "persisted_at": "2026-11-30T20:44:59.898Z"
     },
     "learn-github-rustls-rustls": {
       "learning_id": "learn-github-rustls-rustls",
@@ -266204,9 +266214,9 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "repository": "nginx-kubernetes-ingress-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1aa5786d05ac2376e9ef08811dbc113375d5e89827d6a74bcc889de4d19111d",
+      "content_hash": "1561d15f3c2c781b52b9ec2be3f61d7a48aff37931df39437b725ffe45626172",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T19:18:23.100Z"
+      "persisted_at": "2026-11-30T20:45:10.171Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -279681,9 +279691,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-pinot-learnings",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7c366ce64071e019f9357c918b146d7577196373a0f45cda919f5622d66827c",
+      "content_hash": "c72270a686bb78f455b14aba73b22e7ccfbab10c72cb18c993497faac3c7081d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T04:21:20.172Z"
+      "persisted_at": "2026-11-30T20:45:11.747Z"
     },
     "learn-huggingface-speridlabs-idol": {
       "learning_id": "learn-huggingface-speridlabs-idol",
@@ -336668,10 +336678,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-pinot-quality-verification-intelligence-apache-pinot-core-invariants.md",
       "title": "Quality & Verification Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "87886387",
-      "content_hash": "c3c67f35327f62d6381172704af7e79e87897a578ac0d113b52c04d5b19df696",
+      "source_version": "ae59fc21",
+      "content_hash": "b14228b6ac26b8d274244796bd933807a39029dd47702a961942c351b86c4731",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T22:15:01.537Z"
+      "persisted_at": "2026-11-30T20:45:05.197Z"
     },
     "candidate_directive-lookupsubjects-stop-combining-found-subjects-into-a-shared-slice": {
       "item_id": "candidate_directive-lookupsubjects-stop-combining-found-subjects-into-a-shared-slice",
@@ -336693,9 +336703,9 @@
       "title": "Quality & Verification Intelligence: apache-pinot-learnings Core Invariants",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "604ff32468712fb47c6c4553761d7fd1f207020feef41d23944611edceb8c2de",
+      "content_hash": "fe31e7888b132ccc31db9ed1e3ec572ae676e618613736947aa560b1a6fbf5ac",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T22:15:07.253Z"
+      "persisted_at": "2026-11-30T20:45:11.530Z"
     },
     "rule-10135": {
       "learning_id": "rule-10135",
@@ -386956,6 +386966,58 @@
       "content_hash": "2192f9761dd376139271cb0513752a7b302b653ace382cd3b6950b93808f72ff",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T20:35:42.994Z"
+    },
+    "rule-11434": {
+      "learning_id": "rule-11434",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11434,
+      "title": "remove libcurl from dockerfile",
+      "source_url": "https://github.com/nginx/kubernetes-ingress",
+      "source_version": "c3d6774a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T20:44:59.117Z"
+    },
+    "candidate_directive-remove-libcurl-from-dockerfile": {
+      "item_id": "candidate_directive-remove-libcurl-from-dockerfile",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LQKD-remove-libcurl-from-dockerfile.md",
+      "title": "remove libcurl from dockerfile",
+      "repository": "nginx-kubernetes-ingress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd3681196c767866b2d03b604dce9614cd8fbd8330596dbedd4aa70f9bb679e3",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T20:45:09.952Z"
+    },
+    "rule-11435": {
+      "learning_id": "rule-11435",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11435,
+      "title": "Compare rows instead of counts in upsert and dedup tests",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "ae59fc21",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T20:45:04.430Z"
+    },
+    "candidate_directive-compare-rows-instead-of-counts-in-upsert-and-dedup-tests": {
+      "item_id": "candidate_directive-compare-rows-instead-of-counts-in-upsert-and-dedup-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LRLW-compare-rows-instead-of-counts-in-upsert-and-dedup-tests.md",
+      "title": "Compare rows instead of counts in upsert and dedup tests",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef5ab6488ed64870756ab7cb59406d7604d25dac685ad332d171dcc2fd34f523",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T20:45:11.300Z"
     }
   },
   "ai-builder-brain": {

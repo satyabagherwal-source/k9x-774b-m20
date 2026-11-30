@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T20:35:42.544Z",
+  "updated_at": "2026-11-30T20:45:10.998Z",
   "stats": {
-    "total_discovered": 11865,
-    "approved_pending_harvest": 11264,
+    "total_discovered": 11874,
+    "approved_pending_harvest": 11273,
     "harvested_count": 0,
     "rejected_count": 601,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11294,
+      "COMMUNITY_AND_EXPERT": 11303,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -256852,6 +256852,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-7DB68A56225A": {
+      "id": "SRC-7DB68A56225A",
+      "url": "https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11556?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11556?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T20:45:09.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-0E64762B7180": {
+      "id": "SRC-0E64762B7180",
+      "url": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/019bd247a8bdf1e76ef812bcf6dbed58b5192ad7?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/019bd247a8bdf1e76ef812bcf6dbed58b5192ad7?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T20:45:09.114Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-11AC8273BDE1": {
+      "id": "SRC-11AC8273BDE1",
+      "url": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/27f01c93471b61c8444f7cccfa3f3d9afdf890f3?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/27f01c93471b61c8444f7cccfa3f3d9afdf890f3?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T20:45:09.201Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-6AD107E3E96F": {
+      "id": "SRC-6AD107E3E96F",
+      "url": "https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11555?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11555?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T20:45:09.291Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-F24239645CA5": {
+      "id": "SRC-F24239645CA5",
+      "url": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/7c820dd78c5d073b37594386cfc3110f96864b59?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/7c820dd78c5d073b37594386cfc3110f96864b59?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T20:45:09.391Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-30DCFFEA4D87": {
+      "id": "SRC-30DCFFEA4D87",
+      "url": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/d179dc636ddb8c692db3f088716567d18968ed6c?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/d179dc636ddb8c692db3f088716567d18968ed6c?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T20:45:09.474Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-7E3D620DFEA9": {
+      "id": "SRC-7E3D620DFEA9",
+      "url": "https://${plus_package_repo/",
+      "title": "https://${plus_package_repo/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T20:45:09.561Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-BAD70202D4F3": {
+      "id": "SRC-BAD70202D4F3",
+      "url": "https://${waf_package_repo/",
+      "title": "https://${waf_package_repo/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T20:45:09.648Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-258658971346": {
+      "id": "SRC-258658971346",
+      "url": "https://github.com/luben/zstd-jni/compare/v1.5.7-29...v1.6.0-1",
+      "title": "https://github.com/luben/zstd-jni/compare/v1.5.7-29...v1.6.0-1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T20:45:10.998Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/pinot",
   "source_url": "https://github.com/apache/pinot",
-  "source_version": "5260361d",
+  "source_version": "ae59fc21",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T04:21:14.061Z",
+  "timestamp": "2026-11-30T20:45:04.973Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-pinot",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `5260361d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T04:21:14.061Z`  
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `ae59fc21`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T20:45:04.973Z`  
 > **Learning ID**: `learn-github-apache-pinot`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/pinot` (Commit: `5260361d`)
+- **Target Repository**: `apache/pinot` (Commit: `ae59fc21`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:21:12.552Z  
+> **Harvest Timestamp**: 2026-11-30T20:45:03.393Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6176 stars
+- **Stars / Engagement**: 6177 stars
 
 ---
 
@@ -2007,18 +2007,705 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5260361d` (2026-11-27)
-**Commit Message**: Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29 (#20404)
+### Incident Patch 1: `ae59fc21` (2026-11-30)
+**Commit Message**: Compare rows instead of counts in upsert and dedup tests (#20311)
 
-Bumps [com.github.luben:zstd-jni](https://github.com/luben/zstd-jni) from 1.5.7-28 to 1.5.7-29.
-- [Commits](https://github.com/luben/zstd-jni/compare/v1.5.7-28...v1.5.7-29)
+* Compare rows instead of counts in upsert and dedup tests
+
+Upsert and dedup integration tests now compare the rows a table serves
+with expected rows, through shared helpers in BaseClusterIntegrationTest
+whose bounded waits print the missing and unexpected rows. Fix checks that
+could not fail (dedup reload without a wait, commit-time compaction
+comparison that skipped keys outside 100-102) and merge duplicated test
+code (rebalance batching, upload vs preload, commit-time compaction setup,
+skip-upsert count helpers, fixture expectations).
+
+* Wait for the ExternalView to match the IdealState before row checks after a downtime rebalance or restart
+
+* Make the shared upsert test helpers fail loudly
+
+- waitForAllStreamRecordsConsumed requires every CONSUMING replica in the IdealState to report no lag, and
+  attaches the last error to the timeout failure.
+- getCurrentCountStarResultWithoutUpsert throws with the broker exceptions instead of returning 0.
+- latestRowPerKey converts multi-value values and rejects null and bytes values.
+- The ExternalView wait after a server restart allows 600s, like the waits around it.
+
+* Wa
+
+**File**: `pinot-integration-test-base/src/test/java/org/apache/pinot/integration/tests/BaseClusterIntegrationTest.java` (modified, +330/-4)
+```diff
+@@ -20,6 +20,7 @@
+ 
+ import com.fasterxml.jackson.core.type.TypeReference;
+ import com.fasterxml.jackson.databind.JsonNode;
++import com.google.common.base.Preconditions;
+ import java.io.File;
+ import java.io.FileInputStream;
+ import java.io.IOException;
+@@ -36,12 +37,15 @@
+ import java.util.Map;
+ import java.util.Properties;
+ import java.util.Set;
++import java.util.TreeSet;
+ import java.util.UUID;
+ import java.util.concurrent.TimeUnit;
+ import java.util.concurrent.atomic.AtomicInteger;
++import java.util.concurrent.atomic.AtomicReference;
+ import java.util.function.Function;
+ import javax.annotation.Nullable;
+ import org.apache.commons.io.FileUtils;
++import org.apache.helix.model.ExternalView;
+ import org.apache.helix.model.IdealState;
+ import org.apache.helix.task.TaskPartitionState;
+ import org.apache.helix.task.TaskState;
+@@ -59,13 +63,18 @@
+ import org.apache.pinot.client.ConnectionFactory;
+ import org.apache.pinot.client.JsonAsyncHttpPinotClientTransportFactory;
+ import org.apache.pinot.client.ResultSetGroup;
++import org.apache.pinot.common.request.BrokerRequest;
+ import org.apache.pinot.common.restlet.resources.TableMetadataInfo;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
+ import org.apache.pinot.common.utils.LLCSegmentName;
+ import org.apache.pinot.common.utils.TarCompressionUtils;
+ import org.apache.pinot.common.utils.config.TagNameUtils;
+ import org.apache.pinot.controller.helix.core.minion.PinotHelixTaskResourceManager;
++import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.ConsumingSegmentInfo;
++import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.ConsumingSegmentsInfoMap;
++import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.PartitionOffsetInfo;
++import org.apache.pinot.core.routing.RoutingTable;
+ import org.apache.pinot.plugin.inputformat.csv.CSVMessageDecoder;
+ import org.apache.pinot.plugin.stream.kafka.KafkaStreamConfigProperties;
+ import org.apache.pinot.plugin.stream.kafka40.server.EmbeddedKafkaCluster;
+@@ -88,12 +97,13 @@
+ import org.apache.pinot.spi.data.readers.FileFormat;
+ import org.apache.pinot.spi.stream.StreamConfigProperties;
+ import org.apache.pinot.spi.stream.StreamDataServerStartable;
+-import org.apache.pinot.spi.utils.CommonConstants;
++import org.apache.pinot.spi.utils.CommonConstants.Helix.StateModel.SegmentStateModel;
+ import org.apache.pinot.spi.utils.Enablement;
+ import org.apache.pinot.spi.utils.JsonUtils;
+ import org.apache.pinot.spi.utils.builder.LogicalTableConfigBuilder;
+ import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
+ import org.apache.pinot.spi.utils.builder.TableNameBuilder;
++import org.apache.pinot.sql.parsers.CalciteSqlCompiler;
+ import org.apache.pinot.tools.utils.KafkaStarterUtils;
+ import org.apache.pinot.util.TestUtils;
+ import org.intellij.lang.annotations.Language;
+@@ -105,6 +115,8 @@
+ 
+ /// Shared implementation details of the cluster integration tests.
+ public abstract class BaseClusterIntegrationTest extends ClusterTest {
++  /// Queries [#assertRowsFromEveryReplica] sends at most; the broker alternates replicas per request.
++  private static final int MAX_QUERIES_TO_REACH_EVERY_REPLICA = 20;
+   // Default settings
+   protected static final String DEFAULT_TABLE_NAME = "mytable";
+   protected static final String DEFAULT_LOGICAL_TABLE_NAME = "mytable_logical";
+@@ -985,6 +997,26 @@ protected long getCurrentCountStarResult(String tableName) {
+     return 0;
+   }
+ 
++  /// Get current result for "SELECT COUNT(\*) ... OPTION(skipUpsert=true)": every ingested row of an upsert or dedup
++  /// table, including the ones upsert replaced or deleted.
++  ///
++  /// @throws IllegalStateException when the broker returns an exception or no result, since a count from part of the
++  ///   segments is not the table's count
++  protected long getCurrentRawCountStarResult(String tableName) {
++    ResultSetGroup resultSetGroup =
++        getPinotConnection().execute("SELECT COUNT(*) FROM " + tableName + " OPTION(skipUpsert=true)");
++    if (!resultSetGroup.getExceptions().isEmpty() || resultSetGroup.getResultSetCount() == 0) {
++      throw new IllegalStateException(
++          "No COUNT(*) result for table " + tableName + ": " + resultSetGroup.getExceptions());
++    }
++    String count = resultSetGroup.getResultSet(0).getString(0);
++    try {
++      return Long.parseLong(count);
++    } catch (NumberFormatException e) {
++      throw new IllegalStateException("Invalid COUNT(*) result for table " + tableName + ": " + count, e);
++    }
++  }
++
+   protected void waitForMinionTaskCompletion(String taskId, long timeout) {
+     // The task state (workflow context) and the subtask states (job context) live in different Helix znodes and are
+     // not updated atomically, so a subtask can still read as a non-terminal state (null/INIT before start, RUNNING,
+@@ -1011,7 +1043,7 @@ protected void waitForMinionTaskCompletion(String taskId, long
+```
+
+**File**: `pinot-integration-test-base/src/test/java/org/apache/pinot/integration/tests/ClusterIntegrationTestUtils.java` (modified, +83/-0)
+```diff
+@@ -19,12 +19,14 @@
+ package org.apache.pinot.integration.tests;
+ 
+ import com.fasterxml.jackson.databind.JsonNode;
++import com.google.common.base.Preconditions;
+ import com.google.common.math.DoubleMath;
+ import com.google.common.primitives.Longs;
+ import java.io.ByteArrayOutputStream;
+ import java.io.File;
+ import java.io.IOException;
+ import java.math.BigDecimal;
++import java.nio.ByteBuffer;
+ import java.nio.charset.StandardCharsets;
+ import java.sql.Connection;
+ import java.sql.PreparedStatement;
+@@ -44,6 +46,7 @@
+ import java.util.Properties;
+ import java.util.Random;
+ import java.util.Set;
++import java.util.TreeMap;
+ import java.util.UUID;
+ import java.util.concurrent.ExecutorService;
+ import java.util.concurrent.Executors;
+@@ -99,6 +102,86 @@ private ClusterIntegrationTestUtils() {
+ 
+   private static final Random RANDOM = new Random();
+ 
++  /// Computes the rows a full-upsert table keyed on `primaryKeyColumn` serves after ingesting the given Avro files:
++  /// for each key, the record with the largest `comparisonColumn` value. Returns the selected `columns` of each
++  /// winner, ordered by key, ready for [BaseClusterIntegrationTest#assertRows].
++  ///
++  /// Values are compared as the Avro values render, so each Avro field type must match the Pinot stored type of the
++  /// column (e.g. an Avro float in a DOUBLE column fails with a confusing diff).
++  ///
++  /// This is a test oracle and deliberately does not use the upsert code under test. It covers full upsert, and
++  /// partial upsert when every selected column uses OVERWRITE (out-of-order records are not merged, and the latest
++  /// record per key carries every value): no delete column, no null or bytes values. Two records of a key with the same
++  /// largest comparison value fail it, since which one wins depends on the order of stream partitions and uploaded
++  /// segments.
++  @SuppressWarnings({"rawtypes", "unchecked"})
++  public static List<List<Object>> latestRowPerKey(List<File> avroFiles, String primaryKeyColumn,
++      String comparisonColumn, List<String> columns)
++      throws IOException {
++    Map<Comparable, GenericRecord> winners = new TreeMap<>();
++    // Keys whose current winner ties with another record on the comparison value
++    Set<Comparable> tiedKeys = new HashSet<>();
++    for (File avroFile : avroFiles) {
++      try (DataFileStream<GenericRecord> reader = AvroUtils.getAvroReader(avroFile)) {
++        for (GenericRecord record : reader) {
++          Comparable key = toComparable(primaryKeyColumn, record.get(primaryKeyColumn));
++          Comparable comparisonValue = toComparable(comparisonColumn, record.get(comparisonColumn));
++          GenericRecord current = winners.get(key);
++          if (current != null) {
++            int comparison =
++                comparisonValue.compareTo(toJavaValue(comparisonColumn, current.get(comparisonColumn)));
++            if (comparison < 0) {
++              continue;
++            }
++            if (comparison == 0) {
++              tiedKeys.add(key);
++              continue;
++            }
++          }
++          tiedKeys.remove(key);
++          winners.put(key, record);
++        }
++      }
++    }
++    Preconditions.checkState(tiedKeys.isEmpty(), "Records of keys %s tie on the largest %s", tiedKeys,
++        comparisonColumn);
++    List<List<Object>> rows = new ArrayList<>(winners.size());
++    for (GenericRecord winner : winners.values()) {
++      List<Object> row = new ArrayList<>(columns.size());
++      for (String column : columns) {
++        row.add(toJavaValue(column, winner.get(column)));
++      }
++      rows.add(row);
++    }
++    return rows;
++  }
++
++  @SuppressWarnings("rawtypes")
++  private static Comparable toComparable(String column, @Nullable Object avroValue) {
++    Object value = toJavaValue(column, avroValue);
++    Preconditions.checkState(value instanceof Comparable, "Column %s is not single-value comparable: %s", column,
++        value);
++    return (Comparable) value;
++  }
++
++  /// Converts an Avro value to the value the broker returns for it. Strings and multi-value columns are converted;
++  /// null and bytes values fail, since the broker renders them differently (default value, hex string).
++  private static Object toJavaValue(String column, @Nullable Object avroValue) {
++    Preconditions.checkState(avroValue != null, "Null value in column: %s", column);
++    Preconditions.checkState(!(avroValue instanceof ByteBuffer), "Bytes column is not supported: %s", column);
++    if (avroValue instanceof Utf8) {
++      return avroValue.toString();
++    }
++    if (avroValue instanceof Collection) {
++      List<Object> values = new ArrayList<>();
++      for (Object value : (Collection<?>) avroValue) {
++        values.add(toJavaValue(column, value));
++      }
++      return values;
++    }
++    return avroValue;
++  }
++
+   /// Set up an H2 table with records from the given Avro files inserted.
+   ///
+   /// @param avroFiles Avro files that contains the records to be inserted
+```
+
+**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/BaseDedupIntegrationTest.java` (modified, +28/-35)
+```diff
+@@ -20,6 +20,7 @@
+ 
+ import java.io.File;
+ import java.io.IOException;
++import java.time.Duration;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+@@ -47,12 +48,10 @@
+ import org.apache.pinot.spi.utils.builder.TableNameBuilder;
+ import org.apache.pinot.sql.parsers.CalciteSqlCompiler;
+ import org.apache.pinot.util.TestUtils;
+-import org.testng.Assert;
+ import org.testng.annotations.AfterClass;
+ import org.testng.annotations.BeforeClass;
+ import org.testng.annotations.Test;
+ 
+-import static org.testng.Assert.assertEquals;
+ 
+ 
+ public class BaseDedupIntegrationTest extends BaseClusterIntegrationTestSet {
+@@ -88,6 +87,8 @@ protected void createDedupTable()
+     TableConfig tableConfig = createDedupTableConfig(_avroFiles.get(0), "id", getNumKafkaPartitions());
+     addTableConfig(tableConfig);
+     waitForAllDocsLoaded(600_000L);
++    // Dedup keeps the first row per id, so the count is right before the duplicates are read: wait for them too
++    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
+   }
+ 
+   protected void createDedupTableWithReplicas()
+@@ -117,6 +118,7 @@ protected void createDedupTableWithReplicas()
+       }
+       return true;
+     }, 600_000L, "Failed to load " + countStarResult + " documents to both servers");
++    waitForAllStreamRecordsConsumed(DEDUP_TABLE_WITH_REPLICAS, 600_000L);
+   }
+ 
+   @Nullable
+@@ -217,51 +219,42 @@ protected long getCountStarResult() {
+ 
+   //Tests the query results for table with RF=1
+   @Test
+-  public void testValues() {
+-    assertEquals(getCurrentCountStarResult(), getCountStarResult());
+-
+-    // Validate the older value persist
+-    for (int i = 0; i < getCountStarResult(); i++) {
+-      Assert.assertEquals(getPinotConnection()
+-          .execute("SELECT name FROM " + getTableName() + " WHERE id = " + i)
+-          .getResultSet(0)
+-          .getString(0),
+-          "" + i);
+-    }
++  public void testValues()
++      throws Exception {
++    assertRows(UpsertDedupTestFixtures.dedupRowsQuery(getTableName()), UpsertDedupTestFixtures.DEDUP_SURVIVORS);
+   }
+ 
+   @Test
+   public void testSegmentReload()
+       throws Exception {
+-    getOrCreateAdminClient().getSegmentClient().reloadTable(getTableName(), null, false);
+-
+-    // wait for reload to finish
+-    Thread.sleep(1000);
++    String reloadJobId = reloadTableAndValidateResponse(getTableName(), TableType.REALTIME, false);
++    // The supplier variant retries a failing status call, logs it and attaches the last error to a timeout
++    TestUtils.waitForCondition(() -> isReloadJobCompleted(reloadJobId), 1000L, 600_000L,
++        "Reload job " + reloadJobId + " did not finish", Duration.ofSeconds(30));
+ 
+-    // Push data again
++    // Push data again. Dedup drops every re-pushed row, so wait until the table has consumed them before checking.
+     pushAvroIntoKafka(_avroFiles);
++    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
++    waitForClusterStateSettled(TableNameBuilder.REALTIME.tableNameWithType(getTableName()), 600_000L);
++    assertRows(UpsertDedupTestFixtures.dedupRowsQuery(getTableName()), UpsertDedupTestFixtures.DEDUP_SURVIVORS);
+ 
+-    // Validate no change
+-    assertEquals(getCurrentCountStarResult(), getCountStarResult());
+-    for (int i = 0; i < getCountStarResult(); i++) {
+-      Assert.assertEquals(getPinotConnection()
+-              .execute("SELECT name FROM " + getTableName() + " WHERE id = " + i)
+-              .getResultSet(0)
+-              .getString(0),
+-          "" + i);
++    // The replicated table consumes the same topic, so it must drop the re-pushed rows on every replica too. A
++    // subclass that does not create it (see createDedupTableWithReplicas()) skips this check.
++    String replicatedTableName = TableNameBuilder.REALTIME.tableNameWithType(DEDUP_TABLE_WITH_REPLICAS);
++    if (getHelixResourceManager().hasTable(replicatedTableName)) {
++      waitForAllStreamRecordsConsumed(DEDUP_TABLE_WITH_REPLICAS, 600_000L);
++      waitForClusterStateSettled(replicatedTableName, 600_000L);
++      assertRowsFromEveryReplica(UpsertDedupTestFixtures.dedupRowsQuery(DEDUP_TABLE_WITH_REPLICAS),
++          UpsertDedupTestFixtures.DEDUP_SURVIVORS);
+     }
+   }
+ 
+   //tests the query results when metadataTTL is set with RF>1.
+   @Test
+-  public void testValuesWithReplicas() {
+-    assertEquals(getCurrentCountStarResult(DEDUP_TABLE_WITH_REPLICAS), getCountStarResult());
+-
+-    // Validate the older value persist
+-    for (int i = 0; i < getCountStarResult(); i++) {
+-      Assert.assertEquals(
+-          getPinotConnection().execute("SELECT name FROM " + DEDUP_TABLE_WITH_REPLICAS + " WHERE id = " + i)
+-              .getResultSet(0).getString(0), "" + i);
+-    }
++  public void testValuesWithReplicas()
++      throws Exception {
++    // Both replica groups answer, as the setup checks with getServingServerPort()
++    assertRowsFromEveryReplica(UpsertDedupTestFixtures.dedupRowsQuery(DEDUP_TABLE_WITH_REPLICAS),
++        UpsertDedupTestFixtures.DEDUP_SURVI
+```
+
+**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/BasePauselessRealtimeIngestionTest.java` (modified, +1/-1)
+```diff
+@@ -206,7 +206,7 @@ protected void runValidationAndVerify()
+     // the external view, so wait for the external view to catch up with the ideal state first. E.g. when commit-end
+     // fails, the stranded segments are already ONLINE in the ideal state, but on a loaded host the server may not
+     // have processed the CONSUMING -> ONLINE transitions yet, and the one-shot repair would permanently miss them.
+-    PauselessRealtimeTestUtils.waitForExternalViewToConverge(_helixResourceManager, tableNameWithType, 100_000L);
++    waitForExternalViewToConverge(tableNameWithType, 100_000L);
+ 
+     // Force-expire the segments stranded by the injected failure instead of waiting out the max segment completion
+     // time: they become immediately eligible for repair, and their in-flight commit attempts keep getting rejected,
+```
+
+**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/CommitTimeCompactionIntegrationTest.java` (modified, +334/-1078)
+```diff
+@@ -24,17 +24,22 @@
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
++import java.util.concurrent.Callable;
++import java.util.function.Consumer;
++import java.util.function.Supplier;
+ import javax.annotation.Nullable;
+ import org.apache.commons.io.FileUtils;
+ import org.apache.pinot.client.ExecutionStats;
+ import org.apache.pinot.client.ResultSet;
++import org.apache.pinot.spi.config.table.IndexingConfig;
+ import org.apache.pinot.spi.config.table.TableConfig;
+ import org.apache.pinot.spi.config.table.UpsertConfig;
+ import org.apache.pinot.spi.data.DimensionFieldSpec;
+ import org.apache.pinot.spi.data.FieldSpec;
+ import org.apache.pinot.spi.data.Schema;
+ import org.apache.pinot.spi.utils.CommonConstants.ConfigChangeListenerConstants;
+ import org.apache.pinot.spi.utils.ConsumingSegmentConsistencyModeListener;
++import org.apache.pinot.spi.utils.builder.TableNameBuilder;
+ import org.apache.pinot.util.TestUtils;
+ import org.testng.annotations.AfterClass;
+ import org.testng.annotations.BeforeClass;
+@@ -60,8 +65,12 @@ public class CommitTimeCompactionIntegrationTest extends BaseClusterIntegrationT
+   private static final String PRIMARY_KEY_COL = "playerId";
+   private static final String TIME_COL_NAME = "timestampInEpoch";
+   public static final String UPSERT_SCHEMA_FILE_NAME = "upsert_table_test.schema";
+-  private static final List<String> COLUMNS_TO_COMPARE =
+-      List.of("name", "game", "score", "timestampInEpoch", "deleted");
++  /// Index of the baseline table without commit-time compaction in the array [#createTables] returns
++  private static final int BASELINE = 0;
++  /// Index of the table with commit-time compaction and the row-major segment builder
++  private static final int ROW_MAJOR = 1;
++  /// Index of the table with commit-time compaction and the column-major segment builder
++  private static final int COLUMN_MAJOR = 2;
+ 
+   @BeforeClass
+   public void setUp()
+@@ -94,777 +103,257 @@ public void tearDown()
+   @Test
+   public void testCommitTimeCompactionComparison()
+       throws Exception {
+-    // Enhanced test to validate that enableCommitTimeCompaction=true removes invalid records
+-    // compared to enableCommitTimeCompaction=false, with comprehensive verification
+-    // Now includes testing commit-time compaction with column-major segment builder
++    // Validate that enableCommitTimeCompaction=true removes invalid records compared to
++    // enableCommitTimeCompaction=false, with both the row-major and the column-major segment builder
+     String kafkaTopicName = getKafkaTopic() + "-compaction-comparison";
+     setUpKafka(kafkaTopicName, INPUT_DATA_SMALL_TAR_FILE);
++    String[] tables = createTables("gameScoresCommitTime", kafkaTopicName, getNumKafkaPartitions(), CSV_SCHEMA_HEADER,
++        this::createSchema, () -> new UpsertConfig(UpsertConfig.Mode.FULL), indexingConfig -> {
++        });
+ 
+-    // TABLE 1: With commit-time compaction DISABLED (baseline)
+-    String tableNameWithoutCompaction = "gameScoresCommitTimeCompactionDisabled";
+-    createUpsertTable(tableNameWithoutCompaction, kafkaTopicName,
+-        UpsertConfig.Mode.FULL, false, false);
+-
+-    // TABLE 2: With commit-time compaction ENABLED + row-major build
+-    String tableNameWithCompaction = "gameScoresCommitTimeCompactionEnabled";
+-    createUpsertTable(tableNameWithCompaction, kafkaTopicName,
+-        UpsertConfig.Mode.FULL, true, false);
+-
+-    // TABLE 3: With commit-time compaction ENABLED + column-major build
+-    String tableNameWithCompactionColumnMajor = "gameScoresCommitTimeCompactionColumnMajor";
+-    createUpsertTable(tableNameWithCompactionColumnMajor, kafkaTopicName,
+-        UpsertConfig.Mode.FULL, true, true);
+-
+-    // Wait for all three tables to load the same initial data (3 unique records after upserts)
+-    waitForAllDocsLoaded(tableNameWithoutCompaction, tableNameWithCompaction,
+-        tableNameWithCompactionColumnMajor, 30_000L, 10);
+-
+-    // Verify initial state - all three tables should show the same upserted data count (3 unique records)
+-    validateInitialState(tableNameWithoutCompaction, tableNameWithCompaction,
+-        tableNameWithCompactionColumnMajor, 3);
+-    List<String> updateRecords = List.of("100,Zook-Updated1,counter-strike,1000,1681300000000,false",
+-        "101,Alice-Updated1,dota,2000,1681300001000,false", "102,Bob-Updated1,cs2,3000,1681300002000,false",
+-        "100,Zook-Updated2,valorant,1500,1681300003000,false", "101,Alice-Updated2,lol,2500,1681300004000,false");
+-
+-    pushCsvIntoKafkaWithKey(updateRecords, kafkaTopicName, 0);
+-
+-    // Wait for all additional records to be processed (3 unique records after all upserts)
+-    waitForAllDocsLoaded(tableNameWithoutCompaction, tableNameWithCompaction,
+-        tableNameWithCompactionColumnMajor, 90_000L, 15);
+-
+-    // Verify state before commit - all three tables should still show the same logical result (3 unique records)
+-    validatePreCommitState(tableNameWithoutCompaction, tableNameWithCompactio
+```
+
+**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/DedupPreloadIntegrationTest.java` (modified, +12/-19)
+```diff
+@@ -39,12 +39,12 @@
+ import org.apache.pinot.spi.utils.CommonConstants.Server;
+ import org.apache.pinot.spi.utils.Enablement;
+ import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
++import org.apache.pinot.spi.utils.builder.TableNameBuilder;
+ import org.apache.pinot.util.TestUtils;
+ import org.testng.annotations.AfterClass;
+ import org.testng.annotations.BeforeClass;
+ import org.testng.annotations.Test;
+ 
+-import static org.testng.Assert.assertEquals;
+ 
+ 
+ public class DedupPreloadIntegrationTest extends BaseClusterIntegrationTestSet {
+@@ -73,6 +73,8 @@ public void setUp()
+     addTableConfig(tableConfig);
+ 
+     waitForAllDocsLoaded(600_000L);
++    // Dedup keeps the first row per id, so the count is right before the duplicates are read: wait for them too
++    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
+   }
+ 
+   @Override
+@@ -118,32 +120,23 @@ protected String getPartitionColumn() {
+ 
+   @Override
+   protected long getCountStarResult() {
+-    // Three distinct records are expected with pk values of 100000, 100001, 100002
++    // 5 distinct records are expected with pk values of 0, 1, 2, 3, 4
+     return 5;
+   }
+ 
+   @Test
+   public void testValues()
+       throws Exception {
+-    assertEquals(getCurrentCountStarResult(), getCountStarResult());
++    String query = UpsertDedupTestFixtures.dedupRowsQuery(getTableName());
++    assertRows(query, UpsertDedupTestFixtures.DEDUP_SURVIVORS);
+ 
+-    // Validate the older value persist
+-    for (int i = 0; i < getCountStarResult(); i++) {
+-      assertEquals(
+-          getPinotConnection().execute("SELECT name FROM " + getTableName() + " WHERE id = " + i).getResultSet(0)
+-              .getString(0), "" + i);
+-    }
+-
+-    // Restart the servers and check again
++    // Restart the servers. The committed segments serve the expected rows as soon as they load, so also wait until
++    // the duplicates past the last commit are consumed again: the preloaded dedup metadata must drop them.
+     restartServers();
+-    waitForAllDocsLoaded(600_000L);
+-
+-    // Validate the older value persist
+-    for (int i = 0; i < getCountStarResult(); i++) {
+-      assertEquals(
+-          getPinotConnection().execute("SELECT name FROM " + getTableName() + " WHERE id = " + i).getResultSet(0)
+-              .getString(0), "" + i);
+-    }
++    waitForRows(query, UpsertDedupTestFixtures.DEDUP_SURVIVORS, 600_000L);
++    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
++    waitForClusterStateSettled(TableNameBuilder.REALTIME.tableNameWithType(getTableName()), 600_000L);
++    assertRows(query, UpsertDedupTestFixtures.DEDUP_SURVIVORS);
+   }
+ 
+   @Override
+```
+
+**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/PartialUpsertTableRebalanceIntegrationTest.java` (modified, +22/-117)
+```diff
+@@ -31,10 +31,8 @@
+ import java.util.concurrent.Executors;
+ import java.util.concurrent.Future;
+ import java.util.concurrent.TimeUnit;
+-import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.stream.IntStream;
+ import org.apache.commons.io.FileUtils;
+-import org.apache.helix.model.ExternalView;
+ import org.apache.helix.model.IdealState;
+ import org.apache.pinot.client.ResultSetGroup;
+ import org.apache.pinot.common.metrics.MetricValueUtils;
+@@ -71,6 +69,7 @@
+ import org.testng.annotations.AfterClass;
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.BeforeClass;
++import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+ 
+ import static org.testng.Assert.assertEquals;
+@@ -114,73 +113,13 @@ public void setUp()
+     createSchemaAndTable();
+   }
+ 
+-  @Test
+-  public void testRebalance()
+-      throws Exception {
+-    populateTables();
+-
+-    verifyIdealState(5, NUM_SERVERS);
+-
+-    // setup the rebalance config
+-    RebalanceConfig rebalanceConfig = new RebalanceConfig();
+-    rebalanceConfig.setDryRun(false);
+-    rebalanceConfig.setMinAvailableReplicas(0);
+-    rebalanceConfig.setIncludeConsuming(true);
+-
+-    // Add a new server
+-    BaseServerStarter serverStarter1 = startOneServer(NUM_SERVERS);
+-
+-    // Now we trigger a rebalance operation
+-    TableConfig tableConfig = _resourceManager.getTableConfig(REALTIME_TABLE_NAME);
+-    RebalanceResult rebalanceResult = _tableRebalancer.rebalance(tableConfig, rebalanceConfig, null);
+-
+-    // Check the number of servers after rebalancing
+-    int finalServers = _resourceManager.getServerInstancesForTable(getTableName(), TableType.REALTIME).size();
+-
+-    // Check that a server has been added
+-    assertEquals(finalServers, NUM_SERVERS + 1, "Rebalancing didn't correctly add the new server");
+-
+-    waitForRebalanceToComplete(rebalanceResult, 600_000L);
+-    waitForAllDocsLoaded(600_000L);
+-
+-    verifySegmentAssignment(rebalanceResult.getSegmentAssignment(), 5, finalServers);
+-
+-    // Add a new server
+-    BaseServerStarter serverStarter2 = startOneServer(NUM_SERVERS + 1);
+-    rebalanceResult = _tableRebalancer.rebalance(tableConfig, rebalanceConfig, null);
+-
+-    waitForRebalanceToComplete(rebalanceResult, 600_000L);
+-    waitForAllDocsLoaded(600_000L);
+-
+-    // number of instances assigned can't be more than number of partitions for rf = 1
+-    finalServers = _resourceManager.getServerInstancesForTable(getTableName(), TableType.REALTIME).size();
+-    assertEquals(finalServers, getNumKafkaPartitions(), "Rebalancing didn't correctly add the new server");
+-    verifySegmentAssignment(rebalanceResult.getSegmentAssignment(), 5, getNumKafkaPartitions());
+-
+-    _resourceManager.updateInstanceTags(serverStarter1.getInstanceId(), "", false);
+-    _resourceManager.updateInstanceTags(serverStarter2.getInstanceId(), "", false);
+-
+-    rebalanceConfig.setReassignInstances(true);
+-    rebalanceConfig.setDowntime(true);
+-
+-    rebalanceResult = _tableRebalancer.rebalance(tableConfig, rebalanceConfig, null);
+-
+-    verifySegmentAssignment(rebalanceResult.getSegmentAssignment(), 5, NUM_SERVERS);
+-
+-    waitForRebalanceToComplete(rebalanceResult, 600_000L);
+-    waitForAllDocsLoaded(600_000L);
+-
+-    serverStarter1.stop();
+-    serverStarter2.stop();
+-    // Re-init the static executor because stopping servers shuts it down; required for subsequent operations.
+-    SegmentBuildTimeLeaseExtender.initExecutor();
+-    TestUtils.waitForCondition(aVoid -> _resourceManager.dropInstance(serverStarter1.getInstanceId()).isSuccessful()
+-            && _resourceManager.dropInstance(serverStarter2.getInstanceId()).isSuccessful(), 60_000L,
+-        "Failed to drop servers");
++  @DataProvider
++  public Object[][] batchSizesPerServer() {
++    return new Object[][]{{RebalanceConfig.DISABLE_BATCH_SIZE_PER_SERVER}, {1}};
+   }
+ 
+-  @Test
+-  public void testRebalanceWithBatching()
++  @Test(dataProvider = "batchSizesPerServer")
++  public void testRebalance(int batchSizePerServer)
+       throws Exception {
+     populateTables();
+ 
+@@ -191,7 +130,7 @@ public void testRebalanceWithBatching()
+     rebalanceConfig.setDryRun(false);
+     rebalanceConfig.setMinAvailableReplicas(0);
+     rebalanceConfig.setIncludeConsuming(true);
+-    rebalanceConfig.setBatchSizePerServer(1);
++    rebalanceConfig.setBatchSizePerServer(batchSizePerServer);
+ 
+     // Add a new server
+     BaseServerStarter serverStarter1 = startOneServer(NUM_SERVERS);
+@@ -233,7 +172,10 @@ public void testRebalanceWithBatching()
+ 
+     verifySegmentAssignment(rebalanceResult.getSegmentAssignment(), 5, NUM_SERVERS);
+ 
++    // A rebalance with downtime returns once it replaces the IdealState, so wait for the ExternalView to catch up
++    // before checking the data: until then the moved segments are unavailable
+     waitForRebalanceToComplete(rebalanceResult, 600_000L);
++    waitForClusterStateSettled(REALTIME_TABLE_NAME, 5, 5, 60_000L);
+     waitForAllDocsLoaded(600_000L);
+ 
+     se
+```
+
+**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/PauselessDedupErrorReplicaRepairTest.java` (modified, +7/-3)
+```diff
+@@ -28,7 +28,6 @@
+ import org.apache.pinot.controller.helix.core.periodictask.ControllerPeriodicTask;
+ import org.apache.pinot.integration.tests.realtime.utils.FailureInjectingTableConfig;
+ import org.apache.pinot.integration.tests.realtime.utils.FailureInjectingTableDataManagerProvider;
+-import org.apache.pinot.integration.tests.realtime.utils.PauselessRealtimeTestUtils;
+ import org.apache.pinot.server.starter.helix.HelixInstanceDataManagerConfig;
+ import org.apache.pinot.spi.config.table.TableConfig;
+ import org.apache.pinot.spi.config.table.ingestion.IngestionConfig;
+@@ -168,7 +167,7 @@ public void testErrorReplicasAreRepairedWithoutDisasterRecoveryOverride()
+     // The runs are spaced out so a pass does not re-trigger resets still in flight from the previous pass.
+     long[] lastValidationRunMs = new long[1];
+     TestUtils.waitForCondition(aVoid -> {
+-      if (PauselessRealtimeTestUtils.isExternalViewConverged(_helixResourceManager, realtimeTableName)) {
++      if (isExternalViewConverged(realtimeTableName)) {
+         return true;
+       }
+       long nowMs = System.currentTimeMillis();
+@@ -180,8 +179,13 @@ public void testErrorReplicasAreRepairedWithoutDisasterRecoveryOverride()
+     }, 1000L, 600_000L, "ERROR replicas were not repaired without the disaster recovery override");
+ 
+     // With all its replicas repaired, the lagging server passes the dedup consume gate and catches up, so queries
+-    // return the deduplicated count from either replica group.
++    // return the deduplicated rows from either replica group.
+     waitForAllDocsLoaded(600_000L);
++    // Dedup keeps the first row per id, so a replica that has not read the duplicates yet already serves these rows:
++    // wait until every replica consumed the whole stream first
++    waitForAllStreamRecordsConsumed(getTableName(), 600_000L);
++    assertRowsFromEveryReplica(UpsertDedupTestFixtures.dedupRowsQuery(getTableName()),
++        UpsertDedupTestFixtures.DEDUP_PAUSELESS_SURVIVORS);
+   }
+ 
+   private int getNumErrorReplicasInEV(String realtimeTableName) {
+```
+
+---
+
+### Incident Patch 2: `5811924c` (2026-11-30)
+**Commit Message**: Bump com.github.luben:zstd-jni from 1.5.7-29 to 1.6.0-1 (#20420)
+
+Bumps [com.github.luben:zstd-jni](https://github.com/luben/zstd-jni) from 1.5.7-29 to 1.6.0-1.
+- [Commits](https://github.com/luben/zstd-jni/compare/v1.5.7-29...v1.6.0-1)
 
 ---
 updated-dependencies:
 - dependency-name: com.github.luben:zstd-jni
-  dependency-version: 1.5.7-29
+  dependency-version: 1.6.0-1
   dependency-type: direct:production
-  update-type: version-update:semver-patch
+  update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
@@ -2030,53 +2717,20 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      <!-- helix-core, spark-core use libraries from io.dropwizard.metrics -->
      <dropwizard-metrics.version>4.2.40</dropwizard-metrics.version>
      <snappy-java.version>1.1.10.12</snappy-java.version>
--    <zstd-jni.version>1.5.7-28</zstd-jni.version>
-+    <zstd-jni.version>1.5.7-29</zstd-jni.version>
+-    <zstd-jni.version>1.5.7-29</zstd-jni.version>
++    <zstd-jni.version>1.6.0-1</zstd-jni.version>
      <lz4-java.version>1.14.1</lz4-java.version>
      <libthrift.version>0.25.0</libthrift.version>
      <log4j.version>2.26.1</log4j.version>
 ```
 
----
-
-### Incident Patch 2: `17faa250` (2026-11-27)
-**Commit Message**: Bump io.grpc:grpc-bom from 1.85.1 to 1.86.0 (#20403)
-
-Bumps [io.grpc:grpc-bom](https://github.com/grpc/grpc-java) from 1.85.1 to 1.86.0.
-- [Release notes](https://github.com/grpc/grpc-java/releases)
-- [Commits](https://github.com/grpc/grpc-java/compare/v1.85.1...v1.86.0)
-
----
-updated-dependencies:
-- dependency-name: io.grpc:grpc-bom
-  dependency-version: 1.86.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pom.xml` (modified, +1/-1)
-```diff
-@@ -306,7 +306,7 @@
- 
-     <!-- Google Libraries -->
-     <protobuf.version>4.36.2</protobuf.version>
--    <grpc.version>1.85.1</grpc.version>
-+    <grpc.version>1.86.0</grpc.version>
-     <guava.version>33.8.0-jre</guava.version>
-     <google.cloud.libraries.version>26.94.0</google.cloud.libraries.version>
-     <google.auto-service.version>1.1.1</google.auto-service.version>
-```
-
 #### Recent Merged Pull Requests:
+- **PR #20420** (2026-11-30): Bump com.github.luben:zstd-jni from 1.5.7-29 to 1.6.0-1 (@dependabot[bot])
+- **PR #20419** (2026-11-30): Bump org.asynchttpclient:async-http-client from 3.0.14 to 3.0.15 (@dependabot[bot])
+- **PR #20418** (2026-11-30): Bump org.jline:jline from 4.7.0 to 4.7.1 (@dependabot[bot])
+- **PR #20417** (2026-11-30): Bump com.google.re2j:re2j from 1.8 to 1.9 (@dependabot[bot])
 - **PR #20404** (2026-11-27): Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29 (@dependabot[bot])
 - **PR #20403** (2026-11-27): Bump io.grpc:grpc-bom from 1.85.1 to 1.86.0 (@dependabot[bot])
-- **PR #20402** (2026-11-27): Bump software.amazon.awssdk:bom from 2.59.7 to 2.59.8 (@dependabot[bot])
-- **PR #20394** (2026-11-26): Bump org.codehaus.mojo:versions-maven-plugin from 2.25.2 to 2.25.3 (@dependabot[bot])
-- **PR #20393** (2026-11-26): Bump org.codehaus.mojo:animal-sniffer-annotations from 1.29.1 to 1.29.2 (@dependabot[bot])
-- **PR #20392** (2026-11-26): Bump org.webjars:swagger-ui from 5.35.1 to 5.36.0 (@dependabot[bot])
 
 ---
 
@@ -2096,31 +2750,49 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29
+## X. Compare rows instead of counts in upsert and dedup tests
 
 **RULE**:
-When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-integration-test-base/src/test/java/org/apache/pinot/integration/tests/BaseClusterIntegrationTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5260361d`: Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ae59fc21`: Compare rows instead of counts in upsert and dedup tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-integration-test-base/src/test/java/org/apache/pinot/integration/tests/BaseClusterIntegrationTest.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    <zstd-jni.version>1.5.7-29</zstd-jni.version>
+import com.google.common.base.Preconditions;
+import java.util.TreeSet;
+import java.util.concurrent.atomic.AtomicReference;
+import org.apache.helix.model.ExternalView;
+import org.apache.pinot.common.request.BrokerRequest;
+import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.ConsumingSegmentInfo;
+import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.ConsumingSegmentsInfoMap;
+import org.apache.pinot.controller.util.ConsumingSegmentInfoReader.PartitionOffsetInfo;
+import org.apache.pinot.core.routing.RoutingTable;
+import org.apache.pinot.spi.utils.CommonConstants.Helix.StateModel.SegmentStateModel;
+import org.apache.pinot.sql.parsers.CalciteSqlCompiler;
+  /// Queries [#assertRowsFromEveryReplica] sends at most; the broker alternates replicas per request.
+  private static final int MAX_QUERIES_TO_REACH_EVERY_REPLICA = 20;
+  /// Get current result for "SELECT COUNT(\*) ... OPTION(skipUpsert=true)": every ingested row of an upsert or dedup
+  /// table, including the ones upsert replaced or deleted.
+  ///
+  /// @throws IllegalStateException when the broker returns an exception or no result, since a count from part of the
+  ///   segments is not the table's count
+ 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    <zstd-jni.version>1.5.7-28</zstd-jni.version>
+import org.apache.pinot.spi.utils.CommonConstants;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5260361d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ae59fc21` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

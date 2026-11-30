@@ -195,8 +195,8 @@
     "sourceUrl": "https://huggingface.co/Cactus-Compute/whistle",
     "sourceVersion": "hf-cactus-compute-whistle",
     "license": "Open-Source",
-    "contentHash": "8123072c0a3e8da5656d884d5135d4c31f7a990985b20b2b496970426aac9eef",
-    "lastHarvestedAt": "2026-11-27T04:18:16.322Z",
+    "contentHash": "9ce33d9fb4184776d88be9b782edf2310faf4fde5f38d1cd3b0e8f1e97485907",
+    "lastHarvestedAt": "2026-11-30T20:44:49.841Z",
     "learningId": "learn-huggingface-cactus-compute-whistle"
   },
   "hf-qwen-qwen3.8-27b": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "28009b62",
+    "sourceVersion": "c3d6774a",
     "license": "Apache-2.0",
-    "contentHash": "de3f46102453dac28d7b191002623f44919b09444008ad8a3ba1aa2c21650cb6",
-    "lastHarvestedAt": "2026-11-27T19:18:17.207Z",
+    "contentHash": "c748c3ba28f7a0cce788120cd0b8935dae1c243045c4519f32056f14ed8164a8",
+    "lastHarvestedAt": "2026-11-30T20:44:59.400Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "5260361d",
+    "sourceVersion": "ae59fc21",
     "license": "Apache-2.0",
-    "contentHash": "cbc5f78aad5158f1b2d9279985fa77013d85ff238eaefe68f608269e47437c90",
-    "lastHarvestedAt": "2026-11-28T04:21:13.813Z",
+    "contentHash": "e11402f53dc57ff109725d9942556a6fd6aec08c2b83929d46674e0ae3cd3cd5",
+    "lastHarvestedAt": "2026-11-30T20:45:04.706Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

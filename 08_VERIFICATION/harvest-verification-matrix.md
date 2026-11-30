@@ -14745,3 +14745,6 @@
 | `CYCLE-20261130-8KJW` | `2026-11-30T20:34:55.628Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | Yes (`7a96beee...`) |
 | `CYCLE-20261130-8MYQ` | `2026-11-30T20:34:58.754Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11433` | Yes (`a36977c0...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T20:35:39.550Z` | `volcengine-openviking` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D8EA86C8` [Domain D] | Yes (`1ed364cd...`) |
+| `CYCLE-20261130-LB1N` | `2026-11-30T20:44:49.836Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`9ce33d9f...`) |
+| `CYCLE-20261130-LIF7` | `2026-11-30T20:44:59.395Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11434` | Yes (`c748c3ba...`) |
+| `CYCLE-20261130-LMIM` | `2026-11-30T20:45:04.702Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11435` | Yes (`e11402f5...`) |

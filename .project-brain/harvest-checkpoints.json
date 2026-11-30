@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T20:34:58.770Z",
+  "last_updated": "2026-11-30T20:45:04.715Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -185,14 +185,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-whistle",
-      "content_hash": "8123072c0a3e8da5656d884d5135d4c31f7a990985b20b2b496970426aac9eef",
-      "verified_at": "2026-11-27T04:18:16.338Z",
+      "content_hash": "9ce33d9fb4184776d88be9b782edf2310faf4fde5f38d1cd3b0e8f1e97485907",
+      "verified_at": "2026-11-30T20:44:49.848Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T04:18:16.338Z"
+      "last_updated": "2026-11-30T20:44:49.848Z"
     },
     "Open-Source-Legal/OpenContracts": {
       "repository": "Open-Source-Legal/OpenContracts",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "de3f46102453dac28d7b191002623f44919b09444008ad8a3ba1aa2c21650cb6",
-      "verified_at": "2026-11-27T19:18:17.216Z",
+      "content_hash": "c748c3ba28f7a0cce788120cd0b8935dae1c243045c4519f32056f14ed8164a8",
+      "verified_at": "2026-11-30T20:44:59.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T19:18:17.216Z"
+      "last_updated": "2026-11-30T20:44:59.411Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "cbc5f78aad5158f1b2d9279985fa77013d85ff238eaefe68f608269e47437c90",
-      "verified_at": "2026-11-28T04:21:13.821Z",
+      "content_hash": "e11402f53dc57ff109725d9942556a6fd6aec08c2b83929d46674e0ae3cd3cd5",
+      "verified_at": "2026-11-30T20:45:04.715Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T04:21:13.821Z"
+      "last_updated": "2026-11-30T20:45:04.715Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",

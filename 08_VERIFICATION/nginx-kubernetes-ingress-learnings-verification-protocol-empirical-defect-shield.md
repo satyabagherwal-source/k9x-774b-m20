@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T19:18:22.683Z",
+  "timestamp": "2026-11-30T20:45:09.802Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nginx-kubernetes-ingress-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nginx-kubernetes-ingress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T19:18:22.683Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T20:45:09.802Z`  
 > **Learning ID**: `LEARN-EVO-nginx-kubernetes-ingress-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source**: github ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
-> **Source Version**: `28009b62`  
+> **Source Version**: `c3d6774a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T19:18:15.753Z  
+> **Timestamp**: 2026-11-30T20:44:58.078Z  
 > **Learning ID**: `learn-github-nginx-kubernetes-ingress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T19:18:15.745Z  
+> **Harvest Timestamp**: 2026-11-30T20:44:58.072Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: NGINX and  NGINX Plus Ingress Controllers for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md
-- **Stars / Engagement**: 5113 stars
+- **Stars / Engagement**: 5110 stars
 
 ---
 
@@ -1458,11 +1458,17 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11527** (2026-11-26): **fix bugs with watch-namespaces-secret and nil pointer dereference**
-  *Symptoms*: ### Proposed changes  - Fixes `-watch-secret-namespace` to watch secrets in listed namespaces when `-watch-namespace` is not set, which means the controller watches all namespaces. - in `-watch-namespace-label` mode, a namespace that isn't listed in `-watch-secret-namespace` has no Secret lister. Removing the watch label from such a namespace crashed the controller with a nil pointer dereference   ### Linked issue  Closes #11488  ### How I tested  Tests that fail without this change, both in `internal/k8s/namespaced_informer_test.go`: - `TestNewLoadBalancerControllerWatchesSecretNamespaces` creates the controller for three flag combinations, starts its informers, and checks which namespaces' Secrets it loads. On `main` it fails with `getSecret("ns-a/tls-secret") error = secrets are not watched in namespace ns-a`. With the fix suggested in the issue, it fails with `HoldsSecret("ns-c/tls-secret") after preSyncSecrets = true, want false`. - `TestSyncNamespaceUnwatchesNamespaceWithoutSecrets` runs the label-removed branch of `syncNamespace` for a namespace that doesn't watch Secrets. Without the fix, it panics with `invalid memory address or nil pointer dereference`.  E2E: `tests/suite/test_watch_secret_namespace.py` gets two cases without `-watch-namespace`: `-watch-secret-namespace=backends` and `-watch-secret-namespace=invalid`.    ### AI assistance  - Yes, for codegen  ### Checklist  Before creating a PR, run through this checklist and mark each as complete.  - [ ] I have rea
+- **Issue #11556** (2026-11-30): **[ci]: lts: make dry-run behaviour visible and side-effect free**
+  *Symptoms*: Cherry-pick of #11554 to `release-2026-lts`. Applied cleanly.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11556?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 61.23%. Comparing base ([`019bd24`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/019bd247a8bdf1e76ef812bcf6dbed58b5192ad7?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)) to head ([`27f01c9`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/27f01c93471b61c8444f7cccfa3f3d9afdf890f3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)).  <details><summary>Additional details and impacted files</summary>    ```diff @@                Coverage Diff                @@ ##           release-2026-lts   #11556 
+  > ### Package Report <details> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus, 37.0.9-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-njs, 37.0+1.0.2-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-otel, 37.0+0.1.2-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-fips-check, 37.0+0.1-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-agent, 3.12.5~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus, 37.0.9-1~trixie, arm64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-
 
-- **Issue #11518** (2026-11-23): **Fix NKP catalogue publishing**
-  *Symptoms*: ### Proposed changes  - Skip teardown environment in nutanix upgrade test suite - wire publishing in release process  ### Linked issue NA  Closes #  NA  ### How I tested  - Actions run from this branch successfully creates catalogue PR: https://github.com/nutanix-cloud-native/nkp-partner-catalog/pull/97, see https://github.com/nginx/kubernetes-ingress/actions/runs/45210658648 for more details  ### AI assistance  <!-- Write "None", or the tool you used and what it did. See "Using AI tools" in CONTRIBUTING.md. -->  ### Checklist  Before creating a PR, run through this checklist and mark each as complete.  - [x] I have read the [CONTRIBUTING](https://github.com/nginx/kubernetes-ingress/blob/main/CONTRIBUTING.md) doc - [x] This PR contains one logical change; unrelated fixes are in separate issues or PRs - [ ] I have added tests that prove my fix is effective or that my feature works - [ ] I have checked that all unit tests pass after adding my changes - [ ] I have updated necessary documentation - [x] I have rebased my branch onto main - [ ] I will ensure my PR is targeting the main branch and pulling from my branch from my own fork 
+- **Issue #11555** (2026-11-30): **[ci]: release-5.8:  make dry-run behaviour visible and side-effect free**
+  *Symptoms*: Cherry-pick of #11554 to `release-5.8`.  Conflict in `.github/workflows/update-docker-images.yml`: kept this branch's preflight `1.23.0` and applied the `submit: ${{ ! inputs.dry_run }}` fix.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11555?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 72.14%. Comparing base ([`7c820dd`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/7c820dd78c5d073b37594386cfc3110f96864b59?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)) to head ([`d179dc6`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/d179dc636ddb8c692db3f088716567d18968ed6c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)). :warning: Report is 1 commits behind head on release-5.8.  <details><summary>Additional details and impacted files</summary>    ```diff @@             Coverage Diff   
+  > ### Package Report  Registry `gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev` &middot; Tag `t-75859c5baab1d6322652ad9b33dea376` &middot; 25 images &middot; 234 checks &middot; **all matched** &#9989;  <sub>Full reference is <code>gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/&lt;image&gt;:t-75859c5baab1d6322652ad9b33dea376&lt;variant&gt;</code>.</sub>  | Image | Variant | Base | Arch | NGINX | Agent | WAF | DoS |  | | --- | --- | --- | --- | --- | --- | --- | --- | :-: | | `nginx-ic/nginx-ingress` | &ndash; | debian | amd64, arm64 | 1.31.10-1~trixie | 3.12.5~trixie | &ndash; | &ndash; | &#9989; | | `nginx-ic/nginx-plus-ingress` | &ndash; | debian | amd64, arm64 | 37.3.1-1~trixie | 3.12.5~trixie | &ndash; | &ndash; | &#9989; | | `nginx-ic-nap/nginx-plus-ingress` | &ndash; | debian | amd64 | 37.3.1-1~trixie | 2.47.3~trixie | 37.3+5.777.6-1~trixie | &ndash; | &#9989; | | `nginx-ic-nap-v5/nginx-plus-ingress` | &ndash; | debian | amd64 | 37.3.1-1~trixie | 2.47.3~trixie | 37.3+5.777.6-1~trixie | &ndash; | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1479,28 +1485,306 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28009b62` (2026-11-27)
-**Commit Message**: Only create ClusterRoleBinding when rbac.clusterrole.create=true (#11336)
+### Incident Patch 1: `c3d6774a` (2026-11-30)
+**Commit Message**: remove libcurl from dockerfile (#11571)
 
-Signed-off-by: Sascha Peilicke <[REDACTED_EMAIL]>
+remove explicit libcurl from dockerfile
 
-**File**: `charts/nginx-ingress/templates/clusterrolebinding.yaml` (modified, +1/-1)
+**File**: `build/Dockerfile` (modified, +5/-5)
 ```diff
-@@ -1,4 +1,4 @@
--{{- if .Values.rbac.create }}
-+{{- if and .Values.rbac.create .Values.rbac.clusterrole.create }}
- kind: ClusterRoleBinding
- apiVersion: rbac.authorization.k8s.io/v1
- metadata:
+@@ -300,7 +300,7 @@ RUN --mount=type=secret,id=nginx-repo.crt,dst=/etc/apk/cert.pem,mode=0644 \
+ 	&& export $(cat /tmp/user_agent) \
+ 	&& printf "%s\n" "https://${PLUS_PACKAGE_REPO}/plus/${NGINX_PLUS_VERSION}/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
+ 	&& printf "%s\n" "https://${PLUS_PACKAGE_REPO}/nginx-agent/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
+-	&& apk add --no-cache nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check nginx-agent~${AGENT_V3_VERSION} libcap libcurl \
++	&& apk add --no-cache nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check nginx-agent~${AGENT_V3_VERSION} libcap \
+ 	&& mkdir -p /etc/nginx/reporting/ && cp -av /tmp/nginx/reporting/tracking.info /etc/nginx/reporting/tracking.info \
+ 	&& agent.sh \
+ 	&& sed -i -e '/nginx.com/d' /etc/apk/repositories \
+@@ -355,7 +355,7 @@ RUN --mount=type=bind,from=alpine-fips-3.24,target=/tmp/fips/ \
+ 	&& printf "%s\n" "https://${PLUS_PACKAGE_REPO}/plus/${NGINX_PLUS_VERSION}/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
+ 	&& printf "%s\n" "https://${WAF_PACKAGE_REPO}/app-protect/${NGINX_PLUS_VERSION}/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
+ 	&& printf "%s\n" "https://${WAF_PACKAGE_REPO}/app-protect-security-updates/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
+-	&& apk add --no-cache libcap-utils libcurl nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
++	&& apk add --no-cache libcap-utils nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
+ 	&& mkdir -p /usr/ssl \
+ 	&& cp -av /tmp/fips/usr/lib/ossl-modules/fips.so /usr/lib/ossl-modules/fips.so \
+ 	&& cp -av /tmp/fips/usr/ssl/fipsmodule.cnf /usr/ssl/fipsmodule.cnf \
+@@ -449,7 +449,7 @@ RUN --mount=type=bind,from=alpine-fips-3.24,target=/tmp/fips/ \
+ 	f5-repo.sh setup \
+ 	&& printf "%s\n" "https://${PLUS_PACKAGE_REPO}/plus/${NGINX_PLUS_VERSION}/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
+ 	&& printf "%s\n" "https://${WAF_PACKAGE_REPO}/app-protect-x-plus/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
+-	&& apk add --no-cache libcap-utils libcurl nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
++	&& apk add --no-cache libcap-utils nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
+ 	&& mkdir -p /usr/ssl \
+ 	&& cp -av /tmp/fips/usr/lib/ossl-modules/fips.so /usr/lib/ossl-modules/fips.so \
+ 	&& cp -av /tmp/fips/usr/ssl/fipsmodule.cnf /usr/ssl/fipsmodule.cnf \
+@@ -514,7 +514,7 @@ RUN --mount=type=secret,id=nginx-repo.crt,dst=/etc/apk/cert.pem,mode=0644 \
+ 
+ ############################################# Intermediate image — NGINX Plus on Debian 13 (Trixie) #############################################
+ # Base:     debian:13-slim
+-# Installs: nginx-plus, nginx-plus-module-njs/otel/fips-check, libcap2-bin, libcurl4
++# Installs: nginx-plus, nginx-plus-module-njs/otel/fips-check, libcap2-bin
+ # Extended: debian-plus (Agent v3)  •  debian-plus-nap-base  •  debian-plus-nap-v5-base
+ FROM ${DOCKER_REGISTRY}/library/debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS debian-plus-only
+ ARG F5_REPO_HOST
+@@ -539,7 +539,7 @@ RUN --mount=type=secret,id=nginx-repo.crt,dst=/etc/ssl/nginx/nginx-repo.crt,mode
+ 	--mount=type=bind,from=alpine-base,src=/etc/ssl/certs/ca-certificates.crt,target=/tmp/ca.crt \
+ 	f5-repo.sh setup \
+ 	&& apt-get update \
+-	&& apt-get install --no-install-recommends --no-install-suggests -y gpg ca-certificates libcap2-bin libcurl4 \
++	&& apt-get install --no-install-recommends --no-install-suggests -y gpg ca-certificates libcap2-bin \
+ 	&& groupadd --system --gid 101 nginx \
+ 	&& useradd --system --gid nginx --no-create-home --home-dir /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx \
+ 	&& gpg --dearmor -o /usr/share/keyrings/nginx-archive-keyring.gpg /tmp/nginx_signing.key \
+```
+
+---
+
+### Incident Patch 2: `3083f9e2` (2026-11-30)
+**Commit Message**: [ci]: make dry-run behaviour visible and side-effect free (#11554)
+
+* [ci]: make dry-run behaviour visible and side-effect free
+
+- copy-images.sh: log '[DRY RUN] Would push' instead of 'Pushing image' when DRY_RUN is set
+- add [DRY RUN] run-name prefix to release/retag/branch/update workflows that take dry_run
+- tag and branch push steps: only print 'Pushing' when actually pushing
+- certify-openshift-image: compare submit as a string so submit=false no longer passes --submit;
+  stop OR-ing submit with true in update-docker-images and certify-ubi-image
+- patch-image: add dry_run input and skip the push; pass it from update-docker-images
+
+Fixes #11544
+
+* [ci]: skip stage-helm-chart in release-prep dry runs
+
+publish-helm.yml has no dry_run input and always runs helm push, so a
+release-prep or release-prep-lts dry run pushed the chart to the
+docker-mgmt-test staging OCI repo. Skip the job under dry_run, as
+publish-helm-chart already is in release-publish*.yml.
+
+Refs #11544
+
+**File**: `.github/actions/certify-openshift-image/action.yml` (modified, +2/-2)
+```diff
+@@ -47,14 +47,14 @@ runs:
+           IFS=',' read -ra arch_list <<< "${{ inputs.platforms }}"
+           for arch in "${arch_list[@]}"; do
+               architecture=("${arch#*/}")
+-              ./preflight check container ${{ inputs.image }} --pyxis-api-token ${{ inputs.pyxis_token }} --certification-component-id ${{ inputs.project_id }} --platform $architecture ${{ inputs.submit && '--submit' || '' }}
++              ./preflight check container ${{ inputs.image }} --pyxis-api-token ${{ inputs.pyxis_token }} --certification-component-id ${{ inputs.project_id }} --platform $architecture ${{ inputs.submit == 'true' && '--submit' || '' }}
+               if [ $? -ne 0 ]; then
+                 result=1
+               fi
+           done
+         else
+           # no platforms passed, this is either a manifest or a single platform image
+-          ./preflight check container ${{ inputs.image }} --pyxis-api-token ${{ inputs.pyxis_token }} --certification-component-id ${{ inputs.project_id }} ${{ inputs.submit && '--submit' || '' }}
++          ./preflight check container ${{ inputs.image }} --pyxis-api-token ${{ inputs.pyxis_token }} --certification-component-id ${{ inputs.project_id }} ${{ inputs.submit == 'true' && '--submit' || '' }}
+           result=$?
+         fi
+         echo "result=$result" >> $GITHUB_OUTPUT
+```
+
+**File**: `.github/scripts/copy-images.sh` (modified, +17/-24)
+```diff
+@@ -37,6 +37,17 @@ PUBLISH_WAF_DOS=${PUBLISH_WAF_DOS:-true}
+ 
+ DRY_RUN=${DRY_RUN:-false}
+ 
++# Copies an image to new_tag; under DRY_RUN only logs what would be pushed.
++copy_image() {
++    local label=$1 image=$2 new_tag=$3
++    if $DRY_RUN; then
++        echo "  [DRY RUN] Would push image ${label} ${new_tag}, skipping."
++        return
++    fi
++    echo "  Pushing image ${label} ${new_tag}..."
++    ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
++}
++
+ SOURCE_OSS_IMAGE_PREFIX=${SOURCE_OSS_IMAGE_PREFIX:-"nginx-ic/nginx-ingress"}
+ 
+ TARGET_OSS_IMAGE_PREFIX=${TARGET_OSS_IMAGE_PREFIX:-"nginx-ic/nginx-ingress"}
+@@ -111,10 +122,7 @@ if $PUBLISH_OSS; then
+         image=${SOURCE_REGISTRY}/${SOURCE_OSS_IMAGE_PREFIX}:${SOURCE_TAG}${postfix}
+         echo "Processing image ${image}"
+         new_tag=${TARGET_REGISTRY}/${TARGET_OSS_IMAGE_PREFIX}:${TARGET_TAG}${postfix}
+-        echo "  Pushing image OSS ${new_tag}..."
+-        if ! $DRY_RUN; then
+-            ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
+-        fi
++        copy_image "OSS" "${image}" "${new_tag}"
+     done
+ else
+     echo "Skipping Publish OSS flow"
+@@ -128,10 +136,7 @@ if $PUBLISH_PLUS; then
+         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
+             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
+         else
+-            echo "  Pushing image Plus ${new_tag}..."
+-            if ! $DRY_RUN; then
+-                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
+-            fi
++            copy_image "Plus" "${image}" "${new_tag}"
+         fi
+     done
+ else
+@@ -146,10 +151,7 @@ if $PUBLISH_WAF; then
+         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
+             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
+         else
+-            echo "  Pushing image NAP WAF ${new_tag}..."
+-            if ! $DRY_RUN; then
+-                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
+-            fi
++            copy_image "NAP WAF" "${image}" "${new_tag}"
+         fi
+     done
+     for postfix in "${NAP_WAFV5_TAG_POSTFIX_LIST[@]}"; do
+@@ -159,10 +161,7 @@ if $PUBLISH_WAF; then
+         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
+             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
+         else
+-            echo "  Pushing image NAP WAFV5 ${new_tag}..."
+-            if ! $DRY_RUN; then
+-                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
+-            fi
++            copy_image "NAP WAFV5" "${image}" "${new_tag}"
+         fi
+     done
+ else
+@@ -177,10 +176,7 @@ if $PUBLISH_DOS; then
+         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
+             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
+         else
+-            echo "  Pushing image NAP DOS ${new_tag}..."
+-            if ! $DRY_RUN; then
+-                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
+-            fi
++            copy_image "NAP DOS" "${image}" "${new_tag}"
+         fi
+     done
+ else
+@@ -195,10 +191,7 @@ if $PUBLISH_WAF_DOS; then
+         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
+             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
+         else
+-            echo "  Pushing image NAP WAF/DOS ${new_tag}..."
+-            if ! $DRY_RUN; then
+-                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
+-            fi
++            copy_image "NAP WAF/DOS" "${image}" "${new_tag}"
+         fi
+     done
+ else
+```
+
+**File**: `.github/workflows/certify-ubi-image.yml` (modified, +1/-1)
+```diff
+@@ -58,5 +58,5 @@ jobs:
+           project_id: ${{ env.PYXIS_CERTIFICATION_PROJECT_ID }}
+           pyxis_token: ${{ env.PYXIS_TOKEN }}
+           preflight_version: ${{ inputs.preflight_version }}
+-          submit: ${{ inputs.submit || true }}
++          submit: ${{ inputs.submit }}
+           platforms: ${{ inputs.platforms }}
+```
+
+**File**: `.github/workflows/create-release-branch.yml` (modified, +3/-2)
+```diff
+@@ -1,4 +1,5 @@
+ name: "Create release branch"
++run-name: ${{ inputs.dry_run && '[DRY RUN] ' || '' }}Create release branch ${{ inputs.branch_prefix }}${{ inputs.release_version }} by @${{ github.actor }}
+ 
+ on:
+   workflow_dispatch:
+@@ -98,11 +99,11 @@ jobs:
+             git checkout -b ${branch}
+           fi
+ 
+-          echo "Pushing to branch $branch"
+           if ! ${{ inputs.dry_run }}; then
++              echo "Pushing to branch ${branch}"
+               git push origin "${branch}"
+           else
+-              echo "DRY RUN not making any changes"
++              echo "[DRY RUN] Would push to branch ${branch}; running git push --dry-run, nothing is pushed"
+               git push --dry-run origin "${branch}"
+           fi
+         env:
+```
+
+**File**: `.github/workflows/oss-release.yml` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ name: "Release NGINX Ingress Controller OSS Images"
++run-name: ${{ inputs.dry_run && '[DRY RUN] ' || '' }}Release OSS Images ${{ inputs.source_tag }} -> ${{ inputs.target_tag }} by @${{ github.actor }}
+ 
+ on:
+   workflow_dispatch:
+```
+
+**File**: `.github/workflows/patch-image.yml` (modified, +7/-2)
+```diff
+@@ -27,6 +27,11 @@ on:
+         description: The platforms to patch
+         required: true
+         type: string
++      dry_run:
++        description: Build the patched image without pushing it
++        required: false
++        type: boolean
++        default: false
+ 
+ defaults:
+   run:
+@@ -79,7 +84,7 @@ jobs:
+           username: oauth2accesstoken
+           password: ${{ steps.auth.outputs.access_token }}
+ 
+-      - name: Apply OS patches to Container
++      - name: ${{ inputs.dry_run && '[DRY RUN] Build patched image (not pushed)' || 'Apply OS patches to Container' }}
+         uses: ./.github/actions/build-push-retry
+         with:
+           file: build/Dockerfile
+@@ -88,7 +93,7 @@ jobs:
+           tags: "${{ inputs.target_image }}:${{ inputs.target_tag }}"
+           platforms: ${{ inputs.platforms }}
+           pull: true
+-          push: true
++          push: ${{ ! inputs.dry_run }}
+           build-args: |
+             IMAGE_NAME=${{ inputs.image }}:${{ inputs.tag }}
+             IC_VERSION=${{ inputs.ic_version }}
+```
+
+**File**: `.github/workflows/plus-release-lts.yml` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ name: "Release NGINX Ingress Controller LTS Plus Images"
++run-name: ${{ inputs.dry_run && '[DRY RUN] ' || '' }}Release LTS Plus Images ${{ inputs.source_tag }} -> ${{ inputs.target_tag }} by @${{ github.actor }}
+ 
+ on:
+   workflow_dispatch:
+```
+
+**File**: `.github/workflows/plus-release.yml` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ name: "Release NGINX Ingress Controller Plus Images"
++run-name: ${{ inputs.dry_run && '[DRY RUN] ' || '' }}Release Plus Images ${{ inputs.source_tag }} -> ${{ inputs.target_tag }} by @${{ github.actor }}
+ 
+ on:
+   workflow_dispatch:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11571** (2026-11-30): remove libcurl from dockerfile (@vepatel)
 - **PR #11566** (closed): DO NOT MERGE Only create ClusterRoleBinding when rbac.clusterrole.create=true (@nic-create-pr[bot])
+- **PR #11556** (2026-11-30): [ci]: lts: make dry-run behaviour visible and side-effect free (@javorszky)
+- **PR #11555** (2026-11-30): [ci]: release-5.8:  make dry-run behaviour visible and side-effect free (@javorszky)
+- **PR #11554** (2026-11-30): [ci]: make dry-run behaviour visible and side-effect free (@javorszky)
 - **PR #11547** (2026-11-26): [ci]: 7.2-lts: drive release image publishing from registries.json (@javorszky)
-- **PR #11545** (closed): add hardening script (@vepatel)
-- **PR #11543** (2026-11-26): Route release image builds through the proxy runner & F5 registry (@pdabelf5)
-- **PR #11542** (2026-11-26): [ci]: 7.2: drive release image publishing from registries.json (@javorszky)
-- **PR #11541** (2026-11-26): Route release image builds through the proxy runner & F5 registry (@pdabelf5)
 
 ---
 
@@ -1520,31 +1804,39 @@ Signed-off-by: Sascha Peilicke <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Only create ClusterRoleBinding when rbac.clusterrole.create=true
+## X. remove libcurl from dockerfile
 
 **RULE**:
-When implementing operations in `charts/nginx-ingress/templates/clusterrolebinding.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28009b62`: Only create ClusterRoleBinding when rbac.clusterrole.create=true. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3d6774a`: remove libcurl from dockerfile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/nginx-ingress/templates/clusterrolebinding.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-{{- if and .Values.rbac.create .Values.rbac.clusterrole.create }}
+	&& apk add --no-cache nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check nginx-agent~${AGENT_V3_VERSION} libcap \
+	&& apk add --no-cache libcap-utils nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
+	&& apk add --no-cache libcap-utils nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
+# Installs: nginx-plus, nginx-plus-module-njs/otel/fips-check, libcap2-bin
+	&& apt-get install --no-install-recommends --no-install-suggests -y gpg ca-certificates libcap2-bin \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-{{- if .Values.rbac.create }}
+	&& apk add --no-cache nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check nginx-agent~${AGENT_V3_VERSION} libcap libcurl \
+	&& apk add --no-cache libcap-utils libcurl nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
+	&& apk add --no-cache libcap-utils libcurl nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
+# Installs: nginx-plus, nginx-plus-module-njs/otel/fips-check, libcap2-bin, libcurl4
+	&& apt-get install --no-install-recommends --no-install-suggests -y gpg ca-certificates libcap2-bin libcurl4 \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28009b62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3d6774a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -14778,3 +14778,6 @@ Every entry in this ledger must capture:
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `af5978f1` | Multi-dimensional audit evidence | 2026-11-30T20:34:55.633Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c54c0668` | Multi-dimensional audit evidence | 2026-11-30T20:34:58.759Z |
 | `learn-dom-d-d8ea86c8` | `project://volcengine-openviking` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | 2026-11-30T20:35:39.550Z |
+| `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-11-30T20:44:49.841Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `c3d6774a` | Multi-dimensional audit evidence | 2026-11-30T20:44:59.400Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `ae59fc21` | Multi-dimensional audit evidence | 2026-11-30T20:45:04.706Z |

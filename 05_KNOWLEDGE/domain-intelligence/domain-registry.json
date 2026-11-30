@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T20:35:43.318Z",
+  "last_updated": "2026-11-30T20:45:11.530Z",
   "total_records": 3025,
   "domains": {
     "A": {
@@ -18291,8 +18291,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-research-knowledge-intelligence-cactus-compute-whistle.md",
       "repository": "Cactus-Compute/whistle",
-      "content_hash": "603a1f3ea5bbc114481390d168d9a08fc6391d1260420059d7f72a90c480ae2e",
-      "created_at": "2026-11-27T04:18:16.566Z"
+      "content_hash": "743c9e68b5206098c5a1526538424050800c6164458aff0e8ff8e6a95ccabd9d",
+      "created_at": "2026-11-30T20:44:50.090Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants",
@@ -18351,8 +18351,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-learnings-research-knowledge-intelligence-hf-cactus-co.md",
       "repository": "hf-cactus-compute-whistle-learnings",
-      "content_hash": "238314adcaf9ecc2e6225db8c136faa3ac562bd31e86a6c370f688933e18ae59",
-      "created_at": "2026-11-27T04:18:36.865Z"
+      "content_hash": "52680a675489d8bffee80d9d64886047e51ce5128cbf072d8aeca16dfe476530",
+      "created_at": "2026-11-30T20:45:08.603Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -25274,8 +25274,8 @@
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "c0dd4e820738a8e38c382c517b0aae4f4698372dca9e8caf927cae2c303d4f50",
-      "created_at": "2026-11-27T19:18:17.809Z"
+      "content_hash": "c0de76680c8c7e0b47345dacb5498019112dae7dde7bf05e190fea77203853c0",
+      "created_at": "2026-11-30T20:44:59.898Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants",
@@ -25292,8 +25292,8 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-learnings-architecture-intelligence-nginx-kubernetes-in.md",
       "repository": "nginx-kubernetes-ingress-learnings",
-      "content_hash": "b1aa5786d05ac2376e9ef08811dbc113375d5e89827d6a74bcc889de4d19111d",
-      "created_at": "2026-11-27T19:18:23.100Z"
+      "content_hash": "1561d15f3c2c781b52b9ec2be3f61d7a48aff37931df39437b725ffe45626172",
+      "created_at": "2026-11-30T20:45:10.171Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -41787,8 +41787,8 @@
       "title": "Quality & Verification Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-pinot-quality-verification-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "c3c67f35327f62d6381172704af7e79e87897a578ac0d113b52c04d5b19df696",
-      "created_at": "2026-11-23T22:15:01.537Z"
+      "content_hash": "b14228b6ac26b8d274244796bd933807a39029dd47702a961942c351b86c4731",
+      "created_at": "2026-11-30T20:45:05.197Z"
     },
     "domain_intelligence-quality-verification-intelligence-apache-pinot-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apache-pinot-learnings-core-invariants",
@@ -41796,8 +41796,8 @@
       "title": "Quality & Verification Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-pinot-learnings-quality-verification-intelligence-apache-pinot-learnings-.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "604ff32468712fb47c6c4553761d7fd1f207020feef41d23944611edceb8c2de",
-      "created_at": "2026-11-23T22:15:07.253Z"
+      "content_hash": "fe31e7888b132ccc31db9ed1e3ec572ae676e618613736947aa560b1a6fbf5ac",
+      "created_at": "2026-11-30T20:45:11.530Z"
     },
     "domain_intelligence-design-intelligence-rafsoh-dimeapp-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-rafsoh-dimeapp-core-invariants",
