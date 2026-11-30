@@ -14795,3 +14795,5 @@
 | `CYCLE-20261130-L2SW` | `2026-11-30T23:04:37.232Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11456` | Yes (`d4d37611...`) |
 | `CYCLE-20261130-L6XW` | `2026-11-30T23:04:42.596Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11457` | Yes (`d4d6529c...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T23:05:21.939Z` | `hf-ibm-granite-granite-docling-v2-2b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E5BDF5B1` [Domain D] | Yes (`93ea37c0...`) |
+| `CYCLE-20261130-XYG5` | `2026-11-30T23:14:38.117Z` | `autotrust/AutoTrust-Decider-Pro-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md` | Yes (`2e5ceb4b...`) |
+| `CYCLE-20261130-XZZS` | `2026-11-30T23:14:40.120Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md` | Yes (`1cf56ac4...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T23:05:24.946Z",
+  "last_updated": "2026-11-30T23:14:51.629Z",
   "total_records": 3039,
   "domains": {
     "A": {
@@ -12430,8 +12430,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "3d4aaf651313bfa2e6df3e4f2edc854664557437469ac2151a483bea6924b324",
-      "created_at": "2026-11-30T18:16:18.322Z"
+      "content_hash": "a737ea2aeacc7bf81ced013c45f6642407a10fb3a6533d4fe82c4433cfc84af8",
+      "created_at": "2026-11-30T23:14:51.629Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -19476,8 +19476,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-research-knowledge-intelligence-autotrust-autotrust-decider.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
-      "content_hash": "171dad66701aabc0fa25ed9a7103816f85162aafa16c80785d3441bd608885e4",
-      "created_at": "2026-11-27T06:46:19.420Z"
+      "content_hash": "fa69f366bb9e4bae3c1b2356f6fedbf7232cca9a56fd24585b8a9ec4a64cba92",
+      "created_at": "2026-11-30T23:14:38.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants",
@@ -19593,8 +19593,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-learnings-research-knowledge-intelligence-hf-autotrust-jev-.md",
       "repository": "hf-autotrust-jev-35b-learnings",
-      "content_hash": "218aa746d260288fefabfc8a507b289660097915e5de0cab91f2729583df7f09",
-      "created_at": "2026-11-27T06:46:30.422Z"
+      "content_hash": "f5c8fa009bd323f8a1517a3fde16fdb94209f422e96087394382fff3fba98199",
+      "created_at": "2026-11-30T23:14:50.723Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",
@@ -24738,8 +24738,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "ef986cabbd9cea58183719cbd0d1e42349dc967aa64f30dd11e0c4af1e781806",
-      "created_at": "2026-11-29T17:42:40.191Z"
+      "content_hash": "b0ed14d21c3c57d2d236c633b2ef8f03a063b652580a7ffde732d7f4e634c4c6",
+      "created_at": "2026-11-30T23:14:40.665Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -24747,8 +24747,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "d6454e0fd0559d6c7f23a554438661fc08bfa36412ce4a89512b58ff11c7b304",
-      "created_at": "2026-11-29T17:42:50.011Z"
+      "content_hash": "6b7513a1a6c74cb84c5bd529e0cbf4c42491a5a491e5b5289d22bc8ba3065ec4",
+      "created_at": "2026-11-30T23:14:50.016Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",

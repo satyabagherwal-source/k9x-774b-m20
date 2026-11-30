@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
-> **Source Version**: `d67aa96e`  
+> **Source Version**: `1ae938b5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T17:42:38.464Z  
+> **Timestamp**: 2026-11-30T23:14:39.493Z  
 > **Learning ID**: `learn-github-astral-sh-ruff`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T17:42:38.459Z  
+> **Harvest Timestamp**: 2026-11-30T23:14:39.488Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 51578 stars
+- **Stars / Engagement**: 51613 stars
 
 ---
 
@@ -2187,11 +2187,11 @@ impl<'a> Diff<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30911** (2026-11-25): **[ty] Preserve peer context for collection literals in boolean and conditional expressions**
-  *Symptoms*: Since #30478, ty rejects a safe append when a fresh list is used as a fallback.  ```py def f(values: list[int] | None):     result = values or [None]     result.append(1) ```  Before this change, ty infers `list[None]` for the fallback and rejects `append(1)`. With this change, the fallback can hold `int | None`, so the append succeeds. We still reject `append(None)` because `result` could be the original `list[int]`.  The same reasoning applies to conditional expressions. Another branch can suggest element types without requiring the fresh collection to be assignable to that branch. We distinguish this context from an assignment target and skip the retry that discards contextual bounds. Incompatible assignments retain the diagnostics from #30478.  ## Ecosystem report  On [`343133ff`](https://github.com/astral-sh/ruff/commit/343133ff2739a4a6f1bef660c77fbde1d8687752), eight existing Pandera errors show `DataFrame | str` in place of `str | DataFrame`. Only the display order changed. No diagnostics were added or removed, and the [full analysis](https://github.com/astral-sh/ruff/pull/30911#issuecomment-7144425467) found no regression. 
+- **Issue #31131** (2026-11-30): **[ty] Preserve attrs field converters when a validator is present**
+  *Symptoms*: ## Summary  attrs `field()` is overloaded. There are (valid) `field` calls that can lead to ambiguous overloads. In the example in astral-sh/ty#5134, this is caused by passing in a converter which takes an unspecialized `Attribute` argument (i.e. `Attribute[Unknown]`). With the change here, instead of "giving up", we combine/merge the result of ambiguous `field()` calls by merging their `Field` instances if the agree in metadata (`kw_only`, `init`, `converter`, ...).  I believe I've seen cases of this in other dataclass-transformer libraries as well, which is why I added a test in `dataclass_transform` as well.  Closes astral-sh/ty#5134 
 
-- **Issue #30893** (2026-11-24): **[ty] Restore folding for indented region comments**
-  *Symptoms*: ## Summary  Today, ty misses `# region` and `# endregion` when they’re indented inside a function. The comment range starts at the beginning of the line, but ty tries to strip `#` before trimming the indentation. For `"    # region Apply discount"`, that leaves `"# region Apply discount"`, which fails the check for a `region` prefix.  This PR trims the indentation first, so ty folds the marked section and keeps both markers out of adjacent comment blocks. It fixes a regression introduced in #23831 and [reported on Discord](https://discord.com/channels/1039017663004942429/1039017663512449056/1572008439507591179).  Added a regression test and verified the folding ranges through the language server. 
+- **Issue #31130** (2026-11-30): **[`pep8-naming`] Allow trailing underscores in class names (`N801`)**
+  *Symptoms*: ## Summary  Fixes #30230.  `non_camel_case_class_name` in `non_camel_case_class_name.rs` only stripped leading underscores (`trim_start_matches('_')`), so valid PEP 8 class names with trailing underscores like `Fine_` were still flagged.  Changed it to `trim_matches('_')` to strip both leading and trailing underscores, matching upstream `pep8-naming` (while still flagging internal underscores like `Bad_Class_`, lowercase names like `bad_`, and underscore-only names like `_` and `__`). Added test cases to `N801.py` and updated the snapshot.  Ran `cargo test -p ruff_linter`, `cargo clippy`, and `cargo fmt --check` locally.  AI disclosure: Used AI to help check edge cases and upstream behavior; I reviewed the diff and ran the checks myself.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2208,128 +2208,487 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `754ce140` (2026-11-29)
-**Commit Message**: [ty] Optimize reachability by replacing `.is_equivalent_to(...) || .is_subtype_of(...)` with `.is_pure_redundant_with(...)` (#31000)
+### Incident Patch 1: `99ab05df` (2026-11-30)
+**Commit Message**: [ty] Fix stack overflow when checking generic return types with recursive aliases (#30934)
 
 ## Summary
 
-Checking whether a type `X` is redundant with `Y` or a subtype of `Y`
-should be the same as checking whether `X` is pure-redundant with `Y`.
-Codex is able to find one edge case locally where this changes
-behaviour, but it seems unlikely to come up in real life (it doesn't
-show up in the ecosystem report on this PR!), and appears to be a
-pre-existing issue, from what I can tell.
+This smaller example also crashes ty 0.0.110 (Python 3.12+).
 
-In theory this should be more efficient. In practice, codspeed is a
-wash. Nonetheless, this simplifies the code as well, so I think it's
-worth doing.
+```python
+type A[T] = list[list[T]] | list[A[T]]
 
-**File**: `crates/ty_python_semantic/src/reachability.rs` (modified, +1/-3)
-```diff
-@@ -1862,9 +1862,7 @@ fn analyze_single_pattern_predicate_kind<'db>(
-                 definite_match_pattern_type_for_subject(db, env, predicate_kind, subject_ty)
-             });
- 
--            if subject_ty.is_equivalent_to(db, env, definitely_matched)
--                || subject_ty.is_subtype_of(db, env, definitely_matched)
--            {
-+            if subject_ty.is_pure_redundant_with(db, env, definitely_matched) {
-                 Truthiness::AlwaysTrue
-             } else if subject_ty.is_disjoint_from(db, env, class_ty) {
-                 Truthiness::AlwaysFalse
+def g[T]() -> A[T]:
+    return []
+
+def f[U]() -> A[U]:
+    return g()
 ```
 
-**File**: `crates/ty_python_semantic/src/types/relation.rs` (modified, +1/-1)
+At `return g()`, ty uses the expected return type `A[U]` to help infer
+`T`. It first tries to rule out alternatives in the two unions that
+can't overlap. One comparison pairs `list[list[T]]` from `A[T]` with
+`list[A[U]]` from `A[U]`.
+
+Because `list` is invariant, ty asks whether the element types `list[T]`
+and `A[U]` can be equivalent. Expanding `A[U]` gives `list[list[U]] |
+list[A[U]]`. For both alternatives to fit `list[T]`, the solver requires
+`T` to equal both `list[U]` and `A[U]`.
+
+Can those two requirements hold together? To find out, the solver
+compares `list[U]` with `A[U]`. This repeats the previous comparison
+with `U` in place of `T`. From here on, each check starts a new check of
+exactly the same constraints.
+
+```text
+T = list[U]  and  T = A[U]
+U = list[U]  and  U = A[U]
+U = list[U]  and  U = A[U]
+...
+```
+
+The solver only cached completed checks. Since each check waited for the
+next on
+
+**File**: `crates/ty_python_semantic/resources/mdtest/generics/legacy/functions.md` (modified, +23/-0)
 ```diff
-@@ -1101,7 +1101,7 @@ impl<'db> Type<'db> {
-     ///
-     /// Unlike [`Self::is_redundant_with`], this does not apply shortcuts intended for simplifying
-     /// unions.
--    pub(super) fn is_pure_redundant_with(
-+    pub(crate) fn is_pure_redundant_with(
-         self,
-         db: &'db dyn Db,
-         env: &ProgramEnvironment<'db>,
+@@ -6504,6 +6504,29 @@ def leaf(entry: tuple[V, V]) -> V:
+     return subtree(entry)
+ ```
+ 
++## Recursive alias in a generic return union
++
++Checking `g(x)` against the caller's return annotation used to
++[overflow the stack](https://github.com/astral-sh/ty/issues/5114). Passing a string to `g` is valid,
++but its result need not match the caller's `T | Tree[T]`.
++
++```py
++from typing import TypeVar, Union
++
++T = TypeVar("T")
++Tree = list[Union[list[list[T]], "Tree[T]"]]
++
++def g(x: T) -> T | Tree[T]:
++    return x
++
++def good(x: T) -> T | Tree[T]:
++    return g(x)  # ok
++
++def bad(x: T) -> T | Tree[T]:
++    # error: [invalid-explicit-return]
++    return g("s")
++```
++
+ ## Recursive protocol bound with a generic method
+ 
+ `Node.label` accepts a `str` and returns another `Node` with its label. Matching `Tree.label`
+```
+
+**File**: `crates/ty_python_semantic/resources/mdtest/generics/pep695/functions.md` (modified, +20/-0)
+```diff
+@@ -6758,6 +6758,26 @@ def leaf[V](entry: tuple[V, V]) -> V:
+     return subtree(entry)
+ ```
+ 
++## Recursive alias in a generic return union
++
++Checking `g(x)` against the caller's return annotation used to
++[overflow the stack](https://github.com/astral-sh/ty/issues/5114). Passing a string to `g` is valid,
++but its result need not match the caller's `T | Tree[T]`.
++
++```py
++type Tree[T] = list[list[list[T]] | Tree[T]]
++
++def g[T](x: T) -> T | Tree[T]:
++    return x
++
++def good[T](x: T) -> T | Tree[T]:
++    return g(x)  # ok
++
++def bad[T](x: T) -> T | Tree[T]:
++    # error: [invalid-explicit-return]
++    return g("s")
++```
++
+ ## Recursive protocol bound with a generic method
+ 
+ `Node.label` accepts a `str` and returns another `Node` with its label. Matching `Tree.label`
+```
+
+**File**: `crates/ty_python_semantic/src/types/constraints.rs` (modified, +28/-9)
+```diff
+@@ -1420,10 +1420,14 @@ struct ConstraintSetStorage<'db> {
+     /// Avoid repeatedly walking deep constraint bounds without imposing Salsa-query overhead on
+     /// the many shallow bounds that are cheap to walk once.
+     constraint_bound_depth_cache: FxHashMap<AtomicConstraintId, (u16, u16)>,
+-    /// Only caches completed top-level results. Recursive results depend on active path
+-    /// assignments and must not use this cache. A BDD's satisfiability does not depend on the
+-    /// source order used to traverse it.
+-    never_satisfied_cache: FxHashMap<(NodeId, TypeVarSet<'db>), bool>,
++    /// Only caches completed results for checks starting from an empty path. Recursive
++    /// steps within a walk depend on active path assignments and must not use this cache.
++    /// A BDD's satisfiability does not depend on the source order used to traverse it.
++    ///
++    /// `None` marks a check in progress so a nested walk can detect a cycle.
++    never_satisfied_cache: FxHashMap<(NodeId, TypeVarSet<'db>), Option<bool>>,
++    /// A walk that encountered a provisional result must not cache its own result.
++    satisfiability_cycles: usize,
+ 
+     negate_cache: FxHashMap<NodeId, NodeId>,
+     or_cache: FxHashMap<(NodeId, NodeId), NodeId>,
+@@ -3147,24 +3151,39 @@ impl NodeId {
+         let key = (self, inferable);
+         if polarity == Polarity::Positive {
+             if let Some(result) = storage.never_satisfied_cache.get(&key) {
+-                return Ok(*result);
++                if let Some(result) = result {
++                    return Ok(*result);
++                }
++                // Comparing a candidate's lower and upper bounds can require solving
++                // this same diagram again. As with recursive type relations, assume
++                // the repeated obligation holds and keep checking the other bounds.
++                storage.satisfiability_cycles += 1;
++                return Ok(false);
+             }
+             if simple_conjunction_is_satisfiable(storage, self, &mut limits)? {
+-                storage.never_satisfied_cache.insert(key, false);
++                storage.never_satisfied_cache.insert(key, Some(false));
+                 return Ok(false);
+             }
++            storage.never_satisfied_cache.insert(key, None);
+         }
+ 
++        let cycles = storage.satisfiability_cycles;
+         let orders = storage.calculate_source_orders(source_order);
+         let (mut walker, mut path) =
+             SolutionWalker::for_node(db, env, storage, orders, inferable, limits, self);
+         let result = walker
+             .is_never_satisfied(db, env, storage, &mut path, polarity)
+-            .continue_ok()?;
++            .continue_ok();
+         if polarity == Polarity::Positive {
+-            storage.never_satisfied_cache.insert(key, result);
++            if let Ok(result) = result
++                && storage.satisfiability_cycles == cycles
++            {
++                storage.never_satisfied_cache.insert(key, Some(result));
++            } else {
++                storage.never_satisfied_cache.remove(&key);
++            }
+         }
+-        Ok(result)
++        result
+     }
+ 
+     /// Returns the negation of this BDD.
 ```
 
 ---
 
-### Incident Patch 2: `d67aa96e` (2026-11-29)
-**Commit Message**: [ty] Skip overload prefix checks for literal parameters (#31043)
+### Incident Patch 2: `cb17cd8f` (2026-11-30)
+**Commit Message**: [ty] Fix a panic on recursive enum value annotations (#30765)
+
+**File**: `crates/ty_python_semantic/resources/mdtest/enums.md` (modified, +21/-0)
+```diff
+@@ -638,6 +638,27 @@ class Child(Parent):
+ reveal_type(Child.A.value)  # revealed: int
+ ```
+ 
++### Inherited `_value_` annotation referring to a subclass member
++
++Regression test for a `too many cycle iterations` panic. ty used to include the inherited `_value_`
++type in the identity of every `Node` member. Looking up `Node.ROOT` therefore required identifying
++`Node.LEAF`, whose identity in turn depended on that same type.
++
++```py
++from enum import Enum
++from typing import Literal
++
++class Base(Enum):
++    _value_: "list[Literal[Node.LEAF]] | None"
++
++class Node(Base):
++    LEAF = None
++    ROOT = []
++
++reveal_type(Node.ROOT)  # revealed: Literal[Node.ROOT]
++reveal_type(Node.ROOT.value)  # revealed: list[Literal[Node.LEAF]] | None
++```
++
+ ### Inherited `__init__`
+ 
+ A custom `__init__` on a parent enum is inherited by subclasses. Member values are validated against
+```
+
+**File**: `crates/ty_python_semantic/src/types/enums.rs` (modified, +78/-57)
+```diff
+@@ -1,15 +1,11 @@
+-use std::hash::BuildHasherDefault;
+-
+-use crate::ProgramEnvironment;
+ use compact_str::ToCompactString;
+ use ruff_db::parsed::parsed_module;
+ use ruff_python_ast::{PythonVersion, helpers::is_sunder, name::Name};
+ use rustc_hash::{FxHashMap, FxHashSet};
+ use smallvec::SmallVec;
+ 
+-use crate::FxOrderSet;
+ use crate::{
+-    Db, FxIndexMap, FxOrderMap,
++    Db, FxIndexMap, FxOrderSet, ProgramEnvironment,
+     place::{
+         DefinedPlace, Place, PlaceAndQualifiers, place_from_bindings, place_from_declarations,
+     },
+@@ -283,16 +279,20 @@ pub(super) fn class_overrides_enum_attribute<'db>(
+     false
+ }
+ 
+-/// An enum class literal with its canonical members, value types, and aliases.
++/// An enum class literal with its canonical member names and aliases.
+ ///
+-/// This keeps the enum-specific information used by enum literals and enum complements alongside
+-/// the underlying class literal.
++/// Enum literals and complements carry the member names so that normalizing unions and
++/// intersections doesn't require querying enum metadata again. We look up value types on demand
++/// because they can refer back to this enum. For example, in the `_value_` annotation
++/// `list[Literal[Node.LEAF]] | None`, the literal `Node.LEAF` carries `Node`'s `EnumClassLiteral`.
++/// Storing the value type here would give each iteration of the cycle a new `EnumClassLiteral`
++/// containing the previous one, preventing Salsa from reaching a fixed point.
+ #[salsa::interned(debug, heap_size=ruff_memory_usage::heap_size)]
+ pub struct EnumClassLiteral<'db> {
+     #[returns(copy)]
+     pub(crate) class_literal: ClassLiteral<'db>,
+     #[returns(ref)]
+-    pub(crate) members: FxOrderMap<Name, Type<'db>>,
++    pub(crate) member_names: FxOrderSet<Name>,
+     #[returns(ref)]
+     pub(crate) aliases: Box<[(Name, Name)]>,
+     /// Whether the canonical member and alias sets are known exactly.
+@@ -322,11 +322,7 @@ fn enum_class_literal<'db>(
+ ) -> Option<EnumClassLiteral<'db>> {
+     let env = ProgramEnvironment::from_file(class.program_file(db));
+     let metadata = enum_metadata(db, class)?;
+-    let mut members =
+-        FxOrderMap::with_capacity_and_hasher(metadata.members.len(), BuildHasherDefault::default());
+-    for name in metadata.members.keys() {
+-        members.insert(name.clone(), metadata.value_type(db, &env, name)?);
+-    }
++    let member_names: FxOrderSet<Name> = metadata.members.keys().cloned().collect();
+     let mut aliases: Vec<_> = metadata
+         .aliases
+         .iter()
+@@ -344,7 +340,7 @@ fn enum_class_literal<'db>(
+     Some(EnumClassLiteral::new(
+         db,
+         class,
+-        members,
++        member_names,
+         aliases.into_boxed_slice(),
+         metadata.aliases_are_known,
+         members_are_exhaustive,
+@@ -353,34 +349,19 @@ fn enum_class_literal<'db>(
+ 
+ impl<'db> EnumClassLiteral<'db> {
+     pub(crate) fn member_count(self, db: &'db dyn Db) -> usize {
+-        self.members(db).len()
+-    }
+-
+-    pub(crate) fn member_names(self, db: &'db dyn Db) -> impl Iterator<Item = &'db Name> {
+-        self.members(db).keys()
++        self.member_names(db).len()
+     }
+ 
+-    fn resolve_member_entry(
+-        self,
+-        db: &'db dyn Db,
+-        name: &Name,
+-    ) -> Option<(&'db Name, &'db Type<'db>)> {
+-        let members = self.members(db);
+-        if let Some(member) = members.get_key_value(name) {
++    pub(crate) fn resolve_member(self, db: &'db dyn Db, name: &Name) -> Option<&'db Name> {
++        if let Some(member) = self.member_names(db).get(name) {
+             return Some(member);
+         }
+ 
+         let aliases = self.aliases(db);
+         let alias_index = aliases
+             .binary_search_by(|(alias, _)| alias.cmp(name))
+             .ok()?;
+-        let canonical_name = &aliases[alias_index].1;
+-        members.get_key_value(canonical_name)
+-    }
+-
+-    pub(crate) fn resolve_member(self, db: &'db dyn Db, name: &Name) -> Option<&'db Name> {
+-        self.resolve_member_entry(db, name)
+-            .map(|(member, _)| member)
++        Some(&aliases[alias_index].1)
+     }
+ 
+     pub(crate) fn member_type(
+@@ -410,8 +391,10 @@ impl<'db> EnumClassLiteral<'db> {
+     }
+ 
+     pub(crate) fn value_type(self, db: &'db dyn Db, name: &Name) -> Option<Type<'db>> {
+-        self.resolve_member_entry(db, name)
+-            .map(|(_, value_type)| *value_type)
++        let name = self.resolve_member(db, name)?;
++        let class = self.class_literal(db);
++        let env = ProgramEnvironment::from_file(class.program_file(db));
++        enum_metadata(db, class)?.value_type(db, &env, name)
+     }
+ }
+ 
+@@ -742,6 +725,7 @@ impl<'db> EnumComplementType<'db> {
+         (!excluded_names.is_empty()).then(|| {
+             let excluded_names: FxOrderSet<Name> = enum_class_literal
+                 .member_names(db)
++                .iter()
+                 .filter(|name| excluded_names.contains(*name))
+                 .cloned()
+                 .collect();
+@@ -757,6 +741,7 @@ impl<'
+```
+
+**File**: `crates/ty_python_semantic/src/types/equality/enums.rs` (modified, +4/-3)
+```diff
+@@ -669,7 +669,7 @@ impl<'db> EnumValueSet<'db> {
+             return None;
+         }
+         let (name, promotable) = match &self.members {
+-            EnumValueSetMembers::All => (self.enum_class.member_names(db).next()?, true),
++            EnumValueSetMembers::All => (self.enum_class.member_names(db).first()?, true),
+             EnumValueSetMembers::One { name, promotable } => (*name, *promotable),
+             EnumValueSetMembers::Included(members) => {
+                 let (name, promotable) = members.first()?;
+@@ -678,6 +678,7 @@ impl<'db> EnumValueSet<'db> {
+             EnumValueSetMembers::AllExcept(complement) => (
+                 self.enum_class
+                     .member_names(db)
++                    .iter()
+                     .find(|name| !complement.excluded_names(db).contains(*name))?,
+                 true,
+             ),
+@@ -1135,9 +1136,9 @@ fn enum_class_key_profile<'db>(
+         operator,
+     );
+     let members: Box<[(Name, Option<LiteralValueTypeKind<'db>>)]> = enum_class
+-        .members(db)
++        .member_names(db)
+         .iter()
+-        .map(|(name, _)| {
++        .map(|name| {
+             (
+                 name.clone(),
+                 semantics.and_then(|semantics| {
+```
+
+**File**: `crates/ty_python_semantic/src/types/set_theoretic/builder.rs` (modified, +2/-0)
+```diff
+@@ -368,6 +368,7 @@ fn normalize_enum_complement_unions<'db>(
+             }
+             for name in enum_class_literal
+                 .member_names(db)
++                .iter()
+                 .filter(|name| shared_excluded_names.contains(*name))
+             {
+                 builder.add_negative_in_place(Type::enum_literal(EnumLiteralType::new(
+@@ -2306,6 +2307,7 @@ impl<'db> InnerIntersectionBuilder<'db> {
+ 
+             if enum_class_literal
+                 .member_names(db)
++                .iter()
+                 .all(|name| excluded_names.contains(name))
+             {
+                 return true;
+```
+
+---
+
+### Incident Patch 3: `1e61549c` (2026-11-30)
+**Commit Message**: [ty] Count the cache slot and indexed AST in parsed module memory usage (#31129)
 
 ## Summary
 
-When the service name is `Any`, we check whether some prefix of the
-overloads accepts every possible value. A prefix that only accepts
-literal service names can never cover `object()`. We already use that
-observation to skip prefix checks for some parameter types. We now
-recognize literal types here too, including unions where every member
-excludes `object()`.
+ty's memory report counts the AST and index buffers but misses the
+`IndexedModule` itself, so changes to its layout like #31008 go
+unreported.
+Count the cache slot even when it's empty, and use the shared tracker to
+count the slot and the indexed AST once across clones.
 
-Checking `boto3auth` with `boto3-stubs` was 7.7% faster on a single
-worker (112 ms to 104 ms, faster in 17 of 18 paired runs). In
-`boto3-stubs` 1.44.3, all 435 overloads of `Session.client` take a
-literal service name.
+The `ruff_db` tests and Clippy passed.
 
-**File**: `crates/ty_python_semantic/resources/mdtest/call/overloads.md` (modified, +29/-0)
+**File**: `crates/ruff_db/src/parsed.rs` (modified, +15/-15)
 ```diff
-@@ -1641,6 +1641,35 @@ def _(value: Any):
-     reveal_type(select(value))  # revealed: str
- ```
+@@ -2,7 +2,7 @@ use std::fmt::Formatter;
+ use std::sync::Arc;
  
-+### Literal parameters and an argument of type `Any`
-+
-+No union of service names covers every value of `Any`. The fallback overload still contributes to
-+the result when the name is dynamic.
-+
-+`overloaded.pyi`:
-+
-+```pyi
-+from typing import Literal, overload
-+
-+@overload
-+def client(name: Literal["storage"]) -> int: ...
-+@overload
-+def client(name: Literal["logs", "metrics"]) -> int: ...
-+@overload
-+def client(name: object) -> str: ...
-+```
-+
-+```py
-+from typing import Any
-+from overloaded import client
-+
-+def _(name: Any):
-+    reveal_type(client(name))  # revealed: Unknown
-+
-+reveal_type(client("storage"))  # revealed: int
-+reveal_type(client("other"))  # revealed: str
-+```
-+
- ### Single list argument
+ use arc_swap::ArcSwapOption;
+-use get_size2::GetSize;
++use get_size2::{GetSize, GetSizeTracker};
+ use ruff_python_ast::{
+     AnyRootNodeRef, HasNodeIndex, ModExpression, ModModule, NodeIndex, NodeIndexError,
+     PythonVersion, StringLiteral,
+@@ -114,11 +114,10 @@ pub fn parsed_string_annotation(
+ ///
+ /// This type manages instances of the module AST. A particular instance of the AST
+ /// is represented with the [`ParsedModuleRef`] type.
+-#[derive(Clone, get_size2::GetSize)]
++#[derive(Clone)]
+ pub struct ParsedModule {
+     file: File,
+     python_version: PythonVersion,
+-    #[get_size(size_fn = arc_swap_size)]
+     inner: Arc<ArcSwapOption<indexed::IndexedModule>>,
+ }
  
- `overloaded.pyi`:
-```
-
-**File**: `crates/ty_python_semantic/src/types/call/bind.rs` (modified, +1/-0)
-```diff
-@@ -3607,6 +3607,7 @@ impl<'db> OverloadFilterCandidate<'db> {
-             return false;
-         };
-         let excludes_object = |ty| match ty {
-+            Type::LiteralValue(_) => true,
-             Type::NominalInstance(instance) => !instance.is_object(),
-             Type::ProtocolInstance(protocol) => {
-                 !has_all_protocol_members_defined(db, env, Type::object(), protocol)
+@@ -209,6 +208,19 @@ impl PartialEq for ParsedModule {
+ 
+ impl Eq for ParsedModule {}
+ 
++impl GetSize for ParsedModule {
++    fn get_heap_size_with_tracker<T: GetSizeTracker>(&self, mut tracker: T) -> (usize, T) {
++        if !tracker.track(Arc::as_ptr(&self.inner)) {
++            return (0, tracker);
++        }
++
++        // The cache slot stays allocated even after the AST is cleared.
++        let slot_size = size_of_val(&*self.inner);
++        let (ast_size, tracker) = self.inner.load().get_heap_size_with_tracker(tracker);
++        (slot_size + ast_size, tracker)
++    }
++}
++
+ /// Cheap cloneable wrapper around an instance of a module AST.
+ #[derive(Clone)]
+ pub struct ParsedModuleRef {
+@@ -263,18 +275,6 @@ impl Drop for ParsedModuleGuard {
+     }
+ }
+ 
+-/// Returns the heap-size of the currently stored `T` in the `ArcSwap`.
+-fn arc_swap_size<T>(arc_swap: &Arc<ArcSwapOption<T>>) -> usize
+-where
+-    T: GetSize,
+-{
+-    if let Some(value) = &*arc_swap.load() {
+-        T::get_heap_size(value)
+-    } else {
+-        0
+-    }
+-}
+-
+ mod indexed {
+     use std::sync::Arc;
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31043** (2026-11-29): [ty] Skip overload prefix checks for literal parameters (@charliermarsh)
-- **PR #31040** (2026-11-28): Remove the Python fuzzer’s catch-all `ValueError` handler (@AlexWaygood)
-- **PR #31037** (closed): [ty] Defer allocating storage for reachability results (@charliermarsh)
-- **PR #31035** (2026-11-29): [ty] Reuse binding and declaration tables before freezing them (@charliermarsh)
-- **PR #31033** (closed): [ty] Use SIEVE eviction for parsed modules (@MichaReiser)
-- **PR #31032** (2026-11-29): [ty] Keep the first rank implicit in bit indexes (@charliermarsh)
+- **PR #31180** (closed): [do not merge] Ruff-dev promotion smoke test (@astral-automations-bot[bot])
+- **PR #31177** (2026-11-30): Sync ruff-dev and promote approved pull requests to Ruff (@ewdurbin)
+- **PR #31172** (closed): [ty] Match default directory exclusions by name (@charliermarsh)
+- **PR #31170** (closed): [ty] Share inferred argument types when binding a receiver (@charliermarsh)
+- **PR #31169** (closed): [ty] Allocate one slot for the first call binding error (@charliermarsh)
+- **PR #31167** (closed): [ty] Reserve semantic index tables using the AST scope count (@charliermarsh)
 
 ---
 
@@ -2349,30 +2708,50 @@ literal service name.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [ty] Optimize reachability by replacing `.is_equivalent_to(...) || .is_subtype_o
+## X. [ty] Fix stack overflow when checking generic return types with recursive aliase
 
 **RULE**:
-When implementing operations in `crates/ty_python_semantic/src/reachability.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ty_python_semantic/resources/mdtest/generics/legacy/functions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `754ce140`: [ty] Optimize reachability by replacing `.is_equivalent_to(...) || .is_subtype_of(...)` with `.is_pure_redundant_with(...)`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99ab05df`: [ty] Fix stack overflow when checking generic return types with recursive aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ty_python_semantic/src/reachability.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ty_python_semantic/resources/mdtest/generics/legacy/functions.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            if subject_ty.is_pure_redundant_with(db, env, definitely_matched) {
+## Recursive alias in a generic return union
+
+Checking `g(x)` against the caller's return annotation used to
+[overflow the stack](https://github.com/astral-sh/ty/issues/5114). Passing a string to `g` is valid,
+but its result need not match the caller's `T | Tree[T]`.
+
+```py
+from typing import TypeVar, Union
+
+T = TypeVar("T")
+Tree = list[Union[list[list[T]], "Tree[T]"]]
+
+def g(x: T) -> T | Tree[T]:
+    return x
+
+def good(x: T) -> T | Tree[T]:
+    return g(x)  # ok
+
+def bad(x: T) -> T | Tree[T]:
+    # error: [invalid-explicit-return]
+    return g("s")
+```
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            if subject_ty.is_equivalent_to(db, env, definitely_matched)
-                || subject_ty.is_subtype_of(db, env, definitely_matched)
-            {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `754ce140` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99ab05df` are properly handled with clean fallback behavior.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T23:05:24.642Z",
+  "last_updated": "2026-11-30T23:14:51.406Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-VJ5K",
+      "id": "CD-Y8P9",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VJ5K-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y8P9-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
@@ -86205,6 +86205,35 @@
       "source_repo": "nats-io-nats-server",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-72FE63-replicated-consumer-monitor-goroutine-sh.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-Y7G9",
+      "directive_title": "[ty] Fix stack overflow when checking generic return types with recursive aliase",
+      "source_repo": "astral-sh-ruff-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y7G9-ty-fix-stack-overflow-when-checking-generic-return-types-with-recursive-aliase.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A45846",
+      "directive_title": "[ty] Fix stack overflow when checking generic return types with recursive aliase",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-ruff",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A45846--ty-fix-stack-overflow-when-checking-gen.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-0A14D8",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0A14D8-bump-version-number.md",
       "staged_date": "2026-11-30"
     }
   ]

@@ -14828,3 +14828,5 @@ Every entry in this ledger must capture:
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `8c05b1dd` | Multi-dimensional audit evidence | 2026-11-30T23:04:37.238Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `5b239766` | Multi-dimensional audit evidence | 2026-11-30T23:04:42.601Z |
 | `learn-dom-d-e5bdf5b1` | `project://hf-ibm-granite-granite-docling-v2-2b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | 2026-11-30T23:05:21.939Z |
+| `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-30T23:14:38.123Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `1ae938b5` | Multi-dimensional audit evidence | 2026-11-30T23:14:40.125Z |
