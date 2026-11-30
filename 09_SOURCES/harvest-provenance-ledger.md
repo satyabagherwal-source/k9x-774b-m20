@@ -14590,3 +14590,6 @@ Every entry in this ledger must capture:
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `e470f444` | Multi-dimensional audit evidence | 2026-11-30T07:07:10.660Z |
 | `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-11-30T07:16:24.766Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `43687a6c` | Multi-dimensional audit evidence | 2026-11-30T07:16:27.558Z |
+| `learn-github-atuinsh-atuin` | `https://github.com/atuinsh/atuin` | `35ca2396` | Multi-dimensional audit evidence | 2026-11-30T07:26:23.063Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-11-30T07:26:25.721Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `c0e0f1ef` | Multi-dimensional audit evidence | 2026-11-30T07:26:39.905Z |

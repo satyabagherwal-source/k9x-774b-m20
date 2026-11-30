@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T07:16:27.569Z",
+  "last_updated": "2026-11-30T07:26:39.917Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -755,14 +755,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "7719cc76c416ca9b475a8fc882b0585c3c46f7620b8471bd8808a3dd8c4841bb",
-      "verified_at": "2026-11-26T16:21:09.892Z",
+      "content_hash": "b5a5845c3b3cb28b8e0c230b2d71f6793fb332b1bca66129202cb05569005f2c",
+      "verified_at": "2026-11-30T07:26:25.731Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:21:09.892Z"
+      "last_updated": "2026-11-30T07:26:25.731Z"
     },
     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "37fd2be98a16ed220b6ea1877094275506635c04dfc15acd8495128a52af64b4",
-      "verified_at": "2026-11-29T14:37:25.631Z",
+      "content_hash": "7f262d9f08cc21f6c710f49fd96f1f28b304b8e2a4ed157118d44060d7e31fe1",
+      "verified_at": "2026-11-30T07:26:39.916Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T14:37:25.631Z"
+      "last_updated": "2026-11-30T07:26:39.916Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -20699,6 +20699,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-11-30T00:18:16.601Z"
+    },
+    "atuinsh/atuin": {
+      "repository": "atuinsh/atuin",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-atuinsh-atuin",
+      "content_hash": "1094e584e94b0514d809f19c8fde473cc6d6fec5de0671e1533cecf31c0ecb52",
+      "verified_at": "2026-11-30T07:26:23.074Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-11-30T07:26:23.074Z"
     }
   },
   "repos": {

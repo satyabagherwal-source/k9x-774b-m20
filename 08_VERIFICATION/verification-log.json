@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-PQ05",
-    "timestamp": "2026-11-28T09:05:04.997Z",
-    "repository": "parcel-bundler/parcel",
-    "learningId": "learn-github-parcel-bundler-parcel",
-    "contentHash": "d86f038f2f3acf4e39a7fe1de316c102c022ceee1117e40a9fab545d5a8e3265",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-PXLH",
-    "timestamp": "2026-11-28T09:05:14.837Z",
-    "repository": "oshai/kotlin-logging",
-    "learningId": "learn-github-oshai-kotlin-logging",
-    "contentHash": "e2001df808f0ec0305fba2a0470c2616b64e95573ccddb4e9976cbf8421cda8e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-TWGN",
-    "timestamp": "2026-11-28T09:08:19.991Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "261c2eda6aef104230b23c43298e108f80cfa461ab284fcad99906b5f2b34e90",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-MU9B",
     "timestamp": "2026-11-28T09:30:50.159Z",
     "repository": "biomejs/biome",
@@ -7490,6 +7445,51 @@
     "repository": "GitoxideLabs/gitoxide",
     "learningId": "learn-github-gitoxidelabs-gitoxide",
     "contentHash": "9dc05f52a513bf29511671bc84b30b48575e365c8cf885ebe7eab24253643ec5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-2HXU",
+    "timestamp": "2026-11-30T07:26:23.058Z",
+    "repository": "atuinsh/atuin",
+    "learningId": "learn-github-atuinsh-atuin",
+    "contentHash": "1094e584e94b0514d809f19c8fde473cc6d6fec5de0671e1533cecf31c0ecb52",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-2JZN",
+    "timestamp": "2026-11-30T07:26:25.715Z",
+    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+    "contentHash": "b5a5845c3b3cb28b8e0c230b2d71f6793fb332b1bca66129202cb05569005f2c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-2UXO",
+    "timestamp": "2026-11-30T07:26:39.900Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "7f262d9f08cc21f6c710f49fd96f1f28b304b8e2a4ed157118d44060d7e31fe1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

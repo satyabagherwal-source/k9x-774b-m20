@@ -22600,5 +22600,20 @@
     "downloads": 3352,
     "qualityScore": 2910,
     "discoveredAt": "2026-11-30T00:16:01.602Z"
+  },
+  {
+    "name": "atuin",
+    "fullName": "atuinsh/atuin",
+    "url": "https://github.com/atuinsh/atuin",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "✨ Shell history and AI agent sessions, searchable, resumable and synced across machines",
+    "stars": 32721,
+    "forks": 1065,
+    "openIssues": 430,
+    "language": "Rust",
+    "qualityScore": 17130,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-11-30T07:22:58.859Z"
   }
 ]

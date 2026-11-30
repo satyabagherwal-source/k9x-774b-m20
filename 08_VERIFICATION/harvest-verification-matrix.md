@@ -14557,3 +14557,6 @@
 | `CYCLE-20261130-DSQN` | `2026-11-30T07:07:10.655Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | Yes (`c11cbd58...`) |
 | `CYCLE-20261130-POAH` | `2026-11-30T07:16:24.761Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`2da7b016...`) |
 | `CYCLE-20261130-PQG2` | `2026-11-30T07:16:27.554Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11340` | Yes (`9dc05f52...`) |
+| `CYCLE-20261130-2HXU` | `2026-11-30T07:26:23.058Z` | `atuinsh/atuin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11341` | Yes (`1094e584...`) |
+| `CYCLE-20261130-2JZN` | `2026-11-30T07:26:25.715Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`b5a5845c...`) |
+| `CYCLE-20261130-2UXO` | `2026-11-30T07:26:39.900Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9125` | Yes (`7f262d9f...`) |

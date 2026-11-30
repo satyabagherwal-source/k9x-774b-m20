@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T07:16:38.155Z",
+  "last_updated": "2026-11-30T07:26:47.502Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1808,14 +1808,14 @@
       "learning_id": "learn-github-kotlin-kmp-production-sample"
     },
     {
-      "id": "CD-ZK4Y",
+      "id": "CD-30SO",
       "directive_title": "Empirical Invariant Guard in Dockerfile",
-      "source_repo": "moby-buildkit-learnings",
+      "source_repo": "lioensky-vcptoolbox-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZK4Y-empirical-invariant-guard-in-dockerfile.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-30SO-empirical-invariant-guard-in-dockerfile.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-25",
+      "date_staged": "2026-11-30",
       "domain_letter": "D"
     },
     {
@@ -83219,6 +83219,44 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C62F70-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-2Z2V",
+      "directive_title": "standardize keybinding config and enable ctrl-t by default (atuinsh/atuin#4817)",
+      "source_repo": "atuinsh-atuin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2Z2V-standardize-keybinding-config-and-enable-ctrl-t-by-default-atuinsh-atuin-4817.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-BD433B",
+      "directive_title": "standardize keybinding config and enable ctrl-t by default (atuinsh/atuin#4817)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "atuinsh-atuin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BD433B-standardize-keybinding-config-and-enable.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-48FCDF",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-48FCDF-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-30E3E2",
+      "directive_title": "Empirical Invariant Guard in Dockerfile",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-30E3E2-empirical-invariant-guard-in-dockerfile.md",
       "staged_date": "2026-11-30"
     }
   ]

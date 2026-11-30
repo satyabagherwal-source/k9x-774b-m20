@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T07:16:38.513Z",
-  "total_records": 2996,
+  "last_updated": "2026-11-30T07:26:47.785Z",
+  "total_records": 2998,
   "domains": {
     "A": {
       "total": 29,
@@ -1827,7 +1827,7 @@
       ]
     },
     "H": {
-      "total": 735,
+      "total": 737,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2563,7 +2563,9 @@
         "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants",
         "DOM-H-88F7ED8E",
         "DOM-H-49FAA372",
-        "DOM-H-984C151F"
+        "DOM-H-984C151F",
+        "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-learnings-core-invariants"
       ]
     },
     "I": {
@@ -10737,8 +10739,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-research-knowledge-intellig.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
-      "content_hash": "32173ab2170337f6ecf775015acc1811ec673404fde423c097dad8f9241ba90e",
-      "created_at": "2026-11-26T16:21:10.197Z"
+      "content_hash": "14dceccebe59e36b39480f8f04eccb364b2b50b5060f8389bc01f812103007e4",
+      "created_at": "2026-11-30T07:26:26.050Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants",
@@ -10791,8 +10793,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-learnings-research-knowledg.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
-      "content_hash": "a546c5e6a4a3479020bf0c00e44e334170b43feebf96c78d7a47e7b2aebc059c",
-      "created_at": "2026-11-26T16:21:33.041Z"
+      "content_hash": "a421d6595362d7103825950deec5dcdeea3a21bd2cc16187563141a060b02d7c",
+      "created_at": "2026-11-30T07:26:46.499Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -13254,8 +13256,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "46a75276a6e51dd0b778a90f984f0695ac6c7a232a9b1db4e59a23a5de8eaf4c",
-      "created_at": "2026-11-29T14:37:26.299Z"
+      "content_hash": "506c3129c50b978247abad04f837e93b2631d313b37b5bef1b600180466a94a1",
+      "created_at": "2026-11-30T07:26:40.553Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -22374,8 +22376,8 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-learnings-technical-construction-intelligence-lioensky-vcpto.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "1edf97d67a2b10d71d470c8f42b25ad78ef3c675d08a8aebe7a661e8e4caf44d",
-      "created_at": "2026-11-29T14:38:08.960Z"
+      "content_hash": "6b917e1c330c10063d8ca24a6116b0d7bf7aec959fc2f7f1e25f57342f751ee1",
+      "created_at": "2026-11-30T07:26:47.785Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i",
@@ -51186,6 +51188,24 @@
       "repository": "gitoxidelabs-gitoxide-learnings",
       "content_hash": "8cfb683aeafcd245b0ede590306aa3469b2b05e6ad2d61101315763f8c623c30",
       "created_at": "2026-11-30T07:16:36.645Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: atuinsh/atuin Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-atuinsh-atuin-technical-construction-intelligence-atuinsh-atuin-core-invariants.md",
+      "repository": "atuinsh/atuin",
+      "content_hash": "70280e05985daab20722fe5e283294d49fa3cb875815dd5f088a302f4f01ea9e",
+      "created_at": "2026-11-30T07:26:23.735Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: atuinsh-atuin-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-atuinsh-atuin-learnings-technical-construction-intelligence-atuinsh-atuin-learni.md",
+      "repository": "atuinsh-atuin-learnings",
+      "content_hash": "3f03f6214e003a6fdbe71659b47d5d6896626687064757e1c0a0b217097ef9c1",
+      "created_at": "2026-11-30T07:26:45.576Z"
     }
   }
 }

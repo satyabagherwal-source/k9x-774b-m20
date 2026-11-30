@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T06:48:13.702Z",
+  "updated_at": "2026-11-30T07:26:47.109Z",
   "stats": {
-    "total_discovered": 11592,
-    "approved_pending_harvest": 10999,
+    "total_discovered": 11601,
+    "approved_pending_harvest": 11008,
     "harvested_count": 0,
     "rejected_count": 593,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11041,
+      "COMMUNITY_AND_EXPERT": 11050,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -250902,6 +250902,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
         "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-54893FCDA57B": {
+      "id": "SRC-54893FCDA57B",
+      "url": "https://github.com/atuinsh/atuin",
+      "title": "https://github.com/atuinsh/atuin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T07:26:43.968Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atuinsh-atuin-learnings.md",
+        "fileName": "atuinsh-atuin-learnings.md"
+      }
+    },
+    "SRC-B9387830E714": {
+      "id": "SRC-B9387830E714",
+      "url": "https://app.greptile.com/api/retrigger?id=123535448&amp%3Bsig=3ab60c10b7be5e3ef56a0a5eef989293dc2825c518c4a830f55766d8d8cab4da",
+      "title": "https://app.greptile.com/api/retrigger?id=123535448&amp%3Bsig=3ab60c10b7be5e3ef56a0a5eef989293dc2825c518c4a830f55766d8d8cab4da",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T07:26:44.088Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atuinsh-atuin-learnings.md",
+        "fileName": "atuinsh-atuin-learnings.md"
+      }
+    },
+    "SRC-67674A6F8B5D": {
+      "id": "SRC-67674A6F8B5D",
+      "url": "https://app.greptile.com/-/switch-tenant?tenant=atuin&amp%3Bnext=%2Fatuinsh%2Fatuin%2Fpull%2F4841&amp%3Butm_source=greptile_review&amp%3Butm_medium=github&amp%3Butm_campaign=view_in_greptile",
+      "title": "https://app.greptile.com/-/switch-tenant?tenant=atuin&amp%3Bnext=%2Fatuinsh%2Fatuin%2Fpull%2F4841&amp%3Butm_source=greptile_review&amp%3Butm_medium=github&amp%3Butm_campaign=view_in_greptile",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T07:26:44.331Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atuinsh-atuin-learnings.md",
+        "fileName": "atuinsh-atuin-learnings.md"
+      }
+    },
+    "SRC-20CCEA4DB12D": {
+      "id": "SRC-20CCEA4DB12D",
+      "url": "https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptil",
+      "title": "https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptil",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T07:26:44.451Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atuinsh-atuin-learnings.md",
+        "fileName": "atuinsh-atuin-learnings.md"
+      }
+    },
+    "SRC-667CE2C9F63B": {
+      "id": "SRC-667CE2C9F63B",
+      "url": "https://app.greptile.com/api/retrigger?id=120446578&amp%3Bsig=dbf45833119f24eeb57c55a968ab6cb235177609e14003a1191ec91c8ac43f3c",
+      "title": "https://app.greptile.com/api/retrigger?id=120446578&amp%3Bsig=dbf45833119f24eeb57c55a968ab6cb235177609e14003a1191ec91c8ac43f3c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T07:26:44.565Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atuinsh-atuin-learnings.md",
+        "fileName": "atuinsh-atuin-learnings.md"
+      }
+    },
+    "SRC-2792404AB1EC": {
+      "id": "SRC-2792404AB1EC",
+      "url": "https://app.greptile.com/-/switch-tenant?tenant=atuin&amp%3Bnext=%2Fatuinsh%2Fatuin%2Fpull%2F4829&amp%3Butm_source=greptile_review&amp%3Butm_medium=github&amp%3Butm_campaign=view_in_greptile",
+      "title": "https://app.greptile.com/-/switch-tenant?tenant=atuin&amp%3Bnext=%2Fatuinsh%2Fatuin%2Fpull%2F4829&amp%3Butm_source=greptile_review&amp%3Butm_medium=github&amp%3Butm_campaign=view_in_greptile",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T07:26:44.682Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atuinsh-atuin-learnings.md",
+        "fileName": "atuinsh-atuin-learnings.md"
+      }
+    },
+    "SRC-76C83CC0CEB7": {
+      "id": "SRC-76C83CC0CEB7",
+      "url": "https://greptile-static-assets.s3.amazonaws.com/badges/View",
+      "title": "https://greptile-static-assets.s3.amazonaws.com/badges/View",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T07:26:44.820Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atuinsh-atuin-learnings.md",
+        "fileName": "atuinsh-atuin-learnings.md"
+      }
+    },
+    "SRC-340E4B5D68DB": {
+      "id": "SRC-340E4B5D68DB",
+      "url": "https://github.com/Astrmira/TriviumDB/blob/v0.9.3/docs/migration.md",
+      "title": "https://github.com/Astrmira/TriviumDB/blob/v0.9.3/docs/migration.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T07:26:46.999Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
+        "fileName": "lioensky-vcptoolbox-learnings.md"
+      }
+    },
+    "SRC-68F6E23EA6FC": {
+      "id": "SRC-68F6E23EA6FC",
+      "url": "https://github.com/Astrmira/TriviumDB.git",
+      "title": "https://github.com/Astrmira/TriviumDB.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T07:26:47.109Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
+        "fileName": "lioensky-vcptoolbox-learnings.md"
       }
     }
   }

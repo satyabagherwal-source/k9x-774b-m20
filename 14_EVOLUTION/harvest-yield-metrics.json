@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T07:16:27.565Z",
-  "total_cycles_completed": 13800,
-  "total_learnings_persisted": 13800,
-  "total_rules_promoted": 12285,
+  "last_updated": "2026-11-30T07:26:39.912Z",
+  "total_cycles_completed": 13803,
+  "total_learnings_persisted": 13803,
+  "total_rules_promoted": 12287,
   "history": [
-    {
-      "timestamp": "2026-11-29T15:50:46.125Z",
-      "repository": "facebook/sam-3d-body-dinov3",
-      "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T16:07:02.605Z",
-      "repository": "Lakonik/pi-H3",
-      "learningId": "learn-huggingface-lakonik-pi-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T16:07:09.044Z",
-      "repository": "open-ani/animeko",
-      "learningId": "learn-github-open-ani-animeko",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T16:07:11.597Z",
       "repository": "flux-iac/tofu-controller",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-30T07:16:27.565Z",
       "repository": "GitoxideLabs/gitoxide",
       "learningId": "learn-github-gitoxidelabs-gitoxide",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:26:23.070Z",
+      "repository": "atuinsh/atuin",
+      "learningId": "learn-github-atuinsh-atuin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:26:25.727Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:26:39.912Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

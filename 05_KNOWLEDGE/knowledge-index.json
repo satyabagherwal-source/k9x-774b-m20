@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T07:16:38.761Z",
-  "total_verified_learnings": 9159,
+  "last_updated": "2026-11-30T07:26:48.086Z",
+  "total_verified_learnings": 9160,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27814,
+  "total_items": 27821,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212576,7 +212576,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "7719cc76c416ca9b475a8fc882b0585c3c46f7620b8471bd8808a3dd8c4841bb",
+      "content_hash": "b5a5845c3b3cb28b8e0c230b2d71f6793fb332b1bca66129202cb05569005f2c",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -212585,7 +212585,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:21:09.527Z",
+      "verified_at": "2026-11-30T07:26:25.360Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212602,9 +212602,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "32173ab2170337f6ecf775015acc1811ec673404fde423c097dad8f9241ba90e",
+      "content_hash": "14dceccebe59e36b39480f8f04eccb364b2b50b5060f8389bc01f812103007e4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T16:21:10.197Z"
+      "persisted_at": "2026-11-30T07:26:26.050Z"
     },
     "learn-github-grpc-grpc-rust": {
       "learning_id": "learn-github-grpc-grpc-rust",
@@ -213147,9 +213147,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "a546c5e6a4a3479020bf0c00e44e334170b43feebf96c78d7a47e7b2aebc059c",
+      "content_hash": "a421d6595362d7103825950deec5dcdeea3a21bd2cc16187563141a060b02d7c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T16:21:33.041Z"
+      "persisted_at": "2026-11-30T07:26:46.499Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -223249,8 +223249,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "234e8119",
-      "content_hash": "37fd2be98a16ed220b6ea1877094275506635c04dfc15acd8495128a52af64b4",
+      "source_version": "c0e0f1ef",
+      "content_hash": "7f262d9f08cc21f6c710f49fd96f1f28b304b8e2a4ed157118d44060d7e31fe1",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -223273,6 +223273,11 @@
           "number": 9081,
           "title": "Empirical Invariant Guard in KnowledgeBaseManager.js",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 9125,
+          "title": "Empirical Invariant Guard in Dockerfile",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9253,
@@ -223330,7 +223335,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T14:37:25.268Z",
+      "verified_at": "2026-11-30T07:26:39.569Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223372,10 +223377,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "234e8119",
-      "content_hash": "46a75276a6e51dd0b778a90f984f0695ac6c7a232a9b1db4e59a23a5de8eaf4c",
+      "source_version": "c0e0f1ef",
+      "content_hash": "506c3129c50b978247abad04f837e93b2631d313b37b5bef1b600180466a94a1",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T14:37:26.299Z"
+      "persisted_at": "2026-11-30T07:26:40.553Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -223384,10 +223389,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "234e8119",
-      "content_hash": "7eca52545e0e5e96556212884effaa17cc788058185e852d6031e676d685d83d",
+      "source_version": "c0e0f1ef",
+      "content_hash": "c4bdaccd6880ac6c3a78d804dbe618c93d9ad6923a367a580469ceb603e36cee",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T14:37:26.575Z"
+      "persisted_at": "2026-11-30T07:26:40.837Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -253229,9 +253234,9 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "1edf97d67a2b10d71d470c8f42b25ad78ef3c675d08a8aebe7a661e8e4caf44d",
+      "content_hash": "6b917e1c330c10063d8ca24a6116b0d7bf7aec959fc2f7f1e25f57342f751ee1",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T14:38:08.960Z"
+      "persisted_at": "2026-11-30T07:26:47.785Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings",
@@ -253241,9 +253246,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b906b8111a7181c4cfcefde352b45e4aa4f46d20909c14dd1d5fca8c4d30493",
+      "content_hash": "270686ea6b822e49e0cec0fc02fd76e99727a2c0888c44eebc2e5fa213d31be0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T14:38:09.265Z"
+      "persisted_at": "2026-11-30T07:26:48.086Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -291178,26 +291183,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9125,
       "title": "Empirical Invariant Guard in Dockerfile",
-      "source_url": "https://github.com/moby/buildkit",
-      "source_version": "875f5143",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "c0e0f1ef",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-25T10:45:37.602Z"
+      "verified_at": "2026-11-30T07:26:39.569Z"
     },
     "candidate_directive-empirical-invariant-guard-in-dockerfile": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-dockerfile",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZK4Y-empirical-invariant-guard-in-dockerfile.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-30SO-empirical-invariant-guard-in-dockerfile.md",
       "title": "Empirical Invariant Guard in Dockerfile",
-      "repository": "moby-buildkit-learnings",
+      "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bed7b0623f09ce906c57165030df0f400792eb99a9acaf880c2b87e77306df5",
+      "content_hash": "da6fc7452bd3f9adcaf7b8ba06f07ea5331136001c600deb32872c6c31ba4dcc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T10:45:41.941Z"
+      "persisted_at": "2026-11-30T07:26:47.502Z"
     },
     "learn-huggingface-inclusionai-ming-image-0-1-design": {
       "learning_id": "learn-huggingface-inclusionai-ming-image-0-1-design",
@@ -383011,6 +383016,113 @@
       "content_hash": "8cfb683aeafcd245b0ede590306aa3469b2b05e6ad2d61101315763f8c623c30",
       "domain_letter": "B",
       "persisted_at": "2026-11-30T07:16:36.645Z"
+    },
+    "learn-github-atuinsh-atuin": {
+      "learning_id": "learn-github-atuinsh-atuin",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "atuinsh/atuin",
+      "repository": "atuinsh/atuin",
+      "slug": "atuinsh-atuin",
+      "platform": "github",
+      "source_url": "https://github.com/atuinsh/atuin",
+      "source_version": "35ca2396",
+      "content_hash": "1094e584e94b0514d809f19c8fde473cc6d6fec5de0671e1533cecf31c0ecb52",
+      "dossier_path": "07_PROJECT_LEARNING/atuinsh-atuin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/atuinsh-atuin-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11341,
+          "title": "standardize keybinding config and enable ctrl-t by default (atuinsh/atuin#4817)",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-11-30T07:26:22.710Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11341": {
+      "learning_id": "rule-11341",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11341,
+      "title": "standardize keybinding config and enable ctrl-t by default (atuinsh/atuin#4817)",
+      "source_url": "https://github.com/atuinsh/atuin",
+      "source_version": "35ca2396",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T07:26:22.710Z"
+    },
+    "candidate_directive-standardize-keybinding-config-and-enable-ctrl-t-by-default-atuinsh-atuin-4817": {
+      "item_id": "candidate_directive-standardize-keybinding-config-and-enable-ctrl-t-by-default-atuinsh-atuin-4817",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2Z2V-standardize-keybinding-config-and-enable-ctrl-t-by-default-atuinsh-atuin-4817.md",
+      "title": "standardize keybinding config and enable ctrl-t by default (atuinsh/atuin#4817)",
+      "repository": "atuinsh-atuin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "57e77cdcccda6f35a1b328df0ad3cc9077ecf25941da61258cfc60ed16dfc9a5",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T07:26:45.278Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-atuinsh-atuin-technical-construction-intelligence-atuinsh-atuin-core-invariants.md",
+      "title": "Technical Construction Intelligence: atuinsh/atuin Core Invariants",
+      "repository": "atuinsh/atuin",
+      "source_version": "35ca2396",
+      "content_hash": "70280e05985daab20722fe5e283294d49fa3cb875815dd5f088a302f4f01ea9e",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T07:26:23.735Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-atuinsh-atuin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-atuinsh-atuin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/atuinsh-atuin-verification-protocol-empirical-defect-shield-for-atuinsh-atuin.md",
+      "title": "Verification Protocol: Empirical Defect Shield for atuinsh/atuin",
+      "repository": "atuinsh/atuin",
+      "source_version": "35ca2396",
+      "content_hash": "fd25b32607eced9e1bc9bd19c62d3625e3f04f10dc6ca5bf8556637aba934f29",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T07:26:24.016Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-atuinsh-atuin-learnings-technical-construction-intelligence-atuinsh-atuin-learni.md",
+      "title": "Technical Construction Intelligence: atuinsh-atuin-learnings Core Invariants",
+      "repository": "atuinsh-atuin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3f03f6214e003a6fdbe71659b47d5d6896626687064757e1c0a0b217097ef9c1",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T07:26:45.576Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-atuinsh-atuin-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-atuinsh-atuin-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/atuinsh-atuin-learnings-verification-protocol-empirical-defect-shield-for-atuins.md",
+      "title": "Verification Protocol: Empirical Defect Shield for atuinsh-atuin-learnings",
+      "repository": "atuinsh-atuin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "70b7ab6b7b4e3ccfb597197dcb8ff1b23721eb390db563232122cf74200e51d2",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T07:26:45.858Z"
     }
   },
   "ai-builder-brain": {

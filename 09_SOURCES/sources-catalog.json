@@ -605,8 +605,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "7719cc76c416ca9b475a8fc882b0585c3c46f7620b8471bd8808a3dd8c4841bb",
-    "lastHarvestedAt": "2026-11-26T16:21:09.872Z",
+    "contentHash": "b5a5845c3b3cb28b8e0c230b2d71f6793fb332b1bca66129202cb05569005f2c",
+    "lastHarvestedAt": "2026-11-30T07:26:25.721Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "234e8119",
+    "sourceVersion": "c0e0f1ef",
     "license": "NOASSERTION",
-    "contentHash": "37fd2be98a16ed220b6ea1877094275506635c04dfc15acd8495128a52af64b4",
-    "lastHarvestedAt": "2026-11-29T14:37:25.621Z",
+    "contentHash": "7f262d9f08cc21f6c710f49fd96f1f28b304b8e2a4ed157118d44060d7e31fe1",
+    "lastHarvestedAt": "2026-11-30T07:26:39.905Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -13688,5 +13688,15 @@
     "contentHash": "18fd9bbe397fea357d48c8207f24b14cbf466c84a10185953421eff475e8a517",
     "lastHarvestedAt": "2026-11-30T00:18:16.590Z",
     "learningId": "learn-huggingface-ai-sage-gigaam-v4"
+  },
+  "atuinsh-atuin": {
+    "repository": "atuinsh/atuin",
+    "platform": "github",
+    "sourceUrl": "https://github.com/atuinsh/atuin",
+    "sourceVersion": "35ca2396",
+    "license": "MIT",
+    "contentHash": "1094e584e94b0514d809f19c8fde473cc6d6fec5de0671e1533cecf31c0ecb52",
+    "lastHarvestedAt": "2026-11-30T07:26:23.063Z",
+    "learningId": "learn-github-atuinsh-atuin"
   }
 }
