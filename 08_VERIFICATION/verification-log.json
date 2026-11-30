@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-94F4",
-    "timestamp": "2026-11-28T21:28:00.160Z",
-    "repository": "Qwen/Qwen3-14B",
-    "learningId": "learn-huggingface-qwen-qwen3-14b",
-    "contentHash": "3e985263d93b4a2f50a2e1f44fb969f2a0b7f07efe5de25d739eca5f0f615692",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-95GP",
-    "timestamp": "2026-11-28T21:28:01.513Z",
-    "repository": "ratatui/ratatui",
-    "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "83d223ebcd2bb39dd52f4ae33367a73bf138d22cd79b7a57a583bedaf08d766a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-9HBO",
-    "timestamp": "2026-11-28T21:28:16.884Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "93dffa366341e787b9b829918d04fe01e26da9a6eeb3ca2678b72689d9755880",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-NF2L",
     "timestamp": "2026-11-28T21:39:07.149Z",
     "repository": "Comfy-Org/Z-Image-Turbo",
@@ -7492,6 +7447,51 @@
     "contentHash": "a36a323a107afc8e08a0a13a223ed4dcf52c7edf28126c38f18858ee9da146f9",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-ZTFS",
+    "timestamp": "2026-11-30T16:16:10.696Z",
+    "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+    "contentHash": "dd98233fd9a96ef49192d1761e9652a5fafd4672b4bc1cabb7ed52fb6a1cd1ec",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-ZXF6",
+    "timestamp": "2026-11-30T16:16:15.858Z",
+    "repository": "Dicklesworthstone/destructive_command_guard",
+    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+    "contentHash": "711a4fbcab9b3ab4a6f199f6b0b44b90e9ce780c78209f27be10fcc843316733",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-05I6",
+    "timestamp": "2026-11-30T16:16:26.334Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "08426a26a56cf74fb25ca9291f48cf62ed10b58496c6f64594d336bc4c3b4196",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

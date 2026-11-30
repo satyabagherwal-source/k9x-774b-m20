@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T06:12:31.637Z",
+  "timestamp": "2026-11-30T16:16:31.936Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dicklesworthstone-destructive_command_guard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T06:12:31.637Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T16:16:31.936Z`  
 > **Learning ID**: `LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dicklesworthstone-destructive_command_guard-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `7fb133d1`  
+> **Source Version**: `0abe6b1e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T06:11:52.303Z  
+> **Timestamp**: 2026-11-30T16:16:14.529Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T06:11:52.298Z  
+> **Harvest Timestamp**: 2026-11-30T16:16:14.523Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6382 stars
+- **Stars / Engagement**: 6380 stars
 
 ---
 
@@ -2539,132 +2539,766 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7fb133d1` (2026-11-28)
-**Commit Message**: test(evaluator): make the non-curl Railway test exercise the curl guard it was written for [skip ci]
+### Incident Patch 1: `7587e3a2` (2026-11-30)
+**Commit Message**: fix(evaluator): preserve literal executable bindings across pipelines [skip ci]
 
-`masked_non_curl_command_name_stays_allowed_for_railway_api_terms` failed
-on main. It expected
+Pipeline separators made the existing assignment model deny-only, leaving a proven benign executable's original dynamic spelling exposed to Git matching.
 
-    curlgrep -H "Authorization: Bearer $RAILWAY_API_TOKEN" --data-binary '{"query":"mutation { projectDelete(id:\"p\") }"}'
+Resolve atomic argv0 bindings only from definite root-level literal assignments at pipeline entry. Re-evaluate the complete command so stdin producers, consumers, substitutions, and destructive siblings remain visible. Preserve conservative handling when scope, expansion, or mutation is uncertain.
 
-to be allowed under platform.railway. `railway-api-project-delete` denies
-it, on v0.17.2 as well as on main. The test is wrong, not the rule.
+Batch stage replacements into one bounded evaluation and map denial spans and rule-specific grants back to the original command.
 
-- The test came with 2e7453fd, which tokenized the guard on the
-  original-payload re-check ("don't trip Railway re-check"). The re-check
-  exists because curl's `-H` and `--data*` values are masked as data, so
-  it is gated on an executing `curl`.
-- Only the exact program `curl` gets that masking (`SafeFlagEntry` and
-  `is_flag_data` match the base name exactly, also at 2e7453fd). For
-  `curlgrep` nothing is masked, and the re-check never comes into play.
-  The pack reads the token and the mutation directly and denies, so the
-  test could not observe the guard.
-- The pack is deliberately client-agnostic. When it was added, its
-  deletion mutations "are detected directly in the GraphQL payload
-  regardless of which client (c
+Add #680 regressions for true and lsregister pipelines, quoted and braced variables, inherited stage bindings, destructive Git attribution, scope and mutation ambiguity, shell stdin flow, recursion limits, and authorization spans.
 
-**File**: `src/evaluator.rs` (modified, +83/-5)
+Validation: 49 library tests, 29 integration tests, and 11 default-timeout Bash-hook probes passed. The all-target compiler check was resource-blocked (SIGKILL, then ENOSPC); the workspace became unavailable before Clippy could complete.
+
+Fixes #680.
+
+**File**: `src/evaluator.rs` (modified, +295/-0)
 ```diff
-@@ -51428,16 +51428,94 @@ mod tests {
-         );
-     }
+@@ -16493,6 +16493,13 @@ struct PosixExecutableAssignmentModel {
+     invocations: Vec<ModeledPosixExecutableInvocation>,
+ }
  
-+    /// The original-payload re-check runs only for an executing `curl`, not for
-+    /// any word that contains the four letters. Here the Railway terms sit in a
-+    /// masked `grep -e` pattern or `echo` text, and the only visible `curl` is in
-+    /// a file name, so the re-check must stay off.
-+    ///
-+    /// This test used to send `curlgrep -H ... --data-binary ...`. Only `curl`'s
-+    /// own header and body flags are masked as data, so that command's payload
-+    /// reaches the pack unmasked, and the pack denies it by design. The next
-+    /// test pins that.
-     #[test]
-     fn masked_non_curl_command_name_stays_allowed_for_railway_api_terms() {
--        let result = evaluate_with_pack_ids(
--            r#"curlgrep -H "Authorization: Bearer $RAILWAY_API_TOKEN" --data-binary '{"query":"mutation { projectDelete(id:\"p\") }"}'"#,
--            &["platform.railway"],
-+        let denied: Vec<&str> = [
-+            "grep -e 'projectDelete with RAILWAY_API_TOKEN' curl_examples.txt",
-+            "grep -e 'projectDelete with RAILWAY_API_TOKEN' ./mycurl.log",
-+            "echo 'projectDelete with RAILWAY_API_TOKEN belongs in docs' > curl-notes.md",
-+        ]
-+        .into_iter()
-+        .filter(|command| !evaluate_with_pack_ids(command, &["platform.railway"]).is_allowed())
-+        .collect();
++#[derive(Debug)]
++struct ProvenPosixPipelineView {
++    command: String,
++    /// Original and reconstructed argv0 ranges, ordered by source position.
++    replacements: Vec<(std::ops::Range<usize>, std::ops::Range<usize>)>,
++}
 +
-+        assert!(
-+            denied.is_empty(),
-+            "a non-curl word containing `curl` must not activate Railway API inspection: {denied:?}"
+ const MAX_POSIX_EXECUTABLE_BINDINGS: usize = 64;
+ const MAX_POSIX_EXECUTABLE_OVERFLOW_NAMES: usize = 512;
+ const MAX_POSIX_EXECUTABLE_BRANCH_VALUES: usize = 4;
+@@ -17646,6 +17653,208 @@ fn classify_posix_list_separator(separator: &str) -> PosixListSeparator {
+     }
+ }
+ 
++/// Resolve proven executable words without separating a pipeline's endpoints
++/// (#680). The deny-only assignment model can enumerate possible values, but
++/// cannot discharge the original dynamic-executable finding. Its segment mask
++/// is also unsuitable here: evaluating a consumer alone loses the source on
++/// its stdin. This view changes only argv0 and evaluates the complete source.
++///
++/// Root-level assignments supply scope evidence; the shared strict binding
++/// proof supplies value and expansion evidence. Each stage inherits bindings
++/// at pipeline entry, not assignments or mutations in a sibling stage. Only a
++/// literal-assignment prefix can lift a denial: other shell commands keep the
++/// existing deny-only model. In particular, a stage assignment never becomes a
++/// parent binding, including after `|&` or a comment continuing a pipe. Batch
++/// the replacements into one bounded recursive evaluation.
++#[allow(clippy::too_many_lines)]
++fn proven_posix_pipeline_executable_view(
++    command: &str,
++    dialect: ShellDialect,
++    deadline: Option<&Deadline>,
++) -> Result<Option<ProvenPosixPipelineView>, ()> {
++    if !matches!(dialect, ShellDialect::Posix | ShellDialect::Unknown)
++        || !command.contains('$')
++        || !command.contains('=')
++        || !command.contains('|')
++        || command.len() > crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
++    {
++        return Ok(None);
++    }
++    let original_ranges = top_level_segment_ranges(command);
++    if original_ranges.len() > MAX_POSIX_EXECUTABLE_SEGMENTS
++        || !redirect_proof_has_simple_scope(command)
++    {
++        return Ok(None);
++    }
++    let separators: Vec<_> = original_ranges
++        .windows(2)
++        .map(|pair| classify_posix_list_separator(&command[pair[0].1..pair[1].0]))
++        .collect();
++    if !separators.contains(&PosixListSeparator::Pipe)
++        || separators.iter().any(|separator| {
++            matches!(
++                separator,
++                PosixListSeparator::Background | PosixListSeparator::Other
++            )
++        })
++    {
++        return Ok(None);
++    }
++    let ast = crate::heredoc::parse_shell_ast(command);
++    let root = ast.root();
++    if root.get_inner_node().has_error() {
++        return Ok(None);
++    }
++    let parent_bindings: Vec<_> = root
++        .children()
++        .filter(|node| node.kind().as_ref() == "variable_assignment")
++        .filter_map(|node| {
++            let range = node.range();
++            let name = node.field("name")?;
++            (name.kind().as_ref() == "variable_name"
++                && segment_binding_reaches_parent_shell(command, range.start, range.end))
++            .then(|| (name.text().into_owned(), range.end))
++        })
++        .collect();
++    if parent_bindings.is_empty() || parent_bindings.len() > MAX_POSIX_EXECUTABLE_BINDINGS {
++        return Ok(None);
++    }
++    let executable_ranges: HashSet<_> = root
++        .dfs()
++        .filter(|node| node.kind().as_ref() == "command_name")
++        .map(|node| (node.range().start, node.range().end))
++        .collect();
++    let mut ranges = original_ranges.clone();
++    let mut view = ProvenPosixPipelineView {
++        command: command.to_string(),
++        replacements: Vec::new(),
++    };
++    for (index, &(original_start, _)) in original_ranges.iter().enumerate() {
++        if deadline_exceeded(deadline) {
++            return Err(());
++        }
++        if separators.get(index) != Some(&PosixListSeparator::Pipe)
++            && index
++                .checked_sub(1)
++                .and_then(|previous| separators.get(previous))
++                != Some(&PosixListSeparator::Pipe)
++        {
++            continue;
++        }
++        let mut pipeline_start = index;
++        while pipeline_start > 0
++            && separators[pipeline_start - 1] == PosixListSeparator::Pipe
++        {
++            pipeline_start -= 1;
++        }
++        // A general shell invocation can mutate scalars through builtins,
++        // arithmetic subscripts, loaded code, or history execution. Do not
++        // borrow the deny-only model's broader stepping rules for an allow
++        // proof. Sibling stages are excluded: they inherit this same prefix.
++        if ranges[..pipeline_start].iter().any(|&(prefix_start, prefix_end)| {
++            posix_executable_assignment_p
+```
+
+**File**: `tests/repro_fd5q_binding_model_variants.rs` (modified, +162/-0)
+```diff
+@@ -5,6 +5,7 @@
+ //!   (c) `export` / `readonly` / `declare` bindings and use-site wrappers (`sudo`, `env`, `time`, `exec`, `command`, `nohup`, `nice`)
+ //!   (d) unified quoted `"$VAR"` handling between `posix` and `unknown`
+ //!   (e) bounded >64 assignment handling without blanket fail-closed on later unrelated vars
++//!   (f) #680: inherited literal bindings retain their proof inside pipelines
+ 
+ use std::io::Write;
+ use std::process::{Command, Stdio};
+@@ -98,6 +99,167 @@ fn hook_decision(command: &str, tool_name: &str) -> (String, String) {
+     (decision, stdout)
+ }
+ 
++fn assert_binding_verdict(command: &str, expected: &str, rule: Option<&str>) {
++    for dialect in ["posix", "unknown"] {
++        let verdict = dcg_test_verdict(command, dialect);
++        assert_eq!(
++            verdict["decision"].as_str(),
++            Some(expected),
++            "{command:?} ({dialect}): {verdict}"
++        );
++        if let Some(rule) = rule {
++            assert_eq!(
++                verdict["rule_id"].as_str(),
++                Some(rule),
++                "resolved command must keep its rule: {command:?} ({dialect}): {verdict}"
++            );
++        }
++    }
++    let (decision, stdout) = hook_decision(command, "Bash");
++    assert_eq!(decision, expected, "hook: {command:?}: {stdout}");
++    if let Some(rule) = rule {
++        let verdict: serde_json::Value = serde_json::from_str(&stdout).expect("hook denial JSON");
++        assert_eq!(
++            verdict["hookSpecificOutput"]["ruleId"].as_str(),
++            Some(rule),
++            "hook must keep the resolved command's rule: {command:?}: {stdout}"
 +        );
 +    }
++}
 +
-+    /// Railway API mutations are caught in the payload whichever client sends
-+    /// them, which has been the pack's contract since it was added. Bare `curl`
-+    /// payloads are masked as data and restored by the re-check. Every other
-+    /// spelling's arguments reach the pack unmasked.
-+    ///
-+    /// The packs are the ones production evaluates, because `core.filesystem`
-+    /// and `core.git` are always enabled. With `platform.railway` alone,
-+    /// `'curl'`, `"curl"` and `curl.exe` are quick-rejected before the pack
-+    /// runs. Production never evaluates that configuration.
-+    #[test]
-+    fn railway_api_mutations_are_denied_whichever_client_sends_them() {
-+        let packs = ["core.filesystem", "core.git", "platform.railway"];
-+        let header_and_body = r#"-H "Authorization: Bearer $RAILWAY_API_TOKEN" --data-binary '{"query":"mutation { projectDelete(id:\"p\") }"}'"#;
-+        let mut commands: Vec<String> = [
-+            "curl",
-+            "env FOO=1 curl",
-+            "sudo curl",
-+            "sudo -u deploy /usr/local/bin/curl",
-+            "command curl",
-+            "/usr/bin/curl",
-+            "'curl'",
-+            "\"curl\"",
-+            "curl.exe",
-+            "curlie",
-+            "curlgrep",
-+        ]
++#[test]
++fn issue_680_literal_executable_bindings_allow_benign_pipelines() {
++    for command in [
++        "T=/usr/bin/true; $T -d | cat",
++        "T=/usr/bin/true; $T -D | cat",
++        "T=/usr/bin/true; $T -f | cat",
++        "T=/usr/bin/true; $T -dump | grep -c y",
++        r#"T=/usr/bin/true; "$T" -d | cat"#,
++        "T=/usr/bin/true; ${T} -D | cat",
++        r#"T='/usr/bin/true'; "${T}" -f | cat"#,
++        "T=/usr/bin/true\n$T -d | cat",
++        "T=/usr/bin/true; $T -d |& cat",
++        "T=/usr/bin/true; echo x | $T -d",
++        "T=/usr/bin/true; echo x | $T -d | cat",
++        "T=/usr/bin/true; $T -d | $T -f",
++        r#"LSR=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister; $LSR -dump 2>/dev/null | grep -c "identifier: *com.example.app$""#,
++        // Literal and non-pipeline controls from the issue remain allowed.
++        "/usr/bin/true -dump | grep -c y",
++        "T=/usr/bin/true; $T -d x",
++        "T=/usr/bin/true; $T -dump",
++        "T=/usr/bin/true; $T -x | cat",
++        // Reconstruct the complete pipeline so literal stdin stays analyzable.
++        "S=sh; printf 'echo safe' | $S",
++    ] {
++        assert_binding_verdict(command, "allow", None);
++    }
++}
++
++#[test]
++fn issue_680_bound_pipeline_producer_preserves_literal_dialect_policy() {
++    let bound = "P=printf; $P 'echo safe' | sh";
++    // POSIX quoting preserves the executable word. Unknown dialect analysis
++    // must still apply its conservative PowerShell view to that literal form.
++    let literal = "P=printf; 'printf' 'echo safe' | sh";
++    for dialect in ["posix", "unknown"] {
++        let bound_verdict = dcg_test_verdict(bound, dialect);
++        let literal_verdict = dcg_test_verdict(literal, dialect);
++        assert_eq!(
++            bound_verdict["decision"], literal_verdict["decision"],
++            "binding must preserve literal pipeline policy ({dialect}): \
++             bound={bound_verdict}; literal={literal_verdict}"
++        );
++        if dialect == "posix" {
++            assert_eq!(
++                bound_verdict["decision"].as_str(),
++                Some("allow"),
++                "literal shell stdin must remain analyzable: {bound_verdict}"
++            );
++        }
++    }
++    let plain_literal = "printf 'echo safe' | sh";
++    let plain_verdict = dcg_test_verdict(plain_literal, "posix");
++    assert_eq!(
++        plain_verdict["decision"].as_str(),
++        Some("allow"),
++        "literal POSIX pipeline control: {plain_verdict}"
++    );
++    for command in [bound, literal, plain_literal] {
++        let (decision, stdout) = hook_decision(command, "Bash");
++        assert_eq!(decision, "allow", "Bash hook: {command:?}: {stdout}");
++    }
++}
++
++#[test]
++fn issue_680_bound_git_commands_in_pipelines_keep_destructive_rules() {
++    for (command, rule) in [
++        ("G=git; $G branch -d topic | cat", "core.git:branch-delete"),
++        (
++            r#"G=/usr/bin/git; "$G" branch -D topic | cat"#,
++            "core.git:branch-force-delete",
++        ),
++        (
++            "G=git; ${G} branch -f topic HEAD | cat",
++            "core.git:branch-force-delete",
++        ),
++        ("G=git; $G reset --hard | cat", "core.git:reset-hard"),
++        (
++            "G=git; echo x | $G reset --hard | cat",
++            "cor
+```
+
+---
+
+### Incident Patch 2: `918afc16` (2026-11-30)
+**Commit Message**: fix(evaluator): preserve home creation proofs across redirects (#681) [skip ci]
+
+Compose absent-home-file proofs with independently harmless output redirects.
+Reuse bounded redirect parsing and the existing rule's target scope; check
+complete original source and detection views before granting the exemption.
+Preserve destructive sibling, expansion, nonlocal, and protected-write checks.
+
+Add hook regressions for both redirect orders, literal absolute home paths,
+quoted and glued targets, safe companions, and destructive controls. Add unit
+coverage for source correspondence, conservative quoting, and proof bounds.
+
+Validation before rebasing: 187 targeted Rust tests passed (2 integration
+tests skipped), 12 hook/test/explain parity checks passed, cargo fmt --check
+and cargo check --locked --all-targets passed. Full Clippy remained incomplete
+after compiler SIGKILLs and execution-host resource failure. UBS reproduced
+the baseline's unsupported native-callable analyzer error; neither incomplete
+gate is reported as passed.
+
+Preserve concurrent #680 by applying only the reviewed, non-overlapping #681
+patch onto 7587e3a. Verified exact patch preimages and identical merged content
+in either
+
+**File**: `src/evaluator.rs` (modified, +280/-9)
+```diff
+@@ -32206,7 +32206,12 @@ fn evaluate_packs_with_allowlists_at_depth(
+             // Existing and unprovable targets stay denied.
+             if pattern.name == Some("redirect-truncate-root-home")
+                 && pack_id == "core.filesystem"
+-                && redirect_targets_are_new_home_files(command_for_packs, shell_dialect)
++                && redirect_targets_are_new_home_files(
++                    command_for_packs,
++                    shell_dialect,
++                    normalized_offset.map(|offset| (original_command, offset)),
++                    Some(span),
++                )
+             {
+                 continue;
+             }
+@@ -37155,8 +37160,115 @@ fn redirect_targets_are_new_home_files_with_home(
+     })
+ }
+ 
+-/// Suppress the home-path truncation rule only when every redirect target is a
+-/// currently absent literal file under the home directory whose parent exists.
++/// Prove each output independently without changing the policy for any target
++/// (#681). A literal companion that this rule does not govern, such as
++/// `/dev/null` or `/tmp/out`, cannot invalidate a new-home-file proof. Append
++/// and static descriptor duplication do not truncate; every other target must
++/// still pass the existing absence proof or be outside this rule's scope.
++fn proven_home_redirect_offsets(
++    command: &str,
++    dialect: ShellDialect,
++    home: &Path,
++) -> Option<Vec<usize>> {
++    if !matches!(dialect, ShellDialect::Posix | ShellDialect::Unknown)
++        || command.len() > crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
++    {
++        return None;
++    }
++    // Reuse the bounded #634 parser: inspect complete words and argv, including
++    // expansions after the redirects that could change shell state or files.
++    let redirects = posix_output_redirects_for_proof(command, false)?;
++    let targets = unquoted_output_redirect_targets(command, dialect)?;
++    if !targets.iter().map(String::as_str).eq(redirects
 +        .iter()
-+        .map(|client| format!("{client} {header_and_body} https://api.example.com/graphql"))
-+        .collect();
-+        commands.extend(
-+            [
-+                r#"curlgrep -H "Authorization: Bearer $RAILWAY_API_TOKEN" --data-binary '{"query":"mutation { projectDelete(id:\"p\") }"}'"#,
-+                r#"wget --header "Authorization: Bearer $RAILWAY_API_TOKEN" --post-data '{"query":"mutation { projectDelete(id:\"p\") }"}' https://api.example.com/graphql"#,
-+                r#"http POST https://backboard.railway.app/graphql/v2 query='mutation { projectDelete(id:"p") }'"#,
-+                r#"xh POST https://backboard.railway.app/graphql/v2 query='mutation { projectDelete(id:"p") }'"#,
-+                r#"python3 -c "import requests; requests.post('https://backboard.railway.app/graphql/v2', json={'query': 'mutation { projectDelete(id: 1) }'})""#,
-+            ]
-+            .map(String::from),
-         );
- 
-+        let missed: Vec<String> = commands
-+            .iter()
-+            .filter_map(|command| {
-+                let result = evaluate_with_pack_ids(command, &packs);
-+                let info = result.pattern_info.as_ref();
-+                let rule = info.and_then(|info| info.pattern_name.as_deref());
-+                let pack = info.and_then(|info| info.pack_id.as_deref());
-+                let blocked = result.is_denied()
-+                    && pack == Some("platform.railway")
-+                    && rule == Some("railway-api-project-delete");
-+                (!blocked).then(|| {
-+                    format!(
-+                        "{command:?}: {:?} {pack:?} {rule:?} quick_rejected={}",
-+                        result.decision, result.quick_rejected
-+                    )
-+                })
-+            })
-+            .collect();
++        .filter(|redirect| !redirect.fd_duplication)
++        .map(|redirect| redirect.target))
++    {
++        // In Unknown mode, another shell's quoting may expose an additional
++        // redirect. Never let the POSIX reading hide that target.
++        return None;
++    }
++    let pattern = REGISTRY
++        .get("core.filesystem")?
++        .destructive_patterns
++        .iter()
++        .find(|pattern| pattern.name == Some("redirect-truncate-root-home"))?;
++    let mut proved_creation = false;
++    for redirect in &redirects {
++        if redirect.append || redirect.fd_duplication {
++            continue;
++        }
++        if redirect.target.len() > MAX_REDIRECT_VALUE_BYTES {
++            return None;
++        }
++        if literal_home_redirect_path(redirect.target, home)
++            .is_some_and(|target| path_is_new_file_under_home(&target, home))
++        {
++            proved_creation = true;
++        } else if !literal_redirect_word(redirect.target)
++            || pattern.regex.is_match(&format!("> {}", redirect.target))
++        {
++            return None;
++        }
++    }
++    proved_creation.then(|| redirects.iter().map(|redirect| redirect.operator).collect())
++}
 +
-         assert!(
--            result.is_allowed(),
--            "non-curl command names should not activate Railway API inspection"
-+            missed.is_empty(),
-+            "Railway API project deletion must be blocked whichever client sends it: {missed:#?}"
-         );
-     }
++/// Recover the complete source segment owning this match before granting the
++/// new composition proof. A sanitized view can omit trailing argv expansions;
++/// a normalized offset alone can also be approximate after token rewriting.
++fn home_redirect_companions_are_proven_in_source(
++    command: &str,
++    dialect: ShellDialect,
++    home: &Path,
++    source_context: Option<(&str, usize)>,
++    matched_span: Option<MatchSpan>,
++) -> bool {
++    let (Some((source, base)), Some(span)) = (source_context, matched_span) else {
++        return false;
++    };
++    if source.len() > crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES {
++        return false;
++    }
++    let Some(mapped) = map_span_with_offset(span, Some(base), source.len()) else {
++        return false;
++    };
++    let Some(matched) = command.get(span.start..span.end) else {
++        return false;
++    };
++    if source.get(mapped.start..mapped.end) != Some(matched) {
++        return false;
++    }
++    let Some(operator) = matched.find('>').map(|index| mapped.start + index) else {
++        return false;
++    };
++    let ranges = command_segment_ranges(source);
++    if ranges.len() > MAX_REDIRECT_PROOF_SEGMENTS {
++        return false;
++    }
++    let Some(&(start, end)) = ranges
++        .iter()
++        .filter(|&&(start, end)| start <= base && base.saturating_add(command.len()) <= end)
++        .min_by_key(|&&(start, end)| end - start)
++    else {
++        return false;
++    };
++    let source_segment = &source[start..end];
++    if !proven_home_redirect_offsets(source_segment, dialect, home)
++        .is_some_and(|offsets| offsets.contains(&(operator - start)))
++    {
++        return false;
++    }
++    // The regex span can stop at `~/` or `/home/`. A rewritten source map
++    // must not attach that shared prefix t
+```
+
+**File**: `tests/repro_390_absent_home_redirect.rs` (modified, +195/-1)
+```diff
+@@ -5,6 +5,8 @@
+ //! Runs the real binary in hook mode against an isolated `HOME` so every row
+ //! of the report's table is exercised end to end, including the `~`
+ //! expansion and the two evaluator call sites that consult the carve-out.
++//! Issue #681 also checks that harmless sibling redirects do not invalidate
++//! the creation proof, while every destructive sibling remains visible.
+ //!
+ //! The existing-file fixture is `~/.vimrc`: since v0.14.2 the shell rc files
+ //! and the credential files are guarded by
+@@ -31,8 +33,10 @@ enum Verdict {
  
+ const RULES: &[&str] = &[
+     "redirect-truncate-root-home",
++    "redirect-truncate-dynamic-path",
+     "credential-file-write",
+     "redirect-truncate-git-internals-relative",
++    "reset-hard",
+ ];
+ 
+ /// Evaluate one shell command in hook mode with `home` as `$HOME`.
+@@ -49,16 +53,18 @@ fn verdict(command: &str, home: &Path) -> Verdict {
+         .stdin(Stdio::piped())
+         .stdout(Stdio::piped())
+         .stderr(Stdio::piped())
++        .env_clear()
+         .env("HOME", home)
+         .env("XDG_CONFIG_HOME", home.join("xdg_config"))
+         .env("DCG_CONFIG", &config_path)
++        .env("DCG_ALLOWLIST_SYSTEM_PATH", "")
+         .env(
+             "DCG_PENDING_EXCEPTIONS_PATH",
+             home.join("pending_exceptions.jsonl"),
+         )
+         .env("DCG_SELF_HEAL_HOOK", "0")
+         .env("DCG_HOOK_TIMEOUT_MS", "5000")
+-        .env_remove("DCG_FAIL_CLOSED")
++        .current_dir(home)
+         .spawn()
+         .expect("spawn dcg");
+     child
+@@ -208,3 +214,191 @@ fn absent_literal_home_targets_are_creation_regardless_of_vcs() {
+         b"keep"
+     );
+ }
++
++#[test]
++fn harmless_sibling_redirects_preserve_home_creation_681() {
++    let home = tempfile::tempdir().expect("temp home");
++    let home = home.path();
++    fs::create_dir_all(home.join("proj/tmp")).expect("existing parent");
++    fs::write(home.join("proj/tmp/existing.txt"), b"keep").expect("append target");
++
++    for command in [
++        "/usr/bin/true > ~/proj/tmp/out.txt",
++        "/usr/bin/true 2>/dev/null",
++        "/usr/bin/true 2>/dev/null > ~/proj/tmp/out.txt",
++        "/usr/bin/true > ~/proj/tmp/out.txt 2>/dev/null",
++        "/usr/bin/true 2>/dev/null>~/proj/tmp/out.txt",
++        "/usr/bin/true>~/proj/tmp/out.txt 2>/dev/null",
++        "/usr/bin/true 2>/dev/null 1>|~/proj/tmp/out.txt",
++        "/usr/bin/true >|~/proj/tmp/out.txt 2>/dev/null",
++        "/usr/bin/true 2>&1 > ~/proj/tmp/out.txt",
++        "/usr/bin/true > ~/proj/tmp/out.txt 2>&1",
++        "/usr/bin/true > ~/proj/tmp/out.txt 2>~/proj/tmp/err.txt",
++        "/usr/bin/true 2>/dev/null > ~/proj/tmp/out.txt > ~/proj/tmp/second.txt",
++        "/usr/bin/true > ~/proj/tmp/out.txt > ~/proj/tmp/second.txt 2>/dev/null",
++        "/usr/bin/true 2>'/dev/null' > ~/proj/tmp/out.txt",
++        "/usr/bin/true > ~/proj/tmp/out.txt 42>/dev/null",
++        "/usr/bin/true 2>/tmp/dcg-681.err > ~/proj/tmp/out.txt",
++        "/usr/bin/true > ~/proj/tmp/out.txt 2>build.log",
++        "/usr/bin/true 2>>~/proj/tmp/existing.txt > ~/proj/tmp/out.txt",
++        "/usr/bin/true > ~/proj/tmp/out.txt 2>>~/proj/tmp/existing.txt",
++        "env /usr/bin/true 2>/dev/null > ~/proj/tmp/out.txt",
++        "true && /usr/bin/true > ~/proj/tmp/out.txt 2>/dev/null",
++        "/usr/bin/true 2>/dev/null > ~/proj/tmp/out.txt && true",
++    ] {
++        assert_eq!(verdict(command, home), Verdict::Allow, "{command}");
++    }
++
++    for name in ["out.txt", "err.txt", "second.txt"] {
++        assert!(
++            !home.join("proj/tmp").join(name).exists(),
++            "evaluating redirects must not create {name}"
++        );
++    }
++    assert!(!home.join("build.log").exists());
++    assert_eq!(
++        fs::read(home.join("proj/tmp/existing.txt")).expect("append target survives"),
++        b"keep"
++    );
++}
++
++#[test]
++fn literal_absolute_home_creation_survives_sibling_redirects_681() {
++    // `/tmp/...` does not match the home/system rule at all. `/var/tmp/...`
++    // gives this Unix-only test a writable absolute spelling that DOES match,
++    // so the issue's literal-path reproduction must exercise the carve-out.
++    let home = tempfile::Builder::new()
++        .prefix("dcg-681-")
++        .tempdir_in("/var/tmp")
++        .expect("temp home under a protected absolute prefix");
++    let home = home.path();
++    fs::create_dir_all(home.join("proj/tmp")).expect("existing parent");
++    let target = home.join("proj/tmp/out.txt");
++    let target = target.display();
++    let pattern = destructive_command_guard::packs::REGISTRY
++        .get("core.filesystem")
++        .expect("filesystem pack")
++        .destructive_patterns
++        .iter()
++        .find(|pattern| pattern.name == Some("redirect-truncate-root-home"))
++        .expect("home truncation rule");
++    assert!(pattern.regex.is_match(&format!("/usr/bin/true > {target}")));
++
++    for command in [
++        format!("/usr/bin/true > {target}"),
++        format!("/usr/bin/true 2>/dev/nu
+```
+
+---
+
+### Incident Patch 3: `0abe6b1e` (2026-11-30)
+**Commit Message**: fix(evaluator): prove parent binding scope from shell syntax [skip ci]
+
+Use one bounded Bash syntax index when comments, continuations, or background operators make adjacent-separator checks ambiguous. Reject pipeline-local, skipped, backgrounded, and comment-only assignments as parent binding proofs for shared rm, mv, and redirect resolution. Reuse the syntax index for pipeline executable analysis.
+
+Keep genuine for-header bindings valid for their own first body command, including loops in a pipeline or background job, without letting that local proof escape after the loop. Preserve independent assignments and existing conditional redirect proofs.
+
+Add unit coverage and CLI/Bash hook regressions for scope failures, benign independent assignments, and local versus parent loop bindings.
+
+**File**: `src/evaluator.rs` (modified, +384/-33)
+```diff
+@@ -17705,14 +17705,21 @@ fn proven_posix_pipeline_executable_view(
+     if root.get_inner_node().has_error() {
+         return Ok(None);
+     }
++    let binding_scopes = binding_scope_needs_ast(command)
++        .then(|| parent_shell_binding_scopes_from_ast(root.clone()));
+     let parent_bindings: Vec<_> = root
+         .children()
+         .filter(|node| node.kind().as_ref() == "variable_assignment")
+         .filter_map(|node| {
+             let range = node.range();
+             let name = node.field("name")?;
+             (name.kind().as_ref() == "variable_name"
+-                && segment_binding_reaches_parent_shell(command, range.start, range.end))
++                && segment_binding_reaches_parent_shell(
++                    command,
++                    range.start,
++                    range.end,
++                    binding_scopes.as_ref(),
++                ))
+             .then(|| (name.text().into_owned(), range.end))
+         })
+         .collect();
+@@ -17742,19 +17749,20 @@ fn proven_posix_pipeline_executable_view(
+             continue;
+         }
+         let mut pipeline_start = index;
+-        while pipeline_start > 0
+-            && separators[pipeline_start - 1] == PosixListSeparator::Pipe
+-        {
++        while pipeline_start > 0 && separators[pipeline_start - 1] == PosixListSeparator::Pipe {
+             pipeline_start -= 1;
+         }
+         // A general shell invocation can mutate scalars through builtins,
+         // arithmetic subscripts, loaded code, or history execution. Do not
+         // borrow the deny-only model's broader stepping rules for an allow
+         // proof. Sibling stages are excluded: they inherit this same prefix.
+-        if ranges[..pipeline_start].iter().any(|&(prefix_start, prefix_end)| {
+-            posix_executable_assignment_parts(&view.command[prefix_start..prefix_end])
+-                .is_none_or(|(_, raw)| literal_posix_executable_value(raw).is_none())
+-        }) {
++        if ranges[..pipeline_start]
++            .iter()
++            .any(|&(prefix_start, prefix_end)| {
++                posix_executable_assignment_parts(&view.command[prefix_start..prefix_end])
++                    .is_none_or(|(_, raw)| literal_posix_executable_value(raw).is_none())
++            })
++        {
+             continue;
+         }
+         let (start, end) = ranges[index];
+@@ -17764,11 +17772,9 @@ fn proven_posix_pipeline_executable_view(
+         };
+         let original_argv0 = original_start + argv0.start..original_start + argv0.end;
+         if !executable_ranges.contains(&(original_argv0.start, original_argv0.end))
+-            || !parent_bindings
+-                .iter()
+-                .any(|(bound_name, bound_end)| {
+-                    bound_name == &name && *bound_end <= original_ranges[pipeline_start].0
+-                })
++            || !parent_bindings.iter().any(|(bound_name, bound_end)| {
++                bound_name == &name && *bound_end <= original_ranges[pipeline_start].0
++            })
+         {
+             continue;
+         }
+@@ -34346,6 +34352,11 @@ fn resolve_variable_bindings(
+         } else {
+             Vec::new()
+         };
++    // Segmentation deliberately retains comment text. When comments or line
++    // continuations can obscure a separator, or an entire list may be
++    // backgrounded, parse once for every candidate in this proof, including
++    // the conditional-binding extensions below.
++    let binding_scopes = parent_shell_binding_scopes(source);
+     let mut values: Option<Vec<String>> = None;
+     for &(start, end) in segment_ranges {
+         if end > segment_start {
+@@ -34355,6 +34366,12 @@ fn resolve_variable_bindings(
+         if segment.is_empty() {
+             continue;
+         }
++        if binding_scopes
++            .as_ref()
++            .is_some_and(|scopes| scopes.contains_comment(start, end))
++        {
++            continue;
++        }
+         // A binding inside a command or process substitution runs in a
+         // subshell and cannot set `NAME` for this segment — the live value
+         // would come from the ambient environment instead
+@@ -34364,6 +34381,14 @@ fn resolve_variable_bindings(
+         // never binding sources but still run the mutation-hazard check
+         // below, keeping a nested `NAME=` an outright refusal.
+         let nested = segment_range_is_nested(segment_ranges, start, end);
++        // A loop's first body command inherits the value its own header just
++        // assigned, even when the whole loop runs in a pipeline/background
++        // shell. That local proof says nothing about uses after the loop.
++        let loop_header_reaches_first_use = posix_for_loop_binds(segment, name)
++            && binding_scopes
++                .as_ref()
++                .is_some_and(|scopes| scopes.for_headers.contains(&(start, end)))
++            && for_header_binds_first_body_command(source, end, segment_start);
+         // Being a top-level segment is not enough: the shell must a
+```
+
+**File**: `tests/repro_fd5q_binding_model_variants.rs` (modified, +94/-0)
+```diff
+@@ -6,6 +6,7 @@
+ //!   (d) unified quoted `"$VAR"` handling between `posix` and `unknown`
+ //!   (e) bounded >64 assignment handling without blanket fail-closed on later unrelated vars
+ //!   (f) #680: inherited literal bindings retain their proof inside pipelines
++//!   (g) shared binding proofs distinguish parent assignments from pipeline and comment text
+ 
+ use std::io::Write;
+ use std::process::{Command, Stdio};
+@@ -260,6 +261,99 @@ fn issue_680_unproven_or_stage_local_bindings_cannot_hide_destructive_commands()
+     }
+ }
+ 
++#[test]
++fn parent_binding_proofs_reject_pipeline_conditional_and_comment_assignments() {
++    // These prefixes never establish an unconditional binding in the parent
++    // shell. The apparent temporary path must not authorize use of an ambient
++    // variable by any of the shared resolver's permission-lifting callers.
++    for prefix in [
++        "echo x |& D=/tmp/dcg-scope; ",
++        "echo x | # pipeline continues\nD=/tmp/dcg-scope\n",
++        "echo x |& # pipeline continues\nD=/tmp/dcg-scope\n",
++        "false && # assignment is skipped\nD=/tmp/dcg-scope\n",
++        "true || # assignment is skipped\nD=/tmp/dcg-scope\n",
++        "echo x | \\\nD=/tmp/dcg-scope\n",
++        "false && \\\nD=/tmp/dcg-scope\n",
++        "true || \\\nD=/tmp/dcg-scope\n",
++        "# comment; D=/tmp/dcg-scope\n",
++        "echo x # comment; D=/tmp/dcg-scope\n",
++        "D=/tmp/dcg-scope && true & ",
++        "D=/tmp/dcg-scope || true & ",
++    ] {
++        for use_site in [
++            r#"rm -rf "$D""#,
++            r#"mv "$D" /tmp/dcg-destination"#,
++            r#"printf x > "$D""#,
++        ] {
++            assert_binding_verdict(&format!("{prefix}{use_site}"), "deny", None);
++        }
++    }
++}
++
++#[test]
++fn parent_binding_proofs_preserve_independent_literal_assignments() {
++    // Comments and operator-looking data do not prevent an independent
++    // statement from assigning in the parent. A preceding background operator
++    // affects the previous command, not this assignment.
++    for prefix in [
++        "D=/tmp/dcg-scope; ",
++        "echo x\nD=/tmp/dcg-scope\n",
++        "echo x & D=/tmp/dcg-scope; ",
++        "echo x & # prior command only\nD=/tmp/dcg-scope\n",
++        "# comment mentions |& and &&\nD=/tmp/dcg-scope\n",
++    ] {
++        for use_site in [
++            r#"rm -rf "$D""#,
++            r#"mv "$D" /tmp/dcg-destination"#,
++            r#"printf x > "$D""#,
++        ] {
++            assert_binding_verdict(&format!("{prefix}{use_site}"), "allow", None);
++        }
++    }
++    // Quoted operator data is inert in POSIX. Unknown-dialect evaluation may
++    // still refuse a variable whose binding has different PowerShell syntax.
++    for use_site in [
++        r#"rm -rf "$D""#,
++        r#"mv "$D" /tmp/dcg-destination"#,
++        r#"printf x > "$D""#,
++    ] {
++        let command = format!("echo '# |& &&'; D=/tmp/dcg-scope; {use_site}");
++        let verdict = dcg_test_verdict(&command, "posix");
++        assert_eq!(verdict["decision"].as_str(), Some("allow"), "{verdict}");
++        let (decision, stdout) = hook_decision(&command, "Bash");
++        assert_eq!(decision, "allow", "{command:?}: {stdout}");
++    }
++}
++
++#[test]
++fn background_loop_bindings_prove_local_uses_only() {
++    for use_site in [
++        r#"rm -rf "$D""#,
++        r#"mv "$D" /tmp/dcg-destination"#,
++        r#"printf x > "$D""#,
++    ] {
++        for (command, expected) in [
++            (
++                format!("for D in /tmp/dcg-scope; do {use_site}; done &"),
++                "allow",
++            ),
++            (
++                format!("true && for D in /tmp/dcg-scope; do {use_site}; done &"),
++                "allow",
++            ),
++            (
++                format!("for D in /tmp/dcg-scope; do :; done & {use_site}"),
++                "deny",
++            ),
++        ] {
++            let verdict = dcg_test_verdict(&command, "posix");
++            assert_eq!(verdict["decision"].as_str(), Some(expected), "{verdict}");
++            let (decision, stdout) = hook_decision(&command, "Bash");
++            assert_eq!(decision, expected, "{command:?}: {stdout}");
++        }
++    }
++}
++
+ #[test]
+ fn fd5q_separators_neutral_commands_declarations_and_wrappers_deny_destructive() {
+     let destructive = [
 ```
 
 #### Recent Merged Pull Requests:
@@ -2693,13 +3327,13 @@ it, on v0.17.2 as well as on main. The test is wrong, not the rule.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(evaluator): make the non-curl Railway test exercise the curl guard it was w
+## X. evaluator): preserve literal executable bindings across pipelines [skip ci]
 
 **RULE**:
 When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7fb133d1`: test(evaluator): make the non-curl Railway test exercise the curl guard it was written for [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7587e3a2`: evaluator): preserve literal executable bindings across pipelines [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/evaluator.rs`.
@@ -2707,45 +3341,38 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// The original-payload re-check runs only for an executing `curl`, not for
-    /// any word that contains the four letters. Here the Railway terms sit in a
-    /// masked `grep -e` pattern or `echo` text, and the only visible `curl` is in
-    /// a file name, so the re-check must stay off.
-    ///
-    /// This test used to send `curlgrep -H ... --data-binary ...`. Only `curl`'s
-    /// own header and body flags are masked as data, so that command's payload
-    /// reaches the pack unmasked, and the pack denies it by design. The next
-    /// test pins that.
-        let denied: Vec<&str> = [
-            "grep -e 'projectDelete with RAILWAY_API_TOKEN' curl_examples.txt",
-            "grep -e 'projectDelete with RAILWAY_API_TOKEN' ./mycurl.log",
-            "echo 'projectDelete with RAILWAY_API_TOKEN belongs in docs' > curl-notes.md",
-        ]
-        .into_iter()
-        .filter(|command| !evaluate_with_pack_ids(command, &["platform.railway"]).is_allowed())
-        .collect();
+#[derive(Debug)]
+struct ProvenPosixPipelineView {
+    command: String,
+    /// Original and reconstructed argv0 ranges, ordered by source position.
+    replacements: Vec<(std::ops::Range<usize>, std::ops::Range<usize>)>,
+}
 
-        assert!(
-            denied.is_empty(),
-            "a non-curl word containing `curl` must not activate Railway API inspection: {denied:?}"
-        );
-    }
-
-    /// Railway API mutations are ca
+/// Resolve proven executable words without separating a pipeline's endpoints
+/// (#680). The deny-only assignment model can enumerate possible values, but
+/// cannot discharge the original dynamic-executable finding. Its segment mask
+/// is also unsuitable here: evaluating a consumer alone loses the source on
+/// its stdin. This view changes only argv0 and evaluates the complete source.
+///
+/// Root-level assignments supply scope evidence; the shared strict binding
+/// proof supplies value and expansion evidence. Each stage inherits bindings
+/// at pipeline entry, not assignments or mutations in a sibling stage. Only a
+/// literal-assignment prefix can lift a denial: other shell commands keep the
+/// existing deny-only model. In particular, a stage assignment never becomes a
+/// parent binding, including after `|&` or a comment continuing a pipe. Batch
+/// the replacements into one bounded recursive evaluation.
+#[allow(clippy::too_many_lines)]
+fn proven_posix_p
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let result = evaluate_with_pack_ids(
-            r#"curlgrep -H "Authorization: Bearer $RAILWAY_API_TOKEN" --data-binary '{"query":"mutation { projectDelete(id:\"p\") }"}'"#,
-            &["platform.railway"],
-            result.is_allowed(),
-            "non-curl command names should not activate Railway API inspection"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7fb133d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7587e3a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T23:19:40.006Z",
+  "timestamp": "2026-11-30T16:16:30.988Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T23:19:40.006Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T16:16:30.988Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `34874b56`  
+> **Source Version**: `1db6fb2d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:19:05.398Z  
+> **Timestamp**: 2026-11-30T16:16:25.076Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:19:05.393Z  
+> **Harvest Timestamp**: 2026-11-30T16:16:25.070Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12296 stars
+- **Stars / Engagement**: 12299 stars
 
 ---
 
@@ -1843,214 +1843,835 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `34874b56` (2026-11-28)
-**Commit Message**: [BugFix] Check the memory limit when the BE folds a constant expression (#84864)
+### Incident Patch 1: `1060b369` (2026-11-30)
+**Commit Message**: [BugFix] Fix IO reads stalling on the StarOSWorker shard lock (#84944)
 
-Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
-Co-authored-by: Ethan Wang <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Kevin Cai <[REDACTED_EMAIL]>
+Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
 
-**File**: `be/src/exec/pipeline/set/union_const_source_operator.cpp` (modified, +5/-0)
+**File**: `be/src/compute_env/staros/staros_worker.cpp` (modified, +115/-92)
 ```diff
-@@ -16,6 +16,7 @@
+@@ -18,6 +18,8 @@
+ #include <google/protobuf/util/message_differencer.h>
+ #include <starlet.h>
  
- #include "column/column_helper.h"
- #include "exprs/expr_executor.h"
-+#include "runtime/current_thread.h"
- #include "runtime/runtime_state.h"
- 
- namespace starrocks::pipeline {
-@@ -28,6 +29,9 @@ StatusOr<ChunkPtr> UnionConstSourceOperator::pull_chunk(starrocks::RuntimeState*
-     size_t rows_count = std::min(static_cast<size_t>(state->chunk_size()), _rows_total - _next_processed_row_index);
-     size_t columns_count = _dst_slots.size();
- 
-+    // The driver's exception guard does not check the memory limit: the constants (e.g. SPACE(n)) are evaluated, and
-+    // copied into the chunk (move_column unfolds a constant, append copies it again), under it here.
-+    TRY_CATCH_ALLOC_SCOPE_START();
-     for (size_t col_i = 0; col_i < columns_count; col_i++) {
-         const auto* dst_slot = _dst_slots[col_i];
- 
-@@ -49,6 +53,7 @@ StatusOr<ChunkPtr> UnionConstSourceOperator::pull_chunk(starrocks::RuntimeState*
- 
-         chunk->append_column(std::move(dst_column), dst_slot->id());
-     }
-+    TRY_CATCH_ALLOC_SCOPE_END()
- 
-     _next_processed_row_index += rows_count;
- 
-```
-
-**File**: `be/src/exprs/expr.cpp` (modified, +12/-2)
-```diff
-@@ -43,6 +43,7 @@
- 
- #include "base/failpoint/fail_point.h"
- #include "exprs/expr_context.h"
-+#include "runtime/current_thread.h"
- 
- #pragma clang diagnostic push
- #pragma ide diagnostic ignored "EndlessLoop"
-@@ -361,8 +362,17 @@ StatusOr<ColumnPtr> Expr::evaluate_const(ExprContext* context) {
-     }
- 
-     // prevent _constant_column from being assigned by multiple threads in pipeline engine.
--    std::call_once(_constant_column_evaluate_once,
--                   [this, context] { this->_constant_column = context->evaluate(this, nullptr); });
-+    std::call_once(_constant_column_evaluate_once, [this, context] {
-+        // Constants are folded from prepare / open paths (scan conjuncts, function prepare) that run outside every
-+        // TRY_CATCH_ALLOC_SCOPE, where the memory hook does not check the query / process limit.
-+        Status st = [&]() -> Status {
-+            TRY_CATCH_BAD_ALLOC(this->_constant_column = context->evaluate(this, nullptr));
-+            return Status::OK();
-+        }();
-+        if (!st.ok()) {
-+            this->_constant_column = std::move(st);
-+        }
-+    });
-     return _constant_column;
++#include <algorithm>
++
+ #include "base/concurrency/await.h"
+ #include "base/container/lru_cache.h"
+ #include "base/crypto/sha.h"
+@@ -70,9 +72,7 @@ static size_t fs_cache_capacity(int32_t filesystems) {
  }
  
-```
-
-**File**: `be/src/exprs/in_const_predicate.hpp` (modified, +8/-2)
-```diff
-@@ -26,6 +26,7 @@
- #include "exprs/literal.h"
- #include "exprs/predicate.h"
- #include "gutil/strings/substitute.h"
-+#include "runtime/current_thread.h"
- #include "types/type_descriptor.h"
+ StarOSWorker::StarOSWorker(TableMetricsManager* table_metrics_mgr)
+-        : _mtx(),
+-          _cache_mtx(),
+-          _shards(),
++        : _cache_mtx(),
+           _borrowed_cache(new_lru_cache(kBorrowedShardInfoCacheCapacity)),
+           _fs_cache(new_lru_cache(fs_cache_capacity(config::starlet_filesystem_instance_cache_capacity))),
+           _table_metrics_mgr(table_metrics_mgr) {}
+@@ -97,25 +97,42 @@ std::optional<uint64_t> StarOSWorker::get_table_id(const ShardInfo& shard) {
+     return table_id;
+ }
  
- namespace starrocks {
-@@ -142,6 +143,9 @@ class VectorizedInConstPredicate final : public Predicate {
-             }
- 
-             bool use_array = is_use_array();
-+            // open() runs outside the operators' allocation-check scope, so the values (a value can be large, e.g.
-+            // SPACE(n)) are evaluated and the set is built under the memory limit here
-+            TRY_CATCH_ALLOC_SCOPE_START();
-             for (int i = 1; i < _children.size(); ++i) {
-                 if ((_children[0]->type().is_string_type() && _children[i]->type().is_string_type()) ||
-                     (_children[0]->type().type == _children[i]->type().type) ||
-@@ -186,6 +190,7 @@ class VectorizedInConstPredicate final : public Predicate {
-                     _hash_set.emplace(viewer.value(0));
-                 }
-             }
-+            TRY_CATCH_ALLOC_SCOPE_END()
-         }
-         return Status::OK();
++void StarOSWorker::update_shard_count(int64_t delta) {
++    std::lock_guard l(_shard_count_mtx);
++    const int64_t count = _shard_count.fetch_add(delta, std::memory_order_relaxed) + delta;
++    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(count);
++}
++
+ absl::Status StarOSWorker::add_shard(const ShardInfo& shard) {
+-    std::unique_lock l(_mtx);
+-    auto it = _shards.find(shard.id);
+-    if (it != _shards.end() && it->second.shard_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
+-        it->second.shard_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
+-        auto st = invalidate_fs(it->second.shard_info);
+-        if (!st.ok()) {
+-            return st;
+-        }
++    // Copied before taking the lock, so the lock only covers the map update.
++    ShardInfoDetails details(shard);
++    absl::Status st;
++    const bool inserted = _shards.lazy_emplace_l(
++            shard.id,
++            [&](ShardInfoDetails& existing) {
++                const auto& old_info = existing.shard_info;
++                if (old_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
++                    old_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
++                    st = invalidate_fs(old_info);
++                    if (!st.ok()) {
++                        return;
++                    }
++                }
++                existing = std::move(details);
++            },
++            [&](const auto& construct) {
++                construct(shard.id, std::move(details));
++                update_shard_count(1);
++            });
++    if (!st.ok()) {
++        return st;
      }
-@@ -454,8 +459,9 @@ class VectorizedInConstPredicateGeneric final : public Predicate {
-             _const_input.resize(_children.size());
-             for (auto i = 0; i < _children.size(); ++i) {
-                 if (_children[i]->is_constant()) {
--                    // _const_input[i] maybe not be of ConstColumn
--                    ASSIGN_OR_RETURN(_const_input[i], _children[i]->evaluate_checked(context, nullptr));
-+                    // _const_input[i] maybe not be of ConstColumn; evaluated under the memory limit as above
-+                    TRY_CATCH_BAD_ALLOC(
-+                            ASSIGN_OR_RETURN(_const_input[i], _children[i]->evaluate_checked(context, nullptr)));
-                 } else {
-                     _const_input[i] = nullptr;
-                 }
+-    auto ret = _shards.insert_or_assign(shard.id, ShardInfoDetails(shard));
+-    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
+-    l.unlock();
+     {
+         // The owner's copy supersedes any borrowed one.
+         std::lock_guard bl(_borrowed_mtx);
+         _borrowed_cache->erase(CacheKey(borrowed_cache_key(shard.id)));
+     }
+-    if (ret.second) {
++    if (inserted) {
+         if (_table_metrics_mgr != nullptr) {
+             if (auto table_id = get_table_id(shard); table_id.has_value()) {
+                 _table_metrics_mgr->register_table(*table_id);
+@@ -147,27 +164,29 @@ absl::Status StarOSWorker::invalidate_fs(const ShardInfo& info) {
+ }
+ 
+ absl::Status StarOSWorker::remove_shard(const ShardId id) {
+-    std::unique_lock l(_mtx);
+-    auto iter = _shards.find(id);
+-    if (iter != _shards.end()) {
+-        if (_table_metrics_mgr != nullptr) {
+-            if (auto table_id = get_table_id(iter->second.shard_info); table_id.has_value()) {
+-                _table_metrics_mgr->unregister_table(*table_id);
++    std::optional<uint64_t> table_id;
++    // The table id is read under the same lock as the erase, so it is the removed entry's.
++    if (!_shards.erase_if_locked(id, [&](const ShardInfoDetails& details) {
++            if (_table_metrics_mgr != nullptr) {
++                table_id = get_table_id(details.shard_info);
+             }
+-        }
+-        _shards.erase(iter);
+-        StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
++            return true;
++        })) {
++        return absl::OkStatus();
++    }
++    update_shard_count(-1);
++    if (table_id.has_value()) {
++        _table_metrics_mgr->unregister_table(*table_id);
+     }
+     return absl::OkStatus();
+ }
+ 
+ absl::StatusOr<staros::starlet::ShardInfo> StarOSWorker::get_shard_info(ShardId id) const {
+-    std::shared_lock l(_mtx);
+-    auto it = _shards.find(id);
+-    if (it == _shards.end()) {
++    ShardInfo info;
++    if (!_shards.if_contains(id, [&](const ShardInfoDetails& details) { info = details.shard_info; })) {
+         return absl::NotFoundError(fmt::format("failed to get shardinfo {}", id));
+     }
+-    return it->second.shard_info;
++    return info;
+ }
+ 
+ absl::StatusOr<staros::starlet::ShardInfo> StarOSWorker::retrieve_shard_info(ShardId id) {
+@@ -195,14 +214,9 @@ static bool same_storage(const staros::starlet::ShardInfo& a, const staros::star
+ 
+ absl::StatusOr<std::string> StarOSWorker::export_shard_info(Sh
 ```
 
-**File**: `be/test/exprs/expr_test.cpp` (modified, +66/-0)
+**File**: `be/src/compute_env/staros/staros_worker.h` (modified, +48/-4)
 ```diff
-@@ -18,7 +18,10 @@
+@@ -18,6 +18,7 @@
  
- #include "column/column_helper.h"
- #include "common/object_pool.h"
-+#include "exprs/column_ref.h"
- #include "exprs/expr_context.h"
-+#include "exprs/in_const_predicate.hpp"
-+#include "runtime/current_thread.h"
- #include "runtime/runtime_state.h"
+ #include <starlet.h>
  
- namespace starrocks {
-@@ -50,6 +53,25 @@ class SimpleExpr final : public Expr {
-     bool _is_constant = true;
- };
++#include <atomic>
+ #include <functional>
+ #include <memory>
+ #include <mutex>
+@@ -31,6 +32,8 @@
  
-+// Throws like an allocation the memory hook refuses, and records whether the memory limit was being checked.
-+class BadAllocExpr final : public Expr {
-+public:
-+    explicit BadAllocExpr(TypeDescriptor type) : Expr(std::move(type)) {}
+ #include "absl/status/status.h"
+ #include "absl/status/statusor.h"
++#include "base/hash/hash.h"
++#include "base/phmap/phmap.h"
+ #include "base/time/time.h"
+ #include "fslib/configuration.h"
+ #include "fslib/file_system.h"
+@@ -68,6 +71,7 @@ class StarOSWorker : public staros::starlet::Worker {
+     // get shard info directly from local cache, if the shard is assigned to this worker
+     absl::StatusOr<ShardInfo> get_shard_info(ShardId id) const override;
+ 
++    // Walk one submap at a time: a shard added or removed meanwhile may or may not be in the result.
+     std::vector<ShardInfo> shards() const override;
+ 
+     std::vector<ShardId> shard_ids() const;
+@@ -113,6 +117,42 @@ class StarOSWorker : public staros::starlet::Worker {
+         ShardInfoDetails(ShardInfo info) : shard_info(std::move(info)) {}
+     };
+ 
++    // The owned shards, sized for 100K to `kMaxExpectedShards` per worker. Each of the 2^kShardMapSubmapBits
++    // submaps has its own lock, so lookups, walks and rehashes contend only within one submap.
++    // - Ids are hashed with `StdHash`: phmap here does not mix hashes, and unmixed ids crowd a few submaps.
++    // - Only the locked API is used. phmap's `erase_if` is not: it steps into the next submap unlocked.
++    // - `fs_cache_key` is read under the shared lock and changed under the unique one.
++    static constexpr size_t kMaxExpectedShards = 10'000'000;
++    static constexpr size_t kShardMapSubmapBits = 10;
++    // A submap of about 10K shards rehashes in a few ms; one of about 80K stalled lookups for over 20 ms.
++    static constexpr size_t kMaxShardsPerSubmap = 16 * 1024;
++    static_assert((kMaxExpectedShards >> kShardMapSubmapBits) <= kMaxShardsPerSubmap,
++                  "too few submaps for the expected number of shards");
++    using ShardMapBase =
++            phmap::parallel_flat_hash_map<ShardId, ShardInfoDetails, StdHash<ShardId>, phmap::EqualTo<ShardId>,
++                                          phmap::Allocator<std::pair<const ShardId, ShardInfoDetails>>,
++                                          kShardMapSubmapBits, std::shared_mutex>;
++    class ShardMap : public ShardMapBase {
++    public:
++        // Erases |id| if |pred| accepts its value; the lookup, |pred| and the erase hold one submap lock.
++        template <class Pred>
++        bool erase_if_locked(ShardId id, Pred&& pred) {
++            bool erased = false;
++            const size_t hashval = this->hash(id);
++            this->with_submap_m(ShardMapBase::subidx(hashval), [&](auto& set) {
++                auto it = set.find(id, hashval);
++                if (it != set.end() && pred(std::as_const(it->second))) {
++                    set._erase(it);
++                    erased = true;
++                }
++            });
++            return erased;
++        }
++    };
 +
-+    Expr* clone(ObjectPool* pool) const override { return pool->add(new BadAllocExpr(*this)); }
++    // Adds |delta| to `_shard_count` and publishes the result to `staros_shard_count`.
++    void update_shard_count(int64_t delta);
 +
-+    StatusOr<ColumnPtr> evaluate_checked(ExprContext*, Chunk*) override {
-+        ++evaluate_calls;
-+        limit_checked = CurrentThread::is_catched();
-+        throw std::bad_alloc();
+     // A value of `_borrowed_cache`. Never changed once inserted: a change inserts a new value.
+     struct BorrowedShardInfo {
+         ShardInfo shard_info;
+@@ -160,6 +200,8 @@ class StarOSWorker : public staros::starlet::Worker {
+     }
+     std::optional<uint64_t> get_table_id(const ShardInfo& shard_info);
+ 
++    // From a borrowed shard info if one is kept, otherwise from starmgr.
++    absl::StatusOr<std::shared_ptr<FileSystem>> get_unowned_shard_filesystem(ShardId id, const Configuration& conf);
+     absl::StatusOr<std::shared_ptr<FileSystem>> build_filesystem_on_demand(ShardId id, const Configuration& conf);
+     std::optional<BorrowedShardInfo> get_borrowed_shard_info(ShardId id) const;
+     std::optional<std::shared_ptr<FileSystem>> get_borrowed_shard_filesystem(ShardId id, const Configuration& conf);
+@@ -190,13 +232,15 @@ class StarOSWorker : public staros::starlet::Worker {
+             const std::string& key);
+ 
+ private:
+-    mutable std::shared_mutex _mtx;
++    ShardMap _shards;
++    // Owned shard count, as `_shards.size()` reads the submaps unlocked. Increased under the inserting
++    // submap's lock, so it never drops below the real count; `_shard_count_mtx` keeps the gauge in step.
++    std::atomic<int64_t> _shard_count{0};
++    std::mutex _shard_count_mtx;
+     std::shared_mutex _cache_mtx;
+-    std::mutex _fs_cache_key_reset_mtx; // Protects fs_cache_key reset operations
+-    std::unordered_map<ShardId, ShardInfoDetails> _shards;
+     // Shards this worker does not own, see `borrow_shard_info` and `retrieve_shard_info`. The cache is
+     // thread-safe on its own; `_borrowed_mtx` orders the writes to it against each other and against
+-    // `add_shard`. Never taken inside `_mtx`; `keep_borrowed_shard_info` takes `_mtx` inside it.
++    // `add_shard`. Never taken inside a submap lock; `keep_borrowed_shard_info` takes one inside it.
+     mutable std::mu
+```
+
+**File**: `be/test/compute_env/staros/staros_worker_test.cpp` (modified, +259/-0)
+```diff
+@@ -28,11 +28,15 @@
+ #include <shard.pb.h>
+ 
+ #include <algorithm>
++#include <atomic>
++#include <chrono>
+ #include <condition_variable>
+ #include <functional>
+ #include <iterator>
+ #include <limits>
+ #include <mutex>
++#include <random>
++#include <set>
+ #include <string>
+ #include <thread>
+ #include <utility>
+@@ -280,6 +284,38 @@ TEST_F(StarOSWorkerTest, TableMetricsPreserveTableShardReferenceCounts) {
+     EXPECT_EQ(0, sink.count(google::GLOG_WARNING, "tableId"));
+ }
+ 
++// erase_if_locked erases a shard only when it is present and the predicate accepts it, and the predicate
++// sees the entry that is erased.
++TEST_F(StarOSWorkerTest, shard_map_erase_if_locked_erases_the_entry_it_checks) {
++    StarOSWorker::ShardMap shards;
++    StarOSWorker::ShardInfo info;
++    info.id = 7;
++    info.properties.emplace("tableId", "42");
++    shards.try_emplace(info.id, info);
++
++    int calls = 0;
++    EXPECT_FALSE(shards.erase_if_locked(8, [&](const auto&) {
++        calls++;
++        return true;
++    }));
++    EXPECT_EQ(0, calls);
++    EXPECT_FALSE(shards.erase_if_locked(7, [&](const auto&) {
++        calls++;
++        return false;
++    }));
++    EXPECT_EQ(1, calls);
++    EXPECT_TRUE(shards.contains(7));
++
++    std::string table_id;
++    EXPECT_TRUE(shards.erase_if_locked(7, [&](const auto& details) {
++        table_id = details.shard_info.properties.at("tableId");
++        return true;
++    }));
++    EXPECT_EQ("42", table_id);
++    EXPECT_FALSE(shards.contains(7));
++    EXPECT_TRUE(shards.empty());
++}
++
+ TEST_F(StarOSWorkerTest, test_fs_cache) {
+     staros::starlet::fslib::register_builtin_filesystems();
+     staros::starlet::ShardInfo shard_info;
+@@ -455,6 +491,229 @@ static StarOSWorker::ShardInfo make_s3_shard_info(StarOSWorker::ShardId id, cons
+     return info;
+ }
+ 
++static std::set<StarOSWorker::ShardId> owned_shard_ids(const StarOSWorker& worker) {
++    auto ids = worker.shard_ids();
++    std::set<StarOSWorker::ShardId> id_set(ids.begin(), ids.end());
++    EXPECT_EQ(ids.size(), id_set.size()) << "a shard id is listed twice";
++    return id_set;
++}
++
++// Every id pattern a worker may own, dense, strided or near the end of the id space, stays reachable
++// through a lookup and through each walk over all the owned shards.
++TEST_F(StarOSWorkerTest, owned_shards_are_reachable_for_every_id_pattern) {
++    using ShardId = StarOSWorker::ShardId;
++    StarOSWorker worker;
++    auto& shard_count_metric = StarOSWorkerMetrics::instance()->staros_shard_count;
++    std::set<ShardId> expected;
++    for (ShardId i = 0; i < 1000; i++) {
++        expected.insert(10000 + i);
++        expected.insert((i + 1) << 7);
++        expected.insert((i + 1) << 20);
++        expected.insert(std::numeric_limits<ShardId>::max() - i);
++    }
++    for (auto id : expected) {
++        StarOSWorker::ShardInfo info;
++        info.id = id;
++        info.hash_code = static_cast<int>(id % 1000);
++        ASSERT_TRUE(worker.add_shard(info).ok());
 +    }
 +
-+    bool is_constant() const override { return true; }
++    auto expect_owned = [&](const std::set<ShardId>& ids) {
++        EXPECT_EQ(ids.size(), shard_count_metric.value());
++        for (auto id : ids) {
++            auto info = worker.get_shard_info(id);
++            ASSERT_TRUE(info.ok()) << id;
++            EXPECT_EQ(id, info->id);
++            EXPECT_EQ(static_cast<int>(id % 1000), info->hash_code);
++        }
++        EXPECT_EQ(ids, owned_shard_ids(worker));
++        std::set<ShardId> from_infos;
++        for (const auto& info : worker.shards()) {
++            from_infos.insert(info.id);
++        }
++        EXPECT_EQ(ids, from_infos);
++        auto worker_info = worker.worker_info();
++        ASSERT_TRUE(worker_info.ok());
++        EXPECT_EQ(ids, worker_info->shards);
++    };
++    expect_owned(expected);
 +
-+    int evaluate_calls = 0;
-+    bool limit_checked = false;
-+};
++    std::set<ShardId> removed;
++    bool remove = false;
++    for (auto it = expected.begin(); it != expected.end();) {
++        remove = !remove;
++        if (remove) {
++            ASSERT_TRUE(worker.remove_shard(*it).ok());
++            removed.insert(*it);
++            it = expected.erase(it);
++        } else {
++            ++it;
++        }
++    }
++    expect_owned(expected);
++    for (auto id : removed) {
++        EXPECT_TRUE(absl::IsNotFound(worker.get_shard_info(id).status())) << id;
++    }
++}
 +
- } // namespace
++// The ids a worker owns can share a stride. Such shards must still spread over all the submaps, or
++// their lookups contend on one lock again and a submap outgrows `kMaxShardsPerSubmap` before the worker
++// reaches `kMaxExpectedShards`.
++TEST_F(StarOSWorkerTest, strided_shard_ids_spread_over_the_submaps) {
++    using ShardId = StarOSWorker::ShardId;
++    constexpr size_t kSubmaps = size_t{1} << StarOSWorker::kShardMapSubmapBits;
++    constexpr size_t kShardsPerSubmap = 64;
++    for (int shift : {0, 7, 20, 32}) {
++        StarOSWorker worker;
++        for (ShardId i = 0; i < kSubmaps * kShardsPerSubmap; i++) {
++            StarOSWorker::ShardInfo info;
++            info.id = 1 + (i << shift);
++            ASSERT_TRUE(worker.add_shard(info).ok
+```
+
+---
+
+### Incident Patch 2: `895ab777` (2026-11-30)
+**Commit Message**: [BugFix] Honor the TimeUnit in Locker try-lock methods (#84970)
+
+Signed-off-by: trueeyu <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/common/util/concurrent/lock/Locker.java` (modified, +16/-3)
+```diff
+@@ -169,13 +169,25 @@ private boolean checkExistenceInLock(Database database, long tableId, LockType l
+         }
+     }
  
- TEST(ExprTest, CopyDeepCopiesChildren) {
-@@ -111,4 +133,48 @@ TEST(ExprTest, EvaluateConstCachesResult) {
-     EXPECT_EQ(first.value().get(), second.value().get());
++    /**
++     * Convert a (timeout, unit) pair into the millisecond timeout {@link LockManager#lock} expects.
++     * A positive timeout never rounds down to 0, which {@link LockManager} reads as "wait forever";
++     * 0 and negative values are passed through unchanged so their existing meaning is kept.
++     */
++    private static long toLockTimeoutMs(long timeout, TimeUnit unit) {
++        if (timeout <= 0) {
++            return timeout;
++        }
++        return Math.max(1L, unit.toMillis(timeout));
++    }
++
+     /**
+      * Try to acquire the database lock of the given type through {@link LockManager} within the timeout.
+      */
+     public boolean tryLockDatabase(Long dbId, LockType lockType, long timeout, TimeUnit unit) {
+         Preconditions.checkState(dbId != null);
+         try {
+-            lock(dbId, lockType, timeout);
++            lock(dbId, lockType, toLockTimeoutMs(timeout, unit));
+             return true;
+         } catch (LockTimeoutException e) {
+             return false;
+@@ -288,13 +300,14 @@ public boolean tryLockTablesWithIntensiveDbLock(Long dbId, List<Long> tableList,
+         boolean dbLockHeld = false;
+         List<Long> ridLockedList = new ArrayList<>();
+         boolean success = false;
++        long timeoutMs = toLockTimeoutMs(timeout, unit);
+         try {
+-            this.lock(dbId, intentionType, timeout);
++            this.lock(dbId, intentionType, timeoutMs);
+             dbLockHeld = true;
+ 
+             Collections.sort(tableListClone);
+             for (Long rid : tableListClone) {
+-                this.lock(rid, lockType, timeout);
++                this.lock(rid, lockType, timeoutMs);
+                 ridLockedList.add(rid);
+             }
+             success = true;
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/metric/MaterializedViewMetricsEntity.java` (modified, +3/-3)
+```diff
+@@ -233,7 +233,7 @@ public Long getValue() {
+                 MaterializedView mv = (MaterializedView) table;
+                 Locker locker = new Locker();
+                 if (!locker.tryLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()),
+-                        LockType.READ, 1, TimeUnit.SECONDS)) {
++                        LockType.READ, 1, TimeUnit.MILLISECONDS)) {
+                     return 0L;
+                 }
+                 try {
+@@ -261,7 +261,7 @@ public Long getValue() {
+                 MaterializedView mv = (MaterializedView) table;
+                 Locker locker = new Locker();
+                 if (!locker.tryLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()),
+-                        LockType.READ, 1, TimeUnit.SECONDS)) {
++                        LockType.READ, 1, TimeUnit.MILLISECONDS)) {
+                     return 0L;
+                 }
+                 try {
+@@ -314,7 +314,7 @@ public Integer getValue() {
+ 
+                 Locker locker = new Locker();
+                 if (!locker.tryLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()),
+-                        LockType.READ, 1, TimeUnit.SECONDS)) {
++                        LockType.READ, 1, TimeUnit.MILLISECONDS)) {
+                     return 0;
+                 }
+                 try {
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/common/lock/LockerTryLockTimeUnitTest.java` (added, +146/-0)
+```diff
+@@ -0,0 +1,146 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++package com.starrocks.common.lock;
++
++import com.google.common.collect.ImmutableList;
++import com.starrocks.common.util.concurrent.lock.LockManager;
++import com.starrocks.common.util.concurrent.lock.LockType;
++import com.starrocks.common.util.concurrent.lock.Locker;
++import com.starrocks.server.GlobalStateMgr;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.Assertions;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++
++import java.util.concurrent.Callable;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++import java.util.concurrent.Future;
++import java.util.concurrent.TimeUnit;
++
++/**
++ * The try-lock methods of {@link Locker} take a (timeout, unit) pair. The unit used to be dropped and the
++ * timeout read as milliseconds, so {@code tryLock(..., 1, TimeUnit.SECONDS)} gave up after 1 ms and failed
++ * whenever any other thread happened to hold a conflicting lock for a moment.
++ */
++public class LockerTryLockTimeUnitTest {
++    private static final long DB_ID = 2_000_001L;
++    private static final long TABLE_ID = 2_000_002L;
++
++    private ExecutorService other;
++
++    @BeforeEach
++    public void setUp() {
++        GlobalStateMgr.getCurrentState().setLockManager(new LockManager());
++        // The lock owner is the thread, so the contender must run on another one.
++        other = Executors.newSingleThreadExecutor(r -> {
++            Thread t = new Thread(r, "locker-time-unit-contender");
++            t.setDaemon(true);
++            return t;
++        });
++    }
++
++    @AfterEach
++    public void tearDown() {
++        other.shutdownNow();
++        GlobalStateMgr.getCurrentState().setLockManager(new LockManager());
++    }
++
++    @Test
++    public void tryLockTableWaitsForTheGivenSeconds() throws Exception {
++        Locker holder = new Locker();
++        holder.lockTablesWithIntensiveDbLock(DB_ID, ImmutableList.of(TABLE_ID), LockType.READ);
++        try {
++            long start = System.nanoTime();
++            boolean locked = runOnOtherThread(() -> {
++                Locker locker = new Locker();
++                boolean ok = locker.tryLockTableWithIntensiveDbLock(DB_ID, TABLE_ID, LockType.WRITE,
++                        1, TimeUnit.SECONDS);
++                if (ok) {
++                    locker.unLockTableWithIntensiveDbLock(DB_ID, TABLE_ID, LockType.WRITE);
++                }
++                return ok;
++            });
++            long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
++            Assertions.assertFalse(locked, "WRITE must not be granted while READ is held");
++            Assertions.assertTrue(elapsedMs >= 900, "a 1 second try-lock gave up after " + elapsedMs + " ms");
++        } finally {
++            holder.unLockTablesWithIntensiveDbLock(DB_ID, ImmutableList.of(TABLE_ID), LockType.READ);
++        }
++    }
++
++    @Test
++    public void tryLockTableIsGrantedWhenTheHolderReleasesWithinTheTimeout() throws Exception {
++        Locker holder = new Locker();
++        holder.lockTablesWithIntensiveDbLock(DB_ID, ImmutableList.of(TABLE_ID), LockType.READ);
++        Future<Boolean> contender;
++        try {
++            contender = other.submit(() -> {
++                Locker locker = new Locker();
++                boolean ok = locker.tryLockTableWithIntensiveDbLock(DB_ID, TABLE_ID, LockType.WRITE,
++                        30, TimeUnit.SECONDS);
++                if (ok) {
++                    locker.unLockTableWithIntensiveDbLock(DB_ID, TABLE_ID, LockType.WRITE);
++                }
++                return ok;
++            });
++            // Long enough that a timeout read as 30 ms would already have expired.
++            Thread.sleep(200);
++        } finally {
++            holder.unLockTablesWithIntensiveDbLock(DB_ID, ImmutableList.of(TABLE_ID), LockType.READ);
++        }
++        Assertions.assertTrue(contender.get(30, TimeUnit.SECONDS),
++                "WRITE must be granted once READ is released inside the 30 second timeout");
++    }
++
++    @Test
++    public void tryLockDatabaseWaitsForTheGivenSeconds() throws Exception {
++        Locker holder = new Locker();
++        holder.lockDatabase(DB_ID, LockType.READ);
++        try {
++            long start = System.nanoTime();
++            boolean locked = runOnOtherThread(() -> {
++          
+```
+
+---
+
+### Incident Patch 3: `fc61cde5` (2026-11-30)
+**Commit Message**: [BugFix] Do not cache a Parquet offset index whose read failed (#84830)
+
+Co-authored-by: stdpain <[REDACTED_EMAIL]>
+Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `be/src/formats/parquet/scalar_column_reader.cpp` (modified, +21/-0)
+```diff
+@@ -106,6 +106,10 @@ void RawColumnReader::collect_column_io_range(std::vector<SharedBufferedInputStr
  }
  
-+// Folding a constant checks the memory limit and turns a refused allocation into an error.
-+TEST(ExprTest, EvaluateConstChecksMemoryLimit) {
-+    BadAllocExpr expr{TYPE_INT_DESC};
-+    RuntimeState state;
-+    ExprContext context(&expr);
-+    ASSERT_TRUE(context.prepare(&state).ok());
-+    ASSERT_TRUE(context.open(&state).ok());
+ void RawColumnReader::select_offset_index(const SparseRange<uint64_t>& range, const uint64_t rg_first_row) {
++    if (_offset_index_unusable) {
++        // Read every page through the plain reader, which follows the page headers.
++        return;
++    }
+     if (_offset_index_ctx == nullptr) {
+         if (!get_chunk_metadata()->__isset.offset_index_offset) {
+             return;
+@@ -117,6 +121,10 @@ void RawColumnReader::select_offset_index(const SparseRange<uint64_t>& range, co
+     }
+     size_t page_num = _offset_index_ctx->offset_index.page_locations.size();
+     size_t range_size = range.size();
++    if (page_num == 0 || range_size == 0) {
++        // Nothing to map the range onto; keep reading every page through the plain reader.
++        return;
++    }
+ 
+     size_t range_idx = 0;
+     Range<uint64_t> r = range[range_idx++];
+@@ -316,6 +324,19 @@ StatusOr<bool> RawColumnReader::_page_index_zone_map_filter(const std::vector<co
+ 
+     const size_t page_num = column_index.min_values.size();
+     const std::vector<bool> null_pages = column_index.null_pages;
++    // The loops below index all of these by page. A file whose ColumnIndex and OffsetIndex disagree on the
++    // page count cannot be pruned safely, so read it without page filtering. Neither index can be trusted
++    // then, so keep the OffsetIndex out of the read path too (see select_offset_index()).
++    if (offset_index->page_locations.size() != page_num) {
++        _offset_index_unusable = true;
++    }
++    if (page_num == 0 || offset_index->page_locations.size() != page_num || null_pages.size() != page_num ||
++        column_index.max_values.size() != page_num) {
++        LOG(INFO) << "Skip page index filtering, inconsistent page index: column index pages " << page_num
++                  << ", max values " << column_index.max_values.size() << ", null pages " << null_pages.size()
++                  << ", offset index pages " << offset_index->page_locations.size();
++        return false;
++    }
+ 
+     MutableColumnPtr min_column = ColumnHelper::create_column(col_type, true);
+     MutableColumnPtr max_column = ColumnHelper::create_column(col_type, true);
+```
+
+**File**: `be/src/formats/parquet/scalar_column_reader.h` (modified, +15/-8)
+```diff
+@@ -90,8 +90,12 @@ class RawColumnReader : public ColumnReader {
+ 
+     StatusOr<tparquet::OffsetIndex*> get_offset_index(const uint64_t rg_first_row) override {
+         if (_offset_index_ctx == nullptr) {
+-            _offset_index_ctx = std::make_unique<ColumnOffsetIndexCtx>();
+-            _offset_index_ctx->rg_first_row = rg_first_row;
++            // Build the context aside and publish it only after the offset index has been read and parsed.
++            // Page index filtering is optional, so callers swallow a failure here; a context published
++            // before a failed read would leave an empty OffsetIndex behind, and the next caller would index
++            // its page_locations with the page count of the ColumnIndex.
++            auto ctx = std::make_unique<ColumnOffsetIndexCtx>();
++            ctx->rg_first_row = rg_first_row;
+             int64_t offset_index_offset = get_chunk_metadata()->offset_index_offset;
+             uint32_t offset_index_length = get_chunk_metadata()->offset_index_length;
+             std::vector<uint8_t> offset_index_data;
+@@ -111,13 +115,12 @@ class RawColumnReader : public ColumnReader {
+                                                 offset_index_data.data(), offset_index_length, &plaintext));
+                 auto plaintext_len = static_cast<uint32_t>(plaintext.size());
+                 RETURN_IF_ERROR(deserialize_thrift_msg(reinterpret_cast<const uint8_t*>(plaintext.data()),
+-                                                       &plaintext_len, TProtocolType::COMPACT,
+-                                                       &_offset_index_ctx->offset_index));
+-                return &_offset_index_ctx->offset_index;
++                                                       &plaintext_len, TProtocolType::COMPACT, &ctx->offset_index));
++            } else {
++                RETURN_IF_ERROR(deserialize_thrift_msg(offset_index_data.data(), &offset_index_length,
++                                                       TProtocolType::COMPACT, &ctx->offset_index));
+             }
+-
+-            RETURN_IF_ERROR(deserialize_thrift_msg(offset_index_data.data(), &offset_index_length,
+-                                                   TProtocolType::COMPACT, &_offset_index_ctx->offset_index));
++            _offset_index_ctx = std::move(ctx);
+         }
+         return &_offset_index_ctx->offset_index;
+     }
+@@ -174,6 +177,10 @@ class RawColumnReader : public ColumnReader {
+ 
+     const tparquet::ColumnChunk* _chunk_metadata = nullptr;
+     std::unique_ptr<ColumnOffsetIndexCtx> _offset_index_ctx;
++    // Set when the OffsetIndex disagrees with the ColumnIndex on the page count. Either may be the broken
++    // one, so the OffsetIndex is not trusted for indexed reading either: StoredColumnReaderWithIndex stops
++    // after the pages it lists, and a truncated index would drop the remaining pages.
++    bool _offset_index_unusable = false;
+ 
+     // LOGICAL column saved when a PHYSICAL column is swapped into the slot
+     // during read_range().  Restored by _restore_physical_column() or at
+```
+
+**File**: `be/test/formats/CMakeLists.txt` (modified, +1/-0)
+```diff
+@@ -19,6 +19,7 @@ set(FORMAT_CORE_TEST_FILES
+     parquet/geo_annotation_wire_test.cpp
+     parquet/geo_metadata_test.cpp
+     parquet/meta_helper_test.cpp
++    parquet/page_index_failed_read_test.cpp
+     parquet/parquet_schema_test.cpp
+     parquet/stored_column_reader_test.cpp
+     parquet/parquet_timezone_conversion_test.cpp
+```
+
+**File**: `be/test/formats/parquet/page_index_failed_read_test.cpp` (added, +226/-0)
+```diff
+@@ -0,0 +1,226 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+    StatusOr<ColumnPtr> first = Status::OK();
-+    EXPECT_NO_THROW(first = expr.evaluate_const(&context));
-+    EXPECT_TRUE(expr.limit_checked);
-+    ASSERT_FALSE(first.ok());
-+    EXPECT_TRUE(first.status().is_mem_limit_exceeded()) << first.status();
++#include <gtest/gtest.h>
 +
-+    // the error is kept, the constant is not evaluated again
-+    auto second = expr.evaluate_const(&context);
-+    EXPECT_FALSE(second.ok());
-+    EXPECT_EQ(1, expr.evaluate_calls);
++#include <cstring>
++#include <memory>
++#include <string>
++#include <vector>
++
++#include "base/testutil/assert.h"
++#include "common/object_pool.h"
++#include "common/util/thrift_util.h"
++#include "formats/parquet/metadata.h"
++#include "formats/parquet/scalar_column_reader.h"
++#include "formats/parquet/stored_column_reader_with_index.h"
++#include "fs/fs.h"
++#include "io/string_input_stream.h"
++#include "storage_primitive/column_predicate_factory.h"
++#include "types/type_descriptor.h"
++
++namespace starrocks::parquet {
++namespace {
++
++std::string plain_int32(int32_t v) {
++    std::string s(sizeof(v), '\0');
++    memcpy(s.data(), &v, sizeof(v));
++    return s;
 +}
 +
-+// The values of an IN list are evaluated in open() under the memory limit too.
-+TEST(ExprTest, InConstPredicateOpenChecksMemoryLimit) {
-+    TExprNode node;
-+    node.node_type = TExprNodeType::IN_PRED;
-+    node.type = TYPE_BOOLEAN_DESC.to_thrift();
-+    node.__set_opcode(TExprOpcode::FILTER_IN);
-+    node.__set_child_type(TPrimitiveType::INT);
-+    node.in_predicate.__set_is_not_in(false);
-+
-+    ObjectPool pool;
-+    auto* in_pred = pool.add(new VectorizedInConstPredicate<TYPE_INT>(node));
-+    in_pred->add_child(pool.add(new ColumnRef(TYPE_INT_DESC, 1)));
-+    auto* value = pool.add(new BadAllocExpr(TYPE_INT_DESC));
-+    in_pred->add_child(value);
-+
-+    RuntimeState state;
-+    ExprContext context(in_pred);
-+    ASSERT_TRUE(context.prepare(&state).ok());
-+    Status st = Status::OK();
-+    EXPECT_NO_THROW(st = context.open(&state));
-+    EXPECT_TRUE(value->limit_checked);
-+    EXPECT_TRUE(st.is_mem_limit_exceeded()) << st;
++template <typename T>
++std::string serialize_compact(T* obj) {
++    ThriftSerializer serializer(true, 64);
++    std::vector<uint8_t> bytes;
++    EXPECT_TRUE(serializer.serialize(obj, &bytes).ok());
++    return {bytes.begin(), bytes.end()};
 +}
 +
- } // namespace starrocks
++// Two pages: [1, 1] for rows [0, 50) and [10, 10] for rows [50, 100).
++tparquet::ColumnIndex two_page_column_index() {
++    tparquet::ColumnIndex index;
++    index.__set_null_pages({false, false});
++    index.__set_min_values({plain_int32(1), plain_int32(10)});
++    index.__set_max_values({plain_int32(1), plain_int32(10)});
++    index.__set_boundary_order(tparquet::BoundaryOrder::UNORDERED);
++    index.__set_null_counts({0, 0});
++    return index;
++}
++
++tparquet::OffsetIndex offset_index_of(const std::vector<int64_t>& first_rows) {
++    tparquet::OffsetIndex index;
++    std::vector<tparquet::PageLocation> locations;
++    for (size_t i = 0; i < first_rows.size(); i++) {
++        tparquet::PageLocation location;
++        location.__set_offset(4 + 100 * i);
++        location.__set_compressed_page_size(100);
++        location.__set_first_row_index(first_rows[i]);
++        locations.push_back(location);
++    }
++    index.__set_page_locations(locations);
++    return index;
++}
++
++class PageIndexFailedReadTest : public ::testing::Test {
++protected:
++    void SetUp() override {
++        tparquet::SchemaElement root;
++        root.__set_name("root");
++        root.__set_num_children(1);
++        tparquet::SchemaElement col;
++        col.__set_name("c");
++        col.__set_type(tparquet::Type::INT32);
++        col.__set_repetition_type(tparquet::FieldRepetitionType::OPTIONAL);
++        tparquet::FileMetaData thrift;
++        thrift.__set_schema({root, col});
++        ASSERT_TRUE(_metadata.init(thrift, true).ok());
++        _field = _metadata.schema().get_stored_column_by_field_idx(0);
++        ASSERT_NE(nullptr, _field);
++
++        tparquet::ColumnMetaData column;
++        column.__set_type(tparquet::Type::INT32);
++        column.__set_num_values(100);
++        column.__set_data_page_offset(4);
++        _chunk.__set_meta_data(column);
++
++        _predicate = _pool.add(new_column_eq_predicate_from_datum(get_type_info(TYPE_INT), 1, Datum(int32_t(10))));
++        ASSERT_NE(nullptr, _predicate);
++    }
++
++    // Lays out the ColumnIndex at offset 0 and the OffsetIndex right after it. With `offset_index` null the
++    // OffsetIndex points past the end of the file, so reading it fails.
++    void build_file(tparquet::OffsetIndex* offset_index) {
++        auto column_index = two_page_column_index();
++        std::string bytes = serialize_compact(&column_index);
++        _chunk.__set_column_index_offset(0);
++        _chunk.__set_column_index_length(static_cast<int32_t>(bytes.size()));
++        if (offset_index != nullptr) {
++            std::string offset_bytes = serialize_compact(offset_index);
++            _chunk.__set_offset_index_offset(static_cast<int64_t>(bytes.size()));
++            _chunk.__set_offset_index_length(static_cast<int32_t>(offset_bytes.size()));
++            bytes += offset_bytes;
++        } else {
++            _chunk.__set_offset_index_offset(static_cast<int64_t>(bytes.size()) + 4096);
++            _chunk.__set_offset_index_length(64);
++        }
++        _file = std::make_unique<RandomAccessFile>(std::make_shared<io::StringInputStream>(std::move(bytes)),
++                                                   "page-index.parquet");
++        _opts.file = _file.get();
++        _opts.file_meta_data = &_metadata;
++    }
++
++    StatusOr<bool> filter(ScalarColumnReader* reader, SparseRange<uint64_t>* ranges) {
++        return reader->page_index_
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #84894** (closed): [BugFix] Fixing global dict expr propagation for cases where project hides a column used in predicates  (backport #78006) (@mergify[bot])
-- **PR #84893** (closed): [BugFix] Reset ORC compression state when suppressing PRESENT streams (@starrocks-bot[bot])
-- **PR #84889** (2026-11-28): [BugFix] Check the memory limit when the BE folds a constant expression (backport #84864) (@mergify[bot])
-- **PR #84888** (closed): [BugFix] Check Large BinaryColumn Serde (backport #75504) (@KelvinChi)
-- **PR #84885** (2026-11-28): [UT] Dump thread stacks when an FE UT JVM exits via System.exit (backport #84668) (@mergify[bot])
-- **PR #84880** (2026-11-28): [Refactor] Resolve GEO tablet columns to GeoTypeInfo in get_type_info (backport #84815) (@mergify[bot])
+- **PR #85009** (2026-11-30): [Enhancement] Parse datetime strings in the FE the way the BE casts them (backport #84994) (@mergify[bot])
+- **PR #85008** (2026-11-30): [BugFix] Do not answer Iceberg MIN/MAX from file stats when the filter is on a partition transform source column (backport #84993) (@mergify[bot])
+- **PR #85007** (2026-11-30): [BugFix] Do not answer Iceberg MIN/MAX from file stats when the filter is on a partition transform source column (backport #84993) (@mergify[bot])
+- **PR #85006** (2026-11-30): [BugFix] Do not answer Iceberg MIN/MAX from file stats when the filter is on a partition transform source column (backport #84993) (@mergify[bot])
+- **PR #84998** (2026-11-30): [BugFix] Fix IO reads stalling on the StarOSWorker shard lock (backport #84944) (@mergify[bot])
+- **PR #84997** (2026-11-30): [BugFix] Fix IO reads stalling on the StarOSWorker shard lock (backport #84944) (@mergify[bot])
 
 ---
 
@@ -2070,35 +2691,87 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Check the memory limit when the BE folds a constant expression
+## X. [BugFix] Fix IO reads stalling on the StarOSWorker shard lock
 
 **RULE**:
-When implementing operations in `be/src/exec/pipeline/set/union_const_source_operator.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `be/src/compute_env/staros/staros_worker.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `34874b56`: [BugFix] Check the memory limit when the BE folds a constant expression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1060b369`: [BugFix] Fix IO reads stalling on the StarOSWorker shard lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/exec/pipeline/set/union_const_source_operator.cpp`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/compute_env/staros/staros_worker.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-#include "runtime/current_thread.h"
-    // The driver's exception guard does not check the memory limit: the constants (e.g. SPACE(n)) are evaluated, and
-    // copied into the chunk (move_column unfolds a constant, append copies it again), under it here.
-    TRY_CATCH_ALLOC_SCOPE_START();
-    TRY_CATCH_ALLOC_SCOPE_END()
+#include <algorithm>
+
+        : _cache_mtx(),
+void StarOSWorker::update_shard_count(int64_t delta) {
+    std::lock_guard l(_shard_count_mtx);
+    const int64_t count = _shard_count.fetch_add(delta, std::memory_order_relaxed) + delta;
+    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(count);
+}
+
+    // Copied before taking the lock, so the lock only covers the map update.
+    ShardInfoDetails details(shard);
+    absl::Status st;
+    const bool inserted = _shards.lazy_emplace_l(
+            shard.id,
+            [&](ShardInfoDetails& existing) {
+                const auto& old_info = existing.shard_info;
+                if (old_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
+                    old_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
+                    st = invalidate_fs(old_info);
+                    if (!st.ok()) {
+                        return;
+                    }
+                }
+                existing = std::move(details);
+            },
+            [&](const auto& construct) {
+                construct(shard.id, std::move(details));
+                update_shard_count(1);
+            });
+    if (!st.o
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        : _mtx(),
+          _cache_mtx(),
+          _shards(),
+    std::unique_lock l(_mtx);
+    auto it = _shards.find(shard.id);
+    if (it != _shards.end() && it->second.shard_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
+        it->second.shard_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
+        auto st = invalidate_fs(it->second.shard_info);
+        if (!st.ok()) {
+            return st;
+        }
+    auto ret = _shards.insert_or_assign(shard.id, ShardInfoDetails(shard));
+    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
+    l.unlock();
+    if (ret.second) {
+    std::unique_lock l(_mtx);
+    auto iter = _shards.find(id);
+    if (iter != _shards.end()) {
+        if (_table_metrics_mgr != nullptr) {
+            if (auto table_id = get_table_id(iter->second.shard_info); table_id.has_value()) {
+                _table_metrics_mgr->unregister_table(*table_id);
+        }
+        _shards.erase(iter);
+        StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
+    std::shared_lock l(_mtx);
+    auto it = _shards.find(id);
+    if (it == _shards.end()) {
+    return it->second.sh
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `34874b56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1060b369` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

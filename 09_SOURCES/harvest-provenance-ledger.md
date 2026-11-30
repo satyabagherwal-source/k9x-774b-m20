@@ -14701,3 +14701,6 @@ Every entry in this ledger must capture:
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `ba1d0eb6` | Multi-dimensional audit evidence | 2026-11-30T16:03:05.588Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `23cac451` | Multi-dimensional audit evidence | 2026-11-30T16:03:06.550Z |
 | `learn-dom-d-71d913c5` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-11-30T16:03:41.870Z |
+| `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-11-30T16:16:10.701Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `0abe6b1e` | Multi-dimensional audit evidence | 2026-11-30T16:16:15.863Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `1db6fb2d` | Multi-dimensional audit evidence | 2026-11-30T16:16:26.339Z |

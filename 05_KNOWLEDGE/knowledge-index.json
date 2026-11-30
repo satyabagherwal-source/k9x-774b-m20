@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T16:03:42.635Z",
+  "last_updated": "2026-11-30T16:16:32.704Z",
   "total_verified_learnings": 9164,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27973,
+  "total_items": 27978,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230877,7 +230877,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "1ba5fb68be1f8ec8d62151405d7ea586a3843b702789a544be51013a3cab5d54",
+      "content_hash": "dd98233fd9a96ef49192d1761e9652a5fafd4672b4bc1cabb7ed52fb6a1cd1ec",
       "dossier_path": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "promoted_rules": [],
@@ -230886,7 +230886,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T23:32:15.016Z",
+      "verified_at": "2026-11-30T16:16:10.403Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230903,9 +230903,9 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "2e64643c5b4859125bc336bfdcd141b3cb389685388467e92258b097fba1c0f6",
+      "content_hash": "ccf1cbe73f22507df4e4805699fba8c7b3194ef1dc12edaf607fbd029404bb88",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T23:32:15.513Z"
+      "persisted_at": "2026-11-30T16:16:10.945Z"
     },
     "learn-huggingface-laion-clap-htsat-fused": {
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
@@ -230966,9 +230966,9 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
       "source_version": "HEAD",
-      "content_hash": "052458e1e38f2000860cc74041dc6dee13e4a98c72dc9c0063325f3a5697fe37",
+      "content_hash": "a55ea003cbed28020782b5920d138494c1afdb77d6644bc9fa1053ee688dd64d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T23:32:28.387Z"
+      "persisted_at": "2026-11-30T16:16:30.189Z"
     },
     "learn-huggingface-facebookai-xlm-roberta-base": {
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
@@ -237122,8 +237122,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "34874b56",
-      "content_hash": "7f392044f74a4e71565eccbdd8d62225b12ae83688a981239ee28a40588e0053",
+      "source_version": "1db6fb2d",
+      "content_hash": "08426a26a56cf74fb25ca9291f48cf62ed10b58496c6f64594d336bc4c3b4196",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -237211,6 +237211,11 @@
           "number": 11171,
           "title": "[BugFix] Check the memory limit when the BE folds a constant expression",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11394,
+          "title": "[BugFix] Fix IO reads stalling on the StarOSWorker shard lock",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237218,7 +237223,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:19:06.355Z",
+      "verified_at": "2026-11-30T16:16:26.080Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237260,10 +237265,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "34874b56",
-      "content_hash": "9a7f5776bd62dd0aea74aceb7d5089c1e13f96afec8e82f1766cc10b32c8a558",
+      "source_version": "1db6fb2d",
+      "content_hash": "0b3bfae38cca330564f911a908f0b9211b285749c0285fb1bc287a7d47e23fb7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T23:19:07.061Z"
+      "persisted_at": "2026-11-30T16:16:26.801Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -237272,10 +237277,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "34874b56",
-      "content_hash": "17861ffb62c0ba09b5d0d91e2257269b7c0c2563b60f3979d50f513e14a86f20",
+      "source_version": "1db6fb2d",
+      "content_hash": "87f6f2b3342ca0fec3a441ddf78661c36cea332e8e8dd16dda0c77ec71a2675e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:19:07.250Z"
+      "persisted_at": "2026-11-30T16:16:27.005Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -237388,9 +237393,9 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "8884749493d99f67971f4c697adca2689ec652073ed99daf1c0c2e7723aa8194",
+      "content_hash": "877d037cbe2b1619a08d9e2ed03b689949c7709cedb212655b6568040cc66e8d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T23:19:40.386Z"
+      "persisted_at": "2026-11-30T16:16:31.348Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings",
@@ -237400,9 +237405,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3816556149990e9e5d1adad44e21f55abd4725f36e8e3785c320586f5b44497",
+      "content_hash": "a275029ecf26a8c7bbdb08c73fdb5a538f39d6232c96067048beb9ccf2f02750",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:19:40.623Z"
+      "persisted_at": "2026-11-30T16:16:31.551Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -256763,8 +256768,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "7fb133d1",
-      "content_hash": "991b3d15e1c40c1cf17383f01e43e4c0b22d3986003f70fb3c8a9376f12505a1",
+      "source_version": "0abe6b1e",
+      "content_hash": "711a4fbcab9b3ab4a6f199f6b0b44b90e9ce780c78209f27be10fcc843316733",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -256807,6 +256812,11 @@
           "number": 11211,
           "title": "test(evaluator): make the non-curl Railway test exercise the curl guard it was w",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11393,
+          "title": "preserve literal executable bindings across pipelines [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256814,7 +256824,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T06:11:53.345Z",
+      "verified_at": "2026-11-30T16:16:15.582Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256856,10 +256866,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "7fb133d1",
-      "content_hash": "f31b102f59e6267c16dad0fc8c534cece03cecb609697f66636e2220c9639e5c",
+      "source_version": "0abe6b1e",
+      "content_hash": "57b7de5cbaff43d5694a7bde972e5d66b4c4b421e70f77f7a01fc6799d66e052",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:11:54.096Z"
+      "persisted_at": "2026-11-30T16:16:16.370Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
@@ -256869,9 +256879,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "d452b9649709b58ac8c740a9f0dc009ddd7d143fdb80e4c95876806144070ab5",
+      "content_hash": "2b0b75770059e40756e56539c372a4d720bb93e1ad5c55c90f76cdcebf5b9e69",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:12:32.252Z"
+      "persisted_at": "2026-11-30T16:16:32.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
@@ -256881,9 +256891,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "70630ba9a989bf65caa7cc231df519cd73026c9e0ad93a476d45532f1a71ea09",
+      "content_hash": "de0d0398fe15a0744b81320f47e5c4ad110f160d5d7b2348b1644b88bc624708",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:12:32.473Z"
+      "persisted_at": "2026-11-30T16:16:32.704Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -256955,9 +256965,9 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d1b42074b889bcbdc273bdcca5de61cff9484c5f09d6a7d40f3a99304d91e2b",
+      "content_hash": "6e68d21f7da693a9e193766abd491099db3052667dfdde1d479760d2dd28e7c7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:12:32.016Z"
+      "persisted_at": "2026-11-30T16:16:32.292Z"
     },
     "rule-8662": {
       "learning_id": "rule-8662",
@@ -385377,6 +385387,70 @@
       "content_hash": "3ea4188f7c3295807106eec1efeac3f0ed2bad2bccfe4096148bab4e61a16c44",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T16:03:10.831Z"
+    },
+    "rule-11393": {
+      "learning_id": "rule-11393",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11393,
+      "title": "preserve literal executable bindings across pipelines [skip ci]",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "0abe6b1e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T16:16:15.582Z"
+    },
+    "candidate_directive-preserve-literal-executable-bindings-across-pipelines-skip-ci": {
+      "item_id": "candidate_directive-preserve-literal-executable-bindings-across-pipelines-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZXMS-preserve-literal-executable-bindings-across-pipelines-skip-ci.md",
+      "title": "preserve literal executable bindings across pipelines [skip ci]",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "0abe6b1e",
+      "content_hash": "6dc154d7134c1670cfc5cfe169d6feee96553160df4dc49ef84636d40db00c70",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T16:16:16.136Z"
+    },
+    "rule-11394": {
+      "learning_id": "rule-11394",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11394,
+      "title": "[BugFix] Fix IO reads stalling on the StarOSWorker shard lock",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "1db6fb2d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T16:16:26.080Z"
+    },
+    "candidate_directive-bugfix-fix-io-reads-stalling-on-the-starosworker-shard-lock": {
+      "item_id": "candidate_directive-bugfix-fix-io-reads-stalling-on-the-starosworker-shard-lock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-097K-bugfix-fix-io-reads-stalling-on-the-starosworker-shard-lock.md",
+      "title": "[BugFix] Fix IO reads stalling on the StarOSWorker shard lock",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a3e7ac16b52a4740fb326f116060d8174ba54740e897008fe47926d060da15ca",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T16:16:31.136Z"
+    },
+    "candidate_directive-evaluator-preserve-literal-executable-bindings-across-pipelines-skip-ci": {
+      "item_id": "candidate_directive-evaluator-preserve-literal-executable-bindings-across-pipelines-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-09XR-evaluator-preserve-literal-executable-bindings-across-pipelines-skip-ci.md",
+      "title": "evaluator): preserve literal executable bindings across pipelines [skip ci]",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2b27902de3ff397e031d01dc6773383a10b604278d5bcdc7791453c1bc816f8c",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T16:16:32.083Z"
     }
   },
   "ai-builder-brain": {

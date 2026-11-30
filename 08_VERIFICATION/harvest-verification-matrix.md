@@ -14668,3 +14668,6 @@
 | `CYCLE-20261130-IZN3` | `2026-11-30T16:03:05.583Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11392` | Yes (`d1ae528f...`) |
 | `CYCLE-20261130-J0DT` | `2026-11-30T16:03:06.545Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a36a323a...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T16:03:41.870Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-71D913C5` [Domain D] | Yes (`95803d5c...`) |
+| `CYCLE-20261130-ZTFS` | `2026-11-30T16:16:10.696Z` | `jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md` | Yes (`dd98233f...`) |
+| `CYCLE-20261130-ZXF6` | `2026-11-30T16:16:15.858Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11393` | Yes (`711a4fbc...`) |
+| `CYCLE-20261130-05I6` | `2026-11-30T16:16:26.334Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11394` | Yes (`08426a26...`) |

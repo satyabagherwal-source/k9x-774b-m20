@@ -864327,3 +864327,220 @@ Subsystems managing C data structures, boundary deserialization, API parsing, or
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `340a24d0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11393. preserve literal executable bindings across pipelines [skip ci] (Harvested from Dicklesworthstone/destructive_command_guard)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "preserve literal executable bindings across pipelines [skip ci]",
+  "source": "Dicklesworthstone/destructive_command_guard",
+  "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+  "source_version": "0abe6b1e",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-11-30T16:16:15.200Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `0abe6b1e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7587e3a2`: evaluator): preserve literal executable bindings across pipelines [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/evaluator.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+#[derive(Debug)]
+struct ProvenPosixPipelineView {
+    command: String,
+    /// Original and reconstructed argv0 ranges, ordered by source position.
+    replacements: Vec<(std::ops::Range<usize>, std::ops::Range<usize>)>,
+}
+
+/// Resolve proven executable words without separating a pipeline's endpoints
+/// (#680). The deny-only assignment model can enumerate possible values, but
+/// cannot discharge the original dynamic-executable finding. Its segment mask
+/// is also unsuitable here: evaluating a consumer alone loses the source on
+/// its stdin. This view changes only argv0 and evaluates the complete source.
+///
+/// Root-level assignments supply scope evidence; the shared strict binding
+/// proof supplies value and expansion evidence. Each stage inherits bindings
+/// at pipeline entry, not assignments or mutations in a sibling stage. Only a
+/// literal-assignment prefix can lift a denial: other shell commands keep the
+/// existing deny-only model. In particular, a stage assignment never becomes a
+/// parent binding, including after `|&` or a comment continuing a pipe. Batch
+/// the replacements into one bounded recursive evaluation.
+#[allow(clippy::too_many_lines)]
+fn proven_posix_p
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7587e3a2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11394. [BugFix] Fix IO reads stalling on the StarOSWorker shard lock (Harvested from StarRocks/starrocks)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[BugFix] Fix IO reads stalling on the StarOSWorker shard lock",
+  "source": "StarRocks/starrocks",
+  "source_url": "https://github.com/StarRocks/starrocks",
+  "source_version": "1db6fb2d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-30T16:16:25.711Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-starrocks-starrocks",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `1db6fb2d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `be/src/compute_env/staros/staros_worker.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1060b369`: [BugFix] Fix IO reads stalling on the StarOSWorker shard lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/compute_env/staros/staros_worker.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+#include <algorithm>
+
+        : _cache_mtx(),
+void StarOSWorker::update_shard_count(int64_t delta) {
+    std::lock_guard l(_shard_count_mtx);
+    const int64_t count = _shard_count.fetch_add(delta, std::memory_order_relaxed) + delta;
+    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(count);
+}
+
+    // Copied before taking the lock, so the lock only covers the map update.
+    ShardInfoDetails details(shard);
+    absl::Status st;
+    const bool inserted = _shards.lazy_emplace_l(
+            shard.id,
+            [&](ShardInfoDetails& existing) {
+                const auto& old_info = existing.shard_info;
+                if (old_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
+                    old_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
+                    st = invalidate_fs(old_info);
+                    if (!st.ok()) {
+                        return;
+                    }
+                }
+                existing = std::move(details);
+            },
+            [&](const auto& construct) {
+                construct(shard.id, std::move(details));
+                update_shard_count(1);
+            });
+    if (!st.o
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+        : _mtx(),
+          _cache_mtx(),
+          _shards(),
+    std::unique_lock l(_mtx);
+    auto it = _shards.find(shard.id);
+    if (it != _shards.end() && it->second.shard_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
+        it->second.shard_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
+        auto st = invalidate_fs(it->second.shard_info);
+        if (!st.ok()) {
+            return st;
+        }
+    auto ret = _shards.insert_or_assign(shard.id, ShardInfoDetails(shard));
+    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
+    l.unlock();
+    if (ret.second) {
+    std::unique_lock l(_mtx);
+    auto iter = _shards.find(id);
+    if (iter != _shards.end()) {
+        if (_table_metrics_mgr != nullptr) {
+            if (auto table_id = get_table_id(iter->second.shard_info); table_id.has_value()) {
+                _table_metrics_mgr->unregister_table(*table_id);
+        }
+        _shards.erase(iter);
+        StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
+    std::shared_lock l(_mtx);
+    auto it = _shards.find(id);
+    if (it == _shards.end()) {
+    return it->second.sh
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1060b369` are properly handled with clean fallback behavior.

@@ -1125,8 +1125,8 @@
     "sourceUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceVersion": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
     "license": "Open-Source",
-    "contentHash": "1ba5fb68be1f8ec8d62151405d7ea586a3843b702789a544be51013a3cab5d54",
-    "lastHarvestedAt": "2026-11-26T23:32:15.281Z",
+    "contentHash": "dd98233fd9a96ef49192d1761e9652a5fafd4672b4bc1cabb7ed52fb6a1cd1ec",
+    "lastHarvestedAt": "2026-11-30T16:16:10.701Z",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese"
   },
   "hf-facebookai-xlm-roberta-base": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "34874b56",
+    "sourceVersion": "1db6fb2d",
     "license": "Apache-2.0",
-    "contentHash": "7f392044f74a4e71565eccbdd8d62225b12ae83688a981239ee28a40588e0053",
-    "lastHarvestedAt": "2026-11-28T23:19:06.601Z",
+    "contentHash": "08426a26a56cf74fb25ca9291f48cf62ed10b58496c6f64594d336bc4c3b4196",
+    "lastHarvestedAt": "2026-11-30T16:16:26.339Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "7fb133d1",
+    "sourceVersion": "0abe6b1e",
     "license": "NOASSERTION",
-    "contentHash": "991b3d15e1c40c1cf17383f01e43e4c0b22d3986003f70fb3c8a9376f12505a1",
-    "lastHarvestedAt": "2026-11-29T06:11:53.616Z",
+    "contentHash": "711a4fbcab9b3ab4a6f199f6b0b44b90e9ce780c78209f27be10fcc843316733",
+    "lastHarvestedAt": "2026-11-30T16:16:15.863Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {
