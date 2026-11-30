@@ -725,8 +725,8 @@
     "sourceUrl": "https://huggingface.co/google/electra-base-discriminator",
     "sourceVersion": "hf-google-electra-base-discriminator",
     "license": "Open-Source",
-    "contentHash": "a54184f8d0c72c943b79ad88bdc2540e6e78dbf90ae3aef4fb6866c282cec782",
-    "lastHarvestedAt": "2026-11-26T17:30:45.151Z",
+    "contentHash": "f442214e69653fbbfaca1966e779a8e749436fa30d31c3413b7a2cf0fd57f121",
+    "lastHarvestedAt": "2026-11-30T09:07:58.983Z",
     "learningId": "learn-huggingface-google-electra-base-discriminator"
   },
   "hf-baai-bge-m3": {
@@ -3283,20 +3283,20 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "ebb631f8",
+    "sourceVersion": "6bfc4fb5",
     "license": "NOASSERTION",
-    "contentHash": "d44a52c9ce52c117033b7363c234b5d3cf121bef7b24282ada67488232a19ada",
-    "lastHarvestedAt": "2026-11-27T20:47:02.823Z",
+    "contentHash": "2e537a736e3a66b3caa7c59f02937b45a250f1b4c59b8ffae9b38f82457007c7",
+    "lastHarvestedAt": "2026-11-30T09:08:11.836Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "adce1156",
+    "sourceVersion": "74a059d4",
     "license": "Apache-2.0",
-    "contentHash": "922c6ebf950e11f01cb622ad11aa11062e40073a3b631b00f61ab2519a7c1e0b",
-    "lastHarvestedAt": "2026-11-29T16:27:06.279Z",
+    "contentHash": "02786848f040dc3ed7fc2b3203608e0e655a9f4400093cfe2227c53f7b92e6f2",
+    "lastHarvestedAt": "2026-11-30T09:08:13.617Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {

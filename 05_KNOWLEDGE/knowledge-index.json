@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T08:52:06.438Z",
+  "last_updated": "2026-11-30T09:08:20.388Z",
   "total_verified_learnings": 9160,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27837,
+  "total_items": 27842,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213636,8 +213636,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "ebb631f8",
-      "content_hash": "d44a52c9ce52c117033b7363c234b5d3cf121bef7b24282ada67488232a19ada",
+      "source_version": "6bfc4fb5",
+      "content_hash": "2e537a736e3a66b3caa7c59f02937b45a250f1b4c59b8ffae9b38f82457007c7",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213745,6 +213745,11 @@
           "number": 10963,
           "title": "add dependabot for python",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11348,
+          "title": "bump beautifulsoup4 in /ci",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213752,7 +213757,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T20:47:02.562Z",
+      "verified_at": "2026-11-30T09:08:11.567Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213794,10 +213799,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "ebb631f8",
-      "content_hash": "005af89b09995588b3099bec3722db966b27aae8c371329a861e31e3d6a2cd53",
+      "source_version": "6bfc4fb5",
+      "content_hash": "76646ac58ba4813e03851f74df9bec01fb279a10de84dd3ec89d722dd391f24d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T20:47:03.267Z"
+      "persisted_at": "2026-11-30T09:08:12.312Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -213806,10 +213811,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "ebb631f8",
-      "content_hash": "e50c3f651374d77a3aee0401fd51d9b0cf249325751020e7ed2cc8fbf5d3405d",
+      "source_version": "6bfc4fb5",
+      "content_hash": "bcb5d387c14ed432986e19f23d6dc0d5274494bbafe0a43ee8aa71732b2a8cb7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T20:47:03.457Z"
+      "persisted_at": "2026-11-30T09:08:12.544Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -216182,7 +216187,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "a54184f8d0c72c943b79ad88bdc2540e6e78dbf90ae3aef4fb6866c282cec782",
+      "content_hash": "f442214e69653fbbfaca1966e779a8e749436fa30d31c3413b7a2cf0fd57f121",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "promoted_rules": [],
@@ -216191,7 +216196,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T17:30:44.862Z",
+      "verified_at": "2026-11-30T09:07:58.687Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216208,9 +216213,9 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "repository": "google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "36b5022b4724dcb5def789bf3826fa4fc9a507cd79dcaaa97e3b6396822884f0",
+      "content_hash": "ada625d8d8dc0469f574d33abd0fca55e8f3aba80425e4bb7570e745bb21a12d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T17:30:45.359Z"
+      "persisted_at": "2026-11-30T09:07:59.234Z"
     },
     "learn-github-react-navigation-react-navigation": {
       "learning_id": "learn-github-react-navigation-react-navigation",
@@ -216788,9 +216793,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "repository": "hf-google-electra-base-discriminator-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c50174fbb12efec7e3f9a78266776f6232dfae9d510745b79ec1e75036cd17d",
+      "content_hash": "95e56815813ad9ca6510754093769f8a9c35dc5a0209784225d8cdf6878d73ec",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T17:30:58.001Z"
+      "persisted_at": "2026-11-30T09:08:17.692Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar": {
       "item_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar",
@@ -225775,8 +225780,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "adce1156",
-      "content_hash": "922c6ebf950e11f01cb622ad11aa11062e40073a3b631b00f61ab2519a7c1e0b",
+      "source_version": "74a059d4",
+      "content_hash": "02786848f040dc3ed7fc2b3203608e0e655a9f4400093cfe2227c53f7b92e6f2",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -225849,6 +225854,11 @@
           "number": 11252,
           "title": "don't score with a cross-encoder when there is no query",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11349,
+          "title": "install the SQLite embedding extra in the setup guide",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225856,7 +225866,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T16:27:05.939Z",
+      "verified_at": "2026-11-30T09:08:13.356Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225898,10 +225908,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "adce1156",
-      "content_hash": "a18c038f0606d0291096ab65a3523b161fb590170fd78e3b4ca2526b6d7c1a60",
+      "source_version": "74a059d4",
+      "content_hash": "119c78b59147afe0046b91c6bc846dca18ca4942de7cc96d260f7420c9218a37",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T16:27:06.954Z"
+      "persisted_at": "2026-11-30T09:08:14.097Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -225910,10 +225920,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "adce1156",
-      "content_hash": "c1abd34fe2f22d6046f3c458c08f7f4aaec26492fb8531c27e63b2ab96c30fd3",
+      "source_version": "74a059d4",
+      "content_hash": "4d2ce8a4db9489a76df67ee87eacbd7747dffd2eaaa3332b5a5725d62f9c3e35",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T16:27:07.195Z"
+      "persisted_at": "2026-11-30T09:08:14.313Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -225922,10 +225932,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "adce1156",
-      "content_hash": "d1f0fd363e4dee734947d72150fe6f8e7354e99618c8204dd49e61772e3235f4",
+      "source_version": "74a059d4",
+      "content_hash": "37bbc74088d413ea8593a0cd68d17f499bb963eb133645f381dcef883a38d315",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T16:27:07.442Z"
+      "persisted_at": "2026-11-30T09:08:14.503Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -254396,9 +254406,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "eff3297fae580c8f08a24a992d6e7a8d5f05b1e89d13e7f8ab6a8d5284cbad1f",
+      "content_hash": "d7e28da526b9991d0b9eaa5ad2d750c4cf64fc8fbec81b6fc10a2d3e0b7a13b9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T16:27:14.371Z"
+      "persisted_at": "2026-11-30T09:08:19.984Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -254408,9 +254418,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "407f1f9645f42fd597e9c6a0dee378a21736f50d7d8364492a18da5f5ee8cd5e",
+      "content_hash": "d285348844d5a8c3b0f7d3c044880153747973fd78c43dfc2c0c872fec6525db",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T16:27:14.631Z"
+      "persisted_at": "2026-11-30T09:08:20.198Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -254420,9 +254430,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "728d3e3899fd8e3496fe5db2615d727bdcd4957737bc9cc6120ffc28345e065e",
+      "content_hash": "d1004199df41dccee9c793c0d4878519bfcfdfb92f6107c7bc769342880eeff5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T16:27:14.849Z"
+      "persisted_at": "2026-11-30T09:08:20.388Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -279674,9 +279684,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dc350a2e912a4a635dd59e876d34164a9449ef7494354b1e40e4b293924cf13",
+      "content_hash": "3e6f83a18a17ebce226c06b73771515329b1a32a11c7c82c76c21765d556aa79",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T20:47:07.983Z"
+      "persisted_at": "2026-11-30T09:08:18.830Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -279686,9 +279696,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3f2972bc7d17a656356a77cc349151726ddf4ac539aef842e77caae46445285",
+      "content_hash": "b97a2b075e166a57040079b38cc56bd6a3c4ca9ce3f069dfc37e467d9efc1ef2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T20:47:08.195Z"
+      "persisted_at": "2026-11-30T09:08:19.038Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -383357,6 +383367,70 @@
       "content_hash": "1335e37f0d06bca79d950a5ad6d96cd9efc10b241c86151bedc15e8b2f9dbfba",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T08:52:04.606Z"
+    },
+    "rule-11348": {
+      "learning_id": "rule-11348",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11348,
+      "title": "bump beautifulsoup4 in /ci",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "6bfc4fb5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T09:08:11.567Z"
+    },
+    "candidate_directive-bump-beautifulsoup4-in-ci": {
+      "item_id": "candidate_directive-bump-beautifulsoup4-in-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PKQ7-bump-beautifulsoup4-in-ci.md",
+      "title": "bump beautifulsoup4 in /ci",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7c75c8f3bbda2a9b6f7ec5033f96dc2e3d9080d2803425c33453b903df306493",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T09:08:18.610Z"
+    },
+    "rule-11349": {
+      "learning_id": "rule-11349",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11349,
+      "title": "install the SQLite embedding extra in the setup guide",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "74a059d4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T09:08:13.356Z"
+    },
+    "candidate_directive-install-the-sqlite-embedding-extra-in-the-setup-guide": {
+      "item_id": "candidate_directive-install-the-sqlite-embedding-extra-in-the-setup-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PH2W-install-the-sqlite-embedding-extra-in-the-setup-guide.md",
+      "title": "install the SQLite embedding extra in the setup guide",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "74a059d4",
+      "content_hash": "3bccfa175f3bc2f0f411998f76ce9283039ec4542d069dcfe00ba4307d35eb1c",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-30T09:08:13.884Z"
+    },
+    "candidate_directive-docs-install-the-sqlite-embedding-extra-in-the-setup-guide": {
+      "item_id": "candidate_directive-docs-install-the-sqlite-embedding-extra-in-the-setup-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PLM5-docs-install-the-sqlite-embedding-extra-in-the-setup-guide.md",
+      "title": "docs: install the SQLite embedding extra in the setup guide",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e0acf0219421a4db9cea6b72f7ceafaaad575554d8bcc95b7207ad609b87bd57",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-30T09:08:19.761Z"
     }
   },
   "ai-builder-brain": {

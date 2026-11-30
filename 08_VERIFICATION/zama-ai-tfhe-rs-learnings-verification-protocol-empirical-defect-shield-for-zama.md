@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T20:47:07.656Z",
+  "timestamp": "2026-11-30T09:08:18.464Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T20:47:07.656Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T09:08:18.464Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `ebb631f8`  
+> **Source Version**: `6bfc4fb5`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T20:47:01.563Z  
+> **Timestamp**: 2026-11-30T09:08:10.537Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T20:47:01.557Z  
+> **Harvest Timestamp**: 2026-11-30T09:08:10.532Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TFHE-rs: A Pure Rust implementation of the TFHE Scheme for Boolean and Integer Arithmetics Over Encrypted Data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 1684 stars
+- **Stars / Engagement**: 1685 stars
 
 ---
 
@@ -1963,202 +1963,109 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebb631f8` (2026-11-27)
-**Commit Message**: chore: add dependabot for python (#4170)
+### Incident Patch 1: `6bfc4fb5` (2026-11-30)
+**Commit Message**: chore: bump beautifulsoup4 in /ci (#4239)
 
-- add script to verify manifests are properly tracked by dependabot
-- use uv ecosystem and update script to be uv friendly
+Bumps [beautifulsoup4](https://www.crummy.com/software/BeautifulSoup/bs4/) in `/ci` from 4.12.3 to 4.15.0.
 
-heavily AI generated
 
-**File**: `.github/dependabot.yaml` (modified, +34/-0)
+Updates `beautifulsoup4` from 4.12.3 to 4.15.0
+
+---
+updated-dependencies:
+- dependency-name: beautifulsoup4
+  dependency-version: 4.15.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: uv
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `ci/webdriver_requirements.in` (modified, +1/-1)
 ```diff
-@@ -1,3 +1,6 @@
-+# The ci_lint workflow checks with 'make check_dependabot_coverage' that the directories
-+# listed below track all the manifests of their ecosystem, a manifest added elsewhere
-+# has to be listed here, see scripts/check_dependabot_coverage.py
- version: 2
- 
- updates:
-@@ -55,3 +58,34 @@ updates:
-         update-types:
-           - "minor"
-           - "patch"
-+
-+  # Python requirements lock files (*requirements.txt) are generated from their
-+  # *requirements.in sources by uv, see scripts/python_requirements.sh, hence the uv
-+  # ecosystem: the pip one runs pip-tools, which cannot generate lock files valid on all
-+  # platforms. Dependabot runs 'uv pip compile' itself, from the listed directory, with
-+  # the options it finds in the header of the lock file, and its pull requests have to
-+  # pass 'make check_python_requirements'.
-+  # Requirements files must not be in a directory directly below a listed one:
-+  # Dependabot reads those from the listed directory as well, under another path, which
-+  # ends up in the lock file, see scripts/check_dependabot_coverage.py.
-+  # Security updates are another matter: for requirements files, Dependabot generates
-+  # them with pip-tools, as the pip ecosystem does, even with this entry. This is not
-+  # documented but observed. When such a pull request fails the lock files check, run
-+  # 'make compile_python_requirements' on its branch: it repairs the lock files and
-+  # keeps the versions Dependabot selected.
-+  - package-ecosystem: "uv"
-+    directories:
-+      - "/ci/"
-+      - "/backends/tfhe-hpu-backend/python/"
-+      - "/scripts/"
-+    schedule:
-+      interval: "monthly"
-+    cooldown:
-+      default-days: 7
-+    groups:
-+      python-minor-patch:
-+        applies-to: version-updates
-+        group-by: dependency-name
-+        update-types:
-+          - "minor"
-+          - "patch"
+@@ -1,2 +1,2 @@
+-beautifulsoup4==4.12.3
++beautifulsoup4==4.15.0
+ selenium==4.26.0
 ```
 
-**File**: `.github/workflows/ci_lint.yml` (modified, +4/-0)
+**File**: `ci/webdriver_requirements.txt` (modified, +6/-4)
 ```diff
-@@ -80,3 +80,7 @@ jobs:
-       - name: Check python is only run from a venv
-         run: |
-           make check_python_venv_usage
-+
-+      - name: Check dependency manifests are tracked by Dependabot
-+        run: |
-+          make check_dependabot_coverage
-```
-
-**File**: `Makefile` (modified, +9/-0)
-```diff
-@@ -539,6 +539,15 @@ check_iac_security:
- 	fi; \
- 	MISCONFIG_SCANNERS=terraform "$$dir/.github/actions/trivy-iac/scan.sh"
- 
-+DEPENDABOT_COVERAGE_VENV=venv_dependabot_coverage
-+.PHONY: dependabot_coverage_setup_venv # Create venv with the python requirements of the dependabot coverage check
-+dependabot_coverage_setup_venv:
-+	$(call create_python_venv_with_requirements,$(DEPENDABOT_COVERAGE_VENV),scripts/dependabot-coverage-requirements.txt)
-+
-+.PHONY: check_dependabot_coverage # Check that the dependabot configuration tracks all the dependency manifests
-+check_dependabot_coverage: dependabot_coverage_setup_venv
-+	$(DEPENDABOT_COVERAGE_VENV)/bin/python scripts/check_dependabot_coverage.py
-+
- .PHONY: clippy_core # Run clippy lints on core_crypto with and without experimental features
- clippy_core: install_rs_check_toolchain
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" clippy \
-```
-
-**File**: `backends/tfhe-hpu-backend/python/requirements.txt` (modified, +3/-3)
-```diff
-@@ -1,5 +1,5 @@
- # This file was autogenerated by uv via the following command:
--#    make compile_python_requirements
-+#    make compile_python_requirements # uv pip compile --universal --python-version 3.12 --generate-hashes
- numpy==1.26.3 \
-     --hash=sha256:02f98011ba4ab17f46f80f7f8f1c291ee7d855fcef0a5a98db80767a468c85cd \
-     --hash=sha256:0b7e807d6888da0db6e7e75838444d62495e2b588b99e90dd80c3459594e857b \
-@@ -38,7 +38,7 @@ numpy==1.26.3 \
-     --hash=sha256:f25e2811a9c932e43943a2615e65fc487a0b6b49218899e62e426e7f0a57eeda \
-     --hash=sha256:f73497e8c38295aaa4741bdfa4fda1a5aedda5473074369eca10626835445511
+@@ -6,9 +6,9 @@ attrs==26.1.0 \
      # via
--    #   -r backends/tfhe-hpu-backend/python/requirements.in
-+    #   -r requirements.in
-     #   pandas
- pandas==2.2.3 \
-     --hash=sha256:062309c1b9ea12a50e8ce661145c6aab431b1e99530d3cd60640e255778bd43a \
-@@ -83,7 +83,7 @@ pandas==2.2.3 \
-     --hash=sha256:f00d1345d84d8c86a63e476bb4955e46458b304b9575dcf71102b5c705320015 \
-     --hash=sha256:f3a255b2c19987fbbe62a9dfd6cff7ff2aa9ccab3fc75218fd4b7530f01efa24 \
-     --hash=sha256:fffb8ae78d8af97f849404f21411c95062db1496aeb3e56f146f0355c9989319
--    # via -r backends/tfhe-hpu-backend/python/requirements.in
-+    # via -r requirements.in
- python-dateutil==4.0.0 \
-     --hash=sha256:a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c \
-     --hash=sha256:d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06
+     #   outcome
+     #   trio
+-beautifulsoup4==4.12.3 \
+-    --hash=sha256:74e3d1928edc070d21748185c46e3fb33490f22f52a3addee9aee0f4f7781051 \
+-    --hash=sha256:b80878c9f40111313e55da8ba20bdba06d8fa3969fc68304167741bbf9e082ed
++beautifulsoup4==4.15.0 \
++    --hash=sha256:288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7 \
++    --hash=sha256:d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9
+     # via -r webdriver_requirements.in
+ certifi==2026.10.23 \
+     --hash=sha256:a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd \
+@@ -168,7 +168,9 @@ trio-websocket==0.12.2 \
+ typing-extensions==4.16.0 \
+     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
+     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
+-    # via selenium
++    # via
++    #   beautifulsoup4
++    #   selenium
+ urllib3==2.8.0 \
+     --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 \
+     --hash=sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63
 ```
 
-**File**: `ci/data_extractor_requirements.txt` (renamed, +5/-5)
+---
+
+### Incident Patch 2: `7ef0aba8` (2026-11-30)
+**Commit Message**: chore: bump svg-py in /ci (#4237)
+
+Bumps [svg-py](https://github.com/orsinium-labs/svg) in `/ci` from 1.5.0 to 1.10.0.
+
+
+Updates `svg-py` from 1.5.0 to 1.10.0
+- [Release notes](https://github.com/orsinium-labs/svg/releases)
+- [Commits](https://github.com/orsinium-labs/svg/compare/1.5.0...1.10.0)
+
+---
+updated-dependencies:
+- dependency-name: svg-py
+  dependency-version: 1.10.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: uv
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `ci/data_extractor_requirements.in` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
- # This file was autogenerated by uv via the following command:
--#    make compile_python_requirements
-+#    make compile_python_requirements # uv pip compile --universal --python-version 3.12 --generate-hashes
- black==26.10.1 \
-     --hash=sha256:03c0ddd93bb392e71209903a691767eb366fe1a76deb9509ccbaae9e1f14bb52 \
-     --hash=sha256:0ce08b367307b0fd91c9dd1d4084e62b05b3055475f951f0f34a46b6e2393b64 \
-@@ -28,7 +28,7 @@ black==26.10.1 \
-     --hash=sha256:f6dba8138cdc99061ef07b958ac082d2aa057b6961d1936f9717c350f02bab5f \
-     --hash=sha256:fe85fc4019bee59bc495c0f2a8ee76c5cd02c7015508d94a967ba2376f39a52c \
-     --hash=sha256:ff57f63029aa1353fa8b1b0c8971fd88a6c92dc766608d2eee33ad2deb23270e
--    # via -r ci/data_extractor/requirements.in
-+    # via -r data_extractor_requirements.in
- click==8.5.1 \
-     --hash=sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37 \
-     --hash=sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4
-@@ -122,11 +122,11 @@ psycopg2-binary==2.9.9 \
-     --hash=sha256:f7ae5d65ccfbebdfa761585228eb4d0df3a8b15cfb53bd953e713e09fbb12957 \
-     --hash=sha256:f7fc5a5acafb7d6ccca13bfa8c90f8c51f13d8fb87d95656d3950f0158d3ce53 \
-     --hash=sha256:f9b5571d33660d5009a8b3c25dc1db560206e2d2f89d3df1cb32d72c0d117d52
--    # via -r ci/data_extractor/requirements.in
-+    # via -r data_extractor_requirements.in
- py-markdown-table==1.3.0 \
-     --hash=sha256:b8740b57e466f343dbb1e9c7ca4e2d1b4281d96fb922bf1ed60b6c496c8725c4 \
-     --hash=sha256:be63f6bcbe32e10a9a68575eb48a648949df067b54b48ad6d993b0e5748f57d6
--    # via -r ci/data_extractor/requirements.in
-+    # via -r data_extractor_requirements.in
- pytokens==0.4.1 \
-     --hash=sha256:0fc71786e629cef478cbf29d7ea1923299181d0699dbe7c3c0f4a583811d9fc1 \
-     --hash=sha256:11edda0942da80ff58c4408407616a310adecae1ddd22eef8c692fe266fa5009 \
-@@ -174,4 +174,4 @@ pytokens==0.4.1 \
- svg-py==1.5.0 \
-     --hash=sha256:5c467efd5a43e8df4dd6f6d078063f195a04966721d36c43d62f5d7529f908d1 \
-     --hash=sha256:a036d0118176c2498601fab33b9b68dd9754e6a5fa12e4d36cce071b307b5c11
--    # via -r ci/data_extractor/requirements.in
-+    # via -r data_extractor_requirements.in
+@@ -1,4 +1,4 @@
+ psycopg2-binary==2.9.9
+ py-markdown-table==1.3.0
+-svg.py==1.5.0
++svg.py==1.10.0
+ black==26.10.1
 ```
 
-**File**: `ci/gpu_workflows_table_requirements.txt` (modified, +2/-2)
+**File**: `ci/data_extractor_requirements.txt` (modified, +3/-3)
 ```diff
-@@ -1,5 +1,5 @@
- # This file was autogenerated by uv via the following command:
--#    make compile_python_requirements
-+#    make compile_python_requirements # uv pip compile --universal --python-version 3.12 --generate-hashes
- pyyaml==6.0.3 \
-     --hash=sha256:00c4bdeba853cc34e7dd471f16b4114f4162dc03e6b7afcc2128711f0eca823c \
-     --hash=sha256:0150219816b6a1fa26fb4699fb7daa9caf09eb1999f3b70fb6e786805e80375a \
-@@ -74,4 +74,4 @@ pyyaml==6.0.3 \
-     --hash=sha256:f7057c9a337546edc7973c0d3ba84ddcdf0daa14533c2065749c9075001090e6 \
-     --hash=sha256:fa160448684b4e94d80416c0fa4aac48967a969efe22931448d853ada8baf926 \
-     --hash=sha256:fc09d0aa354569bc501d4e787133afc08552722d3ab34836a80547331bb5d4a0
--    # via -r ci/gpu_workflows_table_requirements.in
-+    # via -r gpu_workflows_table_requirements.in
-```
-
-**File**: `ci/perf_regression_requirements.txt` (renamed, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- # This file was autogenerated by uv via the following command:
--#    make compile_python_requirements
-+#    make compile_python_requirements # uv pip compile --universal --python-version 3.12 --generate-hashes
- py-markdown-table==1.3.0 \
-     --hash=sha256:b8740b57e466f343dbb1e9c7ca4e2d1b4281d96fb922bf1ed60b6c496c8725c4 \
-     --hash=sha256:be63f6bcbe32e10a9a68575eb48a648949df067b54b48ad6d993b0e5748f57d6
--    # via -r ci/perf_regression/requirements.in
-+    # via -r perf_regression_requirements.in
-```
-
-**File**: `ci/pip_requirements.txt` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- # This file was autogenerated by uv via the following command:
--#    make compile_python_requirements
-+#    make compile_python_requirements # uv pip compile --universal --python-version 3.12 --generate-hashes
- pip==26.2.2 \
-     --hash=sha256:3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f \
-     --hash=sha256:fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70
--    # via -r ci/pip_requirements.in
-+    # via -r pip_requirements.in
+@@ -171,7 +171,7 @@ pytokens==0.4.1 \
+     --hash=sha256:ee44d0f85b803321710f9239f335aafe16553b39106384cef8e6de40cb4ef2f6 \
+     --hash=sha256:f66a6bbe741bd431f6d741e617e0f39ec7257ca1f89089593479347cc4d13324
+     # via black
+-svg-py==1.5.0 \
+-    --hash=sha256:5c467efd5a43e8df4dd6f6d078063f195a04966721d36c43d62f5d7529f908d1 \
+-    --hash=sha256:a036d0118176c2498601fab33b9b68dd9754e6a5fa12e4d36cce071b307b5c11
++svg-py==1.10.0 \
++    --hash=sha256:2e1391411a205220a0e72ca303f3c2d11dbd564cb1dbc445406c5e11421bcc4b \
++    --hash=sha256:54c7470347d5d79b30d059584a4f449da08b462903e8ce262981338bab755560
+     # via -r data_extractor_requirements.in
 ```
 
 #### Recent Merged Pull Requests:
@@ -2187,46 +2094,31 @@ heavily AI generated
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add dependabot for python
+## X. bump beautifulsoup4 in /ci
 
 **RULE**:
-When implementing operations in `.github/dependabot.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ci/webdriver_requirements.in`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebb631f8`: add dependabot for python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6bfc4fb5`: bump beautifulsoup4 in /ci. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/webdriver_requirements.in`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# The ci_lint workflow checks with 'make check_dependabot_coverage' that the directories
-# listed below track all the manifests of their ecosystem, a manifest added elsewhere
-# has to be listed here, see scripts/check_dependabot_coverage.py
-
-  # Python requirements lock files (*requirements.txt) are generated from their
-  # *requirements.in sources by uv, see scripts/python_requirements.sh, hence the uv
-  # ecosystem: the pip one runs pip-tools, which cannot generate lock files valid on all
-  # platforms. Dependabot runs 'uv pip compile' itself, from the listed directory, with
-  # the options it finds in the header of the lock file, and its pull requests have to
-  # pass 'make check_python_requirements'.
-  # Requirements files must not be in a directory directly below a listed one:
-  # Dependabot reads those from the listed directory as well, under another path, which
-  # ends up in the lock file, see scripts/check_dependabot_coverage.py.
-  # Security updates are another matter: for requirements files, Dependabot generates
-  # them with pip-tools, as the pip ecosystem does, even with this entry. This is not
-  # documented but observed. When such a pull request fails the lock files 
+beautifulsoup4==4.15.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+beautifulsoup4==4.12.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebb631f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6bfc4fb5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

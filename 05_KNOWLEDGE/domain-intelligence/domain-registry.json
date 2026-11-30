@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T08:52:06.438Z",
+  "last_updated": "2026-11-30T09:08:19.984Z",
   "total_records": 2998,
   "domains": {
     "A": {
@@ -10847,8 +10847,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "005af89b09995588b3099bec3722db966b27aae8c371329a861e31e3d6a2cd53",
-      "created_at": "2026-11-27T20:47:03.267Z"
+      "content_hash": "76646ac58ba4813e03851f74df9bec01fb279a10de84dd3ec89d722dd391f24d",
+      "created_at": "2026-11-30T09:08:12.312Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -11432,8 +11432,8 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-research-knowledge-intelligence-google-elec.md",
       "repository": "google/electra-base-discriminator",
-      "content_hash": "36b5022b4724dcb5def789bf3826fa4fc9a507cd79dcaaa97e3b6396822884f0",
-      "created_at": "2026-11-26T17:30:45.359Z"
+      "content_hash": "ada625d8d8dc0469f574d33abd0fca55e8f3aba80425e4bb7570e745bb21a12d",
+      "created_at": "2026-11-30T09:07:59.234Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants",
@@ -11510,8 +11510,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-google-electra-base-discriminator-learnings",
-      "content_hash": "3c50174fbb12efec7e3f9a78266776f6232dfae9d510745b79ec1e75036cd17d",
-      "created_at": "2026-11-26T17:30:58.001Z"
+      "content_hash": "95e56815813ad9ca6510754093769f8a9c35dc5a0209784225d8cdf6878d73ec",
+      "created_at": "2026-11-30T09:08:17.692Z"
     },
     "DOM-H-169AAD95": {
       "record_id": "DOM-H-169AAD95",
@@ -13948,8 +13948,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "a18c038f0606d0291096ab65a3523b161fb590170fd78e3b4ca2526b6d7c1a60",
-      "created_at": "2026-11-29T16:27:06.954Z"
+      "content_hash": "119c78b59147afe0046b91c6bc846dca18ca4942de7cc96d260f7420c9218a37",
+      "created_at": "2026-11-30T09:08:14.097Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -22664,8 +22664,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "eff3297fae580c8f08a24a992d6e7a8d5f05b1e89d13e7f8ab6a8d5284cbad1f",
-      "created_at": "2026-11-29T16:27:14.371Z"
+      "content_hash": "d7e28da526b9991d0b9eaa5ad2d750c4cf64fc8fbec81b6fc10a2d3e0b7a13b9",
+      "created_at": "2026-11-30T09:08:19.984Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -27994,8 +27994,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "6dc350a2e912a4a635dd59e876d34164a9449ef7494354b1e40e4b293924cf13",
-      "created_at": "2026-11-27T20:47:07.983Z"
+      "content_hash": "3e6f83a18a17ebce226c06b73771515329b1a32a11c7c82c76c21765d556aa79",
+      "created_at": "2026-11-30T09:08:18.830Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",

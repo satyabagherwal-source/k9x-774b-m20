@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T08:51:59.982Z",
+  "last_updated": "2026-11-30T09:08:13.626Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -920,14 +920,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
-      "content_hash": "a54184f8d0c72c943b79ad88bdc2540e6e78dbf90ae3aef4fb6866c282cec782",
-      "verified_at": "2026-11-26T17:30:45.164Z",
+      "content_hash": "f442214e69653fbbfaca1966e779a8e749436fa30d31c3413b7a2cf0fd57f121",
+      "verified_at": "2026-11-30T09:07:58.991Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T17:30:45.164Z"
+      "last_updated": "2026-11-30T09:07:58.991Z"
     },
     "BAAI/bge-m3": {
       "repository": "BAAI/bge-m3",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "d44a52c9ce52c117033b7363c234b5d3cf121bef7b24282ada67488232a19ada",
-      "verified_at": "2026-11-27T20:47:02.831Z",
+      "content_hash": "2e537a736e3a66b3caa7c59f02937b45a250f1b4c59b8ffae9b38f82457007c7",
+      "verified_at": "2026-11-30T09:08:11.844Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T20:47:02.831Z"
+      "last_updated": "2026-11-30T09:08:11.844Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "922c6ebf950e11f01cb622ad11aa11062e40073a3b631b00f61ab2519a7c1e0b",
-      "verified_at": "2026-11-29T16:27:06.289Z",
+      "content_hash": "02786848f040dc3ed7fc2b3203608e0e655a9f4400093cfe2227c53f7b92e6f2",
+      "verified_at": "2026-11-30T09:08:13.625Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T16:27:06.289Z"
+      "last_updated": "2026-11-30T09:08:13.625Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",

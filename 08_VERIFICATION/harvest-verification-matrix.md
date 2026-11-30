@@ -14572,3 +14572,6 @@
 | `CYCLE-20261130-96IH` | `2026-11-30T08:27:34.073Z` | `Cloudflare/clef-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md` | Yes (`8b29759d...`) |
 | `CYCLE-20261130-ZE1G` | `2026-11-30T08:47:56.884Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11347` | Yes (`5de5b660...`) |
 | `CYCLE-20261130-4LLT` | `2026-11-30T08:51:59.969Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`be97e6c9...`) |
+| `CYCLE-20261130-P5KX` | `2026-11-30T09:07:58.977Z` | `google/electra-base-discriminator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md` | Yes (`f442214e...`) |
+| `CYCLE-20261130-PFHZ` | `2026-11-30T09:08:11.831Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11348` | Yes (`2e537a73...`) |
+| `CYCLE-20261130-PGVG` | `2026-11-30T09:08:13.612Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11349` | Yes (`02786848...`) |
