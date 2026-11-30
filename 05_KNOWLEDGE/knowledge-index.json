@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T22:35:28.572Z",
+  "last_updated": "2026-11-30T22:44:48.695Z",
   "total_verified_learnings": 9166,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28135,
+  "total_items": 28140,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "ec4703bd",
-      "content_hash": "f469ffa13433dc7f50ac0af2c66fff9cea77aa2112b1f374fc43a5675a253345",
+      "source_version": "9eedc64c",
+      "content_hash": "47305cdda39d723c032c12b44416fbf687a67ddfe1f7815b3688255c15dd0cf3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T18:06:55.321Z"
+      "persisted_at": "2026-11-30T22:44:42.821Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "ec4703bd",
-      "content_hash": "25cdd342ddbb49a57ff425819342c13c7a6d5c8e93a7c0cfa3a71fdb2f989253",
+      "source_version": "9eedc64c",
+      "content_hash": "29511b07c4c5926091b351ed6f0d946f52e7829a8dd7aae5e4c89c0ce4506278",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:06:55.619Z"
+      "persisted_at": "2026-11-30T22:44:43.037Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ac900fb604a324c9b86db4e402030333eb236e71d5367eb4eb3e956e381b2fc",
+      "content_hash": "e7a23ddfe5453c5e2d5e69b6d83cf9f7d738582e0ffc29a262ad10962bb90ac3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T18:07:00.178Z"
+      "persisted_at": "2026-11-30T22:44:48.471Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e3a690fa79ece914e3fe439fca0384a467ed8e21ab2b8ea2a38f433de456fa7",
+      "content_hash": "45d905f8fc96d3ed6f060039eb3096d7274d6d69b9e8dd7c8a777b36665670fe",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:07:00.474Z"
+      "persisted_at": "2026-11-30T22:44:48.695Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -221846,8 +221846,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "ec4703bd",
-      "content_hash": "9355f7854fddb5807a8c84d20e35fe850388d30826a725625cd12db190220a22",
+      "source_version": "9eedc64c",
+      "content_hash": "97e24eea26cd11b62e67bbf5e41a13fdd948d4b0f6eff81c2c4e981fa4001fbe",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222115,6 +222115,11 @@
           "number": 11407,
           "title": "sync main to 0.2.169 after release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11454,
+          "title": "bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222122,7 +222127,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:06:54.263Z",
+      "verified_at": "2026-11-30T22:44:42.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236071,8 +236076,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "558f4aa7",
-      "content_hash": "fc4b08ce90cef59a8501dd28a4ffb91315f2f2944c041984a25f51a56da819d0",
+      "source_version": "3ee7b52a",
+      "content_hash": "2ee2b8917713c26087a9044fd043a8e3d5aa0b71596d7e8820c32cb89da96d5d",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -236135,6 +236140,11 @@
           "number": 11257,
           "title": "retry unambiguous source as module for top-level `for await`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11453,
+          "title": "report non-ASCII regex flags as invalid flags",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236142,7 +236152,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T17:23:32.734Z",
+      "verified_at": "2026-11-30T22:44:32.992Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236196,10 +236206,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "558f4aa7",
-      "content_hash": "1ef5f79a49bf0e4fa221be9079b595631acb2ba50fdad4459b0106e382c22513",
+      "source_version": "3ee7b52a",
+      "content_hash": "826389f87d092ecd5a0b0e40846e0cf9ade3b1912449335cc3decc0fb08a03df",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T17:23:33.602Z"
+      "persisted_at": "2026-11-30T22:44:33.977Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -236529,9 +236539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "78166e221d925425f29e3cfbe096230a033d5032d7c0fe1cece975edb887c54d",
+      "content_hash": "44a810c831619718f80f01d8d2e77b11382ec1333f907bb9bbf7a7e0d642a3da",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T17:23:43.374Z"
+      "persisted_at": "2026-11-30T22:44:47.197Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -243773,7 +243783,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "84ed3098eed3661c7789da94dacea90ef07c09600106f30bce0f144d0ae2ff83",
+      "content_hash": "d669eda46927f6e497d013e1b5f95b040c9a406a72902de8d5afafb503ea5ad4",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -243782,7 +243792,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T06:14:33.159Z",
+      "verified_at": "2026-11-30T22:44:29.224Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243799,9 +243809,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "111ee31a65793b5c7eea990f317bd595854cfa49d1d5d03710d79dc2e021cecb",
+      "content_hash": "1a0b7bcca448f7c04696a4a50ac5d767c4da7768a322563ff6864ac7273af496",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T06:14:33.658Z"
+      "persisted_at": "2026-11-30T22:44:29.763Z"
     },
     "learn-github-sharkdp-fd": {
       "learning_id": "learn-github-sharkdp-fd",
@@ -244042,9 +244052,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8575a377aa3735a01e910ce75fb54a1450a33ff9a672dc05e13caef28ea5a7c",
+      "content_hash": "46b5358d35d780446a9769b69fd29e616091d31c73252ddfd242e554f5ddc159",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T06:15:00.840Z"
+      "persisted_at": "2026-11-30T22:44:47.702Z"
     },
     "candidate_directive-build-update-gradle-wrapper-to-9-9-1": {
       "item_id": "candidate_directive-build-update-gradle-wrapper-to-9-9-1",
@@ -262866,10 +262876,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "558f4aa7",
-      "content_hash": "144241895b2a36ce68101f1ee27d150dd95e033fc2c1556f1f191fdbee028a3c",
+      "source_version": "3ee7b52a",
+      "content_hash": "2fe442bf2f57ca4e8715def2d04681e5b5d3fe25d7d6037993ddb43397e94266",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T17:23:33.414Z"
+      "persisted_at": "2026-11-30T22:44:33.761Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -262879,9 +262889,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "da60fda7178f0bbd6160fd8f06bd3e82d2af42c50ad79ce05a06b3e1352a9044",
+      "content_hash": "d28458aeac2a656647cbb38cea2d20b76e4948490209820176639660d5f66d1f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T17:23:43.191Z"
+      "persisted_at": "2026-11-30T22:44:46.979Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -387764,6 +387774,70 @@
       "content_hash": "535d46c3a7ae1d33aa035ec1df8ce049ba50b631a581dc3e264eac03acf6123e",
       "domain_letter": "J",
       "persisted_at": "2026-11-30T22:35:28.110Z"
+    },
+    "rule-11453": {
+      "learning_id": "rule-11453",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11453,
+      "title": "report non-ASCII regex flags as invalid flags",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "3ee7b52a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T22:44:32.992Z"
+    },
+    "candidate_directive-report-non-ascii-regex-flags-as-invalid-flags": {
+      "item_id": "candidate_directive-report-non-ascii-regex-flags-as-invalid-flags",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VA0W-report-non-ascii-regex-flags-as-invalid-flags.md",
+      "title": "report non-ASCII regex flags as invalid flags",
+      "repository": "oxc-project/oxc",
+      "source_version": "3ee7b52a",
+      "content_hash": "a3009c08f2a0be5da5752e8db6f63319db97ab77b76dfa71a9736ef231432d8f",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T22:44:33.540Z"
+    },
+    "rule-11454": {
+      "learning_id": "rule-11454",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11454,
+      "title": "bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "9eedc64c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T22:44:42.034Z"
+    },
+    "candidate_directive-bump-msrv-to-1-95-add-cargo-deny-ci-fix-release-keygen-fdev": {
+      "item_id": "candidate_directive-bump-msrv-to-1-95-add-cargo-deny-ci-fix-release-keygen-fdev",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VLD5-bump-msrv-to-1-95-add-cargo-deny-ci-fix-release-keygen-fdev.md",
+      "title": "bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "704446c489be2b9cde093f02029d45765faf90b3f6ac64e87fa7e98dcd4ff00c",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T22:44:48.236Z"
+    },
+    "candidate_directive-parser-report-non-ascii-regex-flags-as-invalid-flags": {
+      "item_id": "candidate_directive-parser-report-non-ascii-regex-flags-as-invalid-flags",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VK7S-parser-report-non-ascii-regex-flags-as-invalid-flags.md",
+      "title": "parser): report non-ASCII regex flags as invalid flags",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68379d9a386fa8d943db6c2c4b2708d52ce3a0146ce74ba2c834e4cb9c5e2ea9",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T22:44:46.748Z"
     }
   },
   "ai-builder-brain": {

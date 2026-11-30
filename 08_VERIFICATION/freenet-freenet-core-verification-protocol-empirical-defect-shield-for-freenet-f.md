@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "ec4703bd",
+  "source_version": "9eedc64c",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T18:06:55.019Z",
+  "timestamp": "2026-11-30T22:44:42.581Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `ec4703bd`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T18:06:55.019Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `9eedc64c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T22:44:42.581Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `ec4703bd`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `9eedc64c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T18:06:52.878Z  
+> **Harvest Timestamp**: 2026-11-30T22:44:40.972Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,16 +1749,17 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6474** (2026-11-30): **build: sync main to 0.2.169 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.169** (freenet 0.2.169, fdev 0.3.331).  release.yml ships the soaked commit plus a version bump on `release/v0.2.169`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+- **Issue #6476** (2026-11-30): **chore(release): record that 0.2.170 ships code-hash-first and Plumtree**
+  *Symptoms*: ## Summary  Record that `v0.2.170` ships `#6468` (code-hash-first GET/PUT) and `#6471` (Plumtree broadcast tree) by setting `CODE_HASH_FIRST_SHIPPED_IN` and `PLUMTREE_SHIPPED_IN` to `Some((0, 2, 170))` in `crates/core/src/node/network_bridge/p2p_protoc.rs` and updating `docs/RELEASING.md`.  Both `*_MIN_VERSION` floors remain `(0, 2, 170)`, so `0.2.170` peers fail closed against `0.2.169` and older peers, and the release bump to `0.2.170` passes `code_hash_first_floor_tracks_the_shipping_release` and `plumtree_floor_tracks_the_shipping_release`.  [AI-assisted - Gemini]
   **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This PR syncs version numbers after the 0.2.169 release. It bumps `freenet` to 0.2.169 and `fdev` to 0.3.331, and updates the binstall `pkg-url` and the internal dependency version to match. The two lockfiles are updated to match. The `apps/freenet-ping/Cargo.lock` diff also adds a `zstd` dependency entry to the `freenet` package, which looks like a lockfile re-sync.  - **Source and tests:** The diff has no source or test changes, so the testing rules don't apply and no regression test is needed. - **Title and commit:** The commit subject `build: sync main to 0.2.169 after release` uses a valid conventional-commit prefix and is under 72 characters. - **PR description:** I couldn't check the PR description sections (Problem, Solution, Testing, Fixes) because the description isn't among the provided inputs.  <!-- warning-count: 0 -->  --- *Rule review agains
+  > <!-- claude-rule-review --> I've finished reading the diff and the rule files. I'm writing up the findings now.  ### Rule Review: No issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 4  No rule violations detected.  - **Shipped-in markers:** Setting `CODE_HASH_FIRST_SHIPPED_IN` and `PLUMTREE_SHIPPED_IN` to `Some((0, 2, 170))` satisfies the guard tests in `connection_manager.rs`.   - Each test needs `shipped == floor`.   - Each also needs `shipped <= next release`. The crate is at 0.2.169, so the next release is 0.2.170 and the check passes.   - This matches how `WIRE_ZSTD_SHIPPED_IN` and `HASH_BEFORE_STREAM_SHIPPED_IN` are set. - **Docs:** The `docs/RELEASING.md` edits match the new marker values, so nothing is stale. The wording follows the existing wire-zstd entry. - **Test harness:** `SimNetwork::disable_plumtree` is documented and propagates the override to both gateways and nodes. It also covers both config-construction sites. It reuse
+  > ### Consolidated Review Summary (`8eb0a0daf17cffb418408520d93dcf555e68a514`, Risk Tier: `Full`)  - **Lenses run**:   1. Blind Wire Marker & Release Invariants reviewer (`a18d46116`, 0 findings)   2. Blind `0.2.170` Activation Edge-Case reviewer (`a18d46116`, flagged 1 blocking release-CI finding below)   3. Blind Mixed-Version Security reviewer (`a18d46116`, 0 blocking findings; 1 minor defense-in-depth note on reactive code-hash replies)   4. External model pass: `codex review --base origin/main` (`a18d46116`, clean, 0 findings)   5. Fresh blind verification pass on exact HEAD `8eb0a0daf17cffb418408520d93dcf555e68a514` (0 blocking findings; 1 minor commit-body function-name nit)  - **Blocking finding caught and fixed**:   - At bumped `Cargo.toml = 0.2.170`, Plumtree (`#6471`) activates across `SimNetwork` and prunes 225 redundant clique legs in `#5147`'s flat-fanout control arm (`test_5147_originator_target_list_cuts_duplicate_deliveries`, `403 vs 628` accounted legs), breaking `#5147
 
-- **Issue #6473** (2026-11-30): **chore(release): raise code-hash-first and Plumtree floors to 0.2.170**
-  *Symptoms*: ## Summary  `v0.2.169` is shipping from `023ddfb5036f60a872fe5eb34bc59e420de26631`, prior to `#6468` (code-hash-first GET/PUT) and `#6471` (Plumtree broadcast tree). This PR updates both wire floors on `main` from `(0, 2, 169)` to `(0, 2, 170)` so:  1. `0.2.170+` peers fail closed against `0.2.169` peers (which do not carry `#6468` or `#6471` wire variants). 2. `release-sync.yml`'s `build: sync main to 0.2.169 after release` merge-back PR passes `code_hash_first_floor_tracks_the_shipping_release` and `plumtree_floor_tracks_the_shipping_release` cleanly.  ## Changes  - `crates/core/src/node/network_bridge/p2p_protoc.rs`: raise `CODE_HASH_FIRST_MIN_VERSION` and `PLUMTREE_MIN_VERSION` to `(0, 2, 170)` (both `*_SHIPPED_IN` remain `None`). - `crates/core/src/ring/connection_manager.rs`: raise both `LAST_RELEASE_WITHOUT_VARIANTS` pins to `(0, 2, 169)`, assert `(0, 2, 169)` fails closed for `supports_plumtree`, and derive the Plumtree override test floor from `PLUMTREE_MIN_VERSION`. - `crates/core/src/operations/{get,put}/op_ctx_task.rs`, `crates/core/src/operations/update/broadcast_tree.rs`: derive pre-floor peer versions as `floor - 1` (`0.2.169`) instead of hardcoding `0.2.168`. - `docs/RELEASING.md`: update `CODE_HASH_FIRST_MIN_VERSION` and `PLUMTREE_MIN_VERSION` entries to `(0, 2, 170)`.  [AI-assisted - Gemini]
+- **Issue #6475** (2026-11-30): **chore: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev**
+  *Symptoms*: Closes #6453  ## Summary  - **Workspace MSRV (`crates/{core,fdev,netcheck,release-agent}/Cargo.toml`):** Bump `rust-version` from `1.85` to `1.95` to match `rust-toolchain.toml` and the mandatory `wasmtime 48.0.9` dependency (and Rust 1.88+ let-chains), allowing the two newly activated stylistic Clippy lints (`collapsible_if`, `manual_is_multiple_of`) under `[lints.clippy]` to avoid churning ~400 pre-existing sites. - **Release workflow `ship_sha` ref (`.github/workflows/release.yml`, `scripts/resolve_release_ship.sh`):** Export `ship_policy` (`crates/core/src/transport/quic/upgrade/policy.rs` at `ship_sha`, fail-closed) alongside `ship_cargo_toml` and pass `--policy "$SHIP_POLICY" --cargo-toml "$SHIP_CARGO_TOML"` to `scripts/check_quic_data_ramp_t0.sh`. Updated `scripts/resolve_release_ship_test.sh` and `scripts/check_quic_data_ramp_t0_test.sh` (including a non-vacuous per-step ordering check). - **`cargo-deny` CI enforcement (Option 5A, `deny.toml`, `.github/workflows/cargo-deny.yml`):** Enforce the `aws-lc-rs` / `aws-lc-sys` ban on PRs and pushes to `main` via deterministic `cargo deny --locked check bans`, and run `cargo deny --locked check advisories` weekly in non-blocking advisory-only mode (never blocking PRs). - **Gateway Docker keygen (`docker/freenet-gateway/`):** Update `generate-keypair.sh` to atomically generate a 32-byte hex-encoded X25519 key (`openssl rand -hex 32`) matching `TransportKeypair::load` with `0700` dir and `0600` file permissions, and move invoca
   **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 6  No rule violations detected.  - **Version tests:** The updated tests derive their pre-floor and override versions from `CODE_HASH_FIRST_MIN_VERSION` and `PLUMTREE_MIN_VERSION`. A later floor bump won't leave stale hardcoded versions behind. - **Guard tests:** The `LAST_RELEASE_WITHOUT_VARIANTS` guard tests moved to `(0, 2, 169)`, which matches the new floor of `(0, 2, 170)`. They still assert that the floor sits strictly above the last release without the variants. - **Docs:** `docs/RELEASING.md` is updated to match the new floors. I found no stale `0.2.169` floor references left in `.claude/rules/`. - **Commit and PR title:** `chore(release): …` follows conventional commits. - **Regression test:** This is a `chore:` PR, so no regression test is required. - **PR description:** The description wasn't among my inputs, s
-  > ### Consolidated Review Summary (`943814a1ee71329770c98b1303a7d9146b6e5d1f`, Risk Tier: `Full`)  - **Lenses run**:   1. Blind Wire Compatibility & Mixed-Version Interop reviewer (`e48f36eaf`)   2. Blind Release Pipeline & Version-Tracker Invariants reviewer (`e48f36eaf`)   3. Blind Tests, Edge Cases & Rules reviewer (`e48f36eaf`)   4. External model pass: `codex review --base origin/main` (`e48f36eaf`, clean, 0 findings)   5. Fresh blind verification pass on exact HEAD `943814a1ee71329770c98b1303a7d9146b6e5d1f` after addressing non-blocking polish items  - **Blocking findings**: 0 across all passes. - **Non-blocking findings addressed**:   - Commit subject length (73 chars -> trimmed to 68 chars) and added rationale body (`v0.2.169` ships from `023ddfb50` prior to `#6468` and `#6471`).   - Derived `override_floor = (floor.0, floor.1, floor.2 + 1)` and `below_override = floor` in `connection_manager.rs::supports_plumtree_gate_discriminates_by_version` so future floor bumps cannot silent
+  > ## Multi-Perspective Review Summary  - **Reviewed HEAD SHA**: `d882f98d66789769d6b6047381954e5f9135127e` (base `origin/main` `8441c4c394417223548e1997d137e24e79040cb4`) - **Risk Tier**: Full (CI/release workflow configuration, supply-chain policy, Docker key generation, MSRV/workspace lints) - **Review Lenses Run**:   1. Blind Release Pipeline, CI Workflow Security & Supply Chain Reviewer (`research` subagent)   2. Blind Packaging, MSRV, Keygen Compatibility & `fdev` Runtime Safety Reviewer (`research` subagent)   3. Blind Testing Rigor, Shell/Workflow Lint Rules & Repo Policies Reviewer (`research` subagent)   4. External Cross-Model Lens: `codex review --uncommitted` (3 rounds; R3: zero actionable regressions)   5. Post-fix Final Blind Verifier (`research` subagent, 2 rounds; R2 verdict: **APPROVE**, zero blocking findings)  ### Findings Caught & Addressed - **True MSRV** (`crates/*/Cargo.toml`): bumped from `1.88` to `1.95` after review verified mandatory `wasmtime 48.0.9` requires 
+  > <!-- claude-rule-review --> I've finished reading the diff and rules, and I'm writing up the findings now.  ### Rule Review: No blocking issues; 3 informational notes  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 17  I found no new production `.unwrap()`, spawns, retry loops, `biased;` selects or push-before-send ordering. I also found no docs or rules that the changes make stale. A grep of AGENTS.md, CLAUDE.md, CONTRIBUTING.md, README.md and `.claude/rules/` found no references to `1.85`, cargo-deny or MSRV.  The `fdev` changes replace panics with explicit errors or warnings, and each has a unit test. The `FREENET_PEER_ID` change removes an `unsafe { set_var }` call and has a test for it. The `crates/core/Cargo.toml` change is manifest-only and adds no Rust code.  #### Warnings None.  #### Info - PR title and commits (`chore: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev`) — The PR bundles several unrelated changes:   - the MSRV bum
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1775,1423 +1776,397 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec4703bd` (2026-11-30)
-**Commit Message**: build: sync main to 0.2.169 after release (#6474)
+### Incident Patch 1: `6fe5f1f5` (2026-11-30)
+**Commit Message**: chore: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev (#6475)
 
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.github/workflows/cargo-deny.yml` (added, +77/-0)
 ```diff
-@@ -1899,7 +1899,7 @@ dependencies = [
- 
- [[package]]
- name = "fdev"
--version = "0.3.330"
-+version = "0.3.331"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2078,7 +2078,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.168"
-+version = "0.2.169"
- dependencies = [
-  "aes-gcm",
-  "ahash",
+@@ -0,0 +1,77 @@
++name: Cargo Deny
++
++# Dependency ban enforcement and weekly advisory visibility (deny.toml).
++#
++#   pull_request / push to main: deterministic `cargo deny --locked check bans`
++#       only, enforcing the aws-lc-rs / aws-lc-sys ban in deny.toml without
++#       fetching RustSec advisory databases or stalling unrelated PRs.
++#   schedule / workflow_dispatch: also runs `advisories` in non-blocking
++#       advisory-only mode so newly disclosed RustSec CVEs are surfaced weekly.
++
++on:
++  schedule:
++    - cron: "23 6 * * 1"
++  push:
++    branches: [main]
++    paths:
++      - "**/Cargo.toml"
++      - Cargo.lock
++      - deny.toml
++      - .github/workflows/cargo-deny.yml
++  pull_request:
++    paths:
++      - "**/Cargo.toml"
++      - Cargo.lock
++      - deny.toml
++      - .github/workflows/cargo-deny.yml
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++concurrency:
++  group: cargo-deny-${{ github.event_name }}-${{ github.ref }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++
++jobs:
++  bans:
++    name: Check banned crates
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@v7
++        with:
++          persist-credentials: false
++
++      - uses: dtolnay/rust-toolchain@stable
++        with:
++          toolchain: 1.95.0
++
++      - uses: taiki-e/install-action@v2
++        with:
++          tool: cargo-deny@0.22.2
++
++      - name: Check banned crates
++        run: cargo deny --locked check bans
++
++  advisories:
++    name: Weekly RustSec advisories (advisory-only)
++    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    steps:
++      - uses: actions/checkout@v7
++        with:
++          persist-credentials: false
++
++      - uses: dtolnay/rust-toolchain@stable
++        with:
++          toolchain: 1.95.0
++
++      - uses: taiki-e/install-action@v2
++        with:
++          tool: cargo-deny@0.22.2
++
++      - name: Check RustSec advisories (non-blocking)
++        continue-on-error: true
++        run: cargo deny --locked check advisories
 ```
 
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +2/-1)
+**File**: `.github/workflows/release.yml` (modified, +4/-1)
 ```diff
-@@ -1715,7 +1715,7 @@ dependencies = [
+@@ -270,11 +270,14 @@ jobs:
+         env:
+           RELEASE_VERSION: ${{ steps.validate.outputs.version }}
+           RELEASE_LIVE: ${{ steps.mode.outputs.live }}
++          # The ship commit's policy and manifest, not the dispatch ref's.
++          SHIP_POLICY: ${{ steps.ship.outputs.ship_policy }}
++          SHIP_CARGO_TOML: ${{ steps.ship.outputs.ship_cargo_toml }}
+           # Read-only: the check asks the GitHub API whether a release is
+           # published, and the anonymous limit is shared by the runner's
+           # address. The workflow token is enough to read; nothing here writes.
+           GH_TOKEN: ${{ github.token }}
+-        run: bash scripts/check_quic_data_ramp_t0.sh --version "$RELEASE_VERSION" --live "$RELEASE_LIVE"
++        run: bash scripts/check_quic_data_ramp_t0.sh --version "$RELEASE_VERSION" --live "$RELEASE_LIVE" --policy "$SHIP_POLICY" --cargo-toml "$SHIP_CARGO_TOML"
  
- [[package]]
- name = "freenet"
--version = "0.2.168"
-+version = "0.2.169"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-@@ -1816,6 +1816,7 @@ dependencies = [
-  "xz2",
-  "zeroize",
-  "zip",
-+ "zstd",
- ]
- 
- [[package]]
+   # Runs in BOTH modes: the bump is computed and committed locally either way.
+   # Only a live run pushes it (#5936: a dry run used to push, open a PR and
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+**File**: `crates/core/Cargo.toml` (modified, +9/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
+@@ -2,7 +2,7 @@
  name = "freenet"
--version = "0.2.168"
-+version = "0.2.169"
+ version = "0.2.169"
  edition = "2024"
- rust-version = "1.85"
+-rust-version = "1.85"
++rust-version = "1.95"
  publish = true
+ description = "Freenet core software"
+ license-file = "LICENSE.md"
+@@ -415,3 +415,11 @@ wildcard_enum_match_arm = "warn"
+ 
+ # Require `// SAFETY:` comments on every `unsafe` block.
+ undocumented_unsafe_blocks = "deny"
++
++# Bumping rust-version from 1.85 to 1.95 (required by wasmtime 48 and
++# let-chains already used in this crate) activates Clippy's 1.87+
++# `manual_is_multiple_of` and 1.88+ let-chain `collapsible_if` suggestions on
++# ~400 pre-existing sites across Linux, macOS, and Windows targets. Allow both
++# stylistic lints here rather than churning unrelated code across the crate.
++collapsible_if = "allow"
++manual_is_multiple_of = "allow"
 ```
 
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+**File**: `crates/fdev/Cargo.toml` (modified, +8/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
+@@ -2,7 +2,7 @@
  name = "fdev"
--version = "0.3.330"
-+version = "0.3.331"
+ version = "0.3.331"
  edition = "2024"
- rust-version = "1.85"
+-rust-version = "1.85"
++rust-version = "1.95"
  publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.168/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v0.2.169/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
- 
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.168/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v0.2.169/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
- 
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
- 
- # internal
--freenet = { path = "../core", version = "0.2.168", features = ["testing"] }
-+freenet = { path = "../core", version = "0.2.169", features = ["testing"] }
- freenet-stdlib = { workspace = true }
- 
- [dev-dependencies]
+ description = "Freenet development tool"
+ license-file = "LICENSE.md"
+@@ -66,3 +66,10 @@ wat = { workspace = true }
+ [features]
+ trace-ot = ["freenet/trace-ot"]
+ # testing feature is always enabled for fdev (it's a development tool)
++
++[lints.clippy]
++# Bumping rust-version from 1.85 to 1.95 activates Clippy's 1.87+
++# `manual_is_multiple_of` and 1.88+ let-chain `collapsible_if` suggestions on
++# pre-existing sites across all targets.
++collapsible_if = "allow"
++manual_is_multiple_of = "allow"
 ```
 
----
-
-### Incident Patch 2: `8441c4c3` (2026-11-30)
-**Commit Message**: fix(updater): atomic Unix swap, Windows backup fallback, wizard upgrade (#6472)
-
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +25/-2)
+**File**: `crates/fdev/src/commands.rs` (modified, +24/-6)
 ```diff
-@@ -4326,15 +4326,38 @@ echo "RC=$?"
-         });
-         let backup = crate::commands::update::binary_backup_path(&exe);
-         std::fs::write(&backup, b"previous").unwrap();
--        restore_binary_after_stop(&exe, tmp.path());
-+        restore_binary_after_stop(&exe, tmp.path(), None);
-         assert_eq!(std::fs::read(&exe).unwrap(), b"previous");
-         assert!(!backup.exists());
- 
-         // Binary in place (the stop came before or after the renames): keep it.
-         std::fs::write(&backup, b"older").unwrap();
--        restore_binary_after_stop(&exe, tmp.path());
-+        restore_binary_after_stop(&exe, tmp.path(), None);
-         assert_eq!(std::fs::read(&exe).unwrap(), b"previous");
-         assert_eq!(std::fs::read(&backup).unwrap(), b"older");
-+
-+        // When a stale rotated backup AND a newer primary freenet.old coexist,
-+        // matching `expected_before` restores the exact pre-update binary even
-+        // if timestamps are older or equal.
-+        std::fs::remove_file(&exe).unwrap();
-+        let rotated = tmp.path().join("freenet.old.4242");
-+        std::fs::write(&rotated, b"stale-rotated-v1").unwrap();
-+        std::fs::write(&backup, b"current-v2-before-stop").unwrap();
-+        filetime::set_file_mtime(&backup, filetime::FileTime::from_unix_time(1000, 0)).unwrap();
-+        filetime::set_file_mtime(&rotated, filetime::FileTime::from_unix_time(2000, 0)).unwrap();
-+        let v2_hash = blake3::hash(b"current-v2-before-stop");
-+        restore_binary_after_stop(&exe, tmp.path(), Some(v2_hash));
-+        assert_eq!(std::fs::read(&exe).unwrap(), b"current-v2-before-stop");
-+        assert!(!backup.exists());
-+        assert_eq!(std::fs::read(&rotated).unwrap(), b"stale-rotated-v1");
-+
-+        // Without a hash, newest mtime wins (and rotated wins on equal mtime).
-+        std::fs::remove_file(&exe).unwrap();
-+        std::fs::write(&backup, b"older-primary").unwrap();
-+        filetime::set_file_mtime(&backup, filetime::FileTime::from_unix_time(2000, 0)).unwrap();
-+        restore_binary_after_stop(&exe, tmp.path(), None);
-+        assert_eq!(std::fs::read(&exe).unwrap(), b"stale-rotated-v1");
-+        assert!(!rotated.exists());
-     }
- 
-     #[test]
-```
-
-**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +52/-13)
-```diff
-@@ -913,7 +913,7 @@ pub(super) fn spawn_update_command_until(
-     match wait_until(child, stop_now) {
-         BoundedWait::Finished(result) => BoundedUpdate::Finished(result),
-         BoundedWait::Stopped => {
--            restore_binary_after_stop(exe_path, log_dir);
-+            restore_binary_after_stop(exe_path, log_dir, before);
-             BoundedUpdate::Stopped {
-                 replaced: binary_changed(before, binary_identity(exe_path)),
-             }
-@@ -985,26 +985,65 @@ pub(super) fn wait_until(
- }
- 
- /// After stopping `freenet update` mid-run: if it was stopped between
--/// `replace_binary`'s two renames, there is no binary at `exe_path` and the
--/// replaced one sits at its backup path. Put it back.
--pub(super) fn restore_binary_after_stop(exe_path: &Path, log_dir: &Path) {
--    let backup = super::super::update::binary_backup_path(exe_path);
--    if exe_path.exists() || !backup.exists() {
-+/// `replace_binary`'s two renames (Windows, or an older Unix binary), there is
-+/// no binary at `exe_path` and the replaced one sits at a backup path
-+/// (`freenet.old` or a rotated `freenet.old.<pid>`).
-+///
-+/// When `expected_before` is provided (the blake3 digest captured before
-+/// spawning `freenet update`), candidates matching that digest are tried first
-+/// so stale backups from earlier updates cannot shadow the just-moved binary.
-+pub(super) fn restore_binary_after_stop(
-+    exe_path: &Path,
-+    log_dir: &Path,
-+    expected_before: Option<blake3::Hash>,
-+) {
-+    if exe_path.exists() {
-         return;
-     }
--    match std::fs::rename(&backup, exe_path) {
--        Ok(()) => log_wrapper_event(
--            log_dir,
--            "Stopped update had moved the binary aside; restored it",
--        ),
--        Err(e) => log_wrapper_event(
-+    let mut candidates = super::super::update::find_binary_backup_candidates(exe_path);
-+    if candidates.is_empty() {
-+        return;
-+    }
-+    if let Some(target_hash) = expected_before {
-+        // Stable partition: hash-matching backups first, preserving mtime order.
-+        let mut matched = Vec::new();
-+        let mut rest = Vec::new();
-+        for path in candidates {
-+            if binary_identity(&path) == Some(target_hash) {
-+                matched.push(path);
-+            } else {
-+                rest.push(path);
-+            }
-+        }
-+        matched.extend(rest);
-+        candidates = matched;
-+    }
-+    let mut first_err = None;
-+    for backup in &candidates {
-+        match std::fs::rename(backup, exe_path) {
-+            Ok(()) => {
-+                log_wrapper_event(
-+                    log_dir,
-+                    "Stopped update had moved the binary aside; restored it",
-+                );
-+                return;
-+            }
-+            Err(e) => {
-+                if first_err.is_none() {
-+                    first_err = Some((backup, e));
-+                }
-+            }
-+        }
-+    }
-+    if let Some((backup, e)) = first_err {
-+        log_wrapper_event(
-             log_dir,
-             &format!(
-                 "CRITICAL: stopped update left no binary at {}; the previous one is at {}: {e}",
-                 exe_path.display(),
-                 backup.display()
-             ),
--        ),
-+        );
-     }
- }
- 
-```
-
-**File**: `crates/core/src/bin/commands/setup_wizard.rs` (modified, +651/-11)
-```diff
-@@ -17,21 +17,327 @@ pub mod installer;
- // of only on Windows where this project's `cargo test` doesn't run.
- pub mod ui;
- 
-+use freenet::simulation::{RealTime, TimeSource};
-+use semver::Version;
-+use std::io::Read;
-+use std::path::{Path, PathBuf};
-+use std::process::{Command, Stdio};
-+use std::time::Duration;
-+
-+/// Maximum time to wait for an already-installed binary's `--version` probe
-+/// before giving up and falling back to existing behavior.
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+const VERSION_PROBE_TIMEOUT: Duration = Duration::from_secs(5);
-+
-+/// Maximum stdout bytes read from an installed binary's `--version` probe.
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+const MAX_VERSION_PROBE_STDOUT: u64 = 64 * 1024;
-+
-+/// Poll interval while waiting for the `--version` probe child process to exit.
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+const VERSION_PROBE_POLL_INTERVAL: Duration = Duration::from_millis(25);
-+
-+/// Maximum retries for transient Linux `ETXTBSY` when spawning a freshly
-+/// written executable during version probing (matches `update.rs` / `service.rs`).
-+#[cfg(unix)]
-+#[allow(dead_code)]
-+const VERSION_PROBE_ETXTBSY_MAX_RETRIES: u32 = 50;
-+
-+/// Base backoff between `ETXTBSY` spawn retries (jittered +-20%).
-+#[cfg(unix)]
-+#[allow(dead_code)]
-+const VERSION_PROBE_ETXTBSY_RETRY_BASE: Duration = Duration::from_millis(20);
-+
-+/// Number of replacement attempts in `upgrade_installed_binary` to tolerate
-+/// transient Windows AV or exiting-process file locks.
-+#[cfg(target_os = "windows")]
-+const UPGRADE_REPLACE_MAX_ATTEMPTS: usize = 3;
-+
-+/// Base backoff between Windows binary replacement retries (jittered +-20%).
-+#[cfg(target_os = "windows")]
-+const UPGRADE_REPLACE_RETRY_BASE: Duration = Duration::from_millis(500);
-+
-+/// Apply +-20% random jitter via [`freenet::config::GlobalRng`] to a retry
-+/// backoff duration.
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+fn jittered_retry_delay(base: Duration) -> Duration {
-+    let factor = freenet::config::GlobalRng::random_range(0.8_f64..=1.2_f64);
-+    base.mul_f64(factor)
-+}
-+
-+/// Extract the executable path from a Windows `HKCU\...\Run\Freenet` value such
-+/// as `"C:\Users\Alice\AppData\Local\Freenet\bin\freenet.exe" service run-wrapper`.
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+pub(crate) fn parse_run_key_exe_path(raw: &str) -> Option<PathBuf> {
-+    let trimmed = raw.trim();
-+    if trimmed.is_empty() {
-+        return None;
-+    }
-+    let exe_str = if let Some(after_quote) = trimmed.strip_prefix('"') {
-+        let end = after_quote.find('"')?;
-+        &after_quote[..end]
-+    } else {
-+        trimmed.split_whitespace().next()?
-+    };
-+    if exe_str.is_empty() {
-+        None
-+    } else {
-+        Some(PathBuf::from(exe_str))
-+    }
-+}
-+
-+/// Resolve the canonical `%LOCALAPPDATA%\Freenet\bin\freenet.exe` upgrade
-+/// target when running outside the install directory.
-+///
-+/// Returns `None` if already inside the install directory, if no canonical
-+/// binary path is available, or if `HKCU\...\Run\Freenet` explicitly points to
-+/// a different custom install path (so we never silently hijack or downgrade a
-+/// custom installation).
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+fn resolve_canonical_upgrade_target(
-+    in_install_dir: bool,
-+    canonical_exe: Option<&Path>,
-+    registered_run_exe: Option<&Path>,
-+    paths_eq: impl Fn(&Path, &Path) -> bool,
-+) -> Option<PathBuf> {
-+    if in_install_dir {
-+        return None;
-+    }
-+    let canonical = canonical_exe?;
-+    if let Some(registered) = registered_run_exe {
-+        if !paths_eq(registered, canonical) {
-+            return None;
-+        }
-+    }
-+    Some(canonical.to_path_buf())
-+}
-+
-+/// Parse a semver version from `freenet --version` stdout.
-+///
-+/// Accepts the canonical `Freenet version: <semver> (...)` output via
-+/// [`super::update::parse_reported_freenet_version`], and falls back to older
-+/// single-line `freenet <semver>` clap output.
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+fn parse_installed_version_output(stdout: &str) -> Option<Version> {
-+    if let Some(version) = super::update::parse_reported_freenet_version(stdout) {
-+        return Some(version);
-+    }
-+
-+    let mut found: Option<Version> = None;
-+    for line in stdout.lines() {
-+        let trimmed = line.trim();
-+        let Some(rest) = trimmed
-+            .strip_prefix("freenet ")
-+            .or_else(|| trimmed.strip_prefix("Freenet "))
-+        else {
-+            continue;
-+        };
-+        let Some(token) = rest.split_whitespace().next() else {
-+            continue;
-+        };
-+        let version_str = super::auto_update::version_from_tag(token);
-+        let Ok(ver) = Version::parse(version_str) else {
-+            continue;
-+        };
-+        if found.is_some() {
-+            return None;
-+        }
-+        found = Some(ver);
-+    }
-+    found
-+}
-+
-+/// 
-```
-
-**File**: `crates/core/src/bin/commands/setup_wizard/detection.rs` (modified, +21/-2)
-```diff
-@@ -15,7 +15,7 @@ pub fn is_installed() -> bool {
- }
- 
- /// Check if the current exe is in the canonical install directory.
--fn is_in_install_dir() -> bool {
-+pub fn is_in_install_dir() -> bool {
-     let current_exe = match std::env::current_exe() {
-         Ok(p) => p,
-         Err(_) => return false,
-@@ -36,6 +36,16 @@ fn is_in_install_dir() -> bool {
-     paths_equivalent(exe_dir, &install_dir)
- }
- 
-+/// Return the executable path registered in `HKCU\...\Run\Freenet`, if present.
-+pub fn registered_run_exe() -> Option<std::path::PathBuf> {
-+    let raw = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER)
-+        .open_subkey(r"Software\Microsoft\Windows\CurrentVersion\Run")
-+        .ok()?
-+        .get_value::<String, _>("Freenet")
-+        .ok()?;
-+    super::parse_run_key_exe_path(&raw)
-+}
-+
- /// Check if Freenet autostart is registered (registry Run key or legacy scheduled task).
- fn is_service_registered() -> bool {
-     // Check registry Run key (new mechanism)
-@@ -49,10 +59,14 @@ fn is_service_registered() -> bool {
-     }
- 
-     // Fallback: check legacy scheduled task
-+    use std::os::windows::process::CommandExt;
-+    const CREATE_NO_WINDOW: u32 = 0x08000000;
-     std::process::Command::new("schtasks")
-         .args(["/query", "/tn", "Freenet"])
-+        .stdin(std::process::Stdio::null())
-         .stdout(std::process::Stdio::null())
-         .stderr(std::process::Stdio::null())
-+        .creation_flags(CREATE_NO_WINDOW)
-         .status()
-         .map(|s| s.success())
-         .unwrap_or(false)
-@@ -63,9 +77,14 @@ pub fn get_install_dir() -> Option<std::path::PathBuf> {
-     dirs::data_local_dir().map(|d| d.join("Freenet").join("bin"))
- }
- 
-+/// Get the canonical installed executable path: `%LOCALAPPDATA%\Freenet\bin\freenet.exe`
-+pub fn get_installed_exe() -> Option<std::path::PathBuf> {
-+    get_install_dir().map(|d| d.join("freenet.exe"))
-+}
-+
- /// Compare two paths case-insensitively (Windows convention).
- /// Attempts to canonicalize both paths first to resolve symlinks and `..\`.
--fn paths_equivalent(a: &std::path::Path, b: &std::path::Path) -> bool {
-+pub fn paths_equivalent(a: &std::path::Path, b: &std::path::Path) -> bool {
-     let a_canon = a.canonicalize().unwrap_or_else(|_| a.to_path_buf());
-     let b_canon = b.canonicalize().unwrap_or_else(|_| b.to_path_buf());
- 
-```
-
-**File**: `crates/core/src/bin/commands/update.rs` (modified, +808/-42)
-```diff
-@@ -2351,7 +2351,7 @@ fn validate_extract_path(dest_dir: &Path, dest_dir_canonical: &Path, path: &Path
- /// `freenet --version`, tolerating leading lines, an optional `v` prefix, and
- /// trailing lines such as `Build timestamp: ...`. Rejects ambiguous output
- /// containing multiple `Freenet version:` lines.
--fn parse_reported_freenet_version(stdout: &str) -> Option<Version> {
-+pub(crate) fn parse_reported_freenet_version(stdout: &str) -> Option<Version> {
-     let mut found: Option<Version> = None;
-     for line in stdout.lines() {
-         if let Some(rest) = line.trim_start().strip_prefix("Freenet version:") {
-@@ -3239,50 +3239,438 @@ fn ensure_service_file_updated(_binary_path: &Path, _quiet: bool) -> Result<()>
-     Ok(())
- }
- 
--/// Where [`replace_binary`] moves the binary it replaces before moving the new
--/// one in. Between those two renames there is no binary at `dest`, so a
--/// supervisor that kills `freenet update` there puts this one back (the run
--/// wrapper's crash-loop update, #6152).
-+/// Normalize a file's parent directory path, treating a bare relative filename's
-+/// empty parent (`""`) as `"."`.
-+fn normalized_parent(path: &Path) -> Result<&Path> {
-+    let parent = path
-+        .parent()
-+        .context("Destination path has no parent directory")?;
-+    if parent.as_os_str().is_empty() {
-+        Ok(Path::new("."))
-+    } else {
-+        Ok(parent)
-+    }
-+}
-+
-+/// Compare file names using the platform's path-casing semantics (ASCII
-+/// case-insensitive on Windows NTFS, exact on Unix).
-+fn backup_name_eq(a: &str, b: &str) -> bool {
-+    #[cfg(windows)]
-+    {
-+        a.eq_ignore_ascii_case(b)
-+    }
-+    #[cfg(not(windows))]
-+    {
-+        a == b
-+    }
-+}
-+
-+/// Strip a filename prefix using platform path-casing semantics.
-+fn strip_backup_name_prefix<'a>(name: &'a str, prefix: &str) -> Option<&'a str> {
-+    #[cfg(windows)]
-+    {
-+        if name.len() >= prefix.len()
-+            && name.is_char_boundary(prefix.len())
-+            && name[..prefix.len()].eq_ignore_ascii_case(prefix)
-+        {
-+            Some(&name[prefix.len()..])
-+        } else {
-+            None
-+        }
-+    }
-+    #[cfg(not(windows))]
-+    {
-+        name.strip_prefix(prefix)
-+    }
-+}
-+
-+/// Returns true only when `path` definitely does not exist (`ErrorKind::NotFound`).
-+///
-+/// On Windows, a delete-pending file (`STATUS_DELETE_PENDING`) returns
-+/// `PermissionDenied` from `symlink_metadata`, not `NotFound`; treating any
-+/// error as "slot free" would pick an un-renamable delete-pending path.
-+#[cfg_attr(unix, allow(dead_code))]
-+fn path_is_free(path: &Path) -> bool {
-+    matches!(fs::symlink_metadata(path), Err(e) if e.kind() == io::ErrorKind::NotFound)
-+}
-+
-+/// Primary backup path used when a platform requires moving `dest` aside before
-+/// installing the replacement (Windows). Between those two renames there is no
-+/// binary at `dest`, so a supervisor that kills `freenet update` there puts the
-+/// moved-aside binary back (the run wrapper's crash-loop update, #6152).
- pub(crate) fn binary_backup_path(dest: &Path) -> PathBuf {
-     dest.with_extension("old")
- }
- 
--fn replace_binary(new_binary: &Path, dest: &Path) -> Result<()> {
--    let backup_path = binary_backup_path(dest);
--    let parent_dir = dest
--        .parent()
--        .context("Destination path has no parent directory")?;
-+/// Returns true if `candidate` is either the primary [`binary_backup_path`] for
-+/// `dest` (`freenet.old`) or a rotated unique fallback backup
-+/// (`freenet.old.<pid>` / `freenet.old.<pid>.<seq>`) in the same directory.
-+pub(crate) fn is_binary_backup_file(dest: &Path, candidate: &Path) -> bool {
-+    let Ok(dest_parent) = normalized_parent(dest) else {
-+        return false;
-+    };
-+    let Ok(cand_parent) = normalized_parent(candidate) else {
-+        return false;
-+    };
-+    if cand_parent != dest_parent {
-+        return false;
-+    }
-+    let Some(dest_name) = dest.file_name().and_then(|n| n.to_str()) else {
-+        return false;
-+    };
-+    let Some(cand_name) = candidate.file_name().and_then(|n| n.to_str()) else {
-+        return false;
-+    };
-+    if backup_name_eq(cand_name, dest_name) {
-+        return false;
-+    }
-+    let backup = binary_backup_path(dest);
-+    let Some(base_name) = backup.file_name().and_then(|n| n.to_str()) else {
-+        return false;
-+    };
-+    if backup_name_eq(cand_name, base_name) {
-+        return true;
-+    }
-+    let Some(suffix) =
-+        strip_backup_name_prefix(cand_name, base_name).and_then(|s| s.strip_prefix('.'))
-+    else {
-+        return false;
-+    };
-+    !suffix.is_empty()
-+        && !suffix.starts_with('.')
-+        && !suffix.ends_with('.')
-+        && !suffix.contains("..")
-+        && suffix.bytes().all(|b| b.is_ascii_digit() || b == b'.')
-+}
-+
-+/// Find existing backup files for `dest` in priority order for crash recovery:
-+/// newest modification time first, then rotated fallback backups
-+/// (`freenet.old.<pid>*`) ahead of `freenet
-```
-
----
-
-### Incident Patch 3: `5949d934` (2026-11-30)
-**Commit Message**: fix(core): harden request dedup, WASM caches, and AOF/log pruning (#6470)
-
-**File**: `crates/core/src/client_events.rs` (modified, +252/-6)
-```diff
-@@ -364,6 +364,11 @@ async fn report_op_init_error(
-         },
+@@ -251,12 +251,8 @@ async fn put_contract(
+         );
+         freenet_stdlib::prelude::State::from(vec![])
      };
+-    let related_contracts: freenet_stdlib::prelude::RelatedContracts =
+-        if let Some(_related) = &contract_config.related_contracts {
+-            todo!("use `related` contracts")
+-        } else {
+-            Default::default()
+-        };
++    let related_contracts =
++        resolve_related_contracts(contract_config.related_contracts.as_deref())?;
  
-+    // Clean up request router BEFORE sending the error response so a client
-+    // retrying immediately on receipt cannot coalesce onto this failed
-+    // transaction and receive stale errors or hang (diagnostic report 8TSMXY).
-+    op_manager.completed(tx);
-+
-     let error_response = Err(error_kind.into());
- 
-     if let Err(e) = op_manager.result_router_tx.try_send((tx, error_response)) {
-@@ -374,12 +379,61 @@ async fn report_op_init_error(
-              (channel full or closed)"
-         );
+     let key = contract.key();
+     println!("Publishing contract {key}");
+@@ -709,6 +705,17 @@ pub(crate) async fn execute_command(
      }
-+}
+ }
  
--    // Clean up request router so subsequent requests for the same resource
--    // create a fresh operation instead of reusing this failed transaction.
--    // Without this, the resource→transaction mapping persists and new clients
--    // get stale cached errors indefinitely (see diagnostic report 8TSMXY).
--    op_manager.completed(tx);
-+/// RAII cleanup guard for a newly created `RequestRouter` entry.
-+///
-+/// Armed only when `route_request` returned `should_start_operation == true`
-+/// (this caller owns the new transaction). If an intermediate fallible step
-+/// such as `waiting_for_transaction_result` returns early with `?` or the task
-+/// is dropped before the operation driver is spawned, dropping the guard calls
-+/// `op_manager.completed(tx)` so the resource does not remain pinned in
-+/// `RequestRouter::resource_to_transaction`.
-+struct PendingRouteGuard<'a> {
-+    op_manager: &'a OpManager,
-+    tx: crate::message::Transaction,
-+    armed: bool,
-+}
-+
-+impl<'a> PendingRouteGuard<'a> {
-+    fn new(op_manager: &'a OpManager, tx: crate::message::Transaction, armed: bool) -> Self {
-+        Self {
-+            op_manager,
-+            tx,
-+            armed,
-+        }
++/// Resolve optional `--related-contracts` input for contract publishing/put,
++/// returning an explicit error until related-contract loading is implemented.
++fn resolve_related_contracts(
++    related_contracts: Option<&std::path::Path>,
++) -> anyhow::Result<freenet_stdlib::prelude::RelatedContracts<'static>> {
++    if related_contracts.is_some() {
++        anyhow::bail!("--related-contracts is not yet supported for contract publishing/put");
 +    }
-+
-+    fn disarm(&mut self) {
-+        self.armed = false;
-+    }
++    Ok(Default::default())
 +}
 +
-+impl Drop for PendingRouteGuard<'_> {
-+    fn drop(&mut self) {
-+        if self.armed {
-+            self.op_manager.completed(self.tx);
-+            // Also publish a terminal error for any concurrent waiter that may
-+            // have coalesced onto `self.tx` while we were suspended in
-+            // `waiting_for_transaction_result` or before spawning the driver.
-+            // On the `?` error path from `waiting_for_transaction_result`, our
-+            // own client was never registered in SessionActor, so this cannot
-+            // double-deliver to the originating client.
-+            let err: HostResult = Err(ErrorKind::OperationError {
-+                cause: std::borrow::Cow::Borrowed(
-+                    "operation aborted before starting; retry request",
-+                ),
-+            }
-+            .into());
-+            if let Err(send_err) = self.op_manager.result_router_tx.try_send((self.tx, err)) {
-+                tracing::debug!(
-+                    tx = %self.tx,
-+                    error = %send_err,
-+                    "Failed to publish aborted-route error to result router"
-+                );
-+            }
-+        }
-+    }
- }
+ #[cfg(test)]
+ mod tests {
  
- /// Process client events.
-@@ -1070,6 +1124,16 @@ async fn process_open_request(
-                                     Error::Node(format!("Request routing failed: {}", e))
-                                 })?;
- 
-+                            // Guard the new dedup entry until start_client_update
-+                            // takes ownership (or report_op_init_error cleans it up).
-+                            // If waiting_for_transaction_result fails with `?` or this
-+                            // future is cancelled, Drop removes the orphaned entry.
-+                            let mut route_guard = PendingRouteGuard::new(
-+                                &op_manager,
-+                                transaction_id,
-+                                should_start_operation,
-+                            );
-+
-                             // Always register this client for the result
-                             op_manager
-                                 .ch_outbound
-@@ -1114,8 +1178,19 @@ async fn process_open_request(
-                                 )
-                                 .await
-                                 {
--                                    Ok(_) => {}
-+                                    Ok(_) => {
-+                                        // The spawned driver now owns calling
-+                                        // `op_manager.completed(transaction_id)`.
-+                                        route_guard.disarm();
-+                                    }
-                                     Err(err) => {
-+                                        // `report_op_init_error` calls
-+                                        // `op_manager.completed(transaction_id)`
-+                                        // before publishing the error. Disarm
-+                                        // after it completes so a future
-+                                        // suspension point inside it still has
-```
-
-**File**: `crates/core/src/node/request_router.rs` (modified, +111/-6)
-```diff
-@@ -394,8 +394,12 @@ impl RequestRouter {
-                 // No existing operation - create new transaction atomically
-                 let new_tx = self.create_transaction_for_request(&request);
- 
--                // Insert the resource -> transaction mapping
--                entry.insert(new_tx);
-+                // Keep the `resource_to_transaction` shard write lock held while
-+                // inserting the reverse mapping and waiters list, matching
-+                // `Entry::Occupied`'s lock order and closing the TOCTOU window
-+                // where a racing caller could observe `new_tx` before
-+                // `transaction_to_resource` is populated and treat it as completed.
-+                let _entry_guard = entry.insert(new_tx);
- 
-                 // Insert reverse mapping for O(1) cleanup
-                 self.state
-@@ -407,6 +411,8 @@ impl RequestRouter {
-                     .transaction_waiters
-                     .insert(new_tx, vec![(client_id, request_id)]);
- 
-+                drop(_entry_guard);
-+
-                 info!(
-                     transaction = %new_tx,
-                     resource = ?resource,
-@@ -447,10 +453,23 @@ impl RequestRouter {
-     /// This method is idempotent - calling it multiple times for the same transaction
-     /// is safe and has no effect after the first call.
-     pub fn complete_operation(&self, tx: Transaction) {
--        // Use reverse mapping for O(1) lookup instead of O(n) iteration
--        if let Some((_, resource)) = self.state.transaction_to_resource.remove(&tx) {
--            // Remove the resource -> transaction mapping
--            self.state.resource_to_transaction.remove(&resource);
-+        // Look up the resource via the reverse map first, then remove the
-+        // forward mapping conditionally (`remove_if`) BEFORE deleting the
-+        // reverse entry. Using `remove_if(..., *current_tx == tx)` ensures a
-+        // delayed completion of an older transaction can never clobber a newer
-+        // transaction's entry for the same resource, and removing the forward
-+        // entry first closes the TOCTOU window with concurrent `route_request`.
-+        let resource = self
-+            .state
-+            .transaction_to_resource
-+            .get(&tx)
-+            .map(|r| r.value().clone());
-+
-+        if let Some(resource) = resource {
-+            self.state
-+                .resource_to_transaction
-+                .remove_if(&resource, |_, current_tx| *current_tx == tx);
-+            self.state.transaction_to_resource.remove(&tx);
- 
-             debug!(
-                 transaction = %tx,
-@@ -1272,4 +1291,90 @@ mod tests {
-             tx2
+@@ -1047,4 +1054,15 @@ mod tests {
+             "archive without index.html must return false"
          );
-     }
-+
-+    /// Completing an older transaction whose `resource_to_transaction` slot was
-+    /// already overwritten by a newer transaction must NOT clobber the newer
-+    /// transaction's mapping.
-+    #[tokio::test]
-+    async fn complete_operation_does_not_clobber_newer_transaction_for_same_resource() {
-+        let router = RequestRouter::new();
-+        let instance_id = create_test_instance_id();
-+
-+        let (tx1, started1) = router
-+            .route_request(DeduplicatedRequest::Get {
-+                key: instance_id,
-+                return_contract_code: true,
-+                subscribe: false,
-+                blocking_subscribe: false,
-+                client_id: ClientId::next(),
-+                request_id: RequestId::new(),
-+            })
-+            .await
-+            .unwrap();
-+        assert!(started1);
-+
-+        let resource = RequestResource::Get {
-+            key: instance_id,
-+            return_contract_code: true,
-+            subscribe: false,
-+        };
-+
-+        // Suppose a newer tx2 now owns `resource` in resource_to_transaction
-+        // while tx1's reverse entry is still present when complete_operation(tx1)
-+        // runs (for example, a racing replacement).
-+        let tx2 = Transaction::new::<crate::operations::get::GetMsg>();
-+        let client2 = ClientId::next();
-+        let req2 = RequestId::new();
-+        router
-+            .state
-+            .resource_to_transaction
-+            .insert(resource.clone(), tx2);
-+        router
-+            .state
-+            .transaction_to_resource
-+            .insert(tx2, resource.clone());
-+        router
-+            .state
-+            .transaction_waiters
-+            .insert(tx2, vec![(client2, req2)]);
-+
-+        router.complete_operation(tx1);
-+
-+        assert_eq!(
-+            router
-+                .state
-+                .resource_to_transaction
-+                .get(&resource)
-+                .map(|r| *r),
-+            Some(tx2),
-+            "complete_operation(tx1) must not remove newer tx2 from resource_to_transaction"
-+        );
-+        assert!(
-+            !router.state.transaction_to_resource.contains_key(&tx1),
-+            "tx1 reverse entry must still be cleaned up"
-+        );
-+        assert!(
-+            !router.state.transaction_waiters.contains_ke
-```
-
-**File**: `crates/core/src/operations/update/op_ctx_task.rs` (modified, +39/-8)
-```diff
-@@ -652,10 +652,16 @@ fn deliver_outcome(op_manager: &OpManager, client_tx: Transaction, outcome: Driv
-         );
-     }
- 
-+    // Clean up request router dedup, completed set, and live tx tracker BEFORE
-+    // publishing the client result. Publishing first opens a race where a client
-+    // receives UpdateResponse and immediately sends another UPDATE that coalesces
-+    // onto the already-finished transaction and hangs forever.
-+    op_manager.completed(client_tx);
-+
-     match outcome {
-         DriverOutcome::Publish(result) => {
-             // send_client_result handles both result_router_tx.try_send AND
--            // NodeEvent::TransactionCompleted — fixing the legacy bug where
-+            // NodeEvent::TransactionCompleted, fixing the legacy bug where
-             // Path B (remote-target) skipped TransactionCompleted.
-             op_manager.send_client_result(client_tx, result);
-         }
-@@ -672,8 +678,6 @@ fn deliver_outcome(op_manager: &OpManager, client_tx: Transaction, outcome: Driv
-             op_manager.send_client_result(client_tx, synthesized);
-         }
-     }
--    // Clean up: request router dedup, completed set, live tx tracker.
--    op_manager.completed(client_tx);
- }
- 
- // ── Relay UPDATE drivers (non-streaming) ─────────────────────────────────────
-@@ -3627,15 +3631,42 @@ mod tests {
-         );
-     }
- 
--    /// Guard: the driver must call `op_manager.completed(client_tx)` for
--    /// request router dedup cleanup.
-+    /// Guard: `deliver_outcome` must call `op_manager.completed(client_tx)`
-+    /// BEFORE every `op_manager.send_client_result(...)` call so a client
-+    /// receiving its UPDATE response cannot coalesce its next UPDATE onto the
-+    /// finished tx. Uses `production_source` + `extract_fn_body` + statement-
-+    /// position line scanning so comments or test text cannot satisfy the pin.
-     #[test]
-     fn driver_calls_completed() {
--        let src = include_str!("op_ctx_task.rs");
-+        let prod = production_source(include_str!("op_ctx_task.rs"));
-+        let deliver_body = extract_fn_body(prod, "fn deliver_outcome(");
-+        let mut completed_line = None;
-+        let mut publish_lines = Vec::new();
-+        for (idx, raw_line) in deliver_body.lines().enumerate() {
-+            let line = raw_line.trim();
-+            if line.starts_with("//") {
-+                continue;
-+            }
-+            if line.starts_with("op_manager.completed(") {
-+                completed_line.get_or_insert(idx);
-+            }
-+            if line.starts_with("op_manager.send_client_result(") {
-+                publish_lines.push(idx);
-+            }
-+        }
-+        let completed_line =
-+            completed_line.expect("deliver_outcome must call op_manager.completed()");
-         assert!(
--            src.contains("op_manager.completed("),
--            "driver must call op_manager.completed() for cleanup"
-+            !publish_lines.is_empty(),
-+            "deliver_outcome must call op_manager.send_client_result()"
-         );
-+        for publish_line in publish_lines {
-+            assert!(
-+                completed_line < publish_line,
-+                "deliver_outcome must call op_manager.completed() (line {completed_line}) \
-+                 before every op_manager.send_client_result() (line {publish_line})"
-+            );
-+        }
-     }
- 
-     /// Guard: the driver must call `update_contract` to preserve all side
-```
-
-**File**: `crates/core/src/tracing/aof.rs` (modified, +205/-35)
-```diff
-@@ -133,6 +133,11 @@ pub(super) struct LogFile {
-     num_recs: usize,
- }
- 
-+/// Upper bound for a single AOF event record payload (64 MiB). Prevents a
-+/// corrupted 4-byte length header (up to `u32::MAX` = 4 GiB) from triggering
-+/// an unbounded allocation before `read_exact` hits EOF.
-+const MAX_AOF_RECORD_SIZE: u32 = 64 * 1024 * 1024;
-+
- impl LogFile {
-     pub async fn open<P: AsRef<Path>>(path: P) -> Result<Self, Error> {
-         let base_path = path.as_ref().to_path_buf();
-@@ -325,16 +330,21 @@ impl LogFile {
-                 Err(e) => return Err(e),
-                 Ok(_) => {}
-             }
--            let length = DefaultEndian::read_u32(&header[..4]) as u64;
--            let record_end = pos_before + EVENT_LOG_HEADER_SIZE as u64 + length;
--            if record_end > total_len {
-+            let length = DefaultEndian::read_u32(&header[..4]);
-+            let record_end = pos_before
-+                .checked_add(EVENT_LOG_HEADER_SIZE as u64)
-+                .and_then(|v| v.checked_add(u64::from(length)));
-+            let Some(record_end) = record_end
-+                .filter(|&end| length > 0 && length <= MAX_AOF_RECORD_SIZE && end <= total_len)
-+            else {
-                 tracing::warn!(
-                     file = %segment_path.display(),
-                     last_good = last_good_offset,
--                    "partial record detected at end of segment; truncating to last complete record"
-+                    length,
-+                    "corrupt or partial record detected at end of segment; truncating to last complete record"
-                 );
-                 break;
--            }
-+            };
-             reader.seek(io::SeekFrom::Start(record_end)).await?;
-             last_good_offset = record_end;
-             num_records += 1;
-@@ -382,18 +392,16 @@ impl LogFile {
-             }
-             self.update_recs(self.num_writes);
-             self.num_writes = 0;
--        }
- 
--        // Rotate when the active segment is full. We trim the on-disk record
--        // window inside `rotate_segment`, after the new segment is opened, so
--        // the active file is always non-null when persist_log returns.
--        let active_full = self
--            .segments
--            .back()
--            .map(|s| s.record_count >= self.max_records_per_segment)
--            .unwrap_or(false);
--        if active_full {
--            if let Err(err) = self.rotate_segment().await {
-+            // Rotate on batch-flush boundaries when the active segment is full.
-+            // Gating rotation to batch flushes avoids a per-event sync_all +
-+            // open retry storm if rotation fails persistently (e.g. disk full).
-+            let active_full = self
-+                .segments
-+                .back()
-+                .map(|s| s.record_count >= self.max_records_per_segment)
-+                .unwrap_or(false);
-+            if active_full && let Err(err) = self.rotate_segment().await {
-                 tracing::error!("Failed rotating event log segment: {err}");
-             }
-         }
-@@ -425,12 +433,15 @@ impl LogFile {
-             None => 0,
-         };
- 
--        if let Some(reader) = self.file.take() {
--            let file = reader.into_inner();
--            if let Err(e) = file.sync_all().await {
-+        // Sync the active segment without detaching `self.file`, then open the
-+        // new segment BEFORE swapping `self.file`. If opening the next segment
-+        // fails (disk full, permission error, etc.), `self.file` stays wired
-+        // to the previous segment so subsequent writes return cleanly rather
-+        // than panicking on `None`.
-+        if let Some(reader) = self.file.as_ref() {
-+            if let Err(e) = reader.get_ref().sync_all().await {
-                 tracing::warn!(error = %e, "failed to fsync active segment before rotate");
-             }
--            // Drop closes the file.
-         }
- 
-         let next_path = Self::segment_path(&self.base_path, next_index);
-@@ -476,14 +487,9 @@ impl LogFile {
-     /// untouched legacy log) followed by every segment in age order.
-     pub async fn read_all_events(event_log_path: &Path) -> anyhow::Result<Vec<NetLogMessage>> {
-         let _guard = FILE_LOCK.lock().await;
--        let new_records_ts = NEW_RECORDS_TS
-+        let new_records_ts: Option<i64> = NEW_RECORDS_TS
-             .get()
--            .map(|ts| {
--                ts.duration_since(std::time::UNIX_EPOCH)
--                    .expect("should be older than unix epoch")
--                    .as_secs() as i64
--            })
--            .unwrap_or(0);
-+            .map(|ts| chrono::DateTime::<chrono::Utc>::from(*ts).timestamp());
- 
-         let indices = Self::scan_segment_indices(event_log_path)?;
-         let mut buffers: Vec<Vec<u8>> = Vec::new();
-@@ -527,7 +533,7 @@ impl LogFile {
-                 match bincode::deserialize::<NetLogMessage>(&buf) {
-                     Ok(record) => {
-                         let record_ts = record.datetime.time
-```
-
-**File**: `crates/core/src/tracing/tracer.rs` (modified, +82/-7)
-```diff
-@@ -250,6 +250,19 @@ fn parse_log_dir_max_bytes(raw: Option<&str>) -> u64 {
-     }
- }
- 
-+/// Compute the age-retention cutoff safely even when the system clock is unset
-+/// or near the platform's minimum `SystemTime` (for example, embedded devices
-+/// or uninitialized Windows RTC before NTP sync). Returning `None` on
-+/// underflow skips the age pass without panicking (and without clamping to a
-+/// future timestamp like `UNIX_EPOCH` that would delete pre-epoch logs) while
-+/// still letting the byte-cap pass bound log disk usage.
-+fn retention_cutoff(
-+    now: std::time::SystemTime,
-+    retention: std::time::Duration,
-+) -> Option<std::time::SystemTime> {
-+    now.checked_sub(retention)
-+}
-+
- /// Prune the log directory. The single pruning authority for the two
- /// rolling appenders (see the `max_log_files` note in `init_tracer`).
- ///
-@@ -259,7 +272,7 @@ fn cleanup_old_logs(log_dir: &std::path::Path) {
-     use std::time::{Duration, SystemTime};
- 
-     let retention = Duration::from_secs(LOG_RETENTION_HOURS * 3600);
--    let cutoff = SystemTime::now() - retention;
-+    let cutoff = retention_cutoff(SystemTime::now(), retention);
-     let max_bytes = parse_log_dir_max_bytes(log_dir_max_bytes_env().as_deref());
- 
-     let Ok(entries) = std::fs::read_dir(log_dir) else {
-@@ -393,7 +406,7 @@ fn live_file_indices(files: &[LogFile]) -> Vec<usize> {
- /// the GC gains nothing and the node loses the rest of that hour's logs.
- /// It would reintroduce precisely the bug this function exists to fix.
- /// Do not add one.
--fn prune_log_files(mut files: Vec<LogFile>, cutoff: std::time::SystemTime, max_bytes: u64) {
-+fn prune_log_files(mut files: Vec<LogFile>, cutoff: Option<std::time::SystemTime>, max_bytes: u64) {
-     // Sorting is load-bearing, not cosmetic: `live_file_indices` reads
-     // the live file off the END of each family's run, and the size pass
-     // walks this order to delete oldest-first. `cleanup_old_logs` feeds
-@@ -416,11 +429,11 @@ fn prune_log_files(mut files: Vec<LogFile>, cutoff: std::time::SystemTime, max_b
-     // Computed once, on the full set, and honoured by both passes below.
-     let live = live_file_indices(&files);
- 
--    // Pass 1 — age.
-+    // Pass 1: age (skipped when `cutoff` is `None`, e.g. clock underflow).
-     let mut retained: Vec<usize> = Vec::with_capacity(files.len());
-     let mut retained_bytes: u64 = 0;
-     for (idx, file) in files.iter().enumerate() {
--        if !live.contains(&idx) && file.modified < cutoff {
-+        if !live.contains(&idx) && cutoff.is_some_and(|c| file.modified < c) {
-             if let Err(e) = std::fs::remove_file(&file.path) {
-                 eprintln!(
-                     "Failed to remove old log file {}: {}",
-@@ -1630,10 +1643,9 @@ mod cleanup_tests {
-         }
-     }
- 
--    /// Run only the size pass, by giving the age pass a cutoff nothing
--    /// can be older than.
-+    /// Run only the size pass, by skipping the age pass (`cutoff = None`).
-     fn size_pass_only(files: Vec<LogFile>, max_bytes: u64) {
--        prune_log_files(files, SystemTime::UNIX_EPOCH, max_bytes);
-+        prune_log_files(files, None, max_bytes);
-     }
- 
-     /// Regression for issue #4251: when log volume blows past the
-@@ -2453,4 +2465,67 @@ mod cleanup_tests {
-         assert!(!middle.exists(), "middle file must be pruned by the loop");
-         assert!(live.exists(), "live (newest) file must be preserved");
      }
 +
 +    #[test]
-+    fn retention_cutoff_does_not_panic_when_clock_is_near_unix_epoch() {
-+        use super::{LOG_RETENTION_HOURS, retention_cutoff};
-+
-+        let retention = Duration::from_secs(LOG_RETENTION_HOURS * 3600);
-+        let near_epoch = SystemTime::UNIX_EPOCH + Duration::from_secs(60);
-+
-+        // Must not panic when now < UNIX_EPOCH + retention or when subtraction
-+        // underflows SystemTime's minimum representable timestamp.
-+        let cutoff = retention_cutoff(near_epoch, retention);
-+        assert!(cutoff.is_none_or(|c| c <= SystemTime::UNIX_EPOCH));
-+        assert_eq!(
-+            retention_cutoff(near_epoch, Duration::MAX),
-+            None,
-+            "underflowing subtraction must return None without panicking"
++    fn resolve_related_contracts_returns_explicit_error_when_set() {
++        assert!(resolve_related_contracts(None).is_ok());
++        let err = resolve_related_contracts(Some(std::path::Path::new("related.json")))
++            .expect_err("setting --related-contracts must return an error instead of panicking");
++        assert!(
++            err.to_string().contains("--related-contracts"),
++            "unexpected error: {err:#}"
 +        );
-+
-+        // Normal clock subtracts retention accurately.
-+        let normal = SystemTime::UNIX_EPOCH + retention + Duration::from_secs(1234);
-+        assert_eq!(
-+            retention_cutoff(normal, retention),
-+            Some(SystemTime::UNIX_EPOCH + Duration::from_secs(1234))
-+        );
-+
-+        // Passing `None` (underflow) to prune_log_files skips the age pass
-+        // even for pre-epoch files while still enforcing the byte cap.
-+        let dir = tempfile::tempdir().unwrap();
-+        let older = dir.path().join("freenet.1970-01-01-00.log");
-+        let live = dir.path().join("freenet.1970-01-01-01.log");
-+        let older_ts = SystemTime::UNIX_EPOCH
-+            .checked_sub(Duration::from_secs(3600))
-+            .unwrap_or(SystemTime::UNIX_EPOCH);
-+        write_wi
++    }
+ }
 ```
 
-**File**: `crates/core/src/wasm_runtime/engine/compile_verdicts.rs` (modified, +214/-17)
+**File**: `crates/fdev/src/network_metrics_server.rs` (modified, +45/-3)
 ```diff
-@@ -33,15 +33,30 @@ const EVICTION_DIVISOR: usize = 64;
- #[cfg(test)]
- pub(crate) const VERDICT_ENTRY_MAX_BYTES: usize = 32
-     + std::mem::size_of::<Instant>()
--    + std::mem::size_of::<CompileRefusal>()
-+    + std::mem::size_of::<CachedVerdict>()
-     + super::compile_limits::MAX_DIAGNOSTIC_BYTES;
- /// Most bytes the cache holds at its entry capacity.
- #[cfg(test)]
- pub(crate) const VERDICT_CACHE_MAX_BYTES: usize = VERDICT_CAPACITY * VERDICT_ENTRY_MAX_BYTES;
+@@ -99,10 +99,8 @@ async fn push_interface(ws: WebSocket, state: Arc<ServerState>) -> anyhow::Resul
+                 let mut decoding_errors = vec![];
  
-+/// Tolerance (1 MiB) when matching a cached `OverMemory` verdict against the
-+/// current worker memory cap. Prevents routine ~4 KiB `RssAnon` fluctuations
-+/// from missing the cache and re-spawning a compile worker on every repeat.
-+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-+pub(crate) const OVER_MEMORY_CAP_JITTER: u64 = 1 << 20;
+                 match ContractChange::try_decode_fbs(&msg) {
+-                    Ok(ContractChange::PutFailure(_err)) => todo!(),
+                     Ok(change) => {
+-                        if let Err(err) = state.save_record(ChangesWrapper::ContractChange(change))
+-                        {
++                        if let Err(err) = handle_contract_change(change, &state) {
+                             tracing::error!(error = %err, "Failed saving report");
+                             tx.send(Message::Binary(
+                                 ControllerResponse::into_fbs_bytes(Err(format!("{err}"))).into(),
+@@ -1374,3 +1372,47 @@ async fn record_saver(
+     tracing::warn!("Finished saving records");
+     Ok(())
+ }
 +
-+#[derive(Clone, Debug)]
-+enum CachedVerdict {
-+    Permanent(CompileRefusal),
-+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-+    OverMemory {
-+        max_cap_bytes: u64,
-+    },
++fn handle_contract_change(
++    change: ContractChange<'_>,
++    state: &ServerState,
++) -> Result<(), anyhow::Error> {
++    if let ContractChange::PutFailure(failure) = change {
++        tracing::warn!(
++            transaction = failure.transaction(),
++            key = failure.key(),
++            requester = failure.requester(),
++            target = failure.target(),
++            timestamp = failure.timestamp(),
++            "Received PutFailure report (recording not yet implemented)"
++        );
++        return Ok(());
++    }
++    state.save_record(ChangesWrapper::ContractChange(change))
 +}
 +
- pub(crate) struct CompileVerdictCache {
-     time: DynTimeSource,
--    entries: DashMap<[u8; 32], (CompileRefusal, Instant)>,
-+    entries: DashMap<[u8; 32], (CachedVerdict, Instant)>,
-     ttl: Duration,
-     capacity: usize,
-     /// Digest of the limits this cache's entries were recorded under; part of
-@@ -96,42 +111,113 @@ impl CompileVerdictCache {
-         self.reported.insert(key)
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn handle_contract_change_accepts_put_failure_without_panicking() {
++        let (tx, _rx) = tokio::sync::broadcast::channel(8);
++        let state = ServerState {
++            changes: tx,
++            peer_data: dashmap::DashMap::new(),
++            transactions_data: dashmap::DashMap::new(),
++            contract_data: dashmap::DashMap::new(),
++        };
++        let encoded = ContractChange::put_failure_msg(
++            "tx-1",
++            "contract-key",
++            "requester-peer",
++            "target-peer",
++            42,
++        );
++        let decoded = ContractChange::try_decode_fbs(&encoded).expect("valid PutFailure frame");
++        assert!(matches!(decoded, ContractChange::PutFailure(_)));
++        handle_contract_change(decoded, &state).expect("PutFailure must not panic or error");
++    }
++}
+```
+
+**File**: `crates/fdev/src/testing/network.rs` (modified, +50/-6)
+```diff
+@@ -122,7 +122,7 @@ impl SubProcess {
+         args
      }
  
--    /// The remembered refusal for `hash`, if one is held and not expired.
-+    /// The remembered permanent refusal for `hash`, if one is held and not expired.
-     pub(crate) fn get(&self, hash: &[u8; 32]) -> Option<CompileRefusal> {
-         let hash = &self.key(hash);
-         let now = self.time.now();
--        let hit = self
--            .entries
--            .get(hash)
--            .map(|e| (e.0.clone(), e.1))
--            .filter(|(_, expires)| *expires > now);
--        match hit {
--            Some((refusal, _)) => Some(refusal),
--            None => {
-+        let entry = self.entries.get(hash).map(|e| (e.0.clone(), e.1));
-+        match entry {
-+            Some((CachedVerdict::Permanent(refusal), expires)) if expires > now => Some(refusal),
-+            Some((CachedVerdict::OverMemory { .. }, expires)) if expires > now => None,
-+            Some(_) => {
-                 // Drop an expired entry so it does not occupy capacity.
-                 self.entries
-                     .remove_if(hash, |_, (_, expires)| *expires <= now);
-                 None
-             }
-+            None => None,
-+        }
+-    async fn start(cmd_args: &[String], label: &NodeLabel) -> anyhow::Result<Self, Error> {
++    fn build_child_command(cmd_args: &[String], peer_id: &str) -> Command {
+         let mut command = if cfg!(debug_assertions) {
+             Command::new("cargo")
+         } else {
+@@ -140,13 +140,20 @@ impl SubProcess {
+             let args = cmd_args;
+             command.args(args);
+         }
+-        let child = command
++        command
+             .kill_on_drop(true)
++            .env("FREENET_PEER_ID", peer_id)
+             .arg("--id")
+-            .arg(label.to_string())
++            .arg(peer_id)
+             .stdin(Stdio::inherit())
+             .stdout(Stdio::inherit())
+-            .stderr(Stdio::inherit())
++            .stderr(Stdio::inherit());
++        command
 +    }
 +
-+    /// Whether `hash` has an unexpired `OverMemory` refusal covering `cap_bytes`.
-+    ///
-+    /// Monotone with jitter tolerance: a module that ran out of memory at
-+    /// `max_cap_bytes` is also refused at any smaller cap and at any cap within
-+    /// [`OVER_MEMORY_CAP_JITTER`] above `max_cap_bytes`. A genuinely larger cap
-+    /// misses so the worker can re-judge under the extra headroom.
-+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-+    pub(crate) fn get_over_memory(
-+        &self,
-+        hash: &[u8; 32],
-+        cap_bytes: u64,
-+    ) -> Option<CompileRefusal> {
-+        let hash = &self.key(hash);
-+        let now = self.time.now();
-+        let entry = self.entries.get(hash).map(|e| (e.0.clone(), e.1));
-+        match entry {
-+            Some((CachedVerdict::OverMemory { max_cap_bytes }, expires)) if expires > now => {
-+                (cap_bytes <= max_cap_bytes.saturating_add(OVER_MEMORY_CAP_JITTER))
-+                    .then_some(CompileRefusal::OverMemory)
-+            }
-+            Some((CachedVerdict::Permanent(refusal), expires)) if expires > now => Some(refusal),
-+            Some(_) => {
-+                self.entries
-+                    .remove_if(hash, |_, (_, expires)| *expires <= now);
-+                None
-+            }
-+            None => None,
-         }
++    async fn start(cmd_args: &[String], label: &NodeLabel) -> anyhow::Result<Self, Error> {
++        let peer_id = label.to_string();
++        let child = Self::build_child_command(cmd_args, &peer_id)
+             .spawn()
+             .map_err(|e| {
+                 NetworkSimulationError::SubProcessStartFailure(format!(
+@@ -177,8 +184,6 @@ async fn start_child(config: &TestConfig, cmd_config: &NetworkProcessConfig) ->
+     let Some(peer_id) = &cmd_config.id else {
+         bail!("Peer id not set");
+     };
+-    // SAFETY: single-threaded at this point, no concurrent reads of this env var
+-    unsafe { std::env::set_var("FREENET_PEER_ID", peer_id) };
+     freenet::config::set_logger(None, None, None);
+     let peer = NetworkPeer::new(peer_id.clone()).await?;
+     peer.run(config, peer_id.clone()).await?;
+@@ -632,3 +637,42 @@ impl Runnable for NetworkPeer {
+         Ok(())
      }
- 
-     /// Remember `refusal` for `hash`. Does not extend an existing live entry.
-     pub(crate) fn insert(&self, hash: [u8; 32], refusal: CompileRefusal) {
-+        debug_assert!(
-+            !matches!(refusal, CompileRefusal::OverMemory),
-+            "use insert_over_memory for cap-dependent OverMemory refusals"
-+        );
-         let hash = self.key(&hash);
-         let now = self.time.now();
--        if self.entries.len() >= self.capacity {
-+        if self.entries.len() >= self.capacity && !self.entries.contains_key(&hash) {
-             self.evict_oldest(now);
-         }
-         let expires = now + self.ttl;
-         self.entries
-             .entry(hash)
-             .and_modify(|e| {
-                 if e.1 <= now {
--                    *e = (refusal.clone(), expires);
-+                    *e = (CachedVerdict::Permanent(refusal.clone()), expires);
-+                } else if matches!(e.0, CachedVerdict::OverMemory { .. }) {
-+                    // Upgrade cap-dependent OverMemory to permanent refusal
-+                    // without extending expiry.
-+                    
-```
-
-**File**: `crates/core/src/wasm_runtime/engine/compile_worker/isolation.rs` (modified, +24/-22)
-```diff
-@@ -395,18 +395,15 @@ impl Isolation {
-         }
-     }
- 
--    /// The verdict cache key. A memory refusal depends on the cap the worker was
--    /// granted (which follows the node's headroom), so its key includes the cap in
--    /// bytes; every other refusal is independent of it.
--    fn worker_key(&self, input_hash: &[u8; 32], cap: Option<u64>) -> [u8; 32] {
-+    /// The verdict cache key for worker refusals. `OverMemory` verdicts track
-+    /// their highest refused cap inside [`CompileVerdictCache`] directly so
-+    /// small RSS fluctuations and smaller caps still hit the cache without
-+    /// baking exact byte caps into the key hash.
-+    fn worker_key(&self, input_hash: &[u8; 32]) -> [u8; 32] {
-         let mut h = blake3::Hasher::new();
-         h.update(b"compile-worker-verdict");
-         h.update(&self.0.caps_digest);
-         h.update(input_hash);
--        if let Some(cap) = cap {
--            h.update(b"data-cap");
--            h.update(&cap.to_le_bytes());
--        }
-         *h.finalize().as_bytes()
-     }
- 
-@@ -476,17 +473,24 @@ impl Isolation {
-             self.start_dry_run(*input_hash, code);
-             return Ok(Ticket::none());
-         }
--        let key = self.worker_key(input_hash, None);
-+        let key = self.worker_key(input_hash);
-         if let Some(refusal) = verdicts.get(&key) {
-             inner.metrics.count_cached_refusal(&refusal);
-             return Err(WasmError::CompileRefused(refusal));
-         }
--        // A remembered memory refusal at the cap this compile would get.
--        if let Some(cap) = inner.budget.peek_worker_cap() {
--            if let Some(refusal) = verdicts.get(&self.worker_key(input_hash, Some(cap))) {
--                inner.metrics.count_cached_refusal(&refusal);
--                return Err(WasmError::CompileRefused(refusal));
--            }
-+        // A remembered memory refusal covering the cap this compile would get
-+        // (same cap, smaller cap, or within RSS jitter tolerance). When
-+        // headroom is currently below `data_floor` (`peek_worker_cap` is None),
-+        // check against `policy.data_ceiling` so a module already refused at
-+        // the maximum grantable cap is served from cache immediately instead
-+        // of blocking on the budget or tripping the global breaker.
-+        let cap_hint = inner
-+            .budget
-+            .peek_worker_cap()
-+            .unwrap_or(inner.policy.data_ceiling);
-+        if let Some(refusal) = verdicts.get_over_memory(&key, cap_hint) {
-+            inner.metrics.count_cached_refusal(&refusal);
-+            return Err(WasmError::CompileRefused(refusal));
-         }
-         if self.in_backoff(input_hash) {
-             inner.metrics.count(Outcome::BackoffSkip);
-@@ -522,8 +526,7 @@ impl Isolation {
-             .record(inner.time.now().duration_since(wait_from).as_millis() as u64);
- 
-         let caps = self.caps_for(&reservation);
--        let memory_key = self.worker_key(input_hash, Some(caps.data_bytes));
--        if let Some(refusal) = verdicts.get(&memory_key) {
-+        if let Some(refusal) = verdicts.get_over_memory(&key, caps.data_bytes) {
-             drop(reservation);
-             inner.metrics.count_cached_refusal(&refusal);
-             return Err(WasmError::CompileRefused(refusal));
-@@ -543,12 +546,11 @@ impl Isolation {
-                     reason = %refusal,
-                     "compile check refused this module"
-                 );
--                let key = if matches!(refusal, CompileRefusal::OverMemory) {
--                    memory_key
-+                if matches!(refusal, CompileRefusal::OverMemory) {
-+                    verdicts.insert_over_memory(key, caps.data_bytes);
-                 } else {
--                    key
--                };
--                verdicts.insert(key, refusal.clone());
-+                    verdicts.insert(key, refusal.clone());
-+                }
-                 Err(WasmError::CompileRefused(refusal))
-             }
-             Judged::Transient { message, .. } => Err(WasmError::Compile(message.into())),
-```
-
-**File**: `crates/core/src/wasm_runtime/engine/compile_worker/tests.rs` (modified, +42/-5)
-```diff
-@@ -959,13 +959,15 @@ mod process {
-         assert_eq!(i.backoff_len_for_tests(), 0);
-     }
- 
--    /// A refusal for memory is only valid at the cap it was made at.
-+    /// A memory refusal covers the granted cap, smaller caps, and routine
-+    /// 4 KiB RSS jitter, while a genuinely larger cap triggers a fresh judgement.
-     #[test]
-     fn a_memory_refusal_is_remembered_per_granted_cap() {
--        let rss = Arc::new(std::sync::atomic::AtomicU64::new(0));
-+        let rss = Arc::new(std::sync::atomic::AtomicU64::new(600 * MIB));
-         let rss2 = rss.clone();
-         let mut p = small_policy();
-         p.data_floor = 200 * MIB;
-+        p.data_ceiling = 512 * MIB;
-         let (i, m) = iso_on(
-             CompileIsolationMode::Enforce,
-             false,
-@@ -989,10 +991,12 @@ mod process {
-                 "expected OverMemory"
-             );
-         };
-+        // First refusal at node_rss = 600 MiB (~321 MiB cap).
-         over(
-             i.admit(&hash(&code), &code, CodeKind::Contract, &v)
-                 .map(drop),
-         );
-+        // Same cap hits the cache.
-         over(
-             i.admit(&hash(&code), &code, CodeKind::Contract, &v)
-                 .map(drop),
-@@ -1002,17 +1006,50 @@ mod process {
-             1,
-             "same cap: from the cache"
-         );
--        // The node's memory moves, so the grant is smaller: a fresh judgement.
-+        assert_eq!(count(&m, Outcome::CachedOverMemory), 1);
-+        // Routine 4 KiB RSS drop (cap +4 KiB) still hits the cache.
-+        rss.store(600 * MIB - 4096, std::sync::atomic::Ordering::SeqCst);
-+        over(
-+            i.admit(&hash(&code), &code, CodeKind::Contract, &v)
-+                .map(drop),
-+        );
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::ffi::OsStr;
++
++    #[test]
++    fn subprocess_passes_freenet_peer_id_via_child_env_without_set_var() {
++        let cmd_args = vec!["test".to_owned(), "network".to_owned()];
++        let cmd = SubProcess::build_child_command(&cmd_args, "peer-42");
++        let std_cmd = cmd.as_std();
++
++        let env_val = std_cmd
++            .get_envs()
++            .find(|(k, _)| *k == OsStr::new("FREENET_PEER_ID"))
++            .and_then(|(_, v)| v);
 +        assert_eq!(
-+            count(&m, Outcome::OverMemory),
-+            1,
-+            "4 KiB RSS jitter must still hit the verdict cache"
++            env_val,
++            Some(OsStr::new("peer-42")),
++            "child Command must receive FREENET_PEER_ID in its environment"
 +        );
-+        assert_eq!(count(&m, Outcome::CachedOverMemory), 2);
-+        // Higher RSS (smaller cap, ~221 MiB) still hits the cache.
-         rss.store(700 * MIB, std::sync::atomic::Ordering::SeqCst);
-         over(
-             i.admit(&hash(&code), &code, CodeKind::Contract, &v)
-                 .map(drop),
-         );
-         assert_eq!(
-             count(&m, Outcome::OverMemory),
--            2,
--            "another cap: asked again"
-+            1,
-+            "smaller cap cannot fix OverMemory and must hit the cache"
++
++        let args: Vec<_> = std_cmd.get_args().collect();
++        let id_pos = args
++            .iter()
++            .position(|a| *a == OsStr::new("--id"))
++            .expect("--id flag must be passed to child");
++        assert_eq!(args.get(id_pos + 1), Some(&OsStr::new("peer-42")));
++
++        // Pin: production code must not call std::env::set_var inside the
++        // multi-threaded Tokio runtime.
++        let src = include_str!("network.rs");
++        let prod = &src[..src.find("\n#[cfg(test)]").expect("test module")];
++        assert!(
++            !prod.contains("set_var("),
++            "production code in testing/network.rs must not call env::set_var"
 +        );
-+        assert_eq!(count(&m, Outcome::CachedOverMemory), 3);
-+        // Genuinely lower RSS (cap rises to data_ceiling = 512 MiB) triggers a fresh judgement.
-+        rss.store(0, std::sync::atomic::Ordering::SeqCst);
-+        over(
-+            i.admit(&hash(&code), &code, CodeKind::Contract, &v)
-+                .map(drop),
-+        );
-+        assert_eq!(count(&m, Outcome::OverMemory), 2, "larger cap: asked again");
-+        assert_eq!(count(&m, Outcome::CachedOverMemory), 3);
-+        // Once OverMemory is cached at data_ceiling (512 MiB), even if host
-+        // headroom drops below data_floor (peek_worker_cap() == None), the
-+        // cached refusal is served immediately without tripping the breaker.
-+        rss.store(GIB, std::sync::atomic::Ordering::SeqCst);
-+        over(
-+            i.admit(&hash(&code), &code, CodeKind::Contract, &v)
-+                .map(drop),
-         );
-+        assert_eq!(count(&m, Outcome::OverMemory), 2);
-+        assert_eq!(count(&m, Outcome::CachedOverMemory), 4);
-+        assert_eq!(count(&m, Outcome::Busy), 0);
-     }
++    }
++}
+```
+
+**File**: `crates/netcheck/Cargo.toml` (modified, +8/-1)
+```diff
+@@ -2,7 +2,7 @@
+ name = "netcheck"
+ version = "0.1.0"
+ edition = "2024"
+-rust-version = "1.85"
++rust-version = "1.95"
+ publish = false
+ description = "Synthetic end-to-end check against the live Freenet network: cross-gateway PUT/GET and multi-day retention (#4665)"
  
-     /// A worker that cannot install a limit it was asked for (here a hard limit
+@@ -31,3 +31,10 @@ x25519-dalek = { workspace = true }
+ # Driving the fake node in `client`'s tests: Sink/Stream extensions for the
+ # server half of the websocket.
+ futures = { workspace = true }
++
++[lints.clippy]
++# Bumping rust-version from 1.85 to 1.95 activates Clippy's 1.87+
++# `manual_is_multiple_of` and 1.88+ let-chain `collapsible_if` suggestions on
++# pre-existing sites across all targets.
++collapsible_if = "allow"
++manual_is_multiple_of = "allow"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6476** (2026-11-30): chore(release): record that 0.2.170 ships code-hash-first and Plumtree (@sanity)
+- **PR #6475** (2026-11-30): chore: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev (@sanity)
 - **PR #6474** (2026-11-30): build: sync main to 0.2.169 after release (@sanity)
 - **PR #6473** (2026-11-30): chore(release): raise code-hash-first and Plumtree floors to 0.2.170 (@sanity)
 - **PR #6472** (2026-11-30): fix(updater): atomic Unix swap, Windows backup fallback, wizard upgrade (@sanity)
 - **PR #6471** (2026-11-30): perf(ops): add Plumtree eager/lazy broadcast tree pruning for UPDATE fan-out (@sanity)
-- **PR #6470** (2026-11-30): fix(core): harden request dedup, WASM caches, and AOF/log pruning (@sanity)
-- **PR #6469** (2026-11-30): fix(server): bound WS slow readers and add dashboard framing headers (@sanity)
 
 ---
 
@@ -3211,33 +2186,76 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: sync main to 0.2.169 after release
+## X. bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/cargo-deny.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec4703bd`: build: sync main to 0.2.169 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6fe5f1f5`: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cargo-deny.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.3.331"
-version = "0.2.169"
+name: Cargo Deny
+
+# Dependency ban enforcement and weekly advisory visibility (deny.toml).
+#
+#   pull_request / push to main: deterministic `cargo deny --locked check bans`
+#       only, enforcing the aws-lc-rs / aws-lc-sys ban in deny.toml without
+#       fetching RustSec advisory databases or stalling unrelated PRs.
+#   schedule / workflow_dispatch: also runs `advisories` in non-blocking
+#       advisory-only mode so newly disclosed RustSec CVEs are surfaced weekly.
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "**/Cargo.toml"
+      - Cargo.lock
+      - deny.toml
+      - .github/workflows/cargo-deny.yml
+  pull_request:
+    paths:
+      - "**/Cargo.toml"
+      - Cargo.lock
+      - deny.toml
+      - .github/workflows/cargo-deny.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cargo-deny-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  bans:
+    name: Check banned crates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.330"
-version = "0.2.168"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec4703bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6fe5f1f5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

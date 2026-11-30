@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-4WWW",
-    "timestamp": "2026-11-29T04:52:37.664Z",
-    "repository": "SulphurAI/Sulphur-3",
-    "learningId": "learn-huggingface-fusioncow-sulphur-3",
-    "contentHash": "32053a475cccbc4516257809cc13a820099204f88cc5bb26a7805d0e0a5bd2a8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-4XZI",
-    "timestamp": "2026-11-29T04:52:39.054Z",
-    "repository": "NVIDIA/cuda-rust",
-    "learningId": "learn-github-nvidia-cuda-rust",
-    "contentHash": "df311ce91c37b5d94de1f19774465bcc48d265a396be028af422c1b56655fe30",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-51Y8",
-    "timestamp": "2026-11-29T04:52:44.192Z",
-    "repository": "berty/berty",
-    "learningId": "learn-github-berty-berty",
-    "contentHash": "1c64d7ea0c11f82e092d301d9c96e77bf495a2780835a092976b66702332cce4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-584I",
     "timestamp": "2026-11-29T04:52:52.194Z",
     "repository": "milvus-io/milvus",
@@ -7490,6 +7445,51 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "a0332f60eb82564333ec39eaa76f15543d36202a30218a547231b76f946f85c7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-V6WY",
+    "timestamp": "2026-11-30T22:44:29.506Z",
+    "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+    "contentHash": "d669eda46927f6e497d013e1b5f95b040c9a406a72902de8d5afafb503ea5ad4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-V9TA",
+    "timestamp": "2026-11-30T22:44:33.262Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "2ee2b8917713c26087a9044fd043a8e3d5aa0b71596d7e8820c32cb89da96d5d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-VGSD",
+    "timestamp": "2026-11-30T22:44:42.301Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "97e24eea26cd11b62e67bbf5e41a13fdd948d4b0f6eff81c2c4e981fa4001fbe",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

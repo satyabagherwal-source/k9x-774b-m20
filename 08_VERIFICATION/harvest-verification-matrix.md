@@ -14785,3 +14785,6 @@
 | `CYCLE-20261130-JBUG` | `2026-11-30T22:35:16.024Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11451` | Yes (`01e4bed0...`) |
 | `CYCLE-20261130-JBYK` | `2026-11-30T22:35:16.172Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11451` | Yes (`77365f27...`) |
 | `CYCLE-20261130-JGOZ` | `2026-11-30T22:35:22.307Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11452` | Yes (`a0332f60...`) |
+| `CYCLE-20261130-V6WY` | `2026-11-30T22:44:29.506Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`d669eda4...`) |
+| `CYCLE-20261130-V9TA` | `2026-11-30T22:44:33.262Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11453` | Yes (`2ee2b891...`) |
+| `CYCLE-20261130-VGSD` | `2026-11-30T22:44:42.301Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11454` | Yes (`97e24eea...`) |

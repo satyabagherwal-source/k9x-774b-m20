@@ -14818,3 +14818,6 @@ Every entry in this ledger must capture:
 | `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `80b597aa` | Multi-dimensional audit evidence | 2026-11-30T22:35:16.065Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `32ada578` | Multi-dimensional audit evidence | 2026-11-30T22:35:16.176Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `83304ade` | Multi-dimensional audit evidence | 2026-11-30T22:35:22.310Z |
+| `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-30T22:44:29.512Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `3ee7b52a` | Multi-dimensional audit evidence | 2026-11-30T22:44:33.267Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `9eedc64c` | Multi-dimensional audit evidence | 2026-11-30T22:44:42.307Z |

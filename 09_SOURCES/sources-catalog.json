@@ -775,8 +775,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "84ed3098eed3661c7789da94dacea90ef07c09600106f30bce0f144d0ae2ff83",
-    "lastHarvestedAt": "2026-11-27T06:14:33.433Z",
+    "contentHash": "d669eda46927f6e497d013e1b5f95b040c9a406a72902de8d5afafb503ea5ad4",
+    "lastHarvestedAt": "2026-11-30T22:44:29.512Z",
     "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "ec4703bd",
+    "sourceVersion": "9eedc64c",
     "license": "NOASSERTION",
-    "contentHash": "9355f7854fddb5807a8c84d20e35fe850388d30826a725625cd12db190220a22",
-    "lastHarvestedAt": "2026-11-30T18:06:54.620Z",
+    "contentHash": "97e24eea26cd11b62e67bbf5e41a13fdd948d4b0f6eff81c2c4e981fa4001fbe",
+    "lastHarvestedAt": "2026-11-30T22:44:42.307Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "558f4aa7",
+    "sourceVersion": "3ee7b52a",
     "license": "MIT",
-    "contentHash": "fc4b08ce90cef59a8501dd28a4ffb91315f2f2944c041984a25f51a56da819d0",
-    "lastHarvestedAt": "2026-11-29T17:23:32.980Z",
+    "contentHash": "2ee2b8917713c26087a9044fd043a8e3d5aa0b71596d7e8820c32cb89da96d5d",
+    "lastHarvestedAt": "2026-11-30T22:44:33.267Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
