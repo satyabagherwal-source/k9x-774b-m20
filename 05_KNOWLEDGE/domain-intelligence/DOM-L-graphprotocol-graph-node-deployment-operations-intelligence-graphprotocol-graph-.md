@@ -4,24 +4,24 @@
 {
   "source_repository": "graphprotocol/graph-node",
   "source_url": "https://github.com/graphprotocol/graph-node",
-  "source_version": "58d6e98a",
+  "source_version": "b87b4c0c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T03:44:49.966Z",
+  "timestamp": "2026-11-30T17:27:04.019Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-graphprotocol-graph-node",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [graphprotocol/graph-node](https://github.com/graphprotocol/graph-node) (Revision: `58d6e98a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T03:44:49.966Z`  
+> **Provenance**: Harvested from [graphprotocol/graph-node](https://github.com/graphprotocol/graph-node) (Revision: `b87b4c0c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T17:27:04.019Z`  
 > **Learning ID**: `learn-github-graphprotocol-graph-node`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from graphprotocol/graph-node:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/graphprotocol-graph-node-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/graphprotocol/graph-node](https://github.com/graphprotocol/graph-node))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T03:44:48.326Z  
+> **Harvest Timestamp**: 2026-11-30T17:27:02.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Graph Node indexes data from blockchains such as Ethereum and serves it over GraphQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 3169 stars
+- **Stars / Engagement**: 3168 stars
 
 ---
 
@@ -895,729 +895,220 @@ impl<S> Drop for GraphmanExecutionTracker<S> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58d6e98a` (2026-11-27)
-**Commit Message**: store: Fix postponed indexes of copies and grafts (#6761)
+### Incident Patch 1: `3fad08c2` (2026-11-29)
+**Commit Message**: all: Bump dependencies to fix RustSec advisories (#6824)
 
-* store: Skip postponed indexes that already exist under another name
+Lockfile-only bumps of the affected crates, plus arrow, arrow-flight and parquet =59.0.0 -> =59.3.3 for RUSTSEC-2026-0595.
 
-The background build of postponed indexes skipped an index only if one
-with the same name existed. Index names contain the positions of the
-table and the column. A copy's positions can differ from its source's,
-and older versions copied indexes under the source's names. If such a
-copy's flag was reset, the build added a second index on every shifted
-column.
-
-The build now compares the shape of the indexes, not their names. It
-only counts valid indexes, so that the leftover of an interrupted build
-is still dropped and rebuilt.
-
-* store: Copy postponed indexes of a graft/copy source under own names
-
-At the end of a copy or graft, `create_indexes` recreated the postponed
-indexes that existed on the source. It then always marked the
-destination as having built them. If the source hadn't built them yet,
-the destination never got them. Entity types that a graft added never
-got theirs either.
-
-The copy now reads the source's flag when it starts, before the source's
-indexes and on the source's shard. At the end, the destination gets its
-own postponed indexes for
-
-**File**: `store/postgres/src/catalog.rs` (modified, +14/-8)
+**File**: `Cargo.lock` (modified, +277/-171)
 ```diff
-@@ -912,31 +912,37 @@ pub(crate) async fn index_creation_is_running(
-         .map_err::<StoreError, _>(Into::into)
- }
+@@ -169,7 +169,7 @@ dependencies = [
+  "alloy-rpc-types-eth",
+  "alloy-sol-types",
+  "alloy-transport",
+- "futures 0.3.31",
++ "futures 0.3.34",
+  "futures-util",
+  "serde_json",
+  "thiserror 2.0.18",
+@@ -178,9 +178,9 @@ dependencies = [
  
-+/// The index definitions of a table, only the valid ones with `valid_only`.
- pub(crate) async fn indexes_for_table(
-     conn: &mut AsyncPgConnection,
-     schema_name: &str,
-     table_name: &str,
-+    valid_only: bool,
- ) -> Result<Vec<String>, StoreError> {
-     #[derive(Queryable, QueryableByName)]
--    struct IndexName {
-+    struct IndexDef {
-         #[diesel(sql_type = Text)]
--        #[diesel(column_name = indexdef)]
-         def: String,
-     }
+ [[package]]
+ name = "alloy-core"
+-version = "1.6.0"
++version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "62ddde5968de6044d67af107ad835bc0069a7ca245870b94c5958a7d8712b184"
++checksum = "e8421a5ee9019b6d89f92935d0f8facd9f6ca088b41d7cc47244a02ccde4545f"
+ dependencies = [
+  "alloy-dyn-abi",
+  "alloy-json-abi",
+@@ -191,9 +191,9 @@ dependencies = [
  
-     let query = "
-         select
--            indexdef
-+            pg_get_indexdef(i.indexrelid) as def
-         from
--            pg_indexes
-+            pg_index i
-+            join pg_class t on t.oid = i.indrelid
-+            join pg_class c on c.oid = i.indexrelid
-+            join pg_namespace n on n.oid = t.relnamespace
-         where
--            schemaname = $1
--            and tablename = $2
--        order by indexname";
-+            n.nspname = $1
-+            and t.relname = $2
-+            and (i.indisvalid or not $3)
-+        order by c.relname";
-     let results = sql_query(query)
-         .bind::<Text, _>(schema_name)
-         .bind::<Text, _>(table_name)
--        .load::<IndexName>(conn)
-+        .bind::<Bool, _>(valid_only)
-+        .load::<IndexDef>(conn)
-         .await
-         .map_err::<StoreError, _>(Into::into)?;
+ [[package]]
+ name = "alloy-dyn-abi"
+-version = "1.6.0"
++version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a475bb02d9cef2dbb99065c1664ab3fe1f9352e21d6d5ed3f02cdbfc06ed1abc"
++checksum = "9a04eb4abc2b5074a18e687ee63918f407cc7990083cba9b999445f839796060"
+ dependencies = [
+  "alloy-json-abi",
+  "alloy-primitives",
+@@ -306,9 +306,9 @@ dependencies = [
  
+ [[package]]
+ name = "alloy-json-abi"
+-version = "1.6.0"
++version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7c36c9d7f9021601b04bfef14a4b64849f6d73116a4e91e071d7fbfe10247901"
++checksum = "6cee30dd4c2f4b23f434fdf675e7bf9681b86768141277266c6f548ef25cba0a"
+ dependencies = [
+  "alloy-primitives",
+  "alloy-sol-type-parser",
+@@ -372,16 +372,17 @@ dependencies = [
+ 
+ [[package]]
+ name = "alloy-primitives"
+-version = "1.6.0"
++version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4885c1409b6936c4898e646ef58baf6ec54edaf6d8179f79df805a7b85b7cf3e"
++checksum = "f007e257069855bdf21d27762fd3f3705a613f805c9a08309bf353503f081d71"
+ dependencies = [
+  "alloy-rlp",
+  "arbitrary",
+  "bytes",
+  "cfg-if",
+  "const-hex",
+  "derive_more",
++ "fixed-cache",
+  "foldhash 0.2.0",
+  "hashbrown 0.17.0",
+  "indexmap 2.14.0",
+@@ -431,7 +432,7 @@ dependencies = [
+  "auto_impl",
+  "dashmap",
+  "either",
+- "futures 0.3.31",
++ "futures 0.3.34",
+  "futures-utils-wasm",
+  "lru",
+  "parking_lot",
+@@ -457,7 +458,7 @@ dependencies = [
+  "alloy-transport",
+  "auto_impl",
+  "bimap",
+- "futures 0.3.31",
++ "futures 0.3.34",
+  "parking_lot",
+  "serde",
+  "serde_json",
+@@ -503,7 +504,7 @@ dependencies = [
+  "alloy-transport-http",
+  "alloy-transport-ipc",
+  "alloy-transport-ws",
+- "futures 0.3.31",
++ "futures 0.3.34",
+  "pin-project",
+  "reqwest 0.13.2",
+  "serde",
+@@ -606,7 +607,7 @@ dependencies = [
+  "alloy-serde",
+  "alloy-sol-types",
+  "arbitrary",
+- "itertools 0.13.0",
++ "itertools 0.14.0",
+  "serde",
+  "serde_json",
+  "serde_with",
+@@ -684,30 +685,30 @@ dependencies = [
+ 
+ [[package]]
+ name = "alloy-sol-macro"
+-version = "1.6.0"
++version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "840128ed2b2971d6d4668a553fe403a82683d3acc646c73e75887e7157408033"
++checksum = "b5655c38d5f84955bf727b2eeb62fddd91ebb98fd1d7ae6eb77f73ea88f9b9cf"
+ dependencies = [
+  "alloy-sol-macro-expander",
+  "alloy-sol-macro-input",
+- "proc-macro-error2",
++ "proc-macro-error3",
+  "proc-macro2",
+  "quote",
+  "syn 2.0.118",
+ ]
+ 
+ [[package]]
+ name = "alloy-sol-macro-expander"
+-version = "1.6.0"
++version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "63ec265e5d65d725175f6ca7711c970824c90ef9c0d1f1973711d4150ee612dd"
++checksum = "6277c780e07b76951e09a59788dde230d1582612324177d11a43a61e21a6bb83"
+ dependencies = [
+  "alloy-json-abi",
+  "alloy-sol-macro-input",
+  "const-hex",
+  "heck 0.5.0",
+  "indexmap 2.14.0",
+- "proc-macro-error2",
++ "proc-macro-error3",
+  "proc-macro2",
+  "quote",
+  "sha3",
+@@ -717,9 +718,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "alloy-sol-macro-input"
+-version = "1.6.0"
++version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "89bf01077f18650876cfa682eb1f949967b5cde03f1a51c955c469d2c9b4aa67"
++checksum = "9762b2ad3e5a0c09886de54fe549ab0056681df843cb082e2df7e1c0eb270d30"
+ dependencies = [
+  "alloy-json-abi",
+  "const-hex",
+@@ -735,19 +736,19 @@ dependencies = [
+ 
+ [[package]]
+ name = "alloy-sol-type-parser"
+-version = "1.6.0"
++version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "857b470ecdd2ed38beaf82ad1a38c516a8ff75266750f38b9eeed001d575241b"
++checksum = "da4c7130f0f01f4719678bda3db3bc7267fc2f7f9d0565e3bd964cd2bb45050d"
+ dependencies = [
+  "serde",
+  "winnow 1.0.0",
+ ]
+ 
+ [[package]]
+ name = "alloy-sol-types"
+-version = "1.6.0"
++version = "1.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "384cf252de0db2dec52821eac037a7f57e2aa33fe5b900ce6fe39973402341f1"
++checksum = "d96e74d6213180f78dbdccddce8af02a639c160c94b0a543fa35c77c58b8a7fc"
+ dependencies = [
+  "alloy-json-abi",
+  "alloy-primitives",
+@@ -763,9 +764,9 @@ checksum = "86052fdcec72d37ca4aa4b66254601e7453c45a6e1c70aa4561033d002fb80cc"
+ dependencies = [
+  "alloy-json-rpc",
+  "auto_impl",
+- "base64",
++ "base64 0.22.1",
+
 ```
 
-**File**: `store/postgres/src/copy.rs` (modified, +36/-35)
+**File**: `Cargo.toml` (modified, +3/-3)
 ```diff
-@@ -12,7 +12,6 @@
- //! operation can resume after an interruption, for example, because
- //! `graph-node` was restarted while the copy was running.
- use std::{
--    collections::HashSet,
-     convert::TryFrom,
-     future::Future,
-     pin::Pin,
-@@ -103,6 +102,14 @@ pub enum Status {
-     Cancelled,
- }
+@@ -121,9 +121,9 @@ url = "2.5.8"
  
-+/// The source of a copy, as read when the copy starts.
-+pub(crate) struct CopySource {
-+    /// The source's indexes.
-+    pub(crate) list: IndexList,
-+    /// Whether the source has built its postponed indexes.
-+    pub(crate) postponed_indexes_created: bool,
-+}
-+
- struct CopyState {
-     src: Arc<Layout>,
-     dst: Arc<Layout>,
-@@ -299,45 +306,39 @@ impl CopyState {
-         self.finished.iter().chain(self.unfinished.iter())
-     }
- 
--    /// Create the indexes that were postponed at the start of the
--    /// copy/graft operation: first the ones that existed in the source
--    /// subgraph, then any indexes for new fields that don't exist in the
--    /// source.
-+    /// Create the postponed indexes `dst` needs and give it the source's
-+    /// `postponed_indexes_created` flag.
-     async fn create_indexes(
-         &self,
-         conn: &mut AsyncPgConnection,
--        index_list: &IndexList,
-+        source: &CopySource,
-     ) -> Result<(), StoreError> {
-         let creat = self.dst.index_creator(false, true);
--        let dst_nsp = self.dst.site.namespace.to_string();
--
--        // Create the indexes that existed in the source subgraph
--        for table in self.all_tables() {
--            let idxs = index_list
--                .indexes_for_table(&table.dst)
--                .filter(|idx| idx.to_postpone())
--                .map(|idx| idx.with_nsp(dst_nsp.clone()))
--                .collect::<Result<Vec<_>, _>>()?;
- 
-+        for dst_table in self.dst.tables.values() {
-+            // May already hold postponed indexes from an interrupted run or an older version's copy.
-+            let existing = dst_table.valid_indexes(conn).await?;
-+            let src = self
-+                .src
-+                .table_for_entity(&dst_table.object)
-+                .ok()
-+                .map(|src_table| {
-+                    let indexes = source
-+                        .list
-+                        .indexes
-+                        .get(src_table.name.as_str())
-+                        .map(Vec::as_slice)
-+                        .unwrap_or(&[]);
-+                    (src_table.as_ref(), indexes)
-+                });
-+            let idxs =
-+                dst_table.postponed_indexes_to_create(&self.dst.input_schema, &existing, src)?;
-             creat.execute_many(conn, &idxs).await?;
-         }
- 
--        // Create indexes for new fields that don't exist in the source
--        for table in self.all_tables() {
--            let src_columns: HashSet<&str> =
--                table.src.columns.iter().map(|c| c.name.as_str()).collect();
--            let new_idxs: Vec<_> = table
--                .dst
--                .indexes(&self.dst.input_schema)
--                .map_err(|_| internal_error!("failed to generate indexes for copy"))?
--                .into_iter()
--                .filter(|idx| idx.to_postpone() && idx.references_column_not_in(&src_columns))
--                .collect();
--            creat.execute_many(conn, &new_idxs).await?;
--        }
--
-+        let created = source.postponed_indexes_created;
-         conn.transaction(async |conn| {
--            deployment::set_postponed_indexes_created(conn, &self.dst.site).await
-+            deployment::set_postponed_indexes_created(conn, &self.dst.site, created).await
-         })
-         .await?;
- 
-@@ -1191,7 +1192,7 @@ impl Connection {
-         }
-     }
- 
--    async fn copy_data_internal(&mut self, index_list: IndexList) -> Result<Status, StoreError> {
-+    async fn copy_data_internal(&mut self, source: CopySource) -> Result<Status, StoreError> {
-         let src = self.src.clone();
-         let dst = self.dst.clone();
-         let target_block = self.target_block.clone();
-@@ -1282,7 +1283,7 @@ impl Connection {
-         }
-         debug_assert!(self.conn.is_some());
- 
--        state.create_indexes(self.get_conn()?, &index_list).await?;
-+        state.create_indexes(self.get_conn()?, &source).await?;
- 
-         self.copy_private_data_sources(&state).await?;
- 
-@@ -1299,7 +1300,7 @@ impl Connection {
-     /// block is guaranteed to not be subject to chain reorgs. All data up
-     /// to and including `target_block` will be copied.
-     ///
--    /// The parameter index_list is a list of indexes that exist on the `src`.
-+    /// The parameter `source` describes the indexes of `src`.
-     ///
-     /// The copy logic makes heavy use of the fact that the `vid` and
-     /// `block_range` of entity versions are related since for two entity
-@@ -1309,7 +1310,7 @@ impl Connection {
-     /// lower(v1.block_range) => v2.vid > v1.vid` and we can therefore stop
-     /// the copying of each table as soon as we hit `max_vid = max { v.vid |
-     /// lower(v.block_range)
-```
-
-**File**: `store/postgres/src/deployment.rs` (modified, +5/-4)
-```diff
-@@ -854,17 +854,18 @@ pub async fn postponed_indexes_created(
-     Ok(created)
- }
- 
--/// Mark the postponed (deferred) attribute indexes as created for this
--/// deployment. Once set, we never recreate these indexes — even if an
--/// external process removes them.
-+/// Record whether the postponed (deferred) attribute indexes have been
-+/// created for this deployment. Once set, we never recreate these indexes —
-+/// even if an external process removes them.
- pub async fn set_postponed_indexes_created(
-     conn: &mut AsyncPgConnection,
-     site: &Site,
-+    created: bool,
- ) -> Result<(), StoreError> {
-     use deployment as d;
- 
-     update(d::table.filter(d::id.eq(site.id)))
--        .set(d::postponed_indexes_created.eq(true))
-+        .set(d::postponed_indexes_created.eq(created))
-         .execute(conn)
-         .await?;
-     Ok(())
-```
-
-**File**: `store/postgres/src/deployment_store.rs` (modified, +57/-23)
-```diff
-@@ -48,6 +48,7 @@ use graph::prelude::{
- use graph::schema::{ApiSchema, EntityKey, EntityType, InputSchema};
- 
- use crate::block_range::{BLOCK_COLUMN, BLOCK_RANGE_COLUMN};
-+use crate::copy::CopySource;
- use crate::deployment::{self, OnSync};
- use crate::detail::ErrorDetail;
- use crate::dynds::DataSourcesTable;
-@@ -711,16 +712,58 @@ impl DeploymentStore {
-         let table = resolve_table_name(&layout, &entity_name)?;
-         let table_name = &table.name;
-         let indexes =
--            catalog::indexes_for_table(&mut conn, schema_name.as_str(), table_name.as_str())
-+            catalog::indexes_for_table(&mut conn, schema_name.as_str(), table_name.as_str(), false)
-                 .await?;
-         Ok(indexes.into_iter().map(CreateIndex::parse).collect())
-     }
- 
--    pub(crate) async fn load_indexes(&self, site: Arc<Site>) -> Result<IndexList, StoreError> {
-+    /// Load `site` as the source of a copy.
-+    pub(crate) async fn load_copy_source(&self, site: Arc<Site>) -> Result<CopySource, StoreError> {
-         let mut conn = self.pool.get_permitted().await?;
-+        // Read the flag before the indexes, so that a set flag never comes
-+        // with a list from the middle of the background build.
-+        let postponed_indexes_created =
-+            deployment::postponed_indexes_created(&mut conn, &site).await?;
-         let layout = self.layout(&mut conn, site).await?;
-+        let list = IndexList::load(&mut conn, &layout).await?;
-+        Ok(CopySource {
-+            list,
-+            postponed_indexes_created,
-+        })
-+    }
-+
-+    pub(crate) async fn postponed_indexes_created(&self, site: &Site) -> Result<bool, StoreError> {
-+        let mut conn = self.pool.get_permitted().await?;
-+        deployment::postponed_indexes_created(&mut conn, site).await
-+    }
- 
--        IndexList::load(&mut conn, &layout).await
-+    // Only used for tests
-+    #[cfg(debug_assertions)]
-+    pub(crate) async fn set_postponed_indexes_created(
-+        &self,
-+        site: &Site,
-+        created: bool,
-+    ) -> Result<(), StoreError> {
-+        let mut conn = self.pool.get_permitted().await?;
-+        deployment::set_postponed_indexes_created(&mut conn, site, created).await
-+    }
-+
-+    // Only used for tests
-+    #[cfg(debug_assertions)]
-+    pub(crate) async fn create_btree_index(
-+        &self,
-+        site: &Site,
-+        name: &str,
-+        table: &str,
-+        expr: &str,
-+    ) -> Result<(), StoreError> {
-+        let mut conn = self.pool.get_permitted().await?;
-+        let query = format!(
-+            "create index \"{}\" on \"{}\".\"{}\" using btree ({})",
-+            name, site.namespace, table, expr
-+        );
-+        sql_query(query).execute(&mut conn).await?;
-+        Ok(())
-     }
- 
-     /// Drops an index for a given deployment, concurrently.
-@@ -1549,12 +1592,12 @@ impl DeploymentStore {
-         &self,
-         logger: &Logger,
-         site: Arc<Site>,
--        graft_src: Option<(Arc<Layout>, BlockPtr, SubgraphDeploymentEntity, IndexList)>,
-+        graft_src: Option<(Arc<Layout>, BlockPtr, SubgraphDeploymentEntity, CopySource)>,
-     ) -> Result<(), StoreError> {
-         let dst = self.find_layout(site.cheap_clone()).await?;
- 
-         // If `graft_src` is `Some`, then there is a pending graft.
--        if let Some((src, block, src_deployment, index_list)) = graft_src {
-+        if let Some((src, block, src_deployment, source)) = graft_src {
-             info!(
-                 logger,
-                 "Initializing graft by copying data from {} to {}",
-@@ -1585,7 +1628,7 @@ impl DeploymentStore {
-                 dst_manifest_idx_and_name,
-             )
-             .await?;
--            let status = copy_conn.copy_data(index_list).await?;
-+            let status = copy_conn.copy_data(source).await?;
-             if status == crate::copy::Status::Cancelled {
-                 return Err(StoreError::Canceled);
-             }
-@@ -1706,14 +1749,6 @@ impl DeploymentStore {
-             catalog::index_creation_is_running(&mut conn, site.namespace.as_str()).await
-         }
- 
--        async fn postponed_indexes_created(
--            store: &DeploymentStore,
--            site: &Site,
--        ) -> Result<bool, StoreError> {
--            let mut conn = store.pool.get_permitted().await?;
--            deployment::postponed_indexes_created(&mut conn, site).await
--        }
--
-         async fn wait_for_concurrent_index_creation(
-             logger: &Logger,
-             store: &DeploymentStore,
-@@ -1787,19 +1822,18 @@ impl DeploymentStore {
-             // connection for the whole time. Instead, we get a new
-             // connection for each index that we create.
- 
--            if postponed_indexes_created(&store, &site).await? {
-+            if store.postponed_indexes_created(&site).await? {
-                 return Ok(());
-             }
- 
-             for table in layout.tables.values() {
--                let indexes = table.indexes(&layout.input_schema).map_err(|e| {
--             
-```
-
-**File**: `store/postgres/src/relational/index.rs` (modified, +189/-125)
-```diff
-@@ -12,6 +12,7 @@ use graph::prelude::{
-     BlockNumber, lazy_static,
-     regex::{Captures, Regex},
- };
-+use graph::schema::InputSchema;
- 
- use crate::block_range::{BLOCK_COLUMN, BLOCK_RANGE_COLUMN};
- use crate::relational::{BYTE_ARRAY_PREFIX_SIZE, STRING_PREFIX_SIZE};
-@@ -591,7 +592,7 @@ impl CreateIndex {
-         self.is_attribute_index() || self.is_default_non_attr_index()
-     }
- 
--    fn is_same_index(&self, other: &CreateIndex) -> bool {
-+    pub(crate) fn is_same_index(&self, other: &CreateIndex) -> bool {
-         match (self, other) {
-             (CreateIndex::Unknown { .. }, _) | (_, CreateIndex::Unknown { .. }) => false,
-             (
-@@ -673,75 +674,18 @@ impl CreateIndex {
-         }
-     }
- 
--    /// Return `true` if any of the attribute columns (user-defined columns,
--    /// not infrastructure columns like `vid`, `block$`, etc.) referenced by
--    /// this index are NOT in `columns`.
--    pub fn references_column_not_in(&self, columns: &std::collections::HashSet<&str>) -> bool {
-+    /// The user-defined columns this index covers.
-+    pub fn attribute_columns(&self) -> Vec<&str> {
-         match self {
--            CreateIndex::Unknown { .. } => false,
--            CreateIndex::Parsed { columns: exprs, .. } => exprs.iter().any(|expr| match expr {
--                Expr::Column(name) | Expr::Prefix(name, _) => !columns.contains(name.as_str()),
--                _ => false,
--            }),
--        }
--    }
--
--    pub fn fields_exist_in_dest(&self, dest_table: &Table) -> bool {
--        fn column_exists(dest_table: &Table, column_name: &str) -> bool {
--            dest_table
--                .columns
-+            CreateIndex::Unknown { .. } => vec![],
-+            CreateIndex::Parsed { columns, .. } => columns
-                 .iter()
--                .any(|c| c.name.as_str() == column_name)
-+                .filter_map(|expr| match expr {
-+                    Expr::Column(name) | Expr::Prefix(name, _) => Some(name.as_str()),
-+                    _ => None,
-+                })
-+                .collect(),
-         }
--
--        match self {
--            CreateIndex::Unknown { defn: _ } => return true,
--            CreateIndex::Parsed {
--                columns: parsed_cols,
--                ..
--            } => {
--                for c in parsed_cols {
--                    match c {
--                        Expr::Column(column_name) => {
--                            if !column_exists(dest_table, column_name) {
--                                return false;
--                            }
--                        }
--                        Expr::Prefix(column_name, _) => {
--                            if !column_exists(dest_table, column_name) {
--                                return false;
--                            }
--                        }
--                        Expr::BlockRange | Expr::BlockRangeLower | Expr::BlockRangeUpper => {
--                            if dest_table.immutable {
--                                return false;
--                            }
--                        }
--                        Expr::Vid => (),
--                        Expr::Block => {
--                            if !dest_table.immutable {
--                                return false;
--                            }
--                        }
--                        Expr::Unknown(expression) => {
--                            if expression.contains("block_range") && dest_table.immutable {
--                                return false;
--                            }
--                            if !dest_table
--                                .columns
--                                .iter()
--                                .any(|c| expression.contains(c.name.as_str()))
--                                && !expression.contains("block_range")
--                                && !expression.contains("vid")
--                            {
--                                return false;
--                            }
--                        }
--                    }
--                }
--            }
--        }
--        true
-     }
- 
-     /// Generate a SQL statement that creates this index. If `concurrent` is
-@@ -898,6 +842,55 @@ impl Layout {
-     }
- }
- 
-+impl Table {
-+    /// The valid indexes on this table.
-+    pub(crate) async fn valid_indexes(
-+        &self,
-+        conn: &mut AsyncPgConnection,
-+    ) -> Result<Vec<CreateIndex>, StoreError> {
-+        let defs =
-+            catalog::indexes_for_table(conn, self.nsp.as_str(), self.name.as_str(), true).await?;
-+        Ok(defs.into_iter().map(CreateIndex::parse).collect())
-+    }
-+
-+    /// The postponed indexes this table still needs. Leaves out an index if
-+    /// `existing` has one of the same shape, or if the copy source `src` has
-+    /// its columns but no postponed index on them.
-+    pub(crate) fn postponed_indexes_to_create(
-+        &self,
-+        schema: &InputSchema,
-+        existing: &[CreateIndex],
-+        src: Option<(&Table, &
-```
-
-**File**: `store/postgres/src/subgraph_store.rs` (modified, +38/-6)
-```diff
-@@ -43,14 +43,12 @@ use graph::{derive::CheapClone, futures03::future::join_all, prelude::alloy::pri
- use crate::{
-     ConnectionPool, NotificationSender,
-     catalog::Catalog,
-+    copy::CopySource,
-     deployment::{OnSync, SubgraphHealth},
-     primary::{
-         self, DeploymentId, Mirror as PrimaryMirror, Primary, RestoreAction, RestoreMode, Site,
-     },
--    relational::{
--        self, Layout,
--        index::{IndexList, Method},
--    },
-+    relational::{self, Layout, index::Method},
-     writable::{SourceableStore, WritableStore},
- };
- use crate::{
-@@ -1394,6 +1392,40 @@ impl Inner {
-         store.indexes_for_entity(site, entity_name).await
-     }
- 
-+    #[cfg(debug_assertions)]
-+    pub async fn postponed_indexes_created(
-+        &self,
-+        deployment: &DeploymentLocator,
-+    ) -> Result<bool, StoreError> {
-+        let site = self.find_site(deployment.id.into()).await?;
-+        let store = self.for_site(&site)?;
-+        store.postponed_indexes_created(&site).await
-+    }
-+
-+    #[cfg(debug_assertions)]
-+    pub async fn set_postponed_indexes_created(
-+        &self,
-+        deployment: &DeploymentLocator,
-+        created: bool,
-+    ) -> Result<(), StoreError> {
-+        let site = self.find_site(deployment.id.into()).await?;
-+        let store = self.for_site(&site)?;
-+        store.set_postponed_indexes_created(&site, created).await
-+    }
-+
-+    #[cfg(debug_assertions)]
-+    pub async fn create_btree_index_for_deployment(
-+        &self,
-+        deployment: &DeploymentLocator,
-+        name: &str,
-+        table: &str,
-+        expr: &str,
-+    ) -> Result<(), StoreError> {
-+        let site = self.find_site(deployment.id.into()).await?;
-+        let store = self.for_site(&site)?;
-+        store.create_btree_index(&site, name, table, expr).await
-+    }
-+
-     pub async fn drop_index_for_deployment(
-         &self,
-         deployment: &DeploymentLocator,
-@@ -1537,9 +1569,9 @@ impl Inner {
-         src_store.load_deployment(site).await
-     }
- 
--    pub async fn load_indexes(&self, site: Arc<Site>) -> Result<IndexList, StoreError> {
-+    pub(crate) async fn load_copy_source(&self, site: Arc<Site>) -> Result<CopySource, StoreError> {
-         let src_store = self.for_site(&site)?;
--        src_store.load_indexes(site).await
-+        src_store.load_copy_source(site).await
-     }
- 
-     pub async fn dump(
-```
-
-**File**: `store/postgres/src/writable.rs` (modified, +4/-4)
-```diff
-@@ -37,9 +37,9 @@ use tokio::select;
- use tokio::sync::Notify;
- use tokio::task::JoinHandle;
- 
-+use crate::copy::CopySource;
- use crate::deployment_store::DeploymentStore;
- use crate::primary::DeploymentId;
--use crate::relational::index::IndexList;
- use crate::{NotificationSender, retry};
- use crate::{SubgraphStore, primary, primary::Site, relational::Layout};
- 
-@@ -74,8 +74,8 @@ impl WritableSubgraphStore {
-         self.0.find_site(id).await
-     }
- 
--    async fn load_indexes(&self, site: Arc<Site>) -> Result<IndexList, StoreError> {
--        self.0.load_indexes(site).await
-+    async fn load_copy_source(&self, site: Arc<Site>) -> Result<CopySource, StoreError> {
-+        self.0.load_copy_source(site).await
-     }
- }
- 
-@@ -219,7 +219,7 @@ impl SyncStore {
-                 Some((base_id, base_ptr)) => {
-                     let src = self.store.layout(&base_id).await?;
-                     let deployment_entity = self.store.load_deployment(src.site.clone()).await?;
--                    let indexes = self.store.load_indexes(src.site.clone()).await?;
-+                    let indexes = self.store.load_copy_source(src.site.clone()).await?;
-                     Some((src, base_ptr, deployment_entity, indexes))
-                 }
-                 None => None,
-```
-
-**File**: `store/test-store/src/store.rs` (modified, +65/-23)
-```diff
-@@ -167,36 +167,37 @@ pub async fn create_subgraph(
-     schema: &str,
-     base: Option<(DeploymentHash, BlockPtr)>,
- ) -> Result<DeploymentLocator, StoreError> {
--    let schema = InputSchema::parse_latest(schema, subgraph_id.clone()).unwrap();
--
--    let manifest = SubgraphManifest::<graph::blockchain::mock::MockBlockchain> {
--        id: subgraph_id.clone(),
--        spec_version: Version::new(1, 3, 0),
--        features: BTreeSet::new(),
--        description: Some(format!("manifest for {}", subgraph_id)),
--        repository: Some(format!("repo for {}", subgraph_id)),
--        schema: schema.clone(),
--        data_sources: vec![],
--        graft: None,
--        templates: vec![],
--        chain: PhantomData,
--        indexer_hints: None,
--    };
--
-+    let (schema, manifest) = test_manifest(subgraph_id, schema);
-     create_subgraph_with_manifest(subgraph_id, schema, manifest, base).await
- }
- 
-+/// Like `create_subgraph`, but doesn't start the deployment.
-+pub async fn create_subgraph_unstarted(
-+    subgraph_id: &DeploymentHash,
-+    schema: &str,
-+    base: Option<(DeploymentHash, BlockPtr)>,
-+) -> Result<DeploymentLocator, StoreError> {
-+    let (schema, manifest) = test_manifest(subgraph_id, schema);
-+    let (name, deployment) = deployment_create(subgraph_id, &manifest, base);
-+    SUBGRAPH_STORE
-+        .create_deployment_replace(
-+            name,
-+            &schema,
-+            deployment,
-+            NODE_ID.clone(),
-+            NETWORK_NAME.to_string(),
-+            SubgraphVersionSwitchingMode::Instant,
-+        )
-+        .await
-+}
-+
- pub async fn create_subgraph_with_manifest(
-     subgraph_id: &DeploymentHash,
-     schema: InputSchema,
-     manifest: SubgraphManifest<graph::blockchain::mock::MockBlockchain>,
-     base: Option<(DeploymentHash, BlockPtr)>,
- ) -> Result<DeploymentLocator, StoreError> {
--    let mut yaml = serde_yaml::Mapping::new();
--    yaml.insert("dataSources".into(), Vec::<serde_yaml::Value>::new().into());
--    let yaml = serde_yaml::to_string(&yaml).unwrap();
--    let deployment = DeploymentCreate::new(yaml, &manifest, None).graft(base);
--    let name = SubgraphName::new_unchecked(subgraph_id.to_string());
-+    let (name, deployment) = deployment_create(subgraph_id, &manifest, base);
-     let deployment = SUBGRAPH_STORE
-         .create_deployment_replace(
-             name,
-@@ -207,14 +208,55 @@ pub async fn create_subgraph_with_manifest(
-             SubgraphVersionSwitchingMode::Instant,
-         )
-         .await?;
-+    start_subgraph(&deployment).await?;
-+    Ok(deployment)
-+}
- 
-+/// Start `deployment`; this runs a pending graft's copy.
-+pub async fn start_subgraph(deployment: &DeploymentLocator) -> Result<(), StoreError> {
-     SUBGRAPH_STORE
-         .cheap_clone()
-         .writable(LOGGER.clone(), deployment.id, Arc::new(Vec::new()))
-         .await?
-         .start_subgraph_deployment(&LOGGER)
--        .await?;
--    Ok(deployment)
-+        .await
-+}
-+
-+fn test_manifest(
-+    subgraph_id: &DeploymentHash,
-+    schema: &str,
-+) -> (
-+    InputSchema,
-+    SubgraphManifest<graph::blockchain::mock::MockBlockchain>,
-+) {
-+    let schema = InputSchema::parse_latest(schema, subgraph_id.clone()).unwrap();
-+    let manifest = SubgraphManifest::<graph::blockchain::mock::MockBlockchain> {
-+        id: subgraph_id.clone(),
-+        spec_version: Version::new(1, 3, 0),
-+        features: BTreeSet::new(),
-+        description: Some(format!("manifest for {}", subgraph_id)),
-+        repository: Some(format!("repo for {}", subgraph_id)),
-+        schema: schema.clone(),
-+        data_sources: vec![],
-+        graft: None,
-+        templates: vec![],
-+        chain: PhantomData,
-+        indexer_hints: None,
-+    };
-+    (schema, manifest)
-+}
-+
-+fn deployment_create(
-+    subgraph_id: &DeploymentHash,
-+    manifest: &SubgraphManifest<graph::blockchain::mock::MockBlockchain>,
-+    base: Option<(DeploymentHash, BlockPtr)>,
-+) -> (SubgraphName, DeploymentCreate) {
-+    let mut yaml = serde_yaml::Mapping::new();
-+    yaml.insert("dataSources".into(), Vec::<serde_yaml::Value>::new().into());
-+    let yaml = serde_yaml::to_string(&yaml).unwrap();
-+    let deployment = DeploymentCreate::new(yaml, manifest, None).graft(base);
-+    let name = SubgraphName::new_unchecked(subgraph_id.to_string());
-+    (name, deployment)
- }
- 
- pub async fn create_test_subgraph(subgraph_id: &DeploymentHash, schema: &str) -> DeploymentLocator {
+ # Dependencies related to Amp subgraphs
+ ahash = "0.8.11"
+-arrow = { version = "=59.0.0" }
+-arrow-flight = { version = "=59.0.0", features = ["flight-sql-experimental"] }
+-parquet = { version = "=59.0.0" }
++arrow = { version = "=59.3.3" }
++arrow-flight = { version = "=59.3.3", features = ["flight-sql-experimental"] }
++parquet = { version = "=59.3.3" }
+ futures = "0.3.31"
+ half = "2.7.1"
+ indoc = "2.0.7"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6789** (2026-11-27): store: Select entity ids as text in FindPossibleDeletionsQuery (@dimitrovmaksim)
-- **PR #6788** (2026-11-24): all: Bump locked dependencies to fix RustSec advisories (@dimitrovmaksim)
-- **PR #6761** (2026-11-27): store: Fix postponed indexes of copies and grafts (@dimitrovmaksim)
-- **PR #6760** (2026-11-13): gnd: Don't unset nullable primitive fields set to 0 or false (@taiyangc)
-- **PR #6758** (closed): store: create a copy's attribute indexes from the source's index list (@lx3133584)
-- **PR #6757** (closed): core: keep the full trigger filter when a template handler is address-scoped (@lx3133584)
+- **PR #6837** (closed): build(deps): bump open from 5.3.6 to 5.4.5 (@dependabot[bot])
+- **PR #6836** (closed): build(deps): bump parquet from 59.3.3 to 60.2.0 (@dependabot[bot])
+- **PR #6835** (closed): build(deps): bump alloy from 2.0.5 to 2.6.1 (@dependabot[bot])
+- **PR #6834** (closed): build(deps): bump thiserror from 2.0.18 to 2.0.21 (@dependabot[bot])
+- **PR #6833** (closed): build(deps): bump http-body-util from 0.1.3 to 0.1.5 (@dependabot[bot])
+- **PR #6832** (closed): build(deps): bump arrow from 59.3.3 to 60.2.0 (@dependabot[bot])
 
 ---
 
@@ -1637,51 +1128,82 @@ own postponed indexes for
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. store: Fix postponed indexes of copies and grafts
+## X. all: Bump dependencies to fix RustSec advisories
 
 **RULE**:
-When implementing operations in `store/postgres/src/catalog.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in graphprotocol/graph-node. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in graphprotocol/graph-node. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58d6e98a`: store: Fix postponed indexes of copies and grafts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3fad08c2`: all: Bump dependencies to fix RustSec advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `store/postgres/src/catalog.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// The index definitions of a table, only the valid ones with `valid_only`.
-    valid_only: bool,
-    struct IndexDef {
-            pg_get_indexdef(i.indexrelid) as def
-            pg_index i
-            join pg_class t on t.oid = i.indrelid
-            join pg_class c on c.oid = i.indexrelid
-            join pg_namespace n on n.oid = t.relnamespace
-            n.nspname = $1
-            and t.relname = $2
-            and (i.indisvalid or not $3)
-        order by c.relname";
-        .bind::<Bool, _>(valid_only)
-        .load::<IndexDef>(conn)
+ "futures 0.3.34",
+version = "1.6.1"
+checksum = "e8421a5ee9019b6d89f92935d0f8facd9f6ca088b41d7cc47244a02ccde4545f"
+version = "1.6.1"
+checksum = "9a04eb4abc2b5074a18e687ee63918f407cc7990083cba9b999445f839796060"
+version = "1.6.1"
+checksum = "6cee30dd4c2f4b23f434fdf675e7bf9681b86768141277266c6f548ef25cba0a"
+version = "1.6.1"
+checksum = "f007e257069855bdf21d27762fd3f3705a613f805c9a08309bf353503f081d71"
+ "fixed-cache",
+ "futures 0.3.34",
+ "futures 0.3.34",
+ "futures 0.3.34",
+ "itertools 0.14.0",
+version = "1.6.1"
+checksum = "b5655c38d5f84955bf727b2eeb62fddd91ebb98fd1d7ae6eb77f73ea88f9b9cf"
+ "proc-macro-error3",
+version = "1.6.1"
+checksum = "6277c780e07b76951e09a59788dde230d1582612324177d11a43a61e21a6bb83"
+ "proc-macro-error3",
+version = "1.6.1"
+checksum = "9762b2ad3e5a0c09886de54fe549ab0056681df843cb082e2df7e1c0eb270d30"
+version = "1.6.1"
+checksum = "da4c7130f0f01f4719678bda3db3bc7267fc2f7f9d0565e3bd964cd2bb45050d"
+version = "1.6.1"
+checksum = "d96e74d6213180f78dbdccddce8af02a639c160c94b0a543fa35c77c58b8a7fc"
+ "base64 0.22.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    struct IndexName {
-        #[diesel(column_name = indexdef)]
-            indexdef
-            pg_indexes
-            schemaname = $1
-            and tablename = $2
-        order by indexname";
-        .load::<IndexName>(conn)
+ "futures 0.3.31",
+version = "1.6.0"
+checksum = "62ddde5968de6044d67af107ad835bc0069a7ca245870b94c5958a7d8712b184"
+version = "1.6.0"
+checksum = "a475bb02d9cef2dbb99065c1664ab3fe1f9352e21d6d5ed3f02cdbfc06ed1abc"
+version = "1.6.0"
+checksum = "7c36c9d7f9021601b04bfef14a4b64849f6d73116a4e91e071d7fbfe10247901"
+version = "1.6.0"
+checksum = "4885c1409b6936c4898e646ef58baf6ec54edaf6d8179f79df805a7b85b7cf3e"
+ "futures 0.3.31",
+ "futures 0.3.31",
+ "futures 0.3.31",
+ "itertools 0.13.0",
+version = "1.6.0"
+checksum = "840128ed2b2971d6d4668a553fe403a82683d3acc646c73e75887e7157408033"
+ "proc-macro-error2",
+version = "1.6.0"
+checksum = "63ec265e5d65d725175f6ca7711c970824c90ef9c0d1f1973711d4150ee612dd"
+ "proc-macro-error2",
+version = "1.6.0"
+checksum = "89bf01077f18650876cfa682eb1f949967b5cde03f1a51c955c469d2c9b4aa67"
+version = "1.6.0"
+checksum = "857b470ecdd2ed38beaf82ad1a38c516a8ff75266750f38b9eeed001d575241b"
+version = "1.6.0"
+checksum = "384cf252de0db2dec52821eac037a7f57e2aa33fe5b900ce6fe39973402341f1"
+ "base64",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58d6e98a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3fad08c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

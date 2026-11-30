@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-15CH",
-    "timestamp": "2026-11-28T22:17:47.345Z",
-    "repository": "Comfy-Org/Fibo-2.0",
-    "learningId": "learn-huggingface-comfy-org-fibo-2-0",
-    "contentHash": "ebc35e9e7afd3a7ffab6efdf721dc1e8af2f9fc1070577a464f110407f8b1d35",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-1AI6",
-    "timestamp": "2026-11-28T22:17:54.030Z",
-    "repository": "laurent22/joplin",
-    "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "464f87e842319139e49dcfb6671719152c4295b37169b28b4f26a1c20341f531",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-1FM9",
-    "timestamp": "2026-11-28T22:18:00.657Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "5a87ef3f46e8a715bb798a7039b0bac5de3c90e92c6e2150f130ec3971be9877",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-CKX7",
     "timestamp": "2026-11-28T22:26:40.747Z",
     "repository": "KRAFTON/Raon-1-mini-preview",
@@ -7492,6 +7447,51 @@
     "contentHash": "14101ffb111161c7606ce769964d409791fcd1e1af95ad7278fc4abd78522d63",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-IYVJ",
+    "timestamp": "2026-11-30T17:27:03.439Z",
+    "repository": "argmaxinc/whisperkit-coreml",
+    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
+    "contentHash": "b97d436d19c9dfa4b1e2f78fb7109282d2a2e18d546f0e3745c79b899a6c1d2d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-IZ3L",
+    "timestamp": "2026-11-30T17:27:03.729Z",
+    "repository": "graphprotocol/graph-node",
+    "learningId": "learn-github-graphprotocol-graph-node",
+    "contentHash": "d52e6d8a23bcf4913362f75347d0c6eb9f8d6a4d4e2d37dfe32e2f2e3e4aa015",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-J2ZW",
+    "timestamp": "2026-11-30T17:27:08.780Z",
+    "repository": "amir1376/ab-download-manager",
+    "learningId": "learn-github-amir1376-ab-download-manager",
+    "contentHash": "546f12ebdf5668f7cd0c26701a82101b8a5bd11d1673173fcdf7effee6f689ab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

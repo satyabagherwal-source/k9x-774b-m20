@@ -14684,3 +14684,6 @@
 | `CYCLE-20261130-IB6T` | `2026-11-30T16:58:33.125Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11400` | Yes (`f7fc8a17...`) |
 | `CYCLE-20261130-VFY3` | `2026-11-30T17:08:45.819Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`bde9c31d...`) |
 | `CYCLE-20261130-77TP` | `2026-11-30T17:17:55.165Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`14101ffb...`) |
+| `CYCLE-20261130-IYVJ` | `2026-11-30T17:27:03.439Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`b97d436d...`) |
+| `CYCLE-20261130-IZ3L` | `2026-11-30T17:27:03.729Z` | `graphprotocol/graph-node` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11401` | Yes (`d52e6d8a...`) |
+| `CYCLE-20261130-J2ZW` | `2026-11-30T17:27:08.780Z` | `amir1376/ab-download-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11402` | Yes (`546f12eb...`) |

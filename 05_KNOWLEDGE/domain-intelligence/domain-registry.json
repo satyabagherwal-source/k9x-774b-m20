@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T17:18:09.603Z",
+  "last_updated": "2026-11-30T17:27:16.026Z",
   "total_records": 3018,
   "domains": {
     "A": {
@@ -13258,8 +13258,8 @@
       "title": "Deployment & Operations Intelligence: graphprotocol/graph-node Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-graphprotocol-graph-node-deployment-operations-intelligence-graphprotocol-graph-.md",
       "repository": "graphprotocol/graph-node",
-      "content_hash": "517db51b2a1bb8aa86df6d40b236f89b69dbbb3aa997c0a0aaef871e6a62c7f7",
-      "created_at": "2026-11-28T03:44:50.169Z"
+      "content_hash": "5d05a0c6bdc2ef4ec2c053f5728ef03778bf7ebd239c493867ce82080ca0601d",
+      "created_at": "2026-11-30T17:27:04.259Z"
     },
     "domain_intelligence-architecture-intelligence-goharbor-harbor-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goharbor-harbor-core-invariants",
@@ -13285,8 +13285,8 @@
       "title": "Deployment & Operations Intelligence: graphprotocol-graph-node-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-graphprotocol-graph-node-learnings-deployment-operations-intelligence-graphproto.md",
       "repository": "graphprotocol-graph-node-learnings",
-      "content_hash": "95bf649eb6aaefe07aeff6cc87ca55e525bf98dd60a528a9ba23a5d74e3af367",
-      "created_at": "2026-11-28T03:45:06.437Z"
+      "content_hash": "cc0545eadaef39b857676ad5afbe649f6b19459bda534b5c9a4d30a2b655e7e4",
+      "created_at": "2026-11-30T17:27:14.238Z"
     },
     "DOM-D-53028CD5": {
       "record_id": "DOM-D-53028CD5",
@@ -16445,8 +16445,8 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-research-knowledge-intelligence-argmaxinc-whisper.md",
       "repository": "argmaxinc/whisperkit-coreml",
-      "content_hash": "08dfb687aa22076a7ae0c657fe60592bd4876ccd12bbdf0dfd83baf883e563a2",
-      "created_at": "2026-11-27T00:50:08.230Z"
+      "content_hash": "da448df58741881be5b1f30fda80018720d67be3b4ebb86aed40b9daa6e79e3c",
+      "created_at": "2026-11-30T17:27:03.709Z"
     },
     "DOM-D-53B3E45E": {
       "record_id": "DOM-D-53B3E45E",
@@ -16496,8 +16496,8 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-learnings-research-knowledge-intelligence-hf-argm.md",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
-      "content_hash": "b44ee260a5631ca7faaa2eeb57c409a96813aa09f00a40cd389e6ca57ab065d3",
-      "created_at": "2026-11-27T00:50:27.260Z"
+      "content_hash": "6fa72e13ebbab02dce4de516ac67ceea4d6635daaf87833b5b46e910cd8ca7c7",
+      "created_at": "2026-11-30T17:27:14.966Z"
     },
     "DOM-D-8A33F79B": {
       "record_id": "DOM-D-8A33F79B",
@@ -30574,8 +30574,8 @@
       "title": "Architecture Intelligence: amir1376/ab-download-manager Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-architecture-intelligence-amir1376-ab-download-mana.md",
       "repository": "amir1376/ab-download-manager",
-      "content_hash": "735d154a97896adcea648c722d5aa34ccdeb46c1aeccba932b22a69c7d23a694",
-      "created_at": "2026-11-18T03:48:05.373Z"
+      "content_hash": "96ee0c433e5d27842c864aeadc99fa9523ea524fdf4770148fb58d105c638028",
+      "created_at": "2026-11-30T17:27:09.273Z"
     },
     "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-core-invariants",
@@ -30592,8 +30592,8 @@
       "title": "Architecture Intelligence: amir1376-ab-download-manager-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-learnings-architecture-intelligence-amir1376-ab-dow.md",
       "repository": "amir1376-ab-download-manager-learnings",
-      "content_hash": "629315ee35e61ce96702441decb74263565a9c7f63c5d7084c74ca0d9443b8cd",
-      "created_at": "2026-11-18T03:48:18.389Z"
+      "content_hash": "d5566d890e2fc999789fa05a4d160a8d9268a4da1c0d8c95fd8936eb51a4c8bf",
+      "created_at": "2026-11-30T17:27:16.026Z"
     },
     "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari": {
       "record_id": "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari",
