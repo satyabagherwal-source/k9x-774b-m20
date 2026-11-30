@@ -14673,3 +14673,6 @@
 | `CYCLE-20261130-05I6` | `2026-11-30T16:16:26.334Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11394` | Yes (`08426a26...`) |
 | `CYCLE-20261130-I1GJ` | `2026-11-30T16:30:20.899Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md` | Yes (`d78e6f77...`) |
 | `CYCLE-20261130-IETR` | `2026-11-30T16:30:38.223Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11395` | Yes (`199ff5cd...`) |
+| `CYCLE-20261130-TZ81` | `2026-11-30T16:39:37.873Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`85c9614f...`) |
+| `CYCLE-20261130-U0GO` | `2026-11-30T16:39:39.480Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11396` | Yes (`7920e4a2...`) |
+| `CYCLE-20261130-UBJN` | `2026-11-30T16:39:53.843Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11397` | Yes (`87ff258c...`) |

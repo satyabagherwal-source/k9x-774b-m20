@@ -1145,8 +1145,8 @@
     "sourceUrl": "https://huggingface.co/openai-community/gpt2",
     "sourceVersion": "hf-openai-community-gpt2",
     "license": "Open-Source",
-    "contentHash": "91107f5c60fc048f6a1391ec784a6eef70e2364237139cbe3ce7ec04831b85d7",
-    "lastHarvestedAt": "2026-11-26T23:49:26.564Z",
+    "contentHash": "85c9614f3e731377fda606e7c9ec757f80fe6249fd4dfdd598af0bc251d6e51b",
+    "lastHarvestedAt": "2026-11-30T16:39:37.878Z",
     "learningId": "learn-huggingface-openai-community-gpt2"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "c114e607",
+    "sourceVersion": "5107fd6b",
     "license": "NOASSERTION",
-    "contentHash": "fcf1370a92f6697624500c581ec4885c96b1c82b44ef2ff7ce46ce200bdce29c",
-    "lastHarvestedAt": "2026-11-29T23:40:02.515Z",
+    "contentHash": "87ff258c4bcdb9051af9e0e5bb423cfb8f4a1aaeac14deb66c82687cbc8f921e",
+    "lastHarvestedAt": "2026-11-30T16:39:53.848Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "96a37a15",
+    "sourceVersion": "a6c8d70d",
     "license": "Apache-2.0",
-    "contentHash": "8a4d765c99642ef24e3ac6f2f4369a6341a3b1febf241f19dd707c4088cbc37f",
-    "lastHarvestedAt": "2026-11-28T02:59:01.382Z",
+    "contentHash": "7920e4a2ee5c64b5ba65a308b408d1e4251e332c9b22d0a9dbdd49de30da7a82",
+    "lastHarvestedAt": "2026-11-30T16:39:39.486Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T16:30:44.727Z",
+  "last_updated": "2026-11-30T16:40:00.206Z",
   "total_verified_learnings": 9164,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27980,
+  "total_items": 27985,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221572,8 +221572,8 @@
       "slug": "yvgude-lean-ctx",
       "platform": "github",
       "source_url": "https://github.com/yvgude/lean-ctx",
-      "source_version": "96a37a15",
-      "content_hash": "8a4d765c99642ef24e3ac6f2f4369a6341a3b1febf241f19dd707c4088cbc37f",
+      "source_version": "a6c8d70d",
+      "content_hash": "7920e4a2ee5c64b5ba65a308b408d1e4251e332c9b22d0a9dbdd49de30da7a82",
       "dossier_path": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "promoted_rules": [
@@ -221596,6 +221596,11 @@
           "number": 11021,
           "title": "3.12.8 public CI fixes, second round",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11396,
+          "title": "3.12.9 public CI fix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221603,7 +221608,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T02:59:01.015Z",
+      "verified_at": "2026-11-30T16:39:39.214Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221655,10 +221660,10 @@
       "relative_path": "08_VERIFICATION/yvgude-lean-ctx-verification-protocol-empirical-defect-shield-for-yvgude-lean-ct.md",
       "title": "Verification Protocol: Empirical Defect Shield for yvgude/lean-ctx",
       "repository": "yvgude/lean-ctx",
-      "source_version": "96a37a15",
-      "content_hash": "f804c8be44bab793467cfd58fce0e1b9c1c61e7bfaa3c2e3ff4aaac21f48fca7",
+      "source_version": "a6c8d70d",
+      "content_hash": "53945ad093e909f4c1ed4769b2618c11fc24c85dedb6de6a92c24374eea4ea26",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:59:02.253Z"
+      "persisted_at": "2026-11-30T16:39:40.184Z"
     },
     "learn-github-invertase-react-native-firebase": {
       "learning_id": "learn-github-invertase-react-native-firebase",
@@ -222104,9 +222109,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yvgude-lean-ctx-learnings",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4c59fa5dce8034d49df22954fbb572140ef11234ed08d6679aa8940075ff6e5",
+      "content_hash": "aace2a83b3e1ed8be7598bb64b84090fceb75c2bd61afa588005ea566776332d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:59:21.894Z"
+      "persisted_at": "2026-11-30T16:39:58.274Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core",
@@ -231454,7 +231459,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai-community/gpt2",
       "source_version": "hf-openai-community-gpt2",
-      "content_hash": "91107f5c60fc048f6a1391ec784a6eef70e2364237139cbe3ce7ec04831b85d7",
+      "content_hash": "85c9614f3e731377fda606e7c9ec757f80fe6249fd4dfdd598af0bc251d6e51b",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md",
       "promoted_rules": [],
@@ -231463,7 +231468,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T23:49:26.291Z",
+      "verified_at": "2026-11-30T16:39:37.583Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231480,9 +231485,9 @@
       "title": "Research & Knowledge Intelligence: openai-community/gpt2 Core Invariants",
       "repository": "openai-community/gpt2",
       "source_version": "hf-openai-community-gpt2",
-      "content_hash": "0d669202c02e6fe5367bd4b8347f8a01cf533a6f0b52fbd473c7cb2de17f71ba",
+      "content_hash": "810bf1a49501acb12787bdd275b2600d33f59493b03d966c2520c0ae3a884328",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T23:49:26.799Z"
+      "persisted_at": "2026-11-30T16:39:38.123Z"
     },
     "learn-github-skyhook-io-radar": {
       "learning_id": "learn-github-skyhook-io-radar",
@@ -231657,9 +231662,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-community-gpt2-learnings Core Invariants",
       "repository": "hf-openai-community-gpt2-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca70abea2f9420681164245ff86daa55b32f72e7fa7dffbe0d3a387f1fd8e324",
+      "content_hash": "ea4cb67227de88faebfdd70cbeb838f55911c0f5af300ad6b686e8a1d7059fef",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T23:49:40.413Z"
+      "persisted_at": "2026-11-30T16:39:58.747Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants",
@@ -238290,8 +238295,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "c114e607",
-      "content_hash": "fcf1370a92f6697624500c581ec4885c96b1c82b44ef2ff7ce46ce200bdce29c",
+      "source_version": "5107fd6b",
+      "content_hash": "87ff258c4bcdb9051af9e0e5bb423cfb8f4a1aaeac14deb66c82687cbc8f921e",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -238369,6 +238374,11 @@
           "number": 11295,
           "title": "[#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLo",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11397,
+          "title": "[#30764] CDC: Don't require yb_disable_catalog_version_check for the logical rep",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238376,7 +238386,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T23:40:02.249Z",
+      "verified_at": "2026-11-30T16:39:53.591Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238442,10 +238452,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "c114e607",
-      "content_hash": "013c111a484a6a96a0239ff9e6cc9fadb1c32a2a46221553d026af51a5bc3b1c",
+      "source_version": "5107fd6b",
+      "content_hash": "2d4c9211dff7816390226aa602ce0a351bb0aed3df1b4e822deee720f6d8974b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T23:40:03.233Z"
+      "persisted_at": "2026-11-30T16:39:54.552Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -238515,9 +238525,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ce101309a2d6ca08ac7c7171e53e3564a198fcb81e89606b858af8e4f591ad6",
+      "content_hash": "690ae3157f40153a5be39abe0e5f9dd5a84715806da949e12eeb01c637d6c73a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T23:40:07.937Z"
+      "persisted_at": "2026-11-30T16:40:00.206Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -334432,10 +334442,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "repository": "yvgude/lean-ctx",
-      "source_version": "96a37a15",
-      "content_hash": "c43b0010b89ed7c0312fbf6427fbd49a60a21ec7f89a8d25528cf83628bd7836",
+      "source_version": "a6c8d70d",
+      "content_hash": "67780cfef873901fa6f5d3895011e8a9eaa507f71b017f6417470ee206d3cf7c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:59:01.940Z"
+      "persisted_at": "2026-11-30T16:39:39.986Z"
     },
     "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0": {
       "item_id": "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0",
@@ -334495,9 +334505,9 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "5714ab3ac6dac3f34f2f14a1e27bc913a1db88ce5f72a7c54ee6ce0ef3b0c1b9",
+      "content_hash": "6b6a00646e0de23fd4a745452b94ac319dcf9a0f5328d9de22c430ae16982920",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:59:21.651Z"
+      "persisted_at": "2026-11-30T16:39:58.049Z"
     },
     "rule-10084": {
       "learning_id": "rule-10084",
@@ -342713,10 +342723,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "3f1fb89d",
-      "content_hash": "ab36d8c26704e2317819b3bab67845eaa3222086b7a010d75895e63bf41c0d45",
+      "source_version": "5107fd6b",
+      "content_hash": "10871330ba0cdecbb543f8708f4f43a10ac7ffb5b96414cc9b10bad013cc0851",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T15:09:00.976Z"
+      "persisted_at": "2026-11-30T16:39:54.339Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -342726,9 +342736,9 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "b038f55a5b14360a822e20dabf0618c490a89c5de8886777ddbecfab2c99b35d",
+      "content_hash": "4333478a9e156e1d5a38f39faf281b70d4381f3d67414719b24dd42fb3aadf17",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T15:09:05.159Z"
+      "persisted_at": "2026-11-30T16:39:59.998Z"
     },
     "rule-10291": {
       "learning_id": "rule-10291",
@@ -385482,6 +385492,70 @@
       "content_hash": "32d14783788bdad26c6bf61c6534c2e7225679d6064769045f16f4d6af01a945",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T16:30:43.199Z"
+    },
+    "rule-11396": {
+      "learning_id": "rule-11396",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11396,
+      "title": "3.12.9 public CI fix",
+      "source_url": "https://github.com/yvgude/lean-ctx",
+      "source_version": "a6c8d70d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T16:39:39.214Z"
+    },
+    "candidate_directive-3-12-9-public-ci-fix": {
+      "item_id": "candidate_directive-3-12-9-public-ci-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U0OT-3-12-9-public-ci-fix.md",
+      "title": "3.12.9 public CI fix",
+      "repository": "yvgude/lean-ctx",
+      "source_version": "a6c8d70d",
+      "content_hash": "23c8c2622aa62709ee317090a12bdb40c8f83d837771cfc2d23ef7dc3d2afe88",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T16:39:39.777Z"
+    },
+    "rule-11397": {
+      "learning_id": "rule-11397",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11397,
+      "title": "[#30764] CDC: Don't require yb_disable_catalog_version_check for the logical rep",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "5107fd6b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T16:39:53.591Z"
+    },
+    "candidate_directive-30764-cdc-don-t-require-yb_disable_catalog_version_check-for-the-logical-rep": {
+      "item_id": "candidate_directive-30764-cdc-don-t-require-yb_disable_catalog_version_check-for-the-logical-rep",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UG4Q-30764-cdc-don-t-require-yb_disable_catalog_version_check-for-the-logical-rep.md",
+      "title": "[#30764] CDC: Don't require yb_disable_catalog_version_check for the logical rep",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "de743cec6d210438d83b8dcc8688f143882dd58e957b7f50db25e992e1b4b14b",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T16:39:59.786Z"
+    },
+    "candidate_directive-release-3-12-9-public-ci-fix": {
+      "item_id": "candidate_directive-release-3-12-9-public-ci-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UEMB-release-3-12-9-public-ci-fix.md",
+      "title": "release): 3.12.9 public CI fix",
+      "repository": "yvgude-lean-ctx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da79e252e2c92b8ffa0bbb35a4bdfb94e98768beba4b74a3c432a8eae8848939",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T16:39:57.831Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T16:30:44.499Z",
+  "last_updated": "2026-11-30T16:39:59.998Z",
   "total_records": 3016,
   "domains": {
     "A": {
@@ -15930,8 +15930,8 @@
       "title": "Research & Knowledge Intelligence: openai-community/gpt2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-research-knowledge-intelligence-openai-community-gpt2-c.md",
       "repository": "openai-community/gpt2",
-      "content_hash": "0d669202c02e6fe5367bd4b8347f8a01cf533a6f0b52fbd473c7cb2de17f71ba",
-      "created_at": "2026-11-26T23:49:26.799Z"
+      "content_hash": "810bf1a49501acb12787bdd275b2600d33f59493b03d966c2520c0ae3a884328",
+      "created_at": "2026-11-30T16:39:38.123Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants",
@@ -16041,8 +16041,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-community-gpt2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-learnings-research-knowledge-intelligence-hf-openai-com.md",
       "repository": "hf-openai-community-gpt2-learnings",
-      "content_hash": "ca70abea2f9420681164245ff86daa55b32f72e7fa7dffbe0d3a387f1fd8e324",
-      "created_at": "2026-11-26T23:49:40.413Z"
+      "content_hash": "ea4cb67227de88faebfdd70cbeb838f55911c0f5af300ad6b686e8a1d7059fef",
+      "created_at": "2026-11-30T16:39:58.747Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants",
@@ -41446,8 +41446,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "c43b0010b89ed7c0312fbf6427fbd49a60a21ec7f89a8d25528cf83628bd7836",
-      "created_at": "2026-11-28T02:59:01.940Z"
+      "content_hash": "67780cfef873901fa6f5d3895011e8a9eaa507f71b017f6417470ee206d3cf7c",
+      "created_at": "2026-11-30T16:39:39.986Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -41455,8 +41455,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "5714ab3ac6dac3f34f2f14a1e27bc913a1db88ce5f72a7c54ee6ce0ef3b0c1b9",
-      "created_at": "2026-11-28T02:59:21.651Z"
+      "content_hash": "6b6a00646e0de23fd4a745452b94ac319dcf9a0f5328d9de22c430ae16982920",
+      "created_at": "2026-11-30T16:39:58.049Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",
@@ -43137,8 +43137,8 @@
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "ab36d8c26704e2317819b3bab67845eaa3222086b7a010d75895e63bf41c0d45",
-      "created_at": "2026-11-24T15:09:00.976Z"
+      "content_hash": "10871330ba0cdecbb543f8708f4f43a10ac7ffb5b96414cc9b10bad013cc0851",
+      "created_at": "2026-11-30T16:39:54.339Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -43146,8 +43146,8 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-learnings-architecture-intelligence-yugabyte-yugabyte-db-le.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "b038f55a5b14360a822e20dabf0618c490a89c5de8886777ddbecfab2c99b35d",
-      "created_at": "2026-11-24T15:09:05.159Z"
+      "content_hash": "4333478a9e156e1d5a38f39faf281b70d4381f3d67414719b24dd42fb3aadf17",
+      "created_at": "2026-11-30T16:39:59.998Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants",

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-NQ1Z",
-    "timestamp": "2026-11-28T21:39:21.383Z",
-    "repository": "sqlpage/SQLPage",
-    "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-177R",
-    "timestamp": "2026-11-28T21:49:50.151Z",
-    "repository": "unsloth/flint-GGUF",
-    "learningId": "learn-huggingface-unsloth-flint-gguf",
-    "contentHash": "cefacec86c85aaa6fe27d6a7f8d1997d91bc460e7a3a5e08db9aa9b7faa095a8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-1CS5",
-    "timestamp": "2026-11-28T21:49:57.365Z",
-    "repository": "storybookjs/storybook",
-    "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "d7c31dbdb7d287da086b61e5e345a4b8988a004fd0079586de2e59b6a7c64843",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-1IAD",
     "timestamp": "2026-11-28T21:50:04.501Z",
     "repository": "etcd-io/etcd",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "199ff5cd5b51ef562c7e4fccdeecc8c49776553a2474f8f2c613caec25811857",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-TZ81",
+    "timestamp": "2026-11-30T16:39:37.873Z",
+    "repository": "openai-community/gpt2",
+    "learningId": "learn-huggingface-openai-community-gpt2",
+    "contentHash": "85c9614f3e731377fda606e7c9ec757f80fe6249fd4dfdd598af0bc251d6e51b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-U0GO",
+    "timestamp": "2026-11-30T16:39:39.480Z",
+    "repository": "yvgude/lean-ctx",
+    "learningId": "learn-github-yvgude-lean-ctx",
+    "contentHash": "7920e4a2ee5c64b5ba65a308b408d1e4251e332c9b22d0a9dbdd49de30da7a82",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-UBJN",
+    "timestamp": "2026-11-30T16:39:53.843Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "87ff258c4bcdb9051af9e0e5bb423cfb8f4a1aaeac14deb66c82687cbc8f921e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

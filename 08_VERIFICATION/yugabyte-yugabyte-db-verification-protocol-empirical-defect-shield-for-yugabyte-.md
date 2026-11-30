@@ -4,22 +4,22 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "c114e607",
+  "source_version": "5107fd6b",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T23:40:02.786Z",
+  "timestamp": "2026-11-30T16:39:54.125Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `c114e607`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T23:40:02.786Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `5107fd6b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T16:39:54.125Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `c114e607`)
+- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `5107fd6b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:40:01.228Z  
+> **Harvest Timestamp**: 2026-11-30T16:39:52.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2256,15 +2256,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39651** (2026-11-29): **[BACKPORT 2025.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555)**
-  *Symptoms*: ## Summary  Backport of #39555 to 2025.2. pip is only needed while the DB image and the devops pex are built. Both still shipped a copy, and scans report the libraries pip bundles (urllib3, requests, msgpack and others).  - DB image: the upgraded pip in `/usr/local` is uninstalled once the Python packages are installed. - Devops pex: pip is no longer pinned in `python3_requirements_frozen.txt`, and `freeze_python_requirements.sh` leaves it out when the file is regenerated.  Original commit: c904c86c80d21288bb21fd8160283d786f0ae27d / #39555  Not a clean cherry-pick. On this branch the DB image already removed the `python3.11-pip` package but kept the upgraded copy, and checked it with `pip --version`. That check is replaced by the uninstall.  ## Test Plan  - [x] On a build VM: the DB image's Python step builds, and afterwards no pip is left in the image (`python3 -m pip` fails, lxml, psutil and s3cmd still work). - [x] On a build VM: the pex builds from the frozen file, its import test passes for 73 of 73 pins, and it contains no pip wheel. Imports of psycopg2, cryptography, ansible, ybops and the cloud SDKs work on Python 3.11.  Jira: PLAT-24201  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #39750** (2026-11-30): **[CDCSDK] pg_replication_slots shows active = false with a non-null active_pid while the slot is being streamed**
+  *Symptoms*: Jira Link: [DB-27226](https://yugabyte.atlassian.net/browse/DB-27226) ### Description  While a logical replication slot is being streamed, `pg_replication_slots` reports `active = false` together with a non-null `active_pid` (the pid of the walsender streaming it). Every tserver shows this. In PostgreSQL `active` is `true` whenever `active_pid` is set, so the row contradicts itself.  In `pg_get_replication_slots()` (slotfuncs.c), YB takes `active` from the master's stream state (`yb_stream_active = slot->active`) and `active_pid` from `slot->active_pid`, so the two columns come from different sources.  This matters more now that `ysql_yb_enable_replication_slot_exclusive_lock` exists. Tools and connectors (and users checking before a `DROP`) look at `active` to see whether a slot is in use. With the lock on, a slot reported `active = false` still refuses a second consumer and a `DROP_REPLICATION_SLOT` with `could not acquire replication slot`.  ### Repro (4/4 runs with a live holder; 5th run's holder died of the known tablet-split error)  3-node universe, 2.33.0.0-b107, `ysql_yb_enable_replication_slot_exclusive_lock=true`, write load on the published table.  ```bash # replication connection CREATE_REPLICATION_SLOT act_1 LOGICAL yboutput NOEXPORT_SNAPSHOT; # stream it from node 2 pg_recvlogical -h <node2> -d slotx --slot act_1 --start -o proto_version=1 -o publication_names=pubx -f /dev/null & sleep 60 # on every node SELECT active, active_pid FROM pg_replication_slots WHERE
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/39651) <!-- Reviewable:end --> 
+  > Closing: not a product bug, my test config. In YB, `active` is computed as `now - latest cdc_state active_time <= ysql_cdc_active_replication_slot_window_ms` (pg_client_service.cc), not from `active_pid`. The universe was created by the CDC CTAS stress suite, which sets `ysql_cdc_active_replication_slot_window_ms=0`, so `active` is always false. The cdc_state `active_time` rows were being updated (~6s old) while streaming. With the default window (5 min), `active` is true while the slot is streamed.
 
-- **Issue #39650** (2026-11-29): **[BACKPORT 2026.1][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555)**
-  *Symptoms*: ## Summary  Backport of #39555 to 2026.1. pip is only needed while the DB image and the devops pex are built. Both still shipped a copy, and scans report the libraries pip bundles (urllib3, requests, msgpack and others).  - DB image: the upgraded pip in `/usr/local` is uninstalled once the Python packages are installed. - Devops pex: pip is no longer pinned in `python3_requirements_frozen.txt`, and `freeze_python_requirements.sh` leaves it out when the file is regenerated.  Original commit: c904c86c80d21288bb21fd8160283d786f0ae27d / #39555  Clean cherry-pick; the diff is the same as on master.  ## Test Plan  - [x] Same diff as master, where the DB image build and the pex build with the import test passed on a build VM. - [ ] Builds on this branch: left to CI.  Jira: PLAT-24201  🤖 Generated with [Claude Code](https://claude.com/claude-code)
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/39650) <!-- Reviewable:end --> 
+- **Issue #39748** (2026-11-30): **[CDCSDK] Slot exclusive lock: a slot is blocked by an unrelated slot whose name has the same 32-bit hash**
+  *Symptoms*: Jira Link: [DB-27225](https://yugabyte.atlassian.net/browse/DB-27225) ### Description  With `ysql_yb_enable_replication_slot_exclusive_lock=true`, streaming one replication slot blocks a **different** slot whose name has the same 32-bit hash. The other slot cannot be streamed or dropped until the first one is released.  `YbBuildReplicationSlotLockTag()` keys the slot advisory lock only on `hash_bytes(slot_name)` (32 bits, `objsubid = 2`), so any two slot names with the same hash share one lock. In PostgreSQL slots are acquired by name, so this cannot happen.  Colliding pairs are easy to find (birthday bound ~2^16 names), for example `hashtext('slot_c_7076') = hashtext('slot_c_277806') = -1831936487`. More pairs: `slot_c_95535/slot_c_151948`, `slot_c_133604/slot_c_299835`, `slot_c_38466/slot_c_219751`, `slot_c_126721/slot_c_207894`.  ### Minimal repro (5/5)  3-node universe, `ysql_yb_enable_replication_slot_exclusive_lock=true`, publication `pubx`.  ```sql -- replication=database connection CREATE_REPLICATION_SLOT slot_c_7076 LOGICAL yboutput NOEXPORT_SNAPSHOT; CREATE_REPLICATION_SLOT slot_c_277806 LOGICAL yboutput NOEXPORT_SNAPSHOT; ``` ```bash # node 1: stream slot A pg_recvlogical -h <node1> -d slotx --slot slot_c_7076 --start -o proto_version=1 -o publication_names=pubx -f /dev/null & # node 2: stream slot B (a different slot) pg_recvlogical -h <node2> -d slotx --slot slot_c_277806 --start -o proto_version=1 -o publication_names=pubx -f /dev/null #   ERROR:  could not acq
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2281,409 +2279,984 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7338ffab` (2026-11-29)
-**Commit Message**: [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss (#39627)
+### Incident Patch 1: `9917d1e9` (2026-11-30)
+**Commit Message**: [#30764] CDC: Don't require yb_disable_catalog_version_check for the logical replication query API (#39381)
 
 ## Summary
 
-`RpcRetrier::DoRetry` runs on a reactor via `ScheduleOnReactor`. When the retry was aborted or passed its deadline, it called `rpc->Finished()` right there, and `SendRpc` could also call `Finished` inline (e.g. `TabletInvoker::Execute` on an `InitProxy` or cached lookup failure). Any `Finished` callback that blocks therefore blocked the reactor. In this test, an `UpdateTransaction` for a DDL commit kept retrying against the stopped status tablet leader until its deadline. Its `Finished` then ran the commit callback on the reactor, and `HandleCommit` made synchronous master RPCs and released object locks there. The reactor's queued `UpdateConsensus` heartbeats crossed the stuck-call threshold, the surviving tserver crashed at `consensus_peers.cc:190`, and the new-leader election timed out without a majority.
+##### Code changes summary
 
-`DoRetry` now keeps only the state CAS and the `task_id_` reset on the reactor. It hands the rest (deadline check, then `SendRpc` or `Finished`) to the messenger thread pool chosen by the controller's `invoke_callback_mode()`; `kReactorThread` RPCs still run it inline. The p
+- The query API (`pg_logical_slot_get_changes`,
+`pg_logical_slot_peek_changes` and their binary variants) no longer
+requires `yb_disable_catalog_version_check`.
+- The query API is now available only in a transaction that uses global
+object locks (`YBCUsingObjectLocksGloballyForCurrentTxn()`). That means
+`enable_object_locking_for_table_locks` on,
+`disable_global_object_locks` off,
+`yb_enable_global_object_locking_infra` on, and no `yb_read_time` set at
+transaction start. Each call resets the session's local catalog version
+before its `pg_class` scan. The tserver skips the catalog version check
+only for requests from such a transaction, so any other transaction
+would fail with MISMATCHED_SCHEMA. The query API now fails early with
+"The current transaction does not use global object locks." instead.
 
-**File**: `src/yb/rpc/proxy.cc` (modified, +13/-10)
+##### Upgrade / rollback safety
+
+No proto, on-disk format or gflag changes. The query API now requires a
+transaction with global object locks, which release builds use by
+default once an upgrade is finalized, and no longer requires
+`yb_disabl
+
+**File**: `src/postgres/src/backend/replication/logical/logicalfuncs.c` (modified, +14/-8)
 ```diff
-@@ -144,16 +144,7 @@ ThreadPool* Proxy::GetCallbackThreadPool(
-   if (force_run_callback_on_reactor) {
-     return nullptr;
-   }
--  switch (invoke_callback_mode) {
--    case InvokeCallbackMode::kReactorThread:
--      return nullptr;
--      break;
--    case InvokeCallbackMode::kThreadPoolNormal:
--      return &context_->CallbackThreadPool(ServicePriority::kNormal);
--    case InvokeCallbackMode::kThreadPoolHigh:
--      return &context_->CallbackThreadPool(ServicePriority::kHigh);
--  }
--  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, invoke_callback_mode);
-+  return CallbackThreadPoolForMode(*context_, invoke_callback_mode);
- }
- 
- bool Proxy::PrepareCall(AnyMessageConstPtr req, RpcController* controller) {
-@@ -424,5 +415,17 @@ ProxyBase::ProxyBase(const std::string& service_name, ProxyMetricsFactory metric
-       metrics_(cache->GetMetrics(service_name, metrics_factory)) {
- }
- 
-+ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode) {
-+  switch (mode) {
-+    case InvokeCallbackMode::kReactorThread:
-+      return nullptr;
-+    case InvokeCallbackMode::kThreadPoolNormal:
-+      return &context.CallbackThreadPool(ServicePriority::kNormal);
-+    case InvokeCallbackMode::kThreadPoolHigh:
-+      return &context.CallbackThreadPool(ServicePriority::kHigh);
-+  }
-+  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, mode);
-+}
+@@ -106,14 +106,20 @@ LogicalOutputWrite(LogicalDecodingContext *ctx, XLogRecPtr lsn, TransactionId xi
+ static Datum
+ pg_logical_slot_get_changes_guts(FunctionCallInfo fcinfo, bool confirm, bool binary)
+ {
+-	if (IsYugaByteEnabled()
+-		&& !(yb_enable_replication_slot_query_api && yb_disable_catalog_version_check))
+-		ereport(ERROR,
+-				(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+-				 errmsg("getting logical slot changes is unavailable"),
+-				 errdetail("yb_enable_replication_slot_query_api "
+-						   "or yb_disable_catalog_version_check "
+-						   "is false.")));
++	if (IsYugaByteEnabled())
++	{
++		if (!yb_enable_replication_slot_query_api)
++			ereport(ERROR,
++					(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
++					 errmsg("getting logical slot changes is unavailable"),
++					 errdetail("yb_enable_replication_slot_query_api is false.")));
 +
- }  // namespace rpc
- }  // namespace yb
++		if (!YBCUsingObjectLocksGloballyForCurrentTxn())
++			ereport(ERROR,
++					(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++					 errmsg("getting logical slot changes is unavailable"),
++					 errdetail("The current transaction does not use global object locks.")));
++	}
+ 
+ 	Name		name;
+ 	XLogRecPtr	upto_lsn;
 ```
 
-**File**: `src/yb/rpc/proxy_context.h` (modified, +3/-0)
+**File**: `src/yb/integration-tests/cdcsdk_ysql_query_api-test.cc` (modified, +91/-35)
 ```diff
-@@ -59,5 +59,8 @@ class ProxyContext {
-   virtual ~ProxyContext() {}
- };
- 
-+// Returns the pool that runs callbacks in the given mode, or nullptr to run them on the reactor.
-+ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode);
-+
- } // namespace rpc
- } // namespace yb
-```
-
-**File**: `src/yb/rpc/rpc.cc` (modified, +26/-7)
-```diff
-@@ -40,6 +40,7 @@
- 
- #include "yb/rpc/messenger.h"
- #include "yb/rpc/rpc_header.pb.h"
-+#include "yb/rpc/thread_pool.h"
- 
- #include "yb/util/callsite_profiling.h"
- #include "yb/util/flags.h"
-@@ -190,8 +191,6 @@ Status RpcRetrier::DoDelayedRetry(RpcCommand* rpc, const Status& why_status) {
- 
- void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
-   auto retain_rpc = rpc->shared_from_this();
--  // Covers all exits: SendRpc as well as both Finished paths, whose callbacks may send more RPCs.
--  dist_trace::ScopedAdoptSpan parent_scope(trace_parent_);
- 
-   RpcRetrierState expected_state = RpcRetrierState::kWaiting;
-   bool run = state_.compare_exchange_strong(expected_state, RpcRetrierState::kRunning);
-@@ -207,11 +206,31 @@ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
-     std::this_thread::sleep_for(1ms);
-   }
-   task_id_ = kInvalidTaskId;
-+
-+  // DoRetry runs on a reactor, while SendRpc and Finished may run callbacks that block (e.g. a
-+  // commit callback making sync RPCs). A blocked reactor stalls every connection it serves.
-+  auto* pool = CallbackThreadPoolForMode(*messenger_, controller_.invoke_callback_mode());
-+  // A non-OK pool_status means the pool rejected or dropped the task (e.g. on shutdown), so the RPC
-+  // finishes with it instead of being sent again.
-+  auto finish = [this, rpc, retain_rpc, run, expected_state, status](const Status& pool_status) {
-+    FinishRetry(rpc, run, expected_state, pool_status.ok() ? status : pool_status);
-+  };
-+  if (pool) {
-+    pool->Enqueue(MakeFallbackToThisThreadTask(std::move(finish)));
-+  } else {
-+    finish(Status::OK());
-+  }
-+}
-+
-+void RpcRetrier::FinishRetry(
-+    RpcCommand* rpc, bool run, RpcRetrierState state, const Status& status) {
-+  // Covers all exits: SendRpc as well as both Finished paths, whose callbacks may send more RPCs.
-+  dist_trace::ScopedAdoptSpan parent_scope(trace_parent_);
-+
-   if (!run) {
--    auto status = STATUS_FORMAT(
--        Aborted, "$0 aborted: $1", rpc->ToString(), yb::rpc::ToString(expected_state));
--    VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", status.ToString());
--    rpc->Finished(status);
-+    auto abort_status = STATUS_FORMAT(Aborted, "$0 aborted: $1", *rpc, state);
-+    VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", abort_status.ToString());
-+    rpc->Finished(abort_status);
-     return;
-   }
-   Status new_status = status;
-@@ -242,7 +261,7 @@ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
-     VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", new_status.ToString());
-     rpc->Finished(new_status);
-   }
--  expected_state = RpcRetrierState::kRunning;
-+  auto expected_state = RpcRetrierState::kRunning;
-   state_.compare_exchange_strong(expected_state, RpcRetrierState::kIdle);
- }
- 
-```
-
-**File**: `src/yb/rpc/rpc.h` (modified, +4/-1)
-```diff
-@@ -161,9 +161,12 @@ class RpcRetrier {
-  private:
-   Status DoDelayedRetry(RpcCommand* rpc, const Status& why_status);
- 
--  // Called when an RPC comes up for retrying. Actually sends the RPC.
-+  // Called on a reactor when an RPC comes up for retrying. Hands the rest to FinishRetry.
-   void DoRetry(RpcCommand* rpc, const Status& status);
- 
-+  // Sends the RPC, or finishes it if it was aborted or passed its deadline.
-+  void FinishRetry(RpcCommand* rpc, bool run, RpcRetrierState state, const Status& status);
-+
-   // The next sent rpc will be the nth attempt (indexed from 1).
-   int attempt_num_ = 1;
- 
-```
-
-**File**: `src/yb/rpc/rpc_retrier-test.cc` (modified, +43/-5)
-```diff
-@@ -28,25 +28,29 @@
- #include "yb/util/status.h"
+@@ -15,6 +15,10 @@
+ #include "yb/integration-tests/cdcsdk_ysql_test_base.h"
  #include "yb/util/test_macros.h"
- #include "yb/util/test_util.h"
-+#include "yb/util/thread_restrictions.h"
- #include "yb/util/tsan_util.h"
  
- 
- namespace yb::rpc {
- 
--// Stands in for a real RPC, recording the trace context active in SendRpc().
-+// Stands in for a real RPC, recording the trace context and whether waiting is allowed in
-+// SendRpc() and Finished().
- class TraceObservingRpcCommand : public RpcCommand {
-  public:
-   explicit TraceObservingRpcCommand(CoarseTimePoint deadline) : deadline_(deadline) {}
- 
-   void SendRpc() override {
-     observed_ = dist_trace::GetActiveSpanContext();
-+    send_wait_allowed_ = ThreadRestrictions::IsWaitAllowed();
-     sent_.CountDown();
-   }
- 
-   std::string ToString() const override { return "TraceObservingRpcCommand"; }
- 
-   void Finished(const Status& status) override {
-     finished_observed_ = dist_trace::GetActiveSpanContext();
-+    finished_wait_allowed_ = ThreadRestrictions::IsWaitAllowed();
-     finished_status_ = status;
-     sent_.CountDown();
-   }
-@@ -65,15 +69,21 @@ class TraceObservingRpcCommand : public RpcCommand {
- 
-   const Status& finished_status() const { return finished_status_; }
- 
-+  bool TEST_SendWaitAllowed() const { return send_wait_allowed_; }
++DECLARE_bool(disable_global_object_locks);
++DECLARE_bool(enable_object_locking_for_table_locks);
++DECLARE_bool(ysql_yb_ddl_transaction_block_enabled);
 +
-+  bool TEST_FinishedWaitAllowed() const { return finished_wait_allowed_; }
-+
-  private:
-   const CoarseTimePoint deadline_;
-   CountDownLatch sent_{1};
-   std::optional<dist_trace::trace::SpanContext> observed_;
-   std::optional<dist_trace::trace::SpanContext> finished_observed_;
-   Status finished_status_;
-+  bool send_wait_allowed_ = false;
-+  bool finished_wait_allowed_ = false;
- };
+ namespace yb {
+ namespace cdc {
  
--class RpcRetrierTraceTest : public YBTest {
-+class RpcRetrierTest : public YBTest {
-  public:
-   void SetUp() override {
-     YBTest::SetUp();
-@@ -94,13 +104,14 @@ class RpcRetrierTraceTest : public YBTest {
- 
-   std::unique_ptr<Messenger> messenger_;
-   std::unique_ptr<ProxyCache> proxy_cache_;
-+};
- 
-+class RpcRetrierTraceTest : public RpcRetrierTest {
-  private:
-   dist_trace::ScopedTestDistTrace dist_trace_;
- };
- 
--// Construct a retrier under an active trace context: the reactor thread re-sends under that
--// context.
-+// Construct a retrier under an active trace context: the retry re-sends under that context.
- TEST_F(RpcRetrierTraceTest, TraceContextCarriedAcrossRetry) {
-   const auto expected = dist_trace::MakeTestSpanContext(0x3c);
-   const auto deadline = Deadline();
-@@ -176,7 +187,7 @@ TEST_F(RpcRetrierTraceTest, TraceContextCarriedToAbortFinished) {
-   ASSERT_EQ(rpc->finished_observed()->span_id(), expected.span_id());
- }
- 
--// Construct a retrier with no active trace context: the reactor thread re-sends with none.
-+// Construct a retrier with no active trace context: the retry re-sends with none.
- TEST_F(RpcRetrierTraceTest, NoTraceContextCarriedWhenNoneActive) {
-   const auto deadline = Deadline();
- 
-@@ -192,4 +203,31 @@ TEST_F(RpcRetrierTraceTest, NoTraceContextCarriedWhenNoneActive) {
-   retrier.Abort();
- }
- 
-+// Retries fire on a reactor, where waiting is not allowed, but SendRpc and Finished may block.
-+TEST_F(RpcRetrierTest, RetrySendRunsOffReactor) {
-+  const auto deadline = Deadline();
-+  auto rpc = std::make_shared<TraceObservingRpcCommand>(deadline);
-+  RpcRetrier retrier(deadline, messenger_.get(), proxy_cache_.get());
-+
-+  ASSERT_OK(retrier.DelayedRetry(rpc.get(), STATUS(TryAgain, "Retry me")));
-+  ASSERT_TRUE(rpc->WaitForSend());
-+  ASSERT_OK(rpc->finished_status());
-+  ASSERT_TRUE(rpc->TEST_SendWaitAllowed());
-+
-+  retrier.Abort();
-+}
-+
-+TEST_F(RpcRetrierTest, DeadlineFinishedRunsOffReactor) {
-+  const auto deadline = CoarseMonoClock::Now() - MonoDelta::FromSeconds(1);
-+  auto rpc = std::make_shared<TraceObservingRpcCommand>(deadline);
-+  RpcRetrier retrier(deadline, messenger_.get(), proxy_cache_.get());
-+
-+  ASSERT_OK(retrier.DelayedRetry(rpc.get(), STATUS(TryAgain, "Retry me")));
-+  ASSERT_TRUE(rpc->WaitForSend());
-+  ASSERT_TRUE(rpc->finished_status().IsTimedOut()) << rpc->finished_status();
-+  ASSERT_TRUE(rpc->TEST_FinishedWaitAllowed());
-+
-+  retrier.Abort();
-+}
-+
- }  // namespace yb::rpc
-```
-
-**File**: `src/yb/util/thread_pool.h` (modified, +25/-0)
-```diff
-@@ -133,6 +133,31 @@ FunctorThreadPoolTask<F, TaskBase>* MakeFunctorThreadPoolTask(F&& f) {
-   return new FunctorThreadPoolTask<F, TaskBase>(std::move(f));
- }
- 
-+// Calls f(Status::OK()) in the pool. If the pool rejects or drops the task, calls f with the pool's
-+// failure status on the thread that reports it, so f always runs exactly once.
-+template <class F>
-+class FallbackToThisThreadTask : public ThreadPoolTask {
-+ public:
-+  explicit FallbackToThisThreadTask(F f) : f_(std::move(f)) {}
-+
-+  void Run() override { f_(Status::OK()); }
-+
-+  void Done(const Status& status) override {
-+    if (!status.ok()) {
-+      f_(status);
-+    }
-+    delete this;
+@@ -25,6 +29,60 @@ class CDCSDKYsqlQueryApiTest : public CDCSDKYsqlTest {
+     ANNOTATE_UNPROTECTED_WRITE(FLAGS_yb_enable_cdc_consistent_snapshot_streams) = true;
+     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_yb_enable_replication_slot_consumption) = true;
+     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_yb_enable_replication_slot_query_api) = true;
++    // The query API needs object locking, which is off by default in debug builds.
++    ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_object_locking_for_table_locks) = true;
++    ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_yb_ddl_transaction_block_enabled) = true;
 +  }
 +
-+ private:
-+  F f_;
-+};
++  // Creates a slot, runs setup_stmt if given, then expects each query API function to fail with
++  // the object locking guard error.
++  void AssertQueryApiUnavailable(pgwrapper::PGConn* conn, const std::string& setup_stmt = "") {
++    ASSERT_OK(conn->Execute("CREATE TABLE test_table (id int PRIMARY KEY, name text)"));
++    ASSERT_OK(conn->Fetch(
++        "SELECT * FROM pg_create_logical_replication_slot('test_slot', 'test_decoding')"));
++    if (!setup_stmt.empty()) {
++      ASSERT_OK(conn->Execute(setup_stmt));
++    }
 +
-+template <class F>
-+FallbackToThisThreadTask<std::decay_t<F>>* MakeFallbackToThisThreadTask(F&& f) {
-+  return new FallbackToThisThreadTask<std::decay_t<F>>(std::forward<F>(f));
-+}
++    for (const auto* function : {
++             "pg_logical_slot_get_changes", "pg_logical_slot_peek_changes",
++             "pg_logical_slot_get_binary_changes", "pg_logical_slot_peek_binary_changes"}) {
++      auto result = conn->FetchFormat("SELECT * FROM $0('test_slot', NULL, NULL)", function);
++      ASSERT_NOK(result) << function;
++      ASSERT_STR_CONTAINS(
++          result.status().message().ToBuffer(),
++          "The current transaction does not use global object locks");
++    }
++  }
 +
- MonoDelta DefaultIdleTimeout();
++  // pg_logical_slot_get_changes pins catalog reads to a past time and resets the pin before it
++  // returns. Inside a transaction block the backend does not refresh its catalog version at the
++  // next statement, so a statement after get_changes in the same block must not fail with
++  // MISMATCHED_SCHEMA and must read at the current time.
++  void TestGetChangesInTransactionBlock() {
++    ASSERT_OK(SetUpWithParams(3, 1, false, true));
++
++    auto conn = ASSERT_RESULT(test_cluster_.ConnectToDB(test_namespace_name));
++    ASSERT_OK(conn.Execute("CREATE TABLE test_table (id int PRIMARY KEY, name text)"));
++    ASSERT_OK(conn.Fetch(
++        "SELECT * FROM pg_create_logical_replication_slot('txn_block_slot', 'test_decoding')"));
++    ASSERT_OK(conn.Execute("INSERT INTO test_table VALUES (1, 'a')"));
++    ASSERT_OK(conn.Execute("INSERT INTO test_table VALUES (2, 'b')"));
++
++    ASSERT_OK(conn.Execute("BEGIN"));
++    // upto_nchanges = 3 consumes only the first INSERT's transaction (BEGIN + INSERT + COMMIT).
++    auto changes = ASSERT_RESULT(conn.FetchRows<std::string>(
++        "SELECT data FROM pg_logical_slot_get_changes("
++        "'txn_block_slot', NULL, 3, 'include-xids', '0', 'skip-empty-xacts', '1')"));
++    ASSERT_EQ(changes, (decltype(changes){
++        "BEGIN",
++        "table public.test_table: INSERT: id[integer]:1 name[text]:'a'",
++        "COMMIT",
++    }));
++
++    auto ids = ASSERT_RESULT(conn.FetchRows<int32_t>("SELECT id FROM test_table ORDER BY id"));
++    ASSERT_EQ(ids, (decltype(ids){1, 2}));
++    ASSERT_OK(conn.Execute("COMMIT"));
+   }
+ };
  
- // Interesting thread pool metrics. Can be applied to the entire pool (see
+@@ -38,7 +96,6 @@ TEST_F(CDCSDKYsqlQueryApiTest, TestQueryApiGucGuard) {
+   ASSERT_OK(conn.Fetch(
+       "SELECT * FROM pg_create_logical_replication_slot('test_slot', 'test_decoding')"));
+ 
+-  ASSERT_OK(conn.Execute("SET yb_disable_catalog_version_check = true"));
+   ASSERT_OK(conn.Execute("SET yb_enable_replication_slot_query_api = false"));
+ 
+   auto assert_query_api_unavailable = [&](const std::string& query) {
+@@ -61,36 +118,34 @@ TEST_F(CDCSDKYsqlQueryApiTest, TestQueryApiGucGuard) {
+       "SELECT * FROM pg_logical_slot_peek_binary_changes('test_slot', NULL, NULL)");
+ }
+ 
+-// Verify that the GUC yb_disable_catalog_version_check gates all 4 SQL functions.
+-TEST_F(CDCSDKYsqlQueryApiTest, TestDisableCatalogVersionCheckGucGuard) {
++// Verify that the query API is unavailable without object locking.
++TEST_F(CDCSDKYsqlQueryApiTest, TestQueryApiObjectLockingGuard) {
++  ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_object_locking_for_table_locks) = false;
++  ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_yb_ddl_transaction_block_enabled) = false;
+   ASSERT_OK(SetUpWithParams(3, 1, false, true));
+ 
+   auto conn = ASSERT_RESULT(test_cluster_.ConnectToDB(test_namespace_name));
+-  ASSERT_OK(conn.Execute("CREATE TABLE test_table (id int PRIMARY KEY, name text)"));
+-  ASSERT_OK(conn.Execute("CREATE PUBLICATION pub FOR ALL TABLES"));
+-  ASSERT_OK(
+-      conn.Fetch("SELECT * FROM pg_create_logical_replication_slot('test_slot', 'test_decoding')"));
++  ASSERT_NO_FATALS(Asse
 ```
 
 ---
 
-### Incident Patch 2: `c114e607` (2026-11-29)
-**Commit Message**: [PLAT-24086] YBA: Add a temporary runtime flag for the redesigned support bundle UI (#39007)
+### Incident Patch 2: `9f0a1d75` (2026-11-30)
+**Commit Message**: [#38907] CDC: Fix org.yb.pgsql.TestPgReplicationSlotWithTxnDdl#insertAfterRewriteRolledBackToSavepoint slot lookup (#38908)
 
 ## Summary
 
-The redesigned support bundle UI lands in layers, so it needs its own
-gate while it is incomplete. `yb.support_bundle.ui_v2_enabled` can't be
-that gate: it already switches the legacy wizard to the v2 API, and that
-path has to stay usable for backend testing.
+The rolled-back `ALTER TABLE ... ADD COLUMN ... DEFAULT random()` creates a rewritten DocDB table and adds it to the stream's `replica_identity_map`, and `ROLLBACK TO SAVEPOINT` then drops that table, but `CleanupCDCSDKDroppedTablesFromStreamInfo` removes the entry only later, in the background. If `START_REPLICATION` runs before that cleanup, `YBClient::GetCDCStream` calls `GetYBTableInfoById` for the dropped table, gets `NotFound`, and Postgres reports it as `replication slot "test_slot" does not exist`. The fix adds the stream's `dropped_table_id` list to `CDCStreamInfoPB`, filled in by `CatalogManager::GetCDCStream`. `YBClient::GetCDCStream` skips `replica_identity_map` entries for tables in that list, and a failed table lookup for any other entry still fails the call. The master still returns the full `replica_identity_map`. This fixes the `replication slot does not exist` failure in two of the three CSI failures; the third (`LookupByKeyRpc ... OBJECT_NOT_FOUND` on `COMMIT`) has a different error, never reproduced locally, and is not addresse
 
-This adds `yb.ui.feature_flags.support_bundle_redesign` (GLOBAL,
-internal, default `false`) and an `isSupportBundleRedesignEnabled`
-helper, which is true only when both this flag and
-`yb.support_bundle.ui_v2_enabled` are on: the redesign talks only to the
-v2 API. The flag is temporary; a follow-up removes it once the redesign
-ships, and the v2 API key alone then gates it.
+**File**: `src/yb/client/client.cc` (modified, +10/-0)
+```diff
+@@ -39,6 +39,7 @@
+ #include <set>
+ #include <string>
+ #include <unordered_map>
++#include <unordered_set>
+ #include <vector>
+ 
+ #include <boost/container/small_vector.hpp>
+@@ -1888,7 +1889,16 @@ Result<CDCSDKStreamInfo> YBClient::GetCDCStream(
+ 
+   if (replica_identities) {
+     replica_identities->reserve(resp.stream().replica_identity_map_size());
++    // A dropped table stays in replica_identity_map until the background CDCSDK cleanup
++    // removes it.
++    const std::unordered_set<std::string> dropped_table_ids(
++        resp.stream().dropped_table_id().begin(), resp.stream().dropped_table_id().end());
+     for (const auto& entry : resp.stream().replica_identity_map()) {
++      if (dropped_table_ids.contains(entry.first)) {
++        LOG_WITH_FUNC(WARNING) << "Skipping replica identity of dropped table " << entry.first
++                               << " of replication slot " << replication_slot_name;
++        continue;
++      }
+       auto table_info = VERIFY_RESULT(GetYBTableInfoById(entry.first, true /* include_hidden */));
+ 
+       const auto pg_table_id = table_info.pg_table_id;
+```
 
-Nothing reads the flag yet.
+**File**: `src/yb/master/master_replication.proto` (modified, +3/-0)
+```diff
+@@ -99,6 +99,9 @@ message CDCStreamInfoPB {
+ 
+   // See SysCDCStreamEntryPB.cdcsdk_unusable_with_transactional_ddl.
+   optional bool cdcsdk_unusable_with_transactional_ddl = 25 [default = false];
++
++  // See SysCDCStreamEntryPB.dropped_table_id.
++  repeated bytes dropped_table_id = 26;
+ }
+ 
+ message ValidateReplicationInfoRequestPB {
+```
+
+**File**: `src/yb/master/xrepl_catalog_manager.cc` (modified, +4/-0)
+```diff
+@@ -4696,6 +4696,10 @@ Status CatalogManager::GetCDCStream(
+     }
+   }
+ 
++  for (const auto& table_id : stream_lock->dropped_table_id()) {
++    stream_info->add_dropped_table_id(table_id);
++  }
++
+   stream_info->mutable_options()->CopyFrom(stream_lock->options());
+   stream_info->set_transactional(stream_lock->transactional());
+ 
+```
+
+---
+
+### Incident Patch 3: `79053f62` (2026-11-30)
+**Commit Message**: [PLAT-24087] YBA: Add the collection model and hooks for the redesigned support bundle UI (#39008)
+
+## Summary
+
+The redesign groups support bundle components into the design's
+categories: Platform Logs, Cluster Logs, Node Diagnostics, Internal
+Metadata, Performance Metrics, and Security & Audit. This adds that
+mapping, the form state and its conversion to the v2
+`SupportBundleCreateSpec`, the estimate summary, display helpers, and
+react-query hooks over the v2 API.
+
+Only components the server collects for the universe type are offered:
+`SystemLogs` and `NodeAgent` aren't offered on Kubernetes, and `K8sInfo`
+isn't offered on VMs. `NodeHealthLogs` is left out until the v2 manifest
+configures it; v2 drops it today.
+
+Nothing renders this yet.
 
 ## Test plan
 
-- [x] `tsc --noEmit`
+- [x] Covered by the Create page and list modal tests in the layers
+above
+- [x] `tsc --noEmit`, eslint
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +10/-0)
-```diff
-@@ -285,6 +285,16 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
-               + " appear in the UI list.",
-           ConfDataType.BooleanType,
-           ImmutableList.of(ConfKeyTags.PUBLIC));
-+  public static final ConfKeyInfo<Boolean> supportBundleRedesignEnabled =
-+      new ConfKeyInfo<>(
-+          "yb.ui.feature_flags.support_bundle_redesign",
-+          ScopeType.GLOBAL,
-+          "Enable the Redesigned Support Bundle UI",
-+          "Temporary flag for developing the redesigned support bundle UI. The UI shows it only"
-+              + " when yb.support_bundle.ui_v2_enabled is also true. To be removed when the"
-+              + " redesign ships behind yb.support_bundle.ui_v2_enabled alone.",
-+          ConfDataType.BooleanType,
-+          ImmutableList.of(ConfKeyTags.INTERNAL, ConfKeyTags.FEATURE_FLAG));
-   public static final ConfKeyInfo<List> supportBundleExtraYbAdminCommands =
-       new ConfKeyInfo<>(
-           "yb.support_bundle.extra_yb_admin_commands",
-```
+---------
 
-**File**: `managed/src/main/resources/reference.conf` (modified, +3/-0)
-```diff
-@@ -300,6 +300,9 @@ yb {
-       enable_new_universe_experience=true
-       enable_non_restart_gflag_upgrade_option=false
-       enable_az_overrides_k8s=true
-+      # Temporary, for development: shows the redesigned support bundle UI, which also needs
-+      # yb.support_bundle.ui_v2_enabled. Removed when the redesign ships behind that key alone.
-+      support_bundle_redesign=false
-     }
- 
-     xcluster {
-```
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/constants.ts` (modified, +2/-0)
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/hooks/useSupportBundles.ts` (added, +97/-0)
 ```diff
-@@ -1 +1,3 @@
- export const SUPPORT_BUNDLE_UI_V2_ENABLED_KEY = 'yb.support_bundle.ui_v2_enabled';
-+/** Temporary development flag; see isSupportBundleRedesignEnabled. */
-+export const SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY = 'yb.ui.feature_flags.support_bundle_redesign';
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/index.ts` (modified, +2/-1)
-```diff
-@@ -1,4 +1,5 @@
--export { SUPPORT_BUNDLE_UI_V2_ENABLED_KEY } from './constants';
-+export { SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY, SUPPORT_BUNDLE_UI_V2_ENABLED_KEY } from './constants';
-+export { isSupportBundleRedesignEnabled } from './isSupportBundleRedesignEnabled';
- export { isSupportBundleUiV2Enabled } from './isSupportBundleUiV2Enabled';
- export {
-   SUPPORT_BUNDLE_PAGE_SIZE,
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/isSupportBundleRedesignEnabled.ts` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+import { SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY } from './constants';
-+import { isSupportBundleUiV2Enabled, RuntimeConfigEntry } from './isSupportBundleUiV2Enabled';
+@@ -0,0 +1,97 @@
++import { useMutation, useQuery, useQueryClient } from 'react-query';
++import { useDebounce } from 'react-use';
++import { useState } from 'react';
++
++import { supportBundleQueryKey } from '@app/redesign/helpers/api';
++import {
++  createSupportBundle,
++  deleteSupportBundle,
++  estimateSupportBundleSize,
++  pageListSupportBundles
++} from '@app/v2/api/support-bundle/support-bundle';
++import {
++  PaginationSpecDirection,
++  SupportBundleCreateSpec
++} from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
++
++import { isSupportBundleRunning } from '../model/bundleDisplay';
++import { SUPPORT_BUNDLE_PAGE_SIZE } from '../supportBundleApi';
++
++export const RUNNING_BUNDLE_POLL_INTERVAL_MS = 10_000;
++const ESTIMATE_DEBOUNCE_MS = 500;
 +
 +/**
-+ * The redesigned UI talks only to the v2 API, so it needs the v2 API key as well as its own
-+ * temporary flag. When the redesign ships, the temporary flag goes away and the v2 API key alone
-+ * turns it on.
++ * One page of bundles, ordered by creation date (newest first by default). Polls while any bundle
++ * on the page is still running.
 + */
-+export const isSupportBundleRedesignEnabled = (
-+  configEntries: RuntimeConfigEntry[] | undefined | null
-+): boolean =>
-+  isSupportBundleUiV2Enabled(configEntries) &&
-+  configEntries?.find((entry) => entry.key === SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY)?.value ===
-+    'true';
++export const useSupportBundleList = (
++  universeUuid: string,
++  page: number,
++  direction: PaginationSpecDirection = PaginationSpecDirection.DESC
++) =>
++  useQuery(
++    [...supportBundleQueryKey.list(universeUuid, true, page), direction],
++    () =>
++      pageListSupportBundles(universeUuid, {
++        limit: SUPPORT_BUNDLE_PAGE_SIZE,
++        offset: page * SUPPORT_BUNDLE_PAGE_SIZE,
++        direction
++      }),
++    {
++      keepPreviousData: true,
++      refetchInterval: (data) =>
++        data?.entities?.some(isSupportBundleRunning) ? RUNNING_BUNDLE_POLL_INTERVAL_MS : false
++    }
++  );
++
++/**
++ * Mutations invalidate only the lists: the estimate key also sits under `supportBundleQueryKey.ALL`,
++ * and refetching it would size files on every node again.
++ */
++const listQueryPrefix = (universeUuid: string) => [
++  ...supportBundleQueryKey.ALL,
++  'list',
++  universeUuid
++];
++
++export const useCreateSupportBundleV2 = (universeUuid: string) => {
++  const queryClient = useQueryClient();
++  return useMutation((spec: SupportBundleCreateSpec) => createSupportBundle(universeUuid, spec), {
++    onSuccess: () => queryClient.invalidateQueries(listQueryPrefix(universeUuid))
++  });
++};
++
++export const useDeleteSupportBundleV2 = (universeUuid: string) => {
++  const queryClient = useQueryClient();
++  return useMutation((bundleUuid: string) => deleteSupportBundle(universeUuid, bundleUuid), {
++    onSuccess: () => queryClient.invalidateQueries(listQueryPrefix(universeUuid))
++  });
++};
++
++/**
++ * Size estimate for the spec, debounced so form edits don't each start a request.
++ *
++ * The spec is part of the query key, so callers must build it from a `now` they hold steady
++ * (e.g. reset on "Refresh estimate"); a spec rebuilt from `new Date()` on every render would
++ * never settle.
++ */
++export const useSupportBundleEstimate = (
++  universeUuid: string,
++  spec: SupportBundleCreateSpec | null
++) => {
++  const [debouncedSpec, setDebouncedSpec] = useState(spec);
++  useDebounce(() => setDebouncedSpec(spec), ESTIMATE_DEBOUNCE_MS, [JSON.stringify(spec)]);
++
++  const isEnabled = !!debouncedSpec && debouncedSpec.components.length > 0;
++  const query = useQuery(
++    supportBundleQueryKey.estimate(universeUuid, debouncedSpec),
++    () => estimateSupportBundleSize(universeUuid, debouncedSpec as SupportBundleCreateSpec),
++    { enabled: isEnabled, staleTime: Infinity, cacheTime: 0, refetchOnWindowFocus: false }
++  );
++  const isDebouncing = JSON.stringify(spec) !== JSON.stringify(debouncedSpec);
++  return {
++    ...query,
++    isEstimating: isEnabled && (isDebouncing || query.isFetching),
++    asOf: query.dataUpdatedAt ? new Date(query.dataUpdatedAt) : null
++  };
++};
+```
+
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/bundleDisplay.ts` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++import moment from 'moment';
++import { StatusType } from '@yugabyte-ui-library/core';
++
++import {
++  SupportBundle,
++  SupportBundleComponentType,
++  SupportBundleStatus
++} from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
++
++import {
++  isSensitiveComponent,
++  PG_AUDIT_LOGS,
++  SupportBundleSelectableComponent
++} from './categories';
++
++const ONE_DAY_MS = 24 * 60 * 60 * 1000;
++
++/** Named after its creation date, which the server sets when the bundle is requested. */
++export const getSupportBundleName = (bundle: SupportBundle): string => {
++  const timestamp = bundle.info?.creation_date ?? bundle.spec?.end_date;
++  return timestamp
++    ? `support-bundle-${moment(timestamp).format('YYYY-MM-DD-HHmm')}`
++    : `support-bundle-${(bundle.info?.uuid ?? '').slice(0, 8)}`;
++};
++
++export const getDaysUntilExpiry = (expirationDate: string | null | undefined, now: Date) => {
++  if (!expirationDate) {
++    return null;
++  }
++  return Math.max(0, Math.ceil((new Date(expirationDate).getTime() - now.getTime()) / ONE_DAY_MS));
++};
++
++export interface SupportBundleStatusDisplay {
++  statusType: StatusType;
++  /** Translation key under `supportBundleV2.status`. */
++  i18nKey: string;
++}
++
++export const getSupportBundleStatusDisplay = (
++  status: SupportBundleStatus | undefined
++): SupportBundleStatusDisplay => {
++  switch (status) {
++    case SupportBundleStatus.Success:
++      return { statusType: StatusType.SUCCESS, i18nKey: 'ready' };
++    case SupportBundleStatus.Failed:
++      return { statusType: StatusType.ERROR, i18nKey: 'failed' };
++    case SupportBundleStatus.Aborted:
++      return { statusType: StatusType.INACTIVE, i18nKey: 'aborted' };
++    case SupportBundleStatus.Running:
++    default:
++      return { statusType: StatusType.IN_PROGRESS, i18nKey: 'creating' };
++  }
++};
++
++export const isSupportBundleRunning = (bundle: SupportBundle) =>
++  bundle.info?.status === SupportBundleStatus.Running;
++
++const PG_AUDIT_FILTER_FLAG = '--filter_pgaudit_logs';
++
++/**
++ * Sensitive components the bundle was collected with.
++ *
++ * The server's manifest merge rewrites `components` to group names (FilesComponent, ...) and moves
++ * each file component into `files_component_specs`, so both are checked, as
++ * SupportBundleHandlerV2.requestsCoreFiles does. PG audit logs ride on UniverseLogs: they are
++ * included when its params turn audit filtering off.
++ */
++export const getSensitiveComponents = (
++  bundle: SupportBundle
++): SupportBundleSelectableComponent[] => {
++  const fileSpecs = bundle.spec?.files_component_specs ?? [];
++  const collected = new Set<string>([
++    ...(bundle.spec?.components ?? []),
++    ...fileSpecs.map((spec) => spec.component_name ?? '')
++  ]);
++  const sensitive: SupportBundleSelectableComponent[] = [
++    SupportBundleComponentType.CoreFiles
++  ].filter((component) => collected.has(component));
++  const includesPgAuditLogs = fileSpecs.some((spec) => {
++    if (spec.component_name !== SupportBundleComponentType.UniverseLogs) {
++      return false;
++    }
++    const params = spec.params ?? [];
++    const flagIndex = params.indexOf(PG_AUDIT_FILTER_FLAG);
++    return flagIndex >= 0 && params[flagIndex + 1] === 'false';
++  });
++  if (includesPgAuditLogs) {
++    sensitive.push(PG_AUDIT_LOGS);
++  }
++  return sensitive.filter(isSensitiveComponent);
++};
+```
+
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/categories.ts` (added, +148/-0)
+```diff
+@@ -0,0 +1,148 @@
++import { SupportBundleComponentType } from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
++
++/**
++ * Not a backend component type. PG audit logs are collected as part of UniverseLogs, and
++ * selecting this sends `filter_pg_audit_logs: false`.
++ */
++export const PG_AUDIT_LOGS = 'PgAuditLogs' as const;
++
++export type SupportBundleSelectableComponent = SupportBundleComponentType | typeof PG_AUDIT_LOGS;
++
++export const SupportBundleCategoryId = {
++  PLATFORM_LOGS: 'platformLogs',
++  CLUSTER_LOGS: 'clusterLogs',
++  NODE_DIAGNOSTICS: 'nodeDiagnostics',
++  INTERNAL_METADATA: 'internalMetadata',
++  PERFORMANCE_METRICS: 'performanceMetrics',
++  SECURITY_AUDIT: 'securityAudit'
++} as const;
++export type SupportBundleCategoryId =
++  (typeof SupportBundleCategoryId)[keyof typeof SupportBundleCategoryId];
++
++export interface SupportBundleComponentDef {
++  component: SupportBundleSelectableComponent;
++  /** Translation key under `supportBundleV2.component`. */
++  i18nKey: string;
++  sensitive?: boolean;
++  k8sOnly?: boolean;
++  /** Needs the host's /var/log or a node agent; the server drops it on Kubernetes universes. */
++  vmOnly?: boolean;
++  requiresPerfAdvisor?: boolean;
++}
++
++export interface SupportBundleCategoryDef {
++  id: SupportBundleCategoryId;
++  /** Part of the recommended bundle by default; otherwise listed as optional. */
++  recommended: boolean;
++  components: SupportBundleComponentDef[];
++}
++
++export const SUPPORT_BUNDLE_CATEGORIES: SupportBundleCategoryDef[] = [
++  {
++    id: SupportBundleCategoryId.PLATFORM_LOGS,
++    recommended: true,
++    components: [
++      { component: SupportBundleComponentType.ApplicationLogs, i18nKey: 'applicationLogs' },
++      { component: SupportBundleComponentType.YbaMetadata, i18nKey: 'ybaMetadata' }
++    ]
++  },
++  {
++    id: SupportBundleCategoryId.CLUSTER_LOGS,
++    recommended: true,
++    components: [
++      { component: SupportBundleComponentType.UniverseLogs, i18nKey: 'universeLogs' },
++      { component: SupportBundleComponentType.TabletReport, i18nKey: 'tabletReport' },
++      { component: SupportBundleComponentType.GFlags, i18nKey: 'gFlags' },
++      { component: SupportBundleComponentType.Instance, i18nKey: 'instance' },
++      { component: SupportBundleComponentType.YbcLogs, i18nKey: 'ybcLogs' },
++      { component: SupportBundleComponentType.ClusterConfig, i18nKey: 'clusterConfig' },
++      { component: SupportBundleComponentType.K8sInfo, i18nKey: 'k8sInfo', k8sOnly: true }
++    ]
++  },
++  {
++    id: SupportBundleCategoryId.NODE_DIAGNOSTICS,
++    recommended: true,
++    components: [
++      { component: SupportBundleComponentType.SystemLogs, i18nKey: 'systemLogs', vmOnly: true },
++      { component: SupportBundleComponentType.NodeAgent, i18nKey: 'nodeAgent', vmOnly: true },
++      { component: SupportBundleComponentType.OutputFiles, i18nKey: 'outputFiles' },
++      { component: SupportBundleComponentType.ErrorFiles, i18nKey: 'errorFiles' },
++      // NodeHealthLogs is left out until the v2 manifest configures it; the v2 API drops it today.
++      { component: SupportBundleComponentType.CoreFiles, i18nKey: 'coreFiles', sensitive: true }
++    ]
++  },
++  {
++    id: SupportBundleCategoryId.INTERNAL_METADATA,
++    recommended: true,
++    components: [
++      { component: SupportBundleComponentType.ConsensusMeta, i18nKey: 'consensusMeta' },
++      { component: SupportBundleComponentType.TabletMeta, i18nKey: 'tabletMeta' }
++    ]
++  },
++  {
++    id: SupportBundleCategoryId.PERFORMANCE_METRICS,
++    recommended: false,
++    components: [
++      { component: SupportBundleComponentType.PrometheusMetrics, i18nKey: 'prometheusMetrics' },
++      {
++        component: SupportBundleComponentType.PerfAdvisor,
++        i18nKey: 'perfAdvisor',
++        requiresPerfAdvisor: true
++      }
++    ]
++  },
++  {
++    id: SupportBundleCategoryId.SECURITY_AUDIT,
++    recommended: false,
++    components: [{ component: PG_AUDIT_LOGS, i18nKey: 'pgAuditLogs', sensitive: true }]
++  }
++];
++
++export interface SupportBundleUniverseContext {
++  isK8sUniverse: boolean;
++  /** PA metrics can only be collected once Perf Advisor collection is enabled (PLAT-22797). */
++  isPerfAdvisorRegistered: boolean;
++}
++
++const isComponentAvailable = (
++  def: SupportBundleComponentDef,
++  context: SupportBundleUniverseContext
++) =>
++  (!def.k8sOnly || context.isK8sUniverse) &&
++  (!def.vmOnly || !context.isK8sUniverse) &&
++  (!def.requiresPerfAdvisor || context.isPerfAdvisorRegistered);
++
++/** Categories with the components that apply to this universe; empty categories are dropped. */
++export const getAvailableCategories = (
++  context: SupportBundleUniverseContext
++): SupportBundleCategoryDef[] =>
++  SUPPORT_BUNDLE_CATEGORIES.map((category) => ({
++    ...category,
++    components: category.components.filter((def) => isComponentAvailable(def, context))
++  })).filter((category) => category.components.length > 0);
++
++export const getCategoryComponents = (
++  categoryId: SupportBundleCategoryId
+```
+
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/estimate.ts` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++import type { SupportBundleSizeEstimateResponse } from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
++
++import { getCategoryForComponent, SupportBundleCategoryId } from './categories';
++
++/** Matches `formatBytes`, which uses decimal units, so "20 GB" in the UI means this many bytes. */
++export const LARGE_BUNDLE_THRESHOLD_BYTES = 20 * 1000 * 1000 * 1000;
++
++export interface SupportBundleEstimateSummary {
++  totalBytes: number;
++  componentBytes: Record<string, number>;
++  categoryBytes: Partial<Record<SupportBundleCategoryId, number>>;
++  isLarge: boolean;
++}
++
++/** Sums the per-node estimate (global components arrive under the `YBA` key). */
++export const summarizeEstimate = (
++  response: SupportBundleSizeEstimateResponse | undefined
++): SupportBundleEstimateSummary => {
++  const componentBytes: Record<string, number> = {};
++  Object.values(response?.data ?? {}).forEach((nodeComponents) => {
++    Object.entries(nodeComponents).forEach(([component, bytes]) => {
++      componentBytes[component] = (componentBytes[component] ?? 0) + bytes;
++    });
++  });
++
++  const categoryBytes: Partial<Record<SupportBundleCategoryId, number>> = {};
++  let totalBytes = 0;
++  Object.entries(componentBytes).forEach(([component, bytes]) => {
++    totalBytes += bytes;
++    const categoryId = getCategoryForComponent(component);
++    if (categoryId) {
++      categoryBytes[categoryId] = (categoryBytes[categoryId] ?? 0) + bytes;
++    }
++  });
++
++  return {
++    totalBytes,
++    componentBytes,
++    categoryBytes,
++    isLarge: totalBytes > LARGE_BUNDLE_THRESHOLD_BYTES
++  };
++};
+```
+
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/formState.ts` (added, +163/-0)
+```diff
+@@ -0,0 +1,163 @@
++import {
++  PromExportType,
++  PrometheusMetricsFormat,
++  PrometheusMetricsType
++} from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
++
++import { SupportBundleCategoryId, SupportBundleSelectableComponent } from './categories';
++
++export const ONE_GIB_IN_BYTES = 1024 * 1024 * 1024;
++
++export const TimeRangePreset = {
++  LAST_15_MINUTES: 'last15Minutes',
++  LAST_30_MINUTES: 'last30Minutes',
++  LAST_1_HOUR: 'last1Hour',
++  LAST_2_HOURS: 'last2Hours',
++  LAST_6_HOURS: 'last6Hours',
++  LAST_24_HOURS: 'last24Hours',
++  LAST_3_DAYS: 'last3Days',
++  LAST_7_DAYS: 'last7Days',
++  CUSTOM: 'custom'
++} as const;
++export type TimeRangePreset = (typeof TimeRangePreset)[keyof typeof TimeRangePreset];
++
++export const TIME_RANGE_PRESET_DURATION_MS: Record<
++  Exclude<TimeRangePreset, typeof TimeRangePreset.CUSTOM>,
++  number
++> = {
++  [TimeRangePreset.LAST_15_MINUTES]: 15 * 60 * 1000,
++  [TimeRangePreset.LAST_30_MINUTES]: 30 * 60 * 1000,
++  [TimeRangePreset.LAST_1_HOUR]: 60 * 60 * 1000,
++  [TimeRangePreset.LAST_2_HOURS]: 2 * 60 * 60 * 1000,
++  [TimeRangePreset.LAST_6_HOURS]: 6 * 60 * 60 * 1000,
++  [TimeRangePreset.LAST_24_HOURS]: 24 * 60 * 60 * 1000,
++  [TimeRangePreset.LAST_3_DAYS]: 3 * 24 * 60 * 60 * 1000,
++  [TimeRangePreset.LAST_7_DAYS]: 7 * 24 * 60 * 60 * 1000
++};
++
++export const BUNDLE_TIME_RANGE_PRESETS: TimeRangePreset[] = [
++  TimeRangePreset.LAST_30_MINUTES,
++  TimeRangePreset.LAST_1_HOUR,
++  TimeRangePreset.LAST_6_HOURS,
++  TimeRangePreset.LAST_24_HOURS,
++  TimeRangePreset.LAST_3_DAYS,
++  TimeRangePreset.LAST_7_DAYS,
++  TimeRangePreset.CUSTOM
++];
++
++export const METRICS_TIME_RANGE_PRESETS: TimeRangePreset[] = [
++  TimeRangePreset.LAST_15_MINUTES,
++  TimeRangePreset.LAST_1_HOUR,
++  TimeRangePreset.LAST_2_HOURS,
++  TimeRangePreset.LAST_6_HOURS,
++  TimeRangePreset.LAST_24_HOURS,
++  TimeRangePreset.CUSTOM
++];
++
++export interface TimeRangeValue {
++  preset: TimeRangePreset;
++  /** Used only when preset is CUSTOM. */
++  customStart: Date | null;
++  customEnd: Date | null;
++}
++
++export const CollectionMode = {
++  RECOMMENDED: 'recommended',
++  CUSTOMIZE: 'customize'
++} as const;
++export type CollectionMode = (typeof CollectionMode)[keyof typeof CollectionMode];
++
++export interface MetricsSettings {
++  timeRange: TimeRangeValue;
++  promExportType: PromExportType;
++  promMetricsFormat: PrometheusMetricsFormat;
++  prometheusMetricsTypes: PrometheusMetricsType[];
++  promDumpDownSample: boolean;
++  /** null lets the server pick its default. */
++  stepPromDumpSecs: number | null;
++  batchDurationPromDumpMins: number | null;
++  /** Folder name to PromQL query; sent only for the PROMQL export type. */
++  promQueries: Record<string, string>;
++  paMetricsFormat: PrometheusMetricsFormat;
++}
++
++export interface SupportBundleFormValues {
++  timeRange: TimeRangeValue;
++  nodeScope: {
++    allNodes: boolean;
++    /** Used only when allNodes is false. */
++    nodeNames: string[];
++  };
++  mode: CollectionMode;
++  /** Recommended mode collects the recommended categories, less any unchecked, plus metrics if on. */
++  recommendedExcludedCategories: SupportBundleCategoryId[];
++  recommendedIncludeMetrics: boolean;
++  /** Customize mode selection. Kept separate so switching modes doesn't lose it. */
++  customComponents: SupportBundleSelectableComponent[];
++  coreFiles: {
++    maxNumRecentCores: number;
++    maxCoreFileSize: number;
++  };
++  metrics: MetricsSettings;
++}
++
++export const DEFAULT_PROMETHEUS_METRICS_TYPES: PrometheusMetricsType[] = [
++  PrometheusMetricsType.MASTER_EXPORT,
++  PrometheusMetricsType.TSERVER_EXPORT,
++  PrometheusMetricsType.YSQL_EXPORT,
++  PrometheusMetricsType.CQL_EXPORT,
++  PrometheusMetricsType.NODE_EXPORT,
++  PrometheusMetricsType.PLATFORM,
++  PrometheusMetricsType.PROMETHEUS,
++  PrometheusMetricsType.KUBERNETES
++];
++
++export const getDefaultFormValues = (
++  recommendedComponents: SupportBundleSelectableComponent[]
++): SupportBundleFormValues => ({
++  timeRange: { preset: TimeRangePreset.LAST_24_HOURS, customStart: null, customEnd: null },
++  nodeScope: { allNodes: true, nodeNames: [] },
++  mode: CollectionMode.RECOMMENDED,
++  recommendedExcludedCategories: [],
++  recommendedIncludeMetrics: false,
++  customComponents: [...recommendedComponents],
++  coreFiles: {
++    maxNumRecentCores: 1,
++    maxCoreFileSize: 25 * ONE_GIB_IN_BYTES
++  },
++  metrics: {
++    timeRange: { preset: TimeRangePreset.LAST_2_HOURS, customStart: null, customEnd: null },
++    promExportType: PromExportType.REMOTE_READ,
++    promMetricsFormat: PrometheusMetricsFormat.PROM_CHUNK,
++    prometheusMetricsTypes: [...DEFAULT_PROMETHEUS_METRICS_TYPES],
++    promDumpDownSample: true,
++    stepPromDumpSecs: null,
++    batchDurationPromDumpMins: null,
++    promQueries: {},
++    paMetricsFormat: PrometheusMetricsFormat.PROM_CHUNK
++  }
++});
++
++/**
++ * Resolves a time range to concrete dates, or null for an incomplete or inverted custom range.
++ * `now` is passed in so callers control when it moves.
++ */
++export const resolveTimeRa
+```
+
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/nodes.ts` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++export interface SupportBundleNode {
++  nodeName: string | null;
++  cloudInfo?: { region?: string };
++}
++
++export interface RegionNodeGroup {
++  region: string;
++  nodeNames: string[];
++}
++
++/** Groups named nodes by region for the Nodes picker, both sorted by name. */
++export const groupNodesByRegion = (nodes: SupportBundleNode[] | undefined): RegionNodeGroup[] => {
++  const byRegion = new Map<string, string[]>();
++  (nodes ?? []).forEach((node) => {
++    if (!node.nodeName) {
++      return;
++    }
++    const region = node.cloudInfo?.region ?? '';
++    byRegion.set(region, [...(byRegion.get(region) ?? []), node.nodeName]);
++  });
++  return Array.from(byRegion.entries())
++    .sort(([a], [b]) => a.localeCompare(b))
++    .map(([region, nodeNames]) => ({
++      region,
++      nodeNames: nodeNames.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
++    }));
++};
+```
+
+**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/toCreateSpec.ts` (added, +131/-0)
+```diff
+@@ -0,0 +1,131 @@
++import {
++  PromExportType,
++  SupportBundleComponentType,
++  SupportBundleCreateSpec
++} from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
++
++import {
++  getAvailableCategories,
++  getCategoryComponents,
++  PG_AUDIT_LOGS,
++  SupportBundleCategoryId,
++  SupportBundleSelectableComponent,
++  SupportBundleUniverseContext
++} from './categories';
++import { CollectionMode, resolveTimeRange, SupportBundleFormValues } from './formState';
++
++/** The components the form will collect, limited to those available for this universe. */
++export const getSelectedComponents = (
++  values: SupportBundleFormValues,
++  context: SupportBundleUniverseContext
++): SupportBundleSelectableComponent[] => {
++  const available = new Set(
++    getAvailableCategories(context).flatMap((category) =>
++      category.components.map((def) => def.component)
++    )
++  );
++  const selected =
++    values.mode === CollectionMode.RECOMMENDED
++      ? [
++          ...getAvailableCategories(context)
++            .filter(
++              (category) =>
++                category.recommended && !values.recommendedExcludedCategories.includes(category.id)
++            )
++            .flatMap((category) => category.components.map((def) => def.component)),
++          ...(values.recommendedIncludeMetrics
++            ? getCategoryComponents(SupportBundleCategoryId.PERFORMANCE_METRICS, context)
++            : [])
++        ]
++      : values.customComponents;
++  return Array.from(new Set(selected)).filter((component) => available.has(component));
++};
++
++/**
++ * Builds the v2 create (and estimate) spec. Returns null while a custom time range is incomplete.
++ *
++ * The `*_component_specs` lists are left empty on purpose: the server fills them from the YBA
++ * manifest only when all of them are empty.
++ */
++export const toCreateSpec = (
++  values: SupportBundleFormValues,
++  context: SupportBundleUniverseContext,
++  now: Date
++): SupportBundleCreateSpec | null => {
++  const range = resolveTimeRange(values.timeRange, now);
++  if (!range) {
++    return null;
++  }
++
++  const selected = getSelectedComponents(values, context);
++  const includePgAuditLogs = selected.includes(PG_AUDIT_LOGS);
++  const components = selected.filter(
++    (component): component is SupportBundleComponentType => component !== PG_AUDIT_LOGS
++  );
++  if (includePgAuditLogs && !components.includes(SupportBundleComponentType.UniverseLogs)) {
++    components.push(SupportBundleComponentType.UniverseLogs);
++  }
++
++  const spec: SupportBundleCreateSpec = {
++    components,
++    start_date: range.start.toISOString(),
++    end_date: range.end.toISOString()
++  };
++
++  if (!values.nodeScope.allNodes) {
++    spec.node_names = [...values.nodeScope.nodeNames];
++  }
++  if (components.includes(SupportBundleComponentType.UniverseLogs)) {
++    spec.filter_pg_audit_logs = !includePgAuditLogs;
++  }
++  if (components.includes(SupportBundleComponentType.CoreFiles)) {
++    spec.max_num_recent_cores = values.coreFiles.maxNumRecentCores;
++    spec.max_core_file_size = values.coreFiles.maxCoreFileSize;
++  }
++
++  const includesPrometheus = components.includes(SupportBundleComponentType.PrometheusMetrics);
++  const includesPerfAdvisor = components.includes(SupportBundleComponentType.PerfAdvisor);
++  if (includesPrometheus || includesPerfAdvisor) {
++    const metricsRange = resolveTimeRange(values.metrics.timeRange, now);
++    if (!metricsRange) {
++      return null;
++    }
++    if (includesPrometheus) {
++      Object.assign(spec, toPrometheusSpec(values.metrics, metricsRange));
++    }
++    if (includesPerfAdvisor) {
++      spec.pa_dump_start_date = metricsRange.start.toISOString();
++      spec.pa_dump_end_date = metricsRange.end.toISOString();
++      spec.pa_metrics_format = values.metrics.paMetricsFormat;
++    }
++  }
++
++  return spec;
++};
++
++const toPrometheusSpec = (
++  metrics: SupportBundleFormValues['metrics'],
++  range: { start: Date; end: Date }
++): Partial<SupportBundleCreateSpec> => {
++  const isRemoteRead = metrics.promExportType === PromExportType.REMOTE_READ;
++  // PromQL export always downsamples; only remote read can collect every stored data point.
++  const downSample = isRemoteRead ? metrics.promDumpDownSample : true;
++  const spec: Partial<SupportBundleCreateSpec> = {
++    prom_dump_start_date: range.start.toISOString(),
++    prom_dump_end_date: range.end.toISOString(),
++    prom_export_type: metrics.promExportType,
++    prometheus_metrics_types: [...metrics.prometheusMetricsTypes],
++    prom_dump_down_sample: downSample,
++    prom_queries: isRemoteRead ? {} : { ...metrics.promQueries }
++  };
++  if (isRemoteRead) {
++    spec.prom_metrics_format = metrics.promMetricsFormat;
++  }
++  if (downSample && metrics.stepPromDumpSecs !== null) {
++    spec.step_prom_dump_secs = metrics.stepPromDumpSecs;
++  }
++  if (downSample && metrics.batchDurationPromDumpMins !== null) {
++    spec.batch_duration_prom_dump_mins = metrics.batchDurationPromDumpMins;
++  }
++  return spec;
++};
+```
+
+**File**: `managed/ui/src/redesign/helpers/api.ts` (modified, +6/-0)
+```diff
+@@ -151,6 +151,12 @@ export const supportBundleQueryKey = {
+     universeUuid,
+     useV2Api,
+     page
++  ],
++  estimate: (universeUuid: string, spec: unknown) => [
++    ...supportBundleQueryKey.ALL,
++    'estimate',
++    universeUuid,
++    spec
+   ]
+ };
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39651** (2026-11-29): [BACKPORT 2025.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
-- **PR #39650** (2026-11-29): [BACKPORT 2026.1][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
-- **PR #39649** (2026-11-29): [BACKPORT 2026.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
-- **PR #39627** (2026-11-29): [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss (@csi-fix)
-- **PR #39619** (2026-11-29): [PLAT-24209] YBA: Stop downloading the Tectia SSH client archive (@proff4eg)
-- **PR #39618** (2026-11-29): [BACKPORT 2024.2][PLAT-24180] YBA: Update netty-tcnative, ASM and json-smart (#39448) (@proff4eg)
+- **PR #39734** (2026-11-30): [BACKPORT 2026.2][#39525] CDC: Acknowledge transactions the output plugin skips as empty (#39541) (@dr0pdb)
+- **PR #39733** (2026-11-30): [BACKPORT 2026.2][PLAT-22137,PLAT-22142,PLAT-23577] YBA: Increment YBC client server version to 2.2.0.4-b15 (#39659) (@rajivkumar-dev)
+- **PR #39732** (2026-11-30): [BACKPORT 2026.1][PLAT-22137,PLAT-22142,PLAT-23577] YBA: Increment YBC client server version to 2.2.0.4-b15 (#39659) (@rajivkumar-dev)
+- **PR #39725** (2026-11-30): [BACKPORT 2026.2][#33310] CDC: Add tables to publication scoped slots when a publication DDL adds them (@devansh5398)
+- **PR #39714** (2026-11-30): [BACKPORT 2025.2][#34584] YSQL: ConnMgr - Free a rule's session parameters with the rule (#34592) (@arpit-saxena)
+- **PR #39713** (2026-11-30): [BACKPORT 2026.1][#34584] YSQL: ConnMgr - Free a rule's session parameters with the rule (#34592) (@arpit-saxena)
 
 ---
 
@@ -2703,52 +3276,51 @@ Nothing reads the flag yet.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLo
+## X. [#30764] CDC: Don't require yb_disable_catalog_version_check for the logical rep
 
 **RULE**:
-When implementing operations in `src/yb/rpc/proxy.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/replication/logical/logicalfuncs.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7338ffab`: [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9917d1e9`: [#30764] CDC: Don't require yb_disable_catalog_version_check for the logical replication query API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/rpc/proxy.cc`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/replication/logical/logicalfuncs.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-  return CallbackThreadPoolForMode(*context_, invoke_callback_mode);
-ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode) {
-  switch (mode) {
-    case InvokeCallbackMode::kReactorThread:
-      return nullptr;
-    case InvokeCallbackMode::kThreadPoolNormal:
-      return &context.CallbackThreadPool(ServicePriority::kNormal);
-    case InvokeCallbackMode::kThreadPoolHigh:
-      return &context.CallbackThreadPool(ServicePriority::kHigh);
-  }
-  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, mode);
-}
+	if (IsYugaByteEnabled())
+	{
+		if (!yb_enable_replication_slot_query_api)
+			ereport(ERROR,
+					(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+					 errmsg("getting logical slot changes is unavailable"),
+					 errdetail("yb_enable_replication_slot_query_api is false.")));
 
+		if (!YBCUsingObjectLocksGloballyForCurrentTxn())
+			ereport(ERROR,
+					(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
+					 errmsg("getting logical slot changes is unavailable"),
+					 errdetail("The current transaction does not use global object locks.")));
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-  switch (invoke_callback_mode) {
-    case InvokeCallbackMode::kReactorThread:
-      return nullptr;
-      break;
-    case InvokeCallbackMode::kThreadPoolNormal:
-      return &context_->CallbackThreadPool(ServicePriority::kNormal);
-    case InvokeCallbackMode::kThreadPoolHigh:
-      return &context_->CallbackThreadPool(ServicePriority::kHigh);
-  }
-  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, invoke_callback_mode);
+	if (IsYugaByteEnabled()
+		&& !(yb_enable_replication_slot_query_api && yb_disable_catalog_version_check))
+		ereport(ERROR,
+				(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+				 errmsg("getting logical slot changes is unavailable"),
+				 errdetail("yb_enable_replication_slot_query_api "
+						   "or yb_disable_catalog_version_check "
+						   "is false.")));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7338ffab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9917d1e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

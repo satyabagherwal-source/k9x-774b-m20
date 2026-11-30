@@ -14706,3 +14706,6 @@ Every entry in this ledger must capture:
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `1db6fb2d` | Multi-dimensional audit evidence | 2026-11-30T16:16:26.339Z |
 | `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-11-30T16:30:20.905Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9b4d6a5e` | Multi-dimensional audit evidence | 2026-11-30T16:30:38.228Z |
+| `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-11-30T16:39:37.878Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `a6c8d70d` | Multi-dimensional audit evidence | 2026-11-30T16:39:39.486Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `5107fd6b` | Multi-dimensional audit evidence | 2026-11-30T16:39:53.848Z |
