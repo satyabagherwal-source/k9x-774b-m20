@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T06:37:57.321Z",
-  "total_cycles_completed": 13791,
-  "total_learnings_persisted": 13791,
-  "total_rules_promoted": 12281,
+  "last_updated": "2026-11-30T06:48:05.448Z",
+  "total_cycles_completed": 13795,
+  "total_learnings_persisted": 13795,
+  "total_rules_promoted": 12284,
   "history": [
-    {
-      "timestamp": "2026-11-29T14:52:03.728Z",
-      "repository": "callstack/agent-device",
-      "learningId": "learn-github-callstack-agent-device",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T14:52:11.943Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T15:11:02.205Z",
-      "repository": "Comfy-Org/RelayVSR",
-      "learningId": "learn-huggingface-comfy-org-relayvsr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T15:20:53.722Z",
-      "repository": "Zyphra/ZONOS3-Mini",
-      "learningId": "learn-huggingface-zyphra-zonos3-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T15:21:01.016Z",
       "repository": "GeoPortApp/geoport-desktop",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-11-30T06:37:57.321Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T06:47:50.901Z",
+      "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T06:47:51.991Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T06:48:00.718Z",
+      "repository": "openkruise/kruise",
+      "learningId": "learn-github-openkruise-kruise",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T06:48:05.448Z",
+      "repository": "pingcap/autoflow",
+      "learningId": "learn-github-pingcap-autoflow",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

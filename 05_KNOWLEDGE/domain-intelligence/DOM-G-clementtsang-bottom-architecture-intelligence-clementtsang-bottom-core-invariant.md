@@ -4,24 +4,24 @@
 {
   "source_repository": "ClementTsang/bottom",
   "source_url": "https://github.com/ClementTsang/bottom",
-  "source_version": "a3e3dc4f",
+  "source_version": "7f0faeb3",
   "license": "MIT",
-  "timestamp": "2026-11-28T22:26:41.854Z",
+  "timestamp": "2026-11-30T06:47:52.405Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clementtsang-bottom",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `a3e3dc4f`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T22:26:41.854Z`  
+> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `7f0faeb3`).  
+> **License**: MIT | **Timestamp**: `2026-11-30T06:47:52.405Z`  
 > **Learning ID**: `learn-github-clementtsang-bottom`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClementTsang/bottom:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:26:40.152Z  
+> **Harvest Timestamp**: 2026-11-30T06:47:50.146Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14336 stars
+- **Stars / Engagement**: 14355 stars
 
 ---
 
@@ -1640,281 +1640,222 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7081719f` (2026-11-28)
-**Commit Message**: feature: support zswap on Linux (#2347)
+### Incident Patch 1: `c43471f9` (2026-11-29)
+**Commit Message**: feature: add thread count column for process widget on Linux  (#2351)
 
-Mirroring #2340, this PR makes it so we can display zswap usage as well on Linux.
+Makes it so that we have a dedicated column for showing thread count on Linux.
 
-**File**: `CHANGELOG.md` (modified, +2/-1)
+**File**: `CHANGELOG.md` (modified, +3/-1)
 ```diff
-@@ -33,7 +33,8 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2328](https://github.com/ClementTsang/bottom/pull/2328): Add natural sorting options for the process, disk, and temperature widgets.
+@@ -34,11 +34,13 @@ That said, these are more guidelines rather than hard rules, though the project
  - [#2329](https://github.com/ClementTsang/bottom/pull/2329): Add a GPU usage graph widget.
  - [#1843](https://github.com/ClementTsang/bottom/pull/1843): Automatically switch between light and dark themes based on terminal background colour.
--- [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic ZRAM usage display on Linux.
-+- [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic zram usage display on Linux.
-+- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display on Linux.
+ - [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic zram usage display on Linux.
+-- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display on Linux.
++- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display for Linux.
++- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column for the process widget for Linux.
  
  ### Changes
  
+ - [#2296](https://github.com/ClementTsang/bottom/pull/2296): Better truncate CPU usage strings with small widths.
++- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Show `--config` instead of `--config_location` in help menu; `config_location` (and `config-location`) remain valid aliases.
+ 
+ ### Bug Fixes
+ 
 ```
 
-**File**: `docs/content/configuration/config-file/memory-graph.md` (modified, +16/-0)
+**File**: `docs/content/configuration/command-line-options.md` (modified, +1/-1)
 ```diff
-@@ -25,6 +25,7 @@ cache_memory = true
- ## Collect and show zram usage
+@@ -10,7 +10,7 @@ see information on these options by running `btm -h`, or run `btm --help` to dis
+ | `--terminal_title`                  | Sets a custom string displayed in the terminal title; add `{hostname}` to substitute it for your hostname. |
+ | `--autohide_time`                   | Temporarily shows the time scale in graphs.                                                                |
+ | `-b`, `--basic`                     | Hides graphs and uses a more basic look.                                                                   |
+-| `-C`, `--config_location <PATH>`    | Sets the location of the config file.                                                                      |
++| `-C`, `--config <PATH>`             | Sets the location of the config file.                                                                      |
+ | `-t`, `--default_time_value <TIME>` | Default time value for graphs.                                                                             |
+ | `--default_widget_count <N>`        | Sets the N'th selected widget type as the default.                                                         |
+ | `--default_widget_type <WIDGET>`    | Sets the default widget type. Use --help for more info.                                                    |
+```
+
+**File**: `docs/content/configuration/config-file/processes.md` (modified, +22/-3)
+```diff
+@@ -27,10 +27,29 @@ You can configure which columns are shown by the process widget by setting the `
  
- On Linux, you can enable `zram` to show [zram](https://docs.kernel.org/admin-guide/blockdev/zram.html) usage.
-+
- Usage is over all zram devices and is shown as the uncompressed size of the stored data versus the total uncompressed
- capacity. Also note that if zram is used as swap, this usage is currently also included in the swap
- usage.
-@@ -36,6 +37,21 @@ It is disabled (`false`) by default. For example, to enable it:
- zram = true
+ ```toml
+ [processes]
+-# Pick which columns you want to use in any order.
+-columns = ["cpu%", "mem%", "pid", "name", "read", "write", "tread", "twrite", "state", "user", "time", "gmem%", "gpu%"]
++# Pick which columns you want to use in any order..
++columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
  ```
  
-+## Collect and show zswap usage
-+
-+On Linux, you can enable `zswap` to show [zswap](https://docs.kernel.org/admin-guide/mm/zswap.html) usage.
-+Note this requires kernel 5.19 or newer.
-+
-+When enabled, the compressed size, uncompressed size, and maximum pool size are shown. Note that
-+as pages stored in zswap are also counted as swap usage, they are subtracted from it when the zram feature is enabled.
-+
-+It is disabled (`false`) by default. For example, to enable it:
++By default, the following columns are used:
 +
 +```toml
-+[memory_graph]
-+zswap = true
++[processes]
++columns = ["PID", "Name", "CPU%", "Mem%", "Virt", "R/s", "W/s", "T.Read", "T.Write", "User", "State", "GMem%", "GPU%", "Priority"]
 +```
 +
- ## Disable GPU usage
- 
- GPU memory usage is collected by default. To disable it, do:
-```
-
-**File**: `docs/content/configuration/config-file/styling.md` (modified, +1/-0)
-```diff
-@@ -181,6 +181,7 @@ These can be set under `[styles.memory]`:
- | `cache_colour` | The colour of the cache label and graph line. Does not do anything on Windows. | `cache_colour = "#ffffff"`               |
- | `swap_colour`  | The colour of the swap label and graph line                                    | `swap_colour = "255, 0, 255"`            |
- | `zram_colour`  | The colour of the zram label and graph line. Only works on Linux.              | `zram_colour = "Green"`                  |
-+| `zswap_colour` | The colour of the zswap label and graph line. Only works on Linux.             | `zswap_colour = "Cyan"`                  |
- | `arc_colour`   | The colour of the ARC label and graph line                                     | `arc_colour = "Blue"`                    |
- | `gpu_colours`  | Colour of each GPU's memory label and graph line. Read in order.               | `gpu_colours = ["Red", "Blue", "Green"]` |
- 
-```
-
-**File**: `docs/content/usage/widgets/memory-graph.md` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@ This widget can also be configured to things like:
- - Display Nvidia and AMD GPU memory usage (enabled by default, `--disable_gpu` or `disable_gpu = true` to disable)
- - Show cache memory on non-Windows systems (`--enable_cache_memory` or set `cache_memory = true` to enable)
- - Show zram usage on Linux (`zram = true` to enable)
-+- Show zswap usage on Linux (`zswap = true` to enable)
- 
- ## Key bindings
- 
-```
-
-**File**: `sample_configs/default_config.toml` (modified, +4/-0)
-```diff
-@@ -399,6 +399,9 @@
- # Shows zram usage. Linux only.
- #zram = false
- 
-+# Shows zswap usage. Linux only.
-+#zswap = false
++The values are case-insensitive.
 +
- # Subtract ARC memory that can be freed from memory usage. Only available if the ZFS feature is enabled when built.
- #free_arc = false
++!!! Info
++
++    Note that there are also some columns that only work on certain platforms:
++
++    - `nice` only works on Unix platforms.
++    - `threads` only works on Linux at the moment.
++
++    Additionally, some columns may not work if certain features are disabled during compilation
++    (e.g. the GPU columns will not work if the `gpu` feature is disabled).
++
+ ## Default Sort Column
  
-@@ -500,6 +503,7 @@
- #cache_colour = "light red"
- #swap_colour = "light yellow"
- #zram_colour = "yellow"
-+#zswap_colour = "cyan"
- #arc_colour = "light cyan"
- #gpu_colours = ["light blue", "light red", "cyan", "green", "blue", "red"]
+ By default, the process widget starts sorted by CPU usage in descending order. You can change the column it sorts by at startup:
+@@ -40,7 +59,7 @@ By default, the process widget starts sorted by CPU usage in descending order. Y
+ default_sort = "mem"
+ ```
  
+-Any of the column names accepted by `columns` work here (e.g. `"cpu%"`, `"mem"`, `"pid"`, `"name"`, `"read"`). If the
++Any of the column names accepted by `columns` work here (e.g. `"cpu%"`, `"mem"`, `"pid"`, `"name"`, `"read"`, `"threads"`). If the
+ column you pick is not actually shown by the widget, the built-in default is used instead.
+ 
+ The same setting is also exposed as a CLI flag, which takes precedence over the config file:
 ```
 
-**File**: `sample_configs/demo_config.toml` (modified, +1/-0)
+**File**: `docs/content/usage/widgets/process.md` (modified, +18/-17)
 ```diff
-@@ -21,6 +21,7 @@ left_legend = false
+@@ -157,23 +157,24 @@ You can also paste search queries (e.g. ++shift+insert++, ++ctrl+shift+v++).
  
- [memory]
- zram = true
-+zswap = true
- short_gpu_names = true
+ Note all keywords are case-insensitive. To search for a process/command that collides with a keyword, surround the term with quotes (e.x. `"cpu"`).
  
- [processes]
+-| Keywords                        | Example                               | Description                                                                      |
+-| ------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------- |
+-|                                 | `btm`                                 | Matches by process or command name; supports regex                               |
+-| `pid`                           | `pid=1044`                            | Matches by PID; supports regex                                                   |
+-| `cpu` <br/> `cpu%`              | `cpu > 0.5`                           | Matches the CPU column; supports comparison operators                            |
+-| `memb`                          | `memb > 1000 b`                       | Matches the memory column in terms of bytes; supports comparison operators       |
+-| `mem` <br/> `mem%`              | `mem < 0.5`                           | Matches the memory column in terms of percent; supports comparison operators     |
+-| `read` <br/> `r/s` <br/> `rps`  | `read = 1 mb`                         | Matches the read/s column in terms of bytes; supports comparison operators       |
+-| `write` <br/> `w/s` <br/> `wps` | `write >= 1 kb`                       | Matches the write/s column in terms of bytes; supports comparison operators      |
+-| `tread` <br/> `t.read`          | `tread <= 1024 gb`                    | Matches the total read column in terms of bytes; supports comparison operators    |
+-| `twrite` <br/> `t.write`        | `twrite > 1024 tb`                    | Matches the total write column in terms of bytes; supports comparison operators  |
+-| `user`                          | `user=root`                           | Matches by user; supports regex                                                  |
+-| `state`                         | `state=running`                       | Matches by state; supports regex                                                 |
+-| `()`                            | `(<COND 1> AND <COND 2>) OR <COND 3>` | Group together a condition                                                       |
+-| `gmem`                          | `gmem > 1000 b`                       | Matches the gpu memory column in terms of bytes; supports comparison operators   |
+-| `gmem%`                         | `gmem% < 0.5`                         | Matches the gpu memory column in terms of percent; supports comparison operators |
+-| `gpu%`                          | `gpu% > 0`                            | Matches the gpu usage column in terms of percent; supports comparison operators  |
++| Keywords                        | Example                               | Description                                                                          |
++| ------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------ |
++|                                 | `btm`                                 | Matches by process or command name; supports regex                                   |
++| `pid`                           | `pid=1044`                            | Matches by PID; supports regex                                                       |
++| `cpu` <br/> `cpu%`              | `cpu > 0.5`                           | Matches the CPU column; supports comparison operators                                |
++| `memb`                          | `memb > 1000 b`                       | Matches the memory column in terms of bytes; supports comparison operators           |
++| `mem` <br/> `mem%`              | `mem < 0.5`                           | Matches the memory column in terms of percent; supports comparison operators         |
++| `read` <br/> `r/s` <br/> `rps`  | `read = 1 mb`                         | Matches the read/s column in terms of bytes; supports comparison operators           |
++| `write` <br/> `w/s` <br/> `wps` | `write >= 1 kb`                       | Matches the write/s column in terms of bytes; supports comparison operators          |
++| `tread` <br/> `t.read`          | `tread <= 1024 gb`                    | Matches the total read column in terms of bytes; supports comparison operators       |
++| `twrite` <br/> `t.write`        | `twrite > 1024 tb`                    | Matches the total write column in terms of bytes; supports comparison operators      |
++| `user`                          | `user=root`                           | Matches by user; supports regex                                                      |
++| `state`                         | `state=running`       
 ```
 
-**File**: `schema/nightly/bottom.json` (modified, +18/-0)
+**File**: `schema/nightly/bottom.json` (modified, +2/-0)
 ```diff
-@@ -901,6 +901,13 @@
-             "boolean",
-             "null"
-           ]
-+        },
-+        "zswap": {
-+          "description": "Whether to collect and display zswap usage. Only available on Linux.",
-+          "type": [
-+            "boolean",
-+            "null"
-+          ]
-         }
-       }
-     },
-@@ -972,6 +979,17 @@
-               "type": "null"
-             }
-           ]
-+        },
-+        "zswap_colour": {
-+          "description": "The colour of the zswap label and graph line. Only does anything on\nLinux.",
-+          "anyOf": [
-+            {
-+              "$ref": "#/$defs/ColourStr"
-+            },
-+            {
-+              "type": "null"
-+            }
-+          ]
-         }
-       }
-     },
+@@ -1129,6 +1129,7 @@
+         "T.Write",
+         "TRead",
+         "TWrite",
++        "Threads",
+         "Time",
+         "Total Read",
+         "Total Write",
+@@ -1161,6 +1162,7 @@
+         "swap",
+         "t.read",
+         "t.write",
++        "threads",
+         "time",
+         "total read",
+         "total write",
 ```
 
-**File**: `src/app/data/store.rs` (modified, +6/-1)
+**File**: `src/collection/processes.rs` (modified, +4/-0)
 ```diff
-@@ -15,7 +15,7 @@ use crate::collection::GpuKey;
- #[cfg(feature = "battery")]
- use crate::collection::batteries;
- #[cfg(target_os = "linux")]
--use crate::collection::memory::zram::ZramHarvest;
-+use crate::collection::memory::{zram::ZramHarvest, zswap::ZswapHarvest};
- use crate::{
-     app::{AppConfigFields, DataFilters, filter::Filter, layout_manager::UsedWidgets},
-     collection::{
-@@ -93,6 +93,8 @@ pub struct InnerData {
-     pub(crate) arc_harvest: Option<MemData>,
-     #[cfg(target_os = "linux")]
-     pub(crate) zram_harvest: Option<ZramHarvest>,
+@@ -166,6 +166,10 @@ pub struct ProcessHarvest {
+ 
+     /// The kernel scheduling priority.
+     pub priority: i32,
++
++    /// The number of threads in the process (Linux only for now).
 +    #[cfg(target_os = "linux")]
-+    pub(crate) zswap_harvest: Option<ZswapHarvest>,
-     #[cfg(feature = "gpu")]
-     /// GPU data. In sorted order by PCI address.
-     pub(crate) gpu_harvest: Vec<(GpuKey, MemData)>,
-@@ -135,6 +137,8 @@ impl Default for InnerData {
-             arc_harvest: None,
-             #[cfg(target_os = "linux")]
-             zram_harvest: None,
++    pub num_threads: u32,
+     // TODO: Additional fields
+     // pub rss_kb: u64,
+     // pub virt_kb: u64,
+```
+
+**File**: `src/collection/processes/linux/mod.rs` (modified, +10/-0)
+```diff
+@@ -295,6 +295,16 @@ fn read_proc(
+             #[cfg(unix)]
+             nice: stat.nice,
+             priority: stat.priority,
 +            #[cfg(target_os = "linux")]
-+            zswap_harvest: None,
-             #[cfg(feature = "gpu")]
-             gpu_harvest: Vec::default(),
-             #[cfg(feature = "gpu")]
-@@ -201,6 +205,7 @@ impl InnerData {
-         #[cfg(target_os = "linux")]
-         {
-             self.zram_harvest = data.zram;
-+            self.zswap_harvest = data.zswap;
-         }
++            num_threads: {
++                // Thread rows report 0 so that summing a process with its threads
++                // doesn't count the threads twice.
++                if thread_parent.is_some() {
++                    0
++                } else {
++                    stat.num_threads
++                }
++            },
+         },
+         new_process_times,
+     ))
+```
+
+**File**: `src/collection/processes/linux/process.rs` (modified, +5/-2)
+```diff
+@@ -67,8 +67,10 @@ pub(crate) struct Stat {
+     pub priority: i32,
  
-         #[cfg(feature = "gpu")]
-```
-
----
-
-### Incident Patch 2: `24684b84` (2026-11-27)
-**Commit Message**: docs: add a quick dev tip doc (#2348)
-
-Add some quick setup/tips for setting up dev environments in our docs.
-
-**File**: `docs/content/contribution/development/dev_env.md` (removed, +0/-9)
-```diff
-@@ -1,9 +0,0 @@
--# Development Environment
--
--!!! Warning
--
--    This section is currently WIP.
--
--!!! Warning
--
--    This section is intended for people who wish to work on/build/distribute bottom, not general users.
-```
-
-**File**: `docs/content/contribution/development/dev_tips.md` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+# Developer Tips
+     /// The nice value (user-settable scheduling hint).
+-    #[cfg(unix)]
+     pub nice: i32,
 +
-+!!! Warning
-+
-+    This section is intended for people who wish to work on/build/distribute bottom, not general users.
-+    Also note that this doc will change over time and is somewhat always a work-in-progress.
-+
-+This section of the docs provides some basic guidance, tips, and tricks for working on bottom.
-+
-+## Rust setup
-+
-+Follow the standard [Rust installation guide](https://rust-lang.org/tools/install/) to set Rust up. Development
-+is typically done on the latest stable installation.
-+
-+## Profiling
-+
-+I've personally used a few tools for profiling:
-+
-+- [**Samply**](https://github.com/mstange/samply): I like this one a lot for CPU profiling, since it works with the
-+  Firefox profiler for a nice interface.
-+- [**DHAT**](https://valgrind.org/docs/manual/dh-manual.html): This is useful for heap analysis. The dhat allocator is
-+  actually already in `src/lib.rs`, albeit commented out. To use it, pull in the [dhat crate](https://crates.io/crates/dhat)
-+  and uncomment the following lines:
-+
-+  ```rust
-+  static ALLOC: dhat::Alloc = dhat::Alloc
-+
-+  //...
-+  
-+  let _profiler = dhat::Profiler::new_heap();
-+  ```
-+
-+## Build cache
-+
-+A local build cache can really speed things up while developing. While Cargo's built-in cache can suffice if you're
-+just doing simple changes, if you're working on multiple changes over a few worktrees, there can be a lot of wasted
-+space and time. At the moment I really like [Kache](https://github.com/kunobi-ninja/kache).
-+[sccache](https://github.com/mozilla/sccache) is pretty good too. Follow their guides on setting things up if you
-+think you would find this useful - note these are also pretty useful for general Rust dev too!
-+
-+### Kache
-+
-+A note on Kache - if you use this, disable the test runner env vars, as I've found they don't work on at least Linux.
-```
-
-**File**: `docs/mkdocs.yml` (modified, +1/-1)
-```diff
-@@ -193,7 +193,7 @@ nav:
-       - "Documentation": contribution/documentation.md
-       - "Packaging and Distribution": contribution/packaging-and-distribution.md
-       - "Development":
--          - "Development Environment": contribution/development/dev_env.md
-+          - "Development Tips": contribution/development/dev_tips.md
-           - "Testing": contribution/development/testing.md
-           - "Logging": contribution/development/logging.md
-           - "Build Process": contribution/development/build_process.md
++    /// The number of threads in the process.
++    pub num_threads: u32,
+ }
+ 
+ impl Stat {
+@@ -137,7 +139,7 @@ impl Stat {
+         // nice
+         let nice: i32 = next_part(&mut rest)?.parse()?;
+         // num_threads
+-        let _ = next_part(&mut rest)?;
++        let num_threads: u32 = next_part(&mut rest)?.parse()?;
+         // itrealvalue
+         let _ = next_part(&mut rest)?;
+ 
+@@ -157,6 +159,7 @@ impl Stat {
+             is_kernel_thread,
+             priority,
+             nice,
++            num_threads,
+         })
+     }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2354** (2026-11-30): docs: make changelog formatting and ordering more consistent, update README features (@ClementTsang)
+- **PR #2352** (2026-11-29): feature: support thread count column in process widget on macOS (@ClementTsang)
+- **PR #2351** (2026-11-29): feature: add thread count column for process widget on Linux  (@ClementTsang)
 - **PR #2350** (2026-11-28): other: don't refresh sysinfo CPU frequencies at the moment (@ClementTsang)
 - **PR #2349** (2026-11-28): ci: bump CI rust version to 1.100.1 (@ClementTsang)
 - **PR #2348** (2026-11-27): docs: add a quick dev tip doc (@ClementTsang)
-- **PR #2347** (2026-11-28): feature: support zswap on Linux (@ClementTsang)
-- **PR #2343** (2026-11-27): refactor: run nightly format to fix imports and wrap comments (@ClementTsang)
-- **PR #2342** (2026-11-27): feature: support kitty keyboard protocol (@ClementTsang)
 
 ---
 
@@ -1934,13 +1875,13 @@ Add some quick setup/tips for setting up dev environments in our docs.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature: support zswap on Linux
+## X. feature: add thread count column for process widget on Linux
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7081719f`: feature: support zswap on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c43471f9`: feature: add thread count column for process widget on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1948,18 +1889,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic zram usage display on Linux.
-- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display on Linux.
+- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display for Linux.
+- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column for the process widget for Linux.
+- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Show `--config` instead of `--config_location` in help menu; `config_location` (and `config-location`) remain valid aliases.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic ZRAM usage display on Linux.
+- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display on Linux.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7081719f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c43471f9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

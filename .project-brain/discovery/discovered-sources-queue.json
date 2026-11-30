@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T06:38:02.708Z",
+  "updated_at": "2026-11-30T06:48:13.702Z",
   "stats": {
-    "total_discovered": 11581,
-    "approved_pending_harvest": 10988,
+    "total_discovered": 11592,
+    "approved_pending_harvest": 10999,
     "harvested_count": 0,
     "rejected_count": 593,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11030,
+      "COMMUNITY_AND_EXPERT": 11041,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -250660,6 +250660,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-4D94C4C78F5B": {
+      "id": "SRC-4D94C4C78F5B",
+      "url": "https://github.com/ClementTsang/bottom/pull/2351",
+      "title": "https://github.com/ClementTsang/bottom/pull/2351",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:10.132Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
+        "fileName": "clementtsang-bottom-learnings.md"
+      }
+    },
+    "SRC-E95C636D1B6B": {
+      "id": "SRC-E95C636D1B6B",
+      "url": "https://github.com/openkruise/kruise/blob/master/CONTRIBUTING.md",
+      "title": "https://github.com/openkruise/kruise/blob/master/CONTRIBUTING.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:12.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-C9A2A45D50AE": {
+      "id": "SRC-C9A2A45D50AE",
+      "url": "https://openkruise.io/",
+      "title": "https://openkruise.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:12.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-1FFF9BADA0D7": {
+      "id": "SRC-1FFF9BADA0D7",
+      "url": "https://openkruise.io/zh/docs/user-manuals/cloneset",
+      "title": "https://openkruise.io/zh/docs/user-manuals/cloneset",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:12.874Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-4CBE91CBB1ED": {
+      "id": "SRC-4CBE91CBB1ED",
+      "url": "https://openkruise.io/zh/docs/user-manuals/advancedstatefulset",
+      "title": "https://openkruise.io/zh/docs/user-manuals/advancedstatefulset",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:12.988Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-569BF2851E28": {
+      "id": "SRC-569BF2851E28",
+      "url": "https://openkruise.io/zh/docs/user-manuals/advanceddaemonset",
+      "title": "https://openkruise.io/zh/docs/user-manuals/advanceddaemonset",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:13.122Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-3B41BAD3661B": {
+      "id": "SRC-3B41BAD3661B",
+      "url": "https://openkruise.io/zh/docs/user-manuals/broadcastjob",
+      "title": "https://openkruise.io/zh/docs/user-manuals/broadcastjob",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:13.250Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-F46470A80FE6": {
+      "id": "SRC-F46470A80FE6",
+      "url": "https://openkruise.io/docs/user-manuals/cloneset",
+      "title": "https://openkruise.io/docs/user-manuals/cloneset",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:13.362Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-E4D994B8B516": {
+      "id": "SRC-E4D994B8B516",
+      "url": "https://openkruise.io/docs/user-manuals/advancedstatefulset",
+      "title": "https://openkruise.io/docs/user-manuals/advancedstatefulset",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:13.476Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-9D8EF201AC4E": {
+      "id": "SRC-9D8EF201AC4E",
+      "url": "https://openkruise.io/docs/user-manuals/advanceddaemonset",
+      "title": "https://openkruise.io/docs/user-manuals/advanceddaemonset",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:13.590Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-681DD92DDDD0": {
+      "id": "SRC-681DD92DDDD0",
+      "url": "https://openkruise.io/docs/user-manuals/broadcastjob",
+      "title": "https://openkruise.io/docs/user-manuals/broadcastjob",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T06:48:13.702Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
       }
     }
   }

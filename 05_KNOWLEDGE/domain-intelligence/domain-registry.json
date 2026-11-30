@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T06:38:04.791Z",
-  "total_records": 2993,
+  "last_updated": "2026-11-30T06:48:14.427Z",
+  "total_records": 2994,
   "domains": {
     "A": {
       "total": 29,
@@ -2565,7 +2565,7 @@
       ]
     },
     "I": {
-      "total": 173,
+      "total": 174,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2739,7 +2739,8 @@
         "domain_intelligence-content-information-intelligence-tauri-apps-tauri-core-invariants",
         "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-kubeedge-kubeedge-core-invariants",
-        "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva"
+        "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva",
+        "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants"
       ]
     },
     "J": {
@@ -10446,8 +10447,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-research-knowledge-intelligenc.md",
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "content_hash": "fd1407282f18af2d774882d36f269c81bf2d7b6b0d5ef026fab4364b3ac24cdb",
-      "created_at": "2026-11-26T15:22:01.377Z"
+      "content_hash": "c5d3ba48a1c55984ea547b7897778870acd2db7b925f9b82eaceb02dfd48c7ca",
+      "created_at": "2026-11-30T06:47:51.291Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants",
@@ -10482,8 +10483,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings-research-knowledge-i.md",
       "repository": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings",
-      "content_hash": "9a1f066278b9cc360b305ae5ef1322184fe382b17028441552062512386cd551",
-      "created_at": "2026-11-26T15:22:18.585Z"
+      "content_hash": "08264c74ed8fa9bf9dece5d9a1f5b31469bda0a762ec06e04fed9a28de97bcf9",
+      "created_at": "2026-11-30T06:48:11.907Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants",
@@ -21155,8 +21156,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "faf6a44abe6e70f1426426be701bab76c9e6a5b50efac709a5cfabc58fb7bdd5",
-      "created_at": "2026-11-28T22:26:42.082Z"
+      "content_hash": "d2e781414de27a62ae3883f44be408477310b5b4738ebca9fc64ce03711020cc",
+      "created_at": "2026-11-30T06:47:52.789Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -21164,8 +21165,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "d02b9010bf55a156a0ca5482021cd6a6bfe30f37b2be7f67cb04af1d3dd2dc66",
-      "created_at": "2026-11-28T22:26:57.857Z"
+      "content_hash": "851eaf257f9a1e0ae0f32e6adf17cd86fd121958e9d952dccf4187443a2a9a86",
+      "created_at": "2026-11-30T06:48:10.924Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",
@@ -26154,8 +26155,8 @@
       "title": "Architecture Intelligence: openkruise/kruise Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openkruise-kruise-architecture-intelligence-openkruise-kruise-core-invariants.md",
       "repository": "openkruise/kruise",
-      "content_hash": "e4db53aae61caa02bf15a14acc33902a23540a03bc7c72cf416b52f98d9c2938",
-      "created_at": "2026-11-19T18:48:57.989Z"
+      "content_hash": "7d9e2ca7a6efe4f9885bebad710eb37927bdefc5be00a0c1b3afe5a782af4756",
+      "created_at": "2026-11-30T06:48:01.450Z"
     },
     "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants",
@@ -26223,8 +26224,8 @@
       "title": "Architecture Intelligence: openkruise-kruise-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openkruise-kruise-learnings-architecture-intelligence-openkruise-kruise-learning.md",
       "repository": "openkruise-kruise-learnings",
-      "content_hash": "a07af639f2409562e0c78dec7e1ad2861e319b06e167021810d7a8117dff517f",
-      "created_at": "2026-11-19T18:49:06.473Z"
+      "content_hash": "a6afdd62d3b9a3c007b81f5c0defeec542daa55e816362490e3325b15d5abc4a",
+      "created_at": "2026-11-30T06:48:14.427Z"
     },
     "domain_intelligence-research-knowledge-intelligence-viggle-viggle-remake-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-viggle-viggle-remake-core-invariants",
@@ -51156,6 +51157,15 @@
       "repository": "fallow-rs-fallow-learnings",
       "content_hash": "b0ab9d7740d908fbe67d5bbe127d120886e6c027c9e1751542eb15690a1dc760",
       "created_at": "2026-11-30T04:36:29.557Z"
+    },
+    "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: pingcap/autoflow Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-autoflow-content-information-intelligence-pingcap-autoflow-core-invarian.md",
+      "repository": "pingcap/autoflow",
+      "content_hash": "13350dd35411deb8abc57d77d1f690547e77cc960b3851199239bb082ff0c5ee",
+      "created_at": "2026-11-30T06:48:06.118Z"
     }
   }
 }

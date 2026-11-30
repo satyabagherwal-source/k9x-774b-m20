@@ -555,8 +555,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "1216e9f9e75e7296958b32b95904148f8007537ccc24f2a36ca2dd6f70523e3a",
-    "lastHarvestedAt": "2026-11-26T15:22:01.035Z",
+    "contentHash": "554cf25715b8fd7035c47d9d32a097280cb96d2c0042bb3268eafe181ecd8a30",
+    "lastHarvestedAt": "2026-11-30T06:47:50.894Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
@@ -2643,10 +2643,10 @@
     "repository": "pingcap/autoflow",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/autoflow",
-    "sourceVersion": "eb5c9353",
+    "sourceVersion": "15382be4",
     "license": "Apache-2.0",
-    "contentHash": "94243e44c50b8edf6929fc0ab58fa1ecaee27352fa6cc3eec9940972860ca097",
-    "lastHarvestedAt": "2026-11-29T13:04:35.529Z",
+    "contentHash": "f0ad9a567d48d772033ad1fa2714e7a97f23b0cb9389f5b3720a9be20b26e335",
+    "lastHarvestedAt": "2026-11-30T06:48:05.440Z",
     "learningId": "learn-github-pingcap-autoflow"
   },
   "saadeghi-daisyui": {
@@ -3023,10 +3023,10 @@
     "repository": "openkruise/kruise",
     "platform": "github",
     "sourceUrl": "https://github.com/openkruise/kruise",
-    "sourceVersion": "859efa1c",
+    "sourceVersion": "4a40f56a",
     "license": "NOASSERTION",
-    "contentHash": "80b0e7660f5530992c4405eb49462614b0f94d83ac790ab7df15c4b8faee4a66",
-    "lastHarvestedAt": "2026-11-19T18:48:57.543Z",
+    "contentHash": "0f1d6af52d2fa98349d98b4a662a9ac4e8db6241753bf59e40b9c05eabcfcd0c",
+    "lastHarvestedAt": "2026-11-30T06:48:00.710Z",
     "learningId": "learn-github-openkruise-kruise"
   },
   "callstack-react-native-paper": {
@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "a3e3dc4f",
+    "sourceVersion": "7f0faeb3",
     "license": "MIT",
-    "contentHash": "82d4c3bba673e261884ce0e422466e6cc23aac5f5ff3e45cedcd83fdafbdfc92",
-    "lastHarvestedAt": "2026-11-28T22:26:41.595Z",
+    "contentHash": "6458670935f66b9c23ea59084012a799b8419af6d474d46f713707239c0acfe2",
+    "lastHarvestedAt": "2026-11-30T06:47:51.984Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {

@@ -14548,3 +14548,7 @@
 | `CYCLE-20261130-YSLW` | `2026-11-30T06:27:31.028Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`50385056...`) |
 | `CYCLE-20261130-BUA9` | `2026-11-30T06:37:39.729Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`4fd8d1fe...`) |
 | `CYCLE-20261130-C7UK` | `2026-11-30T06:37:57.308Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11336` | Yes (`eda8c83f...`) |
+| `CYCLE-20261130-OXUW` | `2026-11-30T06:47:50.888Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`554cf257...`) |
+| `CYCLE-20261130-OYP7` | `2026-11-30T06:47:51.979Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11337` | Yes (`64586709...`) |
+| `CYCLE-20261130-P5FK` | `2026-11-30T06:48:00.704Z` | `openkruise/kruise` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11338` | Yes (`0f1d6af5...`) |
+| `CYCLE-20261130-P92Z` | `2026-11-30T06:48:05.435Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11339` | Yes (`f0ad9a56...`) |

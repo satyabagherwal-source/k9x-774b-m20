@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-11-30T06:09:18.524Z",
+    "lastChecked": "2026-11-30T06:48:02.696Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-11-30T06:09:18.524Z"
+    "lastVerified": "2026-11-30T06:48:02.696Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T06:38:01.098Z",
-    "lastVerified": "2026-11-30T06:38:01.098Z",
+    "lastChecked": "2026-11-30T06:48:09.266Z",
+    "lastVerified": "2026-11-30T06:48:09.266Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -624,9 +624,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-11-30T02:07:49.755Z",
+    "lastChecked": "2026-11-30T06:47:57.361Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-11-30T02:07:49.755Z"
+    "lastVerified": "2026-11-30T06:47:57.361Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2150,5 +2150,80 @@
     "lastChecked": "2026-11-30T06:37:48.599Z",
     "revisionIdentifier": "db002421",
     "lastVerified": "2026-11-30T06:37:48.599Z"
+  },
+  "clementtsang-bottom": {
+    "name": "ClementTsang/bottom",
+    "officialUrl": "https://github.com/ClementTsang/bottom",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T06:47:50.146Z",
+    "lastVerified": "2026-11-30T06:47:50.146Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "6458670935f66b9c23ea59084012a799b8419af6d474d46f713707239c0acfe2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
+    "name": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T06:47:49.886Z",
+    "lastVerified": "2026-11-30T06:47:49.886Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+    "contentHash": "554cf25715b8fd7035c47d9d32a097280cb96d2c0042bb3268eafe181ecd8a30",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "software-mansion-react-native-reanimated": {
+    "name": "react-native-reanimated",
+    "officialUrl": "https://github.com/software-mansion/react-native-reanimated",
+    "lastChecked": "2026-11-30T06:47:52.607Z",
+    "revisionIdentifier": "0db1ea97",
+    "lastVerified": "2026-11-30T06:47:52.607Z"
+  },
+  "openkruise-kruise": {
+    "name": "openkruise/kruise",
+    "officialUrl": "https://github.com/openkruise/kruise",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T06:47:58.927Z",
+    "lastVerified": "2026-11-30T06:47:58.927Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-openkruise-kruise",
+    "contentHash": "0f1d6af52d2fa98349d98b4a662a9ac4e8db6241753bf59e40b9c05eabcfcd0c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pingcap-autoflow": {
+    "name": "pingcap/autoflow",
+    "officialUrl": "https://github.com/pingcap/autoflow",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-11-30T06:48:03.757Z",
+    "lastVerified": "2026-11-30T06:48:03.757Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pingcap-autoflow",
+    "contentHash": "f0ad9a567d48d772033ad1fa2714e7a97f23b0cb9389f5b3720a9be20b26e335",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

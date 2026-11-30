@@ -14581,3 +14581,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-30T06:27:31.033Z |
 | `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-11-30T06:37:39.734Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `495ee8e4` | Multi-dimensional audit evidence | 2026-11-30T06:37:57.314Z |
+| `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-11-30T06:47:50.894Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `7f0faeb3` | Multi-dimensional audit evidence | 2026-11-30T06:47:51.984Z |
+| `learn-github-openkruise-kruise` | `https://github.com/openkruise/kruise` | `4a40f56a` | Multi-dimensional audit evidence | 2026-11-30T06:48:00.710Z |
+| `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `15382be4` | Multi-dimensional audit evidence | 2026-11-30T06:48:05.440Z |

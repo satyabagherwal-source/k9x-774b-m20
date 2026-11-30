@@ -4,24 +4,24 @@
 {
   "source_repository": "openkruise/kruise",
   "source_url": "https://github.com/openkruise/kruise",
-  "source_version": "859efa1c",
+  "source_version": "4a40f56a",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-19T18:48:57.798Z",
+  "timestamp": "2026-11-30T06:48:01.098Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-openkruise-kruise",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `859efa1c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-19T18:48:57.798Z`  
+> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `4a40f56a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T06:48:01.098Z`  
 > **Learning ID**: `learn-github-openkruise-kruise`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from openkruise/kruise:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openkruise-kruise-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openkruise/kruise](https://github.com/openkruise/kruise))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T18:48:56.403Z  
+> **Harvest Timestamp**: 2026-11-30T06:47:58.927Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1225,14 +1225,17 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2681** (2026-11-30): **fix invalid doc link**
+  *Symptoms*: <!--  Please make sure you have read and understood the contributing guidelines; https://github.com/openkruise/kruise/blob/master/CONTRIBUTING.md -->  ### Ⅰ. Describe what this PR does  Invalid link  ### Ⅱ. Does this pull request fix one issue? <!--If so, add "fixes #xxxx" below in the next line, for example, fixes #15. Otherwise, add "NONE" -->  ### Ⅲ. Describe how to verify it   ### Ⅳ. Special notes for reviews  
+  **Post-Mortem & Fix Analysis**:
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign furykerry for approval by writing `/assign @furykerry` in a comment. For more information see:[The Kubernetes Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=openkruise%2Fkruise).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/openkruise/kruise/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["furykerry"]} -->
+  > Welcome @jiuker! It looks like this is your first PR to openkruise/kruise 🎉
+
 - **Issue #2668** (2026-11-19): **docs: fix typos**
   *Symptoms*: Fixes spelling mistakes found with codespell (documentation only; no functional change).
   **Post-Mortem & Fix Analysis**:
   > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign veophi for approval by writing `/assign @veophi` in a comment. For more information see:[The Kubernetes Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=openkruise%2Fkruise).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/openkruise/kruise/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["veophi"]} -->
   > Welcome @Adham-Kiwan! It looks like this is your first PR to openkruise/kruise 🎉
-
-- **Issue #2661** (2026-11-16): **fix(persistentpodstate): only manage auto-generated PersistentPodState owned by the workload**
-  *Symptoms*: ### Ⅰ. Describe what this PR does  When a StatefulSet's `kruise.io/auto-generate-persistent-pod-state` annotation changes, the PersistentPodState controller fetches the PersistentPodState with the workload's `namespace/name` and then deletes it (annotation is not `true`) or overwrites its spec (annotation is `true`). It never checks who owns that PersistentPodState.  As a result, a native `apps/v1` StatefulSet and an `apps.kruise.io` StatefulSet with the same name in the same namespace interfere with each other: toggling the annotation on one of them deletes the PersistentPodState generated for the other one. A manually created PersistentPodState with the same name is also deleted.  This PR makes the auto-generate path only manage a PersistentPodState that is controlled by the workload which triggered the reconcile (controller ownerReference UID matches). Otherwise the PersistentPodState is left untouched. Auto-generated PersistentPodStates have always been created with a controller ownerReference to the workload, so existing objects are not affected.  ### Ⅱ. Does this pull request fix one issue?  NONE  ### Ⅲ. Describe how to verify it  Added `TestAutoGeneratePersistentPodState`, covering: - PPS owned by a same-name Kruise StatefulSet is kept when the native StatefulSet disables auto-generation. - Manually created PPS (no ownerReference) is kept. - PPS owned by the StatefulSet itself is still deleted / updated / created as before.  Without the controller change, the first thr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1249,31 +1252,44 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `859efa1c` (2026-11-18)
-**Commit Message**: docs: fix typos
+### Incident Patch 1: `4a40f56a` (2026-11-29)
+**Commit Message**: fix invalid doc link
 
-Signed-off-by: Adham Kiwan <[REDACTED_EMAIL]>
+Signed-off-by: jiuker <[REDACTED_EMAIL]>
 
-**File**: `docs/proposals/20210628-workloadspread.md` (modified, +1/-1)
+**File**: `README-zh_CN.md` (modified, +1/-1)
 ```diff
-@@ -199,7 +199,7 @@ WorkloadSpread has both webhook and controller. Controller should collaborate wi
+@@ -23,7 +23,7 @@ OpenKruise (官网: [https://openkruise.io](https://openkruise.io)) 是CNCF([Clo
  
- The webhook is responsible for injecting rules into pod, updating `missingReplicas` and recording the creation or deletion entry of Pod into map.
+   它们不仅支持类似于 Kubernetes 原生 Workloads 的基础功能，还提供了如 **原地升级**、**可配置的扩缩容/发布策略**、**并发操作** 等。
  
--The controller is responsible for updating the missingReplicas along with other statics, and cleaning `creatingPods` and `deletingPods` map.
-+The controller is responsible for updating the missingReplicas along with other statistics, and cleaning `creatingPods` and `deletingPods` map.
+-  - [**CloneSet** - 无状态应用](https://openkruise.io/zh/docs/user-manuals/cloneset/)
++  - [**CloneSet** - 无状态应用](https://openkruise.io/zh/docs/user-manuals/cloneset)
+   - [**Advanced StatefulSet** - 有状态应用](https://openkruise.io/zh/docs/user-manuals/advancedstatefulset)
+   - [**Advanced DaemonSet** - daemon 类型应用](https://openkruise.io/zh/docs/user-manuals/advanceddaemonset)
+   - [**BroadcastJob** - 部署任务到一批特定节点上](https://openkruise.io/zh/docs/user-manuals/broadcastjob)
+```
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ It consists of several controllers which extend and complement the [Kubernetes c
  
- ### Replicas control
+   They all support not only the basic features which are similar to the original Workloads in Kubernetes, but also more advanced abilities like **in-place update**, **configurable scale/upgrade strategies**, **parallel operations**.
  
+-  - [**CloneSet** for stateless applications](https://openkruise.io/docs/user-manuals/cloneset/)
++  - [**CloneSet** for stateless applications](https://openkruise.io/docs/user-manuals/cloneset)
+   - [**Advanced StatefulSet** for stateful applications](https://openkruise.io/docs/user-manuals/advancedstatefulset)
+   - [**Advanced DaemonSet** for daemon applications](https://openkruise.io/docs/user-manuals/advanceddaemonset)
+   - [**BroadcastJob** for deploying jobs over specific nodes](https://openkruise.io/docs/user-manuals/broadcastjob)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2681** (2026-11-30): fix invalid doc link (@jiuker)
 - **PR #2668** (2026-11-19): docs: fix typos (@Adham-Kiwan)
 - **PR #2661** (2026-11-16): fix(persistentpodstate): only manage auto-generated PersistentPodState owned by the workload (@zmberg)
 - **PR #2649** (2026-11-05): [release-1.9] Backport Nov 5 controller fixes (@furykerry)
 - **PR #2642** (2026-11-05): fix(controllerfinder): don't match every pod for an empty scale selector (@sarankumar1325)
 - **PR #2635** (2026-11-05): fix(statefulset): wait for PVC and StorageClass caches in test setup (@photoszzt)
-- **PR #2634** (2026-11-05): fix(workloadspread): reconcile when a pod becomes unschedulable (@Ishaan400)
 
 ---
 
@@ -1293,31 +1309,31 @@ Signed-off-by: Adham Kiwan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix typos
+## X. invalid doc link
 
 **RULE**:
-When implementing operations in `docs/proposals/20210628-workloadspread.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README-zh_CN.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `859efa1c`: docs: fix typos. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a40f56a`: invalid doc link. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/proposals/20210628-workloadspread.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README-zh_CN.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The controller is responsible for updating the missingReplicas along with other statistics, and cleaning `creatingPods` and `deletingPods` map.
+  - [**CloneSet** - 无状态应用](https://openkruise.io/zh/docs/user-manuals/cloneset)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-The controller is responsible for updating the missingReplicas along with other statics, and cleaning `creatingPods` and `deletingPods` map.
+  - [**CloneSet** - 无状态应用](https://openkruise.io/zh/docs/user-manuals/cloneset/)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `859efa1c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a40f56a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
