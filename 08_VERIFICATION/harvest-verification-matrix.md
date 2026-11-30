@@ -14692,3 +14692,6 @@
 | `CYCLE-20261130-VEQC` | `2026-11-30T17:36:43.860Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11404` | Yes (`27f1d61d...`) |
 | `CYCLE-20261130-75YS` | `2026-11-30T17:45:52.372Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`18957612...`) |
 | `CYCLE-20261130-7EYY` | `2026-11-30T17:46:04.042Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11405` | Yes (`7bfc20b3...`) |
+| `CYCLE-20261130-K8OV` | `2026-11-30T17:56:02.431Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`0fe974c2...`) |
+| `CYCLE-20261130-KFYD` | `2026-11-30T17:56:11.845Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11406` | Yes (`f3642b2b...`) |
+| `CYCLE-20261130-KIUW` | `2026-11-30T17:56:15.608Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11388` | Yes (`057bf330...`) |

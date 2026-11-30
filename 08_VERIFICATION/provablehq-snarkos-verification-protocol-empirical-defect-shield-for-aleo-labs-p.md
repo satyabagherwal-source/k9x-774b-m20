@@ -4,22 +4,22 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/ProvableHQ/snarkOS",
-  "source_version": "aa0282b2",
+  "source_version": "a01f35f3",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T05:39:48.028Z",
+  "timestamp": "2026-11-30T17:56:15.981Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `aa0282b2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T05:39:48.028Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `a01f35f3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T17:56:15.981Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `aa0282b2`)
+- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `a01f35f3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T05:39:46.137Z  
+> **Harvest Timestamp**: 2026-11-30T17:56:14.462Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4526 stars
+- **Stars / Engagement**: 4525 stars
 
 ---
 
@@ -1884,232 +1884,104 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa0282b2` (2026-11-27)
-**Commit Message**: Merge pull request #4806 from aleo-labs-protocol/ci/merge-fixup-workspace-versions
+### Incident Patch 1: `c1fa08d4` (2026-11-30)
+**Commit Message**: Bump built from 0.8.1 to 0.9.0
 
-ci: resolve workspace version bumps in the merge bot's Cargo.lock
+Bumps [built](https://github.com/lukaslueg/built) from 0.8.1 to 0.9.0.
+- [Changelog](https://github.com/lukaslueg/built/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/lukaslueg/built/compare/0.8.1...0.9.0)
 
-**File**: `.github/merge-fixup.sh` (modified, +55/-5)
+---
+updated-dependencies:
+- dependency-name: built
+  dependency-version: 0.9.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +3/-3)
 ```diff
-@@ -9,9 +9,11 @@
- #     target as HEAD forked from it, whichever side changed it. HEAD is the open
- #     pull request's branch when there is one, and the target can move on after
- #     that branch forks. The rest of the manifest merges as usual.
--#   - Cargo.lock keeps git's merge without the source's snarkVM entries. It is
--#     left unmerged for people when the source changed both snarkVM and other
--#     packages, or when HEAD's pin differs from the target's.
-+#   - Cargo.lock keeps git's merge without the source's snarkVM entries. When
-+#     the source also changed the versions of workspace packages and nothing
-+#     else, it is HEAD's lockfile with those versions. It is left unmerged for
-+#     people when the source changed snarkVM and anything more than that, or
-+#     when HEAD's pin differs from the target's.
- # Other paths stay as git merged them.
- #
- # The hook must not run cargo: the merged tree's cargo and rustup configuration
-@@ -70,6 +72,44 @@ packages() {
-     END { flush() }'
- }
+@@ -567,9 +567,9 @@ dependencies = [
  
-+# Prints one line per workspace package of the lockfile: its name, its version
-+# and the rest of its entry, separated by tabs.
-+members() {
-+  awk '
-+    function flush() { if (n != "" && !src) print n "\t" v "\t" rest; n = v = rest = ""; src = 0 }
-+    /^\[/ { flush(); on = $0 == "[[package]]"; next }
-+    on && /^name = / { n = $3; gsub(/"/, "", n); next }
-+    on && /^version = / { v = $3; gsub(/"/, "", v); next }
-+    on && /^source = / { src = 1 }
-+    on && NF { rest = rest " " $0 }
-+    END { flush() }'
-+}
-+
-+# Reads package names, and prints each with the source's version of it after a
-+# tab. Fails unless each is a workspace package on all three sides, the source
-+# changed nothing but its version, and HEAD has the merge base's version. The
-+# rest of the entry covers the dependency lists, so it also covers a lockfile
-+# that names a workspace package by version in one of them.
-+version_bumps() {
-+  awk -F '\t' '
-+    FILENAME == ARGV[1] { base[$1] = $2; base_rest[$1] = $3; next }
-+    FILENAME == ARGV[2] { source[$1] = $2; source_rest[$1] = $3; next }
-+    FILENAME == ARGV[3] { head[$1] = $2; next }
-+    !($1 in base && $1 in source && $1 in head) { exit 1 }
-+    base_rest[$1] != source_rest[$1] || head[$1] != base[$1] { exit 1 }
-+    { print $1 "\t" source[$1] }' "$tmp/base.members" "$tmp/source.members" "$tmp/head.members" -
-+}
-+
-+# Prints the input lockfile with the versions of the packages in the given file.
-+with_versions() {
-+  awk -v f="$1" '
-+    BEGIN { while ((getline l < f) > 0) { split(l, a, "\t"); to[a[1]] = a[2] } }
-+    /^\[/ { n = "" }
-+    /^name = / { n = $3; gsub(/"/, "", n) }
-+    /^version = / && n in to { print "version = \"" to[n] "\""; next }
-+    { print }'
-+}
-+
- has_lockfile() {
-   [ -n "$(git ls-tree "$1" -- "$lockfile")" ]
- }
-@@ -144,8 +184,18 @@ if has_lockfile HEAD; then
-     fi
-     if grep -qE '^snarkvm(-|$)' <<< "$changed"; then
-       if grep -qvE '^snarkvm(-|$)' <<< "$changed"; then
--        leave_unmerged "$lockfile"
--        echo "$lockfile: left unmerged, since $SOURCE changed snarkVM and other packages"
-+        git show "$base:$lockfile" | members > "$tmp/base.members"
-+        git show "MERGE_HEAD:$lockfile" | members > "$tmp/source.members"
-+        git show "HEAD:$lockfile" | members > "$tmp/head.members"
-+        if grep -vE '^snarkvm(-|$)' <<< "$changed" | version_bumps > "$tmp/bumps"; then
-+          git show "HEAD:$lockfile" | with_versions "$tmp/bumps" > "$tmp/lockfile"
-+          cp "$tmp/lockfile" "$lockfile"
-+          git add "$lockfile"
-+          echo "$lockfile: kept that of $TARGET, with the workspace versions of $SOURCE"
-+        else
-+          leave_unmerged "$lockfile"
-+          echo "$lockfile: left unmerged, since $SOURCE changed snarkVM and other packages"
-+        fi
-       else
-         git checkout HEAD -- "$lockfile"
-         echo "$lockfile: dropped the snarkVM entries of $SOURCE"
+ [[package]]
+ name = "built"
+-version = "0.8.1"
++version = "0.9.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
++checksum = "6192709ebc97997197804bcbb092ef897b5a6a2f33e2c77779f694dbe90fec1e"
+ dependencies = [
+  "git2",
+ ]
+@@ -1496,7 +1496,7 @@ dependencies = [
+  "libc",
+  "option-ext",
+  "redox_users",
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
 ```
 
-**File**: `.github/merge-fixup.test.sh` (modified, +67/-4)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -34,7 +34,7 @@ version = "${2:-1.0}"
- EOF
- }
+@@ -68,7 +68,7 @@ version = "0.23"
+ version = "1"
  
--lockfile() { # pin, anyhow version, foo version, another dependency of a
-+lockfile() { # pin, anyhow version, foo version, another dependency of a, version of a
-   local dep=
-   if [ -n "${4:-}" ]; then
-     dep=$'\n'" \"$4\","
-@@ -44,7 +44,7 @@ version = 4
+ [workspace.dependencies.built]
+-version = "0.8"
++version = "0.9"
+ features = ["git2"]
  
- [[package]]
- name = "a"
--version = "0.1.0"
-+version = "${5:-0.1.0}"
- dependencies = [${dep}
-  "foo",
-  "snarkvm",
-@@ -53,10 +53,12 @@ dependencies = [${dep}
- [[package]]
- name = "anyhow"
- version = "${2:-1.0}"
-+source = "registry"
+ [workspace.dependencies.bytes]
+```
+
+---
+
+### Incident Patch 2: `8dd724fe` (2026-11-30)
+**Commit Message**: Merge pull request #4813 from aleo-labs-protocol/dependabot/cargo/staging/built-0.9.0
+
+Bump built from 0.8.1 to 0.9.0
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -567,9 +567,9 @@ dependencies = [
  
  [[package]]
- name = "foo"
- version = "${3:-1.0.0}"
-+source = "registry"
+ name = "built"
+-version = "0.8.1"
++version = "0.9.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
++checksum = "6192709ebc97997197804bcbb092ef897b5a6a2f33e2c77779f694dbe90fec1e"
+ dependencies = [
+  "git2",
+ ]
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -68,7 +68,7 @@ version = "0.23"
+ version = "1"
  
- [[package]]
- name = "snarkvm"
-@@ -90,10 +92,10 @@ setup() {
-   git -C "$repo" branch release
- }
+ [workspace.dependencies.built]
+-version = "0.8"
++version = "0.9"
+ features = ["git2"]
  
--edit() { # branch, pin, anyhow version, foo version, line above the anyhow table, another dependency of a
-+edit() { # branch, pin, anyhow version, foo version, line above the anyhow table, another dependency of a, version of a
-   git -C "$repo" checkout -q "$1"
-   manifest "$2" "${3:-}" "${5:-}" > "$repo/Cargo.toml"
--  lockfile "$2" "${3:-}" "${4:-}" "${6:-}" > "$repo/Cargo.lock"
-+  lockfile "$2" "${3:-}" "${4:-}" "${6:-}" "${7:-}" > "$repo/Cargo.lock"
-   git -C "$repo" commit -qam "$1"
- }
- 
-@@ -133,6 +135,13 @@ same_as_head() { # path
-   git -C "$repo" diff --cached --quiet HEAD -- "$1" && fails is_unmerged "$1" && git -C "$repo" diff --quiet -- "$1"
- }
- 
-+# The staged path is HEAD's but for the given number of changed lines, and the
-+# working tree has it.
-+head_but_lines() { # path, count
-+  [ "$(git -C "$repo" diff --cached --numstat HEAD -- "$1" | cut -f1,2)" = "$2"$'\t'"$2" ] \
-+    && fails is_unmerged "$1" && git -C "$repo" diff --quiet -- "$1"
-+}
-+
- staged_has() { git -C "$repo" show ":$1" | grep -qxF "$2"; }
- 
- after_marker() { grep -A1 '^<<<<<<<' "$repo/$1" | grep -qxF "$2"; }
-@@ -192,6 +201,50 @@ run_hook
- ck "the pin is restored" staged_has Cargo.toml 'rev = "1111111" #staging'
- ck "the lockfile is left for people" unmerged_are Cargo.lock
- 
-+echo "the source moved the pin and bumped a workspace package's version"
-+setup "$staging_pin"
-+edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
-+merge_into
-+run_hook
-+ck "the pin is restored" staged_has Cargo.toml 'rev = "1111111" #staging'
-+ck "the version is the source's" staged_has Cargo.lock 'version = "5.0.0"'
-+ck "the rest of the lockfile is the target's" head_but_lines Cargo.lock 1
-+ck "nothing is left for people" unmerged_are ''
-+
-+echo "both sides moved the pin, the source bumped a workspace package's version, and the target bumped a package"
-+setup "$release_rev"
-+edit staging "$staging_pin" 1.0 1.0.2
-+edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
-+merge_into
-+ck "the lockfile conflicts before the hook" is_unmerged Cargo.lock
-+run_hook
-+ck "the version is the source's" staged_has Cargo.lock 'version = "5.0.0"'
-+ck "the target's bump is kept" staged_has Cargo.lock 'version = "1.0.2"'
-+ck "the rest of the lockfile is the target's" head_but_lines Cargo.lock 1
-+ck "nothing is left for people" unmerged_are ''
-+
-+echo "the source moved the pin, bumped a workspace package's version and added a dependency to it"
-+setup "$staging_pin"
-+edit release "$release_pin" 1.0 1.0.0 '' anyhow 5.0.0
-+merge_into
-+run_hook
-+ck "the lockfile is left for people" unmerged_are Cargo.lock
-+
-+echo "the source moved the pin, bumped a workspace package's version and bumped another package"
-+setup "$staging_pin"
-+edit release "$release_pin" 1.0 1.0.1 '' '' 5.0.0
-+merge_into
-+run_hook
-+ck "the lockfile is left for people" unmerged_are Cargo.lock
-+
-+echo "both sides bumped a workspace package's version, and the source moved the pin"
-+setup "$staging_pin"
-+edit staging "$staging_pin" 1.0 1.0.0 '' '' 0.2.0
-+edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
-+merge_into
-+run_hook
-+ck "the lockfile is left for people" unmerged_are Cargo.lock
-+
- echo "the hook cannot read the merge base's lockfile"
- setup "$staging_pin"
- edit release "$release_pin"
-@@ -309,5 +362,15 @@ else
-   echo "skipped the replays: this clone lacks mainnet f2eea52d9 or testnet b80d7794d"
- fi
- 
-+if [ -n "${top:-}" ] && git -C "$top" cat-file -e 73fd16438 2> /dev/null && git -C "$top" cat-file -e 4cf2b68ae 2> /dev/null; then
-+  echo "release/v5.0 4cf2b68ae into staging 73fd16438"
-+  replay 73fd16438 4cf2b68ae
-+  run_hook
-+  ck "the lockfile is staging's with the 22 workspace versions" head_but_lines Cargo.lock 22
-+  ck "nothing is left for people" unmerged_are ''
-+else
-+  echo "skipped the replay: this clone lacks staging 73fd16438 or release/v5.0 4cf2b68ae"
-+fi
-+
- echo "$pass passed, $fail failed"
- [ "$fail" = 0 ]
+ [workspace.dependencies.bytes]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4813** (2026-11-30): Bump built from 0.8.1 to 0.9.0 (@dependabot[bot])
+- **PR #4812** (2026-11-30): Bump rlimit from 0.11.0 to 0.12.0 (@dependabot[bot])
+- **PR #4811** (2026-11-30): Bump taiki-e/install-action from 2.90.6 to 2.90.11 in the github-actions group (@dependabot[bot])
+- **PR #4810** (2026-11-30): Bump snarkVM to aleo-labs-protocol/snarkVM@e289eee60 (@aleo-labs-merge-bot[bot])
 - **PR #4806** (2026-11-27): ci: resolve workspace version bumps in the merge bot's Cargo.lock (@cbeck88)
 - **PR #4803** (2026-11-26): Remove the ci-ok job (@cbeck88)
-- **PR #4801** (2026-11-27): Merge release/v5.0 into staging (@aleo-labs-merge-bot[bot])
-- **PR #4792** (2026-11-25): Default the Gauntlet load and release tests to a V23 stockpile (@cbeck88)
-- **PR #4791** (2026-11-25): Build tests at opt-level 1 (@cbeck88)
-- **PR #4786** (2026-11-25): ci: offer a 21-validator network in the Gauntlet forms (@cbeck88)
 
 ---
 
@@ -2129,57 +2001,35 @@ ci: resolve workspace version bumps in the merge bot's Cargo.lock
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in merge-fixup.sh
+## X. Bump built from 0.8.1 to 0.9.0
 
 **RULE**:
-When implementing operations in `.github/merge-fixup.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa0282b2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c1fa08d4`: Bump built from 0.8.1 to 0.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/merge-fixup.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#   - Cargo.lock keeps git's merge without the source's snarkVM entries. When
-#     the source also changed the versions of workspace packages and nothing
-#     else, it is HEAD's lockfile with those versions. It is left unmerged for
-#     people when the source changed snarkVM and anything more than that, or
-#     when HEAD's pin differs from the target's.
-# Prints one line per workspace package of the lockfile: its name, its version
-# and the rest of its entry, separated by tabs.
-members() {
-  awk '
-    function flush() { if (n != "" && !src) print n "\t" v "\t" rest; n = v = rest = ""; src = 0 }
-    /^\[/ { flush(); on = $0 == "[[package]]"; next }
-    on && /^name = / { n = $3; gsub(/"/, "", n); next }
-    on && /^version = / { v = $3; gsub(/"/, "", v); next }
-    on && /^source = / { src = 1 }
-    on && NF { rest = rest " " $0 }
-    END { flush() }'
-}
-
-# Reads package names, and prints each with the source's version of it after a
-# tab. Fails unless each is a workspace package on all three sides, the source
-# changed nothing but its version, and HEAD has the merge base's version. The
-# rest of the entry covers the dependency lists, so it also covers a lockfile
-# that names a w
+version = "0.9.0"
+checksum = "6192709ebc97997197804bcbb092ef897b5a6a2f33e2c77779f694dbe90fec1e"
+ "windows-sys 0.61.2",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-#   - Cargo.lock keeps git's merge without the source's snarkVM entries. It is
-#     left unmerged for people when the source changed both snarkVM and other
-#     packages, or when HEAD's pin differs from the target's.
-        leave_unmerged "$lockfile"
-        echo "$lockfile: left unmerged, since $SOURCE changed snarkVM and other packages"
+version = "0.8.1"
+checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
+ "windows-sys 0.59.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa0282b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c1fa08d4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

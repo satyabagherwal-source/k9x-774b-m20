@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-P99I",
-    "timestamp": "2026-11-28T22:36:32.166Z",
-    "repository": "dkhamsing/open-source-ios-apps",
-    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "1606b5d698a839b41debe7c8c3f05f8bf618fc484151aa77ab0e789271be37e9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-PG4O",
-    "timestamp": "2026-11-28T22:36:41.064Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "7de6a10ada522ca1a7adaedd6cfc81d80c0d56b58773721062f6997800acafe6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-2UQW",
-    "timestamp": "2026-11-28T22:47:06.536Z",
-    "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-    "contentHash": "2e90556a88f637d85177c763f0baa478f23575b06f7707cf04d0a664678e57dd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-2VMC",
     "timestamp": "2026-11-28T22:47:07.668Z",
     "repository": "o2sh/onefetch",
@@ -7490,6 +7445,51 @@
     "repository": "juicedata/juicefs",
     "learningId": "learn-github-juicedata-juicefs",
     "contentHash": "7bfc20b3e71f7f3ad143c0a8f427b9535bec895dccfc1b35b65f678e891e2f9a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-K8OV",
+    "timestamp": "2026-11-30T17:56:02.431Z",
+    "repository": "BAAI/bge-base-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
+    "contentHash": "0fe974c23f10dead14a4e639e0b5e2795cbdebe9a691c429d70a83ee5a8174a8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-KFYD",
+    "timestamp": "2026-11-30T17:56:11.845Z",
+    "repository": "rook/rook",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "f3642b2b936f89724e2694b0b21b7f6639fecaba5f4b96463921a5e218074e04",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-KIUW",
+    "timestamp": "2026-11-30T17:56:15.608Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "057bf33003c93d84e2c1a8473151890bb04bdff336e58d4f8ca277860f2c9ae9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

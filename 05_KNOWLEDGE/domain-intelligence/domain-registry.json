@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T17:46:10.683Z",
+  "last_updated": "2026-11-30T17:56:23.698Z",
   "total_records": 3018,
   "domains": {
     "A": {
@@ -9122,10 +9122,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "5a2e8c2954b4f439d27db4053c933c3b6b631d507c6fbce1cd66036c0629d345",
-      "created_at": "2026-11-30T15:44:13.962Z"
+      "content_hash": "8b6a3ae95d0813869544d8b5ec03cd170eae8168a62b9076ac17eead36e1de94",
+      "created_at": "2026-11-30T17:56:16.274Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10357,8 +10357,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "e6cbbbdfc874c4bae7b2d930d74ee4f868f9e1597d4915a0ef5323cd67cd4067",
-      "created_at": "2026-11-27T05:39:56.946Z"
+      "content_hash": "fa4c1055c6e39533da2d334074e73c2e51dbf1015619093207280a3e8374ff70",
+      "created_at": "2026-11-30T17:56:23.698Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -10858,8 +10858,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "d90b123b656398ece59a808060b2199acac54663223bad0d938cc4f9947a7686",
-      "created_at": "2026-11-27T16:41:39.630Z"
+      "content_hash": "dd22efccb7dd52159958bf9261d3a22b1ae6ae61f34262fb8a75819c8ca7bbad",
+      "created_at": "2026-11-30T17:56:12.497Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -16712,8 +16712,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-base-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-research-knowledge-intelligence-baai-bge-base-en-v1-5-c.md",
       "repository": "BAAI/bge-base-en-v1.5",
-      "content_hash": "d4cdf51eb3b145166af33649b1ba268dff9cd5b34eb36ce55b39ccd8fe60dddd",
-      "created_at": "2026-11-27T01:16:55.973Z"
+      "content_hash": "740cbc9f74511e44bea05adfc39ee196fbe63d4cf46dc79d54d83b82cca549f5",
+      "created_at": "2026-11-30T17:56:02.788Z"
     },
     "DOM-D-641F7D27": {
       "record_id": "DOM-D-641F7D27",
@@ -16763,8 +16763,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-base-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-b.md",
       "repository": "hf-baai-bge-base-en-v1.5-learnings",
-      "content_hash": "2be40aadc2b8d219a6eca5fc82257096312dd2db59ed2febae68063e7a064d8c",
-      "created_at": "2026-11-27T01:17:07.354Z"
+      "content_hash": "266ccd3e46d3fe16086ad8b96713256e17d563e892394561d29568f90a88e942",
+      "created_at": "2026-11-30T17:56:19.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants",
@@ -20439,8 +20439,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "202ca58e5cd0c6b9bcbc8bb9e793a13110232a52da6ade8544b9a264ce5c401e",
-      "created_at": "2026-11-27T16:42:22.242Z"
+      "content_hash": "3b0f513923203a95d40ce845edbe4a54e881ccee87f2aebdb00057ca3c64bc62",
+      "created_at": "2026-11-30T17:56:21.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",

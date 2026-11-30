@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T17:46:07.761Z",
-    "lastVerified": "2026-11-30T17:46:07.761Z",
+    "lastChecked": "2026-11-30T17:56:19.386Z",
+    "lastVerified": "2026-11-30T17:56:19.386Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-30T17:18:06.781Z",
+    "lastChecked": "2026-11-30T17:56:14.113Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-30T17:18:06.781Z"
+    "lastVerified": "2026-11-30T17:56:14.113Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -872,11 +872,21 @@
     "lastVerified": "2026-11-30T02:45:28.197Z"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
-    "lastChecked": "2026-11-30T13:15:35.574Z",
-    "revisionIdentifier": "aa0282b2",
-    "lastVerified": "2026-11-30T13:15:35.574Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T17:56:14.462Z",
+    "lastVerified": "2026-11-30T17:56:14.462Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "057bf33003c93d84e2c1a8473151890bb04bdff336e58d4f8ca277860f2c9ae9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -5403,5 +5413,60 @@
     "lastChecked": "2026-11-30T17:46:01.491Z",
     "revisionIdentifier": "02051942",
     "lastVerified": "2026-11-30T17:46:01.491Z"
+  },
+  "dalance-procs": {
+    "name": "procs",
+    "officialUrl": "https://github.com/dalance/procs",
+    "lastChecked": "2026-11-30T17:55:58.945Z",
+    "revisionIdentifier": "8741327f",
+    "lastVerified": "2026-11-30T17:55:58.945Z"
+  },
+  "hf-baai-bge-base-en-v1.5": {
+    "name": "BAAI/bge-base-en-v1.5",
+    "officialUrl": "https://huggingface.co/BAAI/bge-base-en-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T17:56:01.527Z",
+    "lastVerified": "2026-11-30T17:56:01.527Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
+    "contentHash": "0fe974c23f10dead14a4e639e0b5e2795cbdebe9a691c429d70a83ee5a8174a8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sqldelight-sqldelight": {
+    "name": "sqldelight",
+    "officialUrl": "https://github.com/sqldelight/sqldelight",
+    "lastChecked": "2026-11-30T17:56:04.172Z",
+    "revisionIdentifier": "74b446bc",
+    "lastVerified": "2026-11-30T17:56:04.172Z"
+  },
+  "rook-rook": {
+    "name": "rook/rook",
+    "officialUrl": "https://github.com/rook/rook",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T17:56:10.241Z",
+    "lastVerified": "2026-11-30T17:56:10.241Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "f3642b2b936f89724e2694b0b21b7f6639fecaba5f4b96463921a5e218074e04",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "startrail-org-leann": {
+    "name": "LEANN",
+    "officialUrl": "https://github.com/StarTrail-org/LEANN",
+    "lastChecked": "2026-11-30T17:56:11.483Z",
+    "revisionIdentifier": "494ef3c4",
+    "lastVerified": "2026-11-30T17:56:11.483Z"
   }
 }

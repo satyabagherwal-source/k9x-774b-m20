@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T17:46:04.058Z",
+  "last_updated": "2026-11-30T17:56:15.625Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1655,14 +1655,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-base-en-v1-5",
-      "content_hash": "3eb2e09b9d75b9841f4c3b2fedb53d76c4a9d379b5860d17afa1a7e4a9e91029",
-      "verified_at": "2026-11-27T01:16:55.779Z",
+      "content_hash": "0fe974c23f10dead14a4e639e0b5e2795cbdebe9a691c429d70a83ee5a8174a8",
+      "verified_at": "2026-11-30T17:56:02.447Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T01:16:55.779Z"
+      "last_updated": "2026-11-30T17:56:02.447Z"
     },
     "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "9d323795a6baefba629c1a224966073051601f39c81d9864bcb893c81ed67352",
-      "verified_at": "2026-11-30T15:44:13.362Z",
+      "content_hash": "057bf33003c93d84e2c1a8473151890bb04bdff336e58d4f8ca277860f2c9ae9",
+      "verified_at": "2026-11-30T17:56:15.624Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:44:13.362Z"
+      "last_updated": "2026-11-30T17:56:15.624Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "f6dd871ebaa193337d02938a0a3a2fbb80d8293cb1d6262e33d0a75dd274ebe4",
-      "verified_at": "2026-11-27T16:41:39.292Z",
+      "content_hash": "f3642b2b936f89724e2694b0b21b7f6639fecaba5f4b96463921a5e218074e04",
+      "verified_at": "2026-11-30T17:56:11.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T16:41:39.292Z"
+      "last_updated": "2026-11-30T17:56:11.860Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",

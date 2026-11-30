@@ -14725,3 +14725,6 @@ Every entry in this ledger must capture:
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `b0af7dad` | Multi-dimensional audit evidence | 2026-11-30T17:36:43.864Z |
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T17:45:52.377Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `be838fce` | Multi-dimensional audit evidence | 2026-11-30T17:46:04.048Z |
+| `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-11-30T17:56:02.436Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `8ed2dde8` | Multi-dimensional audit evidence | 2026-11-30T17:56:11.850Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `a01f35f3` | Multi-dimensional audit evidence | 2026-11-30T17:56:15.614Z |
