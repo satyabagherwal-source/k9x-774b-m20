@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T15:30:07.651Z",
+  "timestamp": "2026-11-30T21:26:27.599Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T15:30:07.651Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T21:26:27.599Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `f80442ea`  
+> **Source Version**: `3cb011f0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T15:29:56.775Z  
+> **Timestamp**: 2026-11-30T21:26:11.297Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T15:29:56.770Z  
+> **Harvest Timestamp**: 2026-11-30T21:26:11.158Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5133 stars
+- **Stars / Engagement**: 5206 stars
 
 ---
 
@@ -1773,11 +1773,11 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6240** (2026-11-29): **Nix build of main is failing**
-  *Symptoms*: `nix build .#aoe-with-web` failed, so main does not build under Nix.  Run: https://github.com/agent-of-empires/agent-of-empires/actions/runs/46245624975 Commit: cd806e2e1c360337c9c46f01c15ce7d30046d107  Close this once a `Push to Cachix` run on main succeeds.
+- **Issue #6297** (2026-11-30): **Build fails to link on glibc < 2.27: undefined reference to memfd_create (v1.26.0)**
+  *Symptoms*: ### What happened?  `cargo build` of v1.26.0 fails at link time on a host with glibc 2.26:  ``` undefined reference to `memfd_create' collect2: error: ld returned 1 exit status ```  The reference is in `staging_socket_filter` in `src/process/linux.rs` (line 916 at v1.26.0 and on `main`):  ```rust let raw = unsafe { libc::memfd_create(c"staging-seccomp".as_ptr(), libc::MFD_CLOEXEC) }; ```  glibc added the `memfd_create` wrapper in 2.27. Hosts with an older glibc cannot link the binary. Amazon Linux 2 has glibc 2.26. The call came in with #5759. v1.25.0 builds on the same host.  Steps:  1. Use a Linux host with glibc older than 2.27, for example Amazon Linux 2. 2. Check out v1.26.0. 3. Run `cargo build --profile dev-release --features web`.  Expected: the build links.  Actual: the link fails with the error above.  The kernel has the system call (Linux 3.17 and later). Only the libc wrapper is missing. This change builds and runs on the same host:  ```rust // The raw syscall, because glibc before 2.27 has no memfd_create wrapper. let raw = unsafe {     libc::syscall(libc::SYS_memfd_create, c"staging-seccomp".as_ptr(), libc::MFD_CLOEXEC) } as libc::c_int; ```  With this change, the binary does not import `memfd_create`, and its highest glibc symbol version is `GLIBC_2.25`. I did not run the sandbox staging path, so this check covers the link only.  Another option is to state the minimum glibc version for source builds, if 2.27 or later is intended.  ### aoe version and OS  aoe v1
 
-- **Issue #6163** (2026-11-29): **test: flaky "edit a queued follow-up before it fires" in queue.spec.ts:56 (Playwright (live))**
-  *Symptoms*: `web/tests/live/acp-stories/queue.spec.ts:56` "edit a queued follow-up before it fires" fails sometimes in `Playwright (live)` and passes on rerun.  ## Evidence  - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46083865949/job/140791555149 (push to `main`, 2026-11-27 23:51 UTC) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/45849802232/job/140081536597 (pull_request, attempt 2, 2026-11-26 18:04 UTC)  Searched: every `Tests` workflow `Playwright (live)` job (all attempts, success and failure) created since 2026-11-27, plus failed runs since 2026-11-26 12:00 UTC.  ``` [chromium] › tests/live/acp-stories/queue.spec.ts:56:1 › edit a queued follow-up before it fires Error: expect(locator).toBeVisible() failed Locator: getByRole('button', { name: /^edited queued text$/ }) Timeout: 5000ms Error: element(s) not found   > 69 |   await expect(page.getByRole("button", { name: /^edited queued text$/ })).toBeVisible({ timeout: 5_000 });     at web/tests/live/acp-stories/queue.spec.ts:69:76 ```  ## Suspected race  Not verified. After `queuedRow.click()`, the test takes `page.locator("textarea:focus")` as the queue editor. If the composer textarea still has focus when that locator resolves, `fill` and `Enter` go to the composer, not the editor, and the queued row is never renamed. The other possibility is that the edit save reaches the daemon but the row does not re-render with the new text within 5s.  Deflake per .tessl/plugins/agent-of-empires/aoe-m
+- **Issue #6282** (2026-11-30): **Flaky test: tmux::tests::timed_out_agent_probes_release_waiters_and_invalidation**
+  *Symptoms*: Found by the test-health scan of the last 72h of CI. Nothing in that window changed the test (`src/tmux/mod.rs`).  `tmux::tests::timed_out_agent_probes_release_waiters_and_invalidation` failed in 5 push runs on main, each on a different commit: - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46210779203 (edab19d9) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46260787951 (ed04f740) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46262281476 (a32a0f45) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46264585096 (286f68b0) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46303908511 (fafcce0f)  Classification: flaky. Failures are intermittent across unrelated commits on main. A fix should wait on an observable predicate or channel with a deadline, per the aoe-maintainer deflake rule, not add retries, skips or sleeps.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1794,1108 +1794,1078 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `06ea9f35` (2026-11-29)
-**Commit Message**: fix(daemon): recognize renamed release binary, report socket overflow (#6115)
+### Incident Patch 1: `af4d3dec` (2026-11-30)
+**Commit Message**: fix(server): hold the profile namespace through settings saves (#6097)
 
-* fix(daemon): recognize a renamed release binary and explain socket path overflow
+* fix(server): hold the profile namespace from a settings save's check to its write
 
-command_is_aoe_serve required the executable basename to be `aoe` or
-`agent-of-empires`, so a daemon run as `aoe-darwin-arm64` was classified
-Foreign and startup was reported unconfirmed after 60s. A renamed
-executable is now accepted when its argv is `serve --daemon-child`,
-which daemon_child_args always emits.
+PATCH /api/profiles/{name}/settings took only the settings write gate, so a
+profile rename or delete could commit between its profile check and its write,
+and update_profile_config then recreated the old profile directory.
+PATCH /api/settings held the namespace as a borrowed guard, which a cancelled
+request dropped while its write ran on.
 
-start_daemon now checks the Unix socket path length before spawning, so
-an overlong HOME fails with the path limit error instead of "Daemon
-exited before readiness". The limit check is shared with bind_private.
+Both now take the namespace read owned, then the write gate, and each blocking
+write carries them and records its own stamp, as the Agent default model PUT
+does (#5969).
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* test(daemon): pin negative renamed-binary cases
+* fix(server): refuse every body-taking write in read-only mode before its body
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Sixty-five write routes checked read-only inside the handler, after their
+extractor had read the body. They now carry the route's read_only layer, so a
+read-only Daemon refuses them at once whatever the body. The 10 suggestions
+writes and the settings routes are among them.
 
-* fix(daemon): require launch evidence for a renamed daemon executable
+The read-only audit now requires the layer, or an ElevatedMutationGuard, on
+every audited route whose handler takes a bod
 
-command_is_aoe_serve is name-only again. A renamed binary such as
-aoe-darwin-arm64 is Verified only when its argv ends in `serve
---daemon-child` and serve.launch records the same PID with an instance id
-the live process carries. Without that evidence it is Indeterminate, so a
-st
-
-**File**: `src/cli/serve.rs` (modified, +184/-31)
+**File**: `src/plugin/host.rs` (modified, +5/-0)
 ```diff
-@@ -1137,29 +1137,24 @@ enum DaemonProcessIdentity {
-     Indeterminate,
- }
- 
--fn command_is_aoe_serve(command: &[u8]) -> bool {
--    let args: Vec<&[u8]> = if command.contains(&0) {
--        command
--            .split(|byte| *byte == 0)
--            .filter(|arg| !arg.is_empty())
--            .collect()
--    } else {
--        command
--            .split(|byte| byte.is_ascii_whitespace())
--            .filter(|arg| !arg.is_empty())
--            .collect()
--    };
--    let Some(executable) = args.first() else {
--        return false;
--    };
--    let basename = executable
--        .rsplit(|byte| *byte == b'/')
--        .next()
--        .unwrap_or(executable);
--    if !matches!(basename, b"aoe" | b"agent-of-empires") {
--        return false;
--    }
-+/// NUL-separated when the source is `/proc/<pid>/cmdline`, otherwise `ps` output,
-+/// which joins argv with spaces.
-+fn split_argv(command: &[u8]) -> Vec<&[u8]> {
-+    let nul_delimited = command.contains(&0);
-+    command
-+        .split(|byte| {
-+            if nul_delimited {
-+                *byte == 0
-+            } else {
-+                byte.is_ascii_whitespace()
-+            }
-+        })
-+        .filter(|arg| !arg.is_empty())
-+        .collect()
-+}
- 
-+/// Index of the `serve` subcommand once the top-level globals are skipped.
-+fn serve_subcommand_index(args: &[&[u8]]) -> Option<usize> {
-     // The top-level globals declared on `Cli` in `src/cli/definition.rs`, so a
-     // value like `--profile work` is not mistaken for the subcommand.
-     // `parser_knows_every_top_level_global` fails if that list changes.
-@@ -1169,7 +1164,7 @@ fn command_is_aoe_serve(command: &[u8]) -> bool {
-             b"-p" | b"--profile" | b"--daemon-url" => {
-                 index += 2;
-                 if index > args.len() {
--                    return false;
-+                    return None;
-                 }
-             }
-             b"--no-autostart" => index += 1,
-@@ -1180,11 +1175,53 @@ fn command_is_aoe_serve(command: &[u8]) -> bool {
-             {
-                 index += 1;
-             }
--            b"serve" => return true,
--            _ => return false,
-+            b"serve" => return Some(index),
-+            _ => return None,
+@@ -502,6 +502,11 @@ impl PluginHost {
          }
      }
--    false
-+    None
-+}
-+
-+fn command_is_aoe_serve(command: &[u8]) -> bool {
-+    let args = split_argv(command);
-+    let Some(executable) = args.first() else {
-+        return false;
-+    };
-+    let basename = executable
-+        .rsplit(|byte| *byte == b'/')
-+        .next()
-+        .unwrap_or(executable);
-+    matches!(basename, b"aoe" | b"agent-of-empires") && serve_subcommand_index(&args).is_some()
-+}
-+
-+/// Whether `args` is `<any executable> [globals] serve --daemon-child`, the argv
-+/// `daemon_child_args` always emits.
-+fn renamed_daemon_child_argv(args: &[&[u8]]) -> bool {
-+    serve_subcommand_index(args)
-+        .is_some_and(|index| args.get(index + 1) == Some(&&b"--daemon-child"[..]))
-+}
-+
-+/// A renamed release binary (`aoe-darwin-arm64`) has no trustworthy name, so it
-+/// is the daemon only when `serve.launch` records this PID with an instance id
-+/// the live process carries. Absent or mismatched metadata is not evidence.
-+fn renamed_daemon_evidence(launch: Option<&ServeLaunch>, pid: u32, instance_is_live: bool) -> bool {
-+    launch
-+        .is_some_and(|launch| launch.pid == pid && launch.instance_id.is_some() && instance_is_live)
-+}
-+
-+/// `None` when `args` is not a daemon child. Otherwise `Verified` with launch
-+/// evidence, else `Indeterminate`, so a stale PID is never signalled and its
-+/// launch state is never deleted.
-+fn classify_renamed_daemon(pid: u32, args: &[&[u8]]) -> Option<DaemonProcessIdentity> {
-+    renamed_daemon_child_argv(args).then(|| {
-+        let launch = read_serve_launch().ok();
-+        let live = launch.as_ref().is_some_and(|l| instance_is_live(l, pid));
-+        if renamed_daemon_evidence(launch.as_ref(), pid, live) {
-+            DaemonProcessIdentity::Verified
-+        } else {
-+            DaemonProcessIdentity::Indeterminate
-+        }
-+    })
- }
  
- /// Cross-platform check that `pid` belongs to an `aoe serve` process.
-@@ -1196,7 +1233,8 @@ fn inspect_daemon_process(pid: i32) -> DaemonProcessIdentity {
-     if std::path::Path::new(&proc_path).exists() {
-         return match std::fs::read(&proc_path) {
-             Ok(cmdline) if command_is_aoe_serve(&cmdline) => DaemonProcessIdentity::Verified,
--            Ok(_) => DaemonProcessIdentity::Foreign,
-+            Ok(cmdline) => classify_renamed_daemon(pid as u32, &split_argv(&cmdline))
-+                .unwrap_or(DaemonProcessIdentity::Foreign),
-             Err(_) => DaemonProcessIdentity::Indeterminate,
-         };
++    #[cfg(test)]
++    pub(crate) fn settings_revision_for_test(&self) -> u64 {
++        self.api.settings_revision()
++    }
++
+     /// Emit `plugin.settings.changed` to each plugin whose settings a write
+     /// just changed (#2897). Bumps the shared settings revision once, then
+     /// sends `{revision, changed_keys}` to each plugin's live worker; a
+```
+
+**File**: `src/plugin/host_api.rs` (modified, +1/-1)
+```diff
+@@ -178,7 +178,7 @@ impl HostApiState {
+             + 1
      }
-@@ -1214,14 +1252,36 @@ fn inspect_daemon_process(pid: i32) -> DaemonProcessIdentity {
-             DaemonProcessIdentity::Indeterminate
-         }
-         Ok(Some(out)) if command_is_aoe_serve(&out.stdout) => DaemonProcessIdentity::Verified,
--        Ok(Some(out)) if command_mentions_
-```
-
-**File**: `src/daemon/host_transport.rs` (modified, +21/-0)
-```diff
-@@ -147,6 +147,17 @@ pub(crate) fn local_socket_path() -> anyhow::Result<std::path::PathBuf> {
-         .join("api.sock"))
- }
  
-+/// `sockaddr_un.sun_path` is 104 bytes on macOS, including the NUL.
-+pub(crate) fn ensure_socket_path_fits(path: &Path) -> anyhow::Result<()> {
-+    use std::os::unix::ffi::OsStrExt;
-+    anyhow::ensure!(
-+        path.as_os_str().as_bytes().len() < 104,
-+        "Daemon Unix socket path is too long: {}",
-+        path.display()
-+    );
-+    Ok(())
-+}
-+
- pub(crate) fn prepare_runtime_directory(parent: &Path) -> anyhow::Result<()> {
-     use std::os::unix::fs::{DirBuilderExt, MetadataExt};
-     match std::fs::DirBuilder::new().mode(0o700).create(parent) {
-@@ -296,6 +307,16 @@ pub fn local_unix_endpoint(
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn socket_path_must_leave_room_for_the_nul() {
-+        for (len, fits) in [(103, true), (104, false)] {
-+            let path = std::path::PathBuf::from("/".repeat(len));
-+            assert_eq!(ensure_socket_path_fits(&path).is_ok(), fits, "{len}");
-+        }
-+        let err = ensure_socket_path_fits(Path::new(&"/a".repeat(60))).unwrap_err();
-+        assert!(err.to_string().contains("too long"), "{err}");
-+    }
-+
-     #[test]
-     fn ancestor_trust_allows_only_owner_or_root_sticky_writes() {
-         const ME: u32 = 1000;
-```
-
-**File**: `src/process/macos.rs` (modified, +58/-45)
-```diff
-@@ -3007,6 +3007,60 @@ pub(super) fn boot_id() -> Option<String> {
-     (!value.is_empty()).then(|| value.to_owned())
- }
- 
-+/// The structured argv of `pid`, with each argument kept whole.
-+pub(super) fn process_argv(pid: u32) -> Option<Vec<Vec<u8>>> {
-+    let mut mib = [
-+        libc::CTL_KERN,
-+        libc::KERN_PROCARGS2,
-+        i32::try_from(pid).ok()?,
-+    ];
-+    let mut length = 0usize;
-+    if unsafe {
-+        libc::sysctl(
-+            mib.as_mut_ptr(),
-+            3,
-+            std::ptr::null_mut(),
-+            &mut length,
-+            std::ptr::null_mut(),
-+            0,
-+        )
-+    } != 0
-+        || length > 256 * 1024
-+    {
-+        return None;
-+    }
-+    let mut bytes = vec![0u8; length];
-+    if unsafe {
-+        libc::sysctl(
-+            mib.as_mut_ptr(),
-+            3,
-+            bytes.as_mut_ptr().cast(),
-+            &mut length,
-+            std::ptr::null_mut(),
-+            0,
-+        )
-+    } != 0
-+    {
-+        return None;
-+    }
-+    bytes.truncate(length);
-+    let count = i32::from_ne_bytes(bytes.get(..4)?.try_into().ok()?);
-+    if !(1..=4096).contains(&count) {
-+        return None;
-+    }
-+    let tail = bytes.get(4..)?;
-+    let executable_end = tail.iter().position(|byte| *byte == 0)?;
-+    let padding = tail.get(executable_end + 1..)?;
-+    let start = padding.iter().position(|byte| *byte != 0)?;
-+    Some(
-+        padding[start..]
-+            .split(|byte| *byte == 0)
-+            .take(count as usize)
-+            .map(<[u8]>::to_vec)
-+            .collect(),
-+    )
-+}
-+
- pub(super) fn foreground_arguments(shell_pid: u32) -> Vec<super::ProcessArguments> {
-     let Some(foreground) = get_foreground_pid(shell_pid) else {
-         return Vec::new();
-@@ -3021,51 +3075,10 @@ pub(super) fn foreground_arguments(shell_pid: u32) -> Vec<super::ProcessArgument
-             if unsafe { libc::getpgid(pid as i32) } != group {
-                 return None;
-             }
--            let mut mib = [libc::CTL_KERN, libc::KERN_PROCARGS2, pid as i32];
--            let mut length = 0usize;
--            if unsafe {
--                libc::sysctl(
--                    mib.as_mut_ptr(),
--                    3,
--                    std::ptr::null_mut(),
--                    &mut length,
--                    std::ptr::null_mut(),
--                    0,
--                )
--            } != 0
--                || length > 256 * 1024
--            {
--                return None;
--            }
--            let mut bytes = vec![0u8; length];
--            if unsafe {
--                libc::sysctl(
--                    mib.as_mut_ptr(),
--                    3,
--                    bytes.as_mut_ptr().cast(),
--                    &mut length,
--                    std::ptr::null_mut(),
--                    0,
--                )
--            } != 0
--            {
--                return None;
--            }
--            bytes.truncate(length);
--            let count = i32::from_ne_bytes(bytes.get(..4)?.try_into().ok()?);
--            if !(1..=4096).contains(&count) {
--                return None;
--            }
--            let tail = bytes.get(4..)?;
--            let executable_end = tail.iter().position(|byte| *byte == 0)?;
--            let padding = tail.get(executable_end + 1..)?;
--            let start = padding.iter().position(|byte| *byte != 0)?;
--            let mut arguments = padding[start..].split(|byte| *byte == 0);
--            let argv: Vec<String> = arguments
--                .by_ref()
--                .take(count as usize)
--                .map(|word| std::str::from_utf8(word).map(str::to_owned))
--                .collect::<Result<_, _>>()
-+            let argv = process_argv(pid)?
-+                .into_iter()
-+                .map(String::from_utf8)
-+                .collect::<Result<Vec<_>, _>>()
-                 .ok()?;
- 
-             Some(super::ProcessArguments {
-```
-
-**File**: `src/process/mod.rs` (modified, +15/-0)
-```diff
-@@ -2228,6 +2228,21 @@ pub(crate) fn foreground_arguments(shell_pid: u32) -> Vec<ProcessArguments> {
+-    fn settings_revision(&self) -> u64 {
++    pub(super) fn settings_revision(&self) -> u64 {
+         self.settings_revision
+             .load(std::sync::atomic::Ordering::Acquire)
      }
- }
- 
-+/// The structured argv of `pid` on macOS, where `ps` flattens it. Linux callers
-+/// read `/proc/<pid>/cmdline` directly.
-+pub(crate) fn process_argv(pid: u32) -> Option<Vec<Vec<u8>>> {
-+    #[cfg(target_os = "macos")]
-+    {
-+        macos::process_argv(pid)
-+    }
-+
-+    #[cfg(not(target_os = "macos"))]
-+    {
-+        let _ = pid;
-+        None
-+    }
-+}
-+
- /// The parent pid and `argv[0]` of `pid`, or `None` when it cannot be read.
- pub fn parent_and_argv0(pid: u32) -> Option<(u32, String)> {
-     #[cfg(target_os = "linux")]
 ```
 
-**File**: `src/server/peer.rs` (modified, +1/-6)
+**File**: `src/server/api/mod.rs` (modified, +341/-0)
 ```diff
-@@ -91,13 +91,8 @@ impl Drop for SocketLease {
- pub(super) async fn bind_private(
-     path: &std::path::Path,
- ) -> anyhow::Result<(OwnerUnixListener, SocketLease)> {
--    use std::os::unix::ffi::OsStrExt;
-     use std::os::unix::fs::{FileTypeExt, MetadataExt, PermissionsExt};
--    anyhow::ensure!(
--        path.as_os_str().as_bytes().len() < 104,
--        "Daemon Unix socket path is too long: {}",
--        path.display()
--    );
-+    crate::daemon::host_transport::ensure_socket_path_fits(path)?;
-     let parent = path
-         .parent()
-         .ok_or_else(|| anyhow::anyhow!("Daemon socket has no directory"))?;
-```
-
----
-
-### Incident Patch 2: `cbd14f34` (2026-11-29)
-**Commit Message**: fix(web): deflake four web tests with causal waits and a stale queue list guard (#6220)
-
-* fix(web): wait for fold correction before measuring opened card
-
-A fold commits before the transcript's ResizeObserver correction runs, so a
-one-shot boundingBox() read could land on a 209px transient. Measure only
-after the card's y is unchanged across two animation frames, then assert once.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(web): wait for the initial pin before scrolling away in submit-repin spec
-
-The spec only waited for the transcript to overflow, not for the initial
-stick-to-bottom pin. Under load scrollTop could still be 0, so the
-scrollTop = 0 write fired no scroll event, the pin was never dropped, and
-the later pin made the "not pinned" poll fail. Poll for the pin first.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(web): keep a local queue edit when an older list response arrives
-
-A queue list issued before a local edit or removal could resolve after it
-and overwrite the optimistic row with the older server text. Count local
-queue mutations per session and re-list when one landed during a list.
-The live edit spec now waits for the daemon to h
-
-**File**: `web/src/components/__tests__/SuggestionsSetup.test.tsx` (modified, +1/-1)
-```diff
-@@ -115,7 +115,7 @@ describe("first-run hint", () => {
-     renderHint();
-     const hint = await screen.findByTestId("suggestions-hint");
-     expect(hint.textContent).toContain("based on your GitHub issues and PRs?");
--    expect(vi.mocked(reportFeatureUse).mock.calls).toEqual([["suggest_tip_shown"]]);
-+    await waitFor(() => expect(vi.mocked(reportFeatureUse).mock.calls).toEqual([["suggest_tip_shown"]]));
-     fireEvent.click(screen.getByTestId("suggestions-hint-open"));
-     expect(screen.getByTestId("suggestions-setup-sheet")).toBeTruthy();
-     expect(vi.mocked(reportFeatureUse).mock.calls).toEqual([
-```
-
-**File**: `web/src/hooks/useAcpSession.test.ts` (modified, +105/-4)
-```diff
-@@ -941,6 +941,8 @@ describe("server queue", () => {
-   let queuePostUncommitted: Promise<void> | null;
-   // Holds a DELETE of one row before it is applied.
-   let queueDeleteHeld: Promise<void> | null;
-+  // Holds a PATCH before it is applied.
-+  let queuePatchHeld: Promise<void> | null;
-   const row = (id: string, text: string, extra: Partial<ServerQueuedPrompt> = {}): ServerQueuedPrompt => ({
-     id,
-     seq: serverQueue.size,
-@@ -961,6 +963,7 @@ describe("server queue", () => {
-     deliveredOnPost = new Set();
-     queuePostUncommitted = null;
-     queueDeleteHeld = null;
-+    queuePatchHeld = null;
-     vi.mocked(reportAcpInteraction).mockClear();
-     vi.mocked(listServerQueue).mockClear();
-     calls = installAcpFakes(({ url, method, body }) => {
-@@ -990,10 +993,13 @@ describe("server queue", () => {
-           return queuePostHeld ? queuePostHeld.then(() => json(saved)) : json(saved);
-         }
-         if (method === "PATCH" && item) {
--          const existing = serverQueue.get(decodeURIComponent(item));
--          if (!existing) return new Response("queued prompt not found", { status: 404 });
--          existing.text = (JSON.parse(body!) as { text: string }).text;
--          return new Response(null, { status: 204 });
-+          const apply = () => {
-+            const existing = serverQueue.get(decodeURIComponent(item));
-+            if (!existing) return new Response("queued prompt not found", { status: 404 });
-+            existing.text = (JSON.parse(body!) as { text: string }).text;
-+            return new Response(null, { status: 204 });
-+          };
-+          return queuePatchHeld ? queuePatchHeld.then(apply) : apply();
-         }
-         if (method === "DELETE" && item && queueDeleteHeld) {
-           return queueDeleteHeld.then(() =>
-@@ -1132,6 +1138,101 @@ describe("server queue", () => {
-     hook.unmount();
-   });
- 
-+  it.each([
-+    ["edit", (acp: ReturnType<typeof useAcpSession>) => acp.editQueuedPrompt("q1", "edited"), ["edited"]],
-+    ["removal", (acp: ReturnType<typeof useAcpSession>) => acp.removeQueuedPrompt("q1"), []],
-+  ])("keeps a local queue %s when a list issued before it resolves after it", async (_name, mutate, expected) => {
-+    const id = "sess-stale-list";
-+    serverQueue.set("q1", row("q1", "original"));
-+    const hook = renderHook(({ polled }: { polled: number }) => useAcpSession(id, "running", null, null, polled), {
-+      wrapper: profileWrapper,
-+      initialProps: { polled: 0 },
-+    });
-+    await flushAsync();
-+    lastSocket().open();
-+    await waitFor(() => expect(hook.result.current.state.queuedPrompts.map((q) => q.text)).toEqual(["original"]));
-+
-+    // The list snapshots the queue when it is issued, then answers after the local mutation.
-+    const snapshot = [...serverQueue.values()].map((r) => ({ ...r }));
-+    const answer = Promise.withResolvers<ServerQueuedPrompt[]>();
-+    vi.mocked(listServerQueue).mockImplementationOnce(() => answer.promise);
-+    vi.mocked(listServerQueue).mockClear();
-+    hook.rerender({ polled: 1 });
-+    await waitFor(() => expect(listServerQueue).toHaveBeenCalledTimes(1));
-+
-+    act(() => mutate(hook.result.current));
-+    await waitFor(() => expect(calls.some((c) => c.method === (expected.length ? "PATCH" : "DELETE"))).toBe(true));
-+    await act(async () => {
-+      answer.resolve(snapshot);
-+      await answer.promise;
-+    });
-+    await flushAsync();
-+
-+    expect(hook.result.current.state.queuedPrompts.map((q) => q.text)).toEqual(expected);
-+    hook.unmount();
-+  });
-+
-+  it.each([
-+    ["edit", (acp: ReturnType<typeof useAcpSession>) => acp.editQueuedPrompt("q1", "edited"), ["edited"]],
-+    ["removal", (acp: ReturnType<typeof useAcpSession>) => acp.removeQueuedPrompt("q1"), []],
-+  ])("re-lists after a pending %s commits when a list resolved before it", async (_name, mutate, expected) => {
-+    const id = "sess-pending-write";
-+    serverQueue.set("q1", row("q1", "original"));
-+    const hook = renderHook(({ polled }: { polled: number }) => useAcpSession(id, "running", null, null, polled), {
-+      wrapper: profileWrapper,
-+      initialProps: { polled: 0 },
-+    });
-+    await flushAsync();
-+    lastSocket().open();
-+    await waitFor(() => expect(hook.result.current.state.queuedPrompts.map((q) => q.text)).toEqual(["original"]));
-+
-+    // The write is held uncommitted while a list that started after its issue resolves with the old rows.
-+    const commit = Promise.withResolvers<void>();
-+    if (expected.length) queuePatchHeld = commit.promise;
-+    else queueDeleteHeld = commit.promise;
-+    act(() => mutate(hook.result.current));
-+    await waitFor(() => expect(calls.some((c) => c.method === (expected.length ? "PATCH" : "DELETE"))).toBe(true));
-+    const snapshot = [...serverQueue.values()].map((r) => ({ ...r }));
-+    vi.mocked(listServerQueue).mockImplementationOnce(async () => snapshot);
-+    vi.mocked(listServerQueue).mockClear();
-+    hook.rerender({ polled: 1 });
-+    await waitFor(() => e
-```
-
-**File**: `web/src/hooks/useAcpSession.ts` (modified, +40/-4)
-```diff
-@@ -24,6 +24,7 @@ import {
-   removeServerQueuedPrompt,
-   reportAcpInteraction,
-   setSessionSnooze,
-+  type ServerQueuedPrompt,
- } from "../lib/api";
- import { classifyResolveResponse, reducer, type Action } from "./acpSession/reducer";
- import { ACP_MAX_RETRIES, useAcpConnection } from "./acpSession/useAcpConnection";
-@@ -251,6 +252,30 @@ function markQueuedEdited(sessionId: string, id: string, text: string): void {
-   queuePosts.get(sessionId)?.edited.set(id, text);
- }
- 
-+// Counts local queue edits and removals, bumped at issue and again when the server call settles.
-+// One monotonic counter, not per session: another session's bump only costs a spare re-list.
-+let queueMutations = 0;
-+
-+function bumpQueueMutations(): void {
-+  queueMutations += 1;
-+}
-+
-+// In-flight edit and removal requests per session; a list waits only for its own session's,
-+// so it never snapshots uncommitted state and another session's write never delays it.
-+const queueWrites = new Map<string, Set<Promise<unknown>>>();
-+
-+function trackQueueWrite(sessionId: string, write: Promise<unknown>): void {
-+  const tracked: Promise<unknown> = write.finally(() => {
-+    const writes = queueWrites.get(sessionId);
-+    writes?.delete(tracked);
-+    if (!writes?.size) queueWrites.delete(sessionId);
-+    bumpQueueMutations();
-+  });
-+  let writes = queueWrites.get(sessionId);
-+  if (!writes) queueWrites.set(sessionId, (writes = new Set()));
-+  writes.add(tracked);
-+}
-+
- /** Waits before re-listing after a failed queue list; then the next poll change or turn retries. */
- const QUEUE_LIST_RETRY_MS = [2000, 5000, 15000];
- 
-@@ -559,8 +584,17 @@ export function useAcpSession(
-     void (async () => {
-       await migrated;
-       for (const delay of [...QUEUE_LIST_RETRY_MS, null]) {
--        const rows = await listServerQueue(sessionId);
--        if (cancelled) return;
-+        let rows: ServerQueuedPrompt[] | null;
-+        let mutations: number;
-+        do {
-+          mutations = queueMutations;
-+          rows = await listServerQueue(sessionId);
-+          if (cancelled) return;
-+          const pending = queueWrites.get(sessionId);
-+          if (pending?.size) await Promise.allSettled([...pending]);
-+          if (cancelled) return;
-+          // A list that overlapped a local edit or removal would overwrite it; list again.
-+        } while (rows !== null && queueMutations !== mutations);
-         if (rows !== null) {
-           queueListedRef.current = true;
-           dispatch({ kind: "hydrate_server_queue", rows });
-@@ -586,7 +620,8 @@ export function useAcpSession(
-       dispatch({ kind: "dequeue_prompt", id });
-       if (!sessionId) return;
-       markQueuedRemoved(sessionId, [id]);
--      void removeServerQueuedPrompt(sessionId, id);
-+      bumpQueueMutations();
-+      trackQueueWrite(sessionId, removeServerQueuedPrompt(sessionId, id));
-     },
-     [sessionId],
-   );
-@@ -596,7 +631,8 @@ export function useAcpSession(
-       dispatch({ kind: "edit_queued_prompt", id, text });
-       if (!sessionId) return;
-       markQueuedEdited(sessionId, id, text);
--      void editServerQueuedPrompt(sessionId, id, text);
-+      bumpQueueMutations();
-+      trackQueueWrite(sessionId, editServerQueuedPrompt(sessionId, id, text));
-     },
-     [sessionId],
-   );
-```
-
-**File**: `web/src/hooks/useDiffFiles.test.ts` (modified, +25/-0)
-```diff
-@@ -72,6 +72,31 @@ describe("useDiffFiles", () => {
-     expect(mockReportSeen).not.toHaveBeenCalled();
-   });
- 
-+  it("reports diff_panel as soon as the panel opens, without waiting for a poll", async () => {
-+    mockGetFiles.mockResolvedValue(resp());
-+    const { rerender } = renderHook(({ on }) => useDiffFiles("s1", on), { initialProps: { on: false } });
-+    await waitFor(() => expect(mockGetFiles).toHaveBeenCalledTimes(1));
-+    await act(async () => {});
-+    expect(mockReportSeen).not.toHaveBeenCalled();
-+
-+    rerender({ on: true });
-+    await waitFor(() => expect(mockReportSeen.mock.calls).toEqual([["diff_panel"]]));
-+    expect(mockGetFiles).toHaveBeenCalledTimes(2);
-+  });
-+
-+  it("lets a load already in flight report when the panel opens, instead of superseding it", async () => {
-+    let finish: (r: RichDiffFilesResponse) => void = () => {};
-+    mockGetFiles.mockReturnValueOnce(new Promise((r) => (finish = r)));
-+    const { rerender, result } = renderHook(({ on }) => useDiffFiles("s1", on), { initialProps: { on: false } });
-+    await waitFor(() => expect(mockGetFiles).toHaveBeenCalledTimes(1));
-+
-+    rerender({ on: true });
-+    await act(async () => finish(resp()));
-+    await waitFor(() => expect(result.current.revision).toBe(1));
-+    expect(mockGetFiles).toHaveBeenCalledTimes(1);
-+    expect(mockReportSeen.mock.calls).toEqual([["diff_panel"]]);
-+  });
-+
-   it("keeps revision 0 on a null response, but counts an empty list", async () => {
-     mockGetFiles.mockResolvedValue(null);
-     const { result } = renderHook(() => useDiffFiles("s1", true));
-```
-
-**File**: `web/src/hooks/useDiffFiles.ts` (modified, +19/-1)
-```diff
-@@ -31,6 +31,7 @@ export function useDiffFiles(
-   const [revision, setRevision] = useState(0);
-   const lastFingerprintRef = useRef("");
-   const requestIdRef = useRef(0);
-+  const pendingRef = useRef(0);
-   const currentSessionIdRef = useRef(sessionId);
-   const diffPanelSeenForRef = useRef<string | null>(null);
-   const enabledRef = useLatestRef(enabled);
-@@ -41,7 +42,13 @@ export function useDiffFiles(
-     if (capturedSessionId !== currentSessionIdRef.current) return;
-     const reqId = ++requestIdRef.current;
-     const shown = requestedScope;
--    const resp = await getSessionDiffFiles(capturedSessionId, shown);
-+    pendingRef.current += 1;
-+    let resp: Awaited<ReturnType<typeof getSessionDiffFiles>>;
-+    try {
-+      resp = await getSessionDiffFiles(capturedSessionId, shown);
-+    } finally {
-+      pendingRef.current -= 1;
-+    }
-     if (reqId !== requestIdRef.current || capturedSessionId !== currentSessionIdRef.current) return;
-     if (resp) {
-       // Include bases and warning: a base change can leave the file list identical (#3329).
-@@ -96,6 +103,17 @@ export function useDiffFiles(
-     return () => clearTimeout(timer);
-   }, [sessionId, fetchFiles]);
- 
-+  // Opening the panel fetches at once, so diff_panel reports now rather than on the next poll tick.
-+  // A request already in flight reads `enabled` when it lands, so a second one would only supersede it.
-+  const wasEnabledRef = useRef(enabled);
-+  useEffect(() => {
-+    const opened = enabled && !wasEnabledRef.current;
-+    wasEnabledRef.current = enabled;
-+    // Reacts to the panel opening, which no handler in this hook observes.
-+    // eslint-disable-next-line react-you-might-not-need-an-effect/no-event-handler
-+    if (opened && sessionId && pendingRef.current === 0) void fetchFiles();
-+  }, [enabled, sessionId, fetchFiles]);
-+
-   useEffect(() => {
-     if (!enabled || !sessionId) return;
-     const id = setInterval(() => void fetchFiles(), POLL_INTERVAL);
-```
-
-**File**: `web/tests/acp-mobile-jump-to-bottom.spec.ts` (modified, +3/-8)
-```diff
-@@ -7,6 +7,7 @@ import {
-   stopped,
-   waitForComposerConnected,
- } from "./helpers/acpMock";
-+import { waitForInitialPin } from "./helpers/pin";
- 
- // Only a real wheel or touch gesture drops stick-to-bottom, so dispatch one before scrolling.
- async function userScroll(viewport: Locator, top: number) {
-@@ -16,12 +17,6 @@ async function userScroll(viewport: Locator, top: number) {
-   }, top);
- }
- 
--async function waitForInitialPin(viewport: Locator) {
--  await expect
--    .poll(() => viewport.evaluate((el) => el.scrollTop > 0 && el.scrollHeight - el.clientHeight - el.scrollTop <= 1))
--    .toBe(true);
--}
--
- // On a coarse pointer a jump-to-latest button appears while scrolled up.
- test.use({ ...devices["iPhone 13"] });
- 
-@@ -41,7 +36,7 @@ test.describe("mobile jump-to-bottom", () => {
-     await expect(button).toBeHidden();
- 
-     const readingTop = 240;
--    await waitForInitialPin(viewport);
-+    await waitForInitialPin(viewport, "transcript line 119");
-     await userScroll(viewport, readingTop);
-     await expect(button).toBeVisible();
-     await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBe(readingTop);
-@@ -73,7 +68,7 @@ test.describe("mobile jump-to-bottom", () => {
-     const viewport = page.getByTestId("acp-viewport");
-     const button = page.getByTestId("acp-jump-to-bottom");
-     const distanceToBottom = () => viewport.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
--    await waitForInitialPin(viewport);
-+    await waitForInitialPin(viewport, "History 119.");
-     await userScroll(viewport, 0);
-     await expect(button).toBeVisible();
-     await observeFor(page, 300, async () => {
-```
-
-**File**: `web/tests/acp-structured-view.spec.ts` (modified, +30/-4)
-```diff
-@@ -19,6 +19,9 @@ import { iPhone13 } from "./helpers/viewports";
- const composerBox = (page: Page) => page.getByRole("textbox", { name: /Send a message/i });
- const acpViewport = (page: Page) => page.getByTestId("acp-viewport");
- 
-+// A frame is ~16ms at 60fps, so this caps a stability wait near 10s.
-+const MAX_STABLE_FRAMES = 600;
-+
- /** The element's horizontal overflow, in px. */
- const overflowX = (locator: Locator) =>
-   locator.evaluate((el) => (el as HTMLElement).scrollWidth - (el as HTMLElement).clientWidth);
-@@ -504,6 +507,29 @@ test.describe("tool run folding", () => {
-       })
-       .toBe(px);
- 
-+  // Resolves with the locator's y once it is unchanged across two frames. A fold commits before the
-+  // transcript's resize correction runs, so a one-shot read can land on the transient position.
-+  const settledY = (locator: Locator) =>
-+    locator.evaluate(
-+      (el, maxFrames) =>
-+        new Promise<number>((resolve, reject) => {
-+          let last = Number.NaN;
-+          let frames = 0;
-+          const sample = () => {
-+            const y = el.getBoundingClientRect().y;
-+            if (y === last) resolve(y);
-+            else if (++frames > maxFrames)
-+              reject(new Error(`y not stable after ${maxFrames} frames: y=${y}, last=${last}`));
-+            else {
-+              last = y;
-+              requestAnimationFrame(() => requestAnimationFrame(sample));
-+            }
-+          };
-+          sample();
-+        }),
-+      MAX_STABLE_FRAMES,
-+    );
-+
-   // An unfinished turn: the agent is busy, so its trailing run may still grow.
-   const liveTurn = { UserPromptSent: { text: "go", prompt_id: "p-fold" } };
- 
-@@ -767,12 +793,12 @@ test.describe("tool run folding", () => {
-     await expect(page.getByText("3 actions")).toBeVisible();
- 
-     await expect(opened).toContainText("line 1");
--    const after = await opened.boundingBox();
-+    const after = await settledY(opened);
- 
--    expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);
-+    expect(Math.abs(after - before!.y)).toBeLessThanOrEqual(1);
-     await expect(page.getByText("After 60.", { exact: true })).toBeVisible({ timeout: 10_000 });
--    const afterText = await opened.boundingBox();
--    expect(Math.abs(afterText!.y - after!.y)).toBeLessThanOrEqual(1);
-+    const afterText = await settledY(opened);
-+    expect(Math.abs(afterText - after)).toBeLessThanOrEqual(1);
-   });
- 
-   // The fold lands while following the bottom. Anchors it left behind must not
-```
-
-**File**: `web/tests/acp-submit-repin.spec.ts` (modified, +2/-0)
-```diff
-@@ -6,6 +6,7 @@ import {
-   stopped,
-   waitForComposerConnected,
- } from "./helpers/acpMock";
-+import { waitForInitialPin } from "./helpers/pin";
- 
- // User story (#3993): on a desktop browser the reader is no longer stuck to the
- // bottom (they scrolled up, or a growing composer dropped the pin). Sending a
-@@ -22,6 +23,7 @@ test("sending a prompt re-pins the transcript and follows the reply", async ({ p
-   const viewport = page.getByTestId("acp-viewport");
-   const isPinned = () => viewport.evaluate((el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 16);
-   await expect.poll(() => viewport.evaluate((el) => el.scrollHeight > el.clientHeight + 40)).toBe(true);
-+  await waitForInitialPin(viewport, "history line 119");
-   await viewport.evaluate((el) => {
-     el.dispatchEvent(new WheelEvent("wheel", { deltaY: -300, bubbles: true }));
-     el.scrollTop = 0;
-```
-
----
-
-### Incident Patch 3: `f50b15ce` (2026-11-29)
-**Commit Message**: fix(serve): check the Funnel port before restart and use CLI wording in --status (#6207)
-
-* fix(serve): check the Funnel port before stopping the daemon on restart
-
-A restart with a Funnel port the tailnet does not allow stopped the
-running daemon first, then failed in the tunnel pre-flight and left the
-user with no daemon. Run the same port check before the stop, so the
-restart is refused with the existing error and the daemon keeps running.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(serve): use CLI wording for the Funnel restart hint in --status
-
-`aoe serve --status` printed the TUI screen name ("Restart Remote
-Access") for a lost Funnel. The notice now takes the surface it is
-shown on, so the CLI names `aoe serve`. The `Funnel:` status line had
-no test; it is now built by a small function that one test covers.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(serve): bound the restart Funnel preflight with a timeout
-
-The restart preflight awaited `tailscale status --json` with no deadline
-while holding the lifecycle transaction. A hung `tailscale` blocked the
-restart before the stop and every later lifecycle call. The preflight now
-gives up after the
-
-**File**: `src/cli/serve.rs` (modified, +60/-10)
-```diff
-@@ -1105,20 +1105,41 @@ pub fn read_serve_funnel() -> crate::server::tunnel::FunnelReach {
-     }
- }
- 
--/// The sentence Remote Access and `aoe serve --status` show while the Funnel URL is withdrawn.
--pub fn funnel_notice(reach: crate::server::tunnel::FunnelReach) -> Option<&'static str> {
-+/// Where a Funnel notice is shown, so the restart hint names that surface's own step.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum NoticeSurface {
-+    Tui,
-+    Cli,
-+}
-+
-+/// The sentence shown while the Funnel URL is withdrawn, worded for `surface`.
-+pub fn funnel_notice(
-+    reach: crate::server::tunnel::FunnelReach,
-+    surface: NoticeSurface,
-+) -> Option<&'static str> {
-     use crate::server::tunnel::FunnelReach;
--    match reach {
--        FunnelReach::Ours => None,
--        FunnelReach::Lost => Some(
-+    match (reach, surface) {
-+        (FunnelReach::Ours, _) => None,
-+        (FunnelReach::Lost, NoticeSurface::Tui) => Some(
-             "Tailscale Funnel now routes to another server. This dashboard is reachable from this machine only. Restart Remote Access once the other server stops.",
+@@ -961,6 +961,45 @@ mod tests {
          ),
--        FunnelReach::Unknown => Some(
-+        (FunnelReach::Lost, NoticeSurface::Cli) => Some(
-+            "Tailscale Funnel now routes to another server. This dashboard is reachable from this machine only. Restart `aoe serve` once the other server stops.",
-+        ),
-+        (FunnelReach::Unknown, _) => Some(
-             "Tailscale isn't answering, so the Funnel link is hidden until it does. This dashboard is reachable from this machine only for now.",
-         ),
-     }
- }
+     ];
  
-+/// The `Funnel:` line of `aoe serve --status`, only for tailscale mode with a notice.
-+fn funnel_status_line(mode: &str, reach: crate::server::tunnel::FunnelReach) -> Option<String> {
-+    if mode != "tailscale" {
-+        return None;
-+    }
-+    funnel_notice(reach, NoticeSurface::Cli).map(|notice| format!("Funnel: {notice}"))
-+}
++    // Audited writes that take a body but can't refuse read-only before it.
++    const BODY_LAYER_EXEMPTIONS: &[(&str, &str, &str, &str)] = &[(
++        "POST",
++        "/api/sessions/{id}/ensure",
++        "api::ensure_session",
++        "Read-only Ensure answers the existing agent target, so it isn't refused.",
++    )];
 +
- fn read_serve_mode_label() -> Option<&'static str> {
-     let dir = crate::session::get_app_dir().ok()?;
-     let raw = std::fs::read_to_string(dir.join("serve.mode")).ok()?;
-@@ -2495,6 +2516,18 @@ async fn replay_managed_launch(
-         },
-     )?;
-     validate_launch_args(&launch.profile, &args).await?;
-+    // Refuse a disallowed Funnel port before the running Daemon is stopped.
-+    if let Some(port) = args.funnel_port {
-+        use crate::server::tunnel::{preflight_funnel_port, skips_tailscale, tailscale_probe};
-+        let skipped = skips_tailscale(
-+            args.no_tailscale,
-+            args.tunnel_name.as_deref(),
-+            args.tunnel_url.as_deref(),
-+        );
-+        if !skipped && tailscale_probe().await.use_funnel()? {
-+            preflight_funnel_port(port.number()).await?;
-+        }
-+    }
-     retain_rollback_launch(&transaction, &launch, predecessor_passphrase.as_deref())?;
- 
-     if announce {
-@@ -2970,10 +3003,8 @@ fn print_local_status() -> Result<()> {
-     } else {
-         println!("URL:    (serve.url missing)");
-     }
--    if mode == "tailscale" {
--        if let Some(notice) = funnel_notice(read_serve_funnel()) {
--            println!("Funnel: {notice}");
--        }
-+    if let Some(line) = funnel_status_line(mode, read_serve_funnel()) {
-+        println!("{line}");
-     }
-     if let Some(p) = log_path {
-         println!("Log:    {}", p.display());
-@@ -3002,6 +3033,25 @@ pub fn cached_serve_mode_label() -> Option<&'static str> {
- 
- #[cfg(test)]
- mod tests {
-+    #[test]
-+    fn funnel_status_line_uses_cli_wording() {
-+        use crate::server::tunnel::FunnelReach;
-+        let lost = super::funnel_status_line("tailscale", FunnelReach::Lost).unwrap();
-+        assert!(lost.starts_with("Funnel: "));
-+        assert!(lost.contains("aoe serve"));
-+        assert!(!lost.contains("Remote Access"));
-+
-+        let unknown = super::funnel_status_line("tailscale", FunnelReach::Unknown).unwrap();
-+        assert!(unknown.starts_with("Funnel: Tailscale isn't answering"));
-+
-+        assert_eq!(
-+            super::funnel_status_line("tailscale", FunnelReach::Ours),
-+            None
-+        );
-+        assert_eq!(super::funnel_status_line("local", FunnelReach::Lost), None);
-+        assert_eq!(super::funnel_status_line("tunnel", FunnelReach::Lost), None);
-+    }
-+
-     #[tokio::test(start_paused = true)]
-     async fn daemon_readiness_outcomes() {
-         use std::os::unix::process::ExitStatusExt;
-```
-
-**File**: `src/server/tunnel.rs` (modified, +94/-21)
-```diff
-@@ -251,27 +251,7 @@ impl TunnelHandle {
-         );
- 
-         // Pre-flight 1.
--        let caps = match check_funnel_capability(program).await {
--            Ok(caps) => {
--                if let Some(allowed) = funnel_port_refusal(&caps, https_port) {
--                    anyhow::bail!(
--                        "this tailnet allows Tailscale Funnel only on {allowed}, not port \
--                         {https_port}. Pass a --funnel-port it allows, change the `funnel` nodeAttr \
--                         at https://login.tailscale.com/admin/acls/file, or pass --no-tailscale to \
--                         use Cloudflare."
--                    );
--                }
--                caps
--            }
--            Err(e) => {
--                debug!(reason = %e, "spawn_tailscale: funnel cap check failed");
--                anyhow::bail!(
--                    "Tailscale Funnel is not enabled for this tailnet. \
--                     Enable it at https://login.tailscale.com/admin/acls/file \
--                     (add `funnel` to nodeAttrs), or pass --no-tailscale to use Cloudflare."
--                );
--            }
--        };
-+        let caps = check_funnel_port(program, https_port).await?;
- 
-         // Held until this start succeeds or its reset ends; the guard owns it, so it's released
-         // after the guard's own `off`. Another aoe daemon can't activate in between.
-@@ -1416,6 +1396,57 @@ fn funnel_preflight_on(
-     ))
- }
- 
-+/// Refuse a Funnel port the tailnet doesn't allow, or a tailnet without Funnel; returns the caps.
-+pub(crate) async fn check_funnel_port(
-+    program: &std::ffi::OsStr,
-+    https_port: u16,
-+) -> anyhow::Result<Vec<String>> {
-+    match check_funnel_capability(program).await {
-+        Ok(caps) => {
-+            if let Some(allowed) = funnel_port_refusal(&caps, https_port) {
-+                anyhow::bail!(
-+                    "this tailnet allows Tailscale Funnel only on {allowed}, not port \
-+                     {https_port}. Pass a --funnel-port it allows, change the `funnel` nodeAttr \
-+                     at https://login.tailscale.com/admin/acls/file, or pass --no-tailscale to \
-+                     use Cloudflare."
-+                );
-+            }
-+            Ok(caps)
-+        }
-+        Err(e) => {
-+            debug!(reason = %e, "check_funnel_port: funnel cap check failed");
-+            anyhow::bail!(
-+                "Tailscale Funnel is not enabled for this tailnet. \
-+                 Enable it at https://login.tailscale.com/admin/acls/file \
-+                 (add `funnel` to nodeAttrs), or pass --no-tailscale to use Cloudflare."
-+            );
-+        }
-+    }
-+}
-+
-+/// `check_funnel_port` against the installed `tailscale`, for callers that only need the verdict.
-+pub(crate) async fn preflight_funnel_port(https_port: u16) -> anyhow::Result<()> {
-+    check_funnel_port_within(std::ffi::OsStr::new("tailscale"), https_port, PROBE_TIMEOUT).await
-+}
-+
-+/// `check_funnel_port` that gives up after `deadline`; dropping it kills the `tailscale` child.
-+async fn check_funnel_port_within(
-+    program: &std::ffi::OsStr,
-+    https_port: u16,
-+    deadline: std::time::Duration,
-+) -> anyhow::Result<()> {
-+    tokio::time::timeout(deadline, check_funnel_port(program, https_port))
-+        .await
-+        .map_err(|_| {
-+            anyhow::anyhow!(
-+                "`tailscale` didn't answer within {}s, so aoe couldn't check the Funnel port. \
-+                 The running daemon was left untouched.",
-+                deadline.as_secs_f32()
-+            )
-+        })?
-+        .map(|_| ())
-+}
-+
- const FUNNEL_CAP_PREFIX: &str = "https://tailscale.com/cap/funnel-ports";
- 
- /// Verify this node has the Funnel node-capability set in its ACL, and return its cap keys.
-@@ -3015,6 +3046,48 @@ esac
-         }
-     }
- 
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    async fn the_funnel_port_check_refuses_before_anything_starts() {
-+        use std::os::unix::fs::PermissionsExt;
-+        let dir = tempfile::tempdir().unwrap();
-+        let fake = dir.path().join("tailscale");
-+        let script = |body: &str| {
-+            std::fs::write(&fake, format!("#!/bin/sh\n{body}\n")).unwrap();
-+            std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
++    /// Whether a handler argument extracts the request body.
++    fn body_extractor(ty: &syn::Type) -> bool {
++        let syn::Type::Path(path) = ty else {
++            return false;
 +        };
-+        let status = format!(r#"{{"Self":{{"CapMap":{{"{FUNNEL_CAP_PREFIX}?ports=443":null}}}}}}"#);
-+        script(&format!("echo '{status}'"));
-+        let check = |port| check_funnel_port(fake.as_os_str(), port);
-+        assert_eq!(check(443).await.unwrap().len(), 1);
-+        let refused = check(8443).await.unwrap_err().to_string();
-+        assert!(
-+            refused.contains("allows Tailscale Funnel only on ports 443, not port 8443"),
-+            "{refused}"
-+        );
-+        script("exit 1");
-+        let off = check(443).await.unwrap_err().to_string();
-+        assert!(off.starts_with("Tailscale Funnel is not enabled"), "{off}");
++        let Some(segment) = path.path.segments.last() else {
++            return false;
++        };
++        if [
++            "Json",
++            "Bytes",
++            "String",
++            "Body",
++            "Multipart",
++            "Request",
++            "Form",
++        ]
++        .iter()
++        .any(|name| segment.ident == name)
++        {
++            return true;
++        }
++        if segment.ident != "Option" && segment.ident != "Result" {
++            return false;
++        }
++        let syn::PathArguments::AngleBracketed(arguments) = &segment.arguments else {
++            return false;
++        };
++        matches!(arguments.args.first(), Some(syn::GenericArgument::Type(ty)) if body_extractor(ty))
 +    }
 +
-+    #[cfg(unix)]
-+    #[toki
+     fn audited_handler(identity: &str, audited: &[&str]) -> bool {
+         audited.iter().any(|name| {
+             if name.contains("::") {
+@@ -1906,6 +1945,45 @@ mod tests {
+                         "{file}: `{name}` can reject deferred JSON before its read-only guard"
+                     ));
+                 }
++                // A handler guard runs only once the body is read, so a body-taking write
++                // refuses read-only through the route layer or an `ElevatedMutationGuard`.
++                let takes_body = syn::parse_str::<syn::Signature>(signature)
++                    .expect("audited function signature")
++                    .inputs
++                    .iter()
++                    .any(|argument| {
++                        matches!(argument, syn::FnArg::Typed(argument) if body_extractor(&argument.ty))
++                    });
++                if takes_body && parts_guard.is_none() {
++                    for route in routes
++                        .iter()
++                        .filter(|route| audited_handler(route.handler, &[*name]))
++                    {
++                        let exempt =
++                            BODY_LAYER_EXEMPTIONS
++                                .iter()
++                                .any(|(method, path, handler, _)| {
++                                    (route.method, route.path, route.handler)
++                                        == (*method, *path, *handler)
++                                });
++                        if !route.read_only_layer && !exempt {
++                            failures.push(format!(
++                                "{file}: {} {} reads `{name}`'s body before refusing read-only",
++                                route.method, route.path
++                            ));
++                        }
++                    }
++                }
++            }
++        }
++        for (method, path, handler, _) in BODY_LAYER_EXEMPTIONS {
++            if !routes.iter().any(|route| {
++                (route.method, route.path, route.handler) == (*method, *path, *handler)
++                    && !route.read_only_layer
++            }) {
++                failures.push(format!(
++                    "stale body-layer exemption: {method} {path} {handler}"
++                ));
+             }
+         }
+         assert!(
+@@ -1915,6 +1993,269 @@ mod tests {
+         );
+     }
+ 
++    /// A read-only Daemon refuses every body-taking write before reading its body. The other
++    /// methods on those routes keep their own answers, and a route's own body limit still holds.
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn read_only_writes_refuse_before_reading_the_body() {
++        use axum::body::{Body, Bytes};
++        use axum::http::{Method, Request};
++        use axum::response::IntoResponse as _;
++        use tower::ServiceExt;
++
++        const WRITES: &[(&str, &str)] = &[
++            ("POST", "/api/sessions"),
++            ("PUT", "/api/workspace-ordering"),
++            ("PATCH", "/api/sidebar-view"),
++            ("POST", "/api/mcp/servers/work/resolve"),
++            ("POST", "/api/mcp/servers/work/keep"),
++            ("POST", "/api/mcp/servers/work/drop"),
++            ("PATCH", "/api/sessions/missing/group"),
++            ("PUT", "/api/sessions/missing/file"),
++            ("POST", "/api/sessions/missing/send"),
++            ("POST", "/api/sessions/missing/paste-image"),
++            ("PATCH", "/api/sessions/missing/notifications"),
++            ("PATCH", "/api/sessions/missing/diff-base"),
++            ("PATCH", "/api/sessions/missing/worktree-name"),
++            ("POST", "/api/sessions/missing/projects"),
++        
 ```
 
-**File**: `src/tui/dialogs/serve/render.rs` (modified, +8/-3)
+**File**: `src/server/api/system.rs` (modified, +550/-47)
 ```diff
-@@ -675,7 +675,7 @@ fn render_active(
-     frame.render_widget(Paragraph::new(Line::from(header_spans)), header_inner);
+@@ -681,6 +681,8 @@ fn apply_profile_patch(
+ ) -> anyhow::Result<crate::session::ProfileConfig> {
+     // A settings save cannot create a profile.
+     crate::session::require_known_profile(name)?;
++    #[cfg(test)]
++    settings_write_pause(&PROFILE_PATCH_CHECKED, name);
+     crate::session::update_profile_config(name, |config| {
+         let mut current = serde_json::to_value(&*config)?;
+         if let Some(update_obj) = patch.as_object() {
+@@ -741,7 +743,8 @@ pub async fn update_settings(
+         Ok(b) => b,
+         Err(rej) => return rej.into_response(),
+     };
+-    let _namespace = state.profile_namespace.read().await;
++    // Before the served name is read, so a rename it waits for can't leave it saving to the old name.
++    let namespace = state.profile_namespace.clone().read_owned().await;
+     let target = match SettingsLayer::resolve(&query, &state.served_profile()) {
+         Ok(layer) => layer,
+         Err(message) => return bad_request(message),
+@@ -753,7 +756,7 @@ pub async fn update_settings(
+     // profile-overridable field sets the inherited value on purpose. A save
+     // addressed at a profile splits, and each leaf lands where a plain read of
+     // the same layer would find it.
+-    let (machine, profile_patch) = match target {
++    let patch = match target {
+         SettingsLayer::Profile(_) => split_patch_by_layer(&runtime_schema(), &body),
+         SettingsLayer::Machine => (body, serde_json::json!({})),
+     };
+@@ -763,9 +766,9 @@ pub async fn update_settings(
+     };
+     save_settings_patch(
+         state.clone(),
++        namespace,
+         profile,
+-        machine,
+-        profile_patch,
++        patch,
+         session,
+         loopback,
+         WriteStamp::from_headers(&headers),
+@@ -785,13 +788,13 @@ fn take_telemetry_consent(machine: &mut serde_json::Value) -> Option<bool> {
+     Some(enabled.as_bool().unwrap_or(false))
+ }
  
-     let url = active_url.url.as_str();
--    let notice = crate::cli::serve::funnel_notice(*funnel);
-+    let notice = crate::cli::serve::funnel_notice(*funnel, crate::cli::serve::NoticeSurface::Tui);
-     let center = |line: Line<'static>| Paragraph::new(line).alignment(Alignment::Center);
-     let labeled = |label: &'static str, value: String, style: Style| {
-         center(Line::from(vec![
-@@ -1384,7 +1384,8 @@ mod tests {
-             for width in [60, 100] {
-                 let buf = draw_at(&view, width);
-                 let screen = text_in(&buf, buf.area);
--                let notice = crate::cli::serve::funnel_notice(reach);
-+                let notice =
-+                    crate::cli::serve::funnel_notice(reach, crate::cli::serve::NoticeSurface::Tui);
-                 if let Some(notice) = notice {
-                     assert!(screen.contains(notice), "{reach:?} at {width}: {screen}");
-                 }
-@@ -1421,7 +1422,11 @@ mod tests {
-             FunnelReach::Ours,
-             0,
-         ));
--        let notice = crate::cli::serve::funnel_notice(FunnelReach::Unknown).unwrap();
-+        let notice = crate::cli::serve::funnel_notice(
-+            FunnelReach::Unknown,
-+            crate::cli::serve::NoticeSurface::Tui,
+-/// Write the two halves of a split settings patch and answer with the
+-/// effective config of the layer written.
++/// Write the two halves of a split settings patch, `(machine, profile)`, and
++/// answer with the effective config of the layer written.
+ async fn save_settings_patch(
+     state: Arc<AppState>,
++    namespace: tokio::sync::OwnedRwLockReadGuard<()>,
+     profile: Option<String>,
+-    mut machine: serde_json::Value,
+-    mut profile_patch: serde_json::Value,
++    (mut machine, mut profile_patch): (serde_json::Value, serde_json::Value),
+     session: Option<Extension<AuthenticatedBrowserSession>>,
+     loopback: Option<Extension<Principal>>,
+     stamp: Option<WriteStamp>,
+@@ -830,10 +833,10 @@ async fn save_settings_patch(
+         }
+     }
+ 
+-    let mut applied = write_gate().await;
+-    let stale = drop_stale_leaves(&applied, stamp.as_ref(), "", &mut machine)
++    let mut write = SettingsWrite::holding(namespace).await;
++    let stale = drop_stale_leaves(&write.applied, stamp.as_ref(), "", &mut machine)
+         | drop_stale_leaves(
+-            &applied,
++            &write.applied,
+             stamp.as_ref(),
+             profile.as_deref().unwrap_or(""),
+             &mut profile_patch,
+@@ -847,11 +850,19 @@ async fn save_settings_patch(
+     if let Some(name) = profile.clone().filter(|_| write_profile) {
+         let patch = profile_patch.clone();
+         let label = name.clone();
+-        match tokio::task::spawn_blocking(move || apply_profile_patch(&name, &patch)).await {
+-            Ok(Ok(_)) => {
+-                record_applied(&mut applied, stamp.as_ref(), &label, &profile_patch);
+-            }
+-            Ok(Err(e)) => {
++        let stamp = stamp.clone();
++        match write
++            .run(move |applied| {
++                let result = apply_profile_patch(&name, &patch);
++                if result.is_ok() {
++                    record_applied(applied, stamp.as_ref(), &name, &patch);
++                }
++                result
++            })
++            .await
++        {
++            Ok((Ok(_), held)) => write = held,
++            Ok((Err(e), _)) => {
+                 tracing::warn!(target: "http.api.system", "Profile settings update failed: {e}");
+                 return bad_request(format!(
+                     "Failed to save profile settings for '{label}': {e}"
+@@ -866,16 +877,24 @@ async fn save_settings_patch(
+ 
+     // Consent goes through its single writer, which rotates the install id on opt-in.
+     if let Some(enabled) = take_telemetry_consent(&mut machine) {
+-        match tokio::task::spawn_blocking(move || crate::telemetry::consent::set_consent(enabled))
++        let stamp = stamp.clone();
++        match write
++            .run(move |applied| {
++                let result = crate::telemetry::consent::set_consent(enabled);
++                if result.is_ok() {
++                    record_applied(
++                        applied,
++                        stamp.as_ref(),
++                        "",
++                        &serde_json::json!({"telemetry": {"enabled": enabled}}),
++           
+```
+
+**File**: `src/server/router.rs` (modified, +192/-69)
+```diff
+@@ -30,7 +30,9 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
+         // Sessions
+         .route(
+             "/api/sessions",
+-            get(api::list_sessions).post(api::create_session),
++            get(api::list_sessions)
++                .post(api::create_session)
++                .layer(read_only.clone()),
+         )
+         .route(
+             "/api/sessions/creation-trust",
+@@ -50,9 +52,12 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
+         .route("/api/recent-projects", get(api::get_recent_projects))
+         .route(
+             "/api/workspace-ordering",
+-            put(api::update_workspace_ordering),
++            put(api::update_workspace_ordering).layer(read_only.clone()),
 +        )
-+        .unwrap();
-         for width in [60, 100] {
-             let buf = draw_at(&view, width);
-             let screen = text_in(&buf, buf.area);
++        .route(
++            "/api/sidebar-view",
++            patch(api::update_sidebar_view).layer(read_only.clone()),
+         )
+-        .route("/api/sidebar-view", patch(api::update_sidebar_view))
+         // Atomic multi-session workspace delete.
+         .route(
+             "/api/workspaces",
+@@ -69,10 +74,16 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
+         )
+         .route(
+             "/api/mcp/servers/{name}/resolve",
+-            post(api::resolve_mcp_conflict),
++            post(api::resolve_mcp_conflict).layer(read_only.clone()),
++        )
++        .route(
++            "/api/mcp/servers/{name}/keep",
++            post(api::keep_mcp_server).layer(read_only.clone()),
++        )
++        .route(
++            "/api/mcp/servers/{name}/drop",
++            post(api::drop_mcp_server).layer(read_only.clone()),
+         )
+-        .route("/api/mcp/servers/{name}/keep", post(api::keep_mcp_server))
+-        .route("/api/mcp/servers/{name}/drop", post(api::drop_mcp_server))
+         // Unified skills management surface (#3050).
+         .route("/api/skills", get(api::list_skills).post(api::create_skill))
+         // Static, so it wins over `/api/skills/{directory}` and a managed skill
+@@ -97,7 +108,10 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
+                 .delete(api::delete_session)
+                 .layer(read_only.clone()),
+         )
+-        .route("/api/sessions/{id}/group", patch(api::update_session_group))
++        .route(
++            "/api/sessions/{id}/group",
++            patch(api::update_session_group).layer(read_only.clone()),
++        )
+         .route(
+             "/api/sessions/{id}/diff/files",
+             get(api::session_diff_files),
+@@ -111,7 +125,8 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
+             "/api/sessions/{id}/file",
+             get(api::session_file)
+                 .put(api::save_session_file)
+-                .layer(axum::extract::DefaultBodyLimit::max(32 * 1024 * 1024)),
++                .layer(axum::extract::DefaultBodyLimit::max(32 * 1024 * 1024))
++                .layer(read_only.clone()),
+         )
+         .route("/api/sessions/{id}/file/raw", get(api::session_file_raw))
+         // Read-only runtime read: one Hello, one Snapshot, one clean close.
+@@ -125,30 +140,38 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
+             get(api::serve_session_artifact),
+         )
+         .route("/api/sessions/{id}/ensure", post(api::ensure_session))
+-        .route("/api/sessions/{id}/send", post(api::send_message))
++        .route(
++            "/api/sessions/{id}/send",
++            post(api::send_message).layer(read_only.clone()),
++        )
+         .route(
+             "/api/sessions/{id}/paste-image",
+             // A base64 screenshot blows past the global 1 MiB cap.
+-            post(api::paste_image).layer(axum::extract::DefaultBodyLimit::max(8 * 1024 * 1024)),
++            post(api::paste_image)
++                .layer(axum::extract::DefaultBodyLimit::max(8 * 1024 * 1024))
++                .layer(read_only.clone()),
+         )
+         .route("/api/sessions/{id}/output", get(api::read_output))
+         .route(
+             "/api/sessions/{id}/notifications",
+-            patch(api::update_session_notifications),
++            patch(api::update_session_notifications).layer(read_only.clone()),
+         )
+         .route(
+             "/api/sessions/{id}/diff-base",
+-            patch(api::update_session_diff_base),
++            patch(api::update_session_diff_base).layer(read_only.clone()),
+         )
+         .route(
+             "/api/sessions/{id}/worktree-name",
+-            patch(api::set_worktree_name),
++            patch(api::set_worktree_name).layer(read_only.clone()),
+         )
+         .route(
+             "/api/sessions/{id}/projects",
+-            post(api::attach_session_project),
++            post(api::attach_session_project).layer(read_only.clone()),
++        )
++        .route(
++            "/api/sessions/{id}/pin",
++            patch(api::update_session_pin).layer(read_only.clone()),
+         )
+-        .route("/api/sessions/{id}/pin", patch(api::update_session_pin))
+         .route(
+             "/api/sessions/{id
+```
+
+---
+
+### Incident Patch 2: `119fb715` (2026-11-30)
+**Commit Message**: fix(tui): fence VT rearm after native access revocation (#6026)
+
+* fix(tui): fence VT rearm after native revocation
+
+- Serialize VT acquisition with native lease revocation and reject stale pending or active leases.
+- Cover same-pane process replacement across disconnect and explicit reconnect with an isolated E2E test.
+- Preserve output-only clipboard observation and document disconnected preview behavior.
+
+* fix(tui): revoke VT authority without blocking
+
+- Split preview input authority from cancellable native preparations and recheck it after tmux effects.
+- Preserve output-only clipboard capture and strengthen pending plus active-channel revocation coverage.
+- Run the VT regression with verified tmux 3.8 in required Linux CI.
+
+* test(tui): wait for VT adoption before revocation
+
+* test(tmux): move VT capability helper out of exports
+
+* test(tui): simplify VT arm settlement markers
+
+* test(tui): isolate tmux 3.8 to the VT regression
+
+- Keep the packaged tmux for the rest of the E2E lane.
+- Disable the clipboard observer in the fixture so pane_pipe measures VT.
+- Document the preview fallback when native access is unavailable.
+
+* test(tui): isolate VT arm test hooks
+
+* test(tui):
+
+**File**: `.github/workflows/tests.yml` (modified, +22/-1)
+```diff
+@@ -154,7 +154,28 @@ jobs:
+         env:
+           AOE_REQUIRE_LOCAL_NETWORK_TESTS: '1'
+           E2E_THREADS: ${{ (github.event.pull_request.head.repo.fork || vars.RUNS_ON_DISABLED == 'true') && '3' || '6' }}
+-        run: cargo test --features web,e2e-tests --test e2e -- --test-threads="$E2E_THREADS"
++        run: |
++          cargo test --features web,e2e-tests --test e2e -- \
++            --test-threads="$E2E_THREADS" --skip live_vt_revocation_e2e::stale_pending_vt_arm_is_fenced_after_disconnect
++      - name: Install tmux 3.8 for VT revocation
++        if: matrix.leg == 'web-e2e'
++        run: |
++          sudo apt-get install -y build-essential bison libevent-dev libncurses-dev pkg-config
++          cd "$RUNNER_TEMP"
++          curl -fsSLO https://github.com/tmux/tmux/releases/download/3.8/tmux-3.8.tar.gz
++          echo 'e79c699c7e949dccd0a4a125e17b8d1261e311b16979dbc8eb34542f3966d82e  tmux-3.8.tar.gz' | sha256sum -c -
++          tar -xzf tmux-3.8.tar.gz
++          cd tmux-3.8
++          ./configure --prefix="$RUNNER_TEMP/tmux-vt"
++          make -j2
++          make install
++      - name: Test VT revocation with tmux 3.8
++        if: matrix.leg == 'web-e2e'
++        run: |
++          export PATH="$RUNNER_TEMP/tmux-vt/bin:$PATH"
++          test "$(tmux -V)" = 'tmux 3.8'
++          cargo test --features web,e2e-tests --test e2e -- \
++            live_vt_revocation_e2e::stale_pending_vt_arm_is_fenced_after_disconnect --exact
+       # Run Web-only regressions omitted by core-rest. Keep e2e-tests to reuse
+       # this leg's artifacts, and filter library tests instead of rerunning
+       # the full suite.
+```
+
+**File**: `docs/guides/live-mode.md` (modified, +6/-0)
+```diff
+@@ -67,6 +67,12 @@ The channel needs tmux 3.4 or newer. A pane that cannot arm one, a grid that cou
+ 
+ To rule the transport in or out while troubleshooting, toggle **Live terminal stream** under Settings (Tmux tab, Advanced) or set `[tmux] vt_live = false`. The TUI applies a change on its next capture cycle; web connections pick it up when they reconnect.
+ 
++Without native access, the TUI agent preview falls back to `capture-pane` and
++does not re-arm pane input. This also applies to output-only VT channels on
++tmux 3.4 through 3.7. After a disconnect, press `r` to reconnect. If the Daemon
++grants native access again, the TUI can arm a fresh channel. It never resumes
++a pending arm from the old connection.
++
+ ## Configuration
+ 
+ Both chords are editable under Settings (Interaction) and in `config.toml`:
+```
+
+**File**: `src/tmux/mod.rs` (modified, +14/-0)
+```diff
+@@ -34,6 +34,20 @@ pub use utils::{attach_return_hint, first_pane_id, tmux_prefix_display};
+ 
+ pub(crate) use session_kind::{append_session_kind_args, SessionKind};
+ 
++#[doc(hidden)]
++#[cfg(feature = "e2e-tests")]
++pub fn tmux_pipe_input_version_supported(version: &str) -> bool {
++    #[cfg(unix)]
++    {
++        vt::parse_tmux_pipe_input_support(version) == Some(true)
++    }
++    #[cfg(not(unix))]
++    {
++        let _ = version;
++        false
++    }
++}
++
+ #[cfg(any(test, debug_assertions))]
+ #[doc(hidden)]
+ pub mod test_support {
+```
+
+**File**: `src/tmux/vt.rs` (modified, +11/-9)
+```diff
+@@ -1821,7 +1821,7 @@ fn parse_tmux_pipe_support(version: &str) -> Option<bool> {
+     parse_tmux_version(version).map(|v| v >= (3, 4))
+ }
+ 
+-fn parse_tmux_pipe_input_support(version: &str) -> Option<bool> {
++pub(super) fn parse_tmux_pipe_input_support(version: &str) -> Option<bool> {
+     parse_tmux_version(version).map(|v| v >= (3, 8))
+ }
+ 
+@@ -2662,14 +2662,12 @@ impl VtChannel {
+         session: &str,
+         deadline: &crate::tmux::TmuxCommandDeadline,
+     ) -> Result<Arc<VtChannel>, VtUnavailable> {
+-        Self::arm(session, deadline).map(|channel| {
+-            let channel = Arc::new(channel);
+-            REGISTRY
+-                .lock()
+-                .unwrap()
+-                .insert(session.to_string(), Arc::downgrade(&channel));
+-            channel
+-        })
++        let channel = Arc::new(Self::arm(session, deadline)?);
++        REGISTRY
++            .lock()
++            .unwrap()
++            .insert(session.to_string(), Arc::downgrade(&channel));
++        Ok(channel)
+     }
+ 
+     fn arm(name: &str, deadline: &crate::tmux::TmuxCommandDeadline) -> Result<Self, VtUnavailable> {
+@@ -3405,6 +3403,10 @@ impl VtChannel {
+     pub(crate) fn lifecycle(&self) -> VtLifecycle {
+         VtLifecycle::load(&self.lifecycle)
+     }
++    #[cfg(feature = "e2e-tests")]
++    pub(crate) fn e2e_arm_result(&self) -> (bool, &str) {
++        (self.input, &self.owner_id)
++    }
+ 
+     /// Take the newest OSC 52 clipboard write the pane has emitted since the
+     /// last call, if any. Consuming and single-slot (a newer copy overwrites
+```
+
+**File**: `src/tui/home/live_send.rs` (modified, +171/-37)
+```diff
+@@ -42,6 +42,8 @@ static LIVE_SEND_WORKER_COUNTER: std::sync::atomic::AtomicU64 =
+ #[cfg(test)]
+ static LIVE_CAPTURE_WORKER_TEST_COUNTER: std::sync::atomic::AtomicU64 =
+     std::sync::atomic::AtomicU64::new(0);
++#[cfg(all(unix, feature = "e2e-tests"))]
++mod vt_arm_test_support;
+ 
+ /// Default exit chord set: `C-q` alone, which works on mobile and restrictive SSH
+ /// clients, is reachable on every shipped keyboard layout, and reads as "quit". Users who
+@@ -831,6 +833,7 @@ fn channel_arm_due(
+ #[cfg(unix)]
+ struct PendingArm<T> {
+     generation: u64,
++    authority: Option<crate::tui::session_feed::NativeInputLease>,
+     result: std::sync::mpsc::Receiver<Option<std::sync::Arc<T>>>,
+ }
+ 
+@@ -840,18 +843,26 @@ impl<T: Send + Sync + 'static> PendingArm<T> {
+         name: String,
+         generation: u64,
+         nudge: CaptureWake,
+-        arm: impl FnOnce(&str, &crate::tmux::TmuxCommandDeadline) -> Option<std::sync::Arc<T>>
+-            + Send
+-            + 'static,
++        authority: Option<crate::tui::session_feed::NativeInputLease>,
++        arm: impl FnOnce(&str) -> Option<std::sync::Arc<T>> + Send + 'static,
+     ) -> Self {
+         let (sender, result) = std::sync::mpsc::channel();
++        #[cfg(feature = "e2e-tests")]
++        let native_arm = authority.is_some();
+         std::thread::spawn(move || {
+-            let deadline = crate::tmux::TmuxCommandDeadline::new();
+             // A send to a stopped worker fails and drops the channel here.
+-            let _ = sender.send(arm(&name, &deadline));
++            let _undelivered = sender.send(arm(&name)).is_err();
++            #[cfg(feature = "e2e-tests")]
++            if native_arm && _undelivered {
++                vt_arm_test_support::settled();
++            }
+             signal_capture_wake(&nudge);
+         });
+-        Self { generation, result }
++        Self {
++            generation,
++            authority,
++            result,
++        }
+     }
+ 
+     /// The channel a finished arm produced for `generation`. `None` while the arm is
+@@ -860,14 +871,22 @@ impl<T: Send + Sync + 'static> PendingArm<T> {
+         pending: &mut Option<Self>,
+         generation: u64,
+         stale: &mut Vec<std::sync::Arc<T>>,
+-    ) -> Option<std::sync::Arc<T>> {
++    ) -> Option<(
++        std::sync::Arc<T>,
++        Option<crate::tui::session_feed::NativeInputLease>,
++    )> {
+         let done = match pending.as_ref()?.result.try_recv() {
+             Ok(done) => done,
+             Err(std::sync::mpsc::TryRecvError::Empty) => return None,
+             Err(std::sync::mpsc::TryRecvError::Disconnected) => None,
+         };
+-        if pending.take().is_some_and(|p| p.generation == generation) {
+-            done
++        let pending = pending.take().expect("completed arm must still be pending");
++        let authorized = pending
++            .authority
++            .as_ref()
++            .is_none_or(crate::tui::session_feed::NativeInputLease::is_valid);
++        if pending.generation == generation && authorized {
++            done.map(|channel| (channel, pending.authority))
+         } else {
+             stale.extend(done);
+             None
+@@ -1014,6 +1033,9 @@ pub(in crate::tui) struct LiveCaptureWorker {
+     /// the render reconcile at spawn and on config refresh, and read each cycle, so
+     /// toggling off tears down an armed channel and falls back in place.
+     vt_enabled: std::sync::Arc<std::sync::atomic::AtomicBool>,
++    /// Native runtime grant captured for the next VT arm. Existing and queued channels
++    /// revalidate the same generation before they can install pane input.
++    vt_lease: std::sync::Arc<std::sync::Mutex<Option<crate::tui::session_feed::NativeInputLease>>>,
+     /// Whether the raw OSC 52 observer may run when terminal rendering uses capture-pane.
+     /// Mirrors the Clipboard Pass-through setting, so disabling it closes the second
+     /// pipe-pane connection.
+@@ -1272,6 +1294,7 @@ impl LiveCaptureWorker {
+         // Spawned enabled; the render reconcile pushes the real `[tmux] vt_live` value
+         // right after spawn and on every config refresh, so the worker never reads config.
+         let vt_enabled = Arc::new(AtomicBool::new(true));
++        let vt_lease = Arc::new(Mutex::new(None));
+         // Start disabled until the render reconcile publishes the Clipboard Pass-through
+         // setting, so a new worker never runs an observer before it is configured.
+         let clipboard_capture_enabled = Arc::new(AtomicBool::new(false));
+@@ -1290,6 +1313,8 @@ impl LiveCaptureWorker {
+         #[cfg(unix)]
+         let vt_enabled_cell = vt_enabled.clone();
+         #[cfg(unix)]
++        let vt_lease_cell = vt_lease.clone();
++        #[cfg(unix)]
+         let clipboard_capture_enabled_cell = clipboard_capture_enabled.clone();
+         let thread = std::thread::spawn(move || {
+             let mut last_target = String::new();
+@@ -1318,6 +1343,10 @@ impl LiveCaptureWorker {
+             // pane that cannot arm a channe
+```
+
+**File**: `src/tui/home/live_send/vt_arm_test_support.rs` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++use std::path::{Path, PathBuf};
++use std::sync::atomic::{AtomicU64, Ordering};
++use std::time::{Duration, Instant};
++
++use crate::tmux::vt::VtChannel;
++
++static ARM_COUNTER: AtomicU64 = AtomicU64::new(0);
++
++fn gate() -> Option<PathBuf> {
++    let runtime_state = PathBuf::from(std::env::var_os("AOE_E2E_RUNTIME_STATE")?);
++    let gate = runtime_state.parent()?.join("vt-arm-gate");
++    gate.is_dir().then_some(gate)
++}
++
++fn publish(gate: &Path, name: &str, value: impl AsRef<[u8]>) -> Option<()> {
++    let tmp = gate.join(format!(".{name}.tmp"));
++    std::fs::write(&tmp, value).ok()?;
++    std::fs::rename(tmp, gate.join(name)).ok()
++}
++
++pub(super) fn hold(name: &str) -> Option<(PathBuf, u64)> {
++    let gate = gate()?;
++    let attempt = ARM_COUNTER.fetch_add(1, Ordering::Relaxed) + 1;
++    publish(&gate, &format!("attempt-{attempt}-target"), name)?;
++    if attempt == 1 {
++        publish(&gate, "attempt-1-held", b"held")?;
++        let release = gate.join("attempt-1-release");
++        let deadline = Instant::now() + Duration::from_secs(30);
++        while !release.exists() {
++            if Instant::now() >= deadline {
++                return None;
++            }
++            std::thread::sleep(Duration::from_millis(10));
++        }
++    }
++    Some((gate, attempt))
++}
++
++pub(super) fn report(observation: Option<(PathBuf, u64)>, channel: Option<&VtChannel>) {
++    let Some((gate, attempt)) = observation else {
++        return;
++    };
++    let result = channel.map_or_else(
++        || "none".to_string(),
++        |channel| {
++            let (input, owner) = channel.e2e_arm_result();
++            format!("{} {owner}", if input { "input" } else { "output" })
++        },
++    );
++    let _ = publish(&gate, &format!("attempt-{attempt}-result"), result);
++}
++
++pub(super) fn settled() {
++    if let Some(gate) = gate() {
++        let attempt = ARM_COUNTER.load(Ordering::Relaxed);
++        let _ = publish(&gate, &format!("attempt-{attempt}-settled"), b"");
++    }
++}
++
++pub(super) fn adopted(channel: &VtChannel) {
++    if let Some(gate) = gate() {
++        let (_, owner) = channel.e2e_arm_result();
++        let _ = publish(&gate, "adopted-owner", owner);
++    }
++}
+```
+
+**File**: `src/tui/home/live_send_prep.rs` (modified, +3/-3)
+```diff
+@@ -190,9 +190,9 @@ impl HomeView {
+         // render), but it is already running whenever a session was previewed before entry;
+         // spawning now closes the rare cold gap.
+         if self.preview_capture_worker.is_none() {
+-            self.preview_capture_worker = Some(live_send::LiveCaptureWorker::spawn(
+-                self.preview_wake.clone(),
+-            ));
++            let worker = live_send::LiveCaptureWorker::spawn(self.preview_wake.clone());
++            worker.set_native_input_lease(self.session_feed.native_input_lease());
++            self.preview_capture_worker = Some(worker);
+         }
+         // Nudge the capture worker after each dispatched batch so typed echo is captured
+         // immediately rather than a full fast-cadence cycle later.
+```
+
+**File**: `src/tui/home/render.rs` (modified, +3/-0)
+```diff
+@@ -2757,6 +2757,9 @@ impl HomeView {
+             worker.set_clipboard_capture_enabled(self.agent_clipboard_forward);
+             self.preview_capture_worker = Some(worker);
+         }
++        if let Some(worker) = self.preview_capture_worker.as_ref() {
++            worker.set_native_input_lease(self.session_feed.native_input_lease());
++        }
+         if self.preview_capture_target != desired {
+             if let Some(worker) = self.preview_capture_worker.as_ref() {
+                 worker.set_target(desired.clone().unwrap_or_default());
+```
+
+---
+
+### Incident Patch 3: `05494489` (2026-11-30)
+**Commit Message**: fix(tui): keep the composed text when a send is refused before delivery (#6245)
+
+Submitting the send dialog closes it, and a refusal before the keys were
+typed showed "Send Failed" and dropped the text, so the sender typed it
+again. Route those refusals through refuse_send, as #6016 does for
+deliver_to_live_pane's, so dismissing the refusal reopens the dialog for
+the same session with the same text:
+
+- finish_send: an archived or trashed row, a row that disappeared (the
+  dialog is labelled with the session id, the only name left), and a
+  failed lock_for_input.
+- prepare_send_target at submit: its local refusal, such as for a
+  trashed row. The caller only clears the revive toast.
+- take_native_attachment: the Daemon's refusal of the pane preparation,
+  which is how a send or retry to an archived row is refused.
+
+refuse_send now sizes its dialog to the refusal, as the preparation
+error arm did, since a refusal can carry a Daemon or tmux error.
+
+a_refused_send_keeps_its_text is now a table over the delivery refusal
+and these five.
+
+Fixes #6087
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/tui/app.rs` (modified, +2/-5)
+```diff
+@@ -3268,15 +3268,12 @@ impl App {
+                 // Boot the pane at the size it will be shown at, so entering
+                 // live send does not immediately reflow it.
+                 let boot_size = self.home.live_send_boot_size();
+-                if let Err(error) = self
++                if self
+                     .home
+                     .prepare_send_target(&id, target, message, boot_size)
++                    .is_err()
+                 {
+                     self.update_status = None;
+-                    self.home.info_dialog = Some(crate::tui::dialogs::InfoDialog::new(
+-                        "Send Failed",
+-                        &error.to_string(),
+-                    ));
+                 }
+             }
+             Action::EnterLiveSend(id) => {
+```
+
+**File**: `src/tui/home/panes.rs` (modified, +18/-4)
+```diff
+@@ -234,7 +234,8 @@ impl HomeView {
+         self.prepare_native_attachment(id, pane, size, PaneIntent::LiveSend(target))
+     }
+ 
+-    /// Prepare the pane a message is addressed to and remember the delivery.
++    /// Prepare the pane a message is addressed to and remember the delivery. A refusal is shown
++    /// as a refused send, so the dialog reopens with the text.
+     pub(in crate::tui) fn prepare_send_target(
+         &mut self,
+         id: &str,
+@@ -243,7 +244,16 @@ impl HomeView {
+         size: Option<(u16, u16)>,
+     ) -> anyhow::Result<()> {
+         let pane = NativePane::for_live_send(&target);
+-        self.prepare_native_attachment(id, pane, size, PaneIntent::Send { message, target })
++        let intent = PaneIntent::Send {
++            message: message.clone(),
++            target: target.clone(),
++        };
++        let Err(error) = self.prepare_native_attachment(id, pane, size, intent) else {
++            return Ok(());
++        };
++        let title = self.send_title(id);
++        self.refuse_send(id, target, &title, &message, &error.to_string());
++        Err(error)
+     }
+ 
+     pub(super) fn cancel_native_attachment(&mut self) {
+@@ -304,11 +314,15 @@ impl HomeView {
+             Err(_) => "Runtime preparation interrupted".into(),
+         };
+         pending.preparation.lease.cancel_continuation();
+-        let title = match &pending.intent {
++        let title = match pending.intent {
+             PaneIntent::Preview => "Tool preview failed",
+             PaneIntent::Attach => "Attachment failed",
+             PaneIntent::LiveSend(_) => "Live send failed",
+-            PaneIntent::Send { .. } => "Send Failed",
++            PaneIntent::Send { message, target } => {
++                let title = self.send_title(&pending.id);
++                self.refuse_send(&pending.id, target, &title, &message, &error);
++                return None;
++            }
+         };
+         self.info_dialog = Some(InfoDialog::sized_to_fit(title, &error));
+         None
+```
+
+**File**: `src/tui/home/send.rs` (modified, +20/-7)
+```diff
+@@ -77,7 +77,14 @@ impl HomeView {
+         )
+     }
+ 
+-    /// Shows why a send was refused at delivery, keeping its text for the dialog that reopens.
++    /// The name a reopened send dialog shows: the row's title, or the id once the row is gone.
++    pub(super) fn send_title(&self, session_id: &str) -> String {
++        self.get_instance(session_id)
++            .map_or_else(|| session_id.to_owned(), |inst| inst.title.clone())
++    }
++
++    /// Shows why a send was refused before or at delivery, keeping its text for the dialog that
++    /// reopens.
+     pub(super) fn refuse_send(
+         &mut self,
+         session_id: &str,
+@@ -86,7 +93,7 @@ impl HomeView {
+         message: &str,
+         refusal: &str,
+     ) {
+-        self.info_dialog = Some(InfoDialog::new("Send Failed", refusal));
++        self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", refusal));
+         self.refused_send = Some((
+             session_id.to_owned(),
+             target,
+@@ -133,15 +140,20 @@ impl HomeView {
+         // reads is the runtime's committed snapshot.
+         if matches!(target, live_send::LiveSendTarget::Agent) {
+             if let Some(blocked) = self.start_blocked(session_id) {
+-                self.info_dialog = Some(InfoDialog::new("Send Failed", &blocked.to_string()));
++                let title = self.send_title(session_id);
++                self.refuse_send(session_id, target, &title, message, &blocked.to_string());
+                 return;
+             }
+         }
+         let Some(inst) = self.get_instance(session_id).cloned() else {
+-            self.info_dialog = Some(InfoDialog::new(
+-                "Send Failed",
++            let title = self.send_title(session_id);
++            self.refuse_send(
++                session_id,
++                target,
++                &title,
++                message,
+                 "Session disappeared before the message could be sent.",
+-            ));
++            );
+             return;
+         };
+         // The receipt named the pane the daemon confirmed, so nothing is
+@@ -161,7 +173,8 @@ impl HomeView {
+             live_send::LiveSendTarget::Agent => match inst.lock_for_input() {
+                 Ok(lock) => Some(lock),
+                 Err(e) => {
+-                    self.info_dialog = Some(InfoDialog::new("Send Failed", &e.to_string()));
++                    let target = live_send::LiveSendTarget::Agent;
++                    self.refuse_send(session_id, target, &inst.title, message, &e.to_string());
+                     return;
+                 }
+             },
+```
+
+**File**: `src/tui/home/tests/live_send_mode.rs` (modified, +127/-29)
+```diff
+@@ -1468,37 +1468,135 @@ fn tab_on_a_structured_row_dismisses_the_system_health_panel() {
+     );
+ }
+ 
+-/// A send refused at delivery, such as for a person's draft, keeps its text: once the refusal
+-/// is dismissed, the send dialog reopens for the same session with that text.
++/// A send refused before or at delivery keeps its text: once the refusal is dismissed, the send
++/// dialog reopens for the same session with that text, and Enter sends it again.
+ #[test]
+ #[serial]
+ fn a_refused_send_keeps_its_text() {
+-    let mut env = create_test_env_empty();
+-    let inst = Instance::new("session-one", "/tmp/test");
+-    let id = inst.id.clone();
+-    env.view.add_instance(inst);
+-    env.view.refuse_send(
+-        &id,
+-        crate::tui::home::live_send::LiveSendTarget::Agent,
+-        "session-one",
+-        "hello",
+-        "The agent's input box holds text someone typed",
+-    );
+-    assert!(env.view.info_dialog.is_some(), "the refusal shows");
+-    assert!(
+-        env.view.send_message_dialog.is_none(),
+-        "the send dialog waits under the refusal"
+-    );
++    use crate::tui::home::live_send::LiveSendTarget;
++    #[derive(Clone, Copy)]
++    enum Refused {
++        /// `deliver_to_live_pane` refused, such as for a person's draft.
++        AtDelivery,
++        /// The row is archived when the receipt arrives.
++        StartBlocked,
++        /// The row is gone when the receipt arrives.
++        SessionGone,
++        /// The stored row is gone, so the input lock refuses.
++        InputLock,
++        /// The pane preparation at submit refuses a trashed row.
++        Prepare,
++        /// The Daemon refuses the agent preparation for an archived row.
++        Daemon,
++    }
++    for (case, refused, refusal) in [
++        (
++            "at-delivery",
++            Refused::AtDelivery,
++            "The agent's input box holds text someone typed",
++        ),
++        (
++            "start-blocked",
++            Refused::StartBlocked,
++            &*crate::session::StartBlocked::Archived.to_string(),
++        ),
++        (
++            "session-gone",
++            Refused::SessionGone,
++            "Session disappeared before the message could be sent.",
++        ),
++        ("input-lock", Refused::InputLock, "session no longer exists"),
++        ("prepare", Refused::Prepare, "Trash sessions are read-only"),
++        (
++            "daemon",
++            Refused::Daemon,
++            &*crate::session::StartBlocked::Archived.to_string(),
++        ),
++    ] {
++        // The Daemon's refusal needs a stored row its snapshot can carry.
++        let mut env = match refused {
++            Refused::Daemon => create_test_env_with_sessions(1),
++            _ => create_test_env_empty(),
++        };
++        // Keeps the command channel open, so native interaction is available.
++        let mut native = env.view.session_feed.engagement_native_driver_for_test();
++        let mut inst = Instance::new("session-one", "/tmp/test");
++        let id = match refused {
++            Refused::Daemon => env.view.instance_at(0).id.clone(),
++            _ => inst.id.clone(),
++        };
++        match refused {
++            Refused::StartBlocked => inst.archived_at = Some(crate::time::Timestamp::now()),
++            Refused::Prepare => inst.trashed_at = Some(crate::time::Timestamp::now()),
++            _ => {}
++        }
++        if !matches!(refused, Refused::SessionGone | Refused::Daemon) {
++            env.view.add_instance(inst);
++        }
++        let lease = crate::tui::session_feed::NativeLease::valid_for_test();
++        match refused {
++            Refused::AtDelivery => {
++                env.view
++                    .refuse_send(&id, LiveSendTarget::Agent, "session-one", "hello", refusal)
++            }
++            Refused::Prepare => {
++                let prepared =
++                    env.view
++                        .prepare_send_target(&id, LiveSendTarget::Agent, "hello".into(), None);
++                assert!(prepared.is_err(), "{case}: prepared");
++            }
++            Refused::Daemon => {
++                // Expanded, so the archived row can be selected.
++                env.view.archived_section_collapsed = false;
++                let snapshot = super::session_feed_tests::archived_daemon_snapshot(&env.view, &id);
++                env.view.session_feed.publish_for_test(snapshot);
++                env.view.apply_session_feed();
++                assert!(env
++                    .view
++                    .get_instance(&id)
++                    .is_some_and(|row| row.is_archived()));
++                env.view.select_session_by_id(&id);
++                env.view
++                    .prepare_send_target(&id, LiveSendTarget::Agent, "hello".into(), None)
++                    .expect("an archived row passes the local checks");
++                assert!(env.view.info_dialog.is_none(), "{case}: refused locally");
++                let target = crate::daemon::TerminalTarget {
++                    tmux_sessio
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6253** (2026-11-29): docs(agents): reviewers check open issues for design direction (@athal7)
-- **PR #6249** (2026-11-29): feat(core): conditional diff base write with a per-target generation (@Seluj78)
-- **PR #6242** (2026-11-29): feat(web): j/k and a focus frame for keyboard session switching (@Seluj78)
-- **PR #6237** (2026-11-29): docs: use cargo nextest run as the local test command (#5798) (@Seluj78)
-- **PR #6236** (2026-11-29): test(server): make the tailscale probe timeout tests load-independent (@njbrake)
-- **PR #6233** (2026-11-29): fix(containers): gate launch_stop test helpers to Linux (@njbrake)
+- **PR #6324** (2026-11-30): test(server): reach the profile race checkpoints with a deadline (@klubrake)
+- **PR #6313** (2026-11-30): fix(web): give each coverage-matrix surface its own id, and reject repeats (@klubrake)
+- **PR #6309** (2026-11-30): fix(daemon): recapture the pane after a status rule install (#6228) (@Seluj78)
+- **PR #6304** (2026-11-30): feat(serve): watch the --tailnet route and flag Funnel-on or route-lost (@Seluj78)
+- **PR #6303** (2026-11-30): fix(tui): offer the link's prompt when a first prompt is not delivered (@athal7)
+- **PR #6300** (2026-11-30): feat(tui): show a status glyph on each suggested session (@athal7)
 
 ---
 
@@ -2915,94 +2885,35 @@ gives up after the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. daemon): recognize renamed release binary, report socket overflow
+## X. server): hold the profile namespace through settings saves
 
 **RULE**:
-When implementing operations in `src/cli/serve.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/plugin/host.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `06ea9f35`: daemon): recognize renamed release binary, report socket overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af4d3dec`: server): hold the profile namespace through settings saves. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/serve.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/plugin/host.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// NUL-separated when the source is `/proc/<pid>/cmdline`, otherwise `ps` output,
-/// which joins argv with spaces.
-fn split_argv(command: &[u8]) -> Vec<&[u8]> {
-    let nul_delimited = command.contains(&0);
-    command
-        .split(|byte| {
-            if nul_delimited {
-                *byte == 0
-            } else {
-                byte.is_ascii_whitespace()
-            }
-        })
-        .filter(|arg| !arg.is_empty())
-        .collect()
-}
-/// Index of the `serve` subcommand once the top-level globals are skipped.
-fn serve_subcommand_index(args: &[&[u8]]) -> Option<usize> {
-                    return None;
-            b"serve" => return Some(index),
-            _ => return None,
-    None
-}
+    #[cfg(test)]
+    pub(crate) fn settings_revision_for_test(&self) -> u64 {
+        self.api.settings_revision()
+    }
 
-fn command_is_aoe_serve(command: &[u8]) -> bool {
-    let args = split_argv(command);
-    let Some(executable) = args.first() else {
-        return false;
-    };
-    let basename = executable
-        .rsplit(|byte| *byte == b'/')
-        .next()
-        .unwrap_or(executable);
-    matches!(basename, b"aoe" | b"agent-of-empires") && serve_subcommand_index(&args).is_some()
-}
-
-/// Whether `args` is `<any executable> [globals] serve --daemon-child`, the argv
-/// `daemon_child_args` always em
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn command_is_aoe_serve(command: &[u8]) -> bool {
-    let args: Vec<&[u8]> = if command.contains(&0) {
-        command
-            .split(|byte| *byte == 0)
-            .filter(|arg| !arg.is_empty())
-            .collect()
-    } else {
-        command
-            .split(|byte| byte.is_ascii_whitespace())
-            .filter(|arg| !arg.is_empty())
-            .collect()
-    };
-    let Some(executable) = args.first() else {
-        return false;
-    };
-    let basename = executable
-        .rsplit(|byte| *byte == b'/')
-        .next()
-        .unwrap_or(executable);
-    if !matches!(basename, b"aoe" | b"agent-of-empires") {
-        return false;
-    }
-                    return false;
-            b"serve" => return true,
-            _ => return false,
-    false
-            Ok(_) => DaemonProcessIdentity::Foreign,
-        Ok(Some(out)) if command_mentions_
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `06ea9f35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af4d3dec` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

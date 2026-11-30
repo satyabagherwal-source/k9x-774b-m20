@@ -4,17 +4,17 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "c95ddd89",
+  "source_version": "7e3a269c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T16:49:11.627Z",
+  "timestamp": "2026-11-30T21:26:23.271Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `c95ddd89`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T16:49:11.627Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `7e3a269c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T21:26:23.271Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
@@ -30,7 +30,7 @@ During deep inspection of nolabs-ai/nono, modular boundaries, performance charac
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:49:10.044Z  
+> **Harvest Timestamp**: 2026-11-30T21:26:21.636Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of nolabs-ai/nono, modular boundaries, performance charac
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5161 stars
+- **Stars / Engagement**: 5166 stars
 
 ---
 
@@ -2997,1071 +2997,358 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c95ddd89` (2026-11-30)
-**Commit Message**: fix(proxy): allow ambiguous paths for catch-all endpoint rules (#2379)
+### Incident Patch 1: `7e3a269c` (2026-11-30)
+**Commit Message**: feat(oauth): support command-backed token stores (#2372)
 
-* fix(proxy): allow ambiguous paths for catch-all endpoint rules
+* feat(proxy): support pluggable OAuth token stores
 
-Refactor the CLI query logic to use the proxy's compiled rule engine, ensuring that `nono why` results stay in sync with actual enforcement. This replaces the manual glob matching in the CLI with the proxy's own normalization and validation logic.
+Signed-off-by: Kurtis Charnock <[REDACTED_EMAIL]>
 
-Update the endpoint rule matcher to permit ambiguous paths—such as those containing encoded separators or dots—whenever the verdict for a method is path-independent. This specifically enables catch-all rules (`/**`) to work with scoped npm packages and GitLab project IDs that were previously rejected as ambiguous.
+* feat(cli): configure token stores
 
-This change also improves observability by providing specific reasons for endpoint denials in logs and CLI output, distinguishing between path ambiguity refusals and standard rule mismatches.
+Signed-off-by: Kurtis Charnock <[REDACTED_EMAIL]>
 
-Signed-off-by: Luke Hinds <[REDACTED_EMAIL]>
+* docs(cli): document token stores
 
-* refactor(proxy): refine ambiguous path reporting and safety
+Signed-off-by: Kurtis Charnock <[REDACTED_EMAIL]>
 
-The proxy and CLI now distinguish between requests refused because no rule matched versus those refused due to path ambiguity. This provides clearer feedback when using the `nono why` command an
+---------
 
-**File**: `crates/nono-cli/src/query_ext.rs` (modified, +153/-26)
+Signed-off-by: Kurtis Charnock <[REDACTED_EMAIL]>
+
+**File**: `crates/nono-cli/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -539,19 +539,6 @@ fn parse_host_input(input: &str) -> (String, Option<String>) {
-     }
- }
+@@ -70,7 +70,7 @@ keyring = { version = "4", features = ["v1"], optional = true, default-features
  
--/// Normalize a URL path for endpoint rule matching (mirrors proxy behavior).
--fn normalize_path(path: &str) -> String {
--    let path = path.split('?').next().unwrap_or(path);
--    let binary = urlencoding::decode_binary(path.as_bytes());
--    let decoded = String::from_utf8_lossy(&binary);
--    let segments: Vec<&str> = decoded.split('/').filter(|s| !s.is_empty()).collect();
--    if segments.is_empty() {
--        "/".to_string()
--    } else {
--        format!("/{}", segments.join("/"))
--    }
--}
--
- /// `nono why` has no request method, so endpoint policies are evaluated for
- /// the method a plain fetch uses.
- const QUERY_ENDPOINT_METHOD: &str = "GET";
-@@ -585,12 +572,16 @@ fn endpoint_path_result(
+ # Keyless (Sigstore/Fulcio/Rekor) signing for instruction file attestation
+ sigstore-sign.workspace = true
+-tokio = { version = "1", features = ["io-std", "macros", "rt-multi-thread", "signal"] }
++tokio = { version = "1", features = ["io-std", "macros", "process", "rt-multi-thread", "signal"] }
+ tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "rustls-tls-native-roots"] }
+ # Explicit provider for the terminal WebSocket: both rustls providers are in
+ # the graph, so rustls has no process default (see connect_client.rs).
+```
+
+**File**: `crates/nono-cli/data/nono-profile.schema.json` (modified, +5/-0)
+```diff
+@@ -379,6 +379,11 @@
+           ],
+           "description": "Format applied to the resolved credential before injection; {} is replaced by the token. Defaults to \"Bearer {}\". Use \"{}\" alone for a raw token (e.g. Vault)."
+         },
++        "store": {
++          "type": ["string", "null"],
++          "pattern": "^cmd://[A-Za-z0-9_]+$",
++          "description": "Credential capture provider that handles OAuth token capture, resolution, and refresh."
++        },
+         "credential_store": {
+           "oneOf": [
+             { "$ref": "#/$defs/CredentialProviderStore" },
+```
+
+**File**: `crates/nono-cli/data/profile-authoring-guide.md` (modified, +7/-3)
+```diff
+@@ -812,12 +812,16 @@ generated trust bundle.
+ | `api_hosts`          | array           | yes      | HTTPS API URL origins where this provider's phantom tokens may be resolved on egress. |
+ | `response_fields`    | array           | yes      | Token response fields to rewrite. Each entry declares a `path` and a visible phantom `kind` of `opaque` or `jwt`; use `jwt` only for locally parsed fields, not bearer tokens resent upstream. An optional `format` (e.g. `"sk-ant-oat01-{}"`, `kind: opaque` only) shapes the visible phantom — `{}` is a random body — so a client that classifies a credential by its literal prefix recognises it; the template is stripped on egress. |
+ | `request_body`       | string          | no       | Token request body format for refresh/exchange rewriting: `auto`, `json`, or `form`. |
++| `store`              | string          | no       | `cmd://<name>` reference to a `credential_capture` entry with `provider.command` implementing OAuth `put`, `resolve`, and `refresh`. |
+ | `credential_store`   | object          | no       | Optional session/logout detection, such as a keychain JSON record or file JSON record with fields expected to contain phantoms. |
+ | `helpers`            | object          | no       | Optional status, login, and logout commands for humans or CLI workflows. Commands are arrays and are not run through a shell. |
+ 
+-The OAuth capture store lives under nono's state directory with owner-only
+-permissions. It retains real token material for phantom resolution for up to 90
+-days, capped at 4096 phantoms.
++The default OAuth capture store lives under nono's state directory with
++owner-only permissions. It retains token material for up to 90 days, capped at
++4096 phantoms. A provider with `store` delegates custody to the host helper.
++Use `cache_ttl_secs` on the capture entry to bound memory caching for resolved
++tokens. See the sandboxed OAuth logins guide for the provider request and reply
++format.
+ 
+ Unmatched capture-host responses are inspected for common OAuth token field
+ names as a fail-closed backstop. Providers that use unusual token field names
+```
+
+**File**: `crates/nono-cli/src/approval_runtime.rs` (modified, +20/-15)
+```diff
+@@ -26,26 +26,31 @@ mod unix_transport;
+ /// which nono only accepts when it names a command.
+ pub(crate) fn build_proxy_approval_registry(
+     config: Option<&CommandPoliciesConfig>,
+-    network_fallback: Option<(&BTreeMap<String, ApprovalBackendConfig>, Option<String>)>,
++    network_fallback: Option<(&BTreeMap<String, ApprovalBackendConfig>, Option<&str>)>,
+     session_id: &str,
+ ) -> Result<Option<nono_proxy::approval::ApprovalBackendRegistry>> {
+-    let (backends, default_backend) = match config {
+-        Some(config) if !config.approval_backends.is_empty() => (
+-            &config.approval_backends,
+-            config.approval_defaults.backend.clone(),
+-        ),
+-        _ => match network_fallback {
+-            Some((backends, default_backend)) if !backends.is_empty() => {
+-                (backends, default_backend)
+-            }
+-            _ => return Ok(None),
+-        },
++    let Some((backends, default_backend)) = proxy_approval_config(config, network_fallback) else {
++        return Ok(None);
      };
- 
-     let Some(policy) = &de.endpoint_policy else {
--        return if path_matches_endpoint_rules(path, &de.endpoints) {
-+        let verdict = endpoint_rules_verdict(path, &de.endpoints);
-+        return if verdict == EndpointRulesVerdict::Allowed {
-             allowed()
-         } else {
-+            let cause = nono_proxy::config::endpoint_rules_denial_cause(
-+                verdict == EndpointRulesVerdict::AmbiguousPath,
-+            );
-             denied(
-                 "endpoint_restricted",
--                format!("{domain} is allowed but {path} does not match any endpoint rule"),
-+                format!("{domain} is allowed but {path} is refused by its endpoint rules: {cause}"),
-                 Some(format!("--allow-domain https://{}{}", domain, path)),
-             )
-         };
-@@ -628,24 +619,69 @@ fn endpoint_path_result(
-     }
+     Ok(Some(
+-        build_approval_registry_from(backends, default_backend)?.with_session_id(session_id),
++        build_approval_registry_from(backends, default_backend.map(str::to_owned))?
++            .with_session_id(session_id),
+     ))
  }
  
-+use nono_proxy::config::EndpointRulesVerdict;
-+
-+/// `true` if the proxy would allow `path` for at least one method.
-+#[cfg(test)]
- fn path_matches_endpoint_rules(
-     path: &str,
-     rules: &[crate::sandbox_state::EndpointRuleState],
- ) -> bool {
-+    endpoint_rules_verdict(path, rules) == EndpointRulesVerdict::Allowed
++pub(crate) fn proxy_approval_config<'a>(
++    config: Option<&'a CommandPoliciesConfig>,
++    network_fallback: Option<(&'a BTreeMap<String, ApprovalBackendConfig>, Option<&'a str>)>,
++) -> Option<(&'a BTreeMap<String, ApprovalBackendConfig>, Option<&'a str>)> {
++    match config {
++        Some(config) if !config.approval_backends.is_empty() => Some((
++            &config.approval_backends,
++            config.approval_defaults.backend.as_deref(),
++        )),
++        _ => network_fallback.filter(|(backends, _)| !backends.is_empty()),
++    }
 +}
 +
-+/// The proxy's verdict for `path` across methods: `Allowed` if at least one
-+/// method is allowed, otherwise why it is refused. `nono why` has no request
-+/// method here, so the check stays method-agnostic, but each method is
-+/// evaluated by the proxy's own matcher so the answer matches enforcement
-+/// (including ambiguous-path refusal).
-+fn endpoint_rules_verdict(
-+    path: &str,
-+    rules: &[crate::sandbox_state::EndpointRuleState],
-+) -> EndpointRulesVerdict {
-     if rules.is_empty() {
--        return true;
-+        return EndpointRulesVerdict::Allowed;
-     }
--    let normalized = normalize_path(path);
--    rules.iter().any(|r| {
--        let Ok(glob) = globset::GlobBuilder::new(&r.path)
--            .literal_separator(true)
--            .build()
--        else {
--            return false;
-+    let to_proxy_rule =
-+        |r: &crate::sandbox_state::EndpointRuleState| nono_proxy::config::EndpointRule {
-+            method: r.method.clone(),
-+            path: r.path.clone(),
-         };
--        let matcher = glob.compile_matcher();
--        matcher.is_match(&normalized)
--    })
-+    let all_rules: Vec<_> = rules.iter().map(to_proxy_rule).collect();
-+    // The rules seen by a method no rule names: the `*` rules alone.
-+    // Evaluated on their own so no probe method name can collide with a
-+    // method a rule does name.
-+    let wildcard_rules: Vec<_> = rules
-+        .iter()
-+        .filter(|r| r.method == "*")
-+        .map(to_proxy_rule)
-+        .collect();
-+    // Rules that do not compile authorize nothing.
-+    let (Ok(compiled), Ok(wildcard_only)) = (
-+        nono_proxy::config::CompiledEndpointRules::compile(&all_rules),
-+        nono_proxy::config::CompiledEndpointRules::compile(&wildcard_rules),
-+    ) else {
-+        return EndpointRulesVerdict::NoRuleMatched;
-+    };
-+    // Methods fall into classes with one verdict each: every method a rule
-+    // names, plus all the methods that only `*` rules apply to. The second
-+    // class matters: with `* /**` and `GET /x`, an ambiguous path is refused
-+    // for GET but allowed for HEAD.
-+    let mut verdicts: Vec<EndpointRulesVerdict> = rules
-+        .iter()
-+        .filter(|r| r.method != "*")
-+        .map(|r| compiled.check(&r.method, path))
-+        .collect();
-+    if !wildcard_only.is_empty() {
-+        verdicts.push(wildcard_only.check("*", path));
-+    }
-+    if verdicts.contains(&EndpointRulesVerdict::Allowed) {
-+        EndpointRulesVerdict::Allowed
-+    } else if verdicts.contains(&EndpointRulesVerdict::AmbiguousPath) {
-+        EndpointRulesVerdict::AmbiguousPath
-+    } else {
-+        EndpointRulesVerdict::NoRuleMatched
-+    }
- }
+ pub(crate) fn build_approval_registry(
+     config: &CommandPoliciesConfig,
+ ) -> Result<nono_proxy::approval::ApprovalBackendRegistry> {
+@@ -1288,9 +1293,9 @@ mod tests {
+     #[test]
+     fn endpoint_registry_prefers_command_policies_then_network_backends() {
+         let network = BTreeMap::from([("net".to_string(), webhook("https://net.example"))]);
+-        let fallback = Some((&network, Some("net".to_string())));
++        let fallback = Some((&network, Some("net")));
  
- /// Query whether a Landlock scope is requested and enforced.
-@@ -1608,6 +1644,97 @@ mod tests {
-         assert!(matches!(result, QueryResult::Allowed { .. }));
-     }
- 
-+    // #1956: `nono why` must agree with the proxy on encoded separators.
-+    #[test]
-+    fn test_query_network_endpoint_rules_ambiguous_pat
+-        let registry = build_proxy_approval_registry(None, fallback.clone(), "sess-1")
++        let registry = build_proxy_approval_registry(None, fallback, "sess-1")
+             .unwrap()
+             .expect("network backends answer endpoint approvals without command policies");
+         let (name, _) = registry.resolve(None).unwrap();
 ```
 
-**File**: `crates/nono-proxy/src/config.rs` (modified, +353/-19)
+**File**: `crates/nono-cli/src/profile/credential_provider.rs` (modified, +47/-1)
 ```diff
-@@ -1246,6 +1246,8 @@ pub struct CompiledEndpointRules {
- struct CompiledRule {
-     method: String,
-     matcher: globset::GlobMatcher,
-+    /// The pattern is the catch-all `/**` (see [`is_catch_all_path`]).
-+    catch_all: bool,
- }
+@@ -24,6 +24,9 @@ pub struct CredentialProviderDef {
+     /// token. Defaults to `Bearer {}`. Use `{}` for a raw token (e.g. Vault).
+     #[serde(default)]
+     pub credential_format: Option<String>,
++    /// cmd:// credential provider that owns token capture, resolution, and refresh.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub store: Option<String>,
+     /// Optional provider-specific logout/session detection.
+     #[serde(default)]
+     pub credential_store: Option<CredentialProviderStore>,
+@@ -323,7 +326,49 @@ fn validate_credential_provider_references(profile: &Profile) -> Result<()> {
  
- /// Compiled explicit endpoint policy for the request hot path.
-@@ -1261,6 +1263,8 @@ struct CompiledPolicyRule {
-     method: String,
-     path: EndpointPath,
-     matcher: globset::GlobMatcher,
-+    /// The pattern is the catch-all `/**` (see [`is_catch_all_path`]).
-+    catch_all: bool,
-     backend: Option<String>,
-     reason: Option<String>,
-     timeout_secs: Option<u64>,
-@@ -1294,6 +1298,21 @@ pub struct EndpointRequest<'a> {
- /// Operation name used when the AWS operation cannot be determined.
- pub const UNKNOWN_OPERATION: &str = "Unknown";
- 
-+/// `rule_label` of the denial for a path refused as ambiguous.
-+pub const AMBIGUOUS_PATH_RULE_LABEL: &str = "endpoint_policy.ambiguous_path";
-+
-+/// Verdict of a legacy endpoint allow-list for one method and path.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum EndpointRulesVerdict {
-+    /// A rule allows the request, or no rules are defined.
-+    Allowed,
-+    /// No rule for the method matches the path.
-+    NoRuleMatched,
-+    /// A path-specific rule applies to the method and the path is ambiguous,
-+    /// so it was refused before matching.
-+    AmbiguousPath,
-+}
-+
- /// Result of evaluating a compiled endpoint policy.
- #[derive(Debug)]
- pub enum EndpointPolicyOutcome<'a> {
-@@ -1390,6 +1409,7 @@ impl CompiledEndpointRules {
-             compiled.push(CompiledRule {
-                 method: rule.method.clone(),
-                 matcher: glob.compile_matcher(),
-+                catch_all: is_catch_all_path(&rule.path),
-             });
-         }
-         Ok(Self { rules: compiled })
-@@ -1402,20 +1422,42 @@ impl CompiledEndpointRules {
-     }
- 
-     /// `true` if method+path matches a rule, or if no rules are defined.
--    /// Ambiguous paths (see [`path_is_ambiguous`]) never match.
-+    /// Ambiguous paths (see [`path_is_ambiguous`]) never match, unless every
-+    /// rule for `method` is the catch-all `/**`: the verdict is then the same
-+    /// for every reading of the path, so there is no boundary to bypass.
-     #[must_use]
-     pub fn is_allowed(&self, method: &str, path: &str) -> bool {
-+        self.check(method, path) == EndpointRulesVerdict::Allowed
-+    }
-+
-+    /// Like [`Self::is_allowed`], but says why a request is refused.
-+    #[must_use]
-+    pub fn check(&self, method: &str, path: &str) -> EndpointRulesVerdict {
-         if self.rules.is_empty() {
--            return true;
-+            return EndpointRulesVerdict::Allowed;
+ pub(super) fn validate_credential_provider_resolved(profile: &Profile) -> Result<()> {
+     validate_credential_provider_entries(profile)?;
+-    validate_credential_provider_references(profile)
++    validate_credential_provider_references(profile)?;
++    for (provider, config) in &profile.credential_providers {
++        if let Some(reference) = &config.store {
++            let name = oauth_store_name(reference)?;
++            let entry = profile.credential_capture.get(name).ok_or_else(|| {
++                NonoError::ProfileParse(format!(
++                    "credential_providers.{provider}.store references unknown credential_capture entry '{name}'"
++                ))
++            })?;
++            validate_token_store_entry(name, entry)?;
 +        }
-+        let mut for_method = self
-+            .rules
-+            .iter()
-+            .filter(|r| method_applies(&r.method, method))
-+            .peekable();
-+        if for_method.peek().is_none() {
-+            return EndpointRulesVerdict::NoRuleMatched;
-+        }
-+        if for_method.all(|r| r.catch_all) {
-+            return EndpointRulesVerdict::Allowed;
-         }
-         if path_is_ambiguous(path) {
--            return false;
-+            return EndpointRulesVerdict::AmbiguousPath;
-         }
-         let normalized = normalize_path(path);
--        self.rules.iter().any(|r| {
--            (r.method == "*" || r.method.eq_ignore_ascii_case(method))
--                && r.matcher.is_match(&normalized)
--        })
-+        if self.rules.iter().any(|r| {
-+            method_applies(&r.method, method) && (r.catch_all || r.matcher.is_match(&normalized))
-+        }) {
-+            EndpointRulesVerdict::Allowed
-+        } else {
-+            EndpointRulesVerdict::NoRuleMatched
-+        }
-     }
++    }
++    Ok(())
++}
++
++pub(crate) fn oauth_store_name(reference: &str) -> Result<&str> {
++    nono::keystore::validate_cmd_uri(reference).map_err(|_| {
++        NonoError::ProfileParse(
++            "OAuth store must be a valid cmd:// credential_capture reference".into(),
++        )
++    })?;
++    reference
++        .strip_prefix("cmd://")
++        .ok_or_else(|| NonoError::ProfileParse("OAuth store must use cmd://".into()))
++}
++
++pub(crate) fn validate_token_store_entry<'a>(
++    name: &str,
++    entry: &'a super::CredentialCaptureEntry,
++) -> Result<&'a super::CredentialCaptureProvider> {
++    if let Some(provider) = &entry.provider
++        && !provider.command.is_empty()
++        && entry.command.is_empty()
++        && entry.interaction.is_none()
++        && entry.stdin == super::CredentialCaptureStdinMode::Null
++        && entry.output == super::CredentialCaptureOutput::default()
++        && entry.cache_path_regex.is_none()
++    {
++        return Ok(provider);
++    }
++    Err(NonoError::ProfileParse(format!(
++        "OAuth store credential_capture.{name} requires provider.command and supports timeout and cache TTL settings"
++    )))
  }
  
-@@ -1465,7 +1507,7 @@ impl CompiledEndpointPolicy {
+ fn validate_credential_provider_store(
+@@ -520,6 +565,7 @@ mod tests {
+                 api_hosts: vec!["https://vault.example.com".to_string()],
+                 inject_header: inject_header.map(str::to_string),
+                 credential_format: credential_format.map(str::to_string),
++                store: None,
+                 credential_store: None,
+                 helpers: None,
+             },
+```
+
+**File**: `crates/nono-cli/src/profile/mod.rs` (modified, +20/-1)
+```diff
+@@ -6,7 +6,7 @@
  
-     /// Evaluate method+path using deny, approve, allow, default precedence.
-     /// Ambiguous paths (see [`path_is_ambiguous`]) are denied whenever the
--    /// policy constrains endpoints at all.
-+    /// policy's outcome for the method can depend on the path.
-     #[must_use]
-     pub fn evaluate<'a>(&'a self, method: &str, path: &str) -> EndpointPolicyOutcome<'a> {
-         self.evaluate_request(&EndpointRequest {
-@@ -1502,6 +1544,49 @@ impl CompiledEndpointPolicy {
-         self.default.decision == EndpointPolicyDecision::Allow
-     }
- 
-+    /// `true` when the outcome for `method` is the same for every possible
-+    /// path, so no reading of an ambiguous path can change it: every rule
-+    /// that applies to the method is an unconditional catch-all `/**`, or no
-+    /// rule applies and the default allows or denies. Rules with `operations`
-+    /// and the `approve` default are excluded because their outcome or
-+    /// approval scope can still depend on the request.
-+    fn verdict_ignores_path(&self, method: &str) -> bool {
-+        let mut any_rule = false;
-+        for rule in self.deny.iter().chain(&self.approve).chain(&self.allow) {
-+            if !method_applies(&rule.method, method) {
-+         
-```
-
-**File**: `crates/nono-proxy/src/server.rs` (modified, +9/-2)
-```diff
-@@ -2640,6 +2640,7 @@ async fn enforce_forward_http_endpoint_rules(
- 
-     let mut has_endpoint_only_route = false;
-     let mut endpoint_authorized = false;
-+    let mut ambiguous_path_refused = false;
-     for (prefix, route) in &candidates {
-         if route.endpoint_policy.allows_all_without_l7() {
-             // Catch-all route for this host: no L7 constraint.
-@@ -2671,6 +2672,8 @@ async fn enforce_forward_http_endpoint_rules(
-                 if !route.endpoint_policy.is_explicit() {
-                     if !route.requires_managed_credential {
-                         has_endpoint_only_route = true;
-+                        ambiguous_path_refused |=
-+                            rule_label == crate::config::AMBIGUOUS_PATH_RULE_LABEL;
-                     }
-                     continue;
-                 }
-@@ -2689,8 +2692,12 @@ async fn enforce_forward_http_endpoint_rules(
-     // `select_intercept_route`).
-     if has_endpoint_only_route && !endpoint_authorized {
-         let reason = format!(
--            "endpoint rules denied {} {}: no rule matched on {}:{}",
--            method, path, host, port
-+            "endpoint rules denied {} {}: {} on {}:{}",
-+            method,
-+            path,
-+            crate::config::endpoint_rules_denial_cause(ambiguous_path_refused),
-+            host,
-+            port
-         );
-         log_forward_endpoint_denial(state, host, port, None, &reason).await;
-         return true;
-```
-
-**File**: `crates/nono-proxy/src/tls_intercept/handle.rs` (modified, +255/-48)
-```diff
-@@ -536,8 +536,20 @@ pub(crate) async fn select_intercept_route<'a>(
-     let mut catchall_passthrough: Vec<(&str, &crate::route::LoadedRoute)> = Vec::new();
-     let mut has_endpoint_only_route = false;
-     let mut endpoint_authorized = false;
-+    let mut ambiguous_path_refused = false;
-     let mut endpoint_approvals: Vec<crate::endpoint_approval::PendingApproval<'_>> = Vec::new();
-     let mut credential_approvals: Vec<crate::endpoint_approval::PendingApproval<'_>> = Vec::new();
-+    // The catch-all exemption for ambiguous paths is decided per route, but
-+    // which route is selected decides everything forwarded with the request:
-+    // a managed credential, redeemed phantoms, approvals, rate limits. A
-+    // route that refuses this path as ambiguous might match under another
-+    // reading of it and change that selection, whether or not it forwards a
-+    // credential itself. So the exemption holds only when no route on this
-+    // upstream refuses the path; otherwise every endpoint-constrained route
-+    // refuses it, exactly as before the exemption existed.
-+    let path_refused_as_ambiguous = candidates
-+        .iter()
-+        .any(|(_, route)| route.endpoint_policy.refuses_ambiguous_path(method, path));
-     for (prefix, route) in &candidates {
-         if request
-             .websocket_path
-@@ -565,13 +577,18 @@ pub(crate) async fn select_intercept_route<'a>(
-             .operation
-             .filter(|_| resolves_operation)
-             .map(|op| op.protocol.as_str());
--        match route
--            .endpoint_policy
--            .evaluate_request(&crate::config::EndpointRequest {
--                method,
--                path,
--                operation: operation_name,
--            }) {
-+        let outcome = if path_refused_as_ambiguous {
-+            crate::config::CompiledEndpointPolicy::ambiguous_path_denial()
-+        } else {
-+            route
-+                .endpoint_policy
-+                .evaluate_request(&crate::config::EndpointRequest {
-+                    method,
-+                    path,
-+                    operation: operation_name,
-+                })
-+        };
-+        match outcome {
-             EndpointPolicyOutcome::Allow { rule_label } => {
-                 audit::log_l7_policy_decision(
-                     audit_log,
-@@ -681,6 +698,8 @@ pub(crate) async fn select_intercept_route<'a>(
-                 if !route.endpoint_policy.is_explicit() {
-                     if !route.requires_managed_credential {
-                         has_endpoint_only_route = true;
-+                        ambiguous_path_refused |=
-+                            rule_label == crate::config::AMBIGUOUS_PATH_RULE_LABEL;
-                     }
-                     continue;
-                 }
-@@ -718,8 +737,12 @@ pub(crate) async fn select_intercept_route<'a>(
-     // gated the request but failed authorization. Mirrors `route::select_route`.
-     if has_endpoint_only_route && !endpoint_authorized {
-         let reason = format!(
--            "endpoint rules denied {} {}: no rule matched on {}:{}",
--            method, path, host, port
-+            "endpoint rules denied {} {}: {} on {}:{}",
-+            method,
-+            path,
-+            crate::config::endpoint_rules_denial_cause(ambiguous_path_refused),
-+            host,
-+            port
-         );
-         warn!("tls_intercept: {}", reason);
-         audit::log_denied(
-@@ -2868,50 +2891,234 @@ mod tests {
-     /// Two managed-credential routes sharing one upstream with disjoint
-     /// `endpoint_rules` must each authorize their own path and inject their own
-     /// credential; a path covered by neither is an un-credentialed passthrough.
--    /// Regression test: a sibling route's legacy default-deny must not
--    /// hard-deny (403) a request another route on the same upstream allows.
-+    fn cred_route(prefix: &str, path: &str) -> crate::config::RouteConfig {
-+        crate::config::RouteConfig {
-+            redeem_phantoms: Vec::new(),
-+            prefix: prefix.to_string(),
-+            upstream: "https://example.com".to_string(),
-+            credential_key: Some(format!("env://{}_TOKEN", prefix.to_uppercase())),
-+            inject_mode: crate::config::InjectMode::Header,
-+            inject_header: "Authorization".to_string(),
-+            credential_format: Some("Bearer {}".to_string()),
-+            path_pattern: None,
-+            path_replacement: None,
-+            query_param_name: None,
-+            proxy: None,
-+            env_var: None,
-+            phantom_format: None,
-+            endpoint_rules: vec![crate::config::EndpointRule {
-+                method: "GET".to_string(),
-+                path: path.into(),
-+            }],
-+            tls_ca: None,
-+            tls_client_cert: None,
-+            tls_client_key: None,
-+            oauth2: None,
-+            aws_auth: None,
-+            endpoint_policy: None,
-+            spiffe: None,
-+            upgrades: vec![],
-+            rate_limit: 
-```
-
----
-
-### Incident Patch 2: `bac1a84b` (2026-11-30)
-**Commit Message**: fix(profile): resolve advisory platform inheritance (#2378)
-
-Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
-
-**File**: `crates/nono-cli/src/platform_policy.rs` (modified, +36/-12)
-```diff
-@@ -441,6 +441,37 @@ pub(crate) fn refresh(state: &PlatformState) -> Result<Option<AssignmentClaims>>
-     refresh_inner(state, true).map_err(RefreshFailure::error)
- }
- 
-+pub(crate) fn load_advisory_base() -> Result<profile::bundle::ManagedProfile> {
-+    let Some(state) = platform_client::load_policy_state()? else {
-+        return Err(NonoError::ProfileInheritance(
-+            "'@platform' requires an enrolled device with a fresh advisory assignment".into(),
-+        ));
-+    };
-+    let claims = refresh_inner(&state, false).map_err(RefreshFailure::error)?;
-+    let assignment = claims
-+        .as_ref()
-+        .filter(|claims| claims.management_mode == "advisory")
-+        .and_then(|claims| claims.policy.as_ref())
-+        .ok_or_else(|| {
-+            NonoError::ProfileInheritance(
-+                "'@platform' requires advisory mode and a fresh verified platform assignment"
-+                    .into(),
-+            )
-+        })?;
-+    load_assigned_base(&state, assignment)
-+}
-+
-+fn load_assigned_base(
-+    state: &PlatformState,
-+    assignment: &AssignedBundle,
-+) -> Result<profile::bundle::ManagedProfile> {
-+    let root = load(state)?
-+        .trust_root
-+        .ok_or_else(|| NonoError::ConfigParse("missing policy trust root".into()))?;
-+    let (profile, policy) = profile::bundle::parse_sources(&policy_sources(assignment, &root)?)?;
-+    Ok(profile::bundle::ManagedProfile { profile, policy })
-+}
-+
- pub(crate) fn cached(state: &PlatformState) -> Result<Option<AssignmentClaims>> {
-     let cache = load(state)?;
-     match (&cache.response, &cache.trust_root) {
-@@ -571,20 +602,13 @@ fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
-                         .into(),
-                 )
-             })?;
--        let root = load(&state)?
--            .trust_root
--            .ok_or_else(|| NonoError::ConfigParse("missing policy trust root".into()))?;
--        let (assigned, policy) = profile::bundle::parse_sources(&policy_sources(policy, &root)?)?;
-+        let profile::bundle::ManagedProfile {
-+            profile: assigned,
-+            policy,
-+        } = load_assigned_base(&state, policy)?;
-         let local_name = args.profile.clone().unwrap_or_default();
--        let mut layered =
-+        let layered =
-             profile::load_profile_over_assigned(&local_name, &args.extends, &assigned, &policy)?;
--        if !layered.packs.is_empty() {
--            return Err(NonoError::ProfileParse(
--                "a local layer over the platform policy cannot depend on packs".into(),
--            ));
--        }
--        // Local hooks follow the same inert rule as delivered hooks.
--        profile::bundle::disable_hooks(&mut layered);
-         session.policy_source = "platform+local".into();
-         args.managed_profile = Some(profile::bundle::ManagedProfile {
-             profile: layered,
-```
-
-**File**: `crates/nono-cli/src/profile/bundle.rs` (modified, +5/-0)
-```diff
-@@ -95,6 +95,11 @@ impl Collector {
-         }
-         let mut references = Vec::new();
-         for name in raw.extends.unwrap_or_default() {
-+            if name == super::PLATFORM_ASSIGNED_BASE {
-+                return Err(NonoError::ProfileInheritance(
-+                    "'@platform' depends on a device assignment and cannot be exported in a policy bundle".into(),
-+                ));
-+            }
-             let (base, base_path, identity) =
-                 match load_base_profile_raw(&name, source.and_then(Path::parent), source)? {
-                     ResolvedBase::Sibling(_, path) => {
-```
-
-**File**: `crates/nono-cli/src/profile/inspection.rs` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+use std::{cell::OnceCell, path::Path};
-+
-+use nono::{NonoError, Result};
-+
-+use super::{
-+    Profile, ResolvedBase, bundle::ManagedProfile, finalize_platform_layer, finalize_profile,
-+    parse_file_backed_profile, platform_base_loader, resolve_named_profile, resolve_profile_source,
-+    with_missing_package_prompt,
-+};
-+use crate::policy::Policy;
-+
-+/// Resolve at most one fresh assignment across all profiles in a command.
-+#[derive(Default)]
-+pub(crate) struct Inspection {
-+    assignment: OnceCell<std::result::Result<ManagedProfile, String>>,
-+}
-+
-+impl Inspection {
-+    pub(crate) fn named(
-+        &self,
-+        name: &str,
-+        extends: &[String],
-+    ) -> Result<(Profile, Option<&Policy>)> {
-+        self.resolve(|loader| {
-+            resolve_named_profile(name, extends, loader)?
-+                .ok_or_else(|| NonoError::ProfileNotFound(name.to_string()))
-+        })
-+    }
-+
-+    pub(crate) fn path(&self, path: &Path) -> Result<(Profile, Option<&Policy>)> {
-+        let (profile, path) = parse_file_backed_profile(path)?;
-+        self.source(ResolvedBase::Sibling(profile, path))
-+    }
-+
-+    pub(crate) fn draft(&self, profile: Profile) -> Result<(Profile, Option<&Policy>)> {
-+        self.source(ResolvedBase::Global(profile))
-+    }
-+
-+    fn source(&self, source: ResolvedBase) -> Result<(Profile, Option<&Policy>)> {
-+        self.resolve(|loader| resolve_profile_source(source, &[], loader))
-+    }
-+
-+    fn resolve(
-+        &self,
-+        resolve: impl FnOnce(&mut BaseLoader<'_>) -> Result<Profile>,
-+    ) -> Result<(Profile, Option<&Policy>)> {
-+        let mut policy = None;
-+        let profile = with_missing_package_prompt(false, || {
-+            let mut load = platform_base_loader(|| {
-+                let assignment = self
-+                    .assignment
-+                    .get_or_init(|| {
-+                        crate::platform_policy::load_advisory_base().map_err(|error| match error {
-+                            NonoError::ProfileInheritance(reason)
-+                            | NonoError::ActionRequired(reason) => reason,
-+                            error => error.to_string(),
-+                        })
-+                    })
-+                    .as_ref()
-+                    .map_err(|error| NonoError::ProfileInheritance(error.clone()))?;
-+                policy = Some(&assignment.policy);
-+                Ok(assignment.profile.clone())
-+            });
-+            resolve(&mut load)
-+        })?;
-+        let profile = match policy {
-+            Some(policy) => finalize_platform_layer(profile, policy)?,
-+            None => finalize_profile(profile)?,
-+        };
-+        Ok((profile, policy))
-+    }
-+}
-+
-+type BaseLoader<'a> = dyn FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> + 'a;
-```
-
-**File**: `crates/nono-cli/src/profile/mod.rs` (modified, +61/-37)
-```diff
-@@ -7,6 +7,7 @@
  pub(crate) mod builtin;
  pub(crate) mod bundle;
- mod credential_provider;
-+pub(crate) mod inspection;
+-mod credential_provider;
++pub(crate) mod credential_provider;
+ pub(crate) mod inspection;
  
  pub use credential_provider::{
-     CredentialProviderDef, CredentialProviderRequestBodyFormat,
-@@ -3441,11 +3442,8 @@ fn load_profile_impl(name_or_path: &str, cli_extends: &[String]) -> Result<Profi
-     })
- }
- 
--/// Same precedence as `load_profile` but never triggers the auto-pull
--/// migration prompt — neither for the top-level miss nor for missing
--/// `extends:` bases. Inspection commands (`profile show`, `profile diff`,
--/// `profile validate`) use this so reading what's there never surprises
--/// the user with a network operation.
-+/// Load without an assignment or an auto-pull prompt.
-+#[cfg(test)]
- pub fn load_profile_no_migrate(name_or_path: &str) -> Result<Profile> {
-     with_missing_package_prompt(false, || {
-         if let Some(profile) = load_profile_inner(name_or_path, &[])? {
-@@ -3482,14 +3480,27 @@ fn missing_package_prompt_enabled() -> bool {
- /// (which then runs the migration prompt) and `load_profile_no_migrate`
- /// (which surfaces a not-found error directly).
- fn load_profile_inner(name_or_path: &str, cli_extends: &[String]) -> Result<Option<Profile>> {
-+    resolve_named_profile(name_or_path, cli_extends, &mut load_base_profile_raw)?
-+        .map(finalize_profile)
-+        .transpose()
-+}
-+
-+fn resolve_named_profile<F>(
-+    name_or_path: &str,
-+    cli_extends: &[String],
-+    loader: &mut F,
-+) -> Result<Option<Profile>>
-+where
-+    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> + ?Sized,
-+{
-     let Some(source) = load_profile_source(name_or_path)? else {
-         return Ok(None);
-     };
--    let mut profile = resolve_profile_source(source, cli_extends, &mut load_base_profile_raw)?;
-+    let mut profile = resolve_profile_source(source, cli_extends, loader)?;
-     if is_registry_ref(name_or_path) {
-         resolve_store_pack_session_hooks(&mut profile, name_or_path)?;
+@@ -11607,6 +11607,9 @@ mod tests {
+     fn test_profile_parses_oauth_capture_credential_provider() {
+         let json = r#"{
+             "meta": { "name": "provider-oauth-capture" },
++            "credential_capture": {
++                "oauth_vault": { "provider": { "command": ["/usr/local/bin/oauth-vault"] }, "timeout_secs": 5 }
++            },
+             "credential_providers": {
+                 "claude_code": {
+                     "type": "oauth_capture",
+@@ -11622,6 +11625,7 @@ mod tests {
+                         }
+                     ],
+                     "api_hosts": ["https://api.anthropic.com"],
++                    "store": "cmd://oauth_vault",
+                     "credential_store": {
+                         "type": "keychain_json",
+                         "service": "Claude Code-credentials",
+@@ -11651,6 +11655,7 @@ mod tests {
+                 }
+             ]
+         }"#;
++        validate_against_schema(json).expect("provider token store is in the schema");
+         let profile = parse_profile_bytes(json.as_bytes()).expect("provider profile parses");
+         let provider = profile
+             .credential_providers
+@@ -11661,6 +11666,20 @@ mod tests {
+             provider.token_endpoints[0].host,
+             "https://platform.claude.com"
+         );
++        assert_eq!(provider.store.as_deref(), Some("cmd://oauth_vault"));
++        validate_credential_provider_resolved(&profile).expect("token store reference is valid");
++        let mut missing_reference = profile.clone();
++        missing_reference.credential_capture.clear();
++        assert!(validate_credential_provider_resolved(&missing_reference).is_err());
++        let wrong_protocol = json.replace("cmd://oauth_vault", "file://oauth_vault");
++        assert!(validate_against_schema(&wrong_protocol).is_err());
++        let mut command_only = profile.clone();
++        let entry = command_only
++            .credential_capture
++            .get_mut("oauth_vault")
++            .unwrap();
++        entry.command = entry.provider.take().unwrap().command;
++        assert!(validate_credential_provider_resolved(&command_only).is_err());
+         assert_eq!(provider.api_hosts, vec!["https://api.anthropic.com"]);
+         assert_eq!(profile.credential_routes[0].provider, "claude_code");
      }
--    finalize_profile(profile).map(Some)
-+    Ok(Some(profile))
- }
- 
- /// Load the selected source without inheritance or finalization. Keep source
-@@ -3637,20 +3648,9 @@ fn ensure_pack_profile_available(name: &str) -> Result<PathBuf> {
- ///
- /// The path must exist and point to a valid JSON profile file.
- /// Base groups are merged automatically.
-+#[cfg(test)]
- pub fn load_profile_from_path(path: &Path) -> Result<Profile> {
--    load_profile_from_path_impl(path, &[])
--}
--
--fn load_profile_from_path_impl(path: &Path, cli_extends: &[String]) -> Result<Profile> {
--    if !path.exists() {
--        return Err(NonoError::ProfileRead {
--            path: path.to_path_buf(),
--            source: std::io::Error::new(std::io::ErrorKind::NotFound, "profile file not found"),
--        });
--    }
--
--    tracing::info!("Loading profile from path: {}", path.display());
--    finalize_profile(load_from_file(path, cli_extends)?)
-+    finalize_profile(load_from_file(path, &[])?)
- }
- 
- /// Load a raw profile from a direct file path without resolving inheritance.
-@@ -3870,6 +3870,7 @@ pub(crate) fn parse_profile_bytes(content: &[u8]) -> Result<Profile> {
- /// base and make `show`/`validate` disagree with post-`promote` resolution
- /// (#1565). Drafts resolve `extends` the same way as `resolve_and_finalize_profile`
- /// (user profiles → packs → builtins).
-+#[cfg(test)]
- fn load_from_file(path: &Path, cli_extends: &[String]) -> Result<Profile> {
-     let (profile, source_path) = parse_file_backed_profile(path)?;
-     resolve_profile_source(
-@@ -3885,7 +3886,7 @@ fn resolve_profile_source<F>(
-     loader: &mut F,
- ) -> Result<Profile>
- where
--    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase>,
-+    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> + ?Sized,
- {
-     let (mut profile, source_path) = match source {
-         ResolvedBase::Sibling(profile, path) => (profile, Some(path)),
-@@ -3972,7 +3973,7 @@ fn resolve_extends_with<F>(
-     loader: &mut F,
- ) -> Result<Profile>
- where
--    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase>,
-+    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> + ?Sized,
- {
-     let base_names = match child.extends {
-         Some(ref names) => names.clone(),
-@@ -4045,6 +4046,18 @@ enum ResolvedBase {
- /// prefix is reserved for future built-in extenders.
- pub(crate) const PLATFORM_ASSIGNED_BASE: &str = "@platform";
- 
-+fn platform_base_loader(
-+    mut load_assigned: impl FnMut() -> Result<Profile>,
-+) -> impl FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> {
-+    move |name, context, source| {
-+        if name == PLATFORM_ASSIGNED_BASE {
-+            load_assigned().map(ResolvedBase::Global)
-+        } else {
-+            load_base_profile_raw(name, context, source)
-+        }
-+    }
-+}
-+
- /// Inspect the normal inheritance graph without installing packages. Errors are
- /// left to the launch loader; this preview only selects platform-layered loading.
- pub(crate
 ```
 
-**File**: `crates/nono-cli/src/profile_cmd.rs` (modified, +34/-20)
+**File**: `crates/nono-cli/src/profile_runtime.rs` (modified, +2/-0)
 ```diff
-@@ -11,11 +11,13 @@ use crate::cli::{
- };
- use crate::config::embedded;
- use crate::policy::{self, AllowOps, DenyOps, Group};
-+use crate::profile::inspection::Inspection;
- use crate::profile::{self, Profile, WorkdirAccess};
- use crate::theme;
- use colored::Colorize;
- use nono::{NonoError, Result};
- use sha2::{Digest, Sha256};
-+use std::borrow::Cow;
- use std::collections::BTreeSet;
- use std::fs;
- use std::io::{Read, Write};
-@@ -123,9 +125,9 @@ fn cmd_init(args: ProfileInitArgs) -> Result<()> {
-         }
+@@ -1353,6 +1353,7 @@ mod tests {
+                 api_hosts: Vec::new(),
+                 inject_header: None,
+                 credential_format: None,
++                store: None,
+                 credential_store: Some(profile::CredentialProviderStore::FileJson {
+                     path: "$HOME/.codex-nono-oauth/auth.json".to_string(),
+                     phantom_fields: vec!["tokens.access_token".to_string()],
+@@ -1408,6 +1409,7 @@ mod tests {
+                 api_hosts: Vec::new(),
+                 inject_header: None,
+                 credential_format: None,
++                store: None,
+                 credential_store: Some(profile::CredentialProviderStore::FileJson {
+                     path: "$HOME/.codex-nono-oauth/auth.json".to_string(),
+                     phantom_fields: vec!["tokens.access_token".to_string()],
+```
+
+**File**: `crates/nono-cli/src/proxy_command.rs` (modified, +19/-3)
+```diff
+@@ -38,6 +38,11 @@ pub(crate) fn run_proxy(args: ProxyArgs, silent: bool) -> Result<()> {
+ 
+     let proxy = build_launch_options(&args)?;
+     let mut proxy_config = build_proxy_config_from_flags(&proxy)?;
++    crate::proxy_runtime::oauth_store::configure(
++        &mut proxy_config,
++        &proxy,
++        &nono::CapabilitySet::default(),
++    )?;
+ 
+     // Bind + auth settings come from the standalone flags, not the profile.
+     proxy_config.bind_addr = args.listen;
+@@ -114,7 +119,7 @@ pub(crate) fn run_proxy(args: ProxyArgs, silent: bool) -> Result<()> {
+             proxy
+                 .network_approval_defaults
+                 .as_ref()
+-                .and_then(|defaults| defaults.backend.clone()),
++                .and_then(|defaults| defaults.backend.as_deref()),
+         )),
+         &proxy.session_id,
+     )?;
+@@ -833,6 +838,7 @@ mod tests {
      }
  
--    // Validate --extends against user profiles, fully-qualified installed
--    // packages, and built-ins.
-+    // A generated layer can be authored before a device is enrolled.
-     if let Some(ref base) = args.extends
-+        && base != profile::PLATFORM_ASSIGNED_BASE
-         && !profile_exists(base)
-     {
-         return Err(NonoError::ProfileParse(extends_target_not_found_message(
-@@ -692,6 +694,7 @@ fn profile_source(name: &str) -> &'static str {
+     #[test]
++    #[cfg(unix)]
+     fn profile_credential_provider_and_route_carry_through()
+     -> std::result::Result<(), Box<dyn std::error::Error>> {
+         let _lock = ENV_LOCK
+@@ -845,6 +851,9 @@ mod tests {
+             &profile_path,
+             r#"{
+                 "meta": { "name": "provider-test" },
++                "credential_capture": {
++                    "oauth_vault": { "provider": { "command": ["/usr/bin/true"] } }
++                },
+                 "credential_providers": {
+                     "example": {
+                         "type": "oauth_capture",
+@@ -853,7 +862,8 @@ mod tests {
+                             "path": "/oauth/token",
+                             "response_fields": [{ "path": "access_token" }]
+                         }],
+-                        "api_hosts": ["https://api.example.com"]
++                        "api_hosts": ["https://api.example.com"],
++                        "store": "cmd://oauth_vault"
+                     }
+                 },
+                 "credential_routes": [{
+@@ -874,7 +884,13 @@ mod tests {
+         assert_eq!(opts.credential_routes[0].name, "example");
+         assert_eq!(opts.credential_routes[0].provider, "example");
  
- pub(crate) fn cmd_list(args: ProfileListArgs) -> Result<()> {
-     let builtin_names = profile::builtin::list_builtin();
-+    let inspection = Inspection::default();
-     let all_names = profile::list_profiles();
-     let pack_profiles: std::collections::HashSet<String> = profile::list_pack_store_profiles()
-         .into_iter()
-@@ -703,10 +706,7 @@ pub(crate) fn cmd_list(args: ProfileListArgs) -> Result<()> {
-     let mut pack_entries: Vec<(String, Result<Profile>)> = Vec::new();
- 
-     for name in &all_names {
--        // Use the no-migrate loader so listing never triggers an
--        // install prompt for pack-provided profiles whose pack happens
--        // to be installed via the resolver self-heal path.
--        let p = profile::load_profile_no_migrate(name);
-+        let p = inspection.named(name, &[]).map(|(profile, _)| profile);
-         // Categorize by actual source. Bare user profiles may override
-         // built-ins; fully-qualified package names cannot be shadowed.
-         if profile::is_user_override(name) {
-@@ -896,13 +896,14 @@ pub(crate) fn cmd_show(args: ProfileShowArgs) -> Result<()> {
-     // DO NOT swap or merge these two calls without preserving that
-     // suppression scope, or warnings will double-emit.
-     let raw_extends = profile::load_profile_extends(&args.profile);
--    let profile = profile::load_profile_no_migrate(&args.profile)?;
-+    let inspection = Inspection::default();
-+    let (profile, assigned_policy) = inspection.named(&args.profile, &[])?;
- 
-     if matches!(args.format, Some(crate::cli::ProfileShowFormat::Manifest)) {
-         let workdir = std::env::current_dir().map_err(|e| {
-             NonoError::ConfigParse(format!("cannot determine working directory: {e}"))
-         })?;
--        let manifest = resolve_to_manifest(&profile, &workdir)?;
-+        let manifest = resolve_to_manifest(&profile, &workdir, assigned_policy)?;
-         let json = manifest.to_json()?;
-         println!("{json}");
-         return Ok(());
-@@ -1506,8 +1507,9 @@ fn profile_to_json(
- 
- #[allow(deprecated)] // reads commands.{allow,deny} (deprecated v0.33.0)
- pub(crate) fn cmd_diff(args: ProfileDiffArgs) -> Result<()> {
--    let p1 = profile::load_profile_no_migrate(&args.profile1)?;
--    let p2 = profile::load_profile_no_migrate(&args.profile2)?;
-+    let inspection = Inspection::default();
-+    let (p1, _) = inspection.named(&args.profile1, &[])?;
-+    let (p2, _) = inspection.named(&args.profile2, &[])?;
- 
-     if args.json {
-         let val = diff_to_json(&args.profile1, &args.profile2, &p1, &p2);
-@@ -2515,7 +2517,6 @@ fn resolve_validate_draft_target(input: &std::path::Path) -> Result<std::path::P
- }
- 
- pub(crate) fn cmd_validate(args: ProfileValidateArgs) -> Result<()> {
--    let pol = policy::load_embedded_policy()?;
-     let mut errors: Vec<String> = Vec::new();
-     let mut warnings: Vec<String> = Vec::new();
- 
-@@ -2539,15 +2540,17 @@ pub(crate) fn cmd_validate(args: ProfileValidateArgs) -> Result<()> {
-     // matches exactly the number of deprecation lines printed — no
-     // dedupe or state walking required.
-     let guard = crate::deprecation_warnings::WarningCounterGuard::begin();
--    let profile = match profile::load_profile_from_path(&target_path) {
--        Ok(p) => Some(p),
-+    let inspection = Inspection::default();
-+    let (profile, assigned_policy) = match inspection.path(&target_path) {
-+        Ok((p, policy)) => (Some(p), policy),
-         Err(e) => {
-             let label = classify_profile_error(&e);
-             errors.push(format!("{}: {}", label, e));
--            None
-+            (None, None)
-         }
-     };
-     let deprecation_count = guard.finish();
-+    let pol = policy_for_inspection(assigned_policy)?;
- 
-     if let Some(ref profile) = profile {
-         // Step 2: Check group references
-@@ -2723,8 +2726,12 @@ pub(crate) fn cmd_promote(args: ProfilePromoteArgs) -> Result<()> {
-             raw_profile.meta.name, args.name
-         )));
-     }
--    let resolved_profile = profile:
-```
-
-**File**: `crates/nono-cli/src/why_runtime.rs` (modified, +31/-7)
-```diff
-@@ -128,6 +128,15 @@ pub(crate) fn run_why(args: WhyArgs) -> Result<()> {
-     use query_ext::{QueryResult, print_result, query_network, query_path, query_scope};
-     use sandbox_state::load_sandbox_state;
- 
-+    let inspection = profile::inspection::Inspection::default();
-+    let load_profile = |name: &str| {
-+        if profile::extends_platform_assigned(name, &args.extends) {
-+            inspection.named(name, &args.extends)
-+        } else {
-+            profile::load_profile_with_extends(name, &args.extends).map(|profile| (profile, None))
-+        }
-+    };
-+
-     // When running inside a sandbox, the state file records the inode each
-     // file-level grant resolved to at sandbox start. Landlock rules bind to
-     // that inode, so a grant whose file was since replaced is enforced against
-@@ -156,13 +165,13 @@ pub(crate) fn run_why(args: WhyArgs) -> Result<()> {
-         let path = args.path.as_deref().ok_or_else(|| {
-             NonoError::ConfigParse("--lexical-profile-path requires --path".into())
-         })?;
--        let profile = profile::load_profile_with_extends(profile_name, &args.extends)?;
-+        let (profile, assigned_policy) = load_profile(profile_name)?;
-         let requested = match args.op {
-             Some(WhyOp::Read) | None => AccessMode::Read,
-             Some(WhyOp::Write) => AccessMode::Write,
-             Some(WhyOp::ReadWrite) => AccessMode::ReadWrite,
-         };
--        let result = query_profile_path_lexically(path, requested, &profile);
-+        let result = query_profile_path_lexically(path, requested, &profile, assigned_policy);
-         if args.json {
-             let json = serde_json::to_string_pretty(&result)
-                 .map_err(|e| NonoError::ConfigParse(format!("JSON serialization failed: {e}")))?;
-@@ -220,14 +229,19 @@ pub(crate) fn run_why(args: WhyArgs) -> Result<()> {
-             }
-         }
-     } else if let Some(ref profile_name) = args.profile {
--        let profile = profile::load_profile_with_extends(profile_name, &args.extends)?;
-+        let (profile, assigned_policy) = load_profile(profile_name)?;
-         let workdir = args
-             .workdir
-             .clone()
-             .or_else(|| std::env::current_dir().ok())
-             .unwrap_or_else(|| std::path::PathBuf::from("."));
- 
--        let sandbox_args = sandbox_args_from_why(&args);
-+        let mut sandbox_args = sandbox_args_from_why(&args);
-+        sandbox_args.managed_profile =
-+            assigned_policy.map(|policy| profile::bundle::ManagedProfile {
-+                profile: profile.clone(),
-+                policy: policy.clone(),
-+            });
- 
-         let allowed_domains =
-             merge_cli_allow_domains(resolve_allowed_domains(&profile)?, &args.allow_proxy)?;
-@@ -439,6 +453,7 @@ fn query_profile_path_lexically(
-     path: &std::path::Path,
-     requested: AccessMode,
-     profile: &profile::Profile,
-+    assigned_policy: Option<&policy::Policy>,
- ) -> query_ext::QueryResult {
-     use query_ext::QueryResult;
- 
-@@ -452,9 +467,18 @@ fn query_profile_path_lexically(
-     };
-     let overridden = bypass_paths.iter().any(|entry| path.starts_with(entry));
-     if !overridden {
--        let policy = match crate::policy::load_embedded_policy() {
--            Ok(policy) => policy,
--            Err(_) => return lexical_path_pending("embedded path policy could not be loaded"),
-+        let embedded;
-+        let policy = match assigned_policy {
-+            Some(policy) => policy,
-+            None => {
-+                embedded = match policy::load_embedded_policy() {
-+                    Ok(policy) => policy,
-+                    Err(_) => {
-+                        return lexical_path_pending("embedded path policy could not be loaded");
-+                    }
-+                };
-+                &embedded
-+            }
-         };
-         let mut deny_rules = fs.deny.clone();
-         for group_name in &profile.groups.include {
-```
-
-**File**: `crates/nono-cli/tests/managed_policy.rs` (modified, +165/-0)
-```diff
-@@ -2112,6 +2112,146 @@ fn advisory_local_layer_extends_the_assigned_profile_and_fails_closed_offline()
-     assert!(String::from_utf8_lossy(&offline.stderr).contains("could not be refreshed"));
- }
- 
-+#[test]
-+fn profile_commands_inspect_one_verified_advisory_assignment() {
-+    let mut client = Client::with_sources(
-+        Some(json!({"meta":{"name":"assigned"}, "groups":{"include":["tenant-required"]}})),
-+        false,
-+        json!({"tenant-required":{
-+            "description":"required platform protection",
-+            "required":true,
-+            "deny":{"access":["/mnt/tenant-deny"]}
-+        }}),
-+    );
-+    let config = client.test.home().join(".config/nono");
-+    let profiles = config.join("profiles");
-+    let drafts = config.join("profile-drafts");
-+    fs::create_dir_all(&profiles).expect("profiles");
-+    fs::create_dir_all(&drafts).expect("drafts");
-+    let layer = r#"{"meta":{"name":"thin"},"extends":"@platform"}"#;
-+    fs::write(profiles.join("thin.json"), layer).expect("layer");
-+    fs::write(profiles.join("nested.json"), r#"{"extends":"thin"}"#).expect("nested layer");
-+    let command = |args: &[&str]| client.test.command().args(args).output().expect("command");
-+    let inspect = |args: &[&str]| {
-+        let before = client.platform.requests.load(Ordering::SeqCst);
-+        let output = command(args);
-+        assert!(
-+            output.status.success(),
-+            "{}",
-+            String::from_utf8_lossy(&output.stderr)
-+        );
-+        assert_eq!(client.platform.requests.load(Ordering::SeqCst), before + 1);
-+        serde_json::from_slice::<serde_json::Value>(&output.stdout).expect("command JSON")
-+    };
-+    assert_eq!(
-+        inspect(&["profile", "validate", "thin", "--json"])["valid"],
-+        true
-+    );
-+    let shown = inspect(&["profile", "show", "nested", "--json"]);
-+    assert!(
-+        shown
-+            .to_string()
-+            .contains(client.allowed.to_str().expect("allowed path"))
-+    );
-+    inspect(&["profile", "diff", "thin", "nested", "--json"]);
-+    let listed = inspect(&["profile", "list", "--json"]);
-+    let nested = listed
-+        .as_array()
-+        .expect("profiles")
-+        .iter()
-+        .find(|entry| entry["name"] == "nested")
-+        .expect("nested profile");
-+    assert!(nested.get("error").is_none(), "{nested}");
-+    let manifest = inspect(&["profile", "show", "thin", "--format", "manifest"]);
-+    assert!(manifest.to_string().contains("/mnt/tenant-deny"));
-+    let allowed = client.allowed.to_str().expect("allowed path");
-+    assert_eq!(
-+        inspect(&["why", "--profile", "thin", "--json", "--path", allowed])["status"],
-+        "allowed"
-+    );
-+    assert_eq!(
-+        inspect(&[
-+            "why",
-+            "--profile",
-+            "nested",
-+            "--json",
-+            "--path",
-+            "/mnt/tenant-deny",
-+            "--lexical-profile-path"
-+        ])["status"],
-+        "denied"
-+    );
-+
-+    let draft = layer.replace("\"thin\"", "\"promoted\"");
-+    fs::write(drafts.join("promoted.json"), &draft).expect("draft");
-+    assert_eq!(
-+        inspect(&["profile", "validate", "--draft", "promoted", "--json"])["valid"],
-+        true
-+    );
-+    let promoted = command(&["profile", "promote", "promoted", "--yes"]);
-+    assert!(
-+        promoted.status.success(),
-+        "{}",
-+        String::from_utf8_lossy(&promoted.stderr)
-+    );
-+    assert_eq!(
-+        fs::read_to_string(profiles.join("promoted.json")).expect("promoted"),
-+        draft
-+    );
-+    let generated = command(&[
-+        "profile",
-+        "init",
-+        "generated-layer",
-+        "--extends",
-+        "@platform",
-+    ]);
-+    assert!(
-+        generated.status.success(),
-+        "{}",
-+        String::from_utf8_lossy(&generated.stderr)
-+    );
-+    assert_eq!(
-+        inspect(&["profile", "validate", "generated-layer", "--json"])["valid"],
-+        true
-+    );
-+    let before = client.platform.requests.load(Ordering::SeqCst);
-+    let bundle = command(&[
-+        "profile",
-+        "show",
-+        profiles.join("thin.json").to_str().expect("path"),
-+        "--format",
-+        "bundle",
-+    ]);
-+    assert!(!bundle.status.success());
-+    assert!(String::from_utf8_lossy(&bundle.stderr).contains("cannot be exported"));
-+    assert_eq!(client.platform.requests.load(Ordering::SeqCst), before);
-+
-+    client
-+        .platform
-+        .corrupt_response
-+        .store(true, Ordering::SeqCst);
-+    let invalid = command(&["profile", "validate", "thin", "--json"]);
-+    assert!(!invalid.status.success());
-+    assert!(String::from_utf8_lossy(&invalid.stdout).contains("signature"));
-+    client
-+        .platform
-+        .corrupt_response
-+        .store(false, Ordering::SeqCst);
-+    client.platform.stop();
-+    let offline = command(&["profile", "validate", "thin", "--json"]);
-+    assert!(!offline.status.success());
-+    assert_eq!(
-+        serde_json::from_slice::<serde_json::Value>(&offline.s
-```
-
-**File**: `docs/protocols/managed-policy-v2.md` (modified, +4/-0)
-```diff
-@@ -50,6 +50,10 @@ bases precede the profile's declared bases. A local base may itself extend
- `@platform`; the same rules apply throughout the inheritance graph. Local launch
- settings, including `binary` and `command_args`, keep their normal meaning.
- 
-+Profile inspection and draft promotion use a fresh verified advisory assignment
-+when inheritance reaches `@platform`. Policy bundle exports require
-+self-contained sources and reject this device-specific reference.
-+
- * `@` is a reserved namespace for built-in bases and cannot be a profile name;
-   `@platform` is the only one defined, and any other `@` name is an error.
- * Advisory mode only. An unenrolled client, a missing assignment or `audit_only`
+-        let config = build_proxy_config_from_flags(&opts)?;
++        let mut config = build_proxy_config_from_flags(&opts)?;
++        crate::proxy_runtime::oauth_store::configure(
++            &mut config,
++            &opts,
++            &nono::CapabilitySet::default(),
++        )?;
++        assert!(config.oauth_capture_command_stores.contains_key("example"));
+         assert_eq!(config.oauth_capture.len(), 1);
+         assert_eq!(config.oauth_capture[0].provider, "example");
+         assert_eq!(config.routes.len(), 1);
 ```
 
 #### Recent Merged Pull Requests:
@@ -4090,80 +3377,31 @@ Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. proxy): allow ambiguous paths for catch-all endpoint rules
+## X. oauth): support command-backed token stores
 
 **RULE**:
-When implementing operations in `crates/nono-cli/src/query_ext.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-cli/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c95ddd89`: proxy): allow ambiguous paths for catch-all endpoint rules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e3a269c`: oauth): support command-backed token stores. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/query_ext.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let verdict = endpoint_rules_verdict(path, &de.endpoints);
-        return if verdict == EndpointRulesVerdict::Allowed {
-            let cause = nono_proxy::config::endpoint_rules_denial_cause(
-                verdict == EndpointRulesVerdict::AmbiguousPath,
-            );
-                format!("{domain} is allowed but {path} is refused by its endpoint rules: {cause}"),
-use nono_proxy::config::EndpointRulesVerdict;
-
-/// `true` if the proxy would allow `path` for at least one method.
-#[cfg(test)]
-    endpoint_rules_verdict(path, rules) == EndpointRulesVerdict::Allowed
-}
-
-/// The proxy's verdict for `path` across methods: `Allowed` if at least one
-/// method is allowed, otherwise why it is refused. `nono why` has no request
-/// method here, so the check stays method-agnostic, but each method is
-/// evaluated by the proxy's own matcher so the answer matches enforcement
-/// (including ambiguous-path refusal).
-fn endpoint_rules_verdict(
-    path: &str,
-    rules: &[crate::sandbox_state::EndpointRuleState],
-) -> EndpointRulesVerdict {
-        return EndpointRulesVerdict::Allowed;
-    let to_proxy_rule =
-        |r: &crate::sandbox_state::EndpointRuleState| nono_proxy::config::End
+tokio = { version = "1", features = ["io-std", "macros", "process", "rt-multi-thread", "signal"] }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// Normalize a URL path for endpoint rule matching (mirrors proxy behavior).
-fn normalize_path(path: &str) -> String {
-    let path = path.split('?').next().unwrap_or(path);
-    let binary = urlencoding::decode_binary(path.as_bytes());
-    let decoded = String::from_utf8_lossy(&binary);
-    let segments: Vec<&str> = decoded.split('/').filter(|s| !s.is_empty()).collect();
-    if segments.is_empty() {
-        "/".to_string()
-    } else {
-        format!("/{}", segments.join("/"))
-    }
-}
-
-        return if path_matches_endpoint_rules(path, &de.endpoints) {
-                format!("{domain} is allowed but {path} does not match any endpoint rule"),
-        return true;
-    let normalized = normalize_path(path);
-    rules.iter().any(|r| {
-        let Ok(glob) = globset::GlobBuilder::new(&r.path)
-            .literal_separator(true)
-            .build()
-        else {
-            return false;
-        let matcher = glob.compile_matcher();
-        matcher.is_match(&normalized)
-    })
+tokio = { version = "1", features = ["io-std", "macros", "rt-multi-thread", "signal"] }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c95ddd89` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e3a269c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

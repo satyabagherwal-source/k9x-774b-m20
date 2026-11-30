@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T21:17:16.760Z",
-  "total_records": 3027,
+  "last_updated": "2026-11-30T21:27:02.242Z",
+  "total_records": 3028,
   "domains": {
     "A": {
       "total": 29,
@@ -1845,7 +1845,7 @@
       ]
     },
     "H": {
-      "total": 745,
+      "total": 746,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2591,7 +2591,8 @@
         "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants",
         "DOM-H-CB00EAB7",
         "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-learnings-core-invarian",
-        "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-core-inva"
+        "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-core-inva",
+        "DOM-H-AA17AA25"
       ]
     },
     "I": {
@@ -9778,8 +9779,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "1c89427712e41a0c1f13db7713b15f00c975582f7f7abd42b0340070b9c71381",
-      "created_at": "2026-11-30T16:49:11.847Z"
+      "content_hash": "357dab5ed3bdef6fde21bbcf0ad3f4c991a3952faf6faf45f518d018c35f5f71",
+      "created_at": "2026-11-30T21:26:23.501Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -16358,8 +16359,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "658c0c79eeac6f5fd8436b5eafdf52de5eec1bcd29b8b202e90ca2de4cfad0ef",
-      "created_at": "2026-11-28T07:40:08.593Z"
+      "content_hash": "4d12219a05382a1f8a209b011440938267a4e5c8739f9c0eccbe13416c385a85",
+      "created_at": "2026-11-30T21:26:13.141Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -16385,8 +16386,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "876344c9b63e3b9168d8afca142cba05bb6f3e57f2798e554c65d5ac44c12b60",
-      "created_at": "2026-11-28T07:40:19.299Z"
+      "content_hash": "86f8797509e159c886f99a0667d205026c4ef69625c7a24d988f8ab912a503a9",
+      "created_at": "2026-11-30T21:26:27.982Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",
@@ -18548,8 +18549,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants.md",
       "repository": "Qwen/Qwen3-4B",
-      "content_hash": "c1abb5a14a614e2376bbd75a4e545f8b77cacd7758a3a75430b281531e2e848c",
-      "created_at": "2026-11-27T05:02:36.734Z"
+      "content_hash": "530ce7eaa5846f89891452ba85d5164179b70bde2fe55dd23c24ea138f516769",
+      "created_at": "2026-11-30T21:26:14.599Z"
     },
     "DOM-D-B7601B75": {
       "record_id": "DOM-D-B7601B75",
@@ -18599,8 +18600,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-4b-lear.md",
       "repository": "hf-qwen-qwen3-4b-learnings",
-      "content_hash": "9082c6c4344d40139af662ae0c3f9c404d299132f73f2fb1f780918df9a588d1",
-      "created_at": "2026-11-27T05:02:49.322Z"
+      "content_hash": "6a0e14bbb4150450502995318d435dfbb82bd2ff497010f8aac68563850030be",
+      "created_at": "2026-11-30T21:26:28.717Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants",
@@ -43088,8 +43089,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "87bf8441707827d2ac9758b49c1576c5cb3b96e6d1b15ee1631164a0958e554a",
-      "created_at": "2026-11-25T07:39:27.624Z"
+      "content_hash": "8b91c91befbb012ba71c471a940ca5acf610228f139cd7834b8a63840cc0a3f6",
+      "created_at": "2026-11-30T21:26:19.893Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",
@@ -43139,8 +43140,8 @@
       "title": "Technical Construction Intelligence: kube-rs-kube-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-learnings-technical-construction-intelligence-kube-rs-kube-learning.md",
       "repository": "kube-rs-kube-learnings",
-      "content_hash": "4bf50e87e72682aad5a7754dcbcaf76c6c49d777f1fb7a2cc7e14a4cbfadd4c7",
-      "created_at": "2026-11-25T07:39:39.772Z"
+      "content_hash": "10f10ccedc1e43ee699a116bf06eb5dc1c094ecb6856e8945256b457f41461a5",
+      "created_at": "2026-11-30T21:27:02.242Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -51791,6 +51792,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-30T20:56:56.629Z"
+    },
+    "DOM-H-AA17AA25": {
+      "record_id": "DOM-H-AA17AA25",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "runtime): fix graceful shutdown before store is ready",
+      "content": "When implementing operations in `kube-runtime/src/controller/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "a9f1f2ebf249daf384b2221b38cbc7395361e743b04ba59fac628f3a9e8574ff",
+      "summary": "Prevents defects observed in production commit `b5747ab0`: runtime): fix graceful shutdown before store is ready. Unvalidated execution path -> When implementing operations in `kube-runtime/src/controller/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transi",
+      "provenance": {
+        "source_uri": "project://kube-rs-kube/kube-rs-kube-learnings.md",
+        "source_version": "b5747ab0",
+        "observed_at": "2026-11-30T21:26:18.016Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kube-rs-kube)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kube-rs-kube"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T21:27:01.039Z"
     }
   }
 }

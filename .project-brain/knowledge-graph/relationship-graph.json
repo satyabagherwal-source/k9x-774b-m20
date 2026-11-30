@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-30T20:56:56.673Z",
+  "updated_at": "2026-11-30T21:27:01.073Z",
   "statistics": {
-    "total_nodes": 644,
+    "total_nodes": 645,
     "total_edges": 246,
     "domain_distribution": {
       "D": 376,
       "M": 1,
-      "H": 133,
+      "H": 134,
       "J": 23,
       "K": 42,
       "L": 10,
@@ -14360,6 +14360,28 @@
       ],
       "created_at": "2026-11-30T20:56:56.673Z",
       "updated_at": "2026-11-30T20:56:56.673Z"
+    },
+    "DOM-H-AA17AA25": {
+      "id": "DOM-H-AA17AA25",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "runtime): fix graceful shutdown before store is ready",
+      "summary": "Prevents defects observed in production commit `b5747ab0`: runtime): fix graceful shutdown before store is ready. Unvalidated execution path -> When implementing operations in `kube-runtime/src/controller/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transi",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kube-rs-kube/kube-rs-kube-learnings.md",
+        "source_version": "b5747ab0",
+        "observed_at": "2026-11-30T21:26:18.016Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kube-rs-kube)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-11-30T21:27:01.073Z",
+      "updated_at": "2026-11-30T21:27:01.073Z"
     }
   },
   "edges": [

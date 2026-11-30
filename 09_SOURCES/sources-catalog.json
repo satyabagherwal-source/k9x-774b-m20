@@ -1035,8 +1035,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-4B",
     "sourceVersion": "hf-qwen-qwen3-4b",
     "license": "Open-Source",
-    "contentHash": "f4ac34c35c2068b0606bd229c5ed479743539f965749478983e6f90b883a4d52",
-    "lastHarvestedAt": "2026-11-27T05:02:36.491Z",
+    "contentHash": "5f964d94246545709d88bf4e5d435459a2e5545fd906ba885f108104235f827b",
+    "lastHarvestedAt": "2026-11-30T21:26:14.331Z",
     "learningId": "learn-huggingface-qwen-qwen3-4b"
   },
   "hf-fermionresearch-phonon-2": {
@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "c95ddd89",
+    "sourceVersion": "7e3a269c",
     "license": "Apache-2.0",
-    "contentHash": "c1571b836746c0b73b0470b1e39bdd7e4980a0e1d74828cc24ee9d8c4c61a948",
-    "lastHarvestedAt": "2026-11-30T16:49:11.366Z",
+    "contentHash": "6a200092b7788c5d8029c7747908519a6d5b59a4324e0847100694e058d06d91",
+    "lastHarvestedAt": "2026-11-30T21:26:22.993Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -6843,10 +6843,10 @@
     "repository": "kube-rs/kube",
     "platform": "github",
     "sourceUrl": "https://github.com/kube-rs/kube",
-    "sourceVersion": "45bb874b",
+    "sourceVersion": "b5747ab0",
     "license": "Apache-2.0",
-    "contentHash": "8dd9c65e7aab16bd2c12e8119de6544652feb59f450d9eeecd467f9fa736862c",
-    "lastHarvestedAt": "2026-11-26T07:57:55.965Z",
+    "contentHash": "384415438bc914bd807e4d932cacef8fadcba803ee7f1855e3f5b2e6eee04a9d",
+    "lastHarvestedAt": "2026-11-30T21:26:19.367Z",
     "learningId": "learn-github-kube-rs-kube"
   },
   "weaviate-weaviate": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "f80442ea",
+    "sourceVersion": "3cb011f0",
     "license": "MIT",
-    "contentHash": "3fefb3ac3ecbb4d0e29a1eefb28cf3fe9ed3ce5ad6b53efe9c96e5bb85dd664c",
-    "lastHarvestedAt": "2026-11-29T15:29:58.059Z",
+    "contentHash": "65f87e41e21d286670962f727f58cc834d17a883f2bb800cac765de8f8b2f079",
+    "lastHarvestedAt": "2026-11-30T21:26:12.630Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {

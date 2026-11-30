@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T07:39:39.461Z",
+  "timestamp": "2026-11-30T21:27:01.837Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kube-rs-kube-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kube-rs-kube-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T07:39:39.461Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T21:27:01.837Z`  
 > **Learning ID**: `LEARN-EVO-kube-rs-kube-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kube-rs-kube-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source**: github ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
-> **Source Version**: `c5141098`  
+> **Source Version**: `b5747ab0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T07:39:26.061Z  
+> **Timestamp**: 2026-11-30T21:26:18.016Z  
 > **Learning ID**: `learn-github-kube-rs-kube`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T07:39:26.055Z  
+> **Harvest Timestamp**: 2026-11-30T21:26:18.010Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Rust Kubernetes client and controller runtime
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3869 stars
+- **Stars / Engagement**: 3875 stars
 
 ---
 
@@ -1714,11 +1714,11 @@ fn test_to_plural_native() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2176** (2026-11-30): **Controller does not handle graceful shutdown before store is ready**
+  *Symptoms*: ### Current and expected behavior  If the future passed to `Controller::graceful_shutdown_on` resolves before the main watcher has completed its first list, the stream returned by `Controller::run` never ends, and the process must be killed.  This is easy to hit if the API server is unreachable on startup (or the client is misconfigured) and the application retries `QueueError`. That said, the retries aren't actually required, if the future is ready immediately - the following code reproduces the issue:  ```rust let pods = Api::<Pod>::all(Client::try_default().await?);  Controller::new(pods, watcher::Config::default())     // Shutdown is requested before the first list has completed     .graceful_shutdown_on(std::future::ready(()))     .run(         |_, _| async { Ok::<_, kube::Error>(Action::await_change()) },         |_, _, _| Action::await_change(),         Arc::new(()),     )     .for_each(|_| async {})     .await;  unreachable!("the stream never ends"); ```  ### Possible solution  Add an extra case [here](https://github.com/kube-rs/kube/blob/45bb874b3737d43dca7e4bd61cef85e5614a1f1d/kube-runtime/src/controller/runner.rs#L119-L120):  ```rust match scheduler.as_mut().hold().poll_next_unpin(cx) {     Poll::Pending => break Poll::Pending,     Poll::Ready(None) if has_active_slots => break Poll::Pending,     Poll::Ready(None) => break Poll::Ready(None), // This is the new case     // The above future never returns Poll::Ready(Some(_)).     Poll::Ready(_) => unreachable!(), } `
+
 - **Issue #2148** (2026-11-11): **Watch recovery regression in kube 5.0 when an HTTP error response body stalls**
   *Symptoms*: ### Current and expected behavior  In Kube 5.0, a watcher can stop recovering when the API server or a proxy returns HTTP 500 headers but never completes the response body.  With watcher::Config::default().timeout(1), the watcher’s client-side idle timeout is six seconds, including its five-second margin.  Using the same reproduction in kube 4.2.0 I saw it reconnects and receives an event but in kube 5, it never recovered  I would expect a stalled rejection body to produce a bounded failure or allow watch recovery, rather than block before the watchdog becomes active.  ### Possible solution  _No response_  ### Additional context  _No response_  ### Environment  Linux x86_64. Rust 1.99.0 and Tokio 1.53.1.   ### Configuration and features  '''toml kube = { version = "=5.0.0", default-features = false, features = ["client", "runtime", "openssl-tls"] } k8s-openapi = { version = "=0.29.0", default-features = false, features = ["earliest"] } '''  ### YAML  _No response_  ### Affected crates  kube-client, kube-runtime  ### Would you like to work on fixing this bug?  None
-
-- **Issue #2142** (2026-11-06): **NO_PROXY environment variable is not working under regular client setup**
-  *Symptoms*: ### Current and expected behavior  Raised initially https://github.com/crust-gather/crust-gather/issues/587, which I believe should be supported by current version per https://github.com/kube-rs/kube/pull/2075, but reported being ineffective.   cc @manderson23  > The K8s clusters I access need to bypass our corporate proxy and this is done via the IP being in the NO_PROXY environment variable.  > kubectl itself respects the environment variables but `kubectl crust-gather collect -v TRACE` fails as follows  ```logs 2026-11-04T09:09:46.798334Z  INFO crust_gather::cli: Initializing client... 2026-11-04T09:09:46.837366Z TRACE tower::buffer::worker: worker polling for next message 2026-11-04T09:09:46.837473Z TRACE collect: tower::buffer::service: sending request to buffer worker 2026-11-04T09:09:46.837723Z TRACE tower::buffer::worker: worker polling for next message 2026-11-04T09:09:46.837822Z TRACE tower::buffer::worker: processing new request 2026-11-04T09:09:46.837915Z TRACE collect: tower::buffer::worker: resumed=false worker received request; waiting for service readiness 2026-11-04T09:09:46.838001Z DEBUG collect: tower::buffer::worker: service.ready=true processing request 2026-11-04T09:09:46.838202Z DEBUG collect:HTTP{http.method=GET http.url=https://10.2.2.5:6443/apis otel.name="HTTP" otel.kind="client"}: kube_client::client::builder: requesting 2026-11-04T09:09:46.838312Z TRACE collect: tower::buffer::worker: returning response future 2026-11-04T09:09:46.838377Z TRACE tow
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1735,123 +1735,215 @@ fn test_to_plural_native() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c5141098` (2026-11-24)
-**Commit Message**: update sec policy to be in the spirit of the original intention (#2171)
+### Incident Patch 1: `b5747ab0` (2026-11-30)
+**Commit Message**: fix(runtime): fix graceful shutdown before store is ready (#2183)
 
-* update sec policy to be in the spirit of the original intention
+* fix(runtime): fix graceful shutdown before store is ready
 
-Signed-off-by: clux <[REDACTED_EMAIL]>
+Fixes #2176. Adds a unit test for the runner behaviour, and a top-level
+regression test for the issue reproducer.
 
-* clarify
+Signed-off-by: Kai Wohlfahrt <[REDACTED_EMAIL]>
 
-Signed-off-by: clux <[REDACTED_EMAIL]>
+* test(runtime): test tasks started during shutdown
+
+This was previously broken as `slots.len()` was only computed at the
+start of the poll, instead of on every loop.
+
+Signed-off-by: Kai Wohlfahrt <[REDACTED_EMAIL]>
+
+* Clarify what graceful_shutdown_on does to the watches
+
+Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: clux <[REDACTED_EMAIL]>
+Signed-off-by: Kai Wohlfahrt <[REDACTED_EMAIL]>
+Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
+Co-authored-by: doxxx93 <[REDACTED_EMAIL]>
 
-**File**: `SECURITY.md` (modified, +2/-2)
+**File**: `kube-runtime/src/controller/mod.rs` (modified, +2/-1)
 ```diff
-@@ -4,8 +4,8 @@
- 
- We provide security updates for the two most recent minor versions released on `crates.io`.
- 
--For example, if `0.70.1` is the most recent stable version, we will address security updates for `0.69` and later.
--Once `0.71.1` is released, we will no longer provide updates for `0.69` releases.
-+For example, if `5.X` is the most recent stable version, we will address security updates in newer `4.X` and `5.X` versions.
-+Once `6.0` is released, we will no longer provide updates for `4.X` releases.
- 
- ## Reporting a Vulnerability
- 
+@@ -1420,7 +1420,8 @@ where
+     /// Start a graceful shutdown when `trigger` resolves. Once a graceful shutdown has been initiated:
+     ///
+     /// - No new reconciliations are started from the scheduler
+-    /// - The underlying Kubernetes watch is terminated
++    /// - No new events are read from the underlying Kubernetes watches. Their connections
++    ///   are closed once the [`Stream`] returned by [`Controller::run`] is dropped
+     /// - All running reconciliations are allowed to finish
+     /// - [`Controller::run`]'s [`Stream`] terminates once all running reconciliations are done.
+     ///
 ```
 
----
-
-### Incident Patch 2: `e3de8c15` (2026-11-24)
-**Commit Message**: changelog for 5.2.0
-
-Signed-off-by: clux <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +27/-5)
+**File**: `kube-runtime/src/controller/runner.rs` (modified, +67/-6)
 ```diff
-@@ -7,9 +7,31 @@ UNRELEASED
- ===================
-  * see https://github.com/kube-rs/kube/compare/5.2.0...main
+@@ -95,11 +95,9 @@ where
+         }
+         let slots = this.slots;
+         let scheduler = &mut this.scheduler;
+-        let has_active_slots = match slots.poll_next_unpin(cx) {
+-            Poll::Ready(Some(result)) => return Poll::Ready(Some(Ok(result))),
+-            Poll::Ready(None) => false,
+-            Poll::Pending => true,
+-        };
++        if let Poll::Ready(Some(result)) = slots.poll_next_unpin(cx) {
++            return Poll::Ready(Some(Ok(result)));
++        }
+         match this.ready_to_execute_after.poll(cx) {
+             Poll::Ready(Ok(())) => *this.is_ready_to_execute = true,
+             Poll::Ready(Err(err)) => {
+@@ -117,6 +115,7 @@ where
+                 || !*this.is_ready_to_execute
+             {
+                 match scheduler.as_mut().hold().poll_next_unpin(cx) {
++                    Poll::Ready(None) if slots.len() == 0 => break Poll::Ready(None),
+                     Poll::Pending | Poll::Ready(None) => break Poll::Pending,
+                     // The above future never returns Poll::Ready(Some(_)).
+                     Poll::Ready(_) => unreachable!(),
+@@ -140,7 +139,7 @@ where
+                     cx.waker().wake_by_ref();
+                 }
+                 Poll::Ready(None) => {
+-                    break if has_active_slots {
++                    break if slots.len() > 0 {
+                         // We're done listening for new messages, but still have some that
+                         // haven't finished quite yet
+                         Poll::Pending
+@@ -367,6 +366,64 @@ mod tests {
+         ));
+     }
  
-+[5.2.0](https://github.com/kube-rs/kube/releases/tag/5.2.0) / 2026-11-24
-+===================
-+<!-- Release notes generated using configuration in .github/release.yml at 5.2.0 -->
++    #[tokio::test]
++    async fn runner_should_terminate_if_scheduler_ends_before_readiness() {
++        // Regression test for https://github.com/kube-rs/kube/issues/2176
++        let (_delayed_init, ready) = DelayedInit::<()>::new();
++        let mut runner = Box::pin(
++            Runner::new(
++                // A message is queued, but the scheduler shuts immediately before it is run
++                scheduler(stream::iter([ScheduleRequest {
++                    message: (),
++                    run_at: Instant::now(),
++                }])),
++                0,
++                |()| {
++                    panic!("run_msg should never be invoked if the readiness gate never opens");
++                    // It's "useless", but it helps to direct rustc to the correct types
++                    #[allow(unreachable_code)]
++                    std::future::ready(())
++                },
++            )
++            .delay_tasks_until(ready.get()),
++        );
++        assert!(
++            timeout(Duration::from_secs(1), runner.next())
++                .await
++                .expect("runner should terminate with the scheduler, even if it never became ready")
++                .is_none()
++        );
++    }
 +
-+## What's Changed
-+Fixes a [vulnerability](https://github.com/kube-rs/kube/security/advisories/GHSA-hm5x-4x3m-4w8m) on `openssl-tls` where OpenSSL's default roots were trusted alongside the configured cluster CA.
++    #[tokio::test]
++    async fn runner_should_finish_tasks_started_while_scheduler_shuts_down() {
++        let (sched_tx, sched_rx) = mpsc::unbounded();
++        sched_tx
++            .unbounded_send(ScheduleRequest {
++                message: 1u8,
++                run_at: Instant::now(),
++            })
++            .unwrap();
++        let mut sched_tx = Some(sched_tx);
++        let runner = Runner::new(scheduler(sched_rx), 0, |msg: &u8| {
++            // Shut the scheduler down as soon as the task has been started
++            drop(sched_tx.take());
++            let msg = *msg;
++            Box::pin(async move {
++                // Ensure that the task is still running after its first poll
++                yield_now().await;
++                msg
++            })
++        });
++        assert_eq!(
++            timeout(Duration::from_secs(1), runner.try_collect::<Vec<_>>())
++                .await
++                .expect("runner should terminate once its tasks have finished")
++                .unwrap(),
++            vec![1]
++        );
++    }
 +
-+### Added
-+* Accept socks5h proxy URLs by @doxxx93 in https://github.com/kube-rs/kube/pull/2153
-+### Removed
-+* disable hostname crate on unsupported targets by @verokarhu in https://github.com/kube-rs/kube/pull/2166
-+* disable tokio signal on platforms that are not supported by it by @verokarhu in https://github.com/kube-rs/kube/pull/2168
-+* scope hyper-rustls's native-tokio feature to oauth and oidc by @verokarhu in https://github.com/kube-rs/kube/pull/2163
-+### Fixed
-+* move tokio's signal feature to kube-runtime by @verokarhu in https://github.com/kube-rs/kube/pull/2161
-+* Use tokio::time::Instant for the predicate filter TTL by @doxxx93 in https://github.com/kube-rs/kube/pull/2140
-+* Skip removed objects in ReflectHandle instead of stalling by @doxxx93 in https://github.com/kube-rs/kube/pull/2151
-+* attach id for ReflectHandle to eliminate drop clash chance by @Danil-Grigorev in https://github.com/kube-rs/kube/pull/2162
+     // A Future that is Ready after the specified duration from its initialization.
+     struct DurationalFuture {
+         start: Instant,
+@@ -478,6 +535,10 @@ mod tests {
+         // Drop the sender to test that we stop the runner when the requests
+         // stream finishes.
+         drop(sched_tx);
++        // The task that is already running must be allowed to finish first...
+         assert_eq!(poll!(runner.as_mut()), Poll::Pending);
++        // ... and then the runner terminates
++        advance(Duration::from_secs(3)).await;
++        assert_eq!(poll!(runner.as_mut()), Poll::Ready(()));
+     }
+ }
+```
+
+**File**: `kube/src/mock_tests.rs` (modified, +24/-0)
+```diff
+@@ -2,6 +2,7 @@ use crate::{
+     Api, Client,
+     runtime::{
+         WatchStreamExt,
++        controller::{Action, Controller},
+         watcher::{Config, watcher},
+     },
+ };
+@@ -13,6 +14,7 @@ use kube_derive::CustomResource;
+ use schemars::JsonSchema;
+ use serde::{Deserialize, Serialize};
+ use serde_json::json;
++use std::{convert::Infallible, sync::Arc, time::Duration};
+ 
+ #[derive(CustomResource, Deserialize, Serialize, Clone, Debug, JsonSchema)]
+ #[kube(group = "kube.rs", version = "v1", kind = "Hack")]
+@@ -47,6 +49,28 @@ async fn watchers_respect_pagination_limits() {
+     timeout_after_1s(mocksrv).await;
+ }
+ 
++#[tokio::test]
++async fn controller_shuts_down_gracefully_before_store_is_ready() {
++    // Regression test for https://github.com/kube-rs/kube/issues/2176
++    // No scenario is run, so the mock apiserver never answers and the store can never become ready
++    let (client, _fakeserver) = testcontext();
 +
++    let api: Api<Hack> = Api::all(client);
++    let controller = Controller::new(api, Config::default())
++        // Shutdown is requested before the first list has completed
++        .graceful_shutdown_on(std::future::ready(()))
++        .run(
++            |_, _| async { Ok::<_, Infallible>(Action::await_change()) },
++            |_, _, _| Action::await_change(),
++            Arc::new(()),
++        )
++        .for_each(|_| async {});
 +
-+**Full Changelog**: https://github.com/kube-rs/kube/compare/5.1.0...5.2.0
++    tokio::time::timeout(Duration::from_secs(1), controller)
++        .await
++        .expect("controller should terminate when shut down before its store is ready");
++}
 +
- 5.2.0 / 2026-11-24
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.1.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
- 
- [5.1.0](https://github.com/kube-rs/kube/releases/tag/5.1.0) / 2026-11-12
- ===================
-@@ -44,7 +66,7 @@ Maintenance release.
- 
- 5.1.0 / 2026-11-12
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.1.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
- 
- [5.0.0](https://github.com/kube-rs/kube/releases/tag/5.0.0) / 2026-11-01
- ===================
-@@ -156,7 +178,7 @@ In particular this release, a special thank you to @daemonfire300 for the new [t
- 
- 4.2.0 / 2026-07-22
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.1.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
- 
- [4.0.0](https://github.com/kube-rs/kube/releases/tag/4.0.0) / 2026-06-16
- ===================
-@@ -270,7 +292,7 @@ Better timeout and retry handling to better deal with flaky network conditions,
- 
- 4.0.0 / 2026-06-16
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.1.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
- 
- [3.1.0](https://github.com/kube-rs/kube/releases/tag/3.1.0) / 2026-03-17
- ===================
-@@ -302,7 +324,7 @@ Maintenance release with fixes for schemas/validation, client exec blocking and
- 
- 3.1.0 / 2026-03-17
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.1.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.2.0...main
- 
- [3.0.1](https://github.com/kube-rs/kube/releases/tag/3.0.1) / 2026-01-30
- ===================
+ // ------------------------------------------------------------------------
+ // mock test setup cruft
+ // ------------------------------------------------------------------------
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2183** (2026-11-30): fix(runtime): fix graceful shutdown before store is ready (@kwohlfahrt)
+- **PR #2174** (2026-11-25): upgrade ahash to 0.8.14 (@verokarhu)
+- **PR #2172** (2026-11-25): Keep exec plugin env and args out of AuthExecRun errors (@doxxx93)
 - **PR #2171** (2026-11-24): update sec policy to be in the spirit of the original intention (@clux)
 - **PR #2170** (2026-11-24): [4.2 backport] Align openssl-tls root certificate handling with rustls-tls (@doxxx93)
 - **PR #2169** (closed): noop (@clux)
-- **PR #2168** (2026-11-24): disable tokio signal on platforms that are not supported by it (@verokarhu)
-- **PR #2167** (2026-11-24): bump async-broadcast version to wasm-compatible one (@verokarhu)
-- **PR #2166** (2026-11-24): disable hostname crate on unsupported targets (@verokarhu)
 
 ---
 
@@ -1871,33 +1963,32 @@ Signed-off-by: clux <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update sec policy to be in the spirit of the original intention
+## X. runtime): fix graceful shutdown before store is ready
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kube-runtime/src/controller/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c5141098`: update sec policy to be in the spirit of the original intention. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5747ab0`: runtime): fix graceful shutdown before store is ready. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kube-runtime/src/controller/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-For example, if `5.X` is the most recent stable version, we will address security updates in newer `4.X` and `5.X` versions.
-Once `6.0` is released, we will no longer provide updates for `4.X` releases.
+    /// - No new events are read from the underlying Kubernetes watches. Their connections
+    ///   are closed once the [`Stream`] returned by [`Controller::run`] is dropped
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-For example, if `0.70.1` is the most recent stable version, we will address security updates for `0.69` and later.
-Once `0.71.1` is released, we will no longer provide updates for `0.69` releases.
+    /// - The underlying Kubernetes watch is terminated
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c5141098` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5747ab0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

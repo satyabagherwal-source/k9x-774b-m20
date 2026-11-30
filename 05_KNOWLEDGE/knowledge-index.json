@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T21:17:17.070Z",
+  "last_updated": "2026-11-30T21:27:02.494Z",
   "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28097,
+  "total_items": 28105,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113769,10 +113769,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "c95ddd89",
-      "content_hash": "1c89427712e41a0c1f13db7713b15f00c975582f7f7abd42b0340070b9c71381",
+      "source_version": "7e3a269c",
+      "content_hash": "357dab5ed3bdef6fde21bbcf0ad3f4c991a3952faf6faf45f518d018c35f5f71",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T16:49:11.847Z"
+      "persisted_at": "2026-11-30T21:26:23.501Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113781,10 +113781,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "c95ddd89",
-      "content_hash": "6a7463236d736599870da59d62defa2ec6a5a33237e4fc2ed78fbdfa0071d202",
+      "source_version": "7e3a269c",
+      "content_hash": "b16c7b7afb68348ff9428c34e1ae9af19f0f537d066cfe3a4c8a1acdb6e64990",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T16:49:12.061Z"
+      "persisted_at": "2026-11-30T21:26:23.727Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113793,10 +113793,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "c95ddd89",
-      "content_hash": "9afdc4f71a66363d25cb1d2a7d4dfbac5b7e7bbc91c8fa1700755d6a410f0305",
+      "source_version": "7e3a269c",
+      "content_hash": "643549d7c56303269ee062013baa42a685f78ff63879d09b969a6e673c3e9def",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:49:12.254Z"
+      "persisted_at": "2026-11-30T21:26:23.928Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -233337,8 +233337,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "f80442ea",
-      "content_hash": "3fefb3ac3ecbb4d0e29a1eefb28cf3fe9ed3ce5ad6b53efe9c96e5bb85dd664c",
+      "source_version": "3cb011f0",
+      "content_hash": "65f87e41e21d286670962f727f58cc834d17a883f2bb800cac765de8f8b2f079",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -233396,6 +233396,11 @@
           "number": 11246,
           "title": "recognize renamed release binary, report socket overflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11440,
+          "title": "hold the profile namespace through settings saves",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233403,7 +233408,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T15:29:57.789Z",
+      "verified_at": "2026-11-30T21:26:12.346Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233445,10 +233450,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "13db8d17",
-      "content_hash": "658c0c79eeac6f5fd8436b5eafdf52de5eec1bcd29b8b202e90ca2de4cfad0ef",
+      "source_version": "3cb011f0",
+      "content_hash": "4d12219a05382a1f8a209b011440938267a4e5c8739f9c0eccbe13416c385a85",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T07:40:08.593Z"
+      "persisted_at": "2026-11-30T21:26:13.141Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi",
@@ -233458,9 +233463,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3296a1f221f192583746948c9b7395c5958a63ca32e0b13e81bb61f07b90ce9",
+      "content_hash": "079fec3d8cf11ac5e952128355f1e7f7441d4576bb7341753b5a29cde2e89e47",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T15:30:08.217Z"
+      "persisted_at": "2026-11-30T21:26:28.221Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -233795,9 +233800,9 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "876344c9b63e3b9168d8afca142cba05bb6f3e57f2798e554c65d5ac44c12b60",
+      "content_hash": "86f8797509e159c886f99a0667d205026c4ef69625c7a24d988f8ab912a503a9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T07:40:19.299Z"
+      "persisted_at": "2026-11-30T21:26:27.982Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core",
@@ -241029,7 +241034,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "f4ac34c35c2068b0606bd229c5ed479743539f965749478983e6f90b883a4d52",
+      "content_hash": "5f964d94246545709d88bf4e5d435459a2e5545fd906ba885f108104235f827b",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "promoted_rules": [],
@@ -241038,7 +241043,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T05:02:36.205Z",
+      "verified_at": "2026-11-30T21:26:14.030Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241055,9 +241060,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "repository": "Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "c1abb5a14a614e2376bbd75a4e545f8b77cacd7758a3a75430b281531e2e848c",
+      "content_hash": "530ce7eaa5846f89891452ba85d5164179b70bde2fe55dd23c24ea138f516769",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T05:02:36.734Z"
+      "persisted_at": "2026-11-30T21:26:14.599Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants",
@@ -241067,9 +241072,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9082c6c4344d40139af662ae0c3f9c404d299132f73f2fb1f780918df9a588d1",
+      "content_hash": "6a0e14bbb4150450502995318d435dfbb82bd2ff497010f8aac68563850030be",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T05:02:49.322Z"
+      "persisted_at": "2026-11-30T21:26:28.717Z"
     },
     "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext": {
       "item_id": "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext",
@@ -244750,8 +244755,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "c95ddd89",
-      "content_hash": "c1571b836746c0b73b0470b1e39bdd7e4980a0e1d74828cc24ee9d8c4c61a948",
+      "source_version": "7e3a269c",
+      "content_hash": "6a200092b7788c5d8029c7747908519a6d5b59a4324e0847100694e058d06d91",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -244829,6 +244834,11 @@
           "number": 11398,
           "title": "allow ambiguous paths for catch-all endpoint rules",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11442,
+          "title": "support command-backed token stores",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244836,7 +244846,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T16:49:11.086Z",
+      "verified_at": "2026-11-30T21:26:22.707Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322851,8 +322861,8 @@
       "slug": "kube-rs-kube",
       "platform": "github",
       "source_url": "https://github.com/kube-rs/kube",
-      "source_version": "45bb874b",
-      "content_hash": "8dd9c65e7aab16bd2c12e8119de6544652feb59f450d9eeecd467f9fa736862c",
+      "source_version": "b5747ab0",
+      "content_hash": "384415438bc914bd807e4d932cacef8fadcba803ee7f1855e3f5b2e6eee04a9d",
       "dossier_path": "07_PROJECT_LEARNING/kube-rs-kube-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kube-rs-kube-learnings.md",
       "promoted_rules": [
@@ -322880,6 +322890,11 @@
           "number": 10627,
           "title": "hoist uniform scalar type from anyOf branches",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11441,
+          "title": "fix graceful shutdown before store is ready",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -322887,7 +322902,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T07:57:55.618Z",
+      "verified_at": "2026-11-30T21:26:19.084Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322941,10 +322956,10 @@
       "relative_path": "08_VERIFICATION/kube-rs-kube-verification-protocol-empirical-defect-shield-for-kube-rs-kube.md",
       "title": "Verification Protocol: Empirical Defect Shield for kube-rs/kube",
       "repository": "kube-rs/kube",
-      "source_version": "45bb874b",
-      "content_hash": "91688a6895c13e404ff2dca6bdec53cd2632dc7eff1d0e2926135a81792b7060",
+      "source_version": "b5747ab0",
+      "content_hash": "7e1a41d8e2f10878f58170d53a83a45da397cfc755ab6a54f52646b5ddd48846",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T07:57:56.837Z"
+      "persisted_at": "2026-11-30T21:26:20.116Z"
     },
     "rule-9816": {
       "learning_id": "rule-9816",
@@ -335291,9 +335306,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kube-rs-kube-learnings",
       "repository": "kube-rs-kube-learnings",
       "source_version": "HEAD",
-      "content_hash": "9544187a8b9fb02537dd594011562c42c7bc62717ff4a709fe4ee0f5d3aeed24",
+      "content_hash": "7643ddd2fe19837d592af1bb15e896987f04ade32a93d4538677144b69a97189",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T07:58:01.784Z"
+      "persisted_at": "2026-11-30T21:27:02.494Z"
     },
     "rule-10101": {
       "learning_id": "rule-10101",
@@ -342745,10 +342760,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "repository": "kube-rs/kube",
-      "source_version": "c5141098",
-      "content_hash": "87bf8441707827d2ac9758b49c1576c5cb3b96e6d1b15ee1631164a0958e554a",
+      "source_version": "b5747ab0",
+      "content_hash": "8b91c91befbb012ba71c471a940ca5acf610228f139cd7834b8a63840cc0a3f6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T07:39:27.624Z"
+      "persisted_at": "2026-11-30T21:26:19.893Z"
     },
     "rule-10286": {
       "learning_id": "rule-10286",
@@ -342796,9 +342811,9 @@
       "title": "Technical Construction Intelligence: kube-rs-kube-learnings Core Invariants",
       "repository": "kube-rs-kube-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bf50e87e72682aad5a7754dcbcaf76c6c49d777f1fb7a2cc7e14a4cbfadd4c7",
+      "content_hash": "10f10ccedc1e43ee699a116bf06eb5dc1c094ecb6856e8945256b457f41461a5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T07:39:39.772Z"
+      "persisted_at": "2026-11-30T21:27:02.242Z"
     },
     "rule-10287": {
       "learning_id": "rule-10287",
@@ -387202,6 +387217,108 @@
       "content_hash": "5f5eb71479ef3a19ee557277d448e86d7fa8e1293a1fe3f057e1c01eb6b22ff8",
       "domain_letter": "F",
       "persisted_at": "2026-11-30T21:06:32.014Z"
+    },
+    "rule-11440": {
+      "learning_id": "rule-11440",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11440,
+      "title": "hold the profile namespace through settings saves",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "3cb011f0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T21:26:12.346Z"
+    },
+    "candidate_directive-hold-the-profile-namespace-through-settings-saves": {
+      "item_id": "candidate_directive-hold-the-profile-namespace-through-settings-saves",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2IZT-hold-the-profile-namespace-through-settings-saves.md",
+      "title": "hold the profile namespace through settings saves",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "3cb011f0",
+      "content_hash": "e01b9b32f197237fa6af8cee8c04ea7e9c15e41fe42017180336804402a61f8b",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T21:26:12.910Z"
+    },
+    "rule-11441": {
+      "learning_id": "rule-11441",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11441,
+      "title": "fix graceful shutdown before store is ready",
+      "source_url": "https://github.com/kube-rs/kube",
+      "source_version": "b5747ab0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T21:26:19.084Z"
+    },
+    "candidate_directive-fix-graceful-shutdown-before-store-is-ready": {
+      "item_id": "candidate_directive-fix-graceful-shutdown-before-store-is-ready",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2O7J-fix-graceful-shutdown-before-store-is-ready.md",
+      "title": "fix graceful shutdown before store is ready",
+      "repository": "kube-rs/kube",
+      "source_version": "b5747ab0",
+      "content_hash": "b86dc8db32ce7c74fd767df6450bae92faa0617c353288edf7b5b754a435645e",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T21:26:19.667Z"
+    },
+    "rule-11442": {
+      "learning_id": "rule-11442",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11442,
+      "title": "support command-backed token stores",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "7e3a269c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T21:26:22.707Z"
+    },
+    "candidate_directive-support-command-backed-token-stores": {
+      "item_id": "candidate_directive-support-command-backed-token-stores",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2QZN-support-command-backed-token-stores.md",
+      "title": "support command-backed token stores",
+      "repository": "nolabs-ai/nono",
+      "source_version": "7e3a269c",
+      "content_hash": "2a1327af3eae26c8a974571ebf2a5940c2f1b91178a3580adc84834c0072e07e",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T21:26:23.272Z"
+    },
+    "candidate_directive-server-hold-the-profile-namespace-through-settings-saves": {
+      "item_id": "candidate_directive-server-hold-the-profile-namespace-through-settings-saves",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2UG8-server-hold-the-profile-namespace-through-settings-saves.md",
+      "title": "server): hold the profile namespace through settings saves",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "79b63965d76df3a7c50051d3a22f1a8fa214f6a76e0e7e4d656758a659bd35f4",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T21:26:27.757Z"
+    },
+    "candidate_directive-runtime-fix-graceful-shutdown-before-store-is-ready": {
+      "item_id": "candidate_directive-runtime-fix-graceful-shutdown-before-store-is-ready",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3KV7-runtime-fix-graceful-shutdown-before-store-is-ready.md",
+      "title": "runtime): fix graceful shutdown before store is ready",
+      "repository": "kube-rs-kube-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d298776b2a2920838a63d024a6ca5d2f0ea2ab8fb4fc951dec5ffd154dbc7735",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T21:27:01.998Z"
     }
   },
   "ai-builder-brain": {

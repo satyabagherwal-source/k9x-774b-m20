@@ -14791,3 +14791,8 @@ Every entry in this ledger must capture:
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `e9bfc2d6` | Multi-dimensional audit evidence | 2026-11-30T21:06:26.071Z |
 | `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-11-30T21:16:56.934Z |
 | `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `84b44730` | Multi-dimensional audit evidence | 2026-11-30T21:17:09.021Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `3cb011f0` | Multi-dimensional audit evidence | 2026-11-30T21:26:12.630Z |
+| `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T21:26:14.331Z |
+| `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `b5747ab0` | Multi-dimensional audit evidence | 2026-11-30T21:26:19.367Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `7e3a269c` | Multi-dimensional audit evidence | 2026-11-30T21:26:22.993Z |
+| `learn-dom-h-aa17aa25` | `project://kube-rs-kube` | `b5747ab0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kube-rs-kube-learnings.md` | 2026-11-30T21:27:01.076Z |

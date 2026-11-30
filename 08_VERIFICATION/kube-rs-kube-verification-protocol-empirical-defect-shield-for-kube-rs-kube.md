@@ -4,22 +4,22 @@
 {
   "source_repository": "kube-rs/kube",
   "source_url": "https://github.com/kube-rs/kube",
-  "source_version": "45bb874b",
+  "source_version": "b5747ab0",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T07:57:56.314Z",
+  "timestamp": "2026-11-30T21:26:19.666Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kube-rs-kube",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `45bb874b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T07:57:56.314Z`  
+> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `b5747ab0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T21:26:19.666Z`  
 > **Learning ID**: `learn-github-kube-rs-kube`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kube-rs/kube` (Commit: `45bb874b`)
+- **Target Repository**: `kube-rs/kube` (Commit: `b5747ab0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T07:57:54.452Z  
+> **Harvest Timestamp**: 2026-11-30T21:26:18.010Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Rust Kubernetes client and controller runtime
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3870 stars
+- **Stars / Engagement**: 3875 stars
 
 ---
 
@@ -1697,11 +1697,11 @@ fn test_to_plural_native() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2176** (2026-11-30): **Controller does not handle graceful shutdown before store is ready**
+  *Symptoms*: ### Current and expected behavior  If the future passed to `Controller::graceful_shutdown_on` resolves before the main watcher has completed its first list, the stream returned by `Controller::run` never ends, and the process must be killed.  This is easy to hit if the API server is unreachable on startup (or the client is misconfigured) and the application retries `QueueError`. That said, the retries aren't actually required, if the future is ready immediately - the following code reproduces the issue:  ```rust let pods = Api::<Pod>::all(Client::try_default().await?);  Controller::new(pods, watcher::Config::default())     // Shutdown is requested before the first list has completed     .graceful_shutdown_on(std::future::ready(()))     .run(         |_, _| async { Ok::<_, kube::Error>(Action::await_change()) },         |_, _, _| Action::await_change(),         Arc::new(()),     )     .for_each(|_| async {})     .await;  unreachable!("the stream never ends"); ```  ### Possible solution  Add an extra case [here](https://github.com/kube-rs/kube/blob/45bb874b3737d43dca7e4bd61cef85e5614a1f1d/kube-runtime/src/controller/runner.rs#L119-L120):  ```rust match scheduler.as_mut().hold().poll_next_unpin(cx) {     Poll::Pending => break Poll::Pending,     Poll::Ready(None) if has_active_slots => break Poll::Pending,     Poll::Ready(None) => break Poll::Ready(None), // This is the new case     // The above future never returns Poll::Ready(Some(_)).     Poll::Ready(_) => unreachable!(), } `
+
 - **Issue #2148** (2026-11-11): **Watch recovery regression in kube 5.0 when an HTTP error response body stalls**
   *Symptoms*: ### Current and expected behavior  In Kube 5.0, a watcher can stop recovering when the API server or a proxy returns HTTP 500 headers but never completes the response body.  With watcher::Config::default().timeout(1), the watcher’s client-side idle timeout is six seconds, including its five-second margin.  Using the same reproduction in kube 4.2.0 I saw it reconnects and receives an event but in kube 5, it never recovered  I would expect a stalled rejection body to produce a bounded failure or allow watch recovery, rather than block before the watchdog becomes active.  ### Possible solution  _No response_  ### Additional context  _No response_  ### Environment  Linux x86_64. Rust 1.99.0 and Tokio 1.53.1.   ### Configuration and features  '''toml kube = { version = "=5.0.0", default-features = false, features = ["client", "runtime", "openssl-tls"] } k8s-openapi = { version = "=0.29.0", default-features = false, features = ["earliest"] } '''  ### YAML  _No response_  ### Affected crates  kube-client, kube-runtime  ### Would you like to work on fixing this bug?  None
-
-- **Issue #2142** (2026-11-06): **NO_PROXY environment variable is not working under regular client setup**
-  *Symptoms*: ### Current and expected behavior  Raised initially https://github.com/crust-gather/crust-gather/issues/587, which I believe should be supported by current version per https://github.com/kube-rs/kube/pull/2075, but reported being ineffective.   cc @manderson23  > The K8s clusters I access need to bypass our corporate proxy and this is done via the IP being in the NO_PROXY environment variable.  > kubectl itself respects the environment variables but `kubectl crust-gather collect -v TRACE` fails as follows  ```logs 2026-11-04T09:09:46.798334Z  INFO crust_gather::cli: Initializing client... 2026-11-04T09:09:46.837366Z TRACE tower::buffer::worker: worker polling for next message 2026-11-04T09:09:46.837473Z TRACE collect: tower::buffer::service: sending request to buffer worker 2026-11-04T09:09:46.837723Z TRACE tower::buffer::worker: worker polling for next message 2026-11-04T09:09:46.837822Z TRACE tower::buffer::worker: processing new request 2026-11-04T09:09:46.837915Z TRACE collect: tower::buffer::worker: resumed=false worker received request; waiting for service readiness 2026-11-04T09:09:46.838001Z DEBUG collect: tower::buffer::worker: service.ready=true processing request 2026-11-04T09:09:46.838202Z DEBUG collect:HTTP{http.method=GET http.url=https://10.2.2.5:6443/apis otel.name="HTTP" otel.kind="client"}: kube_client::client::builder: requesting 2026-11-04T09:09:46.838312Z TRACE collect: tower::buffer::worker: returning response future 2026-11-04T09:09:46.838377Z TRACE tow
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1718,438 +1718,215 @@ fn test_to_plural_native() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45bb874b` (2026-11-26)
-**Commit Message**: schema: hoist uniform scalar type from anyOf branches (#2165)
+### Incident Patch 1: `b5747ab0` (2026-11-30)
+**Commit Message**: fix(runtime): fix graceful shutdown before store is ready (#2183)
 
-* fix(schema): hoist uniform scalar type from anyOf branches
+* fix(runtime): fix graceful shutdown before store is ready
 
-Signed-off-by: aloneangel45 <[REDACTED_EMAIL]>
+Fixes #2176. Adds a unit test for the runner behaviour, and a top-level
+regression test for the issue reproducer.
 
-* fix(schema): clear metadata on hoisted anyOf branches and add docs
+Signed-off-by: Kai Wohlfahrt <[REDACTED_EMAIL]>
 
-Signed-off-by: aloneangel45 <[REDACTED_EMAIL]>
+* test(runtime): test tasks started during shutdown
 
----------
+This was previously broken as `slots.len()` was only computed at the
+start of the poll, instead of on every loop.
 
-Signed-off-by: aloneangel45 <[REDACTED_EMAIL]>
-Co-authored-by: aloneangel45 <[REDACTED_EMAIL]>
-Co-authored-by: doxxx <[REDACTED_EMAIL]>
+Signed-off-by: Kai Wohlfahrt <[REDACTED_EMAIL]>
 
-**File**: `kube-core/src/schema.rs` (modified, +162/-0)
-```diff
-@@ -343,6 +343,11 @@ impl Transform for StructuralSchemaRewriter {
-             }
- 
-             if let Some(any_of) = &mut subschemas.any_of {
-+                // Untagged enums whose branches all share a single scalar type cannot be merged
-+                // into one enum when extra constraints like `maxLength` or `minimum` are present,
-+                // so hoist the common scalar `type` onto the parent before stripping branches.
-+                hoist_any_of_scalar_type(any_of, &mut schema.instance_type);
-+
-                 // Untagged enums are serialized using `any_of`
-                 // Variant descriptions are not pushed into properties (because they are not for the field).
-                 hoist_subschema_properties(any_of, &mut schema.object, &mut schema.instance_type, false);
-@@ -655,6 +660,60 @@ fn hoist_subschema_properties(
-     }
- }
- 
-+fn is_scalar_instance_type(instance_type: &InstanceType) -> bool {
-+    matches!(
-+        instance_type,
-+        InstanceType::String | InstanceType::Integer | InstanceType::Number | InstanceType::Boolean
-+    )
-+}
-+
-+fn hoist_any_of_scalar_type(any_of: &mut [Schema], instance_type: &mut Option<SingleOrVec<InstanceType>>) {
-+    if any_of.is_empty() {
-+        return;
-+    }
-+
-+    let mut uniform_type: Option<InstanceType> = None;
-+    for variant in any_of.iter() {
-+        let Schema::Object(SchemaObject {
-+            instance_type: Some(SingleOrVec::Single(variant_ty)),
-+            subschemas: None,
-+            array: None,
-+            object: None,
-+            ..
-+        }) = variant
-+        else {
-+            return;
-+        };
-+
-+        if !is_scalar_instance_type(variant_ty) {
-+            return;
-+        }
-+
-+        match uniform_type.as_ref() {
-+            None => uniform_type = Some(*variant_ty.as_ref()),
-+            Some(expected) if expected == variant_ty.as_ref() => {}
-+            Some(_) => return,
-+        }
-+    }
-+
-+    let Some(uniform_type) = uniform_type else {
-+        return;
-+    };
-+
-+    match instance_type {
-+        None => *instance_type = Some(SingleOrVec::Single(Box::new(uniform_type))),
-+        Some(SingleOrVec::Single(parent_ty)) if parent_ty.as_ref() == &uniform_type => {}
-+        Some(_) => return,
-+    }
-+
-+    for variant in any_of.iter_mut() {
-+        if let Schema::Object(variant_obj) = variant {
-+            variant_obj.instance_type = None;
-+            variant_obj.metadata = None;
-+        }
-+    }
-+}
-+
- fn only_item<I: Iterator>(mut i: I) -> Option<I::Item> {
-     let item = i.next()?;
-     if i.next().is_some() {
-@@ -733,6 +792,109 @@ mod tests {
-         );
-     }
- 
-+    fn rewrite_structural(schema: serde_json::Value) -> serde_json::Value {
-+        let mut s: schemars::Schema = serde_json::from_value(schema).unwrap();
-+        Transform::transform(&mut StructuralSchemaRewriter, &mut s);
-+        s.to_value()
-+    }
-+
-+    #[test]
-+    fn rewriter_hoists_uniform_scalar_type_from_any_of() {
-+        assert_eq!(
-+            rewrite_structural(json!({
-+                "anyOf": [
-+                    { "type": "string", "enum": ["Spam", "Eggs"] },
-+                    { "type": "string", "maxLength": 5 }
-+                ]
-+            })),
-+            json!({
-+                "type": "string",
-+                "anyOf": [
-+                    { "enum": ["Spam", "Eggs"] },
-+                    { "maxLength": 5 }
-+                ]
-+            })
-+        );
-+
-+        assert_eq!(
-+            rewrite_structural(json!({
-+                "anyOf": [
-+                    { "type": "integer", "format": "uint32", "minimum": 1, "maximum": 10 },
-+                    { "type": "integer", "format": "uint32", "minimum": 100 }
-+                ]
-+            })),
-+            json!({
-+                "type": "integer",
-+                "anyOf": [
-+                    { "format": "uint32", "minimum": 1, "maximum": 10 },
-+                    { "format": "uint32", "minimum": 100 }
-+                ]
-+            })
-+        );
-+
-+        assert_eq!(
-+            rewrite_structural(json!({
-+                "anyOf": [
-+                    { "type": "string", "maxLength": 5 },
-+                    { "type": "string" }
-+                ]
-+            })),
-+            json!({
-+                "type": "string",
-+                "anyOf": [
-+                    { "maxLength": 5 },
-+                    {}
-+                ]
-+            })
-+        );
-+
-+        assert_eq!(
-+            rewrite_structural(json!({
-+                "type": "number",
-+                "anyOf": [
-+                    { "type": "number", "minimum": 0.0, "maximum": 1.0 },
-+                    { "type": "number", "multipleOf": 5.0 }
-+                ]
-+            })),
-+            json!({
-+                "type": "number",
-+                "anyOf": [
-+                    { "minimum": 0.0, "maximum": 1.0 },
-+                    { "multipleOf": 5.0 }
-+                ]
-+            })
-+        );
-+    }
-+
-+    #[test]
-+    fn rewriter_does_not
-```
-
-**File**: `kube-derive/tests/crd_schema_test.rs` (modified, +106/-0)
-```diff
-@@ -615,6 +615,112 @@ enum BreakfastOrString {
-     Other(String),
- }
- 
-+#[derive(Serialize, Deserialize, Debug, Clone, JsonSchema)]
-+#[serde(untagged)]
-+enum ConstrainedBreakfast {
-+    Item(BreakfastItem),
-+    Other(#[schemars(length(max = 5))] String),
-+}
-+
-+#[derive(Serialize, Deserialize, Debug, Clone, JsonSchema)]
-+// Note: `#[schemars(range(...))]` only affects the generated OpenAPI schema conditions
-+// (enforced by Kubernetes); derived `Deserialize` ignores schemars attributes and tries
-+// untagged variants in declaration order.
-+#[serde(untagged)]
-+enum ConstrainedCount {
-+    Small(#[schemars(range(min = 1, max = 10))] u32),
-+    Large(#[schemars(range(min = 100))] u32),
-+}
-+
-+#[derive(kube_derive::CustomResource, Serialize, Deserialize, Debug, Clone, JsonSchema)]
-+#[kube(group = "clux.dev", version = "v1", kind = "ConstrainedTest")]
-+struct ConstrainedTestSpec {
-+    constrained: ConstrainedBreakfast,
-+    optional_constrained: Option<ConstrainedBreakfast>,
-+    count: ConstrainedCount,
-+}
-+
-+#[test]
-+fn untagged_constrained_scalar_any_of_hoists_type() {
-+    use kube::CustomResourceExt;
-+
-+    let crd = serde_json::to_value(ConstrainedTest::crd()).unwrap();
-+    let props = &crd["spec"]["versions"][0]["schema"]["openAPIV3Schema"]["properties"]["spec"]["properties"];
-+
-+    assert_eq!(
-+        props["constrained"],
-+        serde_json::json!({
-+            "type": "string",
-+            "anyOf": [
-+                { "enum": ["Spam", "Eggs"] },
-+                { "maxLength": 5 }
-+            ]
-+        })
-+    );
-+    assert_eq!(
-+        props["optional_constrained"],
-+        serde_json::json!({
-+            "type": "string",
-+            "nullable": true,
-+            "anyOf": [
-+                { "enum": ["Spam", "Eggs"] },
-+                { "maxLength": 5 }
-+            ]
-+        })
-+    );
-+    assert_eq!(
-+        props["count"],
-+        serde_json::json!({
-+            "type": "integer",
-+            "anyOf": [
-+                { "format": "uint32", "minimum": 1.0, "maximum": 10.0 },
-+                { "format": "uint32", "minimum": 100.0 }
-+            ]
-+        })
-+    );
-+}
-+
-+/// Documented meal
-+#[derive(Serialize, Deserialize, Debug, Clone, JsonSchema)]
-+enum DocumentedBreakfastMeal {
-+    FullBreakfast,
-+    Porridge,
-+}
-+
-+#[derive(Serialize, Deserialize, Debug, Clone, JsonSchema)]
-+#[serde(untagged)]
-+enum DocumentedInnerType {
-+    /// Documented variant
-+    Meal(DocumentedBreakfastMeal),
-+    Other(#[schemars(length(max = 5))] String),
-+}
-+
-+#[derive(kube_derive::CustomResource, Serialize, Deserialize, Debug, Clone, JsonSchema)]
-+#[kube(group = "clux.dev", version = "v1", kind = "DocInnerTest")]
-+struct DocInnerTestSpec {
-+    meal: DocumentedInnerType,
-+}
-+
-+#[test]
-+fn untagged_documented_enum_clears_branch_description() {
-+    use kube::CustomResourceExt;
-+
-+    let crd = serde_json::to_value(DocInnerTest::crd()).unwrap();
-+    let meal =
-+        &crd["spec"]["versions"][0]["schema"]["openAPIV3Schema"]["properties"]["spec"]["properties"]["meal"];
-+
-+    assert_eq!(
-+        *meal,
-+        serde_json::json!({
-+            "type": "string",
-+            "anyOf": [
-+                { "enum": ["FullBreakfast", "Porridge"] },
-+                { "maxLength": 5 }
-+            ]
-+        })
-+    );
-+}
-+
- #[derive(CustomResource, Serialize, Deserialize, Debug, Clone, JsonSchema)]
- #[kube(group = "clux.dev", version = "v1", kind = "BreakfastTest")]
- struct BreakfastTestSpec {
-```
-
----
-
-### Incident Patch 2: `1de148cc` (2026-11-25)
-**Commit Message**: Keep exec plugin env and args out of AuthExecRun errors (#2172)
-
-* Keep exec plugin env and args out of AuthExecRun errors
-
-AuthExecRun.cmd for exec plugins was built with Command's Debug output,
-which on Unix prints every variable set with env()/envs() as
-KEY="value". A failing exec plugin therefore put the kubeconfig exec env
-values and KUBERNETES_EXEC_INFO (cluster CA data, extension config) into
-the error's Display and Debug, and from there into logs. The gcp
-auth-provider cmd-path error included cmd-args the same way.
-
-Name only the configured program in both places, as client-go does for
-exec plugins. Args are left out since some plugins take tokens as
-arguments.
-
-Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
-
-* Split the AuthExecRun regression test per call site
-
-One test per site, so a regression in one does not hide the other.
+* Clarify what graceful_shutdown_on does to the watches
 
 Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
 
 ---------
 
+Signed-off-by: Kai Wohlfahrt <[REDACTED_EMAIL]>
 Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
-Co-authored-by: Eirik A <[REDACTED_EMAIL]>
+Co-authored-by: doxxx93 <[REDACTED_EMAIL]>
 
-**File**: `kube-client/src/client/auth/mod.rs` (modified, +65/-5)
+**File**: `kube-runtime/src/controller/mod.rs` (modified, +2/-1)
 ```diff
-@@ -453,7 +453,8 @@ fn token_from_gcp_provider(provider: &AuthProviderConfig) -> Result<ProviderToke
- 
-         if !output.status.success() {
-             return Err(Error::AuthExecRun {
--                cmd: format!("{cmd} {params}"),
-+                // Program only, like auth_exec: cmd-args can carry tokens.
-+                cmd: cmd.clone(),
-                 out: Box::new(output),
-             });
+@@ -1420,7 +1420,8 @@ where
+     /// Start a graceful shutdown when `trigger` resolves. Once a graceful shutdown has been initiated:
+     ///
+     /// - No new reconciliations are started from the scheduler
+-    /// - The underlying Kubernetes watch is terminated
++    /// - No new events are read from the underlying Kubernetes watches. Their connections
++    ///   are closed once the [`Stream`] returned by [`Controller::run`] is dropped
+     /// - All running reconciliations are allowed to finish
+     /// - [`Controller::run`]'s [`Stream`] terminates once all running reconciliations are done.
+     ///
+```
+
+**File**: `kube-runtime/src/controller/runner.rs` (modified, +67/-6)
+```diff
+@@ -95,11 +95,9 @@ where
          }
-@@ -563,10 +564,10 @@ pub struct ExecCredentialStatus {
- }
- 
- fn auth_exec(auth: &ExecConfig) -> Result<ExecCredential, Error> {
--    let mut cmd = match &auth.command {
--        Some(cmd) => Command::new(cmd),
--        None => return Err(Error::MissingCommand),
-+    let Some(program) = &auth.command else {
-+        return Err(Error::MissingCommand);
-     };
-+    let mut cmd = Command::new(program);
- 
-     if let Some(args) = &auth.args {
-         cmd.args(args);
-@@ -631,7 +632,9 @@ fn auth_exec(auth: &ExecConfig) -> Result<ExecCredential, Error> {
-     let out = cmd.output().map_err(Error::AuthExecStart)?;
-     if !out.status.success() {
-         return Err(Error::AuthExecRun {
--            cmd: format!("{cmd:?}"),
-+            // Not `{cmd:?}`: Command's Debug prints env values (kubeconfig env, KUBERNETES_EXEC_INFO).
-+            // Like client-go, name only the program; args can carry tokens too.
-+            cmd: program.clone(),
-             out: Box::new(out),
-         });
-     }
-@@ -800,6 +803,63 @@ status:
+         let slots = this.slots;
+         let scheduler = &mut this.scheduler;
+-        let has_active_slots = match slots.poll_next_unpin(cx) {
+-            Poll::Ready(Some(result)) => return Poll::Ready(Some(Ok(result))),
+-            Poll::Ready(None) => false,
+-            Poll::Pending => true,
+-        };
++        if let Poll::Ready(Some(result)) = slots.poll_next_unpin(cx) {
++            return Poll::Ready(Some(Ok(result)));
++        }
+         match this.ready_to_execute_after.poll(cx) {
+             Poll::Ready(Ok(())) => *this.is_ready_to_execute = true,
+             Poll::Ready(Err(err)) => {
+@@ -117,6 +115,7 @@ where
+                 || !*this.is_ready_to_execute
+             {
+                 match scheduler.as_mut().hold().poll_next_unpin(cx) {
++                    Poll::Ready(None) if slots.len() == 0 => break Poll::Ready(None),
+                     Poll::Pending | Poll::Ready(None) => break Poll::Pending,
+                     // The above future never returns Poll::Ready(Some(_)).
+                     Poll::Ready(_) => unreachable!(),
+@@ -140,7 +139,7 @@ where
+                     cx.waker().wake_by_ref();
+                 }
+                 Poll::Ready(None) => {
+-                    break if has_active_slots {
++                    break if slots.len() > 0 {
+                         // We're done listening for new messages, but still have some that
+                         // haven't finished quite yet
+                         Poll::Pending
+@@ -367,6 +366,64 @@ mod tests {
          ));
      }
  
-+    /// Assert an `AuthExecRun` error names only `program` and none of `markers`.
-+    #[cfg(unix)]
-+    fn assert_program_only(err: &Error, program: &str, markers: &[&str]) {
-+        for text in [err.to_string(), format!("{err:?}")] {
-+            for marker in markers {
-+                assert!(!text.contains(marker), "{marker} leaked: {text}");
-+            }
-+        }
++    #[tokio::test]
++    async fn runner_should_terminate_if_scheduler_ends_before_readiness() {
++        // Regression test for https://github.com/kube-rs/kube/issues/2176
++        let (_delayed_init, ready) = DelayedInit::<()>::new();
++        let mut runner = Box::pin(
++            Runner::new(
++                // A message is queued, but the scheduler shuts immediately before it is run
++                scheduler(stream::iter([ScheduleRequest {
++                    message: (),
++                    run_at: Instant::now(),
++                }])),
++                0,
++                |()| {
++                    panic!("run_msg should never be invoked if the readiness gate never opens");
++                    // It's "useless", but it helps to direct rustc to the correct types
++                    #[allow(unreachable_code)]
++                    std::future::ready(())
++                },
++            )
++            .delay_tasks_until(ready.get()),
++        );
 +        assert!(
-+            matches!(err, Error::AuthExecRun { cmd, .. } if cmd == program),
-+            "{err:?}"
++            timeout(Duration::from_secs(1), runner.next())
++                .await
++                .expect("runner should terminate with the scheduler, even if it never became ready")
++                .is_none()
 +        );
 +    }
 +
-+    #[test]
-+    #[cfg(unix)]
-+    fn exec_run_error_names_only_program() {
-+        // kubeconfig env, KUBERNETES_EXEC_INFO (cluster extension) and args
-+        let env_marker = "env-marker-4f1c";
-+        let arg_marker = "arg-marker-9b2e";
-+        let ext_marker = "ext-marker-77d0";
-+        let auth = ExecConfig {
-+            api_version: Some("client.authentication.k8s.io/v1".into()),
-+            command: Some("sh".into()),
-+            args: Some(vec!["-c".into(), "exit 1".into(), arg_marker.into()]),
-+            env: Some(vec![
-+                [
-+                    ("name".to_owned(), "PLUGIN_SECRET".to_owned()),
-+                    ("value".to_owned(), env_marker.to_owned()),
-+                ]
-+                .into(),
-+            ]),
-+            interactive_mode: Some(ExecInteractiveMode::Never),
-+            provide_cluster_info: true,
-+            cluster: Some(ExecAuthCluster {
-+                server: Some("https://127.0.0.1:6443".into()),
-+                config: Some(serde_json::json!({ "marker": ext_marker })),
-+                ..Default::default()
-+            }),
-+            ..Default::default()
-+        };
-+
-+        let err = auth_exec(&auth).unwrap_err();
-+        assert_program_only(&err, "sh", &[env_marker, arg_marker, ext_marker]);
++    #[tokio::test]
++    async fn runner_should_finish_tasks_started_while_scheduler_shuts_down() {
++        let (sched_tx, sched_rx) = mpsc::unbounded();
++        sched_tx
++            .unbounded_send(ScheduleRequest {
++                message: 1u8,
++                run_at: Instant::now(),
++            })
++            .unwrap();
++        let mut sched_tx = Some(sched_tx);
++        let runner = Runner::new(scheduler(sched_rx), 0, |msg: &u8| {
++            // Shut the scheduler down as soon as the task has been started
++            drop(sched_tx.take());
++            let msg = *msg;
++            Box::pin(async move {
++                // Ensure that the task is still running after its first poll
++                yield_now().await;
++                msg
++            })
++        });
++        assert_eq!(
++            timeout(Duration::from_secs(1), runner.try_collect::<Vec<_>>())
++                .await
++                .expect("runner should terminate once its tasks have finished")
++                .unwrap(),
++            vec![1]
++        );
 +    }
 +
-+    #[test]
-+    #[cfg(unix)]
-+    fn gcp_cmd_error_names_only_program() {
-+        let arg_marker = "gcp-arg-marker-31ad";
-+        let provider = gcp_auth_info("false", arg_marker).auth_provider.unwrap();
-+        let Err(err) = token_from_gcp_provider(&provider) else {
-+            panic!("`false` should fail");
-+        };
-+        assert_program_only(&err, "false", &[arg_marker]);
-+    }
+     // A Future that is Ready after the specified duration from its initialization.
+     struct DurationalFuture {
+         start: Instant,
+@@ -478,6 +535,10 @@ mod tests {
+         // Drop the sender to test that we stop the runner when the requests
+         // stream finishes.
+         drop(sched_tx);
++        // The task that is already running must be allowed to finish first...
+         assert_eq!(poll!(runner.as_mut()), Poll::Pending);
++        // ... and then the runner terminates
++        advance(Duration::from_secs(3)).await;
++        assert_eq!(poll!(runner.as_mut()), Poll::Ready(()));
+     }
+ }
+```
+
+**File**: `kube/src/mock_tests.rs` (modified, +24/-0)
+```diff
+@@ -2,6 +2,7 @@ use crate::{
+     Api, Client,
+     runtime::{
+         WatchStreamExt,
++        controller::{Action, Controller},
+         watcher::{Config, watcher},
+     },
+ };
+@@ -13,6 +14,7 @@ use kube_derive::CustomResource;
+ use schemars::JsonSchema;
+ use serde::{Deserialize, Serialize};
+ use serde_json::json;
++use std::{convert::Infallible, sync::Arc, time::Duration};
+ 
+ #[derive(CustomResource, Deserialize, Serialize, Clone, Debug, JsonSchema)]
+ #[kube(group = "kube.rs", version = "v1", kind = "Hack")]
+@@ -47,6 +49,28 @@ async fn watchers_respect_pagination_limits() {
+     timeout_after_1s(mocksrv).await;
+ }
+ 
++#[tokio::test]
++async fn controller_shuts_down_gracefully_before_store_is_ready() {
++    // Regression test for https://github.com/kube-rs/kube/issues/2176
++    // No scenario is run, so the mock apiserver never answers and the store can never become ready
++    let (client, _fakeserver) = testcontext();
 +
-     #[test]
-     fn token_file() {
-         let file = tempfile::NamedTempFile::new().unwrap();
++    let api: Api<Hack> = Api::all(client);
++    let controller = Controller::new(api, Config::default())
++        // Shutdown is requested before the first list has completed
++        .graceful_shutdown_on(std::future::ready(()))
++        .run(
++            |_, _| async { Ok::<_, Infallible>(Action::await_change()) },
++            |_, _, _| Action::await_change(),
++            Arc::new(()),
++        )
++        .for_each(|_| async {});
++
++    tokio::time::timeout(Duration::from_secs(1), controller)
++        .await
++        .expect("controller should terminate when shut down before its store is ready");
++}
++
+ // ------------------------------------------------------------------------
+ // mock test setup cruft
+ // ------------------------------------------------------------------------
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2183** (2026-11-30): fix(runtime): fix graceful shutdown before store is ready (@kwohlfahrt)
 - **PR #2174** (2026-11-25): upgrade ahash to 0.8.14 (@verokarhu)
 - **PR #2172** (2026-11-25): Keep exec plugin env and args out of AuthExecRun errors (@doxxx93)
 - **PR #2171** (2026-11-24): update sec policy to be in the spirit of the original intention (@clux)
 - **PR #2170** (2026-11-24): [4.2 backport] Align openssl-tls root certificate handling with rustls-tls (@doxxx93)
 - **PR #2169** (closed): noop (@clux)
-- **PR #2168** (2026-11-24): disable tokio signal on platforms that are not supported by it (@verokarhu)
 
 ---
 
@@ -2169,65 +1946,32 @@ Co-authored-by: Eirik A <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. schema: hoist uniform scalar type from anyOf branches
+## X. runtime): fix graceful shutdown before store is ready
 
 **RULE**:
-When implementing operations in `kube-core/src/schema.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kube-runtime/src/controller/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45bb874b`: schema: hoist uniform scalar type from anyOf branches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5747ab0`: runtime): fix graceful shutdown before store is ready. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kube-core/src/schema.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kube-runtime/src/controller/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // Untagged enums whose branches all share a single scalar type cannot be merged
-                // into one enum when extra constraints like `maxLength` or `minimum` are present,
-                // so hoist the common scalar `type` onto the parent before stripping branches.
-                hoist_any_of_scalar_type(any_of, &mut schema.instance_type);
-
-fn is_scalar_instance_type(instance_type: &InstanceType) -> bool {
-    matches!(
-        instance_type,
-        InstanceType::String | InstanceType::Integer | InstanceType::Number | InstanceType::Boolean
-    )
-}
-
-fn hoist_any_of_scalar_type(any_of: &mut [Schema], instance_type: &mut Option<SingleOrVec<InstanceType>>) {
-    if any_of.is_empty() {
-        return;
-    }
-
-    let mut uniform_type: Option<InstanceType> = None;
-    for variant in any_of.iter() {
-        let Schema::Object(SchemaObject {
-            instance_type: Some(SingleOrVec::Single(variant_ty)),
-            subschemas: None,
-            array: None,
-            object: None,
-            ..
-        }) = variant
-        else {
-            return;
-        };
-
-        if !is_scalar_instance_type(variant_ty) {
-            return;
-        }
-
-        match un
+    /// - No new events are read from the underlying Kubernetes watches. Their connections
+    ///   are closed once the [`Stream`] returned by [`Controller::run`] is dropped
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// - The underlying Kubernetes watch is terminated
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45bb874b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5747ab0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

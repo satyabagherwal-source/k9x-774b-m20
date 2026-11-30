@@ -14758,3 +14758,8 @@
 | `CYCLE-20261130-D383` | `2026-11-30T21:06:26.067Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11439` | Yes (`985f16c3...`) |
 | `CYCLE-20261130-QM00` | `2026-11-30T21:16:56.928Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`4e2c11e4...`) |
 | `CYCLE-20261130-QVBR` | `2026-11-30T21:17:09.015Z` | `smallstep/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`8307a9c2...`) |
+| `CYCLE-20261130-2IS1` | `2026-11-30T21:26:12.625Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11440` | Yes (`65f87e41...`) |
+| `CYCLE-20261130-2K39` | `2026-11-30T21:26:14.325Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`5f964d94...`) |
+| `CYCLE-20261130-2NZ6` | `2026-11-30T21:26:19.362Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11441` | Yes (`38441543...`) |
+| `CYCLE-20261130-2QRW` | `2026-11-30T21:26:22.988Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11442` | Yes (`6a200092...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T21:27:01.076Z` | `kube-rs-kube` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AA17AA25` [Domain H] | Yes (`a9f1f2eb...`) |
