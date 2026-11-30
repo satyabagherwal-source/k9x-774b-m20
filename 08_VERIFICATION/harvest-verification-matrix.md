@@ -14683,3 +14683,4 @@
 | `CYCLE-20261130-I4PE` | `2026-11-30T16:58:24.722Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`91fb13a6...`) |
 | `CYCLE-20261130-IB6T` | `2026-11-30T16:58:33.125Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11400` | Yes (`f7fc8a17...`) |
 | `CYCLE-20261130-VFY3` | `2026-11-30T17:08:45.819Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`bde9c31d...`) |
+| `CYCLE-20261130-77TP` | `2026-11-30T17:17:55.165Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`14101ffb...`) |

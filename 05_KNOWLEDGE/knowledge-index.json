@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T17:09:01.091Z",
+  "last_updated": "2026-11-30T17:18:09.815Z",
   "total_verified_learnings": 9164,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -231051,9 +231051,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "db4efa089493826ee19258765f90e0ae07353a162e0af944967cb60ef05d0dd0",
+      "content_hash": "ca50754fb4fe32567aae12d3a870d782827a30cde92b743b4fff4d7470112c53",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T16:58:38.821Z"
+      "persisted_at": "2026-11-30T17:18:09.603Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231063,9 +231063,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2e28536697b147d854f846c6b2afce5d3909746a3cd529963deccc5834487d7",
+      "content_hash": "d98c9cdef5bbcbee940889ef99fbf6907a4be2d38c4ee996de4b356ecef5b649",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:58:39.020Z"
+      "persisted_at": "2026-11-30T17:18:09.815Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -233209,7 +233209,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "14b5932aad12a9204c384813d7e8276ef301420182d551844734b29f3af5919f",
+      "content_hash": "14101ffb111161c7606ce769964d409791fcd1e1af95ad7278fc4abd78522d63",
       "dossier_path": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "promoted_rules": [],
@@ -233218,7 +233218,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T00:41:28.332Z",
+      "verified_at": "2026-11-30T17:17:54.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233235,9 +233235,9 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "repository": "intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "6d94cb0955cf2bc4884ebd8cdbbfb7a191349ef713d19f47c2670f8b17ae4ffa",
+      "content_hash": "06d1209810c480a03b90955695d4c587207e0f620bf20ed0b798561949f21e84",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T00:41:28.846Z"
+      "persisted_at": "2026-11-30T17:17:55.420Z"
     },
     "learn-github-agent-of-empires-agent-of-empires": {
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
@@ -233717,9 +233717,9 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "e39544f7d0df7dbcea4c51a94b7289835a6e0a7fa3438fdbf06d3c3769a75e37",
+      "content_hash": "f7e00311eeb576b9ae5c617e82f8583bd3c2e8fe1eb1144885c83772e7d4cc4d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T00:41:46.876Z"
+      "persisted_at": "2026-11-30T17:18:07.219Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -241066,9 +241066,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a581fcd3c671c098511a06c8ae000e4e672e4413a496c0d8b8b968c0fe7bef3",
+      "content_hash": "086c5ef6e68d861adc00e1a45ede910534d2f734a6129ffcd6ed85556902c09f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T15:29:25.690Z"
+      "persisted_at": "2026-11-30T17:18:08.663Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -352689,13 +352689,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IFEU-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ISH-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "95493b6da0f555632351a2b471d0de27bb9504ac93baf568d30475346d7c1c6d",
+      "content_hash": "5dc0ad986b4ba911cdf959d38facaf4814b144bfd3f9e63a8463f01500d8ea72",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T16:58:38.598Z"
+      "persisted_at": "2026-11-30T17:18:09.377Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
