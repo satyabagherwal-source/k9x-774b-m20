@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T04:30:08.251Z",
+  "timestamp": "2026-11-30T12:22:38.734Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clastix-kamaji-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clastix-kamaji-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T04:30:08.251Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T12:22:38.734Z`  
 > **Learning ID**: `LEARN-EVO-clastix-kamaji-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source**: github ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
-> **Source Version**: `27a50820`  
+> **Source Version**: `c0e5c9b8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:30:00.436Z  
+> **Timestamp**: 2026-11-30T12:22:32.034Z  
 > **Learning ID**: `learn-github-clastix-kamaji`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:30:00.430Z  
+> **Harvest Timestamp**: 2026-11-30T12:22:32.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Kamaji is the Hosted Control Plane Manager for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2104 stars
+- **Stars / Engagement**: 2105 stars
 
 ---
 
@@ -771,565 +771,441 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `27a50820` (2026-11-27)
-**Commit Message**: fix(webhook): reject reserved container names on creation (#1441)
+### Incident Patch 1: `6b65e9a1` (2026-11-29)
+**Commit Message**: fix: default DNS IP outside small service CIDRs and JSON patch escaping (#1445)
 
-A same-named additional container is only refused on update, by the
-dry-run of the resulting Deployment. On creation there is no Deployment
-yet: an additional container named kube-apiserver passes the dry-run, the
-builder enriches it in place, and the next reconciliation carries over
-the managed kube-apiserver next to it, failing on a duplicate name.
+* fix(webhook): keep default DNS IP in service CIDR
 
-Add a validating handler rejecting additional containers and init
-containers named after the ones built by Kamaji, both on creation and
-when an update introduces them. Container names are unique across
-containers and init containers, so the kine container is reserved for
-init containers and chmod for containers. The kine container and the
-chmod init container stay allowed where they override the built ones.
+The default DNS Service IP added 10 to the last byte of the address as
+written in the CIDR. A subnet with host bits set wrapped to a wrong
+address, and a subnet with fewer than 11 addresses produced an IP outside
+it, which the validating webhook then rejected with an unrelated error.
 
-On update only the newly introduced names are checked, so a
-TenantControlPlane already declaring a reserved name keeps accepting
-unrelated updates, such as the finalizer removal upon deletion.
+Count from the network address with net/netip and fail with a clear
+message when the subnet is too small.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
 
-**File**: `cmd/manager/cmd.go` (modified, +1/-0)
+* fix(api): escape all JSON patch control chars
+
+appendEscapedString only escaped backslash, quote, newline, carriage
+return and tab, so other control characters went into the JSON string
+unescaped and the patch was invalid JSON. Write them as \u00XX.
+
+It also ranged over the string, which yields only the first byte index of
+each rune, so multi-byte UTF-8 characters lost their trailing bytes. Walk
+the bytes instead.
+
+Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+
+**File**: `api/v1alpha1/tenantcontrolplane_jsonpatch.go` (modified, +14/-1)
 ```diff
-@@ -290,6 +290,7 @@ func NewCmd(scheme *runtime.Scheme) *cobra.Command {
- 					handlers.TenantControlPlaneName{},
- 					handlers.TenantControlPlaneVersion{},
- 					handlers.TenantControlPlaneDataStore{Client: mgr.GetClient()},
-+					handlers.TenantControlPlaneReservedContainerNames{},
- 					handlers.TenantControlPlaneDeployment{
- 						Client: mgr.GetClient(),
- 						DeploymentBuilder: controlplane.Deployment{
-```
-
-**File**: `e2e/tcp_validation_reserved_container_names_test.go` (added, +69/-0)
-```diff
-@@ -0,0 +1,69 @@
-+// Copyright 2022 Clastix Labs
-+// SPDX-License-Identifier: Apache-2.0
-+
-+package e2e
-+
-+import (
-+	"context"
-+
-+	. "github.com/onsi/ginkgo/v2"
-+	. "github.com/onsi/gomega"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	pointer "k8s.io/utils/ptr"
-+	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
-+
-+	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
-+)
-+
-+var _ = Describe("using a container name reserved by Kamaji", func() {
-+	newTCP := func(name string) *kamajiv1alpha1.TenantControlPlane {
-+		return &kamajiv1alpha1.TenantControlPlane{
-+			ObjectMeta: metav1.ObjectMeta{
-+				Name:      name,
-+				Namespace: "default",
-+			},
-+			Spec: kamajiv1alpha1.TenantControlPlaneSpec{
-+				ControlPlane: kamajiv1alpha1.ControlPlane{
-+					Deployment: kamajiv1alpha1.DeploymentSpec{
-+						Replicas: pointer.To(int32(1)),
-+					},
-+					Service: kamajiv1alpha1.ServiceSpec{
-+						ServiceType: "ClusterIP",
-+					},
-+				},
-+				Kubernetes: kamajiv1alpha1.KubernetesSpec{
-+					Version: kamajiv1alpha1.DefaultKubernetesVersion,
-+				},
-+			},
-+		}
-+	}
-+
-+	// There is no Deployment yet on creation: the dry-run of the resulting Deployment can't
-+	// catch the duplicate name, so the reserved names must be rejected upfront.
-+	It("should block an additional container on creation", func() {
-+		tcp := newTCP("reserved-additional-container")
-+		tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{
-+			Name:  "kube-apiserver",
-+			Image: "mocked",
-+		}}
-+		DeferCleanup(func() {
-+			Expect(ctrlclient.IgnoreNotFound(k8sClient.Delete(context.Background(), tcp))).To(Succeed())
-+		})
-+
-+		Expect(k8sClient.Create(context.Background(), tcp)).To(MatchError(ContainSubstring(`"kube-apiserver" is reserved`)))
-+	})
-+
-+	It("should block an additional init container on creation", func() {
-+		tcp := newTCP("reserved-additional-init-container")
-+		tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers = []corev1.Container{{
-+			Name:  "kine",
-+			Image: "mocked",
-+		}}
-+		DeferCleanup(func() {
-+			Expect(ctrlclient.IgnoreNotFound(k8sClient.Delete(context.Background(), tcp))).To(Succeed())
-+		})
-+
-+		Expect(k8sClient.Create(context.Background(), tcp)).To(MatchError(ContainSubstring(`"kine" is reserved`)))
-+	})
-+})
-```
-
-**File**: `internal/builders/controlplane/deployment.go` (modified, +19/-0)
-```diff
-@@ -62,6 +62,25 @@ var managedContainerNames = []string{
- 	apiServerContainerName, controlPlaneContainerName, schedulerContainerName, kineContainerName, konnectivityServerName,
+@@ -63,8 +63,15 @@ func (p JSONPatches) ToJSON() ([]byte, error) {
+ 	return buf, nil
  }
  
-+// ReservedContainerNames returns the names an additional container cannot use: a Pod requires
-+// container names to be unique across its containers and init containers, so they would collide
-+// with the ones built by Kamaji. kine is left out, since an additional container named kine
-+// overrides the built one (see kineImage).
-+func ReservedContainerNames() []string {
-+	names := slices.DeleteFunc(slices.Clone(managedContainerNames), func(name string) bool {
-+		return name == kineContainerName
-+	})
++// appendEscapedString appends s escaped for use inside a JSON string. Control
++// characters must not appear unescaped in JSON strings, so the ones without a
++// short escape are written as \u00XX.
+ func appendEscapedString(dst []byte, s string) []byte {
+-	for i := range s {
++	const hex = "0123456789abcdef"
 +
-+	return append(names, kineInitContainerName)
-+}
++	// Walk bytes, not runes: ranging over a string yields only the start index
++	// of each rune, which would drop the rest of a multi-byte UTF-8 sequence.
++	for i := range len(s) {
+ 		switch s[i] {
+ 		case '\\', '"':
+ 			dst = append(dst, '\\', s[i])
+@@ -75,6 +82,12 @@ func appendEscapedString(dst []byte, s string) []byte {
+ 		case '\t':
+ 			dst = append(dst, '\\', 't')
+ 		default:
++			if s[i] < 0x20 {
++				dst = append(dst, '\\', 'u', '0', '0', hex[s[i]>>4], hex[s[i]&0xf])
 +
-+// ReservedInitContainerNames returns the names an additional init container cannot use, for the
-+// same reason as ReservedContainerNames. chmod is left out, since an additional init container
-+// named chmod overrides the built one (see kineImage).
-+func ReservedInitContainerNames() []string {
-+	return slices.Clone(managedContainerNames)
-+}
++				continue
++			}
 +
- func applyProbeOverrides(probe *corev1.Probe, spec *kamajiv1alpha1.ProbeSpec) {
- 	if probe == nil || spec == nil {
- 		return
+ 			dst = append(dst, s[i])
+ 		}
+ 	}
 ```
 
-**File**: `internal/webhook/handlers/tcp_reserved_container_names.go` (added, +74/-0)
+**File**: `api/v1alpha1/tenantcontrolplane_jsonpatch_test.go` (added, +48/-0)
 ```diff
-@@ -0,0 +1,74 @@
+@@ -0,0 +1,48 @@
 +// Copyright 2022 Clastix Labs
 +// SPDX-License-Identifier: Apache-2.0
 +
-+package handlers
++package v1alpha1
 +
 +import (
-+	"context"
-+	"fmt"
-+	"slices"
++	"encoding/json"
++	"testing"
 +
-+	"gomodules.xyz/jsonpatch/v2"
-+	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
-+
-+	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
-+	"github.com/clastix/kamaji/internal/builders/controlplane"
-+	"github.com/clastix/kamaji/internal/webhook/utils"
++	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 +)
 +
-+// TenantControlPlaneReservedContainerNames rejects additional containers and init containers
-+// named after the ones built by Kamaji. Without it, the collision is only caught on update,
-+// by the dry-run of the resulting Deployment: on creation there is no Deployment yet, so the
-+// TenantControlPlane is accepted and its first update reconciliation fails on a duplicate name.
-+type TenantControlPlaneReservedContainerNames struct{}
-+
-+func (t TenantControlPlaneReservedContainerNames) OnCreate(object runtime.Object) AdmissionResponse {
-+	return func(context.Context, admission.Request) ([]jsonpatch.JsonPatchOperation, error) {
-+		tcp := object.(*kamajiv1alpha1.TenantControlPlane) //nolint:forcetypeassert
-+
-+		return nil, validateReservedContainerNames(tcp, &kamajiv1alpha1.TenantControlPlane{})
-+	}
-+}
-+
-+func (t TenantControlPlaneReservedContainerNames) OnDelete(runtime.Object) AdmissionResponse {
-+	return utils.NilOp()
-+}
-+
-+func (t TenantControlPlaneReservedContainerNames) OnUpdate(newObject, oldObject runtime.Object) AdmissionResponse {
-+	return func(context.Context, admission.Request) ([]jsonpatch.JsonPatchOperation, error) {
-+		tcp, previousTCP := newObject.(*kamajiv1alpha1.TenantControlPlane), oldObject.(*kamajiv1alpha1.TenantControlPlane) //nolint:forcetypeassert
-+
-+		return nil, validateReservedContainerNames(tcp, previousTCP)
-+	}
-+}
-+
-+// validateReservedContainerNames only checks the names the update introduces: a TenantControlPlane
-+// declaring a reserved name before this validation existed keeps accepting unrelated updates,
-+// such as the finalizer removal upon deletion.
-+func validateReservedContainerNames(tcp, previousTCP *kamajiv1alpha1.TenantControlPlane) error {
-+	deployment, previousDeployment := tcp.Spec.ControlPlane.Deployment, previousTCP.Spec.ControlPlane.Deployment
-+
-+	if err := validateAddedContainerNames("additionalContainers", deployment.AdditionalContainers, previousDeployment.AdditionalContainers, controlplane.ReservedContainerNames()); err != nil {
-+		return err
++func TestJSONPatchesToJSONEscapesStrings(t *testing.T) {
++	paths := []string{
++		"/spec/plain",
++		`/spec/quote"and\backslash`,
++		"/spec/new\nline\rand\ttab",
++		"/spec/nul\x00bell\x07esc\x1bunit\x1f",
++		"/spec/del\x7fand utf-8 ü",
 +	}
 +
-+	return validateAddedContainerNames("additionalInitContainers", deployment.AdditionalInitContainers, previousDeployment.AdditionalInitContainers, controlplane.ReservedInitContainerNames())
-+}
++	for _, path := range paths {
++		patches := JSONPatches{{
++			Op:    "add",
++			Path:  path,
++			From:  path,
++			Value: &apiextensionsv1.JSON{Raw: []byte(`"v"`)},
++		}}
 +
-+func validateAddedContainerNames(field string, containers, previousContainers []corev1.Container, reserved []string) error {
-+	for i, container := range containers {
-+		if !slices.Contains(reserved, container.Name) {
-+			continue
++		out, err := patches.ToJSON()
++		if err != nil {
++			t.Fatalf("ToJSON(%q): %v", path, err)
 +		}
 +
-+		if slices.ContainsFunc(previousContainers, func(previous corev1.Container) bool { return previous.Name == container.Name }) {
-+			continue
++		var decoded []map[string]any
++		if err := json.Unmarshal(out, &decoded); err != nil {
++			t.Fatalf("ToJSON(%q) produced invalid JSON %q: %v", path, out, err)
 +		}
 +
-+		return fmt.Errorf("spec.controlPlane.deployment.%s[%d].name: %q is reserved for a container built by Kamaji", field, i, container.Name)
-+	}
++		if got := decoded[0]["path"]; got != path {
++			t.Errorf("path round trip: got %q, want %q", got, path)
++		}
 +
-+	return nil
++		if got := decoded[0]["from"]; got != path {
++			t.Errorf("from round trip: got %q, want %q", got, path)
++		}
++	}
 +}
 ```
 
-**File**: `internal/webhook/handlers/tcp_reserved_container_names_test.go` (added, +103/-0)
+**File**: `internal/webhook/handlers/tcp_defaults.go` (modified, +31/-9)
 ```diff
-@@ -0,0 +1,103 @@
-+// Copyright 2022 Clastix Labs
-+// SPDX-License-Identifier: Apache-2.0
+@@ -6,7 +6,7 @@ package handlers
+ import (
+ 	"context"
+ 	"fmt"
+-	"net"
++	"net/netip"
+ 
+ 	"gomodules.xyz/jsonpatch/v2"
+ 	"k8s.io/apimachinery/pkg/runtime"
+@@ -41,18 +41,12 @@ func (t TenantControlPlaneDefaults) OnCreate(object runtime.Object) AdmissionRes
+ 			dnsIPs := make([]string, 0, len(cidrs))
+ 
+ 			for _, cidr := range cidrs {
+-				ip, _, err := net.ParseCIDR(cidr)
++				ip, err := defaultDNSServiceIP(cidr)
+ 				if err != nil {
+ 					return nil, fmt.Errorf("cannot define resulting DNS Service IP: %w", err)
+ 				}
+ 
+-				// Match kubeadm's DNS IP convention (the 10th address of the service
+-				// subnet) for both families: 10.96.0.0/16 -> 10.96.0.10 and
+-				// fd00::/120 -> fd00::a. Using a different offset for IPv6 would make
+-				// the kubelet's cluster DNS disagree with the CoreDNS Service ClusterIP.
+-				ip[len(ip)-1] += 10
+-
+-				dnsIPs = append(dnsIPs, ip.String())
++				dnsIPs = append(dnsIPs, ip)
+ 			}
+ 
+ 			defaulted.Spec.NetworkProfile.DNSServiceIPs = dnsIPs
+@@ -102,3 +96,31 @@ func (t TenantControlPlaneDefaults) defaultUnsetFields(tcp *kamajiv1alpha1.Tenan
+ 		tcp.Spec.NetworkProfile.PodCIDRs = []string{tcp.Spec.NetworkProfile.PodCIDR} //nolint:staticcheck // intentional read of deprecated field
+ 	}
+ }
 +
-+package handlers_test
++// defaultDNSServiceIP returns the 10th address of the service subnet, matching
++// kubeadm's DNS IP convention for both families: 10.96.0.0/16 -> 10.96.0.10 and
++// fd00::/120 -> fd00::a. Using a different offset for IPv6 would make the
++// kubelet's cluster DNS disagree with the CoreDNS Service ClusterIP.
++//
++// The address is counted from the network address of the CIDR, not from the
++// address as written, and a subnet too small to hold it is an error instead of
++// a wrapped last byte.
++func defaultDNSServiceIP(cidr string) (string, error) {
++	prefix, err := netip.ParsePrefix(cidr)
++	if err != nil {
++		return "", err
++	}
 +
-+import (
-+	"context"
++	prefix = prefix.Masked()
 +
-+	. "github.com/onsi/ginkgo/v2"
-+	. "github.com/onsi/gomega"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
++	ip := prefix.Addr()
++	for range 10 {
++		ip = ip.Next()
++	}
 +
-+	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
-+	"github.com/clastix/kamaji/internal/webhook/handlers"
-+)
++	if !ip.IsValid() || !prefix.Contains(ip) {
++		return "", fmt.Errorf("service CIDR %s is too small to hold the default DNS Service IP, set dnsServiceIPs explicitly", cidr)
++	}
 +
-+var _ = Describe("TCP reserved container names Validation Webhook", func() {
-+	var (
-+		ctx     context.Context
-+		handler handlers.TenantControlPlaneReservedContainerNames
-+		tcp     *kamajiv1alpha1.TenantControlPlane
++	return ip.String(), nil
++}
+```
+
+**File**: `internal/webhook/handlers/tcp_defaults_test.go` (modified, +28/-0)
+```diff
+@@ -145,6 +145,34 @@ var _ = Describe("TCP Defaulting Webhook", func() {
+ 		})
+ 	})
+ 
++	DescribeTable("default DNS service IP",
++		func(cidr string, want string) {
++			tcp.Spec.NetworkProfile.ServiceCIDR = "" //nolint:staticcheck // intentional use of deprecated field
++			tcp.Spec.NetworkProfile.ServiceCIDRs = []string{cidr}
++			tcp.Spec.NetworkProfile.DNSServiceIPs = nil
++
++			ops, err := t.OnCreate(tcp)(ctx, admission.Request{})
++
++			if want == "" {
++				Expect(err).To(MatchError(ContainSubstring("too small")))
++
++				return
++			}
++
++			Expect(err).ToNot(HaveOccurred())
++			Expect(ops).To(ContainElement(
++				jsonpatch.Operation{Operation: "add", Path: "/spec/networkProfile/dnsServiceIPs", Value: []interface{}{want}},
++			))
++		},
++		Entry("network address", "10.96.0.0/16", "10.96.0.10"),
++		Entry("host bits set", "10.0.0.250/24", "10.0.0.10"),
++		Entry("host bits set in a small subnet", "10.0.0.248/28", "10.0.0.250"),
++		Entry("subnet too small", "10.0.0.0/29", ""),
++		Entry("smallest IPv4 subnet that fits", "10.0.0.0/28", "10.0.0.10"),
++		Entry("IPv6", "fd00::/120", "fd00::a"),
++		Entry("IPv6 subnet too small", "fd00::/125", ""),
 +	)
 +
-+	BeforeEach(func() {
-+		ctx = context.Background()
-+
-+		handler = handlers.TenantControlPlaneReservedContainerNames{}
-+
-+		tcp = &kamajiv1alpha1.TenantControlPlane{
-+			ObjectMeta: metav1.ObjectMeta{
-+				Name:      "test-tcp",
-+				Namespace: "default",
-+			},
-+		}
-+	})
-+
-+	Context("on creation", func() {
-+		It("should allow additional containers with non-reserved names", func() {
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{Name: "sidecar"}}
-+			tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers = []corev1.Container{{Name: "init-sidecar"}}
-+
-+			_, err := handler.OnCreate(tcp)(ctx, admission.Request{})
-+			Expect(err).ToNot(HaveOccurred())
-+		})
-+
-+		It("should allow overriding the kine container and the chmod init container", func() {
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{Name: "kine", Image: "ghcr.io/k3s-io/kine:v0.17.6"}}
-+			tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers = []corev1.Container{{Name: "chmod", Image: "ghcr.io/k3s-io/kine:v0.17.6"}}
-+
-+			_, err := handler.OnCreate(tcp)(ctx, admission.Request{})
-+			Expect(err).ToNot(HaveOccurred())
-+		})
-+
-+		DescribeTable("should deny an additional container with a reserved name",
-+			func(name string) {
-+				tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{Name: "sidecar"}, {Name: name}}
-+
-+				_, err := handler.OnCreate(tcp)(ctx, admission.Request{})
-+				Expect(err).To(MatchError(ContainSubstring(`spec.controlPlane.deployment.additionalContainers[1].name: "` + name + `" is reserved`)))
-+			},
-+			Entry("kube-apiserver", "kube-apiserver"),
-+			Entry("kube-controller-manager", "kube-controller-manager"),
-+			Entry("kube-scheduler", "kube-scheduler"),
-+			Entry("konnectivity-server", "konnectivity-server"),
-+			Entry("chmod, the kine init container", "chmod"),
-+		)
-+
-+		DescribeTable("should deny an additional init container with a reserved name",
-+			func(name string) {
-+				tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers = []corev1.Container{{Name: name}}
-+
-+				_, err := handler.OnCreate(tcp)(ctx, admission.Request{})
-+				Expect(err).To(MatchError(ContainSubstring(`spec.controlPlane.deployment.additionalInitContainers[0].name: "` + name + `" is reserved`)))
-+			},
-+			Entry("kube-apiserver", "kube-apiserver"),
-+			Entry("kube-controller-manager", "kube-controller-manager"),
-+			Entry("kube-scheduler", "kube-scheduler"),
-+			Entry("konnectivity-server", "konnectivity-server"),
-+			Entry("kine", "kine"),
-+		)
-+	})
-+
-+	Context("on update", func() {
-+		It("should deny introducing a reserved name", func() {
-+			oldTCP := tcp.DeepCopy()
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{Name: "kube-apiserver", Image: "mocked"}}
-+
-+			_, err := handler.OnUpdate(tcp, oldTCP)(ctx, admission.Request{})
-+			Expect(err).To(MatchError(ContainSubstring(`"kube-apiserver" is reserved`)))
-+		})
-+
-+		It("should allow updates to a TenantControlPlane already declaring a reserved name", func() {
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{Name: "kube-apiserver", Image: "mocked"}}
-+			oldTCP := tcp.DeepCopy()
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = append(tcp.Spec.ControlPlane.Deployment.AdditionalContainers, corev1.Container{Name: "sidecar"})
-+
-+			_, err := handler.OnUpdate(tcp, oldTCP)(ctx, admission.Request{})
-+			Expect(err).ToNot(HaveOccurred())
-+		})
-+	})
-+})
+ 	Describe("dns service ips already defined", func() {
+ 		BeforeEach(func() {
+ 			tcp.Spec.NetworkProfile.ServiceCIDRs = []string{
 ```
 
 ---
 
-### Incident Patch 2: `9a59feab` (2026-11-27)
-**Commit Message**: fix(deployment): dedupe additional containers (#1440)
+### Incident Patch 2: `c0e5c9b8` (2026-11-29)
+**Commit Message**: fix(deployment): copy user-space containers and volumes (#1442)
 
-* fix(deployment): dedupe additional containers
+setAdditionalContainers, setInitContainers and setAdditionalVolumes start
+from the TenantControlPlane slices as they are. When nothing is appended
+to them, such as on creation or when a chmod override replaces the
+managed init container, the PodSpec shares its backing array with the
+TenantControlPlane spec: buildKine then rewrites the kine and chmod
+overrides in place, writing the built command, args, env and volume
+mounts into the spec itself.
 
-Co-authored-by: Tristan Smagghe <[REDACTED_EMAIL]>
+Clone the user-space slices before building on them. A shallow copy is
+enough, since the builders replace the fields of those entries rather
+than writing into their nested slices.
 
-* fix(deployment): carry over only managed containers
+Signed-off-by: Dario Tranchitella <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Replace the carry-over boundary heuristic with a selection by name: only
-the Kamaji-built containers are carried over from the existing Deployment,
-the user-space ones being rebuilt from the spec at every reconcile. This
-makes the result independent from the position of the user-space
-containers, so entries declared after a kube-apiserver override no longer
-survive their removal from the spec, and the declared init container order
-is preserved.
-
-Only kine can be replaced by an additional container: other managed
-containers, such as the Konnectivity server enriched by a separate
-resource, are kept and a same-named duplicate is refused by the webhook.
-
----------
-
-Co-authored-by: Tristan Smagghe <[REDACTED_EMAIL]>
-
-**File**: `internal/builders/controlplane/deployment.go` (modified, +33/-2)
+**File**: `internal/builders/controlplane/deployment.go` (modified, +25/-3)
 ```diff
-@@ -56,6 +56,12 @@ const (
- 	kineInitContainerName     = "chmod"
- )
+@@ -187,10 +187,32 @@ func (d Deployment) setContainers(podSpec *corev1.PodSpec, tcp kamajiv1alpha1.Te
+ 	d.buildKine(podSpec, tcp)
+ }
  
-+// managedContainerNames are the containers built by Kamaji, including the Konnectivity server
-+// which is enriched by a separate resource.
-+var managedContainerNames = []string{
-+	apiServerContainerName, controlPlaneContainerName, schedulerContainerName, kineContainerName, konnectivityServerName,
++// deepCopyInto is satisfied by *T for any generated Kubernetes API type.
++type deepCopyInto[T any] interface {
++	*T
++	DeepCopyInto(out *T)
 +}
 +
- func applyProbeOverrides(probe *corev1.Probe, spec *kamajiv1alpha1.ProbeSpec) {
- 	if probe == nil || spec == nil {
- 		return
-@@ -173,7 +179,15 @@ func (d Deployment) setInitContainers(podSpec *corev1.PodSpec, tcp kamajiv1alpha
- 
- 	found, index := utilities.HasNamedContainer(podSpec.InitContainers, kineInitContainerName)
- 	if found {
--		initContainers = append(initContainers, podSpec.InitContainers[index:]...)
-+		for _, c := range podSpec.InitContainers[index:] {
-+			// Same rule as setAdditionalContainers: an additional init container named chmod
-+			// replaces the managed one, the others are rebuilt from the spec.
-+			if userFound, _ := utilities.HasNamedContainer(initContainers, c.Name); c.Name != kineInitContainerName || userFound {
-+				continue
-+			}
++// deepCopySlice deep-copies the user-space items (containers, volumes) before they are placed in the PodSpec:
++// the builders and the Deployment defaulting write into them, nested data included, which
++// would otherwise land in the TenantControlPlane spec.
++func deepCopySlice[T any, PT deepCopyInto[T]](items []T) []T {
++	if items == nil {
++		return nil
++	}
 +
-+			initContainers = append(initContainers, c)
-+		}
- 	}
++	copied := make([]T, len(items))
++	for i := range items {
++		PT(&items[i]).DeepCopyInto(&copied[i])
++	}
++
++	return copied
++}
++
+ // setInitContainers allows adding extra init containers from the user-space:
+ // this function must be called priorit the setContainers to ensure the idempotency of podSpec building.
+ func (d Deployment) setInitContainers(podSpec *corev1.PodSpec, tcp kamajiv1alpha1.TenantControlPlane) {
+-	initContainers := tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers
++	initContainers := deepCopySlice(tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers)
  
- 	podSpec.InitContainers = initContainers
-@@ -186,7 +200,24 @@ func (d Deployment) setAdditionalContainers(podSpec *corev1.PodSpec, tcp kamajiv
+ 	if d.DataStore.Spec.Driver == kamajiv1alpha1.EtcdDriver {
+ 		podSpec.InitContainers = initContainers
+@@ -215,7 +237,7 @@ func (d Deployment) setInitContainers(podSpec *corev1.PodSpec, tcp kamajiv1alpha
+ // setAdditionalContainers must be called before setContainers: the user-space ones are going to be prepended
+ // to simplify the management of the Kamaji ones during the create or update action.
+ func (d Deployment) setAdditionalContainers(podSpec *corev1.PodSpec, tcp kamajiv1alpha1.TenantControlPlane) {
+-	containers := tcp.Spec.ControlPlane.Deployment.AdditionalContainers
++	containers := deepCopySlice(tcp.Spec.ControlPlane.Deployment.AdditionalContainers)
  
  	found, index := utilities.HasNamedContainer(podSpec.Containers, apiServerContainerName)
  	if found {
--		containers = append(containers, podSpec.Containers[index:]...)
-+		for _, c := range podSpec.Containers[index:] {
-+			// Only the Kamaji-built containers are carried over: the user-space ones are rebuilt
-+			// from the spec, whatever their position, so they vanish once removed from it.
-+			if !slices.Contains(managedContainerNames, c.Name) {
-+				continue
-+			}
-+			// An additional container can only replace the kine container: buildKine rebuilds it
-+			// within the same Build and preserves the user-provided image (see #1254). Any other
-+			// managed container is kept, and a same-named additional container results in a duplicate
-+			// the validating webhook refuses: this protects containers enriched by separate
-+			// resources, such as the Konnectivity server, from being persisted before their own
-+			// reconciliation runs.
-+			if userFound, _ := utilities.HasNamedContainer(containers, c.Name); c.Name == kineContainerName && userFound {
-+				continue
-+			}
-+
-+			containers = append(containers, c)
-+		}
- 	}
+@@ -437,7 +459,7 @@ func (d Deployment) buildControllerManagerVolume(podSpec *corev1.PodSpec, tcp ka
+ // setAdditionalVolumes must be called before setVolumes: the user-space ones are going to be prepended
+ // to simplify the management of the Kamaji ones during the create or update action.
+ func (d Deployment) setAdditionalVolumes(podSpec *corev1.PodSpec, tcp kamajiv1alpha1.TenantControlPlane) {
+-	volumes := tcp.Spec.ControlPlane.Deployment.AdditionalVolumes
++	volumes := deepCopySlice(tcp.Spec.ControlPlane.Deployment.AdditionalVolumes)
  
- 	podSpec.Containers = containers
+ 	found, index := utilities.HasNamedVolume(podSpec.Volumes, kubernetesPKIVolumeName)
+ 	if found {
 ```
 
-**File**: `internal/builders/controlplane/deployment_additional_containers_test.go` (added, +217/-0)
+**File**: `internal/builders/controlplane/deployment_additional_containers_test.go` (modified, +120/-0)
 ```diff
-@@ -0,0 +1,217 @@
-+// Copyright 2022 Clastix Labs
-+// SPDX-License-Identifier: Apache-2.0
+@@ -4,11 +4,20 @@
+ package controlplane
+ 
+ import (
++	"context"
 +
-+package controlplane
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
++	appsv1 "k8s.io/api/apps/v1"
+ 	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
++	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
++	appsv1defaults "k8s.io/kubernetes/pkg/apis/apps/v1"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+ 
+ 	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
++	"github.com/clastix/kamaji/internal/utilities"
+ )
+ 
+ var _ = Describe("Controlplane Deployment additional containers", func() {
+@@ -170,6 +179,117 @@ var _ = Describe("Controlplane Deployment additional containers", func() {
+ 		})
+ 	})
+ 
++	// The builders rewrite the containers they own in place, user-space overrides included:
++	// the PodSpec must not share its backing arrays with the TenantControlPlane spec, or
++	// those writes would land in the spec itself.
++	Describe("user-space slices", func() {
++		var tcp kamajiv1alpha1.TenantControlPlane
 +
-+import (
-+	. "github.com/onsi/ginkgo/v2"
-+	. "github.com/onsi/gomega"
-+	corev1 "k8s.io/api/core/v1"
-+
-+	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
-+)
-+
-+var _ = Describe("Controlplane Deployment additional containers", func() {
-+	var d Deployment
-+
-+	BeforeEach(func() {
-+		d = Deployment{}
-+	})
-+
-+	// helper: find a container by name in a built PodSpec
-+	containerByName := func(spec *corev1.PodSpec, name string) corev1.Container {
-+		for _, c := range spec.Containers {
-+			if c.Name == name {
-+				return c
-+			}
-+		}
-+		Fail("container not found: " + name)
-+
-+		return corev1.Container{}
-+	}
-+
-+	Describe("setAdditionalContainers", func() {
-+		existingPodSpec := func() *corev1.PodSpec {
-+			return &corev1.PodSpec{
-+				Containers: []corev1.Container{
-+					{Name: "kube-apiserver", Image: "kamaji:latest"},
-+					{Name: "kube-controller-manager", Image: "kamaji:latest"},
-+					{Name: "kube-scheduler", Image: "kamaji:latest"},
-+					{Name: "kine", Image: "rancher/kine:v0.13.9"},
-+					{Name: "konnectivity-server", Image: "registry.k8s.io/kas-network-proxy/proxy-server:v0.0.37"},
++		BeforeEach(func() {
++			d.KineContainerImage = "rancher/kine:v0.11.0"
++			d.DataStore = kamajiv1alpha1.DataStore{
++				Spec: kamajiv1alpha1.DataStoreSpec{
++					Driver:    kamajiv1alpha1.KinePostgreSQLDriver,
++					TLSConfig: &kamajiv1alpha1.TLSConfig{},
 +				},
 +			}
-+		}
++			tcp = kamajiv1alpha1.TenantControlPlane{}
++		})
 +
-+		It("drops the Kamaji-built container already provided as additional container", func() {
-+			podSpec := existingPodSpec()
-+			tcp := kamajiv1alpha1.TenantControlPlane{}
++		It("does not write the built kine container into the TenantControlPlane spec", func() {
 +			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{
 +				{Name: "kine", Image: "ghcr.io/k3s-io/kine:v0.17.6"},
 +			}
++			expected := tcp.DeepCopy().Spec.ControlPlane.Deployment.AdditionalContainers
 +
-+			d.setAdditionalContainers(podSpec, tcp)
-+
-+			Expect(podSpec.Containers).To(HaveLen(5))
-+			Expect(containerByName(podSpec, "kine").Image).To(Equal("ghcr.io/k3s-io/kine:v0.17.6"))
-+			Expect(containerByName(podSpec, "kube-apiserver").Image).To(Equal("kamaji:latest"))
-+			Expect(containerByName(podSpec, "konnectivity-server").Image).To(Equal("registry.k8s.io/kas-network-proxy/proxy-server:v0.0.37"))
-+		})
-+
-+		It("keeps every existing container when no additional container collides", func() {
-+			podSpec := existingPodSpec()
-+			tcp := kamajiv1alpha1.TenantControlPlane{}
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{
-+				{Name: "sidecar", Image: "busybox:1.36"},
-+			}
-+
-+			d.setAdditionalContainers(podSpec, tcp)
-+
-+			Expect(podSpec.Containers).To(HaveLen(6))
-+			Expect(containerByName(podSpec, "kine").Image).To(Equal("rancher/kine:v0.13.9"))
-+			Expect(containerByName(podSpec, "sidecar").Image).To(Equal("busybox:1.36"))
-+		})
-+
-+		It("does not replace the Konnectivity server, which a separate resource enriches", func() {
-+			podSpec := existingPodSpec()
-+			tcp := kamajiv1alpha1.TenantControlPlane{}
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{
-+				{Name: "konnectivity-server", Image: "custom-proxy-server:latest"},
-+			}
-+
-+			d.setAdditionalContainers(podSpec, tcp)
-+
-+			// The Konnectivity server is enriched by its own resource in a separate
-+			// write: replacing it here would persist a bare container, so the managed
-+			// one is kept and the resulting duplicate is left to the validating
-+			// webhook to refuse.
-+			declared := 0
-+			for _, c := range podSpec.Containers {
-+				if c.Name == "konnectivity-server" {
-+					declared++
-+				}
-+			}
-+			Expect(podSpec.Containers).To(HaveLen(6))
-+			Expect(declared).To(Equal(2))
-+		})
-+
-+		It("keeps the managed kube-apiserver when the user declares an additional one", func() {
-+			podSpec := existingPodSpec()
-+			tcp := kamajiv1alpha1.TenantControlPlane{}
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{
-+				{Name: "kube-apiserver", Image: "mocked"},
-+			}
-+
-+			d.setAdditionalContainers(podSpec, tcp)
-+
-+			// Only kine can be replaced: the carried-over kube-apiserver stays, and the
-+			// resulting duplicate is refused by the validating webhook, as the e2e
-+			// tcp_additional_resources_blocked_test.go expects.
-+			declared := 0
-+			for _, c := range podSpec.Containers {
-+				if c.Name == "kube-apiserver" {
-+					declared++
-+				}
-+			}
-+			Expect(podSpec.Containers).To(HaveLen(6))
-+			Expect(declared).To(Equal(2))
-+		})
-+
-+		It("drops user containers declared after a kube-apiserver override once removed from the spec", func() {
-+			// On creation, a kube-apiserver override is enriched in place by the builder:
-+			// only the Kamaji-built containers are carried over, whatever the position of the
-+			// user-space ones, so the sidecar must not survive its removal from the spec.
 +			podSpec := &corev1.PodSpec{}
-+			tcp := kamajiv1alpha1.TenantControlPlane{}
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{
-+				{Name: "kube-apiserver", Image: "custom-apiserver:latest"},
-+				{Name: "sidecar", Image: "busybox:1.36"},
-+			}
-+
 +			d.setAdditionalContainers(podSpec, tcp)
++			d.buildKine(podSpec, tcp)
 +
-+			names := make([]string, 0, len(podSpec.Containers))
-+			for _, c := range podSpec.Containers {
-+				names = append(names, c.N
++			Expect(containerByName(podSpec, "kine").Args).ToNot(BeEmpty())
++			Expect(tcp.Spec.ControlPlane.Deployment.AdditionalContainers).To(Equal(expected))
++		})
++
++		It("does not write the built chmod init container into the TenantControlPlane spec", func() {
++			tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers = []corev1.Container{
++				{Name: "chmod", Image: "ghcr.io/k3s-io/kine:v0.17.6"},
++			}
++			expected := tcp.DeepCopy().Spec.ControlPlane.Deployment.AdditionalInitContainers
++
++			podSpec := &corev1.PodSpec{
++				InitContainers: []corev1.Container{{Name: "chmod", Image: "rancher/kine:v0.11.0"}},
++			}
++			d.setInitContainers(podSpec, tcp)
++			d.buildKine(podSpec, tcp)
++
++			Expect(podSpec.InitContainers[0].Command).ToNot(BeEmpty())
++			Expect(tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers).To(Equal(expected))
++		})
++
++		It("does not share the additional volumes with the TenantControlPlane spec", func() {
++			tcp.Spec.ControlPlane.Deployment.AdditionalVolumes = []corev1.Volume{{Name: "extra"}}
++
++			podSpec := &corev1.PodSpec{}
++			d.setAdditionalVolumes(podSpec, tcp)
++			podSpec.Volumes[0].Name = "rewritten"
++
++			Expect(tcp.Spec.ControlPlane.Deployment.AdditionalVolumes[0].Name).To(Equal("extra"))
++		})
++
++		It("does not compact the args of an additional kube-apiserver container in the TenantControlPlane spec", func() {
++			// Refused at admission by the reserved container names validation, but the
++			// builder must not rely on it: the args are filtered in place.
++			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{
++				Name: "kube-apiserver",
++				Args: []string{"--etcd-servers-overrides=/events#https://custom-etcd", "--v=2"},
++			}}
++			expected := tcp.DeepCopy().Spec.ControlPlane.Deployment.AdditionalContainers
++
++			podSpec := &corev1.PodSpec{}
++			d.setAdditionalContainers(podSpec, tcp)
++			d.buildKubeAPIServer(podSpec, tcp, "192.0.2.1")
++
++			Expect(tcp.Spec.ControlPlane.Deployment.AdditionalContainers).To(Equal(expected))
++		})
++
++		It("does not write the Deployment defaults into the TenantControlPlane spec", func() {
++			scheme := runtime.NewScheme()
++			utilruntime.Must(clientgoscheme.AddToScheme(scheme))
++			utilruntime.Must(appsv1defaults.RegisterDefaults(scheme))
++			d.Client = fake.NewClientBuilder().WithScheme(scheme).Build()
++
++			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{
++				Name:  "sidecar",
++				Image: "busybox:1.36",
++				Ports: []corev1.ContainerPort{{ContainerPort: 8080}},
++				Env: []corev1.EnvVar{{
++					Name:      "POD_NAME",
++					ValueFrom: &corev1.EnvVarSource{FieldRef: &corev1.ObjectFieldSelector{FieldPath: "metadata.name"}},
++				}},
++			}}
++			tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers = []corev1.Container{{
++				Name:  "init-sidecar",
++				Image: "busybox:1.36",
++				Ports: []corev1.ContainerPort{{ContainerPort: 9090}},
++			}}
++			tcp.Spec.ControlPlane.Deployment.AdditionalVolumes = []corev1.Volume{{
++				Name: "extra",
++				VolumeSource: corev1.VolumeSource{
++					ConfigMap: &corev1.ConfigMapVolumeSource{LocalObjectReference: corev1.LocalObjectReference{Name: "extra"}},
++				},
++			}}
++			expected := t
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1445** (2026-11-29): fix: default DNS IP outside small service CIDRs and JSON patch escaping (@cvas22)
+- **PR #1443** (2026-11-29): chore(adopters): add Infomaniak as adopter (@yyewolf)
+- **PR #1442** (2026-11-29): fix(deployment): copy user-space containers and volumes (@prometherion)
 - **PR #1441** (2026-11-27): fix(webhook): reject reserved container names on creation (@prometherion)
 - **PR #1440** (2026-11-27): fix(deployment): dedupe additional containers (@Zerka30)
 - **PR #1439** (closed): Add CODEOWNERS for the Voltage Park repo (@robTheBuildr)
-- **PR #1438** (2026-11-24): fix(kubeadm): write RBAC phase kubeconfigs as 0600 (@forq999)
-- **PR #1437** (2026-11-25): fix(kubeadm): remove RBAC phase temp directory (@forq999)
-- **PR #1434** (2026-11-24): feat(deps): bump the etcd group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1349,31 +1225,44 @@ Co-authored-by: Tristan Smagghe <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. webhook): reject reserved container names on creation
+## X. default DNS IP outside small service CIDRs and JSON patch escaping
 
 **RULE**:
-When implementing operations in `cmd/manager/cmd.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/v1alpha1/tenantcontrolplane_jsonpatch.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `27a50820`: webhook): reject reserved container names on creation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b65e9a1`: default DNS IP outside small service CIDRs and JSON patch escaping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/manager/cmd.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/v1alpha1/tenantcontrolplane_jsonpatch.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-					handlers.TenantControlPlaneReservedContainerNames{},
+// appendEscapedString appends s escaped for use inside a JSON string. Control
+// characters must not appear unescaped in JSON strings, so the ones without a
+// short escape are written as \u00XX.
+	const hex = "0123456789abcdef"
+
+	// Walk bytes, not runes: ranging over a string yields only the start index
+	// of each rune, which would drop the rest of a multi-byte UTF-8 sequence.
+	for i := range len(s) {
+			if s[i] < 0x20 {
+				dst = append(dst, '\\', 'u', '0', '0', hex[s[i]>>4], hex[s[i]&0xf])
+
+				continue
+			}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	for i := range s {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `27a50820` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b65e9a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

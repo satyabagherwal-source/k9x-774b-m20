@@ -14640,3 +14640,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-3a05db2d` | `project://nolabs-ai-nono` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md` | 2026-11-30T11:57:25.184Z |
 | `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T12:07:16.406Z |
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `4ef39d1f` | Multi-dimensional audit evidence | 2026-11-30T12:07:17.189Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-11-30T12:22:23.879Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `c0e5c9b8` | Multi-dimensional audit evidence | 2026-11-30T12:22:33.710Z |

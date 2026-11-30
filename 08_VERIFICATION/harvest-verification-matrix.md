@@ -14607,3 +14607,5 @@
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T11:57:25.184Z` | `nolabs-ai-nono` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3A05DB2D` [Domain D] | Yes (`29bf6901...`) |
 | `CYCLE-20261130-3Q29` | `2026-11-30T12:07:16.401Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`5d47ad63...`) |
 | `CYCLE-20261130-3QO0` | `2026-11-30T12:07:17.184Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11362` | Yes (`e48d6255...`) |
+| `CYCLE-20261130-N69T` | `2026-11-30T12:22:23.873Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`3b4619f6...`) |
+| `CYCLE-20261130-NDUW` | `2026-11-30T12:22:33.704Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11363` | Yes (`1915ccf7...`) |

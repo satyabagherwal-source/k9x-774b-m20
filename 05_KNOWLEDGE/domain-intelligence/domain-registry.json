@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T12:07:28.722Z",
+  "last_updated": "2026-11-30T12:22:40.791Z",
   "total_records": 3004,
   "domains": {
     "A": {
@@ -12395,8 +12395,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "c4cadb567d9f32a71b31bfdd4b7a827a2730c9fd65ec52cae3cf01d206787eef",
-      "created_at": "2026-11-30T12:07:28.722Z"
+      "content_hash": "6bb95b075e87a20be037b0d6673eb5b1f4780042aa1233ad9efd5f9eec498581",
+      "created_at": "2026-11-30T12:22:40.791Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -13235,8 +13235,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-research-knowledge-intelligence-deepseek-ai-deeps.md",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
-      "content_hash": "a74fde2cf71ee35c7f3b67cca573a81d3ca5bb69f35c6546c0ec2ee049ae6382",
-      "created_at": "2026-11-26T19:37:07.294Z"
+      "content_hash": "f7a1949dab6be77be34156a191c99511dfd127cb6a5bc121f9d06850c956637a",
+      "created_at": "2026-11-30T12:22:24.192Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants",
@@ -13322,8 +13322,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-learnings-research-knowledge-intelligence-hf-deep.md",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
-      "content_hash": "10fd38226002100557d467db0fd1e978ccf01c3788f27924fced526c4a4e6075",
-      "created_at": "2026-11-26T19:37:26.895Z"
+      "content_hash": "d67fa8f30d2db23b413a61d30e435964a3451075976079b1d363455aa37d314e",
+      "created_at": "2026-11-30T12:22:38.085Z"
     },
     "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants",
@@ -48744,8 +48744,8 @@
       "title": "Deployment & Operations Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-clastix-kamaji-deployment-operations-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "7e580e99abf8b8b1982c043d73cd2285c0abaffe14310208855db58b05c88e6f",
-      "created_at": "2026-11-28T04:30:02.293Z"
+      "content_hash": "cac4cbdae8b2b51d74c2392990c34ab4b105eb8ddb22e8182bec5f8298a544fb",
+      "created_at": "2026-11-30T12:22:34.410Z"
     },
     "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -48753,8 +48753,8 @@
       "title": "Deployment & Operations Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-clastix-kamaji-learnings-deployment-operations-intelligence-clastix-kamaji-learn.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "867ed961884c46579d203a4b753b565be4a77f45fbbf2db318d950e69ae740f0",
-      "created_at": "2026-11-28T04:30:08.651Z"
+      "content_hash": "914edd13a11e6092a0e5acf75f1b6cbd952324e17f3baf07e2ab2c6b8e9f8089",
+      "created_at": "2026-11-30T12:22:39.273Z"
     },
     "DOM-D-F44634E3": {
       "record_id": "DOM-D-F44634E3",
