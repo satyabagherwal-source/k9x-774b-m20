@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T16:58:36.529Z",
-    "lastVerified": "2026-11-30T16:58:36.529Z",
+    "lastChecked": "2026-11-30T17:08:57.374Z",
+    "lastVerified": "2026-11-30T17:08:57.374Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -98,12 +98,12 @@
     "lastVerified": "2026-11-30T00:47:58.926Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T16:30:36.846Z",
-    "lastVerified": "2026-11-30T16:30:36.846Z",
+    "lastChecked": "2026-11-30T17:08:57.362Z",
+    "lastVerified": "2026-11-30T17:08:57.362Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -112,7 +112,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9b4d6a5e"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -571,9 +572,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-11-30T12:22:30.063Z",
+    "lastChecked": "2026-11-30T17:08:52.302Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-11-30T12:22:30.063Z"
+    "lastVerified": "2026-11-30T17:08:52.302Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -5125,5 +5126,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sentrux-sentrux": {
+    "name": "sentrux",
+    "officialUrl": "https://github.com/sentrux/sentrux",
+    "lastChecked": "2026-11-30T17:08:42.273Z",
+    "revisionIdentifier": "6f8ff3c1",
+    "lastVerified": "2026-11-30T17:08:42.273Z"
+  },
+  "hf-google-gemma-4-26b-a4b-it": {
+    "name": "google/gemma-4-26B-A4B-it",
+    "officialUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T17:08:44.862Z",
+    "lastVerified": "2026-11-30T17:08:44.862Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+    "contentHash": "bde9c31d22584c3c959a9e194506a5ccd0d42ac30d416ee86c62f2d1dd57a198",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hungps-flutter_pokedex": {
+    "name": "flutter_pokedex",
+    "officialUrl": "https://github.com/hungps/flutter_pokedex",
+    "lastChecked": "2026-11-30T17:08:47.459Z",
+    "revisionIdentifier": "7e2b6d49",
+    "lastVerified": "2026-11-30T17:08:47.459Z"
+  },
+  "cycloidio-terracognita": {
+    "name": "terracognita",
+    "officialUrl": "https://github.com/cycloidio/terracognita",
+    "lastChecked": "2026-11-30T17:08:49.824Z",
+    "revisionIdentifier": "802bd4b5",
+    "lastVerified": "2026-11-30T17:08:49.824Z"
+  },
+  "netflix-dynomite": {
+    "name": "dynomite",
+    "officialUrl": "https://github.com/Netflix/dynomite",
+    "lastChecked": "2026-11-30T17:08:54.803Z",
+    "revisionIdentifier": "2046b05e",
+    "lastVerified": "2026-11-30T17:08:54.803Z"
   }
 }

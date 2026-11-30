@@ -14715,3 +14715,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b1ae0f19` | Multi-dimensional audit evidence | 2026-11-30T16:49:15.756Z |
 | `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-11-30T16:58:24.726Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `7304e211` | Multi-dimensional audit evidence | 2026-11-30T16:58:33.131Z |
+| `learn-huggingface-google-gemma-4-26b-a4b-it` | `https://huggingface.co/google/gemma-4-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T17:08:45.825Z |

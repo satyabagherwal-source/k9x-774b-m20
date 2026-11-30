@@ -14682,3 +14682,4 @@
 | `CYCLE-20261130-6D47` | `2026-11-30T16:49:15.751Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`95c6ed8c...`) |
 | `CYCLE-20261130-I4PE` | `2026-11-30T16:58:24.722Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`91fb13a6...`) |
 | `CYCLE-20261130-IB6T` | `2026-11-30T16:58:33.125Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11400` | Yes (`f7fc8a17...`) |
+| `CYCLE-20261130-VFY3` | `2026-11-30T17:08:45.819Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`bde9c31d...`) |

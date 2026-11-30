@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T16:58:39.020Z",
+  "last_updated": "2026-11-30T17:09:01.091Z",
   "total_verified_learnings": 9164,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6635ae1c63c5831f815509d8597a8fdbff2632dfc04bf1e1eaeca4700a03b086",
+      "content_hash": "194d47259e5381e571d432fcd1f5e85fdb2b37e63bdbfb91c29eaf22c16451fa",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T14:04:39.736Z"
+      "persisted_at": "2026-11-30T17:09:00.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7508f1dac3de76043fbf4b56d4c28494fcefc3b43dd9b39a52980d9707e886f3",
+      "content_hash": "9418ca9d62ed26669a457f5d27db2d9b725e5f0472c68d0448e26e0831abce3c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:04:40.032Z"
+      "persisted_at": "2026-11-30T17:09:01.091Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7ec3bb5f89f0acb3665a5999ce96d75b18d626ba107b3ba8322438661d7649d",
+      "content_hash": "aa8cd710e154141a2d08598e610e686c2b8cb2076cba2751968ca3943b483ab3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T16:30:44.499Z"
+      "persisted_at": "2026-11-30T17:08:59.166Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e02e9d073d0fe4e9bcfe192364537993cda9c73545ba39fef34b11b545f863dc",
+      "content_hash": "f8cf35015eead672563280f5bf8bfa392c9103825239a5ec2c38761a41d817ad",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:30:44.727Z"
+      "persisted_at": "2026-11-30T17:08:59.479Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -232761,7 +232761,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
       "source_version": "hf-google-gemma-4-26b-a4b-it",
-      "content_hash": "343df2b43893b9dbc14822b245e6d4630613944aac203e18849c35a53db47003",
+      "content_hash": "bde9c31d22584c3c959a9e194506a5ccd0d42ac30d416ee86c62f2d1dd57a198",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md",
       "promoted_rules": [],
@@ -232770,7 +232770,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T00:32:57.954Z",
+      "verified_at": "2026-11-30T17:08:45.446Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232787,9 +232787,9 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-26B-A4B-it Core Invariants",
       "repository": "google/gemma-4-26B-A4B-it",
       "source_version": "hf-google-gemma-4-26b-a4b-it",
-      "content_hash": "7f2c98f93770fba39e0b0d7088b8bba6a885a5d6b600bbfc5ae451f2c69ad8e9",
+      "content_hash": "b79ae72acd3e52c8fbf5922ee21699866240719023ded3b7397afa0d0a6bb08b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T00:32:58.465Z"
+      "persisted_at": "2026-11-30T17:08:46.195Z"
     },
     "learn-github-bahdotsh-wrkflw": {
       "learning_id": "learn-github-bahdotsh-wrkflw",
@@ -233172,9 +233172,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-26b-a4b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-26b-a4b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "065c4fc4770aaf1c82e684956c516c80156bddd5856efc30003b98d26a314218",
+      "content_hash": "0572c6bf210c9af17ef8076e87193ff17f982e60e8a48931d963f135b337f487",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T00:33:10.393Z"
+      "persisted_at": "2026-11-30T17:08:57.995Z"
     },
     "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -363617,13 +363617,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IJHW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VQ0D-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bc550dcd2b9b5e9e055fb28073c3e08b18bb0e4df2706418b750d753cbe10f0",
+      "content_hash": "6f682e82e1b942c3cb0813a758b0227f90d10e349e4cd28b2f95931249c8d70c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T16:30:44.279Z"
+      "persisted_at": "2026-11-30T17:08:58.868Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -382641,13 +382641,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AOHN-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VR91-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5003e64645691d0f7b3aa4158130f10775097f04fe3de0338802e9b2ff3dc172",
+      "content_hash": "542b92cfd00b45db4d974e6d905b1f9937398cab391c5f38e427f7e2bb2da187",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T14:04:39.419Z"
+      "persisted_at": "2026-11-30T17:09:00.470Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",

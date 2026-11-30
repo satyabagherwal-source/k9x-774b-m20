@@ -1185,8 +1185,8 @@
     "sourceUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it",
     "sourceVersion": "hf-google-gemma-4-26b-a4b-it",
     "license": "Open-Source",
-    "contentHash": "343df2b43893b9dbc14822b245e6d4630613944aac203e18849c35a53db47003",
-    "lastHarvestedAt": "2026-11-27T00:32:58.229Z",
+    "contentHash": "bde9c31d22584c3c959a9e194506a5ccd0d42ac30d416ee86c62f2d1dd57a198",
+    "lastHarvestedAt": "2026-11-30T17:08:45.825Z",
     "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it"
   },
   "infisical-infisical": {

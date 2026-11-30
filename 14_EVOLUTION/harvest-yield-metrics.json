@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T16:58:33.136Z",
-  "total_cycles_completed": 13920,
-  "total_learnings_persisted": 13920,
+  "last_updated": "2026-11-30T17:08:45.832Z",
+  "total_cycles_completed": 13921,
+  "total_learnings_persisted": 13921,
   "total_rules_promoted": 12349,
   "history": [
-    {
-      "timestamp": "2026-11-30T00:48:06.101Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T00:57:32.544Z",
       "repository": "Edge0/Audio8-ASR-Infinite",
@@ -1403,6 +1396,13 @@
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T17:08:45.832Z",
+      "repository": "google/gemma-4-26B-A4B-it",
+      "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
