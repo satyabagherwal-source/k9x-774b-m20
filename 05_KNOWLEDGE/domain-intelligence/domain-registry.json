@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T13:15:44.127Z",
-  "total_records": 3006,
+  "last_updated": "2026-11-30T13:24:58.054Z",
+  "total_records": 3008,
   "domains": {
     "A": {
       "total": 29,
@@ -1833,7 +1833,7 @@
       ]
     },
     "H": {
-      "total": 739,
+      "total": 741,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2573,7 +2573,9 @@
         "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-core-invariants",
         "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria",
+        "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants"
       ]
     },
     "I": {
@@ -10372,8 +10374,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "95e59721b8fd6389734ab081a833e294df2a4f2ee2d61744771d8ea32033df7c",
-      "created_at": "2026-11-30T07:35:06.638Z"
+      "content_hash": "52d8f91b0f9504634d5bfceb3e3a8b8f28df31be05c2b3e1db0cc12716cd6509",
+      "created_at": "2026-11-30T13:24:52.310Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -13842,8 +13844,8 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-research-knowledge-intelligence-bigscience-bloom-core-invari.md",
       "repository": "bigscience/bloom",
-      "content_hash": "7b6cb5739457dd4e89fa6c36e211aaafdabb8a7747dcc0be263fe887989dc320",
-      "created_at": "2026-11-26T20:31:39.370Z"
+      "content_hash": "a5db0e9e77cec28c9dc3499a9f6312e9ef032657a833e2b5f7e041533dc46b46",
+      "created_at": "2026-11-30T13:24:38.924Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants",
@@ -13902,8 +13904,8 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-learnings-research-knowledge-intelligence-hf-bigscience-bloo.md",
       "repository": "hf-bigscience-bloom-learnings",
-      "content_hash": "6073daa2b871776024ec9e06f7aeaef1fb6e8923fdc08a10a03db74dfd193d0c",
-      "created_at": "2026-11-26T20:31:57.802Z"
+      "content_hash": "a60d5b2da5d759219e104d518450c63d1fca9ba065b5eab1b9e9024919bf2118",
+      "created_at": "2026-11-30T13:24:56.865Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants",
@@ -18413,8 +18415,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "5f679b2f09f9d49fa22f37f289903fb43b2b464e3c0757cfcc9ce5143934b99d",
-      "created_at": "2026-11-27T12:12:32.610Z"
+      "content_hash": "5fc5589dbdb9acc82c9d6b45e45dc4ddfa8c778246886a9b7ab33047ada8de84",
+      "created_at": "2026-11-30T13:24:50.055Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -18482,8 +18484,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "15bb9a9b48f9463c5ebc528d7087d8220bc38e00c6abf4ca01da0f029d80ecbe",
-      "created_at": "2026-11-27T12:12:37.994Z"
+      "content_hash": "912f2f7af0cec36b67020703f2fb107f5e9fd153f3bc9febad5212c2a8977586",
+      "created_at": "2026-11-30T13:24:58.054Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -51352,6 +51354,24 @@
       "repository": "spree-spree-learnings",
       "content_hash": "1165179be208d3b38cc21b4198261f9b5225761a03e50af1f954391adb29ee4a",
       "created_at": "2026-11-30T12:54:44.824Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
+      "repository": "webrtc-rs/webrtc",
+      "content_hash": "a05ae93dd5e3da34d2ef1e217d4ae84d89b0a3d73ef71776d12c2598cbbbb383",
+      "created_at": "2026-11-30T13:24:44.540Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-learnings-technical-construction-intelligence-webrtc-rs-webrtc-.md",
+      "repository": "webrtc-rs-webrtc-learnings",
+      "content_hash": "bb04378e77ae3cc4dbe243e5f28094e70193f4a3a4594288d9108f89c3767ccc",
+      "created_at": "2026-11-30T13:24:56.190Z"
     }
   }
 }

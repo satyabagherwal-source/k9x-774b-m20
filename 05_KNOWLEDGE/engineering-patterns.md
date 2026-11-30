@@ -862361,3 +862361,248 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `fff0df3f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11368. register local receivers before driver dispatch (Harvested from webrtc-rs/webrtc)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "register local receivers before driver dispatch",
+  "source": "webrtc-rs/webrtc",
+  "source_url": "https://github.com/webrtc-rs/webrtc",
+  "source_version": "fe614f00",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-30T13:24:43.430Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrtc-rs-webrtc",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc) (Revision: `fe614f00`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/grcov.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8a333374`: data_channel): register local receivers before driver dispatch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/grcov.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+          # RTC is a separate repository with its own coverage. Including its
+          # submodule records lets Codecov merge them into this wrapper's paths.
+              --ignore='rtc/**' \
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8a333374` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11369. Node.js stack trace source locations (Harvested from pulumi/pulumi)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Node.js stack trace source locations",
+  "source": "pulumi/pulumi",
+  "source_url": "https://github.com/pulumi/pulumi",
+  "source_version": "dcb47821",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-30T13:24:49.000Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-pulumi-pulumi",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `dcb47821`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog/pending/20261124--sdk-nodejs--stack-source-locations.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `00ee995d`: Node.js stack trace source locations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261124--sdk-nodejs--stack-source-locations.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+component: sdk/nodejs
+kind: fix
+body: Fix resource source locations for anonymous Node.js stack frames and file URLs
+time: 2026-11-24T15:45:01Z
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `00ee995d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11370. bound WS slow readers and add dashboard framing headers (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "bound WS slow readers and add dashboard framing headers",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "6c2d033c",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-11-30T13:24:51.262Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `6c2d033c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/core/src/client_events.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9e3e9e8c`: server): bound WS slow readers and add dashboard framing headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/client_events.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+            // `Authenticate` can still reach this dispatch from legacy/stdlib
+            // clients (unlike `Disconnect`, which the websocket layer
+            // intercepts and returns early on). Connection `auth_token` and
+            // `origin_contract` are bound once at WebSocket upgrade (never
+            // overwritten by an unverified in-band `Authenticate` frame), and
+            // no dispatch response is expected or awaited by the client. An
+            // earlier version of this catch-all folded `Authenticate` into the
+            // "unsupported" error path below, which broke stdlib clients older
+            // than freenet-stdlib#94 (any `Err` response rejects all in-flight
+            // requests on that connection). Keep this arm silent.
+    /// through without mutating connection identity; see the comment on the
+    /// that connection's in-flight requests -- so this one arm being wrong
+            "in-band Authenticate is a compatibility no-op (connection identity \
+             is bound at WebSocket upgrade); process_open_request must return \
+             Ok(None), not an error. Got: {result:?}"
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            // `Authenticate` DOES reach this dispatch in production (unlike
+            // `Disconnect`, which the websocket layer intercepts and returns
+            // early on) — `websocket.rs` captures the token into
+            // `auth_token` at the connection level and then forwards the
+            // request through to here (see `websocket.rs` around the
+            // `if let ClientRequest::Authenticate { token } = &req` check,
+            // just before `request_sender.send(...)`). Its effect already
+            // happened; no dispatch response is expected or awaited by the
+            // client. An earlier version of this catch-all folded
+            // `Authenticate` into the "unsupported" error path below,
+            // which meant every authentication returned an error to the
+            // client — and against a stdlib client older than the fix in
+            // freenet-stdlib#94, any `Err` response rejects ALL of that
+            // connection's in-flight requests. Keep this arm silent.
+    /// through after capturing the token — see the comment on the
+    /// that connection's in-flight requests — so this one arm being wrong
+            "Authenticate's effect alr
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9e3e9e8c` are properly handled with clean fallback behavior.

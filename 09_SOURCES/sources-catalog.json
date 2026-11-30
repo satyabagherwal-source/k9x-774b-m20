@@ -945,8 +945,8 @@
     "sourceUrl": "https://huggingface.co/bigscience/bloom",
     "sourceVersion": "hf-bigscience-bloom",
     "license": "Open-Source",
-    "contentHash": "6842696e9d15108d0a05b3c886742009d61a52c29391704af97ecc58b5eee000",
-    "lastHarvestedAt": "2026-11-26T20:31:39.094Z",
+    "contentHash": "e57ddcb84f4f74b1e6c553eba219f6c1b423ee5567a00a253774ff229bbb50b3",
+    "lastHarvestedAt": "2026-11-30T13:24:38.687Z",
     "learningId": "learn-huggingface-bigscience-bloom"
   },
   "hf-openai-gpt-oss-20b": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "ac8af120",
+    "sourceVersion": "6c2d033c",
     "license": "NOASSERTION",
-    "contentHash": "a5c58d4219c1780006d40d896c6d03345bb0e175ff4f298576f596f09b190a43",
-    "lastHarvestedAt": "2026-11-30T07:35:06.163Z",
+    "contentHash": "faaff62a898b12a7ad53f7e051841b6085e1cb28d4234a612f74c3ff2e5f26a6",
+    "lastHarvestedAt": "2026-11-30T13:24:51.852Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "dd1fa72b",
+    "sourceVersion": "dcb47821",
     "license": "Apache-2.0",
-    "contentHash": "79fe0f6c0cbc63ffc25efe2de3502e834f103a1d4fa8f950ddb5f69dc23e4d63",
-    "lastHarvestedAt": "2026-11-27T12:12:32.173Z",
+    "contentHash": "2a63f6550c98f9783ab8be7d89a2d37116aff2dd63eb66014f5d6966cfb2f17c",
+    "lastHarvestedAt": "2026-11-30T13:24:49.597Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -5043,10 +5043,10 @@
     "repository": "webrtc-rs/webrtc",
     "platform": "github",
     "sourceUrl": "https://github.com/webrtc-rs/webrtc",
-    "sourceVersion": "3c4584ae",
+    "sourceVersion": "fe614f00",
     "license": "Apache-2.0",
-    "contentHash": "3b84edf4f9ded01d25f26f5712e837271e4553b3e65b663aa85b6e157a788c4a",
-    "lastHarvestedAt": "2026-11-08T09:29:06.023Z",
+    "contentHash": "3e45afca8031bfa7258b22a8cf2e446259eea43b4cd321f5ef63f34cbb175ead",
+    "lastHarvestedAt": "2026-11-30T13:24:44.067Z",
     "learningId": "learn-github-webrtc-rs-webrtc"
   },
   "midudev-preguntas-entrevista-react": {

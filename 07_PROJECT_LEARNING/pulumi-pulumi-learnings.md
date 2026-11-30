@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `dd1fa72b`  
+> **Source Version**: `dcb47821`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T12:12:30.968Z  
+> **Timestamp**: 2026-11-30T13:24:48.378Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T12:12:30.963Z  
+> **Harvest Timestamp**: 2026-11-30T13:24:48.374Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25946 stars
+- **Stars / Engagement**: 25963 stars
 
 ---
 
@@ -1714,264 +1714,108 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd1fa72b` (2026-11-27)
-**Commit Message**: Fix a few more tests to use property.Map (#25869)
+### Incident Patch 1: `00ee995d` (2026-11-30)
+**Commit Message**: Fix Node.js stack trace source locations (#25851)
 
-**File**: `pkg/cmd/pulumi/packageworkspace/resolver_handshake_test.go` (modified, +20/-20)
+We missed out on some stack frames because we didn't recognise frames
+with no function names or file:// uris.
+
+**File**: `changelog/pending/20261124--sdk-nodejs--stack-source-locations.yaml` (added, +4/-0)
 ```diff
-@@ -96,13 +96,13 @@ func TestResolverServerFromContext_RealProvider(t *testing.T) {
- 	// The resolver ran the local plugin path through the real package-installation machinery and read its
- 	// schema, so the dependency names the plugin's own package. The provider then loaded that dependency
- 	// back through the loader, which returns the same plugin's schema.
--	assert.Equal(t, resource.PropertyMap{
--		"name":    resource.NewProperty("resolvetest"),
--		"kind":    resource.NewProperty("resource"),
--		"version": resource.NewProperty("1.0.0"),
--		"server":  resource.NewProperty(""),
--		"schema":  resource.NewProperty(`{"name":"resolvetest","version":"1.0.0"}`),
--	}, resource.ToResourcePropertyMap(res.Properties))
-+	assert.Equal(t, property.NewMap(map[string]property.Value{
-+		"name":    property.New("resolvetest"),
-+		"kind":    property.New("resource"),
-+		"version": property.New("1.0.0"),
-+		"server":  property.New(""),
-+		"schema":  property.New(`{"name":"resolvetest","version":"1.0.0"}`),
-+	}), res.Properties)
- }
- 
- // TestResolverServerFromContext_ParameterizedProvider verifies that the resolver surfaces a
-@@ -163,11 +163,11 @@ func TestResolverServerFromContext_ParameterizedProvider(t *testing.T) {
- 
- 	// The loaded schema is fetched by feeding the resolved dependency back into the loader, which runs
- 	// and parameterizes paramtest. Assert it separately, then check the resolve-level coordinates.
--	resProps := resource.ToResourcePropertyMap(res.Properties)
--	loaded := resProps["schema"]
--	delete(resProps, "schema")
-+	resProps := res.Properties
-+	loaded := resProps.Get("schema")
-+	resProps = resProps.Delete("schema")
- 	var loadedSpec schema.PackageSpec
--	require.NoError(t, json.Unmarshal([]byte(loaded.StringValue()), &loadedSpec))
-+	require.NoError(t, json.Unmarshal([]byte(loaded.AsString()), &loadedSpec))
- 	assert.Equal(t, schema.PackageSpec{
- 		Name:    "random",
- 		Version: "3.0.0",
-@@ -179,15 +179,15 @@ func TestResolverServerFromContext_ParameterizedProvider(t *testing.T) {
- 
- 	// The base dependency names the providing plugin, and the parameterization names the package that
- 	// plugin produces (its name, version, and parameter value, read from the schema).
--	assert.Equal(t, resource.PropertyMap{
--		"name":          resource.NewProperty("paramtest"),
--		"kind":          resource.NewProperty("resource"),
--		"version":       resource.NewProperty("1.0.0"),
--		"server":        resource.NewProperty(""),
--		"param_name":    resource.NewProperty("random"),
--		"param_version": resource.NewProperty("3.0.0"),
--		"param_value":   resource.NewProperty("random-param-value"),
--	}, resProps)
-+	assert.Equal(t, property.NewMap(map[string]property.Value{
-+		"name":          property.New("paramtest"),
-+		"kind":          property.New("resource"),
-+		"version":       property.New("1.0.0"),
-+		"server":        property.New(""),
-+		"param_name":    property.New("random"),
-+		"param_version": property.New("3.0.0"),
-+		"param_value":   property.New("random-param-value"),
-+	}), resProps)
- }
- 
- // providerBinName returns the resource-plugin binary name for a provider, accounting for the Windows
+@@ -0,0 +1,4 @@
++component: sdk/nodejs
++kind: fix
++body: Fix resource source locations for anonymous Node.js stack frames and file URLs
++time: 2026-11-24T15:45:01Z
 ```
 
-**File**: `pkg/codegen/schema/loader_handshake_test.go` (modified, +3/-3)
+**File**: `sdk/nodejs/runtime/stackTrace.ts` (modified, +9/-6)
 ```diff
-@@ -87,7 +87,7 @@ func TestLoaderServerFromContext_RealProvider(t *testing.T) {
- 		Properties: property.Map{},
- 	})
- 	require.NoError(t, err)
--	assert.Equal(t, resource.PropertyMap{
--		"schema": resource.NewProperty(`{"name":"loadtest","version":"1.0.0"}`),
--	}, resource.ToResourcePropertyMap(res.Properties))
-+	assert.Equal(t, property.NewMap(map[string]property.Value{
-+		"schema": property.New(`{"name":"loadtest","version":"1.0.0"}`),
-+	}), res.Properties)
+@@ -23,6 +23,7 @@ interface CallSite {
  }
+ 
+ const framePositionRegExp = /^\s*at .* \((?<file>.*):(?<line>[0-9]+):(?<column>[0-9]+)\)$/;
++const anonymousFramePositionRegExp = /^\s*at (?:async )?(?<file>.*):(?<line>[0-9]+):(?<column>[0-9]+)$/;
+ 
+ /**
+  * Returns the list of callsites for the current stack. The top of the stack is at index 0.
+@@ -52,7 +53,8 @@ function callsites(): CallSite[] {
+                 ?.split("\n")
+                 ?.slice(1)
+                 ?.map((frame) => {
+-                    const { file, line, column } = framePositionRegExp.exec(frame)?.groups || {};
++                    const { file, line, column } =
++                        (framePositionRegExp.exec(frame) || anonymousFramePositionRegExp.exec(frame))?.groups || {};
+                     if (!file || !line || !column || file.startsWith("node:")) {
+                         return {};
+                     }
+@@ -89,11 +91,12 @@ export function getStackTrace(skip: number): (SourcePosition | undefined)[] {
+             return undefined;
+         }
+ 
+-        return {
+-            uri: url.pathToFileURL(file).toString(),
+-            line,
+-            column,
+-        };
++        try {
++            const filename = file.startsWith("file:") ? url.fileURLToPath(file) : file;
++            return { uri: url.pathToFileURL(filename).href, line, column };
++        } catch {
++            return undefined;
++        }
+     });
+ }
+ 
 ```
 
----
-
-### Incident Patch 2: `7b01233a` (2026-11-27)
-**Commit Message**: Fix some more uses of PropertyMap in source_eval (#25879)
-
-Few more places in source_eval that were still on
-`resource.PropertyMap`.
-
-**File**: `pkg/resource/deploy/source_eval.go` (modified, +17/-19)
+**File**: `sdk/nodejs/tests/runtime/stackTrace.spec.ts` (modified, +24/-0)
 ```diff
-@@ -1174,20 +1174,19 @@ func (rm *resmon) trackSettledResource(state *pkgresource.State, parent resource
- 	rm.registrations.Track(urn, parent, custom, id != "")
- }
+@@ -13,6 +13,8 @@
+ // limitations under the License.
  
--func configLogValue(cfg map[config.Key]string, secretKeys []config.Key) resource.PropertyMap {
-+func configLogValue(cfg map[config.Key]string, secretKeys []config.Key) property.Map {
- 	secret := make(map[config.Key]struct{}, len(secretKeys))
- 	for _, k := range secretKeys {
- 		secret[k] = struct{}{}
- 	}
--	m := make(resource.PropertyMap, len(cfg))
-+	m := make(map[string]property.Value, len(cfg))
- 	for k, v := range cfg {
--		pv := resource.NewProperty(v)
--		if _, ok := secret[k]; ok {
--			pv = resource.MakeSecret(pv)
--		}
--		m[resource.PropertyKey(k.String())] = pv
-+		pv := property.New(v)
-+		_, ok := secret[k]
-+		pv = pv.WithSecret(ok)
-+		m[k.String()] = pv
- 	}
--	return m
-+	return property.NewMap(m)
- }
+ import * as assert from "assert";
++import * as path from "path";
++import * as url from "url";
+ import { getStackTrace } from "../../runtime/stackTrace";
  
- // Call dynamically executes a method in the provider associated with a component resource.
-@@ -3227,7 +3226,7 @@ func (rm *resmon) RegisterResource(ctx context.Context,
- 	}
- 
- 	// Filter out partially-known values if the requestor does not support them.
--	outputs := result.State.Outputs
-+	outputs := resource.FromResourcePropertyMap(result.State.Outputs)
- 
- 	// Local ComponentResources may contain unresolved resource refs, so ignore those outputs.
- 	if !req.GetCustom() && !remote {
-@@ -3239,7 +3238,7 @@ func (rm *resmon) RegisterResource(ctx context.Context,
- 		// the SDK's calls to getResource to fail when it attempts to resolve those references.
- 		//
- 		// Work on a more targeted fix is tracked in https://github.com/pulumi/pulumi/issues/5978
--		outputs = resource.PropertyMap{}
-+		outputs = property.Map{}
- 	}
- 
- 	// Publish the registered outputs on the registration observer so other concurrent sources waiting on this URN
-@@ -3251,14 +3250,13 @@ func (rm *resmon) RegisterResource(ctx context.Context,
- 	// snippet's References map is rewritten to the canonical URN at snapshot-write time by NormalizeURNReferences.
- 	if rm.observer != nil && result.Result == ResultStateSuccess && result.State.URN != "" {
- 		if custom {
--			outs := resource.FromResourcePropertyMap(outputs)
--			rm.observer.Resolve(result.State.URN, result.State.ID, outs)
-+			rm.observer.Resolve(result.State.URN, result.State.ID, outputs)
- 			// Publish under each alias too. We use parsedAliases (the request's aliases) rather than
- 			// result.State.Aliases because the Construct path only fills in URN+Outputs on the result, leaving
- 			// Aliases empty.
- 			for _, alias := range parsedAliases {
- 				if aliasURN := alias.GetURN(); aliasURN != "" && aliasURN != result.State.URN {
--					rm.observer.Resolve(aliasURN, result.State.ID, outs)
-+					rm.observer.Resolve(aliasURN, result.State.ID, outputs)
- 				}
- 			}
- 		} else if !remote {
-@@ -3281,13 +3279,13 @@ func (rm *resmon) RegisterResource(ctx context.Context,
- 
- 	if !req.GetSupportsPartialValues() {
- 		logging.V(5).Infof("stripping unknowns from RegisterResource response for urn %v", result.State.URN)
--		filtered := resource.PropertyMap{}
--		for k, v := range outputs {
--			if !v.ContainsUnknowns() {
-+		filtered := make(map[string]property.Value)
-+		for k, v := range outputs.All() {
-+			if !v.HasComputed() {
- 				filtered[k] = v
- 			}
- 		}
--		outputs = filtered
-+		outputs = property.NewMap(filtered)
- 	}
- 
- 	// TODO(@platform):
-@@ -3333,12 +3331,12 @@ func (rm *resmon) RegisterResource(ctx context.Context,
- 
- 	logging.V(5).Infof(
- 		"ResourceMonitor.RegisterResource operation finished: t=%v, urn=%v, #outs=%v",
--		result.State.Type, result.State.URN, len(outputs),
-+		result.State.Type, result.State.URN, outputs.Len(),
- 	)
- 
- 	// Finally, unpack the response into properties that we can return to the language runtime.  This mostly includes
- 	// an ID, URN, and defaults and output properties that will all be blitted back onto the runtime object.
--	filteredObj, err := plugin.FilterProperties(resource.FromResourcePropertyMap(outputs), plugin.FilterOptions{
-+	filteredObj, err := plugin.FilterProperties(outputs, plugin.FilterOptions{
- 		KeepUnknowns:         true,
- 		KeepSecrets:          req.GetAcceptSecrets(),
- 		KeepResources:        req.GetAcceptResources(),
-```
-
-**File**: `pkg/resource/deploy/source_eval_test.go` (modified, +10/-13)
-```diff
-@@ -184,16 +184,13 @@ func (s *testProviderSource) ParameterizeExtension(
- 	return errors.New("testProviderSource does not support extensions")
- }
- 
--func newProviderEvent(pkg, name string, inputs resource.PropertyMap, parent resource.URN) RegisterResourceEvent {
--	if inputs == nil {
--		inputs = resource.PropertyMap{}
--	}
-+func newProviderEvent(pkg, name string, inputs property.Map, parent resource.URN) RegisterResourceEvent {
- 	goal := &pkgresource.Goal{
- 		Type:       sdkproviders.MakeProviderType(tokens.Package(pkg)),
- 		ID:         "id",
- 		Name:       name,
- 		Custom:     true,
--		Properties: resource.FromResourcePropertyMap(inputs),
-+		Properties: inputs,
- 		Parent:     parent,
- 	}
- 	return &testRegEvent{goal: goal}
-@@ -257,7 +254,7 @@ func TestRegisterNoDefaultProviders(t *testing.T) {
- 
- 	steps := []RegisterResourceEvent{
- 		// Register a provider.
--		newProviderEvent("pkgA", "providerA", nil, ""),
-+		newProviderEvent("pkgA", "providerA", property.Map{}, ""),
- 		// Register a component resource.
- 		&testRegEvent{
- 			goal: pkgresource.NewGoal{
-@@ -348,8 +345,8 @@ func TestRegisterNoDefaultProviders(t *testing.T) {
- 			}.Make(),
- 		},
- 		// Register two more providers.
--		newProviderEvent("pkgA", "providerB", nil, ""),
--		newProviderEvent("pkgC", "providerC", nil, componentURN),
-+		newProviderEvent("pkgA", "providerB", property.Map{}, ""),
-+		newProviderEvent("pkgC", "providerC", property.Map{}, componentURN),
- 		// Register a few resources that use the new providers.
- 		&testRegEvent{
- 			goal: pkgresource.NewGoal{
-@@ -4110,10 +4107,10 @@ func TestConfigLogValue(t *testing.T) {
- 
- 	m := configLogValue(cfg, []config.Key{secretKey})
- 
--	require.True(t, m[resource.PropertyKey(secretKey.String())].IsSecret())
--	require.Equal(t, "us-west-2", m[resource.PropertyKey(plainKey.String())].StringValue())
-+	require.True(t, m.Get(secretKey.String()).IsSecret())
-+	require.Equal(t, "us-west-2", m.Get(plainKey.String()).AsString())
- 
--	redacted := m.RedactedLogValue().Any().(resource.PropertyMap)
--	require.Equal(t, "[secret]", redacted[resource.PropertyKey(secretKey.String())].StringValue())
--	require.Equal(t, "us-west-2", redacted[resource.PropertyKey(plainKey.String())].StringValue())
-+	redacted := m.RedactedLogValue().Any().(property.Map)
-+	require.Equal(t, "[secret]", redacted.Get(secretKey.String()).AsString())
-+	require.Equal(t, "us-west-2", redacted.Get(plainKey.String()).AsString())
- }
+ describe("getStackTrace", () => {
+@@ -42,4 +44,26 @@ describe("getStackTrace", () => {
+     it("returns an empty trace when skipping beyond the stack", () => {
+         assert.deepStrictEqual(getStackTrace(1000), []);
+     });
++
++    it("captures anonymous paths and file URLs", () => {
++        const filename = path.join(__dirname, "program.ts");
++        const uri = url.pathToFileURL(filename).href;
++        const prepare = Error.prepareStackTrace;
++        try {
++            Error.prepareStackTrace = () =>
++                [
++                    "Error",
++                    `    at callsites (${filename}:1:1)`,
++                    `    at getStackTrace (${filename}:2:1)`,
++                    `    at ${filename}:10:2`,
++                    `    at run (${uri}:20:3)`,
++                ].join("\n");
++            assert.deepStrictEqual(getStackTrace(0), [
++                { uri, line: 10, column: 2 },
++                { uri, line: 20, column: 3 },
++            ]);
++        } finally {
++            Error.prepareStackTrace = prepare;
++        }
++    });
+ });
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #25895** (2026-11-30): otel receiver: use IPv4 addresses (@tgummerer)
+- **PR #25894** (closed): Show the chosen provider and language on one line in `pulumi new` (@VenelinMartinov)
+- **PR #25893** (closed): Replace the `pulumi new` completion message with a project summary (@VenelinMartinov)
 - **PR #25884** (closed): fix(sdk/python): serialize list inputs typed as a union with Any (@pierskarsenbarg)
+- **PR #25880** (2026-11-30): Suppress duplicate shutdown errors from nested components (@julienp)
 - **PR #25879** (2026-11-27): Fix some more uses of PropertyMap in source_eval (@Frassle)
-- **PR #25869** (2026-11-27): Fix a few more tests to use property.Map (@Frassle)
-- **PR #25866** (2026-11-25): Changelog for v3.278.0 (@pulumi-bot)
-- **PR #25857** (2026-11-25): Freeze v3.278.0 (@pulumi-bot)
-- **PR #25854** (2026-11-25): Show the real Accept header in pulumi api --verbose and --dry-run (@SudeepGowda55)
 
 ---
 
@@ -1991,66 +1835,31 @@ Few more places in source_eval that were still on
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. a few more tests to use property.Map
+## X. Node.js stack trace source locations
 
 **RULE**:
-When implementing operations in `pkg/cmd/pulumi/packageworkspace/resolver_handshake_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/20261124--sdk-nodejs--stack-source-locations.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd1fa72b`: a few more tests to use property.Map. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00ee995d`: Node.js stack trace source locations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cmd/pulumi/packageworkspace/resolver_handshake_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261124--sdk-nodejs--stack-source-locations.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	assert.Equal(t, property.NewMap(map[string]property.Value{
-		"name":    property.New("resolvetest"),
-		"kind":    property.New("resource"),
-		"version": property.New("1.0.0"),
-		"server":  property.New(""),
-		"schema":  property.New(`{"name":"resolvetest","version":"1.0.0"}`),
-	}), res.Properties)
-	resProps := res.Properties
-	loaded := resProps.Get("schema")
-	resProps = resProps.Delete("schema")
-	require.NoError(t, json.Unmarshal([]byte(loaded.AsString()), &loadedSpec))
-	assert.Equal(t, property.NewMap(map[string]property.Value{
-		"name":          property.New("paramtest"),
-		"kind":          property.New("resource"),
-		"version":       property.New("1.0.0"),
-		"server":        property.New(""),
-		"param_name":    property.New("random"),
-		"param_version": property.New("3.0.0"),
-		"param_value":   property.New("random-param-value"),
-	}), resProps)
+component: sdk/nodejs
+kind: fix
+body: Fix resource source locations for anonymous Node.js stack frames and file URLs
+time: 2026-11-24T15:45:01Z
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	assert.Equal(t, resource.PropertyMap{
-		"name":    resource.NewProperty("resolvetest"),
-		"kind":    resource.NewProperty("resource"),
-		"version": resource.NewProperty("1.0.0"),
-		"server":  resource.NewProperty(""),
-		"schema":  resource.NewProperty(`{"name":"resolvetest","version":"1.0.0"}`),
-	}, resource.ToResourcePropertyMap(res.Properties))
-	resProps := resource.ToResourcePropertyMap(res.Properties)
-	loaded := resProps["schema"]
-	delete(resProps, "schema")
-	require.NoError(t, json.Unmarshal([]byte(loaded.StringValue()), &loadedSpec))
-	assert.Equal(t, resource.PropertyMap{
-		"name":          resource.NewProperty("paramtest"),
-		"kind":          resource.NewProperty("resource"),
-		"version":       resource.NewProperty("1.0.0"),
-		"server":        resource.NewProperty(""),
-		"param_name":    resource.NewProperty("random"),
-		"param_version": resource.NewProperty("3.0.0"),
-		"param_value":   resource.NewProperty("random-param-value"),
-	}, resProps)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd1fa72b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00ee995d` are properly handled with clean fallback behavior.

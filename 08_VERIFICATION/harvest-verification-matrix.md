@@ -14619,3 +14619,7 @@
 | `CYCLE-20261130-55QT` | `2026-11-30T13:04:22.613Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11367` | Yes (`2dd20b06...`) |
 | `CYCLE-20261130-5A3E` | `2026-11-30T13:04:28.250Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11216` | Yes (`512cece2...`) |
 | `CYCLE-20261130-JFZZ` | `2026-11-30T13:15:29.087Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`10c2850e...`) |
+| `CYCLE-20261130-V82J` | `2026-11-30T13:24:38.683Z` | `bigscience/bloom` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md` | Yes (`e57ddcb8...`) |
+| `CYCLE-20261130-VC7Y` | `2026-11-30T13:24:44.062Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11368` | Yes (`3e45afca...`) |
+| `CYCLE-20261130-VGHL` | `2026-11-30T13:24:49.593Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11369` | Yes (`2a63f655...`) |
+| `CYCLE-20261130-VI88` | `2026-11-30T13:24:51.848Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11370` | Yes (`faaff62a...`) |

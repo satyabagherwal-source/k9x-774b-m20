@@ -14652,3 +14652,7 @@ Every entry in this ledger must capture:
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `6c336dce` | Multi-dimensional audit evidence | 2026-11-30T13:04:22.617Z |
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `f393ce2b` | Multi-dimensional audit evidence | 2026-11-30T13:04:28.255Z |
 | `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-11-30T13:15:29.092Z |
+| `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-11-30T13:24:38.687Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `fe614f00` | Multi-dimensional audit evidence | 2026-11-30T13:24:44.067Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `dcb47821` | Multi-dimensional audit evidence | 2026-11-30T13:24:49.597Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `6c2d033c` | Multi-dimensional audit evidence | 2026-11-30T13:24:51.852Z |

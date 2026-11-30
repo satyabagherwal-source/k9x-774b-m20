@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `ac8af120`  
+> **Source Version**: `6c2d033c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T07:35:05.032Z  
+> **Timestamp**: 2026-11-30T13:24:50.637Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T07:35:05.027Z  
+> **Harvest Timestamp**: 2026-11-30T13:24:50.632Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1738,14 +1738,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6467** (2026-11-30): **fix(core): bound rate limiter, origin_contracts, and bincode decoding**
-  *Symptoms*: ## Summary  Hardens three core resource-bounding surfaces in `crates/core`:  ### 1. Hosted-mode `UserOpRateLimiter` (`crates/core/src/client_events/user_op_rate_limit.rs`) - Enforces a hard ceiling (`max_tracked_users`) on both `op_buckets` and `last_export` via atomic slot reservations (`SlotGuard`) with shared overflow fallback limiters (`OverflowTokenBucket` and `overflow_last_export`) when active entries cannot be evicted. - Adds a 1-second unproductive-sweep cooldown (`UNPRODUCTIVE_SWEEP_COOLDOWN`) and `try_lock` serialization so saturated or near-saturated maps cannot trigger per-request O(n) scans. - Makes `TokenBucket::evictability` read-only and keeps `last_refill` / `last_access` monotonic so stale timestamps cannot rewind refill clocks. - Preserves export cooldowns and overflow op token depletion across overflow-to-dedicated promotions without allocating pinned slots for rejected requests.  ### 2. `OriginContractMap` lifecycle and cleanup (`crates/core/src/server/client_api.rs`, `v1.rs`, `v2.rs`, `path_handlers.rs`, `server.rs`, `client_events/websocket.rs`) - Defers shell-page auth token registration (and issuance audit logging) until after `contract_home` succeeds, preventing failed contract fetches from leaving unused tokens in `origin_contracts`. - Enforces `MAX_ORIGIN_CONTRACTS` (10,000) with 90% low-water-mark LRU eviction under striped per-map admission locks and refreshes `last_accessed` when a WebSocket authenticates with a token. - Replaces `initial_count
-
-- **Issue #6466** (2026-11-30): **test: keep two streamed-payload simulations large on the wire under zstd**
-  *Symptoms*: ## Problem  The v0.2.169 release CI failed two simulations, deterministically, on the release commit (version bumped to 0.2.169): `test_heal_of_a_streamed_state_does_not_block_the_event_loop` (premise: anti-entropy emitted a heal) and `test_quic_data_path_cut_mid_transfer_falls_back_to_udp`. Both pass at 0.2.168. With the crate at 0.2.169 and `WIRE_ZSTD_MIN_VERSION` temporarily raised to 0.2.170, both pass, so turning on wire zstd (#6455) is the trigger.  Instrumented runs on the same seed at both versions: - Heal test: the gateway sends the 1 MiB UPDATE inline to the subscriber while it is crashed. At 0.2.168 that goes out as a stream, which fails while the node is down; the node stays stale and anti-entropy heals it. At 0.2.169 the periodic state compresses to a few KB, the reliable UDP layer retransmits it until the node recovers, and the node applies it directly ("RequestUpdate succeeded, state changed"). Nothing is left to heal. That is the better outcome; only the test's premise is lost. - QUIC cut test: the path goes dark after 384 KiB. At 0.2.169 the stream is sent as `StreamZstd`, a few KB, so the cut is never reached and no fallback happens. The compressed-then-fallback path is covered by `stream_zstd_delivers_on_quic_and_falls_back_uncompressed_to_udp`.  Neither is a defect in the code.  ## Approach  Both tests need a payload that stays large on the wire, so both now use incompressible bytes from a locally seeded `StdRng` (it does not draw from `GlobalRng`, so the 
+- **Issue #6471** (2026-11-30): **perf(ops): add Plumtree eager/lazy broadcast tree pruning for UPDATE fan-out**
+  *Symptoms*: ## Summary  Adds a Plumtree-style `(eager_peers, lazy_peers)` overlay on top of Freenet's co-host broadcast mesh so redundant UPDATE fan-out links automatically demote to delayed `OfferState` (`IHAVE`) announcements and repair themselves on misses or link drops.  - **Wire format and version gating**: Appends `UpdateMsg::BroadcastPrune` (index 8) and `UpdateMsg::BroadcastGraft` (index 9) behind `PLUMTREE_MIN_VERSION = (0, 2, 169)` (`PLUMTREE_SHIPPED_IN = None`, fail-closed on unknown/pre-floor peers, also requiring `supports_hash_before_stream`). Existing `UpdateMsg` variants `0..=7` stay byte-identical. - **Delta-only broadcast tree (`operations/update/broadcast_tree.rs`)**: Stores only the bounded `lazy_peers` delta over `NeighborHostingManager` using `BTreeMap`/`BTreeSet`/`LruCache` and injectable `TimeSource` timestamps. Preserves `#5147` `CoveredPeers` on `eager_targets` only and enforces `MIN_EAGER_PEERS = 1` over the full connected co-host set at prune acceptance, disconnect, and hosting retraction/snapshot replacement. - **Lazy `OfferState` pacing and CRDT-guarded graft healing**: Schedules coalesced delayed `OfferState` announcements (250ms delay, oldest-`due_at` ordering, 16/peer pending and 16/s per-peer rate pacing, 5s expiry fail-open to eager) in a `BackgroundTaskMonitor`-registered `run_lazy_offer_flusher` task separate from `StreamOfferRegistry`. On `OfferResponse::WantState`, runs a metered CRDT convergence guard (`peer_summary == our_summary` or empty `comput
   **Post-Mortem & Fix Analysis**:
-  > Review (Light tier, test-only): Codex read the diff and found no defects. The diagnosis behind it (instrumented same-seed runs at 0.2.168 and 0.2.169) was done by a separate investigator; both tests were verified locally at both versions.
-  > <!-- claude-rule-review --> ### Rule Review: No blocking issues  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 1  The PR only touches test code in `crates/core/tests/simulation_integration.rs`. It adds an `incompressible_bytes` helper and uses it in two simulation tests, so their payloads stay large on the wire under zstd. The commit title uses the `test:` prefix and follows the git-workflow rule.  #### Warnings None.  #### Info - `crates/core/tests/simulation_integration.rs:22498-22507` — The new helper builds a local `rand::rngs::StdRng::seed_from_u64(...)` instead of using `GlobalRng::fill_bytes()`. `testing.md` says to use `GlobalRng` when randomness is needed. The doc comment justifies the choice: drawing from `GlobalRng` would shift the random stream for the rest of the run. The generator is seeded, so it is deterministic, and it uses neither `thread_rng` nor `rand::random`. This is acceptable, and the stated reason is a good one. If the projec
+  > <!-- claude-rule-review --> ### Rule Review: One INFO finding, no merge-blocking issues  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 17  I read the full diff outside `broadcast_tree.rs`. I read about 1,200 of that file's 4,193 lines plus a keyword scan of the rest. I did not read the rest of its production code or its test bodies, so the missing-edge-case-test and fix-without-regression-test checks rest on the visible parts and the test names only.  #### Warnings None found.  - **Spawns:** the three `GlobalExecutor::spawn` sites in `broadcast.rs` and `broadcast_tree.rs` are short-lived, permit-bounded work, so fire-and-forget is acceptable. The lifetime task `run_lazy_offer_flusher` is registered with `BackgroundTaskMonitor` in `op_state_manager.rs`. - **`.unwrap()`:** every `.unwrap()` the grep found in the diff is in test code. The one production `.expect("ContractInstanceId is always 32 bytes")` in `ContractIdKey::from` c
+  > ## Multi-Perspective Review Summary  - **HEAD reviewed**: `d48e2a4f2e26124a3fcb5b6624f25d34ea4a0876` - **Risk tier**: `Full` (wire format variants on `UpdateMsg`, async broadcast fan-out/concurrency, tree liveness/routing, rate-limiting/DoS surface) - **Review lenses run**:   1. Blind `research` Lens 1: Wire compatibility, version gating, and dispatch   2. Blind `research` Lens 2: Concurrency, lock ordering, tree liveness, and DST determinism   3. Blind `research` Lens 3: Security bounds, amplification, rules compliance, and test rigor   4. External cross-model pass: `codex review --base origin/main`   5. Two fresh blind verification passes after edits (final pass on exact HEAD `d48e2a4f2`: 0 blocking findings, 1 minor non-blocking note)  ### Findings Caught and Addressed  - **Blocking (all fixed)**:   - Eliminated nested locks (`BroadcastTreeManager::state` -> `ConnectionManager`) in `partition_targets` and `repair_contracts` by resolving `supports_plumtree` and connected co-hosts out
+
+- **Issue #6469** (2026-11-30): **fix(server): bound WS slow readers and add dashboard framing headers**
+  *Symptoms*: ## Summary  Hardens the HTTP dashboard and WebSocket client API layer in `crates/core`:  - **Anti-framing headers on dashboard and shell pages** (`server/home_page.rs`, `server/client_api.rs`): Wraps all four dashboard HTML routes (`/`, `/peer/{address}`, `/routing`, `/contract/{key}`) with `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, and `X-Content-Type-Options: nosniff`, and appends `frame-ancestors 'none'` to `SHELL_PAGE_CSP`. - **Bounded per-connection response channels and non-blocking eviction** (`server.rs`, `server/client_api.rs`, `server/path_handlers.rs`, `client_events/websocket.rs`): Replaces unbounded `HostCallbackResult` channels with bounded queues (`CLIENT_RESPONSE_CHANNEL_CAPACITY = 1024`, `ONE_SHOT_CALLBACK_CAPACITY = 4`) and non-blocking `try_send`. Slow WebSocket readers whose queue fills are evicted immediately via a per-connection `CancellationToken`; non-`Disconnect` zombie requests for evicted clients are dropped while `Disconnect` still forwards for cleanup. Aborted HTTP `NewConnection` handshakes continue without returning `Err(NodeUnavailable)`. - **Outbound WebSocket send timeouts** (`client_events/websocket.rs`): Bounds all outbound WebSocket writes with `WS_SEND_TIMEOUT` (30s per frame), `WS_STREAM_TIMEOUT` (300s per multi-chunk response), and `WS_CLOSE_TIMEOUT` (5s for close frames and teardown), while preserving the `4401` (`app grant revoked`) close frame when grant revocation interrupts a send. - **StreamChunk r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1762,646 +1762,579 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac8af120` (2026-11-30)
-**Commit Message**: fix(core): bound rate limiter, origin_contracts, and bincode decoding (#6467)
+### Incident Patch 1: `9e3e9e8c` (2026-11-30)
+**Commit Message**: fix(server): bound WS slow readers and add dashboard framing headers (#6469)
 
-**File**: `crates/core/src/client_events/user_op_rate_limit.rs` (modified, +928/-177)
+**File**: `crates/core/src/client_events.rs` (modified, +15/-19)
 ```diff
-@@ -40,8 +40,11 @@
- //! refill `elapsed * rate` tokens (capped at `capacity`) on each acquire, then
- //! admit iff at least one whole token is available.
+@@ -2191,20 +2191,16 @@ async fn process_open_request(
+             ClientRequest::Close => {
+                 return Err(Error::Disconnected);
+             }
+-            // `Authenticate` DOES reach this dispatch in production (unlike
+-            // `Disconnect`, which the websocket layer intercepts and returns
+-            // early on) — `websocket.rs` captures the token into
+-            // `auth_token` at the connection level and then forwards the
+-            // request through to here (see `websocket.rs` around the
+-            // `if let ClientRequest::Authenticate { token } = &req` check,
+-            // just before `request_sender.send(...)`). Its effect already
+-            // happened; no dispatch response is expected or awaited by the
+-            // client. An earlier version of this catch-all folded
+-            // `Authenticate` into the "unsupported" error path below,
+-            // which meant every authentication returned an error to the
+-            // client — and against a stdlib client older than the fix in
+-            // freenet-stdlib#94, any `Err` response rejects ALL of that
+-            // connection's in-flight requests. Keep this arm silent.
++            // `Authenticate` can still reach this dispatch from legacy/stdlib
++            // clients (unlike `Disconnect`, which the websocket layer
++            // intercepts and returns early on). Connection `auth_token` and
++            // `origin_contract` are bound once at WebSocket upgrade (never
++            // overwritten by an unverified in-band `Authenticate` frame), and
++            // no dispatch response is expected or awaited by the client. An
++            // earlier version of this catch-all folded `Authenticate` into the
++            // "unsupported" error path below, which broke stdlib clients older
++            // than freenet-stdlib#94 (any `Err` response rejects all in-flight
++            // requests on that connection). Keep this arm silent.
+             ClientRequest::Authenticate { .. } => {
+                 return Ok(None);
+             }
+@@ -2529,12 +2525,12 @@ mod unsupported_request_tests {
+     /// of this fix: `ClientRequest::Authenticate` MUST stay silent
+     /// (`Ok(None)`), not become an error. `Authenticate` DOES reach
+     /// `process_open_request` in production (`websocket.rs` forwards it
+-    /// through after capturing the token — see the comment on the
++    /// through without mutating connection identity; see the comment on the
+     /// `ClientRequest::Authenticate` arm above), so an earlier revision that
+     /// folded it into the "unsupported operation" catch-all made every
+     /// client authentication return an error. Against a stdlib client older
+     /// than the fix in freenet-stdlib#94, any `Err` response rejects ALL of
+-    /// that connection's in-flight requests — so this one arm being wrong
++    /// that connection's in-flight requests -- so this one arm being wrong
+     /// broke every hosted-mode connection, not just Authenticate itself.
+     #[tokio::test(flavor = "current_thread")]
+     async fn authenticate_returns_ok_none_not_error() {
+@@ -2551,9 +2547,9 @@ mod unsupported_request_tests {
  
--use std::sync::{Arc, Mutex};
-+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
-+use std::sync::{Arc, Mutex, TryLockError};
-+use std::time::Duration;
+         assert!(
+             matches!(result, Ok(None)),
+-            "Authenticate's effect already happened at the websocket layer; \
+-             process_open_request must return Ok(None) (no dispatch \
+-             response expected), not an error. Got: {result:?}"
++            "in-band Authenticate is a compatibility no-op (connection identity \
++             is bound at WebSocket upgrade); process_open_request must return \
++             Ok(None), not an error. Got: {result:?}"
+         );
+     }
  
-+use dashmap::mapref::entry::Entry;
- use tokio::time::Instant;
- 
- use crate::wasm_runtime::UserId;
-@@ -104,11 +107,150 @@ const MAX_TRACKED_USERS: usize = 100_000;
- /// insert regardless of how fast fresh tokens churn.
- const EVICTION_HYSTERESIS_DIVISOR: usize = 10;
- 
--/// Given a cap, the post-eviction target size (low-water-mark): `cap - cap/10`,
--/// floored at 1. A single sweep evicts down to this, leaving headroom so the
--/// next ≈cap/10 inserts skip the scan entirely.
-+/// Minimum delay between unproductive eviction sweeps (sweeps that could not
-+/// reclaim down to [`eviction_low_water_mark`]). Prevents an actor who fills
-+/// the map with non-evictable entries from triggering an O(n) scan on every
-+/// subsequent fresh token.
-+const UNPRODUCTIVE_SWEEP_COOLDOWN: Duration = Duration::from_secs(1);
-+
-+/// Given a cap, the post-eviction target size (low-water-mark): `cap - max(1, cap/10)`.
-+/// A single sweep evicts down to this, leaving headroom of at least 1 slot (and
-+/// ~10% for large caps) so subsequent inserts skip the scan.
- fn eviction_low_water_mark(cap: usize) -> usize {
--    cap.saturating_sub(cap / EVICTION_HYSTERESIS_DIVISOR).max(1)
-+    cap.saturating_sub((cap / EVICTION_HYSTERESIS_DIVISOR).max(1))
-+}
-+
-+/// Shared fallback token bucket used when `op_buckets` is saturated at its hard
-+/// cap and cannot evict idle entries. Lazily initializes its refill timestamp
-+/// on first acquire so injected clocks in tests never skew against construction
-+/// time.
-+struct OverflowTokenBucket {
-+    capacity: f64,
-+    refill_per_sec: f64,
-+    /// Set to `true` on the first overflow acquire so normal non-overflow
-+    /// bucket creation skips locking `state`.
-+    used: AtomicBool,
-+    state: Mutex<Option<BucketState>>,
-+}
-+
-+impl OverflowTokenBucket {
-+    fn new(capacity: u64, refill_per_sec: u64) -> Self {
-+        Self {
-+            capacity: capacity as f64,
-+            refill_per_sec: refill_per_sec as f64,
-+            used: AtomicBool::new(false),
-+            state: Mutex::new(None),
-+        }
-+    }
-+
-+    /// Read-only snapshot of tokens available in the overflow bucket at `now`.
-+    /// Returns `capacity` when overflow has never been used or has refilled to
-+    /// full, so newly promoted per-user buckets inherit any active overflow
-+    /// depletion without affecting normal operation.
-+    fn current_tokens(&self, now: Instant) -> f64 {
-+        if !self.used.load(Ordering::Acquire) {
-+            return self.capacity;
-+        }
-+        let guard = self.state.lock().unwrap_or_else(|p| p.into_inner());
-+        let Some(state) = guard.as_ref() else {
-+            return self.capacity;
-+        };
-+        let elapsed = now.saturating_duration_since(state.last_refill);
-+        if self.refill_per_sec > 0.0 {
-+            (state.tokens + elapsed.as_secs_f64() * self.refill_per_sec).min(self.capacity)
-+        } else {
-+            state.tokens
-+        }
-+    }
-+
-+    fn try_acquire(&self, now: Instant) -> bool {
-+        let mut guard = self.state.lock().unwrap_or_else(|p| p.into_inner());
-+        let state = guard.get_or_insert_with(|| BucketState {
-+            tokens: self.capacity,
-+            last_refill: now,
-+            last_access: now,
-+        });
-+        let elapsed = now.saturating_duration_since(state.last_refill);
-+        if now > state.last_refill {
-+            state.last_refill = now;
-+        }
-+        if now > state.last_access {
-+            state.last_access = now;
-+        }
-+        if self.refill_per_sec > 0.0 {
-+            state.tokens =
-+                (state.tokens + elapsed.as_secs_f64() * self.refill_per_sec).min(self.capacity);
-+        }
-+        let admitted = if state.tokens >= 1.0 {
-+            state.tokens -= 1.0;
-+            true
-+        } else {
-+            false
-+        };
-+        self.used.store(true, Ordering::Release);
-+        admitted
-+    }
-+}
-+
-+/// Releases accumulated slot decrements on drop so sweep slot accounting stays
-+/// unwind-safe while still avoiding mid-sweep refill interference.
-+struct ReleaseSlotsOnDrop<'a> {
-+    slots: &'a AtomicUsize,
-+    removed: usize,
-+}
-+
-+impl Drop for ReleaseSlotsOnDrop<'_> {
-+    fn drop(&mut self) {
-+        if self.removed > 0 {
-+            self.slots.fetch_sub(self.removed, Ordering::Release);
-+        }
-+    }
-+}
-+
-+/// Per-map eviction sweep state, guarded by a mutex so concurrent new-user
-+/// arrivals never stampede into parallel O(n) scans.
-+#[derive(Default)]
-+struct SweepState {
-+    /// Timestamp of the last sweep that could not reclaim down to the low-water
-+    /// mark. Suppresses further sweeps for [`UNPRODUCTIVE_SWEEP_COOLDOWN`].
-+    la
 ```
 
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +6/-2)
+**File**: `crates/core/src/client_events/websocket.rs` (modified, +1661/-154)
 ```diff
-@@ -1451,8 +1451,12 @@ async fn websocket_commands(
-         let (auth_and_instance, token_check) = if let Some(token) = auth_token.as_ref() {
-             // Tokens are credentials: never log them (`AuthToken`'s Debug is
-             // redacted, and nothing here prints the raw value).
--            let grant = if let Some(entry) = origin_contracts.get(token) {
--                let origin = entry.value();
-+            let grant = if let Some(mut entry) = origin_contracts.get_mut(token) {
-+                let origin = entry.value_mut();
-+                // Real-clock WebSocket/HTTP gateway boundary (matches
-+                // `OriginContract::last_accessed: tokio::time::Instant` and
-+                // `server.rs` token cleanup; outside DST simulation).
-+                origin.last_accessed = tokio::time::Instant::now();
-                 tracing::trace!(contract_id = ?origin.contract_id, "Found token in origin_contracts map");
-                 Ok(origin.contract_id)
-             } else {
-```
-
-**File**: `crates/core/src/conformance/bundle.rs` (modified, +262/-2)
-```diff
-@@ -12,10 +12,13 @@
- //! self-describing file. Keeping them separate means the on-disk schema can change
- //! without breaking every corpus anyone has archived.
- 
-+use std::io::Read;
- use std::path::Path;
- use std::sync::Arc;
- 
-+use bincode::Options;
- use freenet_stdlib::prelude::ContractInstanceId;
-+use serde::de::{self, Deserializer, SeqAccess, Visitor};
- use serde::{Deserialize, Serialize};
- 
- use super::generator::Corpus;
-@@ -27,6 +30,126 @@ pub const BUNDLE_SCHEMA_VERSION: u16 = 1;
- /// rather than as a confusing deserialization error deep in bincode.
- const BUNDLE_MAGIC: &[u8; 8] = b"FRNTCNF1";
- 
-+/// Maximum accepted encoded byte size of a conformance replay bundle.
-+pub const MAX_BUNDLE_BYTES: usize = 256 * 1024 * 1024;
-+
-+/// Maximum number of elements permitted in any single collection field of a
-+/// [`ReplayBundle`]. Prevents a compact crafted bundle from triggering massive
-+/// host allocations via forged bincode sequence counts.
-+pub const MAX_BUNDLE_ENTRIES: usize = 100_000;
-+
-+/// Cap on initial `Vec::with_capacity` preallocation during bundle decoding so
-+/// a truncated payload claiming a large sequence length cannot reserve large
-+/// host buffers before hitting EOF.
-+const MAX_VEC_PREALLOC: usize = 1024;
-+
-+/// Deserializes a `Vec<u8>` via `deserialize_byte_buf` rather than serde's
-+/// default `deserialize_seq`. In bincode 1.3 the wire format is identical
-+/// (`u64` fixint length followed by raw bytes), but `deserialize_byte_buf`
-+/// checks `SizeLimit` BEFORE allocating whereas `deserialize_seq` allows serde
-+/// to preallocate up to 1 MiB on a forged length prefix before hitting EOF.
-+struct ByteBufSeed(Vec<u8>);
-+
-+impl<'de> Deserialize<'de> for ByteBufSeed {
-+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-+    where
-+        D: Deserializer<'de>,
-+    {
-+        struct ByteBufVisitor;
-+        impl<'de> Visitor<'de> for ByteBufVisitor {
-+            type Value = Vec<u8>;
-+
-+            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+                f.write_str("a byte buffer")
-+            }
-+
-+            fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E> {
-+                Ok(v.to_vec())
-+            }
-+
-+            fn visit_byte_buf<E>(self, v: Vec<u8>) -> Result<Self::Value, E> {
-+                Ok(v)
-+            }
-+        }
-+        deserializer.deserialize_byte_buf(ByteBufVisitor).map(Self)
-+    }
-+}
-+
-+fn deserialize_byte_vec<'de, D>(deserializer: D) -> Result<Vec<u8>, D::Error>
-+where
-+    D: Deserializer<'de>,
-+{
-+    ByteBufSeed::deserialize(deserializer).map(|b| b.0)
-+}
-+
-+fn deserialize_opt_byte_vec<'de, D>(deserializer: D) -> Result<Option<Vec<u8>>, D::Error>
-+where
-+    D: Deserializer<'de>,
-+{
-+    Option::<ByteBufSeed>::deserialize(deserializer).map(|opt| opt.map(|b| b.0))
-+}
-+
-+fn deserialize_bounded_vec<'de, D, T>(deserializer: D) -> Result<Vec<T>, D::Error>
-+where
-+    D: Deserializer<'de>,
-+    T: Deserialize<'de>,
-+{
-+    struct BoundedVecVisitor<T>(std::marker::PhantomData<T>);
-+
-+    impl<'de, T: Deserialize<'de>> Visitor<'de> for BoundedVecVisitor<T> {
-+        type Value = Vec<T>;
-+
-+        fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+            write!(f, "a sequence of at most {MAX_BUNDLE_ENTRIES} entries")
-+        }
-+
-+        fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-+        where
-+            A: SeqAccess<'de>,
-+        {
-+            if let Some(hint) = seq.size_hint()
-+                && hint > MAX_BUNDLE_ENTRIES
-+            {
-+                return Err(de::Error::custom(format!(
-+                    "bundle sequence declares {hint} entries, exceeding limit of \
-+                     {MAX_BUNDLE_ENTRIES}"
-+                )));
-+            }
-+            let initial_cap = seq.size_hint().unwrap_or(0).min(MAX_VEC_PREALLOC);
-+            let mut out = Vec::with_capacity(initial_cap);
-+            while let Some(item) = seq.next_element()? {
-+                if out.len() >= MAX_BUNDLE_ENTRIES {
-+                    return Err(de::Error::custom(format!(
-+                        "bundle sequence exceeds limit of {MAX_BUNDLE_ENTRIES} entries"
-+                    )));
-+                }
-+                out.push(item);
-+            }
-+            Ok(out)
-+        }
-+    }
-+
-+    deserializer.deserialize_seq(BoundedVecVisitor(std::marker::PhantomData))
-+}
-+
-+fn deserialize_bounded_byte_vecs<'de, D>(deserializer: D) -> Result<Vec<Vec<u8>>, D::Error>
-+where
-+    D: Deserializer<'de>,
-+{
-+    deserialize_bounded_vec::<D, ByteBufSeed>(deserializer)
-+        .map(|items| items.into_iter().map(|b| b.0).collect())
-+}
-+
-+fn deserialize_bounded_related<'de, D>(
-+    deserializer: D,
-+) -> Result<Vec<(ContractInstanceId, Vec<u8>)>, D::Error>
-+where
-+    D: Deserializer<'de>,
-+{
-+    deserialize_bounded_vec::<D, (ContractInstanceId, ByteBufSeed)>(deserializer)
-+        .map(|items| items.into_iter().map(|(id, b)| (id, b.0)).collect())
-+}
-+
- #[derive(
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +10/-0)
-```diff
-@@ -3554,6 +3554,16 @@ mod tests {
-                  request (server::client_api::bandwidth_limit), transient per-request bound, \
-                  not a node cache budget",
-             ),
-+            (
-+                "MAX_CONTRACT_RESULT_BYTES",
-+                "per-call transient deserialization ceiling on a single contract WASM \
-+                 export return (wasm_runtime::contract), not a resident cache",
-+            ),
-+            (
-+                "MAX_BUNDLE_BYTES",
-+                "per-file transient decode ceiling for offline conformance replay bundles \
-+                 (conformance::bundle), not a resident node cache",
-+            ),
-         ];
- 
-         // WHAT THE SUM ACTUALLY CONSUMED, not what its source text mentions.
-```
-
-**File**: `crates/core/src/server.rs` (modified, +154/-24)
-```diff
-@@ -788,6 +788,42 @@ async fn private_network_filter(
-     next.run(req).await
+@@ -318,7 +318,7 @@ use freenet_stdlib::{
+     },
+     prelude::*,
+ };
+-use futures::{FutureExt, SinkExt, StreamExt, future::BoxFuture, stream::SplitSink};
++use futures::{FutureExt, SinkExt, StreamExt, future::BoxFuture};
+ use headers::Header;
+ use serde::Deserialize;
+ use tokio::sync::mpsc;
+@@ -644,6 +644,10 @@ fn is_client_disconnect_error(error: &anyhow::Error) -> bool {
+         || error_msg.contains("broken pipe")
+         || error_msg.contains("connection refused")
+         || error_msg.contains("not connected")
++        || error_msg.contains("websocket send timed out")
++        || error_msg.contains("response channel closed")
++        || error_msg.contains("client evicted as slow reader")
++        || error_msg.contains("app grant revoked")
+     {
+         return true;
+     }
+@@ -662,9 +666,29 @@ impl std::ops::Deref for WebSocketRequest {
+     }
  }
  
-+/// Removes authentication tokens from `origin_contracts` whose `last_accessed`
-+/// age at `now` is at least `token_ttl`. Returns the exact number of removed
-+/// entries. Safe under concurrent insertions: uses `saturating_duration_since`
-+/// (an entry inserted concurrently after `now` was sampled has elapsed `0`) and
-+/// counts removals inside `retain` rather than subtracting map lengths.
-+fn cleanup_expired_origin_contracts(
-+    origin_contracts: &OriginContractMap,
-+    token_ttl: Duration,
-+    now: Instant,
-+) -> usize {
-+    let mut removed_count = 0usize;
-+    origin_contracts.retain(|token, origin| {
-+        let elapsed = now.saturating_duration_since(origin.last_accessed);
-+        let should_keep = elapsed < token_ttl;
-+
-+        if !should_keep {
-+            removed_count += 1;
-+            tracing::info!(
-+                ?token,
-+                contract_id = ?origin.contract_id,
-+                client_id = ?origin.client_id,
-+                elapsed_hours = elapsed.as_secs() / 3600,
-+                "Removing expired authentication token"
-+            );
-+        }
-+
-+        should_keep
-+    });
-+    removed_count
++struct ResponseChannel {
++    tx: mpsc::Sender<HostCallbackResult>,
++    evict: Option<tokio_util::sync::CancellationToken>,
 +}
 +
-+/// Upper bound on `token_cleanup_interval_seconds` (1 year) so an extreme
-+/// misconfiguration like `u64::MAX` cannot overflow `Instant + Duration`
-+/// inside `tokio::time::interval`.
-+const MAX_TOKEN_CLEANUP_INTERVAL_SECS: u64 = 365 * 24 * 3600;
++impl ResponseChannel {
++    fn new(
++        tx: mpsc::Sender<HostCallbackResult>,
++        evict: Option<tokio_util::sync::CancellationToken>,
++    ) -> Self {
++        Self { tx, evict }
++    }
 +
- /// Spawns a background task that periodically removes expired authentication tokens.
- ///
- /// Tokens that haven't been used for the specified TTL duration will be removed from the map.
-@@ -796,14 +832,27 @@ async fn private_network_filter(
- /// # Arguments
- /// * `origin_contracts` - The shared map of authentication tokens
- /// * `token_ttl_seconds` - How long tokens remain valid without activity (in seconds)
--/// * `cleanup_interval_seconds` - How often to run the cleanup task (in seconds)
-+/// * `cleanup_interval_seconds` - How often to run the cleanup task (in seconds; clamped to `1..=1 year`)
- fn spawn_token_cleanup_task(
-     origin_contracts: OriginContractMap,
-     token_ttl_seconds: u64,
-     cleanup_interval_seconds: u64,
- ) -> tokio::task::AbortHandle {
-     let token_ttl = Duration::from_secs(token_ttl_seconds);
--    let cleanup_interval = Duration::from_secs(cleanup_interval_seconds);
-+    let effective_interval_secs = if cleanup_interval_seconds == 0 {
-+        tracing::warn!("token_cleanup_interval_seconds was 0; clamping to 1 second");
-+        1
-+    } else if cleanup_interval_seconds > MAX_TOKEN_CLEANUP_INTERVAL_SECS {
-+        tracing::warn!(
-+            configured = cleanup_interval_seconds,
-+            clamped = MAX_TOKEN_CLEANUP_INTERVAL_SECS,
-+            "token_cleanup_interval_seconds exceeded maximum; clamping to 1 year"
-+        );
-+        MAX_TOKEN_CLEANUP_INTERVAL_SECS
-+    } else {
-+        cleanup_interval_seconds
-+    };
-+    let cleanup_interval = Duration::from_secs(effective_interval_secs);
++    fn evict(self) {
++        if let Some(tok) = self.evict {
++            tok.cancel();
++        }
++    }
++}
++
+ pub struct WebSocketProxy {
+     proxy_server_request: mpsc::Receiver<ClientConnection>,
+-    response_channels: HashMap<ClientId, mpsc::UnboundedSender<HostCallbackResult>>,
++    response_channels: HashMap<ClientId, ResponseChannel>,
+     /// Abort guard for the detached `axum::serve` server task(s) and the
+     /// token-cleanup loop spawned by `serve_client_api_in_impl`. Held here so
+     /// that when the node tears down its client-events task (which owns this
+@@ -738,12 +762,13 @@ impl WebSocketProxy {
  
-     GlobalExecutor::spawn(async move {
-         let mut interval = tokio::time::interval(cleanup_interval);
-@@ -812,29 +861,8 @@ fn spawn_token_cleanup_task(
-         loop {
-             interval.tick().await;
- 
--            // Clean up expired tokens
-             let now = Instant::now();
--            let initial_count = origin_contracts.len();
--
--            // Remove tokens that haven't been accessed in token_ttl
--            origin_contracts.retain(|token, origin| {
--                let elapsed = now.duration_since(origin.last_accessed);
--                let should_keep = elapsed < token_ttl;
--
--                if !should_keep {
--                    tracing::info!(
--                        ?token,
--                        contract_id = ?origin.contract_id,
--                        client_id = ?origin.client_id,
--                        elapsed_hours = elapsed.as_secs() / 3600,
--                        "Removing expired authentication token"
--                    );
--                }
--
--                should_keep
--            });
--
--            let removed_count = initial_count - origin_contracts.len();
-+            let removed_count = cleanup_expired_origin_contracts(&origin_contracts, token_ttl, now);
-             if removed_count > 0 {
-                 tracing::debug!(
-                     removed_count,
-@@ -1595,4 +1623,106 @@ mod tests {
+     /// Sets up a subscription notification channel and builds the `OpenRequest`.
+     ///
+-    /// Returns `None` if the client has already disconnected (response channel
+-    /// closed or missing). Returning `None` instead of an error prevents
+-    /// transient disconnects from killing `client_fn` (#3479).
++    /// Returns `None` if the client has already disconnected or its bounded
++    /// response queue is full (slow reader). Returning `None` instead of an
++    /// error prevents transient disconnects or slow readers from killing
++    /// `client_fn` (#3479).
+     #[allow(clippy::too_many_arguments)]
+     fn setup_subscription(
+-        &self,
++        &mut self,
+         client_id: ClientId,
+         key: String,
+         req: Box<ClientRequest<'static>>,
+@@ -755,16 +780,27 @@ impl WebSocketProxy {
+         let (tx, rx) =
+             tokio::sync::mpsc::channel(crate::contract::SUBSCRIBER_NOTIFICATION_CHANNEL_SIZE);
+         let ch = self.response_channels.get(&client_id)?;
+-        if ch
+-            .send(HostCallbackResult::SubscriptionChannel {
+-                key,
+-                id: client_id,
+-                callback: rx,
+-            })
+-            .is_err()
+-        {
+-            tracing::debug!(%client_id, "Client channel closed during subscription setup");
+-            return None;
++        match ch.tx.try_send(HostCallbackResult::SubscriptionChannel {
++            key,
++            id: client_id,
++            callback: rx,
++        }) {
++            Ok(()) => {}
++            Err(mpsc::error::TrySendError::Full(_)) => {
++                tracing::warn!(
++                    %client_id,
++                    "Dropping slow WebSocket client: response queue full during subscription setup"
++                );
++                if let Some(entry) = self.response_channels.remove(&client_id) {
++                    entry.evict();
++                }
++                return None;
++            }
++            Err(mpsc::error::TrySendError::Closed(_)) => {
++                tracing::debug!(%client_id, "Client channel closed during subscription setup");
++                self.response_channels.remove(&client_id);
++                return None;
++            }
          }
-         panic!("unterminated call to {call_prefix}");
-     }
-+
-+    #[tokio::test(start_paused = true)]
-+    async fn cleanup_expired_origin_contracts_handles_future_timestamps_and_exact_count() {
-+        let map: OriginContractMap = Arc::new(DashMap::new());
-+        let t0 = Instant::now();
-+        let contract = ContractInstanceId::new([7u8; 32]);
-+
-+        let expired_tok = AuthToken::generate();
-+        let mut expired = OriginContract::new(contract, ClientId::next());
-+        expired.last_accessed = t0;
-+        map.insert(expired_tok.clone(), ex
+         Some(
+             OpenRequest::new(client_id, req)
+@@ -781,20 +817,26 @@ impl WebSocketProxy {
+         msg: ClientConnection,
+     ) -> Result<Option<OpenRequest<'_>>, ClientError> {
+         match msg {
+-            ClientConnection::NewConnection { callbacks, .. } => {
++            ClientConnection::NewConnection {
++                callbacks, evict, ..
++            } => {
+                 let cli_id = ClientId::next();
+                 if callbacks
+-                    .send(HostCallbackResult::NewId { id: cli_id })
++                    .try_send(HostCallbackResult::NewId { id: cli_id })
+                     .is_err()
+                 {
++                    if let Some(tok) = evict {
++                        tok.cancel();
++                    }
+                     // Client disconnected before ID assignment -- normal under load (#3479).
+                     tracing::debug!(
+                         %cli_id,
+-                      
 ```
 
-**File**: `crates/core/src/server/client_api.rs` (modified, +406/-33)
+**File**: `crates/core/src/server.rs` (modified, +17/-1)
 ```diff
-@@ -216,6 +216,76 @@ impl OriginContract {
- /// Maps authentication tokens to origin contract metadata.
- pub type OriginContractMap = Arc<DashMap<AuthToken, OriginContract>>;
+@@ -68,12 +68,28 @@ impl ApiVersion {
+     }
+ }
  
-+/// Hard ceiling on entries retained in [`OriginContractMap`]. Prevents
-+/// unbounded memory growth over the 24-hour token TTL if a client repeatedly
-+/// requests contract shell pages.
-+pub(crate) const MAX_ORIGIN_CONTRACTS: usize = 10_000;
++/// Capacity of the bounded per-connection response channel carrying
++/// [`HostCallbackResult`]s from the node event loop to a client handler.
++///
++/// Sized at 1024 to absorb legitimate client startup bursts (for example,
++/// `DEFAULT_PER_USER_OP_BURST = 500` where each subscribed/delegate request
++/// enqueues both a `SubscriptionChannel` and a `Result`, totaling up to 1000
++/// messages) while staying bounded below `ClientEventsCombinator`'s 2048-slot
++/// channel. When full, the proxy evicts the stalled client via non-blocking
++/// `try_send` rather than blocking the event loop.
++pub(crate) const CLIENT_RESPONSE_CHANNEL_CAPACITY: usize = 1024;
 +
-+/// Striped per-map admission locks (keyed by `Arc::as_ptr` of the
-+/// [`OriginContractMap`]) so concurrent shell loads against the same node
-+/// enforce [`MAX_ORIGIN_CONTRACTS`] without a `len()` TOCTOU overshoot, while
-+/// independent nodes/tests do not contend on a single global mutex.
-+const ORIGIN_CONTRACT_LOCK_STRIPES: usize = 16;
-+static ORIGIN_CONTRACT_INSERT_LOCKS: [std::sync::Mutex<()>; ORIGIN_CONTRACT_LOCK_STRIPES] =
-+    [const { std::sync::Mutex::new(()) }; ORIGIN_CONTRACT_LOCK_STRIPES];
-+
-+fn origin_contract_stripe(map: &OriginContractMap) -> &'static std::sync::Mutex<()> {
-+    // Mix pointer bits (Arc allocations are aligned) to spread across stripes.
-+    let addr = Arc::as_ptr(map) as usize;
-+    let idx = (addr ^ (addr >> 6) ^ (addr >> 12)) % ORIGIN_CONTRACT_LOCK_STRIPES;
-+    &ORIGIN_CONTRACT_INSERT_LOCKS[idx]
-+}
-+
-+/// Insert an entry into `origin_contracts`, evicting the least-recently-accessed
-+/// entries down to a 90% low-water mark whenever the map reaches
-+/// [`MAX_ORIGIN_CONTRACTS`].
-+pub(crate) fn insert_origin_contract(
-+    origin_contracts: &OriginContractMap,
-+    token: AuthToken,
-+    origin: OriginContract,
-+) {
-+    insert_origin_contract_with_cap(origin_contracts, token, origin, MAX_ORIGIN_CONTRACTS);
-+}
-+
-+fn insert_origin_contract_with_cap(
-+    origin_contracts: &OriginContractMap,
-+    token: AuthToken,
-+    origin: OriginContract,
-+    max_entries: usize,
-+) {
-+    let cap = max_entries.max(1);
-+    let _guard = origin_contract_stripe(origin_contracts)
-+        .lock()
-+        .unwrap_or_else(|p| p.into_inner());
-+    let len = origin_contracts.len();
-+    if len >= cap && !origin_contracts.contains_key(&token) {
-+        let lwm = cap.saturating_sub((cap / 10).max(1));
-+        let target_removals = len - lwm;
-+        let mut entries: Vec<(AuthToken, Instant)> = origin_contracts
-+            .iter()
-+            .map(|entry| (entry.key().clone(), entry.value().last_accessed))
-+            .collect();
-+        entries.sort_by_key(|(_, last_accessed)| *last_accessed);
-+        let mut evicted = 0usize;
-+        for (oldest_token, _) in entries.into_iter().take(target_removals) {
-+            if origin_contracts.remove(&oldest_token).is_some() {
-+                evicted += 1;
-+            }
-+        }
-+        tracing::warn!(
-+            evicted,
-+            remaining = origin_contracts.len(),
-+            cap,
-+            "origin_contracts reached capacity; evicted least-recently-accessed shell auth tokens"
-+        );
-+    }
-+    origin_contracts.insert(token, origin);
-+    debug_assert!(
-+        origin_contracts.len() <= cap,
-+        "origin_contracts exceeded cap {cap} under stripe lock"
-+    );
-+}
-+
- /// Handles HTTP client requests for contract access and interaction.
+ #[derive(Debug)]
+ #[allow(clippy::large_enum_variant)]
+ pub(crate) enum ClientConnection {
+     NewConnection {
+-        callbacks: tokio::sync::mpsc::UnboundedSender<HostCallbackResult>,
++        callbacks: tokio::sync::mpsc::Sender<HostCallbackResult>,
+         assigned_token: Option<(AuthToken, ContractInstanceId)>,
++        /// Optional cancellation signal cancelled by the proxy if this client
++        /// is evicted (for example, a slow reader whose bounded response queue
++        /// filled), so the connection task terminates immediately rather than
++        /// waiting for buffered callbacks to drain.
++        evict: Option<tokio_util::sync::CancellationToken>,
+     },
+     Request {
+         client_id: ClientId,
+```
+
+**File**: `crates/core/src/server/client_api.rs` (modified, +245/-19)
+```diff
+@@ -42,7 +42,7 @@ use super::{
+ /// and notifications can never show on mobile (where the page-level
+ /// `Notification` constructor is unsupported). `worker-src 'self'` is the
+ /// minimal directive that permits the same-origin worker.
+-const SHELL_PAGE_CSP: &str = "default-src 'none'; script-src 'unsafe-inline'; frame-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' ws: wss:; worker-src 'self'";
++const SHELL_PAGE_CSP: &str = "default-src 'none'; script-src 'unsafe-inline'; frame-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' ws: wss:; worker-src 'self'; frame-ancestors 'none'";
+ 
+ /// The notification service worker, served at `/freenet-notify-sw.js`. See the
+ /// file header for why a service worker is required: mobile browsers reject the
+@@ -290,7 +290,7 @@ fn insert_origin_contract_with_cap(
  pub struct HttpClientApi {
      pub(crate) origin_contracts: OriginContractMap,
-@@ -528,6 +598,7 @@ async fn web_home(
-     hosted_mode: bool,
-     source_addr: Option<std::net::SocketAddr>,
-     host_trusted: bool,
-+    origin_contracts: Option<&OriginContractMap>,
- ) -> Result<axum::response::Response, WebSocketApiError> {
-     // Check if this is the sandboxed iframe requesting its content
-     let is_sandbox = query_string
-@@ -559,6 +630,7 @@ async fn web_home(
-         hosted_mode,
-         source_addr,
-         host_trusted,
-+        origin_contracts,
-     )
-     .await
- }
-@@ -570,7 +642,7 @@ async fn web_home(
- /// Shared by `web_home` (root document loads, `sub_path = None`) and the
- /// deep-link branch of `web_subpages` (`sub_path = Some(path)` so a
- /// reloaded/bookmarked sub-page URL renders the shell pointed at that
--/// page instead of 404ing or being flattened to the contract root — see
-+/// page instead of 404ing or being flattened to the contract root; see
- /// freenet/freenet-core#3841). Both must issue the SAME credentials and
- /// headers; factoring it here keeps the deep-link path from drifting out
- /// of sync with the root path (e.g. forgetting the cookie or the CSP).
-@@ -588,6 +660,7 @@ async fn render_shell_response(
-     source_addr: Option<std::net::SocketAddr>,
-     // Result of [`request_host_trusted`] for this request.
-     host_trusted: bool,
-+    origin_contracts: Option<&OriginContractMap>,
- ) -> Result<axum::response::Response, WebSocketApiError> {
-     use headers::{Header, HeaderMapExt};
+     proxy_server_request: mpsc::Receiver<ClientConnection>,
+-    response_channels: HashMap<ClientId, mpsc::UnboundedSender<HostCallbackResult>>,
++    response_channels: HashMap<ClientId, mpsc::Sender<HostCallbackResult>>,
+     /// Per-node route to the executor for the hosted-mode export endpoint
+     /// (P3-live of #4381). Shared (same `Arc`) with the router's `Extension`;
+     /// the node fills it at startup via `set_op_manager`.
+@@ -1288,11 +1288,26 @@ impl ClientEventsProxy for HttpClientApi {
+                     ClientConnection::NewConnection {
+                         callbacks,
+                         assigned_token,
++                        evict,
+                     } => {
+                         let cli_id = ClientId::next();
+-                        callbacks
+-                            .send(HostCallbackResult::NewId { id: cli_id })
+-                            .map_err(|_e| ErrorKind::NodeUnavailable)?;
++                        if callbacks
++                            .try_send(HostCallbackResult::NewId { id: cli_id })
++                            .is_err()
++                        {
++                            // HTTP client aborted before ID assignment. Skip registration
++                            // and continue rather than returning an error, so transient
++                            // aborts cannot trip `MAX_CONSECUTIVE_TRANSIENT_ERRORS` and
++                            // terminate the HTTP proxy slot (#3479).
++                            if let Some(tok) = evict {
++                                tok.cancel();
++                            }
++                            tracing::debug!(
++                                %cli_id,
++                                "NewConnection callback closed or full -- HTTP client disconnected before ID assignment"
++                            );
++                            continue;
++                        }
+                         if let Some((assigned_token, contract)) = assigned_token {
+                             let origin = OriginContract::new(contract, cli_id);
+                             insert_origin_contract(
+@@ -1361,11 +1376,23 @@ impl ClientEventsProxy for HttpClientApi {
+                     .map_err(|err| matches!(err.kind(), ErrorKind::Disconnect))
+                     .err()
+                     .unwrap_or(false);
+-                if ch.send(HostCallbackResult::Result { id, result }).is_ok() && !should_rm {
+-                    // still alive connection, keep it
+-                    self.response_channels.insert(id, ch);
+-                } else {
+-                    tracing::info!("dropped connection to client #{id}");
++                match ch.try_send(HostCallbackResult::Result { id, result }) {
++                    Ok(()) if !should_rm => {
++                        // still alive connection, keep it
++                        self.response_channels.insert(id, ch);
++                    }
++                    Ok(()) => {
++                        tracing::info!("dropped connection to client #{id}");
++                    }
++                    Err(tokio::sync::mpsc::error::TrySendError::Full(_)) => {
++                        tracing::warn!(
++                            client_id = %id,
++                            "Dropping slow HTTP client whose response queue is full"
++                        );
++                    }
++                    Err(tokio::sync::mpsc::error::TrySendError::Closed(_)) => {
++                        tracing::info!("dropped connection to client #{id}");
++                    }
+                 }
+             } else {
+                 tracing::warn!("client: {id} not found");
+@@ -1464,10 +1491,11 @@ mod tests {
+         const N: usize = 25;
+         let mut keep_open = vec![];
+         for _ in 0..N {
+-            let (cb_tx, mut cb_rx) = mpsc::unbounded_channel();
++            let (cb_tx, mut cb_rx) = mpsc::channel(4);
+             tx.send(ClientConnection::NewConnection {
+                 callbacks: cb_tx,
+                 assigned_token: None,
++                evict: None,
+  
+```
+
+**File**: `crates/core/src/server/home_page.rs` (modified, +86/-4)
+```diff
+@@ -98,6 +98,29 @@ pub(super) const RABBIT_SVG_PATH: &str = concat!(
+     "C336.189 206.817 360.536 207.763 375.000 209.596",
+ );
  
-@@ -599,38 +672,9 @@ async fn render_shell_response(
-         return Ok(untrusted_host_response());
++/// Wrap a dashboard HTML page with anti-framing and MIME-sniffing headers so
++/// the local/hosted status UI (including the secret import modal) cannot be
++/// embedded in a cross-origin iframe.
++fn dashboard_html_response(body: String) -> impl IntoResponse {
++    (
++        [
++            (
++                axum::http::header::X_FRAME_OPTIONS,
++                axum::http::HeaderValue::from_static("DENY"),
++            ),
++            (
++                axum::http::header::CONTENT_SECURITY_POLICY,
++                axum::http::HeaderValue::from_static("frame-ancestors 'none'"),
++            ),
++            (
++                axum::http::header::X_CONTENT_TYPE_OPTIONS,
++                axum::http::HeaderValue::from_static("nosniff"),
++            ),
++        ],
++        Html(body),
++    )
++}
++
+ /// Handler for `GET /` — returns a self-contained HTML dashboard.
+ ///
+ /// The hosted-mode flag is read tolerantly: a composition without it is not a
+@@ -107,24 +130,24 @@ pub(super) async fn homepage(
+     hosted_mode: Option<axum::Extension<crate::server::HostedMode>>,
+ ) -> impl IntoResponse {
+     let hosted = hosted_mode.is_some_and(|axum::Extension(h)| h.0);
+-    Html(homepage_html_for(network_status::get_snapshot(), hosted))
++    dashboard_html_response(homepage_html_for(network_status::get_snapshot(), hosted))
+ }
+ 
+ /// Handler for `GET /peer/{address}` — returns a detail page for a single peer.
+ pub(super) async fn peer_detail(Path(address): Path<String>) -> impl IntoResponse {
+-    Html(peer_detail_html(&address))
++    dashboard_html_response(peer_detail_html(&address))
+ }
+ 
+ /// Handler for `GET /routing` — the network-wide routing model page.
+ pub(super) async fn routing() -> impl IntoResponse {
+-    Html(routing_html())
++    dashboard_html_response(routing_html())
+ }
+ 
+ /// Per-contract detail page (#5369). Accepts either the full `ContractKey`
+ /// encoding or the `ContractInstanceId`, because the dashboard's own cards key
+ /// on different ones and an operator pasting either should land somewhere.
+ pub(super) async fn contract_detail(Path(key): Path<String>) -> impl IntoResponse {
+-    Html(contract_detail_html(&key))
++    dashboard_html_response(contract_detail_html(&key))
+ }
+ 
+ #[cfg(test)]
+@@ -6193,4 +6216,63 @@ mod tests {
+         let html = build_ban_list_card(&None);
+         assert!(html.is_empty());
      }
++
++    #[tokio::test]
++    async fn dashboard_html_routes_set_anti_framing_headers() {
++        use axum::http::header::{
++            CONTENT_SECURITY_POLICY, CONTENT_TYPE, X_CONTENT_TYPE_OPTIONS, X_FRAME_OPTIONS,
++        };
++
++        let responses = [
++            ("/", homepage(None).await.into_response()),
++            (
++                "/peer/127.0.0.1:31337",
++                peer_detail(Path("127.0.0.1:31337".into()))
++                    .await
++                    .into_response(),
++            ),
++            ("/routing", routing().await.into_response()),
++            (
++                "/contract/test-key",
++                contract_detail(Path("test-key".into()))
++                    .await
++                    .into_response(),
++            ),
++        ];
++
++        for (route, resp) in responses {
++            assert_eq!(
++                resp.headers()
++                    .get(X_FRAME_OPTIONS)
++                    .and_then(|v| v.to_str().ok()),
++                Some("DENY"),
++                "{route} must set X-Frame-Options: DENY"
++            );
++            let csp = resp
++                .headers()
++                .get(CONTENT_SECURITY_POLICY)
++                .and_then(|v| v.to_str().ok())
++                .unwrap_or("");
++            assert!(
++                csp.contains("frame-ancestors 'none'"),
++                "{route} must set CSP frame-ancestors 'none' (got {csp:?})"
++            );
++            assert_eq!(
++                resp.headers()
++                    .get(X_CONTENT_TYPE_OPTIONS)
++                    .and_then(|v| v.to_str().ok()),
++                Some("nosniff"),
++                "{route} must set X-Content-Type-Options: nosniff"
++            );
++            let ct = resp
++                .headers()
++                .get(CONTENT_TYPE)
++                .and_then(|v| v.to_str().ok())
++                .unwrap_or("");
++            assert!(
++                ct.starts_with("text/html"),
++                "{route} must preserve text/html content-type (got {ct:?})"
++            );
++        }
++    }
+ }
+```
+
+**File**: `crates/core/src/server/path_handlers.rs` (modified, +23/-15)
+```diff
+@@ -1189,6 +1189,12 @@ impl Drop for DisconnectOnDrop {
+     }
+ }
  
--    // Shell page: generate auth token, serve iframe wrapper with CSP
-+    // Shell page: generate auth token, serve iframe wrapper with C
-```
-
-**File**: `crates/core/src/server/client_api/v1.rs` (modified, +4/-0)
-```diff
-@@ -72,6 +72,7 @@ async fn web_home_v1(
-     extensions: axum::http::Extensions,
- ) -> Result<axum::response::Response, WebSocketApiError> {
-     let host_trusted = request_host_trusted(&headers, &extensions);
-+    let origin_contracts = extensions.get::<OriginContractMap>();
-     web_home(
-         key,
-         rs,
-@@ -84,6 +85,7 @@ async fn web_home_v1(
-             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
-             .map(|ci| ci.0),
-         host_trusted,
-+        origin_contracts,
-     )
-     .await
- }
-@@ -100,6 +102,7 @@ async fn web_subpages_v1(
-     extensions: axum::http::Extensions,
- ) -> Result<axum::response::Response, WebSocketApiError> {
-     let host_trusted = request_host_trusted(&headers, &extensions);
-+    let origin_contracts = extensions.get::<OriginContractMap>();
-     web_subpages(
-         key,
-         last_path,
-@@ -113,6 +116,7 @@ async fn web_subpages_v1(
-             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
-             .map(|ci| ci.0),
-         host_trusted,
-+        origin_contracts,
-     )
-     .await
- }
-```
-
-**File**: `crates/core/src/server/client_api/v2.rs` (modified, +4/-0)
-```diff
-@@ -43,6 +43,7 @@ async fn web_home_v2(
-     extensions: axum::http::Extensions,
- ) -> Result<axum::response::Response, WebSocketApiError> {
-     let host_trusted = request_host_trusted(&headers, &extensions);
-+    let origin_contracts = extensions.get::<OriginContractMap>();
-     web_home(
-         key,
-         rs,
-@@ -55,6 +56,7 @@ async fn web_home_v2(
-             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
-             .map(|ci| ci.0),
-         host_trusted,
-+        origin_contracts,
-     )
-     .await
- }
-@@ -71,6 +73,7 @@ async fn web_subpages_v2(
-     extensions: axum::http::Extensions,
- ) -> Result<axum::response::Response, WebSocketApiError> {
-     let host_trusted = request_host_trusted(&headers, &extensions);
-+    let origin_contracts = extensions.get::<OriginContractMap>();
-     web_subpages(
-         key,
-         last_path,
-@@ -84,6 +87,7 @@ async fn web_subpages_v2(
-             .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
-             .map(|ci| ci.0),
-         host_trusted,
-+        origin_contracts,
-     )
-     .await
- }
++/// Capacity for one-shot internal HTTP helper callback channels
++/// (`is_locally_known` and `ensure_contract_cached`). Each helper performs a
++/// single `NewId` handshake followed by one `Result`, so 4 slots give ample
++/// headroom while keeping the channel bounded.
++const ONE_SHOT_CALLBACK_CAPACITY: usize = 4;
++
+ /// Whether the local node already has `instance_id` in its contract store /
+ /// hosting cache, or holds an active subscription to it.
+ ///
+@@ -1241,11 +1247,12 @@ pub(super) async fn is_locally_known(
+ ) -> bool {
+     use freenet_stdlib::client_api::{NodeDiagnosticsConfig, NodeQuery, QueryResponse};
+ 
+-    let (response_sender, mut response_recv) = mpsc::unbounded_channel();
++    let (response_sender, mut response_recv) = mpsc::channel(ONE_SHOT_CALLBACK_CAPACITY);
+     if request_sender
+         .send(ClientConnection::NewConnection {
+             callbacks: response_sender,
+             assigned_token: None,
++            evict: None,
+         })
+         .await
+         .is_err()
+@@ -1615,11 +1622,12 @@ pub(super) async fn ensure_contract_cached(
+     assigned_token: Option<(AuthToken, ContractInstanceId)>,
+     cache: &WebappCache,
+ ) -> Result<(), WebSocketApiError> {
+-    let (response_sender, mut response_recv) = mpsc::unbounded_channel();
++    let (response_sender, mut response_recv) = mpsc::channel(ONE_SHOT_CALLBACK_CAPACITY);
+     request_sender
+         .send(ClientConnection::NewConnection {
+             callbacks: response_sender,
+             assigned_token,
++            evict: None,
+         })
+         .await
+         .map_err(|err| WebSocketApiError::NodeError {
+@@ -4303,7 +4311,7 @@ mod tests {
+         let _callbacks = match new_conn {
+             ClientConnection::NewConnection { callbacks, .. } => {
+                 callbacks
+-                    .send(HostCallbackResult::NewId {
++                    .try_send(HostCallbackResult::NewId {
+                         id: crate::client_events::ClientId::next(),
+                     })
+                     .expect("callback receiver live for query NewId");
+@@ -4695,7 +4703,7 @@ mod tests {
+         };
+         let callbacks = expect_fetch_pair_holding_callbacks(&mut rx, instance_id).await;
+         callbacks
+-            .send(HostCallbackResult::Result {
++            .try_send(HostCallbackResult::Result {
+                 id: crate::client_events::ClientId::next(),
+                 result: Ok(HostResponse::ContractResponse(ContractResponse::NotFound {
+                     instance_id,
+@@ -4775,7 +4783,7 @@ mod tests {
+         };
+         let callbacks = expect_fetch_pair_holding_callbacks(&mut rx, instance_id).await;
+         callbacks
+-            .send(HostCallbackResult::Result {
++            .try_send(HostCallbackResult::Result {
+                 id: crate::client_events::ClientId::next(),
+                 result: Ok(HostResponse::ContractResponse(
+                     ContractResponse::GetResponse {
+@@ -4882,7 +4890,7 @@ mod tests {
+              request must issue its own GET",
+         );
+         callbacks
+-            .send(HostCallbackResult::Result {
++            .try_send(HostCallbackResult::Result {
+                 id: crate::client_events::ClientId::next(),
+                 result: Ok(HostResponse::ContractResponse(ContractResponse::NotFound {
+                     instance_id,
+@@ -5812,7 +5820,7 @@ mod tests {
+         };
+         let callbacks = expect_fetch_pair_holding_callbacks(&mut rx, instance_id).await;
+         callbacks
+-            .send(HostCallbackResult::Result {
++            .try_send(HostCallbackResult::Result {
+                 id: crate::client_events::ClientId::next(),
+                 result: Ok(HostResponse::ContractResponse(
+                     ContractResponse::GetResponse {
+@@ -6705,7 +6713,7 @@ mod tests {
+             other => panic!("local-known query must open with NewConnection, got: {other:?}"),
+         };
+         callbacks
+-            .send(HostCallbackResult::NewId {
++            .try_send(HostCallbackResult::NewId {
+                 id: crate::client_events::ClientId::next(),
+             })
+             .expect("callback receiver live for query NewId");
+@@ -6744,7 +6752,7 @@ mod tests {
+         let query_id = client_id;
+         // The reply rides the SAME `callbacks` sender the handler reads.
+         callbacks
+-            .send(HostCallbackResult::Result {
++            .try_send(HostCallbackResult::Result {
+                 id: query_id,
+                 result: Ok(HostResponse::QueryResponse(QueryResponse::NodeDiagnostics(
+                     build_reply(query_id),
+@@ -6822,7 +6830,7 @@ mod tests {
+     async fn expect_fetch_pair_holding_callbacks(
+         rx: &mut tokio::sync::mpsc::Receiver<ClientConnection>,
+         instance_id: ContractInstanceId,
+-    ) -> tokio::sync::mpsc::UnboundedSender<HostCallbackResult> {
++    ) -> tokio::sync::mpsc::Sender<HostCallbackResult> {
+         let new_conn = t
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6471** (2026-11-30): perf(ops): add Plumtree eager/lazy broadcast tree pruning for UPDATE fan-out (@sanity)
+- **PR #6469** (2026-11-30): fix(server): bound WS slow readers and add dashboard framing headers (@sanity)
+- **PR #6468** (2026-11-30): perf(ops): code-hash-first GET and PUT to avoid redundant WASM transfers (#5707) (@sanity)
 - **PR #6467** (2026-11-30): fix(core): bound rate limiter, origin_contracts, and bincode decoding (@sanity)
 - **PR #6466** (2026-11-30): test: keep two streamed-payload simulations large on the wire under zstd (@sanity)
 - **PR #6465** (2026-11-30): feat(bandwidth): live upload cap and transfer totals on local dashboard (@sanity)
-- **PR #6464** (2026-11-30): chore(release): record that 0.2.169 ships wire zstd (@sanity)
-- **PR #6463** (2026-11-30): perf(hosting): proactive idle-contract TTL eviction with closer co-host quorum (@sanity)
-- **PR #6462** (2026-11-30): fix(put): resolve related-contract state from the node's own store or its own fetch (@sanity)
 
 ---
 
@@ -2421,55 +2354,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): bound rate limiter, origin_contracts, and bincode decoding
+## X. server): bound WS slow readers and add dashboard framing headers
 
 **RULE**:
-When implementing operations in `crates/core/src/client_events/user_op_rate_limit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/client_events.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac8af120`: core): bound rate limiter, origin_contracts, and bincode decoding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e3e9e8c`: server): bound WS slow readers and add dashboard framing headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/client_events/user_op_rate_limit.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/client_events.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex, TryLockError};
-use std::time::Duration;
-use dashmap::mapref::entry::Entry;
-/// Minimum delay between unproductive eviction sweeps (sweeps that could not
-/// reclaim down to [`eviction_low_water_mark`]). Prevents an actor who fills
-/// the map with non-evictable entries from triggering an O(n) scan on every
-/// subsequent fresh token.
-const UNPRODUCTIVE_SWEEP_COOLDOWN: Duration = Duration::from_secs(1);
-
-/// Given a cap, the post-eviction target size (low-water-mark): `cap - max(1, cap/10)`.
-/// A single sweep evicts down to this, leaving headroom of at least 1 slot (and
-/// ~10% for large caps) so subsequent inserts skip the scan.
-    cap.saturating_sub((cap / EVICTION_HYSTERESIS_DIVISOR).max(1))
-}
-
-/// Shared fallback token bucket used when `op_buckets` is saturated at its hard
-/// cap and cannot evict idle entries. Lazily initializes its refill timestamp
-/// on first acquire so injected clocks in tests never skew against construction
-/// time.
-struct OverflowTokenBucket {
-    capacity: f64,
-    refill_per_sec: f64,
-    /// Set to `true` on the first overflow acquire so normal non-ov
+            // `Authenticate` can still reach this dispatch from legacy/stdlib
+            // clients (unlike `Disconnect`, which the websocket layer
+            // intercepts and returns early on). Connection `auth_token` and
+            // `origin_contract` are bound once at WebSocket upgrade (never
+            // overwritten by an unverified in-band `Authenticate` frame), and
+            // no dispatch response is expected or awaited by the client. An
+            // earlier version of this catch-all folded `Authenticate` into the
+            // "unsupported" error path below, which broke stdlib clients older
+            // than freenet-stdlib#94 (any `Err` response rejects all in-flight
+            // requests on that connection). Keep this arm silent.
+    /// through without mutating connection identity; see the comment on the
+    /// that connection's in-flight requests -- so this one arm being wrong
+            "in-band Authenticate is a compatibility no-op (connection identity \
+             is bound at WebSocket upgrade); process_open_request must return \
+             Ok(None), not an error. Got: {result:?}"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::sync::{Arc, Mutex};
-/// Given a cap, the post-eviction target size (low-water-mark): `cap - cap/10`,
-/// floored at 1. A single sweep evicts down to this, leaving headroom so the
-/// next ≈cap/10 inserts skip the scan entirely.
-    cap.saturating_sub(cap / EVICTION_HYSTERESIS_DIVISOR).max(1)
+            // `Authenticate` DOES reach this dispatch in production (unlike
+            // `Disconnect`, which the websocket layer intercepts and returns
+            // early on) — `websocket.rs` captures the token into
+            // `auth_token` at the connection level and then forwards the
+            // request through to here (see `websocket.rs` around the
+            // `if let ClientRequest::Authenticate { token } = &req` check,
+            // just before `request_sender.send(...)`). Its effect already
+            // happened; no dispatch response is expected or awaited by the
+            // client. An earlier version of this catch-all folded
+            // `Authenticate` into the "unsupported" error path below,
+            // which meant every authentication returned an error to the
+            // client — and against a stdlib client older than the fix in
+            // freenet-stdlib#94, any `Err` response rejects ALL of that
+            // connection's in-flight requests. Keep this arm silent.
+    /// through after capturing the token — see the comment on the
+    /// that connection's in-flight requests — so this one arm being wrong
+            "Authenticate's effect alr
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac8af120` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e3e9e8c` are properly handled with clean fallback behavior.
