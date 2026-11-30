@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T14:31:32.074Z",
-  "total_records": 3008,
+  "last_updated": "2026-11-30T14:41:22.312Z",
+  "total_records": 3009,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1089,
+      "total": 1090,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1171,7 +1171,8 @@
         "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invarian",
         "DOM-D-5C9992DA",
         "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learnings-",
-        "DOM-D-3A05DB2D"
+        "DOM-D-3A05DB2D",
+        "DOM-D-D07C6E5F"
       ]
     },
     "E": {
@@ -11736,8 +11737,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "96aabd369770749b638d539c3277f7e5caf9cee76e9335f7e979b5a6dcca71ef",
-      "created_at": "2026-11-29T04:52:39.651Z"
+      "content_hash": "edcc99d1b2481774dfa3e97a9f7d51d9ed39d16bfa9194e0b5f392186f476daa",
+      "created_at": "2026-11-30T14:40:35.694Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -11772,8 +11773,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "d631d80d0ed6845912c5ba39a2a9c6fc17a62aef10d91cea140ff27494dc4cb0",
-      "created_at": "2026-11-29T04:52:56.717Z"
+      "content_hash": "ce28ce55e0df454bc370385a713d865d2178478eb147a80ca46a011426462326",
+      "created_at": "2026-11-30T14:40:52.183Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -14689,8 +14690,8 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Kolibri-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-research-knowledge-intelligence-aleph-alpha-kolibri-1-c.md",
       "repository": "Aleph-Alpha/Kolibri-1",
-      "content_hash": "12f9957198241072349414f61d9ef9e7ace69a50c21b2618b6699fe23999df68",
-      "created_at": "2026-11-26T21:44:15.423Z"
+      "content_hash": "11054902a0b071c1f7eab6ade55b055f66720257c31f05076eca3e1cd2cc7a73",
+      "created_at": "2026-11-30T14:40:32.540Z"
     },
     "domain_intelligence-architecture-intelligence-builderio-builder-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-builderio-builder-core-invariants",
@@ -14758,8 +14759,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-learnings-research-knowledge-intelligence-hf-aleph-alph.md",
       "repository": "hf-aleph-alpha-kolibri-1-learnings",
-      "content_hash": "96602ec05e574b996bc398f64948574578fe0b5b934afbeb6c3090c65d4de350",
-      "created_at": "2026-11-26T21:44:27.350Z"
+      "content_hash": "0643122e01705333dfcbfd41f3ef1c1e86f8cbf8b97bbcb8bd3938ce7b809655",
+      "created_at": "2026-11-30T14:40:52.857Z"
     },
     "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants",
@@ -16087,8 +16088,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "a456aa1d0b7fa9b4c6961047a127e75d6b808b4cb4c4d6d6b9334b7a9f6938dc",
-      "created_at": "2026-11-30T11:42:16.458Z"
+      "content_hash": "f88e25068adc41011c940d5b6db909970a16c3fec5f6553f352fda82810bddd4",
+      "created_at": "2026-11-30T14:40:48.482Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16537,8 +16538,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "574ff3d84f5893a04dc08d70414441a560f37dcd762e139d20cfb23bc90e421c",
-      "created_at": "2026-11-30T11:42:21.766Z"
+      "content_hash": "840596710e7f57264d8da9bb7f7c4f59656ffb5364839bddad8e576371be69da",
+      "created_at": "2026-11-30T14:41:22.312Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -51372,6 +51373,48 @@
       "repository": "webrtc-rs-webrtc-learnings",
       "content_hash": "bb04378e77ae3cc4dbe243e5f28094e70193f4a3a4594288d9108f89c3767ccc",
       "created_at": "2026-11-30T13:24:56.190Z"
+    },
+    "DOM-D-D07C6E5F": {
+      "record_id": "DOM-D-D07C6E5F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  \n> **Source Version**: `972a0bbc`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "2453c8bbc6974d6138f86bb4bbb82a2d76c6a6a0953b9175ddefc184cd05c753",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T14:40:53.075Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nucleoidai-nucleoid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T14:41:21.482Z"
     }
   }
 }

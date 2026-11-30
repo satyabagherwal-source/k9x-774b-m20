@@ -14670,3 +14670,7 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `ad378523` | Multi-dimensional audit evidence | 2026-11-30T14:31:21.286Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `304a377c` | Multi-dimensional audit evidence | 2026-11-30T14:31:23.295Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `4cb8c8ae` | Multi-dimensional audit evidence | 2026-11-30T14:31:25.018Z |
+| `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-11-30T14:40:32.291Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `928b8b18` | Multi-dimensional audit evidence | 2026-11-30T14:40:35.205Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `972a0bbc` | Multi-dimensional audit evidence | 2026-11-30T14:40:48.222Z |
+| `learn-dom-d-d07c6e5f` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-11-30T14:41:21.524Z |

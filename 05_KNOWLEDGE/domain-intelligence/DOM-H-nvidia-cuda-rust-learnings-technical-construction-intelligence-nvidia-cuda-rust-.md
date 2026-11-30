@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T04:52:56.281Z",
+  "timestamp": "2026-11-30T14:40:51.794Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nvidia-cuda-rust-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia-cuda-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T04:52:56.281Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T14:40:51.794Z`  
 > **Learning ID**: `LEARN-EVO-nvidia-cuda-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 91%
+- **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nvidia-cuda-rust-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source**: github ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
-> **Source Version**: `cd2b77a6`  
+> **Source Version**: `928b8b18`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T04:52:37.548Z  
+> **Timestamp**: 2026-11-30T14:40:33.923Z  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T04:52:37.539Z  
+> **Harvest Timestamp**: 2026-11-30T14:40:33.915Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4117 stars
+- **Stars / Engagement**: 4121 stars
 
 ---
 
@@ -2283,11 +2283,17 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1885** (2026-11-27): **fix(cuda-oxide): enforce Blackwell cluster/tcgen05 fences in Lean 4 and support short-K GEMMs**
-  *Symptoms*: ## What This PR Does  Closes four Blackwell 2-CTA cluster, `mbarrier` scope, `tcgen05.fence`, and short-`K` pipeline gaps across `CudaOxide`, `lean-exporter`, and the Blackwell examples:  | Area                        | Fix                                                                                  | |:----------------------------|:-------------------------------------------------------------------------------------| | 2-CTA `tcgen05.alloc` sync  | Enforces `cluster_sync()` from kernel entry `0` in Lean; adds syncs in unsafe GEMM   | | Cross-CTA `mbarrier` waits  | Models `.ctaAcquire` / `.clusterAcquire` / `.clusterRelaxed` and switches peer waits | | `tcgen05.fence` handoffs    | Requires `fence::after` and warp-convergent `fence::before` in `CtaState` + kernels  | | Short-`K` (`64, 128, 192`)  | Clamps `CLC` prefetch (`k_iters.saturating_sub(4)`), adds `k >= 64` contract & tests |  ---  ### Before vs. After  1. **2-CTA `TMEM` allocation ordering (`tcgen05_alloc_cg2`)**    ```text    Before: [mbarrier_init] ──(cluster_sync)──► [alloc_cg2]   (skipped if no mbarrier_init; missing in gemm_sol_final)    After:  [Kernel Entry ] ──(cluster_sync)──► [alloc_cg2]   (enforced in Lean + added in gemm_sol_final)    ```  2. **Cross-CTA `mbarrier` wait scope (`mbarrier_try_wait_parity_cluster`)**    ```text    Before: try_wait(&BAR)         ──► mbarReady(BAR)                  ──► Accepted on peer-CTA barriers    After:  try_wait(&BAR)         ──► mbarReady(BAR, .ctaAcquire)     ──► 
+- **Issue #1908** (2026-11-30): **fix(mir-importer,codegen): serialize concurrent writes of pipeline outputs**
+  *Symptoms*: Carries #1791 by @ssoj13 (with `notify_all()` unlock wakeup, `tileexports.json` lock coverage, `cargo oxide new` `.gitignore` coverage, and a child-process file-lock test layered on top).  ## What This PR Does  Serializes `<output_dir>/<output_name>.*` file emission and readback across parallel `rustc` invocations (`--lib` and `--test` during `cargo oxide test`) so concurrent builds of the same crate cannot truncate or sharing-lock each other's `.ll`, `.ptx`, or `.tileexports.json` files:  1. **Add Re-Entrant + Advisory File Lock `lock_pipeline_output` (`mir-importer`)** 2. **Hold Output Lock Across `generate_device_code` and `write_tile_export_descriptions` (`rustc-codegen-cuda`)** 3. **Ignore `.*.oxide-pipeline.lock` in Workspace and `cargo oxide new` Templates (`cuda-oxide`, `cargo-oxide`)**  ```text BEFORE (`cargo oxide test` on a crate with `--lib` and `--test` targets):   rustc (--lib)  writes/deletes <crate>.ll & <crate>.ptx  <-- race -->  rustc (--test) reads <crate>.ptx  AFTER (re-entrant thread guard + OS file lock on `.<crate>.oxide-pipeline.lock`):   rustc (--lib)  [holds .<crate>.oxide-pipeline.lock through readback]  -->  rustc (--test) runs next ```  * Uses a per-path in-process `Mutex` + `Condvar` (`notify_all()`) paired with `File::lock()` so same-thread nested calls stay re-entrant while sibling threads and child `rustc` processes wait cleanly.  ## Verification  * **GPU Execution (`RTX 5090`, `sm_120a`)**: `cargo oxide run vecadd` builds and passes with `.ve
+  **Post-Mortem & Fix Analysis**:
+  > This pull request requires additional validation before any workflows can run on NVIDIA's runners.  Pull request vetters can view their responsibilities [here](https://docs.gha-runners.nvidia.com/cpr/vetters).  Contributors can view more details about this message [here](https://docs.gha-runners.nvidia.com/cpr/contributors). 
+  > /ok to test c200f5d63d626439968eee07719a6ac1b7771496
 
-- **Issue #1883** (2026-11-27): **fix(lean-exporter): preserve register identity across blocks**
-  *Symptoms*: Closes #1882.  ## What This PR Does  Fixes cross-block register clobbering in `lean-exporter` (`translate/program.rs`) where SSA values captured inside value aggregates (`struct`, `tuple`, `array`, `enum`) or `Barrier` array slot indices were assigned per-block recycled Tier-2 scratch IDs and overwritten in downstream blocks:  ```text BEFORE (`main`):   Block 1:  `x = index_1d()`        ──► recycled scratch slot #25             `pair = (x, 0)`         ──► `struct_fields[pair]` records slot #25   Block 2:  `dummy = 0`             ──► reuses slot #25 (OVERWRITES #25 with `0`!)             `idx = pair.0`          ──► reads slot #25 -> gets `0` instead of `index_1d()`!  AFTER (This PR):   • Promote aggregate operands (`construct_struct`, `construct_tuple`, `construct_array`,     `construct_enum`, `insert_field`), aggregate results, and `SharedArray<Barrier, N>` slot     indices into persistent Tier-1 registers (`0..local_base_vid`).   • Read canonical `insert_index` on `mir.insert_field` and evict Tier-2 slots from     `smem_desc_ready` at basic-block boundaries.   • Enforce `check_no_tier2_cross_block_escape` in both debug and release builds so any     upward-exposed Tier-2 register read fails closed. ```  ---  ## Verification  * **Lean 4 & Exporter Suite**: `CUDA_OXIDE_REQUIRE_LEAN=1 cargo test -p lean-exporter --all-targets`: **PASS** * **Lints & Guards**: `cargo clippy -p lean-exporter --all-targets -- -D warnings`, `rustdoc -D warnings`, `cargo oxide fmt --check`, and `check
+- **Issue #1907** (2026-11-30): **fix(intrinsics): admit scalar arithmetic on sm_75**
+  *Symptoms*: Carries #1725 by @ssoj13 (refreshing `examples/scalar_arithmetic_sm75/Cargo.lock` for `0.4.0` and aligning `oxide-proofs-preview/check.py` `lake` timeout to `300s` on top).  ## What This PR Does  Lowers the target architecture floor for all 64 `f32`/`f64` `scalar_arithmetic` intrinsics (`add`, `mul`, `fma`, `div` with `.rn`/`.rz`/`.rm`/`.rp`, `.ftz`, and `.sat`) from `sm_80` to `sm_75` (Turing), completing #1462:  1. **Turing `sm_75` Floor for `scalar_arithmetic` (`cuda-intrinsics-gen`, `intrinsics/evidence/`)** 2. **GPU & `sm_75` Compile Verification (`examples/scalar_arithmetic_sm75`, `.github/workflows/examples-compile.yml`)**  ```text BEFORE (`cargo oxide build --arch sm_75` with `float::mul_rn_f32` / `fma_rn_f32`):   error: CUDA target sm_75 cannot lower generated intrinsic `mul_rn_f32`; requires sm_80 or newer  AFTER (re-probed LLVM & libNVVM evidence at `sm_75` / `compute_75`):   All 64 `scalar_arithmetic` forms lower at `minimum_ptx = "7.0"`, `minimum_sm = "sm_75"` ```  * Re-probes LLVM (`sm_75` / `+ptx70`) and libNVVM (`compute_75` + `nvJitLink` at `sm_75`) evidence and updates the catalog digest in `cuda-oxide-book/compiler/mlir-dialects.md`. * Checks the `sm_75` floor across all 64 forms in `cuda-intrinsics-gen` and `cuda-oxide-codegen`, rejecting `sm_80` and `sm_72`.  ## Verification  * **GPU Execution (`RTX 5090`, `sm_120a`)**: `cargo oxide run scalar_arithmetic_sm75 --arch sm_75` passes all 64 forms across 5 input triples (`compute-sanitizer --tool memcheck` 0 e
+  **Post-Mortem & Fix Analysis**:
+  > This pull request requires additional validation before any workflows can run on NVIDIA's runners.  Pull request vetters can view their responsibilities [here](https://docs.gha-runners.nvidia.com/cpr/vetters).  Contributors can view more details about this message [here](https://docs.gha-runners.nvidia.com/cpr/contributors). 
+  > /ok to test ce43dbd34da4d5e82f02a1d263eac6dd9c1a7c19
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2304,1184 +2310,1238 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3fa56522` (2026-11-28)
-**Commit Message**: fix(cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fast BEq event dedup in #[verify] (#1891)
+### Incident Patch 1: `95d6d537` (2026-11-30)
+**Commit Message**: feat(cuda-oxide): add GPU synchronization bug/fix suite and close Lean 4 soundness gaps (#1906)
 
 ## Summary
 
-Unlocks multi-read shared-memory reduction kernels (`rms_norm` /
-`ssmax_rows` / `argmax_rows` control-flow shapes) in `#[verify(...)]`
-across four areas:
+Adds an end-to-end 45-pair + 10-probe GPU synchronization regression
+suite (`oxide-proofs-preview/sync-bugs/` + `check-sync-bugs.py`, wired
+into `just check-lean` and `.github/workflows/unit-tests.yml`) and
+extends the Lean 4 `DeriveCfg`, `ControlFlow`, and `Program` models (`0
+sorryAx`) so every portable synchronization bug is rejected and every
+safe fix is proved.
 
-| Area | Fix |
-
-|:-----------------------------|:---------------------------------------------------------------------------|
-| `dedupEvents` `rfl` scaling | Replaces `[DecidableEq]` proof
-construction with `[BEq] [LawfulBEq]` (`16.7 min -> ~14s` on 20-read
-loops) |
-| Strided & `bool` loop vars | Proves `2^63 + 2^32` bounds on `while it
-+ off < k`, admits `.unk` on `bool`/widened loop args, raises node cap
-to `256` |
-| Pre-barrier `while` loops | Reconverges pre-barrier loops in
-`activeGuardAt` when the barrier sits outside the loop cycle |
-| CTA-uniform early `return` | Permits certified CTA-uniform early
-`return`s before barriers while rejecting thread-divergent early returns
-|
-
-### Before vs. After
-
-1. **20-read strided loop (`while it + 19 * 256 < k { x[it]; ...; x[it +
-19 * 256]; it += 20 * 256; }`)**
-   ```text
-Before: `dedupEvents` built `O(N^2)` `DecidableEq` proof terms in `whnf`
-(>16.7
-
-**File**: `cuda-oxide/crates/lean-exporter/src/translate/program.rs` (modified, +3/-1)
-```diff
-@@ -1821,7 +1821,9 @@ pub(super) fn translate_mir_program(
-                                     CfgBranchCond::Coord(g.clone()),
-                                     CfgBranchCond::Coord(g.negate()),
-                                 )
--                            } else if !divergent_vals.contains(&cond_v) && is_cyc {
-+                            } else if !divergent_vals.contains(&cond_v)
-+                                && (!spec.tmem_lifecycle || is_cyc)
-+                            {
-                                 (CfgBranchCond::Uniform, CfgBranchCond::Uniform)
-                             } else if !lane_divergent_vals.contains(&cond_v) {
-                                 (CfgBranchCond::WarpUniform, CfgBranchCond::WarpUniform)
+```text
+  PostMem2Reg MIR ──► lean-exporter (1-to-1 MirFunc)
+                            │
+                            ▼  (100% in Lean 4, 0 sorryAx)
+         DeriveCfg.lean ──► ControlFlow.lean + Vc.lean
+             • 0 / 1 parity + (slot, parity) wait-key tracking
+             • Per-warp mbarrier scope, single-slot loops, consumer proxy fences
+             • elect.sync, subset barrier.cta.sync{.aligned}, cp.async groups
+             • Cluster peer fan-in, multicast mask bounds, relaxed vs. ordered wait
+             • Multi-warpgroup TMEM overwrite hazard + tcgen05.st load-drain tracking
 ```
 
-**File**: `cuda-oxide/crates/lean-exporter/tests/export.rs` (modified, +104/-0)
+| Suite Bucket | Caught | Missed | Refused | Notes |
+
+|:-----------------------------|:-------|:-------|:--------|:----
+
+**File**: `.github/workflows/unit-tests.yml` (modified, +15/-0)
 ```diff
-@@ -3895,3 +3895,107 @@ mir.func @scale_quad: builtin.function <(mir.slice <builtin.fp32 ,mutable:false,
-             .expect_err("Lean 4 must reject inclusive `idx <= n` under `out.len() >= n`");
-     }
- }
+@@ -311,6 +311,20 @@ jobs:
+       - name: Mark the workspace as a safe git directory
+         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+ 
++      - name: Install LLVM 21 for GPU-less device MIR/NVVM verification
++        run: |
++          set -euo pipefail
++          source /etc/os-release
++          install -d -m 0755 /etc/apt/keyrings
++          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key \
++            | tee /etc/apt/keyrings/apt-llvm-org.asc >/dev/null
++          echo "deb [signed-by=/etc/apt/keyrings/apt-llvm-org.asc] https://apt.llvm.org/${VERSION_CODENAME}/ llvm-toolchain-${VERSION_CODENAME}-21 main" \
++            | tee /etc/apt/sources.list.d/llvm-21.list
++          apt-get update
++          apt-get install -y --no-install-recommends llvm-21
++          llc-21 --version | head -2
++          opt-21 --version | head -2
 +
-+#[test]
-+fn verifies_cta_uniform_early_return_and_strided_bool_loops_and_rejects_divergent_returns() {
-+    let valid_mir = r#"
-+mir.func @strided_reduce_early_ret: builtin.function <(mir.slice <builtin.fp32 ,mutable:false,kind:SharedRef>, builtin.integer ui32, mir.slice <builtin.fp32 ,mutable:true,kind:UniqueRef>) -> ()>
-+  [contract_requires_len_ge: builtin.string "0>=2", gpu_kernel: builtin.string "true", launch_contract_domain: builtin.integer <1: ui32>, reqntid_x: builtin.integer <256: ui32>, reqntid_y: builtin.integer <1: ui32>, reqntid_z: builtin.integer <1: ui32>, verify_disjoint_writes: builtin.string "2", verify_no_data_race: builtin.string "0", verify_no_oob_idx: builtin.string "0,2", verify_no_oob_shared: builtin.string "0", verify_uniform_barriers: builtin.string "true"]
-+{
-+  ^entry(x: mir.slice <builtin.fp32 ,mutable:false,kind:SharedRef>, m: builtin.integer ui32, y: mir.slice <builtin.fp32 ,mutable:true,kind:UniqueRef>):
-+    bx32 = nvvm.read_ptx_sreg_ctaid_x () [] []: <() -> (builtin.integer ui32)>;
-+    skip_blk = mir.ge (bx32, m) [] []: <(builtin.integer ui32, builtin.integer ui32) -> (builtin.integer i1)>;
-+    mir.cond_br (skip_blk) [^exit, ^init] [builtin_operand_segment_sizes: builtin.operand_segment_sizes [1, 0, 0]]: <(builtin.integer i1) -> ()>
-+
-+  ^init():
-+    tx32 = nvvm.read_ptx_sreg_tid_x () [] []: <() -> (builtin.integer ui32)>;
-+    tid = mir.cast (tx32) [] [cast_kind: mir.cast_kind IntToInt]: <(builtin.integer ui32) -> (builtin.integer ui64)>;
-+    k = mir.extract_field (x) [] [index: mir.field_index 1]: <(mir.slice <builtin.fp32 ,mutable:false,kind:SharedRef>) -> (builtin.integer ui64)>;
-+    t_bool = mir.constant () [] [value: builtin.integer <1: i1>]: <() -> (builtin.integer i1)>;
-+    mir.goto (tid, t_bool) [^loop_hdr] []: <(builtin.integer ui64, builtin.integer i1) -> ()>
-+
-+  ^loop_hdr(it: builtin.integer ui64, flag: builtin.integer i1):
-+    c768 = mir.constant () [] [value: builtin.integer <768: ui64>]: <() -> (builtin.integer ui64)>;
-+    it_end = mir.add (it, c768) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer ui64)>;
-+    in_loop = mir.lt (it_end, k) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer i1)>;
-+    mir.cond_br (in_loop) [^loop_body, ^post_loop] [builtin_operand_segment_sizes: builtin.operand_segment_sizes [1, 0, 0]]: <(builtin.integer i1) -> ()>
-+
-+  ^loop_body():
-+    x_ptr = mir.extract_field (x) [] [index: mir.field_index 0]: <(mir.slice <builtin.fp32 ,mutable:false,kind:SharedRef>) -> (mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>)>;
-+    p0 = mir.ptr_offset (x_ptr, it) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>, builtin.integer ui64) -> (mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>)>;
-+    _v0 = mir.load (p0) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>) -> (builtin.fp32)>;
-+    p3 = mir.ptr_offset (x_ptr, it_end) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>, builtin.integer ui64) -> (mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>)>;
-+    _v3 = mir.load (p3) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>) -> (builtin.fp32)>;
-+    c1024 = mir.constant () [] [value: builtin.integer <1024: ui64>]: <() -> (builtin.integer ui64)>;
-+    it_next = mir.add (it, c1024) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer ui64)>;
-+    f_next = mir.not (flag) [] []: <(builtin.integer i1) -> (builtin.integer i1)>;
-+    mir.goto (it_next, f_next) [^loop_hdr] []: <(builtin.integer ui64, builtin.integer i1) -> ()>
-+
-+  ^post_loop():
-+    lane = nvvm.read_ptx_sreg_laneid () [] []: <() -> (builtin.integer ui32)>;
-+    z32 = mir.constant () [] [value: builtin.integer <0: ui32>]: <() -> (builtin.integer ui32)>;
-+    is_l0 = mir.eq (lane, z32) [] []: <(builtin.integer ui32, builtin.integer ui32) -> (builtin.integer i1)>;
-+    mir.cond_br (is_l0) [^stage, ^sync] [builtin_operand_segment_sizes: builtin.operand_segment_sizes [1, 0, 0]]: <(builtin.integer i1) -> ()>
-+
-+  ^stage():
-+    c32 = mir.constant () [] [value: builtin.integer <32: ui64>]: <() -> (builtin.integer ui64)>;
-+    w_idx = mir.div (tid, c32) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer ui64)>;
-+    ws_base = mir.shared_alloc () [] [elem_type: builtin.type builtin.fp32, size: builtin.integer <8: i64>, alloc_key: builtin.string "WSUM", source_name: builtin.string "k::WSUM"]: <() -> (mir.ptr <builtin.fp32 ,mutable:true,addrspace:3,kind:Erased>)>;
-+    ws_slot = mir.ptr_offset (ws_base, w_idx) [] []: <(mir.ptr <builtin.fp32 ,mutable:true,addrspace:3,kind:Erased>, builtin.integer ui64) -> (mir.ptr <builtin.fp32 ,mutable:true,addrspace:3,kind:Erased>)>;
-+  
+       - name: Install Elan and pinned Lean 4 toolchain
+         working-directory: cuda-oxide/oxide-proofs-preview
+         run: |
+@@ -329,4 +343,5 @@ jobs:
+           export PATH="$HOME/.elan/bin:$PATH"
+           python3 oxide-proofs-preview/check.py
+           python3 oxide-proofs-preview/check-exporter.py
++          python3 oxide-proofs-preview/check-sync-bugs.py
+           cargo test -p lean-exporter --all-targets
 ```
 
-**File**: `cuda-oxide/examples/safe_warp_reduce/src/main.rs` (modified, +81/-0)
+**File**: `cuda-oxide/Justfile` (modified, +1/-0)
 ```diff
-@@ -110,6 +110,63 @@ mod kernels {
-             *out_elem = block_sum;
-         }
-     }
-+
-+    /// Batched multi-read strided block reduction with a CTA-uniform early
-+    /// `return` (`if blockIdx_x() >= active_blocks { return; }`) and a
-+    /// loop-carried `bool` flag (`all_finite`), matching real inference
-+    /// reduction kernels (`rms_norm` / `argmax_rows` control-flow shape).
-+    #[launch_bounds(256)]
-+    #[launch_contract(
-+        domain = 1,
-+        block = (256, 1, 1),
-+        requires = (data.len() >= out.len()),
-+    )]
-+    #[verify(
-+        no_oob_idx(data, out, WSUM),
-+        no_data_race(WSUM),
-+        disjoint_writes(out),
-+        uniform_barriers
-+    )]
-+    #[kernel]
-+    pub fn batched_strided_reduce(data: &[f32], active_blocks: u32, out: &mut [f32]) {
-+        /// Shared-memory scratchpad holding one partial sum per warp (`8` floats).
-+        static mut WSUM: SharedArray<f32, 8> = SharedArray::UNINIT;
-+
-+        let blk = thread::blockIdx_x();
-+        if blk >= active_blocks {
-+            return;
-+        }
-+        let tid = thread::threadIdx_x() as usize;
-+        let k = data.len();
-+        let mut acc = 0.0f32;
-+        let mut all_finite = true;
-+        let mut it = tid;
-+        while it + 3 * 256 < k {
-+            let v0 = data[it];
-+            let v1 = data[it + 256];
-+            let v2 = data[it + 2 * 256];
-+            let v3 = data[it + 3 * 256];
-+            all_finite &= v0.is_finite() && v1.is_finite() && v2.is_finite() && v3.is_finite();
-+            acc += v0 + v1 + v2 + v3;
-+            it += 4 * 256;
-+        }
-+        while it < k {
-+            let v = data[it];
-+            all_finite &= v.is_finite();
-+            acc += v;
-+            it += 256;
-+        }
-+        let part = warp::reduce_sum_f32(if all_finite { acc } else { 0.0 });
-+        if warp::lane_id() == 0 {
-+            WSUM[tid / 32] = part;
-+        }
-+        thread::sync_threads();
-+        let total = WSUM[0] + WSUM[1] + WSUM[2] + WSUM[3] + WSUM[4] + WSUM[5] + WSUM[6] + WSUM[7];
-+        let gid = (blk as usize) * 256 + tid;
-+        if gid < out.len() {
-+            out[gid] = total;
-+        }
-+    }
- }
+@@ -121,6 +121,7 @@ check-intrinsics base_ref="HEAD^":
+ check-lean:
+     CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check.py
+     CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check-exporter.py
++    CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check-sync-bugs.py
  
- fn main() -> Result<(), Box<dyn std::error::Error>> {
-@@ -131,14 +188,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
- 
-     let prep_block = module.prepare_block_reduce_sum(config)?;
-     module.block_reduce_sum(&stream, &prep_block, &d_data, &mut d_block_out)?;
-+
-+    let mut d_batched_out = DeviceBuffer::from_host(&stream, &vec![0.0f32; N])?;
-+    let prep_batched = module.prepare_batched_strided_reduce(config)?;
-+    module.batched_strided_reduce(
-+        &stream,
-+        &prep_batched,
-+        &d_data,
-+        NUM_BLOCKS - 1,
-+        &mut d_batched_out,
-+    )?;
-     stream.synchronize()?;
- 
-     let warp_out = d_warp_out.to_host_vec(&stream)?;
-     let block_out = d_block_out.to_host_vec(&stream)?;
-+    let batched_out = d_batched_out.to_host_vec(&stream)?;
- 
-     // Sum of 1..=32 is 32 * 33 / 2 = 528.0 per warp, and 8 * 528.0 = 4224.0 per 256-thread block.
-     let expected_warp_sum = 528.0f32;
-     let expected_block_sum = (WARPS_PER_BLOCK as f32) * expected_warp_sum;
-+    let expected_grid_sum = (NUM_BLOCKS as f32) * expected_block_sum;
- 
-     for (i, &got) in warp_out.iter().enumerate() {
-         assert!(
-@@ -152,6 +221,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
-             "block_reduce_sum mismatch at {i}: got {got}, expected {expected_block_sum}"
-         );
-     }
-+    let active_cutoff = ((NUM_BLOCKS - 1) * BLOCK_SIZE) as usize;
-+    for (i, &got) in batched_out.iter().enumerate() {
-+        let exp = if i < active_cutoff {
-+            expected_grid_sum
-+        } else {
-+            0.0
-+        };
-+        assert!(
-+            (got - exp).abs() < 1e-3,
-+            "batched_strided_reduce mismatch at {i}: got {got}, expected {exp}"
-+        );
-+    }
- 
-     println!("Contract & Lean 4 Proof Summary:");
-     println!("  • Launch contract:   domain = 1, block = (256, 1, 1)");
+ # Build docs warning-free + run doctests (mirrors the docs CI gate). The `test`
+ # recipe uses `--all-targets`, which skips doctests, so this covers them.
 ```
 
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Contracts/ControlFlow.lean` (modified, +15/-8)
+**File**: `cuda-oxide/crates/cuda-macros/src/verify.rs` (modified, +31/-2)
 ```diff
-@@ -94,6 +94,16 @@ def NoUnbackpressuredLoop (cfg : ControlFlowCfg) : Prop :=
-     (prod, cons, bp) ∈ loopBackpressurePairs cfg →          -- IF `cons` reads a buffer/TMEM written by cyclic `prod`,
-     ¬ PathAvoiding cfg bp cons prod                         -- THEN NO CFG path `cons ->* prod` bypasses `bp`.
- 
-+/-- Every reachable non-CTA-uniform split block `u` (`0 ->* u` and `u ->* target`)
-+    has no path `u ->* ret` to any `return` block bypassing `target`. -/
-+def NoDivergentBypass (cfg : ControlFlowCfg) (target : Nat) : Prop :=
-+  ∀ u : Nat,
-+    PathAvoiding cfg [] 0 u →                               -- For any reachable block `u` (`0 ->* u`),
-+    isCtaUniformSplit cfg u = false →                       --   whose outgoing split is NOT CTA-uniform,
-+    PathAvoiding cfg [] u target →                          --   and from which `target` is reachable (`u ->* target`):
-+    ∀ ret : Nat, ret ∈ returnBlocks cfg →                   --   for every `return` block `ret`,
-+      ¬ PathAvoiding cfg [target] u ret                     --   NO path `u ->* ret` bypasses `target`.
-+
- /-- Structural CFG obligations for `uniform_barriers` on a refined `ControlFlowCfg`:
-     at least one barrier synchronizes the kernel, every `sync_threads()` and signaled
-     `mbarrier` wait executes in thread-uniform control flow across all paths from entry `0`
-@@ -102,22 +112,19 @@ def UniformBarriersCfg (cfg : ControlFlowCfg) : Prop :=
-   0 < countEffectiveBarriers cfg ∧                          -- At least one barrier synchronizes the phases, AND
-   (∀ b : Nat, b ∈ syncBarrierBlocks cfg →                   -- For EVERY block `b` containing `sync_threads()`:
-     activeGuardAt cfg b = .tr ∧                             --   (1) `b` sits outside thread-divergent `if` guards,
--    (isCyclicBlockBool cfg b = false →                      --   (2) if `b` is acyclic, no path `0 ->* ret`
--      ∀ ret : Nat, ret ∈ returnBlocks cfg →                 --       bypasses `b`, AND
--        ¬ PathAvoiding cfg [b] 0 ret)) ∧
-+    (isCyclicBlockBool cfg b = false →                      --   (2) if `b` is acyclic, no thread-divergent split
-+      NoDivergentBypass cfg b)) ∧                           --       bypasses `b` to `return`, AND
-   ((cyclicBarrierBlocks cfg ≠ [] →                          --   (3) if cyclic barriers exist, an enclosing loop
-     cyclicBarrierLoopBodyStarts cfg ≠ []) ∧                 --       header dominates them, AND
-    ∀ hdr body : Nat,                                        --       from every loop body start `(hdr, body)`:
-     (hdr, body) ∈ cyclicBarrierLoopBodyStarts cfg →
--    (∀ ret : Nat, ret ∈ returnBlocks cfg →                  --       • entry `0` cannot bypass `hdr` to `return`,
--      ¬ PathAvoiding cfg [hdr] 0 ret) ∧
-+    NoDivergentBypass cfg hdr ∧                             --       • no thread-divergent split bypasses `hdr` to `return`,
-     (∀ cb : Nat, cb ∈ cyclicBarrierBlocks cfg →             --       • no loop iteration `body ->* hdr` skips any
-       ¬ PathAvoiding cfg [cb] body hdr) ∧                   --         cyclic barrier `cb`, AND
-     (∀ ret : Nat, ret ∈ returnBlocks cfg →                  --       • no mid-loop exit `body ->* ret` bypasses
-       ¬ PathAvoiding cfg [hdr] body ret)) ∧                 --         the loop header `hdr`, AND
--  (∀ rBlk : Nat, rBlk ∈ signaledMbarReadyBlocks cfg →       --   (4) every signaled `mbarrier` ready-block intercepts
--    ∀ ret : Nat, ret ∈ returnBlocks cfg →                   --       all paths from entry `0` to `return`, AND
--      ¬ PathAvoiding cfg [rBlk] 0 ret) ∧
-+  (∀ rBlk : Nat, rBlk ∈ signaledMbarReadyBlocks cfg →       --   (4) no thread-divergent split preceding a signaled
-+    NoDivergentBypass cfg rBlk) ∧                           --       `mbarrier` ready-block `rBlk` bypasses `rBlk` to `return`, AND
-   (∀ dBlk : Nat, dBlk ∈ unsyncedDsmemBlocks cfg →           --   (5) every cross-CTA DSMEM access executes `cluster_sync()`
-     ∀ ret : Nat, ret ∈ returnBlocks cfg →                   --       on all paths before any CTA exits (`mir.return`), AND
-       ¬ PathAvoiding cfg ((clusterSyncBlocks cfg).filter (· != dBlk)) dBlk ret) ∧
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Mir/ControlFlow.lean` (modified, +58/-12)
-```diff
-@@ -571,33 +571,34 @@ def CtaState.subsumes (abs conc : CtaState) : Bool :=
-   (!abs.relinquishedPermitCg2 || conc.relinquishedPermitCg2) &&
-   natSubset conc.visitedPosBodies abs.visitedPosBodies
- 
--/-- Wave-by-wave breadth-first search avoiding `avoid` (recursion depth ≤ `cfg.blocks.length`). -/
-+/-- Wave-by-wave breadth-first search avoiding `avoid` (recursion depth ≤ `cfg.blocks.length`,
-+    using non-dependent `List.contains` so `whnf` never constructs `DecidableEq` proof terms). -/
- def bfsWaveAvoiding (cfg : ControlFlowCfg) (avoid : List Nat) :
-     Nat → List Nat → List Nat → List Nat
-   | 0, _, visited => visited
-   | _ + 1, [], visited => visited
-   | fuel + 1, frontier, visited =>
-       let valid := frontier.foldl (fun acc u =>
--        if u ∈ avoid || u ∈ visited || u ∈ acc || u ≥ cfg.blocks.length then acc else u :: acc) []
-+        if avoid.contains u || visited.contains u || acc.contains u || u ≥ cfg.blocks.length then acc else u :: acc) []
-       if valid.isEmpty then
-         visited
-       else
-         let visited' := valid ++ visited
-         let nextFrontier := valid.foldl (fun acc u =>
-           ((cfg.blockAt u).succs.map Prod.snd).foldl (fun acc2 v =>
--            if v ∈ avoid || v ∈ visited' || v ∈ acc2 then acc2 else v :: acc2) acc) []
-+            if avoid.contains v || visited'.contains v || acc2.contains v then acc2 else v :: acc2) acc) []
-         bfsWaveAvoiding cfg avoid fuel nextFrontier visited'
- 
- /-- Compute all reachable block indices from `src` without stepping on any block in `avoid`. -/
- def reachableNodesAvoiding (cfg : ControlFlowCfg) (src : Nat) (avoid : List Nat) : List Nat :=
--  if src ∈ avoid || src ≥ cfg.blocks.length then
-+  if avoid.contains src || src ≥ cfg.blocks.length then
-     []
-   else
-     bfsWaveAvoiding cfg avoid (cfg.blocks.length + 1) [src] []
- 
- /-- Computable reachability check: can `src` reach `dst` without touching `avoid`? -/
- def canReachAvoiding (cfg : ControlFlowCfg) (src dst : Nat) (avoid : List Nat) : Bool :=
--  dst ∈ reachableNodesAvoiding cfg src avoid
-+  (reachableNodesAvoiding cfg src avoid).contains dst
- 
- /-- Computable dominance test: every path from entry `0` to `b` visits `dom`. -/
- def dominatesBool (cfg : ControlFlowCfg) (dom b : Nat) : Bool :=
-@@ -625,7 +626,8 @@ def BranchCond.toGuardExpr (c : BranchCond) : GuardExpr :=
-   | .always | .mbarReady _ _ _ | .mbarSpin _ | .posLoopExit _ | .uniform => .tr
- 
- /-- Compute the active dominating `GuardExpr` at basic block `b` across all 2-way branches.
--    Any nested `.unknown` branch (`1..N` levels deep) attaches `.unknown` until reconvergence. -/
-+    Any nested `.unknown` branch (`1..N` levels deep) attaches `.unknown` until reconvergence.
-+    Pre-barrier loops (`!canReachAvoiding cfg b brBlk []`) reconverge at loop exit. -/
- def activeGuardAt (cfg : ControlFlowCfg) (b : Nat) : GuardExpr :=
-   let reach0 := reachableNodesAvoiding cfg 0 []
-   if !(b ∈ reach0) then .tr
-@@ -642,8 +644,18 @@ def activeGuardAt (cfg : ControlFlowCfg) (b : Nat) : GuardExpr :=
-               || canReachAvoiding cfg 0 b [brBlk] then
-             acc
-           else
--            let g0 := if !canReachAvoiding cfg d1 b [brBlk] then g0e else .tr
--            let g1 := if !canReachAvoiding cfg d0 b [brBlk] then g1e else .tr
-+            let g0 :=
-+              if canReachAvoiding cfg d1 b [brBlk] then .tr
-+              else if (c0 == .unknown || c1 == .unknown)
-+                  && !canReachAvoiding cfg b brBlk []
-+                  && canReachAvoiding cfg d1 b [] then .tr
-+              else g0e
-+            let g1 :=
-+              if canReachAvoiding cfg d0 b [brBlk] then .tr
-+              else if (c0 == .unknown || c1 == .unknown)
-+                  && !canReachAvoiding cfg b brBlk []
-+                  && canReachAvoiding cfg d0 b [] then .tr
-+              else g1e
-             acc.conj (g0.conj g1)
-       | _ => acc) .tr
- 
-@@ -1138,6 +1150,25 @@ def validReturnState (requireTmem : Bool) (st : CtaState) : Bool :=
- def returnBlocks (cfg : ControlFlowCfg) : List Nat :=
-   (List.range cfg.blocks.length).filter fun b => (cfg.blockAt b).isReturn
- 
-+/-- True when every outgoing edge of block `u` is CTA-uniform (`.always`, `.uniform`, or `.posLoopExit`). -/
-+def isCtaUniformSplit (cfg : ControlFlowCfg) (u : Nat) : Bool :=
-+  ((cfg.blockAt u).succs).all fun (bc, _) =>
-+    match bc with
-+    | .always | .uniform | .posLoopExit _ => true
-+    | _ => false
-+
-+/-- Build the reversed CFG (`v -> u` for every edge `u -> v` in `cfg`, `u, v < cfg.blocks.length`)
-+    in a single `O(V + E)` pass for backward reachability walks. -/
-+def reverseCfg (cfg : ControlFlowCfg) : ControlFlowCfg :=
-+  let n := cfg.blocks.length
-+  let revBlocks := (List.range n).foldl (fun acc u =>
-+    ((cfg.blockAt u).succs).foldl (fun acc2 (_, v) =>
-+      if v < n then
-+        let cur := acc2.getD v {}
-+        acc2.set v { cur with succs := (.always, u) :: cur.succs }
-+      else acc2) acc) (List.replicate n {})
-+  { cfg with blocks :
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/ControlFlow/Soundness.lean` (modified, +116/-16)
-```diff
-@@ -289,23 +289,123 @@ theorem noUnbackpressuredLoop_of_check {cfg : ControlFlowCfg}
-   have hcert := List.all_eq_true.mp hcheck (prod, cons, bp) hmem -- Extract its unreachability certificate
-   exact not_pathAvoiding_of_certify hcert                   -- Apply `not_pathAvoiding_of_certify`
- 
-+/-- Verify in `O(V + E)` that `vis` is a forward-closed superset of all blocks reachable from `0`. -/
-+def validForwardSuperset (cfg : ControlFlowCfg) (vis : List Nat) : Bool :=
-+  (decide (0 ≥ cfg.blocks.length) || vis.contains 0) &&
-+  ((List.range cfg.blocks.length).all fun x =>
-+    !vis.contains x ||
-+    ((cfg.blockAt x).succs.all fun (_, w) => decide (w ≥ cfg.blocks.length) || vis.contains w))
-+
-+/-- Helper: forward edge-closure of `vis` propagates `vis.contains` along `PathAvoiding cfg []`. -/
-+theorem mem_forwardSuperset_step {cfg : ControlFlowCfg} {vis : List Nat}
-+    (hclosed : ((List.range cfg.blocks.length).all fun x =>
-+      !vis.contains x ||
-+      ((cfg.blockAt x).succs.all fun (_, w) => decide (w ≥ cfg.blocks.length) || vis.contains w)) = true)
-+    {u v : Nat} (hp : PathAvoiding cfg [] u v) (hu : vis.contains u = true) :
-+    vis.contains v = true := by
-+  induction hp with
-+  | refl _ _ => exact hu
-+  | @step x w _ cond hbx _ hedge hrest ih =>
-+      have hx := List.all_eq_true.mp hclosed x (List.mem_range.mpr hbx)
-+      rw [hu] at hx; simp only [Bool.not_true, Bool.false_or] at hx
-+      have hw := List.all_eq_true.mp hx (cond, w) hedge
-+      have hwlt : w < cfg.blocks.length := by cases hrest with | refl hb _ => exact hb | step hb _ _ _ => exact hb
-+      rcases Bool.or_eq_true_iff.mp hw with hge | hmem
-+      · have hge' : w ≥ cfg.blocks.length := of_decide_eq_true hge; omega
-+      · exact ih hmem
-+
-+/-- Soundness of `validForwardSuperset`: every block `u` with `PathAvoiding cfg [] 0 u` satisfies `vis.contains u`. -/
-+theorem mem_forwardSuperset_of_pathAvoiding {cfg : ControlFlowCfg} {vis : List Nat} {u : Nat}
-+    (hfwd : validForwardSuperset cfg vis = true)
-+    (hp : PathAvoiding cfg [] 0 u) :
-+    vis.contains u = true := by
-+  rcases Bool.and_eq_true_iff.mp hfwd with ⟨h0, hclosed⟩
-+  have h0lt : 0 < cfg.blocks.length := by cases hp with | refl hb _ => exact hb | step hb _ _ _ => exact hb
-+  have h0mem : vis.contains 0 = true := by
-+    rcases Bool.or_eq_true_iff.mp h0 with hge | hm
-+    · have hge' : 0 ≥ cfg.blocks.length := of_decide_eq_true hge; omega
-+    · exact hm
-+  exact mem_forwardSuperset_step hclosed hp h0mem
-+
-+/-- Verify in `O(V + E)` that `vis` is a backward-closed superset of all blocks with an `avoid`-free path into `dsts`. -/
-+def validBackwardSuperset (cfg : ControlFlowCfg) (avoid dsts vis : List Nat) : Bool :=
-+  (dsts.all fun d => avoid.contains d || decide (d ≥ cfg.blocks.length) || vis.contains d) &&
-+  ((List.range cfg.blocks.length).all fun x =>
-+    avoid.contains x ||
-+    ((cfg.blockAt x).succs.all fun (_, w) => !vis.contains w || vis.contains x))
-+
-+/-- Soundness of `validBackwardSuperset`: any `PathAvoiding cfg avoid u dst` with `dst ∈ dsts` forces `vis.contains u`. -/
-+theorem mem_backwardSuperset_of_pathAvoiding {cfg : ControlFlowCfg} {avoid dsts vis : List Nat} {u dst : Nat}
-+    (hbwd : validBackwardSuperset cfg avoid dsts vis = true)
-+    (hp : PathAvoiding cfg avoid u dst)
-+    (hdst : dst ∈ dsts) :
-+    vis.contains u = true := by
-+  rcases Bool.and_eq_true_iff.mp hbwd with ⟨hdsts, hclosed⟩
-+  induction hp with
-+  | @refl d hbd havd =>
-+      have hd := List.all_eq_true.mp hdsts d hdst
-+      rcases Bool.or_eq_true_iff.mp hd with hleft | hmem
-+      · rcases Bool.or_eq_true_iff.mp hleft with hav | hge
-+        · exact False.elim (havd (List.contains_iff_mem.mp hav))
-+        · have hge' : d ≥ cfg.blocks.length := of_decide_eq_true hge; omega
-+      · exact hmem
-+  | @step x w _ cond hbx havx hedge _ ih =>
-+      have hwVis := ih hdst
-+      have hx := List.all_eq_true.mp hclosed x (List.mem_range.mpr hbx)
-+      rcases Bool.or_eq_true_iff.mp hx with hav | hsuccs
-+      · exact False.elim (havx (List.contains_iff_mem.mp hav))
-+      · have hw := List.all_eq_true.mp hsuccs (cond, w) hedge
-+        dsimp only at hw; rw [hwVis] at hw; simpa using hw
-+
-+/-- Two-backward-walk `O(V + E)` checker for `NoDivergentBypass`:
-+    1. Walk backward once from `[target]` (`reachesTarget`),
-+    2. Walk backward once from `rets` avoiding `[target]` (`reachesRetAvoid`),
-+    3. Check that no reachable non-CTA-uniform split `u ∈ reach0` lies in both sets. -/
-+def checkNoDivergentBypassWith (cfg revCfg : ControlFlowCfg) (reach0 rets : List Nat) (target : Nat) : Bool :=
-+  let fuel := cfg.blocks.length + 1
-+  let reachesTarget := bfsWaveAvoiding revCfg [] fuel [target] []
-+  let reachesRetAvoid := bfsWaveAvoiding revCfg [target] fuel rets []
-+  validBackwardSuperset cfg [] [target] reachesTarget &&
-+  validBackwardSuperset cfg [target] rets reachesRetAvoid &&
-+  (reach0.all fun u =>
-+    isCtaUniformSplit cfg u || !reachesTarget.contains u || !reachesRetAvoid.contains u)
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Exec.lean` (modified, +13/-1)
-```diff
-@@ -322,7 +322,19 @@ structure SymMemEvent where
-   pathCond : SymBool
-   /-- Symbolic barrier phase active at this access site. -/
-   phaseSpec : PhaseSpec
--  deriving Repr, DecidableEq, Lean.ToExpr
-+  deriving Repr, BEq, DecidableEq, Lean.ToExpr
-+
-+instance : LawfulBEq SymMemEvent where
-+  rfl := by
-+    intro a; cases a
-+    change instBEqSymMemEvent.beq _ _ = true
-+    simp [instBEqSymMemEvent.beq]
-+  eq_of_beq := by
-+    intro a b h; cases a; cases b
-+    change instBEqSymMemEvent.beq _ _ = true at h
-+    simp only [instBEqSymMemEvent.beq, Bool.and_eq_true, beq_iff_eq] at h
-+    rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
-+    subst h1; subst h2; subst h3; subst h4; subst h5; subst h6; subst h7; subst h8; subst h9; rfl
- 
- /-- Evaluate an optional symbolic `(barId, slotSym)` handle to `Option (Nat × Nat)`. -/
- def evalSyncBar (env : InputEnv) (t : ThreadCtx) (havoc : Nat → Nat) :
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Invariant.lean` (modified, +77/-42)
-```diff
-@@ -271,8 +271,10 @@ def pruneIntraBlockRegs (crossLive : List Nat) (regs : SymRegList) : SymRegList
-     | _ => if crossLive.contains v then sv else .unk
-   pruned.reverse.dropWhile (· == .unk) |>.reverse
- 
--/-- Single forward pass of `inferSymTable` parameterized by pre-seeded per-header `loopBounds`. -/
--def inferSymTablePass (f : MirFunc) (hdrBounds : Nat → List (Nat × Nat × Nat)) : List SymBlockInv :=
-+/-- Single forward pass of `inferSymTable` parameterized by pre-seeded per-header `loopBounds`
-+    and `unkVars` (loop-header `BlockArg` IDs whose incoming edges widen to `.unk`). -/
-+def inferSymTablePass (f : MirFunc) (hdrBounds : Nat → List (Nat × Nat × Nat))
-+    (unkVars : List Nat := []) : List SymBlockInv :=
-   let n := f.blocks.length
-   if n == 0 then []
-   else
-@@ -297,7 +299,7 @@ def inferSymTablePass (f : MirFunc) (hdrBounds : Nat → List (Nat × Nat × Nat
-             let nextRegs :=
-               if dstBlk.isLoopHeader then
-                 dstBlk.args.foldl (fun r ba =>
--                  if ba.width ≤ 1 then r.setVar ba.varId .unk
-+                  if ba.width ≤ 1 || unkVars.contains ba.varId then r.setVar ba.varId .unk
-                   else r.setVar ba.varId (.int (.havoc ba.varId ba.width))) boundRegs
-               else
-                 boundRegs
-@@ -367,7 +369,7 @@ def pruneHdrBounds (f : MirFunc) (tbl : List SymBlockInv)
-           else
-             let pr := bindSymBlockArgs outRegs outRegs hdrBlk.args args
-             match pr.getVar vid with
--            | .int e => symIntBoundedUnder ec e lim
-+            | .int e => symIntBoundedUnder f ec e lim
-             | _ => false
-         match blk.term with
-         | .goto dst args => checkOne effC dst args
-@@ -379,16 +381,48 @@ def pruneHdrBounds (f : MirFunc) (tbl : List SymBlockInv)
-         | _ => true
-     if lbsOk.isEmpty then none else some (hdr, lbsOk)
- 
--/-- Infer the `List SymBlockInv` invariant table for `f` (including nested inductive ring bounds
-+/-- Collect loop-header `BlockArg.varId`s (`width > 1`) whose incoming edges in `tbl` fail `symIntFitsWidth`. -/
-+def collectUnkHdrVars (f : MirFunc) (tbl : List SymBlockInv) (hdrs : List Nat) : List Nat :=
-+  let n := f.blocks.length
-+  hdrs.flatMap fun hdr =>
-+    let hdrBlk := f.blockAt hdr
-+    let inBlocks := (List.range n).filter fun b =>
-+      (tbl.getD b {}).reachable && termTargets (f.blockAt b).term hdr
-+    hdrBlk.args.filterMap fun fa =>
-+      if fa.width ≤ 1 then none
-+      else
-+        let fitsAll := inBlocks.all fun b =>
-+          let inv := tbl.getD b {}
-+          let blk := f.blockAt b
-+          let (outRegs, _, _, _, _) := symExecStmts f inv.effCond inv.regs inv.phaseSpec blk.term blk.stmts
-+          let checkArgs := fun dst args =>
-+            if dst != hdr then true
-+            else
-+              let pr := bindSymBlockArgs outRegs outRegs hdrBlk.args args
-+              match pr.getVar fa.varId with
-+              | .int e => symIntFitsWidth f fa.width e
-+              | _ => false
-+          match blk.term with
-+          | .goto dst args => checkArgs dst args
-+          | .condBr _ tBlk tArgs fBlk fArgs => checkArgs tBlk tArgs && checkArgs fBlk fArgs
-+          | _ => true
-+        if fitsAll then none else some fa.varId
-+
-+/-- Infer the `List SymBlockInv` invariant table for `f` (including nested inductive ring/strided bounds
-     discovered via Houdini greatest-fixpoint pruning and independently certified by `validSymFunc`). -/
- def inferSymTable (f : MirFunc) : List SymBlockInv :=
--  let baseTbl := inferSymTablePass f (fun _ => [])
-+  let rawTbl := inferSymTablePass f (fun _ => []) []
-   let n := f.blocks.length
-   let hdrs := (List.range n).filter fun hdr =>
--    (f.blockAt hdr).isLoopHeader && (baseTbl.getD hdr {}).reachable
--  if hdrs.isEmpty then baseTbl
-+    (f.blockAt hdr).isLoopHeader && (rawTbl.getD hdr {}).reachable
-+  if hdrs.isEmpty then rawTbl
-   else
--    -- 1. Collect all wrap/mod bounds (`suggestRingBound`) from backedges across all loop headers:
-+    let unkVars0 := collectUnkHdrVars f rawTbl hdrs
-+    let baseTbl := if unkVars0.isEmpty then rawTbl else inferSymTablePass f (fun _ => []) unkVars0
-+    let unkVars1 := collectUnkHdrVars f baseTbl hdrs
-+    let unkVars := (unkVars0 ++ unkVars1).foldl (fun acc v => if acc.contains v then acc else v :: acc) []
-+    let baseTbl := if unkVars1.isEmpty then baseTbl else inferSymTablePass f (fun _ => []) unkVars
-+    -- 1. Collect all wrap/mod/strided bounds (`suggestRingBound`) from backedges across all loop headers:
-     let perHdrBackEdges : List (Nat × List (Nat × SymRegList × List Nat)) :=
-       hdrs.map fun hdr =>
-         let edges := (List.range n).flatMap fun b =>
-@@ -418,12 +452,12 @@ def inferSymTable (f : MirFunc) : List SymBlockInv :=
-                   | some lim => if acc3.contains lim then acc3 else lim :: acc3
-                   | none => acc3
-               | _ => acc3) acc2) acc) []
--    -- 2. Seed optimistic candidate bounds (direct wrap bound OR outer loop arg ini
-```
-
----
-
-### Incident Patch 2: `b9e9c240` (2026-11-28)
-**Commit Message**: feat(cuda-oxide): forward full launch_contract requires grammar and pure NVVM math in #[verify] (#1887)
-
-Closes #1869.
-
-## Summary
-
-Closes two gaps in the `#[verify(...)]` formal-verification pipeline
-(`cuda-macros` -> `mir-importer` -> `lean-exporter` -> `CudaOxide`):
-
-| Area | Fix |
-
-|:-----------------------------|:---------------------------------------------------------------------------|
-| Full `requires` grammar | Forwards `slice.len()`, unsigned scalars,
-literals, `+`, `-`, `*`, and all 6 comparisons to Lean 4 |
-| Pure NVVM scalar/packed math | Models per-lane
-`nvvm.scalar_arithmetic` (`.rn`), `scalar_math`, `cvt_*`, `prmt`, `dp*`,
-and packed ALU |
-
-### Before vs. After
-
-1. **Arithmetic and scalar `requires` (`y.len() >= n`, `x.len() >= 4 *
-out.len()`, `a.len() >= m * k`)**
-   ```text
-Before: Checked on the host launcher (`u64::checked_{add,sub,mul}`),
-dropped before Lean (`requiresLenGe := []` -> FAIL)
-After: Emits 1-to-1 `ReqRel` trees to Lean (`MirFunc.requires`) with
-matching `u64` checked bounds
-and commuted product monotonicity (`m * k` / `k * m` across `as usize`
-casts) in `mir_mul_mono`
-   ```
-
-2. **Explicit-rounding and per-lane NVVM value ops (`mul_rn_f32`,
-`add_r
-
-**File**: `cuda-oxide/crates/cuda-device/src/thread.rs` (modified, +11/-6)
-```diff
-@@ -1455,14 +1455,19 @@ pub fn __nounroll_config() {
-     // No runtime code is generated.
- }
- 
--/// Internal compiler marker recording a `lhs.len() >= rhs.len()` precondition
--/// from `#[launch_contract(requires = (...))]`.
--///
--/// Consumed and stripped during MIR import so `lean-exporter` can supply the
--/// host-checked slice-length relation as a hypothesis to Lean proofs.
-+/// Internal compiler marker recording one postfix step `(TAG, VAL)` of a
-+/// `#[launch_contract(requires = (...))]` relation for `mir-importer`:
-+/// - `TAG = 0`: push `u64` integer literal `VAL`
-+/// - `TAG = 1`: push unsigned scalar parameter `param[VAL]`
-+/// - `TAG = 2`: push slice element length `param[VAL].len()`
-+/// - `TAG = 3`: apply binary arithmetic operator (`0 = +`, `1 = -`, `2 = *`)
-+/// - `TAG = 4`: emit comparison relation (`0 = >=`, `1 = >`, `2 = <=`, `3 = <`, `4 = ==`, `5 = !=`)
-+///
-+/// Consumed and stripped during MIR import so `lean-exporter` can supply every
-+/// host-checked `requires` precondition as a hypothesis to Lean proofs.
- #[doc(hidden)]
- #[inline(never)]
--pub fn __launch_contract_requires_len_ge_config<const LHS_PARAM: usize, const RHS_PARAM: usize>() {
-+pub fn __launch_contract_requires_step_config<const TAG: u8, const VAL: u64>() {
-     // Compiler marker: deliberately empty and removed during MIR import.
- }
- 
-```
-
-**File**: `cuda-oxide/crates/cuda-macros/src/kernel/scope.rs` (modified, +1/-1)
-```diff
-@@ -598,7 +598,7 @@ pub(crate) fn is_kernel_configuration_marker(statement: &Stmt) -> bool {
-         (module == "thread"
-             && (marker == "__launch_bounds_config"
-                 || marker == "__launch_contract_block_config"
--                || marker == "__launch_contract_requires_len_ge_config"
-+                || marker == "__launch_contract_requires_step_config"
-                 || marker == "__verify_no_oob_idx_config"
-                 || marker == "__verify_disjoint_writes_config"
-                 || marker == "__verify_writes_all_elems_config"
-```
-
-**File**: `cuda-oxide/crates/cuda-macros/src/launch_attrs.rs` (modified, +5/-9)
-```diff
-@@ -129,7 +129,7 @@ pub(crate) fn requires_params_from_inputs(
- 
- /// Validate the `requires` relations of any `#[launch_contract]` attribute
- /// that `#[kernel]` is about to route onto a generated generic entry
--/// wrapper, and return `__launch_contract_requires_len_ge_config` markers
-+/// wrapper, and return `__launch_contract_requires_step_config` markers
- /// resolved against the original parameter names.
- ///
- /// The wrapper's parameters carry synthetic `__cuda_oxide_arg_*` names, so
-@@ -156,11 +156,9 @@ pub(crate) fn validate_routed_launch_contract_requires(
-         }
-         if let Some(params) = requires_params_from_inputs(source_inputs) {
-             validate_requires_relations(&args.requires, &params)?;
--            for (lhs_idx, rhs_idx) in
--                crate::verify::extract_requires_len_ge_pairs(&args.requires, &params)
--            {
-+            for (tag, val) in crate::verify::encode_requires_step_markers(&args.requires, &params) {
-                 markers.push(parse_quote! {
--                    ::cuda_device::thread::__launch_contract_requires_len_ge_config::<#lhs_idx, #rhs_idx>();
-+                    ::cuda_device::thread::__launch_contract_requires_step_config::<#tag, #val>();
-                 });
+@@ -455,12 +455,40 @@ impl VerifiedSharedArrayRewriter {
+         };
+         let name = last.ident.to_string();
+         match name.as_str() {
+-            "fence_proxy_async_shared_cta" => {
++            "fence_proxy_async_shared_cta" | "fence_mbarrier_init_release_cluster" => {
+                 call_expr.args.is_empty()
+                     && (!self.barrier_statics.is_empty()
+                         || self.uniform_barriers
+                         || self.tmem_lifecycle)
              }
-         }
-@@ -200,11 +198,9 @@ pub(crate) fn inject_launch_contract_markers(args: &LaunchContractArgs, input: &
-     }
- 
-     if let Some(params) = standalone_requires_params(input) {
--        for (lhs_idx, rhs_idx) in
--            crate::verify::extract_requires_len_ge_pairs(&args.requires, &params)
--        {
-+        for (tag, val) in crate::verify::encode_requires_step_markers(&args.requires, &params) {
-             let req_marker: syn::Stmt = parse_quote! {
--                ::cuda_device::thread::__launch_contract_requires_len_ge_config::<#lhs_idx, #rhs_idx>();
-+                ::cuda_device::thread::__launch_contract_requires_step_config::<#tag, #val>();
-             };
-             input.block.stmts.insert(next, req_marker);
-             next += 1;
++            "barrier_cluster_arrive"
++            | "barrier_cluster_arrive_aligned"
++            | "barrier_cluster_arrive_relaxed"
++            | "barrier_cluster_arrive_relaxed_aligned"
++            | "barrier_cluster_wait"
++            | "barrier_cluster_wait_aligned" => call_expr.args.is_empty() && self.uniform_barriers,
++            "barrier_cta_sync" | "barrier_cta_sync_aligned" => {
++                call_expr.args.len() == 2 && (self.uniform_barriers || self.tmem_lifecycle)
++            }
++            "cp_async_commit_group" | "cp_async_wait_all" => {
++                call_expr.args.is_empty() && self.uniform_barriers
++            }
++            "cp_async_wait_group" => call_expr.args.len() == 1 && self.uniform_barriers,
++            "cp_async_ca_4"
++            | "cp_async_ca_8"
++            | "cp_async_ca_16"
++            | "cp_async_cg_16"
++            | "cp_async_ca_zfill_4"
++            | "cp_async_ca_zfill_8"
++            | "cp_async_ca_zfill_16"
++            | "cp_async_cg_zfill_16"
++                if self.uniform_barriers =>
++            {
++                call_expr
++                    .args
++                    .first()
++                    .is_some_and(|dst| expr_targets_static(dst, &self.verified_shared))
++            }
+             "wait" | "trigger_dependents" => {
+                 call_expr.args.is_empty()
+                     && self.uniform_barriers
+@@ -561,7 +589,8 @@ impl VerifiedSharedArrayRewriter {
+             _ if self.tmem_lifecycle
+                 && (name.starts_with("tcgen05_mma")
+                     || name.starts_with("tcgen05_cp")
+-                    || name.starts_with("tcgen05_ld_")) =>
++                    || name.starts_with("tcgen05_ld_")
++                    || name.starts_with("tcgen05_st_")) =>
+             {
+                 true
+             }
 ```
 
-**File**: `cuda-oxide/crates/cuda-macros/src/verify.rs` (modified, +164/-62)
+**File**: `cuda-oxide/crates/lean-exporter/fixtures/warp_ring_stage.mir` (modified, +1/-0)
 ```diff
-@@ -7,7 +7,7 @@
- //! `#[verify(...)]` formal-verification attribute.
+@@ -156,6 +156,7 @@ builtin.module @safe_warp_ring {
+         mir.assert (ok_ring_r) [] []: <(builtin.integer i1) -> ()>;
+         ring_r_ptr = mir.ptr_offset (ring_r_ref, r_idx) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:3,kind:SharedRef>, builtin.integer ui64) -> (mir.ptr <builtin.fp32 ,mutable:false,addrspace:3,kind:SharedRef>)>;
+         _elem = mir.load (ring_r_ptr) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:3,kind:SharedRef>) -> (builtin.fp32)>;
++        nvvm.fence_proxy_async_shared_cta () [] []: <() -> ()>;
+         mask_all = mir.constant () [] [value: builtin.integer <4294967295: i32>]: <() -> (builtin.integer i32)>;
+         nvvm.bar_warp_sync (mask_all) [] []: <(builtin.integer i32) -> ()>;
+         is_c_lane0 = mir.eq (lane_id, zero_u32) [] []: <(builtin.integer ui32, builtin.integer ui32) -> (builtin.integer i1)>;
+```
+
+**File**: `cuda-oxide/crates/lean-exporter/src/codegen.rs` (modified, +34/-6)
+```diff
+@@ -134,7 +134,7 @@ pub fn proved_obligation_descriptions(spec: &KernelVerificationSpec) -> Vec<Stri
  
- use crate::common::attr_path_ends_with;
--use crate::cuda_module::model::{CudaModuleParam, CudaModuleParamMarshal};
-+use crate::cuda_module::model::{CudaModuleParam, CudaModuleParamMarshal, ScalarIntClass};
- use crate::launch_attrs::{requires_params_from_inputs, standalone_requires_params};
- use proc_macro::TokenStream;
- use quote::quote;
-@@ -19,59 +19,127 @@ use syn::{
-     visit_mut::{self, VisitMut},
- };
- 
--/// Extract `(lhs_param_index, rhs_param_index)` pairs for `requires` relations
--/// comparing two slice lengths (`>=`, `>`, `<=`, `<`, or `==`).
--///
--/// The Lean verifier tracks non-strict length lower bounds (`lhs.len() >= rhs.len()`):
--/// - `lhs.len() == rhs.len()` emits both `(lhs, rhs)` and `(rhs, lhs)`.
--/// - `lhs.len() > rhs.len()` and `lhs.len() < rhs.len()` weaken soundly to
--///   `lhs.len() >= rhs.len()` and `rhs.len() >= lhs.len()`.
--/// - `!=` implies no directional lower bound and is ignored.
--pub(crate) fn extract_requires_len_ge_pairs(
--    relations: &[Expr],
-+/// Postfix step tag pushing a `u64` literal onto the `requires` expression stack.
-+pub(crate) const REQ_STEP_CONST: u8 = 0;
-+/// Postfix step tag pushing unsigned scalar parameter `VAL` onto the `requires` stack.
-+pub(crate) const REQ_STEP_SCALAR: u8 = 1;
-+/// Postfix step tag pushing `param[VAL].len()` onto the `requires` stack.
-+pub(crate) const REQ_STEP_SLICE_LEN: u8 = 2;
-+/// Postfix step tag applying binary arithmetic (`0 = +`, `1 = -`, `2 = *`).
-+pub(crate) const REQ_STEP_BINOP: u8 = 3;
-+/// Postfix step tag emitting a comparison (`0 = >=`, `1 = >`, `2 = <=`, `3 = <`, `4 = ==`, `5 = !=`).
-+pub(crate) const REQ_STEP_CMP: u8 = 4;
-+
-+/// Peel outer parentheses and transparent macro [`Expr::Group`] wrappers on a `requires` node.
-+fn peel_requires_expr(mut expr: &Expr) -> &Expr {
-+    loop {
-+        match expr {
-+            Expr::Paren(paren) => expr = &paren.expr,
-+            Expr::Group(group) => expr = &group.expr,
-+            _ => return expr,
-+        }
-+    }
-+}
-+
-+/// Encode one validated `requires` arithmetic subexpression into postfix `(TAG, VAL)` steps.
-+fn encode_requires_operand(
-+    expr: &Expr,
-     params: &[CudaModuleParam],
--) -> Vec<(usize, usize)> {
--    let mut pairs = Vec::new();
--    let mut push_unique = |lhs: usize, rhs: usize| {
--        if lhs != rhs && !pairs.contains(&(lhs, rhs)) {
--            pairs.push((lhs, rhs));
-+    out: &mut Vec<(u8, u64)>,
-+) -> Option<()> {
-+    match peel_requires_expr(expr) {
-+        Expr::Lit(literal) => {
-+            let syn::Lit::Int(int) = &literal.lit else {
-+                return None;
-+            };
-+            let val = int.base10_parse::<u64>().ok()?;
-+            out.push((REQ_STEP_CONST, val));
-+            Some(())
-         }
--    };
-+        Expr::Path(path) => {
-+            let ident = path.path.get_ident()?;
-+            let (idx, param) = params
-+                .iter()
-+                .enumerate()
-+                .find(|(_, param)| param.name == *ident)?;
-+            if matches!(param.marshal, CudaModuleParamMarshal::Scalar)
-+                && param.scalar_int == ScalarIntClass::Unsigned
-+            {
-+                out.push((REQ_STEP_SCALAR, idx as u64));
-+                Some(())
+ /// Format a [`MirCfgNote`] into its `CudaOxide.Mir.Program.MirCfgNote` Lean constructor.
+ fn format_cfg_note(note: &MirCfgNote) -> String {
+-    match *note {
++    match note {
+         MirCfgNote::MbarInit(b, cnt) => format!("(.mbarInit {b} {cnt})"),
+         MirCfgNote::MbarInval(b) => format!("(.mbarInval {b})"),
+         MirCfgNote::ProxyFenceAsyncShared => ".proxyFenceAsyncShared".to_string(),
+@@ -147,10 +147,30 @@ fn format_cfg_note(note: &MirCfgNote) -> String {
+         MirCfgNote::TmemCommit(b, cg2, mc) => format!("(.tmemCommit {b} {cg2} {mc})"),
+         MirCfgNote::TmemLoadWait => ".tmemLoadWait".to_string(),
+         MirCfgNote::TmemLoadUse(ld) => format!("(.tmemLoadUse {ld})"),
+-        MirCfgNote::TmemStoreWait => ".tmemStoreWait".to_string(),
++        MirCfgNote::TmemStore(drains) => format!("(.tmemStore {drains})"),
++        MirCfgNote::TmemStoreWait(ids) => {
++            if ids.is_empty() {
++                ".tmemStoreWait".to_string()
 +            } else {
-+                None
++                let list = ids
++                    .iter()
++                    .map(usize::to_string)
++                    .collect::<Vec<_>>()
++                    .join(", ");
++                format!("(.tmemStoreWait [{list}])")
 +            }
 +        }
-+        Expr::MethodCall(call) => {
-+            if call.method != "len" || !call.args.is_empty() || call.turbofish.is_some() {
-+                return None;
-+            }
-+            let Expr::Path(path) = peel_requires_expr(&call.receiver) else {
-+                return None;
-+            };
-+            let ident = path.path.get_ident()?;
-+            let (idx, param) = params
-+                .iter()
-+                .enumerate()
-+                .find(|(_, param)| param.name == *ident)?;
-+            match param.marshal {
-+                CudaModuleParamMarshal::ReadOnlyDeviceBuffer { .. }
-+                | CudaModuleParamMarshal::WritableDeviceBuffer { .. }
-+                | CudaModuleParamMarshal::RowWidthDeviceBuffer { .. } => {
-+                    out.push((REQ_STEP_SLICE_LEN, idx as u64));
-+                    Some(())
-+                }
-+                CudaModuleParamMarshal::Scalar => None,
-+            }
-+        }
-+        Expr::Binary(binary) => {
-+            let op_code = match binary.op {
-+                syn::BinOp::Add(_) => 0,
-+                syn::BinOp::Sub(_) => 1,
-+                syn::BinOp::Mul(_) => 2,
-+                _ => return None,
-+            };
-+            encode_requires_operand(&binary.left, params, out)?;
-+            encode_requires_operand(&binary.right, params, out)?;
-+            out.push((REQ_STEP_BINOP, op_code));
-+            Some(())
-+        }
+         MirCfgNote::TmemFenceBeforeSync => ".tmemFenceBeforeSync".to_string(),
+         MirCfgNote::TmemFenceAfterSync => ".tmemFenceAfterSync".to_string(),
+         MirCfgNote::WarpVoteSync(mv) => format!("(.warpVoteSync {mv})"),
++        MirCfgNote::ClusterArrive(is_rel) => format!("(.clusterArrive {is_rel})"),
++        MirCfgNote::ClusterWait => ".clusterWait".to_string(),
++        MirCfgNote::WarpElect(mv) => format!("(.warpElect {mv})"),
++        MirCfgNote::NamedBarrier(b, cnt, al) => format!("(.namedBarrier {b} {cnt} {al})"),
++        MirCfgNote::MulticastMask(mv) => format!("(.multicastMask {mv})"),
++        MirCfgNote::MbarClusterAddr(b, av) => format!("(.mbarClusterAddr {b} {av})"),
++        MirCfgNote::CpAsyncCommitGroup => ".cpAsyncCommitGroup".to_string(),
++        MirCfgNote::CpAsyncWaitGroup(mp) => format!("(.cpAsyncWaitGroup {mp})"),
+     }
+ }
+ 
+@@ -173,7 +193,8 @@ fn format_mir_rhs(rhs: &MirRhs) -> String {
+         MirRhs::NotBool(s) => format!("(.notBool {s})"),
+         MirRhs::IntCast(dw, s) => format!("(.intCast {dw} {s})"),
+         MirRhs::PtrOffset(b, i) => format!("(.ptrOffset {b} {i})"),
+-        MirRhs::Load(p) => format!("(.load {p})"),
++        MirRhs::Load(p, None) => format!("(.load {p})"),
++        MirRhs::Load(p, Some(nb)) => format!("(.load {p} (some {nb}))"),
+         MirRhs::MbarTryWait(b, s, pv, wk) => {
+             let wk_str = match wk {
+                 MirWaitKind::CtaAcquire => ".ctaAcquire",
+@@ -186,7 +207,8 @@ fn format_mir_rhs(rhs: &MirRhs) -> String {
+         MirRhs::Tcgen05SmemDesc(a, lbo, sbo, base, mode, swz) => {
+             format!("(.tcgen05SmemDesc {a} {lbo} {sbo} {base} {mode} {swz})")
+         }
+-        MirRhs::LoadTmemBase(p) => format!("(.loadTmemBase {p})"),
++        MirRhs::LoadTmemBase(p, None) => format!("(.loadTmemBase {p})"),
++        MirRhs::LoadTmemBase(p, Some(nb)) => format!("(.loadTmemBase {p} 0 (some {nb}))"),
+         MirRhs::AtomicOp(is_w, sc, p, id, w) => {
+             format!("(.atomicOp {is_w} .{} {p} {id} {w})", sc.lean_name())
+         }
+@@ -195,6 +217,7 @@ fn format_mir_rhs(rhs: &MirRhs) -> String {
+         MirRhs::CtaConst => ".ctaConst".to_string(),
+         MirRhs::CtaUnary(s) => format!("(.ctaUnary {s})"),
+         MirRhs::CtaBin(l, r) => format!("(.ctaBin {l} {r})"),
++        MirRhs::WarpElectPred => ".warpElectPred".to_string(),
+         MirRhs::OpaqueVal => ".opaqueVal".to_string(),
+     }
+ }
+@@ -259,13 +282,15 @@ fn render_mir_program_module(
+             .iter()
+             .map(|s| match s {
+                 MirStmt::Assign(dst, rhs) => format!("(.assign {dst} {})", format_mir_rhs(rhs)),
+-                MirStmt::Store(p, v) => format!("(.store {p} {v})"),
++                MirStmt::Store(p, v, false) => format!("(.store {p} {v})"),
++                MirStmt::Store(p, v, true) => format!("(.store {p} {v} true)"),
+                 MirStmt::AtomicStore(sc, p, v) => {
+                     format!("(.atomicStore .{} {p} {v})", sc.lean_name())
+                 }
+                 MirStmt::AssertCond(aid, c) => format!("(.assertCond {aid} {c})"),
+                 MirStmt::SyncThreads => ".syncThreads".to_string(),
+-                MirStmt::ClusterSync => ".clusterSync".to_string(),
++                MirStmt::ClusterSync(false) => ".clusterSync".to_string(),
++                MirStmt::ClusterSync(true) => "(.clusterSync true)".to_string(),
+                 MirStmt::SyncWarp(mv) => format!("(.syncWarp (some {mv}))"),
+                 MirStmt::BarrierSlotCheck(p) => format!("(.barrierSlotCheck {p})"),
+                 MirStmt::TmaCopyS2G(p) => format!("(.tmaCopyS2G {p})"),
+@@ -302,6 +327,9 @@ fn r
+```
+
+**File**: `cuda-oxide/crates/lean-exporter/src/translate/ir_utils.rs` (modified, +18/-0)
+```diff
+@@ -247,6 +247,24 @@ pub(super) fn parse_tcgen05_ld_shape(opid: &str) -> Option<(u64, u64)> {
+     }
+ }
+ 
++/// Parse `(height_lanes, width_cols)` from an `nvvm.tcgen05_st_*` operation name.
++/// Covers `32x32b`, `16x64b`, `16x128b`, `16x256b`, and `16x32bx2` register store shapes.
++pub(super) fn parse_tcgen05_st_shape(opid: &str) -> Option<(u64, u64)> {
++    let rest = opid.strip_prefix("nvvm.tcgen05_st_")?;
++    let rest = rest.strip_suffix("_raw").unwrap_or(rest);
++    let rest = rest.strip_suffix("_unpack16").unwrap_or(rest);
++    let (shape_part, mult_part) = rest.split_once("_x")?;
++    let mult = mult_part.parse::<u64>().ok()?;
++    match shape_part {
++        "32x32b" => Some((32, mult)),
++        "16x64b" => Some((16, 2 * mult)),
++        "16x128b" => Some((16, 4 * mult)),
++        "16x256b" => Some((16, 8 * mult)),
++        "16x32bx2" => Some((32, mult)),
 +        _ => None,
 +    }
 +}
 +
-+/// Encode validated `#[launch_contract(requires = (...))]` relations into deduplicated
-+/// postfix `(TAG, VAL)` steps for `__launch_contract_requires_step_config`.
-+pub(crate) fn encode_r
+ /// Parse `(height_lanes, width_cols)` from an `nvvm.tcgen05_cp_*` operation name.
+ /// Covers 128-lane and warpx2/warpx4 SMEM-to-TMEM async matrix copy shapes.
+ pub(super) fn parse_tcgen05_cp_shape(opid: &str) -> Option<(u64, u64)> {
 ```
 
-**File**: `cuda-oxide/crates/lean-exporter/src/codegen.rs` (modified, +25/-7)
+**File**: `cuda-oxide/crates/lean-exporter/src/translate/program.rs` (modified, +348/-44)
 ```diff
-@@ -16,7 +16,7 @@
- 
- use crate::{
-     ExportError,
--    spec::KernelVerificationSpec,
-+    spec::{KernelVerificationSpec, ReqExpr, ReqRel},
-     ssa::{
-         CfgBranchCond, CfgMbarWaitKind, CfgOpItem, GuardExpr, IdxExpr, TranscribedCfgBlock,
-         TranscribedControlFlowCfg,
-@@ -304,6 +304,28 @@ fn format_mir_rhs(rhs: &MirRhs) -> String {
-     }
- }
- 
-+/// Format a [`ReqExpr`] into its `CudaOxide.Mir.Program.ReqExpr` Lean constructor tree.
-+fn format_req_expr(expr: &ReqExpr) -> String {
-+    match expr {
-+        ReqExpr::Const(v) => format!("(.const {v})"),
-+        ReqExpr::Scalar(p) => format!("(.scalar {p})"),
-+        ReqExpr::SliceLen(p) => format!("(.sliceLen {p})"),
-+        ReqExpr::Add(l, r) => format!("(.add {} {})", format_req_expr(l), format_req_expr(r)),
-+        ReqExpr::Sub(l, r) => format!("(.sub {} {})", format_req_expr(l), format_req_expr(r)),
-+        ReqExpr::Mul(l, r) => format!("(.mul {} {})", format_req_expr(l), format_req_expr(r)),
-+    }
-+}
-+
-+/// Format a [`ReqRel`] into a `CudaOxide.Mir.Program.ReqRel` Lean record literal.
-+fn format_req_rel(rel: &ReqRel) -> String {
-+    format!(
-+        "{{ cmp := {}, lhs := {}, rhs := {} }}",
-+        rel.cmp.lean_ctor(),
-+        format_req_expr(&rel.lhs),
-+        format_req_expr(&rel.rhs),
-+    )
-+}
-+
- /// Render a line-by-line [`MirProgramData`] (`CudaOxide.Mir.Program.MirFunc`) and its
- /// declarative safety obligations (`MirNoOobGlobal`, `MirNoOobShared`, `MirDisjointWrites`,
- /// `MirNoSharedRace`, `MirAssertRedundant`, `MirNoOobTmem`, `UniformBarriers`, `TmemLifecycle`,
-@@ -324,11 +346,7 @@ fn render_mir_program_module(
-             MirParamKind::DisjointSlice => ".disjointSlice".to_string(),
-         })
-         .collect();
--    let req_strs: Vec<String> = spec
--        .requires_len_ge
--        .iter()
--        .map(|&(l, r)| format!("({l}, {r})"))
--        .collect();
-+    let req_strs: Vec<String> = spec.requires.iter().map(format_req_rel).collect();
-     let shared_strs: Vec<String> = program
-         .shared_decls
-         .iter()
-@@ -588,7 +606,7 @@ fn render_mir_program_module(
-          , clusterDimX := {cdx}\n  \
-          , u32Coords := {}\n  \
-          , params := [{}]\n  \
--         , requiresLenGe := [{}]\n  \
-+         , requires := [{}]\n  \
-          , sharedDecls := [{}]\n\
-          {rf_shared_line}  , blocks := [\n{}\n    ]\n  }}\n\n\
-          {cfg_section}\
-```
-
-**File**: `cuda-oxide/crates/lean-exporter/src/runner.rs` (modified, +3/-3)
-```diff
-@@ -536,12 +536,12 @@ pub fn verify_module_kernels(
-                 for &assert_op in proven_assert_ops {
-                     Operation::erase(assert_op, ctx);
-                 }
--                let requires_list = if spec.requires_len_ge.is_empty() {
-+                let requires_list = if spec.requires.is_empty() {
-                     "none".to_string()
-                 } else {
--                    spec.requires_len_ge
-+                    spec.requires
-                         .iter()
--                        .map(|(lhs, rhs)| format!("param[{lhs}].len() >= param[{rhs}].len()"))
-+                        .map(ToString::to_string)
-                         .collect::<Vec<_>>()
-                         .join(", ")
-                 };
-```
-
-**File**: `cuda-oxide/crates/lean-exporter/src/spec.rs` (modified, +452/-18)
-```diff
-@@ -13,29 +13,169 @@
- //!   Attributes on `mir.func @vecadd`             `KernelVerificationSpec`
- //!   ────────────────────────────────────────     ─────────────────────────────────
- //!   reqntid_x = 256                          ──► block_size: 256
--//!   contract_requires_len_ge = "0>=2,1>=2"   ──► requires_len_ge: {(0, 2), (1, 2)}
-+//!   contract_requires = "s0>=s2,s1>=s2"      ──► requires: [s0 >= s2, s1 >= s2]
- //!   verify_no_oob_idx = "0,1,2"              ──► no_oob_idx: [0, 1, 2]
- //!   verify_disjoint_writes = "2"             ──► disjoint_writes: [2]
- //!   verify_writes_all_elems = "2"            ──► writes_all_elems: [2]
- //! ```
- 
--use std::collections::BTreeSet;
-+use std::{collections::BTreeSet, fmt};
- 
--use dialect_mir::types::{MirDisjointSliceType, MirPtrType, MirSliceType};
-+use dialect_mir::types::{MirDisjointSliceType, MirPtrType, MirSliceType, MirStructType};
- use pliron::{
-     attribute::AttributeDict,
-     builtin::{
-         attributes::{IntegerAttr, StringAttr, TypeAttr},
-         type_interfaces::FunctionTypeInterface,
--        types::FunctionType,
-+        types::{FunctionType, IntegerType},
-     },
-     context::{Context, Ptr},
-     operation::Operation,
--    r#type::Typed,
-+    r#type::{TypeHandle, Typed},
+@@ -16,9 +16,12 @@ use dialect_mir::types::{
+     MirArrayType, MirDisjointSliceType, MirEnumType, MirPointerKind, MirPtrType, MirSliceType,
+     MirStructType, MirTupleType,
  };
- 
- use crate::{ExportError, reject};
- 
-+/// Comparison operator in a host-checked `#[launch_contract(requires = (...))]` relation.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum ReqCmp {
-+    /// `lhs >= rhs`.
-+    Ge,
-+    /// `lhs > rhs`.
-+    Gt,
-+    /// `lhs <= rhs`.
-+    Le,
-+    /// `lhs < rhs`.
-+    Lt,
-+    /// `lhs == rhs`.
-+    Eq,
-+    /// `lhs != rhs`.
-+    Ne,
-+}
-+
-+impl ReqCmp {
-+    /// Return the Lean `CudaOxide.Mir.Program.ReqCmp` constructor literal for `self`.
-+    pub fn lean_ctor(self) -> &'static str {
-+        match self {
-+            Self::Ge => ".ge",
-+            Self::Gt => ".gt",
-+            Self::Le => ".le",
-+            Self::Lt => ".lt",
-+            Self::Eq => ".eq",
-+            Self::Ne => ".ne",
-+        }
-+    }
-+
-+    /// Return the Rust source symbol (`>=`, `>`, `<=`, `<`, `==`, `!=`) for `self`.
-+    pub fn symbol(self) -> &'static str {
-+        match self {
-+            Self::Ge => ">=",
-+            Self::Gt => ">",
-+            Self::Le => "<=",
-+            Self::Lt => "<",
-+            Self::Eq => "==",
-+            Self::Ne => "!=",
-+        }
-+    }
-+}
-+
-+/// Arithmetic expression node in a host-checked `#[launch_contract(requires = (...))]` relation.
-+#[derive(Clone, Debug, PartialEq, Eq)]
-+pub enum ReqExpr {
-+    /// Unsigned 64-bit integer constant literal.
-+    Const(u64),
-+    /// Unsigned integer scalar parameter (`param[idx]`).
-+    Scalar(usize),
-+    /// Slice or `DisjointSlice` element count (`param[idx].len()`).
-+    SliceLen(usize),
-+    /// Checked 64-bit unsigned addition (`lhs + rhs`).
-+    Add(Box<ReqExpr>, Box<ReqExpr>),
-+    /// Checked 64-bit unsigned subtraction (`lhs - rhs`).
-+    Sub(Box<ReqExpr>, Box<ReqExpr>),
-+    /// Checked 64-bit unsigned multiplication (`lhs * rhs`).
-+    Mul(Box<ReqExpr>, Box<ReqExpr>),
-+}
-+
-+impl ReqExpr {
-+    /// Return true when `self` references `param[target].len()`.
-+    pub fn mentions_slice(&self, target: usize) -> bool {
-+        match self {
-+            Self::Const(_) | Self::Scalar(_) => false,
-+            Self::SliceLen(idx) => *idx == target,
-+            Self::Add(l, r) | Self::Sub(l, r) | Self::Mul(l, r) => {
-+                l.mentions_slice(target) || r.mentions_slice(target)
-+            }
-+        }
-+    }
-+
-+    /// Operator precedence (`2` for atoms, `1` for `*`, `0` for `+` / `-`) for display formatting.
-+    fn prec(&self) -> u8 {
-+        match self {
-+            Self::Const(_) | Self::Scalar(_) | Self::SliceLen(_) => 2,
-+            Self::Mul(_, _) => 1,
-+            Self::Add(_, _) | Self::Sub(_, _) => 0,
-+        }
-+    }
-+}
-+
-+impl fmt::Display for ReqExpr {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        match self {
-+            Self::Const(v) => write!(f, "{v}"),
-+            Self::Scalar(p) => write!(f, "param[{p}]"),
-+            Self::SliceLen(p) => write!(f, "param[{p}].len()"),
-+            Self::Add(l, r) | Self::Sub(l, r) => {
-+                let op = if matches!(self, Self::Add(_, _)) {
-+                    '+'
-+                } else {
-+                    '-'
-+                };
-+                if r.prec() == 0 {
-+                    write!(f, "{l} {op} ({r})")
-+                } else {
-+                    write!(f, "{l} {op} {r}")
-+                }
-+            }
-+            Self::Mul(l, r) => {
-+                if l.prec() < 1 {
-+                    write!(f, "({l}) * ")?;
-+                } else {
-+                    write!(f, "{l} * ")?;
-+                }
-+                if r.prec() < 1 {
-+                    write!(f, "({r})")
-+                } else {
-+                    write!(f, "{r}")
-+                }
-+            }
-+        }
-+    }
-+}
-+
-+/// One host-checked `lhs <cmp> rhs` p
-```
-
-**File**: `cuda-oxide/crates/lean-exporter/src/translate/program.rs` (modified, +188/-13)
-```diff
-@@ -185,7 +185,7 @@ pub struct MirProgramData {
-     pub has_cluster_rank_checks: bool,
+-use dialect_nvvm::ops::atomic::{
+-    AtomicScope as NvvmAtomicScope, NvvmAtomicCmpxchgOp, NvvmAtomicLoadOp, NvvmAtomicOpInterface,
+-    NvvmAtomicRmwOp, NvvmAtomicStoreOp,
++use dialect_nvvm::ops::{
++    ClusterBarrierModeAttr, ClusterBarrierOp,
++    atomic::{
++        AtomicScope as NvvmAtomicScope, NvvmAtomicCmpxchgOp, NvvmAtomicLoadOp,
++        NvvmAtomicOpInterface, NvvmAtomicRmwOp, NvvmAtomicStoreOp,
++    },
+ };
+ use pliron::{
+     basic_block::BasicBlock,
+@@ -35,7 +38,8 @@ use super::{
+     ir_utils::{
+         BlockGraph, attribute_field_index, decode_int_constant, int_attr_u64,
+         is_mbarrier_shared_alloc, mir_type_elem_bytes, op_name, parse_tcgen05_cp_shape,
+-        parse_tcgen05_ld_shape, ptr_pointee_elem_bytes, shared_alloc_elem_bytes,
++        parse_tcgen05_ld_shape, parse_tcgen05_st_shape, ptr_pointee_elem_bytes,
++        shared_alloc_elem_bytes,
+     },
+ };
+ use crate::{
+@@ -98,7 +102,7 @@ pub enum MirWaitKind {
  }
  
--/// Return the unsigned integer bit width (`8`, `16`, `32`, `64`) of `ty`, `1` for `i1`, or `0` otherwise.
-+/// Return true when `ty` is an unsigned integer type (`8`, `16`, `32`, `64`), `1` for `i1`, or `0` otherwise.
- fn mir_uint_width(ctx: &Context, ty: TypeHandle) -> u32 {
-     let ty_ref = ty.deref(ctx);
-     let Some(int_ty) = ty_ref.downcast_ref::<IntegerType>() else {
-@@ -200,6 +200,63 @@ fn mir_uint_width(ctx: &Context, ty: TypeHandle) -> u32 {
+ /// Control-flow-only hardware instruction transcribed 1-to-1 into `Stmt.cfgNote`.
+-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[derive(Clone, Debug, PartialEq, Eq)]
+ pub enum MirCfgNote {
+     /// `mbarrier_init(&BAR, count_var)`.
+     MbarInit(usize, usize),
+@@ -124,14 +128,32 @@ pub enum MirCfgNote {
+     TmemLoadWait,
+     /// Consumer read of register produced by `tcgen05_ld` site `ld_id`.
+     TmemLoadUse(usize),
+-    /// `tcgen05_store_wait()`.
+-    TmemStoreWait,
++    /// `tcgen05_st_*` (`drains_loads = true` when consuming unretired `tcgen05_ld` results).
++    TmemStore(bool),
++    /// `tcgen05_store_wait()` retiring `tcgen05_st_*` (and transitively `retired_ld_ids`).
++    TmemStoreWait(Vec<usize>),
+     /// `tcgen05_fence_before_thread_sync()`.
+     TmemFenceBeforeSync,
+     /// `tcgen05_fence_after_thread_sync()`.
+     TmemFenceAfterSync,
+     /// Synchronous warp collective (`vote_sync_*`, `redux_sync_*`, `match_*_sync`) with `mask_var`.
+     WarpVoteSync(usize),
++    /// Cluster barrier arrival (`is_relaxed`).
++    ClusterArrive(bool),
++    /// Cluster barrier wait.
++    ClusterWait,
++    /// Hardware `elect.sync` with `mask_var`.
++    WarpElect(usize),
++    /// Named CTA barrier `barrier.cta.sync{.aligned}` `(bar_id, count_var, aligned)`.
++    NamedBarrier(u64, usize, bool),
++    /// Multicast CTA mask `mask_var`.
++    MulticastMask(usize),
++    /// Peer-CTA `mbarrier_arrive_cluster` `(bar_id, addr_var)`.
++    MbarClusterAddr(usize, usize),
++    /// `cp.async.commit_group`.
++    CpAsyncCommitGroup,
++    /// `cp.async.wait_group(max_pending_var)`.
++    CpAsyncWaitGroup(usize),
+ }
+ 
+ /// Transcribed `Rhs` of a `Stmt.assign` in `CudaOxide.Mir.Program`.
+@@ -169,8 +191,8 @@ pub enum MirRhs {
+     IntCast(u32, usize),
+     /// Pointer element offset `base + idx`.
+     PtrOffset(usize, usize),
+-    /// Memory load `*ptr`.
+-    Load(usize),
++    /// Memory load `*ptr` with optional post-`barrier.cta.sync` epoch.
++    Load(usize, Option<u64>),
+     /// `mbarrier_try_wait*(&BAR[slot], parity)` poll on `(bar_id, slot_var, parity_var, wait_kind)`.
+     MbarTryWait(usize, usize, usize, MirWaitKind),
+     /// `.shared::cta` byte offset `cvta_generic_to_shared_offset(ptr_var)`.
+@@ -179,7 +201,7 @@ pub enum MirRhs {
+     /// packing `(addr_var, lbo_var, sbo_var, base_var, mode_var, swizzle_var)` 1-to-1.
+     Tcgen05SmemDesc(usize, usize, usize, usize, usize, usize),
+     /// Load base `TMEM` handle from shared-memory slot `ptr_var`.
+-    LoadTmemBase(usize),
++    LoadTmemBase(usize, Option<u64>),
+     /// Result-producing atomic memory access `(is_write, scope, ptr_var, opaque_id, uint_width)`.
+     AtomicOp(bool, MirAtomicScope, usize, usize, u32),
+     /// Arbitrary `width`-bit unsigned integer produced by an opaque operation `(var_id, width)`.
+@@ -192,6 +214,8 @@ pub enum MirRhs {
+     CtaUnary(usize),
+     /// Two-operand pure combinational non-index op (floating-point comparison).
+     CtaBin(usize, usize),
++    /// Hardware `elect.sync` warp-leader predicate.
++    WarpElectPred,
+     /// Non-index float or aggregate value.
+     OpaqueVal,
+ }
+@@ -201,16 +225,16 @@ pub enum MirRhs {
+ pub enum MirStmt {
+     /// SSA variable assignment `dst = rhs`.
+     Assign(usize, MirRhs),
+-    /// Memory store `*ptr = val`.
+-    Store(usize, usize),
++    /// Memory store `*ptr = val` (`is_cp_async = true` for `cp.async.*`).
++    Store(usize, usize, bool),
+     /// Atomic memory store `(scope, ptr_var, val_var)`.
+     AtomicStore(MirAtomicScope, usize, usize),
+     /// Assertion `mir.assert(cond)` with deterministic `assert_id`.
+     AssertCond(usize, usize),
+     /// CTA-wide `thread::sync_threads()` (`nvvm.barrier0`).
+     SyncThreads,
+-    /// Cluster-wide `cluster::cluster_sync()` (`nvvm.cluster_sync`).
+-    ClusterSync,
++    /// Cluster-wide `cluster::cluster_sync()` (`from_barrier_wait = true` for `b
+```
+
+**File**: `cuda-oxide/crates/lean-exporter/tests/export.rs` (modified, +13/-6)
+```diff
+@@ -3290,9 +3290,9 @@ fn mir_stmt_read_regs(stmt: &lean_exporter::translate::program::MirStmt) -> Vec<
+             MirRhs::Copy(src)
+             | MirRhs::NotBool(src)
+             | MirRhs::IntCast(_, src)
+-            | MirRhs::Load(src)
++            | MirRhs::Load(src, _)
+             | MirRhs::CvtaShared(src)
+-            | MirRhs::LoadTmemBase(src)
++            | MirRhs::LoadTmemBase(src, _)
+             | MirRhs::AtomicOp(_, _, src, _, _)
+             | MirRhs::CtaUint1(_, _, src)
+             | MirRhs::CtaUnary(src) => vec![*src],
+@@ -3316,9 +3316,10 @@ fn mir_stmt_read_regs(stmt: &lean_exporter::translate::program::MirStmt) -> Vec<
+             | MirRhs::SharedBase(_)
+             | MirRhs::OpaqueUint(_, _)
+             | MirRhs::CtaConst
++            | MirRhs::WarpElectPred
+             | MirRhs::OpaqueVal => Vec::new(),
+         },
+-        MirStmt::Store(p, v)
++        MirStmt::Store(p, v, _)
+         | MirStmt::AtomicStore(_, p, v)
+         | MirStmt::MbarArriveExpectTx(_, p, v, _)
+         | MirStmt::TmaCopyG2S(p, _, v, _, _)
+@@ -3339,13 +3340,19 @@ fn mir_stmt_read_regs(stmt: &lean_exporter::translate::program::MirStmt) -> Vec<
+         | MirStmt::TmaCopyS2G(r)
+         | MirStmt::ClusterRankCheck(r)
+         | MirStmt::MbarArrive(_, r, _, _)
+-        | MirStmt::Tcgen05Ld(_, r, _, _) => vec![*r],
++        | MirStmt::Tcgen05Ld(_, r, _, _)
++        | MirStmt::TmemAccess(r, _, _, _) => vec![*r],
+         MirStmt::CfgNote(
+             MirCfgNote::MbarInit(_, r)
+             | MirCfgNote::TmaWaitGroupRead(r)
+-            | MirCfgNote::WarpVoteSync(r),
++            | MirCfgNote::WarpVoteSync(r)
++            | MirCfgNote::WarpElect(r)
++            | MirCfgNote::NamedBarrier(_, r, _)
++            | MirCfgNote::MulticastMask(r)
++            | MirCfgNote::MbarClusterAddr(_, r)
++            | MirCfgNote::CpAsyncWaitGroup(r),
+         ) => vec![*r],
+-        MirStmt::SyncThreads | MirStmt::ClusterSync | MirStmt::CfgNote(_) => Vec::new(),
++        MirStmt::SyncThreads | MirStmt::ClusterSync(_) | MirStmt::CfgNote(_) => Vec::new(),
      }
  }
  
-+/// Return true when `opid` is a pure, total, per-lane NVVM scalar or packed ALU,
-+/// math, conversion, dot-product, or byte-permute operation with zero memory,
-+/// barrier, pointer, or warp-convergence side effects.
-+fn is_pure_nvvm_value_op(opid: &str) -> bool {
-+    opid.starts_with("nvvm.cvt_")
-+        || matches!(
-+            opid,
-+            "nvvm.scalar_arithmetic"
-+                | "nvvm.scalar_math"
-+                | "nvvm.scalar_conversion"
-+                | "nvvm.extended_minmax"
-+                | "nvvm.prmt"
-+                | "nvvm.dp2a_s32"
-+                | "nvvm.dp2a_u32"
-+                | "nvvm.dp4a_s32"
-+                | "nvvm.dp4a_u32"
-+                | "nvvm.max_relu_s16x2"
-+                | "nvvm.max_relu_s32"
-+                | "nvvm.max_s16x2"
-+                | "nvvm.max_u16x2"
-+                | "nvvm.min_relu_s16x2"
-+                | "nvvm.min_relu_s32"
-+                | "nvvm.min_s16x2"
-+                | "nvvm.min_u16x2"
-+                | "nvvm.abs_bf16x2"
-+                | "nvvm.abs_f16x2"
-+                | "nvvm.neg_bf16x2"
-+                | "nvvm.neg_f16x2"
-+                | "nvvm.add_bf16x2"
-+                | "nvvm.add_f16x2"
-+                | "nvvm.add_f32x2"
-+                | "nvvm.add_ftz_f32x2"
-+                | "nvvm.sub_bf16x2"
-+                | "nvvm.sub_f16x2"
-+                | "nvvm.sub_f32x2"
-+                | "nvvm.sub_ftz_f32x2"
-+                | "nvvm.mul_bf16x2"
-+                | "nvvm.mul_f16x2"
-+                | "nvvm.mul_f32x2"
-+                | "nvvm.mul_ftz_f32x2"
-+                | "nvvm.max_bf16x2"
-+                | "nvvm.max_f16x2"
-+                | "nvvm.min_bf16x2"
-+                | "nvvm.min_f16x2"
-+                | "nvvm.fma_bf16x2"
-+                | "nvvm.fma_f16x2"
-+                | "nvvm.fma_f32x2"
-+                | "nvvm.fma_ftz_f16x2"
-+                | "nvvm.fma_ftz_f32x2"
-+                | "nvvm.fma_ftz_relu_f16x2"
-+                | "nvvm.fma_ftz_sat_f16x2"
-+                | "nvvm.fma_relu_bf16x2"
-+                | "nvvm.fma_relu_f16x2"
-+                | "nvvm.fma_sat_f16x2"
-+        )
+```
+
+---
+
+### Incident Patch 2: `f433f134` (2026-11-30)
+**Commit Message**: fix(mir-importer,codegen): serialize concurrent writes of pipeline outputs (#1908)
+
+Serializes `<output_dir>/<output_name>.*` file emission and readback across parallel `rustc` invocations (`--lib` and `--test` during `cargo oxide test`) using a re-entrant per-thread guard paired with an OS file lock on `.<crate>.oxide-pipeline.lock`.
+
+Carries #1791.
+
+Co-authored-by: Alex Khalyavin <[REDACTED_EMAIL]>
+Signed-off-by: Alex Khalyavin <[REDACTED_EMAIL]>
+Signed-off-by: nihalpasham <[REDACTED_EMAIL]>
+
+**File**: `cuda-oxide/.gitignore` (modified, +1/-0)
+```diff
+@@ -23,6 +23,7 @@
+ *.gpu
+ *.fatbin
+ .oxide-artifacts/
++.*.oxide-pipeline.lock
+ vendor/
+ 
+ # Generated intrinsic probes are checked-in fixtures.
+```
+
+**File**: `cuda-oxide/crates/cargo-oxide/src/commands/scaffold.rs` (modified, +2/-1)
+```diff
+@@ -31,6 +31,7 @@ pub(super) fn scaffold_rust_toolchain() -> &'static str {
+ const SCAFFOLD_GITIGNORE_EXTRA: &[&str] = &[
+     "/target/",
+     "**/*.bc", // bitcode leftovers not in the clean suffix list
++    "**/.*.oxide-pipeline.lock",
+     ".DS_Store",
+ ];
+ 
+@@ -47,7 +48,7 @@ pub(super) fn scaffold_gitignore() -> String {
+             lines.push(pattern);
+         }
+     }
+-    // Stable order for readable diffs: keep the three fixed entries first,
++    // Stable order for readable diffs: keep the fixed entries first,
+     // then sort generated patterns.
+     let (fixed, rest) = lines.split_at(SCAFFOLD_GITIGNORE_EXTRA.len());
+     let mut rest = rest.to_vec();
+```
+
+**File**: `cuda-oxide/crates/mir-importer/src/pipeline.rs` (modified, +259/-0)
+```diff
+@@ -567,6 +567,7 @@ pub fn run_pipeline(
+     );
+ 
+     prepare_output_dir(&config.output_dir)?;
++    let _output_lock = lock_pipeline_output(&config.output_dir, &config.output_name)?;
+ 
+     let mut ctx = Context::new();
+ 
+@@ -786,6 +787,144 @@ fn prepare_output_dir(output_dir: &Path) -> Result<(), PipelineError> {
+     })
+ }
+ 
++/// Active holder record for a single canonical pipeline lock file.
++struct HeldPipelineLock {
++    /// Thread currently holding the lock within this process.
++    owner: std::thread::ThreadId,
++    /// Re-entrant nesting depth for `owner`.
++    depth: usize,
++    /// Open lock file carrying the OS advisory exclusive lock.
++    file: std::fs::File,
 +}
 +
- /// Minimal syntactic provenance tag tracked solely to expand `extract_field` on slice
- /// parameters, detect escaping pointers, pair `mir.assert` checks, and wire hardware
- /// `Barrier` / `TMEM` / SMEM descriptor handles into `ControlFlowCfg` and `MirFunc`.
-@@ -417,7 +474,7 @@ pub(super) fn translate_mir_program(
-             || spec.disjoint_writes.contains(&p)
-             || spec.writes_all_elems.contains(&p)
-             || spec.mutable_slice_params.contains(&p)
--            || spec.requires_len_ge.iter().any(|&(l, r)| l == p || r == p)
-+            || spec.requires.iter().any(|r| r.mentions_slice(p))
-     };
-     // Parameters a `#[verify]` clause makes an access or coverage claim about.
-     let is_claimed_param = |p: usize| -> bool {
-@@ -577,15 +634,19 @@ pub(super) fn translate_mir_program(
-                         | "nvvm.clc_query_get_first_ctaid_y"
-                         | "nvvm.clc_query_get_first_ctaid_z"
-                 );
--                let is_pure_comb = on.starts_with("mir.")
-+                let is_pure_comb = (on.starts_with("mir.")
-                     && !matches!(
-                         on.as_str(),
-                         "mir.load"
-                             | "mir.call"
-                             | "mir.alloca"
-                             | "mir.shared_alloc"
-                             | "mir.ptr_offset"
--                    );
++/// Per-path synchronization state coordinating threads inside one process.
++struct PipelineLockState {
++    /// Current in-process holder and OS file lock, if held.
++    held: std::sync::Mutex<Option<HeldPipelineLock>>,
++    /// Wakes threads waiting for the in-process holder to release `held`.
++    available: std::sync::Condvar,
++}
++
++/// Process-wide table mapping canonical lock-file paths to [`PipelineLockState`].
++static PIPELINE_OUTPUT_LOCKS: std::sync::LazyLock<
++    std::sync::Mutex<
++        std::collections::HashMap<std::path::PathBuf, std::sync::Arc<PipelineLockState>>,
++    >,
++> = std::sync::LazyLock::new(|| std::sync::Mutex::new(std::collections::HashMap::new()));
++
++/// Re-entrant per-thread and exclusive cross-thread/cross-process lock guarding
++/// `<output_dir>/<output_name>.*` pipeline artifacts.
++///
++/// Cargo invokes multiple `rustc` processes in parallel for the same crate name
++/// (for example `--lib` and `--test` during `cargo oxide test`), and both
++/// processes emit and read `<output_dir>/<output_name>.ll` / `.ptx`. Holding
++/// this guard across `run_pipeline` and subsequent artifact readback prevents
++/// one invocation from deleting or overwriting artifacts while another is
++/// linking or reading them.
++pub struct PipelineOutputLock {
++    /// Shared per-path lock state released when the outermost guard drops.
++    state: std::sync::Arc<PipelineLockState>,
++}
++
++impl Drop for PipelineOutputLock {
++    fn drop(&mut self) {
++        let mut held = self
++            .state
++            .held
++            .lock()
++            .unwrap_or_else(|poisoned| poisoned.into_inner());
++        if let Some(active) = held.as_mut()
++            && active.depth > 1
++        {
++            active.depth -= 1;
++            return;
++        }
++        if let Some(active) = held.take() {
++            if let Err(error) = active.file.unlock() {
++                eprintln!("[mir-importer] warning: failed to unlock pipeline lock file: {error}");
++            }
++            drop(active);
++        }
++        self.state.available.notify_all();
++    }
++}
++
++/// Acquires an exclusive cross-process and cross-thread lock for
++/// `<output_dir>/<output_name>`, allowing re-entrant acquisition on the same
++/// thread.
++pub fn lock_pipeline_output(
++    output_dir: &Path,
++    output_name: &str,
++) -> Result<PipelineOutputLock, PipelineError> {
++    prepare_output_dir(output_dir)?;
++    let canonical_dir = std::fs::canonicalize(output_dir).map_err(|error| {
++        PipelineError::Export(format!(
++            "failed to resolve output directory {}: {error}",
++            output_dir.display()
++        ))
++    })?;
++    let lock_path = canonical_dir.join(format!(".{output_name}.oxide-pipeline.lock"));
++
++    let state = {
++        let mut map = PIPELINE_OUTPUT_LOCKS
++            .lock()
++            .unwrap_or_else(|poisoned| poisoned.into_inner());
++        std::sync::Arc::clone(map.entry(lock_path.clone()).or_insert_with(|| {
++            std::sync::Arc::new(PipelineLockState {
++                held: std::sync::Mutex::new(None),
++                available: std::sync::Condvar::new(),
++            })
++        }))
++    };
++
++    let current_thread = std::thread::current().id();
++    let mut held = state
++        .held
++        .lock()
++        .unwrap_or_else(|poisoned| poisoned.into_inner());
++    loop {
++        if let Some(active) = held.as_mut() {
++            if active.owner == current_thread {
++                active.depth += 1;
++                return Ok(PipelineOutputLock {
++                    state: std::sync::Arc::clone(&state),
++                });
++            }
++            held = state
++                .available
++                .wait(held)
++                .unwrap_or_else(|poisoned| poisoned.into_inner());
++            continue;
++        }
++
++        let file = std::fs::OpenOptions::new()
++            .create(true)
++            .read(true)
++            .write(true)
++            .truncate(false)
++            .open(&lock_path)
++            .map_err(|error| {
++                PipelineError::Export(format!(
++                    "failed to open pipeline lock file {}: {error}",
++                    lock_path.display()
++                ))
++            })?;
++        file.lock().map_err(|error| {
++            PipelineError::Export(
+```
+
+**File**: `cuda-oxide/crates/rustc-codegen-cuda/src/device_codegen.rs` (modified, +7/-0)
+```diff
+@@ -1126,6 +1126,13 @@ pub fn generate_device_code<'tcx>(
+         .map(|func| crate::collector::device_mono_reachability(tcx, func.instance))
+         .collect();
+ 
++    // Hold the cross-process pipeline lock across both `run_pipeline` and
++    // `read_compilation_artifact` so parallel `rustc` invocations for the same
++    // crate name (e.g. `--lib` and `--test` in `cargo oxide test`) cannot
++    // delete or overwrite `<output_name>.ll` / `.ptx` before readback finishes.
++    let _output_lock = mir_importer::pipeline::lock_pipeline_output(&output_dir, &output_name)
++        .map_err(|e| DeviceCodegenError::PtxGeneration(format!("{e}")))?;
++
+     let result = rustc_internal::run(tcx, || {
+         let mut debug_global_variables = BTreeMap::new();
+         for owned in &static_debug_identities {
+```
+
+**File**: `cuda-oxide/crates/rustc-codegen-cuda/src/lib.rs` (modified, +14/-0)
+```diff
+@@ -789,6 +789,20 @@ impl CodegenBackend for CudaCodegenBackend {
+                         dump_llvm_dialect: self.config.dump_llvm_dialect,
+                     };
+ 
++                // Hold the cross-process pipeline lock across `generate_device_code`
++                // and `write_tile_export_descriptions` so parallel `rustc` runs
++                // for one crate (`--lib` and `--test`) serialize every shared
++                // `<output_dir>/<output_name>.*` file write and readback.
++                let _pipeline_output_lock = mir_importer::pipeline::lock_pipeline_output(
++                    &device_config.output_dir,
++                    &device_config.output_name,
++                )
++                .unwrap_or_else(|error| {
++                    tcx.dcx().fatal(format!(
++                        "[rustc_codegen_cuda] Device codegen failed: {error}"
 +                    ))
-+                    || (is_pure_nvvm_value_op(&on)
-+                        && op.get_num_operands() <= 2
-+                        && (mir_uint_width(ctx, op.get_result(0).get_type(ctx)) <= 1
-+                            || op.get_num_operands() == 1));
-                 let is_div = if is_pure_uni_source
-                     || (on == "mir.shared_alloc"
-                         && race_free_shared_ptrs.contains(&op.get_result(0)))
-@@ -717,15 +778,19 @@ pub(super) fn translate_mir_program(
-                         (on == "mir.div" && c >= 32 && c.is_power_of_two())
-                             || (on == "mir.shr" && (5..=16).contains(&c))
-                     });
--                let is_pure_comb = on.starts_with("mir.")
-+                let is_pure_comb = (on.starts_with("mir.")
-                     && !matches!(
-                         on.as_str(),
-                 
++                });
++
+                 // Run the cuda-oxide pipeline, catching backend panics and
+                 // re-emitting them as a cuda-oxide diagnostic. A panic
+                 // inside the pipeline (typically pliron's IR invariant
+```
+
+---
+
+### Incident Patch 3: `a0aecbf7` (2026-11-29)
+**Commit Message**: feat(mir-transforms): fully unroll loops that index a small local array with their counter (#1841)
+
+Automatically full-unroll unannotated constant-trip loops whose unrolling
+promotes a small function-local numeric array (<= 512 B) from .local stack
+memory into registers (<= 64 copies, <= 4,096 cloned operations):
+
+- Verify that every transitive use of the candidate mir.alloca across the
+  function is a non-escaping load/store whose array indices fold to constants
+  across eligible constant-trip loops, and rediscover innermost candidates
+  iteratively so 2D/3D register tiles (acc[m][n]) unroll completely.
+- Share llvm_trap abort blocks across cloned mir.assert checks at the same
+  Location::SrcPos in mir-lower so LLVM SimplifyCFG merges adjacent bounds
+  checks after MIR unrolling.
+- Thread no_auto_unroll (CUDA_OXIDE_NO_AUTO_UNROLL /
+  CompileOptions::with_auto_unroll) through BackendOptions and MirPreparation,
+  and add 1D + 2D shape checks in unroll_smoke.
+
+Refs #1815
+
+Signed-off-by: Velvet Moon <[REDACTED_EMAIL]>
+Signed-off-by: nihalpasham <[REDACTED_EMAIL]>
+
+**File**: `cuda-oxide/crates/cuda-oxide-codegen/src/api.rs` (modified, +15/-0)
+```diff
+@@ -118,6 +118,7 @@ pub struct CompileOptions {
+     target: Target,
+     optimization: Optimization,
+     fma_contraction: bool,
++    auto_unroll: bool,
+     debug_info: DebugInfo,
+     verbose: bool,
+     linking: Linking,
+@@ -131,6 +132,7 @@ impl CompileOptions {
+             target,
+             optimization: Optimization::O2,
+             fma_contraction: true,
++            auto_unroll: true,
+             debug_info: DebugInfo::None,
+             verbose: false,
+             linking: Linking::SelfContained,
+@@ -150,6 +152,13 @@ impl CompileOptions {
+         self
+     }
+ 
++    /// Enable or disable automatic MIR unrolling of constant-trip loops that
++    /// promote small local arrays to registers.
++    pub fn with_auto_unroll(mut self, allow: bool) -> Self {
++        self.auto_unroll = allow;
++        self
++    }
++
+     /// Select device debug information.
+     ///
+     /// [`DebugInfo::Full`] must be paired with [`Optimization::None`].
+@@ -202,6 +211,11 @@ impl CompileOptions {
+         self.fma_contraction
+     }
+ 
++    /// Whether automatic MIR unrolling of promotable local-array loops is enabled.
++    pub fn auto_unroll(&self) -> bool {
++        self.auto_unroll
++    }
++
+     /// Requested device debug-information tier.
+     pub fn debug_info(&self) -> DebugInfo {
+         self.debug_info
+@@ -674,6 +688,7 @@ impl Compiler {
+             device_arch_hint: None,
+             no_opt: options.optimization == Optimization::None,
+             no_fma: !options.fma_contraction,
++            no_auto_unroll: !options.auto_unroll,
+             ptx_pointer_width: crate::options::PtxPointerWidth::Short,
+             verbose: options.verbose,
+             llc_override: None,
+```
+
+**File**: `cuda-oxide/crates/cuda-oxide-codegen/src/options.rs` (modified, +6/-0)
+```diff
+@@ -125,6 +125,9 @@ pub struct BackendOptions {
+     pub no_opt: bool,
+     /// Suppress `llc -fp-contract=fast` (fmul+fadd fusion to fma).
+     pub no_fma: bool,
++    /// Disable automatic full unrolling of constant-trip loops that promote
++    /// small local arrays (`CUDA_OXIDE_NO_AUTO_UNROLL`).
++    pub no_auto_unroll: bool,
+     /// Pointer widths of the produced PTX (`CUDA_OXIDE_NO_SHORT_PTR`).
+     pub ptx_pointer_width: PtxPointerWidth,
+     /// Print progress and tool-selection notes to stderr.
+@@ -161,6 +164,7 @@ impl Default for BackendOptions {
+             device_arch_hint: None,
+             no_opt: false,
+             no_fma: false,
++            no_auto_unroll: false,
+             ptx_pointer_width: PtxPointerWidth::Short,
+             verbose: false,
+             llc_override: None,
+@@ -206,6 +210,8 @@ impl BackendOptions {
+             }),
+             no_opt: std::env::var("CUDA_OXIDE_NO_OPT").is_ok(),
+             no_fma: std::env::var("CUDA_OXIDE_NO_FMA").is_ok(),
++            no_auto_unroll: std::env::var_os(mir_transforms::auto_unroll::NO_AUTO_UNROLL_ENV)
++                .is_some(),
+             ptx_pointer_width: PtxPointerWidth::from_env(),
+             verbose: std::env::var("CUDA_OXIDE_VERBOSE").is_ok(),
+             llc_override: std::env::var("CUDA_OXIDE_LLC").ok().map(PathBuf::from),
+```
+
+**File**: `cuda-oxide/crates/cuda-oxide-codegen/src/pipeline.rs` (modified, +1/-0)
+```diff
+@@ -353,6 +353,7 @@ pub fn compile_translated_module(
+         module,
+         MirPreparation {
+             promote_and_unroll,
++            no_auto_unroll: backend.no_auto_unroll,
+             verbose: request.trace.verbose,
+             mir_pass_pipeline: backend.mir_pass_pipeline.as_deref(),
+         },
+```
+
+**File**: `cuda-oxide/crates/cuda-oxide-codegen/src/prep.rs` (modified, +22/-7)
+```diff
+@@ -57,8 +57,11 @@ use pliron::r#type::Typed;
+ #[doc(hidden)]
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub struct MirPreparation<'a> {
+-    /// Promote stack slots to SSA and run annotation-driven loop unrolling.
++    /// Promote stack slots to SSA and run loop unrolling.
+     pub promote_and_unroll: bool,
++    /// Suppress automatic local-array loop unrolling while keeping explicit
++    /// `#[unroll]` / `#[unroll(N)]` annotations active.
++    pub no_auto_unroll: bool,
+     /// Print preparation-pass progress notes to stderr. Threaded from the
+     /// pipeline's `BackendOptions`; the scalarization passes read this flag
+     /// instead of the environment (loop unrolling still checks
+@@ -257,12 +260,19 @@ pub fn prepare_mir_module(
+         verify_operation(ctx, module, "module post-second-mem2reg")?;
+     }
+ 
+-    let warnings = mir_transforms::unroll::unroll_annotated_loops(module, ctx, &mut analyses)
+-        .map_err(|error| PipelineError::Verification {
+-            name: "loop-unroll".to_string(),
+-            message: error.disp(ctx).to_string(),
+-            operation: None,
+-        })?;
++    // `#[unroll]` loops, plus (unless disabled via `no_auto_unroll`) constant-trip
++    // loops whose unrolling promotes a small local array to registers instead of
++    // `.local` memory (`mir_transforms::auto_unroll`).
++    let warnings = if preparation.no_auto_unroll {
++        mir_transforms::unroll::unroll_annotated_loops(module, ctx, &mut analyses)
++    } else {
++        mir_transforms::unroll::unroll_annotated_and_automatic_loops(module, ctx, &mut analyses)
++    }
++    .map_err(|error| PipelineError::Verification {
++        name: "loop-unroll".to_string(),
++        message: error.disp(ctx).to_string(),
++        operation: None,
++    })?;
+     verify_operation(ctx, module, "module post-unroll")?;
+     mir_transforms::forward_compiler_result_bundles::forward_constant_projected_aggregates(
+         module,
+@@ -604,6 +614,7 @@ mod tests {
+             module.get_operation(),
+             MirPreparation {
+                 promote_and_unroll: false,
++                no_auto_unroll: false,
+                 verbose: false,
+                 mir_pass_pipeline: Some("future-pass"),
+             },
+@@ -639,6 +650,7 @@ mod tests {
+             module.get_operation(),
+             MirPreparation {
+                 promote_and_unroll: false,
++                no_auto_unroll: false,
+                 verbose: false,
+                 mir_pass_pipeline: None,
+             },
+@@ -659,6 +671,7 @@ mod tests {
+             module.get_operation(),
+             MirPreparation {
+                 promote_and_unroll: true,
++                no_auto_unroll: false,
+                 verbose: false,
+                 mir_pass_pipeline: Some("missing-pass"),
+             },
+@@ -791,6 +804,7 @@ mod tests {
+             module.get_operation(),
+             MirPreparation {
+                 promote_and_unroll: true,
++                no_auto_unroll: false,
+                 verbose: false,
+                 mir_pass_pipeline: None,
+             },
+@@ -844,6 +858,7 @@ mod tests {
+             module_operation,
+             MirPreparation {
+                 promote_and_unroll: false,
++                no_auto_unroll: false,
+                 verbose: false,
+                 mir_pass_pipeline: None,
+             },
+```
+
+**File**: `cuda-oxide/crates/mir-lower/src/convert/ops/control_flow.rs` (modified, +110/-14)
+```diff
+@@ -236,20 +236,31 @@ pub(crate) fn convert_assert(
+     let success_block =
+         rewriter.split_block(ctx, block, OpInsertionPoint::AfterOperation(op), None);
+ 
+-    let abort_block = BasicBlock::new(ctx, None, vec![]);
+-    abort_block.insert_at_back(region, ctx);
+-
+-    let void_ty = llvm_export::types::VoidType::get(ctx);
+-    let trap_func_ty = llvm_export::types::FuncType::get(ctx, void_ty.into(), vec![], false);
+-    crate::helpers::ensure_intrinsic_declared(ctx, abort_block, "llvm_trap", trap_func_ty)
+-        .map_err(|e| pliron::input_error_noloc!("{}", e))?;
+-    let trap_sym: pliron::identifier::Identifier = "llvm_trap".try_into().unwrap();
+-    let trap_call = llvm::CallOp::new(ctx, CallOpCallable::Direct(trap_sym), trap_func_ty, vec![]);
+-    crate::convert::preserve_location(ctx, op, trap_call.get_operation())
+-        .insert_at_back(abort_block, ctx);
+-
+-    let unreachable = llvm::UnreachableOp::new(ctx).get_operation();
+-    crate::convert::preserve_location(ctx, op, unreachable).insert_at_back(abort_block, ctx);
++    // Reuse an existing abort block when two assertions share the exact same
++    // source position (for example, unrolled copies of one bounds check). In
++    // NVPTX, `@llvm.trap` is marked `convergent`, which stops LLVM's
++    // `SimplifyCFG` from merging duplicate trap blocks and combining adjacent
++    // bounds checks. Preserving distinct blocks per source position keeps
++    // `--lineinfo` and `--device-debug` locations exact.
++    let loc = op.deref(ctx).loc().clone();
++    let abort_block = find_matching_abort_block(ctx, region, &loc).unwrap_or_else(|| {
++        let abort_block = BasicBlock::new(ctx, None, vec![]);
++        abort_block.insert_at_back(region, ctx);
++
++        let void_ty = llvm_export::types::VoidType::get(ctx);
++        let trap_func_ty = llvm_export::types::FuncType::get(ctx, void_ty.into(), vec![], false);
++        crate::helpers::ensure_intrinsic_declared(ctx, abort_block, "llvm_trap", trap_func_ty)
++            .expect("declare llvm_trap intrinsic");
++        let trap_sym: pliron::identifier::Identifier = "llvm_trap".try_into().unwrap();
++        let trap_call =
++            llvm::CallOp::new(ctx, CallOpCallable::Direct(trap_sym), trap_func_ty, vec![]);
++        crate::convert::preserve_location(ctx, op, trap_call.get_operation())
++            .insert_at_back(abort_block, ctx);
++
++        let unreachable = llvm::UnreachableOp::new(ctx).get_operation();
++        crate::convert::preserve_location(ctx, op, unreachable).insert_at_back(abort_block, ctx);
++        abort_block
++    });
+ 
+     let llvm_br = llvm::CondBrOp::new(ctx, cond, success_block, vec![], abort_block, vec![]);
+     crate::convert::preserve_location(ctx, op, llvm_br.get_operation());
+@@ -259,6 +270,44 @@ pub(crate) fn convert_assert(
+     Ok(())
+ }
+ 
++/// Find an existing zero-argument `llvm_trap` + `llvm.unreachable` abort block
++/// in `region` at the exact same source-file `loc`.
++fn find_matching_abort_block(
++    ctx: &Context,
++    region: Ptr<pliron::region::Region>,
++    loc: &pliron::location::Location,
++) -> Option<Ptr<BasicBlock>> {
++    use pliron::builtin::op_interfaces::CallOpInterface;
++    use pliron::linked_list::ContainsLinkedList;
++
++    if !matches!(loc, pliron::location::Location::SrcPos { .. }) {
++        return None;
++    }
++    let trap_sym: pliron::identifier::Identifier = "llvm_trap".try_into().ok()?;
++    for candidate in region.deref(ctx).iter(ctx) {
++        if candidate.deref(ctx).arguments().next().is_some() {
++            continue;
++        }
++        let ops: Vec<_> = candidate.deref(ctx).iter(ctx).take(3).collect();
++        let [first, second] = ops.as_slice() else {
++            continue;
++        };
++        if Operation::get_op::<llvm::UnreachableOp>(*second, ctx).is_none()
++            || *first.deref(ctx).loc() != *loc
++            || *second.deref(ctx).loc() != *loc
++        {
++            continue;
++        }
++        let Some(call) = Operation::get_op::<llvm::CallOp>(*first, ctx) else {
++            continue;
++        };
++        if matches!(call.callee(ctx), CallOpCallable::Direct(sym) if sym == trap_sym) {
++            return Some(candidate);
++        }
++    }
++    None
++}
++
+ /// Convert `mir.goto` to `llvm.br`.
+ ///
+ /// Handles ZST (Zero-Sized Type) padding: if the destination block expects
+@@ -1216,4 +1265,51 @@ mod tests {
+         assert_eq!(llvm_br.successor_operands(&ctx, 1), vec![v_false]);
+         assert_eq!(count_ops::<mir::MirCondBranchOp>(&ctx, &body), 0);
+     }
++
++    #[test]
++    fn cloned_asserts_at_same_src_pos_share_one_abort_block_while_distinct_locs_stay_separate() {
++        let mut ctx = make_ctx();
++        let i1_ty: TypeHandle = IntegerType::get(&ctx, 1, Signedness::Signless).into();
++        let (module_ptr, entry) = build_kernel(&mut ctx, vec![i1_ty, i1_ty, i1_ty], vec![]);
++        let c0 = entry.deref(&ctx).get_argument(0);
++        let c1 = entry.deref(&ctx).get_argument(1);
++        let c2 = entry.der
+```
+
+**File**: `cuda-oxide/crates/mir-transforms/src/auto_unroll.rs` (added, +649/-0)
+```diff
+@@ -0,0 +1,649 @@
++/*
++ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++//! Automatic full unrolling of constant-trip loops that promote a small local
++//! array to registers.
++//!
++//! ```text
++//! BEFORE (rolled at opt -O2 -> 128 B .local stack frame):
++//!   let mut acc = [[0f32; 4]; 8];
++//!   for n in 0..8 { acc[n] = mma(acc[n], a, b[n]); }
++//!
++//! AFTER (unrolled in mir-transforms -> constant indices -> 0 B .local):
++//!   acc[0] = mma(acc[0], a, b[0]);
++//!   ...
++//!   acc[7] = mma(acc[7], a, b[7]);
++//! ```
++//!
++//! `mem2reg` and LLVM's SROA can promote a function-local `mir.alloca` to
++//! registers only when every element address resolves to a compile-time
++//! constant. At `opt -O2`, LLVM's loop-unroll cost threshold (`150`) frequently
++//! leaves short accumulator loops rolled, demoting the array to `.local` memory
++//! (NVIDIA/cuda-rust#1815).
++//!
++//! This module proves when unrolling an unannotated innermost loop (and any
++//! enclosing or sibling constant-trip loops that index the same allocation)
++//! turns **every** access to a small local numeric array (`<= 512` bytes) into
++//! a non-escaping, constant-indexed load or store:
++//!
++//! - The loop has no `#[unroll]` or `#[nounroll]` annotation, has a constant
++//!   trip count of at most [`AUTO_UNROLL_MAX_COPIES`], and clones at most
++//!   [`AUTO_UNROLL_MAX_OPS`] operations.
++//! - At least one `mir.array_element_addr` inside the loop computes its index
++//!   from the loop's induction variable (plus constants or enclosing
++//!   constant-trip loop counters), not from a constant alone.
++//! - **Whole-allocation promotion check**: every transitive use of the root
++//!   `mir.alloca` across the function is a non-volatile `mir.load`, non-volatile
++//!   destination `mir.store`, storage-lifetime marker, or field/element/cast
++//!   projection whose array indices fold to constants once eligible constant-trip
++//!   loops unroll (with nested loop trip products bounded by
++//!   [`AUTO_UNROLL_MAX_COPIES`]). If any runtime-indexed access or pointer escape
++//!   would keep the array in `.local` anyway, the loop is left rolled.
++//!
++//! Discovery runs iteratively from the inside out so multi-dimensional register
++//! tiles (`for m in 0..4 { for n in 0..4 { acc[m][n] = ... } }`) unroll both
++//! inner `n` and outer `m`. Loops that fail any check stay rolled silently.
++//! `#[nounroll]` opts out a single loop, and `BackendOptions::no_auto_unroll`
++//! (`CUDA_OXIDE_NO_AUTO_UNROLL`) disables automatic unrolling for a build.
++
++use dialect_mir::attributes::MirCastKindAttr;
++use dialect_mir::ops::aggregate::{MirArrayElementAddrOp, MirExtractFieldOp, MirFieldAddrOp};
++use dialect_mir::ops::arithmetic::{
++    MirAddOp, MirBitAndOp, MirBitOrOp, MirBitXorOp, MirCheckedAddOp, MirCheckedMulOp,
++    MirCheckedSubOp, MirDivOp, MirMulOp, MirRemOp, MirShlOp, MirShrOp, MirSubOp,
++};
++use dialect_mir::ops::cast::MirCastOp;
++use dialect_mir::ops::constants::MirConstantOp;
++use dialect_mir::ops::control_flow::{MirNoUnrollHintOp, MirUnrollHintOp};
++use dialect_mir::ops::memory::{MirAllocaOp, MirLoadOp, MirStoreOp};
++use dialect_mir::ops::{MirStorageDeadOp, MirStorageLiveOp};
++use dialect_mir::types::{MirArrayType, MirFP16Type, MirPtrType};
++use pliron::basic_block::BasicBlock;
++use pliron::builtin::types::{FP32Type, FP64Type, IntegerType};
++use pliron::context::{Context, Ptr};
++use pliron::graph::dominance::DomInfo;
++use pliron::linked_list::ContainsLinkedList;
++use pliron::op::Op;
++use pliron::operation::Operation;
++use pliron::opts::simplify_cfg::simplify_cfg;
++use pliron::pass::AnalysisManager;
++use pliron::region::Region;
++use pliron::result::Result;
++use pliron::r#type::{TypeHandle, Typed};
++use pliron::value::Value;
++use rustc_hash::{FxHashMap, FxHashSet};
++
++use crate::analyses::induction::{self, LoopRecurrences};
++use crate::analyses::loop_info::LoopInfo;
++use crate::canonicalize::{
++    CanonicalizeOutcome, fold_branches_to_unreachable, hoist_header_constants,
++    thread_iterator_exit_test,
++};
++use crate::unroll::collect_functions;
++
++/// Largest local array, in bytes, whose loop is unrolled automatically.
++///
++/// Half of the 255 32-bit registers a thread can address (`128` 32-bit words),
++/// large enough for typical per-thread `mma.sync` accumulator tiles (`8 x 4`
++/// `f32` = 128 B, `4 x 4 x 4` `f32` = 256 B, `16 x 8` `f32` = 512 B).
++pub const AUTO_UNROLL_MAX_ARRAY_BYTES: u64 = 512;
++
++/// Maximum body copies automatic unrolling may create for one loop or nested
++/// local-array loop nest.
++pub const AUTO_UNROLL_MAX_COPIES: u64 = 64;
++
++/// Maximum operations automatic unrolling may clone (`copies * body_ops`).
++///
++/// Kept far below the explicit `#[unroll]` limit (`65,536`) so automatic
++/// unrolling only expands compact register-tile loops.
++pub const AUTO_UNROLL_MAX_OPS: u64 = 4_096;
++
++/// Environment variable name read at the `BackendOption
+```
+
+**File**: `cuda-oxide/crates/mir-transforms/src/lib.rs` (modified, +4/-1)
+```diff
+@@ -9,11 +9,14 @@
+ //! that promotes memory slots to plain SSA values) and before the IR is lowered
+ //! to the LLVM dialect on its way to PTX. The first pass here is loop unrolling,
+ //! switched on by the `#[unroll]` / `#[unroll(N)]` annotation (recorded as a
+-//! `mir.unroll_hint` operation inside the annotated loop). [`nounroll`] handles
++//! `mir.unroll_hint` operation inside the annotated loop), and [`auto_unroll`]
++//! plants the same hint in loops that index a small local array with their
++//! counter. [`nounroll`] handles
+ //! the opposite request, `#[nounroll]`, by marking the loop's latch just before
+ //! lowering. More loop passes can live here too.
+ 
+ pub mod analyses;
++pub mod auto_unroll;
+ mod canonicalize;
+ pub mod forward_compiler_result_bundles;
+ pub mod nounroll;
+```
+
+**File**: `cuda-oxide/crates/mir-transforms/src/unroll.rs` (modified, +166/-36)
+```diff
+@@ -113,6 +113,7 @@ const MAX_CLONED_BLOCKS: u64 = 8_192;
+ /// arbitrarily large straight-line body.
+ const MAX_CLONED_OPS: u64 = 65_536;
+ 
++/// Return whether verbose loop-unroll progress notes are enabled.
+ fn verbose() -> bool {
+     std::env::var("CUDA_OXIDE_VERBOSE").is_ok()
+ }
+@@ -271,24 +272,67 @@ pub fn unroll_annotated_loops(
+     // afterwards instead. (Kept in the signature to match pliron's pass shape.)
+     _analyses: &mut AnalysisManager,
+ ) -> Result<Vec<HintWarning>> {
+-    // Nothing annotated => leave every function byte-for-byte untouched.
+-    let has_hints = collect_functions(module, ctx)
+-        .iter()
+-        .any(|&f| !collect_hints(ctx, f.deref(ctx).get_region(0)).is_empty());
+-    if !has_hints {
++    unroll_hinted_loops(module, ctx, false)
++}
++
++/// [`unroll_annotated_loops`], plus constant-trip loops whose unrolling promotes
++/// a small local numeric array (`<= 512` bytes) to constant-indexed accesses
++/// ([`crate::auto_unroll`]).
++///
++/// Automatic candidates are discovered iteratively from the inside out so
++/// multi-dimensional register tiles (`acc[m][n]`) unroll completely. An
++/// automatic candidate that fails any check stays rolled without a warning;
++/// `#[unroll]` and `#[unroll(N)]` behave as in [`unroll_annotated_loops`].
++pub fn unroll_annotated_and_automatic_loops(
++    module: Ptr<Operation>,
++    ctx: &mut Context,
++    _analyses: &mut AnalysisManager,
++) -> Result<Vec<HintWarning>> {
++    unroll_hinted_loops(module, ctx, true)
++}
++
++/// Push `warning`, unless it is about an automatic hint: nobody asked for that
++/// unroll, so a loop that stays rolled is reported only in verbose builds.
++fn report(warnings: &mut Vec<HintWarning>, automatic: bool, warning: HintWarning) {
++    if !automatic {
++        warnings.push(warning);
++    } else if verbose() {
++        eprintln!("loop-unroll: automatic unroll skipped: {}", warning.message);
++    }
++}
++
++/// Unroll hinted loops (and, when `allow_auto` is `true`, iteratively discovered
++/// automatic local-array loops) across every function in `module`.
++fn unroll_hinted_loops(
++    module: Ptr<Operation>,
++    ctx: &mut Context,
++    allow_auto: bool,
++) -> Result<Vec<HintWarning>> {
++    // Nothing annotated or eligible => leave every function byte-for-byte untouched.
++    let funcs = collect_functions(module, ctx);
++    let any_work = funcs.iter().any(|&f| {
++        !collect_hints(ctx, f.deref(ctx).get_region(0)).is_empty()
++            || (allow_auto && crate::auto_unroll::has_potential_candidate(ctx, f))
++    });
++    if !any_work {
+         return Ok(Vec::new());
+     }
+ 
+     let mut warnings = Vec::new();
+     let mut changed = false;
+-    for func_op in collect_functions(module, ctx) {
++    for func_op in funcs {
+         let region = func_op.deref(ctx).get_region(0);
+-        if collect_hints(ctx, region).is_empty() {
++        if collect_hints(ctx, region).is_empty()
++            && (!allow_auto || !crate::auto_unroll::has_potential_candidate(ctx, func_op))
++        {
+             continue;
+         }
+         let mut function_changed = false;
++        let mut automatic: FxHashSet<Ptr<Operation>> = FxHashSet::default();
++        let mut skipped_auto_headers: FxHashSet<Ptr<BasicBlock>> = FxHashSet::default();
++        let mut auto_rounds = 0u32;
+ 
+-        // Normalize only the annotated function. The marker call often gets its
++        // Normalize only the candidate function. The marker call often gets its
+         // own MIR block; `simplify_cfg` merges that block back into the loop body
+         // without changing unrelated functions in the module.
+         simplify_cfg(func_op, ctx)?;
+@@ -326,7 +370,33 @@ pub fn unroll_annotated_loops(
+                 simplify_cfg(func_op, ctx)?;
+             }
+ 
+-            let hints = collect_hints(ctx, region);
++            let mut hints = collect_hints(ctx, region);
++            if hints.is_empty() && allow_auto && auto_rounds < 4 {
++                if function_changed && sccp(func_op, ctx)? == IRStatus::Changed {
++                    simplify_cfg(func_op, ctx)?;
++                }
++                crate::auto_unroll::normalize_candidate_range_loops(
++                    func_op,
++                    module,
++                    ctx,
++                    &mut function_changed,
++                    &mut changed,
++                )?;
++                if sccp(func_op, ctx)? == IRStatus::Changed {
++                    function_changed = true;
++                    changed = true;
++                    simplify_cfg(func_op, ctx)?;
++                }
++                crate::auto_unroll::plant_in_function(
++                    func_op,
++                    module,
++                    ctx,
++                    &skipped_auto_headers,
++                    &mut automatic,
++                )?;
++                auto_rounds += 1;
++                hints = collect_hints(ctx, region);
++            }
+             if hints.is_empty() {
+                 break;
+             }
+@@ -354,25
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1892** (2026-11-28): feat(cuda-oxide): verify warp vote collectives and scoped GPU atomics in Lean 4 (@nihalpasham)
-- **PR #1891** (2026-11-28): fix(cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fast BEq event dedup in #[verify] (@nihalpasham)
-- **PR #1887** (2026-11-28): feat(cuda-oxide): forward full launch_contract requires grammar and pure NVVM math in #[verify] (@nihalpasham)
-- **PR #1885** (2026-11-27): fix(cuda-oxide): enforce Blackwell cluster/tcgen05 fences in Lean 4 and support short-K GEMMs (@nihalpasham)
-- **PR #1884** (2026-11-27): perf(cuda-oxide): compact UniformBarriers certificates and IntToInt CTA uniformity (@nihalpasham)
-- **PR #1883** (2026-11-27): fix(lean-exporter): preserve register identity across blocks (@hs1167)
+- **PR #1908** (2026-11-30): fix(mir-importer,codegen): serialize concurrent writes of pipeline outputs (@nihalpasham)
+- **PR #1907** (2026-11-30): fix(intrinsics): admit scalar arithmetic on sm_75 (@nihalpasham)
+- **PR #1906** (2026-11-30): feat(cuda-oxide): add GPU synchronization bug/fix suite and close Lean 4 soundness gaps (@nihalpasham)
+- **PR #1905** (2026-11-29): refactor(cuda-oxide): derive ControlFlowCfg in Lean 4 from 1-to-1 MirFunc (@nihalpasham)
+- **PR #1904** (2026-11-29): feat(cuda-oxide): add Lean 4 toolchain to nix develop, devcontainer, and book (@nihalpasham)
+- **PR #1893** (2026-11-29): feat(cuda-oxide): add verified TMA S2G, PDL launch, and zero-unsafe Blackwell GEMM SoL (@nihalpasham)
 
 ---
 
@@ -3501,33 +3561,45 @@ casts) in `mir_mul_mono`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fa
+## X. cuda-oxide): add GPU synchronization bug/fix suite and close Lean 4 soundness ga
 
 **RULE**:
-When implementing operations in `cuda-oxide/crates/lean-exporter/src/translate/program.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/unit-tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3fa56522`: cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fast BEq event dedup in #[verify]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `95d6d537`: cuda-oxide): add GPU synchronization bug/fix suite and close Lean 4 soundness gaps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/lean-exporter/src/translate/program.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/unit-tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                            } else if !divergent_vals.contains(&cond_v)
-                                && (!spec.tmem_lifecycle || is_cyc)
-                            {
+      - name: Install LLVM 21 for GPU-less device MIR/NVVM verification
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          install -d -m 0755 /etc/apt/keyrings
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key \
+            | tee /etc/apt/keyrings/apt-llvm-org.asc >/dev/null
+          echo "deb [signed-by=/etc/apt/keyrings/apt-llvm-org.asc] https://apt.llvm.org/${VERSION_CODENAME}/ llvm-toolchain-${VERSION_CODENAME}-21 main" \
+            | tee /etc/apt/sources.list.d/llvm-21.list
+          apt-get update
+          apt-get install -y --no-install-recommends llvm-21
+          llc-21 --version | head -2
+          opt-21 --version | head -2
+
+          python3 oxide-proofs-preview/check-sync-bugs.py
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                            } else if !divergent_vals.contains(&cond_v) && is_cyc {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3fa56522` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `95d6d537` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

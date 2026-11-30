@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-30T14:31:31.574Z",
+  "updated_at": "2026-11-30T14:40:51.634Z",
   "stats": {
-    "total_discovered": 11712,
-    "approved_pending_harvest": 11112,
+    "total_discovered": 11713,
+    "approved_pending_harvest": 11113,
     "harvested_count": 0,
     "rejected_count": 600,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11144,
+      "COMMUNITY_AND_EXPERT": 11145,
       "OFFICIAL_DOCUMENTATION": 321,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -253493,6 +253493,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
         "fileName": "zama-ai-tfhe-rs-learnings.md"
+      }
+    },
+    "SRC-EA9DE8222ED0": {
+      "id": "SRC-EA9DE8222ED0",
+      "url": "https://apt.llvm.org/$%7BVERSION_CODENAME",
+      "title": "https://apt.llvm.org/$%7BVERSION_CODENAME",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-30T14:40:51.633Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
+        "fileName": "nvidia-cuda-rust-learnings.md"
       }
     }
   }

@@ -1015,8 +1015,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1",
     "license": "Open-Source",
-    "contentHash": "12265e77d6e91a6fadf54bc72c3a83f13f28772faec4f4b0044828f557805151",
-    "lastHarvestedAt": "2026-11-26T21:44:15.187Z",
+    "contentHash": "3506628fad9d484fe4e74c85b40dbf496025e40ab5939f29c96355491e12b018",
+    "lastHarvestedAt": "2026-11-30T14:40:32.291Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1"
   },
   "hf-speridlabs-iris-3b": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "39087039",
+    "sourceVersion": "972a0bbc",
     "license": "Apache-2.0",
-    "contentHash": "967277250843d4ca9d1c6d049e03dcb74b7e88a4bdc7c6ea0ca5a71ec52e76cc",
-    "lastHarvestedAt": "2026-11-30T11:42:15.800Z",
+    "contentHash": "bb0fc444b48f94d097005e10188cb6006aadb6a51207f1d7de907b8536672b9d",
+    "lastHarvestedAt": "2026-11-30T14:40:48.222Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "cd2b77a6",
+    "sourceVersion": "928b8b18",
     "license": "Apache-2.0",
-    "contentHash": "df311ce91c37b5d94de1f19774465bcc48d265a396be028af422c1b56655fe30",
-    "lastHarvestedAt": "2026-11-29T04:52:39.058Z",
+    "contentHash": "8da23ce70413a265d42cf6e4a3d8fb57eafbf290065aeca2b941d02563bcaefc",
+    "lastHarvestedAt": "2026-11-30T14:40:35.205Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {

@@ -14637,3 +14637,7 @@
 | `CYCLE-20261130-90HT` | `2026-11-30T14:31:21.281Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11376` | Yes (`f6bed50e...`) |
 | `CYCLE-20261130-921L` | `2026-11-30T14:31:23.289Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11377` | Yes (`183f34b0...`) |
 | `CYCLE-20261130-93DI` | `2026-11-30T14:31:25.014Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11378` | Yes (`bc1fd8f2...`) |
+| `CYCLE-20261130-KTNH` | `2026-11-30T14:40:32.285Z` | `Aleph-Alpha/Kolibri-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | Yes (`3506628f...`) |
+| `CYCLE-20261130-KVWG` | `2026-11-30T14:40:35.200Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11379` | Yes (`8da23ce7...`) |
+| `CYCLE-20261130-L5Y1` | `2026-11-30T14:40:48.217Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`bb0fc444...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T14:41:21.524Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D07C6E5F` [Domain D] | Yes (`2453c8bb...`) |

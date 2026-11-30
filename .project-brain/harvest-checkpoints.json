@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T14:31:25.027Z",
+  "last_updated": "2026-11-30T14:40:48.231Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1340,14 +1340,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
-      "content_hash": "12265e77d6e91a6fadf54bc72c3a83f13f28772faec4f4b0044828f557805151",
-      "verified_at": "2026-11-26T21:44:15.202Z",
+      "content_hash": "3506628fad9d484fe4e74c85b40dbf496025e40ab5939f29c96355491e12b018",
+      "verified_at": "2026-11-30T14:40:32.299Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T21:44:15.202Z"
+      "last_updated": "2026-11-30T14:40:32.299Z"
     },
     "Qwen/Qwen3-4B": {
       "repository": "Qwen/Qwen3-4B",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "967277250843d4ca9d1c6d049e03dcb74b7e88a4bdc7c6ea0ca5a71ec52e76cc",
-      "verified_at": "2026-11-30T11:42:15.810Z",
+      "content_hash": "bb0fc444b48f94d097005e10188cb6006aadb6a51207f1d7de907b8536672b9d",
+      "verified_at": "2026-11-30T14:40:48.230Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T11:42:15.810Z"
+      "last_updated": "2026-11-30T14:40:48.230Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8781,14 +8781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nvidia-cuda-rust",
-      "content_hash": "df311ce91c37b5d94de1f19774465bcc48d265a396be028af422c1b56655fe30",
-      "verified_at": "2026-11-29T04:52:39.068Z",
+      "content_hash": "8da23ce70413a265d42cf6e4a3d8fb57eafbf290065aeca2b941d02563bcaefc",
+      "verified_at": "2026-11-30T14:40:35.213Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T04:52:39.068Z"
+      "last_updated": "2026-11-30T14:40:35.213Z"
     },
     "typestack/routing-controllers": {
       "repository": "typestack/routing-controllers",
