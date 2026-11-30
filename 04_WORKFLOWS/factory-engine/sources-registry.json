@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T11:06:40.004Z",
-    "lastVerified": "2026-11-30T11:06:40.004Z",
+    "lastChecked": "2026-11-30T11:15:59.664Z",
+    "lastVerified": "2026-11-30T11:15:59.664Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T10:35:01.170Z",
-    "lastVerified": "2026-11-30T10:35:01.170Z",
+    "lastChecked": "2026-11-30T11:15:59.656Z",
+    "lastVerified": "2026-11-30T11:15:59.656Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -225,9 +225,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-11-30T05:49:45.753Z",
+    "lastChecked": "2026-11-30T11:15:54.652Z",
     "revisionIdentifier": "3233be23",
-    "lastVerified": "2026-11-30T05:49:45.753Z"
+    "lastVerified": "2026-11-30T11:15:54.652Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -3325,5 +3325,50 @@
     "lastChecked": "2026-11-30T11:06:37.632Z",
     "revisionIdentifier": "e449d171",
     "lastVerified": "2026-11-30T11:06:37.632Z"
+  },
+  "aome510-spotify-player": {
+    "name": "spotify-player",
+    "officialUrl": "https://github.com/aome510/spotify-player",
+    "lastChecked": "2026-11-30T11:15:44.672Z",
+    "revisionIdentifier": "8d17edec",
+    "lastVerified": "2026-11-30T11:15:44.672Z"
+  },
+  "hf-meta-llama-meta-llama-3-8b": {
+    "name": "meta-llama/Meta-Llama-3-8B",
+    "officialUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T11:15:47.599Z",
+    "lastVerified": "2026-11-30T11:15:47.599Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+    "contentHash": "d250e9c27eaeb973524769ce320480026e8b7e32314280b516a3705726b32b5c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "midudev-preguntas-entrevista-react": {
+    "name": "preguntas-entrevista-react",
+    "officialUrl": "https://github.com/midudev/preguntas-entrevista-react",
+    "lastChecked": "2026-11-30T11:15:49.800Z",
+    "revisionIdentifier": "99d805f1",
+    "lastVerified": "2026-11-30T11:15:49.800Z"
+  },
+  "go-eagle-eagle": {
+    "name": "eagle",
+    "officialUrl": "https://github.com/go-eagle/eagle",
+    "lastChecked": "2026-11-30T11:15:52.219Z",
+    "revisionIdentifier": "b1301b09",
+    "lastVerified": "2026-11-30T11:15:52.219Z"
+  },
+  "erikgrinaker-toydb": {
+    "name": "toydb",
+    "officialUrl": "https://github.com/erikgrinaker/toydb",
+    "lastChecked": "2026-11-30T11:15:57.135Z",
+    "revisionIdentifier": "2d7cd32e",
+    "lastVerified": "2026-11-30T11:15:57.135Z"
   }
 }

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T11:06:35.370Z",
-  "total_cycles_completed": 13838,
-  "total_learnings_persisted": 13838,
+  "last_updated": "2026-11-30T11:15:48.517Z",
+  "total_cycles_completed": 13839,
+  "total_learnings_persisted": 13839,
   "total_rules_promoted": 12304,
   "history": [
-    {
-      "timestamp": "2026-11-29T19:20:46.636Z",
-      "repository": "n4ze3m/tiny-voca",
-      "learningId": "learn-huggingface-n4ze3m-tiny-voca",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T19:20:47.477Z",
       "repository": "tw93/Pake",
@@ -1403,6 +1396,13 @@
       "repository": "nativewind/nativewind",
       "learningId": "learn-github-nativewind-nativewind",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T11:15:48.517Z",
+      "repository": "meta-llama/Meta-Llama-3-8B",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

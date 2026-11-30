@@ -14629,3 +14629,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `df6c4d34` | Multi-dimensional audit evidence | 2026-11-30T10:56:33.475Z |
 | `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-11-30T11:06:28.532Z |
 | `learn-github-nativewind-nativewind` | `https://github.com/nativewind/nativewind` | `3a3765fb` | Multi-dimensional audit evidence | 2026-11-30T11:06:35.364Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-11-30T11:15:48.511Z |
