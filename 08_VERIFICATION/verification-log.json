@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-W7GS",
-    "timestamp": "2026-11-28T19:53:58.732Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "f044d523cc5fa8612a92760fccf04042bf7a0d34ddc37925cd89a93233f9e450",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-AZBE",
-    "timestamp": "2026-11-28T20:05:28.010Z",
-    "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
-    "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
-    "contentHash": "5bec7a285058dd83132c92266030cdc3633cf53c041251683e0c3b61f7ba88a4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-B1EY",
     "timestamp": "2026-11-28T20:05:30.730Z",
     "repository": "unhappychoice/gitlogue",
@@ -7492,6 +7462,36 @@
     "contentHash": "bb0fc444b48f94d097005e10188cb6006aadb6a51207f1d7de907b8536672b9d",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-XH0C",
+    "timestamp": "2026-11-30T14:50:22.428Z",
+    "repository": "FermionResearch/Phonon-2",
+    "learningId": "learn-huggingface-fermionresearch-phonon-2",
+    "contentHash": "1b85cffc225faf3075d3c3974e89da5327834fedff76cb30ff222d7bb496d2d0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-XT4L",
+    "timestamp": "2026-11-30T14:50:38.133Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "0ea2b84d2b9db886d19ecf2a0bc09c4dc0bc84008c41be790cf9fe7e1a9904fb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

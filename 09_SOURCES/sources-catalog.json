@@ -1045,8 +1045,8 @@
     "sourceUrl": "https://huggingface.co/FermionResearch/Phonon-2",
     "sourceVersion": "hf-fermionresearch-phonon-2",
     "license": "Open-Source",
-    "contentHash": "bf624b86d15c271111bb0620b18fe9cfd20bbb6c366d2f37e1be41845d059f6b",
-    "lastHarvestedAt": "2026-11-26T21:52:40.488Z",
+    "contentHash": "1b85cffc225faf3075d3c3974e89da5327834fedff76cb30ff222d7bb496d2d0",
+    "lastHarvestedAt": "2026-11-30T14:50:22.433Z",
     "learningId": "learn-huggingface-fermionresearch-phonon-2"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "c1bc1a54",
+    "sourceVersion": "e3c198ad",
     "license": "Apache-2.0",
-    "contentHash": "0114804ee23229976af162766b2abb0f1c04d87093f499b0523434effa304210",
-    "lastHarvestedAt": "2026-11-30T09:37:08.115Z",
+    "contentHash": "0ea2b84d2b9db886d19ecf2a0bc09c4dc0bc84008c41be790cf9fe7e1a9904fb",
+    "lastHarvestedAt": "2026-11-30T14:50:38.138Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {

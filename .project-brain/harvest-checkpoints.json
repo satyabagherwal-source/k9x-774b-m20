@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T14:40:48.231Z",
+  "last_updated": "2026-11-30T14:50:38.146Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1370,14 +1370,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
-      "content_hash": "bf624b86d15c271111bb0620b18fe9cfd20bbb6c366d2f37e1be41845d059f6b",
-      "verified_at": "2026-11-26T21:52:40.502Z",
+      "content_hash": "1b85cffc225faf3075d3c3974e89da5327834fedff76cb30ff222d7bb496d2d0",
+      "verified_at": "2026-11-30T14:50:22.441Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T21:52:40.502Z"
+      "last_updated": "2026-11-30T14:50:22.441Z"
     },
     "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw": {
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "0114804ee23229976af162766b2abb0f1c04d87093f499b0523434effa304210",
-      "verified_at": "2026-11-30T09:37:08.124Z",
+      "content_hash": "0ea2b84d2b9db886d19ecf2a0bc09c4dc0bc84008c41be790cf9fe7e1a9904fb",
+      "verified_at": "2026-11-30T14:50:38.146Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T09:37:08.124Z"
+      "last_updated": "2026-11-30T14:50:38.146Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

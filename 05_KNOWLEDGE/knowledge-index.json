@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T14:41:22.312Z",
+  "last_updated": "2026-11-30T14:50:43.850Z",
   "total_verified_learnings": 9163,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27933,
+  "total_items": 27936,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "c1bc1a54",
-      "content_hash": "e4fb8d0fae4a61597466c680d7fde0fc9c45abda69720773bd4c00c6b3358550",
+      "source_version": "e3c198ad",
+      "content_hash": "8fe4e5eb9b1270118b51e1d2053ab3959dd0b51f3fd418e2bbb947aa4b7776a6",
       "domain_letter": "B",
-      "persisted_at": "2026-11-30T09:37:08.680Z"
+      "persisted_at": "2026-11-30T14:50:38.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "c1bc1a54",
-      "content_hash": "000e72ee388e960ed614b49af04bd251f5efd1e8650abf0bbcb98941a5817aeb",
+      "source_version": "e3c198ad",
+      "content_hash": "86b974ff25f81f8fbd01d0d2dbe2ebfa460f35e133e859a285c857247505d9b1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T09:37:08.971Z"
+      "persisted_at": "2026-11-30T14:50:38.782Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad74c0cb1852c895124de521bd9a9b05b1a9ed1258228eb52dcdd97219b9be6d",
+      "content_hash": "65e2e72c0a378f00c837cf8736d6d341dbf4d405f91e996127beb91bf0062856",
       "domain_letter": "B",
-      "persisted_at": "2026-11-30T09:37:46.884Z"
+      "persisted_at": "2026-11-30T14:50:42.662Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "0dc90808c5e8aa042a5414cd8c73bedd106ad971b9256d11ade8c03b58747f77",
+      "content_hash": "f3576bfc9c9ff844135cc34ebb5e22b51f1359cc0a357bd26eab563f020c28d2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T09:37:47.156Z"
+      "persisted_at": "2026-11-30T14:50:42.865Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ff228e6924767c3415e5caf3f5d52e3dde3dbd2967a56d9e9867a487cf3b6bc",
+      "content_hash": "78eb2743acbf7e563a9bc8755c531d7d69099987ead9637030ae8b234426e861",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T13:34:04.311Z"
+      "persisted_at": "2026-11-30T14:50:43.638Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3f8d0fee9c8314d1ba7454d132b722e38d5813ca3a7668b04c7e4e37b859a6b",
+      "content_hash": "db31c2521a531094ef096231b00e3a81028b69e167699751a56666dfcec53f20",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T13:34:04.519Z"
+      "persisted_at": "2026-11-30T14:50:43.850Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214537,8 +214537,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "c1bc1a54",
-      "content_hash": "0114804ee23229976af162766b2abb0f1c04d87093f499b0523434effa304210",
+      "source_version": "e3c198ad",
+      "content_hash": "0ea2b84d2b9db886d19ecf2a0bc09c4dc0bc84008c41be790cf9fe7e1a9904fb",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214701,6 +214701,11 @@
           "number": 11351,
           "title": "Do not delay shutdown until MinInterval has elapsed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11380,
+          "title": "update module github.com/aws/smithy-go to v1.28.10",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214708,7 +214713,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T09:37:07.754Z",
+      "verified_at": "2026-11-30T14:50:37.883Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228068,7 +228073,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FermionResearch/Phonon-2",
       "source_version": "hf-fermionresearch-phonon-2",
-      "content_hash": "bf624b86d15c271111bb0620b18fe9cfd20bbb6c366d2f37e1be41845d059f6b",
+      "content_hash": "1b85cffc225faf3075d3c3974e89da5327834fedff76cb30ff222d7bb496d2d0",
       "dossier_path": "07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md",
       "promoted_rules": [],
@@ -228077,7 +228082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T21:52:40.220Z",
+      "verified_at": "2026-11-30T14:50:22.153Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228094,9 +228099,9 @@
       "title": "Research & Knowledge Intelligence: FermionResearch/Phonon-2 Core Invariants",
       "repository": "FermionResearch/Phonon-2",
       "source_version": "hf-fermionresearch-phonon-2",
-      "content_hash": "d09593e6b7c23a1a7bc02544eabb7468146b6952e39e4b68e375524823619021",
+      "content_hash": "cdec9695d7ac8351469d1e260e04db327d231bd7f363a8999aeb98c08d80298a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T21:52:40.721Z"
+      "persisted_at": "2026-11-30T14:50:22.678Z"
     },
     "learn-github-founded-labs-react-native-reusables": {
       "learning_id": "learn-github-founded-labs-react-native-reusables",
@@ -228322,9 +228327,9 @@
       "title": "Research & Knowledge Intelligence: hf-fermionresearch-phonon-2-learnings Core Invariants",
       "repository": "hf-fermionresearch-phonon-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "c83910522f1182bcd44e604762648853a6cd86ab0e23c862c05cd86dd993a84f",
+      "content_hash": "ddd2b7b7cfa6d96cd9671004e1cb70bf4d6374fba29d48e1c7a134482806bb68",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T21:52:59.633Z"
+      "persisted_at": "2026-11-30T14:50:41.938Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning": {
       "item_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning",
@@ -363507,13 +363512,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7CCK-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XX7P-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee021b0dadbfc12f5b32415f6638d4143aa84d595c8fe088bc9d9c4aafe40e12",
+      "content_hash": "ff76ac1cd3c01986be25069bed39f75adf4f5a4e5d82b65fc9094c94db442af9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T13:34:04.103Z"
+      "persisted_at": "2026-11-30T14:50:43.432Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -384780,6 +384785,44 @@
       "content_hash": "58c6684df7ba95c8dfb9dd3c40851835d7d1a8b5933d6bd9a446e7dfd305c752",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T14:40:51.951Z"
+    },
+    "rule-11380": {
+      "learning_id": "rule-11380",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11380,
+      "title": "update module github.com/aws/smithy-go to v1.28.10",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "e3c198ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T14:50:37.883Z"
+    },
+    "candidate_directive-update-module-github-com-aws-smithy-go-to-v1-28-10": {
+      "item_id": "candidate_directive-update-module-github-com-aws-smithy-go-to-v1-28-10",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XTBH-update-module-github-com-aws-smithy-go-to-v1-28-10.md",
+      "title": "update module github.com/aws/smithy-go to v1.28.10",
+      "repository": "cilium/cilium",
+      "source_version": "e3c198ad",
+      "content_hash": "e4e10ec013d0dede00722a8912b3df85cc5dd0aa22e10c33617ce0b6edb3ad25",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-30T14:50:38.382Z"
+    },
+    "candidate_directive-deps-update-module-github-com-aws-smithy-go-to-v1-28-10": {
+      "item_id": "candidate_directive-deps-update-module-github-com-aws-smithy-go-to-v1-28-10",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XWGI-deps-update-module-github-com-aws-smithy-go-to-v1-28-10.md",
+      "title": "deps): update module github.com/aws/smithy-go to v1.28.10",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f662b8dd256b3f6429c5015bee7e4ed79953d6f88c84e4ab5c29624242bded77",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-30T14:50:42.451Z"
     }
   },
   "ai-builder-brain": {

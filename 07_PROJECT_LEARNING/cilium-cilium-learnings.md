@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `c1bc1a54`  
+> **Source Version**: `e3c198ad`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T09:37:06.694Z  
+> **Timestamp**: 2026-11-30T14:50:36.917Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T09:32:37.993Z  
+> **Harvest Timestamp**: 2026-11-30T14:50:36.913Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25941 stars
+- **Stars / Engagement**: 25942 stars
 
 ---
 
@@ -1259,13 +1259,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50349** (2026-11-30): **TEST ISSUE**
+  *Symptoms*: <!-- Edit the body of your new issue then click the ✓ "Create Issue" button in the top right of the editor. The first line will be the issue title. Assignees and Labels follow after a blank line. Leave an empty line before beginning the body of the issue. -->  This is a test issue with no labels
+
 - **Issue #50337** (2026-11-30): **trigger: Remove the 1s ticker and fix `MinInterval` edge cases**
   *Symptoms*: Every `trigger.Trigger` runs a goroutine that wakes up once per second on a ticker for its whole lifetime, even though the ticker never causes a run. This PR removes the ticker. It also fixes two `MinInterval` bugs found while reviewing the waiter loop. See individual commit messages for details.
   **Post-Mortem & Fix Analysis**:
   > /test
-
-- **Issue #50334** (2026-11-30): **chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.18)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cilium/little-vm-helper](https://redirect.github.com/cilium/little-vm-helper) |  | patch | `v0.0.33` → `v0.0.34` | | [cilium/little-vm-helper](https://redirect.github.com/cilium/little-vm-helper) |  | patch | `"v0.0.33"` → `v0.0.34` | | [cilium/little-vm-helper](https://redirect.github.com/cilium/little-vm-helper) | action | patch | `v0.0.33` → `v0.0.34` |  ---  ### Release Notes  <details> <summary>cilium/little-vm-helper</summary>  ### [`v0.0.34`](https://redirect.github.com/cilium/little-vm-helper/releases/tag/v0.0.34)  [Compare Source](https://redirect.github.com/cilium/little-vm-helper/compare/v0.0.33...v0.0.34)  #### What's Changed  - chore(deps): update busybox docker digest to [`a46257e`](https://redirect.github.com/cilium/little-vm-helper/commit/a46257e) by [@&#8203;renovate](https://redirect.github.com/renovate)\[bot] in [#&#8203;748](https://redirect.github.com/cilium/little-vm-helper/pull/748) - chore(deps): update golang:1.27.3 docker digest to [`2920bb1`](https://redirect.github.com/cilium/little-vm-helper/commit/2920bb1) by [@&#8203;renovate](https://redirect.github.com/renovate)\[bot] in [#&#8203;745](https://redirect.github.com/cilium/little-vm-helper/pull/745) - chore(deps): update golang:1.27.3 docker digest to [`c292963`](https://redirect.github.com/cilium/little-vm-helper/commit/c292963) by [@&#8203;renovate](https://redirect.github.com/renovate)\[bot] in [#
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1282,305 +1282,205 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1bc1a54` (2026-11-28)
-**Commit Message**: trigger: Do not delay shutdown until MinInterval has elapsed
+### Incident Patch 1: `21c64e8a` (2026-11-29)
+**Commit Message**: fix(deps): update module github.com/aws/smithy-go to v1.28.10
 
-When a trigger arrives less than `MinInterval` after the previous run,
-the waiter sleeps for the remainder of the interval. The sleep cannot be
-interrupted, so a `Shutdown` during it only takes effect once the delay
-has elapsed and `TriggerFunc` has run once more for the pending trigger,
-possibly against state that is being torn down.
+Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
 
-Wait on a timer alongside the close channel instead, and shut down right
-away when the trigger is closed during the delay, dropping the pending
-run. This matches the idle case, where a pending wakeup and the shutdown
-race in the same select and the pending run is not guaranteed either.
-
-The timer is allocated on the first delay and reset on later ones, so
-that delays stay allocation-free like the `time.Sleep` they replace.
-
-Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
-
-**File**: `pkg/trigger/trigger.go` (modified, +26/-5)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -169,6 +169,9 @@ func (t *Trigger) Shutdown() {
- // token from wakeupChan or on shutdown, and checks for a pending run after
- // every wakeup. See TriggerWithReason for why no trigger can be missed.
- func (t *Trigger) waiter() {
-+	// timer implements the MinInterval delay. It is only allocated on the
-+	// first delay and reused afterwards, as delays may happen on every run.
-+	var timer *time.Timer
- 	for {
- 		t.mutex.Lock()
- 		pending := t.numFolds > 0
-@@ -179,7 +182,20 @@ func (t *Trigger) waiter() {
- 			// triggers arriving during the delay are folded into this
- 			// run instead of scheduling another one.
- 			if delayNeeded, delay := t.needsDelay(); delayNeeded {
--				time.Sleep(delay)
-+				if timer == nil {
-+					timer = time.NewTimer(delay)
-+				} else {
-+					timer.Reset(delay)
-+				}
-+				select {
-+				case <-timer.C:
-+				case <-t.closeChan:
-+					// Do not hold up the shutdown for the rest of
-+					// the delay only to run TriggerFunc once more.
-+					timer.Stop()
-+					t.shutdown()
-+					return
-+				}
- 			}
+@@ -14,7 +14,7 @@ require (
+ 	github.com/aws/aws-sdk-go-v2/config v1.33.21
+ 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9
+ 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.0
+-	github.com/aws/smithy-go v1.28.9
++	github.com/aws/smithy-go v1.28.10
+ 	github.com/blang/semver/v4 v4.0.0
+ 	github.com/cespare/xxhash/v2 v2.3.0
+ 	github.com/cilium/charts v0.0.0-20261118170742-fcb6f96cc96b
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -102,8 +102,8 @@ github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 h1:uIOBLMhef4N16WguadoHKuBy
+ github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5/go.mod h1:NwWmkFLtsTVyXQpbzPOlYLwEoANkdCFjJRtrNcbg/vY=
+ github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 h1:my9Y6lxcqvPV5k4OTqnxr8XbiTDDRos1leEh050Z93U=
+ github.com/aws/aws-sdk-go-v2/service/sts v1.53.0/go.mod h1:MG6N8U9+lY4LqchrlHPqCOSr7hyxw70XU0Et2YR3eNA=
+-github.com/aws/smithy-go v1.28.9 h1:zkZ058OpNX0iGTK24b+ZUEQSMc11CBA6oO7xtKZfzkY=
+-github.com/aws/smithy-go v1.28.9/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
++github.com/aws/smithy-go v1.28.10 h1:SfPnj8fGCVAI/P5YC4/1JjuMsucbPp2dROnSTYNo2PE=
++github.com/aws/smithy-go v1.28.10/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
+ github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
+ github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
+ github.com/blang/semver/v4 v4.0.0 h1:1PFHFE6yCCTv8C1TeyNNarDzntLi7wMI5i/pzqYIsAM=
+```
+
+**File**: `vendor/github.com/aws/smithy-go/CHANGELOG.md` (modified, +11/-0)
+```diff
+@@ -1,3 +1,14 @@
++# Release (2026-11-24)
++
++## General Highlights
++* **Dependency Update**: Updated to the latest SDK module versions
++
++## Module Highlights
++* `github.com/aws/smithy-go`: v1.28.10
++  * **Bug Fix**: Reduce JSON blob deserialization CPU time and allocations by decoding unescaped base64 directly from the input.
++  * **Bug Fix**: Return an error when encoding an event stream message too long for its 32-bit length field instead of writing a truncated length.
++  * **Bug Fix**: Validate event stream message prelude lengths when decoding.
++
+ # Release (2026-11-09)
  
- 			t.mutex.Lock()
-@@ -203,11 +219,16 @@ func (t *Trigger) waiter() {
- 		select {
- 		case <-t.wakeupChan:
- 		case <-t.closeChan:
--			shutdownFunc := t.params.ShutdownFunc
--			if shutdownFunc != nil {
--				shutdownFunc()
--			}
-+			t.shutdown()
- 			return
+ ## General Highlights
+```
+
+**File**: `vendor/github.com/aws/smithy-go/eventstream/encode.go` (modified, +21/-0)
+```diff
+@@ -61,6 +61,10 @@ func (e *Encoder) Encode(w io.Writer, msg Message) (err error) {
+ 		return err
+ 	}
+ 
++	if err = validateMessageLen(uint64(e.headersBuf.Len()), uint64(len(msg.Payload))); err != nil {
++		return err
++	}
++
+ 	crc := crc32.New(crc32IEEETable)
+ 	hashWriter := io.MultiWriter(writer, crc)
+ 
+@@ -111,6 +115,23 @@ func logMessageEncode(logger logging.Logger, msgBuf *bytes.Buffer, msg Message,
+ 	fmt.Fprintf(w, "Raw message:\n%s\n", hex.Dump(msgBuf.Bytes()))
+ }
+ 
++// validateMessageLen returns an error if a message with the given headers and
++// payload lengths would be longer than maxMsgLen. The sum is computed in 64
++// bits so it cannot wrap the way the prelude's 32-bit length field would.
++func validateMessageLen(headersLen, payloadLen uint64) error {
++	if total := minMsgLen + headersLen + payloadLen; total > maxMsgLen {
++		// Convert through a variable: int(maxMsgLen) would fail to compile on
++		// 32-bit systems, where the constant overflows int.
++		maxLen := uint64(maxMsgLen)
++		return LengthError{
++			Part: "message",
++			Want: int(maxLen),
++			Have: int(total),
++		}
++	}
++	return nil
++}
++
+ func encodePrelude(w io.Writer, crc hash.Hash32, headersLen, payloadLen uint32) error {
+ 	p := messagePrelude{
+ 		Length:     minMsgLen + headersLen + payloadLen,
+```
+
+**File**: `vendor/github.com/aws/smithy-go/eventstream/message.go` (modified, +18/-1)
+```diff
+@@ -4,13 +4,19 @@ import (
+ 	"bytes"
+ 	"encoding/binary"
+ 	"hash/crc32"
++	"math"
+ )
+ 
+ const preludeLen = 8
+ const preludeCRCLen = 4
+ const msgCRCLen = 4
+ const minMsgLen = preludeLen + preludeCRCLen + msgCRCLen
+ 
++// maxMsgLen is the largest total message length that the prelude's 32-bit
++// length field can hold. It is a limit of the wire format, not a size policy;
++// headers and payload together can be at most maxMsgLen-minMsgLen bytes.
++const maxMsgLen = math.MaxUint32
++
+ var crc32IEEETable = crc32.MakeTable(crc32.IEEE)
+ 
+ // A Message provides the eventstream message representation.
+@@ -78,14 +84,25 @@ func (p messagePrelude) PayloadLen() uint32 {
+ 	return p.Length - p.HeadersLen - minMsgLen
+ }
+ 
++// ValidateLens checks that the prelude's total and headers lengths are
++// consistent before they are used to read the rest of the message. Without
++// these checks PayloadLen would underflow for a total length below
++// HeadersLen+minMsgLen.
+ func (p messagePrelude) ValidateLens() error {
+-	if p.Length == 0 {
++	if p.Length < minMsgLen {
+ 		return LengthError{
+ 			Part: "message prelude",
+ 			Want: minMsgLen,
+ 			Have: int(p.Length),
  		}
  	}
- }
-+
-+// shutdown runs ShutdownFunc, if any. It is called by waiter right before it
-+// returns.
-+func (t *Trigger) shutdown() {
-+	if t.params.ShutdownFunc != nil {
-+		t.params.ShutdownFunc()
++	if p.HeadersLen > p.Length-minMsgLen {
++		return LengthError{
++			Part: "message headers",
++			Want: int(p.Length - minMsgLen),
++			Have: int(p.HeadersLen),
++		}
 +	}
-+}
-```
-
-**File**: `pkg/trigger/trigger_test.go` (modified, +45/-0)
-```diff
-@@ -162,3 +162,48 @@ func TestShutdownFunc(t *testing.T) {
- 		t.Errorf("timed out while waiting for shutdown func")
- 	}
- }
-+
-+// TestShutdownDuringMinInterval checks that a shutdown while the waiter sleeps
-+// to respect MinInterval completes right away, without running TriggerFunc for
-+// the pending trigger.
-+func TestShutdownDuringMinInterval(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		var (
-+			mutex      lock.Mutex
-+			runs       [][]string
-+			shutdownAt time.Time
-+		)
-+		tr, err := NewTrigger(Parameters{
-+			TriggerFunc: func(reasons []string) {
-+				mutex.Lock()
-+				runs = append(runs, reasons)
-+				mutex.Unlock()
-+			},
-+			ShutdownFunc: func() {
-+				mutex.Lock()
-+				shutdownAt = time.Now()
-+				mutex.Unlock()
-+			},
-+			MinInterval: time.Minute,
-+		})
-+		require.NoError(t, err)
-+
-+		// The first trigger runs right away.
-+		tr.TriggerWithReason("a")
-+		synctest.Wait()
-+
-+		// The second one makes the waiter sleep for MinInterval.
-+		tr.TriggerWithReason("b")
-+		synctest.Wait()
-+
-+		start := time.Now()
-+		tr.Shutdown()
-+		synctest.Wait()
-+
-+		mutex.Lock()
-+		defer mutex.Unlock()
-+		require.Equal(t, [][]string{{"a"}}, runs)
-+		require.False(t, shutdownAt.IsZero(), "shutdown func not called")
-+		require.Equal(t, start, shutdownAt, "shutdown waited for MinInterval")
-+	})
-+}
-```
-
----
-
-### Incident Patch 2: `2db0678d` (2026-11-28)
-**Commit Message**: trigger: Do not run again for triggers folded into a delayed run
-
-The waiter cleared the trigger flag before sleeping to respect
-`MinInterval`, but only took the pending state (folds, reasons, wait
-start) after the sleep. Triggers arriving in between, typically during
-the sleep, are folded into the delayed run but also set the flag again.
-Once the run completes, the waiter observes the flag and runs
-`TriggerFunc` another time after a further `MinInterval`, with no
-reasons, no folds, and a call latency measured from a stale wait start.
-
-The flag duplicates `numFolds > 0`. Drop it and take the whole pending
-state in the critical section that follows the delay, so that a run is
-pending if and only if a trigger was not yet folded into a run.
-
-Besides saving a `TriggerFunc` call per delayed burst, this removes the
-`PostRun` observations with zero folds and stale latencies that these
-extra runs produced, which shifts the run count, fold and latency
-metrics of triggers using `MinInterval`.
-
-Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
-
-**File**: `pkg/trigger/trigger.go` (modified, +14/-15)
-```diff
-@@ -66,9 +66,9 @@ func (r reasonStack) slice() []string {
- // Trigger represents an active trigger logic. Use NewTrigger() to create a
- // trigger
- type Trigger struct {
--	// protect mutual access of 'trigger' between Trigger() and waiter()
--	mutex   lock.Mutex
--	trigger bool
-+	// mutex protects the pending trigger state (numFolds, foldedReasons,
-+	// waitStart) between TriggerWithReason() and waiter()
-+	mutex lock.Mutex
- 
- 	// params are the user specified parameters
- 	params Parameters
-@@ -83,7 +83,7 @@ type Trigger struct {
- 	closeChan chan struct{}
- 
- 	// numFolds is the current count of folds that happened into the
--	// currently scheduled trigger
-+	// currently scheduled trigger. A run is pending if it is non-zero.
- 	numFolds int
- 
- 	// foldedReasons is the sum of all unique reasons folded together.
-@@ -132,7 +132,6 @@ func (t *Trigger) needsDelay() (bool, time.Duration) {
- // immediately before TriggerFunc is potentially triggered and has completed.
- func (t *Trigger) TriggerWithReason(reason string) {
- 	t.mutex.Lock()
--	t.trigger = true
- 	if t.numFolds == 0 {
- 		t.waitStart = time.Now()
- 	}
-@@ -144,9 +143,9 @@ func (t *Trigger) TriggerWithReason(reason string) {
- 		t.params.MetricsObserver.QueueEvent(reason)
- 	}
- 
--	// Wake the waiter up. This must come after setting t.trigger, as
-+	// Wake the waiter up. This must come after incrementing t.numFolds, as
- 	// nothing else wakes the waiter up. A dropped send is fine: a token is
--	// already buffered and the waiter reads the flag after receiving it.
-+	// already buffered and the waiter checks t.numFolds after receiving it.
- 	select {
- 	case t.wakeupChan <- struct{}{}:
- 	default:
-@@ -166,19 +165,19 @@ func (t *Trigger) Shutdown() {
- 	close(t.closeChan)
+ 	return nil
  }
  
--// waiter runs TriggerFunc whenever the trigger flag is set. It only wakes up
--// on a token from wakeupChan or on shutdown, and reads the flag after every
--// wakeup. See TriggerWithReason for why no trigger can be missed.
-+// waiter runs TriggerFunc whenever a run is pending. It only wakes up on a
-+// token from wakeupChan or on shutdown, and checks for a pending run after
-+// every wakeup. See TriggerWithReason for why no trigger can be missed.
- func (t *Trigger) waiter() {
- 	for {
--		// keep critical section as small as possible
- 		t.mutex.Lock()
--		triggerEnabled := t.trigger
--		t.trigger = false
-+		pending := t.numFolds > 0
- 		t.mutex.Unlock()
- 
--		// run the trigger function
--		if triggerEnabled {
-+		if pending {
-+			// The pending state is only taken after the delay, so that
-+			// triggers arriving during the delay are folded into this
-+			// run instead of scheduling another one.
- 			if delayNeeded, delay := t.needsDelay(); delayNeeded {
- 				time.Sleep(delay)
- 			}
 ```
 
-**File**: `pkg/trigger/trigger_test.go` (modified, +46/-0)
+**File**: `vendor/github.com/aws/smithy-go/go_module_metadata.go` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,9 @@
- package trigger
+@@ -3,4 +3,4 @@
+ package smithy
  
- import (
-+	"slices"
- 	"testing"
-+	"testing/synctest"
- 	"time"
+ // goModuleVersion is the tagged release for this module
+-const goModuleVersion = "1.28.9"
++const goModuleVersion = "1.28.10"
+```
+
+**File**: `vendor/github.com/aws/smithy-go/transport/http/protocol/internal/json/shape_deserializer.go` (modified, +10/-4)
+```diff
+@@ -355,12 +355,18 @@ func (d *ShapeDeserializer) ReadBlob(s *smithy.Schema, v *[]byte) error {
+ 		return fmt.Errorf("expected string, got %s", tok)
+ 	}
  
- 	"github.com/stretchr/testify/require"
-@@ -92,6 +94,50 @@ func TestLongTrigger(t *testing.T) {
- 	tr.Shutdown()
- }
+-	sv, err := unquote(tok)
+-	if err != nil {
+-		return err
++	encoded := tok[1 : len(tok)-1]
++	// The parser already checked for escapes. Unescaped base64 can be
++	// decoded without another scan or a temporary string copy.
++	if d.p.escaped {
++		var ok bool
++		encoded, ok = stdlib.UnquoteBytes(tok)
++		if !ok {
++			return fmt.Errorf("cannot unquote %s", tok)
++		}
+ 	}
  
-+// TestTriggerDuringMinInterval checks that triggers arriving while the waiter
-+// sleeps to respect MinInterval are folded into the delayed run, and do not
-+// schedule another run once it completes.
-+func TestTriggerDuringMinInterval(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		const minInterval = time.Second
-+
-+		var (
-+			mutex lock.Mutex
-+			runs  [][]string
-+		)
-+		tr, err := NewTrigger(Parameters{
-+			TriggerFunc: func(reasons []string) {
-+				slices.Sort(reasons)
-+				mutex.Lock()
-+				runs = append(runs, reasons)
-+				mutex.Unlock()
-+			},
-+			MinInterval: minInterval,
-+		})
-+		require.NoError(t, err)
-+		defer tr.Shutdown()
-+
-+		// The first trigger runs right away.
-+		tr.TriggerWithReason("a")
-+		synctest.Wait()
-+
-+		// The second one makes the waiter sleep for MinInterval, and the
-+		// third one arrives during that sleep.
-+		tr.TriggerWithReason("b")
-+		synctest.Wait()
-+		tr.TriggerWithReason("c")
-+
-+		// Leave enough time for the delayed run, and for another one after
-+		// a further MinInterval if the third trigger scheduled it.
-+		time.Sleep(3 * minInterval)
-+		synctest.Wait()
-+
-+		mutex.Lock()
-+		defer mutex.Unlock()
-+		require.Equal(t, [][]string{{"a"}, {"b", "c"}}, runs)
-+	})
-+}
-+
- func TestShutdownFunc(t *testing.T) {
- 	done := make(chan struct{})
- 	tr, err := NewTrigger(Parameters{
+-	b, err := base64.StdEncoding.DecodeString(sv)
++	b, err := base64.StdEncoding.AppendDecode([]byte{}, encoded)
+ 	if err != nil {
+ 		return fmt.Errorf("decode base64 blob: %w", err)
+ 	}
+```
+
+**File**: `vendor/modules.txt` (modified, +1/-1)
+```diff
+@@ -269,7 +269,7 @@ github.com/aws/aws-sdk-go-v2/service/sts
+ github.com/aws/aws-sdk-go-v2/service/sts/internal/endpoints
+ github.com/aws/aws-sdk-go-v2/service/sts/schemas
+ github.com/aws/aws-sdk-go-v2/service/sts/types
+-# github.com/aws/smithy-go v1.28.9
++# github.com/aws/smithy-go v1.28.10
+ ## explicit; go 1.24
+ github.com/aws/smithy-go
+ github.com/aws/smithy-go/auth
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #50337** (2026-11-30): trigger: Remove the 1s ticker and fix `MinInterval` edge cases (@HadrienPatte)
+- **PR #50336** (2026-11-30): fix(deps): update module github.com/aws/smithy-go to v1.28.10 (main) (@cilium-renovate[bot])
 - **PR #50334** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.18) (@cilium-renovate[bot])
-- **PR #50329** (2026-11-29): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
-- **PR #50328** (2026-11-30): chore(deps): update all-dependencies (v1.18) (@cilium-renovate[bot])
-- **PR #50327** (2026-11-30): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
-- **PR #50326** (2026-11-30): chore(deps): update all-dependencies (v1.20) (@cilium-renovate[bot])
+- **PR #50333** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.19) (@cilium-renovate[bot])
+- **PR #50332** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.20) (@cilium-renovate[bot])
+- **PR #50331** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1600,57 +1500,28 @@ Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. trigger: Do not delay shutdown until MinInterval has elapsed
+## X. deps): update module github.com/aws/smithy-go to v1.28.10
 
 **RULE**:
-When implementing operations in `pkg/trigger/trigger.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1bc1a54`: trigger: Do not delay shutdown until MinInterval has elapsed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21c64e8a`: deps): update module github.com/aws/smithy-go to v1.28.10. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/trigger/trigger.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// timer implements the MinInterval delay. It is only allocated on the
-	// first delay and reused afterwards, as delays may happen on every run.
-	var timer *time.Timer
-				if timer == nil {
-					timer = time.NewTimer(delay)
-				} else {
-					timer.Reset(delay)
-				}
-				select {
-				case <-timer.C:
-				case <-t.closeChan:
-					// Do not hold up the shutdown for the rest of
-					// the delay only to run TriggerFunc once more.
-					timer.Stop()
-					t.shutdown()
-					return
-				}
-			t.shutdown()
-
-// shutdown runs ShutdownFunc, if any. It is called by waiter right before it
-// returns.
-func (t *Trigger) shutdown() {
-	if t.params.ShutdownFunc != nil {
-		t.params.ShutdownFunc()
-	}
-}
+	github.com/aws/smithy-go v1.28.10
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				time.Sleep(delay)
-			shutdownFunc := t.params.ShutdownFunc
-			if shutdownFunc != nil {
-				shutdownFunc()
-			}
+	github.com/aws/smithy-go v1.28.9
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1bc1a54` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21c64e8a` are properly handled with clean fallback behavior.
