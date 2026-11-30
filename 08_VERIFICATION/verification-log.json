@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-J4VV",
-    "timestamp": "2026-11-28T04:48:01.147Z",
-    "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
-    "contentHash": "84d6426bc730b73884fc2fbb709bda120b4bef2d53157624dde2ed7cde915f0f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-JHRL",
-    "timestamp": "2026-11-28T04:48:17.841Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "8b451207fc0e7a7d03090fa8822f27d5f9cc0b335c34d1182a9c4c7b0d6349d4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-VEW5",
     "timestamp": "2026-11-28T04:57:33.989Z",
     "repository": "thinkingmachines/Inkling-2-Mini",
@@ -7492,6 +7462,36 @@
     "contentHash": "de98c2bb202a23ae0615698644f047995e14a8ad96470a33feb35d4145bdf30e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-AHOZ",
+    "timestamp": "2026-11-30T04:16:38.675Z",
+    "repository": "SupersonicLabs/Julia-1",
+    "learningId": "learn-huggingface-supersoniclabs-julia-1",
+    "contentHash": "575b304cb4a6f920ac131f0195f236e9639eb8eeb083f09d6410bfd1053ea30b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-AVK1",
+    "timestamp": "2026-11-30T04:16:56.641Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "abeb9f1518b706e655551cafa5c503ed57c5400c07dfa63669dfd7db59b20c5f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

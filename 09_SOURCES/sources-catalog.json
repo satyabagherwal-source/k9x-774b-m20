@@ -395,8 +395,8 @@
     "sourceUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
     "sourceVersion": "hf-supersoniclabs-julia-1",
     "license": "Open-Source",
-    "contentHash": "f37b18a69382e9790202e6688ab496ddf386944f579bd7c8a24a4233484657ea",
-    "lastHarvestedAt": "2026-11-26T12:59:19.725Z",
+    "contentHash": "575b304cb4a6f920ac131f0195f236e9639eb8eeb083f09d6410bfd1053ea30b",
+    "lastHarvestedAt": "2026-11-30T04:16:38.679Z",
     "learningId": "learn-huggingface-supersoniclabs-julia-1"
   },
   "hf-apple-lensvlm-9b": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "8ba5d95d",
+    "sourceVersion": "66d7c060",
     "license": "NOASSERTION",
-    "contentHash": "fd4797fda02ae48afbf35081091b02fda0995f4f6fe3d145c3e4885f0af613d4",
-    "lastHarvestedAt": "2026-11-30T02:07:58.970Z",
+    "contentHash": "abeb9f1518b706e655551cafa5c503ed57c5400c07dfa63669dfd7db59b20c5f",
+    "lastHarvestedAt": "2026-11-30T04:16:56.645Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {

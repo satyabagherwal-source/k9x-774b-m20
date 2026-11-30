@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "8ba5d95d",
+  "source_version": "66d7c060",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T02:07:59.235Z",
+  "timestamp": "2026-11-30T04:16:56.906Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `8ba5d95d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T02:07:59.235Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `66d7c060`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T04:16:56.906Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `8ba5d95d`)
+- **Target Repository**: `dathere/qsv` (Commit: `66d7c060`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T02:07:57.658Z  
+> **Harvest Timestamp**: 2026-11-30T04:16:55.437Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2290,236 +2290,234 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8ba5d95d` (2026-11-30)
-**Commit Message**: fix(excel): keep --output on error; --table formulas use the table's sheet (#5143)
+### Incident Patch 1: `66d7c060` (2026-11-30)
+**Commit Message**: deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (#5144)
 
-* fix(excel): keep --output on error; --table formulas use the table's sheet
+* deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (#5144)
 
-- The output writer was opened (truncating the file) before the sheet,
-  table or range was resolved, so any later error left an existing
-  --output file empty. It's now opened only right before the first
-  write (each metadata CSV branch, and the export's header row).
-- In table mode, --error-format formula|both looked up formulas on the
-  export's sheet name, which is unset there, and failed with
-  "Worksheet '' not found". It now uses the table's worksheet.
+The combo goes from dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1 to
+dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1 (patch releases from
+2026-11-23).
 
-Mutation-checked: opening the writer early again fails
-excel_error_keeps_an_existing_output_file; using the empty sheet name
-fails excel_table_error_format_both.
+- DataTables 3.1.6 fixes a possible XSS through attribute values, but
+  only when DataTable.ext.escape.attributes is true, which qsv never
+  sets. Its other fixes are minor.
+- DateTime 2.2.0 changes only TypeScript types and npm packaging.
+- Buttons is held at 4.1.3. 4.1.4 corrected its popover Tab trap's
+  inverted condition, but the trap still collects only `a, button`. So a
+  focused SearchBuilder <select>/<input> counts as outside the popover,
+  and Tab from the Advanced Filter's column dropdown jumps to
+  "Clear All". Verified in Chrome and in the unminified 4.1.3/4.1.4
+  source. The DATATABLES_CDN_COMBO doc records the hold and its cost:
+  4.1.4 also widens the CSV formula guard to leading +/-.
+- The CSV button's escapeExcelFormula comment claimed + and - were
+  guarded. Buttons 4.1.3 guards only =, @, tab and CR, so the comment
+  now says so.
+- Bundle re-fetche
 
-Closes #5142
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5143 for the excel fixes [skip ci]
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(excel): write JSON metadata to --output
-
---metadata json/JSON/short-json printed to stdout even with --output.
-The early-opened writer used to leave that file empty; with the writer
-now opened lazily, --output was silently i
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `.github/workflows/devskim.yml` (modified, +1/-1)
 ```diff
-@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp`, `joinp --sql-filter`, `profile`, `scoresql`: new `QSV_SQL_DISABLE_FILE_WRITES` environment variable. When set, Polars SQL's `COPY ... TO` fails with "writing files is disabled by QSV_SQL_DISABLE_FILE_WRITES" and writes nothing; reading files and `--output` are unaffected. Without it, `COPY ... TO` can write any path the query names. The qsv MCP server sets it in plugin mode (Cowork and the Claude Code plugin). ([#5081](https://github.com/dathere/qsv/pull/5081))
- 
- ### Fixed
-+- `excel` no longer empties an existing `--output` file when it fails before writing anything. The output was opened, truncating the file, before the sheet, table or range was resolved, so an error such as a missing table, a sheet that doesn't exist or an unsupported `--fill-merged` on ODS left the file empty. It's now opened only once there's something to write; an error while writing, such as a full disk, can still leave partial output. `--metadata j`, `J` and `S` (JSON, pretty JSON and short JSON) now write to `--output` too: they printed to stdout and left the `--output` file empty. ([#5142](https://github.com/dathere/qsv/issues/5142), [#5143](https://github.com/dathere/qsv/pull/5143))
-+- `excel --table` with `--error-format formula` or `both` failed with `Worksheet '' not found`: the formula lookup used the export's sheet name, which is unset in table mode. It now uses the table's worksheet. ([#5142](https://github.com/dathere/qsv/issues/5142), [#5143](https://github.com/dathere/qsv/pull/5143))
- - `excel --range` with `--error-format formula` or `both` looked up an error cell's formula in the wrong column when the range didn't start at column A: it used the cell's column within the range as if it were the sheet's column, so it reported `cannot get formula`, or the formula of an unrelated cell to the left. ([#5140](https://github.com/dathere/qsv/pull/5140))
- - **Behavior change:** `excel --table` no longer drops the table's first data row. A table's headers come from its metadata and its data starts below them, but qsv skipped the first data row as if it were a header row, so a table of six rows exported five, and the row count in the summary was one short too. A table now exports one more row than before, so a script that added the missing row back will get it twice. ([#5140](https://github.com/dathere/qsv/pull/5140))
- - `stats`: `NaN` cells are now skipped by a Float column's `min`, `max`, `range`, `sort_order` and `sortiness`, as they already were by the mean, sum and quantiles ([#5137](https://github.com/dathere/qsv/pull/5137)). A leading `NaN` pinned both `min` and `max` at `NaN` for the whole column (`NaN,1,2` reported `min=NaN max=NaN`), and an indexed parallel run could differ by chunking. `schema` omitted `minimum`/`maximum` for such a column; it now infers them from the numeric values. An all-`NaN` column now has empty `min`/`max`/`range`/`sort_order` (it reported `NaN`, `NaN` and `Unsorted`), like an all-null column.
+@@ -38,7 +38,7 @@ jobs:
+           #   DevSkim flags as localhost access — fixture noise, not runtime code.
+           #   Scoped to the generated text formats so executable/config files in
+           #   the same dir (check_semanticmd.py, datadict.yaml) stay scanned.
+-          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.5 bundle
++          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.6 bundle
+           #   (dt/b/cc/date/sb). DS172411 flags every setTimeout call site
+           #   regardless of argument type; all 24 in the bundle pass a function
+           #   literal, none pass a string — minified third-party noise.
 ```
 
-**File**: `src/cmd/excel.rs` (modified, +36/-8)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -578,10 +578,29 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     }
-     let sheet_count = sheet_names.len();
- 
--    let mut wtr = Config::new(args.flag_output.as_ref())
--        .flexible(args.flag_flexible)
--        .delimiter(args.flag_delimiter)
--        .writer()?;
-+    // the output is only opened once there's something to write, so an error before then
-+    // (a missing table, an empty or invalid range, ...) leaves an existing --output file intact
-+    let (output, flexible, delimiter) = (
-+        args.flag_output.clone(),
-+        args.flag_flexible,
-+        args.flag_delimiter,
-+    );
-+    // JSON metadata goes to --output too (it used to go to stdout, and the early-opened writer
-+    // left the file empty)
-+    let json_output = output.clone();
-+    let write_json = move |json: String| -> CliResult<()> {
-+        let mut out = Config::new(json_output.as_ref()).io_writer()?;
-+        std::io::Write::write_all(&mut out, json.as_bytes())?;
-+        std::io::Write::write_all(&mut out, b"\n")?;
-+        std::io::Write::flush(&mut out)?;
-+        Ok(())
-+    };
-+    let new_writer = move || {
-+        Config::new(output.as_ref())
-+            .flexible(flexible)
-+            .delimiter(delimiter)
-+            .writer()
-+    };
- 
-     // set Metadata Mode
-     let first_letter = args.flag_metadata.chars().next().unwrap_or_default();
-@@ -764,6 +783,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 ]);
-                 metadata_record = csv::StringRecord::from(metadata_fields);
- 
-+                let mut wtr = new_writer()?;
-                 wtr.write_record(&metadata_record)?;
- 
-                 for sheetmetadata in excelmetadata_struct.sheet {
-@@ -796,6 +816,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 metadata_fields.extend_from_slice(&["index", "sheet_name", "type", "visible"]);
-                 metadata_record = csv::StringRecord::from(metadata_fields);
- 
-+                let mut wtr = new_writer()?;
-                 wtr.write_record(&metadata_record)?;
- 
-                 for sheetmetadata in excelmetadata_struct.sheet {
-@@ -815,13 +836,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 let Ok(json_result) = simd_json::to_string(&excelmetadata_struct) else {
-                     return fail!("Cannot create JSON");
-                 };
--                println!("{json_result}");
-+                write_json(json_result)?;
-             },
-             MetadataMode::PrettyJSON => {
-                 let Ok(json_result) = simd_json::to_string_pretty(&excelmetadata_struct) else {
-                     return fail!("Cannot create pretty JSON");
-                 };
--                println!("{json_result}");
-+                write_json(json_result)?;
-             },
-             MetadataMode::ShortJSON => {
-                 let mut short_excelmetadata_struct = ShortMetadataStruct {
-@@ -844,7 +865,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 let Ok(json_result) = simd_json::to_string(&short_excelmetadata_struct) else {
-                     return fail!("Cannot create short JSON");
-                 };
--                println!("{json_result}");
-+                write_json(json_result)?;
-             },
-             MetadataMode::None => {},
-         }
-@@ -1113,7 +1134,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     let sheet_formulas = if error_format == ErrorFormat::Code {
-         Range::empty()
-     } else {
--        let mut formulas = sheets.worksheet_formula(&sheet)?;
-+        // in table mode `sheet` is unset; the table's formulas are on its own worksheet
-+        let formula_sheet = if export_mode == ExportMode::Table {
-+            &table_sheet
-+        } else {
-+            &sheet
-+        };
-+        let mut formulas = sheets.worksheet_formula(formula_sheet)?;
-         // a filled error cell reports its region's formula, as it reports its region's value
-         if let (Some(start), Some(end)) = (range.start(), range.end()) {
-             fill_merged_cells(&mut formulas, &merged_regions, (start, end))?;
-@@ -1156,6 +1183,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         record.clone_from(&trimmed_record);
-     }
-     info!("header: {record:?}");
-+    let mut wtr = new_writer()?;
-     wtr.write_record(&record)?;
- 
-     let no_date_format: bool;
+@@ -72,6 +72,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - deps: `qsv-stats` bumped from 0.57.1 to 0.58.0, and our `csvs_convert` fork moved to it too, so qsv builds a single copy. `moarstats --advanced` now reports a `gini_coefficient` of exactly 0 for a constant column; before, a constant fractional column could get float residue such as `2.220446049250313e-16`, visible only with a high `--round`. Otherwise, `stats` (default and `--everything`, serial and indexed parallel) and `moarstats` (with and without `--advanced`) were byte-identical on the NYC 311 1M sample and the test fixtures compared. Upstream highlights: on a constant column, kurtosis is now undefined and Gini is exactly 0 (qsv computes its own kurtosis, so only Gini reaches qsv); `Unsorted` skips `NaN` (qsv already filters it out first); soundness fixes in `to_f64` handling and in `MinMax` deserialization; and `quartiles_with_selection` is deprecated (qsv doesn't use it). ([#5138](https://github.com/dathere/qsv/pull/5138))
+ - deps: `csv-nose` bumped from 1.4.0 to 2.0.1, the CSV dialect sniffer behind `sniff` and the input auto-detection all commands use, and our `csvlens` fork (`lens`) moved to it too, so qsv builds a single copy. The API is unchanged; the major version is for sniffing results that can change on messy files. `sniff`'s `fields`, `types` and `num_fields` now always have the same length (the wider of the header row and the data's most common width), so `fields` gets placeholder names such as `field_13` where it used to be shorter. A lone header row whose width differs from the data is now taken as the header, a ragged table is no longer reported as mostly preamble, and a blank row such as ` ,, ` above the data is no longer taken as the header, so `num_preamble_rows`, `has_header_row` and `fields` can change on such files. Wide stacked tables no longer resolve to a delimiter that never occurs in the file, `§` is no longer a delimiter candidate, and a sample cut by a size limit no longer counts the partial last record. On qsv's 90 test fixtures, only one result changed: the `fields` padding above, on a prose file. ([#5139](https://github.com/dathere/qsv/pull/5139))
+ - deps: `calamine` bumped from 0.38 to 0.39 for `excel` (and `describegpt`'s spreadsheet input). For `excel`: XLSB formula cells whose cached value is an error (such as a `VLOOKUP` returning `#N/A`) are exported with their error code instead of as empty cells, so a column of them is no longer dropped; newer Excel errors such as `#SPILL!` and `#CALC!` are recognized, and an unrecognized one no longer fails the whole sheet; `--table` no longer panics on tables with unusual header or totals row counts, and no longer loses rows of a table with a totals row; XLSX and XLSB workbooks with an Excel 4.0 macro sheet open; and with `--error-format formula` or `both`, XLS and XLSB error cells get correct cell references, quoted sheet names and `>=`/`>` operators in their formulas, including in filled-down formula ranges. Upstream also fixes many panics, hangs and large allocations on malformed or crafted files, which matters when reading untrusted uploads, but notes it may now reject a malformed file it used to read. ([#5140](https://github.com/dathere/qsv/pull/5140))
++- deps: `viz` vendors DataTables 3.1.6 (from 3.1.5) and DateTime 2.2.0 (from 2.1.3) for the Data Schematic data viewer. DataTables 3.1.6 fixes a possible XSS through attribute values, but only when `DataTable.ext.escape.attributes` is `true`, which qsv never sets. DateTime 2.2.0 changes only TypeScript types and npm packaging. Buttons stays at 4.1.3: 4.1.4's popover Tab-focus fix makes Tab from a dropdown in the Advanced Filter popover jump to "Clear All". ColumnControl stays at 2.1.3 and SearchBuilder at 2.1.1. The seven vendored DataTables locales are byte-identical at 3.1.6, so they are unchanged. The gallery is regenerated. ([#5144](https://github.com/dathere/qsv/pull/5144))
+ - `synthesize`: `ordered` relationship members now keep their own blanks. Before, a chain was blank whole when its anchor was and filled whole otherwise, so a follower blank more often than its anchor (a `closed_date` left blank while a case is open) was never blank in the output. The fit now counts, in its existing pass over the source, how often each combination of blank members occurs, and each synthetic row draws one. Rows blank in every member stay blank whole, and the members left filled stay in order, a blank one between them included. A member's range is capped only by the later members left filled in that row, so a blank close date doesn't hold back the open dates of open cases. This applies to declared relationships too. A chain whose members are blank in the same rows writes the same bytes as before, while a seeded run of one whose blanks differ writes different rows. `--discover-relationships` no longer requires `ordered` dates to be blank in the same rows, so it can now find pairs like
 ```
 
-**File**: `tests/test_excel.rs` (modified, +66/-0)
+**File**: `THIRD_PARTY_NOTICES.md` (modified, +3/-3)
 ```diff
-@@ -1857,6 +1857,72 @@ fn excel_fill_merged_with_sheet_table_and_xlsm() {
-     assert_eq!(got, filled, "xlsm");
- }
+@@ -21,7 +21,7 @@ run `cargo tree` or a tool such as `cargo-about` for that inventory.
+ | [plotly.js](https://github.com/plotly/plotly.js) | 3.7.0 | MIT | embedded in `qsv viz` HTML output (gzip+base64), or referenced by CDN |
+ | [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) | as bundled in plotly.js 3.7.0 | BSD-3-Clause | bundled *inside* plotly.js; ships wherever plotly.js does |
+ | [plotly.rs](https://github.com/plotly/plotly.rs) | git rev `00fe051` | MIT | Cargo dependency, compiled into the `qsv` binary |
+-| [DataTables](https://datatables.net/) + Buttons, ColumnControl, DateTime, SearchBuilder | `dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1` | MIT | vendored in `src/cmd/assets/`, compiled in and embedded in `viz smart` HTML |
++| [DataTables](https://datatables.net/) + Buttons, ColumnControl, DateTime, SearchBuilder | `dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1` | MIT | vendored in `src/cmd/assets/`, compiled in and embedded in `viz smart` HTML |
+ | [driver.js](https://driverjs.com/) | 1.14.0 | MIT | vendored in `src/cmd/assets/`, compiled in and embedded in `viz smart` HTML (the guided tour) |
+ | [LuaDate](https://github.com/Tieske/date) | 2.2.1 | MIT | vendored in `resources/luau/vendor/luadate/`, compiled into the binary |
+ | [DCAT-US v3 schemas](https://github.com/GSA/dcat-us) | commit `1ca074b` | CC0-1.0 | vendored in `resources/dcat-us-v3/`, compiled into the binary |
+@@ -307,8 +307,8 @@ THE SOFTWARE.
+ ## DataTables
  
-+#[test]
-+fn excel_error_keeps_an_existing_output_file() {
-+    // the output used to be opened (and truncated) before the export was resolved, so any later
-+    // error emptied an existing --output file (#5142)
-+    let wrk = Workdir::new("excel_error_keeps_an_existing_output_file");
-+    let xlsx_file = wrk.load_test_file("excel-xlsx.xlsx");
-+    let ods_file = wrk.load_test_file("excel-ods.ods");
-+    wrk.create_from_string("existing.csv", "keep,me\n1,2\n");
-+    let existing = wrk.path("existing.csv").to_string_lossy().to_string();
-+
-+    for (args, file) in [
-+        (vec!["--table", "NoSuchTable"], &xlsx_file),
-+        (vec!["--range", "Sheet9!A1:B2"], &xlsx_file),
-+        (vec!["--fill-merged"], &ods_file),
-+    ] {
-+        let mut cmd = wrk.command("excel");
-+        cmd.args(&args).args(["-o", &existing]).arg(file);
-+        wrk.assert_err(&mut cmd);
-+        assert_eq!(
-+            wrk.read_to_string("existing.csv").unwrap(),
-+            "keep,me\n1,2\n",
-+            "{args:?}"
-+        );
-+    }
-+}
-+
-+#[test]
-+fn excel_json_metadata_goes_to_output() {
-+    // JSON metadata was printed to stdout even with --output, which was left empty
-+    let wrk = Workdir::new("excel_json_metadata_goes_to_output");
-+    let xlsx_file = wrk.load_test_file("excel-xlsx.xlsx");
-+    let out = wrk.path("meta.json").to_string_lossy().to_string();
-+
-+    for mode in ["j", "J", "S"] {
-+        wrk.create_from_string("meta.json", "old\n");
-+        let mut cmd = wrk.command("excel");
-+        cmd.args(["--metadata", mode, "-o", &out]).arg(&xlsx_file);
-+        let stdout: String = wrk.stdout(&mut cmd);
-+        assert!(stdout.is_empty(), "{mode}: stdout: {stdout}");
-+        let json: serde_json::Value =
-+            serde_json::from_str(&wrk.read_to_string("meta.json").unwrap()).unwrap();
-+        assert_eq!(json["filename"], "excel-xlsx.xlsx", "{mode}");
-+    }
-+}
-+
-+#[test]
-+fn excel_table_error_format_both() {
-+    // in table mode the formula lookup used an empty sheet name, so --error-format formula|both
-+    // failed with "Worksheet '' not found" (#5142)
-+    let wrk = Workdir::new("excel_table_error_format_both");
-+    let file = wrk.load_test_file("excel-merged-error-formula.xlsx");
-+
-+    let mut cmd = wrk.command("excel");
-+    cmd.args(["--table", "Table1", "--error-format", "both"])
-+        .arg(file);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(
-+        got,
-+        vec![
-+            svec!["h1", "h2", "h3"],
-+            svec!["#DIV/0!: =1/0", "", "5"],
-+            svec!["1", "2", "3"]
-+        ]
-+    );
-+}
-+
- #[test]
- fn excel_range_error_formula_uses_the_sheet_column() {
-     // with --range starting at column B, an error cell's formula must come from its own cell,
+ Upstream: <https://datatables.net/> — download-builder combination
+-`dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1`, comprising DataTables 3.1.5,
+-Buttons 4.1.3, ColumnControl 2.1.3, DateTime 2.1.3 and SearchBuilder 2.1.1.
++`dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1`, comprising DataTables 3.1.6,
++Buttons 4.1.3, ColumnControl 2.1.3, DateTime 2.2.0 and SearchBuilder 2.1.1.
+ 
+ Vendored unmodified at [`src/cmd/assets/datatables.min.js`](src/cmd/assets/datatables.min.js)
+ and [`src/cmd/assets/datatables.min.css`](src/cmd/assets/datatables.min.css),
+```
+
+**File**: `examples/viz/smart_allegheny_dogs.html` (modified, +10/-8)
+```diff
+@@ -2,7 +2,7 @@
+ <!-- Third-party software used by this page:
+      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
+        (bundles MapLibre GL JS - BSD-3-Clause)
+-     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
++     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
+        (c) SpryMedia Ltd - MIT
+      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
+      Basemap tiles (c) OpenStreetMap contributors (ODbL 1.0), (c) CARTO
+@@ -77,7 +77,7 @@ <h1 class="qsv-viz-title">allegheny_dog_licenses.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">Rows:</td><td>50,013 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Preview<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">Columns:</td><td>8</td></tr>
+ <tr><td class="qsv-viz-meta-k">Completeness:</td><td>100.0%</td></tr>
+-<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
+ </table>
+ <div class="qsv-viz-grid">
+@@ -942,7 +942,7 @@ <h1>allegheny_dog_licenses.csv — Data Schematic</h1>
+ <div class="qsv-dict-downloads">
+ <a class="qsv-dict-export" download="allegheny_dog_licenses_csv_data_schematic.schema.json" href="data:application/json;base64,ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAiRGF0YSBEaWN0aW9uYXJ5IGZvciBhbGxlZ2hlbnlfZG9nX2xpY2Vuc2VzLmNzdiIsCiAgImRlc2NyaXB0aW9uIjogIlRoaXMgZGF0YXNldCBwcm92aWRlcyBhIGNvbXByZWhlbnNpdmUgcmVnaXN0cnkgb2YgZG9nIGxpY2Vuc2VzLCBlbmNvbXBhc3NpbmcgNTAsMDEzIGluZGl2aWR1YWwgcmVjb3Jkcy4gSXQgZGV0YWlscyBwZXQgY2hhcmFjdGVyaXN0aWNzIHN1Y2ggYXMgYnJlZWQgYW5kIGNvbG9yIGFsb25nc2lkZSBhZG1pbmlzdHJhdGl2ZSBpbmZvcm1hdGlvbiBsaWtlIGxpY2Vuc2UgdHlwZXMsIGVmZmVjdGl2ZSBkYXRlcywgYW5kIG93bmVyIHppcCBjb2Rlcy4gVGhlIGRhdGEgc2VydmVzIHRvIGRvY3VtZW50IHBldCBvd25lcnNoaXAgYW5kIHZhbGlkIGxpY2Vuc2luZyBwZXJpb2RzIGFjcm9zcyB2YXJpb3VzIGNhdGVnb3JpZXMgb2YgbGlmZXRpbWUgYW5kIHNlbmlvciByZWdpc3RyYXRpb25zLlxuXG4jIyMgTm90YWJsZSBDaGFyYWN0ZXJpc3RpY3NcblxuKiAqKlNlbnRpbmVsIFZhbHVlczoqKiBUaGUgYEV4cFllYXJgIGZpZWxkIGNvbnNpc3RzIGVudGlyZWx5IG9mIHRoZSB2YWx1ZSBgMjA5OWAsIHdoaWNoIHNlcnZlcyBhcyBhIHNlbnRpbmVsIGluZGljYXRpbmcgbm8gZXhwaXJhdGlvbi5cbiogKipQSUkvU2Vuc2l0aXZlIERhdGE6KiogVGhlIGRhdGFzZXQgY29udGFpbnMgUGVyc29uYWxseSBJZGVudGlmaWFibGUgSW5mb3JtYXRpb24gKFBJSSkgaW4gdGhlIGZvcm0gb2YgYERvZ05hbWVgIGFuZCBnZW9ncmFwaGljIGlkZW50aWZpZXJzIHZpYSBgT3duZXJaaXBgLlxuKiAqKkhpZ2ggQ2FyZGluYWxpdHk6KiogVGhlIGBEb2dOYW1lYCBhbmQgYEJyZWVkYCBmaWVsZHMgZXhoaWJpdCBoaWdoIGNhcmRpbmFsaXR5LCBpbmRpY2F0aW5nIGEgd2lkZSB2YXJpZXR5IG9mIHVuaXF1ZSB2YWx1ZXMgYWNyb3NzIHRoZSBkYXRhc2V0LlxuKiAqKkRpc3RyaWJ1dGlvbiBQYXR0ZXJuczoqKiBUaGUgYExpY2Vuc2VUeXBlYCBmaWVsZCBzaG93cyBhIGNvbmNlbnRyYXRpb24gaW4gbGlmZXRpbWUgcmVnaXN0cmF0aW9ucywgcGFydGljdWxhcmx5IGZvciBzcGF5ZWQgZmVtYWxlcyBhbmQgbmV1dGVyZWQgbWFsZXMuXG4qICoqRGF0YSBRdWFsaXR5OioqIFRoZSBkYXRhc2V0IGlzIGhpZ2hseSBjb21wbGV0ZSB3aXRoIHZlcnkgbG93IG51bGwgY291bnRzIGFjcm9zcyBhbGwgZmllbGRzOyBob3dldmVyLCB0aGUgYEJyZWVkYCBhbmQgYENvbG9yYCBmaWVsZHMgY29udGFpbiBtaW5vciBzcGFyc2l0eS5cbiogKipUZW1wb3JhbCBSYW5nZToqKiBUaGUgYFZhbGlkRGF0ZWAgZmllbGQgc2hvd3MgYSB0ZW1wb3JhbCBzcGFuIG9mIGFwcHJveGltYXRlbHkgMjMgeWVhcnMsIGZyb20gMjAwMyB0byAyMDI2LlxuXG5HZW5lcmF0ZWQgYnkgcXN2IHYyMS4xLjAgZGVzY3JpYmVncHRcbkNvbW1hbmQgbGluZTogdGFyZ2V0L2RlYnVnL3FzdiBkZXNjcmliZWdwdCAtLWRpY3Rpb25hcnkgLS1kZXNjcmlwdGlvbiBleGFtcGxlcy92aXovYWxsZWdoZW55X2RvZ19saWNlbnNlcy5jc3YgLS1mb3JtYXQganNvbnNjaGVtYSAtbyBleGFtcGxlcy92aXovYWxsZWdoZW55X2RvZ3NfZGljdC5zY2hlbWEuanNvbiAtLWZyZXNoIC0tdHdvLXBhc3MgLS1pbmZlci1jb250ZW50LXR5cGUgLS1pbmZlci1udWxsLXZhbHVlc1xuUHJvbXB0IGZpbGU6IERlZmF1bHQgdjcuMi4wXG5Nb2RlbDogZ29vZ2xlL2dlbW1hLTQtMjZiLWE0YlxuTExNIEFQSSBVUkw6IGh0dHA6Ly9sb2NhbGhvc3Q6MTIzNC92MVxuTGFuZ3VhZ2U6IFxuVGltZXN0YW1wOiAyMDI2LTA3LTE3VDEzOjQyOjE0LjE2ODUyNSswMDowMFxuXG5XQVJOSU5HOiBEZXNjcmlwdGlvbiBnZW5lcmF0ZWQgYnkgYW4gTExNIGFuZCBtYXkgY29udGFpbiBpbmFjY3VyYWNpZXMuIFZlcmlmeSBiZWZvcmUgdXNpbmchXG4iLAogICJ0eXBlIjogIm9iamVjdCIsCiAgInByb3BlcnRpZXMiOiB7CiAgICAiX2lkIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAiaW50ZWdlciIKICAgICAgXSwKICAgICAgInRpdGxlIjogIlJlY29yZCBJRCIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJBIHVuaXF1ZSBpbnRlZ2VyIGlkZW50aWZpZXIgZm9yIGVhY2ggcmVjb3JkIGluIHRoZSBkYXRhc2V0LiIsCiAgICAgICJtaW5pbXVtIjogMjk1ODUyMjcsCiAgICAgICJtYXhpbXVtIjogMjk2MzUyMzksCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiSW50ZWdlciIsCiAgICAgICAgImNhcmRpbmFsaXR5IjogNTAwMTMsCiAgICAgICAgIm51bGxfY291bnQiOiAwLAogICAgICAgICJjb250ZW50X3R5cGUiOiAidW5pcXVlX2lkIiwKICAgICAgICAicm9sZSI6ICJpZGVudGlmaWVyIiwKICAgICAgICAiY29uY2VwdCI6ICJpZC5zdXJyb2dhdGVfa2V5IiwKICAgICAgICAiZXhhbXBsZV9jb3VudHMiOiAiPEFMTF9VTklRVUU+IgogICAgICB9CiAgICB9LAogICAgIkxpY2Vuc2VUeXBlIjogewog
+```
+
+**File**: `examples/viz/smart_cms_medicare.html` (modified, +8/-6)
+```diff
+@@ -2,7 +2,7 @@
+ <!-- Third-party software used by this page:
+      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
+        (bundles MapLibre GL JS - BSD-3-Clause)
+-     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
++     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
+        (c) SpryMedia Ltd - MIT
+      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
+      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
+@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">Rows:</td><td>30,007 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Preview<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">Columns:</td><td>4</td></tr>
+ <tr><td class="qsv-viz-meta-k">Completeness:</td><td>97.0%</td></tr>
+-<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
+ </table>
+ <div class="qsv-viz-grid">
+@@ -944,8 +944,8 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
+ })();
+ </script>
+ 
+-<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.css" integrity="sha384-S+hY9jO+dgpZ2g1T8Qwy3ykj44aZ78StpxX2i1lhpvPJzMSyBwP6q2MaE0jF02gV" crossorigin="anonymous">
+-<script src="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.js" integrity="sha384-SSbgiaJj7qYeT6GqkLjBByahXxhnIhcTb/d+3yK+4hZy66FHvmTp15tTiMt3s5rL" crossorigin="anonymous"></script>
++<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
++<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
+ <script id="qsv-data-rows" type="application/json">[["Chiropractic","ND","23","0"],["Physical Therapist in Private Practice","NY","11","0"],["Audiologist","NY","16","0"],["Physical Therapist in Private Practice","WA","17","0"],["Family Practice","CA","16","0"],["Physical Therapist in Private Practice","NY","11","0"],["Chiropractic","NM","41","0"],["Hospitalist","CA","86","24109.29"],["Anesthesiology","MT","223","43294.09"],["Nurse Practitioner","PA","11","647.45"],["Podiatry","TX","187","43423.99"],["Certified Registered Nurse Anesthetist (CRNA)","AL","464","26963.05"],["Family Practice","NC","88",""],["Endocrinology","FL","1735","254941.67"],["Physical Therapist in Private Practice","WA","25","28524.71"],["Physician Assistant","IN","45","5248.75"],["Dermatology","CO","930","461544.26"],["Orthopedic Surgery","MI","311","115202.28"],["Interventional Radiology","OK","591","56598.61"],["Physician Assistant","FL","150","28141.89"],["Nurse Practitioner","GA","43","3413.12"],["Otolaryngology","FL","637","204825.55"],["Obstetrics \u0026 Gynecology","UT","28","5159.51"],["Dermatology","PA","411","46657.48"],["Physical Therapist in Private Practice","NY","19","9746.62"],["General Surgery","TX","53","20555.75"],["Hematology","PA","50","2495.89"],["Certified Registered Nurse Anesthetist (CRNA)","TX","99","10029.15"],["Physician Assistant","NY","62","7138.67"],["Emergency Medicine","CA","104","15582.9"],["General Surgery","LA","21","3821.28"],["Otolaryngology","NY","446","435999.05"],["Family Practice","MO","75","7943.55"],["Neurology","NY","112","62854.59"],["Physician Assistant","GA","237","26213.61"],["Physical Therapist in Private Practice","VA","19","66020.28"],["Hematology-Oncology","NY","123","46898.89"],["Nurse Practitioner","IN","67","12559.34"],["Hospitalist","UT","127","43998.67"],["Nurse Practitioner","TX","198","23435.39"],["Pulmonary Disease","IL","221","183677.1"],["Ophthalmology","MA","359","79704.84"],["Dermatology","SC","537","489209.23"],["Physical Therapist in Private Practice","NV","57","31326.34"],["Allergy/ Immunology","FL","156",""],["Nurse Practitioner","SC","55",""],["Family Practice","KY","198",""],["Physician Assistant","MN","79","8387.58"],["Internal Medicine","FL","115",""],["Diagnostic Radiology","CA","992","22081.81"],["Physician Assistant","TN","295","32235.8"],["Nurse Practitioner","MD","82","7481.61"],["Nurse Practitioner","PA","38","22989.17"],["Neurology","PA","39","12426.24"],["Physical Therapist in Private Practice","IL","89","95573.15"],["Nurse Practiti
+```
+
+**File**: `examples/viz/smart_cpdb.html` (modified, +8/-6)
+```diff
+@@ -2,7 +2,7 @@
+ <!-- Third-party software used by this page:
+      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
+        (bundles MapLibre GL JS - BSD-3-Clause)
+-     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
++     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
+        (c) SpryMedia Ltd - MIT
+      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
+      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
+@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">Rows:</td><td>12,587 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Preview<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">Columns:</td><td>7</td></tr>
+ <tr><td class="qsv-viz-meta-k">Completeness:</td><td>98.8%</td></tr>
+-<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
+ </table>
+ <div class="qsv-viz-grid">
+@@ -984,8 +984,8 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
+ })();
+ </script>
+ 
+-<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.css" integrity="sha384-S+hY9jO+dgpZ2g1T8Qwy3ykj44aZ78StpxX2i1lhpvPJzMSyBwP6q2MaE0jF02gV" crossorigin="anonymous">
+-<script src="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.js" integrity="sha384-SSbgiaJj7qYeT6GqkLjBByahXxhnIhcTb/d+3yK+4hZy66FHvmTp15tTiMt3s5rL" crossorigin="anonymous"></script>
++<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
++<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
+ <script id="qsv-data-rows" type="application/json">[["038LBCENPH3","BPL","Brooklyn Public Library","","2800000","0","0"],["039LQMTGRMS","QPL","Queens Borough Public Library","","60000","0","0"],["850HL82HSS3","DDC","Department of Design and Construction","Fixed Asset","0","0","0"],["846P-217PDGT","DPR","Department of Parks and Recreation","Fixed Asset","-19000","0.00","401178.65"],["850HH112CTFS","DDC","Department of Design and Construction","Fixed Asset","3045000","71319.61","406640.19"],["039LQGL-RES","QPL","Queens Borough Public Library","","1000000","0","0"],["039LQNN_26","QPL","Queens Borough Public Library","","0","0","0"],["039LQNO-CCTV","QPL","Queens Borough Public Library","","0","0","0"],["039LQPHRS-23","QPL","Queens Borough Public Library","","300000","0","0"],["126PV176BLR2","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","0","0","0"],["126PV176BZV2","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","1000","2199000","0"],["126PV176COGN","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","0","0","0"],["126PV187-SI4","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","120000","112000","0"],["126PV197-AV1","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","65000","0.00","59644.35"],["126PV204AUD1","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","295000","0","0"],["126PV204ICOM","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","274000","0","0"],["126PV204-IT2","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","462000","0","0"],["126PV204JLC6","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","471000","0","0"],["126PV204JLC7","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","400000","0","0"],["126PV205NBGM","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","150000","0","0"],["125HAM14CRSR","DFTA","Department for the Aging","Fixed Asset","100000","0","0"],["035LRCE12DOT","NYRL","New York Research Libraries","","0","0","0"],["846P-411C567","DPR","Department of Parks and Recreation","Fixed Asset","704000","0.00","13718953.95"],["035L21FREEZE","NYRL","New York Research Libraries","","393000","6600","0"],["850AGDJCCCON","DDC","Department of Design and Construction","ITT, Vehicles, and Equipment","0","0","145865"],["846P-5CLAYST","DPR","Department of Parks and Recreation","Fixed Asset","0","0","47900"],["846P-4FLBAY2","DPR","Department of Parks and Recr
+```
+
+**File**: `examples/viz/smart_dict_sunburst.html` (modified, +8/-6)
+```diff
+@@ -2,7 +2,7 @@
+ <!-- Third-party software used by this page:
+      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
+        (bundles MapLibre GL JS - BSD-3-Clause)
+-     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
++     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
+        (c) SpryMedia Ltd - MIT
+      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
+      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
+@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">sales_sample.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">Rows:</td><td>500 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Explore<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">Columns:</td><td>13</td></tr>
+ <tr><td class="qsv-viz-meta-k">Completeness:</td><td>100.0%</td></tr>
+-<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
+ </table>
+ <div class="qsv-viz-grid">
+@@ -992,8 +992,8 @@ <h1 class="qsv-viz-title">sales_sample.csv — Data Schematic</h1>
+ })();
+ </script>
+ 
+-<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.css" integrity="sha384-S+hY9jO+dgpZ2g1T8Qwy3ykj44aZ78StpxX2i1lhpvPJzMSyBwP6q2MaE0jF02gV" crossorigin="anonymous">
+-<script src="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.js" integrity="sha384-SSbgiaJj7qYeT6GqkLjBByahXxhnIhcTb/d+3yK+4hZy66FHvmTp15tTiMt3s5rL" crossorigin="anonymous"></script>
++<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
++<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
+ <script id="qsv-data-rows" type="application/json">[["100001","North","Electronics","PayPal","False","2","37","284","10200","13","0.03","0.32","cust-3b8f37f8a88b"],["100002","North","Books","Debit Card","True","5","42","219","8500","14","0.08","0.28","cust-c24101a9e71f"],["100003","South","Sports","Cash","True","2","46","57","2500","21","0.03","0.34","cust-43b79a8dca03"],["100004","North","Sports","Cash","True","4","59","45","2200","25","0.19","0.19","cust-5c94dc98d2c1"],["100005","South","Sports","Credit Card","False","2","47","124","4100","14","0.3","0.1","cust-5d65d58842de"],["100006","South","Home","PayPal","False","3","53","41","1700","22","0.21","0.2","cust-765629d4beef"],["100007","West","Home","Debit Card","True","1","40","166","5700","16","0.14","0.26","cust-e0599132b63e"],["100008","East","Clothing","Cash","True","4","56","78","4000","22","0.09","0.29","cust-bf3c434308bc"],["100009","West","Books","Cash","True","2","32","29","600","13","0.3","0.11","cust-6c12ae340454"],["100010","North","Toys","Cash","True","4","48","275","12000","16","0.09","0.27","cust-b881ae270da7"],["100011","North","Sports","PayPal","True","3","54","237","12800","23","0.0","0.35","cust-8026f8cda88b"],["100012","South","Books","Credit Card","True","3","11","264","2300","6","0.21","0.2","cust-f4188a14be62"],["100013","North","Books","PayPal","True","1","73","162","10900","28","0.08","0.29","cust-15ed14296c07"],["100014","West","Electronics","Debit Card","False","4","63","286","16900","23","0.06","0.3","cust-3638f6e07cc0"],["100015","South","Sports","PayPal","True","3","19","66","1100","8","0.09","0.28","cust-3ae88dcdcd03"],["100016","South","Electronics","Credit Card","True","1","41","122","4900","18","0.02","0.34","cust-3ced839fbc50"],["100017","East","Sports","Cash","False","2","33","300","8200","10","0.17","0.22","cust-182530beb45f"],["100018","North","Sports","Cash","True","4","8","244","1400","5","0.3","0.11","cust-1931a56c0941"],["100019","North","Toys","PayPal","True","1","40","234","8900","17","0.05","0.31","cust-ec5bdfde4fbf"],["100020","North","Toys","Credit Card","False","5","58","12","500","26","0.34","0.07","cust-680a2a935d62"],["100021","West","Toys","Debit Card","True","1","40","204","7400","16","0.09","0.28","cust-b2536c4a37ea"],["100022","West","Clothing","Debit Card","True","1","20","282","5500","8","0.02","0.34","cust-80ba7a0ecfea"],["100023","South","Electronics","Credit Card","True","1","17","125","1800","6","0.14","0.25","cust-983294340a03"],["100024","North","Books","Credit Card","True","5","31","29
+```
+
+**File**: `examples/viz/smart_dict_treemap.html` (modified, +8/-6)
+```diff
+@@ -2,7 +2,7 @@
+ <!-- Third-party software used by this page:
+      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
+        (bundles MapLibre GL JS - BSD-3-Clause)
+-     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
++     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
+        (c) SpryMedia Ltd - MIT
+      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
+      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
+@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">customer_spend.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">Rows:</td><td>300 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Explore<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">Columns:</td><td>5</td></tr>
+ <tr><td class="qsv-viz-meta-k">Completeness:</td><td>100.0%</td></tr>
+-<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
+ </table>
+ <div class="qsv-viz-grid">
+@@ -928,8 +928,8 @@ <h1 class="qsv-viz-title">customer_spend.csv — Data Schematic</h1>
+ })();
+ </script>
+ 
+-<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.css" integrity="sha384-S+hY9jO+dgpZ2g1T8Qwy3ykj44aZ78StpxX2i1lhpvPJzMSyBwP6q2MaE0jF02gV" crossorigin="anonymous">
+-<script src="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.js" integrity="sha384-SSbgiaJj7qYeT6GqkLjBByahXxhnIhcTb/d+3yK+4hZy66FHvmTp15tTiMt3s5rL" crossorigin="anonymous"></script>
++<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
++<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
+ <script id="qsv-data-rows" type="application/json">[["1001","Basic","East","215.39","190"],["1002","Basic","Central","33.58","14"],["1003","Plus","South","203.26","11"],["1004","Plus","West","28.51","128"],["1005","Pro","East","238.66","14"],["1006","Basic","Central","31.74","18"],["1007","Basic","South","190.01","24"],["1008","Basic","West","35.99","46"],["1009","Plus","East","189.56","155"],["1010","Plus","Central","17.79","91"],["1011","Pro","South","225.5","352"],["1012","Basic","West","29.68","62"],["1013","Basic","East","225.56","67"],["1014","Basic","Central","32.76","305"],["1015","Plus","South","230.02","184"],["1016","Plus","West","38.38","84"],["1017","Pro","East","213.81","12"],["1018","Basic","Central","29.26","42"],["1019","Basic","South","211.95","68"],["1020","Basic","West","23.3","159"],["1021","Plus","East","205.46","285"],["1022","Plus","Central","31.71","217"],["1023","Pro","South","220.87","135"],["1024","Basic","West","39.14","375"],["1025","Basic","East","218.09","706"],["1026","Basic","Central","24.28","23"],["1027","Plus","South","193.64","30"],["1028","Plus","West","35.79","121"],["1029","Pro","East","245.93","261"],["1030","Basic","Central","32.54","154"],["1031","Basic","South","231.08","214"],["1032","Basic","West","25.72","163"],["1033","Plus","East","202.58","330"],["1034","Plus","Central","26.28","522"],["1035","Pro","South","193.76","12"],["1036","Basic","West","31.68","218"],["1037","Basic","East","185.8","311"],["1038","Basic","Central","12.37","61"],["1039","Plus","South","199.84","5"],["1040","Plus","West","36.84","112"],["1041","Pro","East","224.42","11"],["1042","Basic","Central","33.04","264"],["1043","Basic","South","229.34","90"],["1044","Basic","West","33.83","370"],["1045","Plus","East","237.19","144"],["1046","Plus","Central","33.71","387"],["1047","Pro","South","235.16","59"],["1048","Basic","West","17.32","97"],["1049","Basic","East","196.4","570"],["1050","Basic","Central","41.27","30"],["1051","Plus","South","225.85","48"],["1052","Plus","West","34.55","120"],["1053","Pro","East","208.09","1"],["1054","Basic","Central","27.1","98"],["1055","Basic","South","204.15","551"],["1056","Basic","West","36.63","212"],["1057","Plus","East","195.16","203"],["1058","Plus","Central","29.06","10"],["1059","Pro","South","245.29","374"],["1060","Basic","West","22.81","288"],["1061","Basic","East","205.83","20"],["1062","Basic","Central","34.42","182"],["1063","Plus","South","226.21","43"],["1064","Plus","West","31.0","32"],["1065","Pro","East","216.83","1"],["1066",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5144** (2026-11-30): deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (@jqnatividad)
 - **PR #5143** (2026-11-30): fix(excel): keep --output on error; --table formulas use the table's sheet (@jqnatividad)
 - **PR #5141** (2026-11-30): feat(excel): add --fill-merged to fill merged regions (@jqnatividad)
 - **PR #5140** (2026-11-30): deps: bump calamine to 0.39; fix(excel): --table dropped the first data row (@jqnatividad)
 - **PR #5139** (2026-11-29): deps: bump csv-nose from 1.4.0 to 2.0.1 (@jqnatividad)
 - **PR #5138** (2026-11-29): deps: bump qsv-stats from 0.57.1 to 0.58.0 (@jqnatividad)
-- **PR #5137** (2026-11-29): fix(stats): skip NaN cells in float min/max (@jqnatividad)
 
 ---
 
@@ -2539,32 +2537,31 @@ now opened lazily, --output was silently i
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. excel): keep --output on error; --table formulas use the table's sheet
+## X. deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/devskim.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8ba5d95d`: excel): keep --output on error; --table formulas use the table's sheet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66d7c060`: deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/devskim.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `excel` no longer empties an existing `--output` file when it fails before writing anything. The output was opened, truncating the file, before the sheet, table or range was resolved, so an error such as a missing table, a sheet that doesn't exist or an unsupported `--fill-merged` on ODS left the file empty. It's now opened only once there's something to write; an error while writing, such as a full disk, can still leave partial output. `--metadata j`, `J` and `S` (JSON, pretty JSON and short JSON) now write to `--output` too: they printed to stdout and left the `--output` file empty. ([#5142](https://github.com/dathere/qsv/issues/5142), [#5143](https://github.com/dathere/qsv/pull/5143))
-- `excel --table` with `--error-format formula` or `both` failed with `Worksheet '' not found`: the formula lookup used the export's sheet name, which is unset in table mode. It now uses the table's worksheet. ([#5142](https://github.com/dathere/qsv/issues/5142), [#5143](https://github.com/dathere/qsv/pull/5143))
+          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.6 bundle
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.5 bundle
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8ba5d95d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66d7c060` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

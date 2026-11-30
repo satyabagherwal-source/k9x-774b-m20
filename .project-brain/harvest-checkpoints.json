@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T04:07:43.827Z",
+  "last_updated": "2026-11-30T04:16:56.653Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -470,14 +470,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
-      "content_hash": "f37b18a69382e9790202e6688ab496ddf386944f579bd7c8a24a4233484657ea",
-      "verified_at": "2026-11-26T12:59:19.740Z",
+      "content_hash": "575b304cb4a6f920ac131f0195f236e9639eb8eeb083f09d6410bfd1053ea30b",
+      "verified_at": "2026-11-30T04:16:38.686Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T12:59:19.740Z"
+      "last_updated": "2026-11-30T04:16:38.686Z"
     },
     "apple/LensVLM-9B": {
       "repository": "apple/LensVLM-9B",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "fd4797fda02ae48afbf35081091b02fda0995f4f6fe3d145c3e4885f0af613d4",
-      "verified_at": "2026-11-30T02:07:58.978Z",
+      "content_hash": "abeb9f1518b706e655551cafa5c503ed57c5400c07dfa63669dfd7db59b20c5f",
+      "verified_at": "2026-11-30T04:16:56.653Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T02:07:58.978Z"
+      "last_updated": "2026-11-30T04:16:56.653Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",

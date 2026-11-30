@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T04:07:43.824Z",
-  "total_cycles_completed": 13761,
-  "total_learnings_persisted": 13761,
-  "total_rules_promoted": 12268,
+  "last_updated": "2026-11-30T04:16:56.650Z",
+  "total_cycles_completed": 13763,
+  "total_learnings_persisted": 13763,
+  "total_rules_promoted": 12269,
   "history": [
-    {
-      "timestamp": "2026-11-29T09:17:58.187Z",
-      "repository": "domcyrus/rustnet",
-      "learningId": "learn-github-domcyrus-rustnet",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T09:41:42.970Z",
-      "repository": "PrunaAI/P-Image-OSS",
-      "learningId": "learn-huggingface-prunaai-p-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T09:41:44.026Z",
       "repository": "topgrade-rs/topgrade",
@@ -1403,6 +1389,20 @@
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
       "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T04:16:38.684Z",
+      "repository": "SupersonicLabs/Julia-1",
+      "learningId": "learn-huggingface-supersoniclabs-julia-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T04:16:56.650Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

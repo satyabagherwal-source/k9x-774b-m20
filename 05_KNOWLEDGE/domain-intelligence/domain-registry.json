@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T04:07:57.656Z",
+  "last_updated": "2026-11-30T04:17:03.502Z",
   "total_records": 2991,
   "domains": {
     "A": {
@@ -8806,8 +8806,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "50c531af0e47c8e01cac24fdba3cf53dea2502ff0e3391debcb994f45a21a0fb",
-      "created_at": "2026-11-30T03:25:19.867Z"
+      "content_hash": "e14a9e3539f031d5fba1412c1266286e846372c5021ed775716496146dbff1d6",
+      "created_at": "2026-11-30T04:17:03.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -8815,8 +8815,8 @@
       "title": "Research & Knowledge Intelligence: SupersonicLabs/Julia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-research-knowledge-intelligence-supersoniclabs-julia-1.md",
       "repository": "SupersonicLabs/Julia-1",
-      "content_hash": "70a54391eac799d142173f17b423127e374518a082c692f4eef7a54ef71d7ddf",
-      "created_at": "2026-11-26T12:59:19.968Z"
+      "content_hash": "b741efea263f02f7246a3e643b0ebd472d3faf3241b0a08a3435e3e83fc6d4ba",
+      "created_at": "2026-11-30T04:16:38.911Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -8833,8 +8833,8 @@
       "title": "Research & Knowledge Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-learnings-research-knowledge-intelligence-hf-supersoni.md",
       "repository": "hf-supersoniclabs-julia-1-learnings",
-      "content_hash": "be6dfec939a9b93e924487f0aacbe8f8dc32d66e76f8118b016f7de612ce7d46",
-      "created_at": "2026-11-26T12:59:39.689Z"
+      "content_hash": "1385124fa372058f885da080c7c0bf7d4a26336e9014e139ea659b8c515b0986",
+      "created_at": "2026-11-30T04:17:00.430Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria",
@@ -13048,8 +13048,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "f36058f8f927cb55fca616cb7e9d658e0bf66fe7294a1c7b58494164f6b90bb8",
-      "created_at": "2026-11-30T02:07:59.445Z"
+      "content_hash": "55789f7a10c6008c3a03929d359fee56b6a53785ea2cab8067f62bdec27db5c9",
+      "created_at": "2026-11-30T04:16:57.103Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13117,8 +13117,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "d13f1c9c52968ae3e3d537ed80313a22d10079927158d39db89770e8256f8b6e",
-      "created_at": "2026-11-30T02:08:06.464Z"
+      "content_hash": "b7b68946310f5ece24314a0bc703601085cae9252b77be61f6beb7115480ab66",
+      "created_at": "2026-11-30T04:17:02.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
