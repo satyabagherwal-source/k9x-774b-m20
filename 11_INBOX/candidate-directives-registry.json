@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T00:28:28.185Z",
+  "last_updated": "2026-11-30T00:39:08.979Z",
   "directives": [
     {
       "id": "CD-001",
@@ -81720,14 +81720,14 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-NM7U",
+      "id": "CD-IQQQ",
       "directive_title": "the data agent is told why its final was not accepted",
-      "source_repo": "dosco-graphjin-learnings",
+      "source_repo": "dosco-deeporg-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NM7U-the-data-agent-is-told-why-its-final-was-not-accepted.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-IQQQ-the-data-agent-is-told-why-its-final-was-not-accepted.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-29",
+      "date_staged": "2026-11-30",
       "domain_letter": "D"
     },
     {
@@ -82020,6 +82020,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-IS9S",
+      "directive_title": "Feedback & Evolution Intelligence: oracle-devrel-oracle-ai-developer-hub-learnings Core Invariants",
+      "source_repo": "oracle-devrel-oracle-ai-developer-hub-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IS9S-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "reason": "Human approval authorization required before canonical promotion",
+      "date_staged": "2026-11-30",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-REV-73B3A3",
+      "directive_title": "the data agent is told why its final was not accepted",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-deeporg",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-73B3A3-the-data-agent-is-told-why-its-final-was.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-EAA3EB",
+      "directive_title": "Add OCI PostgreSQL RAG chunking comparison sample",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oracle-devrel-oracle-ai-developer-hub",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EAA3EB-add-oci-postgresql-rag-chunking-comparis.md",
+      "staged_date": "2026-11-30"
     }
   ]
 }

@@ -14470,3 +14470,6 @@
 | `CYCLE-20261130-4P8I` | `2026-11-30T00:28:11.586Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`e750afbf...`) |
 | `CYCLE-20261130-4TSR` | `2026-11-30T00:28:17.499Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11301` | Yes (`6c7ed06d...`) |
 | `CYCLE-20261130-4X4M` | `2026-11-30T00:28:21.814Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11302` | Yes (`6c838c2d...`) |
+| `CYCLE-20261130-IBPP` | `2026-11-30T00:38:47.245Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`4abcde27...`) |
+| `CYCLE-20261130-II42` | `2026-11-30T00:38:55.538Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11292` | Yes (`d5c1e571...`) |
+| `CYCLE-20261130-IMUQ` | `2026-11-30T00:39:01.682Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11303` | Yes (`5418bc76...`) |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T00:28:21.824Z",
-  "total_cycles_completed": 13715,
-  "total_learnings_persisted": 13715,
-  "total_rules_promoted": 12243,
+  "last_updated": "2026-11-30T00:39:01.692Z",
+  "total_cycles_completed": 13718,
+  "total_learnings_persisted": 13718,
+  "total_rules_promoted": 12245,
   "history": [
-    {
-      "timestamp": "2026-11-29T04:43:44.366Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T04:52:37.676Z",
-      "repository": "SulphurAI/Sulphur-3",
-      "learningId": "learn-huggingface-fusioncow-sulphur-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T04:52:39.064Z",
-      "repository": "NVIDIA/cuda-rust",
-      "learningId": "learn-github-nvidia-cuda-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T04:52:44.202Z",
       "repository": "berty/berty",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-30T00:28:21.824Z",
       "repository": "nolabs-ai/nono",
       "learningId": "learn-github-nolabs-ai-nono",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T00:38:47.255Z",
+      "repository": "Lightricks/LTX-2.5",
+      "learningId": "learn-huggingface-lightricks-ltx-2-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T00:38:55.548Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T00:39:01.692Z",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

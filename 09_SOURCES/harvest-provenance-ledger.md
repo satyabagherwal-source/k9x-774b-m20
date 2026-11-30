@@ -14503,3 +14503,6 @@ Every entry in this ledger must capture:
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `0c0dee79` | Multi-dimensional audit evidence | 2026-11-30T00:28:11.591Z |
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `cb647dff` | Multi-dimensional audit evidence | 2026-11-30T00:28:17.504Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `a691745e` | Multi-dimensional audit evidence | 2026-11-30T00:28:21.819Z |
+| `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-11-30T00:38:47.249Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `dd775e05` | Multi-dimensional audit evidence | 2026-11-30T00:38:55.542Z |
+| `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `06eb9674` | Multi-dimensional audit evidence | 2026-11-30T00:39:01.686Z |

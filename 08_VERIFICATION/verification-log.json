@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-CH53",
-    "timestamp": "2026-11-28T01:26:53.127Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "83e949288125adf49f8d546390d420a3385a0c1e869f25d0d58327d47170f361",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-NDL1",
-    "timestamp": "2026-11-28T01:35:21.733Z",
-    "repository": "Aleph-Alpha/Kolibri-1.1",
-    "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
-    "contentHash": "30617ad994d0fc47c3873aa7d8eeba4acfbb93c421820e64250d26dc6305a182",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-NIXS",
-    "timestamp": "2026-11-28T01:35:28.672Z",
-    "repository": "chrisbanes/skills",
-    "learningId": "learn-github-chrisbanes-skills",
-    "contentHash": "1505dbbbc006152b73efb7e87865dcde8e881e96c56e01c3e5d1f45251d348c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-NL2U",
     "timestamp": "2026-11-28T01:35:31.446Z",
     "repository": "okteto/okteto",
@@ -7490,6 +7445,51 @@
     "repository": "nolabs-ai/nono",
     "learningId": "learn-github-nolabs-ai-nono",
     "contentHash": "6c838c2d7457ee26bec51b786afab094b79c92dc498d86cb4ad9b1a88ba6e5db",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-IBPP",
+    "timestamp": "2026-11-30T00:38:47.245Z",
+    "repository": "Lightricks/LTX-2.5",
+    "learningId": "learn-huggingface-lightricks-ltx-2-5",
+    "contentHash": "4abcde27a3a5137c9afeaf00701eea9ea692a997c515bb0090f1111e47bb2acd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-II42",
+    "timestamp": "2026-11-30T00:38:55.538Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "d5c1e5713a4b7b63f4434d1d719cdcd652a2253e6c6390015d263aa1d1327309",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-IMUQ",
+    "timestamp": "2026-11-30T00:39:01.682Z",
+    "repository": "oracle-devrel/oracle-ai-developer-hub",
+    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+    "contentHash": "5418bc7617a5958fc0acd3a7572ff84748626bc130892c61a7e4d1da5b00c0f0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

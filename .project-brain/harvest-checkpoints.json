@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T00:28:21.828Z",
+  "last_updated": "2026-11-30T00:39:01.695Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -410,14 +410,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lightricks-ltx-2-5",
-      "content_hash": "6774490567a62a50c1c705ea01da3c4ac41aa27cd24c0e849f10312fb08904e4",
-      "verified_at": "2026-11-26T12:19:57.247Z",
+      "content_hash": "4abcde27a3a5137c9afeaf00701eea9ea692a997c515bb0090f1111e47bb2acd",
+      "verified_at": "2026-11-30T00:38:47.258Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T12:19:57.247Z"
+      "last_updated": "2026-11-30T00:38:47.258Z"
     },
     "prism-ml/Ternary-Bonsai-2-27B-gguf": {
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "34a78dc464cdc038740e3f5196fd09e0d20c9da9921ef724e8c4aba9d7c2bfcb",
-      "verified_at": "2026-11-29T22:50:50.629Z",
+      "content_hash": "d5c1e5713a4b7b63f4434d1d719cdcd652a2253e6c6390015d263aa1d1327309",
+      "verified_at": "2026-11-30T00:38:55.551Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T22:50:50.629Z"
+      "last_updated": "2026-11-30T00:38:55.551Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",
@@ -20556,14 +20556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "content_hash": "dca859621fec710ac8b2565a298756d4c40a6f3ddd3372631fb30212c59b2eca",
-      "verified_at": "2026-11-27T06:14:35.314Z",
+      "content_hash": "5418bc7617a5958fc0acd3a7572ff84748626bc130892c61a7e4d1da5b00c0f0",
+      "verified_at": "2026-11-30T00:39:01.695Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T06:14:35.314Z"
+      "last_updated": "2026-11-30T00:39:01.695Z"
     },
     "inclusionAI/Ming-Image-0.2-Design": {
       "repository": "inclusionAI/Ming-Image-0.2-Design",

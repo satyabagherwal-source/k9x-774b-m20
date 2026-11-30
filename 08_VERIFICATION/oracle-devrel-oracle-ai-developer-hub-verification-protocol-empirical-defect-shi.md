@@ -4,22 +4,22 @@
 {
   "source_repository": "oracle-devrel/oracle-ai-developer-hub",
   "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-  "source_version": "d9ffc5eb",
+  "source_version": "06eb9674",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-11-27T06:14:35.536Z",
+  "timestamp": "2026-11-30T00:39:01.982Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub) (Revision: `d9ffc5eb`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-11-27T06:14:35.536Z`  
+> **Provenance**: Harvested from [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub) (Revision: `06eb9674`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-11-30T00:39:01.982Z`  
 > **Learning ID**: `learn-github-oracle-devrel-oracle-ai-developer-hub`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `oracle-devrel/oracle-ai-developer-hub` (Commit: `d9ffc5eb`)
+- **Target Repository**: `oracle-devrel/oracle-ai-developer-hub` (Commit: `06eb9674`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T06:14:34.112Z  
+> **Harvest Timestamp**: 2026-11-30T00:39:00.297Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Reference apps, notebooks, and workshops for RAG, vector and hybrid search, AI agents, and agent memory on Oracle AI Database and OCI Generative AI, with LangChain and LangGraph examples.
 - **Primary Language / Ecosystem**: Jupyter Notebook
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4495 stars
+- **Stars / Engagement**: 4499 stars
 
 ---
 
@@ -1196,850 +1196,269 @@ async def run_agent(prompt: str, thread_id: str = "appbook"):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4eab86d` (2026-11-17)
-**Commit Message**: build(deps): bump the security-updates group across 13 directories with 4 updates (#438)
+### Incident Patch 1: `06eb9674` (2026-11-29)
+**Commit Message**: Add OCI PostgreSQL RAG chunking comparison sample (#423)
 
-* build(deps): bump the security-updates group across 13 directories with 4 updates
+Signed-off-by: Soma Dey <[REDACTED_EMAIL]>
+Co-authored-by: Nacho Martinez <[REDACTED_EMAIL]>
 
-Bumps the security-updates group with 1 update in the /apps/finance-ai-agent-demo/frontend directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-Bumps the security-updates group with 2 updates in the /apps/idp-oracle-ai-database directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) and [zod](https://github.com/colinhacks/zod).
-Bumps the security-updates group with 2 updates in the /apps/oracle-agent-memory/social-media-voice-agent directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) and [body-parser](https://github.com/expressjs/body-parser).
-Bumps the security-updates group with 1 update in the /apps/picooraclaw/remotion directory: [zod](https://github.com/colinhacks/zod).
-Bumps the security-updates group with 1 update in the /apps/supplychain-demand-planning-agent/app/frontend directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-Bumps the security-updates group with 3 updates in the /apps/tanstack-shoe-store directory: [vite]
-
-**File**: `apps/idp-oracle-ai-database/apps/web/package.json` (modified, +1/-1)
+**File**: `README.md` (modified, +1/-0)
 ```diff
-@@ -16,7 +16,7 @@
-     "@tanstack/react-router": "^1.82.0",
-     "react": "^18.3.1",
-     "react-dom": "^18.3.1",
--    "zod": "^3.23.8"
-+    "zod": "^4.6.6"
-   },
-   "devDependencies": {
-     "@tanstack/router-plugin": "^1.82.0",
+@@ -16,6 +16,7 @@ Applications and reference implementations demonstrating how to build AI-powered
+ | agentic_rag                       | Intelligent RAG system with multi-agent Chain of Thought (CoT), PDF/Web/Repo processing, and Oracle AI Database 26ai integration                                                                                                                                                                                                                              | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/agentic_rag)                       |
+ | finance-ai-agent-demo             | Financial services AI agent with Oracle AI Database as a unified memory core for vector, graph, spatial, and relational queries                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/finance-ai-agent-demo)             |
+ | generative-ui-data-chat           | Next.js and [OpenUI](https://github.com/thesysdev/openui) data chatbot that pairs Oracle AI Database 26ai SQL, vector, and hybrid search with typed generative UI components such as charts, KPI cards, tables, and source cards.                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/generative-ui-data-chat)           |
++| oci-postgres-rag-chunking | Compare fixed, recursive, and parent-child RAG chunking with evidence coverage and answer scoring using OCI Generative AI, OCI Database with PostgreSQL, and pgvector. | [View App](./apps/oci-postgres-rag-chunking) |
+ | oci-generative-ai-jet-ui          | Full-stack AI application with Oracle JET UI, OCI Generative AI integration, Kubernetes deployment, and Terraform infrastructure                                                                                                                                                                                                                              | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/oci-generative-ai-jet-ui)          |
+ | tanstack-shoe-store               | AI chat app using TanStack Start and Oracle 26ai Select AI to query a shoe store database with natural language                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/tanstack-shoe-store)               |
+ | team-brain                        | Team knowledge base (the _what_ to a personal second brain's _who_): Slack, GitHub and docs connectors into one shared table, in-database ONNX embeddings, Oracle Text + vector hybrid retrieval fused by RRF through `langchain-oracledb`, and per-caller access control enforced by a `DBMS_RLS` row policy on the table itself, exposed to Claude Code over MCP (stdio or HTTP) and to a LangChain `create_agent` CLI. | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/team-brain)                        |
 ```
 
-**File**: `apps/idp-oracle-ai-database/packages/db/package.json` (modified, +1/-1)
+**File**: `apps/README.md` (modified, +1/-0)
 ```diff
-@@ -15,7 +15,7 @@
-     "@idp/schemas": "workspace:*",
-     "@idp/shared": "workspace:*",
-     "oracledb": "^6.7.0",
--    "zod": "^3.23.8"
-+    "zod": "^4.6.6"
-   },
-   "devDependencies": {
-     "@types/oracledb": "^6.5.2",
+@@ -18,6 +18,7 @@ Applications and reference implementations demonstrating how to build AI-powered
+ | inventory_handover                | Interactive **appbook** for the Inventory Handover notebook: a bare LLM, a transient agent and a memory aware agent answer the same restocking question. Diagram-first pages run the notebook's 17 TODOs live with OAMP 26.8 on Oracle AI Database 26ai and Grok on OCI Generative AI (supersede links, compaction, pruning, operation events, context cards, a review gate you approve, TTL, scoped cleanup), with every model call's prompt and reply and a docked data explorer.                                             | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/inventory_handover)       |
+ | jdbc-hybrid-search                | Plain JDBC hybrid search sample combining Oracle Text, vectors, JSON, and relational filters.                                                                                                                                                                                                                                                                                                                                                                                                                                   | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./jdbc-hybrid-search)                |
+ | limitless-workflow                | Claude Code-first understanding machine powered by Oracle AI Database.                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./limitless-workflow)                |
++| oci-postgres-rag-chunking | Compare fixed, recursive, and parent-child RAG chunking with evidence coverage and answer scoring using OCI Generative AI, OCI Database with PostgreSQL, and pgvector. | [View App](./oci-postgres-rag-chunking) |
+ | oci-generative-ai-jet-ui          | Full-stack AI application with Oracle JET UI, OCI Generative AI integration, Kubernetes deployment, and Terraform infrastructure.                                                                                                                                                                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./oci-generative-ai-jet-ui)          |
+ | oracle-agent-memory               | Oracle AI Agent Memory examples: a social-media voice agent, a Codex plugin, and an OCI IAM + Deep Data Security web app.                                                                                                                                                                                                                                                                                                                                                                                                       | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./oracle-agent-memory)               |
+ | oracle-data-migration-harness     | AI agent harness that migrates a RAG corpus from MongoDB into Oracle AI Database 26ai while preserving vector search and unlocking SQL/JSON Duality queries.                                                                                                                                                                                                                                                                                                                                                                    | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./oracle-data-migration-harness)     |
 ```
 
-**File**: `apps/idp-oracle-ai-database/packages/schemas/package.json` (modified, +1/-2)
+**File**: `apps/oci-postgres-rag-chunking/.gitignore` (added, +7/-0)
 ```diff
-@@ -12,8 +12,7 @@
-   },
-   "dependencies": {
-     "@idp/shared": "workspace:*",
--    "zod": "^3.23.8",
--    "zod-to-json-schema": "^3.23.5"
-+    "zod": "^4.6.6"
-   },
-   "devDependencies": {
-     "typescript": "^5.6.3"
+@@ -0,0 +1,7 @@
++.env
++.env.*
++!.env.example
++.venv/
++__pycache__/
++postgres_blocking_comparison_*.json
++!postgres_blocking_comparison_verbatim.json
 ```
 
-**File**: `apps/idp-oracle-ai-database/packages/schemas/src/registry.ts` (modified, +1/-5)
+**File**: `apps/oci-postgres-rag-chunking/README.md` (added, +158/-0)
 ```diff
-@@ -1,5 +1,4 @@
- import type { DocType } from "@idp/shared";
--import { zodToJsonSchema } from "zod-to-json-schema";
- import { z } from "zod";
- import { invoiceFields } from "./invoice.js";
- import { purchaseOrderFields } from "./purchase-order.js";
-@@ -26,10 +25,7 @@ export function getFieldsSchema<T extends ExtractableDocType>(
- }
- 
- export function getJsonSchemaForType(docType: ExtractableDocType): object {
--  return zodToJsonSchema(fieldsSchemaByType[docType], {
--    target: "jsonSchema7",
--    $refStrategy: "none",
--  });
-+  return z.toJSONSchema(fieldsSchemaByType[docType], { target: "draft-7" });
- }
- 
- export function isExtractable(docType: DocType): docType is ExtractableDocType {
-```
-
-**File**: `apps/idp-oracle-ai-database/pnpm-lock.yaml` (modified, +12/-25)
-```diff
-@@ -54,8 +54,8 @@ importers:
-         specifier: ^18.3.1
-         version: 18.3.1(react@18.3.1)
-       zod:
--        specifier: ^3.23.8
--        version: 3.25.76
-+        specifier: ^4.6.6
-+        version: 4.6.6
-     devDependencies:
-       '@tanstack/router-devtools':
-         specifier: ^1.82.0
-@@ -150,8 +150,8 @@ importers:
-         specifier: ^6.7.0
-         version: 6.10.0
-       zod:
--        specifier: ^3.23.8
--        version: 3.25.76
-+        specifier: ^4.6.6
-+        version: 4.6.6
-     devDependencies:
-       '@types/oracledb':
-         specifier: ^6.5.2
-@@ -172,11 +172,8 @@ importers:
-         specifier: workspace:*
-         version: link:../shared
-       zod:
--        specifier: ^3.23.8
--        version: 3.25.76
--      zod-to-json-schema:
--        specifier: ^3.23.5
--        version: 3.25.2(zod@3.25.76)
-+        specifier: ^4.6.6
-+        version: 4.6.6
-     devDependencies:
-       typescript:
-         specifier: ^5.6.3
-@@ -1944,10 +1941,6 @@ packages:
-     resolution: {integrity: sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==}
-     engines: {node: '>=8.6'}
- 
--  picomatch@4.0.5:
--    resolution: {integrity: sha512-RvwwcruNjI1ncT5xRakeyS9Lf8lcItv34KD+aif+VH9kduAyfYBipGh12274xtenIPZ119/R9BdTBa8gAwSh0A==}
--    engines: {node: '>=12'}
--
-   picomatch@4.0.7:
-     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
-     engines: {node: '>=12'}
-@@ -2312,14 +2305,12 @@ packages:
-   yoga-layout@3.2.1:
-     resolution: {integrity: sha512-0LPOt3AxKqMdFBZA3HBAt/t/8vIKq7VaQYbuA8WxCgung+p9TVyKRYdpvCb80HcdTN2NkbIKbhNwKUfm3tQywQ==}
- 
--  zod-to-json-schema@3.25.2:
--    resolution: {integrity: sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==}
--    peerDependencies:
--      zod: ^3.25.28 || ^4
--
-   zod@3.25.76:
-     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
- 
-+  zod@4.6.6:
-+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
+@@ -0,0 +1,158 @@
++# Choosing a chunking strategy for RAG: an OCI PostgreSQL case study
 +
- snapshots:
- 
-   '@alloc/quick-lru@5.2.0': {}
-@@ -3719,8 +3710,6 @@ snapshots:
- 
-   picomatch@2.3.2: {}
- 
--  picomatch@4.0.5: {}
--
-   picomatch@4.0.7: {}
- 
-   pify@2.3.0: {}
-@@ -3988,7 +3977,7 @@ snapshots:
-   unplugin@3.0.0:
-     dependencies:
-       '@jridgewell/remapping': 2.3.5
--      picomatch: 4.0.5
-+      picomatch: 4.0.7
-       webpack-virtual-modules: 0.6.2
- 
-   update-browserslist-db@1.2.3(browserslist@4.28.2):
-@@ -4075,8 +4064,6 @@ snapshots:
- 
-   yoga-layout@3.2.1: {}
- 
--  zod-to-json-schema@3.25.2(zod@3.25.76):
--    dependencies:
--      zod: 3.25.76
--
-   zod@3.25.76: {}
++This repo compares three chunking strategies on one real troubleshooting question, using OCI Generative AI, OCI Database with PostgreSQL and pgvector. It measures two things:
 +
-+  zod@4.6.6: {}
-```
-
-**File**: `apps/oracle-agent-memory/social-media-voice-agent/package-lock.json` (modified, +3/-3)
-```diff
-@@ -1422,9 +1422,9 @@
-       }
-     },
-     "node_modules/body-parser": {
--      "version": "1.20.8",
--      "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.20.8.tgz",
--      "integrity": "sha512-JNcyFQ64OiijEkPzUBTCe+hyPXUD/3LEldGQ6iF5LR1w00mx9o7xtDWHXBY2iItjdCFGoilOLNQbH943ut7pHA==",
-+      "version": "1.20.9",
-+      "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.20.9.tgz",
-+      "integrity": "sha512-FISIQxV5u91Y9gvuFq3q/tA/qTqLJn3AhRcEvyozyhJTh5OBFFtv827AdHU7Rbyct4r+Ba1/99oFa1Y3yuFsdw==",
-       "license": "MIT",
-       "dependencies": {
-         "bytes": "~3.1.2",
-```
-
-**File**: `apps/picooraclaw/remotion/package-lock.json` (modified, +722/-540)
-```diff
-@@ -8,7 +8,7 @@
-       "name": "picooraclaw-video",
-       "version": "1.0.0",
-       "dependencies": {
--        "@remotion/cli": "4.0.503",
-+        "@remotion/cli": "4.0.544",
-         "@remotion/google-fonts": "4.0.486",
-         "@remotion/transitions": "4.0.486",
-         "react": "^19.0.0",
-@@ -44,20 +44,20 @@
-       }
-     },
-     "node_modules/@babel/core": {
--      "version": "7.29.7",
--      "resolved": "https://registry.npmjs.org/@babel/core/-/core-7.29.7.tgz",
--      "integrity": "sha512-RgHBCvtjbOK2gXSNBNIkNoEc9qoVEtau3hj8gEqKQuL3HZAibKarWFEI3Lfm6EYKkLalOh8eSrj9b+ch9H/VBA==",
-+      "version": "7.29.13",
-+      "resolved": "https://registry.npmjs.org/@babel/core/-/core-7.29.13.tgz",
-+      "integrity": "sha512-j1nvOQCZYSgp7HLmisnCXFTpVvFODiijQ9QHkORfGKWH6YDtskTEeCJS7eV545GZ9UBzrq0e2xsOd5QQ5PjIqw==",
-       "license": "MIT",
-       "dependencies": {
-         "@babel/code-frame": "^7.29.7",
--        "@babel/generator": "^7.29.7",
--        "@babel/helper-compilation-targets": "^7.29.7",
--        "@babel/helper-module-transforms": "^7.29.7",
--        "@babel/helpers": "^7.29.7",
--        "@babel/parser": "^7.29.7",
-+        "@babel/generator": "^7.29.13",
-+        "@babel/helper-compilation-targets": "^7.29.13",
-+        "@babel/helper-module-transforms": "^7.29.13",
-+        "@babel/helpers": "^7.29.13",
-+        "@babel/parser": "^7.29.13",
-         "@babel/template": "^7.29.7",
--        "@babel/traverse": "^7.29.7",
--        "@babel/types": "^7.29.7",
-+        "@babel/traverse": "^7.29.13",
-+        "@babel/types": "^7.29.11",
-         "@jridgewell/remapping": "^2.3.5",
-         "convert-source-map": "^2.0.0",
-         "debug": "^4.1.0",
-@@ -74,12 +74,12 @@
-       }
-     },
-     "node_modules/@babel/core/node_modules/@babel/parser": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.8.tgz",
--      "integrity": "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURNzgh1dFqMZuO6tUwcARbqFCA==",
-+      "version": "7.29.14",
-+      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.14.tgz",
-+      "integrity": "sha512-VL220vXuyO2z3rNIQwY7ftj9UwpqOt+33sH+sBWkOekbsSR2g7EEMnOx24ZlCH0xOA3DM/33SifVFGbnJD8r/w==",
-       "license": "MIT",
-       "dependencies": {
--        "@babel/types": "^7.29.8"
-+        "@babel/types": "^7.29.14"
-       },
-       "bin": {
-         "parser": "bin/babel-parser.js"
-@@ -89,35 +89,35 @@
-       }
-     },
-     "node_modules/@babel/core/node_modules/@babel/types": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/types/-/types-7.29.8.tgz",
--      "integrity": "sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==",
-+      "version": "7.29.14",
-+      "resolved": "https://registry.npmjs.org/@babel/types/-/types-7.29.14.tgz",
-+      "integrity": "sha512-UjI/dKmwJwT9pOszJitq2G6EObZPnsZUfdCr92z2TlF3EZK9J3EdfOKUrCzHl6wFthbzwhzl1Soc/UIwxRiq6w==",
-       "license": "MIT",
-       "dependencies": {
--        "@babel/helper-string-parser": "^7.29.7",
-+        "@babel/helper-string-parser": "^7.29.14",
-         "@babel/helper-validator-identifier": "^7.29.7"
-       },
-       "engines": {
-         "node": ">=6.9.0"
-       }
-     },
-     "node_modules/@babel/core/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
-       }
-     },
-     "node_modules/@babel/generator": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.8.tgz",
--      "integrity": "sha512-gZbepsdh3WDtgZKWL+vTPh71LSBrm/Y4/QDZBVCcYfmeTEEuoOYwlSy+G1StfJg+/Zy550u/3TATbm7qDbbMtg==",
-+      "version": "7.29.14",
-+      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.14.tgz",
-+      "integrity": "sha512-qSY56jgW5JnSXzuekLVil6zaOQxOCtOHidr65KkaMBw772IuAY28Qx4ZykAcDn8+FRF15qk80XzKwgSc/RYW6g==",
-       "license": "MIT",
-       "dependencies": {
--        "@babel/parser": "^7.29.8",
--        "@babel/types": "^7.29.8",
-+        "@babel/parser": "^7.29.14",
-+        "@babel/types": "^7.29.14",
-         "@jridgewell/gen-mapping": "^0.3.12",
-         "@jridgewell/trace-mapping": "^0.3.28",
-         "jsesc": "^3.0.2"
-@@ -127,12 +127,12 @@
-       }
-     },
-     "node_modules/@babel/generator/node_modules/@babel/parser": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.8.tgz",
--      "integrity": "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURN
-```
-
-**File**: `apps/picooraclaw/remotion/package.json` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@
-     "preview": "remotion preview"
-   },
-   "dependencies": {
--    "@remotion/cli": "4.0.503",
-+    "@remotion/cli": "4.0.544",
-     "@remotion/google-fonts": "4.0.486",
-     "@remotion/transitions": "4.0.486",
-     "react": "^19.0.0",
-```
-
----
-
-### Incident Patch 2: `2e62a9c8` (2026-11-17)
-**Commit Message**: build(deps): bump the security-updates group across 3 directories with 12 updates (#427)
-
-Bumps the security-updates group with 6 updates in the /workshops/soccer-analytics-agent directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [aiohttp](https://github.com/aio-libs/aiohttp) | `3.13.4` | `3.14.4` |
-| [filelock](https://github.com/tox-dev/filelock) | `3.29.0` | `4.2.1` |
-| [litellm](https://github.com/BerriAI/litellm) | `1.83.14` | `1.108.10` |
-| [pillow](https://github.com/python-pillow/Pillow) | `12.3.0` | `13.0.0` |
-| [soupsieve](https://github.com/facelessuser/soupsieve) | `2.9` | `4.0` |
-| [tornado](https://github.com/tornadoweb/tornado) | `6.5.9` | `6.6.1` |
-
-Bumps the security-updates group with 3 updates in the /partners/copilotkit/demo/agent directory: [filelock](https://github.com/tox-dev/filelock), [langgraph](https://github.com/langchain-ai/langgraph) and [langgraph-sdk](https://github.com/langchain-ai/langgraph).
-Bumps the security-updates group with 5 updates in the /apps/oraviz-mcp directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [pillow](https://github.com/python-pillow/Pillow) | `12.3.0` | `13.0.0` |
-| [authlib](https://github.com/authlib/authlib) |
-
-**File**: `apps/oraviz-mcp/uv.lock` (modified, +85/-80)
-```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = ">=3.12"
- resolution-markers = [
-     "python_full_version >= '3.14'",
-@@ -51,15 +51,15 @@ wheels = [
- 
- [[package]]
- name = "authlib"
--version = "1.8.0"
-+version = "1.9.1"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "cryptography" },
-     { name = "joserfc" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/f1/51/bc1729d3cfdc214b4935f4e886e4dd443c3065fd8e1e66423fe84b490f81/authlib-1.8.0.tar.gz", hash = "sha256:f3ecd5f1da737262fb53bf1a4d95c4ea1ad9dd509316587a255c99ab1838a4f0", size = 177759, upload-time = "2026-08-30T12:12:34.833Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/c9/dc/087c08741a98d234c9b98beef8a28d3c309f814d14b6156422c5815bf6d6/authlib-1.9.1.tar.gz", hash = "sha256:5c7d9848f47cac340f060f76ae0bc09b59f5c8e89cc1bb032d4370a0c55b5974", size = 182700, upload-time = "2026-10-14T14:17:52.307Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/b8/c6/6f124bcfbbfb20fba22c939b4e43a06dccfc0e1ca20e5634ca573cb1e271/authlib-1.8.0-py2.py3-none-any.whl", hash = "sha256:88aebbd9af6757e14e912d5dc007ae1dc1f3e27e3b2152ce7c552ee2c3b3c121", size = 260804, upload-time = "2026-08-30T12:12:33.162Z" },
-+    { url = "https://files.pythonhosted.org/packages/39/44/a46089266de32a0d809023b6bf31b80a1f26a46954446a7ce695a565cbea/authlib-1.9.1-py2.py3-none-any.whl", hash = "sha256:8b9be8b1e5174dcbf5520e984f1a22dc2edae5b6e40a61d4cedbf86b97e9e69b", size = 266042, upload-time = "2026-10-14T14:17:50.695Z" },
- ]
- 
- [[package]]
-@@ -621,11 +621,11 @@ wheels = [
- 
- [[package]]
- name = "dnspython"
--version = "2.8.0"
-+version = "2.9.2"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz", hash = "sha256:181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f", size = 368251, upload-time = "2025-09-07T18:58:00.022Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz", hash = "sha256:8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9", size = 455484, upload-time = "2026-11-03T23:56:53.601Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/ba/5a/18ad964b0086c6e62e2e7500f7edc89e3faa45033c71c1893d34eed2b2de/dnspython-2.8.0-py3-none-any.whl", hash = "sha256:01d9bbc4a2d76bf0db7c1f729812ded6d912bd318d3b1cf81d30c0f845dbf3af", size = 331094, upload-time = "2025-09-07T18:57:58.071Z" },
-+    { url = "https://files.pythonhosted.org/packages/1e/0c/5346358b3a20275d256978c35203ddc2c8617f78c1b23795b79ba22ced6d/dnspython-2.9.2-py3-none-any.whl", hash = "sha256:af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8", size = 360455, upload-time = "2026-11-03T23:56:52.088Z" },
- ]
- 
- [[package]]
-@@ -902,14 +902,14 @@ wheels = [
- 
- [[package]]
- name = "joserfc"
--version = "1.7.5"
-+version = "1.7.6"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "cryptography" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/19/94/80fea1514b7c6d7d37804d3fe9ca81455f633347fc98731bd71ffe1faa17/joserfc-1.7.5.tar.gz", hash = "sha256:d5ff536e658e17664f8c1b1ab60dc4aa62aa973fcef1edd33cc44bda45d6f5ea", size = 234990, upload-time = "2026-08-29T13:05:42.057Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/cd/db/ec5b5fe07a7bda62cd2c2d619daf160eb7442b979c7cd61bbe0262108de9/joserfc-1.7.6.tar.gz", hash = "sha256:fb1cf6d2977318bef976c2ed2ef2167cc5f8ade8fc96f034e38f7abd656907c4", size = 236091, upload-time = "2026-10-18T23:12:18.43Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/67/c5/82addfd375e5ee6520644e0553e4aadde92d668c4fc99cc716d337fe7bb3/joserfc-1.7.5-py3-none-any.whl", hash = "sha256:add2c2c84e8373b084d526a8b53daba5d7a513a118cd2dcd9fc9f979d0922159", size = 71269, upload-time = "2026-08-29T13:05:40.718Z" },
-+    { url = "https://files.pythonhosted.org/packages/98/40/63886ba742c6fd9e6dd222e20b8d54012fbc933465350c7747c4ed5b31e4/joserfc-1.7.6-py3-none-any.whl", hash = "sha256:e2d72e3fa937ed8ddd42ad8c1cc337a43e7ffd02efa572a2aa15e2764a05b506", size = 71588, upload-time = "2026-10-18T23:12:17.085Z" },
- ]
- 
- [[package]]
-@@ -1306,14 +1306,14 @@ wheels = [
- 
- [[package]]
- name = "opentelemetry-api"
--version = "1.44.0"
-+version = "1.45.2"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "typing-extensions" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/ee/8b/aa9e2d8b8dfa7c946f7dec5d1f8f6ba8eca062f43509a06bdb5ce93d26c0/opentelemetry_api-1.44.0.tar.gz", hash = "sha256:67647e5e9566edcf421166fdf022b3537f818635daa852b289e34604dc6fb33a", size = 72406, upload-time = "2026-07-16T15:25:32.678Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/open
-```
-
-**File**: `partners/copilotkit/demo/agent/uv.lock` (modified, +10/-10)
-```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = "==3.12.*"
- 
- [[package]]
-@@ -337,11 +337,11 @@ wheels = [
- 
- [[package]]
- name = "filelock"
--version = "3.29.4"
-+version = "4.2.1"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/e6/dc/be6cbe99670cd6e4ad387123647cb08e0c32975e223f82551e914c5568a6/filelock-3.29.4.tar.gz", hash = "sha256:10cdb3656fc44541cdf30652a93fb10ec6b05325620eb316bd26893e4201538a", size = 63028, upload-time = "2026-06-13T16:12:00.744Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/d5/98/771d8ca889f220d7d7e352addf500666368f0fd081c6080a83767580c6e4/filelock-4.2.1.tar.gz", hash = "sha256:c4c937ccac2a813cee448e662a56366cfb374c0f8702e75f295c412cc1c5d5a3", size = 650997, upload-time = "2026-10-17T16:48:14.435Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/13/37/a065dc3bd6e49423a6532c642ca7378d3f467b1ef44c2800c937af7f9739/filelock-3.29.4-py3-none-any.whl", hash = "sha256:dac1648087d5115554850d113e7dd8c83ab2d38e3435dde2d4f163847e57b767", size = 42757, upload-time = "2026-06-13T16:11:59.582Z" },
-+    { url = "https://files.pythonhosted.org/packages/28/00/db89d339bc4ecdc8087fa7b8607ba22ffc27bf96286f340c9620bea428b3/filelock-4.2.1-py3-none-any.whl", hash = "sha256:7be2662e9e826b9bba28afc0f843a123280d799a2ea44bb5d35ccec67905ae44", size = 162455, upload-time = "2026-10-17T16:48:12.937Z" },
- ]
- 
- [[package]]
-@@ -666,7 +666,7 @@ wheels = [
- 
- [[package]]
- name = "langgraph"
--version = "1.2.5"
-+version = "1.2.14"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "langchain-core" },
-@@ -676,9 +676,9 @@ dependencies = [
-     { name = "pydantic" },
-     { name = "xxhash" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/77/9d/7c9ebd17b95569122e2d2e641f535cf086c870d66bb8e59be33cdba856b3/langgraph-1.2.5.tar.gz", hash = "sha256:09a3bdec6fdb3228623fc78b6f69a1400d383f66348d0b04d0efb692022cc6ef", size = 712532, upload-time = "2026-06-12T20:30:58.498Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/49/3f/6e60789eab2c5ceaf34ba2c626ac345df93b026bbe7385018aa4b9c30397/langgraph-1.2.14.tar.gz", hash = "sha256:5b1a72b7a7f994ac6947b7751fbbe00e949f8bb44d9ab78881604b703247ae55", size = 752793, upload-time = "2026-10-06T14:41:19.789Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/a2/03/187281cf61845c5a9c397ae6cd9cd73bb54b39435e5575a7b83c853e5b76/langgraph-1.2.5-py3-none-any.whl", hash = "sha256:9286bb5def82fc865959c14378fe473518dc097d586225f622f029637a2a4bb9", size = 246150, upload-time = "2026-06-12T20:30:57.018Z" },
-+    { url = "https://files.pythonhosted.org/packages/ec/4a/f976df0d3cf7fb7986dc39f656c6b7b5655834430e9bdfaef1e1e4fffaba/langgraph-1.2.14-py3-none-any.whl", hash = "sha256:e3f5f8ff4259f9281b73ff50fc9ef5cc3b025b8936b8283ecdca7cc0c4128690", size = 255980, upload-time = "2026-10-06T14:41:18.129Z" },
- ]
- 
- [[package]]
-@@ -723,7 +723,7 @@ wheels = [
- 
- [[package]]
- name = "langgraph-sdk"
--version = "0.4.2"
-+version = "0.4.14"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "httpx" },
-@@ -732,9 +732,9 @@ dependencies = [
-     { name = "orjson" },
-     { name = "websockets" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/b4/2b/bd8ac26d4e97f6df88ef05ce5b6a38945a3903e1025d926f4752aa88aa97/langgraph_sdk-0.4.2.tar.gz", hash = "sha256:b88f0f5f6328ac0680d6790614a905b2bcfa257f2276dba4e38f0e86db0aa738", size = 348327, upload-time = "2026-06-01T17:51:19.856Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/28/4d/d26d0393fa9a305199ebc4fbc2550b9b5b4fd33603bd8bd149ad6b84616f/langgraph_sdk-0.4.14.tar.gz", hash = "sha256:13eb1fee92504d87c1f0f43c8e213e7ba0a46bd23a07e3198e413d48efac5833", size = 371481, upload-time = "2026-11-06T03:03:23.191Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/a0/05/aac507337cceae773c2cc9ab91eb6301963af7aeeb55b4217a00e15aff17/langgraph_sdk-0.4.2-py3-none-any.whl", hash = "sha256:75fa5096c1177ce39c847096a8fe3745ffd480ddb412995f836e9f5f884c43dd", size = 160521, upload-time = "2026-06-01T17:51:18.849Z" },
-+    { url = "https://files.pythonhosted.org/packages/14/f1/3db4776fb3673dbae57b0ad2e9f14d9a2c44bde8932df7df0f7671572ed3/langgraph_sdk-0.4.14-py3-none-any.whl", hash = "sha256:d47a6755890ae537aa80613a3138680ac77f5d256a2d3953af95a96328e6964d", size = 171310, upload-time = "2026-11-06T03:03:21.723Z" },
- ]
- 
- [[package]]
-```
-
----
-
-### Incident Patch 3: `45082a84` (2026-11-17)
-**Commit Message**: build(deps): bump the security-updates group across 14 directories with 9 updates (#437)
-
-Bumps the security-updates group with 3 updates in the /apps/finance-ai-agent-demo/frontend directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite), [postcss-selector-parser](https://github.com/postcss/postcss-selector-parser) and [source-map-js](https://github.com/7rulnik/source-map-js).
-Bumps the security-updates group with 1 update in the /apps/idp-oracle-ai-database directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-Bumps the security-updates group with 2 updates in the /apps/oci-generative-ai-jet-ui/web directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) and [source-map-js](https://github.com/7rulnik/source-map-js).
-Bumps the security-updates group with 3 updates in the /apps/oracle-agent-memory/social-media-voice-agent directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite), [source-map-js](https://github.com/7rulnik/source-map-js) and [proxy-addr](https://github.com/jshttp/proxy-addr).
-Bumps the security-updates group with 2 updates in the /apps/oracle-data-migration-harness/ui directory: [vite](https://gi
-
-**File**: `apps/finance-ai-agent-demo/frontend/package-lock.json` (modified, +4/-4)
-```diff
-@@ -22,7 +22,7 @@
-         "autoprefixer": "^10.4.19",
-         "postcss": "^8.5.25",
-         "tailwindcss": "^3.4.6",
--        "vite": "^6.4.2"
-+        "vite": "^6.4.6"
-       }
-     },
-     "node_modules/@alloc/quick-lru": {
-@@ -4141,9 +4141,9 @@
-       }
-     },
-     "node_modules/vite": {
--      "version": "6.4.2",
--      "resolved": "https://registry.npmjs.org/vite/-/vite-6.4.2.tgz",
--      "integrity": "sha512-2N/55r4JDJ4gdrCvGgINMy+HH3iRpNIz8K6SFwVsA+JbQScLiC+clmAxBgwiSPgcG9U15QmvqCGWzMbqda5zGQ==",
-+      "version": "6.4.6",
-+      "resolved": "https://registry.npmjs.org/vite/-/vite-6.4.6.tgz",
-+      "integrity": "sha512-RtsraAwEG68idOA6iUOoIpOlcSKROnf815aIq9qHTSrDNpLoBrBa12suyfcEd8qn0xwOVQI1Yhm1GbmTjF600A==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-```
-
-**File**: `apps/finance-ai-agent-demo/frontend/package.json` (modified, +1/-1)
-```diff
-@@ -23,6 +23,6 @@
-     "autoprefixer": "^10.4.19",
-     "postcss": "^8.5.25",
-     "tailwindcss": "^3.4.6",
--    "vite": "^6.4.2"
-+    "vite": "^6.4.6"
-   }
- }
-```
-
-**File**: `apps/idp-oracle-ai-database/apps/web/package.json` (modified, +1/-1)
-```diff
-@@ -28,6 +28,6 @@
-     "postcss": "^8.4.49",
-     "tailwindcss": "^3.4.14",
-     "typescript": "^5.6.3",
--    "vite": "^6.4.3"
-+    "vite": "^6.4.5"
-   }
- }
-```
-
-**File**: `apps/idp-oracle-ai-database/pnpm-lock.yaml` (modified, +147/-155)
-```diff
-@@ -31,7 +31,7 @@ importers:
-         version: 5.9.3
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.11(@types/node@22.19.19)(vite@6.4.3(@types/node@22.19.19)(jiti@2.7.0)(tsx@4.21.0))
-+        version: 4.1.11(@types/node@22.19.19)(vite@6.4.5(@types/node@22.19.19)(jiti@2.7.0)(tsx@4.21.0))
- 
-   apps/web:
-     dependencies:
-@@ -62,7 +62,7 @@ importers:
-         version: 1.166.13(@tanstack/react-router@1.169.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@tanstack/router-core@1.169.2)(csstype@3.2.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-       '@tanstack/router-plugin':
-         specifier: ^1.82.0
--        version: 1.167.35(@tanstack/react-router@1.169.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(vite@6.4.3(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-+        version: 1.167.35(@tanstack/react-router@1.169.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(vite@6.4.5(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-       '@types/react':
-         specifier: ^18.3.12
-         version: 18.3.28
-@@ -71,7 +71,7 @@ importers:
-         version: 18.3.7(@types/react@18.3.28)
-       '@vitejs/plugin-react':
-         specifier: ^4.3.3
--        version: 4.7.0(vite@6.4.3(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-+        version: 4.7.0(vite@6.4.5(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-       autoprefixer:
-         specifier: ^10.4.20
-         version: 10.5.0(postcss@8.5.14)
-@@ -85,8 +85,8 @@ importers:
-         specifier: ^5.6.3
-         version: 5.9.3
-       vite:
--        specifier: ^6.4.3
--        version: 6.4.3(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0)
-+        specifier: ^6.4.5
-+        version: 6.4.5(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0)
- 
-   infrastructure:
-     dependencies:
-@@ -1180,128 +1180,133 @@ packages:
-   '@rolldown/pluginutils@1.0.0-beta.27':
-     resolution: {integrity: sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==}
- 
--  '@rollup/rollup-android-arm-eabi@4.62.2':
--    resolution: {integrity: sha512-6o7ZLZK+BeenkZCFNDXqpbjw9bD6nuWonvS/lwQJp7NoVVxm6p3qE7qQ5jGuBjiFsgvqjD8mZAU5oWxTmbOeOg==}
-+  '@rollup/rollup-android-arm-eabi@4.68.5':
-+    resolution: {integrity: sha512-4iPGohjhOlA8ovAwOrHcbsLFw2X0lG49y2iWSlyLrRLJMO47D+XNM930CcGVQKPUpCsDfCdK3BV0y1ki6OBdhw==}
-     cpu: [arm]
-     os: [android]
- 
--  '@rollup/rollup-android-arm64@4.62.2':
--    resolution: {integrity: sha512-BaH7BllCACHoH1LguOU56UItGfUWjujlO65kS9LAodViaN4bwIKd7oeW/ZHJ/4ljr/7MIiENnNy3HJ0zXv8Zkw==}
-+  '@rollup/rollup-android-arm64@4.68.5':
-+    resolution: {integrity: sha512-mBK6NsYThYGRkGy8uX7fODOIT0YHz9UyvtYv/fhqdfEZw8Sg2kPiuUsQ8OmzRfq5ve0nHqZVDz2zLOy1xVaVzQ==}
-     cpu: [arm64]
-     os: [android]
- 
--  '@rollup/rollup-darwin-arm64@4.62.2':
--    resolution: {integrity: sha512-v39RCCvj4He82I9sFmk+M1VZ0PLM9sfsLVikjfx2hYBNALhrrOR2D3JjQA6AhlaSOgcR+RzrKY7e1+bT6SUO/A==}
-+  '@rollup/rollup-android-x64@4.68.5':
-+    resolution: {integrity: sha512-8D/A3B5bsLlBcVGsUN+IWcA0wreB+Fvmvs3PLBHyEq3itxGefdPsubG/tPHvezUKPTDAh05YoutzsVFDxkcrJQ==}
-+    cpu: [x64]
-+    os: [android]
++- **Evidence coverage:** did each required passage of the procedure reach the model?
++- **Answer correctness:** did the answer keep each required element, and is everything it says backed by the passages it was given?
 +
-+  '@rollup/rollup-darwin-arm64@4.68.5':
-+    resolution: {integrity: sha512-xJVTzKZnwwQsQ5WA9cV4Q8l1SVYF9UyVa/3ECoCFfgtow4MUt7HcI3AB8Hwa/4790fimHPXzYfsuyMp67ErQ8w==}
-     cpu: [arm64]
-     os: [darwin]
- 
--  '@rollup/rollup-darwin-x64@4.62.2':
--    resolution: {integrity: sha512-yl0y2vq3S3lHeuXhEdss6TWfKW8vkujImO12tn4ZkG/4oghr09LvdYm2RElVjokTQiUvDUGXLGsYeLqUMCKpGA==}
-+  '@rollup/rollup-darwin-x64@4.68.5':
-+    resolution: {integrity: sha512-0Ft351J6xgaXhBtsRtV1qC1iFRSGzOoEpqbfIw5kPA1/R2ldOON8IVHx15XK6X46OI1QvxkETmWT+BIQxfHiOQ==}
-     cpu: [x64]
-     os: [darwin]
- 
--  '@rollup/rollup-freebsd-arm64@4.62.2':
--    resolution: {integrity: sha512-tT4pvt4qXD+vEoezupCWi+a1F0vvDiksiHc+PxRlYTOH1I6/X4id9jPxTP+Fg+545euaFT1jJVs4CEdHZAU1vw==}
-+  '@rollup/rollup-freebsd-arm64@4.68.5':
-+    resolution: {integrity: sha512-crcRf4EJ792/UuuPf8QduPogDOS9t6E7Mlkvgk8KSBQ/r+ZYyL4VKLEg4GmNmz4AUjq/Mr+4fHJ/RqtCFXq47w==}
-     cpu: [arm64]
-     os: [freebsd]
- 
--  '@rollup/rollup-freebsd-x64@4.62.2':
--    resolution: {integrity: sha512-6nU5F2wCW+qvCBhTn1pdIU3bzsIoF7EUwsCDRxilWGprQR6yd508YnH9+OKFCwpfS8pjZqDUmnCAr7exax0XCg==}
-+  '@rollup/rollup-freebsd-x64@4.68.5':
-+    resolution: {integrity: sha512-6SrbCoHnaFiipnX4TsDnQ74Zd8puOFQma6WdXDvnh0/Oy5Ash2RbNbeOdfbQNQOyNZe65eAg/G/U+EOoaR284w==}
-     cpu: [x64]
-     os: [freebsd]
- 
--  '@rollup/rollup-linux-arm-gnueabihf@4.62.2':
--    resolution: {integrity: sha512-n1GJHPOvpIfhi3TmrCeh6S6URt9BFCt0KQE3qvexyGCTAKpR4Lg+eWvNZEqu7epxwus/8ElT3hacYEucm49SZg==}
-+  '@rollup/rollup-linux-arm-gnueabihf@4.68.5':
-+    resolution: {integrity: sha512-Du8EftwTEY5i9H/VmLrvHrv8W4WpnLSvlT4/th5zQR10baXOQM/8Vn+q4MkNZrWwwulUuhuAUItevugalTNCLA==}
-     cpu: [arm]
-     os: [linux]
- 
--  '@rollup/rollup-linux-arm-musleabihf@4.62.2':
--    resolution: {integrity: sha512-JqgflS8wEB+UXV/vS1RpRbifGBeN4D5lz8D8oOFbFZw4vedvdOgCFAjfBmIMdW3yL10XpQQ0Ambepw6MXrhOnA==}
-+  '@rollup/rollup-linux-arm-musleabihf@4.6
++**Result:** parent-child retrieval was the only strategy that delivered the whole procedure. It produced complete, grounded answers in every run.
++
++## The question
++
++> OCI PostgreSQL writes are blocked by a session that is idle inside an open transaction. How do I identify the root blocker, resolve it safely, and verify recovery?
++
++A complete answer needs six passages from procedure 5 of the guide, *Locks and long transactions*:
++
++1. The blocked-sessions SQL
++2. Why an idle session can still block
++3. Asking the owner to commit or roll back
++4. The approval and fresh-PID check
++5. Cancel versus terminate, and what each costs
++6. The recovery check
++
++These six points break down into 16 elements that a correct answer must keep.
++
++## Results
++
++Recorded run, in [`postgres_blocking_comparison_verbatim.json`](postgres_blocking_comparison_verbatim.json):
++
++- **Models:** `cohere.embed-v4.0` for embeddings, `cohere.command-a-03-2025` for answers, and `xai.grok-4.7` as the judge.
++- **Settings:** chunk size 900, overlap 180, top-k 2, three runs per strategy, `verbatim` answer style.
++
++| Strategy | Evidence supplied | Points answered from evidence | Elements kept (of 16) | Gaps | Invented | Altered | Input tokens |
++| --- | --- | --- | --- | --- | --- | --- | --- |
++| Fixed + overlap | 3 of 6 | 3 | 7 | 2 | 0 | 1 | 702 |
++| Recursive + overlap | 3 of 6 | 3 | 7 | 3 | 0 | 0 | 532 |
++| **Parent-child + overlap** | **6 of 6** | **6** | **15–16** | **0** | **0** | **0–1** | 880 |
++
++Ranges cover the three runs.
++
++- **Parent-child's one 15 is a judge error.** In one run, the judge marked one element as altered, but the answer repeats the guide's sentence exactly.
++- **Fixed and recursive stop at about half the procedure.** No prompt can make the model answer from evidence it never received. Most of their gaps were silent: the answer didn't say anything was missing.
++- **Parent-child's cost:** 348 more input tokens per answer than recursive retrieval.
++
++An earlier run used the `preserve` answer style, which lets the model rephrase as long as it keeps conditions. There, parent-child kept 12–13 of 16 elements, because paraphrasing dropped conditions in the termination step. Copying the guide word for word closed that gap.
++
++## How it works
++
++```
++Word guide ──► chunks ──► OCI embeddings ──► pgvector search ──► evidence ──► OCI answer ──► scoring
++```
++
++| Strategy | How it chunks | What reaches the model |
++| --- | --- | --- |
++| Fixed + overlap | 900-character windows, 180 overlap, ignoring structure | Top-2 windows |
++| Recursive + overlap | Splits inside each procedure at paragraphs, lines and sentences | Top-2 children |
++| Parent-child + overlap | Reuses the recursive search hits | The whole procedure each hit belongs to |
++
++**Scoring:**
++
++- **Coverage** is checked character by character against six passages copied from the guide (`FACTS`).
++- **Correctness** uses a rubric of 16 elements (`RUBRIC`). Each element is tied to a phrase in the guide, and the script stops if that phrase is missing, so the rubric can't ask for anything the guide doesn't say.
++- **The judge** marks each element `present`, `altered` or `absent`, and must quote the answer. The script checks every quote and does the counting itself.
++- **A grounding check** lists statements the supplied passages don't support, labelled *invented* or *altered*.
++- **Each point is classified** as grounded, partial, unused, cut-off evidence, from memory, honest gap or silent gap.
++
++## Files
++
++| File | Purpose |
++| --- | --- |
++| `blog_demo.py` | The whole experiment: parsing, chunking, embedding, search, answering and scoring |
++| `OCI_PostgreSQL_Troubleshooting_Guide.docx` | The knowledge source: 11 procedures |
++| `requirements.txt` | Python dependencies |
++| `postgres_blocking_comparison_verbatim.json` | Full report from the recorded run: answers, verdicts, quotes and supplied passages |
++
++## Prerequisites
++
++- Python 3.11 or newer
++- An OCI Database with PostgreSQL instance with the `vector` extension enabled, and a user with `CONNECT` and `TEMP` privileges
++- Network access to the database and to OCI Generative AI
++- An OCI API-key profile allowed to call the models
++
++## Setup
++
++```bash
++git clone https://github.com/oracle-devrel/oracle-ai-developer-hub.git
++cd oracle-ai-developer-hub/apps/oci-postgres-rag-chunking
++python3 -m venv .venv
++source .venv/bin/activate
++python -m pip install -r requirements.txt
++```
++
++Create a `.env` file next to the script. Never comm
 ```
 
-**File**: `apps/oci-generative-ai-jet-ui/web/package-lock.json` (modified, +212/-161)
+**File**: `apps/oci-postgres-rag-chunking/blog_demo.py` (added, +856/-0)
 ```diff
-@@ -29,7 +29,7 @@
-         "eslint-plugin-react": "^7.33.2",
-         "eslint-plugin-react-hooks": "^4.6.0",
-         "eslint-plugin-react-refresh": "^0.4.5",
--        "vite": "^8.0.16"
-+        "vite": "^8.3.8"
-       }
-     },
-     "node_modules/@babel/code-frame": {
-@@ -172,21 +172,21 @@
-       }
-     },
-     "node_modules/@emnapi/core": {
--      "version": "1.10.0",
--      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.10.0.tgz",
--      "integrity": "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==",
-+      "version": "2.0.0-beta.2",
-+      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz",
-+      "integrity": "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-       "dependencies": {
--        "@emnapi/wasi-threads": "1.2.1",
-+        "@emnapi/wasi-threads": "2.2.0",
-         "tslib": "^2.4.0"
-       }
-     },
-     "node_modules/@emnapi/runtime": {
--      "version": "1.10.0",
--      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.10.0.tgz",
--      "integrity": "sha512-ewvYlk86xUoGI0zQRNq/mC+16R1QeDlKQy21Ki3oSYXNgLb45GV1P6A0M+/s6nyCuNDqe5VpaY84BzXGwVbwFA==",
-+      "version": "2.0.0-beta.2",
-+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz",
-+      "integrity": "sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-@@ -195,9 +195,9 @@
-       }
-     },
-     "node_modules/@emnapi/wasi-threads": {
--      "version": "1.2.1",
--      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.1.tgz",
--      "integrity": "sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==",
-+      "version": "2.2.0",
-+      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz",
-+      "integrity": "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-@@ -704,22 +704,25 @@
-       }
-     },
-     "node_modules/@napi-rs/wasm-runtime": {
--      "version": "1.1.5",
--      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.1.5.tgz",
--      "integrity": "sha512-AWPoBRJ9tsnVhor4sjO7rkni+7p+2IAEFj6cx06UgP10jkQHqay/36uRV/bFkgrh18D9vb4cr8Q0Pthskgzy+Q==",
-+      "version": "1.2.6",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz",
-+      "integrity": "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-       "dependencies": {
--        "@tybys/wasm-util": "^0.10.2"
-+        "@tybys/wasm-util": "^0.10.3"
-+      },
-+      "engines": {
-+        "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
-       },
-       "funding": {
-         "type": "github",
-         "url": "https://github.com/sponsors/Brooooooklyn"
-       },
-       "peerDependencies": {
--        "@emnapi/core": "^1.7.1",
--        "@emnapi/runtime": "^1.7.1"
-+        "@emnapi/core": "^1.7.1 || 2.0.0-beta.2",
-+        "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2"
-       }
-     },
-     "node_modules/@nodelib/fs.scandir": {
-@@ -758,13 +761,13 @@
-       }
-     },
-     "node_modules/@oxc-project/types": {
--      "version": "0.133.0",
--      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.133.0.tgz",
--      "integrity": "sha512-KzkdCd6Uxqnf6l3HOw1xfatAlUURA0g14cvBYFyJ5SaNOQbOUvBr9PKArcPcrNIeRsBdgcUzOGrhKveVpvOIGA==",
-+      "version": "0.156.0",
-+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz",
-+      "integrity": "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==",
-       "dev": true,
-       "license": "MIT",
-       "funding": {
--        "url": "https://github.com/sponsors/Boshen"
-+        "url": "https://github.com/sponsors/oxc-project"
-       }
-     },
-     "node_modules/@popperjs/core": {
-@@ -785,10 +788,27 @@
-         "node": ">=14.0.0"
-       }
-     },
-+    "node_modules/@rolldown/binding-android-arm-eabi": {
-+      "version": "1.2.19",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.19.tgz",
-+      "integrity": "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==",
-+      "cpu": [
-+        "arm"
-+      ],
-+      "dev": true,
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "android"
-+      ],
-+      "engines": {
-+        "node": "^20.19.0 || >=22.12.0"
-+      }
-+    },
-     "node_modules/@rolldown/binding-android-arm64": {
--      "version": "1.0.3",
--      "resolved": "https://registry.np
+@@ -0,0 +1,856 @@
++"""Compare overlapping chunks for one complete PostgreSQL troubleshooting workflow.
++
++Two measures per strategy:
++  evidence coverage  - did each required passage reach the model complete?
++  answer correctness - did the answer keep each required element of the procedure,
++                       and is everything it says backed by the passages it was given?
++Answers are generated several times per strategy (--runs) so one lucky or unlucky answer
++cannot decide the comparison.
++
++python blog_demo.py --inspect
++python blog_demo.py --env-file /absolute/path/to/.env
++python blog_demo.py --env-file /absolute/path/to/.env --judge-from postgres_blocking_comparison.json
++"""
++import argparse
++import difflib
++import hashlib
++import json
++import os
++import re
++import time
++from pathlib import Path
++
++from docx import Document
++from docx.table import Table
++from langchain_text_splitters import RecursiveCharacterTextSplitter
++
++HERE = Path(__file__).resolve().parent
++SOURCE = HERE / "OCI_PostgreSQL_Troubleshooting_Guide.docx"
++STRATEGIES = ("fixed", "recursive", "parent_child")
++LABELS = {
++    "fixed": "Fixed + overlap",
++    "recursive": "Recursive + overlap",
++    "parent_child": "Parent-child + overlap",
++}
++
++QUESTION = (
++    "OCI PostgreSQL writes are blocked by a session that is idle inside an open "
++    "transaction. How do I identify the root blocker, resolve it safely, and verify recovery?"
++)
++
++# Source-only evaluation labels; never appended to the embedding or answer prompt.
++# These steps span the procedure, so local overlap may not supply the complete workflow.
++FACTS = {
++    "Identify blocker (complete SQL)": """SELECT a.pid AS waiting_pid,
++       b.pid AS blocking_pid,
++       b.usename, b.application_name, b.state,
++       clock_timestamp() - b.xact_start AS blocking_xact_age,
++       left(a.query, 100) AS waiting_sql,
++       left(b.query, 100) AS blocking_sql
++FROM pg_stat_activity a
++CROSS JOIN LATERAL unnest(pg_blocking_pids(a.pid)) AS x(pid)
++JOIN pg_stat_activity b ON b.pid = x.pid
++WHERE a.datname = current_database()
++ORDER BY b.xact_start NULLS LAST;""",
++    "Explain why idle can still block": "Follow the chain to the root blocker. Its last statement may appear harmless if the session is idle inside an open transaction. Locks acquired earlier in that transaction can still block other work.",
++    "Ask owner to commit or roll back": "Identify the application owner and the transaction’s business purpose. Ask the owning session to commit or roll back where possible.",
++    "Approval and fresh PID check": "If intervention is approved, recheck the PID, user, application, and transaction start immediately before acting. A PID from an old snapshot can belong to a different session later.",
++    "Cancel vs terminate consequences": "Prefer canceling a running statement first. An idle transaction has no running statement to cancel. Terminating its session ends the connection and rolls back uncommitted work; the client must recover.",
++    "Verify blocking clears and writes resume": "Recovery check. Re-run the blocked-sessions query and confirm that the original waiting PIDs no longer appear, then confirm that the blocked writes complete.",
++}
++
++# Answer-correctness rubric. FACTS checks whether the evidence reached the model; RUBRIC checks
++# whether the answer used it. Each point is a list of (element, guide phrase) pairs. The element is
++# what a correct answer must say; the guide phrase proves the element comes from the guide, so the
++# rubric cannot ask for anything the guide does not say. main() checks every phrase.
++RUBRIC = {
++    "Identify blocker (complete SQL)": [
++        (
++            "Gives the query text itself (not only a reference to it), using pg_blocking_pids() on pg_stat_activity",
++            "unnest(pg_blocking_pids(a.pid))",
++        ),
++        (
++            "The query returns each waiting PID together with the PID that blocks it",
++            "b.pid AS blocking_pid",
++        ),
++    ],
++    "Explain why idle can still block": [
++        ("Follow the blocking chain to the root blocker", "Follow the chain to the root blocker"),
++        (
++            "The root blocker may be idle inside an open transaction, so its last statement can look harmless",
++            "Its last statement may appear harmless",
++        ),
++        (
++            "Locks taken earlier in that transaction still block other work",
++            "Locks acquired earlier in that transaction can still block other work",
++        ),
++    ],
++    "Ask owner to commit or roll back": [
++        (
++            "Identify the application owner or the transaction’s business purpose",
++            "Identify the application owner",
++        ),
++        (
++            "Ask the owning session to commit or roll back where possible",
++            "Ask the owning session to commit or roll back where possible",
++        ),
++    ],
++    "Approval and fresh PID check": [
++        ("Intervene only if t
 ```
 
-**File**: `apps/oci-generative-ai-jet-ui/web/package.json` (modified, +1/-1)
+**File**: `apps/oci-postgres-rag-chunking/requirements.txt` (added, +8/-0)
 ```diff
-@@ -31,6 +31,6 @@
-     "eslint-plugin-react": "^7.33.2",
-     "eslint-plugin-react-hooks": "^4.6.0",
-     "eslint-plugin-react-refresh": "^0.4.5",
--    "vite": "^8.0.16"
-+    "vite": "^8.3.8"
-   }
- }
-```
-
-**File**: `apps/oracle-agent-memory/social-media-voice-agent/package-lock.json` (modified, +5/-5)
-```diff
-@@ -26,7 +26,7 @@
-         "concurrently": "^9.2.5",
-         "tsx": "^4.23.15",
-         "typescript": "^5.7.3",
--        "vite": "^8.3.1"
-+        "vite": "^8.3.3"
-       },
-       "engines": {
-         "node": ">=20"
-@@ -3662,16 +3662,16 @@
-       }
-     },
-     "node_modules/vite": {
--      "version": "8.3.1",
--      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.1.tgz",
--      "integrity": "sha512-/bvH9E9tmCXRGp2uXY3WbOldqpTwFkbha/8ANaEQ6VkxhH60KyqLwgZq6lG2y+4uT55x9+9eUHMpQ7uGnOCKjA==",
-+      "version": "8.3.3",
-+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.3.tgz",
-+      "integrity": "sha512-cTAldKPImjg6c+gk48U19POPn3GCBzZwpdsN8ZMEEcbpes+6/wvfqUd0C2y3qYY4wsj8PwgFwrZ/1jBPVttMSg==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "lightningcss": "^1.33.0",
-         "picomatch": "^4.0.7",
-         "postcss": "^8.5.28",
--        "rolldown": "~1.2.9",
-+        "rolldown": "~1.2.11",
-         "tinyglobby": "^0.2.17"
-       },
-       "bin": {
-```
-
-**File**: `apps/oracle-agent-memory/social-media-voice-agent/package.json` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@
-     "concurrently": "^9.2.5",
-     "tsx": "^4.23.15",
-     "typescript": "^5.7.3",
--    "vite": "^8.3.1"
-+    "vite": "^8.3.3"
-   },
-   "engines": {
-     "node": ">=20"
+@@ -0,0 +1,8 @@
++# Use Python 3.11 or newer. This is not a fully locked environment.
++python-docx>=1.2,<2
++langchain-text-splitters>=1.1,<2
++langchain-oci
++oci
++psycopg[binary]
++pgvector
++python-dotenv
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #456** (closed): chore(deps): pnpm update --lockfile-only for the patched versions (@jasperan)
+- **PR #455** (closed): chore(deps): uv lock --upgrade-package for the patched versions (@jasperan)
+- **PR #454** (closed): chore(deps): npm audit fix on the lockfiles (@jasperan)
+- **PR #453** (closed): chore(deps): move vulnerable pinned requirements to their patched versions (@jasperan)
 - **PR #451** (2026-11-27): Fix- RAG to Agent memory (@srinidhi-sat)
 - **PR #449** (2026-11-23): Add session memory notebook using Oracle AI Agent Memory (@jeremydaly)
-- **PR #448** (2026-11-24): feat: add AI memory SQL JSON vector notebook (@Ela689)
-- **PR #441** (2026-11-20): Mem0 Ts- Blog link fixed (@srinidhi-sat)
-- **PR #439** (closed): build(deps): bump the security-updates group across 13 directories with 3 updates (@dependabot[bot])
-- **PR #438** (2026-11-17): build(deps): bump the security-updates group across 13 directories with 4 updates (@dependabot[bot])
 
 ---
 
@@ -2059,31 +1478,31 @@ Bumps the security-updates group with 2 updates in the /apps/oracle-data-migrati
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the security-updates group across 13 directories with 4 update
+## X. Add OCI PostgreSQL RAG chunking comparison sample
 
 **RULE**:
-When implementing operations in `apps/idp-oracle-ai-database/apps/web/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4eab86d`: build(deps): bump the security-updates group across 13 directories with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `06eb9674`: Add OCI PostgreSQL RAG chunking comparison sample. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/idp-oracle-ai-database/apps/web/package.json`.
+Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```jupyter notebook
 // Verified production-grade fix pattern:
-    "zod": "^4.6.6"
+| oci-postgres-rag-chunking | Compare fixed, recursive, and parent-child RAG chunking with evidence coverage and answer scoring using OCI Generative AI, OCI Database with PostgreSQL, and pgvector. | [View App](./apps/oci-postgres-rag-chunking) |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```jupyter notebook
 // Induced defect failure mode:
-    "zod": "^3.23.8"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4eab86d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `06eb9674` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

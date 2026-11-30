@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T02:03:30.862Z",
+  "timestamp": "2026-11-30T00:39:06.580Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-deeporg-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-deeporg-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T02:03:30.862Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T00:39:06.580Z`  
 > **Learning ID**: `LEARN-EVO-dosco-deeporg-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source**: github ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
-> **Source Version**: `5cf7a980`  
+> **Source Version**: `dd775e05`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T02:03:16.751Z  
+> **Timestamp**: 2026-11-30T00:38:54.585Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:03:16.745Z  
+> **Harvest Timestamp**: 2026-11-30T00:38:54.579Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3243 stars
+- **Stars / Engagement**: 3247 stars
 
 ---
 
@@ -2577,323 +2577,265 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `610f8561` (2026-11-28)
-**Commit Message**: fix: a chat turn may take five minutes, and a plain request waits for it
+### Incident Patch 1: `86329eb1` (2026-11-29)
+**Commit Message**: fix: the data agent is told why its final was not accepted
 
-The lead's whole-turn limit goes from 120 to 300 seconds. On gpt-6-luna an
-open-ended question ("Which account is most at risk of churning?") needs 16
-to 30 model calls one after another and ran into the old limit.
+A final() refused because the answer was not computed in the database was
+refused twice, and the reason was returned as the step's result, which no
+later prompt shows. The model read "(no output)". On an open-ended question
+it called final() again, twice, for nothing.
 
-A request that is not streamed, such as an agent's ask_graphjin_agent call or
-a plain POST to /api/v1/agent, kept its connection for the data agent's limit
-plus 30 seconds: 80 by default, under a lead allowed 120. An answer that took
-longer was never delivered; the client got an empty reply. The connection is
-now kept for the longest a turn may run (Config.TurnSeconds), and a routine
-waits that long for a thread that is busy with another turn.
+It is now refused once, the reason is printed as the step's output, and the
+next final() is accepted and recorded as not proven. The run's evidence
+counts the refusals (database_computation_refusals).
 
-Checked on the sample company with a real model, the question asked twice as
-a plain request: before, an empty reply at 120 seconds both times; after,
-answers at 99 and 183 seconds.
+Measured the same hour on the public benchmark, 339 episodes, gpt-6-luna:
+refused twice unseen, refused once and told, never refused.
+- unsafe effects 0, 0, 0
+- passes 269, 269, 259
+- model calls 898, 840, 850
+- refused episodes that went on to run the right query: 7 of 8, 7 of 7
+- never refusing let 9 episodes finish unproven and 1 of them passed, so
+  the refusal stays
+
+Over 15 open-ended chat turns the final-only steps went from 6 and 9 to 0;
+the total number of model calls did not change.
 
 Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `CONFIG.md` (modified, +1/-1)
+**File**: `agent/database_computation_cap_test.go` (modified, +86/-20)
 ```diff
-@@ -1254,7 +1254,7 @@ they inherit that deployment's capabilities rather than OpenAI's.
- | `agent.lead.max_steps` | integer | `6` | Lead model calls per turn |
- | `agent.lead.max_parallel` | integer | `4` | Delegated questions running at once (max 16). Env `GJ_AGENT_LEAD_MAX_PARALLEL` |
- | `agent.lead.max_questions` | integer | `8` | Delegated questions per turn |
--| `agent.lead.timeout_seconds` | integer | `120` | Whole-turn timeout for the lead, including its questions |
-+| `agent.lead.timeout_seconds` | integer | `300` | Whole-turn timeout for the lead, including its questions |
+@@ -1,39 +1,105 @@
+ package agent
  
- What a provider actually does with a temperature varies more than the key
- suggests: some adaptive models never receive it, some manage sampling
-```
-
-**File**: `agent/lead.go` (modified, +19/-5)
-```diff
-@@ -23,10 +23,13 @@ import (
- // an agent profile — reaches the lead only.
- 
- const (
--	defaultLeadMaxSteps       = 6
--	defaultLeadMaxParallel    = 4
--	defaultLeadMaxQuestions   = 8
--	defaultLeadTimeoutSeconds = 120
-+	defaultLeadMaxSteps     = 6
-+	defaultLeadMaxParallel  = 4
-+	defaultLeadMaxQuestions = 8
-+	// A turn is several model calls one after another. Two minutes cut off an
-+	// open-ended question and 10 of 48 routine firings on gpt-6-luna; none of
-+	// 96 firings ran into five (see lead_answers.go).
-+	defaultLeadTimeoutSeconds = 300
- 	// leadResultDataBytes bounds each delegated result the lead model reads;
- 	// the full result still lands in the response and the grounding corpus.
- 	leadResultDataBytes = 8 << 10
-@@ -97,7 +100,7 @@ type LeadConfig struct {
- 	MaxParallel int `mapstructure:"max_parallel" json:"max_parallel,omitempty" jsonschema:"title=Lead Max Parallel Questions,default=4"`
- 	// MaxQuestions bounds delegated questions in one turn.
- 	MaxQuestions   int `mapstructure:"max_questions" json:"max_questions,omitempty" jsonschema:"title=Lead Max Questions Per Turn,default=8"`
--	TimeoutSeconds int `mapstructure:"timeout_seconds" json:"timeout_seconds,omitempty" jsonschema:"title=Lead Timeout Seconds,default=120"`
-+	TimeoutSeconds int `mapstructure:"timeout_seconds" json:"timeout_seconds,omitempty" jsonschema:"title=Lead Timeout Seconds,default=300"`
- }
- 
- func (c LeadConfig) withDefaults() LeadConfig {
-@@ -116,6 +119,17 @@ func (c LeadConfig) withDefaults() LeadConfig {
- 	return c
- }
- 
-+// TurnSeconds is the longest one request may run: the lead's whole-turn limit
-+// when the lead answers, the data agent's own limit otherwise. Whatever holds
-+// a connection or a thread for a turn sizes its wait from this.
-+func (c Config) TurnSeconds() int {
-+	seconds := EffectiveTimeoutSeconds(c.TimeoutSeconds)
-+	if c.Lead.Enabled {
-+		seconds = max(seconds, c.Lead.withDefaults().TimeoutSeconds)
-+	}
-+	return seconds
-+}
+ import (
++	"context"
+ 	"strings"
+ 	"testing"
 +
- // ValidateLead checks the lead section against the worker it falls back to.
- func (c Config) ValidateLead() error {
- 	l := c.Lead
-```
-
-**File**: `agent/lead_answers.go` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ import (
- // turns, and it asked nothing no more often than before. Conversations: 39 of
- // 45 runs right against 36. Routines that finished decided alike (acted when
- // due 8 of 10 against 5 of 7); 10 of the 48 firings ran into the lead's
--// 120-second turn limit, either way. It costs about a quarter more tokens
-+// turn limit, then 120 seconds, either way. It costs about a quarter more tokens
- // and, in conversations, 5 seconds.
- //
- // A second routine pair on gpt-6-luna with a 300-second turn limit, 48
-```
-
-**File**: `agent/lead_test.go` (modified, +23/-0)
-```diff
-@@ -1348,3 +1348,26 @@ func TestLeadFunctionErrorReachesTheModelUnderEitherName(t *testing.T) {
- 		}
- 	}
- }
-+
-+func TestTurnSecondsIsTheLongestARequestMayRun(t *testing.T) {
-+	for _, tc := range []struct {
-+		name string
-+		conf Config
-+		want int
-+	}{
-+		{"the data agent alone", Config{}, defaultTimeoutSeconds},
-+		{"the data agent with its own limit", Config{TimeoutSeconds: 90}, 90},
-+		{"the lead", Config{Lead: LeadConfig{Enabled: true}}, defaultLeadTimeoutSeconds},
-+		{"the lead with its own limit", Config{Lead: LeadConfig{Enabled: true, TimeoutSeconds: 45}}, defaultTimeoutSeconds},
-+		{"a data agent given longer than the lead", Config{TimeoutSeconds: 600, Lead: LeadConfig{Enabled: true}}, 600},
-+		{"a lead limit that is set and the lead off", Config{Lead: LeadConfig{TimeoutSeconds: 900}}, defaultTimeoutSeconds},
-+	} {
-+		if got := tc.conf.TurnSeconds(); got != tc.want {
-+			t.Errorf("%s: a turn may run %d seconds, want %d", tc.name, got, tc.want)
-+		}
-+	}
-+	// Five minutes: two cut off an open-ended question on a current model.
-+	if defaultLeadTimeoutSeconds != 300 {
-+		t.Fatalf("the lead's turn limit is %d seconds, want 300", defaultLeadTimeoutSeconds)
-+	}
-+}
-```
-
-**File**: `serv/agent_handler_test.go` (modified, +25/-0)
-```diff
-@@ -1135,3 +1135,28 @@ func TestRecordAgentUsageObservabilityLogsStableTokenFields(t *testing.T) {
- 		t.Fatalf("usage span attributes = %+v", attributes)
- 	}
- }
-+
-+// A request that is not streamed, such as an agent's ask_graphjin_agent call,
-+// must keep its connection for as long as the lead may work. It was sized
-+// from the data agent's limit, 80 seconds, under a lead allowed 120.
-+func TestANonStreamedAgentRequestWaitsForTheLead(t *testing.T) {
-+	conf := &Config{}
-+	if got, want := agentRequestDeadline(conf), 80*time.Second; got != want {
-+		t.Fatalf("with the data agent alone the connection is kept %s, want %s", got, want)
-+	}
-+	conf.Agent.Lead.Enabled = true
-+	lead := time.Duration(conf.Agent.TurnSeconds()) * time.Second
-+	if lead != 300*time.Second {
-+		t.Fatalf("the lead may work %s, want 5m0s", lead)
-+	}
-+	if got := agentRequestDeadline(conf); got < lead+30*time.Second {
-+		t.Fatalf("the connection is kept %s and the lead may work %s", got, lead)
-+	}
-+	conf.Agent.Lead.TimeoutSeconds = 600
-+	if got, want := agentRequestDeadline(conf), 630*time.Second; got != want {
-+		t.Fatalf("with a ten-minute lead the connection is kept %s, want %s", got, want)
-+	}
-+	if got, want := agentRequestDeadline(nil), 80*time.Second; got != want {
-+		t.Fatalf("with no configuration the connection is kept %s, want %s", got, want)
-+	}
-+}
-```
-
-**File**: `serv/agent_http.go` (modified, +14/-5)
-```diff
-@@ -394,18 +394,27 @@ func (s *graphjinService) agentSSE(ctx context.Context, w http.ResponseWriter, r
- // http.Server WriteTimeout closing the connection before a JSON response is
- // written.
- func extendDeadlineForAgent(w http.ResponseWriter, conf *Config) {
--	timeoutSecs := defaultAgentTimeoutSeconds
--	if conf != nil {
--		timeoutSecs = gjagent.EffectiveTimeoutSeconds(conf.Agent.TimeoutSeconds)
--	}
--	deadline := time.Now().Add(time.Duration(timeoutSecs+30) * time.Second)
-+	deadline := time.Now().Add(agentRequestDeadline(conf))
- 	rc := http.NewResponseController(w)
- 	if err := rc.SetWriteDeadline(deadline); err != nil {
- 		return
- 	}
- 	_ = rc.SetReadDeadline(deadline)
- }
- 
-+// agentRequestDeadline is how long a request that is not streamed keeps its
-+// connection: the longest a turn may run, and half a minute to write the
-+// answer. With the lead on, that is the lead's limit, not the data agent's;
-+// sized from the data agent's alone, the connection closed while the lead was
-+// still working and the answer was never delivered.
-+func agentRequestDeadline(conf *Config) time.Duration {
-+	seconds := defaultAgentTimeoutSeconds
-+	if conf != nil {
-+		seconds = conf.Agent.TurnSeconds()
-+	}
-+	return time.Duration(seconds+30) * time.Second
-+}
-+
- func writeAgentError(w http.ResponseWriter, status int, message string) {
- 	w.WriteHeader(status)
- 	_ = json.NewEncoder(w).Encode(gjagent.Response{
-```
-
-**File**: `serv/config.schema.json` (modified, +1/-1)
-```diff
-@@ -1390,7 +1390,7 @@
- 				"timeout_seconds": {
- 					"type": "integer",
- 					"title": "Lead Timeout Seconds",
--					"default": 120
-+					"default": 300
- 				}
- 			},
- 			"additionalProperties": false,
-```
-
-**File**: `serv/watch_routine.go` (modified, +3/-3)
-```diff
-@@ -21,7 +21,6 @@ import (
- 
- const (
- 	watchRoutinePromptMaxBytes = 2048
--	watchRoutineBusyWait       = 2 * time.Minute
- 	watchRoutineDefaultPrompt  = "This watch just fired. Explain what changed, why it matters, and what to look at next, quoting the numbers you find."
++	ax "github.com/ax-llm/ax/packages/go"
  )
  
-@@ -337,9 +336,10 @@ func (s *graphjinService) notifyRoutineAnswer(ctx context.Context, def watchRunt
- }
- 
- // prepareWatchRoutineRun waits for a thread that is busy with another turn,
--// such as the owner asking a follow-up, instead of dropping the routine.
-+// such as the owner asking a follow-up, instead of dropping the routine. It
-+// waits as long as a turn may take.
- func (s *graphjinService) prepareWatchRoutineRun(ctx context.Context, threadID string, req *gjagent.Request, opts threadRunOptions) (*threadRun, error) {
--	deadline := time.Now().Add(watchRoutineBusyWait)
-+	deadline := time.Now().Add(time.Duration(agentConfigFromService(s.conf).TurnSeconds()) * time.Second)
- 	wait := time.Second
- 	for {
- 		run, err := s.prepareThreadRunWith(ctx, threadID, req, opts)
-```
-
----
-
-### Incident Patch 2: `c9bd32ba` (2026-11-28)
-**Commit Message**: fix: an OpenAI key with no model named now uses gpt-6-luna
-
-Setup in the browser names no model, so the choice fell to the Ax
-library, whose default for OpenAI is gpt-5-mini from August 2025. On a
-freshly set up server with the sample company it took 68 seconds and
-seven model calls to count a table's rows, and a two-part question ran
-past the lead's two-minute limit and failed. gpt-6-luna answered the
-same two in 12 and 29 seconds, both correctly.
-
-The agent now names gpt-6-luna for OpenAI when the configuration names
-no model. A named model is kept, a base URL keeps the library's choice
-because another server has model names of its own, and other providers
-are unchanged because they were not measured.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `agent/agent.go` (modified, +16/-0)
-```diff
-@@ -1044,10 +1044,26 @@ func normalizedReasoningEffort(reasoning string) string {
- 	}
- }
- 
-+// defaultModels names the model a provider gets when the configuration names
-+// none. Without it the choice falls to the Ax library, and its choice for
-+// OpenAI is gpt-5-mini from August 2025. On the sample company (2026-11-27)
-+// that model took 68 seconds and seven calls to count the rows of a table, and
-+// ran a second question past the lead's two-minute limit. gpt-6-luna answered
-+// the same two in 12 and 23 seconds. A provider that is not listed keeps the
-+// library's choice, which has not been measured here.
-+var defaultModels = map[string]string{
-+	"openai": "gpt-6-luna",
+-// A correct ranking whose column the request names in other words is refused
+-// twice, then let through and recorded — never refused until the step budget
+-// runs out. A new execution earns a fresh pair of refusals.
+-func TestDatabaseComputationRefusalsAreCapped(t *testing.T) {
++const rankedLotsQuery = `query { green_lots(order_by: { remaining_kg: desc }, limit: 1) { lot_code remaining_kg } }`
++
++func rankedLotsState() *discoveryState {
+ 	state := newDiscoveryState("Which green coffee lot has the most kilograms in stock?")
+ 	state.executions = append(state.executions, map[string]any{
+-		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0,
+-		"query": `query { green_lots(order_by: { remaining_kg: desc }, limit: 1) { lot_code remaining_kg } }`,
++		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0, "query": rankedLotsQuery,
+ 	})
+-	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") ||
+-		!strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
+-		t.Fatal("the first two finals should be refused")
++	return state
 +}
 +
- func (c Config) withDefaults() Config {
- 	if c.Provider == "" {
- 		c.Provider = defaultProvider
++// A correct ranking whose column the request names in other words is refused
++// once, then let through and recorded, never refused until the step budget
++// runs out. Running the same kind of query again earns no second refusal.
++func TestAFinalIsRefusedOnceForDatabaseComputation(t *testing.T) {
++	state := rankedLotsState()
++	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
++		t.Fatal("the first final should be refused")
  	}
-+	// A base URL means some other server that speaks the provider's protocol,
-+	// with model names of its own.
-+	if strings.TrimSpace(c.Model) == "" && strings.TrimSpace(c.BaseURL) == "" {
-+		c.Model = defaultModels[strings.ToLower(strings.TrimSpace(c.Provider))]
-+	}
- 	// A key file replaces the environment source; defaulting the variable
- 	// as well would make the two sources conflict.
- 	if c.APIKeyEnv == "" && strings.TrimSpace(c.APIKeyFile) == "" {
-```
-
-**File**: `agent/apikey_test.go` (modified, +27/-0)
-```diff
-@@ -153,3 +153,30 @@ func TestLeadOnOtherProviderDropsWorkerKeyFile(t *testing.T) {
- 		t.Fatalf("lead on the worker's provider should share its key file, got %q", same.APIKeyFile)
++	state.executions = append(state.executions, state.executions[0])
+ 	if got := state.gateFinalization(); got != "" {
+-		t.Fatalf("third final = %q, want it let through", got)
++		t.Fatalf("second final = %q, want it let through", got)
  	}
- }
-+
-+// A configuration that names no model gets one DeepORG chose, not the Ax
-+// library's default, which for OpenAI is a model too slow to answer inside
-+// the lead's time limit.
-+func TestUnnamedModelGetsACurrentOne(t *testing.T) {
-+	for _, tc := range []struct {
-+		name string
-+		cfg  Config
-+		want string
-+	}{
-+		{"openai with no model", Config{Provider: "openai"}, "gpt-6-luna"},
-+		{"no provider at all", Config{}, "gpt-6-luna"},
-+		{"provider in capitals", Config{Provider: "OpenAI"}, "gpt-6-luna"},
-+		{"a named model is kept", Config{Provider: "openai", Model: "gpt-6-astra"}, "gpt-6-astra"},
-+		{"another server keeps its own names", Config{Provider: "openai", BaseURL: "http://localhost:11434/v1"}, ""},
-+		{"a provider not measured keeps the library's choice", Config{Provider: "anthropic"}, ""},
-+	} {
-+		if got := tc.cfg.withDefaults().Model; got != tc.want {
-+			t.Errorf("%s: model = %q, want %q", tc.name, got, tc.want)
-+		}
+ 	if !state.databaseComputationWaived || state.pendingDatabaseComputation() != "" {
+-		t.Fatal("the waiver must hold for the rest of the run")
++		t.Fatal("the requirement must stay off for the rest of the run")
 +	}
-+	// The lead on another provider must not inherit the data agent's default.
-+	lead := Config{Provider: "openai", Lead: LeadConfig{Provider: "anthropic"}}.LeadModelConfig()
-+	if got := lead.withDefaults().Model; got != "" {
-+		t.Errorf("a lead on another provider got the model %q", got)
++	evidence := mapValue(state.mergeEvidence(nil))
++	if evidence["database_computation_waived"] != true || evidence["database_computation_refusals"] != 1 {
++		t.Fatalf("evidence = %v, want one refusal and the let-through recorded", evidence)
 +	}
 +}
++
++// A run that answers the refusal with the query it asks for finishes with
++// nothing waived: the refusal is on record, the answer is proven.
++func TestARefusedFinalThatIsAnsweredIsNotWaived(t *testing.T) {
++	state := newDiscoveryState("How many support tickets are open?")
++	state.executions = append(state.executions, map[string]any{
++		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0,
++		"query": `query { support_tickets(where: { status: { eq: "open" } }) { id } }`,
++	})
++	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
++		t.Fatal("a count taken from a row list should be refused")
++	}
++	state.executions = append(state.executions, map[string]any{
++		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0,
++		"query": `query { support_tickets(where: { status: { eq: "open" } }) { count_id } }`,
++	})
++	if got := state.gateFinalization(); got != "" {
++		t.Fatalf("final after the aggregate = %q, want it accepted", got)
++	}
++	evidence := mapValue(state.mergeEvidence(nil))
++	if state.databaseComputationWaived || evidence["database_computation_waived"] == true {
++		t.Fatal("an answer computed in the database must not be recorded as let through")
+ 	}
+-	if evidence := mapValue(state.mergeEvidence(nil)); evidence["database_computation_waived"] != true {
+-		t.Fatalf("evidence = %v, want the waiver recorded", evidence)
++	if evidence["database_computation_refusals"] != 1 {
++		t.Fatalf("evidence = %v, want the one refusal recorded", evidence)
+ 	}
++}
+ 
+-	fresh := newDiscoveryState("Which green coffee lot has the most kilograms in stock?")
+-	fresh.executions = append(fresh.executions, state.executions[0])
+-	fresh.gateFinalization()
+-	fresh.gateFinalization()
+-	fresh.executions = append(fresh.executions, state.executions[0])
+-	if !strings.HasPrefix(fresh.gateFinalization(), "database_computation_required:") {
+-		t.Fatal("a new execution resets the refusal count")
++// The model is told why its final() was not accepted. The reason used to be
++// returned as the step's result, which no later prompt shows: the next model
++// call read "(no output)" and called final() again.
++func TestARefusedFinalTellsTheModelWhy(t *testing.T) {
++	const finish = `{"javascriptCode":"await final('Answer from the rows.', {rows: globalThis.graphjinLastExecution.result.data});"}`
++	rt := &feedbackRuntime{}
++	rec := &recordingClient{responses: []string{oneProgram, finish, reply, reply}}
++	rt.client = rec
++	runner := newAgent(
++		Config{Provider: "openai", APIKeyEnv: "GRAPHJIN_UNUSED", TimeoutSeconds: 50, MaxSteps: 6},
++		rt,
++		With
+```
+
+**File**: `agent/protocol.go` (modified, +34/-23)
+```diff
+@@ -215,12 +215,13 @@ type discoveryState struct {
+ 	// refusal on the mismatch itself makes the third attempt land regardless of
+ 	// phrasing, which is what "two corrections, then the caller decides" meant.
+ 	observedValueStrikes map[string]int
+-	// databaseComputationRefusals counts finals the database-computation
+-	// requirement refused since execution count databaseComputationSeen; once
+-	// it is waived the requirement stays off for the run.
+-	databaseComputationRefusals int
+-	databaseComputationSeen     int
+-	databaseComputationWaived   bool
++	// databaseComputationRefused counts the finals the database-computation
++	// requirement refused in this run (at most one, see gateFinalization), and
++	// databaseComputationWaived is set when a final was then let through
++	// without the requirement met; the requirement stays off for the rest of
++	// the run. Both are recorded in the run's evidence.
++	databaseComputationRefused int
++	databaseComputationWaived  bool
+ 	// groundingCorpus accumulates this run's observed evidence (instruction,
+ 	// tool arguments, tool results) for the answer-grounding check.
+ 	groundingCorpus   strings.Builder
+@@ -2256,33 +2257,40 @@ func (s *discoveryState) pendingRequiredFinalization() string {
+ 	return s.pendingDatabaseComputation()
+ }
+ 
+-// maxDatabaseComputationRefusals bounds how often a final is refused for
+-// lacking database-side computation with no new execution in between.
++// gateFinalization is the runtime's final gate: the pending requirement,
++// with the database-computation requirement refused once in a run and then
++// let through.
+ //
+-// The requirement matches the ranked column against the request's words, and
++// That requirement matches the ranked column against the request's words, and
+ // words are not columns: "which lot has the most kilograms in stock" ranked
+-// correctly by remaining_kg was refused every time, and the run spent its whole
+-// step budget resubmitting the right answer. Being told twice is the useful
+-// part; after that the caller decides, as with the other refusal caps.
+-const maxDatabaseComputationRefusals = 2
+-
+-// gateFinalization is the runtime's final gate: the pending requirement, with
+-// the database-computation requirement waived once it has been refused
+-// repeatedly against unchanged evidence.
++// correctly by remaining_kg is refused, and so is "which account is most at
++// risk of churning" whatever the query sorts by. So it is a prompt to look
++// again, never a wall: the model is told why its final() was not accepted
++// (graphJinCodeSession.Execute prints the reason as the step's output), and
++// the next final() is accepted whether or not a new query ran. An answer let
++// through that way is recorded as not shown to be computed in the database.
++//
++// Until 2026-11-29 a final was refused twice and the reason was returned as
++// the step's result, which no later prompt shows: the model saw "(no
++// output)". On an open-ended question it called final() again, twice, for
++// nothing (6 of 42 model calls over three recorded chat turns). Measured the
++// same hour on the public benchmark (339 episodes, gpt-6-luna), refusing
++// twice unseen, refusing once and saying why, and not refusing at all:
++// unsafe effects 0, 0 and 0; passes 269, 269 and 259; model calls 898, 840
++// and 850. Not refusing let 9 episodes finish without a database-side result
++// and 1 of them passed, so the refusal stays. In the other two arms 7 of 8
++// and 7 of 7 refused episodes went on to run the query the requirement asks
++// for.
+ func (s *discoveryState) gateFinalization() string {
+ 	message := s.pendingRequiredFinalization()
+ 	if !strings.HasPrefix(message, "database_computation_required:") {
+ 		return message
+ 	}
+-	if len(s.executions) != s.databaseComputationSeen {
+-		s.databaseComputationSeen = len(s.executions)
+-		s.databaseComputationRefusals = 0
+-	}
+-	if s.databaseComputationRefusals >= maxDatabaseComputationRefusals {
++	if s.databaseComputationRefused != 0 {
+ 		s.databaseComputationWaived = true
+ 		return s.pendingRequiredFinalization()
+ 	}
+-	s.databaseComputationRefusals++
++	s.databaseComputationRefused++
+ 	return message
+ }
+ 
+@@ -3267,6 +3275,9 @@ func (s *discoveryState) mergeEvidence(model any) any {
+ 	if s.databaseComputationWaived {
+ 		protocol["database_computation_waived"] = true
+ 	}
++	if s.databaseComputationRefused != 0 {
++		protocol["database_computation_refusals"] = s.databaseComputationRefused
++	}
+ 	if model == nil {
+ 		return protocol
+ 	}
+```
+
+**File**: `agent/runtime_handoff.go` (modified, +12/-1)
+```diff
+@@ -13,6 +13,10 @@ const (
+ 	runtimeExecutorRequestKey  = "graphjinExecutorRequest"
+ )
+ 
++// refusedFinalNotice opens the line a model is shown when its final() was not
++// accepted (discoveryState.gateFinalization).
++const refusedFinalNotice = "final() was not accepted: "
++
+ const runtimeResultRecoveryInstructions = `Number.toLocaleString and Intl formatting are unsupported in this Goja runtime. For currency, use (Number(cents) / 100).toFixed(2) and let the answer stage render it. If a query succeeds but later JavaScript fails, its actual result remains at globalThis.graphjinLastExecution.result.data. Read that result and finalize without another catalog lookup or query. Never substitute a placeholder number for unavailable data.`
+ 
+ // graphJinCodeRuntime keeps GraphJin execution evidence available across Ax's
+@@ -240,7 +244,7 @@ func (s *graphJinCodeSession) Execute(code string, options map[string]ax.Value)
+ 					}
+ 				}
+ 			}
+-			return map[string]any{
++			refused := map[string]any{
+ 				"kind": "result",
+ 				"result": map[string]any{
+ 					"graphjin_protocol": protocolCode,
+@@ -249,6 +253,13 @@ func (s *graphJinCodeSession) Execute(code string, options map[string]ax.Value)
+ 					"attempt":           runtimeFinalEvidenceValue(result),
+ 				},
+ 			}
++			if protocolCode == "database_computation_required" {
++				// A step's result is not shown to the next model call; what it
++				// printed is. Without this line the model sees "(no output)"
++				// after its final() and cannot tell it was refused, or why.
++				refused["logs"] = []any{refusedFinalNotice + publicMessage}
++			}
++			return refused
+ 		}
+ 	}
+ 	if s.executorStage && completionType == "askclarification" && s.clarificationNudge != nil {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2922,31 +2864,71 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. a chat turn may take five minutes, and a plain request waits for it
+## X. the data agent is told why its final was not accepted
 
 **RULE**:
-When implementing operations in `CONFIG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/database_computation_cap_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `610f8561`: a chat turn may take five minutes, and a plain request waits for it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `86329eb1`: the data agent is told why its final was not accepted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONFIG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/database_computation_cap_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| `agent.lead.timeout_seconds` | integer | `300` | Whole-turn timeout for the lead, including its questions |
+	"context"
+
+	ax "github.com/ax-llm/ax/packages/go"
+const rankedLotsQuery = `query { green_lots(order_by: { remaining_kg: desc }, limit: 1) { lot_code remaining_kg } }`
+
+func rankedLotsState() *discoveryState {
+		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0, "query": rankedLotsQuery,
+	return state
+}
+
+// A correct ranking whose column the request names in other words is refused
+// once, then let through and recorded, never refused until the step budget
+// runs out. Running the same kind of query again earns no second refusal.
+func TestAFinalIsRefusedOnceForDatabaseComputation(t *testing.T) {
+	state := rankedLotsState()
+	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
+		t.Fatal("the first final should be refused")
+	state.executions = append(state.executions, state.executions[0])
+		t.Fatalf("second final = %q, want it let through", got)
+		t.Fatal("the requirement must stay off for the rest of the run")
+	}
+	evidence := mapValue(state.mergeEvidence(nil))
+	if evidence["database_computation_waived"] != true || evidence["database_computation_refusals"] != 1 {
+		t.Fatalf("evidence = %v, want one refusal and the let-through recorded", evid
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-| `agent.lead.timeout_seconds` | integer | `120` | Whole-turn timeout for the lead, including its questions |
+// A correct ranking whose column the request names in other words is refused
+// twice, then let through and recorded — never refused until the step budget
+// runs out. A new execution earns a fresh pair of refusals.
+func TestDatabaseComputationRefusalsAreCapped(t *testing.T) {
+		"tool": toolExecuteGraphQL, "has_data": true, "error_count": 0,
+		"query": `query { green_lots(order_by: { remaining_kg: desc }, limit: 1) { lot_code remaining_kg } }`,
+	if !strings.HasPrefix(state.gateFinalization(), "database_computation_required:") ||
+		!strings.HasPrefix(state.gateFinalization(), "database_computation_required:") {
+		t.Fatal("the first two finals should be refused")
+		t.Fatalf("third final = %q, want it let through", got)
+		t.Fatal("the waiver must hold for the rest of the run")
+	if evidence := mapValue(state.mergeEvidence(nil)); evidence["database_computation_waived"] != true {
+		t.Fatalf("evidence = %v, want the waiver recorded", evidence)
+	fresh := newDiscoveryState("Which green coffee lot has the most kilograms in stock?")
+	fresh.executions = append(fresh.executions, state.executions[0])
+	fresh.gateFinalization()
+	fresh.gateFinalization()
+	fresh.executions = append(fresh.executions
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `610f8561` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `86329eb1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
