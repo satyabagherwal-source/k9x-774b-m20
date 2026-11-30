@@ -14554,3 +14554,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-11-30T04:16:38.679Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `66d7c060` | Multi-dimensional audit evidence | 2026-11-30T04:16:56.645Z |
 | `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-11-30T04:25:53.656Z |
+| `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-11-30T04:36:09.462Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `93d144f6` | Multi-dimensional audit evidence | 2026-11-30T04:36:12.170Z |
+| `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `ebe19137` | Multi-dimensional audit evidence | 2026-11-30T04:36:19.322Z |
+| `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `674d59a4` | Multi-dimensional audit evidence | 2026-11-30T04:36:21.500Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `9a791076` | Multi-dimensional audit evidence | 2026-11-30T04:36:24.661Z |

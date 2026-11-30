@@ -14521,3 +14521,8 @@
 | `CYCLE-20261130-AHOZ` | `2026-11-30T04:16:38.675Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`575b304c...`) |
 | `CYCLE-20261130-AVK1` | `2026-11-30T04:16:56.641Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11326` | Yes (`abeb9f15...`) |
 | `CYCLE-20261130-MDWZ` | `2026-11-30T04:25:53.651Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`7aee5fbc...`) |
+| `CYCLE-20261130-ZL2N` | `2026-11-30T04:36:09.455Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | Yes (`6bbcd70c...`) |
+| `CYCLE-20261130-ZN5W` | `2026-11-30T04:36:12.164Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`d01182f3...`) |
+| `CYCLE-20261130-ZSOK` | `2026-11-30T04:36:19.316Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md` | Yes (`7f0ffe02...`) |
+| `CYCLE-20261130-ZUD1` | `2026-11-30T04:36:21.493Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11327` | Yes (`36237b0c...`) |
+| `CYCLE-20261130-ZWSV` | `2026-11-30T04:36:24.655Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11328` | Yes (`4397dc48...`) |

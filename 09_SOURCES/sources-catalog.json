@@ -425,8 +425,8 @@
     "sourceUrl": "https://huggingface.co/fastino/GLiNER2.5-Decide",
     "sourceVersion": "hf-fastino-gliner2.5-decide",
     "license": "Open-Source",
-    "contentHash": "05546c80ae569bbec6e3ebcef98be788637ca9b3ba111ec1bdcee70bde039b19",
-    "lastHarvestedAt": "2026-11-26T13:17:49.065Z",
+    "contentHash": "6bbcd70c36af347d5f905985703b2f654e9a99f808c4f1acf7013520cce69ab2",
+    "lastHarvestedAt": "2026-11-30T04:36:09.462Z",
     "learningId": "learn-huggingface-fastino-gliner2-5-decide"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
@@ -2203,10 +2203,10 @@
     "repository": "higress-group/higress",
     "platform": "github",
     "sourceUrl": "https://github.com/higress-group/higress",
-    "sourceVersion": "7dfd8708",
+    "sourceVersion": "674d59a4",
     "license": "Apache-2.0",
-    "contentHash": "bba49db26291815252a1a21e91142d7b0cf6da7e336e5172f3a5bea85c2f9ca4",
-    "lastHarvestedAt": "2026-11-29T18:30:19.257Z",
+    "contentHash": "36237b0c23903e754aa4f17fa3330356d45ed5f08197177f18f1e30b5d566108",
+    "lastHarvestedAt": "2026-11-30T04:36:21.500Z",
     "learningId": "learn-github-higress-group-higress"
   },
   "openziti-zrok": {
@@ -3033,10 +3033,10 @@
     "repository": "callstack/react-native-paper",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/react-native-paper",
-    "sourceVersion": "7fc418c5",
+    "sourceVersion": "ebe19137",
     "license": "MIT",
-    "contentHash": "f7977f8f8b2deed453f1cf96513c8716862896595d11117204b0572ab2f7066b",
-    "lastHarvestedAt": "2026-11-29T01:04:59.061Z",
+    "contentHash": "7f0ffe0204e0a5a95902906cf451888a59de7078c970814975612fd2b41ad0f8",
+    "lastHarvestedAt": "2026-11-30T04:36:19.322Z",
     "learningId": "learn-github-callstack-react-native-paper"
   },
   "tensorchord-pgvecto.rs": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "0c0dee79",
+    "sourceVersion": "93d144f6",
     "license": "MIT",
-    "contentHash": "e750afbf36ddb2f267cd1cf9f5107cb75421b9fca49d66689e5b107d27e25065",
-    "lastHarvestedAt": "2026-11-30T00:28:11.591Z",
+    "contentHash": "d01182f39f88a64ce380d148e98e44616aaf8cfa96f0ab052c33a1e57578f9e2",
+    "lastHarvestedAt": "2026-11-30T04:36:12.170Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "9e3af362",
+    "sourceVersion": "9a791076",
     "license": "Apache-2.0",
-    "contentHash": "95a230309321b931cc3b7f84a58d6eb82fb2949c5340b9298df7785cf4e16f26",
-    "lastHarvestedAt": "2026-11-28T08:38:57.901Z",
+    "contentHash": "4397dc4885cd9ed9a175a99fdc240ca883c4173e6484ed942326e2217a5bf0f0",
+    "lastHarvestedAt": "2026-11-30T04:36:24.661Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {

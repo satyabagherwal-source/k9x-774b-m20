@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T04:26:07.863Z",
-  "total_records": 2991,
+  "last_updated": "2026-11-30T04:36:31.638Z",
+  "total_records": 2993,
   "domains": {
     "A": {
       "total": 29,
@@ -1313,7 +1313,7 @@
       ]
     },
     "G": {
-      "total": 505,
+      "total": 507,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1819,7 +1819,9 @@
         "domain_intelligence-architecture-intelligence-czy0729-bangumi-core-invariants",
         "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-sxyazi-yazi-learnings-core-invariants",
-        "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-learnings-core-invarian"
+        "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-learnings-core-invarian",
+        "domain_intelligence-architecture-intelligence-fallow-rs-fallow-core-invariants",
+        "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants"
       ]
     },
     "H": {
@@ -9070,8 +9072,8 @@
       "title": "Research & Knowledge Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastino-gliner2-5-decide-research-knowledge-intelligence-fastino-gliner2-5-de.md",
       "repository": "fastino/GLiNER2.5-Decide",
-      "content_hash": "700c01afcf862333d7136fa5db648096ab20b1b27b11314f77503bd0e510f029",
-      "created_at": "2026-11-26T13:17:49.385Z"
+      "content_hash": "bf0c5be61407474a972939a3fe4deb8ff556aee08c4ab64215ef338cb702ea21",
+      "created_at": "2026-11-30T04:36:09.801Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-core-invariants",
@@ -9148,8 +9150,8 @@
       "title": "Research & Knowledge Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastino-gliner2-5-decide-learnings-research-knowledge-intelligence-hf-fastino.md",
       "repository": "hf-fastino-gliner2.5-decide-learnings",
-      "content_hash": "f768b453731b077caaab0220883fb73ce3bd679b553f7b6cadecb41d3c7d7c28",
-      "created_at": "2026-11-26T13:18:11.186Z"
+      "content_hash": "7245ab409c60bb269e2b015e4a134edc7cb97186cd7ccb790c2e7f29b618bb82",
+      "created_at": "2026-11-30T04:36:30.537Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -11971,8 +11973,8 @@
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "repository": "callstack/react-native-paper",
-      "content_hash": "a43edc21fe83044594e7179f2b34e625866a010e7697f22491349ac57c6b6e7d",
-      "created_at": "2026-11-29T01:04:59.506Z"
+      "content_hash": "676931d769db4be7f86fd78dcab0d545bf18a78a1148973139ad78efa2453618",
+      "created_at": "2026-11-30T04:36:20.095Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants",
@@ -12058,8 +12060,8 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-learnings-design-intelligence-callstack-react-nativ.md",
       "repository": "callstack-react-native-paper-learnings",
-      "content_hash": "a75b781cd63d05291c7d55bf836afe7b039d9a3173ab519c848467f9f0b374d3",
-      "created_at": "2026-11-29T01:05:05.288Z"
+      "content_hash": "43fc4f11052e7388c7501fc076d1669fe6b713614b8f74fe55926a72635f95bd",
+      "created_at": "2026-11-30T04:36:31.638Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants",
@@ -13932,8 +13934,8 @@
       "title": "Content & Information Intelligence: higress-group/higress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-higress-group-higress-content-information-intelligence-higress-group-higress-cor.md",
       "repository": "higress-group/higress",
-      "content_hash": "03a949d0c329088e09c769339b97a10e38c4ad9ad3f659c743914acd2dcc089c",
-      "created_at": "2026-11-18T13:25:43.398Z"
+      "content_hash": "16c899897e2603a6a212235714419bf7cbb0282727364168ba9299e777fa034c",
+      "created_at": "2026-11-30T04:36:22.169Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-core-invariants",
@@ -21485,8 +21487,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "62538fb245b76e6af35a4d1adc18ec8e6ae7f6de0d8053ac572e5b6582d6be7d",
-      "created_at": "2026-11-28T08:38:58.811Z"
+      "content_hash": "9dc3c3af60a0817f8758e66c486dea5c8949146e4aeea402d13fcad689e8b91c",
+      "created_at": "2026-11-30T04:36:25.345Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -51136,6 +51138,24 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-30T03:45:23.659Z"
+    },
+    "domain_intelligence-architecture-intelligence-fallow-rs-fallow-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-fallow-rs-fallow-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: fallow-rs/fallow Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-architecture-intelligence-fallow-rs-fallow-core-invariants.md",
+      "repository": "fallow-rs/fallow",
+      "content_hash": "d995013554fcd57173fbf28434ff9005f91e6fd759b8c58776583bc1096ca5b9",
+      "created_at": "2026-11-30T04:36:13.010Z"
+    },
+    "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: fallow-rs-fallow-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-learnings-architecture-intelligence-fallow-rs-fallow-learnings-.md",
+      "repository": "fallow-rs-fallow-learnings",
+      "content_hash": "b0ab9d7740d908fbe67d5bbe127d120886e6c027c9e1751542eb15690a1dc760",
+      "created_at": "2026-11-30T04:36:29.557Z"
     }
   }
 }

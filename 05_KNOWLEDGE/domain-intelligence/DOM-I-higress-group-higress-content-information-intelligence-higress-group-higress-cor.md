@@ -4,24 +4,24 @@
 {
   "source_repository": "higress-group/higress",
   "source_url": "https://github.com/higress-group/higress",
-  "source_version": "392b64e8",
+  "source_version": "674d59a4",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-18T13:25:43.262Z",
+  "timestamp": "2026-11-30T04:36:21.827Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-higress-group-higress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `392b64e8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-18T13:25:43.262Z`  
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `674d59a4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T04:36:21.827Z`  
 > **Learning ID**: `learn-github-higress-group-higress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from higress-group/higress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-18T13:25:42.155Z  
+> **Harvest Timestamp**: 2026-11-30T04:36:19.736Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9783 stars
+- **Stars / Engagement**: 9882 stars
 
 ---
 
@@ -1750,11 +1750,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5374** (2026-11-18): **fix(wasm-cpp): align domain matching for ASCII case**
-  *Symptoms*: ## I. Summary  - Update the shared wasm-cpp host matcher to use ASCII case-insensitive comparisons for Exact, Prefix, and Suffix domain rules. - Byte-exact matching did not select a configured domain rule when the request authority differed only by ASCII case, allowing authentication or blocking rules to be bypassed. - Preserve port stripping, wildcard parsing, trailing-dot behavior, IDNA/IP handling, rule order, global configuration, auth allow/disable behavior, and service/route/route-prefix matching. No configuration or public C++ API/ABI changes. - Add behavior regressions to `basic_auth` and `request_block`, including exact/prefix/suffix, mixed case, ports, non-matches, non-ASCII bytes, and trailing-dot cases.  ## II. Related issue  Related to #5372, which updated ext-auth's private Go matcher separately. This PR covers the shared C++ SDK. No separate bug issue was created for this directly requested maintenance fix.  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [ ] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-spec gate  Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling, punctuation, whitespace, or formatting with no substantive choice or behavioral effect; the explanation is below. - [x] **Verified maintainer/administrator exception:** Material agent parti
+- **Issue #5463** (2026-11-30): **docs(rag): clarify experimental status and deployment isolation**
+  *Symptoms*:   ## I. Summary  Mark the RAG MCP server as experimental and discouraged for production. Document the minimum fixed gateway version, HTTPS with Basic authentication, and access restrictions for both the MCP endpoint and Milvus. The examples use an internal hostname and separate credentials.  ## II. Related issue  [GHSA-wvrm-p9j5-gx8m](https://github.com/higress-group/higress/security/advisories/GHSA-wvrm-p9j5-gx8m) documents the affected deployments and the fix in 2.2.5.  ## III. Change type  - [ ] Bug fix - [ ] Feature or enhancement - [x] Documentation or configuration only - [ ] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] **Verified maintainer/administrator exception:** Material agent       participation occurred, and authenticated `gh` verification confirmed       a `role_name` of `maintain` or 
 
-- **Issue #5373** (2026-11-18): **chore(plugins): bump wasm-go to v1.2.1**
-  *Symptoms*: ## I. Summary  - Updates all 53 official `plugins/wasm-go/extensions` modules to `github.com/higress-group/wasm-go@v1.2.1` (tag commit `b4b1cef045370c7121c496b8e3fd57b0e50d15cf`). - Updates the transitive `proxy-wasm-go-sdk` dependency to `v0.0.0-20251103120604-77e9cce339d2` and completes the required `sjson` sums for `gc-test`, `geo-ip`, and `waf`. - Adds minimal request-body compatibility handling: non-processing paths explicitly skip body reads, `ai-quota` admin refresh/delta explicitly requires the body, buffered request tests expect `HeaderStopIteration`, and test fakes implement the expanded interfaces. - No plugin versions, catalog entries, release snapshots, or `go`/`toolchain` directives are changed. No configuration migration is required.  ## II. Related issue  N/A: routine dependency maintenance requested directly by the canonical-repository administrator; no issue was created.  ## III. Change type  - [ ] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [x] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-spec gate  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling, punctuation, whitespace, or formatting with no substantive choice or behavioral effect; the explanation is below. - [x] **Verified maintainer/administrator exception:** Material agent participation occurred, and authenticated `gh` verification confirmed a `role_name` of
+- **Issue #5461** (2026-11-29): **chore: release v2.2.7**
+  *Symptoms*: ## Release metadata  - Gateway version: `2.2.7` - Plugin snapshot: `plugins/release/snapshots/2.2.7.json`, raw SHA-256 `84973978932216e970fa654b09ef79fec1e0e5c89f2f99716900c0206061ba74` (52 plugins, merged at `e41d82d23e099b823cbdb4fc041cfc5fe26b5a3f`) - Plugins promoted and verified: [run 46240295022](https://github.com/higress-group/higress/actions/runs/46240295022); nine C++ `2.0.1` plus adopted `latest` - plugin-server: [run 46251320895](https://github.com/higress-group/higress/actions/runs/46251320895), `higress/plugin-server:2.2.7@sha256:2faf37b61cc034b1a22030a7c93c90a96aaacc72112d4f332e6e92af7514f1b8` (amd64 `32fe8573…`, arm64 `16f4d31a…`), plugin-server commit `e3c1b2f5ae155ce76e8f21a4c66a0cfba9b7de66` - Console: [release v2.2.7](https://github.com/higress-group/higress-console/releases/tag/v2.2.7), image `higress/console:2.2.7@sha256:4d271bf3719d81fa627218e66d109a59d521c0818d7b091738818e01882b05bd`, chart `higress/higress-console:2.2.7@sha256:315121973b7e1aa72eb8874ec5fecb9d5f3f2a69e9ef9ab4c66a47b42bcae4a1`, provenance asset sha256 `d03a519cd4b67358713a502ca2be1ed949b244c2bc7dd7d9377a5fc1fca18bf3`  ## Changes  Metadata-only: `VERSION`, `helm/core/Chart.yaml`, `helm/higress/Chart.yaml` (including the `higress-console` dependency) and `helm/higress/Chart.lock` regenerated with `helm dependency update helm/higress`.  ## Upgrade notes  - Default C++ plugins move to `2.0.1`; existing `WasmPlugin` resources pinned to `2.0.0` keep working because plugin-server serves the ol
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,185 +1771,151 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `392b64e8` (2026-11-18)
-**Commit Message**: fix(wasm-cpp): align domain matching for ASCII case (#5374)
+### Incident Patch 1: `674d59a4` (2026-11-30)
+**Commit Message**: docs(rag): clarify experimental status and deployment isolation (#5463)
 
-Signed-off-by: johnlanni <[REDACTED_EMAIL]>
+Signed-off-by: zty98751 <[REDACTED_EMAIL]>
 
-**File**: `plugins/wasm-cpp/common/route_rule_matcher.h` (modified, +3/-3)
+**File**: `plugins/golang-filter/mcp-server/servers/rag/README.md` (modified, +29/-12)
 ```diff
-@@ -570,21 +570,21 @@ class RouteRuleMatcher {
-       const auto& host = host_match.second;
-       switch (host_match.first) {
-         case MATCH_TYPE::Suffix:
--          if (absl::EndsWith(
-+          if (absl::EndsWithIgnoreCase(
-                   absl::string_view(request_host.data(), request_host.size()),
-                   absl::string_view(host.data(), host.size()))) {
-             return true;
-           }
-           break;
-         case MATCH_TYPE::Prefix:
--          if (absl::StartsWith(
-+          if (absl::StartsWithIgnoreCase(
-                   absl::string_view(request_host.data(), request_host.size()),
-                   absl::string_view(host.data(), host.size()))) {
-             return true;
-           }
-           break;
-         case MATCH_TYPE::Exact:
--          if (request_host == host_match.second) {
-+          if (absl::EqualsIgnoreCase(request_host, host_match.second)) {
-             return true;
-           }
-           break;
-```
-
-**File**: `plugins/wasm-cpp/extensions/basic_auth/plugin_test.cc` (modified, +61/-0)
-```diff
-@@ -533,6 +533,67 @@ TEST_F(BasicAuthTest, RuleAllow) {
-             FilterHeadersStatus::Continue);
- }
+@@ -1,6 +1,13 @@
+ # Higress RAG MCP Server
  
-+TEST_F(BasicAuthTest, DomainMatchAsciiCaseInsensitive) {
-+  std::string configuration = R"(
-+{
-+  "_rules_": [
-+    {
-+      "_match_domain_": [
-+        "EXACT.example", "lower.example", "MiXeD.example", "\u00c4xample.test"
-+      ],
-+      "credentials": ["admin:admin"]
-+    },
-+    {
-+      "_match_domain_": ["*.SUFFIX.example"],
-+      "credentials": ["admin:admin"]
-+    },
-+    {
-+      "_match_domain_": ["PREFIX.*"],
-+      "credentials": ["admin:admin"]
-+    }
-+  ]
-+})";
+-这是一个 Model Context Protocol (MCP) 服务器，提供知识管理和检索功能。
++Higress RAG MCP Server 提供知识管理和检索功能。**这是实验性功能，默认关闭，不建议用于生产环境。**
 +
-+  BufferBase buffer;
-+  buffer.set({configuration.data(), configuration.size()});
++如确需在生产环境启用，请使用 Higress 2.2.5 或更高版本，并落实以下访问限制。
 +
-+  EXPECT_CALL(*mock_context_, getBuffer(WasmBufferType::PluginConfiguration))
-+      .WillOnce([&buffer](WasmBufferType) { return &buffer; });
-+  EXPECT_TRUE(root_context_->configure(configuration.size()));
++- 通过 HTTPS 提供 MCP 服务并配置 HTTP Basic 认证。用网关访问策略或网络策略将所有 RAG 入口限制为仅对有权读取、写入和删除该知识库的工作负载开放。即使服务只在集群内部可达，也要阻止其他租户访问。
++- 为 Milvus 启用独立认证，为 RAG 服务分配仅能操作目标集合的账号。将数据库的网络访问限制在 RAG 服务及获准的运维客户端范围内。
 +
-+  cred_ = "unknown:invalid";
-+  authorization_header_ =
-+      "Basic " + Base64::encode(cred_.data(), cred_.size());
-+  auto expectUnauthorized = [this](const std::string& host) {
-+    authority_ = host;
-+    SCOPED_TRACE(host);
-+    EXPECT_CALL(*mock_context_, sendLocalResponse(401, testing::_, testing::_,
-+                                                  testing::_, testing::_));
-+    EXPECT_EQ(context_->onRequestHeaders(0, false),
-+              FilterHeadersStatus::StopIteration);
-+  };
-+  auto expectAllowed = [this](const std::string& host) {
-+    authority_ = host;
-+    SCOPED_TRACE(host);
-+    EXPECT_EQ(context_->onRequestHeaders(0, false),
-+              FilterHeadersStatus::Continue);
-+  };
-+
-+  expectUnauthorized("exact.example");
-+  expectUnauthorized("LOWER.EXAMPLE");
-+  expectUnauthorized("mIxEd.ExAmPlE");
-+  expectUnauthorized("exact.example:8443");
-+  expectUnauthorized("www.suffix.EXAMPLE");
-+  expectUnauthorized("WWW.SUFFIX.example");
-+  expectUnauthorized("prefix.COM");
-+  expectUnauthorized("PrEfIx.OrG");
-+  expectUnauthorized("\xc3\x84xample.test");
-+
-+  expectAllowed("unrelated.example");
-+  expectAllowed("exact.example.");
-+  expectAllowed("\xc3\xa4xample.test");
-+}
-+
- TEST_F(BasicAuthTest, RuleWithConsumerAllow) {
-   std::string configuration = R"(
- {
-```
-
-**File**: `plugins/wasm-cpp/extensions/request_block/plugin_test.cc` (modified, +55/-0)
-```diff
-@@ -199,6 +199,61 @@ TEST_F(RequestBlockTest, CaseSensitive) {
-   EXPECT_EQ(context_->onRequestBody(11, true), FilterDataStatus::Continue);
- }
++Higress 2.1.8 至 2.2.4 的 RAG 服务缺少内置认证。升级前，如果无法将入口隔离到上述受信工作负载，请停用 RAG 路由。[安全公告 GHSA-wvrm-p9j5-gx8m](https://github.com/higress-group/higress/security/advisories/GHSA-wvrm-p9j5-gx8m)
  
-+TEST_F(RequestBlockTest, DomainMatchAsciiCaseInsensitive) {
-+  std::string configuration = R"(
-+{
-+  "_rules_": [
-+    {
-+      "_match_domain_": [
-+        "EXACT.example", "lower.example", "MiXeD.example", "\u00c4xample.test"
-+      ],
-+      "block_urls": ["/blocked"]
-+    },
-+    {
-+      "_match_domain_": ["*.SUFFIX.example"],
-+      "block_urls": ["/blocked"]
-+    },
-+    {
-+      "_match_domain_": ["PREFIX.*"],
-+      "block_urls": ["/blocked"]
-+    }
-+  ]
-+})";
+ ## MCP 工具说明
+ 
+@@ -124,11 +131,11 @@ RAG MCP Server 提供 `create-chunks-from-text`、`delete-chunk` 等写入/删
+ - **未配置凭证时采用 fail-closed 策略**：该 Server 不会被注册，对应的 MCP 端点不可用，
+   同时网关日志中会输出 `RAG server rejected config: missing username/password` 错误，便于排查。
+ 
+-客户端调用示例：
++以下示例使用内部网关域名。将域名和用户名替换为部署值，按 curl 提示输入 MCP 密码。
+ 
+ ```bash
+-curl -u admin:your-password \
+-  -X POST 'http://<higress-gateway>/mcp-servers/rag' \
++curl --user '<MCP 用户名>' \
++  -X POST 'https://rag.internal.example.com/mcp-servers/rag' \
+   -H 'Content-Type: application/json' \
+   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search-chunks","arguments":{"query":"hello"}}}'
+ ```
+@@ -140,6 +147,8 @@ MCP 客户端（如 CherryStudio、Claude Desktop）在配置该 Server 时，
+ 
+ ### higress-config 配置样例
+ 
++将 `rag.internal.example.com` 替换为内部网关域名，并单独配置访问策略限制调用方。域名匹配规则只决定请求路由。
 +
-+  config_.set({configuration.data(), configuration.size()});
-+  EXPECT_TRUE(root_context_->configure(configuration.size()));
+ ```yaml
+ apiVersion: v1
+ kind: ConfigMap
+@@ -160,7 +169,7 @@ data:
+       - path_rewrite_prefix: ""
+         upstream_type: ""
+         enable_path_rewrite: false
+-        match_rule_domain: "*"
++        match_rule_domain: "rag.internal.example.com"
+         match_rule_path: "/mcp-servers/rag"
+         match_rule_type: "prefix"
+       servers:
+@@ -169,8 +178,8 @@ data:
+         type: "rag"
+         config:
+           # 必填：访问本 MCP Server 的 HTTP Basic 认证凭证，缺失则该 Server 不会加载
+-          username: "admin"
+-          password: "your-password"
++          username: "<MCP 用户名>"
++          password: "<MCP 密码>"
+           rag:
+             splitter:
+               provider: recursive
+@@ -195,6 +204,8 @@ data:
+             provider: milvus
+             host: localhost
+             port: 19530
++            username: "<Milvus 用户名>"
++            password: "<Milvus 密码>"
+             database: default
+             collection: test_rag
+             mapping:
+@@ -312,6 +323,8 @@ func TestRAGClient_Chat(t *testing.T) {
+ 
+ ## Milvus 安装
+ 
++以下 Docker Compose 和 Attu 示例用于隔离的本地测试环境。启动前请检查 Compose 的端口映射，确保其他主机无法访问测试数据库或管理界面。
 +
-+  path_ = "/blocked";
-+  auto expectBlocked = [this](const std::string& host) {
-+    authority_ = host;
-+    SCOPED_TRACE(host);
-+    EXPECT_CALL(*mock_context_, sendLocalResponse(403, testing::_, testing::_,
-+                                                  testing::_, testing::_));
-+    EXPECT_EQ(context_->onRequestHeaders(0, false),
-+              FilterHeadersStatus::StopIteration);
-+  };
-+  auto expectAllowed = [this](const std::string& host) {
-+    authority_ = host;
-+    SCOPED_TRACE(host);
-+    EXPECT_EQ(context_->onRequestHeaders(0, false),
-+              FilterHeadersStatus::Continue);
-+  };
+ ### Docker 配置
+ 配置 Docker Desktop 镜像加速器
+ 编辑 daemon.json 配置，加上镜像加速器，例如：
+@@ -349,7 +362,7 @@ Creating milvus-standalone ... done
+ Attu 是 Milvus 的可视化管理工具，用于查看和管理 Milvus 中的数据。
+ 
+ ```
+-docker run -p 8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
++docker run -p 127.0.0.1:8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
+ Open your browser and navigate to http://localhost:8000
+ ```
+ 
+@@ -358,6 +371,8 @@ Open your browser and navigate to http://localhost:8000
+ 
+ ### 1. 基于 langchain + langchain-milvus 代码样例，用于生成测试向量数据库。
+ 
++本例中的本机地址和空 Milvus 令牌仅适用于隔离的测试库。
 +
-+  expectBlocked("exact.example");
-+  expectBlocked("LOWER.EXAMPLE");
-+  expectBlocked("mIxEd.ExAmPlE");
-+  expectBlocked("exact.example:8443");
-+  expectBlocked("www.suffix.EXAMPLE");
-+  expectBlocked("WWW.SUFFIX.example");
-+  expectBlocked("prefix.COM");
-+  expectBlocked("PrEfIx.OrG");
-+  expectBlocked("\xc3\x84xample.test");
-+
-+  expectAllowed("unrelated.example");
-+  expectAllowed("exact.example.");
-+  expectAllowed("\xc3\xa4xample.test");
-+}
-+
- TEST_F(RequestBlockTest, CaseInsensitive) {
-   std::string configuration = R"(
- {
+ ```python
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+@@ -854,8 +869,8 @@ langchain-milvus>=0.2.2
+ 
+ ```yaml
+ # 必填：访问本 MCP Server 的 HTTP Basic 认证凭证，缺失则该 Server 不会加载
+-username: "admin"
+-password: "your-password"
++username: "<MCP 用户名>"
++password: "<MCP 密码>"
+ 
+ rag:
+   splitter:
+@@ -872,10 +887,12 @@ embedding:
+   model: "text-embedding-v4"
+   dimensions: 1024
+ 
+-vector_db:
++vectordb:
+   provider: "milvus"
+   host: "localhost"
+   port: 19530
++  username: "<Milvus 用户名>"
++  password: "<Milvus 密码>"
+   database: "default"
+   collection: "langchain_rag"
+   mapping:
+@@ -957,7 +974,7 @@ Higress RAG MCP 插件和 CherryStudio 集成，实现基于 RAG 的智能问答
+ 
+ **配置步骤**：
+ 
+-1. 在 CherryStudio 中配置 Higress RAG MCP 插件的 endpoint： `http://<higress-gateway>:<port>/mcp-servers/rag/sse`, 如下图：
++1. 在 CherryStudio 中将端点设为内部网关的 HTTPS 地址（例如 `https://rag.internal.example.com/mcp-servers/rag/sse`），并填写 MCP 的 Basic Auth 凭证。下图为本地测试示例。
+ 
+ ![cherrystudio_config](./docs/cherrystudio_config.png)
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5374** (2026-11-18): fix(wasm-cpp): align domain matching for ASCII case (@johnlanni)
-- **PR #5373** (2026-11-18): chore(plugins): bump wasm-go to v1.2.1 (@johnlanni)
-- **PR #5372** (2026-11-17): fix(ext-auth): align domain rule matching for ASCII case (@johnlanni)
-- **PR #5359** (closed): Add the Ikoi MCP server (@ikoicity)
-- **PR #5358** (2026-11-16): fix(mcp-server): make tool sets independent of rule order (@johnlanni)
-- **PR #5352** (2026-11-13): fix(mcp-server): preserve proxy tool input schemas (@johnlanni)
+- **PR #5463** (2026-11-30): docs(rag): clarify experimental status and deployment isolation (@johnlanni)
+- **PR #5461** (2026-11-29): chore: release v2.2.7 (@johnlanni)
+- **PR #5459** (2026-11-28): ci: count only C++ history entries in nonprod acceptance (@johnlanni)
+- **PR #5458** (2026-11-27): ci: fetch full P_CODE history for reader acceptance (@johnlanni)
+- **PR #5457** (2026-11-27): ci: allow full-snapshot non-production verification to finish (@johnlanni)
+- **PR #5456** (2026-11-28): chore: prepare plugin snapshot 2.2.7 (@higress-release-automation[bot])
 
 ---
 
@@ -1969,35 +1935,70 @@ Signed-off-by: johnlanni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wasm-cpp): align domain matching for ASCII case
+## X. docs(rag): clarify experimental status and deployment isolation
 
 **RULE**:
-When implementing operations in `plugins/wasm-cpp/common/route_rule_matcher.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/golang-filter/mcp-server/servers/rag/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `392b64e8`: wasm-cpp): align domain matching for ASCII case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `674d59a4`: docs(rag): clarify experimental status and deployment isolation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-cpp/common/route_rule_matcher.h`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/golang-filter/mcp-server/servers/rag/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          if (absl::EndsWithIgnoreCase(
-          if (absl::StartsWithIgnoreCase(
-          if (absl::EqualsIgnoreCase(request_host, host_match.second)) {
+Higress RAG MCP Server 提供知识管理和检索功能。**这是实验性功能，默认关闭，不建议用于生产环境。**
+
+如确需在生产环境启用，请使用 Higress 2.2.5 或更高版本，并落实以下访问限制。
+
+- 通过 HTTPS 提供 MCP 服务并配置 HTTP Basic 认证。用网关访问策略或网络策略将所有 RAG 入口限制为仅对有权读取、写入和删除该知识库的工作负载开放。即使服务只在集群内部可达，也要阻止其他租户访问。
+- 为 Milvus 启用独立认证，为 RAG 服务分配仅能操作目标集合的账号。将数据库的网络访问限制在 RAG 服务及获准的运维客户端范围内。
+
+Higress 2.1.8 至 2.2.4 的 RAG 服务缺少内置认证。升级前，如果无法将入口隔离到上述受信工作负载，请停用 RAG 路由。[安全公告 GHSA-wvrm-p9j5-gx8m](https://github.com/higress-group/higress/security/advisories/GHSA-wvrm-p9j5-gx8m)
+以下示例使用内部网关域名。将域名和用户名替换为部署值，按 curl 提示输入 MCP 密码。
+curl --user '<MCP 用户名>' \
+  -X POST 'https://rag.internal.example.com/mcp-servers/rag' \
+将 `rag.internal.example.com` 替换为内部网关域名，并单独配置访问策略限制调用方。域名匹配规则只决定请求路由。
+
+        match_rule_domain: "rag.internal.example.com"
+          username: "<MCP 用户名>"
+          password: "<MCP 密码>"
+            username: "<Milvus 用户名>"
+            password: "<Milvus 密码>"
+以下 Docker Compose 和 Attu 示例用于隔离的本地测试环境。启动前请检查 Compose 的端口映射，确保其他主机无法访问测试数据库或管理界面。
+
+docker run -p 127.0.0.1:8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
+本例中的本机地址和空 Milvus 令牌仅适用于隔离的测试库。
+
+username: "<MCP 用户名>"
+password: "<MCP 密码>"
+vectordb:
+  username: "<Milvus 用户名>"
+  password: "<Milvus 密码>"
+1. 在 CherryStudio 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          if (absl::EndsWith(
-          if (absl::StartsWith(
-          if (request_host == host_match.second) {
+这是一个 Model Context Protocol (MCP) 服务器，提供知识管理和检索功能。
+客户端调用示例：
+curl -u admin:your-password \
+  -X POST 'http://<higress-gateway>/mcp-servers/rag' \
+        match_rule_domain: "*"
+          username: "admin"
+          password: "your-password"
+docker run -p 8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
+username: "admin"
+password: "your-password"
+vector_db:
+1. 在 CherryStudio 中配置 Higress RAG MCP 插件的 endpoint： `http://<higress-gateway>:<port>/mcp-servers/rag/sse`, 如下图：
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `392b64e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `674d59a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

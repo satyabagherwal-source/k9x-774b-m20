@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T04:26:08.080Z",
+  "last_updated": "2026-11-30T04:36:32.004Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27769,
+  "total_items": 27779,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112750,9 +112750,9 @@
       "title": "Research & Knowledge Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
       "repository": "fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "700c01afcf862333d7136fa5db648096ab20b1b27b11314f77503bd0e510f029",
+      "content_hash": "bf0c5be61407474a972939a3fe4deb8ff556aee08c4ab64215ef338cb702ea21",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:17:49.385Z"
+      "persisted_at": "2026-11-30T04:36:09.801Z"
     },
     "candidate_directive-mac-sai-website-in-13-languages-on-github-pages-275": {
       "item_id": "candidate_directive-mac-sai-website-in-13-languages-on-github-pages-275",
@@ -112846,9 +112846,9 @@
       "title": "Research & Knowledge Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
       "repository": "hf-fastino-gliner2.5-decide-learnings",
       "source_version": "HEAD",
-      "content_hash": "f768b453731b077caaab0220883fb73ce3bd679b553f7b6cadecb41d3c7d7c28",
+      "content_hash": "7245ab409c60bb269e2b015e4a134edc7cb97186cd7ccb790c2e7f29b618bb82",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:18:11.186Z"
+      "persisted_at": "2026-11-30T04:36:30.537Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -217616,8 +217616,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "9e3af362",
-      "content_hash": "95a230309321b931cc3b7f84a58d6eb82fb2949c5340b9298df7785cf4e16f26",
+      "source_version": "9a791076",
+      "content_hash": "4397dc4885cd9ed9a175a99fdc240ca883c4173e6484ed942326e2217a5bf0f0",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -217705,6 +217705,11 @@
           "number": 11072,
           "title": "Canonical Zero-Allocation Wire Deserialization with Omission Semantics",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11328,
+          "title": "align Lance revision for strict FTS prewarm",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217712,7 +217717,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T08:38:57.611Z",
+      "verified_at": "2026-11-30T04:36:24.295Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217766,10 +217771,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "9e3af362",
-      "content_hash": "f837e45e4eeff56a35bb86e8efc9210db319614eab8a529c8c32ba3c01045eb2",
+      "source_version": "9a791076",
+      "content_hash": "a253bbded2151dae1ebefc9749a496cd7813e2ef23c4656cc0aaaf01b5f9048f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T08:38:59.030Z"
+      "persisted_at": "2026-11-30T04:36:25.664Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -218256,8 +218261,8 @@
       "slug": "callstack-react-native-paper",
       "platform": "github",
       "source_url": "https://github.com/callstack/react-native-paper",
-      "source_version": "7fc418c5",
-      "content_hash": "f7977f8f8b2deed453f1cf96513c8716862896595d11117204b0572ab2f7066b",
+      "source_version": "ebe19137",
+      "content_hash": "7f0ffe0204e0a5a95902906cf451888a59de7078c970814975612fd2b41ad0f8",
       "dossier_path": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "promoted_rules": [
@@ -218292,7 +218297,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T01:04:58.826Z",
+      "verified_at": "2026-11-30T04:36:18.913Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218320,10 +218325,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "repository": "callstack/react-native-paper",
-      "source_version": "7fc418c5",
-      "content_hash": "a43edc21fe83044594e7179f2b34e625866a010e7697f22491349ac57c6b6e7d",
+      "source_version": "ebe19137",
+      "content_hash": "676931d769db4be7f86fd78dcab0d545bf18a78a1148973139ad78efa2453618",
       "domain_letter": "F",
-      "persisted_at": "2026-11-29T01:04:59.506Z"
+      "persisted_at": "2026-11-30T04:36:20.095Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper",
@@ -218332,10 +218337,10 @@
       "relative_path": "08_VERIFICATION/callstack-react-native-paper-verification-protocol-empirical-defect-shield-for-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/react-native-paper",
       "repository": "callstack/react-native-paper",
-      "source_version": "7fc418c5",
-      "content_hash": "913ce3efebd621debed39dd801220ff46aedff5cd8e53ae238a91152e33ba738",
+      "source_version": "ebe19137",
+      "content_hash": "d7d24bca58fd3682676e6bdf60479340412f3d9083e8a839485b9925a1d52116",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T01:04:59.691Z"
+      "persisted_at": "2026-11-30T04:36:20.486Z"
     },
     "learn-github-databendlabs-databend": {
       "learning_id": "learn-github-databendlabs-databend",
@@ -218594,9 +218599,9 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "a75b781cd63d05291c7d55bf836afe7b039d9a3173ab519c848467f9f0b374d3",
+      "content_hash": "43fc4f11052e7388c7501fc076d1669fe6b713614b8f74fe55926a72635f95bd",
       "domain_letter": "F",
-      "persisted_at": "2026-11-29T01:05:05.288Z"
+      "persisted_at": "2026-11-30T04:36:31.638Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l",
@@ -218606,9 +218611,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-react-native-paper-learnings",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "72cfb65068ea0c7a2a4cf3d5139ce25918291476ab4beaf23d64205e72d1acfc",
+      "content_hash": "8cd9475786bee67b5306a327771a91848c07ec39b06a71c3beaac8225437b82a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T01:05:05.477Z"
+      "persisted_at": "2026-11-30T04:36:32.004Z"
     },
     "learn-github-xudong-huang-may": {
       "learning_id": "learn-github-xudong-huang-may",
@@ -225533,8 +225538,8 @@
       "slug": "higress-group-higress",
       "platform": "github",
       "source_url": "https://github.com/higress-group/higress",
-      "source_version": "7dfd8708",
-      "content_hash": "bba49db26291815252a1a21e91142d7b0cf6da7e336e5172f3a5bea85c2f9ca4",
+      "source_version": "674d59a4",
+      "content_hash": "36237b0c23903e754aa4f17fa3330356d45ed5f08197177f18f1e30b5d566108",
       "dossier_path": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "promoted_rules": [
@@ -225582,6 +225587,11 @@
           "number": 11263,
           "title": "release v2.2.7",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11327,
+          "title": "docs(rag): clarify experimental status and deployment isolation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225589,7 +225599,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T18:30:18.987Z",
+      "verified_at": "2026-11-30T04:36:21.131Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225631,10 +225641,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-higress-group-higress-content-information-intelligence-higress-group-higress-cor.md",
       "title": "Content & Information Intelligence: higress-group/higress Core Invariants",
       "repository": "higress-group/higress",
-      "source_version": "392b64e8",
-      "content_hash": "03a949d0c329088e09c769339b97a10e38c4ad9ad3f659c743914acd2dcc089c",
+      "source_version": "674d59a4",
+      "content_hash": "16c899897e2603a6a212235714419bf7cbb0282727364168ba9299e777fa034c",
       "domain_letter": "I",
-      "persisted_at": "2026-11-18T13:25:43.398Z"
+      "persisted_at": "2026-11-30T04:36:22.169Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-higress-group-higress": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-higress-group-higress",
@@ -225643,10 +225653,10 @@
       "relative_path": "08_VERIFICATION/higress-group-higress-verification-protocol-empirical-defect-shield-for-higress-.md",
       "title": "Verification Protocol: Empirical Defect Shield for higress-group/higress",
       "repository": "higress-group/higress",
-      "source_version": "7dfd8708",
-      "content_hash": "e958e54df41273e38969e9ca40776b3f781a9afc58cc55e5748737055eccf077",
+      "source_version": "674d59a4",
+      "content_hash": "ad0cde738ca720f50b91976e38739293f02ca1a6ecf5fe7480b917b3f2c96b06",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:30:19.949Z"
+      "persisted_at": "2026-11-30T04:36:22.475Z"
     },
     "learn-github-mitmproxy-mitmproxy": {
       "learning_id": "learn-github-mitmproxy-mitmproxy",
@@ -246336,8 +246346,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "0c0dee79",
-      "content_hash": "e750afbf36ddb2f267cd1cf9f5107cb75421b9fca49d66689e5b107d27e25065",
+      "source_version": "93d144f6",
+      "content_hash": "d01182f39f88a64ce380d148e98e44616aaf8cfa96f0ab052c33a1e57578f9e2",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -246397,7 +246407,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T00:28:11.273Z",
+      "verified_at": "2026-11-30T04:36:11.718Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246437,10 +246447,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "0c0dee79",
-      "content_hash": "e2016e74b3ec6252f60009c52319557326b7a6f6053da317119082a27f52b607",
+      "source_version": "93d144f6",
+      "content_hash": "b5dff9b1d81deb947073aafd4598f258d7b02704b39585932b8d71b574433c7d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:28:12.363Z"
+      "persisted_at": "2026-11-30T04:36:13.414Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -246564,9 +246574,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "38d3249663b4351db18c423a7695c1613bae825835eddd0ea7d9623e08f5dd31",
+      "content_hash": "d40f5915e5bf80777446ad95491f4b3837b8b54d5a4cc9adc079e686a9ebffc2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:28:26.796Z"
+      "persisted_at": "2026-11-30T04:36:29.873Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -250779,10 +250789,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "9e3af362",
-      "content_hash": "62538fb245b76e6af35a4d1adc18ec8e6ae7f6de0d8053ac572e5b6582d6be7d",
+      "source_version": "9a791076",
+      "content_hash": "9dc3c3af60a0817f8758e66c486dea5c8949146e4aeea402d13fcad689e8b91c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T08:38:58.811Z"
+      "persisted_at": "2026-11-30T04:36:25.345Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -290165,7 +290175,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "05546c80ae569bbec6e3ebcef98be788637ca9b3ba111ec1bdcee70bde039b19",
+      "content_hash": "6bbcd70c36af347d5f905985703b2f654e9a99f808c4f1acf7013520cce69ab2",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "promoted_rules": [],
@@ -290174,7 +290184,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T13:17:48.727Z",
+      "verified_at": "2026-11-30T04:36:09.009Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -382368,6 +382378,130 @@
       "content_hash": "ed2064645afc933322554ac4f70e8e133a1a2f22357a4735cbd7393b02fd06a1",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T04:17:02.254Z"
+    },
+    "candidate_directive-compare-the-mutant-time-cap-with-the-measured-test-time": {
+      "item_id": "candidate_directive-compare-the-mutant-time-cap-with-the-measured-test-time",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZNHL-compare-the-mutant-time-cap-with-the-measured-test-time.md",
+      "title": "compare the mutant time cap with the measured test time",
+      "repository": "fallow-rs/fallow",
+      "source_version": "93d144f6",
+      "content_hash": "03513d60704e879d9856bfc970de8223a75398e54382608ae13d8605fc95f25e",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T04:36:12.587Z"
+    },
+    "domain_intelligence-architecture-intelligence-fallow-rs-fallow-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-fallow-rs-fallow-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-architecture-intelligence-fallow-rs-fallow-core-invariants.md",
+      "title": "Architecture Intelligence: fallow-rs/fallow Core Invariants",
+      "repository": "fallow-rs/fallow",
+      "source_version": "93d144f6",
+      "content_hash": "d995013554fcd57173fbf28434ff9005f91e6fd759b8c58776583bc1096ca5b9",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T04:36:13.010Z"
+    },
+    "candidate_directive-modernize-list-item-and-list-accordion-for-md3": {
+      "item_id": "candidate_directive-modernize-list-item-and-list-accordion-for-md3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZT14-modernize-list-item-and-list-accordion-for-md3.md",
+      "title": "!: modernize List.Item and List.Accordion for MD3",
+      "repository": "callstack/react-native-paper",
+      "source_version": "ebe19137",
+      "content_hash": "13eaa795d0c593f341270e6534e4fa179180c9aa7a80e6ce02e132b4b41d20fc",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-30T04:36:19.769Z"
+    },
+    "rule-11327": {
+      "learning_id": "rule-11327",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11327,
+      "title": "docs(rag): clarify experimental status and deployment isolation",
+      "source_url": "https://github.com/higress-group/higress",
+      "source_version": "674d59a4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T04:36:21.131Z"
+    },
+    "candidate_directive-docs-rag-clarify-experimental-status-and-deployment-isolation": {
+      "item_id": "candidate_directive-docs-rag-clarify-experimental-status-and-deployment-isolation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZUMB-docs-rag-clarify-experimental-status-and-deployment-isolation.md",
+      "title": "docs(rag): clarify experimental status and deployment isolation",
+      "repository": "higress-group/higress",
+      "source_version": "674d59a4",
+      "content_hash": "47ece498ee5e40d2f00715f43dd5a0559530a19ca4b366fe7d8bbd1007ae1c9e",
+      "domain_letter": "L",
+      "persisted_at": "2026-11-30T04:36:21.828Z"
+    },
+    "rule-11328": {
+      "learning_id": "rule-11328",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11328,
+      "title": "align Lance revision for strict FTS prewarm",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "9a791076",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T04:36:24.295Z"
+    },
+    "candidate_directive-align-lance-revision-for-strict-fts-prewarm": {
+      "item_id": "candidate_directive-align-lance-revision-for-strict-fts-prewarm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZX29-align-lance-revision-for-strict-fts-prewarm.md",
+      "title": "align Lance revision for strict FTS prewarm",
+      "repository": "lancedb/lancedb",
+      "source_version": "9a791076",
+      "content_hash": "c4c98370d5a026dd4285b838f5d70b369290378e63b0b7384575ce60be927c05",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T04:36:24.994Z"
+    },
+    "candidate_directive-mutation-compare-the-mutant-time-cap-with-the-measured-test-time": {
+      "item_id": "candidate_directive-mutation-compare-the-mutant-time-cap-with-the-measured-test-time",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-00C3-mutation-compare-the-mutant-time-cap-with-the-measured-test-time.md",
+      "title": "mutation): compare the mutant time cap with the measured test time",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "491b0ed15e635a56db52f04bd4d39ebe28d803908aac14f2f1533733912c55cb",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T04:36:29.236Z"
+    },
+    "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-learnings-architecture-intelligence-fallow-rs-fallow-learnings-.md",
+      "title": "Architecture Intelligence: fallow-rs-fallow-learnings Core Invariants",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b0ab9d7740d908fbe67d5bbe127d120886e6c027c9e1751542eb15690a1dc760",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T04:36:29.557Z"
+    },
+    "candidate_directive-list-modernize-list-item-and-list-accordion-for-md3": {
+      "item_id": "candidate_directive-list-modernize-list-item-and-list-accordion-for-md3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-01XY-list-modernize-list-item-and-list-accordion-for-md3.md",
+      "title": "list)!: modernize List.Item and List.Accordion for MD3",
+      "repository": "callstack-react-native-paper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "707c8c2ef8f6781c952dd2d217c4b339b99032325d3cbaabfe51337b190fc297",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-30T04:36:31.322Z"
     }
   },
   "ai-builder-brain": {
